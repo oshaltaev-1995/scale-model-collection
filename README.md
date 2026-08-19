@@ -35,6 +35,8 @@ Start here:
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/SECURITY.md`](docs/SECURITY.md)
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)
+- [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Core idea

@@ -9,6 +9,18 @@
 **Languages:** Russian + English from day one  
 **Preferred public domain:** `.com`
 
+## Document Authority
+
+This document integrates the product, domain, security and deployment drafts.
+When details differ, `MVP_SCOPE.md` owns delivery scope, `DOMAIN_MODEL.md` owns
+domain names and invariants, `SECURITY.md` owns security controls, and
+`DEPLOYMENT.md` owns operational requirements. Unresolved decisions are tracked
+only in `OPEN_QUESTIONS.md`; its recommendations are not approved decisions.
+
+Future catalogue, AI, billing, public-collection, marketplace and community
+sections are non-normative context. They do not authorise MVP schemas, modules,
+interfaces, dependencies or navigation.
+
 ---
 
 ## 1. Purpose
@@ -472,8 +484,6 @@ My Collection
 
 Wishlist
 
-Sales / Exchanges
-
 Analytics
 
 Import / Export
@@ -564,7 +574,7 @@ Creates a new item history event.
 Runs a transactional sale workflow:
 
 ```text
-Create sale record
+Create Disposition(type=sale)
     ↓
 Update item lifecycle
     ↓
@@ -697,17 +707,13 @@ notes
 
 lifecycle_status
 
-catalog_release_id   # nullable, future
-
 created_at
 updated_at
 ```
 
-A `CollectionItem` must work perfectly even when:
-
-```text
-catalog_release_id = NULL
-```
+A `CollectionItem` is fully independent. The MVP schema contains no catalogue
+table or catalogue foreign key; an optional relationship can be introduced by a
+future additive migration.
 
 ---
 
@@ -852,7 +858,10 @@ id
 collection_item_id
 
 acquisition_type
-date
+acquired_at_start
+acquired_at_end
+date_precision
+date_display
 seller_name
 source
 price_amount
@@ -938,14 +947,20 @@ A collectible may contain:
 - documentation;
 - accessories.
 
-For MVP, a simpler structure is acceptable:
+For MVP, use the canonical zero-or-one `PackagingRecord` described in
+`DOMAIN_MODEL.md`:
 
 ```text
-packaging_status
-packaging_description
+status
+description
+optional acquisition date/precision
+optional seller
+optional price/currency
+notes
 ```
 
-The architecture must allow richer completeness records later.
+Whether MVP needs more than one packaging record remains an owner decision. The
+architecture may later generalise this record into richer item components.
 
 ---
 
@@ -959,12 +974,13 @@ sold
 exchanged
 gifted
 lost
-archived
 ```
 
 `deleted` is not a lifecycle state.
 
 Deletion is a separate operation.
+
+Archiving is also separate and is represented by `archived_at`.
 
 A sold item stays in history.
 
@@ -979,17 +995,17 @@ Possible types:
 ```text
 acquired
 packaging_added
-restored
-repaired
-condition_changed
 valuation_added
-listed_for_sale
 sold
 exchanged
 gifted
+lost
 note
 custom
 ```
+
+The MVP has no dedicated restoration, repair or condition-change workflow; those
+may be custom events. Additional stable event types require owner approval.
 
 Some events are created automatically by domain operations.
 
@@ -998,7 +1014,7 @@ Example:
 ```text
 Sale operation
     ↓
-Sale record
+Disposition(type=sale)
     ↓
 Lifecycle = sold
     ↓
@@ -1016,7 +1032,7 @@ Selling an item must not delete it.
 Expected flow:
 
 ```text
-1. Create sale record
+1. Create Disposition(type=sale)
 2. Store date
 3. Store sale amount if supplied
 4. Store currency
@@ -1066,10 +1082,12 @@ WishlistItem
 ├── currency
 ├── priority
 ├── notes
-└── catalog_release_id  # nullable, future
 ```
 
 A wishlist item may be converted into a `CollectionItem` when acquired.
+
+The future catalogue relationship is added only with the post-MVP catalogue
+module; it is not an MVP schema placeholder.
 
 ---
 
@@ -1363,7 +1381,9 @@ Derived analytics must come from canonical domain data, not manually maintained 
 
 ## 42. Future Global Catalogue
 
-Global catalogue is **not MVP**, but architecture must support it without redesign.
+Global catalogue is **not MVP**. MVP must keep personal items independent and
+leave room for an additive relationship migration; the catalogue itself will
+still require post-MVP product and architecture design.
 
 Future model:
 
@@ -1700,6 +1720,9 @@ attempts
 max_attempts
 run_after
 locked_at
+lock_expires_at
+locked_by
+deduplication_key
 last_error
 created_at
 completed_at
@@ -1711,9 +1734,15 @@ Statuses:
 pending
 running
 completed
-failed
 dead
 ```
+
+MVP delivery is at least once. A worker claims due rows in a short transaction
+with `FOR UPDATE SKIP LOCKED`, records an expiring worker-owned lease and attempt,
+then commits before executing. Success/failure updates must match the lease
+owner. Retriable failures return to `pending` with backoff; exhausted attempts
+become `dead`; expired leases are reclaimable. Handlers and external-provider
+calls require stable idempotency keys because a crash can cause redelivery.
 
 ---
 
@@ -1918,7 +1947,7 @@ Example sale:
 ```text
 BEGIN
 
-insert sale
+insert disposition
 update item
 insert event
 
@@ -2419,9 +2448,12 @@ production period
 
 ```text
 acquisition
+packaging
 valuation
 sale
 exchange
+gift
+lost
 custom events
 ```
 
@@ -2430,7 +2462,7 @@ custom events
 ```text
 create
 edit
-remove
+dismiss
 convert to owned item
 ```
 
@@ -2784,7 +2816,7 @@ imports
 Failure simulation:
 
 ```text
-sale record insertion succeeds
+Disposition insertion succeeds
 event insertion fails
 ```
 
@@ -3033,58 +3065,11 @@ Not MVP
 
 ## 103. Open Decisions
 
-### Product / UX
-
-```text
-final brand name
-final public domain
-final default item fields
-exact item event taxonomy
-exact MVP analytics
-exact free-tier limits
-```
-
-### Infrastructure
-
-```text
-actual VDSina VPS capacity
-shared VPS vs dedicated VPS
-reverse proxy choice
-S3 provider
-backup destination
-monitoring tooling
-```
-
-### Authentication / Email
-
-```text
-final transactional email provider
-sending domain/subdomain
-verification token lifetime
-reset-token lifetime
-session lifetime
-```
-
-### Commercial
-
-```text
-billing provider
-subscription pricing
-Russian/CIS payment integration
-```
-
-### Legal
-
-```text
-privacy policy
-terms of service
-data retention
-cookie requirements
-account deletion policy
-commercial/legal requirements for target markets
-```
-
-These are deliberate TBDs, not architectural gaps.
+The single owner-decision register is
+[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). It distinguishes decisions needed before
+feature implementation, decisions needed only before public launch, and future
+catalogue decisions that do not belong in MVP. AI, billing, marketplace and
+community design are intentionally outside the MVP decision register.
 
 ---
 
@@ -3109,10 +3094,11 @@ Recommended order:
 4. ARCHITECTURE.md final review
 5. SECURITY.md
 6. DEPLOYMENT.md
-7. repository scaffolding
-8. implementation roadmap
-9. Codex prompt sequence
-10. implementation
+7. OPEN_QUESTIONS.md owner review
+8. IMPLEMENTATION_PLAN.md approval
+9. repository scaffolding
+10. Codex prompt sequence
+11. implementation
 ```
 
 ---

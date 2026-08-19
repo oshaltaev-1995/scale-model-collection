@@ -18,8 +18,16 @@ For any non-trivial task, read the relevant documents:
 - `docs/ARCHITECTURE.md` — technical architecture
 - `docs/SECURITY.md` — security baseline
 - `docs/DEPLOYMENT.md` — environments and deployment
+- `docs/OPEN_QUESTIONS.md` — decisions that still require owner approval
+- `docs/IMPLEMENTATION_PLAN.md` — approved ordering, dependencies and exit criteria
 
 If documents conflict, stop and report the conflict before implementation.
+
+Document authority is: `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for
+domain names and invariants, `SECURITY.md` for security controls, and
+`DEPLOYMENT.md` for operational requirements. `ARCHITECTURE.md` integrates those
+decisions but does not override them. Recommendations in `OPEN_QUESTIONS.md` are
+not decisions until the owner approves them.
 
 ## Current Product State
 

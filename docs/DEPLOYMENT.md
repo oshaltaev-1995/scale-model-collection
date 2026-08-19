@@ -410,15 +410,7 @@ Microservices are not a goal.
 
 ## 29. Open Deployment Decisions
 
-- final brand/domain;
-- VDSina capacity;
-- shared vs dedicated VPS;
-- reverse proxy;
-- object-storage provider;
-- backup destination;
-- monitoring stack;
-- registry/deployment method;
-- manual vs automatic production deploy;
-- sending domain.
-
-Codex may research/propose, not silently assume final choices.
+Deployment decisions requiring owner approval are maintained in the single
+register [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). Provider/tool selection must be
+made against measured capacity, geography, privacy, restore and operational
+requirements; recommendations in that register are not final choices.

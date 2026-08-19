@@ -379,14 +379,7 @@ No public launch until:
 
 ## 31. Open Security Decisions
 
-- session lifetime;
-- exact CSRF mechanism;
-- rate limits;
-- accepted image formats/sizes;
-- CSP details;
-- stronger admin auth requirement;
-- account-deletion retention;
-- backup encryption/provider details;
-- legal/privacy obligations before launch.
-
-Codex may propose options, not silently finalise policy.
+Security decisions requiring owner approval are maintained in the single
+register [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). The relevant implementation or
+launch gate remains closed until each decision is approved; recommendations in
+that register are not final policy.

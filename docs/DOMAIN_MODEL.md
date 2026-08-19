@@ -127,7 +127,6 @@ value_category
 description
 notes
 lifecycle_status
-catalog_release_id   # nullable, future
 created_at
 updated_at
 archived_at
@@ -142,14 +141,18 @@ sold
 exchanged
 gifted
 lost
-archived
 ```
 
 Rules:
 
 - duplicate-looking items are allowed;
 - `deleted` is not a lifecycle state;
-- catalogue relation is optional.
+- archive is an access/view concern represented by `archived_at`, not an ownership lifecycle state;
+- any future catalogue relation is optional.
+
+`catalog_release_id` is intentionally absent from the MVP entity and initial
+migrations. A later catalogue migration may add an optional relationship without
+changing the identity or ownership of the personal item.
 
 ## 6. Vehicle Type
 
@@ -322,7 +325,7 @@ lost
 other
 ```
 
-Sale/exchange/gift commands update disposition + lifecycle + history in one transaction.
+Every disposition command updates disposition + lifecycle + history in one transaction.
 
 ## 13. ItemEvent
 
@@ -345,19 +348,19 @@ Candidate types:
 ```text
 acquired
 packaging_added
-restored
-repaired
-condition_changed
 valuation_added
-listed_for_sale
 sold
 exchanged
 gifted
+lost
 note
 custom
 ```
 
 Derived events link to underlying source records.
+
+Restoration, repair and dedicated condition-change workflows are not MVP; they
+may be recorded as custom events until separately approved.
 
 ## 14. Media
 
@@ -447,7 +450,6 @@ maximum_price
 currency
 priority
 notes
-catalog_release_id  # nullable, future
 status
 created_at
 updated_at
@@ -463,6 +465,9 @@ dismissed
 ```
 
 Conversion to owned creates `CollectionItem` + `Acquisition` and links/marks wishlist fulfilled.
+
+A future migration may add an optional catalogue relationship. No catalogue
+table or foreign key is part of the MVP schema.
 
 ## 17. ImportJob
 
@@ -567,7 +572,9 @@ attempts
 max_attempts
 run_after
 locked_at
+lock_expires_at
 locked_by
+deduplication_key
 last_error
 created_at
 completed_at
@@ -579,9 +586,27 @@ Statuses:
 pending
 running
 completed
-failed
 dead
 ```
+
+Minimum queue semantics:
+
+- delivery is at least once, so handlers must be idempotent;
+- enqueue in the same database transaction as the state change that requires the job;
+- workers claim due jobs in a short transaction using row locking with
+  `FOR UPDATE SKIP LOCKED`, set a worker-owned lease, and commit before executing;
+- only the worker owning the unexpired lease may complete or reschedule the job;
+- a retriable failure returns the job to `pending` with a later `run_after` and a
+  sanitised `last_error`; exhausted attempts become `dead`;
+- expired leases are reclaimable, and long jobs renew their leases;
+- stable operation keys and database uniqueness prevent duplicate logical jobs
+  where the workflow requires it.
+
+PostgreSQL is sufficient for expected MVP volume because the queue shares the
+application's transactional database, supports atomic enqueue, and adds no new
+operational dependency. Reconsider a dedicated broker only after measurements
+show database contention, queue-latency/throughput limits, or routing/fan-out
+requirements that this design cannot meet.
 
 Initial job types:
 
@@ -700,15 +725,6 @@ UUID secrecy is not authorisation.
 
 ## 28. Open Domain Decisions
 
-Need owner approval before corresponding implementation:
-
-- exact condition taxonomy;
-- exact rarity/value-category taxonomy;
-- description vs notes UI distinction;
-- exact PackagingRecord taxonomy / whether multiple packaging records are required in MVP;
-- exact ItemEvent taxonomy;
-- partial/approximate acquisition date representation;
-- import idempotency strategy;
-- soft-delete retention period.
-
-Codex may propose options but must not silently finalise these in code.
+Owner decisions are maintained only in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)
+to avoid divergent TBD lists. Recommendations there are not final decisions and
+the affected feature milestone remains gated until approval.

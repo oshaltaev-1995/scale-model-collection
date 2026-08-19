@@ -101,10 +101,12 @@ MVP is not a disposable prototype. It must already be:
 - sale;
 - exchange;
 - gift.
+- lost.
 
-### Sale / Exchange
+### Disposition (Sale / Exchange / Gift / Lost)
 
 - transactional workflow;
+- canonical exit record is `Disposition` (sale/exchange/gift/lost/other), not a marketplace listing;
 - lifecycle update;
 - optional amount/currency/counterparty/channel;
 - historical item remains accessible.
@@ -227,6 +229,10 @@ Critical mobile flows:
 - restore procedure;
 - basic monitoring;
 - structured logs.
+
+The MVP schema does not include global-catalogue tables or catalogue foreign
+keys. Those are introduced later by an additive migration if the catalogue is
+approved.
 
 ## 5. Explicitly Not MVP
 

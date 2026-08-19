@@ -36,6 +36,7 @@ Start here:
 - [`docs/SECURITY.md`](docs/SECURITY.md)
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)
+- [`docs/TECHNICAL_DECISIONS_RESEARCH.md`](docs/TECHNICAL_DECISIONS_RESEARCH.md)
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 - [`AGENTS.md`](AGENTS.md)
 

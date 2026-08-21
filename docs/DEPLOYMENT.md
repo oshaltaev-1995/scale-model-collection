@@ -1,416 +1,234 @@
-# Scale Model Collection — Deployment & Operations
+# Scale Model Collection — Deployment and Operations
 
-**Status:** Draft v1
+## 1. Goal and Current Gate
 
-## 1. Goal
+Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS without premature distributed infrastructure.
 
-Run the MVP securely and simply enough for a micro-SaaS, with a clear growth path.
-
-Initial shape:
-
-```text
-Linux VPS
-├── reverse proxy
-├── frontend
-├── backend
-├── worker
-└── PostgreSQL
-
-External
-├── DNS
-├── private S3-compatible media storage
-├── transactional email
-└── off-server backups
-```
-
-No Kubernetes for MVP.
+Phase 0 local Docker work is technically independent of final providers, but Phase 0 is currently blocked until owner review of the reconciled documentation. Production topology is not selected until the actual VDSina VPS is measured.
 
 ## 2. Environments
 
-```text
-local
-staging
-production
-```
-
 ### Local
-Development, tests, migrations, UI work.
+
+Docker Compose provides PostgreSQL and other required local dependencies. Frontend/backend/worker may run in containers or documented host development commands. Local configuration is reproducible and uses no production secrets.
 
 ### Staging
-Production-like release/migration/auth/media/smoke validation. May run only when needed early on.
+
+Production-like routing, migrations, media, worker, email sandbox/test recipient policy, backup checks, and deployment verification. No unexplained production-data copy.
 
 ### Production
-Real user data. No normal development against production DB; no manual schema edits.
 
-## 3. Public Routing
+An approved VPS/topology with TLS, private service networking, protected object storage, off-server backups, monitoring, and controlled deployment/rollback.
 
-Preferred:
-
-```text
-brand.com         -> marketing/landing
-app.brand.com     -> application
-app.brand.com/api/v1/ -> API
-```
-
-Same-origin API simplifies cookie auth/CORS.
-
-Preferred TLD `.com`; brand/domain TBD.
-
-## 4. Containers
-
-Initial Docker Compose:
+## 3. Target Topology
 
 ```text
-reverse-proxy
-frontend
-backend
-worker
-postgres
+Internet
+  -> reverse proxy / TLS
+      -> Angular static application
+      -> FastAPI API
+
+private network
+  FastAPI -> PostgreSQL
+  worker  -> PostgreSQL
+  FastAPI/worker -> private S3-compatible storage
+  worker -> transactional email provider adapter
 ```
 
-External managed services:
+MVP is one modular monolith plus a separate worker process. PostgreSQL is both system of record and durable queue. Do not add Redis, RabbitMQ, Kubernetes, or microservices.
 
-```text
-S3-compatible object storage
-transactional email
-DNS
-off-server backup storage
-```
+## 4. Containers and Networking
 
-Redis not required initially.
+Expected roles:
 
-## 5. Networking
+- reverse proxy;
+- frontend/static build;
+- backend API;
+- worker;
+- PostgreSQL where self-hosted;
+- optional explicitly approved monitoring/backup helpers.
 
-Production PostgreSQL private only.
+Only HTTP/HTTPS is public. PostgreSQL, backend administrative paths, and worker have no public listener. Use explicit internal networks, health checks, restart policy, resource limits where supported, non-root users where practical, and pinned immutable image versions.
 
-```text
-Internet -> Reverse Proxy -> Frontend/Backend -> Private Docker network -> PostgreSQL
-```
+## 5. Reverse Proxy and Request Limits
 
-## 6. Reverse Proxy
+The final reverse proxy is open. It must provide:
 
-Candidate: Caddy / Nginx / Traefik. Final TBD.
-
-Responsibilities:
-
-- TLS;
-- HTTP->HTTPS;
-- SPA routing;
-- `/api/v1/` routing;
-- compression;
-- request/upload limits;
+- TLS termination and renewal;
+- same-origin routing for Angular and `/api`;
 - security headers;
-- access logs.
+- request IDs/correlation forwarding;
+- rate/request/body/time limits;
+- upload limits consistent with API and worker policy;
+- safe client-IP handling from explicitly trusted proxies only;
+- access logs that omit secrets and signed query strings.
 
-## 7. Frontend
+The maximum accepted image input is 20 MiB; proxy configuration must allow the required protocol overhead without silently expanding the application limit. Import/export limits are configured separately and documented.
 
-Production serves compiled Angular assets, not dev server.
+## 6. Frontend, Backend, and Worker
 
-Environment config should support same-origin API and RU/EN deployment strategy.
+### Frontend
 
-## 8. Backend
+Build once into immutable static assets. Runtime public configuration must contain no secret. Cache fingerprinted assets aggressively; do not cache private API responses as public content.
 
-FastAPI production container requirements:
+### Backend
 
-- no debug mode;
-- env-driven config;
-- health endpoints;
-- structured logs;
-- graceful shutdown.
+Expose versioned API routes plus liveness/readiness. Validate all required environment settings at startup. Apply exact session, CSRF, tenant, upload, and API controls from `SECURITY.md`.
 
-Worker runs separately.
+### Worker
 
-## 9. Worker
+Run email, media processing, export generation, import follow-up, purge, and other durable background work. Worker failure must not take down the API.
 
-Initial jobs:
+Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim transactions, renewable leases, fencing/ownership checks, bounded retries/backoff, terminal `dead` state, and idempotent handlers. Operational tooling must inspect dead work and safely retry eligible jobs.
 
-```text
-transactional email
-image processing
-import
-export
-```
+## 7. PostgreSQL and Migrations
 
-Future: AI/catalogue/notifications.
+- PostgreSQL is not public.
+- Use durable storage and capacity monitoring.
+- Run Alembic migrations as one controlled deployment step.
+- Stop deployment on migration failure.
+- Prefer backward-compatible expansion/contraction where rollback risk warrants it.
+- Never rely on concurrent application replicas to race migrations.
+- Important item/import/disposition/default-collection workflows are transactional.
 
-API restart must not lose queued work.
+## 8. Private Object Storage
 
-## 10. PostgreSQL
+Use a private S3-compatible provider through an application-owned adapter:
 
-Rules:
+- internal storage keys in PostgreSQL;
+- short-lived scoped upload/download grants where appropriate;
+- separate quarantine/original/derivative/import/export namespaces;
+- no permanent public media URL as canonical data;
+- encryption/versioning/protection where provider support allows;
+- lifecycle rules only for temporary quarantine/derivatives/exports as explicitly documented;
+- originals retained until explicit user deletion or future approved policy.
 
-- maintained version selected at implementation time;
-- private network;
-- persistent volume;
-- Alembic migrations;
-- backups;
-- health monitoring.
+The final S3 provider and geography remain open. Portable export includes original accepted photos.
 
-## 11. Object Storage
+## 9. Transactional Email
 
-Provider TBD.
+Brevo is preferred but final provider and sending domain remain open. The worker calls an application-owned adapter. PostgreSQL job/idempotency state remains authoritative, not the provider's idempotency TTL. Configure SPF, DKIM, DMARC, bounce handling, sandbox/test policy, and secret rotation before external beta.
 
-Evaluate:
+## 10. Configuration and Secrets
 
-- Cloudflare R2;
-- Backblaze B2;
-- Wasabi;
-- other S3-compatible providers.
+- Typed configuration validates required values and rejects unsafe production defaults.
+- Environment-specific configuration is documented; secrets are never committed.
+- Separate app, migration, backup, object-storage, and email privileges where practical.
+- Production cookies require HTTPS and the documented `__Host-` attributes.
+- Rotate credentials through a runbook and verify old credentials cease working.
 
-Criteria:
+## 11. CI/CD and Deployment
 
-- target-geography availability;
-- pricing/egress;
-- S3 compatibility;
-- private/signed access;
-- versioning/lifecycle;
-- operational/legal suitability.
+CI must include:
 
-Keep domain models provider-neutral.
+- Markdown/link/whitespace checks where applicable;
+- backend lint/type/test and migration checks;
+- frontend lint/test/build;
+- tenant-isolation/security tests;
+- dependency and container scanning;
+- Docker image build with immutable commit/version tags.
 
-## 12. Transactional Email
+Deployment sequence:
 
-Preferred initial provider: Brevo.
+1. verify backup freshness and release prerequisites;
+2. pull/build the immutable release;
+3. run the controlled migration step;
+4. restart/update backend and worker;
+5. publish frontend assets/routing;
+6. verify liveness/readiness and representative authenticated flow;
+7. watch error, queue, capacity, and email/media signals;
+8. record deployed commit and rollback boundary.
 
-Use only as transport. Application owns account/verification/reset/session state.
+Rollback must distinguish application rollback from non-reversible schema/data rollback. Destructive migrations require a separately approved recovery plan.
 
-Before public launch:
+## 12. Health, Logging, and Monitoring
 
-- authenticated sending domain;
-- verification/reset test;
-- retry/failure test.
+- Liveness proves a process can respond; readiness proves required dependencies/configuration are usable.
+- Worker heartbeat and queue age/dead-job counts are monitored separately.
+- Structured logs include timestamp, service, severity, request/job correlation, route/job kind, and safe error summary.
+- Alerts cover application error rate, latency, resource saturation, database availability/storage, queue age/dead jobs, backup failure/staleness, object-storage/email failures, TLS expiry, and disk pressure.
+- Logs never include credentials, session/CSRF/reset tokens, signed URLs, full private notes, or unnecessary financial/provenance payloads.
 
-## 13. CI/CD
+## 13. Backup and Restore
 
-Preferred:
+Approved MVP/private-beta baseline:
 
-```text
-PR/push
- -> backend tests/lint
- -> frontend tests/lint
- -> build
- -> merge main
- -> versioned images
- -> registry
- -> deploy
-```
+- daily encrypted off-server PostgreSQL backups;
+- automated backup-result verification and alerting;
+- object-storage versioning/protection where supported;
+- isolated restore testing at least monthly;
+- internal RPO target ≤ 24 hours;
+- internal RTO target ≤ 8 hours.
 
-Production deploy may remain manual initially for safety.
+A restore test must:
 
-## 14. Versioning
+1. use an isolated target with no production clients;
+2. restore a selected backup and required configuration safely;
+3. run integrity and migration-compatibility checks;
+4. verify representative tenant boundaries and media references;
+5. measure recovery-point and elapsed recovery time;
+6. record evidence, failures, and remediation.
 
-Use immutable tags: release version and/or commit SHA. Do not depend on `latest` only.
+These targets are internal, not public SLA promises. Backup retention and deletion handling must be finalised through legal/privacy review before public/commercial launch. Individual deletion does not rewrite existing backups immediately; backups expire by policy.
 
-Keep previous known-good images.
+## 14. VPS Capacity Assessment
 
-## 15. Deploy Sequence
+Before deciding shared existing VDSina versus dedicated VPS, measure:
 
-```text
-CI passes
- -> build/publish
- -> backup/recovery point
- -> pull images
- -> Alembic migration
- -> update services
- -> readiness
- -> smoke test
- -> monitor
-```
+- CPU architecture/count and sustained headroom;
+- RAM and swap pressure;
+- disk type, available capacity, IOPS/latency, and growth;
+- current colocated workloads and interference risk;
+- network throughput/latency and provider constraints;
+- Docker availability and security posture;
+- backup/restore throughput;
+- representative Argon2id benchmark;
+- representative image decode/derivative workload;
+- PostgreSQL/worker concurrency and queue latency.
 
-## 16. Rollback
+Use safe synthetic data. The shared VPS is acceptable only if isolation, capacity headroom, patching, backup, restore, and incident ownership meet the documented gates. Otherwise use a dedicated VPS. Do not decide by preference alone.
 
-Application rollback: previous image tag.
+## 15. Admin and Operational Runbooks
 
-Database rollback cannot assume every migration downgrades safely. Prefer backward-compatible expand/contract where practical; destructive migration needs explicit plan and backup.
+Before external beta, documented narrow operations must support:
 
-## 17. Health
+- disable account;
+- revoke sessions;
+- inspect failed/dead jobs with redaction;
+- retry eligible jobs with idempotency/fencing protection;
+- restore soft-deleted data during the recovery window;
+- execute explicitly approved support/recovery procedures;
+- perform and verify backup restore;
+- rotate secrets and respond to suspected compromise.
 
-```text
-GET /health/live
-GET /health/ready
-```
+Important operations are audited. Admin MFA is mandatory. A broad dashboard and normal direct production-database editing are not required or accepted operational dependencies.
 
-Health responses must not expose secrets.
+## 16. Provider and Domain Independence
 
-## 18. Monitoring
+Application persistence uses provider-neutral internal keys and adapters for object storage and email. URLs, sending domains, and provider IDs are configuration, not personal-item domain fields. Final provider selection must capture geography, processor terms, durability, exit/export, pricing, and incident/support obligations.
 
-Before launch monitor:
+The preferred commercial TLD is `.com`; final brand/domain remain open.
 
-- domain/API availability;
-- CPU/RAM/disk;
-- PostgreSQL health;
-- backup success;
-- worker failed/dead jobs;
-- TLS state where relevant.
+## 17. Production Readiness Checklist
 
-Simple initial tooling may include Uptime Kuma + system/container metrics + structured logs.
+Before invite-only private beta:
 
-## 19. Backups
+- exact session/CSRF/password/token controls are configured;
+- admin MFA and narrow audited operations work;
+- private media limits/quarantine/original retention work;
+- tenant-isolation and job concurrency/recovery tests pass;
+- daily encrypted off-server backup verification is live;
+- an isolated monthly-style restore has met RPO/RTO targets;
+- TLS, firewall, secrets, monitoring, email authentication, and incident runbooks pass review;
+- capacity measurements support the chosen host.
 
-Database minimum:
+Before public/commercial launch:
 
-- automated daily backup;
-- off-server copy;
-- retention;
-- restore test.
+- qualified legal/privacy review is complete;
+- providers, geography, topology, reverse proxy, brand/domain, and sending domain are approved;
+- retention/subprocessor/transfer disclosures are complete;
+- recovery targets and any public commitments are re-evaluated.
 
-Possible starting retention:
+## 18. Open Deployment Decisions
 
-```text
-7 daily
-4 weekly
-several monthly
-```
-
-Media protection depends on object-storage provider.
-
-## 20. Restore Test
-
-```text
-select backup
- -> restore isolated DB
- -> integrity checks
- -> isolated backend
- -> smoke test
- -> record result
-```
-
-## 21. VPS Capacity Assessment
-
-Current VDSina capacity is unknown.
-
-Previous command output was from Mac/Docker Desktop, not the real Linux VPS.
-
-Run after SSH into VDSina:
-
-```bash
-nproc
-free -h
-df -h /
-lsblk
-docker ps
-docker stats --no-stream
-docker system df
-```
-
-Also inspect current reverse proxy, DBs, volumes, free disk, RAM headroom, swap, OS and open ports.
-
-Decision `shared existing VPS vs dedicated new VPS` remains TBD until real measurements exist.
-
-## 22. Shared VPS Criteria
-
-Share only if:
-
-- safe CPU/RAM headroom;
-- adequate disk growth room;
-- clean ports/networking;
-- DB isolation;
-- backup coverage;
-- one app deploy cannot break the other;
-- reverse proxy remains maintainable.
-
-Otherwise use separate VPS.
-
-## 23. Firewall / Ports
-
-Typical public exposure:
-
-```text
-22  SSH (restricted/admin)
-80  redirect
-443 HTTPS
-```
-
-DB ports not public.
-
-## 24. Secrets
-
-Environment-specific:
-
-```text
-DB credentials
-session secret/key material
-email provider key
-S3 credentials/bucket
-future AI keys
-future billing webhook secrets
-```
-
-Commit `.env.example`, not real secrets.
-
-## 25. Staging Data
-
-Use synthetic/test data by default. Do not casually clone production financial/seller/photo data.
-
-## 26. Domain Independence
-
-Do not hardcode final commercial domain into persistence.
-
-Config controls e.g.:
-
-```text
-PUBLIC_APP_URL
-API_BASE_URL
-EMAIL_FROM_DOMAIN
-```
-
-## 27. Growth Path
-
-Stage 1:
-
-```text
-single VPS
-single PostgreSQL
-single backend deployment
-single worker
-external object storage
-```
-
-Stage 2 when measured:
-
-```text
-more CPU/RAM
-multiple API workers
-additional job workers
-query/index tuning
-media CDN optimisation
-```
-
-Stage 3 only if justified:
-
-```text
-dedicated DB
-Redis
-multiple app nodes
-load balancer
-dedicated workers
-```
-
-Microservices are not a goal.
-
-## 28. Production Readiness Checklist
-
-- DNS;
-- HTTPS;
-- production secrets;
-- private DB;
-- migrations current;
-- private object storage;
-- verification/reset mail tested;
-- backups automated;
-- restore tested;
-- monitoring active;
-- worker retries tested;
-- cross-user tests pass;
-- image validation tested;
-- mobile smoke test;
-- RU/EN smoke test;
-- export tested;
-- rollback documented.
-
-## 29. Open Deployment Decisions
-
-Deployment decisions requiring owner approval are maintained in the single
-register [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). Provider/tool selection must be
-made against measured capacity, geography, privacy, restore and operational
-requirements; recommendations in that register are not final choices.
+The remaining choices are listed in `OPEN_QUESTIONS.md`: compute topology after measurement, S3 provider, backup provider, final email provider/sending domain, reverse proxy, provider geography, and final brand/domain. These do not justify adding distributed infrastructure.

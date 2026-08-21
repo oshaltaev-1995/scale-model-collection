@@ -1,272 +1,197 @@
 # Scale Model Collection — Product Definition
 
-**Status:** Draft v1  
-**Implementation status:** Not started  
-**Primary market:** Russia / CIS  
-**Languages:** Russian + English from day one
-
 ## 1. Product Summary
 
-`Scale Model Collection` is a web application for collectors of scale models of transport: cars, trucks, buses, motorcycles, trains, trams and similar models in any scale.
+Scale Model Collection is a private-by-default web application for people who collect scale models of transport. It replaces fragile spreadsheets with a structured record of each physical item while retaining the flexibility, notes, provenance, dates, and import/export behaviour that serious collectors need.
 
-The application helps a collector digitize a personal collection at the level of the **individual physical item**, not merely tick items in a fixed catalogue. Each item can have its own photos, characteristics, provenance, packaging, acquisition history, valuation history, notes and lifecycle.
-
-Primary promise:
-
-> **Digitize your collection.**
-
-Core product principle:
-
-> **The application adapts to the collector's collection; the collector should not have to adapt the collection to a rigid catalogue.**
+The MVP is a responsive RU/EN web application. It is not a global catalogue, marketplace, social network, billing platform, or AI identification service.
 
 ## 2. Target Users
 
-Initial users are collectors of scale transport models, primarily in Russia and the CIS, including Russian-speaking collectors living abroad.
+Initial users are individual collectors who may organise collections by scale, manufacturer, geography, era, series, vehicle type, or theme. The product must serve mixed and specialist collections without treating one collector's spreadsheet or vocabulary as universal.
 
-Typical profiles include:
-
-- specialist collector focused on one manufacturer, factory or production period;
-- collector of limited or small-series models;
-- collector of magazine series;
-- mixed collector with models from many manufacturers and eras;
-- collector currently using Excel, Google Sheets, notes, folders of photos or paper catalogues.
-
-The product must support both simple collections and deep specialist collections where visually similar items differ by mould, base, wheels, interior, markings or other collector-relevant details.
-
-## 3. Problem
-
-Existing workflows often fall into two extremes:
-
-1. rigid catalogue/tracker applications with few fixed fields;
-2. fully custom spreadsheets with flexibility but weak photo management, history, mobile use, workflow integrity and long-term maintainability.
-
-For many collectors, acquisition is a lifecycle:
-
-```text
-want -> find -> buy/exchange/receive -> document -> photograph -> describe
-     -> add packaging/components -> revalue -> restore/repair -> keep/sell/exchange
-```
-
-The product should preserve this lifecycle.
-
-## 4. Value Proposition
-
-- one structured home for the collection;
-- individual card for every physical item;
-- up to 10 photos per item in MVP;
-- standard + custom characteristics;
-- acquisition and seller/source history;
-- packaging information;
-- valuation history;
-- sale/exchange history;
-- wishlist;
-- gallery and spreadsheet-like table views;
-- search and filters;
-- Excel import;
-- user-owned export;
-- responsive desktop/mobile use;
-- private-by-default storage;
-- RU + EN interface.
-
-## 5. What the Product Is Not
-
-MVP is not:
-
-- a marketplace;
-- a social network;
-- a chat;
-- a universal catalogue of every scale model;
-- an auction-price aggregator;
-- an AI-first product;
-- a native iOS/Android app;
-- a general collectible platform for unrelated categories.
-
-## 6. Core Product Concepts
+## 3. Core Product Concepts
 
 ### Collection
-User-owned collection.
 
-### Collection Item
-One physical collectible owned or historically owned by the user. This is the central object.
+A user may have multiple collections. Exactly one is the default target for Quick Add, import, and wishlist conversion unless the user explicitly chooses another.
 
-### Characteristics
-Standard and user-defined data describing the item.
+On onboarding, the application creates a default collection with the stable stored name `My Collection`. The UI localises its displayed name. Users may rename it and create further collections.
 
-### Acquisition
-How the item entered the collection.
+### CollectionItem
 
-### Packaging
-Information about box/packaging, including separate acquisition where relevant.
+One `CollectionItem` represents one physical collectible and one ownership episode. Similar-looking items are allowed and must not be globally deduplicated. A personal item never requires a future catalogue link.
+
+The user explicitly supplies only target collection and item name. Lifecycle defaults to `owned`; optional fields may be unknown or added later.
+
+### Holding role
+
+`holding_role` is independent of lifecycle:
+
+- `collection` — currently part of the curated collection;
+- `duplicate` — still owned, but held as duplicate, exchange stock, reserve, possible future sale, or another extra example.
+
+An owned item can move between these roles without a sale, new acquisition, or new item. A duplicate remains in its selected collection and is not automatically a separate collection.
+
+### Ownership lifecycle
+
+The stable lifecycle values are `owned`, `sold`, `exchanged`, `gifted`, and `lost`. `archived` is never a lifecycle value. A disposition records the transition from owned to an outcome; erroneous dispositions use an explicit void/correction operation rather than arbitrary lifecycle editing.
+
+Reacquisition of the same physical object may create a new ownership episode in MVP.
+
+### Archive and deletion
+
+Archive is orthogonal to lifecycle and holding role. `archived_at` hides an item from normal active views without destroying its acquisition, packaging, valuations, disposition, custom history, photos, or relevant analytics.
+
+Normal user-facing permanent deletion of a `CollectionItem` is archive-first. Deletion is provisionally soft delete, a 30-day recovery window, then asynchronous purge. Nothing is automatically deleted. Whether disposition automatically archives or merely suggests archive remains an open UX decision.
+
+### Description and private notes
+
+`description` describes the physical item. `private_notes` contains collector working notes, provenance, history, and comments. Both are private in MVP. Import/export keeps them distinct. `private_notes` must never become public automatically; any future publication of `description` requires explicit publication rules.
+
+### Historical dates
+
+Relevant production, acquisition, separately acquired packaging, disposition, valuation, and custom-event dates use a consistent representation where their precision is uncertain:
+
+- `start`;
+- `end`;
+- `precision`: `exact_day`, `month`, `year`, `range`, `approximate`, or `unknown`;
+- `display_text`.
+
+Structured boundaries support sorting and analytics; display text preserves collector-friendly meaning.
+
+### PackagingRecord
+
+MVP allows zero or one packaging record per item. No record means packaging information has not been recorded. `status = none` means explicitly absent; `status = unknown` means the user does not know.
+
+A packaging record may include description, separate acquisition date, seller/source, price, currency, and notes. A general multi-component system is deferred.
 
 ### Valuation
-Historical value estimate.
 
-### Event
-Meaningful point in item lifecycle.
+Valuations form history. Incorrect entries are voided or superseded rather than silently erased. Current valuation is the latest non-void valuation ordered by valuation date and deterministic creation order.
 
-### Wishlist Item
-Desired item not yet owned.
+Money is always an amount plus currency. Totals in different currencies remain separate; MVP has no automatic FX conversion.
 
-### Future Catalogue Release
-Shared record describing a specific commercial scale-model release. Personal items may optionally reference it, but never depend on it.
+### Timeline and CustomEvent
 
-## 7. Product Principles
+The timeline is a read model assembled from authoritative records:
 
-1. **Physical item first.** Similar/identical owned items remain independent.
-2. **Catalogue optional.** Missing global catalogue record never blocks collection management.
-3. **Flexible, not chaotic.** Common schema + custom characteristics.
-4. **History is valuable.** Do not overwrite history that should be preserved.
-5. **Privacy by default.** Photos, financial data, seller info and notes stay private unless explicitly shared.
-6. **User data is portable.** Import/export are first-class.
-7. **Mobile access matters.** MVP must work meaningfully from a phone.
-8. **AI assists; collector decides.** Future AI suggestions require user confirmation for authoritative fields.
+- `Acquisition`;
+- `PackagingRecord`;
+- `Valuation[]`;
+- `Disposition`;
+- `CustomEvent[]`.
 
-## 8. Initial User Journeys
+`CustomEvent` records restoration, repair, discovered defects, replaced parts, provenance notes, and collector-specific history that has no specialised entity. The product does not persist duplicate derived business-event rows as an alternative source of truth.
 
-### Start from Excel
+### WishlistItem
 
-```text
-Register -> Create collection -> Upload Excel -> Map columns -> Preview -> Import -> Review
-```
+A wishlist entry is a desired model, not an owned physical item. Conversion creates a `CollectionItem` in the default collection unless the user chooses another target.
 
-### Add a newly acquired model
+### Future catalogue relationship
 
-```text
-Open app on phone -> Add item -> Identity -> Acquisition -> Photos -> Optional details -> Save
-```
+Post-MVP, a `CollectionItem` may optionally reference one `CatalogRelease`. The link is nullable, removable, and non-authoritative over personal item data. A catalogue must never silently overwrite a user's item fields. No catalogue tables, migrations, API, or UI belong in MVP.
 
-### Record valuation
+## 4. Primary User Journeys
 
-```text
-Open item -> Add valuation -> Amount/date/source -> Save -> Old valuations remain
-```
+### Onboard and organise
 
-### Sell item
+The user verifies an account and receives a default `My Collection`. They may rename it or create collections such as those organised by scale, series, geography, or theme, and can select a different default.
 
-```text
-Open item -> Mark as sold -> Sale details -> Confirm -> Leaves active-owned view -> History remains
-```
+### Quick Add on mobile
 
-### Wishlist to collection
+The user selects a target collection or accepts the default, enters an item name, and saves. All other fields are optional. The flow must work comfortably on a phone without forcing taxonomy completion.
 
-```text
-Create wishlist item -> Later acquire -> Convert to CollectionItem -> Record acquisition
-```
+### Import an existing workbook
 
-## 9. Collection Item UX Direction
+The user uploads an XLSX file, chooses a target collection (default preselected), maps columns, reviews parsed values and warnings, and approves an immutable preview. The approved import operation is applied exactly once and atomically in MVP where practical. Similar rows remain separate physical items.
 
-Preferred high-level layout:
+### Document an item
 
-- left app navigation on desktop;
-- large main photo with thumbnails;
-- compact identity/summary block;
-- status and meaningful actions;
-- tabs: Overview / Characteristics / History / Photos / Notes;
-- compact cards for collector-relevant data;
-- large description/notes area.
+The user can add optional identity data, structured/custom characteristics, description, private notes, acquisition, packaging, valuations, and original photos with generated derivatives.
 
-Candidate overview fields:
+### Manage duplicates
 
-- production date/period;
-- acquisition date;
-- seller/source;
-- acquisition price;
-- current valuation;
-- category;
-- article number;
-- historical retail price;
-- packaging.
+The user changes an owned item's holding role between curated collection and duplicate. Search, table, gallery, and analytics can include or exclude duplicates.
 
-Avoid fields such as physical length/weight simply because they are technically possible.
+### Dispose, retain history, and archive
 
-## 10. Languages and Market
+The user records sale, exchange, gift, or loss. The operation records disposition and lifecycle atomically. The historical record remains accessible. Archive controls visibility separately; deletion is explicit and recoverable before purge.
 
-The product is RU-first, not RU-only.
+### Export portable data
 
-Requirements:
+The user requests a background export that can cover multiple collections. The ZIP contains a workbook, a manifest, and original accepted photos. Generated files may expire after a configurable period.
 
-- Russian and English from first implementation;
-- stable machine codes in API/database;
-- no hardcoded Russian business states;
-- user-entered text stored as entered;
-- per-user preferred locale;
-- per-user preferred currency;
-- actual transaction currency remains attached to transaction.
+## 5. Collection Item UX Direction
 
-Preferred commercial TLD: `.com`. Final brand/domain TBD.
+An item page should expose:
 
-## 11. Mobile Strategy
+- identity and optional characteristics;
+- collection, lifecycle, holding role, and archive state;
+- description and private notes with clear privacy language;
+- acquisition and packaging;
+- photo gallery;
+- valuation history and current valuation;
+- disposition;
+- one assembled chronological timeline;
+- explicit edit, void/correct, archive/restore, and delete actions.
 
-MVP requires responsive web for:
+User-visible history may include holding-role changes, but business truth remains in the specialised records.
 
-- search;
-- checking whether an item is already owned;
-- item details;
-- camera/library photo upload;
-- quick edit;
-- acquisition;
-- valuation;
-- sale;
-- wishlist.
+## 6. Search, Views, and Analytics
 
-Post-MVP: PWA installability, limited offline cache, deferred sync, optional local-only media mode.
+Search, filter, table, and gallery must support multiple collections and the inclusion/exclusion of duplicates, disposed items, and archived items.
 
-## 12. Future Catalogue Role
+MVP analytics include:
 
-Future catalogue should accelerate collection management, not gate it.
+- curated, duplicate, sold, exchanged, gifted, lost, and archived counts;
+- acquisitions and spending by period, separated by currency;
+- seller/source distribution and item counts;
+- sales, exchanges, gifts where useful, and sale proceeds by period and currency;
+- composition by model manufacturer, scale, vehicle type, value/rarity category, lifecycle, holding role, and collection;
+- current valuation totals and valuation trends, separated by currency.
 
-```text
-Vehicle Prototype -> Catalogue Release -> Wishlist -> Acquired -> Personal Collection Item
-```
+Analytics derive from canonical records. No manually maintained aggregate tables are required initially.
 
-Automatic external-source parsing is not MVP.
+## 7. Privacy and Portability
 
-## 13. Future AI Role
+Accounts, collections, financial data, seller/source data, notes, and photos are private by default. Private media uses protected storage and expiring access grants. The original accepted photo is retained until explicit deletion or a future approved policy, and portable exports include originals.
 
-Potential AI:
+The product supports account/data export and controlled deletion. Backups expire under the backup-retention policy rather than being rewritten immediately for each deletion.
 
-- model/manufacturer suggestion from photos;
-- OCR article numbers and markings;
-- photo classification;
-- colour suggestion;
-- structured extraction from packaging/base;
-- similar-item search;
-- description draft;
-- catalogue-release draft extraction.
+## 8. Languages and Mobile
 
-AI output is always a suggestion until user confirmation.
+RU and EN are supported from first implementation. Stable codes are stored in persistence/API contracts; labels are translated in the UI. User-entered text is not automatically translated.
 
-## 14. Commercial Hypothesis
+Responsive mobile web is MVP. Quick Add, item view/edit, photo upload, search/filter, duplicates, lifecycle actions, and collection switching must be usable at phone widths with touch-friendly controls and no horizontal dependency for core workflows.
 
-Potential freemium model later:
+## 9. MVP Boundaries
 
-- useful free tier;
-- paid tier for larger collection/storage, advanced analytics/exports and AI.
+MVP includes personal collection management, multiple collections, media, history, wishlist, import/export, analytics, security, and operational foundations described in `MVP_SCOPE.md`.
 
-Exact pricing/limits are not fixed before validation. Billing is not MVP.
+MVP excludes:
 
-## 15. Product Validation
+- AI;
+- billing/subscriptions;
+- global catalogue implementation;
+- marketplace;
+- community/social/chat features;
+- native mobile applications;
+- premature distributed infrastructure.
 
-Important validation questions:
+## 10. Launch Policy
 
-- Can a new collector understand the item model?
-- Can a specialist record meaningful details without fighting the schema?
-- Is adding/updating items better than a spreadsheet?
-- Does Excel import remove migration friction?
-- Is mobile access useful during real collecting activity?
-- Do users trust private cloud photo storage?
-- Do users return after acquisitions, valuations and sales?
-- Which features would they actually pay for?
+An invite-only private beta may operate before full external legal review when the documented security and operational gates pass. Qualified legal/privacy review is required before public or commercial launch. Internal MVP recovery targets are not public SLA promises.
 
-## 16. Product Non-Negotiables
+## 11. Product Non-Negotiables
 
-1. Personal items work without a global catalogue.
-2. User A can never access User B's private data.
-3. Important history is preserved.
-4. Photos are private by default.
-5. Users can export their own data.
-6. RU and EN are architectural requirements.
-7. Mobile web is part of MVP quality.
-8. AI never silently overwrites authoritative collection data.
-9. Important UI actions map to real domain operations.
-10. Product remains focused on scale transport models until validated.
+- Physical items, not catalogue releases, are the authoritative personal records.
+- Multiple legitimate similar items are preserved.
+- One default collection always exists per active user.
+- Holding role, ownership lifecycle, and archive remain separate concepts.
+- Private notes never become public automatically.
+- Historical and financial records are corrected explicitly, not silently destroyed.
+- Different currencies are never combined without an approved FX source.
+- The assembled timeline never becomes a second business authority.
+- User originals remain portable.
+- Mobile and RU/EN are first-class MVP requirements.

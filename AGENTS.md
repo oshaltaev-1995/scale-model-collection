@@ -19,7 +19,8 @@ For any non-trivial task, read the relevant documents:
 - `docs/SECURITY.md` — security baseline
 - `docs/DEPLOYMENT.md` — environments and deployment
 - `docs/OPEN_QUESTIONS.md` — decisions that still require owner approval
-- `docs/TECHNICAL_DECISIONS_RESEARCH.md` — evidence-backed technical recommendations, not approvals
+- `docs/TECHNICAL_DECISIONS_RESEARCH.md` — technical evidence for approved controls
+- `docs/DATASET_OBSERVATIONS.md` — privacy-safe real-world domain/import observations
 - `docs/IMPLEMENTATION_PLAN.md` — approved ordering, dependencies and exit criteria
 
 If documents conflict, stop and report the conflict before implementation.
@@ -27,12 +28,13 @@ If documents conflict, stop and report the conflict before implementation.
 Document authority is: `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for
 domain names and invariants, `SECURITY.md` for security controls, and
 `DEPLOYMENT.md` for operational requirements. `ARCHITECTURE.md` integrates those
-decisions but does not override them. Recommendations in `OPEN_QUESTIONS.md` and
-`TECHNICAL_DECISIONS_RESEARCH.md` are not decisions until the owner approves them.
+decisions but does not override them. Recommendations in `OPEN_QUESTIONS.md` are
+not decisions until the owner approves them. `TECHNICAL_DECISIONS_RESEARCH.md`
+records the basis for controls adopted in the source-of-truth documents.
 
 ## Current Product State
 
-Implementation has not started.
+Implementation has not started. Phase 0 remains blocked until the owner accepts the reconciled documentation baseline.
 
 The project is intentionally in architecture/specification phase.
 
@@ -64,14 +66,20 @@ Do not introduce microservices, Kubernetes, Redis, RabbitMQ or another major inf
 
 - `CollectionItem` represents one physical collectible.
 - Multiple similar/identical items are allowed.
+- A user may have multiple collections and must have exactly one default.
+- Item creation explicitly requires only target collection and name.
+- `holding_role` (`collection` or `duplicate`) is independent of ownership lifecycle.
+- Archive is orthogonal to lifecycle and holding role; `archived` is not a lifecycle value.
 - A CollectionItem must not require a global catalogue record.
 - Sold/exchanged/gifted items remain historical records.
 - Valuation history must not be silently overwritten.
+- The timeline is assembled from specialised records plus `CustomEvent`, not duplicate authoritative event rows.
 - Important multi-record lifecycle changes are transactional.
 - User data is private by default.
 - User financial/seller information is private by default.
 - User photos are private by default.
 - Users must be able to export their data.
+- Portable export includes original accepted photos and supports multiple collections.
 
 ## Security Rules
 
@@ -150,15 +158,22 @@ Prefer tasks that produce reviewable commits/PRs:
 
 Avoid an unreviewable “build the whole SaaS” change.
 
-## First Recommended Repository Task
+## Standing Git Workflow
 
-Before feature code:
+For every task that changes the repository:
 
-1. Audit all current Markdown documents for contradictions.
-2. Create `docs/OPEN_QUESTIONS.md` containing only genuine unresolved decisions.
-3. Create `docs/IMPLEMENTATION_PLAN.md` with milestones and dependencies.
-4. Propose repository scaffolding and development-tool choices.
-5. Do not implement product features yet.
-6. Commit the documentation changes in one focused change.
+1. Before editing, inspect `git status`, the current branch, its upstream, and `origin`.
+2. Preserve all existing and published history.
+3. Never force-push or use `--force-with-lease`.
+4. Never rewrite, squash, rebase, or merge published history merely to make a task push.
+5. If the remote has diverged, a normal push is rejected, credentials fail, or completion would require history manipulation, stop and report the exact problem.
+6. Before committing, inspect the final diff and verify only intended changes are tracked.
+7. After validation, create a concise conventional commit and push the current branch normally to its upstream on `origin`.
+8. Verify the worktree is clean and the resulting local `HEAD` is present on the remote.
+9. Do not leave successfully completed work only in the local repository.
+
+## Current Recommended Repository Task
+
+After owner approval of the reconciled documentation, execute only Phase 0 of `docs/IMPLEMENTATION_PLAN.md`. Do not begin feature coding as part of Phase 0.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

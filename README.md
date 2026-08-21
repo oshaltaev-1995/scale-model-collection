@@ -6,9 +6,9 @@ A planned web application for collectors of scale models of transport.
 
 ## Status
 
-**Architecture/specification phase. Product implementation has not started.**
+**Reconciled architecture/specification phase. Product implementation has not started.**
 
-The project is intentionally documenting the product, domain, security and deployment model before Codex begins feature implementation.
+The owner decisions and real-world dataset observations have been reconciled into the product, domain, security, deployment, and implementation documents. Phase 0 remains blocked until owner review of this baseline.
 
 ## Planned stack
 
@@ -37,12 +37,13 @@ Start here:
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)
 - [`docs/TECHNICAL_DECISIONS_RESEARCH.md`](docs/TECHNICAL_DECISIONS_RESEARCH.md)
+- [`docs/DATASET_OBSERVATIONS.md`](docs/DATASET_OBSERVATIONS.md)
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Core idea
 
-The primary object is one physical item in a collector's personal collection.
+The primary object is one physical item in a collector's personal collection. A user may have multiple collections, with one required default. An owned item's holding role distinguishes a curated item from duplicate/reserve stock; archive is an independent visibility state, not an ownership lifecycle.
 
 A future shared catalogue may help identify releases, but it must never prevent the user from creating and managing a personal item manually.
 
@@ -51,17 +52,19 @@ A future shared catalogue may help identify releases, but it must never prevent 
 Included:
 
 - secure user accounts;
-- collections and collection items;
+- multiple collections, a default collection, and physical items;
+- curated and duplicate/reserve holding roles;
+- orthogonal archive and ownership lifecycle;
 - photos;
 - acquisition/packaging data;
-- valuations/history;
+- historical valuations and an authoritative assembled timeline;
 - sale/exchange lifecycle;
 - wishlist;
 - search/filter;
 - gallery/table;
 - Excel import;
-- CSV/XLSX export;
-- basic analytics;
+- complete portable ZIP export with workbook, manifest, and original photos;
+- collection, acquisition, disposition, composition, and valuation analytics separated by currency;
 - RU/EN;
 - responsive mobile web.
 

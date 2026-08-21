@@ -2,15 +2,15 @@
 
 ## 1. Status and Scope
 
-Status: **research recommendations, not approved product policy**
+Status: **completed research basis; owner decisions adopted on 2026-08-21**
 
 Research date: **2026-08-19**
 
-This document narrows the infrastructure and security questions in
-[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) using current primary documentation and
-OWASP guidance. It does not close an open question or override the document
-authority defined in [`AGENTS.md`](../AGENTS.md). The owner must explicitly approve
-the choices identified below before their implementation gates.
+This document records the primary-source and OWASP basis for the infrastructure
+and security controls now adopted in the authoritative documents. It does not
+override the authority defined in [`AGENTS.md`](../AGENTS.md). Provider, geography,
+brand/domain, and final public-launch legal choices remain in
+[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
 
 The recommendations retain the approved MVP shape:
 
@@ -28,21 +28,19 @@ microservices or another distributed runtime dependency for MVP.
 
 | Topic | Recommended MVP baseline | Approval status |
 |---|---|---|
-| Sessions | Opaque, database-backed server session in a `__Host-` Secure HttpOnly cookie; 14-day idle and 30-day absolute default | Mechanics are technical; lifetime remains OQ-11 owner approval |
-| CSRF | Session-bound synchronizer token mirrored in a readable secure cookie, Angular custom header, exact Origin/Referer validation | OQ-11 owner approval |
-| Passwords and tokens | Argon2id benchmarked from the RFC 9106 memory-constrained profile; 15–128 characters; 24-hour verification and 1-hour reset tokens | User-facing policy and lifetimes remain OQ-11A owner approval |
-| Images | Still JPEG, PNG, WebP, HEIC and HEIF; 20 MiB, 50 MP, 12,000 px maximum; quarantined decode and metadata-free WebP derivatives | Formats, limits and original retention remain OQ-12 owner approval |
-| Jobs | PostgreSQL `FOR UPDATE SKIP LOCKED`, fenced renewable leases, at-least-once delivery, bounded retry and handler idempotency | Technical baseline; no new infrastructure approval needed |
-| Private media | Quarantine upload through a short-lived signed grant; private immutable objects; short-lived authorized download grants | Provider/geography and retention remain OQ-15/OQ-14 owner approval |
-| Email | Worker-owned provider port and Brevo adapter; stable idempotency key; authenticated domain; secured event webhooks | Provider, domain, sender identity and wording remain OQ-15 owner approval |
-| Backup/restore | Daily custom-format logical dump into an encrypted off-server repository, object versioning, monthly isolated restore | RPO/RTO and retention promise remain owner approval |
-| Admin/security | No broad admin panel; narrow audited operations, MFA-protected operator access, no direct DB editing | Operational surface remains OQ-13 owner approval |
+| Sessions | Opaque PostgreSQL session in a `__Host-` Secure HttpOnly cookie; 14-day idle and 30-day absolute lifetime | Approved |
+| CSRF | Session-bound synchronizer token, Angular custom header, exact Origin/Referer validation | Approved |
+| Passwords and tokens | Argon2id RFC 9106 memory-constrained baseline; 15–128 characters; 24-hour verification and 1-hour reset | Approved |
+| Images | JPEG, PNG, WebP and conditional HEIC/HEIF; 20 MiB, 50 MP, 12,000 px; quarantined processing and retained originals | Approved, with decoder gate |
+| Jobs | PostgreSQL `FOR UPDATE SKIP LOCKED`, fenced renewable leases, at-least-once delivery, bounded retry and idempotency | Approved |
+| Private media | Private S3-compatible storage, internal keys, short-lived grants, quarantine | Architecture approved; provider/geography open |
+| Email | Worker-owned adapter with authoritative application job/idempotency state; Brevo preferred | Boundary approved; final provider/domain open |
+| Backup/restore | Daily encrypted off-server database backup, object protection, automated verification, monthly isolated restore; RPO ≤24h/RTO ≤8h | Approved internal beta target; provider/retention legal text open |
+| Admin/security | Narrow audited operations, admin MFA, no broad panel/direct-DB dependency | Approved |
 
-The 14-day idle/30-day absolute session recommendation is intentionally shorter
-than the 30-day idle/90-day absolute starting point in OQ-11. Current NIST guidance
-recommends no more than a 30-day overall reauthentication period for AAL1, while
-OWASP calls for both idle and absolute server-side expiry. This is new research
-input, not a silent resolution of OQ-11.
+The 14-day idle/30-day absolute session choice was approved after this research.
+Current NIST guidance recommends no more than a 30-day overall reauthentication
+period for AAL1, while OWASP calls for both idle and absolute server-side expiry.
 
 ## 3. Session Architecture and Lifetime
 
@@ -114,14 +112,13 @@ and [NIST SP 800-63B session guidance](https://pages.nist.gov/800-63-4/sp800-63b
   SameSite assumptions. The `__Host-` prefix and no `Domain` attribute reduce
   cookie injection risk.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve the user-facing 14-day idle/30-day absolute lifetime, or choose shorter
-  values, under **OQ-11**.
-- Approve whether the UI offers a persistent “remember me” choice. The technical
-  recommendation is one bounded persistent session, without a separate mode.
-- The token format, digest storage, cookie flags and server-side enforcement are
-  implementation controls and do not require a product-taste decision.
+The opaque PostgreSQL session, cookie attributes, 14-day idle/30-day absolute
+lifetime, and absolute renewal cap are approved. MVP uses one bounded session
+policy; a separate “remember me” mode is not required. Cookie naming suffix,
+throttled last-seen cadence, and user-facing session inventory details may be
+selected during implementation without weakening these controls.
 
 ## 4. CSRF for Same-Origin Angular and FastAPI
 
@@ -193,13 +190,12 @@ depth. See the
 - Native/non-browser clients would need a separately designed authentication
   boundary; none is in MVP.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve OQ-11 Option 1 (`SameSite=Lax`, session-bound token and origin checks).
-- If Strict behavior is preferred despite link-navigation friction, it must be an
-  explicit owner choice and tested against verification/reset links.
-- Header/cookie binding, exact origin validation and unsafe-method coverage are
-  technical security controls, not product-policy questions.
+`SameSite=Lax`, a session-bound token in a custom header, exact Origin/Referer
+validation, same-origin deployment, and no state-changing GET endpoints are
+approved. The token transport/name and safe bootstrap/rotation mechanics may be
+chosen during implementation and must be covered by integration tests.
 
 ## 5. Password Hashing and Account Tokens
 
@@ -286,12 +282,13 @@ tokens, rate limiting and avoiding the request Host header. See the
   key disclosure exposes only still-live raw link material. Keep the key outside
   the database, rotate deliberately and cap payload lifetime.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve the 15–128 character policy and 24-hour/1-hour lifetimes under OQ-11A.
-- Approve user-facing wording and resend behavior in RU and EN.
-- Argon2id parameter benchmarking, digest-only token storage, generic responses
-  and session revocation are technical controls.
+The 15–128 character policy, Argon2id RFC 9106 memory-constrained baseline,
+production benchmarking, 24-hour verification lifetime, 1-hour reset lifetime,
+hash-only single-use storage, rate limiting, and unambiguous older-token handling
+are approved. RU/EN wording and the concrete invalidate-versus-generation
+mechanism may be chosen during implementation and tested for ambiguity.
 
 ## 6. Image Upload and Thumbnail Pipeline
 
@@ -337,10 +334,11 @@ and [ImageOps reference](https://pillow.readthedocs.io/en/stable/reference/Image
 - Apply EXIF orientation before resizing, convert supported color profiles to
   sRGB, and strip EXIF/XMP/IPTC—including GPS—from every served derivative.
 - Keep the validated original private under an immutable random key for export
-  and future reprocessing, subject to owner approval of original retention. Do
+  and future reprocessing under the approved original-retention policy. Do
   not serve it for normal list/detail views.
-- Generate aspect-preserving, non-upscaled WebP derivatives at **480 px** and
-  **1600 px** longest edge (quality near 82 as a measured starting point).
+- Generate separate aspect-preserving, non-upscaled thumbnail, gallery, and item-
+  detail derivatives. Select exact dimensions and quality from measured UI needs;
+  these values are implementation choices, not part of the approved limit contract.
   Record dimensions, byte size, format and processing state. Use deterministic
   derivative keys tied to the media ID and processing version so retries overwrite
   only their own expected output.
@@ -379,13 +377,13 @@ handling; see its [Pillow plugin documentation](https://pillow-heif.readthedocs.
 - Generating only WebP relies on the project's eventual browser support matrix;
   add a JPEG derivative only if that matrix demonstrates a real compatibility need.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve HEIC/HEIF and the 20 MiB/50 MP/12,000 px limits under OQ-12.
-- Approve whether validated originals are retained and included in export, plus
-  their deletion/retention behavior under OQ-14.
-- The quarantine, full-decode, orientation, metadata stripping and resource-limit
-  controls are technical requirements.
+JPEG, PNG, WebP, desired HEIC/HEIF, the 20 MiB/50 MP/12,000 px limits, 10 active
+photos per item, quarantined processing, and retained originals in portable
+export are approved. HEIC/HEIF remains conditional on a maintained decoder and
+passing tests; otherwise it must be rejected clearly. Exact derivative dimensions,
+quality, and decoder library remain implementation choices within those gates.
 
 ## 7. PostgreSQL Durable Job Queue
 
@@ -477,13 +475,12 @@ queue-like table. See the current
 - Stable idempotency keys need uniqueness and lifecycle rules so an intentional
   future operation is not suppressed.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- None for the minimum locking, fencing, retry and idempotency semantics; they
-  implement the already-approved PostgreSQL queue architecture.
-- Owner approval is needed only if support expectations require a user-visible
-  retry/cancel workflow or a materially tighter processing-time promise. Neither
-  is currently MVP policy.
+The minimum locking, renewable lease, fencing, retry/backoff, dead-state, and
+idempotency semantics are approved. Lease duration, renewal cadence, retry counts,
+and backoff caps are measured operational settings. A user-visible retry/cancel
+workflow or tighter processing-time promise would require new approval.
 
 ## 8. S3-Compatible Private-Media Access
 
@@ -574,14 +571,13 @@ current decoding libraries. See the
 - Signed GET URLs may be copied by an authorized user. Preventing a user from
   redistributing a photo they can view is not a realistic control goal.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Select provider, region, legal/data-processing fit and credentials model under
-  OQ-15 after compatibility tests.
-- Approve media deletion/version retention under OQ-14 and any user-visible cache
-  behavior.
-- Private buckets, server authorization, short-lived exact-key grants and
-  quarantine are technical controls.
+Private provider-neutral S3-compatible storage, internal keys, short-lived grants,
+private buckets, quarantine, retained originals, and explicit deletion are
+approved. Final provider, geography, credentials topology, and legal/data-
+processing fit remain open. Exact grant lifetimes/cache details are security-
+reviewed configuration choices.
 
 ## 9. Brevo Transactional-Email Boundary
 
@@ -677,14 +673,12 @@ failures; the receiving endpoint must therefore be idempotent. See
 - Brevo outage must delay mail without rolling back the user's durable account
   state. Surface resend and operator status without exposing account existence.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Confirm Brevo, sending domain/subdomain, From/Reply-To identity, provider region
-  and legal/data-processing fit under OQ-15.
-- Approve RU/EN template wording and the user-visible verification/reset lifetimes
-  under OQ-11A.
-- Adapter isolation, stable idempotency, authenticated domain and secured webhook
-  ingestion are technical requirements.
+The application-owned worker adapter and authoritative application job/idempotency
+state are approved; Brevo is preferred. Final provider, sending domain, sender
+identity, geography, and legal fit remain open. RU/EN template copy is an
+implementation/content review within the approved token lifetimes.
 
 ## 10. MVP VPS Backup and Restore
 
@@ -709,9 +703,9 @@ complex strategy requiring an unbroken WAL sequence from a base backup. See
 
 ### Recommended MVP solution
 
-- Set a starting operational target of **RPO no worse than 24 hours** and **RTO
-  no worse than 4 hours** for a small database. The owner must approve these as a
-  service promise before beta.
+- Use the approved internal MVP/private-beta target of **RPO no worse than 24
+  hours** and **RTO no worse than 8 hours**. These are operational targets, not
+  public service promises.
 - Run an automated daily `pg_dump` in custom format using the same PostgreSQL major
   version's client. Also capture cluster globals needed to reconstruct roles, or
   manage roles declaratively in the deployment runbook. Take an additional
@@ -781,17 +775,17 @@ and [encryption documentation](https://restic.readthedocs.io/en/stable/070_encry
   Immutable keys and version retention provide a recoverable window; the runbook
   must report missing media rather than silently losing it.
 - Retention and deletion promises interact with privacy obligations. Backup expiry
-  cannot silently contradict the future OQ-14 policy.
+  cannot silently contradict the provisional 30-day recovery policy or the final
+  legal/privacy policy required before public/commercial launch.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve the 24-hour RPO, 4-hour RTO and 7-daily/4-weekly/3-monthly retention as
-  service/privacy commitments.
-- Select the off-server destination, account/geography and recovery-key custodians
-  under OQ-15.
-- Approve deletion behavior in backups and media versions under OQ-14.
-- Consistent dumps, encryption, off-server isolation, monitoring and restore tests
-  are technical requirements.
+Daily encrypted off-server PostgreSQL backup, automated result verification,
+object protection where supported, monthly isolated restore, internal RPO ≤24
+hours, and internal RTO ≤8 hours are approved for MVP/private beta. The owner-
+approved RTO supersedes the earlier 4-hour research recommendation. These are not
+public SLA promises. Provider, geography, key custody, exact retention schedule,
+and final legal deletion language remain open.
 
 ## 11. Minimum Admin and Security Capability Before Public Beta
 
@@ -817,8 +811,8 @@ and [Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/
 
 ### Recommended MVP solution
 
-- Choose OQ-13 Option 1: an explicit `admin` role and narrow backend operations,
-  with **no general admin UI**. Expose them initially as documented management
+- Use an explicit `admin` role and narrow backend operations, with **no general
+  admin UI**. Expose them initially as documented management
   commands or an internal-only endpoint reached through the controlled operator
   path—not as arbitrary SQL.
 - Protect operator access with individual accounts, phishing-resistant MFA where
@@ -892,31 +886,26 @@ or masking secrets and protecting logs against tampering. See the
   them; they still require authentication, authorization and CSRF protection if
   browser-accessible.
 
-### Product-owner approval still required
+### Owner decision and remaining implementation choices
 
-- Approve OQ-13 Option 1 and whether management commands alone are acceptable or
-  a minimal UI is required later.
-- Name the initial administrators, MFA/recovery custody and support/audit retention
-  owner.
-- Account-deletion/restore powers cannot be finalized until OQ-14 is approved.
-- Direct-DB prohibition, individual attributable access, MFA for privileged access,
-  deny-by-default authorization and secret-safe audit are minimum technical controls.
+Narrow audited operations, no broad admin dashboard, no routine direct-database
+editing, and MFA for admin accounts before external beta are approved. The exact
+CLI/minimal-UI shape can remain small. Named administrators, MFA recovery custody,
+and audit retention are operational assignments before external beta. Final legal
+deletion wording remains a public-launch gate.
 
 ## 12. Implementation Consequences
 
-After owner approval, these recommendations should be converted into narrowly
-reviewable architecture decision records or updates to the authoritative security
-and deployment documents before feature code. In particular:
+The adopted controls are now reflected in the authoritative security, deployment,
+domain, architecture, MVP, and implementation-plan documents. Implementation
+must:
 
-1. Close or revise OQ-11, OQ-11A, OQ-12, OQ-13, OQ-14 and OQ-15 explicitly; do not
-   treat this research file as approval.
-2. Add exact session, CSRF, password/token and admin acceptance tests to the
-   authentication milestone.
-3. Add provider contract tests for signed media grants and Brevo idempotency,
-   failures and webhooks before provider-dependent feature work.
-4. Build the generic PostgreSQL queue and concurrency/lease tests before email,
-   media, import or export handlers.
-5. Complete and record an isolated database/media restore before public beta.
+1. add exact session, CSRF, password/token, tenant, and admin acceptance tests;
+2. add provider contract tests for signed media grants and email idempotency,
+   failures, and any webhook boundary;
+3. build queue concurrency/lease/fencing tests before email, media, import, or
+   export handlers depend on it;
+4. complete and record an isolated database/media restore before external beta;
+5. keep provider and public-launch legal choices open until explicitly approved.
 
-No product application code should be created until those owner decisions are
-recorded and Phase 0 foundation work is authorized.
+Phase 0 remains blocked until owner review of the reconciled baseline.

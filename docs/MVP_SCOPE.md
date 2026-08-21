@@ -1,391 +1,256 @@
 # Scale Model Collection — MVP Scope
 
-**Status:** Draft v1
+## 1. Objective and Quality Bar
 
-## 1. MVP Objective
+Deliver a secure, private-by-default, responsive RU/EN web application that lets collectors replace spreadsheets with trustworthy records for physical transport models.
 
-Build a stable, secure, responsive web application that allows real collectors to move a personal collection from spreadsheets/manual records into a structured system and use it for everyday collection management.
+MVP quality means:
 
-MVP should be meaningfully more convenient than a spreadsheet for core workflows without depending on AI, marketplace or social features.
+- tenant isolation is enforced and tested;
+- important history is not silently lost;
+- mobile Quick Add and daily collection use are practical;
+- imports are previewed and exactly-once;
+- original photos and portable export are protected;
+- production operation, backup, restore, and narrow admin recovery are defined;
+- unresolved policy is not hidden in code.
 
-## 2. MVP Quality Bar
+## 2. Included Product Scope
 
-MVP is not a disposable prototype. It must already be:
+### Accounts and access
 
-- multi-user;
-- secure by default;
-- migration-based;
-- backed up;
-- responsive on desktop/mobile;
-- RU + EN capable;
-- testable;
-- repeatably deployable;
-- exportable;
-- architected for later AI/catalogue/billing extensions.
+- registration, email verification, login, logout, password reset;
+- server-managed PostgreSQL sessions in Secure HttpOnly cookies;
+- session-bound CSRF protection for unsafe methods;
+- RU/EN preference;
+- account export, soft deletion/recovery, and asynchronous purge;
+- invite-only private-beta controls.
 
-## 3. Included
+### Multiple collections
 
-### Account
+- multiple collections per user from the first schema;
+- exactly one default collection;
+- onboarding-created `My Collection`, localised by the UI;
+- create, rename, select, and change default collection;
+- Quick Add, import, and wishlist conversion defaulting to the default collection unless another is chosen.
 
-- registration;
-- email verification;
-- login/logout;
-- logout all sessions;
-- password reset;
-- profile;
-- locale/currency preference;
-- account status handling.
+### Physical collection items
 
-### Collections
+- one item per physical collectible/ownership episode;
+- explicit creation inputs limited to target collection and item name;
+- lifecycle default `owned`;
+- optional manufacturer, scale, vehicle type, year, colour, article number, condition, value/rarity category, description, and private notes;
+- distinct `description` and `private_notes`, both private in MVP;
+- shared precise/approximate/range date representation where relevant;
+- extensible custom characteristics;
+- no dependency on a global catalogue.
 
-- create/edit collection;
-- private by default;
-- gallery view;
-- table view;
-- responsive mobile browsing.
+### Holding role, lifecycle, archive, and deletion
 
-### Collection Items
+- `holding_role = collection | duplicate` for owned items;
+- move owned items between curated and duplicate without new ownership/acquisition;
+- lifecycle `owned | sold | exchanged | gifted | lost`;
+- explicit void/correction for erroneous disposition;
+- `archived_at` independent of lifecycle and holding role;
+- archive/restore views and archive-first item deletion;
+- provisional soft delete, 30-day recovery, then asynchronous purge;
+- no automatic deletion.
 
-- create/edit/view;
-- archive;
-- controlled delete;
-- lifecycle status;
-- standard fields;
-- custom characteristics;
-- description/notes;
-- approximate production periods.
+The disposition/archive UX choice remains open; implementation cannot silently choose it.
 
-### Acquisition
+### Acquisition and packaging
 
-- purchase/gift/exchange/inheritance/other;
-- date;
-- seller;
-- source;
-- amount/currency;
-- notes.
+- optional acquisition date with precision/display text, seller/source, amount, currency, and notes;
+- zero-or-one `PackagingRecord`;
+- explicit packaging states `present`, `none`, and `unknown`;
+- separate packaging description, acquisition date, seller/source, amount, currency, and notes;
+- no general component model.
 
-### Packaging
+### Valuations and timeline
 
-- none/original/replacement/unknown/other;
-- description;
-- optional separate acquisition date;
-- optional seller;
-- optional price/currency;
-- notes.
+- valuation history with source and notes;
+- void/supersede rather than silent deletion;
+- deterministic current valuation from latest non-void record;
+- authoritative timeline assembled from `Acquisition`, `PackagingRecord`, `Valuation`, `Disposition`, and `CustomEvent`;
+- custom restoration, repair, defect, replaced-part, provenance, and historical notes;
+- no authoritative duplicate derived `ItemEvent` rows.
 
 ### Photos
 
-- up to 10 active photos per item;
-- private cloud storage;
-- desktop/mobile upload;
-- select primary;
-- reorder;
-- delete;
-- thumbnails;
-- upload validation;
-- optional photo type.
-
-### Valuation
-
-- add historical valuation;
-- list history;
-- current value derived from history;
-- amount/currency/date/source/notes.
-
-### Item History
-
-- acquisition;
-- packaging;
-- valuation;
-- custom note/event;
-- sale;
-- exchange;
-- gift.
-- lost.
-
-### Disposition (Sale / Exchange / Gift / Lost)
-
-- transactional workflow;
-- canonical exit record is `Disposition` (sale/exchange/gift/lost/other), not a marketplace listing;
-- lifecycle update;
-- optional amount/currency/counterparty/channel;
-- historical item remains accessible.
+- desired inputs JPEG, PNG, WebP, HEIC, and HEIF;
+- HEIC/HEIF only with a maintained decoder and passing security/integration tests; otherwise clear temporary rejection;
+- 20 MiB maximum input, 50 MP decoded maximum, 12,000 px maximum dimension, 10 active photos per item;
+- quarantined validation/decode/re-encode pipeline;
+- EXIF orientation normalisation and metadata-stripped derivatives;
+- retained private original plus thumbnail, gallery, and item-detail derivatives;
+- ordering, viewing, and explicit deletion;
+- private S3-compatible storage with internal keys and short-lived grants.
 
 ### Wishlist
 
-- create/edit/dismiss;
-- priority;
-- optional target price;
-- convert to CollectionItem after acquisition.
+- create, edit, remove, and convert wishlist items;
+- atomic/idempotent conversion to the selected or default collection.
 
-### Search / Filter / Sort
+### Search, filter, sort, table, and gallery
 
-Search:
+- search across useful standard fields and private notes as safely supported;
+- filter/sort by collection, manufacturer, scale, vehicle type, lifecycle, holding role, value category, and archive state;
+- explicit inclusion/exclusion of duplicates, disposed items, and archived items;
+- responsive table and gallery with collection switching.
 
-```text
-name
-model number
-article number
-manufacturer
-colour
-notes where practical
-```
+### XLSX import
 
-Filters:
+- upload, table/sheet selection, column mapping, conservative parsing, preview, warnings, and approval;
+- preservation of long text, special characters, and source date display text;
+- separate description/private notes and model/packaging data;
+- immutable import-operation identifier;
+- exactly-once application, atomic in one transaction where practical;
+- no global physical-item deduplication from descriptive similarity.
 
-```text
-manufacturer
-scale
-vehicle type
-colour
-production period
-condition
-lifecycle
-value category
-packaging
-```
+### Portable export
 
-### Table View
+- asynchronous export job supporting all or selected collections;
+- `collection-export.zip` containing `collection.xlsx`, a versioned manifest, and original accepted photos under `photos/`;
+- generated package expiry after a configurable period;
+- no expiry or deletion of source records/photos caused by export cleanup.
 
-- dense spreadsheet-like view;
-- pagination;
-- sorting;
-- filtering;
-- search;
-- selected columns.
+### Analytics
 
-### Gallery View
+- current curated count and duplicate count;
+- sold, exchanged, gifted, lost, and archived counts;
+- acquisitions and spending by month/year and seller/source distribution/counts;
+- sales, exchanges, gifts where useful, and recorded sale proceeds by period;
+- composition by manufacturer, scale, vehicle type, value/rarity category, lifecycle, holding role, and collection;
+- current estimated values and valuation trends;
+- monetary totals separated by currency;
+- derivation from canonical records, with no manually maintained aggregate tables initially.
 
-- primary photo;
-- name;
-- manufacturer;
-- number;
-- scale;
-- status;
-- responsive layout.
+### Responsive and internationalised web
 
-### Excel Import
+- RU/EN UI from first implementation;
+- phone, tablet, and desktop layouts;
+- touch-friendly controls;
+- core flows usable without horizontal scrolling;
+- mobile acceptance for Quick Add, item edit/view, photo upload, search/filter, duplicate management, and lifecycle/archive actions.
 
-- XLSX upload;
-- column mapping;
-- preview;
-- validation;
-- apply;
-- report;
-- safe approximate-date handling;
-- Russian/English text;
-- long notes.
+## 3. Included Technical and Operational Scope
 
-Existing real collection spreadsheets are test datasets; personal financial data from them must not be exposed in demos/docs without explicit permission.
+- private monorepo;
+- Angular frontend and FastAPI modular-monolith backend;
+- PostgreSQL, SQLAlchemy, and Alembic;
+- separate worker with PostgreSQL durable at-least-once queue;
+- `FOR UPDATE SKIP LOCKED`, renewable leases, fencing, bounded retries/backoff, dead state, and idempotent handlers;
+- same-origin frontend/API;
+- private S3-compatible media abstraction;
+- application-owned email adapter, with Brevo preferred but not final;
+- Docker Compose local development;
+- health/readiness checks, structured logging, request correlation, CI, migrations, and tested backups;
+- narrow audited admin/recovery capabilities without a broad dashboard;
+- admin MFA before external beta.
 
-### Export
+## 4. Explicitly Not MVP
 
-- CSV;
-- XLSX.
-
-Export must provide a practical route to leave the platform without losing collection data.
-
-### Basic Analytics
-
-- active item count;
-- acquisitions by period;
-- sales by period;
-- manufacturer distribution;
-- scale distribution;
-- lifecycle distribution;
-- valuation history/statistics where meaningful.
-
-### Responsive Web
-
-Critical mobile flows:
-
-- auth;
-- browse/search;
-- item details;
-- quick edit;
-- photo upload;
-- acquisition;
-- valuation;
-- sale;
-- wishlist.
-
-## 4. Infrastructure Included
-
-- Angular frontend;
-- FastAPI backend;
-- PostgreSQL;
-- Alembic;
-- PostgreSQL-backed durable job queue;
-- worker;
-- private S3-compatible object storage;
-- transactional email;
-- Docker Compose;
-- reverse proxy;
-- HTTPS;
-- local/staging/production config;
-- CI/tests/build;
-- versioned images;
-- DB backups;
-- restore procedure;
-- basic monitoring;
-- structured logs.
-
-The MVP schema does not include global-catalogue tables or catalogue foreign
-keys. Those are introduced later by an additive migration if the catalogue is
-approved.
-
-## 5. Explicitly Not MVP
-
-Do not implement without explicit scope update:
-
-- global catalogue;
-- catalogue announcement ingestion;
-- VK/Telegram parsing;
-- AI photo identification;
-- OCR/AI metadata extraction;
+- AI or image recognition;
 - billing/subscriptions;
-- paid entitlement enforcement;
-- marketplace;
-- collector-to-collector payments;
-- public collection profiles;
-- comments/likes/follows;
-- community chat/direct messages;
-- native iOS/Android apps;
-- full offline mode;
-- local-only photo storage;
-- visual drag-and-drop cabinet;
-- automatic market-price scraping;
-- advanced recommendation engine;
-- public external API.
+- global catalogue tables, migrations, APIs, UI, or ingestion;
+- marketplace or trading platform;
+- community, social feed, following, chat, or public profiles;
+- native mobile applications;
+- Redis, RabbitMQ, Kafka, Kubernetes, or microservices;
+- automatic FX conversion;
+- arbitrary multi-component item model;
+- multi-episode ownership graph;
+- public collection showcase;
+- normalised global seller/source directory;
+- manually maintained analytics aggregate tables without measured need.
 
-## 6. Post-MVP Candidates
+## 5. Core Workflows
 
-Likely candidates, order not committed:
+1. Register → verify email → default collection created → authenticated session.
+2. Quick Add → selected/default collection + name → owned curated item.
+3. Import → map → preview → approve immutable operation → exactly-once atomic apply.
+4. Add documentation → acquisition/packaging/photos/valuation/custom history.
+5. Move owned item between curated and duplicate without lifecycle change.
+6. Dispose → authoritative disposition + lifecycle change in one transaction → optional archive flow per approved UX.
+7. Archive → restore or explicit soft delete → recover within 30 days → asynchronous purge.
+8. Wishlist conversion → one item in selected/default collection.
+9. Export → background ZIP → time-limited private download with originals.
 
-1. PWA installability / limited offline access.
-2. Public collection showcase with explicit privacy controls.
-3. Global catalogue / CatalogRelease.
-4. Catalogue announcements/follows.
-5. Billing/freemium entitlements.
-6. Advanced analytics.
-7. AI-assisted identification/OCR.
-8. Local-only privacy media mode.
-9. Marketplace.
-10. Community.
+## 6. Implementation Gates
 
-## 7. MVP Core Workflows
+### Gate A — Owner acceptance of reconciliation
 
-### Registration
+Before Phase 0 begins:
 
-```text
-Register -> verification email -> verify -> active account -> login
-```
+- the owner reviews this reconciled documentation set;
+- remaining open questions are acknowledged and assigned to their feature/launch gates;
+- no application code is created by the reconciliation task.
 
-### Add item
+**Current status: BLOCKED pending owner review.**
 
-```text
-Collection -> Add item -> Identity -> Acquisition -> Packaging -> Photos -> Save
-```
+### Gate B — Phase 0 foundation
 
-### Import
-
-```text
-Upload -> Map -> Preview -> Resolve validation -> Apply -> Report
-```
-
-### Add valuation
-
-```text
-Item -> Add valuation -> Save -> Timeline updated
-```
-
-### Sell
-
-```text
-Item -> Mark sold -> Sale details -> Confirm -> Sold lifecycle -> History preserved
-```
-
-### Wishlist conversion
-
-```text
-Wishlist -> Acquired -> Create CollectionItem + Acquisition -> Wishlist fulfilled/linked
-```
-
-## 8. Implementation Gates
-
-### Gate A — Documentation
-
-Before feature implementation:
-
-- PRODUCT approved;
-- DOMAIN_MODEL approved;
-- MVP_SCOPE approved;
-- ARCHITECTURE reviewed;
-- SECURITY reviewed;
-- DEPLOYMENT reviewed.
-
-### Gate B — Foundation
-
-Before collection features:
-
-- backend/frontend skeleton;
-- configuration pattern;
-- database/migrations;
-- tests;
-- health endpoints;
+- repo scaffolding only;
+- backend/frontend test harnesses;
+- environment/config validation;
+- PostgreSQL and Alembic baseline;
+- health/readiness checks;
 - CI;
-- local Docker.
+- local Docker development;
+- initial tenant-isolation/security test pattern;
+- production-VPS measurement plan.
 
-### Gate C — Authentication
+No product feature coding belongs in Gate B.
 
-Before real multi-user collection data:
+### Gate C — Identity/security
 
-- secure sessions;
-- password hashing;
-- verification/reset;
-- tenant-isolation test harness.
+- exact session, cookie, CSRF, password, token, rate-limit, and tenant-boundary controls pass tests;
+- security-sensitive revocation works;
+- no secrets or credential material are logged.
 
-### Gate D — Media
+### Gate D — Private media
 
-Before photos:
+- format/size/pixel/count limits are consistently enforced;
+- quarantine and derivative pipeline passes adversarial tests;
+- original retention/private access/export behaviour is verified;
+- HEIC/HEIF is enabled only if its decoder gate passes.
 
-- private object storage;
-- validation;
-- safe keys;
-- thumbnail worker;
-- deletion lifecycle.
+### Gate E — Private beta
 
-### Gate E — Production
+- minimum audited admin operations exist;
+- admin MFA is enforced;
+- daily encrypted off-server backups and automated result verification operate;
+- an isolated restore test succeeds within internal RPO/RTO targets;
+- failed/dead jobs can be inspected and eligible jobs retried safely;
+- invite-only access and operational runbooks are ready.
 
-Before external users:
+### Gate F — Public/commercial launch
 
-- HTTPS;
-- DB private;
-- backup automation;
-- successful restore test;
-- monitoring;
-- secrets management;
-- cross-user tests;
-- staging smoke test.
+- qualified legal/privacy review is complete;
+- production providers, geography, brand/domain, sending domain, and topology are approved;
+- public-launch security and capacity checks pass;
+- recovery targets are re-evaluated and external promises, if any, are approved.
 
-## 9. MVP Acceptance Tests
+## 7. Acceptance Tests
 
-1. Register, verify, login, reset password.
-2. User A cannot access User B resources.
-3. Create collection/item.
-4. Upload/reorder/delete private photos.
-5. Add acquisition/packaging.
-6. Add multiple valuations preserving history.
-7. Sell item without deleting history.
-8. Sale rollback prevents partial state.
-9. Wishlist converts to owned item.
-10. XLSX preview/import fails safely.
-11. CSV/XLSX export usable.
-12. Desktop/mobile critical flows usable.
-13. RU/EN UI works with stable stored codes.
-14. Backup restored successfully.
-15. Production DB not publicly reachable.
+At minimum, automated or documented acceptance verifies:
 
-## 10. Scope Control Rule
+1. two users cannot read or mutate each other's private records, media, exports, jobs, or identifiers;
+2. onboarding produces exactly one default collection, and changing default remains atomic;
+3. Quick Add works at a representative phone viewport with only collection and name;
+4. two identical-looking rows/items remain distinct;
+5. curated ↔ duplicate role change preserves item, ownership, acquisition, and collection;
+6. lifecycle, holding role, archive, and deletion behave independently;
+7. disposition/correction and valuation/supersession preserve authoritative history;
+8. the timeline is derived from specialised records plus custom events without duplicate authority;
+9. import approval is exactly-once under retry/concurrency;
+10. export includes selected/multiple collections, manifest, and original photos;
+11. monetary analytics never combine currencies;
+12. proxy/API/worker image limits agree and malicious/oversized inputs fail closed;
+13. expired job leases recover without stale workers finalising work;
+14. session idle renewal never crosses absolute expiry and CSRF/origin checks reject invalid requests;
+15. soft-deleted records are recoverable during the window and purged idempotently afterward;
+16. RU/EN and responsive table/gallery/item workflows pass representative checks.
 
-If a task requires an Explicitly Not MVP feature, Codex must report the scope conflict instead of silently implementing it.
+## 8. Scope Control
+
+Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phase 0 does not begin automatically after this reconciliation; it begins only after owner review.

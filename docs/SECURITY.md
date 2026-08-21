@@ -1,385 +1,210 @@
 # Scale Model Collection — Security Baseline
 
-**Status:** Draft v1  
-**Applies to:** MVP and later releases
+## 1. Objective and Authority
 
-## 1. Objective
-
-Protect private collection data, photos, credentials and transaction history while keeping operations simple enough for a micro-SaaS.
-
-Primary risks:
-
-- account takeover;
-- cross-user access;
-- insecure sessions;
-- malicious uploads;
-- leaked secrets;
-- public DB/storage exposure;
-- destructive bugs;
-- unsafe admin actions;
-- vulnerable dependencies;
-- data loss;
-- unsafe future AI/billing integrations.
+This document is authoritative for MVP security controls. The detailed evidence and rejected alternatives are in `TECHNICAL_DECISIONS_RESEARCH.md`. Collection records, notes, seller/source data, money, images, exports, jobs, and account data are private by default.
 
 ## 2. Principles
 
-1. Private by default.
-2. Least privilege.
-3. Explicit ownership checks.
-4. Server-side enforcement.
-5. Secure production defaults.
-6. Defence in depth.
-7. Audit important actions.
-8. Backups are security.
-9. AI is untrusted assistance.
-10. IDs are not authorisation.
+- Enforce authorisation on the server for every private resource.
+- Treat UUIDs, session presence, filenames, and storage URLs as identifiers, not authorisation.
+- Fail closed and minimise privileges.
+- Preserve security-relevant history and audit important operational actions.
+- Treat uploads, imports, email callbacks, and provider data as untrusted.
+- Do not weaken controls because the product is MVP.
 
-## 3. Authentication
+## 3. Passwords and Authentication
 
-Preferred:
+- Minimum accepted password length: 15 characters.
+- Maximum accepted password length: 128 characters.
+- Do not require arbitrary uppercase/lowercase/number/symbol composition.
+- Do not require periodic rotation without a security reason.
+- Hash with Argon2id using the RFC 9106 memory-constrained profile as the baseline.
+- Benchmark/tune on the measured production VPS before external launch; do not silently weaken hashing to solve capacity problems.
+- Apply generic responses and rate limits to login, verification resend, reset request, and sensitive account operations.
+- Revoke relevant sessions after password reset and other security-sensitive account changes according to the operation's threat model.
 
-```text
-email + password
-server-managed session
-Secure HttpOnly cookie
-```
+## 4. Server-Managed Sessions
 
-Avoid auth credentials in browser `localStorage`.
+Sessions use opaque high-entropy bearer tokens; PostgreSQL stores only a suitable token hash and server-side state.
 
-Required:
-
-- unique normalised email;
-- email verification;
-- modern password hashing;
-- login throttling;
-- reset;
-- session revocation;
-- disabled-account handling.
-
-Preferred hash: `Argon2id`.
-
-## 4. Session Security
-
-Production cookie:
+The authentication cookie is:
 
 ```text
-HttpOnly
-Secure
-SameSite
+name:     __Host-<application-session-name>
+Secure:   true
+HttpOnly: true
+SameSite: Lax
+Path:     /
+Domain:   absent
 ```
 
-Final SameSite value and CSRF mechanism must be designed together.
+- Idle lifetime: 14 days.
+- Absolute lifetime: 30 days from creation.
+- Activity-based renewal updates idle expiry but never extends absolute expiry.
+- Logout revokes the server record and expires the cookie.
+- Disabled/deleted accounts and expired/revoked sessions are rejected on every request.
+- Security-sensitive actions may revoke all or selected sessions.
+- Cookie/session tokens are never logged or stored in browser local storage.
 
-Support:
+## 5. CSRF and Same-Origin Policy
 
-- revoke one session;
-- revoke all;
-- expiry;
-- account disable.
+MVP serves Angular and the API from the same origin. Unsafe methods (`POST`, `PUT`, `PATCH`, `DELETE`) require all of:
 
-Raw session token should not be stored where practical; store hash.
+- a valid authenticated session where the endpoint requires one;
+- a session-bound high-entropy CSRF token in a custom request header;
+- exact allowed `Origin`, with a strict `Referer` fallback only where needed;
+- appropriate content-type validation.
 
-## 5. CSRF
-
-Cookie-authenticated state-changing requests require CSRF protection.
-
-Final mechanism should combine suitable controls such as:
-
-- SameSite;
-- explicit CSRF token for unsafe methods;
-- Origin/Referer verification as additional protection.
-
-Do not invent custom crypto.
+There are no state-changing `GET` endpoints. Missing/mismatched CSRF tokens or origin evidence fail closed. CORS is disabled or restricted to exact approved origins; wildcard credentialed CORS is forbidden. `SameSite=Lax` is defense in depth, not the sole CSRF control.
 
 ## 6. Tenant Isolation
 
-Highest-priority application security rule:
+- Every private query and mutation includes the authenticated owner/tenant constraint.
+- Parent and child ownership are validated together; nested identifiers never bypass the parent boundary.
+- Storage keys, job payloads, imports, exports, media grants, and admin support operations are owner-scoped.
+- Repository/query abstractions should require owner context instead of relying on callers to remember it.
+- PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
-> User A must never access User B's private resources.
+Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.
 
-Canonical ownership:
+## 7. Verification and Reset Tokens
 
-```text
-CollectionItem -> Collection -> owner_user_id
-```
+- Email verification lifetime: 24 hours.
+- Password reset lifetime: 1 hour.
+- Tokens are high entropy, single-use, purpose-bound, and stored only as hashes.
+- Successful use marks the token used and invalidates it for all future requests.
+- Resend/reset request behaviour is rate-limited.
+- Issuing a new token invalidates older live tokens for the same user/purpose, or uses an equally unambiguous generation rule; implementation must choose and test one documented mechanism.
+- Responses do not permit account enumeration.
 
-Apply equivalent scoping to media, acquisition, packaging, valuations, events, wishlist, imports and exports.
+## 8. Input, SQL, and API Safety
 
-Never fetch by ID and assume UUID secrecy is enough.
+- Validate schema, type, length, enum, identifier, pagination, and sort fields server-side.
+- Use parameterised SQL/ORM APIs; never interpolate untrusted values into SQL.
+- Protect resource-intensive endpoints with request/body/time limits and rate limits.
+- Return generic errors externally and correlated detail internally.
+- Enforce security headers including HSTS in production, CSP appropriate to the Angular build, `X-Content-Type-Options: nosniff`, a restrictive referrer policy, and framing protection.
+- Do not expose stack traces, SQL, paths, secrets, or provider responses to clients.
 
-## 7. Required Cross-User Tests
+## 9. Image Upload Security
 
-For each private resource:
+Desired accepted formats are JPEG, PNG, WebP, HEIC, and HEIF. HEIC/HEIF support is conditional on a maintained decoder and successful security/integration tests; otherwise reject clearly rather than use unsafe code.
 
-```text
-User A creates resource
-User B authenticates
-User B tries read/update/delete
-Expected: 403 or 404
-Never: resource data
-```
+Enforce:
 
-Also test nested-resource attacks.
+- 20 MiB maximum input file;
+- 50 megapixel maximum decoded image;
+- 12,000 px maximum single dimension;
+- 10 active photos per item;
+- agreement among reverse proxy, API, and worker limits where relevant.
 
-## 8. Verification / Reset Tokens
+Pipeline:
 
-Tokens must be:
+1. Authorise the intended item and create a server-controlled upload intent/key.
+2. Upload into a private quarantine namespace using a short-lived grant or controlled API path.
+3. Validate actual bytes/signature and size; do not trust extension or client MIME.
+4. Decode with resource/time limits and reject malformed/polyglot/decompression-bomb inputs.
+5. Apply EXIF orientation to pixels, strip metadata from derivatives, and re-encode thumbnail/gallery/detail outputs.
+6. Mark media active only after successful processing; clean quarantine failures idempotently.
 
-- random/high entropy;
-- single-use;
-- time-limited;
-- stored hashed if persisted;
-- invalid after use.
+The accepted original remains private and retained until explicit deletion or a future approved retention policy. Derivatives never replace the only original. User-controlled filenames are metadata only, not storage paths.
 
-Reset request returns generic response to avoid email enumeration.
+## 10. Private Object Storage
 
-Reset revokes appropriate existing sessions.
+- Use a private S3-compatible bucket/container.
+- Store opaque internal object keys in PostgreSQL; permanent public URLs are not canonical data.
+- Issue short-lived signed upload/download grants only after owner authorisation.
+- Restrict grant operation, key, content constraints, and duration.
+- Keep quarantine, originals, derivatives, imports, and exports under distinct controlled prefixes or buckets.
+- Apply least-privilege worker/API credentials and provider-side encryption/versioning/protection where supported.
+- Export downloads are private and expire independently of source content.
 
-## 9. Rate Limiting
+The final S3 and backup providers/geography remain open.
 
-Protect at minimum:
+## 11. Imports, Exports, and Jobs
 
-- registration;
-- login;
-- reset request;
-- verification resend;
-- uploads;
-- expensive imports/exports;
-- future AI endpoints.
+- XLSX parsing runs with resource limits and treats formulas, links, merged areas, and unexpected sheets as untrusted.
+- Preview is non-mutating; approved immutable import operations apply exactly once.
+- Do not deduplicate physical items from similar descriptive fields.
+- Export authorisation and manifest/photo selection are owner-scoped at execution and download.
+- PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
+- A stale worker cannot acknowledge/fail work after losing its lease.
+- Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
 
-Limits are operational config, not product constants.
+## 12. Transactional Email
 
-## 10. Input Validation
+Brevo is preferred but final provider/sending domain remain open. Email is sent by the worker through an application-owned adapter. The application job/idempotency record is authoritative; provider idempotency TTL alone is insufficient. Do not place secrets or unnecessary private data in provider metadata. Webhooks, if used, require signature/authenticity verification and replay-safe processing.
 
-Backend validates:
+## 13. Secrets, Logging, and Audit
 
-- string lengths;
-- enums/stable codes;
-- date ranges;
-- money precision;
-- currencies;
-- pagination;
-- sort/filter allowlists;
-- custom-field types;
-- IDs;
-- upload/import sizes.
+- Secrets come from environment/secret management, never source control or frontend bundles.
+- Separate secrets by environment and role; rotate documented credentials.
+- Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
+- Audit important account disable, session revocation, admin, correction, deletion/recovery, import/export, and job-retry actions.
+- Audit records identify actor, target, action, resource, time, and request/correlation ID without becoming a copy of private content.
 
-Frontend validation is UX only.
+## 14. Admin and Support Security
 
-## 11. SQL Safety
+MVP has narrow operational capabilities, not a broad admin dashboard and not routine direct production-database editing. Minimum needs are:
 
-Use ORM parameterisation. Dynamic sorting/filtering maps user input to explicit allowlists.
+- disable an account;
+- revoke sessions;
+- inspect failed/dead jobs with redacted detail;
+- retry eligible jobs safely;
+- perform explicitly documented recovery/support operations.
 
-## 12. File Upload Security
+Admin accounts require MFA before external beta. Important actions require explicit authorisation, confirmation where destructive, and audit. Support impersonation is not included unless separately designed and approved.
 
-Treat images as untrusted.
+## 15. Deletion and Retention
 
-Validate:
+Provisionally:
 
-- declared MIME;
-- actual decoded format;
-- allowed formats;
-- max bytes;
-- pixel dimensions;
-- corrupted/decompression-bomb cases.
+- soft delete;
+- 30-day recovery window;
+- asynchronous idempotent purge.
 
-Use server-generated storage keys. User filename is metadata only.
+Collection-item deletion is normally archive-first. Nothing is automatically deleted. Purge includes canonical database records and storage objects according to an explicit ownership manifest; dependent jobs are safe to retry. Backups expire under approved retention rather than being rewritten immediately for individual deletion. Final legal policy is required before public/commercial launch.
 
-## 13. Object Storage
+## 16. Database, Network, and Containers
 
-User media private by default.
+- PostgreSQL is never publicly exposed in production.
+- Only the reverse proxy exposes public HTTP(S); backend, worker, and database use private networks.
+- Containers run without unnecessary privileges, use pinned/scanned dependencies, and avoid writable host mounts in production.
+- Migrations run as a controlled deployment step, not concurrently from every app replica.
+- Least-privilege database/object-storage credentials are used by role.
 
-Requirements:
+## 17. Backups and Recovery Security
 
-- bucket not broadly public;
-- internal object keys;
-- signed/controlled access;
-- least-privilege credentials;
-- no permanent public URL as canonical media ID.
+- Daily encrypted PostgreSQL backups are stored off-server.
+- Backup results are verified automatically and alerted on failure/staleness.
+- Object-storage versioning/protection is enabled where supported.
+- Restore is tested in isolation at least monthly.
+- Internal MVP/private-beta targets: RPO ≤ 24 hours and RTO ≤ 8 hours.
+- Restore tests verify data integrity, migration compatibility, access controls, and representative media references.
+- Backup encryption keys and credentials are separated from the protected host where practical.
 
-Future public sharing must be a separate explicit publication path.
+These are internal targets, not public SLA promises, and must be re-evaluated before larger commercial launch.
 
-## 14. Database Exposure
+## 18. Release Gates
 
-Production PostgreSQL must not bind publicly.
+Before invite-only private beta:
 
-Remote administration should use controlled tunnel/VPN/SSH path if needed.
+- tenant-isolation suite passes;
+- session/CSRF/password/token controls pass;
+- upload pipeline and limits pass adversarial tests;
+- admin MFA and narrow operations are ready;
+- daily backup verification and at least one isolated restore test have succeeded;
+- dead-job inspection/retry and incident runbooks exist;
+- secrets, logging, dependency, and exposure reviews pass.
 
-## 15. Secrets
+Before public/commercial launch:
 
-Never commit:
+- qualified legal/privacy review is complete;
+- final providers, geography, domain, sending domain, and production topology are approved;
+- public threat/capacity/recovery review passes;
+- recovery targets and any external promises are re-approved.
 
-- DB credentials;
-- session secrets;
-- email/S3 keys;
-- deployment keys;
-- future billing/AI secrets.
+## 19. Remaining Security Decisions
 
-Commit `.env.example`, ignore real `.env`.
-
-## 16. Logging
-
-Useful fields:
-
-```text
-timestamp
-service
-request_id
-route
-status
-duration
-error_code
-user_id where appropriate
-```
-
-Never log passwords, cookies, tokens or provider secrets.
-
-## 17. Error Handling
-
-Production responses must not expose stack traces, SQL, filesystem paths, env values or secrets.
-
-## 18. Security Headers
-
-Evaluate/test:
-
-- HSTS;
-- CSP;
-- X-Content-Type-Options;
-- Referrer-Policy;
-- frame policy;
-- Permissions-Policy.
-
-Do not copy a CSP blindly; test against actual app.
-
-## 19. CORS
-
-Preferred same-origin API minimises CORS.
-
-If later needed:
-
-- explicit origins;
-- no wildcard with credentials;
-- environment-specific allowlist.
-
-## 20. Admin Security
-
-- explicit admin role;
-- server-side authorisation;
-- audit important admin actions;
-- no hidden-URL security;
-- minimal admin mutation surface.
-
-## 21. Audit
-
-Audit security-sensitive actions such as email change, sessions revoked, account disabled, permanent deletion, admin action and future billing entitlement changes.
-
-Audit log is separate from collector-facing timeline.
-
-## 22. Destructive Operations
-
-Business states are not deletion:
-
-```text
-sold != deleted
-exchanged != deleted
-gifted != deleted
-```
-
-Permanent deletion needs explicit workflow and retention policy.
-
-## 23. Background Jobs
-
-- persist only needed data;
-- prefer resource IDs over copying sensitive payloads;
-- least-privilege credentials;
-- safe retries;
-- ownership-safe execution.
-
-## 24. Import Security
-
-Treat spreadsheets as untrusted.
-
-Protect against oversized/malformed files, huge strings and duplicate/retry corruption.
-
-Preview before apply is mandatory.
-
-Exports must mitigate spreadsheet formula injection for user-controlled cells.
-
-## 25. Dependencies
-
-Before production:
-
-- lock/pin appropriately;
-- review known critical vulnerabilities;
-- maintained Python/Node/container bases;
-- regular updates;
-- no blind major auto-upgrade to production.
-
-## 26. Containers
-
-- no privileged mode;
-- only required mounts;
-- private DB;
-- separate API/worker;
-- secrets injected, not baked.
-
-## 27. Backups
-
-Backups are private data.
-
-Requirements:
-
-- off-server copy;
-- restricted access;
-- retention;
-- encryption where appropriate/provider-supported;
-- restore tests.
-
-## 28. Future Billing
-
-When added:
-
-- provider handles payment credentials;
-- store provider IDs/status, not raw card data;
-- verify webhook signatures;
-- idempotent webhook handling;
-- auditable entitlement changes;
-- success redirect alone never grants access.
-
-## 29. Future AI
-
-When added:
-
-- output treated as untrusted;
-- strict structured validation;
-- no direct authoritative mutations;
-- user confirmation;
-- send only necessary private data;
-- provider abstraction;
-- rate-limit costly endpoints.
-
-## 30. Release Gate
-
-No public launch until:
-
-- HTTPS works;
-- secure cookie strategy tested;
-- modern password hash configured;
-- verification/reset tested;
-- CSRF implemented;
-- tenant isolation tests pass;
-- DB private;
-- upload validation works;
-- backups automated;
-- restore test passed;
-- secrets absent from Git;
-- production errors safe;
-- critical dependency review done;
-- admin access reviewed.
-
-## 31. Open Security Decisions
-
-Security decisions requiring owner approval are maintained in the single
-register [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). The relevant implementation or
-launch gate remains closed until each decision is approved; recommendations in
-that register are not final policy.
+Only provider/geography choices and final public-launch legal/privacy policy remain open. The approved controls above are not optional implementation suggestions.

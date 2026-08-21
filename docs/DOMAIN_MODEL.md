@@ -1,730 +1,569 @@
 # Scale Model Collection — Domain Model
 
-**Status:** Draft v1  
-**Purpose:** Canonical domain language, relationships and invariants
+## 1. Authority and Core Rule
 
-## 1. Core Rule
-
-The central entity is a **physical collectible owned by a user**, represented by `CollectionItem`.
-
-A future shared catalogue is secondary.
-
-```text
-User
- └── Collection
-      └── CollectionItem
-```
-
-A `CollectionItem` must remain fully functional with no catalogue relation.
+This document is authoritative for MVP domain names, relationships, invariants, and operations. One `CollectionItem` represents one physical collectible during one ownership episode. Similar items are distinct unless the user explicitly says otherwise. A personal item never depends on the future catalogue.
 
 ## 2. Aggregate Overview
 
-```mermaid
-erDiagram
-    USER ||--o{ COLLECTION : owns
-    COLLECTION ||--o{ COLLECTION_ITEM : contains
+```text
+User
+├── Collection[] (exactly one default)
+│   └── CollectionItem[]
+│       ├── Acquisition?          authoritative history source
+│       ├── PackagingRecord?      authoritative history source
+│       ├── Valuation[]           authoritative history source
+│       ├── Disposition?          authoritative history source
+│       ├── CustomEvent[]         authoritative history source
+│       ├── Media[]
+│       └── ItemCharacteristic[]
+├── WishlistItem[]
+├── ImportJob[]
+├── ExportJob[]
+└── Session[]
 
-    COLLECTION_ITEM ||--o{ MEDIA : has
-    COLLECTION_ITEM ||--o{ VALUATION : has
-    COLLECTION_ITEM ||--o{ ITEM_EVENT : has
-    COLLECTION_ITEM ||--o| ACQUISITION : entered_by
-    COLLECTION_ITEM ||--o| PACKAGING_RECORD : has
-    COLLECTION_ITEM ||--o| DISPOSITION : leaves_by
-
-    COLLECTION ||--o{ CHARACTERISTIC_DEFINITION : defines
-    COLLECTION_ITEM ||--o{ CHARACTERISTIC_VALUE : has
-    CHARACTERISTIC_DEFINITION ||--o{ CHARACTERISTIC_VALUE : typed_by
-
-    USER ||--o{ WISHLIST_ITEM : wants
-    USER ||--o{ SESSION : has
-    USER ||--o{ AUDIT_EVENT : actor
-
-    VEHICLE_PROTOTYPE ||--o{ CATALOG_RELEASE : future_has
-    CATALOG_RELEASE o|--o{ COLLECTION_ITEM : optional_reference
-    CATALOG_RELEASE o|--o{ WISHLIST_ITEM : optional_reference
+Timeline = Acquisition + PackagingRecord + Valuation[] + Disposition + CustomEvent[]
 ```
 
-`VehiclePrototype` and `CatalogRelease` are future entities and not required by MVP.
+All private aggregates are owner-scoped. Identifiers do not confer authorisation.
 
-## 3. User
+## 3. Shared Value Objects
 
-```text
-id: UUID
-email
-password_hash
-email_verified_at
-preferred_locale
-preferred_currency
-status
-created_at
-updated_at
-deleted_at
-```
+### HistoricalDate
 
-Status:
+Use the same representation wherever collector-relevant dates may be imprecise:
 
 ```text
-pending_verification
-active
-disabled
+start         date/time boundary, nullable when unknown
+end           date/time boundary, nullable unless range/approximation needs it
+precision     exact_day | month | year | range | approximate | unknown
+display_text  original or collector-friendly rendering
 ```
 
 Rules:
 
-- normalised email unique;
-- plaintext password never stored;
-- billing is a separate future domain.
+- `exact_day` requires a single day.
+- `month` and `year` use sortable boundaries without claiming narrower precision.
+- `range` requires coherent ordered boundaries.
+- `approximate` stores the best supported boundaries and qualifying display text.
+- `unknown` may have no boundary.
+- import preserves source display text and must not manufacture precision.
 
-## 4. Collection
+Applicable concepts include production, acquisition, separately acquired packaging, disposition, valuation date when imprecise input is allowed, and custom events.
+
+### Money
 
 ```text
-id: UUID
-owner_user_id
-name
-description
-visibility
-default_currency
-created_at
-updated_at
-deleted_at
+amount    decimal
+currency  ISO 4217 code where applicable
 ```
 
-Visibility:
+Money never uses binary floating point. Records without currency do not contribute to monetary totals until resolved. Different currencies are grouped separately; MVP has no automatic FX conversion.
+
+## 4. User
 
 ```text
-private
-unlisted   # future
-public     # future
-```
-
-MVP default: `private`.
-
-## 5. CollectionItem
-
-One physical collectible.
-
-```text
-id: UUID
-collection_id
-
-name
-vehicle_type
-prototype_brand
-prototype_model
-model_manufacturer
-model_number
-article_number
-series
-scale_numerator
-scale_denominator
-colour
-production_period_start
-production_period_end
-production_date_precision
-production_date_display
-condition
-value_category
-description
-notes
-lifecycle_status
-created_at
-updated_at
-archived_at
-deleted_at
-```
-
-Lifecycle:
-
-```text
-owned
-sold
-exchanged
-gifted
-lost
+User
+  id
+  email
+  password_hash
+  preferred_locale       ru | en
+  is_disabled
+  email_verified_at
+  created_at
+  updated_at
+  deleted_at
+  purge_after
 ```
 
 Rules:
 
-- duplicate-looking items are allowed;
-- `deleted` is not a lifecycle state;
-- archive is an access/view concern represented by `archived_at`, not an ownership lifecycle state;
-- any future catalogue relation is optional.
+- canonical email uniqueness is enforced;
+- onboarding creates one default collection;
+- account disable and session revocation are auditable admin operations;
+- account deletion follows soft delete, 30-day recovery, and asynchronous purge, subject to final legal policy.
 
-`catalog_release_id` is intentionally absent from the MVP entity and initial
-migrations. A later catalogue migration may add an optional relationship without
-changing the identity or ownership of the personal item.
-
-## 6. Vehicle Type
-
-Stable codes:
+## 5. Collection
 
 ```text
-car
-truck
-bus
-motorcycle
-train
-tram
-special_vehicle
-other
+Collection
+  id
+  user_id
+  name
+  is_default
+  description
+  created_at
+  updated_at
 ```
 
-## 7. Scale
+Rules:
 
-Represent as validated numerator/denominator rather than fixed enum.
+- a user may have multiple collections;
+- each active user has exactly one default collection;
+- onboarding creates the default stored as `My Collection`; the UI localises its displayed name;
+- setting another collection as default is atomic;
+- a collection containing items cannot be deleted without an explicit move/delete workflow;
+- Quick Add, import, and wishlist conversion use the default unless another target is explicit.
 
-Examples:
+The exactly-one invariant needs a transaction-safe database/application design, such as a user-held `default_collection_id` foreign key or an equivalent constrained strategy. The implementation design must not rely only on UI behaviour.
+
+## 6. CollectionItem
 
 ```text
-1:18
-1:24
-1:43
-1:64
-1:87
-1:120
+CollectionItem
+  id
+  user_id
+  collection_id
+  name
+  lifecycle_status       owned | sold | exchanged | gifted | lost
+  holding_role           collection | duplicate
+  manufacturer
+  scale_id
+  vehicle_type_id
+  model_year
+  colour
+  article_number
+  condition_code
+  value_category
+  description
+  private_notes
+  production_start
+  production_end
+  production_precision
+  production_display_text
+  archived_at
+  deleted_at
+  purge_after
+  created_at
+  updated_at
 ```
 
-## 8. Historical Production Period
+Creation requires only:
 
-Use structured range + human-friendly display.
+- target collection;
+- item name.
 
-```text
-start_date
-end_date
-precision
-display_text
-```
+Defaults:
 
-Precision:
+- `lifecycle_status = owned`;
+- `holding_role = collection`.
 
-```text
-exact_day
-month
-year
-range
-approximate
-unknown
-```
+Manufacturer, scale, vehicle type, year, colour, article number, condition, and value category are optional. `description` and `private_notes` are separate and private in MVP. `private_notes` can never be included in future publication by default.
 
-Examples:
+`user_id` is retained as an explicit tenant key even though ownership can also be reached through collection. It must agree with the collection owner.
 
-```text
-июль 1978 г.
-1978–1979 гг.
-около 1988 г.
-```
+## 7. Lifecycle, Holding Role, Archive, and Delete
+
+These are independent dimensions:
+
+| Dimension | Meaning | Values/state |
+|---|---|---|
+| lifecycle | ownership outcome | `owned`, `sold`, `exchanged`, `gifted`, `lost` |
+| holding role | whether an owned item counts in the curated collection | `collection`, `duplicate` |
+| archive | normal visibility | active or `archived_at` set |
+| deletion | recovery/purge state | active, soft-deleted, purged |
+
+Rules:
+
+- `archived` is not a lifecycle value;
+- a duplicate remains owned and belongs to a normal collection;
+- only an owned item may change between `collection` and `duplicate`;
+- role change does not create an acquisition or ownership episode;
+- disposed items are historical and do not count as current curated/duplicate holdings;
+- archive never deletes dependent records;
+- normal item deletion is archive-first, then soft delete, 30-day recovery, then asynchronous purge;
+- no automatic deletion occurs;
+- whether disposition automatically archives is unresolved in `OPEN_QUESTIONS.md`.
+
+## 8. Reference Taxonomies
+
+### Scale
+
+Scale uses a stable record/code and display label, supporting road and railway scales without assuming only `1:43`.
+
+### VehicleType
+
+Vehicle type is a stable code with RU/EN labels. MVP starts small and can expand without changing item identity.
+
+### Condition and value category
+
+These fields are optional. Their exact controlled/user-defined vocabulary remains open in `OPEN_QUESTIONS.md`. Unknown import values must remain reviewable and must not be silently coerced.
 
 ## 9. Acquisition
 
-How item entered collection.
-
 ```text
-id
-collection_item_id
-acquisition_type
-acquired_at_start
-acquired_at_end
-date_precision
-date_display
-seller_name
-source
-price_amount
-currency
-notes
-created_at
-updated_at
+Acquisition
+  id
+  collection_item_id     unique
+  acquired_start
+  acquired_end
+  acquired_precision
+  acquired_display_text
+  seller_source
+  amount
+  currency
+  notes
+  created_at
+  updated_at
 ```
 
-Types:
-
-```text
-purchase
-gift
-exchange
-inheritance
-other
-```
-
-Seller/source/price are private by default.
+An item may have zero or one acquisition record in MVP. Missing acquisition data never blocks item creation.
 
 ## 10. PackagingRecord
 
-MVP needs more than `has_box` because packaging may be acquired separately.
-
 ```text
-id
-collection_item_id
-status
-description
-acquired_at_start
-acquired_at_end
-date_precision
-date_display
-seller_name
-price_amount
-currency
-notes
-created_at
-updated_at
+PackagingRecord
+  id
+  collection_item_id     unique
+  status                 present | none | unknown
+  description
+  acquired_start
+  acquired_end
+  acquired_precision
+  acquired_display_text
+  seller_source
+  amount
+  currency
+  notes
+  created_at
+  updated_at
 ```
 
-Status candidates:
+Semantics:
 
-```text
-none
-original
-replacement
-unknown
-other
-```
+- no record: packaging has not been recorded;
+- `none`: explicitly absent;
+- `unknown`: the user does not know;
+- `present`: packaging is present or documented.
 
-Future generalisation may become `ItemComponent` for box/insert/certificate/magazine/stand/accessories.
+There is zero or one record per item in MVP. A general `ItemComponent` model is deferred.
 
 ## 11. Valuation
 
 ```text
-id
-collection_item_id
-amount
-currency
-valuation_date
-source
-notes
-created_at
+Valuation
+  id
+  collection_item_id
+  valued_start
+  valued_end
+  valued_precision
+  valued_display_text
+  amount
+  currency
+  source
+  notes
+  supersedes_valuation_id
+  voided_at
+  void_reason
+  created_at
 ```
 
 Rules:
 
-- new valuation does not overwrite history;
-- current value derived from latest valid valuation.
+- valuation history is append-oriented;
+- an error is voided or superseded, not silently destroyed;
+- a superseding valuation is a new record and retains the link to the earlier record;
+- current valuation is the latest non-void record ordered first by valuation date/boundary, then by deterministic creation order (`created_at`, then identifier if needed);
+- values in different currencies are never combined without an explicit FX source.
 
 ## 12. Disposition
 
-Represents leaving active ownership.
-
 ```text
-id
-collection_item_id
-disposition_type
-disposed_at
-amount
-currency
-counterparty
-channel
-notes
-created_at
+Disposition
+  id
+  collection_item_id     one active disposition maximum
+  kind                   sale | exchange | gift | lost
+  occurred_start
+  occurred_end
+  occurred_precision
+  occurred_display_text
+  counterparty_or_source
+  amount                  primarily sale proceeds; optional
+  currency
+  notes
+  voided_at
+  void_reason
+  correction_of_id
+  created_at
 ```
 
-Types:
+A successful disposition atomically creates the authoritative record and changes lifecycle to the corresponding value. A wrong disposition uses an explicit void/correction operation that restores or reapplies a coherent lifecycle; direct lifecycle editing cannot bypass it.
+
+One `CollectionItem` represents one ownership episode. Reacquisition may create a new item/episode in MVP; episode-linking is deferred.
+
+## 13. CustomEvent and Timeline
 
 ```text
-sale
-exchange
-gift
-lost
-other
+CustomEvent
+  id
+  collection_item_id
+  event_type              restoration | repair | defect | replaced_part | provenance | note | other
+  occurred_start
+  occurred_end
+  occurred_precision
+  occurred_display_text
+  title
+  notes
+  voided_at
+  created_at
+  updated_at
 ```
 
-Every disposition command updates disposition + lifecycle + history in one transaction.
+`CustomEvent` exists only for history without a specialised authoritative entity. It must not duplicate acquisition, packaging, valuation, or disposition facts.
 
-## 13. ItemEvent
-
-Collector-facing timeline.
-
-```text
-id
-collection_item_id
-event_type
-event_at
-title
-description
-source_entity_type
-source_entity_id
-created_at
-```
-
-Candidate types:
-
-```text
-acquired
-packaging_added
-valuation_added
-sold
-exchanged
-gifted
-lost
-note
-custom
-```
-
-Derived events link to underlying source records.
-
-Restoration, repair and dedicated condition-change workflows are not MVP; they
-may be recorded as custom events until separately approved.
+The timeline is a query/read model assembled from `Acquisition`, `PackagingRecord`, non-void and visibly corrected `Valuation`/`Disposition` records as policy requires, and `CustomEvent`. It may label source type and correction status, but it is never independently mutable business truth. There is no authoritative derived `ItemEvent` table in MVP.
 
 ## 14. Media
 
 ```text
-id
-collection_item_id
-storage_key
-original_filename
-mime_type
-size_bytes
-width
-height
-sort_order
-is_primary
-photo_type
-processing_status
-created_at
-deleted_at
-```
+Media
+  id
+  user_id
+  collection_item_id
+  original_storage_key
+  original_filename
+  detected_media_type
+  byte_size
+  width
+  height
+  processing_status
+  sort_order
+  deleted_at
+  created_at
 
-Photo types:
-
-```text
-general
-front
-rear
-side
-bottom
-interior
-packaging
-marking
-defect
-other
+MediaDerivative
+  id
+  media_id
+  kind                   thumbnail | gallery | detail
+  storage_key
+  media_type
+  byte_size
+  width
+  height
+  created_at
 ```
 
 Rules:
 
-- max 10 active photos/item in MVP;
-- binary files outside PostgreSQL;
-- private by default;
-- one active primary photo.
+- supported desired inputs: JPEG, PNG, WebP, HEIC, and HEIF;
+- HEIC/HEIF ships only with a maintained decoder that passes security/integration tests; otherwise the API gives a clear temporary rejection;
+- maximum input is 20 MiB, decoded image 50 megapixels, single dimension 12,000 px, and active photos per item 10;
+- limits are enforced consistently at proxy, API, and worker boundaries where applicable;
+- processing is quarantined; bytes are decoded and re-encoded rather than trusted by extension;
+- EXIF orientation is normalised into pixels; derivatives strip metadata by default;
+- accepted originals remain private and retained until explicit deletion or a future approved policy;
+- portable export uses original accepted photos;
+- canonical data stores internal keys, not permanent public URLs.
 
-## 15. Custom Characteristics
-
-```text
-CharacteristicDefinition
-- id
-- collection_id
-- name
-- data_type
-- settings_json
-- sort_order
-- is_active
-
-CharacteristicValue
-- id
-- collection_item_id
-- characteristic_definition_id
-- typed value
-```
-
-Types:
+## 15. ItemCharacteristic
 
 ```text
-text
-number
-boolean
-date
-select
-multi_select
+ItemCharacteristic
+  id
+  collection_item_id
+  key
+  label
+  value
+  sort_order
 ```
 
-Definition and item must belong to same collection.
+Custom characteristics preserve collector-specific variation without turning every spreadsheet column into a universal schema. Reserved/core keys cannot be shadowed. Import/export preserves labels and values.
 
 ## 16. WishlistItem
 
-Desired but not owned.
-
 ```text
-id
-user_id
-name
-manufacturer
-desired_variant
-desired_condition
-maximum_price
-currency
-priority
-notes
-status
-created_at
-updated_at
-deleted_at
+WishlistItem
+  id
+  user_id
+  name
+  desired_collection_id
+  manufacturer
+  scale_id
+  vehicle_type_id
+  notes
+  created_at
+  converted_collection_item_id
+  converted_at
 ```
 
-Candidate status:
-
-```text
-active
-fulfilled
-dismissed
-```
-
-Conversion to owned creates `CollectionItem` + `Acquisition` and links/marks wishlist fulfilled.
-
-A future migration may add an optional catalogue relationship. No catalogue
-table or foreign key is part of the MVP schema.
+Conversion is atomic and idempotent: it creates one `CollectionItem`, records the link, and uses the selected target or current default collection.
 
 ## 17. ImportJob
 
 ```text
-id
-user_id
-collection_id
-source_file_key
-status
-mapping_json
-summary_json
-error_report_key
-created_at
-started_at
-completed_at
+ImportJob
+  id                         immutable import-operation identifier
+  user_id
+  target_collection_id
+  source_object_key
+  source_hash
+  mapping_snapshot
+  preview_snapshot
+  status                     uploaded | preview_ready | approved | applying | completed | failed
+  approved_at
+  applied_at
+  created_at
+  updated_at
 ```
 
-Status:
+Rules:
 
-```text
-uploaded
-mapping_required
-ready
-processing
-completed
-failed
-```
-
-Preview before apply is mandatory.
+- preview and approval are explicit;
+- an approved immutable operation may be applied exactly once;
+- MVP applies it atomically in one transaction where practical;
+- retries observe `applied_at`/operation identity and cannot create a second application;
+- similar rows remain separate items;
+- future large resumable imports require an explicit per-row ledger before batching is introduced.
 
 ## 18. ExportJob
 
 ```text
-id
-user_id
-collection_id
-format
-status
-storage_key
-expires_at
-created_at
-completed_at
+ExportJob
+  id
+  user_id
+  scope                    all_collections | selected_collections
+  collection_ids_snapshot
+  status
+  result_storage_key
+  expires_at
+  created_at
+  completed_at
 ```
 
-Initial formats: CSV, XLSX.
+The result is a background-generated ZIP containing `collection.xlsx`, a versioned manifest, and original accepted photos under `photos/`. Scope supports multiple collections. Expiry removes the generated package, not source data.
 
-## 19. Session
-
-Server-managed session.
+## 19. Session and Account Tokens
 
 ```text
-id
-user_id
-token_hash
-created_at
-last_seen_at
-expires_at
-revoked_at
-user_agent_summary
+Session
+  id
+  user_id
+  token_hash
+  csrf_secret_or_hash
+  idle_expires_at
+  absolute_expires_at
+  last_seen_at
+  revoked_at
+  created_at
+
+AccountToken
+  id
+  user_id
+  purpose                  email_verification | password_reset
+  token_hash
+  expires_at
+  used_at
+  invalidated_at
+  created_at
 ```
 
-Raw session token is not stored.
+Sessions are server-managed opaque PostgreSQL records. Idle lifetime is 14 days, absolute lifetime 30 days, and renewal never extends the absolute expiry. Tokens are high entropy, single-use, stored only as hashes, and invalidated after use. Verification lifetime is 24 hours; reset lifetime is 1 hour. Resend/request logic invalidates or otherwise unambiguously supersedes older active tokens.
 
-## 20. Verification / Reset Tokens
+## 20. AuditEvent
 
 ```text
-id
-user_id
-token_hash
-purpose
-expires_at
-used_at
-created_at
+AuditEvent
+  id
+  actor_user_id
+  target_user_id
+  action
+  resource_type
+  resource_id
+  request_id
+  metadata
+  created_at
 ```
 
-Single-use, time-limited, stored securely.
+Important account, session, deletion, correction, import, export, and admin actions are audited. Audit metadata never contains secrets or unnecessary private content.
 
-## 21. AuditEvent
-
-Technical/security audit, separate from collector timeline.
+## 21. BackgroundJob
 
 ```text
-id
-actor_user_id
-action
-resource_type
-resource_id
-metadata_json
-created_at
+BackgroundJob
+  id
+  kind
+  payload
+  idempotency_key
+  status                   queued | running | retry_wait | succeeded | dead
+  attempts
+  max_attempts
+  run_after
+  lease_owner
+  lease_token
+  lease_expires_at
+  last_error_summary
+  created_at
+  updated_at
+  completed_at
 ```
 
-Never include secrets/tokens/passwords.
+MVP uses PostgreSQL-backed at-least-once processing. Workers claim eligible rows with a short transaction and `FOR UPDATE SKIP LOCKED`, assign a renewable lease and fencing token, then perform work outside the claim transaction. Completion/retry updates require matching ownership and fence. Expired leases are recoverable; retries are bounded with backoff; exhausted/permanent failures become `dead`. Handlers are idempotent and side effects have stable idempotency keys. Redis and RabbitMQ are not required.
 
-## 22. BackgroundJob
+## 22. Authoritative Operations
 
-```text
-id
-type
-payload_json
-status
-attempts
-max_attempts
-run_after
-locked_at
-lock_expires_at
-locked_by
-deduplication_key
-last_error
-created_at
-completed_at
-```
+### Create item
 
-Statuses:
+Resolve an explicit target or the user's default collection, validate ownership, create the item with `owned` and `collection`, and commit atomically.
 
-```text
-pending
-running
-completed
-dead
-```
+### Change default collection
 
-Minimum queue semantics:
+Validate ownership and atomically leave exactly one collection marked/default-referenced.
 
-- delivery is at least once, so handlers must be idempotent;
-- enqueue in the same database transaction as the state change that requires the job;
-- workers claim due jobs in a short transaction using row locking with
-  `FOR UPDATE SKIP LOCKED`, set a worker-owned lease, and commit before executing;
-- only the worker owning the unexpired lease may complete or reschedule the job;
-- a retriable failure returns the job to `pending` with a later `run_after` and a
-  sanitised `last_error`; exhausted attempts become `dead`;
-- expired leases are reclaimable, and long jobs renew their leases;
-- stable operation keys and database uniqueness prevent duplicate logical jobs
-  where the workflow requires it.
+### Change holding role
 
-PostgreSQL is sufficient for expected MVP volume because the queue shares the
-application's transactional database, supports atomic enqueue, and adds no new
-operational dependency. Reconsider a dedicated broker only after measurements
-show database contention, queue-latency/throughput limits, or routing/fan-out
-requirements that this design cannot meet.
+Require `owned`, change `collection` ↔ `duplicate`, optionally expose the audited change in history, and do not create acquisition/disposition records.
 
-Initial job types:
+### Add or correct valuation
 
-```text
-send_email
-process_image
-import_collection
-export_collection
-```
+Append a valuation. Correction creates a superseding record or explicitly voids the erroneous record. Recompute current valuation through the documented query order, not a mutable duplicate field.
 
-Future:
+### Dispose item
 
-```text
-ai_analyse_media
-catalog_extract_announcement
-```
+Require `owned`, create the disposition, change lifecycle, and audit in one transaction. Enqueue external follow-up with an outbox/job record in the same transaction where needed. Do not create a duplicate derived timeline row.
 
-## 23. Future VehiclePrototype
+### Void/correct disposition
 
-Not MVP. Represents real vehicle: `VAZ-2108`, `GAZ-51`, etc.
+Lock the item and active disposition, record the explicit correction, restore/apply a coherent lifecycle, and audit atomically.
 
-## 24. Future CatalogRelease
+### Archive, restore, and delete
 
-Not MVP. Represents one commercial scale-model release.
+Archive/restore changes only visibility state. A normal delete requires archive, starts the recovery window, and schedules an idempotent purge after it expires. Restore cancels pending purge where allowed. No automatic delete occurs.
 
-Possible fields:
+### Convert wishlist
 
-```text
-id
-vehicle_prototype_id
-model_manufacturer
-model_name
-article_number
-scale
-series
-release_date
-material
-production_quantity
-reference_price
-currency
-description
-status
-```
+Lock the wishlist item, resolve target/default collection, create one owned collection-role item, record the conversion link, and commit atomically.
 
-CollectionItem and WishlistItem may optionally reference it.
+### Apply import
 
-## 25. Important Domain Operations
+Lock the immutable approved operation, verify it is not already applied, create all approved records in one transaction where practical, mark applied, and enqueue post-processing idempotently.
 
-### Add valuation
+## 23. Domain Invariants
 
-```text
-insert Valuation
-insert derived ItemEvent
-commit
-```
+1. Every private resource belongs to one user; every access path is owner-scoped.
+2. Every active user has exactly one default collection.
+3. A collection item belongs to one collection owned by the same user.
+4. Item creation explicitly requires only collection and name.
+5. Lifecycle is only `owned`, `sold`, `exchanged`, `gifted`, or `lost`.
+6. Holding role is only `collection` or `duplicate` and is meaningful for owned items.
+7. Archive is orthogonal; `archived` is never lifecycle.
+8. There is at most one acquisition and zero-or-one packaging record per item in MVP.
+9. An item has at most one active disposition per ownership episode.
+10. Valuation and disposition corrections preserve history.
+11. Timeline rows are assembled; no duplicate derived business-event table is authoritative.
+12. Dates preserve precision/display meaning.
+13. Money totals are separated by currency unless an explicit FX source exists.
+14. Similar physical items and import rows are never globally deduplicated by descriptive fields.
+15. An immutable approved import operation is applied at most once.
+16. Portable export can cover multiple collections and includes original accepted photos.
+17. Original media remains private and canonical storage uses internal keys.
+18. Normal item deletion is archive-first and nothing is automatically deleted.
+19. Future catalogue links are optional, removable, and non-authoritative; no catalogue persistence is MVP.
 
-### Sell item
+## 24. Remaining Domain Decisions
 
-```text
-validate lifecycle == owned
-insert Disposition(type=sale)
-update lifecycle -> sold
-insert derived ItemEvent
-commit
-```
+Only these unresolved domain/UX decisions remain:
 
-### Exchange item
+- whether disposition auto-archives or suggests/manual archive;
+- the exact MVP condition and value/rarity vocabularies.
 
-Same pattern with `exchange`.
-
-### Convert wishlist to owned
-
-```text
-create CollectionItem
-create Acquisition
-mark/link WishlistItem fulfilled
-create ItemEvent
-commit
-```
-
-### Add separately acquired packaging
-
-```text
-create/update PackagingRecord
-create ItemEvent
-commit
-```
-
-## 26. Ownership Rules
-
-Canonical chain:
-
-```text
-CollectionItem -> Collection -> owner_user_id
-```
-
-Every private read/mutation must scope through ownership or equivalent safe query.
-
-UUID secrecy is not authorisation.
-
-## 27. Domain Invariants
-
-1. Every Collection belongs to exactly one User.
-2. Every CollectionItem belongs to exactly one Collection.
-3. CollectionItem can exist without catalogue link.
-4. Max 10 active photos per item in MVP.
-5. Only one active primary photo per item.
-6. Money uses NUMERIC/DECIMAL semantics, never float.
-7. Currency accompanies monetary records.
-8. Sale/exchange/gift transitions are transactional.
-9. Valuations preserve history.
-10. Custom field definition and item belong to same collection.
-11. Cross-user private data access is forbidden.
-12. `deleted` is not a business lifecycle state.
-13. AI output cannot become authoritative without a user-confirmed operation.
-
-## 28. Open Domain Decisions
-
-Owner decisions are maintained only in [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)
-to avoid divergent TBD lists. Recommendations there are not final decisions and
-the affected feature milestone remains gated until approval.
+See `OPEN_QUESTIONS.md`. Neither is permission to invent policy during implementation.

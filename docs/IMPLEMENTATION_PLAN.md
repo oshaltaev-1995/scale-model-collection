@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**Phase 0 is BLOCKED until the product owner reviews and accepts the 2026-08-21 documentation reconciliation. Do not begin it automatically.**
+**The owner accepted the reconciled baseline and authorised Phase 0. Phase 0 foundation was implemented on 2026-08-22; Phase 1 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -54,7 +54,7 @@ The disposition/archive UX and taxonomy questions must be resolved before their 
 
 ### Entry gate
 
-Owner explicitly accepts this reconciled baseline. Until then, Phase 0 remains blocked.
+Satisfied: the owner explicitly accepted the reconciled baseline and authorised the focused Phase 0 task.
 
 ### Goal
 
@@ -397,6 +397,6 @@ All previous phases complete; production providers/topology selected where requi
 
 This is not an automatic implementation phase. Before public/commercial launch, obtain qualified legal/privacy review, approve final providers/geography/domain/topology, document retention/subprocessors/transfers, and re-evaluate recovery/security/capacity targets. Generic templates are insufficient.
 
-## 14. Recommended Next Codex Task After Owner Review
+## 14. Recommended Next Codex Task
 
-Execute **Phase 0 only** as a focused foundation/scaffolding change. Verify current stable framework versions from official sources at that time, implement both test harnesses and the initial tenant-isolation pattern, and stop at the Phase 0 exit criteria before any feature coding.
+Execute **Phase 1 — Identity, Sessions, and Tenant Boundary** as one separately reviewed task. Implement only the approved identity/session/onboarding security slice, its first Alembic migration, the same-origin RU/EN responsive auth shell, and mandatory cross-user tests; stop at the Phase 1 exit criteria without beginning general collection-item features.

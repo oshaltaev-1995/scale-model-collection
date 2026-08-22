@@ -1,33 +1,89 @@
 # Scale Model Collection
 
-A planned web application for collectors of scale models of transport.
-
 > **Digitize your collection.**
+
+A responsive RU/EN web application for collectors of scale transport models. The repository is a modular monolith with an Angular frontend, FastAPI backend, and PostgreSQL database.
 
 ## Status
 
-**Reconciled architecture/specification phase. Product implementation has not started.**
+Phase 0 foundation is implemented. It contains application/test/configuration infrastructure only—no authentication, persistence models, or collection features. Phase 1 must be separately reviewed and requested.
 
-The owner decisions and real-world dataset observations have been reconciled into the product, domain, security, deployment, and implementation documents. Phase 0 remains blocked until owner review of this baseline.
+## Quick start with Docker
 
-## Planned stack
+Prerequisites: Docker with Compose and `make`.
 
-- Angular
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Alembic
-- Docker / Docker Compose
-- private S3-compatible media storage
-- transactional email provider
-- RU + EN
-- responsive desktop/mobile web
+```bash
+cp .env.example .env
+make up
+```
 
-Architecture style: **modular monolith** for MVP.
+Then open <http://localhost:4200>. The API endpoints are:
 
-## Documentation
+- liveness: <http://localhost:8000/health/live>
+- readiness (includes PostgreSQL): <http://localhost:8000/health/ready>
 
-Start here:
+Useful commands:
+
+```bash
+make logs       # follow all service logs
+make migrate    # upgrade the local database to Alembic head
+make stop       # stop containers and preserve data
+make reset-local # delete containers and the local PostgreSQL volume
+```
+
+`reset-local` permanently removes local development database data. It does not remove source files.
+
+The Compose network is private, and its three ports bind only to host loopback. The checked-in credentials are conspicuous local placeholders; use independently managed secrets for any non-local environment.
+
+## Host development and checks
+
+Pinned baseline tools are Python 3.14.7 with uv 0.12.5, Node.js 24.19.0 LTS with npm 11.17.0, and PostgreSQL 18.6. Dependency lockfiles are committed.
+
+Backend:
+
+```bash
+uv sync --directory backend --locked
+uv run --directory backend ruff format --check .
+uv run --directory backend ruff check .
+uv run --directory backend mypy
+uv run --directory backend pytest
+```
+
+Database integration tests run automatically in CI. To require them locally, point to a disposable PostgreSQL database and set `SMC_RUN_DATABASE_TESTS=1`; the suite fails instead of silently skipping when that flag is set without a URL.
+
+Frontend:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run format:check
+npm --prefix frontend run lint
+npm --prefix frontend test
+npm --prefix frontend run build
+npx --prefix frontend playwright install chromium
+npm --prefix frontend run test:e2e
+```
+
+For host-side frontend development, `npm --prefix frontend start` proxies `/api` and `/health` to `http://localhost:8000`. Compose overrides the proxy target with the internal backend service name.
+
+Alembic:
+
+```bash
+docker compose exec backend uv run alembic current
+docker compose exec backend uv run alembic upgrade head
+```
+
+Phase 0 deliberately has no schema revision. Phase 1 will create the first reviewed migration. See [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md) for design and validation details.
+
+## Repository map
+
+- `backend/` — FastAPI application, typed settings, SQLAlchemy/Alembic, and tests
+- `frontend/` — Angular shell, native EN/RU localization, and tests
+- `infra/docker/` — development container definitions
+- `scripts/` — small repository checks
+- `.github/workflows/` — pull-request and main-branch CI
+- `docs/` — product, domain, architecture, security, deployment, and delivery sources of truth
+
+Start documentation review with:
 
 - [`docs/PRODUCT.md`](docs/PRODUCT.md)
 - [`docs/DOMAIN_MODEL.md`](docs/DOMAIN_MODEL.md)
@@ -39,49 +95,9 @@ Start here:
 - [`docs/TECHNICAL_DECISIONS_RESEARCH.md`](docs/TECHNICAL_DECISIONS_RESEARCH.md)
 - [`docs/DATASET_OBSERVATIONS.md`](docs/DATASET_OBSERVATIONS.md)
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
+- [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md)
 - [`AGENTS.md`](AGENTS.md)
 
-## Core idea
+## Scope boundaries
 
-The primary object is one physical item in a collector's personal collection. A user may have multiple collections, with one required default. An owned item's holding role distinguishes a curated item from duplicate/reserve stock; archive is an independent visibility state, not an ownership lifecycle.
-
-A future shared catalogue may help identify releases, but it must never prevent the user from creating and managing a personal item manually.
-
-## MVP boundaries
-
-Included:
-
-- secure user accounts;
-- multiple collections, a default collection, and physical items;
-- curated and duplicate/reserve holding roles;
-- orthogonal archive and ownership lifecycle;
-- photos;
-- acquisition/packaging data;
-- historical valuations and an authoritative assembled timeline;
-- sale/exchange lifecycle;
-- wishlist;
-- search/filter;
-- gallery/table;
-- Excel import;
-- complete portable ZIP export with workbook, manifest, and original photos;
-- collection, acquisition, disposition, composition, and valuation analytics separated by currency;
-- RU/EN;
-- responsive mobile web.
-
-Not MVP:
-
-- AI identification;
-- global catalogue;
-- billing;
-- marketplace;
-- social network/chat;
-- native mobile apps;
-- full offline/local-only media.
-
-See `docs/MVP_SCOPE.md` for the source of truth.
-
-## Repository working name
-
-`scale-model-collection`
-
-The final commercial brand and `.com` domain are still TBD.
+MVP remains a modular monolith. AI, global catalogue implementation, billing, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ are outside the MVP. The final commercial brand and `.com` domain remain open.

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="2538236143549237496" datatype="html">
+        <source> Scale Model Collection </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+        <note priority="1" from="description">Brand shown in the header</note>
+        <note priority="1" from="meaning">Application name</note>
+      </trans-unit>
+      <trans-unit id="2826581353496868063" datatype="html">
+        <source>Language</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+        <note priority="1" from="description">Language switcher label</note>
+      </trans-unit>
+      <trans-unit id="9122549121421447085" datatype="html">
+        <source>Phase 0</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <note priority="1" from="description">Current implementation phase</note>
+        <note priority="1" from="meaning">Phase label</note>
+      </trans-unit>
+      <trans-unit id="5691617104718442360" datatype="html">
+        <source> A dependable foundation for your collection </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+        <note priority="1" from="description">Main heading on the foundation shell</note>
+        <note priority="1" from="meaning">Foundation title</note>
+      </trans-unit>
+      <trans-unit id="2730404083763538912" datatype="html">
+        <source> The responsive application shell, API boundary, localization, and test harness are ready. Collection features begin in the next reviewed phase. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">19,23</context>
+        </context-group>
+        <note priority="1" from="description">Explains what this non-product shell represents</note>
+        <note priority="1" from="meaning">Foundation summary</note>
+      </trans-unit>
+      <trans-unit id="8389575593736476572" datatype="html">
+        <source>API status:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+        <note priority="1" from="description">API status label</note>
+      </trans-unit>
+      <trans-unit id="8412870208077922475" datatype="html">
+        <source>Checking…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+        <note priority="1" from="description">Health status checking</note>
+      </trans-unit>
+      <trans-unit id="6423210280939340786" datatype="html">
+        <source>Ready</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+        <note priority="1" from="description">Health status ready</note>
+      </trans-unit>
+      <trans-unit id="5643561794785412000" datatype="html">
+        <source>Unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+        <note priority="1" from="description">Health status unavailable</note>
+      </trans-unit>
+      <trans-unit id="9200874308594552657" datatype="html">
+        <source>Not checked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">36,39</context>
+        </context-group>
+        <note priority="1" from="description">Health status unchecked</note>
+      </trans-unit>
+      <trans-unit id="587927071464075591" datatype="html">
+        <source>Check API</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+        <note priority="1" from="description">Check API action</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

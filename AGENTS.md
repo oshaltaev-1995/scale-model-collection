@@ -34,13 +34,9 @@ records the basis for controls adopted in the source-of-truth documents.
 
 ## Current Product State
 
-Implementation has not started. Phase 0 remains blocked until the owner accepts the reconciled documentation baseline.
+Phase 0 foundation is implemented. Phase 1 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
 
-The project is intentionally in architecture/specification phase.
-
-Do not create a large application implementation merely because the repository is empty.
-
-First tasks should improve/validate the specification, identify contradictions, propose implementation plans and scaffold only what has been explicitly approved.
+Do not expand an approved phase into a larger application implementation.
 
 ## Non-Negotiable Architecture
 
@@ -174,6 +170,6 @@ For every task that changes the repository:
 
 ## Current Recommended Repository Task
 
-After owner approval of the reconciled documentation, execute only Phase 0 of `docs/IMPLEMENTATION_PLAN.md`. Do not begin feature coding as part of Phase 0.
+The next recommended task is Phase 1 — Identity, Sessions, and Tenant Boundary — as a separately reviewed slice. Do not begin it automatically or include general collection-item features.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

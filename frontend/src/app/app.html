@@ -1,0 +1,45 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" i18n="Application name|Brand shown in the header">
+    Scale Model Collection
+  </a>
+  <nav aria-label="Language" i18n-aria-label="Language switcher label">
+    <a href="/" lang="en" hreflang="en">EN</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+  </nav>
+</header>
+
+<main>
+  <section class="foundation-card" aria-labelledby="foundation-title">
+    <p class="eyebrow" i18n="Phase label|Current implementation phase">Phase 0</p>
+    <h1 id="foundation-title" i18n="Foundation title|Main heading on the foundation shell">
+      A dependable foundation for your collection
+    </h1>
+    <p i18n="Foundation summary|Explains what this non-product shell represents">
+      The responsive application shell, API boundary, localization, and test harness are ready.
+      Collection features begin in the next reviewed phase.
+    </p>
+
+    <div class="health" role="status" aria-live="polite">
+      <span i18n="API status label">API status:</span>
+      @switch (health.status()) {
+        @case ('checking') {
+          <strong i18n="Health status checking">Checking…</strong>
+        }
+        @case ('ready') {
+          <strong class="success" i18n="Health status ready">Ready</strong>
+        }
+        @case ('unavailable') {
+          <strong class="unavailable" i18n="Health status unavailable">Unavailable</strong>
+        }
+        @default {
+          <strong i18n="Health status unchecked">Not checked</strong>
+        }
+      }
+    </div>
+
+    <button type="button" (click)="health.check()" i18n="Check API action">Check API</button>
+  </section>
+</main>
+
+<router-outlet />

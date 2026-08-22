@@ -1,2 +1,30 @@
 .DS_Store
 reference/private/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+backend/.coverage
+backend/htmlcov/
+
+# Angular / Node
+frontend/.angular/
+frontend/coverage/
+frontend/dist/
+frontend/node_modules/
+frontend/playwright-report/
+frontend/test-results/
+
+# Editors and local tooling
+.idea/
+.vscode/
+*.log

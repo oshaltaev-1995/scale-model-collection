@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="2538236143549237496" datatype="html">
+        <source> Scale Model Collection </source>
+        <target state="final"> Коллекция масштабных моделей </target>
+      </trans-unit>
+      <trans-unit id="2826581353496868063" datatype="html">
+        <source>Language</source>
+        <target state="final">Язык</target>
+      </trans-unit>
+      <trans-unit id="9122549121421447085" datatype="html">
+        <source>Phase 0</source>
+        <target state="final">Этап 0</target>
+      </trans-unit>
+      <trans-unit id="5691617104718442360" datatype="html">
+        <source> A dependable foundation for your collection </source>
+        <target state="final"> Надёжная основа для вашей коллекции </target>
+      </trans-unit>
+      <trans-unit id="2730404083763538912" datatype="html">
+        <source> The responsive application shell, API boundary, localization, and test harness are ready. Collection features begin in the next reviewed phase. </source>
+        <target state="final"> Адаптивная оболочка приложения, граница API, локализация и тестовая инфраструктура готовы. Функции коллекции появятся на следующем согласованном этапе. </target>
+      </trans-unit>
+      <trans-unit id="8389575593736476572" datatype="html">
+        <source>API status:</source>
+        <target state="final">Статус API:</target>
+      </trans-unit>
+      <trans-unit id="8412870208077922475" datatype="html">
+        <source>Checking…</source>
+        <target state="final">Проверка…</target>
+      </trans-unit>
+      <trans-unit id="6423210280939340786" datatype="html">
+        <source>Ready</source>
+        <target state="final">Готово</target>
+      </trans-unit>
+      <trans-unit id="5643561794785412000" datatype="html">
+        <source>Unavailable</source>
+        <target state="final">Недоступно</target>
+      </trans-unit>
+      <trans-unit id="9200874308594552657" datatype="html">
+        <source>Not checked</source>
+        <target state="final">Не проверено</target>
+      </trans-unit>
+      <trans-unit id="587927071464075591" datatype="html">
+        <source>Check API</source>
+        <target state="final">Проверить API</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

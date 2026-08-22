@@ -908,4 +908,4 @@ must:
 4. complete and record an isolated database/media restore before external beta;
 5. keep provider and public-launch legal choices open until explicitly approved.
 
-Phase 0 remains blocked until owner review of the reconciled baseline.
+Phase 0 is complete. These consequences remain binding on the phase that introduces each capability.

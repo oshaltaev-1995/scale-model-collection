@@ -7,6 +7,7 @@ from alembic import context
 from sqlalchemy import Connection, pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
+from scale_model_collection import models as _models  # noqa: F401
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Base
 

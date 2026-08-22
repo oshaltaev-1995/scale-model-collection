@@ -1,7 +1,9 @@
 """SQLAlchemy and PostgreSQL foundation."""
 
+from collections.abc import AsyncIterator
 from typing import Protocol
 
+from fastapi import Request
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -49,3 +51,11 @@ class Database:
         """Release pooled database resources."""
 
         await self.engine.dispose()
+
+
+async def database_session(request: Request) -> AsyncIterator[AsyncSession]:
+    """Yield a request-scoped session without hiding transaction boundaries."""
+
+    database: Database = request.app.state.database
+    async with database.sessions() as session:
+        yield session

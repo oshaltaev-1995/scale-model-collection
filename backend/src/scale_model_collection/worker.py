@@ -1,0 +1,26 @@
+"""Separate durable-worker process entry point."""
+
+import asyncio
+
+from scale_model_collection.config import get_settings
+from scale_model_collection.database import Database
+from scale_model_collection.email import build_email_service
+from scale_model_collection.jobs import Worker
+from scale_model_collection.logging import configure_logging
+
+
+async def main() -> None:
+    settings = get_settings()
+    if settings.process_role != "worker":
+        raise RuntimeError("SMC_PROCESS_ROLE=worker is required for the worker process")
+    configure_logging(level=settings.log_level, use_json=bool(settings.log_json))
+    database = Database(settings.database_url.get_secret_value())
+    try:
+        worker = Worker(database.sessions, settings, build_email_service(settings))
+        await worker.run_forever()
+    finally:
+        await database.dispose()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

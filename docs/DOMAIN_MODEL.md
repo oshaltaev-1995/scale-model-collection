@@ -68,7 +68,8 @@ User
   email
   password_hash
   preferred_locale       ru | en
-  is_disabled
+  preferred_currency
+  status                 pending_verification | active | disabled
   email_verified_at
   created_at
   updated_at
@@ -88,7 +89,7 @@ Rules:
 ```text
 Collection
   id
-  user_id
+  owner_user_id
   name
   is_default
   description
@@ -446,10 +447,18 @@ Session
   revoked_at
   created_at
 
-AccountToken
+EmailVerificationToken
   id
   user_id
-  purpose                  email_verification | password_reset
+  token_hash
+  expires_at
+  used_at
+  invalidated_at
+  created_at
+
+PasswordResetToken
+  id
+  user_id
   token_hash
   expires_at
   used_at
@@ -457,7 +466,7 @@ AccountToken
   created_at
 ```
 
-Sessions are server-managed opaque PostgreSQL records. Idle lifetime is 14 days, absolute lifetime 30 days, and renewal never extends the absolute expiry. Tokens are high entropy, single-use, stored only as hashes, and invalidated after use. Verification lifetime is 24 hours; reset lifetime is 1 hour. Resend/request logic invalidates or otherwise unambiguously supersedes older active tokens.
+Sessions are server-managed opaque PostgreSQL records. Idle lifetime is 14 days, absolute lifetime 30 days, and renewal never extends the absolute expiry. Account-token tables store only token hashes; raw verification/reset secrets exist transiently in encrypted durable email-job payloads until success, terminal failure, or token expiry handling. Tokens are high entropy, single-use, and invalidated after use. Verification lifetime is 24 hours; reset lifetime is 1 hour. Phase 1 resend/request logic invalidates every older unconsumed token of the same purpose before issuing the replacement.
 
 ## 20. AuditEvent
 

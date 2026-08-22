@@ -72,7 +72,9 @@ Required tests attempt cross-user list, read, create-under-foreign-parent, updat
 
 - Email verification lifetime: 24 hours.
 - Password reset lifetime: 1 hour.
-- Tokens are high entropy, single-use, purpose-bound, and stored only as hashes.
+- Account-token tables store only high-entropy, single-use, purpose-bound token hashes. Raw live
+  secrets needed by the asynchronous email worker exist only inside authenticated encryption and
+  are erased at terminal job completion/failure.
 - Successful use marks the token used and invalidates it for all future requests.
 - Resend/reset request behaviour is rate-limited.
 - Issuing a new token invalidates older live tokens for the same user/purpose, or uses an equally unambiguous generation rule; implementation must choose and test one documented mechanism.

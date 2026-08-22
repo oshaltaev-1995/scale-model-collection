@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phase 0 remains blocked until owner review of this reconciliation.
+Phases 0 and 1 are complete. Phase 2 is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -236,7 +236,7 @@ Required coverage includes:
 
 Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
 
-Phase 0 cannot start until owner acceptance of this reconciliation. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Phase 0 is complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 

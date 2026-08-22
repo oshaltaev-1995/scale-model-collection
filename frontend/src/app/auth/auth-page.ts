@@ -1,0 +1,112 @@
+import { DOCUMENT } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+
+import { AuthService } from '../core/auth.service';
+
+type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
+
+@Component({
+  imports: [ReactiveFormsModule, RouterLink],
+  selector: 'app-auth-page',
+  styleUrl: './auth-page.scss',
+  templateUrl: './auth-page.html',
+})
+export class AuthPage {
+  private readonly auth = inject(AuthService);
+  private readonly document = inject(DOCUMENT);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
+  protected readonly success = signal('');
+  protected readonly form = new FormGroup({
+    email: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
+    }),
+    locale: new FormControl<'en' | 'ru'>(
+      this.document.documentElement.lang === 'ru' ? 'ru' : 'en',
+      {
+        nonNullable: true,
+      },
+    ),
+    currency: new FormControl('EUR', { nonNullable: true }),
+    token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
+      nonNullable: true,
+    }),
+  });
+
+  protected submit(): void {
+    this.error.set('');
+    this.success.set('');
+    this.busy.set(true);
+    const value = this.form.getRawValue();
+    let request;
+    switch (this.mode) {
+      case 'register':
+        request = this.auth.register({
+          email: value.email,
+          password: value.password,
+          preferred_locale: value.locale,
+          preferred_currency: value.currency,
+        });
+        break;
+      case 'verify':
+        request = this.auth.verifyEmail(value.token);
+        break;
+      case 'forgot':
+        request = this.auth.requestPasswordReset(value.email);
+        break;
+      case 'reset':
+        request = this.auth.resetPassword(value.token, value.password);
+        break;
+      default:
+        this.auth
+          .login(value.email, value.password)
+          .pipe(finalize(() => this.busy.set(false)))
+          .subscribe({
+            next: () => void this.router.navigate(['/account']),
+            error: (error: unknown) => this.error.set(this.auth.handleError(error)),
+          });
+        return;
+    }
+    request.pipe(finalize(() => this.busy.set(false))).subscribe({
+      next: () => this.success.set(this.successMessage()),
+      error: (error: unknown) => this.error.set(this.auth.handleError(error)),
+    });
+  }
+
+  protected resend(): void {
+    this.busy.set(true);
+    this.auth
+      .resendVerification(this.form.controls.email.value)
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: () =>
+          this.success.set(
+            $localize`:@@verificationGeneric:If the account is eligible, a new email is on its way.`,
+          ),
+        error: (error: unknown) => this.error.set(this.auth.handleError(error)),
+      });
+  }
+
+  private successMessage(): string {
+    switch (this.mode) {
+      case 'register':
+        return $localize`:@@registrationAccepted:Check your email to finish registration.`;
+      case 'verify':
+        return $localize`:@@verificationComplete:Email verified. You can now sign in.`;
+      case 'forgot':
+        return $localize`:@@resetGeneric:If the account is eligible, reset instructions are on their way.`;
+      case 'reset':
+        return $localize`:@@resetComplete:Password updated. Sign in with your new password.`;
+      default:
+        return '';
+    }
+  }
+}

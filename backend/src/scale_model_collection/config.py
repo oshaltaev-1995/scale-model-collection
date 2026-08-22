@@ -2,9 +2,10 @@
 
 from enum import StrEnum
 from functools import lru_cache
+from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import AnyHttpUrl, SecretStr, model_validator
+from pydantic import AnyHttpUrl, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -34,11 +35,38 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     log_json: bool | None = None
 
-    # Approved Phase 1 security policy boundaries. No auth behavior is implemented here.
-    session_cookie_name: str = "__Host-smc-session"
-    session_idle_days: int = 14
-    session_absolute_days: int = 30
+    # Approved Phase 1 identity and security controls.
+    session_cookie_name: str = "smc-session"
+    session_idle_days: int = Field(default=14, ge=1)
+    session_absolute_days: int = Field(default=30, ge=1)
+    session_last_seen_throttle_seconds: int = Field(default=300, ge=0)
     csrf_header_name: str = "X-XSRF-TOKEN"
+    csrf_cookie_name: str = "XSRF-TOKEN"
+    csrf_signing_secret: SecretStr = SecretStr("local-test-only-csrf-secret-change-me")
+    verification_ttl_hours: int = Field(default=24, ge=1)
+    reset_ttl_minutes: int = Field(default=60, ge=1)
+    argon2_memory_kib: int = Field(default=65_536, ge=19_456)
+    argon2_time_cost: int = Field(default=3, ge=2)
+    argon2_parallelism: int = Field(default=4, ge=1)
+    auth_rate_limit_count: int = Field(default=10, ge=1)
+    auth_rate_limit_window_seconds: int = Field(default=900, ge=60)
+
+    # Auth-email queue and provider-neutral adapter.
+    process_role: Literal["api", "worker"] = "api"
+    email_provider: Literal["file", "brevo"] = "file"
+    email_api_key: SecretStr | None = None
+    email_sender_address: str | None = None
+    email_sender_name: str = "Scale Model Collection"
+    email_verification_template_en: int | None = None
+    email_verification_template_ru: int | None = None
+    email_reset_template_en: int | None = None
+    email_reset_template_ru: int | None = None
+    email_payload_key: SecretStr = SecretStr("bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=")
+    email_file_directory: str = "/tmp/smc-dev-emails"  # noqa: S108 - local-only fake inbox
+    worker_id: str = "worker-local"
+    worker_poll_seconds: float = Field(default=1.0, ge=0.05)
+    worker_lease_seconds: int = Field(default=300, ge=10)
+    worker_max_attempts: int = Field(default=6, ge=1, le=20)
 
     # Provider-neutral future boundaries. These are optional until their modules exist.
     s3_endpoint_url: AnyHttpUrl | None = None
@@ -46,8 +74,6 @@ class Settings(BaseSettings):
     s3_bucket: str | None = None
     s3_access_key: SecretStr | None = None
     s3_secret_key: SecretStr | None = None
-    email_provider: str | None = None
-    email_api_key: SecretStr | None = None
     email_sending_domain: str | None = None
 
     @model_validator(mode="after")
@@ -69,6 +95,27 @@ class Settings(BaseSettings):
                 raise ValueError("staging and production public URLs must use HTTPS")
             if not parsed_database.password or "change-me" in parsed_database.password.lower():
                 raise ValueError("non-local database credentials must be supplied securely")
+            if not self.session_cookie_name.startswith("__Host-"):
+                raise ValueError("staging and production session cookies must use __Host-")
+            if "change-me" in self.csrf_signing_secret.get_secret_value():
+                raise ValueError("a non-placeholder CSRF signing secret is required")
+            if self.email_payload_key.get_secret_value() == (
+                "bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE="
+            ):
+                raise ValueError("a non-placeholder email payload key is required")
+            if self.process_role == "worker" and self.email_provider == "file":
+                raise ValueError("the file email adapter is forbidden outside local/test")
+            if self.process_role == "worker" and self.email_provider == "brevo":
+                brevo_required = (
+                    self.email_api_key,
+                    self.email_sender_address,
+                    self.email_verification_template_en,
+                    self.email_verification_template_ru,
+                    self.email_reset_template_en,
+                    self.email_reset_template_ru,
+                )
+                if any(value is None for value in brevo_required):
+                    raise ValueError("Brevo key, sender, and RU/EN templates are required")
 
         if self.environment is RuntimeEnvironment.PRODUCTION:
             if parsed_database.hostname in {None, "localhost", "127.0.0.1", "::1"}:
@@ -80,6 +127,10 @@ class Settings(BaseSettings):
                 RuntimeEnvironment.PRODUCTION,
             }
         return self
+
+    @property
+    def secure_cookies(self) -> bool:
+        return self.environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}
 
 
 @lru_cache(maxsize=1)

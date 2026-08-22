@@ -1,0 +1,300 @@
+"""PostgreSQL durable queue with short claims, renewable fenced leases, and retries."""
+
+import asyncio
+import logging
+import random
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from typing import Any, cast
+from uuid import UUID, uuid4
+
+from sqlalchemy import CursorResult, and_, func, or_, select, update
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy.sql.elements import ColumnElement
+
+from scale_model_collection.config import Settings
+from scale_model_collection.email import (
+    AmbiguousEmailError,
+    EmailCommand,
+    EmailService,
+    PermanentEmailError,
+    TransientEmailError,
+)
+from scale_model_collection.models import BackgroundJob, JobStatus
+from scale_model_collection.security import decrypt_job_payload
+
+LOGGER = logging.getLogger("scale_model_collection.worker")
+RETRY_DELAYS_SECONDS = (60, 300, 1_800, 7_200, 28_800)
+
+
+@dataclass(frozen=True)
+class ClaimedJob:
+    id: UUID
+    kind: str
+    payload_encrypted: bytes
+    lease_token: UUID
+    attempts: int
+    first_attempted_at: datetime
+    claimed_at: datetime
+
+
+async def database_now(session: AsyncSession) -> datetime:
+    """Use PostgreSQL's wall clock for every lease and retry scheduling decision."""
+
+    value = await session.scalar(select(func.clock_timestamp()))
+    if not isinstance(value, datetime):
+        raise RuntimeError("PostgreSQL did not return a timestamp")
+    return value
+
+
+async def claim_job(
+    session: AsyncSession, *, worker_id: str, lease_seconds: int
+) -> ClaimedJob | None:
+    """Claim one due/reclaimable job without holding a lock during processing."""
+
+    now = await database_now(session)
+    statement = (
+        select(BackgroundJob)
+        .where(
+            or_(
+                and_(
+                    BackgroundJob.status.in_([JobStatus.QUEUED, JobStatus.RETRY_WAIT]),
+                    BackgroundJob.run_after <= now,
+                ),
+                and_(
+                    BackgroundJob.status == JobStatus.RUNNING,
+                    BackgroundJob.lease_expires_at < now,
+                ),
+            )
+        )
+        .order_by(BackgroundJob.run_after, BackgroundJob.created_at, BackgroundJob.id)
+        .with_for_update(skip_locked=True)
+        .limit(1)
+    )
+    job = (await session.execute(statement)).scalar_one_or_none()
+    if job is None:
+        return None
+    token = uuid4()
+    job.status = JobStatus.RUNNING
+    job.attempts += 1
+    job.lease_owner = worker_id
+    job.lease_token = token
+    job.lease_expires_at = now + timedelta(seconds=lease_seconds)
+    if job.first_attempted_at is None:
+        job.first_attempted_at = now
+    await session.flush()
+    if job.payload_encrypted is None:
+        raise RuntimeError("runnable job has no payload")
+    return ClaimedJob(
+        id=job.id,
+        kind=job.kind,
+        payload_encrypted=job.payload_encrypted,
+        lease_token=token,
+        attempts=job.attempts,
+        first_attempted_at=job.first_attempted_at,
+        claimed_at=now,
+    )
+
+
+async def renew_lease(
+    session: AsyncSession,
+    *,
+    job_id: UUID,
+    worker_id: str,
+    lease_token: UUID,
+    lease_seconds: int,
+) -> bool:
+    now = await database_now(session)
+    result = cast(
+        CursorResult[Any],
+        await session.execute(
+            update(BackgroundJob)
+            .where(
+                BackgroundJob.id == job_id,
+                BackgroundJob.status == JobStatus.RUNNING,
+                BackgroundJob.lease_owner == worker_id,
+                BackgroundJob.lease_token == lease_token,
+            )
+            .values(lease_expires_at=now + timedelta(seconds=lease_seconds))
+        ),
+    )
+    return result.rowcount == 1
+
+
+def _fenced_job(job: ClaimedJob, worker_id: str) -> ColumnElement[bool]:
+    return and_(
+        BackgroundJob.id == job.id,
+        BackgroundJob.status == JobStatus.RUNNING,
+        BackgroundJob.lease_owner == worker_id,
+        BackgroundJob.lease_token == job.lease_token,
+    )
+
+
+async def complete_job(
+    session: AsyncSession, *, job: ClaimedJob, worker_id: str, provider_message_id: str
+) -> bool:
+    now = await database_now(session)
+    result = cast(
+        CursorResult[Any],
+        await session.execute(
+            update(BackgroundJob)
+            .where(_fenced_job(job, worker_id))
+            .values(
+                status=JobStatus.SUCCEEDED,
+                provider_message_id=provider_message_id,
+                completed_at=now,
+                payload_encrypted=None,
+                lease_owner=None,
+                lease_token=None,
+                lease_expires_at=None,
+                last_error_summary=None,
+            )
+        ),
+    )
+    return result.rowcount == 1
+
+
+async def fail_job(
+    session: AsyncSession,
+    *,
+    job: ClaimedJob,
+    worker_id: str,
+    summary: str,
+    permanent: bool,
+    max_attempts: int,
+    retry_after_seconds: int | None = None,
+) -> bool:
+    now = await database_now(session)
+    dead = permanent or job.attempts >= max_attempts
+    delay_index = min(max(job.attempts - 1, 0), len(RETRY_DELAYS_SECONDS) - 1)
+    jittered = (
+        min(retry_after_seconds, 86_400)
+        if retry_after_seconds is not None
+        else RETRY_DELAYS_SECONDS[delay_index] * random.random()  # noqa: S311
+    )
+    values: dict[str, object] = {
+        "status": JobStatus.DEAD if dead else JobStatus.RETRY_WAIT,
+        "run_after": now + timedelta(seconds=jittered),
+        "last_error_summary": summary[:500],
+        "lease_owner": None,
+        "lease_token": None,
+        "lease_expires_at": None,
+    }
+    if dead:
+        values.update(completed_at=now, payload_encrypted=None)
+    result = cast(
+        CursorResult[Any],
+        await session.execute(
+            update(BackgroundJob).where(_fenced_job(job, worker_id)).values(**values)
+        ),
+    )
+    return result.rowcount == 1
+
+
+class Worker:
+    def __init__(
+        self,
+        sessions: async_sessionmaker[AsyncSession],
+        settings: Settings,
+        email_service: EmailService,
+    ) -> None:
+        self.sessions = sessions
+        self.settings = settings
+        self.email_service = email_service
+
+    async def run_once(self) -> bool:
+        async with self.sessions.begin() as session:
+            job = await claim_job(
+                session,
+                worker_id=self.settings.worker_id,
+                lease_seconds=self.settings.worker_lease_seconds,
+            )
+        if job is None:
+            return False
+        try:
+            payload = decrypt_job_payload(
+                job.payload_encrypted, job_id=str(job.id), settings=self.settings
+            )
+            expires_at = datetime.fromisoformat(str(payload["expires_at"]))
+            if expires_at.tzinfo is None or expires_at <= job.claimed_at:
+                raise PermanentEmailError("authentication email intent expired")
+            command = EmailCommand(
+                intent_id=job.id,
+                recipient=str(payload["recipient"]),
+                locale=str(payload["locale"]),
+                link=str(payload["link"]),
+            )
+            if job.kind == "send_verification_email":
+                provider_id = await self.email_service.send_verification_email(command)
+            elif job.kind == "send_password_reset_email":
+                provider_id = await self.email_service.send_password_reset_email(command)
+            else:
+                raise PermanentEmailError("unsupported Phase 1 job kind")
+        except PermanentEmailError as exc:
+            await self._fail(job, str(exc), permanent=True)
+        except AmbiguousEmailError:
+            # Never expose provider details or claim exactly-once delivery. A retry keeps the
+            # stable intent key; exhausted/late work becomes operator-visible dead state.
+            outside_provider_window = job.claimed_at - job.first_attempted_at >= timedelta(
+                minutes=25
+            )
+            await self._fail(
+                job,
+                "email delivery outcome unknown",
+                permanent=outside_provider_window,
+            )
+        except TransientEmailError as exc:
+            await self._fail(
+                job,
+                str(exc),
+                permanent=False,
+                retry_after_seconds=exc.retry_after_seconds,
+            )
+        except OSError as exc:
+            await self._fail(job, str(exc), permanent=False)
+        except Exception:
+            LOGGER.exception("job handler failed", extra={"job_id": str(job.id)})
+            await self._fail(job, "unexpected handler failure", permanent=False)
+        else:
+            async with self.sessions.begin() as session:
+                if not await complete_job(
+                    session,
+                    job=job,
+                    worker_id=self.settings.worker_id,
+                    provider_message_id=provider_id,
+                ):
+                    LOGGER.warning(
+                        "stale worker could not complete job", extra={"job_id": str(job.id)}
+                    )
+        return True
+
+    async def _fail(
+        self,
+        job: ClaimedJob,
+        summary: str,
+        *,
+        permanent: bool,
+        retry_after_seconds: int | None = None,
+    ) -> None:
+        async with self.sessions.begin() as session:
+            await fail_job(
+                session,
+                job=job,
+                worker_id=self.settings.worker_id,
+                summary=summary,
+                permanent=permanent,
+                max_attempts=self.settings.worker_max_attempts,
+                retry_after_seconds=retry_after_seconds,
+            )
+
+    async def run_forever(self) -> None:
+        LOGGER.info("worker started", extra={"worker_id": self.settings.worker_id})
+        while True:
+            try:
+                worked = await self.run_once()
+            except Exception:
+                # Missing migrations or a temporary database outage must not lose queued work.
+                LOGGER.exception("worker polling failed")
+                worked = False
+            if not worked:
+                await asyncio.sleep(self.settings.worker_poll_seconds)

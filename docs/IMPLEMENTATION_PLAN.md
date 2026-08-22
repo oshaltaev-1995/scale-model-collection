@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline and authorised Phase 0. Phase 0 foundation was implemented on 2026-08-22; Phase 1 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phase 2 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -38,6 +38,7 @@ Every implemented milestone must:
 Owner accepts reconciliation
   -> Phase 0 foundation
       -> Phase 1 identity/tenant boundary
+          + auth-required PostgreSQL queue/worker/email boundary
           -> Phase 2 collections/items
               -> Phase 3 history/lifecycle/archive
                   -> Phase 4 private media
@@ -129,6 +130,8 @@ Create a reproducible, testable monorepo foundation without implementing product
 
 ## 5. Phase 1 — Identity, Sessions, and Tenant Boundary
 
+**Status: complete.** See `PHASE1_IDENTITY.md` for the implementation record and validation evidence.
+
 ### Dependencies
 
 Phase 0 complete.
@@ -136,6 +139,11 @@ Phase 0 complete.
 ### Work
 
 - user, session, verification/reset token, and audit persistence;
+- the minimum PostgreSQL durable queue, separate worker, and provider-neutral email adapter
+  required by verification and password reset;
+- auth email jobs inserted atomically with token state and processed outside request paths;
+- `FOR UPDATE SKIP LOCKED`, renewable leases, fencing, bounded retry/backoff, dead state,
+  and idempotent verification/reset handlers;
 - registration creates exactly one default `My Collection` as part of onboarding;
 - Argon2id RFC 9106 memory-constrained baseline, benchmarked/tuned without silent weakening;
 - 15–128 character password policy without composition/periodic rotation;
@@ -153,6 +161,8 @@ Phase 0 complete.
 - CSRF missing/mismatch/cross-origin rejection for every unsafe method;
 - verification/reset expiry, replay, resend invalidation, enumeration resistance;
 - two-user access suite and onboarding/default-collection concurrency.
+- competing-worker claim, expired-lease recovery, stale-fence rejection, retry/dead state,
+  and auth-email idempotency.
 
 ### Exit criteria
 
@@ -161,6 +171,8 @@ Phase 0 complete.
 - server-side tenant boundary pattern is used throughout;
 - secrets/tokens are absent from logs;
 - responsive RU/EN auth flow passes.
+- verification/reset delivery uses the durable worker boundary; API requests never send email
+  synchronously or through in-process background tasks.
 
 ## 6. Phase 2 — Multiple Collections and Personal Items
 
@@ -367,7 +379,8 @@ All previous phases complete; production providers/topology selected where requi
 
 ### Work
 
-- PostgreSQL queue concurrency, lease expiry, stale-owner fencing, retries/dead state, and admin retry;
+- harden and capacity-test the Phase 1 PostgreSQL queue across all subsequently added job kinds;
+- add audited admin inspection and eligible retry for failed/dead jobs;
 - narrow audited admin operations and enforced admin MFA;
 - daily encrypted off-server database backups and automatic result verification;
 - object-storage protection/versioning where supported;
@@ -399,4 +412,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-Execute **Phase 1 — Identity, Sessions, and Tenant Boundary** as one separately reviewed task. Implement only the approved identity/session/onboarding security slice, its first Alembic migration, the same-origin RU/EN responsive auth shell, and mandatory cross-user tests; stop at the Phase 1 exit criteria without beginning general collection-item features.
+After owner review, execute **Phase 2 — Multiple Collections and Personal Items** as a separately reviewed task. Resolve `OQ-TAX1` before final condition/value-category constraints. Implement collection management, the minimal personal-item aggregate, acquisition/packaging/custom-characteristic persistence, and mobile Quick Add; stop before Phase 3 valuations, disposition, lifecycle correction, archive/deletion, or general history UI.

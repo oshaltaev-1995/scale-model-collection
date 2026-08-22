@@ -4,7 +4,7 @@
 
 Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS without premature distributed infrastructure.
 
-Phase 0 local Docker work is technically independent of final providers, but Phase 0 is currently blocked until owner review of the reconciled documentation. Production topology is not selected until the actual VDSina VPS is measured.
+Phase 0 local Docker work is complete. Production topology is not selected until the actual VDSina VPS is measured.
 
 ## 2. Environments
 

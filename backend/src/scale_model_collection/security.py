@@ -1,0 +1,148 @@
+"""Password, opaque-token, CSRF, and sensitive-payload primitives."""
+
+import base64
+import hashlib
+import hmac
+import json
+import secrets
+import unicodedata
+from datetime import UTC, datetime
+from typing import Any
+
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from email_validator import EmailNotValidError, validate_email
+
+from scale_model_collection.config import Settings
+
+COMMON_PASSWORDS = {
+    "123456789012345",
+    "correcthorsebatterystaple",
+    "passwordpassword",
+    "qwertyqwertyqwerty",
+}
+
+
+class PasswordPolicyError(ValueError):
+    """Raised with a stable error code for a rejected password."""
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+def normalize_email(raw: str) -> str:
+    try:
+        normalized = validate_email(raw.strip(), check_deliverability=False).normalized
+    except EmailNotValidError as exc:
+        raise ValueError("AUTH_EMAIL_INVALID") from exc
+    return normalized.casefold()
+
+
+def normalize_password(raw: str, *, email: str | None = None) -> str:
+    password = unicodedata.normalize("NFC", raw)
+    length = len(password)
+    if length < 15 or length > 128:
+        raise PasswordPolicyError("AUTH_PASSWORD_LENGTH")
+    folded = password.casefold()
+    email_local = email.split("@", 1)[0].casefold() if email and "@" in email else None
+    if folded in COMMON_PASSWORDS or (
+        email_local and len(email_local) >= 4 and email_local in folded
+    ):
+        raise PasswordPolicyError("AUTH_PASSWORD_BLOCKED")
+    return password
+
+
+def password_hasher(settings: Settings) -> PasswordHasher:
+    return PasswordHasher(
+        time_cost=settings.argon2_time_cost,
+        memory_cost=settings.argon2_memory_kib,
+        parallelism=settings.argon2_parallelism,
+        hash_len=32,
+        salt_len=16,
+    )
+
+
+def hash_password(password: str, settings: Settings) -> str:
+    return password_hasher(settings).hash(password)
+
+
+def verify_password(password: str, encoded: str, settings: Settings) -> tuple[bool, str | None]:
+    hasher = password_hasher(settings)
+    normalized = unicodedata.normalize("NFC", password)
+    try:
+        hasher.verify(encoded, normalized)
+    except InvalidHashError, VerificationError, VerifyMismatchError:
+        return False, None
+    replacement = hasher.hash(normalized) if hasher.check_needs_rehash(encoded) else None
+    return True, replacement
+
+
+def generate_token() -> str:
+    return base64.urlsafe_b64encode(secrets.token_bytes(32)).rstrip(b"=").decode("ascii")
+
+
+def token_digest(token: str) -> bytes:
+    return hashlib.sha256(token.encode("utf-8")).digest()
+
+
+def constant_time_digest_matches(token: str, expected: bytes) -> bool:
+    return hmac.compare_digest(token_digest(token), expected)
+
+
+def _decode_aes_key(settings: Settings) -> bytes:
+    try:
+        key = base64.urlsafe_b64decode(settings.email_payload_key.get_secret_value())
+    except ValueError as exc:
+        raise ValueError("SMC_EMAIL_PAYLOAD_KEY must be base64url") from exc
+    if len(key) != 32:
+        raise ValueError("SMC_EMAIL_PAYLOAD_KEY must decode to exactly 32 bytes")
+    return key
+
+
+def encrypt_job_payload(payload: dict[str, Any], *, job_id: str, settings: Settings) -> bytes:
+    nonce = secrets.token_bytes(12)
+    plaintext = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    ciphertext = AESGCM(_decode_aes_key(settings)).encrypt(nonce, plaintext, job_id.encode("ascii"))
+    return b"\x01" + nonce + ciphertext
+
+
+def decrypt_job_payload(payload: bytes, *, job_id: str, settings: Settings) -> dict[str, Any]:
+    if len(payload) < 30 or payload[0] != 1:
+        raise ValueError("unsupported encrypted job payload")
+    plaintext = AESGCM(_decode_aes_key(settings)).decrypt(
+        payload[1:13], payload[13:], job_id.encode("ascii")
+    )
+    decoded = json.loads(plaintext)
+    if not isinstance(decoded, dict):
+        raise ValueError("invalid encrypted job payload")
+    return decoded
+
+
+def create_anonymous_csrf(settings: Settings, *, now: datetime | None = None) -> str:
+    issued = int((now or utcnow()).timestamp())
+    nonce = generate_token()
+    body = f"{issued}.{nonce}"
+    signature = hmac.new(
+        settings.csrf_signing_secret.get_secret_value().encode(),
+        body.encode(),
+        hashlib.sha256,
+    ).hexdigest()
+    return f"{body}.{signature}"
+
+
+def validate_anonymous_csrf(token: str, settings: Settings, *, now: datetime | None = None) -> bool:
+    try:
+        issued_text, nonce, signature = token.split(".", 2)
+        issued = int(issued_text)
+    except ValueError, AttributeError:
+        return False
+    body = f"{issued}.{nonce}"
+    expected = hmac.new(
+        settings.csrf_signing_secret.get_secret_value().encode(),
+        body.encode(),
+        hashlib.sha256,
+    ).hexdigest()
+    age = int((now or utcnow()).timestamp()) - issued
+    return 0 <= age <= 3600 and hmac.compare_digest(signature, expected)

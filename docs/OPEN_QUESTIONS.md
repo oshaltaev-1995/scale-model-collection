@@ -4,7 +4,7 @@
 
 This register contains only decisions that remain unresolved after the owner-decision reconciliation of 2026-08-21. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
 
-None of these questions blocks local Phase 0 foundation work in principle. Phase 0 remains paused until the product owner reviews and accepts the reconciled documentation set. Production and public/commercial launch gates remain blocked where stated below.
+None of these questions blocked completed Phases 0 or 1. Production, affected feature design, and public/commercial launch gates remain blocked where stated below.
 
 ## OQ-UX1 — Should a disposition automatically archive an item?
 
@@ -56,11 +56,11 @@ These choices affect isolation, capacity, data location, recovery procedures, em
 
 ### Recommendation, not a decision
 
-Measure the existing VDSina VPS during Phase 0, then select the smallest topology that satisfies documented capacity, isolation, backup, and restore criteria. Keep application interfaces provider-neutral. Do not add Redis, RabbitMQ, Kubernetes, or microservices for MVP.
+Before selecting production topology, measure the existing VDSina VPS and choose the smallest topology that satisfies documented capacity, isolation, backup, and restore criteria. Keep application interfaces provider-neutral. Do not add Redis, RabbitMQ, Kubernetes, or microservices for MVP.
 
 ### Gate
 
-This question does not block local Docker work. It blocks final production topology, provider-specific configuration, and external launch readiness.
+This question does not block local Docker or the provider-neutral Phase 1 email adapter. It blocks final production topology, provider-specific configuration, and external launch readiness.
 
 ## OQ-LEGAL1 — What final legal/privacy policy applies to public or commercial launch?
 

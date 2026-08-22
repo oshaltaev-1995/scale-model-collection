@@ -96,7 +96,7 @@ Post-MVP, a `CollectionItem` may optionally reference one `CatalogRelease`. The 
 
 ### Onboard and organise
 
-The user verifies an account and receives a default `My Collection`. They may rename it or create collections such as those organised by scale, series, geography, or theme, and can select a different default.
+Registration atomically creates a pending account and default `My Collection`; verification activates the account. The user may later rename it or create collections such as those organised by scale, series, geography, or theme, and can select a different default.
 
 ### Quick Add on mobile
 

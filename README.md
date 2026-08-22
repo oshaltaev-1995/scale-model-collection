@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phase 0 foundation is implemented. It contains application/test/configuration infrastructure only—no authentication, persistence models, or collection features. Phase 1 must be separately reviewed and requested.
+Phase 1 identity, sessions, tenant boundary, and the minimum durable auth-email worker are implemented. General collection management and `CollectionItem` features have not started.
 
 ## Quick start with Docker
 
@@ -27,6 +27,7 @@ Useful commands:
 ```bash
 make logs       # follow all service logs
 make migrate    # upgrade the local database to Alembic head
+make worker-once # process one due auth-email job for diagnostics
 make stop       # stop containers and preserve data
 make reset-local # delete containers and the local PostgreSQL volume
 ```
@@ -72,7 +73,11 @@ docker compose exec backend uv run alembic current
 docker compose exec backend uv run alembic upgrade head
 ```
 
-Phase 0 deliberately has no schema revision. Phase 1 will create the first reviewed migration. See [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md) for design and validation details.
+Phase 0 deliberately had no schema revision. See [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md) for its design and validation details.
+Phase 1 migration `20260822_0001` creates only identity, onboarding collection, session,
+token, audit, rate-limit, and background-job tables. The `worker` Compose service writes
+local fake-email previews to `/tmp/smc-dev-emails` inside its container; it never logs raw
+verification/reset links. See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
 
 ## Repository map
 
@@ -96,6 +101,7 @@ Start documentation review with:
 - [`docs/DATASET_OBSERVATIONS.md`](docs/DATASET_OBSERVATIONS.md)
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 - [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md)
+- [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

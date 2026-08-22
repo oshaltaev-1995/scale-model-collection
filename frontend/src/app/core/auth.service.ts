@@ -1,0 +1,118 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, Observable, of, tap } from 'rxjs';
+
+import { API_BASE_URL } from './api-base-url';
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  preferred_locale: 'en' | 'ru';
+  preferred_currency: string;
+  status: string;
+  default_collection_id: string;
+  default_collection_name: string;
+}
+
+interface StatusResponse {
+  code: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly apiBase = inject(API_BASE_URL);
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  readonly user = signal<AuthUser | null>(null);
+  readonly initialized = signal(false);
+
+  initialize(): void {
+    this.bootstrapCsrf()
+      .pipe(
+        catchError(() => of({ code: 'AUTH_CSRF_UNAVAILABLE' })),
+        tap(() => this.loadCurrentUser()),
+      )
+      .subscribe();
+  }
+
+  bootstrapCsrf(): Observable<StatusResponse> {
+    return this.http.get<StatusResponse>(`${this.apiBase}/auth/csrf`);
+  }
+
+  loadCurrentUser(): void {
+    this.http
+      .get<AuthUser>(`${this.apiBase}/auth/me`)
+      .pipe(
+        catchError(() => of(null)),
+        tap((user) => {
+          this.user.set(user);
+          this.initialized.set(true);
+        }),
+      )
+      .subscribe();
+  }
+
+  register(input: {
+    email: string;
+    password: string;
+    preferred_locale: 'en' | 'ru';
+    preferred_currency: string;
+  }): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/register`, input);
+  }
+
+  verifyEmail(token: string): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/verify-email`, { token });
+  }
+
+  resendVerification(email: string): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/resend-verification`, { email });
+  }
+
+  login(email: string, password: string): Observable<AuthUser> {
+    return this.http
+      .post<AuthUser>(`${this.apiBase}/auth/login`, { email, password })
+      .pipe(tap((user) => this.user.set(user)));
+  }
+
+  requestPasswordReset(email: string): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/request-password-reset`, { email });
+  }
+
+  resetPassword(token: string, password: string): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/reset-password`, {
+      token,
+      password,
+    });
+  }
+
+  logout(): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/logout`, {}).pipe(
+      tap(() => {
+        this.user.set(null);
+        void this.router.navigate(['/login']);
+      }),
+    );
+  }
+
+  handleError(error: unknown): string {
+    const code =
+      error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'
+        ? error.error.detail.code
+        : 'AUTH_UNAVAILABLE';
+    const messages: Record<string, string> = {
+      AUTH_INVALID_CREDENTIALS: $localize`:@@errorInvalidCredentials:Email or password is incorrect.`,
+      AUTH_EMAIL_NOT_VERIFIED: $localize`:@@errorEmailNotVerified:Verify your email before signing in.`,
+      AUTH_ACCOUNT_DISABLED: $localize`:@@errorAccountDisabled:This account is unavailable.`,
+      AUTH_PASSWORD_LENGTH: $localize`:@@errorPasswordLength:Use 15 to 128 characters.`,
+      AUTH_PASSWORD_BLOCKED: $localize`:@@errorPasswordBlocked:Choose a less predictable password.`,
+      AUTH_TOKEN_EXPIRED: $localize`:@@errorTokenExpired:This link has expired. Request a new one.`,
+      AUTH_TOKEN_INVALID: $localize`:@@errorTokenInvalid:This link is invalid or has already been used.`,
+      AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,
+      AUTH_RATE_LIMITED: $localize`:@@errorRateLimited:Too many attempts. Please wait and try again.`,
+      AUTH_UNAVAILABLE: $localize`:@@errorUnavailable:We could not complete the request. Try again.`,
+    };
+    return messages[code] ?? messages['AUTH_UNAVAILABLE'];
+  }
+}

@@ -1,0 +1,20 @@
+<section class="account-card">
+  @if (auth.user(); as user) {
+    <p class="eyebrow" i18n="@@accountEyebrow">Account ready</p>
+    <h1 i18n="@@accountTitle">You are securely signed in</h1>
+    <p>
+      <span i18n="@@accountEmail">Email:</span> <strong>{{ user.email }}</strong>
+    </p>
+    <div class="collection-proof">
+      <span i18n="@@defaultCollectionLabel">Default collection</span>
+      <strong>{{ collectionName() }}</strong>
+    </div>
+    <p class="scope-note" i18n="@@phaseOneScope">
+      Phase 1 confirms onboarding and the tenant boundary. Collection management begins in the next
+      reviewed phase.
+    </p>
+  } @else {
+    <p i18n="@@sessionChecking">Checking your secure session…</p>
+    <a routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+  }
+</section>

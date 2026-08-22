@@ -19,80 +19,418 @@
         </context-group>
         <note priority="1" from="description">Language switcher label</note>
       </trans-unit>
-      <trans-unit id="9122549121421447085" datatype="html">
-        <source>Phase 0</source>
+      <trans-unit id="navAccount" datatype="html">
+        <source>Account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">7,8</context>
         </context-group>
-        <note priority="1" from="description">Current implementation phase</note>
-        <note priority="1" from="meaning">Phase label</note>
       </trans-unit>
-      <trans-unit id="5691617104718442360" datatype="html">
-        <source> A dependable foundation for your collection </source>
+      <trans-unit id="navLogout" datatype="html">
+        <source> Log out </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">16,18</context>
+          <context context-type="linenumber">9,11</context>
         </context-group>
-        <note priority="1" from="description">Main heading on the foundation shell</note>
-        <note priority="1" from="meaning">Foundation title</note>
       </trans-unit>
-      <trans-unit id="2730404083763538912" datatype="html">
-        <source> The responsive application shell, API boundary, localization, and test harness are ready. Collection features begin in the next reviewed phase. </source>
+      <trans-unit id="navLogin" datatype="html">
+        <source>Log in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">19,23</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
-        <note priority="1" from="description">Explains what this non-product shell represents</note>
-        <note priority="1" from="meaning">Foundation summary</note>
       </trans-unit>
-      <trans-unit id="8389575593736476572" datatype="html">
-        <source>API status:</source>
+      <trans-unit id="navRegister" datatype="html">
+        <source>Register</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">24,25</context>
+          <context context-type="linenumber">13,15</context>
         </context-group>
-        <note priority="1" from="description">API status label</note>
       </trans-unit>
-      <trans-unit id="8412870208077922475" datatype="html">
-        <source>Checking…</source>
+      <trans-unit id="accountEyebrow" datatype="html">
+        <source>Account ready</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">27,29</context>
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">3,4</context>
         </context-group>
-        <note priority="1" from="description">Health status checking</note>
       </trans-unit>
-      <trans-unit id="6423210280939340786" datatype="html">
-        <source>Ready</source>
+      <trans-unit id="accountTitle" datatype="html">
+        <source>You are securely signed in</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">30,32</context>
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">4,6</context>
         </context-group>
-        <note priority="1" from="description">Health status ready</note>
       </trans-unit>
-      <trans-unit id="5643561794785412000" datatype="html">
-        <source>Unavailable</source>
+      <trans-unit id="accountEmail" datatype="html">
+        <source>Email:</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">33,35</context>
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">6</context>
         </context-group>
-        <note priority="1" from="description">Health status unavailable</note>
       </trans-unit>
-      <trans-unit id="9200874308594552657" datatype="html">
-        <source>Not checked</source>
+      <trans-unit id="defaultCollectionLabel" datatype="html">
+        <source>Default collection</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
-        <note priority="1" from="description">Health status unchecked</note>
       </trans-unit>
-      <trans-unit id="587927071464075591" datatype="html">
-        <source>Check API</source>
+      <trans-unit id="phaseOneScope" datatype="html">
+        <source> Phase 1 confirms onboarding and the tenant boundary. Collection management begins in the next reviewed phase. </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">13,16</context>
         </context-group>
-        <note priority="1" from="description">Check API action</note>
+      </trans-unit>
+      <trans-unit id="sessionChecking" datatype="html">
+        <source>Checking your secure session…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">17,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="returnLogin" datatype="html">
+        <source>Return to sign in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">18,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="defaultCollectionName" datatype="html">
+        <source>My Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerEyebrow" datatype="html">
+        <source>Create account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerTitle" datatype="html">
+        <source>Start your private collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerIntro" datatype="html">
+        <source> Only an email and a strong password are needed. We create your default collection automatically. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verifyEyebrow" datatype="html">
+        <source>Email verification</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verifyTitle" datatype="html">
+        <source>Confirm your email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verifyIntro" datatype="html">
+        <source>Use the secure token from your latest verification email.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">14,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forgotEyebrow" datatype="html">
+        <source>Account recovery</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">17,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forgotTitle" datatype="html">
+        <source>Reset your password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forgotIntro" datatype="html">
+        <source>We will send instructions if the account is eligible.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newPasswordEyebrow" datatype="html">
+        <source>Account recovery</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newPasswordTitle" datatype="html">
+        <source>Choose a new password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newPasswordIntro" datatype="html">
+        <source> Use 15 to 128 characters. Your existing sessions will be revoked. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">25,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginEyebrow" datatype="html">
+        <source>Welcome back</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginTitle" datatype="html">
+        <source>Sign in to your collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginIntro" datatype="html">
+        <source>Your collection and account data stay private by default.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">31,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="emailLabel" datatype="html">
+        <source>Email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordLabel" datatype="html">
+        <source>Password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordHint" datatype="html">
+        <source> 15–128 characters; no forced symbol or uppercase rules. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">59,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="languageLabel" datatype="html">
+        <source>Language</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="currencyLabel" datatype="html">
+        <source>Preferred currency</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tokenLabel" datatype="html">
+        <source>Secure token</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">73,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerAction" datatype="html">
+        <source>Create account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">87,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verifyAction" datatype="html">
+        <source>Verify email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">90,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forgotAction" datatype="html">
+        <source>Send reset instructions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">93,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resetAction" datatype="html">
+        <source>Update password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">96,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loginAction" datatype="html">
+        <source>Sign in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">99,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resendEmailLabel" datatype="html">
+        <source>Need a new link? Enter your email</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">107,109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resendAction" datatype="html">
+        <source> Resend verification </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountLinksLabel" datatype="html">
+        <source>Account links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="haveAccount" datatype="html">
+        <source>Already registered? Sign in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">128,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="needAccount" datatype="html">
+        <source>Create an account</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">131,132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="forgotLink" datatype="html">
+        <source>Forgot password?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
+          <context context-type="linenumber">132,135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verificationGeneric" datatype="html">
+        <source>If the account is eligible, a new email is on its way.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registrationAccepted" datatype="html">
+        <source>Check your email to finish registration.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="verificationComplete" datatype="html">
+        <source>Email verified. You can now sign in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resetGeneric" datatype="html">
+        <source>If the account is eligible, reset instructions are on their way.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="resetComplete" datatype="html">
+        <source>Password updated. Sign in with your new password.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/auth-page.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorInvalidCredentials" datatype="html">
+        <source>Email or password is incorrect.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorEmailNotVerified" datatype="html">
+        <source>Verify your email before signing in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorAccountDisabled" datatype="html">
+        <source>This account is unavailable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorPasswordLength" datatype="html">
+        <source>Use 15 to 128 characters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorPasswordBlocked" datatype="html">
+        <source>Choose a less predictable password.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorTokenExpired" datatype="html">
+        <source>This link has expired. Request a new one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorTokenInvalid" datatype="html">
+        <source>This link is invalid or has already been used.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorCsrf" datatype="html">
+        <source>Your security token expired. Refresh and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">112</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorRateLimited" datatype="html">
+        <source>Too many attempts. Please wait and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="errorUnavailable" datatype="html">
+        <source>We could not complete the request. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/auth.service.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
       </trans-unit>
     </body>
   </file>

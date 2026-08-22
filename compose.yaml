@@ -20,6 +20,7 @@ services:
     networks: [application]
 
   backend:
+    image: scale-model-collection-backend:local
     build:
       context: backend
       dockerfile: ../infra/docker/backend.Dockerfile
@@ -30,6 +31,9 @@ services:
       SMC_LOG_JSON: ${SMC_LOG_JSON:-false}
       SMC_LOG_LEVEL: ${SMC_LOG_LEVEL:-INFO}
       SMC_PUBLIC_APP_URL: ${SMC_PUBLIC_APP_URL:-http://localhost:4200}
+      SMC_SESSION_COOKIE_NAME: ${SMC_SESSION_COOKIE_NAME:-smc-session}
+      SMC_CSRF_SIGNING_SECRET: ${SMC_CSRF_SIGNING_SECRET:?Set the local CSRF secret in .env}
+      SMC_EMAIL_PAYLOAD_KEY: ${SMC_EMAIL_PAYLOAD_KEY:?Set the local email payload key in .env}
     command:
       - uv
       - run
@@ -59,6 +63,35 @@ services:
       timeout: 3s
       retries: 10
       start_period: 10s
+    networks: [application]
+
+  worker:
+    image: scale-model-collection-backend:local
+    environment:
+      SMC_DATABASE_URL: ${SMC_DATABASE_URL:?Set SMC_DATABASE_URL in .env}
+      SMC_ENVIRONMENT: ${SMC_ENVIRONMENT:-local}
+      SMC_LOG_JSON: ${SMC_LOG_JSON:-false}
+      SMC_LOG_LEVEL: ${SMC_LOG_LEVEL:-INFO}
+      SMC_PUBLIC_APP_URL: ${SMC_PUBLIC_APP_URL:-http://localhost:4200}
+      SMC_PROCESS_ROLE: worker
+      SMC_CSRF_SIGNING_SECRET: ${SMC_CSRF_SIGNING_SECRET:?Set the local CSRF secret in .env}
+      SMC_EMAIL_PROVIDER: ${SMC_EMAIL_PROVIDER:-file}
+      SMC_EMAIL_PAYLOAD_KEY: ${SMC_EMAIL_PAYLOAD_KEY:?Set the local email payload key in .env}
+      SMC_EMAIL_FILE_DIRECTORY: ${SMC_EMAIL_FILE_DIRECTORY:-/tmp/smc-dev-emails}
+      SMC_WORKER_ID: ${SMC_WORKER_ID:-worker-local}
+      SMC_WORKER_POLL_SECONDS: ${SMC_WORKER_POLL_SECONDS:-1}
+      SMC_WORKER_LEASE_SECONDS: ${SMC_WORKER_LEASE_SECONDS:-300}
+      SMC_WORKER_MAX_ATTEMPTS: ${SMC_WORKER_MAX_ATTEMPTS:-6}
+    command: ["uv", "run", "python", "-m", "scale_model_collection.worker"]
+    init: true
+    volumes:
+      - ./backend:/app
+      - backend-venv:/app/.venv
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
     networks: [application]
 
   frontend:

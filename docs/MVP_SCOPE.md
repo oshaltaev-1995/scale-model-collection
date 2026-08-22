@@ -165,7 +165,7 @@ The disposition/archive UX choice remains open; implementation cannot silently c
 
 ## 5. Core Workflows
 
-1. Register → verify email → default collection created → authenticated session.
+1. Register → pending account and default collection created atomically → verify email → login session.
 2. Quick Add → selected/default collection + name → owned curated item.
 3. Import → map → preview → approve immutable operation → exactly-once atomic apply.
 4. Add documentation → acquisition/packaging/photos/valuation/custom history.
@@ -185,7 +185,7 @@ Before Phase 0 begins:
 - remaining open questions are acknowledged and assigned to their feature/launch gates;
 - no application code is created by the reconciliation task.
 
-**Current status: BLOCKED pending owner review.**
+**Current status: SATISFIED.** Phase 0 was approved and completed on 2026-08-22.
 
 ### Gate B — Phase 0 foundation
 
@@ -206,6 +206,9 @@ No product feature coding belongs in Gate B.
 - exact session, cookie, CSRF, password, token, rate-limit, and tenant-boundary controls pass tests;
 - security-sensitive revocation works;
 - no secrets or credential material are logged.
+
+**Current status: SATISFIED.** Phase 1 implements and tests this gate; private-beta
+deployment still depends on the later operational gates.
 
 ### Gate D — Private media
 
@@ -253,4 +256,4 @@ At minimum, automated or documented acceptance verifies:
 
 ## 8. Scope Control
 
-Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phase 0 does not begin automatically after this reconciliation; it begins only after owner review.
+Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phase 0 is complete; each later phase still requires explicit review and approval.

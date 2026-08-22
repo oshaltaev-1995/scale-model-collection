@@ -1,4 +1,4 @@
-.PHONY: up stop reset-local logs migrate backend-check frontend-check check
+.PHONY: up stop reset-local logs migrate worker-once backend-check frontend-check check
 
 up:
 	docker compose up --build --detach
@@ -15,6 +15,9 @@ logs:
 
 migrate:
 	docker compose exec backend uv run alembic upgrade head
+
+worker-once:
+	docker compose exec worker uv run python -c "import asyncio; from scale_model_collection.config import get_settings; from scale_model_collection.database import Database; from scale_model_collection.email import build_email_service; from scale_model_collection.jobs import Worker; s=get_settings(); d=Database(s.database_url.get_secret_value()); asyncio.run(Worker(d.sessions,s,build_email_service(s)).run_once())"
 
 backend-check:
 	uv sync --directory backend --locked

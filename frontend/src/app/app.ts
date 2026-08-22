@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { HealthStatusService } from './core/health-status.service';
+import { AuthService } from './core/auth.service';
 
 @Component({
   imports: [RouterLink, RouterOutlet],
@@ -9,6 +9,14 @@ import { HealthStatusService } from './core/health-status.service';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly health = inject(HealthStatusService);
+export class App implements OnInit {
+  protected readonly auth = inject(AuthService);
+
+  ngOnInit(): void {
+    this.auth.initialize();
+  }
+
+  protected logout(): void {
+    this.auth.logout().subscribe();
+  }
 }

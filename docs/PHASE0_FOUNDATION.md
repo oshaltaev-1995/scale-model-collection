@@ -31,7 +31,7 @@ The lockfiles, container base-image tags, and CI runtime inputs record these cho
 - `backend/tests/unit/` isolates application contracts; `backend/tests/integration/` uses real PostgreSQL and contains the mandatory two-owner positive/cross-owner API regression pattern.
 - `frontend/src/app/` contains only the responsive smoke shell and health-client boundary.
 - Angular's built-in localization produces English and Russian bundles from stable source messages. No business-state translations exist yet.
-- `compose.yaml` runs `frontend`, `backend`, and `postgres` on a private Docker network with persistent database data. A worker is deliberately absent.
+- `compose.yaml` initially ran `frontend`, `backend`, and `postgres` on a private Docker network with persistent database data. Phase 1 adds the separately approved auth-email worker and queue boundary.
 - `.github/workflows/ci.yml` reproduces formatting, lint, type, unit, integration, migration, localized production-build, responsive EN/RU browser-smoke, dependency-audit, link, Compose, and container-build checks.
 
 No application user, session, collection, item, business table, provider integration, job, or product screen is part of this phase.
@@ -46,7 +46,7 @@ Phase 1-approved session/CSRF values and future provider-neutral S3/email settin
 
 - `GET /health/live` proves only that the API process can answer.
 - `GET /health/ready` checks the PostgreSQL connection and returns a non-sensitive 503 response when unavailable.
-- A future worker is a separate process built from the backend codebase and PostgreSQL queue infrastructure. When introduced, it must publish a bounded-interval heartbeat and expose stale-heartbeat detection to operations; it must not pretend liveness implies job-processing readiness. The queue schema and worker process belong to their approved later phase.
+- The Phase 1 worker is a separate process built from the backend codebase and PostgreSQL queue infrastructure because verification and password reset require durable email delivery. Bounded heartbeat publication, stale-heartbeat detection, and queue-age/dead-job monitoring remain mandatory Phase 8 private-beta readiness work; API liveness must not be treated as worker readiness.
 
 ## Tests and tenant-isolation pattern
 
@@ -77,4 +77,4 @@ Record commands, dataset shape, concurrency, p50/p95/p99 latency, peak memory, d
 
 ## Deliberately deferred
 
-Authentication, CSRF, persistence/domain models, migrations, collection features, media, external providers, worker/queue, import/export, analytics, admin operations, deployment, and all explicitly non-MVP capabilities remain deferred to their ordered phases. Phase 1 must be separately requested; it does not begin automatically.
+At Phase 0 completion, authentication, CSRF, persistence/domain models, migrations, collection features, media, external providers, worker/queue, import/export, analytics, admin operations, deployment, and all explicitly non-MVP capabilities were deferred. Phase 1 was subsequently approved and added only its identity persistence plus the minimum auth-email queue/worker boundary; the remaining capabilities stay deferred to their documented phases.

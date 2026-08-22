@@ -25,6 +25,18 @@ nav {
   gap: 0.4rem;
 }
 
+.nav-action {
+  background: transparent;
+  border: 0;
+  color: #314a78;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+}
+
 nav a {
   color: #314a78;
   font-size: 0.875rem;
@@ -42,77 +54,19 @@ main {
   place-items: center;
 }
 
-.foundation-card {
-  background: rgb(255 255 255 / 92%);
-  border: 1px solid #d8dfeb;
-  border-radius: 1.25rem;
-  box-shadow: 0 1.5rem 4rem rgb(31 47 78 / 12%);
-  max-width: 42rem;
-  padding: clamp(1.5rem, 6vw, 4rem);
-  width: 100%;
-}
-
-.eyebrow {
-  color: #355fa8;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  margin: 0 0 0.75rem;
-  text-transform: uppercase;
-}
-
-h1 {
-  font-size: clamp(2rem, 7vw, 3.75rem);
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-  margin: 0;
-  text-wrap: balance;
-}
-
-p {
-  color: #4b5870;
-  font-size: clamp(1rem, 2vw, 1.125rem);
-  line-height: 1.65;
-}
-
-.health {
-  background: #f1f4f9;
-  border-radius: 0.75rem;
-  display: flex;
-  gap: 0.5rem;
-  margin: 1.75rem 0 1rem;
-  padding: 0.875rem 1rem;
-}
-
-.success {
-  color: #176b3a;
-}
-
-.unavailable {
-  color: #9b2c2c;
-}
-
-button {
-  background: #234f9a;
-  border: 0;
-  border-radius: 0.75rem;
-  color: white;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 750;
-  min-height: 3rem;
-  padding: 0.75rem 1.25rem;
-  width: 100%;
-}
-
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #f0a726;
   outline-offset: 3px;
 }
 
-@media (min-width: 40rem) {
-  button {
-    width: auto;
+@media (max-width: 38rem) {
+  .site-header {
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }

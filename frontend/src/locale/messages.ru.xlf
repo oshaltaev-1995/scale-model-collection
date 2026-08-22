@@ -10,42 +10,65 @@
         <source>Language</source>
         <target state="final">Язык</target>
       </trans-unit>
-      <trans-unit id="9122549121421447085" datatype="html">
-        <source>Phase 0</source>
-        <target state="final">Этап 0</target>
-      </trans-unit>
-      <trans-unit id="5691617104718442360" datatype="html">
-        <source> A dependable foundation for your collection </source>
-        <target state="final"> Надёжная основа для вашей коллекции </target>
-      </trans-unit>
-      <trans-unit id="2730404083763538912" datatype="html">
-        <source> The responsive application shell, API boundary, localization, and test harness are ready. Collection features begin in the next reviewed phase. </source>
-        <target state="final"> Адаптивная оболочка приложения, граница API, локализация и тестовая инфраструктура готовы. Функции коллекции появятся на следующем согласованном этапе. </target>
-      </trans-unit>
-      <trans-unit id="8389575593736476572" datatype="html">
-        <source>API status:</source>
-        <target state="final">Статус API:</target>
-      </trans-unit>
-      <trans-unit id="8412870208077922475" datatype="html">
-        <source>Checking…</source>
-        <target state="final">Проверка…</target>
-      </trans-unit>
-      <trans-unit id="6423210280939340786" datatype="html">
-        <source>Ready</source>
-        <target state="final">Готово</target>
-      </trans-unit>
-      <trans-unit id="5643561794785412000" datatype="html">
-        <source>Unavailable</source>
-        <target state="final">Недоступно</target>
-      </trans-unit>
-      <trans-unit id="9200874308594552657" datatype="html">
-        <source>Not checked</source>
-        <target state="final">Не проверено</target>
-      </trans-unit>
-      <trans-unit id="587927071464075591" datatype="html">
-        <source>Check API</source>
-        <target state="final">Проверить API</target>
-      </trans-unit>
+      <trans-unit id="navAccount" datatype="html"><source>Account</source><target state="final">Аккаунт</target></trans-unit>
+      <trans-unit id="navLogout" datatype="html"><source>Log out</source><target state="final">Выйти</target></trans-unit>
+      <trans-unit id="navLogin" datatype="html"><source>Log in</source><target state="final">Войти</target></trans-unit>
+      <trans-unit id="navRegister" datatype="html"><source>Register</source><target state="final">Регистрация</target></trans-unit>
+      <trans-unit id="registerEyebrow" datatype="html"><source>Create account</source><target state="final">Создание аккаунта</target></trans-unit>
+      <trans-unit id="registerTitle" datatype="html"><source>Start your private collection</source><target state="final">Начните вести свою личную коллекцию</target></trans-unit>
+      <trans-unit id="registerIntro" datatype="html"><source>Only an email and a strong password are needed. We create your default collection automatically.</source><target state="final">Нужны только электронная почта и надёжный пароль. Коллекцию по умолчанию мы создадим автоматически.</target></trans-unit>
+      <trans-unit id="verifyEyebrow" datatype="html"><source>Email verification</source><target state="final">Подтверждение почты</target></trans-unit>
+      <trans-unit id="verifyTitle" datatype="html"><source>Confirm your email</source><target state="final">Подтвердите электронную почту</target></trans-unit>
+      <trans-unit id="verifyIntro" datatype="html"><source>Use the secure token from your latest verification email.</source><target state="final">Используйте защищённый токен из последнего письма.</target></trans-unit>
+      <trans-unit id="forgotEyebrow" datatype="html"><source>Account recovery</source><target state="final">Восстановление аккаунта</target></trans-unit>
+      <trans-unit id="forgotTitle" datatype="html"><source>Reset your password</source><target state="final">Сбросьте пароль</target></trans-unit>
+      <trans-unit id="forgotIntro" datatype="html"><source>We will send instructions if the account is eligible.</source><target state="final">Если аккаунт подходит, мы отправим инструкции.</target></trans-unit>
+      <trans-unit id="newPasswordEyebrow" datatype="html"><source>Account recovery</source><target state="final">Восстановление аккаунта</target></trans-unit>
+      <trans-unit id="newPasswordTitle" datatype="html"><source>Choose a new password</source><target state="final">Выберите новый пароль</target></trans-unit>
+      <trans-unit id="newPasswordIntro" datatype="html"><source>Use 15 to 128 characters. Your existing sessions will be revoked.</source><target state="final">Используйте от 15 до 128 символов. Все текущие сеансы будут отозваны.</target></trans-unit>
+      <trans-unit id="loginEyebrow" datatype="html"><source>Welcome back</source><target state="final">С возвращением</target></trans-unit>
+      <trans-unit id="loginTitle" datatype="html"><source>Sign in to your collection</source><target state="final">Войдите в свою коллекцию</target></trans-unit>
+      <trans-unit id="loginIntro" datatype="html"><source>Your collection and account data stay private by default.</source><target state="final">Данные аккаунта и коллекции по умолчанию остаются конфиденциальными.</target></trans-unit>
+      <trans-unit id="emailLabel" datatype="html"><source>Email</source><target state="final">Электронная почта</target></trans-unit>
+      <trans-unit id="passwordLabel" datatype="html"><source>Password</source><target state="final">Пароль</target></trans-unit>
+      <trans-unit id="passwordHint" datatype="html"><source>15–128 characters; no forced symbol or uppercase rules.</source><target state="final">15–128 символов; без обязательных спецсимволов и заглавных букв.</target></trans-unit>
+      <trans-unit id="languageLabel" datatype="html"><source>Language</source><target state="final">Язык</target></trans-unit>
+      <trans-unit id="currencyLabel" datatype="html"><source>Preferred currency</source><target state="final">Предпочитаемая валюта</target></trans-unit>
+      <trans-unit id="tokenLabel" datatype="html"><source>Secure token</source><target state="final">Защищённый токен</target></trans-unit>
+      <trans-unit id="registerAction" datatype="html"><source>Create account</source><target state="final">Создать аккаунт</target></trans-unit>
+      <trans-unit id="verifyAction" datatype="html"><source>Verify email</source><target state="final">Подтвердить почту</target></trans-unit>
+      <trans-unit id="forgotAction" datatype="html"><source>Send reset instructions</source><target state="final">Отправить инструкции</target></trans-unit>
+      <trans-unit id="resetAction" datatype="html"><source>Update password</source><target state="final">Обновить пароль</target></trans-unit>
+      <trans-unit id="loginAction" datatype="html"><source>Sign in</source><target state="final">Войти</target></trans-unit>
+      <trans-unit id="resendEmailLabel" datatype="html"><source>Need a new link? Enter your email</source><target state="final">Нужна новая ссылка? Введите электронную почту</target></trans-unit>
+      <trans-unit id="resendAction" datatype="html"><source>Resend verification</source><target state="final">Отправить подтверждение повторно</target></trans-unit>
+      <trans-unit id="accountLinksLabel" datatype="html"><source>Account links</source><target state="final">Ссылки аккаунта</target></trans-unit>
+      <trans-unit id="haveAccount" datatype="html"><source>Already registered? Sign in</source><target state="final">Уже зарегистрированы? Войти</target></trans-unit>
+      <trans-unit id="needAccount" datatype="html"><source>Create an account</source><target state="final">Создать аккаунт</target></trans-unit>
+      <trans-unit id="forgotLink" datatype="html"><source>Forgot password?</source><target state="final">Забыли пароль?</target></trans-unit>
+      <trans-unit id="accountEyebrow" datatype="html"><source>Account ready</source><target state="final">Аккаунт готов</target></trans-unit>
+      <trans-unit id="accountTitle" datatype="html"><source>You are securely signed in</source><target state="final">Вы вошли в защищённый аккаунт</target></trans-unit>
+      <trans-unit id="accountEmail" datatype="html"><source>Email:</source><target state="final">Электронная почта:</target></trans-unit>
+      <trans-unit id="defaultCollectionLabel" datatype="html"><source>Default collection</source><target state="final">Коллекция по умолчанию</target></trans-unit>
+      <trans-unit id="phaseOneScope" datatype="html"><source>Phase 1 confirms onboarding and the tenant boundary. Collection management begins in the next reviewed phase.</source><target state="final">Этап 1 подтверждает регистрацию и изоляцию пользователей. Управление коллекцией начнётся на следующем согласованном этапе.</target></trans-unit>
+      <trans-unit id="sessionChecking" datatype="html"><source>Checking your secure session…</source><target state="final">Проверяем защищённый сеанс…</target></trans-unit>
+      <trans-unit id="returnLogin" datatype="html"><source>Return to sign in</source><target state="final">Вернуться ко входу</target></trans-unit>
+      <trans-unit id="defaultCollectionName" datatype="html"><source>My Collection</source><target state="final">Моя коллекция</target></trans-unit>
+      <trans-unit id="verificationGeneric" datatype="html"><source>If the account is eligible, a new email is on its way.</source><target state="final">Если аккаунт подходит, новое письмо уже отправляется.</target></trans-unit>
+      <trans-unit id="registrationAccepted" datatype="html"><source>Check your email to finish registration.</source><target state="final">Проверьте почту, чтобы завершить регистрацию.</target></trans-unit>
+      <trans-unit id="verificationComplete" datatype="html"><source>Email verified. You can now sign in.</source><target state="final">Почта подтверждена. Теперь можно войти.</target></trans-unit>
+      <trans-unit id="resetGeneric" datatype="html"><source>If the account is eligible, reset instructions are on their way.</source><target state="final">Если аккаунт подходит, инструкции по сбросу уже отправляются.</target></trans-unit>
+      <trans-unit id="resetComplete" datatype="html"><source>Password updated. Sign in with your new password.</source><target state="final">Пароль обновлён. Войдите с новым паролем.</target></trans-unit>
+      <trans-unit id="errorInvalidCredentials" datatype="html"><source>Email or password is incorrect.</source><target state="final">Неверная электронная почта или пароль.</target></trans-unit>
+      <trans-unit id="errorEmailNotVerified" datatype="html"><source>Verify your email before signing in.</source><target state="final">Подтвердите почту перед входом.</target></trans-unit>
+      <trans-unit id="errorAccountDisabled" datatype="html"><source>This account is unavailable.</source><target state="final">Этот аккаунт недоступен.</target></trans-unit>
+      <trans-unit id="errorPasswordLength" datatype="html"><source>Use 15 to 128 characters.</source><target state="final">Используйте от 15 до 128 символов.</target></trans-unit>
+      <trans-unit id="errorPasswordBlocked" datatype="html"><source>Choose a less predictable password.</source><target state="final">Выберите менее предсказуемый пароль.</target></trans-unit>
+      <trans-unit id="errorTokenExpired" datatype="html"><source>This link has expired. Request a new one.</source><target state="final">Срок действия ссылки истёк. Запросите новую.</target></trans-unit>
+      <trans-unit id="errorTokenInvalid" datatype="html"><source>This link is invalid or has already been used.</source><target state="final">Ссылка недействительна или уже использована.</target></trans-unit>
+      <trans-unit id="errorCsrf" datatype="html"><source>Your security token expired. Refresh and try again.</source><target state="final">Защитный токен истёк. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="errorRateLimited" datatype="html"><source>Too many attempts. Please wait and try again.</source><target state="final">Слишком много попыток. Подождите и попробуйте снова.</target></trans-unit>
+      <trans-unit id="errorUnavailable" datatype="html"><source>We could not complete the request. Try again.</source><target state="final">Не удалось выполнить запрос. Попробуйте ещё раз.</target></trans-unit>
     </body>
   </file>
 </xliff>

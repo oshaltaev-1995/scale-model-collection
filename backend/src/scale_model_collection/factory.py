@@ -3,8 +3,11 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
+from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
@@ -44,5 +47,16 @@ def create_app(
     app.state.database = resolved_database
     app.state.logger = logger
     app.add_middleware(RequestIdMiddleware)
+
+    @app.exception_handler(RequestValidationError)
+    async def safe_validation_error(
+        _request: Request, _error: RequestValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={"detail": {"code": "REQUEST_INVALID"}},
+        )
+
     app.include_router(health_router)
+    app.include_router(auth_router)
     return app

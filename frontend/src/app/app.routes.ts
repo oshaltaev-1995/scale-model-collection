@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { AccountPage } from './auth/account-page';
 import { AuthPage } from './auth/auth-page';
-import { CollectionsPage } from './collections/collections-page';
-import { ItemPage } from './collections/item-page';
-import { HomePage } from './daily/home-page';
-import { WishlistPage } from './wishlist/wishlist-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -14,15 +9,36 @@ export const routes: Routes = [
   { path: 'verify-email', component: AuthPage, data: { mode: 'verify' } },
   { path: 'forgot-password', component: AuthPage, data: { mode: 'forgot' } },
   { path: 'reset-password', component: AuthPage, data: { mode: 'reset' } },
-  { path: 'account', component: AccountPage },
-  { path: 'home', component: HomePage },
-  { path: 'collections', component: CollectionsPage },
-  { path: 'wishlist', component: WishlistPage },
+  {
+    path: 'account',
+    loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),
+  },
+  {
+    path: 'home',
+    loadComponent: () => import('./daily/home-page').then((module) => module.HomePage),
+  },
+  {
+    path: 'collections',
+    loadComponent: () =>
+      import('./collections/collections-page').then((module) => module.CollectionsPage),
+  },
+  {
+    path: 'wishlist',
+    loadComponent: () => import('./wishlist/wishlist-page').then((module) => module.WishlistPage),
+  },
   {
     path: 'transfers',
     loadComponent: () =>
       import('./transfers/transfers-page').then((module) => module.TransfersPage),
   },
-  { path: 'items/:itemId', component: ItemPage },
+  {
+    path: 'analytics',
+    loadComponent: () =>
+      import('./analytics/analytics-page').then((module) => module.AnalyticsPage),
+  },
+  {
+    path: 'items/:itemId',
+    loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
+  },
   { path: '**', redirectTo: 'login' },
 ];

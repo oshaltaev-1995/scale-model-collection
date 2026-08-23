@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 6 were implemented on 2026-08-23. Phase 7 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 7 were implemented on 2026-08-23. Phase 8 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -351,6 +351,8 @@ Canonical item/media models and durable queue complete.
 
 ## 11. Phase 7 — Analytics and Experience Hardening
 
+**Status: COMPLETE.** See `PHASE7_ANALYTICS_HARDENING.md` for the implemented contract, date/money semantics, UI hardening, synthetic 10,000-item evidence, query plans, and validation record.
+
 ### Dependencies
 
 Canonical collection, lifecycle, valuation, and import data complete.
@@ -423,4 +425,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review, execute **Phase 7 — Analytics and Experience Hardening** as a separately reviewed task. Derive the approved curated/duplicate/disposed/archived, acquisition, disposition, composition, and valuation views from canonical records; keep every monetary total separated by currency, add no aggregate table without measurement, and stop before private-beta operational hardening.
+After owner review and the required production-provider decisions, execute **Phase 8 — Private-Beta Readiness** as a separately reviewed task. Harden queue/admin operations, enforce admin MFA, establish encrypted off-server backup and isolated restore evidence, add monitoring/runbooks, measure the target VPS, and preserve the provider-neutral modular monolith. Do not begin Phase 8 automatically.

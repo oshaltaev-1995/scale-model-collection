@@ -295,6 +295,14 @@ class CollectionItem(TimestampMixin, Base):
             "archived_at",
             "deleted_at",
         ),
+        Index(
+            "ix_collection_items_owner_analytics",
+            "owner_user_id",
+            "deleted_at",
+            "lifecycle_status",
+            "holding_role",
+            "archived_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -406,6 +414,12 @@ class Acquisition(TimestampMixin, Base):
         ),
         CheckConstraint("price IS NULL OR price >= 0", name="ck_acquisitions_price"),
         CheckConstraint("(price IS NULL) = (currency IS NULL)", name="ck_acquisitions_money_pair"),
+        Index(
+            "ix_acquisitions_owner_date",
+            "owner_user_id",
+            "date_precision",
+            "date_start",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -538,6 +552,15 @@ class Valuation(Base):
             "valued_start",
             "created_at",
         ),
+        Index(
+            "ix_valuations_owner_history",
+            "owner_user_id",
+            "currency",
+            "valued_precision",
+            "valued_start",
+            "created_at",
+            postgresql_where=text("voided_at IS NULL"),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -607,6 +630,14 @@ class Disposition(TimestampMixin, Base):
             postgresql_where=text("voided_at IS NULL"),
         ),
         Index("ix_dispositions_item_date", "collection_item_id", "occurred_start", "created_at"),
+        Index(
+            "ix_dispositions_owner_history",
+            "owner_user_id",
+            "kind",
+            "occurred_precision",
+            "occurred_start",
+            postgresql_where=text("voided_at IS NULL"),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)

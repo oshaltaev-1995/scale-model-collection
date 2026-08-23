@@ -613,6 +613,66 @@
       <trans-unit id="errorOriginalMissing" datatype="html"><source>An expected original photo is missing; no incomplete export was published.</source><target state="final">Ожидаемый оригинал фотографии отсутствует; неполный экспорт не опубликован.</target></trans-unit>
       <trans-unit id="importStatusError" datatype="html"><source>Could not refresh import status.</source><target state="final">Не удалось обновить статус импорта.</target></trans-unit>
       <trans-unit id="exportStatusError" datatype="html"><source>Could not refresh export status.</source><target state="final">Не удалось обновить статус экспорта.</target></trans-unit>
+      <trans-unit id="returnToCollections" datatype="html"><source>Return to collections</source><target state="final">Вернуться к коллекциям</target></trans-unit>
+      <trans-unit id="navAnalytics" datatype="html"><source>Analytics</source><target state="final">Аналитика</target></trans-unit>
+      <trans-unit id="analyticsCollectionsError" datatype="html"><source>Could not load collection choices.</source><target state="final">Не удалось загрузить список коллекций.</target></trans-unit>
+      <trans-unit id="analyticsLoadError" datatype="html"><source>Could not load analytics. Try again.</source><target state="final">Не удалось загрузить аналитику. Попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="analyticsMonthly" datatype="html"><source>Monthly</source><target state="final">По месяцам</target></trans-unit>
+      <trans-unit id="analyticsYearly" datatype="html"><source>Yearly</source><target state="final">По годам</target></trans-unit>
+      <trans-unit id="analyticsEyebrow" datatype="html"><source>Private collection insights</source><target state="final">Аналитика личной коллекции</target></trans-unit>
+      <trans-unit id="analyticsTitle" datatype="html"><source>Analytics</source><target state="final">Аналитика</target></trans-unit>
+      <trans-unit id="analyticsIntroduction" datatype="html"><source> Values come from your collection records. Monetary totals are always separated by currency. </source><target state="final"> Данные рассчитаны по записям вашей коллекции. Денежные итоги всегда разделены по валютам. </target></trans-unit>
+      <trans-unit id="analyticsScope" datatype="html"><source>Scope</source><target state="final">Охват</target></trans-unit>
+      <trans-unit id="analyticsOneCollection" datatype="html"><source>Selected collection</source><target state="final">Выбранная коллекция</target></trans-unit>
+      <trans-unit id="analyticsPeriod" datatype="html"><source>Time grouping</source><target state="final">Группировка по времени</target></trans-unit>
+      <trans-unit id="byYear" datatype="html"><source>By year</source><target state="final">По годам</target></trans-unit>
+      <trans-unit id="byMonth" datatype="html"><source>By month</source><target state="final">По месяцам</target></trans-unit>
+      <trans-unit id="valuationScope" datatype="html"><source>Valuation includes</source><target state="final">В оценку входят</target></trans-unit>
+      <trans-unit id="curatedOnly" datatype="html"><source>Curated collection</source><target state="final">Основная коллекция</target></trans-unit>
+      <trans-unit id="duplicatesOnly" datatype="html"><source>Duplicates only</source><target state="final">Только дубликаты</target></trans-unit>
+      <trans-unit id="allOwned" datatype="html"><source>All owned items</source><target state="final">Все предметы во владении</target></trans-unit>
+      <trans-unit id="applyAnalytics" datatype="html"><source> Apply </source><target state="final"> Применить </target></trans-unit>
+      <trans-unit id="tryAgain" datatype="html"><source>Try again</source><target state="final">Попробовать ещё раз</target></trans-unit>
+      <trans-unit id="loadingAnalytics" datatype="html"><source>Loading analytics…</source><target state="final">Загрузка аналитики…</target></trans-unit>
+      <trans-unit id="acquisitionsOverTime" datatype="html"><source>Acquisitions over time</source><target state="final">Приобретения по времени</target></trans-unit>
+      <trans-unit id="showingScope" datatype="html"><source>Showing:</source><target state="final">Показано:</target></trans-unit>
+      <trans-unit id="collectionStateTitle" datatype="html"><source>Collection state</source><target state="final">Состояние коллекции</target></trans-unit>
+      <trans-unit id="curatedItems" datatype="html"><source>Curated items</source><target state="final">Предметы основной коллекции</target></trans-unit>
+      <trans-unit id="archivedItems" datatype="html"><source>Archived</source><target state="final">В архиве</target></trans-unit>
+      <trans-unit id="analyticsArchiveDefinition" datatype="html"><source> Archived items remain in their lifecycle totals. Recently deleted items are excluded. </source><target state="final"> Архивные предметы остаются в итогах своего жизненного цикла. Недавно удалённые предметы исключены. </target></trans-unit>
+      <trans-unit id="acquisitionAnalytics" datatype="html"><source>Acquisitions</source><target state="final">Приобретения</target></trans-unit>
+      <trans-unit id="acquisitionTypes" datatype="html"><source>Acquisition types</source><target state="final">Способы приобретения</target></trans-unit>
+      <trans-unit id="purchaseSpending" datatype="html"><source>Recorded purchase spending</source><target state="final">Учтённые расходы на покупки</target></trans-unit>
+      <trans-unit id="spendingDefinition" datatype="html"><source> Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and wishlist prices are excluded. </source><target state="final"> Расходами считаются только покупки с указанной ценой. Подарки, обмены и цены из списка желаний исключены. </target></trans-unit>
+      <trans-unit id="dispositionAnalytics" datatype="html"><source>Dispositions</source><target state="final">Выбытия</target></trans-unit>
+      <trans-unit id="dispositionTypes" datatype="html"><source>Disposition types</source><target state="final">Способы выбытия</target></trans-unit>
+      <trans-unit id="saleProceeds" datatype="html"><source>Recorded sale proceeds</source><target state="final">Учтённая выручка от продаж</target></trans-unit>
+      <trans-unit id="proceedsDefinition" datatype="html"><source> Only non-void sales with a recorded amount are sale proceeds. </source><target state="final"> В выручку входят только неаннулированные продажи с указанной суммой. </target></trans-unit>
+      <trans-unit id="acquisitionActivity" datatype="html"><source>Acquisition activity</source><target state="final">Динамика приобретений</target></trans-unit>
+      <trans-unit id="compositionAnalytics" datatype="html"><source>Composition</source><target state="final">Состав коллекции</target></trans-unit>
+      <trans-unit id="valuationAnalytics" datatype="html"><source>Current valuation</source><target state="final">Текущая оценка</target></trans-unit>
+      <trans-unit id="valuationDefinition" datatype="html"><source> The latest active valuation per item and currency is used. Currencies are never converted or combined. </source><target state="final"> Используется последняя действующая оценка предмета в каждой валюте. Валюты не конвертируются и не объединяются. </target></trans-unit>
+      <trans-unit id="valuationTrend" datatype="html"><source>Valuation trend</source><target state="final">Динамика оценки</target></trans-unit>
+      <trans-unit id="periodColumn" datatype="html"><source>Period</source><target state="final">Период</target></trans-unit>
+      <trans-unit id="currencyColumn" datatype="html"><source>Currency</source><target state="final">Валюта</target></trans-unit>
+      <trans-unit id="amountColumn" datatype="html"><source>Amount</source><target state="final">Сумма</target></trans-unit>
+      <trans-unit id="categoriesNotMerged" datatype="html"><source> Categories remain scoped to their collection; matching labels are not merged. </source><target state="final"> Категории относятся к своей коллекции; одинаковые названия не объединяются. </target></trans-unit>
+      <trans-unit id="analyticsWishlistDefinition" datatype="html"><source> Wishlist maximum prices are planning data, not spending. </source><target state="final"> Максимальные цены в списке желаний — это плановые данные, а не расходы. </target></trans-unit>
+      <trans-unit id="analyticsWishlistActive" datatype="html"><source>Active</source><target state="final">Активные</target></trans-unit>
+      <trans-unit id="analyticsPriorityHigh" datatype="html"><source>High priority</source><target state="final">Высокий приоритет</target></trans-unit>
+      <trans-unit id="analyticsWishlistFulfilled" datatype="html"><source>Fulfilled</source><target state="final">Исполненные</target></trans-unit>
+      <trans-unit id="analyticsWishlistDismissed" datatype="html"><source>Dismissed</source><target state="final">Отклонённые</target></trans-unit>
+      <trans-unit id="noRecordedData" datatype="html"><source>No recorded data</source><target state="final">Нет учтённых данных</target></trans-unit>
+      <trans-unit id="noRecordedSpending" datatype="html"><source>No recorded purchase spending</source><target state="final">Нет учтённых расходов на покупки</target></trans-unit>
+      <trans-unit id="purchasesMissingPrice" datatype="html"><source>purchases have no recorded price.</source><target state="final">покупок не имеют указанной цены.</target></trans-unit>
+      <trans-unit id="noRecordedProceeds" datatype="html"><source>No recorded sale proceeds</source><target state="final">Нет учтённой выручки от продаж</target></trans-unit>
+      <trans-unit id="noStrictDateActivity" datatype="html"><source> No acquisitions have dates precise enough for this grouping. </source><target state="final"> Нет приобретений с датами, достаточно точными для этой группировки. </target></trans-unit>
+      <trans-unit id="datesExcludedFromSeries" datatype="html"><source>records have approximate, ranged or unknown dates and are shown outside strict time series.</source><target state="final">записей имеют приблизительные, интервальные или неизвестные даты и показаны вне строгих временных рядов.</target></trans-unit>
+      <trans-unit id="unknownValues" datatype="html"><source>unknown</source><target state="final">неизвестно</target></trans-unit>
+      <trans-unit id="noCurrentValuations" datatype="html"><source>No current valuations in this scope</source><target state="final">В выбранном охвате нет текущих оценок</target></trans-unit>
+      <trans-unit id="valuationsOutsideTrend" datatype="html"><source>current valuations have dates too imprecise for the trend.</source><target state="final">текущих оценок имеют даты, недостаточно точные для графика.</target></trans-unit>
+      <trans-unit id="noTrendData" datatype="html"><source>No precise dated valuations for a trend.</source><target state="final">Нет оценок с точными датами для отображения динамики.</target></trans-unit>
+      <trans-unit id="noRecordedCategories" datatype="html"><source>No assigned categories</source><target state="final">Нет назначенных категорий</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -28,3 +28,11 @@ Phase 5 adds `20260823_0005_phase5_wishlist.py`. It preserves all earlier revisi
 only the user-scoped wishlist aggregate, optional target collection, exact desired-price pair,
 and one-to-one fulfilment provenance. It adds no import/export, analytics aggregates,
 catalogue, AI, billing, marketplace, or community data.
+
+Phase 6 adds `20260823_0006_phase6_import_export.py`. It preserves all earlier revisions and
+adds owner-scoped import operations/frozen preview rows plus export artifact metadata. Source
+workbooks, generated ZIP files, and original photos remain in private object storage.
+
+Phase 7 adds `20260823_0007_phase7_analytics_indexes.py`. It adds only measured owner/date/state
+indexes for canonical analytics queries. It adds no analytics table, cache, event store, catalogue,
+AI, billing, marketplace, or community persistence.

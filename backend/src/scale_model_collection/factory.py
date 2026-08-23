@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from scale_model_collection.api.analytics import router as analytics_router
 from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
@@ -72,6 +73,7 @@ def create_app(
 
     app.include_router(health_router)
     app.include_router(auth_router)
+    app.include_router(analytics_router)
     app.include_router(collections_router)
     app.include_router(history_router)
     app.include_router(media_router)

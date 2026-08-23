@@ -45,6 +45,11 @@
   background: #1d4278;
 }
 
+.app-sidebar nav a.active {
+  background: #fff;
+  color: #102b55;
+}
+
 .sidebar-footer {
   display: grid;
   gap: 0.75rem;

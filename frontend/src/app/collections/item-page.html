@@ -1,4 +1,4 @@
-<section class="editor">
+<section class="editor" [attr.aria-busy]="loading() || saving()">
   <a routerLink="/collections" class="back" i18n="@@backCollections">← Collections</a>
   @if (item(); as current) {
     <header>
@@ -273,7 +273,9 @@
         ><span i18n="@@privateNotes">Private notes</span
         ><textarea name="privateNotes" [(ngModel)]="current.private_notes" rows="5"></textarea>
       </label>
-      <button class="primary" type="submit" i18n="@@saveOverview">Save overview</button>
+      <button class="primary" type="submit" [disabled]="saving()" i18n="@@saveOverview">
+        Save overview
+      </button>
     </form>
 
     <form id="characteristics" class="panel" (ngSubmit)="saveCharacteristics()">
@@ -348,7 +350,7 @@
           }
         }
       </div>
-      <button class="primary" type="submit" i18n="@@saveCharacteristics">
+      <button class="primary" type="submit" [disabled]="saving()" i18n="@@saveCharacteristics">
         Save characteristics
       </button>
     </form>
@@ -387,7 +389,9 @@
             ><input name="acquisitionCurrency" maxlength="3" [(ngModel)]="acquisitionCurrency"
           /></label>
         </div>
-        <button type="submit" i18n="@@saveAcquisition">Save acquisition</button>
+        <button type="submit" [disabled]="saving()" i18n="@@saveAcquisition">
+          Save acquisition
+        </button>
       </form>
       <form class="panel" (ngSubmit)="savePackaging()">
         <h2 i18n="@@packagingTitle">Packaging</h2>
@@ -410,7 +414,7 @@
         ><label
           ><span i18n="@@packagingAcquisitionDate">Separate acquisition date</span
           ><input name="packagingDate" type="date" [(ngModel)]="packagingDate" /></label
-        ><button type="submit" i18n="@@savePackaging">Save packaging</button>
+        ><button type="submit" [disabled]="saving()" i18n="@@savePackaging">Save packaging</button>
       </form>
     </div>
 
@@ -490,7 +494,7 @@
               required
           /></label>
         }
-        <button class="primary" type="submit">
+        <button class="primary" type="submit" [disabled]="saving()">
           @if (valuationCorrectionId) {
             <span i18n="@@saveCorrection">Save correction</span>
           } @else {
@@ -599,7 +603,7 @@
           ><span i18n="@@notes">Notes</span
           ><textarea name="dispositionNotes" [(ngModel)]="dispositionNotes"></textarea>
         </label>
-        <button class="primary" type="submit" i18n="@@confirmDisposition">
+        <button class="primary" type="submit" [disabled]="saving()" i18n="@@confirmDisposition">
           Review and confirm disposition
         </button>
       </form>
@@ -716,7 +720,7 @@
           ><span i18n="@@notes">Notes</span
           ><textarea name="customEventNotes" [(ngModel)]="customEventNotes"></textarea>
         </label>
-        <button class="primary" type="submit">
+        <button class="primary" type="submit" [disabled]="saving()">
           @if (customEventEditId) {
             <span i18n="@@saveEventChanges">Save event changes</span>
           } @else {
@@ -741,7 +745,12 @@
         }
       </div>
     </section>
+  } @else if (error()) {
+    <div class="load-failure" role="alert">
+      <strong>{{ error() }}</strong>
+      <a routerLink="/collections" i18n="@@returnToCollections">Return to collections</a>
+    </div>
   } @else {
-    <p i18n="@@loadingItem">Loading item…</p>
+    <p class="loading-state" role="status" i18n="@@loadingItem">Loading item…</p>
   }
 </section>

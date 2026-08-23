@@ -254,13 +254,6 @@ td a,
   gap: 1rem;
   justify-content: center;
 }
-.sr-only {
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  position: absolute;
-  width: 1px;
-}
 @media (max-width: 46rem) {
   .workspace-header,
   .collection-bar,

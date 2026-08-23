@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { finalize, firstValueFrom } from 'rxjs';
 
 import {
   Category,
@@ -32,6 +32,8 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly saving = signal(false);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly values = signal<Record<string, unknown>>({});
@@ -102,19 +104,22 @@ export class ItemPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('itemId');
     if (!id) return;
-    this.api.getItem(id).subscribe({
-      next: (item) => {
-        this.item.set(item);
-        this.productionPrecision = item.production_date?.precision ?? '';
-        this.productionStart = item.production_date?.start ?? '';
-        this.productionEnd = item.production_date?.end ?? '';
-        this.productionDisplay = item.production_date?.display_text ?? '';
-        this.loadCollectionData(item);
-        this.loadHistory(item.id);
-        this.loadMedia(item.id);
-      },
-      error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
-    });
+    this.api
+      .getItem(id)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (item) => {
+          this.item.set(item);
+          this.productionPrecision = item.production_date?.precision ?? '';
+          this.productionStart = item.production_date?.start ?? '';
+          this.productionEnd = item.production_date?.end ?? '';
+          this.productionDisplay = item.production_date?.display_text ?? '';
+          this.loadCollectionData(item);
+          this.loadHistory(item.id);
+          this.loadMedia(item.id);
+        },
+        error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
+      });
   }
 
   ngOnDestroy(): void {
@@ -398,25 +403,29 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected saveOverview(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.saving()) return;
     const production_date = this.historicalDate(
       this.productionPrecision,
       this.productionStart,
       this.productionEnd,
       this.productionDisplay,
     );
-    this.api.updateItem(item.id, { ...item, production_date }).subscribe({
-      next: (updated) => {
-        this.item.set(updated);
-        this.saved.set($localize`:@@overviewSaved:Overview saved.`);
-      },
-      error: () => this.error.set($localize`:@@overviewSaveError:Could not save overview.`),
-    });
+    this.saving.set(true);
+    this.api
+      .updateItem(item.id, { ...item, production_date })
+      .pipe(finalize(() => this.saving.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.saved.set($localize`:@@overviewSaved:Overview saved.`);
+        },
+        error: () => this.error.set($localize`:@@overviewSaveError:Could not save overview.`),
+      });
   }
 
   protected saveCharacteristics(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.saving()) return;
     const values: CharacteristicValue[] = this.definitions()
       .filter((definition) => definition.is_active)
       .filter((definition) => {
@@ -430,16 +439,21 @@ export class ItemPage implements OnInit, OnDestroy {
             ? this.historicalDate('exact_day', String(this.values()[definition.id]), '', '')
             : this.values()[definition.id],
       }));
-    this.api.putValues(item.id, values).subscribe({
-      next: () => this.saved.set($localize`:@@characteristicsSaved:Characteristics saved.`),
-      error: () =>
-        this.error.set($localize`:@@characteristicsSaveError:Could not save characteristics.`),
-    });
+    this.saving.set(true);
+    this.api
+      .putValues(item.id, values)
+      .pipe(finalize(() => this.saving.set(false)))
+      .subscribe({
+        next: () => this.saved.set($localize`:@@characteristicsSaved:Characteristics saved.`),
+        error: () =>
+          this.error.set($localize`:@@characteristicsSaveError:Could not save characteristics.`),
+      });
   }
 
   protected saveAcquisition(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.saving()) return;
+    this.saving.set(true);
     this.api
       .putAcquisition(item.id, {
         acquisition_type: this.acquisitionType,
@@ -450,6 +464,7 @@ export class ItemPage implements OnInit, OnDestroy {
         currency: this.acquisitionPrice ? this.acquisitionCurrency : null,
         notes: null,
       })
+      .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => this.saved.set($localize`:@@acquisitionSaved:Acquisition saved.`),
         error: () => this.error.set($localize`:@@acquisitionSaveError:Could not save acquisition.`),
@@ -458,7 +473,8 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected savePackaging(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.saving()) return;
+    this.saving.set(true);
     this.api
       .putPackaging(item.id, {
         status: this.packagingStatus,
@@ -470,6 +486,7 @@ export class ItemPage implements OnInit, OnDestroy {
         currency: null,
         notes: null,
       })
+      .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => this.saved.set($localize`:@@packagingSaved:Packaging saved.`),
         error: () => this.error.set($localize`:@@packagingSaveError:Could not save packaging.`),
@@ -497,7 +514,14 @@ export class ItemPage implements OnInit, OnDestroy {
       this.valuationEnd,
       this.valuationDisplay,
     );
-    if (!item || !valuationDate || !this.valuationAmount || !this.valuationCurrency.trim()) return;
+    if (
+      !item ||
+      this.saving() ||
+      !valuationDate ||
+      !this.valuationAmount ||
+      !this.valuationCurrency.trim()
+    )
+      return;
     const input: Record<string, unknown> = {
       date: valuationDate,
       amount: this.valuationAmount,
@@ -511,7 +535,8 @@ export class ItemPage implements OnInit, OnDestroy {
           reason: this.valuationCorrectionReason,
         })
       : this.api.addValuation(item.id, input);
-    request.subscribe({
+    this.saving.set(true);
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
         this.resetValuationForm();
         this.loadHistory(item.id);
@@ -566,9 +591,10 @@ export class ItemPage implements OnInit, OnDestroy {
       this.dispositionEnd,
       this.dispositionDisplay,
     );
-    if (!item || !occurred) return;
+    if (!item || this.saving() || !occurred) return;
     const action = this.dispositionLabel(this.dispositionKind);
     if (!globalThis.confirm($localize`:@@dispositionConfirm:Confirm ${action}:action:?`)) return;
+    this.saving.set(true);
     this.api
       .disposeItem(item.id, {
         kind: this.dispositionKind,
@@ -583,6 +609,7 @@ export class ItemPage implements OnInit, OnDestroy {
         channel: this.dispositionChannel.trim() || null,
         notes: this.dispositionNotes.trim() || null,
       })
+      .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {
           this.reloadItem();
@@ -641,7 +668,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.customEventEnd,
       this.customEventDisplay,
     );
-    if (!item || !occurred) return;
+    if (!item || this.saving() || !occurred) return;
     const input = {
       event_type: this.customEventType,
       date: occurred,
@@ -651,7 +678,8 @@ export class ItemPage implements OnInit, OnDestroy {
     const request = this.customEventEditId
       ? this.api.updateCustomEvent(item.id, this.customEventEditId, input)
       : this.api.createCustomEvent(item.id, input);
-    request.subscribe({
+    this.saving.set(true);
+    request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: () => {
         this.resetCustomEventForm();
         this.loadHistory(item.id);

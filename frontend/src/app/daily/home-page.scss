@@ -124,13 +124,6 @@ button {
   padding: 1.5rem;
   text-align: center;
 }
-.sr-only {
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  position: absolute;
-  width: 1px;
-}
 @media (max-width: 46rem) {
   .collection-summary {
     align-items: stretch;

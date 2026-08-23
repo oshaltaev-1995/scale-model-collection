@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0 through 6 are complete. Phase 7 analytics and experience hardening is the next separately reviewed implementation boundary.
+Phases 0 through 7 are complete. Phase 8 private-beta readiness is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -195,7 +195,9 @@ Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased backgr
 
 Derive analytics from canonical records for curated/duplicate current items; sold/exchanged/gifted/lost/archived counts; acquisitions/spending/source distribution; dispositions/proceeds; composition by manufacturer/scale/type/value category/lifecycle/holding role/collection; and current/trending valuations.
 
-Disposed and archived dimensions remain explicit. Monetary totals are separated by currency. No manually maintained aggregate tables are introduced until measured queries justify them.
+Disposed and archived dimensions remain explicit. Soft-deleted items are excluded; archived former items remain in both their lifecycle and archive counts. Monetary totals are separated by currency. Purchase spending includes only purchase acquisitions with amount/currency, sale proceeds include only active sale dispositions with amount/currency, and Wishlist desired prices are not spending.
+
+The Phase 7 coarse tenant-scoped summary supports all collections or one owned collection. Strict month series accept exact-day/month precision; strict year series additionally accept year precision. Ranged, approximate, and unknown dates remain visible outside strict time buckets. Current valuation selects the latest active, non-superseded value per item/currency and defaults to currently owned curated items. Matching category labels from different collections never merge. No manually maintained aggregate table, analytics cache, or event-sourced duplicate authority exists. See `PHASE7_ANALYTICS_HARDENING.md`.
 
 ## 13. PostgreSQL Durable Queue
 
@@ -246,7 +248,7 @@ Required coverage includes:
 
 Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
 
-Phases 0–5 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Phases 0–7 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 

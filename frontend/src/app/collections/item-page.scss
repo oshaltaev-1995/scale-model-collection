@@ -54,28 +54,6 @@ h1 {
   border-radius: 2rem;
   padding: 0.35rem 0.7rem;
 }
-.media-panel {
-  background: #fff;
-  border: 1px solid #d8dfeb;
-  border-radius: 1rem;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 0.75fr);
-  overflow: hidden;
-  padding: clamp(0.75rem, 2vw, 1.25rem);
-}
-.media-hero {
-  aspect-ratio: 4 / 3;
-  background: #eef2f7;
-  border-radius: 0.8rem;
-  min-height: 18rem;
-  overflow: hidden;
-}
-.media-hero img {
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
 .media-placeholder {
   align-content: center;
   color: #60728e;
@@ -168,14 +146,6 @@ h1 {
   min-width: 2.4rem;
   padding: 0.35rem;
 }
-.panel {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #d8dfeb;
-  border-radius: 1rem;
-  display: grid;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-}
 .stack-form {
   display: grid;
   gap: 1rem;
@@ -185,35 +155,11 @@ h1 {
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-label {
-  display: grid;
-  gap: 0.35rem;
-}
 .characteristic-field {
   display: grid;
   gap: 0.35rem;
 }
-input,
-select,
-textarea,
-button {
-  border: 1px solid #b9c5d6;
-  border-radius: 0.6rem;
-  font: inherit;
-  min-height: 2.75rem;
-  padding: 0.65rem;
-  width: 100%;
-}
-button {
-  background: #fff;
-  color: #193b70;
-  cursor: pointer;
-  font-weight: 750;
-  width: auto;
-}
 .primary {
-  background: #193b70;
-  color: #fff;
   justify-self: start;
 }
 fieldset {
@@ -305,6 +251,7 @@ fieldset {
 }
 .timeline p {
   margin: 0.35rem 0 0;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 @media (max-width: 42rem) {

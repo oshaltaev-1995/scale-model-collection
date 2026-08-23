@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–6 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, and portable ZIP export. Phase 6 adds quarantined background parsing, explicit sheet/header/column mapping, immutable source-to-normalized approval, exactly-once atomic application, and private 24-hour exports containing a versioned manifest, structured workbook, and original photos. The final production S3 provider remains open.
+Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, portable ZIP export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
 
 ## Quick start with Docker
 
@@ -95,6 +95,9 @@ Phase 6 migration `20260823_0006` adds owner-scoped import jobs/frozen preview r
 jobs. Import/export execution reuses the fenced PostgreSQL worker and private object-storage
 adapter; no broker or public object URL is introduced. See
 [`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md).
+Phase 7 migration `20260823_0007` adds only owner/date/state indexes justified by canonical
+analytics query review. It adds no aggregate tables or cached analytics persistence. See
+[`docs/PHASE7_ANALYTICS_HARDENING.md`](docs/PHASE7_ANALYTICS_HARDENING.md).
 
 ## Repository map
 

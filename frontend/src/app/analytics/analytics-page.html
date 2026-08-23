@@ -1,0 +1,329 @@
+<section class="analytics" [attr.aria-busy]="loading()">
+  <header class="analytics-header">
+    <div>
+      <p class="eyebrow" i18n="@@analyticsEyebrow">Private collection insights</p>
+      <h1 i18n="@@analyticsTitle">Analytics</h1>
+      <p i18n="@@analyticsIntroduction">
+        Values come from your collection records. Monetary totals are always separated by currency.
+      </p>
+    </div>
+  </header>
+
+  <form class="analytics-filters" (ngSubmit)="load()">
+    <label for="analytics-scope" i18n="@@analyticsScope">Scope</label>
+    <select id="analytics-scope" name="scope" [(ngModel)]="scope" (ngModelChange)="scopeChanged()">
+      <option value="all" i18n="@@allCollections">All collections</option>
+      <option value="collection" i18n="@@analyticsOneCollection">Selected collection</option>
+    </select>
+    @if (scope === 'collection') {
+      <label for="analytics-collection" i18n="@@collectionSelector">Collection</label>
+      <select
+        id="analytics-collection"
+        name="collectionId"
+        [(ngModel)]="collectionId"
+        (ngModelChange)="load()"
+      >
+        @for (collection of collections(); track collection.id) {
+          <option [value]="collection.id">{{ collection.name }}</option>
+        }
+      </select>
+    }
+    <label for="analytics-period" i18n="@@analyticsPeriod">Time grouping</label>
+    <select id="analytics-period" name="period" [(ngModel)]="period">
+      <option value="year" i18n="@@byYear">By year</option>
+      <option value="month" i18n="@@byMonth">By month</option>
+    </select>
+    <label for="valuation-scope" i18n="@@valuationScope">Valuation includes</label>
+    <select id="valuation-scope" name="valuationScope" [(ngModel)]="valuationScope">
+      <option value="curated" i18n="@@curatedOnly">Curated collection</option>
+      <option value="duplicates" i18n="@@duplicatesOnly">Duplicates only</option>
+      <option value="owned" i18n="@@allOwned">All owned items</option>
+    </select>
+    <button class="primary" type="submit" [disabled]="loading()" i18n="@@applyAnalytics">
+      Apply
+    </button>
+  </form>
+
+  @if (error()) {
+    <div class="alert" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="load()" i18n="@@tryAgain">Try again</button>
+    </div>
+  }
+
+  @if (loading() && !report()) {
+    <div class="analytics-loading" role="status" i18n="@@loadingAnalytics">Loading analytics…</div>
+  } @else if (report(); as data) {
+    <p class="scope-note">
+      <strong i18n="@@showingScope">Showing:</strong>
+      {{ scopeLabel(data) }} ·
+      {{ periodLabel() }}
+    </p>
+
+    <section aria-labelledby="state-title">
+      <h2 id="state-title" i18n="@@collectionStateTitle">Collection state</h2>
+      <div class="stat-grid">
+        <article>
+          <strong>{{ data.overview.state.curated }}</strong
+          ><span i18n="@@curatedItems">Curated items</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.duplicates }}</strong
+          ><span i18n="@@duplicates">Duplicates</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.sold }}</strong
+          ><span i18n="@@lifecycleSold">Sold</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.exchanged }}</strong
+          ><span i18n="@@lifecycleExchanged">Exchanged</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.gifted }}</strong
+          ><span i18n="@@lifecycleGifted">Gifted</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.lost }}</strong
+          ><span i18n="@@lifecycleLost">Lost</span>
+        </article>
+        <article>
+          <strong>{{ data.overview.state.archived }}</strong
+          ><span i18n="@@archivedItems">Archived</span>
+        </article>
+      </div>
+      <p class="definition" i18n="@@analyticsArchiveDefinition">
+        Archived items remain in their lifecycle totals. Recently deleted items are excluded.
+      </p>
+    </section>
+
+    <div class="section-grid">
+      <section class="panel" aria-labelledby="acquisition-title">
+        <header>
+          <h2 id="acquisition-title" i18n="@@acquisitionAnalytics">Acquisitions</h2>
+          <strong>{{ data.acquisitions.recorded_count }}</strong>
+        </header>
+        <h3 i18n="@@acquisitionTypes">Acquisition types</h3>
+        <ul class="ranked-list">
+          @for (row of data.acquisitions.by_type; track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+        <h3 i18n="@@purchaseSpending">Recorded purchase spending</h3>
+        <ul class="money-list">
+          @for (row of data.acquisitions.purchase_spending; track row.currency) {
+            <li>{{ amount(row) }}</li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedSpending">No recorded purchase spending</li>
+          }
+        </ul>
+        <p class="definition" i18n="@@spendingDefinition">
+          Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and
+          wishlist prices are excluded.
+        </p>
+        @if (data.acquisitions.purchases_without_recorded_price) {
+          <p>
+            {{ data.acquisitions.purchases_without_recorded_price }}
+            <span i18n="@@purchasesMissingPrice">purchases have no recorded price.</span>
+          </p>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="disposition-title">
+        <header>
+          <h2 id="disposition-title" i18n="@@dispositionAnalytics">Dispositions</h2>
+          <strong>{{ data.dispositions.recorded_count }}</strong>
+        </header>
+        <h3 i18n="@@dispositionTypes">Disposition types</h3>
+        <ul class="ranked-list">
+          @for (row of data.dispositions.by_type; track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+        <h3 i18n="@@saleProceeds">Recorded sale proceeds</h3>
+        <ul class="money-list">
+          @for (row of data.dispositions.sale_proceeds; track row.currency) {
+            <li>{{ amount(row) }}</li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedProceeds">No recorded sale proceeds</li>
+          }
+        </ul>
+        <p class="definition" i18n="@@proceedsDefinition">
+          Only non-void sales with a recorded amount are sale proceeds.
+        </p>
+      </section>
+    </div>
+
+    <section class="panel full" aria-labelledby="activity-title">
+      <header>
+        <h2 id="activity-title" i18n="@@acquisitionActivity">Acquisition activity</h2>
+      </header>
+      @if (data.acquisitions.by_period.length) {
+        <ol
+          class="bar-chart"
+          aria-label="Acquisitions over time"
+          i18n-aria-label="@@acquisitionsOverTime"
+        >
+          @for (row of data.acquisitions.by_period; track row.period) {
+            <li>
+              <span>{{ row.period }}</span>
+              <div><i [style.width.%]="percentage(row.count)"></i></div>
+              <strong>{{ row.count }}</strong>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="empty" i18n="@@noStrictDateActivity">
+          No acquisitions have dates precise enough for this grouping.
+        </p>
+      }
+      @if (data.acquisitions.insufficient_date_count) {
+        <p class="definition">
+          <strong>{{ data.acquisitions.insufficient_date_count }}</strong>
+          <span i18n="@@datesExcludedFromSeries"
+            >records have approximate, ranged or unknown dates and are shown outside strict time
+            series.</span
+          >
+        </p>
+      }
+    </section>
+
+    <div class="section-grid">
+      <section class="panel" aria-labelledby="composition-title">
+        <header><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></header>
+        <h3 i18n="@@manufacturerColumn">Manufacturer</h3>
+        <ul class="ranked-list">
+          @for (row of top(data.composition.manufacturers); track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+        @if (data.composition.manufacturers.unknown_count) {
+          <p class="muted">
+            {{ data.composition.manufacturers.unknown_count }}
+            <span i18n="@@unknownValues">unknown</span>
+          </p>
+        }
+        <h3 i18n="@@scaleColumn">Scale</h3>
+        <ul class="ranked-list">
+          @for (row of top(data.composition.scales); track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="valuation-title">
+        <header>
+          <h2 id="valuation-title" i18n="@@valuationAnalytics">Current valuation</h2>
+          <strong>{{ data.valuations.current.valued_item_count }}</strong>
+        </header>
+        <ul class="valuation-total">
+          @for (row of data.valuations.current.totals; track row.currency) {
+            <li>{{ amount(row) }}</li>
+          } @empty {
+            <li class="muted" i18n="@@noCurrentValuations">No current valuations in this scope</li>
+          }
+        </ul>
+        <p class="definition" i18n="@@valuationDefinition">
+          The latest active valuation per item and currency is used. Currencies are never converted
+          or combined.
+        </p>
+        @if (data.valuations.current.insufficient_date_item_count) {
+          <p>
+            {{ data.valuations.current.insufficient_date_item_count }}
+            <span i18n="@@valuationsOutsideTrend"
+              >current valuations have dates too imprecise for the trend.</span
+            >
+          </p>
+        }
+        <h3 i18n="@@valuationTrend">Valuation trend</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" i18n="@@periodColumn">Period</th>
+                <th scope="col" i18n="@@currencyColumn">Currency</th>
+                <th scope="col" i18n="@@amountColumn">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of data.valuations.trend; track row.period + row.currency) {
+                <tr>
+                  <th scope="row">{{ row.period }}</th>
+                  <td>{{ row.currency }}</td>
+                  <td>{{ amount(row) }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="3" i18n="@@noTrendData">No precise dated valuations for a trend.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-grid">
+      <section class="panel" aria-labelledby="categories-title">
+        <header><h2 id="categories-title" i18n="@@categoriesTitle">Categories</h2></header>
+        <ul class="ranked-list">
+          @for (row of data.composition.categories; track row.category_id) {
+            <li>
+              <span>{{ row.collection_name }} · {{ row.category_name }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedCategories">No assigned categories</li>
+          }
+        </ul>
+        <p class="definition" i18n="@@categoriesNotMerged">
+          Categories remain scoped to their collection; matching labels are not merged.
+        </p>
+      </section>
+      <section class="panel" aria-labelledby="wishlist-title">
+        <header><h2 id="wishlist-title" i18n="@@navWishlist">Wishlist</h2></header>
+        <div class="mini-stats">
+          <div>
+            <strong>{{ data.overview.wishlist.active }}</strong
+            ><span i18n="@@analyticsWishlistActive">Active</span>
+          </div>
+          <div>
+            <strong>{{ data.overview.wishlist.high_priority }}</strong
+            ><span i18n="@@analyticsPriorityHigh">High priority</span>
+          </div>
+          <div>
+            <strong>{{ data.overview.wishlist.fulfilled }}</strong
+            ><span i18n="@@analyticsWishlistFulfilled">Fulfilled</span>
+          </div>
+          <div>
+            <strong>{{ data.overview.wishlist.dismissed }}</strong
+            ><span i18n="@@analyticsWishlistDismissed">Dismissed</span>
+          </div>
+        </div>
+        <p class="definition" i18n="@@analyticsWishlistDefinition">
+          Wishlist maximum prices are planning data, not spending.
+        </p>
+      </section>
+    </div>
+  }
+</section>

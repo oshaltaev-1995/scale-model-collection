@@ -66,6 +66,8 @@ There are no state-changing `GET` endpoints. Missing/mismatched CSRF tokens or o
 - Repository/query abstractions should require owner context instead of relying on callers to remember it.
 
 Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. Phase 3 applies the same composite owner/item boundary to valuations, dispositions, and custom events; every history, archive, delete, restore, and timeline query also carries the authenticated owner predicate. Phase 5 keeps Wishlist user scoped, validates every target collection against the current owner, requires a same-owner fulfilment link, and locks conversion so retries/tabs cannot create a second item. Personal search always carries the owner predicate and excludes soft-deleted records. Default switching and lifecycle corrections lock their authoritative rows, and tenant tests cover direct and nested foreign identifiers.
+
+Phase 7 analytics resolve collection scope through the authenticated owner, reject ambiguous filters, and apply the owner boundary to every canonical aggregate query. Soft-deleted records are excluded. Foreign collection identifiers return the normal non-disclosing not-found response. Analytics responses, seller/source distributions, and monetary totals remain private application data and must not be emitted to logs or telemetry.
 - PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
 Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.

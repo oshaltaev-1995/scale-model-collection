@@ -16,7 +16,9 @@ User
 │       ├── Disposition?          authoritative history source
 │       ├── CustomEvent[]         authoritative history source
 │       ├── Media[]
-│       └── ItemCharacteristic[]
+│       └── ItemCharacteristicValue[]
+│   ├── CollectionCategory[]
+│   └── CharacteristicDefinition[]
 ├── WishlistItem[]
 ├── ImportJob[]
 ├── ExportJob[]
@@ -69,6 +71,7 @@ User
   password_hash
   preferred_locale       ru | en
   preferred_currency
+  default_collection_id
   status                 pending_verification | active | disabled
   email_verified_at
   created_at
@@ -101,31 +104,34 @@ Rules:
 
 - a user may have multiple collections;
 - each active user has exactly one default collection;
-- onboarding creates the default stored as `My Collection`; the UI localises its displayed name;
+- onboarding persists the default as `My Collection` for EN or `Моя коллекция` for RU, based on the selected registration locale;
 - setting another collection as default is atomic;
 - a collection containing items cannot be deleted without an explicit move/delete workflow;
 - Quick Add, import, and wishlist conversion use the default unless another target is explicit.
 
-The exactly-one invariant needs a transaction-safe database/application design, such as a user-held `default_collection_id` foreign key or an equivalent constrained strategy. The implementation design must not rely only on UI behaviour.
+The exactly-one invariant uses `User.default_collection_id`, a deferrable composite foreign key to a collection owned by that same user, plus a partial unique index on `Collection.owner_user_id WHERE is_default`. Registration supplies both IDs atomically. Default switching locks the owner row and updates the pointer and flags in one transaction; it never relies on UI behaviour.
 
 ## 6. CollectionItem
 
 ```text
 CollectionItem
   id
-  user_id
+  owner_user_id
   collection_id
   name
   lifecycle_status       owned | sold | exchanged | gifted | lost
   holding_role           collection | duplicate
-  manufacturer
-  scale_id
-  vehicle_type_id
-  model_year
-  colour
+  vehicle_type
+  prototype_brand
+  prototype_model
+  model_manufacturer
+  model_number
   article_number
+  series
+  scale
+  colour
   condition_code
-  value_category
+  category_id
   description
   private_notes
   production_start
@@ -149,9 +155,9 @@ Defaults:
 - `lifecycle_status = owned`;
 - `holding_role = collection`.
 
-Manufacturer, scale, vehicle type, year, colour, article number, condition, and value category are optional. `description` and `private_notes` are separate and private in MVP. `private_notes` can never be included in future publication by default.
+Prototype identity, model manufacturer/number, series, arbitrary scale text, vehicle type, colour, article number, production date, condition, and category are optional. `description` and `private_notes` are separate and private in MVP. `private_notes` can never be included in future publication by default.
 
-`user_id` is retained as an explicit tenant key even though ownership can also be reached through collection. It must agree with the collection owner.
+`owner_user_id` is retained as an explicit tenant key even though ownership can also be reached through collection. Composite foreign keys require it to agree with the collection owner.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
@@ -180,15 +186,31 @@ Rules:
 
 ### Scale
 
-Scale uses a stable record/code and display label, supporting road and railway scales without assuming only `1:43`.
+Scale is optional user-entered text with bounded length. It supports ratios such as `1:18`, `1:43`, `1:64`, and `1:87` as well as railway conventions such as `H0`, `TT`, or `N`; it is not a fixed enum.
 
 ### VehicleType
 
-Vehicle type is a stable code with RU/EN labels. MVP starts small and can expand without changing item identity.
+Vehicle type is optional user-entered text in Phase 2. A future reviewed taxonomy may provide suggestions without changing item identity.
 
-### Condition and value category
+### Condition and collector category
 
-These fields are optional. Their exact controlled/user-defined vocabulary remains open in `OPEN_QUESTIONS.md`. Unknown import values must remain reviewable and must not be silently coerced.
+Condition is optional and stores only `mint`, `excellent`, `good`, `fair`, `poor`, `damaged`, `unknown`, or `other`. `restored` is deliberately absent because restoration is orthogonal and belongs in later history or an explicit custom characteristic.
+
+`CollectionCategory` is a user-defined rarity/value classification scoped to one collection:
+
+```text
+CollectionCategory
+  id
+  collection_id
+  owner_user_id
+  name
+  sort_order
+  is_active
+  created_at
+  updated_at
+```
+
+An item may reference zero or one category from its own collection. Deactivation keeps existing item references intact but prevents new assignment. Phase 2 has no category delete endpoint. This is the collector's classification, not an objective market rarity score.
 
 ## 9. Acquisition
 
@@ -196,12 +218,14 @@ These fields are optional. Their exact controlled/user-defined vocabulary remain
 Acquisition
   id
   collection_item_id     unique
-  acquired_start
-  acquired_end
-  acquired_precision
-  acquired_display_text
-  seller_source
-  amount
+  acquisition_type       purchase | gift | exchange | inheritance | other
+  date_start
+  date_end
+  date_precision
+  date_display_text
+  seller_name
+  source
+  price
   currency
   notes
   created_at
@@ -222,8 +246,9 @@ PackagingRecord
   acquired_end
   acquired_precision
   acquired_display_text
-  seller_source
-  amount
+  seller_name
+  source
+  acquisition_price
   currency
   notes
   created_at
@@ -356,19 +381,29 @@ Rules:
 - portable export uses original accepted photos;
 - canonical data stores internal keys, not permanent public URLs.
 
-## 15. ItemCharacteristic
+## 15. Custom Characteristics
 
 ```text
-ItemCharacteristic
+CharacteristicDefinition
+  id
+  collection_id
+  owner_user_id
+  name
+  value_type             text | number | boolean | date | select | multi_select
+  options
+  sort_order
+  is_active
+
+ItemCharacteristicValue
   id
   collection_item_id
-  key
-  label
-  value
-  sort_order
+  definition_id
+  collection_id
+  owner_user_id
+  value_json
 ```
 
-Custom characteristics preserve collector-specific variation without turning every spreadsheet column into a universal schema. Reserved/core keys cannot be shadowed. Import/export preserves labels and values.
+Definitions belong to one collection and values must join an item and definition from that same collection. Composite foreign keys enforce the boundary and application validation enforces the declared type/options. Number values are canonical decimal strings in JSON rather than binary floating point. Custom characteristics preserve specialist variation without turning every spreadsheet column into a universal schema. Import/export later preserves definitions and values.
 
 ## 16. WishlistItem
 
@@ -570,9 +605,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 
 ## 24. Remaining Domain Decisions
 
-Only these unresolved domain/UX decisions remain:
+Only this unresolved domain/UX decision remains:
 
-- whether disposition auto-archives or suggests/manual archive;
-- the exact MVP condition and value/rarity vocabularies.
+- whether disposition auto-archives or suggests/manual archive.
 
-See `OPEN_QUESTIONS.md`. Neither is permission to invent policy during implementation.
+See `OPEN_QUESTIONS.md`. This unresolved choice is not permission to invent policy during implementation.

@@ -70,7 +70,7 @@ export class AuthPage {
           .login(value.email, value.password)
           .pipe(finalize(() => this.busy.set(false)))
           .subscribe({
-            next: () => void this.router.navigate(['/account']),
+            next: () => void this.router.navigate(['/collections']),
             error: (error: unknown) => this.error.set(this.auth.handleError(error)),
           });
         return;

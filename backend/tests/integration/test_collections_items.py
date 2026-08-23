@@ -1,0 +1,400 @@
+"""Real-PostgreSQL Phase 2 collection and personal-item acceptance tests."""
+
+import asyncio
+import os
+from collections.abc import AsyncIterator
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import func, select, text
+
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.factory import create_app
+from scale_model_collection.models import (
+    Acquisition,
+    BackgroundJob,
+    Collection,
+    CollectionItem,
+    ItemCharacteristicValue,
+    PackagingRecord,
+    User,
+)
+from scale_model_collection.security import decrypt_job_payload
+
+ORIGIN = "http://testserver"
+TABLES = (
+    "auth_rate_limits, audit_events, background_jobs, password_reset_tokens, "
+    "email_verification_tokens, sessions, item_characteristic_values, packaging_records, "
+    "acquisitions, collection_items, characteristic_definitions, collection_categories, "
+    "collections, users"
+)
+
+
+def _database_url() -> str:
+    value = os.getenv("SMC_DATABASE_URL")
+    if value:
+        return value
+    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
+        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
+    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+
+
+@pytest.fixture
+async def phase2_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings]]:
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+    )
+    database = Database(_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(text(f"TRUNCATE {TABLES} RESTART IDENTITY CASCADE"))
+    app = create_app(settings=settings, database=database)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings
+    await database.dispose()
+
+
+async def _headers(client: AsyncClient) -> dict[str, str]:
+    response = await client.get("/api/v1/auth/csrf")
+    assert response.status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+async def _register_verify_login(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    *,
+    email: str,
+    locale: str = "en",
+) -> dict[str, str]:
+    headers = await _headers(client)
+    registered = await client.post(
+        "/api/v1/auth/register",
+        headers=headers,
+        json={
+            "email": email,
+            "password": "a secure password for phase two",
+            "preferred_locale": locale,
+            "preferred_currency": "EUR",
+        },
+    )
+    assert registered.status_code == 202
+    async with database.sessions() as session:
+        job = (
+            (
+                await session.execute(
+                    select(BackgroundJob)
+                    .where(BackgroundJob.kind == "send_verification_email")
+                    .order_by(BackgroundJob.created_at.desc())
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert job is not None and job.payload_encrypted is not None
+        payload = decrypt_job_payload(job.payload_encrypted, job_id=str(job.id), settings=settings)
+    token = parse_qs(urlparse(str(payload["link"])).query)["token"][0]
+    verified = await client.post(
+        "/api/v1/auth/verify-email", headers=headers, json={"token": token}
+    )
+    assert verified.status_code == 200
+    logged_in = await client.post(
+        "/api/v1/auth/login",
+        headers=headers,
+        json={"email": email, "password": "a secure password for phase two"},
+    )
+    assert logged_in.status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+@pytest.mark.integration
+async def test_locale_default_multiple_collections_and_concurrent_default_switch(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(
+        client, database, settings, email="owner@example.com", locale="ru"
+    )
+    collections = (await client.get("/api/v1/collections")).json()
+    assert len(collections) == 1
+    assert collections[0]["name"] == "Моя коллекция"
+
+    first = await client.post(
+        "/api/v1/collections",
+        headers=headers,
+        json={"name": "1:43", "description": "Primary scale"},
+    )
+    second = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Railway models"}
+    )
+    assert first.status_code == second.status_code == 201
+
+    results = await asyncio.gather(
+        client.post(f"/api/v1/collections/{first.json()['id']}/default", headers=headers, json={}),
+        client.post(f"/api/v1/collections/{second.json()['id']}/default", headers=headers, json={}),
+    )
+    assert all(response.status_code == 200 for response in results)
+    async with database.sessions() as session:
+        user_id = await session.scalar(select(User.id).where(User.email == "owner@example.com"))
+        count = await session.scalar(
+            select(func.count())
+            .select_from(Collection)
+            .where(Collection.owner_user_id == user_id, Collection.is_default.is_(True))
+        )
+    assert count == 1
+
+
+@pytest.mark.integration
+async def test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filters(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="owner@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    category = await client.post(
+        f"/api/v1/collections/{collection_id}/categories",
+        headers=headers,
+        json={"name": "Rare", "sort_order": 1},
+    )
+    assert category.status_code == 201
+    second_collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Other scale"}
+    )
+    cross_collection_category = await client.post(
+        f"/api/v1/collections/{second_collection.json()['id']}/items",
+        headers=headers,
+        json={"name": "Wrong category", "category_id": category.json()["id"]},
+    )
+    assert cross_collection_category.status_code == 422
+    definition = await client.post(
+        f"/api/v1/collections/{collection_id}/characteristics",
+        headers=headers,
+        json={
+            "name": "Factory variation",
+            "value_type": "select",
+            "options": ["A", "B"],
+            "sort_order": 0,
+        },
+    )
+    assert definition.status_code == 201
+
+    minimal = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={"name": "Unnamed discovery"},
+    )
+    assert minimal.status_code == 201
+    assert minimal.json()["lifecycle_status"] == "owned"
+    assert minimal.json()["holding_role"] == "collection"
+
+    rich = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": "Special model",
+            "model_manufacturer": "Example Works",
+            "prototype_brand": "Example",
+            "prototype_model": "Roadster",
+            "vehicle_type": "car",
+            "scale": "1:87",
+            "colour": "red",
+            "condition": "excellent",
+            "category_id": category.json()["id"],
+            "production_date": {
+                "start": "1980-01-01",
+                "end": "1989-12-31",
+                "precision": "range",
+                "display_text": "approximately the 1980s",
+            },
+            "description": "A physical model description",
+            "private_notes": "Private provenance notes",
+        },
+    )
+    assert rich.status_code == 201, rich.text
+    item_id = rich.json()["id"]
+
+    acquisition = await client.put(
+        f"/api/v1/items/{item_id}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "purchase",
+            "date": {
+                "start": "2020-05-01",
+                "end": "2020-05-31",
+                "precision": "month",
+                "display_text": "May 2020",
+            },
+            "seller_name": "Specialist seller",
+            "source": "fair",
+            "price": "12.3400",
+            "currency": "eur",
+        },
+    )
+    assert acquisition.status_code == 200, acquisition.text
+    assert acquisition.json()["price"] == "12.3400"
+    packaging = await client.put(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json={
+            "status": "present",
+            "description": "Original box",
+            "acquired_date": {
+                "start": "2021-01-01",
+                "end": "2021-12-31",
+                "precision": "year",
+                "display_text": "2021",
+            },
+            "seller_name": "Another seller",
+            "acquisition_price": "3.0000",
+            "currency": "EUR",
+        },
+    )
+    assert packaging.status_code == 200, packaging.text
+    characteristics = await client.put(
+        f"/api/v1/items/{item_id}/characteristics",
+        headers=headers,
+        json={"values": [{"definition_id": definition.json()["id"], "value": "B"}]},
+    )
+    assert characteristics.status_code == 200
+    deactivated_category = await client.patch(
+        f"/api/v1/collections/{collection_id}/categories/{category.json()['id']}",
+        headers=headers,
+        json={"is_active": False},
+    )
+    assert deactivated_category.status_code == 200
+    retained_category = await client.patch(
+        f"/api/v1/items/{item_id}",
+        headers=headers,
+        json={"name": "Special model, documented", "category_id": category.json()["id"]},
+    )
+    assert retained_category.status_code == 200
+    deactivated_definition = await client.patch(
+        f"/api/v1/collections/{collection_id}/characteristics/{definition.json()['id']}",
+        headers=headers,
+        json={"is_active": False},
+    )
+    assert deactivated_definition.status_code == 200
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/characteristics", headers=headers, json={"values": []}
+        )
+    ).status_code == 200
+    retained_values = await client.get(f"/api/v1/items/{item_id}/characteristics")
+    assert len(retained_values.json()) == 1
+
+    moved = await client.post(
+        f"/api/v1/items/{item_id}/holding-role",
+        headers=headers,
+        json={"holding_role": "duplicate"},
+    )
+    assert moved.status_code == 200
+    assert moved.json()["lifecycle_status"] == "owned"
+    assert moved.json()["holding_role"] == "duplicate"
+    filtered = await client.get(
+        f"/api/v1/collections/{collection_id}/items",
+        params={"role": "duplicate", "q": "special", "scale": "1:87"},
+    )
+    assert filtered.status_code == 200
+    assert filtered.json()["total"] == 1
+
+    rejected_lifecycle = await client.patch(
+        f"/api/v1/items/{item_id}",
+        headers=headers,
+        json={"lifecycle_status": "sold"},
+    )
+    assert rejected_lifecycle.status_code == 422
+    invalid_date = await client.patch(
+        f"/api/v1/items/{item_id}",
+        headers=headers,
+        json={
+            "production_date": {
+                "start": "2020-02-01",
+                "end": "2020-02-28",
+                "precision": "year",
+            }
+        },
+    )
+    assert invalid_date.status_code == 422
+    async with database.sessions() as session:
+        stored = await session.scalar(select(CollectionItem).where(CollectionItem.id == item_id))
+        assert stored is not None and stored.lifecycle_status == "owned"
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(Acquisition)
+                .where(Acquisition.collection_item_id == item_id)
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(PackagingRecord)
+                .where(PackagingRecord.collection_item_id == item_id)
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(ItemCharacteristicValue)
+                .where(ItemCharacteristicValue.collection_item_id == item_id)
+            )
+            == 1
+        )
+
+
+@pytest.mark.integration
+async def test_tenant_boundaries_apply_to_every_phase2_resource(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase2_context
+    owner_headers = await _register_verify_login(
+        owner, database, settings, email="owner@example.com"
+    )
+    collection_id = (await owner.get("/api/v1/collections")).json()[0]["id"]
+    item = await owner.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=owner_headers,
+        json={"name": "Private item"},
+    )
+    category = await owner.post(
+        f"/api/v1/collections/{collection_id}/categories",
+        headers=owner_headers,
+        json={"name": "Private category"},
+    )
+
+    other = AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    )
+    try:
+        other_headers = await _register_verify_login(
+            other, database, settings, email="other@example.com"
+        )
+        assert (await other.get(f"/api/v1/collections/{collection_id}")).status_code == 404
+        assert (await other.get(f"/api/v1/items/{item.json()['id']}")).status_code == 404
+        response = await other.patch(
+            f"/api/v1/collections/{collection_id}/categories/{category.json()['id']}",
+            headers=other_headers,
+            json={"name": "stolen"},
+        )
+        assert response.status_code == 404
+    finally:
+        await other.aclose()

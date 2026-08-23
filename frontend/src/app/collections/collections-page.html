@@ -1,0 +1,397 @@
+<section class="workspace">
+  <header class="workspace-header">
+    <div>
+      <p class="eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
+      <h1>{{ workspaceTitle() }}</h1>
+      @if (selected()?.description) {
+        <p>{{ selected()?.description }}</p>
+      }
+    </div>
+    <button class="primary" type="button" (click)="showQuickAdd.set(true)" i18n="@@quickAdd">
+      Quick Add
+    </button>
+  </header>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  <div class="collection-bar">
+    <label for="collection" i18n="@@collectionSelector">Collection</label>
+    <select id="collection" [ngModel]="selectedId()" (ngModelChange)="selectCollection($event)">
+      @for (collection of collections(); track collection.id) {
+        <option [value]="collection.id">
+          {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+        </option>
+      }
+    </select>
+    <button
+      type="button"
+      (click)="showCollectionForm.set(!showCollectionForm())"
+      i18n="@@newCollection"
+    >
+      New collection
+    </button>
+    @if (selected() && !selected()?.is_default) {
+      <button type="button" (click)="setDefault()" i18n="@@setDefault">Set as default</button>
+    }
+    <button type="button" (click)="showSettings.set(!showSettings())" i18n="@@collectionSettings">
+      Settings
+    </button>
+  </div>
+
+  @if (showCollectionForm()) {
+    <form class="inline-form" (ngSubmit)="createCollection()">
+      <label for="new-collection" i18n="@@collectionName">Collection name</label>
+      <input
+        id="new-collection"
+        name="newCollection"
+        [(ngModel)]="newCollectionName"
+        maxlength="200"
+        required
+      />
+      <button class="primary" type="submit" i18n="@@createCollection">Create collection</button>
+    </form>
+  }
+
+  @if (showSettings()) {
+    <section class="settings-panel">
+      <div>
+        <h2 i18n="@@editCollectionTitle">Collection details</h2>
+        <form class="stack-form" (ngSubmit)="saveCollection()">
+          <label for="edit-collection-name" i18n="@@collectionName">Collection name</label>
+          <input
+            id="edit-collection-name"
+            name="editCollectionName"
+            [(ngModel)]="collectionEditName"
+            required
+            maxlength="200"
+          />
+          <label for="edit-collection-description" i18n="@@collectionDescription"
+            >Description</label
+          >
+          <textarea
+            id="edit-collection-description"
+            name="editCollectionDescription"
+            [(ngModel)]="collectionEditDescription"
+            rows="3"
+          ></textarea>
+          <button type="submit" i18n="@@saveCollection">Save collection</button>
+        </form>
+      </div>
+      <div>
+        <h2 i18n="@@categoriesTitle">Categories</h2>
+        <p i18n="@@categoriesHelp">
+          Categories belong only to this collection. Inactive categories stay on existing items.
+        </p>
+        <form class="inline-form" (ngSubmit)="createCategory()">
+          <input
+            name="categoryName"
+            [(ngModel)]="newCategoryName"
+            placeholder="New category"
+            i18n-placeholder="@@newCategoryPlaceholder"
+          />
+          <button type="submit" i18n="@@addCategory">Add category</button>
+        </form>
+        <ul class="compact-list">
+          @for (category of categories(); track category.id) {
+            <li>
+              <input
+                [(ngModel)]="category.name"
+                [name]="'category-' + category.id"
+                (change)="saveCategory(category)"
+              />
+              <input
+                class="order"
+                type="number"
+                min="0"
+                [(ngModel)]="category.sort_order"
+                [name]="'category-order-' + category.id"
+                (change)="saveCategory(category)"
+                aria-label="Sort order"
+                i18n-aria-label="@@sortOrder"
+              />
+              <button type="button" (click)="toggleCategory(category)">
+                {{ categoryAction(category) }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
+        <form class="stack-form" (ngSubmit)="createCharacteristic()">
+          <input
+            name="characteristicName"
+            [(ngModel)]="newCharacteristicName"
+            placeholder="Characteristic name"
+            i18n-placeholder="@@characteristicNamePlaceholder"
+          />
+          <select name="characteristicType" [(ngModel)]="newCharacteristicType">
+            <option value="text" i18n="@@characteristicText">Text</option>
+            <option value="number" i18n="@@characteristicNumber">Number</option>
+            <option value="boolean" i18n="@@characteristicBoolean">Yes / no</option>
+            <option value="date" i18n="@@characteristicDate">Date</option>
+            <option value="select" i18n="@@characteristicSelect">Select</option>
+            <option value="multi_select" i18n="@@characteristicMultiSelect">Multiple select</option>
+          </select>
+          @if (newCharacteristicType === 'select' || newCharacteristicType === 'multi_select') {
+            <input
+              name="characteristicOptions"
+              [(ngModel)]="newCharacteristicOptions"
+              placeholder="Options, separated by commas"
+              i18n-placeholder="@@characteristicOptionsPlaceholder"
+            />
+          }
+          <button type="submit" i18n="@@addCharacteristic">Add characteristic</button>
+        </form>
+        <ul class="compact-list">
+          @for (definition of definitions(); track definition.id) {
+            <li>
+              <input
+                [(ngModel)]="definition.name"
+                [name]="'definition-' + definition.id"
+                (change)="saveDefinition(definition)"
+              />
+              <input
+                class="order"
+                type="number"
+                min="0"
+                [(ngModel)]="definition.sort_order"
+                [name]="'definition-order-' + definition.id"
+                (change)="saveDefinition(definition)"
+                aria-label="Sort order"
+                i18n-aria-label="@@sortOrder"
+              />
+              <small>{{ definition.value_type }}</small>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <div
+    class="role-tabs"
+    role="tablist"
+    aria-label="Holding role"
+    i18n-aria-label="@@holdingRoleTabs"
+  >
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="role() === 'collection'"
+      (click)="chooseRole('collection')"
+    >
+      <span i18n="@@currentCollection">Collection</span>
+      <strong>{{ selected()?.item_count || 0 }}</strong>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="role() === 'duplicate'"
+      (click)="chooseRole('duplicate')"
+    >
+      <span i18n="@@duplicates">Duplicates</span>
+      <strong>{{ selected()?.duplicate_count || 0 }}</strong>
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <form class="search" (ngSubmit)="loadItems()">
+      <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
+      <input
+        id="search"
+        name="search"
+        [(ngModel)]="search"
+        placeholder="Search name, maker, model or article"
+        i18n-placeholder="@@searchPlaceholder"
+      />
+      <button type="submit" i18n="@@searchAction">Search</button>
+    </form>
+    <label for="sort" i18n="@@sortItems">Sort</label>
+    <select id="sort" [(ngModel)]="sortBy" (ngModelChange)="loadItems()">
+      <option value="created_at" i18n="@@sortNewest">Newest</option>
+      <option value="name" i18n="@@sortName">Name</option>
+      <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
+      <option value="scale" i18n="@@sortScale">Scale</option>
+    </select>
+    <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'table'"
+        (click)="view.set('table')"
+        i18n="@@tableView"
+      >
+        Table
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="view() === 'gallery'"
+        (click)="view.set('gallery')"
+        i18n="@@galleryView"
+      >
+        Gallery
+      </button>
+    </div>
+    <details class="filters">
+      <summary i18n="@@filters">Filters</summary>
+      <div class="filter-grid">
+        <label
+          ><span i18n="@@conditionColumn">Condition</span
+          ><select name="filterCondition" [(ngModel)]="filterCondition">
+            <option value="" i18n="@@allValues">All</option>
+            <option value="mint" i18n="@@conditionMint">Mint</option>
+            <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
+            <option value="good" i18n="@@conditionGood">Good</option>
+            <option value="fair" i18n="@@conditionFair">Fair</option>
+            <option value="poor" i18n="@@conditionPoor">Poor</option>
+            <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
+            <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
+            <option value="other" i18n="@@conditionOther">Other</option>
+          </select></label
+        >
+        <label
+          ><span i18n="@@manufacturerColumn">Manufacturer</span
+          ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
+        /></label>
+        <label
+          ><span i18n="@@scaleColumn">Scale</span
+          ><input name="filterScale" [(ngModel)]="filterScale"
+        /></label>
+        <label
+          ><span i18n="@@vehicleType">Vehicle type</span
+          ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
+        /></label>
+        <label
+          ><span i18n="@@category">Category</span
+          ><select name="filterCategory" [(ngModel)]="filterCategoryId">
+            <option value="" i18n="@@allValues">All</option>
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select></label
+        >
+        <button type="button" (click)="loadItems()" i18n="@@applyFilters">Apply filters</button>
+      </div>
+    </details>
+  </div>
+
+  @if (!loading() && items().length === 0) {
+    <div class="empty">
+      <h2 i18n="@@emptyItemsTitle">No items here yet</h2>
+      <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
+      <button class="primary" type="button" (click)="showQuickAdd.set(true)" i18n="@@addFirstItem">
+        Add an item
+      </button>
+    </div>
+  } @else if (view() === 'table') {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th i18n="@@itemNameColumn">Name</th>
+            <th i18n="@@manufacturerColumn">Manufacturer</th>
+            <th i18n="@@scaleColumn">Scale</th>
+            <th i18n="@@conditionColumn">Condition</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+              </td>
+              <td>{{ item.model_manufacturer || '—' }}</td>
+              <td>{{ item.scale || '—' }}</td>
+              <td>{{ item.condition || '—' }}</td>
+              <td>
+                <button type="button" (click)="move(item)">
+                  {{ moveLabel() }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="gallery-grid">
+      @for (item of items(); track item.id) {
+        <article class="item-card">
+          <div class="photo-placeholder" aria-hidden="true">1:43</div>
+          <h2>
+            <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+          </h2>
+          <p>
+            {{ item.model_manufacturer || manufacturerFallback() }} ·
+            {{ item.scale || scaleFallback() }}
+          </p>
+          <button type="button" (click)="move(item)">
+            {{ moveLabel() }}
+          </button>
+        </article>
+      }
+    </div>
+  }
+
+  @if (total() > 24) {
+    <nav class="pagination" aria-label="Pagination" i18n-aria-label="@@pagination">
+      <button type="button" (click)="previous()" [disabled]="page() === 1" i18n="@@previous">
+        Previous
+      </button>
+      <span>{{ page() }}</span>
+      <button type="button" (click)="next()" [disabled]="page() * 24 >= total()" i18n="@@next">
+        Next
+      </button>
+    </nav>
+  }
+</section>
+
+@if (showQuickAdd()) {
+  <button
+    class="scrim"
+    type="button"
+    (click)="showQuickAdd.set(false)"
+    aria-label="Close"
+    i18n-aria-label="@@close"
+  ></button>
+  <aside class="quick-add" role="dialog" aria-modal="true" aria-labelledby="quick-title">
+    <button
+      class="close"
+      type="button"
+      (click)="showQuickAdd.set(false)"
+      aria-label="Close"
+      i18n-aria-label="@@close"
+    >
+      ×
+    </button>
+    <p class="eyebrow" i18n="@@quickEyebrow">Fast mobile capture</p>
+    <h2 id="quick-title" i18n="@@quickTitle">Add an item</h2>
+    <p i18n="@@quickHelp">Only the collection and item name are required.</p>
+    <form class="stack-form" (ngSubmit)="createItem()">
+      <label for="quick-collection" i18n="@@targetCollection">Target collection</label>
+      <select
+        id="quick-collection"
+        name="quickCollection"
+        [ngModel]="selectedId()"
+        (ngModelChange)="selectCollection($event)"
+      >
+        @for (collection of collections(); track collection.id) {
+          <option [value]="collection.id">{{ collection.name }}</option>
+        }
+      </select>
+      <label for="quick-name" i18n="@@quickItemName">Item name</label>
+      <input id="quick-name" name="quickName" [(ngModel)]="newItemName" maxlength="240" required />
+      <button
+        class="primary"
+        type="submit"
+        [disabled]="!newItemName.trim() || loading()"
+        i18n="@@saveAndContinue"
+      >
+        Save and add details
+      </button>
+    </form>
+  </aside>
+}

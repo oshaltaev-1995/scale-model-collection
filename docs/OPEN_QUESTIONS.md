@@ -4,7 +4,7 @@
 
 This register contains only decisions that remain unresolved after the owner-decision reconciliation of 2026-08-21. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
 
-None of these questions blocked completed Phases 0 or 1. Production, affected feature design, and public/commercial launch gates remain blocked where stated below.
+None of these questions blocked completed Phases 0–2. Production, affected feature design, and public/commercial launch gates remain blocked where stated below.
 
 ## OQ-UX1 — Should a disposition automatically archive an item?
 
@@ -21,22 +21,6 @@ Sale, exchange, gift, or loss ends current ownership, while archive only control
 ### Recommendation, not a decision
 
 **Recommend Option 2 for MVP.** Keep disposition and archive semantically independent, then suggest archive after completion. This is predictable and avoids a hidden preference system. Owner approval is still required before the disposition UX is implemented.
-
-## OQ-TAX1 — Which controlled taxonomies ship in MVP?
-
-### Why it matters
-
-Condition and value/rarity category are optional, but search, import, and analytics need a clear policy for vocabulary matching. The reference dataset suggests a small specialist value-category vocabulary without proving it is universal.
-
-### Options
-
-1. Ship small product-owned enums for condition and value/rarity category.
-2. Use user-defined text for both.
-3. Use a small controlled condition vocabulary and user-defined value/rarity categories.
-
-### Recommendation, not a decision
-
-**Recommend Option 3.** Condition benefits from stable filters; rarity/value language varies more by collecting community. Unknown import terms should remain reviewable and must never be silently coerced. Owner approval is required before final schema constraints and import mappings.
 
 ## OQ-INF1 — Which production providers and topology will be used?
 

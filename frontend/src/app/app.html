@@ -4,6 +4,7 @@
   </a>
   <nav aria-label="Language" i18n-aria-label="Language switcher label">
     @if (auth.user()) {
+      <a routerLink="/collections" i18n="@@navCollections">Collections</a>
       <a routerLink="/account" i18n="@@navAccount">Account</a>
       <button class="nav-action" type="button" (click)="logout()" i18n="@@navLogout">
         Log out

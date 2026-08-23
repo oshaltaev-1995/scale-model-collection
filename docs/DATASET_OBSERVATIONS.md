@@ -147,7 +147,7 @@ These should be derived from canonical records. Different currencies must never 
 
 | Gap | Why it matters | Smallest coherent change |
 |---|---|---|
-| No default-collection invariant | Quick Add, import, and wishlist conversion need a deterministic target | Support multiple collections, require exactly one default, and create `My Collection` during onboarding |
+| No default-collection invariant | Quick Add, import, and wishlist conversion need a deterministic target | Support multiple collections, require exactly one default, and create a locale-named default during onboarding |
 | Duplicate stock conflated with lifecycle | Duplicate/reserve items are still owned and may rejoin the curated collection | Add `holding_role` with `collection` and `duplicate` |
 | Archive conflated with lifecycle | Hiding historical items must not rewrite ownership history | Add orthogonal `archived_at`; never add `archived` to lifecycle |
 | Ambiguous notes | Descriptive copy and permanently private working notes have different publication risks | Keep `description` and `private_notes` distinct |

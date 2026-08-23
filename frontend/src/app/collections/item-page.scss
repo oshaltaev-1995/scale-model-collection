@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  width: min(100%, 68rem);
+}
+.editor {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+h1 {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  margin: 0.2rem 0;
+}
+.eyebrow {
+  color: #526786;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.back {
+  color: #244f89;
+  font-weight: 750;
+}
+.state {
+  display: flex;
+  gap: 0.5rem;
+}
+.state span {
+  background: #dce8fb;
+  border-radius: 2rem;
+  padding: 0.35rem 0.7rem;
+}
+.panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d8dfeb;
+  border-radius: 1rem;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+.characteristic-field {
+  display: grid;
+  gap: 0.35rem;
+}
+input,
+select,
+textarea,
+button {
+  border: 1px solid #b9c5d6;
+  border-radius: 0.6rem;
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  width: 100%;
+}
+button {
+  background: #fff;
+  color: #193b70;
+  cursor: pointer;
+  font-weight: 750;
+  width: auto;
+}
+.primary {
+  background: #193b70;
+  color: #fff;
+  justify-self: start;
+}
+fieldset {
+  border: 1px solid #d8dfeb;
+  border-radius: 0.75rem;
+}
+.checks {
+  display: grid;
+  gap: 0.35rem;
+}
+.checks label {
+  align-items: center;
+  display: flex;
+}
+.checks input {
+  min-height: 1.2rem;
+  width: 1.2rem;
+}
+.two-panels {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+.money {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 2fr 1fr;
+}
+.success {
+  background: #dff5e8;
+  padding: 0.75rem;
+}
+.error {
+  background: #ffe4e1;
+  padding: 0.75rem;
+}
+@media (max-width: 42rem) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .fields,
+  .two-panels {
+    grid-template-columns: 1fr;
+  }
+  .money {
+    grid-template-columns: 1fr 1fr;
+  }
+  .primary {
+    width: 100%;
+  }
+}

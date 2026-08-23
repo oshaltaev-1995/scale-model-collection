@@ -22,11 +22,13 @@ Alembic revision `20260822_0001` creates:
   provider message identity, and unique kind/idempotency intent;
 - narrow `audit_events` and PostgreSQL-backed `auth_rate_limits`.
 
-Registration inserts the pending user, exactly one stored `My Collection`, verification token,
-encrypted email job, and audit event in one transaction. A uniqueness race returns the same
+Registration originally inserted the pending user, exactly one stored `My Collection`, verification token,
+encrypted email job, and audit event in one transaction. Phase 2 corrected the stored name to
+`My Collection` for EN or `Моя коллекция` for RU based on the selected registration locale. A uniqueness race returns the same
 generic accepted response, while transaction failure leaves no user, collection, token, or job.
-The application service enforces the at-least-one-default onboarding invariant; PostgreSQL
-enforces canonical email and at-most-one-default under concurrency.
+Phase 1 used application onboarding plus PostgreSQL's at-most-one partial index. Phase 2 adds
+the owned `User.default_collection_id` pointer and serialised default switching, establishing
+the exact-one invariant while retaining the partial index for concurrent protection.
 
 ## Passwords, Tokens, and Account State
 

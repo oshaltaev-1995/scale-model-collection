@@ -29,7 +29,7 @@ MVP quality means:
 
 - multiple collections per user from the first schema;
 - exactly one default collection;
-- onboarding-created `My Collection`, localised by the UI;
+- onboarding-created `My Collection` (EN) or `Моя коллекция` (RU), persisted from the selected registration locale and editable thereafter;
 - create, rename, select, and change default collection;
 - Quick Add, import, and wishlist conversion defaulting to the default collection unless another is chosen.
 
@@ -38,7 +38,7 @@ MVP quality means:
 - one item per physical collectible/ownership episode;
 - explicit creation inputs limited to target collection and item name;
 - lifecycle default `owned`;
-- optional manufacturer, scale, vehicle type, year, colour, article number, condition, value/rarity category, description, and private notes;
+- optional manufacturer, arbitrary scale, vehicle type, year, colour, article number, stable condition code, collection-scoped user-defined category, description, and private notes;
 - distinct `description` and `private_notes`, both private in MVP;
 - shared precise/approximate/range date representation where relevant;
 - extensible custom characteristics;

@@ -172,7 +172,10 @@ async def authenticate_request(request: Request, session: DBSession) -> Authenti
         stored_session.idle_expires_at = min(
             now + timedelta(days=settings.session_idle_days), stored_session.absolute_expires_at
         )
-        await session.commit()
+    # End authentication's implicit read/update transaction before an unsafe endpoint
+    # opens its explicit domain transaction. `expire_on_commit=False` keeps the verified
+    # context usable without a second query.
+    await session.commit()
     return AuthenticatedContext(user=user, session=stored_session, raw_session_token=raw)
 
 

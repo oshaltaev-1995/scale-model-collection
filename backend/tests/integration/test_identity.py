@@ -161,6 +161,28 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
 
 
 @pytest.mark.integration
+async def test_russian_registration_persists_localized_default_name(
+    identity_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, _ = identity_context
+    headers = await _bootstrap(client)
+    response = await client.post(
+        "/api/v1/auth/register",
+        headers=headers,
+        json={
+            "email": "ru-owner@example.com",
+            "password": "a secure password for tests",
+            "preferred_locale": "ru",
+            "preferred_currency": "RUB",
+        },
+    )
+    assert response.status_code == 202
+    async with database.sessions() as session:
+        collection = (await session.execute(select(Collection))).scalar_one()
+    assert collection.name == "Моя коллекция"
+
+
+@pytest.mark.integration
 async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     identity_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

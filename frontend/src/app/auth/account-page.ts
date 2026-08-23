@@ -20,8 +20,6 @@ export class AccountPage {
   }
 
   protected collectionName(): string {
-    return this.auth.user()?.default_collection_name === 'My Collection'
-      ? $localize`:@@defaultCollectionName:My Collection`
-      : (this.auth.user()?.default_collection_name ?? '');
+    return this.auth.user()?.default_collection_name ?? '';
   }
 }

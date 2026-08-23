@@ -16,11 +16,13 @@ Initial users are individual collectors who may organise collections by scale, m
 
 A user may have multiple collections. Exactly one is the default target for Quick Add, import, and wishlist conversion unless the user explicitly chooses another.
 
-On onboarding, the application creates a default collection with the stable stored name `My Collection`. The UI localises its displayed name. Users may rename it and create further collections.
+On onboarding, the application persists the default collection name in the selected registration locale: `My Collection` for English or `Моя коллекция` for Russian. It is ordinary user data after creation. Users may rename it and create further collections.
 
 ### CollectionItem
 
 One `CollectionItem` represents one physical collectible and one ownership episode. Similar-looking items are allowed and must not be globally deduplicated. A personal item never requires a future catalogue link.
+
+Condition is optional and uses stable codes: `mint`, `excellent`, `good`, `fair`, `poor`, `damaged`, `unknown`, and `other`. Restoration is not condition; it belongs to later history or a custom characteristic. Rarity/value classification is a user-defined category scoped to one collection, never a universal market score.
 
 The user explicitly supplies only target collection and item name. Lifecycle defaults to `owned`; optional fields may be unknown or added later.
 
@@ -96,7 +98,7 @@ Post-MVP, a `CollectionItem` may optionally reference one `CatalogRelease`. The 
 
 ### Onboard and organise
 
-Registration atomically creates a pending account and default `My Collection`; verification activates the account. The user may later rename it or create collections such as those organised by scale, series, geography, or theme, and can select a different default.
+Registration atomically creates a pending account and locale-named default collection; verification activates the account. The user may later rename it or create collections such as those organised by scale, series, geography, or theme, and can select a different default.
 
 ### Quick Add on mobile
 

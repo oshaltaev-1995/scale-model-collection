@@ -1,7 +1,7 @@
 """Versioned Phase 1 identity and onboarding endpoints."""
 
 from typing import Annotated, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Request, Response, status
 from pydantic import BaseModel, Field, SecretStr
@@ -154,7 +154,11 @@ async def register(
                 await session.execute(select(User.id).where(User.email == email))
             ).scalar_one_or_none()
             if existing is None:
+                user_id = uuid4()
+                collection_id = uuid4()
                 user = User(
+                    id=user_id,
+                    default_collection_id=collection_id,
                     email=email,
                     password_hash=hash_password(password, settings),
                     preferred_locale=payload.preferred_locale,
@@ -164,8 +168,9 @@ async def register(
                 session.add(user)
                 await session.flush()
                 collection = Collection(
+                    id=collection_id,
                     owner_user_id=user.id,
-                    name="My Collection",
+                    name="Моя коллекция" if payload.preferred_locale == "ru" else "My Collection",
                     is_default=True,
                 )
                 session.add(collection)

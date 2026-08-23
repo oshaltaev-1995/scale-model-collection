@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0 and 1 are complete. Phase 2 is the next separately reviewed implementation boundary.
+Phases 0, 1, and 2 are complete. Phase 3 is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -75,9 +75,11 @@ Representative phone, tablet, and desktop widths are acceptance targets. Quick A
 
 ### Collections and items
 
-A user may have multiple collections and exactly one default. Onboarding creates the stored name `My Collection`; the UI localises its initial display. Changing default is transaction-safe. Quick Add, import, and wishlist conversion use an explicit target or resolve the default.
+A user may have multiple collections and exactly one default. Onboarding persists `My Collection` for EN registration or `Моя коллекция` for RU registration. The name is ordinary editable data thereafter. Changing default is serialized by a locked owner row and protected by a partial unique database index. Quick Add, import, and wishlist conversion use an explicit target or resolve the default.
 
 One `CollectionItem` represents one physical item/ownership episode. Creation explicitly requires only collection and name, defaults lifecycle to `owned` and holding role to `collection`, and never requires catalogue data. Similar items remain distinct.
+
+Phase 2 uses an optional stable condition code (`mint`, `excellent`, `good`, `fair`, `poor`, `damaged`, `unknown`, `other`). Collector rarity/value classification is a user-defined category scoped to a collection. Custom characteristic definitions and values are also collection-scoped and type-validated; composite foreign keys prevent cross-collection assignments.
 
 ### Independent item state
 
@@ -243,7 +245,6 @@ Phase 0 is complete. Public/commercial launch additionally requires qualified le
 The architecture decisions in this document are approved. Only these remain open:
 
 - whether disposition automatically archives or suggests/manual archive;
-- exact condition and value/rarity taxonomies;
 - production compute and providers, reverse proxy, geography, brand/domain, and sending domain;
 - final public/commercial legal/privacy policy.
 

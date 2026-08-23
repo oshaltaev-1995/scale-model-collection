@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phase 2 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22 and Phase 2 on 2026-08-23. Phase 3 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -49,7 +49,7 @@ Owner accepts reconciliation
                                   -> public-launch legal/provider gate
 ```
 
-The disposition/archive UX and taxonomy questions must be resolved before their Phase 3/Phase 5 schema and UI choices become irreversible. Final providers/topology do not block local Phase 0.
+The disposition/archive UX question must be resolved before its Phase 3 workflow becomes irreversible. Final providers/topology do not block local development.
 
 ## 4. Phase 0 — Foundation Before Feature Coding
 
@@ -178,16 +178,19 @@ Phase 0 complete.
 
 ### Dependencies
 
-Phase 1 complete; taxonomy policy resolved before final constraints.
+Phase 1 complete; condition/category policy approved.
 
 ### Work
 
 - create/rename/list/select collections and atomically change default;
 - collection item persistence with only target collection/name explicit;
 - lifecycle default `owned`, `holding_role` default `collection`;
+- owned-item `holding_role` transitions between `collection` and `duplicate` without changing lifecycle or acquisition;
 - optional identity fields, `description`, and `private_notes`;
 - shared historical-date representation and money value handling;
 - acquisition, zero-or-one packaging semantics, and custom characteristics;
+- stable optional condition codes and collection-scoped user-defined categories;
+- practical search, filters, pagination, sorting, and table/gallery foundations;
 - Quick Add optimised for mobile and default target behaviour;
 - no future catalogue field/table/API requirement beyond documenting the later optional relation.
 
@@ -200,6 +203,7 @@ Phase 1 complete; taxonomy policy resolved before final constraints.
 - packaging absent/no-record/unknown distinctions;
 - date precision/range validation and currency exactness;
 - mobile Quick Add and collection picker at representative widths.
+- role change preserves item/acquisition/lifecycle/collection.
 
 ### Exit criteria
 
@@ -207,8 +211,9 @@ Phase 1 complete; taxonomy policy resolved before final constraints.
 - personal items never require catalogue data;
 - optional/specialist data remains extensible;
 - tenant and responsive acceptance passes.
+- collection and duplicate views are distinct and role transitions work for owned items.
 
-## 7. Phase 3 — Valuations, Timeline, Lifecycle, Holding Role, and Archive
+## 7. Phase 3 — Valuations, Timeline, Lifecycle, and Archive
 
 ### Dependencies
 
@@ -218,17 +223,15 @@ Phase 2 complete; disposition/archive UX approved before final workflow.
 
 - valuation append, void, supersede, and deterministic current query;
 - disposition sale/exchange/gift/lost and explicit void/correction;
-- `holding_role` `collection` ↔ `duplicate` only for owned items;
 - archive/restore independent of lifecycle/role;
 - archive-first soft delete, 30-day recovery, and idempotent purge job;
 - `CustomEvent` for non-specialised history;
 - timeline read model from acquisition, packaging, valuations, disposition, and custom events only;
 - transactional/outbox job records for multi-record actions;
-- responsive history, duplicate, disposition, archive, and correction UI.
+- responsive history, disposition, archive, and correction UI; existing role changes remain visible where the history design requires it.
 
 ### Suggested tests
 
-- role change preserves item/acquisition/lifecycle/collection;
 - every disposition kind changes lifecycle atomically and retry does not duplicate;
 - correction preserves the erroneous record and restores coherent lifecycle;
 - archive never mutates lifecycle/role or dependent data;
@@ -412,4 +415,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review, execute **Phase 2 — Multiple Collections and Personal Items** as a separately reviewed task. Resolve `OQ-TAX1` before final condition/value-category constraints. Implement collection management, the minimal personal-item aggregate, acquisition/packaging/custom-characteristic persistence, and mobile Quick Add; stop before Phase 3 valuations, disposition, lifecycle correction, archive/deletion, or general history UI.
+After owner review, execute **Phase 3 — Valuations, Timeline, Lifecycle, and Archive** as a separately reviewed task. Resolve `OQ-UX1` before disposition/archive UX is implemented. Add valuation correction, disposition/correction, archive/restore, archive-first deletion, `CustomEvent`, and the assembled timeline; preserve the Phase 2 holding-role behavior and stop before Phase 4 media.

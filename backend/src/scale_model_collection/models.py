@@ -1,17 +1,21 @@
-"""Phase 1 identity, onboarding, session, token, audit, and job mappings."""
+"""Identity, collection, personal-item, audit, and job mappings."""
 
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 from enum import StrEnum
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     LargeBinary,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -38,6 +42,28 @@ class JobStatus(StrEnum):
     DEAD = "dead"
 
 
+class LifecycleStatus(StrEnum):
+    OWNED = "owned"
+    SOLD = "sold"
+    EXCHANGED = "exchanged"
+    GIFTED = "gifted"
+    LOST = "lost"
+
+
+class HoldingRole(StrEnum):
+    COLLECTION = "collection"
+    DUPLICATE = "duplicate"
+
+
+class DatePrecision(StrEnum):
+    EXACT_DAY = "exact_day"
+    MONTH = "month"
+    YEAR = "year"
+    RANGE = "range"
+    APPROXIMATE = "approximate"
+    UNKNOWN = "unknown"
+
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP")
@@ -52,6 +78,14 @@ class TimestampMixin:
 class User(TimestampMixin, Base):
     __tablename__ = "users"
     __table_args__ = (
+        ForeignKeyConstraint(
+            ["default_collection_id", "id"],
+            ["collections.id", "collections.owner_user_id"],
+            name="fk_users_default_collection_owner",
+            deferrable=True,
+            initially="DEFERRED",
+            use_alter=True,
+        ),
         CheckConstraint("preferred_locale IN ('en', 'ru')", name="ck_users_locale"),
         CheckConstraint(
             "status IN ('pending_verification', 'active', 'disabled')",
@@ -60,6 +94,7 @@ class User(TimestampMixin, Base):
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    default_collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     email: Mapped[str] = mapped_column(String(320), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -72,6 +107,7 @@ class User(TimestampMixin, Base):
 class Collection(TimestampMixin, Base):
     __tablename__ = "collections"
     __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_collections_id_owner"),
         Index(
             "uq_collections_one_default_per_owner",
             "owner_user_id",
@@ -85,7 +121,244 @@ class Collection(TimestampMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text)
     is_default: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CollectionCategory(TimestampMixin, Base):
+    __tablename__ = "collection_categories"
+    __table_args__ = (
+        UniqueConstraint("id", "collection_id", name="uq_collection_categories_id_collection"),
+        UniqueConstraint("collection_id", "name", name="uq_collection_categories_name"),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("sort_order >= 0", name="ck_collection_categories_sort_order"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CharacteristicDefinition(TimestampMixin, Base):
+    __tablename__ = "characteristic_definitions"
+    __table_args__ = (
+        UniqueConstraint("id", "collection_id", name="uq_characteristic_definitions_id_collection"),
+        UniqueConstraint("collection_id", "name", name="uq_characteristic_definitions_name"),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "value_type IN ('text', 'number', 'boolean', 'date', 'select', 'multi_select')",
+            name="ck_characteristic_definitions_type",
+        ),
+        CheckConstraint("sort_order >= 0", name="ck_characteristic_definitions_sort_order"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    value_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    options_json: Mapped[list[str] | None] = mapped_column(JSONB)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CollectionItem(TimestampMixin, Base):
+    __tablename__ = "collection_items"
+    __table_args__ = (
+        UniqueConstraint("id", "collection_id", name="uq_collection_items_id_collection"),
+        UniqueConstraint("id", "owner_user_id", name="uq_collection_items_id_owner"),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["category_id", "collection_id"],
+            ["collection_categories.id", "collection_categories.collection_id"],
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint(
+            "lifecycle_status IN ('owned', 'sold', 'exchanged', 'gifted', 'lost')",
+            name="ck_collection_items_lifecycle",
+        ),
+        CheckConstraint(
+            "holding_role IN ('collection', 'duplicate')",
+            name="ck_collection_items_holding_role",
+        ),
+        CheckConstraint(
+            "condition IS NULL OR condition IN "
+            "('mint', 'excellent', 'good', 'fair', 'poor', 'damaged', 'unknown', 'other')",
+            name="ck_collection_items_condition",
+        ),
+        CheckConstraint(
+            "production_precision IS NULL OR production_precision IN "
+            "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_collection_items_production_precision",
+        ),
+        CheckConstraint(
+            "production_end IS NULL OR production_start IS NULL "
+            "OR production_end >= production_start",
+            name="ck_collection_items_production_bounds",
+        ),
+        Index("ix_collection_items_owner_collection", "owner_user_id", "collection_id"),
+        Index("ix_collection_items_collection_role", "collection_id", "holding_role"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    name: Mapped[str] = mapped_column(String(240), nullable=False)
+    lifecycle_status: Mapped[str] = mapped_column(
+        String(20), default=LifecycleStatus.OWNED, nullable=False
+    )
+    holding_role: Mapped[str] = mapped_column(
+        String(20), default=HoldingRole.COLLECTION, nullable=False
+    )
+    vehicle_type: Mapped[str | None] = mapped_column(String(100))
+    prototype_brand: Mapped[str | None] = mapped_column(String(160))
+    prototype_model: Mapped[str | None] = mapped_column(String(200))
+    model_manufacturer: Mapped[str | None] = mapped_column(String(160))
+    model_number: Mapped[str | None] = mapped_column(String(100))
+    article_number: Mapped[str | None] = mapped_column(String(100))
+    series: Mapped[str | None] = mapped_column(String(160))
+    scale: Mapped[str | None] = mapped_column(String(32))
+    colour: Mapped[str | None] = mapped_column(String(100))
+    production_start: Mapped[date | None] = mapped_column(Date)
+    production_end: Mapped[date | None] = mapped_column(Date)
+    production_precision: Mapped[str | None] = mapped_column(String(20))
+    production_display_text: Mapped[str | None] = mapped_column(String(160))
+    condition: Mapped[str | None] = mapped_column(String(20))
+    category_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    description: Mapped[str | None] = mapped_column(Text)
+    private_notes: Mapped[str | None] = mapped_column(Text)
+
+
+class Acquisition(TimestampMixin, Base):
+    __tablename__ = "acquisitions"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "acquisition_type IN ('purchase', 'gift', 'exchange', 'inheritance', 'other')",
+            name="ck_acquisitions_type",
+        ),
+        CheckConstraint(
+            "date_precision IS NULL OR date_precision IN "
+            "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_acquisitions_date_precision",
+        ),
+        CheckConstraint(
+            "date_end IS NULL OR date_start IS NULL OR date_end >= date_start",
+            name="ck_acquisitions_date_bounds",
+        ),
+        CheckConstraint("price IS NULL OR price >= 0", name="ck_acquisitions_price"),
+        CheckConstraint("(price IS NULL) = (currency IS NULL)", name="ck_acquisitions_money_pair"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), unique=True, nullable=False
+    )
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    acquisition_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    date_start: Mapped[date | None] = mapped_column(Date)
+    date_end: Mapped[date | None] = mapped_column(Date)
+    date_precision: Mapped[str | None] = mapped_column(String(20))
+    date_display_text: Mapped[str | None] = mapped_column(String(160))
+    seller_name: Mapped[str | None] = mapped_column(String(200))
+    source: Mapped[str | None] = mapped_column(String(300))
+    price: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+    currency: Mapped[str | None] = mapped_column(String(3))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+class PackagingRecord(TimestampMixin, Base):
+    __tablename__ = "packaging_records"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("status IN ('present', 'none', 'unknown')", name="ck_packaging_status"),
+        CheckConstraint(
+            "acquired_precision IS NULL OR acquired_precision IN "
+            "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_packaging_date_precision",
+        ),
+        CheckConstraint(
+            "acquired_end IS NULL OR acquired_start IS NULL OR acquired_end >= acquired_start",
+            name="ck_packaging_date_bounds",
+        ),
+        CheckConstraint(
+            "acquisition_price IS NULL OR acquisition_price >= 0", name="ck_packaging_price"
+        ),
+        CheckConstraint(
+            "(acquisition_price IS NULL) = (currency IS NULL)", name="ck_packaging_money_pair"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), unique=True, nullable=False
+    )
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text)
+    acquired_start: Mapped[date | None] = mapped_column(Date)
+    acquired_end: Mapped[date | None] = mapped_column(Date)
+    acquired_precision: Mapped[str | None] = mapped_column(String(20))
+    acquired_display_text: Mapped[str | None] = mapped_column(String(160))
+    seller_name: Mapped[str | None] = mapped_column(String(200))
+    source: Mapped[str | None] = mapped_column(String(300))
+    acquisition_price: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+    currency: Mapped[str | None] = mapped_column(String(3))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+class ItemCharacteristicValue(TimestampMixin, Base):
+    __tablename__ = "item_characteristic_values"
+    __table_args__ = (
+        UniqueConstraint(
+            "collection_item_id", "definition_id", name="uq_item_characteristic_value"
+        ),
+        ForeignKeyConstraint(
+            ["collection_item_id", "collection_id"],
+            ["collection_items.id", "collection_items.collection_id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["definition_id", "collection_id"],
+            ["characteristic_definitions.id", "characteristic_definitions.collection_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    definition_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    value_json: Mapped[object] = mapped_column(JSONB, nullable=False)
 
 
 class Session(Base):

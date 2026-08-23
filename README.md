@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phase 1 identity, sessions, tenant boundary, and the minimum durable auth-email worker are implemented. General collection management and `CollectionItem` features have not started.
+Phases 0–2 are implemented. The application now includes identity/session security, multiple collections, locale-named onboarding defaults, personal physical items, collection/duplicate roles, acquisition, packaging, custom characteristics, collection-scoped categories, search, table/gallery foundations, and responsive Quick Add. Phase 3 history/lifecycle/archive work has not started.
 
 ## Quick start with Docker
 
@@ -78,6 +78,9 @@ Phase 1 migration `20260822_0001` creates only identity, onboarding collection, 
 token, audit, rate-limit, and background-job tables. The `worker` Compose service writes
 local fake-email previews to `/tmp/smc-dev-emails` inside its container; it never logs raw
 verification/reset links. See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
+Phase 2 migration `20260823_0002` adds multiple-collection metadata and the personal-item
+aggregate without Phase 3 lifecycle, archive, media, or catalogue persistence. See
+[`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md).
 
 ## Repository map
 
@@ -102,6 +105,7 @@ Start documentation review with:
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
 - [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md)
 - [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md)
+- [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

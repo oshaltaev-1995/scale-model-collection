@@ -9,10 +9,7 @@
       <span i18n="@@defaultCollectionLabel">Default collection</span>
       <strong>{{ collectionName() }}</strong>
     </div>
-    <p class="scope-note" i18n="@@phaseOneScope">
-      Phase 1 confirms onboarding and the tenant boundary. Collection management begins in the next
-      reviewed phase.
-    </p>
+    <p><a routerLink="/collections" i18n="@@openCollections">Open your collections</a></p>
   } @else {
     <p i18n="@@sessionChecking">Checking your secure session…</p>
     <a routerLink="/login" i18n="@@returnLogin">Return to sign in</a>

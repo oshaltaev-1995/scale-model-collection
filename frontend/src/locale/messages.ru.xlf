@@ -69,6 +69,155 @@
       <trans-unit id="errorCsrf" datatype="html"><source>Your security token expired. Refresh and try again.</source><target state="final">Защитный токен истёк. Обновите страницу и повторите попытку.</target></trans-unit>
       <trans-unit id="errorRateLimited" datatype="html"><source>Too many attempts. Please wait and try again.</source><target state="final">Слишком много попыток. Подождите и попробуйте снова.</target></trans-unit>
       <trans-unit id="errorUnavailable" datatype="html"><source>We could not complete the request. Try again.</source><target state="final">Не удалось выполнить запрос. Попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="navCollections" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
+      <trans-unit id="openCollections" datatype="html"><source>Open your collections</source><target state="final">Открыть коллекции</target></trans-unit>
+      <trans-unit id="collectionsLoadError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
+      <trans-unit id="itemsLoadError" datatype="html"><source>Could not load items.</source><target state="final">Не удалось загрузить модели.</target></trans-unit>
+      <trans-unit id="itemCreateError" datatype="html"><source>Could not save the item.</source><target state="final">Не удалось сохранить модель.</target></trans-unit>
+      <trans-unit id="collectionCreateError" datatype="html"><source>Could not create collection.</source><target state="final">Не удалось создать коллекцию.</target></trans-unit>
+      <trans-unit id="itemLoadError" datatype="html"><source>Could not load the item.</source><target state="final">Не удалось загрузить модель.</target></trans-unit>
+      <trans-unit id="overviewSaved" datatype="html"><source>Overview saved.</source><target state="final">Основные сведения сохранены.</target></trans-unit>
+      <trans-unit id="overviewSaveError" datatype="html"><source>Could not save overview.</source><target state="final">Не удалось сохранить основные сведения.</target></trans-unit>
+      <trans-unit id="characteristicsSaved" datatype="html"><source>Characteristics saved.</source><target state="final">Характеристики сохранены.</target></trans-unit>
+      <trans-unit id="characteristicsSaveError" datatype="html"><source>Could not save characteristics.</source><target state="final">Не удалось сохранить характеристики.</target></trans-unit>
+      <trans-unit id="acquisitionSaved" datatype="html"><source>Acquisition saved.</source><target state="final">Приобретение сохранено.</target></trans-unit>
+      <trans-unit id="acquisitionSaveError" datatype="html"><source>Could not save acquisition.</source><target state="final">Не удалось сохранить приобретение.</target></trans-unit>
+      <trans-unit id="packagingSaved" datatype="html"><source>Packaging saved.</source><target state="final">Упаковка сохранена.</target></trans-unit>
+      <trans-unit id="packagingSaveError" datatype="html"><source>Could not save packaging.</source><target state="final">Не удалось сохранить упаковку.</target></trans-unit>
+      <trans-unit id="deactivateCategory" datatype="html"><source>Deactivate</source><target state="final">Деактивировать</target></trans-unit>
+      <trans-unit id="activateCategory" datatype="html"><source>Activate</source><target state="final">Активировать</target></trans-unit>
+      <trans-unit id="moveToDuplicates" datatype="html"><source>Move to duplicates</source><target state="final">Переместить в дубликаты</target></trans-unit>
+      <trans-unit id="moveToCollection" datatype="html"><source>Move to collection</source><target state="final">Переместить в коллекцию</target></trans-unit>
+      <trans-unit id="manufacturerNotRecorded" datatype="html"><source>Manufacturer not recorded</source><target state="final">Производитель не указан</target></trans-unit>
+      <trans-unit id="scaleNotRecorded" datatype="html"><source>Scale not recorded</source><target state="final">Масштаб не указан</target></trans-unit>
+      <trans-unit id="collectionsEyebrow" datatype="html"><source>Private collection workspace</source><target state="final">Личное пространство коллекций</target></trans-unit>
+      <trans-unit id="quickAdd" datatype="html"><source>Quick Add</source><target state="final">Быстро добавить</target></trans-unit>
+      <trans-unit id="collectionSelector" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="newCollection" datatype="html"><source>New collection</source><target state="final">Новая коллекция</target></trans-unit>
+      <trans-unit id="setDefault" datatype="html"><source>Set as default</source><target state="final">Сделать основной</target></trans-unit>
+      <trans-unit id="collectionSettings" datatype="html"><source>Settings</source><target state="final">Настройки</target></trans-unit>
+      <trans-unit id="collectionName" datatype="html"><source>Collection name</source><target state="final">Название коллекции</target></trans-unit>
+      <trans-unit id="createCollection" datatype="html"><source>Create collection</source><target state="final">Создать коллекцию</target></trans-unit>
+      <trans-unit id="categoriesTitle" datatype="html"><source>Categories</source><target state="final">Категории</target></trans-unit>
+      <trans-unit id="categoriesHelp" datatype="html"><source>Categories belong only to this collection. Inactive categories stay on existing items.</source><target state="final">Категории принадлежат только этой коллекции. Неактивные категории сохраняются у уже отмеченных моделей.</target></trans-unit>
+      <trans-unit id="newCategoryPlaceholder" datatype="html"><source>New category</source><target state="final">Новая категория</target></trans-unit>
+      <trans-unit id="addCategory" datatype="html"><source>Add category</source><target state="final">Добавить категорию</target></trans-unit>
+      <trans-unit id="characteristicsTitle" datatype="html"><source>Custom characteristics</source><target state="final">Пользовательские характеристики</target></trans-unit>
+      <trans-unit id="characteristicNamePlaceholder" datatype="html"><source>Characteristic name</source><target state="final">Название характеристики</target></trans-unit>
+      <trans-unit id="characteristicOptionsPlaceholder" datatype="html"><source>Options, separated by commas</source><target state="final">Варианты через запятую</target></trans-unit>
+      <trans-unit id="addCharacteristic" datatype="html"><source>Add characteristic</source><target state="final">Добавить характеристику</target></trans-unit>
+      <trans-unit id="holdingRoleTabs" datatype="html"><source>Holding role</source><target state="final">Роль хранения</target></trans-unit>
+      <trans-unit id="currentCollection" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="duplicates" datatype="html"><source>Duplicates</source><target state="final">Дубликаты</target></trans-unit>
+      <trans-unit id="searchItems" datatype="html"><source>Search items</source><target state="final">Поиск моделей</target></trans-unit>
+      <trans-unit id="searchPlaceholder" datatype="html"><source>Search name, maker, model or article</source><target state="final">Название, производитель, модель или артикул</target></trans-unit>
+      <trans-unit id="searchAction" datatype="html"><source>Search</source><target state="final">Найти</target></trans-unit>
+      <trans-unit id="sortItems" datatype="html"><source>Sort</source><target state="final">Сортировка</target></trans-unit>
+      <trans-unit id="sortNewest" datatype="html"><source>Newest</source><target state="final">Сначала новые</target></trans-unit>
+      <trans-unit id="sortName" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
+      <trans-unit id="sortManufacturer" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="sortScale" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="viewSwitch" datatype="html"><source>View</source><target state="final">Вид</target></trans-unit>
+      <trans-unit id="tableView" datatype="html"><source>Table</source><target state="final">Таблица</target></trans-unit>
+      <trans-unit id="galleryView" datatype="html"><source>Gallery</source><target state="final">Галерея</target></trans-unit>
+      <trans-unit id="emptyItemsTitle" datatype="html"><source>No items here yet</source><target state="final">Здесь пока нет моделей</target></trans-unit>
+      <trans-unit id="emptyItemsBody" datatype="html"><source>Quick Add needs only a name. Details can be added later.</source><target state="final">Для быстрого добавления нужно только название. Остальное можно заполнить позже.</target></trans-unit>
+      <trans-unit id="addFirstItem" datatype="html"><source>Add an item</source><target state="final">Добавить модель</target></trans-unit>
+      <trans-unit id="itemNameColumn" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
+      <trans-unit id="manufacturerColumn" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="scaleColumn" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="conditionColumn" datatype="html"><source>Condition</source><target state="final">Состояние</target></trans-unit>
+      <trans-unit id="pagination" datatype="html"><source>Pagination</source><target state="final">Постраничная навигация</target></trans-unit>
+      <trans-unit id="previous" datatype="html"><source>Previous</source><target state="final">Назад</target></trans-unit>
+      <trans-unit id="next" datatype="html"><source>Next</source><target state="final">Далее</target></trans-unit>
+      <trans-unit id="close" datatype="html"><source>Close</source><target state="final">Закрыть</target></trans-unit>
+      <trans-unit id="quickEyebrow" datatype="html"><source>Fast mobile capture</source><target state="final">Быстрое добавление с телефона</target></trans-unit>
+      <trans-unit id="quickTitle" datatype="html"><source>Add an item</source><target state="final">Добавить модель</target></trans-unit>
+      <trans-unit id="quickHelp" datatype="html"><source>Only the collection and item name are required.</source><target state="final">Обязательны только коллекция и название модели.</target></trans-unit>
+      <trans-unit id="targetCollection" datatype="html"><source>Target collection</source><target state="final">Целевая коллекция</target></trans-unit>
+      <trans-unit id="quickItemName" datatype="html"><source>Item name</source><target state="final">Название модели</target></trans-unit>
+      <trans-unit id="saveAndContinue" datatype="html"><source>Save and add details</source><target state="final">Сохранить и добавить сведения</target></trans-unit>
+      <trans-unit id="backCollections" datatype="html"><source>← Collections</source><target state="final">← Коллекции</target></trans-unit>
+      <trans-unit id="personalItem" datatype="html"><source>Personal physical item</source><target state="final">Личный физический экземпляр</target></trans-unit>
+      <trans-unit id="overviewTitle" datatype="html"><source>Overview</source><target state="final">Основные сведения</target></trans-unit>
+      <trans-unit id="overviewHelp" datatype="html"><source>Only name and collection are required. Unknown details can remain blank.</source><target state="final">Обязательны только название и коллекция. Неизвестные сведения можно не заполнять.</target></trans-unit>
+      <trans-unit id="overviewItemName" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
+      <trans-unit id="vehicleType" datatype="html"><source>Vehicle type</source><target state="final">Тип транспорта</target></trans-unit>
+      <trans-unit id="prototypeBrand" datatype="html"><source>Prototype brand</source><target state="final">Марка прототипа</target></trans-unit>
+      <trans-unit id="prototypeModel" datatype="html"><source>Prototype model</source><target state="final">Модель прототипа</target></trans-unit>
+      <trans-unit id="modelManufacturer" datatype="html"><source>Model manufacturer</source><target state="final">Производитель модели</target></trans-unit>
+      <trans-unit id="modelNumber" datatype="html"><source>Model number</source><target state="final">Номер модели</target></trans-unit>
+      <trans-unit id="articleNumber" datatype="html"><source>Article number</source><target state="final">Артикул</target></trans-unit>
+      <trans-unit id="series" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="itemScale" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="colour" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
+      <trans-unit id="itemCondition" datatype="html"><source>Condition</source><target state="final">Состояние</target></trans-unit>
+      <trans-unit id="category" datatype="html"><source>Category</source><target state="final">Категория</target></trans-unit>
+      <trans-unit id="productionDate" datatype="html"><source>Production date</source><target state="final">Дата производства</target></trans-unit>
+      <trans-unit id="precision" datatype="html"><source>Precision</source><target state="final">Точность</target></trans-unit>
+      <trans-unit id="startBoundary" datatype="html"><source>Start boundary</source><target state="final">Начальная граница</target></trans-unit>
+      <trans-unit id="endBoundary" datatype="html"><source>End boundary</source><target state="final">Конечная граница</target></trans-unit>
+      <trans-unit id="displayText" datatype="html"><source>Display text</source><target state="final">Отображаемый текст</target></trans-unit>
+      <trans-unit id="description" datatype="html"><source>Description</source><target state="final">Описание</target></trans-unit>
+      <trans-unit id="privateNotes" datatype="html"><source>Private notes</source><target state="final">Личные заметки</target></trans-unit>
+      <trans-unit id="saveOverview" datatype="html"><source>Save overview</source><target state="final">Сохранить основные сведения</target></trans-unit>
+      <trans-unit id="itemCharacteristicsTitle" datatype="html"><source>Characteristics</source><target state="final">Характеристики</target></trans-unit>
+      <trans-unit id="noCharacteristics" datatype="html"><source>No custom characteristics are defined for this collection.</source><target state="final">Для этой коллекции нет пользовательских характеристик.</target></trans-unit>
+      <trans-unit id="saveCharacteristics" datatype="html"><source>Save characteristics</source><target state="final">Сохранить характеристики</target></trans-unit>
+      <trans-unit id="acquisitionTitle" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
+      <trans-unit id="saveAcquisition" datatype="html"><source>Save acquisition</source><target state="final">Сохранить приобретение</target></trans-unit>
+      <trans-unit id="packagingTitle" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
+      <trans-unit id="packagingSemantics" datatype="html"><source>No record means not recorded. “None” means explicitly absent.</source><target state="final">Нет записи — сведения не указаны. «Нет» означает, что упаковка отсутствует.</target></trans-unit>
+      <trans-unit id="savePackaging" datatype="html"><source>Save packaging</source><target state="final">Сохранить упаковку</target></trans-unit>
+      <trans-unit id="loadingItem" datatype="html"><source>Loading item…</source><target state="final">Загружаем модель…</target></trans-unit>
+      <trans-unit id="collectionsTitle" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
+      <trans-unit id="characteristicText" datatype="html"><source>Text</source><target state="final">Текст</target></trans-unit>
+      <trans-unit id="characteristicNumber" datatype="html"><source>Number</source><target state="final">Число</target></trans-unit>
+      <trans-unit id="characteristicBoolean" datatype="html"><source>Yes / no</source><target state="final">Да / нет</target></trans-unit>
+      <trans-unit id="characteristicDate" datatype="html"><source>Date</source><target state="final">Дата</target></trans-unit>
+      <trans-unit id="characteristicSelect" datatype="html"><source>Select</source><target state="final">Один вариант</target></trans-unit>
+      <trans-unit id="characteristicMultiSelect" datatype="html"><source>Multiple select</source><target state="final">Несколько вариантов</target></trans-unit>
+      <trans-unit id="notRecorded" datatype="html"><source>Not recorded</source><target state="final">Не указано</target></trans-unit>
+      <trans-unit id="conditionMint" datatype="html"><source>Mint</source><target state="final">Идеальное</target></trans-unit>
+      <trans-unit id="conditionExcellent" datatype="html"><source>Excellent</source><target state="final">Отличное</target></trans-unit>
+      <trans-unit id="conditionGood" datatype="html"><source>Good</source><target state="final">Хорошее</target></trans-unit>
+      <trans-unit id="conditionFair" datatype="html"><source>Fair</source><target state="final">Удовлетворительное</target></trans-unit>
+      <trans-unit id="conditionPoor" datatype="html"><source>Poor</source><target state="final">Плохое</target></trans-unit>
+      <trans-unit id="conditionDamaged" datatype="html"><source>Damaged</source><target state="final">Повреждено</target></trans-unit>
+      <trans-unit id="conditionUnknown" datatype="html"><source>Unknown</source><target state="final">Неизвестно</target></trans-unit>
+      <trans-unit id="conditionOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="noCategory" datatype="html"><source>None</source><target state="final">Нет</target></trans-unit>
+      <trans-unit id="dateExactDay" datatype="html"><source>Exact day</source><target state="final">Точный день</target></trans-unit>
+      <trans-unit id="dateMonth" datatype="html"><source>Month</source><target state="final">Месяц</target></trans-unit>
+      <trans-unit id="dateYear" datatype="html"><source>Year</source><target state="final">Год</target></trans-unit>
+      <trans-unit id="dateRange" datatype="html"><source>Range</source><target state="final">Диапазон</target></trans-unit>
+      <trans-unit id="dateApproximate" datatype="html"><source>Approximate</source><target state="final">Приблизительно</target></trans-unit>
+      <trans-unit id="dateUnknown" datatype="html"><source>Unknown</source><target state="final">Неизвестно</target></trans-unit>
+      <trans-unit id="yes" datatype="html"><source>Yes</source><target state="final">Да</target></trans-unit>
+      <trans-unit id="no" datatype="html"><source>No</source><target state="final">Нет</target></trans-unit>
+      <trans-unit id="acquisitionType" datatype="html"><source>Type</source><target state="final">Тип</target></trans-unit>
+      <trans-unit id="acquisitionPurchase" datatype="html"><source>Purchase</source><target state="final">Покупка</target></trans-unit>
+      <trans-unit id="acquisitionGift" datatype="html"><source>Gift</source><target state="final">Подарок</target></trans-unit>
+      <trans-unit id="acquisitionExchange" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
+      <trans-unit id="acquisitionInheritance" datatype="html"><source>Inheritance</source><target state="final">Наследство</target></trans-unit>
+      <trans-unit id="acquisitionOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="acquisitionDate" datatype="html"><source>Date</source><target state="final">Дата</target></trans-unit>
+      <trans-unit id="seller" datatype="html"><source>Seller</source><target state="final">Продавец</target></trans-unit>
+      <trans-unit id="source" datatype="html"><source>Source</source><target state="final">Источник</target></trans-unit>
+      <trans-unit id="price" datatype="html"><source>Price</source><target state="final">Цена</target></trans-unit>
+      <trans-unit id="currency" datatype="html"><source>Currency</source><target state="final">Валюта</target></trans-unit>
+      <trans-unit id="packagingStatus" datatype="html"><source>Status</source><target state="final">Статус</target></trans-unit>
+      <trans-unit id="packagingPresent" datatype="html"><source>Present</source><target state="final">Есть</target></trans-unit>
+      <trans-unit id="packagingNone" datatype="html"><source>None</source><target state="final">Нет</target></trans-unit>
+      <trans-unit id="packagingUnknown" datatype="html"><source>Unknown</source><target state="final">Неизвестно</target></trans-unit>
+      <trans-unit id="packagingAcquisitionDate" datatype="html"><source>Separate acquisition date</source><target state="final">Дата отдельного приобретения</target></trans-unit>
+      <trans-unit id="editCollectionTitle" datatype="html"><source>Collection details</source><target state="final">Сведения о коллекции</target></trans-unit>
+      <trans-unit id="collectionDescription" datatype="html"><source>Description</source><target state="final">Описание</target></trans-unit>
+      <trans-unit id="saveCollection" datatype="html"><source>Save collection</source><target state="final">Сохранить коллекцию</target></trans-unit>
+      <trans-unit id="sortOrder" datatype="html"><source>Sort order</source><target state="final">Порядок сортировки</target></trans-unit>
+      <trans-unit id="filters" datatype="html"><source>Filters</source><target state="final">Фильтры</target></trans-unit>
+      <trans-unit id="allValues" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
+      <trans-unit id="applyFilters" datatype="html"><source>Apply filters</source><target state="final">Применить фильтры</target></trans-unit>
     </body>
   </file>
 </xliff>

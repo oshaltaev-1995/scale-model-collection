@@ -1,0 +1,274 @@
+<section class="editor">
+  <a routerLink="/collections" class="back" i18n="@@backCollections">← Collections</a>
+  @if (item(); as current) {
+    <header>
+      <div>
+        <p class="eyebrow" i18n="@@personalItem">Personal physical item</p>
+        <h1>{{ current.name }}</h1>
+      </div>
+      <button type="button" (click)="move()">
+        {{ moveLabel() }}
+      </button>
+    </header>
+    <p class="state">
+      <span>{{ current.lifecycle_status }}</span
+      ><span>{{ current.holding_role }}</span>
+    </p>
+    @if (saved()) {
+      <p class="success" role="status">{{ saved() }}</p>
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <form class="panel" (ngSubmit)="saveOverview()">
+      <h2 i18n="@@overviewTitle">Overview</h2>
+      <p i18n="@@overviewHelp">
+        Only name and collection are required. Unknown details can remain blank.
+      </p>
+      <div class="fields">
+        <label
+          ><span i18n="@@overviewItemName">Name</span
+          ><input name="name" [(ngModel)]="current.name" maxlength="240" required
+        /></label>
+        <label
+          ><span i18n="@@vehicleType">Vehicle type</span
+          ><input name="vehicleType" [(ngModel)]="current.vehicle_type"
+        /></label>
+        <label
+          ><span i18n="@@prototypeBrand">Prototype brand</span
+          ><input name="prototypeBrand" [(ngModel)]="current.prototype_brand"
+        /></label>
+        <label
+          ><span i18n="@@prototypeModel">Prototype model</span
+          ><input name="prototypeModel" [(ngModel)]="current.prototype_model"
+        /></label>
+        <label
+          ><span i18n="@@modelManufacturer">Model manufacturer</span
+          ><input name="manufacturer" [(ngModel)]="current.model_manufacturer"
+        /></label>
+        <label
+          ><span i18n="@@modelNumber">Model number</span
+          ><input name="modelNumber" [(ngModel)]="current.model_number"
+        /></label>
+        <label
+          ><span i18n="@@articleNumber">Article number</span
+          ><input name="articleNumber" [(ngModel)]="current.article_number"
+        /></label>
+        <label
+          ><span i18n="@@series">Series</span><input name="series" [(ngModel)]="current.series"
+        /></label>
+        <label
+          ><span i18n="@@itemScale">Scale</span
+          ><input name="scale" [(ngModel)]="current.scale" placeholder="1:43, H0, N…"
+        /></label>
+        <label
+          ><span i18n="@@colour">Colour</span><input name="colour" [(ngModel)]="current.colour"
+        /></label>
+        <label
+          ><span i18n="@@itemCondition">Condition</span
+          ><select name="condition" [(ngModel)]="current.condition">
+            <option [ngValue]="null" i18n="@@notRecorded">Not recorded</option>
+            <option value="mint" i18n="@@conditionMint">Mint</option>
+            <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
+            <option value="good" i18n="@@conditionGood">Good</option>
+            <option value="fair" i18n="@@conditionFair">Fair</option>
+            <option value="poor" i18n="@@conditionPoor">Poor</option>
+            <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
+            <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
+            <option value="other" i18n="@@conditionOther">Other</option>
+          </select></label
+        >
+        <label
+          ><span i18n="@@category">Category</span
+          ><select name="category" [(ngModel)]="current.category_id">
+            <option [ngValue]="null" i18n="@@noCategory">None</option>
+            @for (category of categories(); track category.id) {
+              @if (category.is_active || category.id === current.category_id) {
+                <option [value]="category.id">{{ category.name }}</option>
+              }
+            }
+          </select></label
+        >
+      </div>
+      <fieldset>
+        <legend i18n="@@productionDate">Production date</legend>
+        <div class="fields">
+          <label
+            ><span i18n="@@precision">Precision</span
+            ><select name="productionPrecision" [(ngModel)]="productionPrecision">
+              <option value="" i18n="@@notRecorded">Not recorded</option>
+              <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+              <option value="month" i18n="@@dateMonth">Month</option>
+              <option value="year" i18n="@@dateYear">Year</option>
+              <option value="range" i18n="@@dateRange">Range</option>
+              <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+              <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+            </select></label
+          >
+          <label
+            ><span i18n="@@startBoundary">Start boundary</span
+            ><input name="productionStart" type="date" [(ngModel)]="productionStart"
+          /></label>
+          <label
+            ><span i18n="@@endBoundary">End boundary</span
+            ><input name="productionEnd" type="date" [(ngModel)]="productionEnd"
+          /></label>
+          <label
+            ><span i18n="@@displayText">Display text</span
+            ><input name="productionDisplay" [(ngModel)]="productionDisplay"
+          /></label>
+        </div>
+      </fieldset>
+      <label
+        ><span i18n="@@description">Description</span
+        ><textarea name="description" [(ngModel)]="current.description" rows="4"></textarea>
+      </label>
+      <label
+        ><span i18n="@@privateNotes">Private notes</span
+        ><textarea name="privateNotes" [(ngModel)]="current.private_notes" rows="5"></textarea>
+      </label>
+      <button class="primary" type="submit" i18n="@@saveOverview">Save overview</button>
+    </form>
+
+    <form class="panel" (ngSubmit)="saveCharacteristics()">
+      <h2 i18n="@@itemCharacteristicsTitle">Characteristics</h2>
+      @if (definitions().length === 0) {
+        <p i18n="@@noCharacteristics">No custom characteristics are defined for this collection.</p>
+      }
+      <div class="fields">
+        @for (definition of definitions(); track definition.id) {
+          @if (definition.is_active) {
+            <div class="characteristic-field">
+              <span [id]="'characteristic-' + definition.id">{{ definition.name }}</span>
+              @switch (definition.value_type) {
+                @case ('boolean') {
+                  <select
+                    [ngModel]="values()[definition.id]"
+                    (ngModelChange)="setValue(definition.id, $event)"
+                    [name]="definition.id"
+                    [attr.aria-labelledby]="'characteristic-' + definition.id"
+                  >
+                    <option [ngValue]="undefined" i18n="@@notRecorded">Not recorded</option>
+                    <option [ngValue]="true" i18n="@@yes">Yes</option>
+                    <option [ngValue]="false" i18n="@@no">No</option>
+                  </select>
+                }
+                @case ('select') {
+                  <select
+                    [ngModel]="values()[definition.id]"
+                    (ngModelChange)="setValue(definition.id, $event)"
+                    [name]="definition.id"
+                    [attr.aria-labelledby]="'characteristic-' + definition.id"
+                  >
+                    <option value="" i18n="@@notRecorded">Not recorded</option>
+                    @for (option of definition.options || []; track option) {
+                      <option [value]="option">{{ option }}</option>
+                    }
+                  </select>
+                }
+                @case ('multi_select') {
+                  <span class="checks">
+                    @for (option of definition.options || []; track option) {
+                      <label
+                        ><input
+                          type="checkbox"
+                          [checked]="multiChecked(definition.id, option)"
+                          (change)="toggleMulti(definition.id, option, $any($event.target).checked)"
+                        />{{ option }}</label
+                      >
+                    }
+                  </span>
+                }
+                @case ('date') {
+                  <input
+                    type="date"
+                    [ngModel]="values()[definition.id]"
+                    (ngModelChange)="setValue(definition.id, $event)"
+                    [name]="definition.id"
+                    [attr.aria-labelledby]="'characteristic-' + definition.id"
+                  />
+                }
+                @default {
+                  <input
+                    [type]="definition.value_type === 'number' ? 'text' : 'text'"
+                    [ngModel]="values()[definition.id]"
+                    (ngModelChange)="setValue(definition.id, $event)"
+                    [name]="definition.id"
+                    [attr.aria-labelledby]="'characteristic-' + definition.id"
+                  />
+                }
+              }
+            </div>
+          }
+        }
+      </div>
+      <button class="primary" type="submit" i18n="@@saveCharacteristics">
+        Save characteristics
+      </button>
+    </form>
+
+    <div class="two-panels">
+      <form class="panel" (ngSubmit)="saveAcquisition()">
+        <h2 i18n="@@acquisitionTitle">Acquisition</h2>
+        <label
+          ><span i18n="@@acquisitionType">Type</span
+          ><select name="acquisitionType" [(ngModel)]="acquisitionType">
+            <option value="purchase" i18n="@@acquisitionPurchase">Purchase</option>
+            <option value="gift" i18n="@@acquisitionGift">Gift</option>
+            <option value="exchange" i18n="@@acquisitionExchange">Exchange</option>
+            <option value="inheritance" i18n="@@acquisitionInheritance">Inheritance</option>
+            <option value="other" i18n="@@acquisitionOther">Other</option>
+          </select></label
+        ><label
+          ><span i18n="@@acquisitionDate">Date</span
+          ><input name="acquisitionDate" type="date" [(ngModel)]="acquisitionDate" /></label
+        ><label
+          ><span i18n="@@seller">Seller</span
+          ><input name="acquisitionSeller" [(ngModel)]="acquisitionSeller" /></label
+        ><label
+          ><span i18n="@@source">Source</span
+          ><input name="acquisitionSource" [(ngModel)]="acquisitionSource"
+        /></label>
+        <div class="money">
+          <label
+            ><span i18n="@@price">Price</span
+            ><input
+              name="acquisitionPrice"
+              inputmode="decimal"
+              [(ngModel)]="acquisitionPrice" /></label
+          ><label
+            ><span i18n="@@currency">Currency</span
+            ><input name="acquisitionCurrency" maxlength="3" [(ngModel)]="acquisitionCurrency"
+          /></label>
+        </div>
+        <button type="submit" i18n="@@saveAcquisition">Save acquisition</button>
+      </form>
+      <form class="panel" (ngSubmit)="savePackaging()">
+        <h2 i18n="@@packagingTitle">Packaging</h2>
+        <p i18n="@@packagingSemantics">
+          No record means not recorded. “None” means explicitly absent.
+        </p>
+        <label
+          ><span i18n="@@packagingStatus">Status</span
+          ><select name="packagingStatus" [(ngModel)]="packagingStatus">
+            <option value="present" i18n="@@packagingPresent">Present</option>
+            <option value="none" i18n="@@packagingNone">None</option>
+            <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+          </select></label
+        ><label
+          ><span i18n="@@description">Description</span
+          ><textarea
+            name="packagingDescription"
+            [(ngModel)]="packagingDescription"
+          ></textarea></label
+        ><label
+          ><span i18n="@@packagingAcquisitionDate">Separate acquisition date</span
+          ><input name="packagingDate" type="date" [(ngModel)]="packagingDate" /></label
+        ><button type="submit" i18n="@@savePackaging">Save packaging</button>
+      </form>
+    </div>
+  } @else {
+    <p i18n="@@loadingItem">Loading item…</p>
+  }
+</section>

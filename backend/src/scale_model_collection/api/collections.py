@@ -1,0 +1,1197 @@
+"""Phase 2 collection, personal-item, acquisition, packaging, and characteristic API."""
+
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from typing import Annotated, Any, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, HTTPException, Query, Request, status
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from sqlalchemy import Select, asc, delete, desc, func, or_, select, update
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
+
+from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.models import (
+    Acquisition,
+    CharacteristicDefinition,
+    Collection,
+    CollectionCategory,
+    CollectionItem,
+    HoldingRole,
+    ItemCharacteristicValue,
+    LifecycleStatus,
+    PackagingRecord,
+    User,
+)
+
+router = APIRouter(prefix="/api/v1", tags=["collections"])
+
+DatePrecisionValue = Literal["exact_day", "month", "year", "range", "approximate", "unknown"]
+ConditionValue = Literal["mint", "excellent", "good", "fair", "poor", "damaged", "unknown", "other"]
+CharacteristicType = Literal["text", "number", "boolean", "date", "select", "multi_select"]
+
+
+class StrictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+def _clean_required(value: str) -> str:
+    cleaned = value.strip()
+    if not cleaned:
+        raise ValueError("must not be blank")
+    return cleaned
+
+
+def _clean_optional(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    return cleaned or None
+
+
+class HistoricalDate(StrictRequest):
+    start: date | None = None
+    end: date | None = None
+    precision: DatePrecisionValue
+    display_text: str | None = Field(default=None, max_length=160)
+
+    @field_validator("display_text")
+    @classmethod
+    def clean_display(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def validate_boundaries(self) -> HistoricalDate:
+        if self.end is not None and self.start is None:
+            raise ValueError("end requires start")
+        if self.start is not None and self.end is not None and self.end < self.start:
+            raise ValueError("end must not precede start")
+        if self.precision == "unknown":
+            if self.start is not None or self.end is not None:
+                raise ValueError("unknown dates cannot have boundaries")
+            return self
+        if self.start is None:
+            raise ValueError("known dates require a start boundary")
+        if self.precision == "exact_day" and self.end not in {None, self.start}:
+            raise ValueError("exact dates have one day")
+        if self.precision == "month":
+            if self.start.day != 1 or self.end is None:
+                raise ValueError("month requires first and last day boundaries")
+            next_month = date(self.end.year + (self.end.month == 12), (self.end.month % 12) + 1, 1)
+            if self.end != next_month.fromordinal(next_month.toordinal() - 1):
+                raise ValueError("month end is not canonical")
+        if self.precision == "year":
+            if self.end is None or self.start != date(self.start.year, 1, 1):
+                raise ValueError("year requires January 1 and December 31 boundaries")
+            if self.end != date(self.start.year, 12, 31):
+                raise ValueError("year boundaries must be in one calendar year")
+        if self.precision == "range" and self.end is None:
+            raise ValueError("range requires both boundaries")
+        if self.precision == "approximate" and not self.display_text:
+            raise ValueError("approximate dates require display text")
+        return self
+
+
+class CollectionCreate(StrictRequest):
+    name: str = Field(min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=10_000)
+
+    _name = field_validator("name")(_clean_required)
+    _description = field_validator("description")(_clean_optional)
+
+
+class CollectionUpdate(StrictRequest):
+    name: str | None = Field(default=None, min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=10_000)
+
+    _name = field_validator("name")(_clean_optional)
+    _description = field_validator("description")(_clean_optional)
+
+    @model_validator(mode="after")
+    def reject_null_name(self) -> CollectionUpdate:
+        if "name" in self.model_fields_set and self.name is None:
+            raise ValueError("name cannot be null")
+        return self
+
+
+class CollectionResponse(BaseModel):
+    id: UUID
+    name: str
+    description: str | None
+    is_default: bool
+    item_count: int = 0
+    duplicate_count: int = 0
+
+
+class CategoryWrite(StrictRequest):
+    name: str = Field(min_length=1, max_length=100)
+    sort_order: int = Field(default=0, ge=0, le=100_000)
+
+    _name = field_validator("name")(_clean_required)
+
+
+class CategoryUpdate(StrictRequest):
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
+    is_active: bool | None = None
+
+    _name = field_validator("name")(_clean_optional)
+
+    @model_validator(mode="after")
+    def reject_null_name(self) -> CategoryUpdate:
+        if "name" in self.model_fields_set and self.name is None:
+            raise ValueError("name cannot be null")
+        return self
+
+
+class CategoryResponse(BaseModel):
+    id: UUID
+    collection_id: UUID
+    name: str
+    sort_order: int
+    is_active: bool
+
+
+class CharacteristicDefinitionWrite(StrictRequest):
+    name: str = Field(min_length=1, max_length=100)
+    value_type: CharacteristicType
+    options: list[str] | None = Field(default=None, max_length=100)
+    sort_order: int = Field(default=0, ge=0, le=100_000)
+
+    _name = field_validator("name")(_clean_required)
+
+    @field_validator("options")
+    @classmethod
+    def clean_options(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        cleaned = [_clean_required(option) for option in value]
+        if len(set(cleaned)) != len(cleaned):
+            raise ValueError("options must be unique")
+        return cleaned
+
+    @model_validator(mode="after")
+    def validate_options(self) -> CharacteristicDefinitionWrite:
+        option_type = self.value_type in {"select", "multi_select"}
+        if option_type and not self.options:
+            raise ValueError("select definitions require options")
+        if not option_type and self.options is not None:
+            raise ValueError("only select definitions have options")
+        return self
+
+
+class CharacteristicDefinitionUpdate(StrictRequest):
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    options: list[str] | None = Field(default=None, max_length=100)
+    sort_order: int | None = Field(default=None, ge=0, le=100_000)
+    is_active: bool | None = None
+
+    _name = field_validator("name")(_clean_optional)
+
+    @field_validator("options")
+    @classmethod
+    def clean_options(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        cleaned = [_clean_required(option) for option in value]
+        if len(set(cleaned)) != len(cleaned):
+            raise ValueError("options must be unique")
+        return cleaned
+
+    @model_validator(mode="after")
+    def reject_null_name(self) -> CharacteristicDefinitionUpdate:
+        if "name" in self.model_fields_set and self.name is None:
+            raise ValueError("name cannot be null")
+        return self
+
+
+class CharacteristicDefinitionResponse(BaseModel):
+    id: UUID
+    collection_id: UUID
+    name: str
+    value_type: str
+    options: list[str] | None
+    sort_order: int
+    is_active: bool
+
+
+class ItemWriteFields(StrictRequest):
+    name: str | None = Field(default=None, min_length=1, max_length=240)
+    vehicle_type: str | None = Field(default=None, max_length=100)
+    prototype_brand: str | None = Field(default=None, max_length=160)
+    prototype_model: str | None = Field(default=None, max_length=200)
+    model_manufacturer: str | None = Field(default=None, max_length=160)
+    model_number: str | None = Field(default=None, max_length=100)
+    article_number: str | None = Field(default=None, max_length=100)
+    series: str | None = Field(default=None, max_length=160)
+    scale: str | None = Field(default=None, max_length=32)
+    colour: str | None = Field(default=None, max_length=100)
+    production_date: HistoricalDate | None = None
+    condition: ConditionValue | None = None
+    category_id: UUID | None = None
+    description: str | None = Field(default=None, max_length=50_000)
+    private_notes: str | None = Field(default=None, max_length=100_000)
+
+    @field_validator(
+        "name",
+        "vehicle_type",
+        "prototype_brand",
+        "prototype_model",
+        "model_manufacturer",
+        "model_number",
+        "article_number",
+        "series",
+        "scale",
+        "colour",
+        "description",
+        "private_notes",
+    )
+    @classmethod
+    def clean_strings(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+
+class ItemCreate(ItemWriteFields):
+    name: str = Field(min_length=1, max_length=240)
+
+    @field_validator("name")
+    @classmethod
+    def required_name(cls, value: str) -> str:
+        return _clean_required(value)
+
+
+class ItemUpdate(ItemWriteFields):
+    @model_validator(mode="after")
+    def reject_null_name(self) -> ItemUpdate:
+        if "name" in self.model_fields_set and self.name is None:
+            raise ValueError("name cannot be null")
+        return self
+
+
+class ItemResponse(BaseModel):
+    id: UUID
+    collection_id: UUID
+    name: str
+    lifecycle_status: str
+    holding_role: str
+    vehicle_type: str | None
+    prototype_brand: str | None
+    prototype_model: str | None
+    model_manufacturer: str | None
+    model_number: str | None
+    article_number: str | None
+    series: str | None
+    scale: str | None
+    colour: str | None
+    production_date: HistoricalDate | None
+    condition: str | None
+    category_id: UUID | None
+    description: str | None
+    private_notes: str | None
+
+
+class ItemPage(BaseModel):
+    items: list[ItemResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+class HoldingRoleWrite(StrictRequest):
+    holding_role: Literal["collection", "duplicate"]
+
+
+class AcquisitionWrite(StrictRequest):
+    acquisition_type: Literal["purchase", "gift", "exchange", "inheritance", "other"]
+    date: HistoricalDate | None = None
+    seller_name: str | None = Field(default=None, max_length=200)
+    source: str | None = Field(default=None, max_length=300)
+    price: Decimal | None = Field(default=None, ge=0, max_digits=20, decimal_places=4)
+    currency: str | None = Field(default=None, min_length=3, max_length=3)
+    notes: str | None = Field(default=None, max_length=50_000)
+
+    @field_validator("seller_name", "source", "currency", "notes")
+    @classmethod
+    def clean_strings(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def validate_money(self) -> AcquisitionWrite:
+        if (self.price is None) != (self.currency is None):
+            raise ValueError("price and currency must be supplied together")
+        if self.currency:
+            self.currency = self.currency.upper()
+        return self
+
+
+class AcquisitionResponse(AcquisitionWrite):
+    id: UUID
+    collection_item_id: UUID
+
+
+class PackagingWrite(StrictRequest):
+    status: Literal["present", "none", "unknown"]
+    description: str | None = Field(default=None, max_length=50_000)
+    acquired_date: HistoricalDate | None = None
+    seller_name: str | None = Field(default=None, max_length=200)
+    source: str | None = Field(default=None, max_length=300)
+    acquisition_price: Decimal | None = Field(default=None, ge=0, max_digits=20, decimal_places=4)
+    currency: str | None = Field(default=None, min_length=3, max_length=3)
+    notes: str | None = Field(default=None, max_length=50_000)
+
+    @field_validator("description", "seller_name", "source", "currency", "notes")
+    @classmethod
+    def clean_strings(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def validate_money(self) -> PackagingWrite:
+        if (self.acquisition_price is None) != (self.currency is None):
+            raise ValueError("price and currency must be supplied together")
+        if self.currency:
+            self.currency = self.currency.upper()
+        return self
+
+
+class PackagingResponse(PackagingWrite):
+    id: UUID
+    collection_item_id: UUID
+
+
+class CharacteristicValueWrite(StrictRequest):
+    definition_id: UUID
+    value: Any
+
+
+class CharacteristicValuesWrite(StrictRequest):
+    values: list[CharacteristicValueWrite] = Field(max_length=200)
+
+
+class CharacteristicValueResponse(BaseModel):
+    definition_id: UUID
+    value: Any
+
+
+def _request_id(request: Request) -> str | None:
+    return getattr(request.state, "request_id", None)
+
+
+def _date_from_columns(row: object, prefix: str) -> HistoricalDate | None:
+    precision = getattr(row, f"{prefix}_precision")
+    if precision is None:
+        return None
+    return HistoricalDate(
+        start=getattr(row, f"{prefix}_start"),
+        end=getattr(row, f"{prefix}_end"),
+        precision=precision,
+        display_text=getattr(row, f"{prefix}_display_text"),
+    )
+
+
+def _date_values(value: HistoricalDate | None, prefix: str) -> dict[str, object | None]:
+    return {
+        f"{prefix}_start": value.start if value else None,
+        f"{prefix}_end": value.end if value else None,
+        f"{prefix}_precision": value.precision if value else None,
+        f"{prefix}_display_text": value.display_text if value else None,
+    }
+
+
+def _collection_response(row: Collection, counts: tuple[int, int] = (0, 0)) -> CollectionResponse:
+    return CollectionResponse(
+        id=row.id,
+        name=row.name,
+        description=row.description,
+        is_default=row.is_default,
+        item_count=counts[0],
+        duplicate_count=counts[1],
+    )
+
+
+def _item_response(item: CollectionItem) -> ItemResponse:
+    return ItemResponse(
+        id=item.id,
+        collection_id=item.collection_id,
+        name=item.name,
+        lifecycle_status=item.lifecycle_status,
+        holding_role=item.holding_role,
+        vehicle_type=item.vehicle_type,
+        prototype_brand=item.prototype_brand,
+        prototype_model=item.prototype_model,
+        model_manufacturer=item.model_manufacturer,
+        model_number=item.model_number,
+        article_number=item.article_number,
+        series=item.series,
+        scale=item.scale,
+        colour=item.colour,
+        production_date=_date_from_columns(item, "production"),
+        condition=item.condition,
+        category_id=item.category_id,
+        description=item.description,
+        private_notes=item.private_notes,
+    )
+
+
+async def _owned_collection(
+    session: AsyncSession, owner_user_id: UUID, collection_id: UUID, *, lock: bool = False
+) -> Collection:
+    statement = select(Collection).where(
+        Collection.id == collection_id, Collection.owner_user_id == owner_user_id
+    )
+    if lock:
+        statement = statement.with_for_update()
+    value = (await session.execute(statement)).scalar_one_or_none()
+    if value is None:
+        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return value
+
+
+async def _owned_item(
+    session: AsyncSession, owner_user_id: UUID, item_id: UUID, *, lock: bool = False
+) -> CollectionItem:
+    statement = select(CollectionItem).where(
+        CollectionItem.id == item_id, CollectionItem.owner_user_id == owner_user_id
+    )
+    if lock:
+        statement = statement.with_for_update()
+    value = (await session.execute(statement)).scalar_one_or_none()
+    if value is None:
+        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return value
+
+
+async def _active_category(
+    session: AsyncSession, owner_user_id: UUID, collection_id: UUID, category_id: UUID
+) -> CollectionCategory:
+    value = (
+        await session.execute(
+            select(CollectionCategory).where(
+                CollectionCategory.id == category_id,
+                CollectionCategory.collection_id == collection_id,
+                CollectionCategory.owner_user_id == owner_user_id,
+                CollectionCategory.is_active.is_(True),
+            )
+        )
+    ).scalar_one_or_none()
+    if value is None:
+        raise auth_error("ITEM_CATEGORY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    return value
+
+
+def _translate_integrity(error: IntegrityError) -> HTTPException:
+    constraint = getattr(getattr(error.orig, "diag", None), "constraint_name", "")
+    codes = {
+        "uq_collection_categories_name": "CATEGORY_NAME_CONFLICT",
+        "uq_characteristic_definitions_name": "CHARACTERISTIC_NAME_CONFLICT",
+    }
+    return auth_error(codes.get(constraint, "RESOURCE_CONFLICT"), status.HTTP_409_CONFLICT)
+
+
+@router.get("/collections", response_model=list[CollectionResponse])
+async def list_collections(auth: CurrentAuth, session: DBSession) -> list[CollectionResponse]:
+    rows = (
+        await session.execute(
+            select(
+                Collection,
+                func.count(CollectionItem.id).filter(
+                    CollectionItem.holding_role == HoldingRole.COLLECTION
+                ),
+                func.count(CollectionItem.id).filter(
+                    CollectionItem.holding_role == HoldingRole.DUPLICATE
+                ),
+            )
+            .outerjoin(
+                CollectionItem,
+                (CollectionItem.collection_id == Collection.id)
+                & (CollectionItem.owner_user_id == auth.user.id),
+            )
+            .where(Collection.owner_user_id == auth.user.id)
+            .group_by(Collection.id)
+            .order_by(Collection.is_default.desc(), Collection.created_at, Collection.id)
+        )
+    ).all()
+    return [_collection_response(row, (curated, duplicate)) for row, curated, duplicate in rows]
+
+
+@router.post("/collections", status_code=status.HTTP_201_CREATED, response_model=CollectionResponse)
+async def create_collection(
+    payload: CollectionCreate, request: Request, auth: UnsafeAuth, session: DBSession
+) -> CollectionResponse:
+    async with session.begin():
+        await session.execute(select(User.id).where(User.id == auth.user.id).with_for_update())
+        row = Collection(
+            owner_user_id=auth.user.id,
+            name=payload.name,
+            description=payload.description,
+            is_default=False,
+        )
+        session.add(row)
+        await session.flush()
+        audit(
+            session,
+            action="collection.created",
+            target_user_id=auth.user.id,
+            resource_type="collection",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    return _collection_response(row)
+
+
+@router.get("/collections/{collection_id}", response_model=CollectionResponse)
+async def get_collection(
+    collection_id: UUID, auth: CurrentAuth, session: DBSession
+) -> CollectionResponse:
+    return _collection_response(await _owned_collection(session, auth.user.id, collection_id))
+
+
+@router.patch("/collections/{collection_id}", response_model=CollectionResponse)
+async def update_collection(
+    collection_id: UUID,
+    payload: CollectionUpdate,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CollectionResponse:
+    async with session.begin():
+        row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        for key, value in payload.model_dump(exclude_unset=True).items():
+            setattr(row, key, value)
+    return _collection_response(row)
+
+
+@router.post("/collections/{collection_id}/default", response_model=CollectionResponse)
+async def set_default_collection(
+    collection_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CollectionResponse:
+    async with session.begin():
+        owner = (
+            await session.execute(select(User).where(User.id == auth.user.id).with_for_update())
+        ).scalar_one()
+        row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        await session.execute(
+            update(Collection)
+            .where(Collection.owner_user_id == auth.user.id, Collection.id != row.id)
+            .values(is_default=False)
+        )
+        row.is_default = True
+        owner.default_collection_id = row.id
+        audit(
+            session,
+            action="collection.default_changed",
+            target_user_id=auth.user.id,
+            resource_type="collection",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    return _collection_response(row)
+
+
+@router.get("/collections/{collection_id}/categories", response_model=list[CategoryResponse])
+async def list_categories(
+    collection_id: UUID, auth: CurrentAuth, session: DBSession
+) -> list[CategoryResponse]:
+    await _owned_collection(session, auth.user.id, collection_id)
+    rows = (
+        await session.execute(
+            select(CollectionCategory)
+            .where(
+                CollectionCategory.collection_id == collection_id,
+                CollectionCategory.owner_user_id == auth.user.id,
+            )
+            .order_by(CollectionCategory.sort_order, CollectionCategory.name)
+        )
+    ).scalars()
+    return [CategoryResponse.model_validate(row, from_attributes=True) for row in rows]
+
+
+@router.post(
+    "/collections/{collection_id}/categories",
+    status_code=status.HTTP_201_CREATED,
+    response_model=CategoryResponse,
+)
+async def create_category(
+    collection_id: UUID, payload: CategoryWrite, auth: UnsafeAuth, session: DBSession
+) -> CategoryResponse:
+    try:
+        async with session.begin():
+            await _owned_collection(session, auth.user.id, collection_id)
+            row = CollectionCategory(
+                collection_id=collection_id, owner_user_id=auth.user.id, **payload.model_dump()
+            )
+            session.add(row)
+            await session.flush()
+    except IntegrityError as exc:
+        raise _translate_integrity(exc) from exc
+    return CategoryResponse.model_validate(row, from_attributes=True)
+
+
+@router.patch(
+    "/collections/{collection_id}/categories/{category_id}", response_model=CategoryResponse
+)
+async def update_category(
+    collection_id: UUID,
+    category_id: UUID,
+    payload: CategoryUpdate,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CategoryResponse:
+    try:
+        async with session.begin():
+            row = (
+                await session.execute(
+                    select(CollectionCategory)
+                    .where(
+                        CollectionCategory.id == category_id,
+                        CollectionCategory.collection_id == collection_id,
+                        CollectionCategory.owner_user_id == auth.user.id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            for key, value in payload.model_dump(exclude_unset=True).items():
+                setattr(row, key, value)
+    except IntegrityError as exc:
+        raise _translate_integrity(exc) from exc
+    return CategoryResponse.model_validate(row, from_attributes=True)
+
+
+def _definition_response(row: CharacteristicDefinition) -> CharacteristicDefinitionResponse:
+    return CharacteristicDefinitionResponse(
+        id=row.id,
+        collection_id=row.collection_id,
+        name=row.name,
+        value_type=row.value_type,
+        options=row.options_json,
+        sort_order=row.sort_order,
+        is_active=row.is_active,
+    )
+
+
+@router.get(
+    "/collections/{collection_id}/characteristics",
+    response_model=list[CharacteristicDefinitionResponse],
+)
+async def list_characteristics(
+    collection_id: UUID, auth: CurrentAuth, session: DBSession
+) -> list[CharacteristicDefinitionResponse]:
+    await _owned_collection(session, auth.user.id, collection_id)
+    rows = (
+        await session.execute(
+            select(CharacteristicDefinition)
+            .where(
+                CharacteristicDefinition.collection_id == collection_id,
+                CharacteristicDefinition.owner_user_id == auth.user.id,
+            )
+            .order_by(CharacteristicDefinition.sort_order, CharacteristicDefinition.name)
+        )
+    ).scalars()
+    return [_definition_response(row) for row in rows]
+
+
+@router.post(
+    "/collections/{collection_id}/characteristics",
+    status_code=status.HTTP_201_CREATED,
+    response_model=CharacteristicDefinitionResponse,
+)
+async def create_characteristic(
+    collection_id: UUID,
+    payload: CharacteristicDefinitionWrite,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CharacteristicDefinitionResponse:
+    try:
+        async with session.begin():
+            await _owned_collection(session, auth.user.id, collection_id)
+            row = CharacteristicDefinition(
+                collection_id=collection_id,
+                owner_user_id=auth.user.id,
+                name=payload.name,
+                value_type=payload.value_type,
+                options_json=payload.options,
+                sort_order=payload.sort_order,
+            )
+            session.add(row)
+            await session.flush()
+    except IntegrityError as exc:
+        raise _translate_integrity(exc) from exc
+    return _definition_response(row)
+
+
+@router.patch(
+    "/collections/{collection_id}/characteristics/{definition_id}",
+    response_model=CharacteristicDefinitionResponse,
+)
+async def update_characteristic(
+    collection_id: UUID,
+    definition_id: UUID,
+    payload: CharacteristicDefinitionUpdate,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CharacteristicDefinitionResponse:
+    try:
+        async with session.begin():
+            row = (
+                await session.execute(
+                    select(CharacteristicDefinition)
+                    .where(
+                        CharacteristicDefinition.id == definition_id,
+                        CharacteristicDefinition.collection_id == collection_id,
+                        CharacteristicDefinition.owner_user_id == auth.user.id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+            values = payload.model_dump(exclude_unset=True)
+            if "options" in values:
+                if row.value_type not in {"select", "multi_select"} or not values["options"]:
+                    raise auth_error(
+                        "CHARACTERISTIC_OPTIONS_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+                    )
+                row.options_json = values.pop("options")
+            for key, value in values.items():
+                setattr(row, key, value)
+    except IntegrityError as exc:
+        raise _translate_integrity(exc) from exc
+    return _definition_response(row)
+
+
+async def _apply_item_fields(
+    session: AsyncSession,
+    item: CollectionItem,
+    payload: ItemWriteFields,
+    owner_user_id: UUID,
+) -> None:
+    values = payload.model_dump(exclude_unset=True)
+    has_production = "production_date" in payload.model_fields_set
+    if has_production:
+        values.pop("production_date", None)
+    if (
+        "category_id" in values
+        and values["category_id"] is not None
+        and values["category_id"] != item.category_id
+    ):
+        await _active_category(session, owner_user_id, item.collection_id, values["category_id"])
+    for key, value in values.items():
+        setattr(item, key, value)
+    if has_production:
+        for key, value in _date_values(payload.production_date, "production").items():
+            setattr(item, key, value)
+
+
+@router.post(
+    "/collections/{collection_id}/items",
+    status_code=status.HTTP_201_CREATED,
+    response_model=ItemResponse,
+)
+async def create_item(
+    collection_id: UUID,
+    payload: ItemCreate,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> ItemResponse:
+    async with session.begin():
+        await _owned_collection(session, auth.user.id, collection_id)
+        item = CollectionItem(
+            owner_user_id=auth.user.id,
+            collection_id=collection_id,
+            name=payload.name,
+            lifecycle_status=LifecycleStatus.OWNED,
+            holding_role=HoldingRole.COLLECTION,
+        )
+        session.add(item)
+        await _apply_item_fields(session, item, payload, auth.user.id)
+        await session.flush()
+        audit(
+            session,
+            action="item.created",
+            target_user_id=auth.user.id,
+            resource_type="collection_item",
+            resource_id=item.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    return _item_response(item)
+
+
+@router.get("/collections/{collection_id}/items", response_model=ItemPage)
+async def list_items(
+    collection_id: UUID,
+    auth: CurrentAuth,
+    session: DBSession,
+    role: Literal["collection", "duplicate"] | None = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    condition: ConditionValue | None = None,
+    manufacturer: Annotated[str | None, Query(max_length=160)] = None,
+    scale: Annotated[str | None, Query(max_length=32)] = None,
+    vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
+    category_id: UUID | None = None,
+    sort_by: Literal["name", "created_at", "manufacturer", "scale"] = "created_at",
+    sort_direction: Literal["asc", "desc"] = "desc",
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 24,
+) -> ItemPage:
+    await _owned_collection(session, auth.user.id, collection_id)
+    predicates: list[ColumnElement[bool]] = [
+        CollectionItem.owner_user_id == auth.user.id,
+        CollectionItem.collection_id == collection_id,
+    ]
+    if role:
+        predicates.append(CollectionItem.holding_role == role)
+    if condition:
+        predicates.append(CollectionItem.condition == condition)
+    if manufacturer:
+        predicates.append(CollectionItem.model_manufacturer == manufacturer)
+    if scale:
+        predicates.append(CollectionItem.scale == scale)
+    if vehicle_type:
+        predicates.append(CollectionItem.vehicle_type == vehicle_type)
+    if category_id:
+        predicates.append(CollectionItem.category_id == category_id)
+    if q and (term := q.strip()):
+        escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped}%"
+        predicates.append(
+            or_(
+                CollectionItem.name.ilike(pattern, escape="\\"),
+                CollectionItem.prototype_brand.ilike(pattern, escape="\\"),
+                CollectionItem.prototype_model.ilike(pattern, escape="\\"),
+                CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
+                CollectionItem.article_number.ilike(pattern, escape="\\"),
+            )
+        )
+    count_statement = select(func.count()).select_from(CollectionItem).where(*predicates)
+    total = int((await session.scalar(count_statement)) or 0)
+    columns = {
+        "name": CollectionItem.name,
+        "created_at": CollectionItem.created_at,
+        "manufacturer": CollectionItem.model_manufacturer,
+        "scale": CollectionItem.scale,
+    }
+    order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
+    statement: Select[tuple[CollectionItem]] = (
+        select(CollectionItem)
+        .where(*predicates)
+        .order_by(order.nulls_last(), CollectionItem.id)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    rows = (await session.execute(statement)).scalars().all()
+    return ItemPage(
+        items=[_item_response(item) for item in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@router.get("/items/{item_id}", response_model=ItemResponse)
+async def get_item(item_id: UUID, auth: CurrentAuth, session: DBSession) -> ItemResponse:
+    return _item_response(await _owned_item(session, auth.user.id, item_id))
+
+
+@router.patch("/items/{item_id}", response_model=ItemResponse)
+async def update_item(
+    item_id: UUID, payload: ItemUpdate, auth: UnsafeAuth, session: DBSession
+) -> ItemResponse:
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        await _apply_item_fields(session, item, payload, auth.user.id)
+    return _item_response(item)
+
+
+@router.post("/items/{item_id}/holding-role", response_model=ItemResponse)
+async def change_holding_role(
+    item_id: UUID,
+    payload: HoldingRoleWrite,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> ItemResponse:
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        if item.lifecycle_status != LifecycleStatus.OWNED:
+            raise auth_error("ITEM_NOT_OWNED", status.HTTP_409_CONFLICT)
+        if item.holding_role != payload.holding_role:
+            item.holding_role = payload.holding_role
+            audit(
+                session,
+                action="item.holding_role_changed",
+                target_user_id=auth.user.id,
+                resource_type="collection_item",
+                resource_id=item.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+    return _item_response(item)
+
+
+def _acquisition_response(row: Acquisition) -> AcquisitionResponse:
+    return AcquisitionResponse(
+        id=row.id,
+        collection_item_id=row.collection_item_id,
+        acquisition_type=row.acquisition_type,
+        date=_date_from_columns(row, "date"),
+        seller_name=row.seller_name,
+        source=row.source,
+        price=row.price,
+        currency=row.currency,
+        notes=row.notes,
+    )
+
+
+@router.get("/items/{item_id}/acquisition", response_model=AcquisitionResponse | None)
+async def get_acquisition(
+    item_id: UUID, auth: CurrentAuth, session: DBSession
+) -> AcquisitionResponse | None:
+    await _owned_item(session, auth.user.id, item_id)
+    row = (
+        await session.execute(
+            select(Acquisition).where(
+                Acquisition.collection_item_id == item_id,
+                Acquisition.owner_user_id == auth.user.id,
+            )
+        )
+    ).scalar_one_or_none()
+    return _acquisition_response(row) if row else None
+
+
+@router.put("/items/{item_id}/acquisition", response_model=AcquisitionResponse)
+async def put_acquisition(
+    item_id: UUID, payload: AcquisitionWrite, auth: UnsafeAuth, session: DBSession
+) -> AcquisitionResponse:
+    async with session.begin():
+        await _owned_item(session, auth.user.id, item_id, lock=True)
+        row = (
+            await session.execute(
+                select(Acquisition)
+                .where(
+                    Acquisition.collection_item_id == item_id,
+                    Acquisition.owner_user_id == auth.user.id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        values: dict[str, object | None] = {
+            "acquisition_type": payload.acquisition_type,
+            "seller_name": payload.seller_name,
+            "source": payload.source,
+            "price": payload.price,
+            "currency": payload.currency,
+            "notes": payload.notes,
+            **_date_values(payload.date, "date"),
+        }
+        if row is None:
+            row = Acquisition(collection_item_id=item_id, owner_user_id=auth.user.id, **values)
+            session.add(row)
+        else:
+            for key, value in values.items():
+                setattr(row, key, value)
+        await session.flush()
+    return _acquisition_response(row)
+
+
+def _packaging_response(row: PackagingRecord) -> PackagingResponse:
+    return PackagingResponse(
+        id=row.id,
+        collection_item_id=row.collection_item_id,
+        status=row.status,
+        description=row.description,
+        acquired_date=_date_from_columns(row, "acquired"),
+        seller_name=row.seller_name,
+        source=row.source,
+        acquisition_price=row.acquisition_price,
+        currency=row.currency,
+        notes=row.notes,
+    )
+
+
+@router.get("/items/{item_id}/packaging", response_model=PackagingResponse | None)
+async def get_packaging(
+    item_id: UUID, auth: CurrentAuth, session: DBSession
+) -> PackagingResponse | None:
+    await _owned_item(session, auth.user.id, item_id)
+    row = (
+        await session.execute(
+            select(PackagingRecord).where(
+                PackagingRecord.collection_item_id == item_id,
+                PackagingRecord.owner_user_id == auth.user.id,
+            )
+        )
+    ).scalar_one_or_none()
+    return _packaging_response(row) if row else None
+
+
+@router.put("/items/{item_id}/packaging", response_model=PackagingResponse)
+async def put_packaging(
+    item_id: UUID, payload: PackagingWrite, auth: UnsafeAuth, session: DBSession
+) -> PackagingResponse:
+    async with session.begin():
+        await _owned_item(session, auth.user.id, item_id, lock=True)
+        row = (
+            await session.execute(
+                select(PackagingRecord)
+                .where(
+                    PackagingRecord.collection_item_id == item_id,
+                    PackagingRecord.owner_user_id == auth.user.id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        values: dict[str, object | None] = {
+            "status": payload.status,
+            "description": payload.description,
+            "seller_name": payload.seller_name,
+            "source": payload.source,
+            "acquisition_price": payload.acquisition_price,
+            "currency": payload.currency,
+            "notes": payload.notes,
+            **_date_values(payload.acquired_date, "acquired"),
+        }
+        if row is None:
+            row = PackagingRecord(collection_item_id=item_id, owner_user_id=auth.user.id, **values)
+            session.add(row)
+        else:
+            for key, value in values.items():
+                setattr(row, key, value)
+        await session.flush()
+    return _packaging_response(row)
+
+
+@router.delete("/items/{item_id}/packaging", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_packaging(item_id: UUID, auth: UnsafeAuth, session: DBSession) -> None:
+    async with session.begin():
+        await _owned_item(session, auth.user.id, item_id, lock=True)
+        await session.execute(
+            delete(PackagingRecord).where(
+                PackagingRecord.collection_item_id == item_id,
+                PackagingRecord.owner_user_id == auth.user.id,
+            )
+        )
+
+
+def _validated_characteristic_value(definition: CharacteristicDefinition, raw: Any) -> object:
+    if definition.value_type == "text":
+        if not isinstance(raw, str) or not raw.strip() or len(raw) > 50_000:
+            raise ValueError
+        return raw.strip()
+    if definition.value_type == "number":
+        if isinstance(raw, bool) or not isinstance(raw, (str, int)):
+            raise ValueError
+        try:
+            value = Decimal(str(raw))
+        except InvalidOperation as exc:
+            raise ValueError from exc
+        if not value.is_finite() or len(value.as_tuple().digits) > 30:
+            raise ValueError
+        return format(value, "f")
+    if definition.value_type == "boolean":
+        if not isinstance(raw, bool):
+            raise ValueError
+        return raw
+    if definition.value_type == "date":
+        return HistoricalDate.model_validate(raw).model_dump(mode="json")
+    options = definition.options_json or []
+    if definition.value_type == "select":
+        if not isinstance(raw, str) or raw not in options:
+            raise ValueError
+        return raw
+    if (
+        not isinstance(raw, list)
+        or any(not isinstance(value, str) or value not in options for value in raw)
+        or len(set(raw)) != len(raw)
+    ):
+        raise ValueError
+    return raw
+
+
+@router.get("/items/{item_id}/characteristics", response_model=list[CharacteristicValueResponse])
+async def get_characteristic_values(
+    item_id: UUID, auth: CurrentAuth, session: DBSession
+) -> list[CharacteristicValueResponse]:
+    await _owned_item(session, auth.user.id, item_id)
+    rows = (
+        await session.execute(
+            select(ItemCharacteristicValue).where(
+                ItemCharacteristicValue.collection_item_id == item_id,
+                ItemCharacteristicValue.owner_user_id == auth.user.id,
+            )
+        )
+    ).scalars()
+    return [
+        CharacteristicValueResponse(definition_id=row.definition_id, value=row.value_json)
+        for row in rows
+    ]
+
+
+@router.put("/items/{item_id}/characteristics", response_model=list[CharacteristicValueResponse])
+async def put_characteristic_values(
+    item_id: UUID, payload: CharacteristicValuesWrite, auth: UnsafeAuth, session: DBSession
+) -> list[CharacteristicValueResponse]:
+    definition_ids = [value.definition_id for value in payload.values]
+    if len(set(definition_ids)) != len(definition_ids):
+        raise auth_error("CHARACTERISTIC_DUPLICATE", status.HTTP_422_UNPROCESSABLE_CONTENT)
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        definitions = (
+            (
+                await session.execute(
+                    select(CharacteristicDefinition).where(
+                        CharacteristicDefinition.collection_id == item.collection_id,
+                        CharacteristicDefinition.owner_user_id == auth.user.id,
+                        CharacteristicDefinition.is_active.is_(True),
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+        by_id = {definition.id: definition for definition in definitions}
+        if any(definition_id not in by_id for definition_id in definition_ids):
+            raise auth_error(
+                "CHARACTERISTIC_DEFINITION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+            )
+        normalized: list[tuple[UUID, object]] = []
+        for supplied in payload.values:
+            try:
+                value = _validated_characteristic_value(
+                    by_id[supplied.definition_id], supplied.value
+                )
+            except (ValueError, TypeError) as exc:
+                raise auth_error(
+                    "CHARACTERISTIC_VALUE_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+                ) from exc
+            normalized.append((supplied.definition_id, value))
+        await session.execute(
+            delete(ItemCharacteristicValue).where(
+                ItemCharacteristicValue.collection_item_id == item.id,
+                ItemCharacteristicValue.owner_user_id == auth.user.id,
+                ItemCharacteristicValue.definition_id.in_(by_id),
+            )
+        )
+        rows = [
+            ItemCharacteristicValue(
+                collection_item_id=item.id,
+                definition_id=definition_id,
+                collection_id=item.collection_id,
+                owner_user_id=auth.user.id,
+                value_json=value,
+            )
+            for definition_id, value in normalized
+        ]
+        session.add_all(rows)
+    return [
+        CharacteristicValueResponse(definition_id=row.definition_id, value=row.value_json)
+        for row in rows
+    ]

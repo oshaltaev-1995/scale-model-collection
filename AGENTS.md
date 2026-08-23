@@ -34,7 +34,7 @@ records the basis for controls adopted in the source-of-truth documents.
 
 ## Current Product State
 
-Phases 0 and 1 are implemented. Phase 2 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
+Phases 0, 1, and 2 are implemented. Phase 3 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
 
 Do not expand an approved phase into a larger application implementation.
 
@@ -170,6 +170,6 @@ For every task that changes the repository:
 
 ## Current Recommended Repository Task
 
-The next recommended task is Phase 2 — Multiple Collections and Personal Items — as a separately reviewed slice. Resolve `OQ-TAX1` before final taxonomy constraints, and do not begin Phase 3 lifecycle/history work automatically.
+The next recommended task is Phase 3 — Valuations, Timeline, Lifecycle, and Archive — as a separately reviewed slice. Resolve `OQ-UX1` before disposition/archive UX work, and do not begin Phase 3 automatically from a Phase 2 task.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

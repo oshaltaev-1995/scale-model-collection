@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 
 import { AccountPage } from './auth/account-page';
 import { AuthPage } from './auth/auth-page';
+import { CollectionsPage } from './collections/collections-page';
+import { ItemPage } from './collections/item-page';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
@@ -11,5 +13,7 @@ export const routes: Routes = [
   { path: 'forgot-password', component: AuthPage, data: { mode: 'forgot' } },
   { path: 'reset-password', component: AuthPage, data: { mode: 'reset' } },
   { path: 'account', component: AccountPage },
+  { path: 'collections', component: CollectionsPage },
+  { path: 'items/:itemId', component: ItemPage },
   { path: '**', redirectTo: 'login' },
 ];

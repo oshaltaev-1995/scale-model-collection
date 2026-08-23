@@ -51,7 +51,7 @@ main {
   display: grid;
   min-height: calc(100dvh - 5rem);
   padding: clamp(1rem, 4vw, 3rem);
-  place-items: center;
+  place-items: start center;
 }
 
 button:focus-visible,
@@ -63,10 +63,13 @@ a:focus-visible {
 @media (max-width: 38rem) {
   .site-header {
     align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   nav {
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    max-width: 100%;
   }
 }

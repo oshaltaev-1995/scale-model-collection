@@ -1,0 +1,277 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+
+import {
+  Category,
+  CharacteristicDefinition,
+  CollectionItem,
+  CollectionService,
+  CollectionSummary,
+} from '../core/collection.service';
+
+@Component({
+  imports: [FormsModule, RouterLink],
+  selector: 'app-collections-page',
+  styleUrl: './collections-page.scss',
+  templateUrl: './collections-page.html',
+})
+export class CollectionsPage implements OnInit {
+  private readonly api = inject(CollectionService);
+  private readonly router = inject(Router);
+  protected readonly collections = signal<CollectionSummary[]>([]);
+  protected readonly items = signal<CollectionItem[]>([]);
+  protected readonly categories = signal<Category[]>([]);
+  protected readonly definitions = signal<CharacteristicDefinition[]>([]);
+  protected readonly selectedId = signal('');
+  protected readonly role = signal<'collection' | 'duplicate'>('collection');
+  protected readonly view = signal<'table' | 'gallery'>('table');
+  protected readonly loading = signal(false);
+  protected readonly total = signal(0);
+  protected readonly page = signal(1);
+  protected readonly error = signal('');
+  protected readonly showQuickAdd = signal(false);
+  protected readonly showCollectionForm = signal(false);
+  protected readonly showSettings = signal(false);
+  protected newItemName = '';
+  protected newCollectionName = '';
+  protected collectionEditName = '';
+  protected collectionEditDescription = '';
+  protected search = '';
+  protected sortBy = 'created_at';
+  protected filterCondition = '';
+  protected filterManufacturer = '';
+  protected filterScale = '';
+  protected filterVehicleType = '';
+  protected filterCategoryId = '';
+  protected newCategoryName = '';
+  protected newCharacteristicName = '';
+  protected newCharacteristicType: CharacteristicDefinition['value_type'] = 'text';
+  protected newCharacteristicOptions = '';
+
+  ngOnInit(): void {
+    this.loadCollections();
+  }
+
+  protected selected(): CollectionSummary | undefined {
+    return this.collections().find((collection) => collection.id === this.selectedId());
+  }
+
+  protected workspaceTitle(): string {
+    return this.selected()?.name ?? $localize`:@@collectionsTitle:Collections`;
+  }
+
+  protected loadCollections(preferredId?: string): void {
+    this.loading.set(true);
+    this.api
+      .listCollections()
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (collections) => {
+          this.collections.set(collections);
+          const selected =
+            collections.find((collection) => collection.id === preferredId) ??
+            collections.find((collection) => collection.is_default) ??
+            collections[0];
+          if (selected) this.selectCollection(selected.id);
+        },
+        error: () => this.error.set($localize`:@@collectionsLoadError:Could not load collections.`),
+      });
+  }
+
+  protected selectCollection(id: string): void {
+    this.selectedId.set(id);
+    this.page.set(1);
+    const selected = this.collections().find((collection) => collection.id === id);
+    this.collectionEditName = selected?.name ?? '';
+    this.collectionEditDescription = selected?.description ?? '';
+    this.loadItems();
+    this.api.listCategories(id).subscribe((rows) => this.categories.set(rows));
+    this.api.listDefinitions(id).subscribe((rows) => this.definitions.set(rows));
+  }
+
+  protected chooseRole(role: 'collection' | 'duplicate'): void {
+    this.role.set(role);
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected loadItems(): void {
+    if (!this.selectedId()) return;
+    this.loading.set(true);
+    this.api
+      .listItems(this.selectedId(), {
+        role: this.role(),
+        q: this.search,
+        sort_by: this.sortBy,
+        condition: this.filterCondition,
+        manufacturer: this.filterManufacturer,
+        scale: this.filterScale,
+        vehicle_type: this.filterVehicleType,
+        category_id: this.filterCategoryId,
+        page: this.page(),
+        page_size: 24,
+      })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.items.set(result.items);
+          this.total.set(result.total);
+        },
+        error: () => this.error.set($localize`:@@itemsLoadError:Could not load items.`),
+      });
+  }
+
+  protected createItem(): void {
+    const name = this.newItemName.trim();
+    if (!name || !this.selectedId()) return;
+    this.loading.set(true);
+    this.api
+      .createItem(this.selectedId(), name)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (item) => {
+          this.newItemName = '';
+          this.showQuickAdd.set(false);
+          this.loadCollections(this.selectedId());
+          void this.router.navigate(['/items', item.id]);
+        },
+        error: () => this.error.set($localize`:@@itemCreateError:Could not save the item.`),
+      });
+  }
+
+  protected createCollection(): void {
+    const name = this.newCollectionName.trim();
+    if (!name) return;
+    this.api.createCollection(name).subscribe({
+      next: (collection) => {
+        this.newCollectionName = '';
+        this.showCollectionForm.set(false);
+        this.loadCollections(collection.id);
+      },
+      error: () => this.error.set($localize`:@@collectionCreateError:Could not create collection.`),
+    });
+  }
+
+  protected setDefault(): void {
+    if (!this.selectedId()) return;
+    this.api.setDefault(this.selectedId()).subscribe(() => this.loadCollections(this.selectedId()));
+  }
+
+  protected saveCollection(): void {
+    const name = this.collectionEditName.trim();
+    if (!name || !this.selectedId()) return;
+    this.api
+      .updateCollection(this.selectedId(), {
+        name,
+        description: this.collectionEditDescription.trim() || null,
+      })
+      .subscribe(() => this.loadCollections(this.selectedId()));
+  }
+
+  protected move(item: CollectionItem): void {
+    const target = item.holding_role === 'collection' ? 'duplicate' : 'collection';
+    this.api
+      .setHoldingRole(item.id, target)
+      .subscribe(() => this.loadCollections(this.selectedId()));
+  }
+
+  protected createCategory(): void {
+    const name = this.newCategoryName.trim();
+    if (!name || !this.selectedId()) return;
+    this.api.createCategory(this.selectedId(), name).subscribe(() => {
+      this.newCategoryName = '';
+      this.api.listCategories(this.selectedId()).subscribe((rows) => this.categories.set(rows));
+    });
+  }
+
+  protected toggleCategory(category: Category): void {
+    this.api
+      .updateCategory(this.selectedId(), category.id, { is_active: !category.is_active })
+      .subscribe((updated) =>
+        this.categories.update((rows) =>
+          rows.map((row) => (row.id === updated.id ? updated : row)),
+        ),
+      );
+  }
+
+  protected saveCategory(category: Category): void {
+    this.api
+      .updateCategory(this.selectedId(), category.id, {
+        name: category.name,
+        sort_order: category.sort_order,
+      })
+      .subscribe(() =>
+        this.api.listCategories(this.selectedId()).subscribe((rows) => this.categories.set(rows)),
+      );
+  }
+
+  protected saveDefinition(definition: CharacteristicDefinition): void {
+    this.api
+      .updateDefinition(this.selectedId(), definition.id, {
+        name: definition.name,
+        sort_order: definition.sort_order,
+      })
+      .subscribe(() =>
+        this.api.listDefinitions(this.selectedId()).subscribe((rows) => this.definitions.set(rows)),
+      );
+  }
+
+  protected categoryAction(category: Category): string {
+    return category.is_active
+      ? $localize`:@@deactivateCategory:Deactivate`
+      : $localize`:@@activateCategory:Activate`;
+  }
+
+  protected moveLabel(): string {
+    return this.role() === 'collection'
+      ? $localize`:@@moveToDuplicates:Move to duplicates`
+      : $localize`:@@moveToCollection:Move to collection`;
+  }
+
+  protected manufacturerFallback(): string {
+    return $localize`:@@manufacturerNotRecorded:Manufacturer not recorded`;
+  }
+
+  protected scaleFallback(): string {
+    return $localize`:@@scaleNotRecorded:Scale not recorded`;
+  }
+
+  protected createCharacteristic(): void {
+    const name = this.newCharacteristicName.trim();
+    if (!name || !this.selectedId()) return;
+    const requiresOptions = ['select', 'multi_select'].includes(this.newCharacteristicType);
+    const options = requiresOptions
+      ? this.newCharacteristicOptions
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean)
+      : null;
+    this.api
+      .createDefinition(this.selectedId(), {
+        name,
+        value_type: this.newCharacteristicType,
+        options,
+      })
+      .subscribe(() => {
+        this.newCharacteristicName = '';
+        this.newCharacteristicOptions = '';
+        this.api.listDefinitions(this.selectedId()).subscribe((rows) => this.definitions.set(rows));
+      });
+  }
+
+  protected previous(): void {
+    if (this.page() > 1) {
+      this.page.update((value) => value - 1);
+      this.loadItems();
+    }
+  }
+
+  protected next(): void {
+    if (this.page() * 24 < this.total()) {
+      this.page.update((value) => value + 1);
+      this.loadItems();
+    }
+  }
+}

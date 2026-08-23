@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0 through 5 are complete. Phase 6 XLSX import and portable export is the next separately reviewed implementation boundary.
+Phases 0 through 6 are complete. Phase 7 analytics and experience hardening is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -187,9 +187,9 @@ The implemented adapter uses internal keys and 5-minute exact-key signed POST gr
 
 ## 11. Import and Export
 
-Import authorises a private upload, identifies the source table, maps columns, parses conservatively into an immutable preview, displays warnings/source text, accepts owner approval, then applies the immutable operation exactly once and atomically where practical. Formula/summary cells are not facts by default. Similar rows remain separate. Future batch resumption requires an explicit row ledger before adoption.
+Import authorises an exact-key private quarantine upload, validates the object size, parses in a leased background job, identifies sheets and header context, requires explicit column/value mapping, and builds a source-to-normalized frozen preview. Approval binds to a SHA-256 snapshot over the source digest, sheet/header, mapping, and normalized rows. Application locks that approved operation and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. Formula results are displayed as untrusted formula cells and are not imported, embedded workbook media is ignored, and similar rows remain separate. The 10,000-row-per-sheet MVP limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.
 
-Export is a background job for all or selected collections. It creates a private, expiring ZIP containing a workbook, versioned manifest, and original accepted photos. Export expiry removes only the generated artifact.
+Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. It streams a formula-injection-safe structured workbook and byte-for-byte original accepted photos into a private ZIP, adds a versioned JSON manifest with per-photo path/size/SHA-256, and publishes only after every expected original is present. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md`.
 
 ## 12. Analytics
 

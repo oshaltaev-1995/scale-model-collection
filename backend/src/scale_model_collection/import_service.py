@@ -1,0 +1,603 @@
+"""Durable Phase 6 import handlers and exactly-once atomic apply."""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import UUID, uuid4
+
+from sqlalchemy import delete, func, select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from scale_model_collection.config import Settings
+from scale_model_collection.models import (
+    Acquisition,
+    AuditEvent,
+    CharacteristicDefinition,
+    Collection,
+    CollectionCategory,
+    CollectionItem,
+    HoldingRole,
+    ImportJob,
+    ImportRow,
+    ImportStatus,
+    ItemCharacteristicValue,
+    LifecycleStatus,
+    PackagingRecord,
+)
+from scale_model_collection.storage import ObjectStorage
+from scale_model_collection.xlsx_import import (
+    PreviewResult,
+    WorkbookRejected,
+    build_preview,
+    inspect_workbook,
+)
+
+
+async def _database_now(session: AsyncSession) -> datetime:
+    value = await session.scalar(select(func.clock_timestamp()))
+    if not isinstance(value, datetime):
+        raise RuntimeError("PostgreSQL did not return a timestamp")
+    return value
+
+
+def _date_values(value: object, prefix: str) -> dict[str, object | None]:
+    if not isinstance(value, dict):
+        return {}
+    start = date.fromisoformat(str(value["start"])) if value.get("start") else None
+    end = date.fromisoformat(str(value["end"])) if value.get("end") else None
+    return {
+        f"{prefix}_start": start,
+        f"{prefix}_end": end,
+        f"{prefix}_precision": value.get("precision"),
+        f"{prefix}_display_text": value.get("display_text"),
+    }
+
+
+def _decimal(value: object | None) -> Decimal | None:
+    if value is None:
+        return None
+    try:
+        return Decimal(str(value))
+    except InvalidOperation as exc:  # preview/apply mismatch is a permanent invariant failure
+        raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+
+
+async def _mark_failed(
+    sessions: async_sessionmaker[AsyncSession], import_id: UUID, owner_user_id: UUID, code: str
+) -> None:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is not None and row.applied_at is None:
+            row.status = ImportStatus.FAILED
+            row.error_code = code
+
+
+async def parse_import(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+) -> str:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "import-missing"
+        if row.status in {
+            ImportStatus.MAPPING_REQUIRED,
+            ImportStatus.PREVIEWING,
+            ImportStatus.READY_TO_APPLY,
+            ImportStatus.APPLYING,
+            ImportStatus.COMPLETED,
+        }:
+            return "import-already-parsed"
+        if row.status in {ImportStatus.FAILED, ImportStatus.EXPIRED}:
+            return "import-settled"
+        row.status = ImportStatus.PARSING
+        storage_key = row.source_storage_key
+    try:
+        with TemporaryDirectory(prefix="smc-import-") as directory:
+            path = Path(directory) / "source.xlsx"
+            await storage.download_to_path(key=storage_key, path=path)
+            inspected = await asyncio.to_thread(inspect_workbook, path, settings)
+    except WorkbookRejected as exc:
+        await _mark_failed(sessions, import_id, owner_user_id, exc.code)
+        return f"rejected:{exc.code}"
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "import-missing"
+        if row.source_byte_size is not None and row.source_byte_size != inspected.byte_size:
+            row.status = ImportStatus.FAILED
+            row.error_code = "IMPORT_SOURCE_CHANGED"
+            return "rejected:IMPORT_SOURCE_CHANGED"
+        row.source_sha256 = inspected.source_sha256
+        row.source_byte_size = inspected.byte_size
+        row.sheet_metadata_json = inspected.sheets
+        row.result_summary_json = {
+            "embedded_media_ignored": inspected.embedded_media_count,
+            "source_retained": True,
+        }
+        row.error_code = None
+        row.status = ImportStatus.MAPPING_REQUIRED
+    return "import-parsed"
+
+
+async def preview_import(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+    mapping_revision: int,
+) -> str:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return "import-missing"
+        if row.mapping_revision != mapping_revision:
+            return "stale-preview"
+        if row.status == ImportStatus.READY_TO_APPLY and row.result_summary_json.get(
+            "preview_hash"
+        ):
+            return "preview-ready"
+        if row.status in {ImportStatus.COMPLETED, ImportStatus.APPLYING}:
+            return "import-settled"
+        if row.mapping_json is None or row.selected_sheet is None or row.header_row is None:
+            row.status = ImportStatus.FAILED
+            row.error_code = "IMPORT_MAPPING_INVALID"
+            return "rejected:IMPORT_MAPPING_INVALID"
+        row.status = ImportStatus.PREVIEWING
+        mapping = row.mapping_json
+        sheet_name = row.selected_sheet
+        header_row = row.header_row
+        expected_hash = row.source_sha256
+        storage_key = row.source_storage_key
+    try:
+        with TemporaryDirectory(prefix="smc-import-") as directory:
+            path = Path(directory) / "source.xlsx"
+            await storage.download_to_path(key=storage_key, path=path)
+            inspected = await asyncio.to_thread(inspect_workbook, path, settings)
+            if expected_hash is None or inspected.source_sha256 != expected_hash:
+                raise WorkbookRejected("IMPORT_SOURCE_CHANGED")
+            preview: PreviewResult = await asyncio.to_thread(
+                build_preview,
+                path,
+                sheet_name=sheet_name,
+                header_row=header_row,
+                mapping=mapping,
+                inspected=inspected,
+                settings=settings,
+            )
+    except WorkbookRejected as exc:
+        await _mark_failed(sessions, import_id, owner_user_id, exc.code)
+        return f"rejected:{exc.code}"
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None or row.mapping_revision != mapping_revision:
+            return "stale-preview"
+        await session.execute(
+            delete(ImportRow).where(
+                ImportRow.import_job_id == import_id,
+                ImportRow.owner_user_id == owner_user_id,
+            )
+        )
+        session.add_all(
+            [
+                ImportRow(
+                    import_job_id=import_id,
+                    owner_user_id=owner_user_id,
+                    mapping_revision=mapping_revision,
+                    source_row_number=preview_row.source_row_number,
+                    status=preview_row.status,
+                    source_json=preview_row.source,
+                    normalized_json=preview_row.normalized,
+                    issues_json=preview_row.issues,
+                )
+                for preview_row in preview.rows
+            ]
+        )
+        row.result_summary_json = {**preview.summary, "source_retained": True}
+        row.approved_snapshot_hash = None
+        row.approved_at = None
+        row.error_code = None
+        row.status = (
+            ImportStatus.READY_TO_APPLY
+            if int(str(preview.summary["error"])) == 0
+            else ImportStatus.MAPPING_REQUIRED
+        )
+    return "preview-created"
+
+
+async def _resolve_categories(
+    session: AsyncSession, row: ImportJob, import_rows: list[ImportRow]
+) -> tuple[dict[str, UUID], int]:
+    existing = list(
+        (
+            await session.execute(
+                select(CollectionCategory).where(
+                    CollectionCategory.collection_id == row.target_collection_id,
+                    CollectionCategory.owner_user_id == row.owner_user_id,
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    by_name = {category.name.casefold(): category for category in existing}
+    resolved: dict[str, UUID] = {}
+    created = 0
+    created_names: set[str] = set()
+    for import_row in import_rows:
+        if import_row.status == "skipped":
+            continue
+        category = import_row.normalized_json.get("category")
+        if not isinstance(category, dict):
+            continue
+        if category_id := category.get("category_id"):
+            match = next(
+                (item for item in existing if str(item.id) == str(category_id) and item.is_active),
+                None,
+            )
+            if match is None:
+                raise WorkbookRejected("IMPORT_CATEGORY_INVALID")
+            resolved[json_key(category)] = match.id
+        elif new_name := category.get("new_name"):
+            cleaned = str(new_name).strip()
+            name_key = cleaned.casefold()
+            match = by_name.get(name_key)
+            if match is not None and name_key not in created_names:
+                raise WorkbookRejected("IMPORT_CATEGORY_INVALID")
+            if match is None:
+                match = CollectionCategory(
+                    collection_id=row.target_collection_id,
+                    owner_user_id=row.owner_user_id,
+                    name=cleaned,
+                    sort_order=len(existing),
+                    is_active=True,
+                )
+                session.add(match)
+                await session.flush()
+                existing.append(match)
+                by_name[name_key] = match
+                created_names.add(name_key)
+                created += 1
+            resolved[json_key(category)] = match.id
+    return resolved, created
+
+
+def json_key(value: dict[str, object]) -> str:
+    return "|".join(f"{key}={value[key]}" for key in sorted(value))
+
+
+async def _resolve_characteristics(
+    session: AsyncSession, row: ImportJob, import_rows: list[ImportRow]
+) -> tuple[dict[str, CharacteristicDefinition], int]:
+    definitions = list(
+        (
+            await session.execute(
+                select(CharacteristicDefinition).where(
+                    CharacteristicDefinition.collection_id == row.target_collection_id,
+                    CharacteristicDefinition.owner_user_id == row.owner_user_id,
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    resolved: dict[str, CharacteristicDefinition] = {
+        f"custom:{definition.id}": definition for definition in definitions if definition.is_active
+    }
+    mapping = row.mapping_json or {}
+    declared = mapping.get("new_characteristics", [])
+    if not isinstance(declared, list):
+        raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+    used_targets: set[str] = set()
+    for import_row in import_rows:
+        custom = import_row.normalized_json.get("custom")
+        if isinstance(custom, dict):
+            used_targets.update(str(target) for target in custom)
+    by_name = {definition.name.casefold(): definition for definition in definitions}
+    created = 0
+    for declaration in declared:
+        if not isinstance(declaration, dict):
+            raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+        key = declaration.get("key")
+        name = declaration.get("name")
+        value_type = declaration.get("value_type")
+        options = declaration.get("options")
+        target = f"custom-new:{key}"
+        if (
+            not isinstance(key, str)
+            or not isinstance(name, str)
+            or value_type not in {"text", "number", "boolean", "date", "select", "multi_select"}
+            or (value_type in {"select", "multi_select"} and not isinstance(options, list))
+            or (value_type not in {"select", "multi_select"} and options is not None)
+        ):
+            raise WorkbookRejected("IMPORT_CUSTOM_DEFINITION_INVALID")
+        definition = by_name.get(name.strip().casefold())
+        if definition is not None:
+            raise WorkbookRejected("IMPORT_CUSTOM_DEFINITION_INVALID")
+        definition = CharacteristicDefinition(
+            collection_id=row.target_collection_id,
+            owner_user_id=row.owner_user_id,
+            name=name.strip()[:100],
+            value_type=str(value_type),
+            options_json=options if isinstance(options, list) else None,
+            sort_order=len(definitions),
+            is_active=True,
+        )
+        session.add(definition)
+        await session.flush()
+        definitions.append(definition)
+        by_name[definition.name.casefold()] = definition
+        created += 1
+        resolved[target] = definition
+    unknown = used_targets - resolved.keys()
+    if unknown:
+        raise WorkbookRejected("IMPORT_CUSTOM_DEFINITION_INVALID")
+    return resolved, created
+
+
+async def apply_import_snapshot(
+    session: AsyncSession,
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+    expected_snapshot_hash: bytes,
+    fail_after_rows: int | None = None,
+) -> int:
+    """Apply one frozen preview in one transaction; safe to retry after commit ambiguity."""
+
+    row = (
+        await session.execute(
+            select(ImportJob)
+            .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    if row is None:
+        raise WorkbookRejected("IMPORT_NOT_FOUND")
+    if row.applied_at is not None:
+        return int(str(row.result_summary_json.get("applied", 0)))
+    if (
+        row.status != ImportStatus.APPLYING
+        or row.approved_at is None
+        or row.approved_snapshot_hash != expected_snapshot_hash
+        or row.result_summary_json.get("preview_hash") != expected_snapshot_hash.hex()
+    ):
+        raise WorkbookRejected("IMPORT_APPROVED_SNAPSHOT_MISMATCH")
+    collection_exists = await session.scalar(
+        select(Collection.id).where(
+            Collection.id == row.target_collection_id,
+            Collection.owner_user_id == owner_user_id,
+        )
+    )
+    if collection_exists is None:
+        raise WorkbookRejected("IMPORT_TARGET_COLLECTION_INVALID")
+    import_rows = list(
+        (
+            await session.execute(
+                select(ImportRow)
+                .where(
+                    ImportRow.import_job_id == import_id,
+                    ImportRow.owner_user_id == owner_user_id,
+                    ImportRow.mapping_revision == row.mapping_revision,
+                )
+                .order_by(ImportRow.source_row_number)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    if any(import_row.status == "error" for import_row in import_rows):
+        raise WorkbookRejected("IMPORT_BLOCKING_ROWS")
+    category_ids, categories_created = await _resolve_categories(session, row, import_rows)
+    definitions, characteristics_created = await _resolve_characteristics(session, row, import_rows)
+    applied = 0
+    for import_row in import_rows:
+        if import_row.status == "skipped":
+            continue
+        normalized = import_row.normalized_json
+        item_values = normalized.get("item")
+        if not isinstance(item_values, dict) or not item_values.get("name"):
+            raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+        production = item_values.get("production_date")
+        values = {key: value for key, value in item_values.items() if key != "production_date"}
+        item = CollectionItem(
+            id=uuid4(),
+            owner_user_id=owner_user_id,
+            collection_id=row.target_collection_id,
+            lifecycle_status=LifecycleStatus.OWNED,
+            holding_role=values.pop("holding_role", HoldingRole.COLLECTION),
+            **values,
+            **_date_values(production, "production"),
+        )
+        category = normalized.get("category")
+        if isinstance(category, dict):
+            item.category_id = category_ids[json_key(category)]
+        session.add(item)
+        # Child rows use explicit IDs rather than ORM relationships, so flush the parent first.
+        # This remains inside the one approved transaction and preserves full rollback behavior.
+        await session.flush()
+        acquisition = normalized.get("acquisition")
+        if isinstance(acquisition, dict) and acquisition:
+            session.add(
+                Acquisition(
+                    collection_item_id=item.id,
+                    owner_user_id=owner_user_id,
+                    acquisition_type=str(acquisition.get("type", "purchase")),
+                    seller_name=acquisition.get("seller_name"),
+                    source=acquisition.get("source"),
+                    price=_decimal(acquisition.get("price")),
+                    currency=acquisition.get("currency"),
+                    notes=acquisition.get("notes"),
+                    **_date_values(acquisition.get("date"), "date"),
+                )
+            )
+        packaging = normalized.get("packaging")
+        if isinstance(packaging, dict) and packaging:
+            session.add(
+                PackagingRecord(
+                    collection_item_id=item.id,
+                    owner_user_id=owner_user_id,
+                    status=str(packaging["status"]),
+                    description=packaging.get("description"),
+                    seller_name=packaging.get("seller_name"),
+                    source=packaging.get("source"),
+                    acquisition_price=_decimal(packaging.get("price")),
+                    currency=packaging.get("currency"),
+                    notes=packaging.get("notes"),
+                    **_date_values(packaging.get("date"), "acquired"),
+                )
+            )
+        custom = normalized.get("custom")
+        if isinstance(custom, dict):
+            for target, value in custom.items():
+                definition = definitions[target]
+                session.add(
+                    ItemCharacteristicValue(
+                        collection_item_id=item.id,
+                        definition_id=definition.id,
+                        collection_id=row.target_collection_id,
+                        owner_user_id=owner_user_id,
+                        value_json=value,
+                    )
+                )
+        applied += 1
+        if fail_after_rows is not None and applied >= fail_after_rows:
+            raise RuntimeError("forced import apply failure")
+    row.applied_at = await _database_now(session)
+    row.status = ImportStatus.COMPLETED
+    mapping_columns = (row.mapping_json or {}).get("columns", [])
+    ignored_columns = (
+        sum(
+            isinstance(column, dict) and column.get("target") == "ignore"
+            for column in mapping_columns
+        )
+        if isinstance(mapping_columns, list)
+        else 0
+    )
+    row.result_summary_json = {
+        **row.result_summary_json,
+        "applied": applied,
+        "categories_created": categories_created,
+        "characteristics_created": characteristics_created,
+        "ignored_columns": ignored_columns,
+    }
+    session.add(
+        AuditEvent(
+            actor_user_id=owner_user_id,
+            target_user_id=owner_user_id,
+            action="import.applied",
+            resource_type="import_job",
+            resource_id=row.id,
+            request_id=None,
+        )
+    )
+    row.error_code = None
+    return applied
+
+
+async def apply_import(
+    sessions: async_sessionmaker[AsyncSession],
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+    expected_snapshot_hash: bytes,
+) -> str:
+    try:
+        async with sessions.begin() as session:
+            applied = await apply_import_snapshot(
+                session,
+                import_id=import_id,
+                owner_user_id=owner_user_id,
+                expected_snapshot_hash=expected_snapshot_hash,
+            )
+    except WorkbookRejected as exc:
+        await _mark_failed(sessions, import_id, owner_user_id, exc.code)
+        return f"rejected:{exc.code}"
+    return f"import-applied:{applied}"
+
+
+async def expire_import(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+    expected_expiry: datetime,
+) -> str:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None or row.source_expires_at != expected_expiry:
+            return "stale-import-expiry"
+        if row.status == ImportStatus.APPLYING:
+            raise OSError("import apply is still active")
+        now = await _database_now(session)
+        if row.source_expires_at > now:
+            raise OSError("import retention is not due")
+        storage_key = row.source_storage_key
+    await storage.delete(key=storage_key)
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None or row.source_expires_at != expected_expiry:
+            return "stale-import-expiry"
+        await session.execute(
+            delete(ImportRow).where(
+                ImportRow.import_job_id == import_id,
+                ImportRow.owner_user_id == owner_user_id,
+            )
+        )
+        row.result_summary_json = {**row.result_summary_json, "source_retained": False}
+        if row.status not in {ImportStatus.COMPLETED, ImportStatus.FAILED}:
+            row.status = ImportStatus.EXPIRED
+    return "import-source-expired"

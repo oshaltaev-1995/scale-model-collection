@@ -6,6 +6,7 @@ from enum import StrEnum
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
     Date,
@@ -106,6 +107,27 @@ class MediaType(StrEnum):
     MARKING = "marking"
     DEFECT = "defect"
     OTHER = "other"
+
+
+class ImportStatus(StrEnum):
+    AWAITING_UPLOAD = "awaiting_upload"
+    UPLOADED = "uploaded"
+    PARSING = "parsing"
+    MAPPING_REQUIRED = "mapping_required"
+    PREVIEWING = "previewing"
+    READY_TO_APPLY = "ready_to_apply"
+    APPLYING = "applying"
+    COMPLETED = "completed"
+    FAILED = "failed"
+    EXPIRED = "expired"
+
+
+class ExportStatus(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    READY = "ready"
+    FAILED = "failed"
+    EXPIRED = "expired"
 
 
 class TimestampMixin:
@@ -742,6 +764,138 @@ class MediaDerivative(TimestampMixin, Base):
     byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ImportJob(TimestampMixin, Base):
+    __tablename__ = "import_jobs"
+    __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_import_jobs_id_owner"),
+        UniqueConstraint("source_storage_key", name="uq_import_jobs_source_storage_key"),
+        ForeignKeyConstraint(
+            ["target_collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "status IN ('awaiting_upload', 'uploaded', 'parsing', 'mapping_required', "
+            "'previewing', 'ready_to_apply', 'applying', 'completed', 'failed', 'expired')",
+            name="ck_import_jobs_status",
+        ),
+        CheckConstraint("source_byte_size IS NULL OR source_byte_size > 0", name="ck_import_size"),
+        CheckConstraint("header_row IS NULL OR header_row > 0", name="ck_import_header_row"),
+        CheckConstraint("mapping_revision >= 0", name="ck_import_mapping_revision"),
+        Index("ix_import_jobs_owner_created", "owner_user_id", "created_at"),
+        Index("ix_import_jobs_expiry", "source_expires_at", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    target_collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(24), default=ImportStatus.AWAITING_UPLOAD, nullable=False
+    )
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    source_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    source_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    source_byte_size: Mapped[int | None] = mapped_column(Integer)
+    sheet_metadata_json: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
+    selected_sheet: Mapped[str | None] = mapped_column(String(255))
+    header_row: Mapped[int | None] = mapped_column(Integer)
+    mapping_json: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    mapping_revision: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    approved_snapshot_hash: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    result_summary_json: Mapped[dict[str, object]] = mapped_column(
+        JSONB, default=dict, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    source_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class ImportRow(TimestampMixin, Base):
+    __tablename__ = "import_rows"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["import_job_id", "owner_user_id"],
+            ["import_jobs.id", "import_jobs.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        UniqueConstraint(
+            "import_job_id",
+            "mapping_revision",
+            "source_row_number",
+            name="uq_import_rows_revision_row",
+        ),
+        CheckConstraint("mapping_revision > 0", name="ck_import_rows_mapping_revision"),
+        CheckConstraint("source_row_number > 0", name="ck_import_rows_source_row"),
+        CheckConstraint(
+            "status IN ('ready', 'warning', 'error', 'skipped')",
+            name="ck_import_rows_status",
+        ),
+        Index("ix_import_rows_job_revision", "import_job_id", "mapping_revision"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    import_job_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    mapping_revision: Mapped[int] = mapped_column(Integer, nullable=False)
+    source_row_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    source_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    normalized_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    issues_json: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
+
+
+class ExportJob(TimestampMixin, Base):
+    __tablename__ = "export_jobs"
+    __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_export_jobs_id_owner"),
+        UniqueConstraint("storage_key", name="uq_export_jobs_storage_key"),
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("scope IN ('all', 'collection')", name="ck_export_jobs_scope"),
+        CheckConstraint(
+            "(scope = 'all' AND collection_id IS NULL) OR "
+            "(scope = 'collection' AND collection_id IS NOT NULL)",
+            name="ck_export_jobs_scope_collection",
+        ),
+        CheckConstraint(
+            "status IN ('queued', 'running', 'ready', 'failed', 'expired')",
+            name="ck_export_jobs_status",
+        ),
+        CheckConstraint("byte_size IS NULL OR byte_size > 0", name="ck_export_jobs_size"),
+        Index("ix_export_jobs_owner_created", "owner_user_id", "created_at"),
+        Index("ix_export_jobs_expiry", "expires_at", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    scope: Mapped[str] = mapped_column(String(16), nullable=False)
+    collection_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    status: Mapped[str] = mapped_column(String(16), default=ExportStatus.QUEUED, nullable=False)
+    snapshot_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    storage_key: Mapped[str | None] = mapped_column(String(500))
+    byte_size: Mapped[int | None] = mapped_column(BigInteger)
+    sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    manifest_json: Mapped[dict[str, object]] = mapped_column(JSONB, default=dict, nullable=False)
+    warnings_json: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    downloaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Session(Base):

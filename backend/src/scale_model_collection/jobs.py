@@ -20,6 +20,12 @@ from scale_model_collection.email import (
     PermanentEmailError,
     TransientEmailError,
 )
+from scale_model_collection.import_service import (
+    apply_import,
+    expire_import,
+    parse_import,
+    preview_import,
+)
 from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
     BackgroundJob,
@@ -29,6 +35,7 @@ from scale_model_collection.models import (
     MediaDerivative,
     MediaStatus,
 )
+from scale_model_collection.portable_export import expire_export, generate_export
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
@@ -234,6 +241,90 @@ class Worker:
                 provider_id = await self._expire_media_upload(payload)
             elif job.kind == "delete_media_objects":
                 provider_id = await self._delete_media_objects(payload)
+            elif job.kind == "parse_import":
+                import_id, owner_user_id = self._transfer_payload(payload, "import_id")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    parse_import(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        import_id=import_id,
+                        owner_user_id=owner_user_id,
+                    ),
+                )
+            elif job.kind == "preview_import":
+                import_id, owner_user_id = self._transfer_payload(payload, "import_id")
+                try:
+                    mapping_revision = int(payload["mapping_revision"])
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid import preview payload") from exc
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    preview_import(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        import_id=import_id,
+                        owner_user_id=owner_user_id,
+                        mapping_revision=mapping_revision,
+                    ),
+                )
+            elif job.kind == "apply_import":
+                import_id, owner_user_id = self._transfer_payload(payload, "import_id")
+                try:
+                    snapshot_hash = bytes.fromhex(str(payload["preview_hash"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid import apply payload") from exc
+                if len(snapshot_hash) != 32:
+                    raise PermanentEmailError("invalid import apply payload")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    apply_import(
+                        self.sessions,
+                        import_id=import_id,
+                        owner_user_id=owner_user_id,
+                        expected_snapshot_hash=snapshot_hash,
+                    ),
+                )
+            elif job.kind == "expire_import":
+                import_id, owner_user_id = self._transfer_payload(payload, "import_id")
+                try:
+                    source_expires_at = datetime.fromisoformat(str(payload["source_expires_at"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid import expiry payload") from exc
+                provider_id = await expire_import(
+                    self.sessions,
+                    self.storage,
+                    import_id=import_id,
+                    owner_user_id=owner_user_id,
+                    expected_expiry=source_expires_at,
+                )
+            elif job.kind == "generate_export":
+                export_id, owner_user_id = self._transfer_payload(payload, "export_id")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    generate_export(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        export_id=export_id,
+                        owner_user_id=owner_user_id,
+                    ),
+                )
+            elif job.kind == "expire_export":
+                export_id, owner_user_id = self._transfer_payload(payload, "export_id")
+                try:
+                    expires_at = datetime.fromisoformat(str(payload["expires_at"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid export expiry payload") from exc
+                provider_id = await expire_export(
+                    self.sessions,
+                    self.storage,
+                    export_id=export_id,
+                    owner_user_id=owner_user_id,
+                    expected_expiry=expires_at,
+                )
             else:
                 expires_at = datetime.fromisoformat(str(payload["expires_at"]))
                 if expires_at.tzinfo is None or expires_at <= job.claimed_at:
@@ -326,6 +417,13 @@ class Worker:
             return UUID(str(payload["media_id"])), UUID(str(payload["owner_user_id"]))
         except (KeyError, TypeError, ValueError) as exc:
             raise PermanentEmailError("invalid media job payload") from exc
+
+    @staticmethod
+    def _transfer_payload(payload: dict[str, Any], resource_key: str) -> tuple[UUID, UUID]:
+        try:
+            return UUID(str(payload[resource_key])), UUID(str(payload["owner_user_id"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid transfer job payload") from exc
 
     async def _delete_deterministic_media_keys(self, media_id: UUID, owner_user_id: UUID) -> None:
         keys = [

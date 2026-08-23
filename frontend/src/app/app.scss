@@ -148,6 +148,7 @@ a:focus-visible {
     grid-column: 1 / -1;
     margin-top: 0;
     order: 3;
+    overflow-x: auto;
   }
 
   .sidebar-footer {

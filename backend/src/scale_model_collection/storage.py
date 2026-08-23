@@ -3,6 +3,7 @@
 import asyncio
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any, Protocol, cast
 
 import boto3  # type: ignore[import-untyped]
@@ -52,7 +53,11 @@ class ObjectStorage(Protocol):
 
     async def get(self, *, key: str) -> bytes: ...
 
+    async def download_to_path(self, *, key: str, path: Path) -> None: ...
+
     async def put(self, *, key: str, body: bytes, content_type: str) -> None: ...
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None: ...
 
     async def copy(self, *, source_key: str, destination_key: str) -> None: ...
 
@@ -83,7 +88,13 @@ class UnavailableStorage:
     async def get(self, *, key: str) -> bytes:
         raise self._unavailable()
 
+    async def download_to_path(self, *, key: str, path: Path) -> None:
+        raise self._unavailable()
+
     async def put(self, *, key: str, body: bytes, content_type: str) -> None:
+        raise self._unavailable()
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
         raise self._unavailable()
 
     async def copy(self, *, source_key: str, destination_key: str) -> None:
@@ -229,10 +240,35 @@ class S3ObjectStorage:
         except (BotoCoreError, ClientError, OSError) as exc:
             raise self._translate(exc) from exc
 
+    async def download_to_path(self, *, key: str, path: Path) -> None:
+        def download() -> None:
+            try:
+                with path.open("wb") as destination:
+                    self._client.download_fileobj(self._bucket, key, destination)
+            except (BotoCoreError, ClientError, OSError) as exc:
+                raise self._translate(exc) from exc
+
+        await asyncio.to_thread(download)
+
     async def put(self, *, key: str, body: bytes, content_type: str) -> None:
         await self._call(
             "put_object", Bucket=self._bucket, Key=key, Body=body, ContentType=content_type
         )
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
+        def upload() -> None:
+            try:
+                with path.open("rb") as source:
+                    self._client.upload_fileobj(
+                        source,
+                        self._bucket,
+                        key,
+                        ExtraArgs={"ContentType": content_type},
+                    )
+            except (BotoCoreError, ClientError, OSError) as exc:
+                raise self._translate(exc) from exc
+
+        await asyncio.to_thread(upload)
 
     async def copy(self, *, source_key: str, destination_key: str) -> None:
         await self._call(

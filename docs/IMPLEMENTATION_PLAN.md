@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 5 were implemented on 2026-08-23. Phase 6 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 6 were implemented on 2026-08-23. Phase 7 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -316,6 +316,8 @@ Phases 2–4 complete; taxonomy policy resolved.
 
 ## 10. Phase 6 — XLSX Import and Portable Export
 
+**Status: implemented on 2026-08-23.** Detailed boundaries, selected libraries, retention, state machines, and acceptance evidence are in `PHASE6_IMPORT_EXPORT.md`.
+
 ### Dependencies
 
 Canonical item/media models and durable queue complete.
@@ -421,4 +423,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review, execute **Phase 6 — XLSX Import and Portable Export** as a separately reviewed task. Implement only the Phase 6 milestone: quarantined XLSX ingestion, conservative mapping/preview, immutable exactly-once approval/application, and background multi-collection ZIP export with original photos. Use privacy-safe synthetic fixtures based on `DATASET_OBSERVATIONS.md`, preserve legitimate duplicate-looking rows and Wishlist/item semantics, and stop before Phase 7 analytics.
+After owner review, execute **Phase 7 — Analytics and Experience Hardening** as a separately reviewed task. Derive the approved curated/duplicate/disposed/archived, acquisition, disposition, composition, and valuation views from canonical records; keep every monetary total separated by currency, add no aggregate table without measurement, and stop before private-beta operational hardening.

@@ -130,10 +130,13 @@ The final S3 and backup providers/geography remain open.
 
 ## 11. Imports, Exports, and Jobs
 
-- XLSX parsing runs with resource limits and treats formulas, links, merged areas, and unexpected sheets as untrusted.
-- Preview is non-mutating; approved immutable import operations apply exactly once.
+- XLSX input uses an exact-key private quarantine upload. ZIP/OOXML preflight rejects encryption, path traversal, macros, external links/relationships, dangerous XML declarations, unsupported compression, and excessive archive/resource expansion before the maintained parser reads cells.
+- Formula cells are detected from worksheet XML, never executed, and never imported as facts. Embedded workbook media is reported and ignored. Parser/API/worker limits are the same configured policy.
+- Preview is non-mutating and shows source values, normalized values, warnings, and blocking errors. Approval binds to the source digest, selected sheet/header, complete mapping, and normalized row snapshot; a mapping change invalidates it.
+- The approved operation applies exactly once under an owner-scoped row lock and one transaction. Similar-looking rows always create separate physical items; no descriptive deduplication is attempted.
 - Do not deduplicate physical items from similar descriptive fields.
-- Export authorisation and manifest/photo selection are owner-scoped at execution and download.
+- Export authorisation and manifest/photo selection are owner-scoped at execution and download. Internal storage keys are absent from the workbook and public API, exports never contain derivatives in place of originals, and a missing expected original fails the job before publication.
+- Export text is written as literal strings with formula/URL auto-conversion disabled. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
 - A stale worker cannot acknowledge/fail work after losing its lease.
 - Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
@@ -148,7 +151,7 @@ Brevo is preferred but final provider/sending domain remain open. Email is sent 
 - Separate secrets by environment and role; rotate documented credentials.
 - Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
 - Wishlist maximum price and conversion acquisition data are private; conversion audits store identifiers/action only, never desired/actual prices, notes, seller, or source.
-- Audit important account disable, session revocation, admin, correction, deletion/recovery, import/export, and job-retry actions.
+- Audit important account disable, session revocation, admin, correction, deletion/recovery, import intent/finalization/mapping/approval/application request/completion, export request/completion/download grant, and job-retry actions.
 - Audit records identify actor, target, action, resource, time, and request/correlation ID without becoming a copy of private content.
 
 ## 14. Admin and Support Security

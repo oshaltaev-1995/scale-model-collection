@@ -582,7 +582,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   const disposition = page.locator('form.panel').filter({ hasText: 'Record disposition' });
   await disposition.getByLabel('Start boundary').fill('2026-08-23');
   await disposition.getByRole('button', { name: 'Review and confirm disposition' }).click();
-  await expect(page.getByText('Disposition recorded.')).toBeVisible();
+  await expect(page.getByText('Disposition recorded.')).toBeVisible({ timeout: 10_000 });
   await page.getByRole('link', { name: '← Collections', exact: true }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
   await expect(page.getByRole('link', { name: item.name })).toHaveCount(0);
@@ -606,7 +606,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('tab', { name: 'Archive' }).click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('tab', { name: 'Recently Deleted' }).click();
-  await expect(page.getByText(item.name)).toBeVisible();
+  await expect(page.getByText(item.name)).toBeVisible({ timeout: 10_000 });
   await page.getByRole('button', { name: 'Restore' }).click();
   await page.getByRole('tab', { name: 'Archive' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();

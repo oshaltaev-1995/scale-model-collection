@@ -1,0 +1,602 @@
+"""Real-PostgreSQL Phase 6 import/export isolation, atomicity, and portability tests."""
+
+import asyncio
+import os
+import zipfile
+from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+from uuid import UUID, uuid4
+
+import pytest
+import xlsxwriter  # type: ignore[import-untyped]
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import func, select, text
+
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.email import EmailCommand
+from scale_model_collection.factory import create_app
+from scale_model_collection.import_service import apply_import_snapshot
+from scale_model_collection.jobs import Worker
+from scale_model_collection.models import (
+    Acquisition,
+    BackgroundJob,
+    CharacteristicDefinition,
+    Collection,
+    CollectionCategory,
+    CollectionItem,
+    ExportJob,
+    ImportJob,
+    ImportRow,
+    ItemCharacteristicValue,
+    Media,
+    PackagingRecord,
+)
+from scale_model_collection.portable_export import generate_export
+from scale_model_collection.security import decrypt_job_payload
+from scale_model_collection.storage import ObjectMetadata, ReadGrant, StorageNotFound, UploadGrant
+
+ORIGIN = "http://testserver"
+
+
+class MemoryStorage:
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    async def ensure_bucket(self, *, allowed_origin: str) -> None:
+        return None
+
+    async def create_upload_grant(
+        self, *, key: str, max_bytes: int, expires_seconds: int
+    ) -> UploadGrant:
+        return UploadGrant(
+            url="https://storage.test/upload",
+            fields={"key": key},
+            expires_at=datetime.now(UTC) + timedelta(seconds=expires_seconds),
+        )
+
+    async def create_read_grant(self, *, key: str, expires_seconds: int) -> ReadGrant:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return ReadGrant(
+            url=f"https://storage.test/read/{key}?signed=1",
+            expires_at=datetime.now(UTC) + timedelta(seconds=expires_seconds),
+        )
+
+    async def head(self, *, key: str) -> ObjectMetadata:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return ObjectMetadata(byte_size=len(self.objects[key]), content_type=None)
+
+    async def get(self, *, key: str) -> bytes:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return self.objects[key]
+
+    async def download_to_path(self, *, key: str, path: Path) -> None:
+        body = await self.get(key=key)
+        await asyncio.to_thread(path.write_bytes, body)
+
+    async def put(self, *, key: str, body: bytes, content_type: str) -> None:
+        self.objects[key] = body
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
+        self.objects[key] = await asyncio.to_thread(path.read_bytes)
+
+    async def copy(self, *, source_key: str, destination_key: str) -> None:
+        self.objects[destination_key] = await self.get(key=source_key)
+
+    async def delete(self, *, key: str) -> None:
+        self.objects.pop(key, None)
+
+
+class NullEmail:
+    async def send_verification_email(self, command: EmailCommand) -> str:
+        return f"verification:{command.intent_id}"
+
+    async def send_password_reset_email(self, command: EmailCommand) -> str:
+        return f"reset:{command.intent_id}"
+
+
+def _database_url() -> str:
+    value = os.getenv("SMC_DATABASE_URL")
+    if value:
+        return value
+    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
+        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
+    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+
+
+@pytest.fixture
+async def phase6_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings, MemoryStorage]]:
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="phase6-worker",
+        worker_lease_seconds=10,
+    )
+    database = Database(_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE auth_rate_limits, audit_events, background_jobs, users "
+                "RESTART IDENTITY CASCADE"
+            )
+        )
+    storage = MemoryStorage()
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings, storage
+    await database.dispose()
+
+
+async def _headers(client: AsyncClient) -> dict[str, str]:
+    assert (await client.get("/api/v1/auth/csrf")).status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+async def _register_login(
+    client: AsyncClient, database: Database, settings: Settings, email: str
+) -> dict[str, str]:
+    headers = await _headers(client)
+    assert (
+        await client.post(
+            "/api/v1/auth/register",
+            headers=headers,
+            json={
+                "email": email,
+                "password": "a secure password for phase six",
+                "preferred_locale": "en",
+                "preferred_currency": "EUR",
+            },
+        )
+    ).status_code == 202
+    async with database.sessions() as session:
+        job = (
+            (
+                await session.execute(
+                    select(BackgroundJob)
+                    .where(BackgroundJob.kind == "send_verification_email")
+                    .order_by(BackgroundJob.created_at.desc())
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert job is not None and job.payload_encrypted is not None
+        payload = decrypt_job_payload(job.payload_encrypted, job_id=str(job.id), settings=settings)
+    token = parse_qs(urlparse(str(payload["link"])).query)["token"][0]
+    assert (
+        await client.post("/api/v1/auth/verify-email", headers=headers, json={"token": token})
+    ).status_code == 200
+    assert (
+        await client.post(
+            "/api/v1/auth/login",
+            headers=headers,
+            json={"email": email, "password": "a secure password for phase six"},
+        )
+    ).status_code == 200
+    return await _headers(client)
+
+
+def _xlsx() -> bytes:
+    output = BytesIO()
+    workbook = xlsxwriter.Workbook(output, {"in_memory": True})
+    sheet = workbook.add_worksheet("Reference")
+    sheet.write_string(0, 0, "Title above the header")
+    sheet.write_row(2, 0, ["Name", "Production", "Category", "Serial", "Notes"])
+    sheet.write_row(3, 0, ["Same release", "approx. 1980", "Rare", "A-1", "first"])
+    sheet.write_row(4, 0, ["Same release", "1980-1982", "Rare", "A-2", "second"])
+    workbook.close()
+    return output.getvalue()
+
+
+async def _run_until(
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    model: type[ImportJob] | type[ExportJob],
+    resource_id: str,
+    states: set[str],
+) -> str:
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    for _ in range(20):
+        await worker.run_once()
+        async with database.sessions() as session:
+            current = await session.scalar(
+                select(model.status).where(model.id == UUID(resource_id))
+            )
+        if current in states:
+            return str(current)
+    raise AssertionError("background transfer did not settle")
+
+
+@pytest.mark.integration
+async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "phase6-owner@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "reference.xlsx"},
+    )
+    assert intent.status_code == 201, intent.text
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _xlsx()
+    assert (
+        await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+
+    mapped = await client.put(
+        f"/api/v1/imports/{import_id}/mapping",
+        headers=headers,
+        json={
+            "sheet_name": "Reference",
+            "header_row": 3,
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "item.production_date"},
+                {"column": 3, "target": "category"},
+                {"column": 4, "target": "custom-new:serial"},
+                {"column": 5, "target": "item.private_notes"},
+            ],
+            "category_values": {"Rare": {"new_name": "Imported category"}},
+            "new_characteristics": [
+                {"key": "serial", "name": "Imported serial", "value_type": "text"}
+            ],
+        },
+    )
+    assert mapped.status_code == 200, mapped.text
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    preview = await client.get(f"/api/v1/imports/{import_id}/preview")
+    assert preview.status_code == 200
+    assert [row["normalized"]["item"]["name"] for row in preview.json()["rows"]] == [
+        "Same release",
+        "Same release",
+    ]
+    preview_hash = (await client.get(f"/api/v1/imports/{import_id}")).json()["summary"][
+        "preview_hash"
+    ]
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/approve",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/apply",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await _run_until(database, settings, storage, ImportJob, import_id, {"completed", "failed"})
+        == "completed"
+    )
+    completed_import = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert completed_import["summary"] == {
+        **completed_import["summary"],
+        "applied": 2,
+        "categories_created": 1,
+        "characteristics_created": 1,
+        "ignored_columns": 0,
+    }
+    async with database.sessions() as session:
+        imported_count = await session.scalar(
+            select(func.count())
+            .select_from(CollectionItem)
+            .where(CollectionItem.name == "Same release")
+        )
+    assert imported_count == 2
+    repeated = await client.post(
+        f"/api/v1/imports/{import_id}/apply",
+        headers=headers,
+        json={"preview_hash": preview_hash},
+    )
+    assert repeated.status_code == 200 and repeated.json()["status"] == "completed"
+
+    original = b"byte-for-byte-original-photo"
+    async with database.sessions.begin() as session:
+        owner_item = (
+            (
+                await session.execute(
+                    select(CollectionItem).where(CollectionItem.name == "Same release")
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert owner_item is not None
+        photo_id = uuid4()
+        original_key = f"originals/{owner_item.owner_user_id}/{photo_id}/original"
+        storage.objects[original_key] = original
+        session.add(
+            Media(
+                id=photo_id,
+                owner_user_id=owner_item.owner_user_id,
+                collection_item_id=owner_item.id,
+                quarantine_storage_key=f"quarantine/{owner_item.owner_user_id}/{photo_id}/upload",
+                original_storage_key=original_key,
+                original_filename="phone.heic",
+                declared_media_type="image/heic",
+                detected_media_type="image/heic",
+                byte_size=len(original),
+                width=100,
+                height=100,
+                processing_status="ready",
+                upload_expires_at=datetime.now(UTC) + timedelta(hours=1),
+            )
+        )
+
+    export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    assert export.status_code == 201
+    export_id = export.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    exported = (await client.get(f"/api/v1/exports/{export_id}")).json()
+    assert (
+        await generate_export(
+            database.sessions,
+            storage,
+            settings,
+            export_id=UUID(export_id),
+            owner_user_id=owner_item.owner_user_id,
+        )
+        == "export-ready"
+    )
+    archive_bytes = next(
+        body
+        for key, body in storage.objects.items()
+        if key.endswith(f"{export_id}/collection-export.zip")
+    )
+    with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
+        names = set(archive.namelist())
+        assert {"manifest.json", "collection.xlsx"} <= names
+        photo_name = next(name for name in names if name.startswith("photos/"))
+        assert archive.read(photo_name) == original
+        assert not any(name.startswith(("/", "../")) or "/../" in name for name in names)
+        with zipfile.ZipFile(BytesIO(archive.read("collection.xlsx"))) as workbook_archive:
+            workbook_xml = workbook_archive.read("xl/workbook.xml")
+            assert b"Wishlist" in workbook_xml
+            portable_metadata = archive.read("manifest.json") + b"".join(
+                workbook_archive.read(name)
+                for name in workbook_archive.namelist()
+                if name.endswith(".xml")
+            )
+            assert b"password_hash" not in portable_metadata
+            assert b"session" not in portable_metadata.lower()
+            assert b"storage_key" not in portable_metadata
+    assert exported["manifest"]["version"] == "1.0"
+    grant = await client.post(f"/api/v1/exports/{export_id}/download-grant", headers=headers)
+    assert grant.status_code == 200 and "signed=1" in grant.json()["url"]
+
+    selected_export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": collection_id},
+    )
+    assert selected_export.status_code == 201
+    selected_export_id = selected_export.json()["id"]
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            ExportJob,
+            selected_export_id,
+            {"ready", "failed"},
+        )
+        == "ready"
+    )
+    selected_archive = storage.objects[
+        f"exports/{owner_item.owner_user_id}/{selected_export_id}/collection-export.zip"
+    ]
+    with zipfile.ZipFile(BytesIO(selected_archive)) as archive:
+        with zipfile.ZipFile(BytesIO(archive.read("collection.xlsx"))) as workbook_archive:
+            assert b"Wishlist" not in workbook_archive.read("xl/workbook.xml")
+
+    del storage.objects[original_key]
+    missing_original_export = await client.post(
+        "/api/v1/exports", headers=headers, json={"scope": "all"}
+    )
+    missing_export_id = missing_original_export.json()["id"]
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            ExportJob,
+            missing_export_id,
+            {"ready", "failed"},
+        )
+        == "failed"
+    )
+    assert (await client.get(f"/api/v1/exports/{missing_export_id}")).json()["error_code"] == (
+        "EXPORT_ORIGINAL_MISSING"
+    )
+    assert not any(
+        key.endswith(f"{missing_export_id}/collection-export.zip") for key in storage.objects
+    )
+
+    app = client._transport.app  # type: ignore[attr-defined]
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as other:
+        other_headers = await _register_login(other, database, settings, "phase6-other@example.com")
+        assert (await other.get(f"/api/v1/imports/{import_id}")).status_code == 404
+        assert (await other.get(f"/api/v1/exports/{export_id}")).status_code == 404
+        assert (
+            await other.post(f"/api/v1/exports/{export_id}/download-grant", headers=other_headers)
+        ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempotent(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = phase6_context
+    await _register_login(client, database, settings, "atomic@example.com")
+    collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    async with database.sessions() as session:
+        owner_id = await session.scalar(
+            select(CollectionItem.owner_user_id).where(
+                CollectionItem.collection_id == collection_id
+            )
+        )
+        if owner_id is None:
+            owner_id = await session.scalar(
+                select(Collection.owner_user_id).where(Collection.id == collection_id)
+            )
+        assert owner_id is not None
+    import_id = uuid4()
+    snapshot = bytes.fromhex("ab" * 32)
+    now = datetime.now(UTC)
+    async with database.sessions.begin() as session:
+        session.add(
+            ImportJob(
+                id=import_id,
+                owner_user_id=owner_id,
+                target_collection_id=collection_id,
+                status="applying",
+                original_filename="atomic.xlsx",
+                source_storage_key=f"imports/{owner_id}/{import_id}/source.xlsx",
+                source_sha256=bytes.fromhex("cd" * 32),
+                source_byte_size=100,
+                mapping_json={
+                    "columns": [
+                        {"column": 1, "target": "item.name"},
+                        {"column": 2, "target": "custom-new:atomic-code"},
+                    ],
+                    "new_characteristics": [
+                        {
+                            "key": "atomic-code",
+                            "name": "Atomic code",
+                            "value_type": "number",
+                            "options": None,
+                        }
+                    ],
+                },
+                mapping_revision=1,
+                approved_snapshot_hash=snapshot,
+                approved_at=now,
+                result_summary_json={"preview_hash": snapshot.hex()},
+                source_expires_at=now + timedelta(days=1),
+            )
+        )
+        session.add_all(
+            [
+                ImportRow(
+                    import_job_id=import_id,
+                    owner_user_id=owner_id,
+                    mapping_revision=1,
+                    source_row_number=index,
+                    status="ready",
+                    source_json={"cells": []},
+                    normalized_json={
+                        "item": {"name": f"Atomic row {index}", "holding_role": "collection"},
+                        "category": {"new_name": "Atomic category"},
+                        "acquisition": {
+                            "type": "purchase",
+                            "price": "12.50",
+                            "currency": "EUR",
+                        },
+                        "packaging": {"status": "present", "description": "Atomic box"},
+                        "custom": {"custom-new:atomic-code": str(index)},
+                    },
+                    issues_json=[],
+                )
+                for index in (2, 3)
+            ]
+        )
+    with pytest.raises(RuntimeError, match="forced import apply failure"):
+        async with database.sessions.begin() as session:
+            await apply_import_snapshot(
+                session,
+                import_id=import_id,
+                owner_user_id=owner_id,
+                expected_snapshot_hash=snapshot,
+                fail_after_rows=1,
+            )
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name.like("Atomic row%"))
+            )
+        ) == 0
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionCategory)
+                .where(CollectionCategory.name == "Atomic category")
+            )
+            == 0
+        )
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CharacteristicDefinition)
+                .where(CharacteristicDefinition.name == "Atomic code")
+            )
+            == 0
+        )
+        assert await session.scalar(select(func.count()).select_from(Acquisition)) == 0
+        assert await session.scalar(select(func.count()).select_from(PackagingRecord)) == 0
+        assert await session.scalar(select(func.count()).select_from(ItemCharacteristicValue)) == 0
+    async with database.sessions.begin() as session:
+        assert (
+            await apply_import_snapshot(
+                session,
+                import_id=import_id,
+                owner_user_id=owner_id,
+                expected_snapshot_hash=snapshot,
+            )
+        ) == 2
+    async with database.sessions.begin() as session:
+        assert (
+            await apply_import_snapshot(
+                session,
+                import_id=import_id,
+                owner_user_id=owner_id,
+                expected_snapshot_hash=snapshot,
+            )
+        ) == 2
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.name.like("Atomic row%"))
+            )
+        ) == 2

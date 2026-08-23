@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–5 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, and a separate Wishlist. Phase 5 adds active/fulfilled/dismissed Wishlist workflows, locked transactional conversion to either curated or duplicate ownership, daily navigation, and tenant-safe personal search across collections. The final production S3 provider remains open.
+Phases 0–6 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, and portable ZIP export. Phase 6 adds quarantined background parsing, explicit sheet/header/column mapping, immutable source-to-normalized approval, exactly-once atomic application, and private 24-hour exports containing a versioned manifest, structured workbook, and original photos. The final production S3 provider remains open.
 
 ## Quick start with Docker
 
@@ -91,6 +91,10 @@ Phase 5 migration `20260823_0005` adds the separate user-scoped Wishlist aggrega
 one-result fulfilment provenance. It adds daily home/personal search without analytics
 aggregates or later-phase persistence. See
 [`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md).
+Phase 6 migration `20260823_0006` adds owner-scoped import jobs/frozen preview rows and export
+jobs. Import/export execution reuses the fenced PostgreSQL worker and private object-storage
+adapter; no broker or public object URL is introduced. See
+[`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md).
 
 ## Repository map
 
@@ -119,6 +123,7 @@ Start documentation review with:
 - [`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md)
 - [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md)
 - [`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md)
+- [`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

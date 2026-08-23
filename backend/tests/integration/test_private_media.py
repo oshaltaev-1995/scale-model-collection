@@ -5,6 +5,7 @@ import os
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from io import BytesIO
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID, uuid4
 
@@ -670,7 +671,7 @@ async def test_stale_unfinished_upload_cleanup_releases_quota(
 
 
 @pytest.mark.integration
-async def test_real_s3_presigned_post_head_get_and_delete_contract() -> None:
+async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Path) -> None:
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
     secret_key = os.getenv("SMC_S3_SECRET_KEY")
@@ -715,10 +716,19 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract() -> None:
     assert unsigned_listing.status_code in {401, 403}
     assert (await storage.head(key=key)).byte_size == 7
     assert await storage.get(key=key) == b"private"
+    downloaded = tmp_path / "downloaded"
+    await storage.download_to_path(key=key, path=downloaded)
+    assert downloaded.read_bytes() == b"private"
+    generated = tmp_path / "generated.zip"
+    generated.write_bytes(b"streamed-private-export")
+    generated_key = f"contract/{uuid4()}/generated.zip"
+    await storage.put_path(key=generated_key, path=generated, content_type="application/zip")
+    assert await storage.get(key=generated_key) == b"streamed-private-export"
     read = await storage.create_read_grant(key=key, expires_seconds=60)
     assert "X-Amz-Signature" in read.url
     assert timedelta(seconds=0) < read.expires_at - datetime.now(UTC) <= timedelta(seconds=60)
     await storage.delete(key=key)
+    await storage.delete(key=generated_key)
     with pytest.raises(StorageNotFound):
         await storage.head(key=key)
 

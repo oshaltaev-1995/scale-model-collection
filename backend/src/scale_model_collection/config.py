@@ -86,6 +86,21 @@ class Settings(BaseSettings):
     media_heif_enabled: bool = True
     email_sending_domain: str | None = None
 
+    # Phase 6 quarantined XLSX import and portable export boundaries.
+    import_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
+    import_max_uncompressed_bytes: int = Field(default=100 * 1024 * 1024, ge=1)
+    import_max_archive_members: int = Field(default=2_000, ge=1)
+    import_max_sheets: int = Field(default=20, ge=1, le=100)
+    import_max_rows_per_sheet: int = Field(default=10_000, ge=1)
+    import_max_columns: int = Field(default=200, ge=1)
+    import_max_cells: int = Field(default=250_000, ge=1)
+    import_max_cell_text_chars: int = Field(default=32_767, ge=1)
+    import_max_expanded_text_chars: int = Field(default=10_000_000, ge=1)
+    import_context_rows: int = Field(default=20, ge=5, le=50)
+    import_retention_days: int = Field(default=7, ge=1, le=30)
+    export_retention_hours: int = Field(default=24, ge=1, le=168)
+    export_max_original_bytes: int = Field(default=5 * 1024 * 1024 * 1024, ge=1)
+
     @model_validator(mode="after")
     def validate_runtime_safety(self) -> Settings:
         """Reject production/staging settings that weaken current safety boundaries."""

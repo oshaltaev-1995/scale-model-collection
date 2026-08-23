@@ -1,0 +1,148 @@
+# Phase 6 — Secure XLSX Import and Portable Export
+
+## Status and Scope
+
+Phase 6 was implemented on 2026-08-23. It adds private quarantined XLSX ingestion, explicit mapping and immutable preview approval, exactly-once atomic application, and a background portable ZIP export. It does not add analytics, XLSX/ZIP round-trip re-import, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+
+The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
+
+## Parser and Writer Decision
+
+Import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust Calamine reader with current Python wheels. Export uses XlsxWriter 3.2.9 in constant-memory mode. This selection was checked against the current [python-calamine package](https://pypi.org/project/python-calamine/), [python-calamine source](https://github.com/dimastbk/python-calamine), and [XlsxWriter package](https://pypi.org/project/xlsxwriter/) documentation on 2026-08-23.
+
+`openpyxl` was not selected as the untrusted import boundary: its package guidance warns that it does not guard against XML quadratic/billion-laughs attacks without `defusedxml`, and its release cadence/runtime support was less suitable for this pinned Python baseline. Calamine is still not treated as a security sandbox. An application-owned ZIP/OOXML preflight runs before it, following the resource-exhaustion concerns in the [Python `zipfile` security notes](https://docs.python.org/3/library/zipfile.html) and the private-storage, validation, renaming, size-limit, and CSRF controls in the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
+
+## Import Security Envelope
+
+The API issues a five-minute exact-key signed POST grant for:
+
+```text
+imports/{owner_user_id}/{import_job_id}/source.xlsx
+```
+
+The bucket remains private. Finalization confirms that the object exists and is within the input limit before queuing parsing. Worker download uses a bounded temporary file; workbook bytes and cell values are not logged.
+
+The preflight requires a valid XLSX/OOXML ZIP and rejects:
+
+- unsafe/archive-traversal names, encryption, unsupported compression, or invalid structure;
+- macros, external workbook parts, external relationships, `DOCTYPE`, and entity declarations;
+- excessive member count, expanded size, compression ratio, sheets, rows, columns, cells, or cell text;
+- malformed workbook structures or a source whose size/hash changes after initial parsing.
+
+Initial configurable limits are:
+
+| Boundary | Default |
+| --- | ---: |
+| input object | 20 MiB |
+| total declared uncompressed ZIP content | 100 MiB |
+| archive members | 2,000 |
+| sheets | 20 |
+| rows per sheet | 10,000 |
+| columns per sheet | 200 |
+| total worksheet cells | 250,000 |
+| characters per cell | 32,767 |
+| expanded shared-string characters | 10,000,000 |
+| header-selection context rows | 20 |
+| source/frozen-preview retention | 7 days |
+
+The signed upload grant, API finalization, worker preflight, and application settings enforce the same policy where relevant. The current direct-to-storage upload does not traverse the reverse proxy.
+
+Formula cells are located from worksheet XML. Their cached display values may appear in source context so the user can understand the workbook, but formulas are never executed and neither the formula nor cached result is imported. Macros/external links fail the whole workbook. Embedded workbook images are counted and reported, but intentionally ignored as item media; only the separate private-media pipeline can create photos.
+
+## Mapping and Normalization
+
+After parsing, the user chooses a sheet and any header row within the displayed context. A deterministic, non-authoritative suggestion scores rows containing multiple recognizable EN/RU field labels; the user must confirm or override it. Every column must map explicitly to Ignore or one supported target. `item.name` is the only required mapped field; the target collection was selected before upload. The user may map:
+
+- standard personal-item identity, description, private notes, holding role, category, and production date;
+- optional acquisition type/date/seller/source/price/currency/notes;
+- zero-or-one packaging status/description/date/seller/source/price/currency/notes;
+- an existing collection-scoped custom characteristic, or an explicitly named and typed new characteristic; select types also require an explicit option list;
+- explicit source category values to existing or explicitly approved new categories.
+
+Blank cells remain absent rather than invented. Scale shorthand such as `43` or `1/43` can normalize to `1:43`. Exact day, month/year, year, year range, and recognized approximate date text normalize to `start`, `end`, `precision`, and preserved `display_text`; unrecognized dates block the row. Money uses exact decimal text and requires an uppercase three-letter currency, supplied by a mapped value or explicit default. Currency conversion is never performed.
+
+The preview shows source cells beside normalized records and stable warning/error codes. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category creation and new characteristic creation happen only during the approved apply transaction, never during preview.
+
+## Immutable Approval and Exactly-Once Apply
+
+Each mapping update increments `mapping_revision`, deletes the prior frozen rows, and clears approval. The worker re-hashes the source and computes a canonical SHA-256 snapshot over:
+
+```text
+source digest + selected sheet + header row + complete mapping + normalized rows/issues
+```
+
+Approval must echo this exact hash. Application requires the same approved hash, locks the owner-scoped import job, and uses the existing at-least-once worker with a stable idempotency key. The handler then:
+
+1. rechecks job state, approval hash, mapping revision, and all frozen rows;
+2. creates explicitly approved categories/characteristics;
+3. creates one owned `CollectionItem` per ready source row, plus optional Acquisition, PackagingRecord, and custom values;
+4. sets `applied_at` and the completion summary;
+5. commits all rows together.
+
+A pre-commit failure rolls back every item and supporting record. A retry after commit sees `applied_at` and returns without creating anything. Two identical-looking rows therefore create two distinct physical items; there is no model/manufacturer/year/colour identity rule or global deduplication. The MVP row limit makes one atomic transaction practical. Resumable batches are deferred until an explicit immutable row-ledger design is approved.
+
+Import states are:
+
+```text
+awaiting_upload -> uploaded -> parsing -> mapping_required
+mapping_required -> previewing -> ready_to_apply
+ready_to_apply -> applying -> completed
+any pre-commit processing state -> failed
+retention cleanup -> expired (unless already completed/failed)
+```
+
+After seven days, the source object and frozen preview rows are deleted. Completed/failed metadata keeps a non-sensitive operational summary; cleanup never removes imported canonical records.
+
+## Portable Export Contract
+
+The user can request either:
+
+- all owned collections plus all Wishlist states; or
+- one selected owned collection, excluding Wishlist.
+
+Generation uses one PostgreSQL `REPEATABLE READ READ ONLY` snapshot. It includes active, duplicate, disposed, archived, and still-recoverable soft-deleted personal items because portability is broader than the normal collection view. Purged records no longer exist and cannot be exported.
+
+`collection-export.zip` contains:
+
+```text
+collection-export.zip
+├── manifest.json
+├── collection.xlsx
+└── photos/{collection_id}/{collection_item_id}/{media_id}.{original_extension}
+```
+
+Manifest format `1.0` records the snapshot time, scope/selected collection, workbook sheet row counts, and each photo's archive path, byte size, and SHA-256. The workbook contains structured sheets for Collections, CollectionItems, Categories, CharacteristicDefinitions, CharacteristicValues, Acquisitions, Packaging, Valuations, Dispositions, CustomEvents, Media, and—only for all-data scope—Wishlist. Empty sheets remain explicit. Internal object-storage keys are excluded.
+
+Every ready, non-deleted original photo selected by the snapshot is copied byte-for-byte; optimized thumbnails/gallery/detail derivatives never substitute for it. Generation streams objects through bounded temporary files, checks expected size, computes a digest, and enforces an initial 5 GiB total-original input ceiling. If any expected original is missing or changed, the job fails with `EXPORT_ORIGINAL_MISSING` and publishes no partial ZIP.
+
+XlsxWriter runs in constant-memory mode with formula and URL auto-conversion disabled. Every user string is written explicitly as a string, so values beginning with `=`, `+`, `-`, or `@` do not become spreadsheet formulas or DDE payloads.
+
+The finished archive is written to:
+
+```text
+exports/{owner_user_id}/{export_job_id}/collection-export.zip
+```
+
+It stays private. Each authorised download request rechecks ownership/readiness/expiry and creates a fresh 60-second signed read grant. The generated archive expires 24 hours after it becomes ready; an idempotent cleanup job deletes only the archive and clears its internal key. Source data and original photos are unaffected.
+
+## Queue, Tenancy, and Audit
+
+Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
+
+Every API lookup, collection/category/characteristic selection, preview row, apply lock, export snapshot, and signed grant includes owner context. Foreign identifiers return the standard non-disclosing not-found response. Narrow audit events record import intent/finalization/mapping/approval/application request/completion and export request/completion/download-grant issuance without workbook rows, notes, money, signed URLs, or storage keys.
+
+## API and Responsive UI
+
+Owner-scoped API endpoints cover import intent/finalize/list/detail/mapping/preview/approve/apply and export create/list/detail/download-grant. Unsafe requests reuse the same-origin CSRF header plus Origin/Referer validation.
+
+The EN/RU Angular workspace presents a touch-friendly phone workflow: upload progress, sheet/header context, explicit mapping, source-to-normalized preview, visible issues, immutable-review confirmation, completion report, export scope, background state, expiry, and download. Jobs continue when the page is left. Playwright covers the full phone import flow, all-data export/download grant, and Russian system states.
+
+## Validation Evidence
+
+Synthetic unit and PostgreSQL integration coverage includes malformed/active/external/resource-exhausting workbooks, formulas, dates, duplicate-looking rows, explicit category/custom mapping, immutable preview, atomic rollback, repeated apply, cross-tenant denial, repeatable export, formula-safe output, byte-for-byte originals, manifest structure, Wishlist scoping, signed download, and missing-original failure.
+
+The ignored private reference workbook was read structurally only. Its worksheets were selectable; the defensive inspector suggested a non-first header; title rows stayed outside the candidate range; formulas were not import-ready; historical precision, separate acquisition/packaging, preserved notes, similar physical rows, and a specialist custom-field mapping all survived a frozen preview. Embedded-media handling was checked. The operation was never approved or applied. No personal rows or financial/collection totals were copied into documentation, fixtures, logs, or reports, and `reference/private/` remains ignored and untracked.
+
+## Deferred Work
+
+Phase 7 owns analytics and experience hardening. ZIP/XLSX round-trip import, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Redis, RabbitMQ, microservices, Kubernetes, catalogue persistence, AI, billing, marketplace, and community features remain outside this phase and MVP boundaries.

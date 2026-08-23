@@ -1,0 +1,456 @@
+import { expect, Page, test } from '@playwright/test';
+
+const origin = 'http://127.0.0.1:4200';
+const userId = '11111111-1111-4111-8111-111111111111';
+const collectionId = '22222222-2222-4222-8222-222222222222';
+const importId = '33333333-3333-4333-8333-333333333333';
+const exportId = '44444444-4444-4444-8444-444444444444';
+const previewHash = 'a'.repeat(64);
+
+function importJob(status: string, summary: Record<string, unknown> = {}) {
+  return {
+    id: importId,
+    target_collection_id: collectionId,
+    filename: 'collection.xlsx',
+    status,
+    source_byte_size: 2048,
+    sheets: [
+      {
+        name: 'Models',
+        visibility: 'visible',
+        type: 'worksheet',
+        rows: 4,
+        columns: 3,
+        formula_cells: 0,
+        suggested_header_row: 2,
+        context: [
+          [
+            { value: 'Collector inventory', formula: false },
+            { value: null, formula: false },
+            { value: null, formula: false },
+          ],
+          [
+            { value: 'Name', formula: false },
+            { value: 'Scale', formula: false },
+            { value: 'Notes', formula: false },
+          ],
+        ],
+      },
+    ],
+    selected_sheet: status === 'mapping_required' ? null : 'Models',
+    header_row: status === 'mapping_required' ? null : 2,
+    mapping_revision: status === 'mapping_required' ? 0 : 1,
+    approved_at: null,
+    applied_at: status === 'completed' ? '2026-08-23T12:05:00Z' : null,
+    summary,
+    error_code: null,
+    source_expires_at: '2026-08-30T12:00:00Z',
+    created_at: '2026-08-23T12:00:00Z',
+    updated_at: '2026-08-23T12:00:00Z',
+  };
+}
+
+function exportJob(status: 'queued' | 'running' | 'ready' | 'failed' | 'expired', id = exportId) {
+  return {
+    id,
+    scope: 'all',
+    collection_id: null,
+    status,
+    snapshot_at: status === 'ready' ? '2026-08-23T12:00:00Z' : null,
+    byte_size: status === 'ready' ? 8192 : null,
+    sha256: status === 'ready' ? 'b'.repeat(64) : null,
+    manifest: status === 'ready' ? { format_version: '1.0' } : {},
+    warnings: [],
+    error_code: status === 'failed' ? 'EXPORT_ORIGINAL_MISSING' : null,
+    expires_at: status === 'ready' ? '2026-08-24T12:05:00Z' : null,
+    created_at: '2026-08-23T12:00:00Z',
+    updated_at: '2026-08-23T12:00:00Z',
+  };
+}
+
+async function mockSession(page: Page, base = origin, locale = 'en'): Promise<void> {
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase6-csrf', url: base }]);
+  await page.route('**/api/v1/auth/csrf', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
+  );
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: userId,
+        email: 'phase6@example.com',
+        preferred_locale: locale,
+        preferred_currency: locale === 'ru' ? 'RUB' : 'EUR',
+        status: 'active',
+        default_collection_id: collectionId,
+        default_collection_name: locale === 'ru' ? 'Моя коллекция' : 'My Collection',
+      }),
+    }),
+  );
+  await page.route('**/api/v1/collections', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: collectionId,
+          name: locale === 'ru' ? 'Моя коллекция' : 'My Collection',
+          description: null,
+          is_default: true,
+          item_count: 0,
+          duplicate_count: 0,
+        },
+      ]),
+    }),
+  );
+  await page.route(`**/api/v1/collections/${collectionId}/categories`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route(`**/api/v1/collections/${collectionId}/characteristics`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+}
+
+test('phone import maps a non-first header, previews normalized rows, and applies once', async ({
+  page,
+}) => {
+  await mockSession(page);
+  let mappedPayload: Record<string, unknown> | null = null;
+  let approvedHash = '';
+  let appliedHash = '';
+  let importState = 'none';
+
+  await page.route('https://storage.test/private-upload', (route) =>
+    route.fulfill({ status: 204, body: '' }),
+  );
+  await page.route('**/api/v1/imports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.pathname.endsWith('/preview')) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          rows: [
+            {
+              source_row_number: 3,
+              status: 'ready',
+              source: {
+                cells: [
+                  {
+                    column: 1,
+                    header: 'Name',
+                    value: 'Physical model A',
+                    formula: false,
+                    target: 'item.name',
+                  },
+                  { column: 2, header: 'Scale', value: '43', formula: false, target: 'item.scale' },
+                ],
+              },
+              normalized: { item: { name: 'Physical model A', scale: '1:43' } },
+              issues: [],
+            },
+            {
+              source_row_number: 4,
+              status: 'ready',
+              source: {
+                cells: [
+                  {
+                    column: 1,
+                    header: 'Name',
+                    value: 'Physical model A',
+                    formula: false,
+                    target: 'item.name',
+                  },
+                  { column: 2, header: 'Scale', value: '43', formula: false, target: 'item.scale' },
+                ],
+              },
+              normalized: { item: { name: 'Physical model A', scale: '1:43' } },
+              issues: [],
+            },
+          ],
+          page: 1,
+          page_size: 200,
+          total: 2,
+        }),
+      });
+      return;
+    }
+    if (url.pathname.endsWith('/mapping')) {
+      mappedPayload = request.postDataJSON() as Record<string, unknown>;
+      importState = 'previewing';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(importJob('previewing')),
+      });
+      return;
+    }
+    if (url.pathname.endsWith('/approve')) {
+      approvedHash = (request.postDataJSON() as { preview_hash: string }).preview_hash;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(
+          importJob('ready_to_apply', { source_rows: 2, ready: 2, preview_hash: previewHash }),
+        ),
+      });
+      return;
+    }
+    if (url.pathname.endsWith('/apply')) {
+      appliedHash = (request.postDataJSON() as { preview_hash: string }).preview_hash;
+      importState = 'applying';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(
+          importJob('applying', { source_rows: 2, ready: 2, preview_hash: previewHash }),
+        ),
+      });
+      return;
+    }
+    if (url.pathname.endsWith('/finalize')) {
+      importState = 'parsing';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(importJob('parsing')),
+      });
+      return;
+    }
+    if (request.method() === 'POST' && url.pathname.endsWith('/imports')) {
+      importState = 'awaiting_upload';
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          job: importJob('awaiting_upload'),
+          upload: {
+            url: 'https://storage.test/private-upload',
+            fields: { key: 'private' },
+            expires_at: '2026-08-23T12:10:00Z',
+            maximum_bytes: 20 * 1024 * 1024,
+          },
+        }),
+      });
+      return;
+    }
+    if (request.method() === 'GET' && url.pathname === `/api/v1/imports/${importId}`) {
+      const response =
+        importState === 'parsing'
+          ? importJob('mapping_required')
+          : importState === 'previewing'
+            ? importJob('ready_to_apply', {
+                source_rows: 2,
+                ready: 2,
+                warning: 0,
+                error: 0,
+                skipped: 0,
+                preview_hash: previewHash,
+              })
+            : importJob('completed', {
+                source_rows: 2,
+                ready: 2,
+                warning: 0,
+                error: 0,
+                skipped: 0,
+                preview_hash: previewHash,
+                applied: 2,
+              });
+      if (importState === 'parsing') importState = 'mapping_required';
+      if (importState === 'previewing') importState = 'ready_to_apply';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(response),
+      });
+      return;
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+  });
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByLabel('XLSX workbook').setInputFiles({
+    name: 'collection.xlsx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer: Buffer.from('mocked xlsx upload'),
+  });
+  await page.getByRole('button', { name: 'Upload and parse safely' }).click();
+  await expect(page.getByRole('heading', { name: 'Choose sheet and header' })).toBeVisible();
+  await page.getByLabel('Header row').fill('2');
+  await page.getByLabel('Header row').press('Tab');
+  await expect(page.getByText('Name', { exact: true }).first()).toBeVisible();
+  await page.getByLabel('Target field').nth(2).selectOption('custom-new:column-3');
+  await page.getByLabel('Characteristic name').fill('Collector note code');
+  await page.getByLabel('Characteristic type').selectOption('text');
+  await page.getByRole('button', { name: 'Build a new preview' }).click();
+  await expect(page.getByText('Ready for review')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Review source → normalized preview' }),
+  ).toBeVisible();
+  await expect(page.getByText('Physical model A').first()).toBeVisible();
+  await page
+    .getByLabel('I reviewed this exact preview and want to create these physical items.')
+    .check();
+  await page.getByRole('button', { name: 'Approve and apply once' }).click();
+  await expect(page.getByRole('heading', { name: 'Import completed' })).toBeVisible();
+  expect(mappedPayload).toMatchObject({
+    sheet_name: 'Models',
+    header_row: 2,
+    columns: [
+      { column: 1, target: 'item.name' },
+      { column: 2, target: 'item.scale' },
+      { column: 3, target: 'custom-new:column-3' },
+    ],
+    new_characteristics: [
+      {
+        key: 'column-3',
+        name: 'Collector note code',
+        value_type: 'text',
+        options: null,
+      },
+    ],
+  });
+  expect(approvedHash).toBe(previewHash);
+  expect(appliedHash).toBe(previewHash);
+});
+
+test('phone portable export supports all-data scope and a fresh private download grant', async ({
+  page,
+}) => {
+  await mockSession(page);
+  let exportState: 'queued' | 'ready' = 'queued';
+  let exportPayload: Record<string, unknown> | null = null;
+  let grantRequests = 0;
+  await page.route('**/api/v1/imports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route('**/api/v1/exports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.pathname.endsWith('/download-grant')) {
+      grantRequests += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          url: `${origin}/mock-private-export.zip`,
+          expires_at: '2026-08-23T12:10:00Z',
+          filename: 'collection-export.zip',
+        }),
+      });
+      return;
+    }
+    if (request.method() === 'POST' && url.pathname.endsWith('/exports')) {
+      exportPayload = request.postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify(exportJob('queued')),
+      });
+      return;
+    }
+    if (request.method() === 'GET' && url.pathname === `/api/v1/exports/${exportId}`) {
+      exportState = 'ready';
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(exportJob('ready')),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(exportState === 'ready' ? [exportJob('ready')] : []),
+    });
+  });
+  await page.route(`${origin}/mock-private-export.zip`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/zip', body: 'private archive' }),
+  );
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: 'Portable export' }).click();
+  await page.getByRole('button', { name: 'Start background export' }).click();
+  await expect(page.getByRole('button', { name: 'Download ZIP' })).toBeVisible();
+  expect(exportPayload).toEqual({ scope: 'all', collection_id: null });
+  await page.getByRole('button', { name: 'Download ZIP' }).click();
+  await expect.poll(() => grantRequests).toBe(1);
+});
+
+test('phone portable export supports a selected collection and safe failed/expired states', async ({
+  page,
+}) => {
+  await mockSession(page);
+  let selectedPayload: Record<string, unknown> | null = null;
+  const failedId = '55555555-5555-4555-8555-555555555555';
+  const expiredId = '66666666-6666-4666-8666-666666666666';
+  await page.route('**/api/v1/imports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route('**/api/v1/exports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === 'POST' && url.pathname.endsWith('/exports')) {
+      selectedPayload = request.postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify(exportJob('failed')),
+      });
+      return;
+    }
+    if (request.method() === 'GET' && url.pathname === `/api/v1/exports/${exportId}`) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(exportJob('failed')),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([exportJob('failed', failedId), exportJob('expired', expiredId)]),
+    });
+  });
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: 'Portable export' }).click();
+  await expect(page.getByText('Failed').first()).toBeVisible();
+  await expect(page.getByText('Expired')).toBeVisible();
+  await page.getByLabel('One collection (Wishlist excluded)').check();
+  await page.getByRole('button', { name: 'Start background export' }).click();
+  await expect
+    .poll(() => selectedPayload)
+    .toEqual({
+      scope: 'collection',
+      collection_id: collectionId,
+    });
+});
+
+test('Russian phone transfer workspace localizes import and export states', async ({ page }) => {
+  const ruOrigin = 'http://127.0.0.1:4201';
+  await mockSession(page, ruOrigin, 'ru');
+  await page.route('**/api/v1/imports**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([importJob('mapping_required')]),
+    }),
+  );
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.goto(`${ruOrigin}/transfers`);
+  await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Импорт XLSX' })).toBeVisible();
+  await expect(page.getByText('Нужно сопоставление')).toBeVisible();
+  await page.getByRole('button', { name: 'Переносимый экспорт' }).click();
+  await expect(page.getByRole('heading', { name: 'Создать переносимый экспорт' })).toBeVisible();
+});

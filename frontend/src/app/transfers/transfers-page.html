@@ -1,0 +1,683 @@
+<section class="transfer-workspace">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow" i18n="@@transferEyebrow">Private data portability</p>
+      <h1 i18n="@@transferTitle">Import & export</h1>
+      <p i18n="@@transferPrivacy">
+        Workbooks and generated archives stay private. Similar rows are never deduplicated.
+      </p>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="alert error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="alert" role="status">{{ notice() }}</p>
+  }
+
+  <nav class="tabs" aria-label="Import and export" i18n-aria-label="@@transferTabs">
+    <button
+      type="button"
+      [attr.aria-current]="tab() === 'import'"
+      (click)="tab.set('import')"
+      i18n="@@importTab"
+    >
+      Import XLSX
+    </button>
+    <button
+      type="button"
+      [attr.aria-current]="tab() === 'export'"
+      (click)="tab.set('export')"
+      i18n="@@exportTab"
+    >
+      Portable export
+    </button>
+  </nav>
+
+  @if (tab() === 'import') {
+    <div class="two-column">
+      <form class="panel start-panel" (ngSubmit)="startImport()">
+        <div class="step-number">1</div>
+        <div>
+          <h2 i18n="@@uploadWorkbook">Upload workbook</h2>
+          <p i18n="@@uploadWorkbookHelp">
+            Excel .xlsx only, up to 20 MiB. The file is quarantined and parsed by a background
+            worker.
+          </p>
+        </div>
+        <label>
+          <span i18n="@@targetCollection">Target collection</span>
+          <select name="importCollection" [(ngModel)]="targetCollectionId" required>
+            @for (collection of collections(); track collection.id) {
+              <option [value]="collection.id">
+                {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>
+          <span i18n="@@xlsxWorkbook">XLSX workbook</span>
+          <input
+            name="workbook"
+            type="file"
+            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            (change)="chooseFile($event)"
+            required
+          />
+        </label>
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="busy() || !workbookFile"
+          i18n="@@uploadParse"
+        >
+          Upload and parse safely
+        </button>
+      </form>
+
+      <section class="panel jobs-panel">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow" i18n="@@importJobsEyebrow">Background jobs</p>
+            <h2 i18n="@@recentImports">Recent imports</h2>
+          </div>
+          <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
+        </header>
+        @if (imports().length === 0) {
+          <p class="empty" i18n="@@noImports">No import jobs yet.</p>
+        }
+        <div class="job-list">
+          @for (job of imports(); track job.id) {
+            <button class="job-card" type="button" (click)="openImport(job)">
+              <span>
+                <strong>{{ job.filename }}</strong>
+                <small>{{ collectionName(job.target_collection_id) }}</small>
+                <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
+              </span>
+              <span class="status" [class.failed]="job.status === 'failed'">{{
+                statusLabel(job.status)
+              }}</span>
+            </button>
+          }
+        </div>
+      </section>
+    </div>
+
+    @if (activeImport(); as job) {
+      <section class="wizard" aria-labelledby="import-wizard-title">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow" i18n="@@importWizardEyebrow">Import wizard</p>
+            <h2 id="import-wizard-title">{{ job.filename }}</h2>
+            <p>{{ collectionName(job.target_collection_id) }} · {{ statusLabel(job.status) }}</p>
+          </div>
+          <button type="button" (click)="closeImport()" i18n="@@closeAction">Close</button>
+        </header>
+
+        @if (job.error_code) {
+          <p class="alert error" role="alert">{{ errorLabel(job.error_code) }}</p>
+        }
+
+        @if (['uploaded', 'parsing', 'previewing', 'applying'].includes(job.status)) {
+          <div class="progress-block">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <strong>{{ statusLabel(job.status) }}</strong>
+              <p i18n="@@backgroundSafeToLeave">
+                This work continues in the background. It is safe to leave this page.
+              </p>
+            </div>
+          </div>
+        }
+
+        @if (
+          job.status === 'mapping_required' ||
+          job.status === 'ready_to_apply' ||
+          job.status === 'completed'
+        ) {
+          <ol class="stepper" aria-label="Import steps" i18n-aria-label="@@importSteps">
+            <li class="done" i18n="@@stepUploaded">Uploaded</li>
+            <li [class.done]="job.mapping_revision > 0" i18n="@@stepMapped">Mapped</li>
+            <li [class.done]="!!job.summary['preview_hash']" i18n="@@stepPreviewed">Previewed</li>
+            <li [class.done]="job.status === 'completed'" i18n="@@stepApplied">Applied</li>
+          </ol>
+
+          @if (job.status !== 'completed') {
+            <section class="wizard-section">
+              <div class="section-heading">
+                <span class="step-number">2</span>
+                <div>
+                  <h3 i18n="@@chooseSheetHeader">Choose sheet and header</h3>
+                  <p i18n="@@chooseSheetHeaderHelp">
+                    The header may be below row 1. Review the provided row context before mapping.
+                  </p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span i18n="@@worksheet">Worksheet</span>
+                  <select name="sheetName" [(ngModel)]="sheetName" (change)="selectSheet()">
+                    @for (sheet of job.sheets; track sheet.name) {
+                      <option [value]="sheet.name">
+                        {{ sheet.name }} · {{ sheet.rows }} × {{ sheet.columns }}
+                      </option>
+                    }
+                  </select>
+                </label>
+                <label>
+                  <span i18n="@@headerRow">Header row</span>
+                  <input
+                    name="headerRow"
+                    type="number"
+                    min="1"
+                    [max]="currentSheet()?.context?.length || 1"
+                    [(ngModel)]="headerRow"
+                    (change)="prepareColumns()"
+                  />
+                </label>
+              </div>
+              @if (currentSheet(); as sheet) {
+                <div
+                  class="context-table"
+                  role="region"
+                  aria-label="Workbook context"
+                  i18n-aria-label="@@workbookContext"
+                >
+                  <table>
+                    <tbody>
+                      @for (row of sheet.context; track $index) {
+                        <tr [class.selected-header]="$index + 1 === headerRow">
+                          <th scope="row">{{ $index + 1 }}</th>
+                          @for (cell of row; track $index) {
+                            <td>
+                              {{ cell.value }}
+                              @if (cell.formula) {
+                                <span class="formula" i18n="@@formulaBadge">formula</span>
+                              }
+                            </td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            </section>
+
+            <section class="wizard-section">
+              <div class="section-heading">
+                <span class="step-number">3</span>
+                <div>
+                  <h3 i18n="@@mapColumns">Map columns explicitly</h3>
+                  <p i18n="@@mapColumnsHelp">
+                    Only Item name is required. Choose Ignore for every column you do not want to
+                    import.
+                  </p>
+                </div>
+              </div>
+              <div class="mapping-list">
+                @for (mapping of columnMappings(); track mapping.column) {
+                  <div class="mapping-row">
+                    <div>
+                      <span class="column-index">{{ mapping.column }}</span>
+                      <strong>{{ mapping.header || '—' }}</strong>
+                    </div>
+                    <span aria-hidden="true">→</span>
+                    <label>
+                      <span class="sr-only" i18n="@@targetField">Target field</span>
+                      <select
+                        [name]="'mapping-' + mapping.column"
+                        [(ngModel)]="mapping.target"
+                        (change)="mappingChanged(mapping)"
+                      >
+                        <option value="ignore" i18n="@@ignoreColumn">Ignore</option>
+                        <optgroup label="Item" i18n-label="@@itemFields">
+                          <option value="item.name" i18n="@@itemName">Item name</option>
+                          <option value="item.model_manufacturer" i18n="@@importManufacturer">
+                            Model manufacturer
+                          </option>
+                          <option value="item.model_number" i18n="@@importModelNumber">
+                            Model number
+                          </option>
+                          <option value="item.article_number" i18n="@@importArticleNumber">
+                            Article number
+                          </option>
+                          <option value="item.scale" i18n="@@scaleLabel">Scale</option>
+                          <option value="item.colour" i18n="@@colourLabel">Colour</option>
+                          <option value="item.vehicle_type" i18n="@@vehicleTypeLabel">
+                            Vehicle type
+                          </option>
+                          <option value="item.production_date" i18n="@@importProductionDate">
+                            Production date
+                          </option>
+                          <option value="item.description" i18n="@@descriptionLabel">
+                            Description
+                          </option>
+                          <option value="item.private_notes" i18n="@@importPrivateNotes">
+                            Private notes
+                          </option>
+                          <option value="item.holding_role" i18n="@@importHoldingRole">
+                            Holding role
+                          </option>
+                          <option value="category" i18n="@@categoryLabel">Category</option>
+                        </optgroup>
+                        <optgroup label="Acquisition" i18n-label="@@acquisitionSection">
+                          <option value="acquisition.date" i18n="@@importAcquisitionDate">
+                            Acquisition date
+                          </option>
+                          <option value="acquisition.seller_name" i18n="@@importSellerName">
+                            Seller
+                          </option>
+                          <option value="acquisition.source" i18n="@@sourceLabel">Source</option>
+                          <option value="acquisition.price" i18n="@@priceLabel">Price</option>
+                          <option value="acquisition.currency" i18n="@@currency">Currency</option>
+                          <option value="acquisition.notes" i18n="@@acquisitionNotes">
+                            Acquisition notes
+                          </option>
+                        </optgroup>
+                        <optgroup label="Packaging" i18n-label="@@packagingSection">
+                          <option value="packaging.status" i18n="@@importPackagingStatus">
+                            Packaging status
+                          </option>
+                          <option value="packaging.description" i18n="@@packagingDescription">
+                            Packaging description
+                          </option>
+                          <option value="packaging.date" i18n="@@packagingAcquired">
+                            Packaging acquired date
+                          </option>
+                          <option value="packaging.seller_name" i18n="@@packagingSeller">
+                            Packaging seller
+                          </option>
+                          <option value="packaging.source" i18n="@@packagingSource">
+                            Packaging source
+                          </option>
+                          <option value="packaging.price" i18n="@@packagingPrice">
+                            Packaging price
+                          </option>
+                          <option value="packaging.currency" i18n="@@packagingCurrency">
+                            Packaging currency
+                          </option>
+                          <option value="packaging.notes" i18n="@@packagingNotes">
+                            Packaging notes
+                          </option>
+                        </optgroup>
+                        <optgroup
+                          label="Custom characteristics"
+                          i18n-label="@@customCharacteristics"
+                        >
+                          @for (definition of definitions(); track definition.id) {
+                            <option [value]="'custom:' + definition.id">
+                              {{ definition.name }}
+                            </option>
+                          }
+                          <option
+                            [value]="'custom-new:column-' + mapping.column"
+                            i18n="@@newImportCharacteristic"
+                          >
+                            New characteristic…
+                          </option>
+                        </optgroup>
+                      </select>
+                    </label>
+                    @if (mapping.target.startsWith('custom-new:')) {
+                      <div class="custom-definition">
+                        <label class="custom-name">
+                          <span i18n="@@characteristicName">Characteristic name</span>
+                          <input
+                            [name]="'custom-name-' + mapping.column"
+                            [(ngModel)]="customNames[mapping.target]"
+                            maxlength="100"
+                            required
+                          />
+                        </label>
+                        <label>
+                          <span i18n="@@characteristicType">Characteristic type</span>
+                          <select
+                            [name]="'custom-type-' + mapping.column"
+                            [(ngModel)]="customTypes[mapping.target]"
+                          >
+                            <option value="text" i18n="@@characteristicTypeText">Text</option>
+                            <option value="number" i18n="@@characteristicTypeNumber">Number</option>
+                            <option value="boolean" i18n="@@characteristicTypeBoolean">
+                              Yes / no
+                            </option>
+                            <option value="date" i18n="@@characteristicTypeDate">
+                              Historical date
+                            </option>
+                            <option value="select" i18n="@@characteristicTypeSelect">
+                              One option
+                            </option>
+                            <option value="multi_select" i18n="@@characteristicTypeMultiSelect">
+                              Multiple options
+                            </option>
+                          </select>
+                        </label>
+                        @if (
+                          customTypes[mapping.target] === 'select' ||
+                          customTypes[mapping.target] === 'multi_select'
+                        ) {
+                          <label class="custom-options">
+                            <span i18n="@@characteristicOptions">Allowed options</span>
+                            <textarea
+                              [name]="'custom-options-' + mapping.column"
+                              [(ngModel)]="customOptions[mapping.target]"
+                              required
+                              rows="2"
+                              i18n-placeholder="@@importCharacteristicOptionsPlaceholder"
+                              placeholder="One option per line or separated by semicolons"
+                            ></textarea>
+                          </label>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="form-grid options-grid">
+                <label>
+                  <span i18n="@@defaultCurrency">Default currency (optional)</span>
+                  <input name="defaultCurrency" [(ngModel)]="defaultCurrency" maxlength="3" />
+                </label>
+                <label>
+                  <span i18n="@@defaultAcquisitionType">Default acquisition type</span>
+                  <select name="defaultAcquisition" [(ngModel)]="defaultAcquisitionType">
+                    <option value="purchase" i18n="@@purchaseType">Purchase</option>
+                    <option value="gift" i18n="@@giftType">Gift</option>
+                    <option value="exchange" i18n="@@exchangeType">Exchange</option>
+                    <option value="inheritance" i18n="@@inheritanceType">Inheritance</option>
+                    <option value="other" i18n="@@otherType">Other</option>
+                  </select>
+                </label>
+                <label>
+                  <span i18n="@@defaultPackagingStatus">Default packaging status</span>
+                  <select name="defaultPackaging" [(ngModel)]="defaultPackagingStatus">
+                    <option value="" i18n="@@noDefault">No default</option>
+                    <option value="present" i18n="@@packagingPresent">Present</option>
+                    <option value="none" i18n="@@importPackagingNone">Absent</option>
+                    <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+                  </select>
+                </label>
+                <label class="check wide">
+                  <input name="skipInvalid" type="checkbox" [(ngModel)]="skipInvalidRows" />
+                  <span i18n="@@skipInvalidRows">Explicitly skip rows with blocking errors</span>
+                </label>
+              </div>
+
+              @if (categoryValues().length > 0) {
+                <div class="category-mapping">
+                  <h4 i18n="@@categoryValueMapping">Category value mapping</h4>
+                  <p i18n="@@categoryValueMappingHelp">
+                    Each source value needs an explicit existing or new category.
+                  </p>
+                  @for (value of categoryValues(); track value) {
+                    <div class="category-row">
+                      <strong>{{ value }}</strong>
+                      <select [name]="'category-' + $index" [(ngModel)]="categoryChoices[value]">
+                        <option value="" i18n="@@chooseCategory">Choose…</option>
+                        @for (category of categories(); track category.id) {
+                          <option [value]="'existing:' + category.id">{{ category.name }}</option>
+                        }
+                        <option value="new" i18n="@@createNewCategory">Create new category</option>
+                      </select>
+                      @if (categoryChoices[value] === 'new') {
+                        <input
+                          [name]="'category-new-' + $index"
+                          [(ngModel)]="categoryNewNames[value]"
+                          [placeholder]="value"
+                          maxlength="100"
+                        />
+                      }
+                    </div>
+                  }
+                </div>
+              }
+              <button
+                class="primary"
+                type="button"
+                (click)="submitMapping()"
+                [disabled]="busy()"
+                i18n="@@buildPreview"
+              >
+                Build a new preview
+              </button>
+            </section>
+          }
+
+          @if (job.summary['source_rows']) {
+            <section class="wizard-section preview-section">
+              <div class="section-heading">
+                <span class="step-number">4</span>
+                <div>
+                  <h3 i18n="@@reviewPreview">Review source → normalized preview</h3>
+                  <p i18n="@@reviewPreviewHelp">
+                    This frozen preview is the only snapshot that can be applied. Mapping changes
+                    invalidate approval.
+                  </p>
+                </div>
+              </div>
+              <dl class="summary-grid">
+                <div>
+                  <dt i18n="@@sourceRows">Source rows</dt>
+                  <dd>{{ job.summary['source_rows'] }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@readyRows">Ready</dt>
+                  <dd>{{ job.summary['ready'] }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@warningRows">Warnings</dt>
+                  <dd>{{ job.summary['warning'] }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@errorRows">Errors</dt>
+                  <dd>{{ job.summary['error'] }}</dd>
+                </div>
+                <div>
+                  <dt i18n="@@skippedRows">Skipped</dt>
+                  <dd>{{ job.summary['skipped'] }}</dd>
+                </div>
+              </dl>
+              @if (job.summary['embedded_media_ignored']) {
+                <p class="alert" i18n="@@embeddedMediaIgnored">
+                  Embedded workbook images were detected and intentionally ignored as item media.
+                </p>
+              }
+              <div class="preview-list">
+                @for (row of previewRows(); track row.source_row_number) {
+                  <article
+                    class="preview-row"
+                    [class.blocked]="row.status === 'error' || row.status === 'skipped'"
+                  >
+                    <header>
+                      <strong i18n="@@rowLabel">Row {{ row.source_row_number }}</strong>
+                      <span class="status">{{ rowStatusLabel(row.status) }}</span>
+                    </header>
+                    <div class="preview-columns">
+                      <div>
+                        <h4 i18n="@@sourceValues">Source</h4>
+                        <dl>
+                          @for (cell of sourceCells(row); track cell.header) {
+                            <div>
+                              <dt>{{ cell.header }}</dt>
+                              <dd>
+                                {{ cell.value }}
+                                @if (cell.formula) {
+                                  <span class="formula" i18n="@@formulaBadge">formula</span>
+                                }
+                              </dd>
+                            </div>
+                          }
+                        </dl>
+                      </div>
+                      <div>
+                        <h4 i18n="@@normalizedValues">Normalized</h4>
+                        <pre>{{ row.normalized | json }}</pre>
+                      </div>
+                    </div>
+                    @if (row.issues.length) {
+                      <ul class="issues">
+                        @for (issue of row.issues; track $index) {
+                          <li [class.blocking]="issue.blocking">{{ issueLabel(issue.code) }}</li>
+                        }
+                      </ul>
+                    }
+                  </article>
+                }
+              </div>
+
+              @if (job.status === 'ready_to_apply') {
+                <div class="approval-box">
+                  <label class="check">
+                    <input name="reviewed" type="checkbox" [(ngModel)]="reviewed" />
+                    <span i18n="@@previewReviewed">
+                      I reviewed this exact preview and want to create these physical items.
+                    </span>
+                  </label>
+                  <button
+                    class="primary"
+                    type="button"
+                    (click)="approveAndApply()"
+                    [disabled]="busy() || !reviewed"
+                    i18n="@@approveApply"
+                  >
+                    Approve and apply once
+                  </button>
+                </div>
+              } @else if (job.status === 'mapping_required') {
+                <p class="alert error" i18n="@@fixPreviewErrors">
+                  Resolve blocking rows, map category values, or explicitly choose to skip invalid
+                  rows, then build a new preview.
+                </p>
+              }
+            </section>
+          }
+
+          @if (job.status === 'completed') {
+            <section class="completion-card">
+              <span aria-hidden="true">✓</span>
+              <div>
+                <h3 i18n="@@importComplete">Import completed</h3>
+                <p i18n="@@importCompleteHelp">
+                  The approved snapshot was applied exactly once in one database transaction.
+                </p>
+                <strong i18n="@@itemsCreated">Items created: {{ job.summary['applied'] }}</strong>
+                <dl class="completion-summary">
+                  <div>
+                    <dt i18n="@@targetCollection">Target collection</dt>
+                    <dd>{{ collectionName(job.target_collection_id) }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@warningRows">Warnings</dt>
+                    <dd>{{ job.summary['warning'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@skippedRows">Skipped</dt>
+                    <dd>{{ job.summary['skipped'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@categoriesCreated">Categories created</dt>
+                    <dd>{{ job.summary['categories_created'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@characteristicsCreated">Custom characteristics created</dt>
+                    <dd>{{ job.summary['characteristics_created'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@columnsIgnored">Columns ignored</dt>
+                    <dd>{{ job.summary['ignored_columns'] || 0 }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </section>
+          }
+        }
+      </section>
+    }
+  } @else {
+    <div class="two-column">
+      <form class="panel" (ngSubmit)="createExport()">
+        <div class="step-number">1</div>
+        <div>
+          <h2 i18n="@@createPortableExport">Create portable export</h2>
+          <p i18n="@@createPortableExportHelp">
+            A private ZIP contains a versioned manifest, structured XLSX, and original accepted
+            photos. Generated files expire after 24 hours.
+          </p>
+        </div>
+        <fieldset>
+          <legend i18n="@@exportScope">Export scope</legend>
+          <label class="check">
+            <input type="radio" name="scope" value="all" [(ngModel)]="exportScope" />
+            <span i18n="@@allCollectionsWishlist">All collections and Wishlist</span>
+          </label>
+          <label class="check">
+            <input type="radio" name="scope" value="collection" [(ngModel)]="exportScope" />
+            <span i18n="@@oneCollection">One collection (Wishlist excluded)</span>
+          </label>
+        </fieldset>
+        @if (exportScope === 'collection') {
+          <label>
+            <span i18n="@@collectionLabel">Collection</span>
+            <select name="exportCollection" [(ngModel)]="exportCollectionId" required>
+              @for (collection of collections(); track collection.id) {
+                <option [value]="collection.id">{{ collection.name }}</option>
+              }
+            </select>
+          </label>
+        }
+        <button class="primary" type="submit" [disabled]="busy()" i18n="@@startExport">
+          Start background export
+        </button>
+      </form>
+
+      <section class="panel jobs-panel">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow" i18n="@@exportJobsEyebrow">Private archives</p>
+            <h2 i18n="@@recentExports">Recent exports</h2>
+          </div>
+          <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
+        </header>
+        @if (exports().length === 0) {
+          <p class="empty" i18n="@@noExports">No export jobs yet.</p>
+        }
+        <div class="job-list">
+          @for (job of exports(); track job.id) {
+            <article class="export-card">
+              <div>
+                <strong>
+                  @if (job.scope === 'all') {
+                    <span i18n="@@allDataExport">All data</span>
+                  } @else {
+                    {{ collectionName(job.collection_id) }}
+                  }
+                </strong>
+                <small>{{ formatBytes(job.byte_size) }} · {{ statusLabel(job.status) }}</small>
+                <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
+                @if (job.error_code) {
+                  <p class="error-text">{{ errorLabel(job.error_code) }}</p>
+                }
+                @if (job.expires_at && job.status === 'ready') {
+                  <p i18n="@@expiresAt">Expires {{ job.expires_at }}</p>
+                }
+              </div>
+              @if (job.status === 'ready') {
+                <button class="primary" type="button" (click)="download(job)" i18n="@@downloadZip">
+                  Download ZIP
+                </button>
+              } @else if (job.status === 'queued' || job.status === 'running') {
+                <span
+                  class="spinner"
+                  aria-label="Preparing"
+                  i18n-aria-label="@@statusRunning"
+                ></span>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</section>

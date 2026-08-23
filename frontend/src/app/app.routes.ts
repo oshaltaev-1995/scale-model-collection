@@ -18,6 +18,11 @@ export const routes: Routes = [
   { path: 'home', component: HomePage },
   { path: 'collections', component: CollectionsPage },
   { path: 'wishlist', component: WishlistPage },
+  {
+    path: 'transfers',
+    loadComponent: () =>
+      import('./transfers/transfers-page').then((module) => module.TransfersPage),
+  },
   { path: 'items/:itemId', component: ItemPage },
   { path: '**', redirectTo: 'login' },
 ];

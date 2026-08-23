@@ -436,6 +436,183 @@
       <trans-unit id="actualMoneyPairError" datatype="html"><source>Actual price and currency must be entered together.</source><target state="final">Фактическую цену и валюту нужно указать вместе.</target></trans-unit>
       <trans-unit id="approximateDisplayRequired" datatype="html"><source>Approximate dates need collector-friendly display text.</source><target state="final">Для приблизительной даты нужен понятный отображаемый текст.</target></trans-unit>
       <trans-unit id="wishlistConvertError" datatype="html"><source>Could not convert this item.</source><target state="final">Не удалось добавить приобретённую модель в коллекцию.</target></trans-unit>
+      <trans-unit id="navTransfers" datatype="html"><source>Import &amp; export</source><target state="final">Импорт и экспорт</target></trans-unit>
+      <trans-unit id="transferEyebrow" datatype="html"><source>Private data portability</source><target state="final">Приватность и переносимость данных</target></trans-unit>
+      <trans-unit id="transferTitle" datatype="html"><source>Import &amp; export</source><target state="final">Импорт и экспорт</target></trans-unit>
+      <trans-unit id="transferPrivacy" datatype="html"><source> Workbooks and generated archives stay private. Similar rows are never deduplicated. </source><target state="final"> Таблицы и созданные архивы остаются приватными. Похожие строки никогда не объединяются автоматически. </target></trans-unit>
+      <trans-unit id="transferTabs" datatype="html"><source>Import and export</source><target state="final">Импорт и экспорт</target></trans-unit>
+      <trans-unit id="importTab" datatype="html"><source> Import XLSX </source><target state="final"> Импорт XLSX </target></trans-unit>
+      <trans-unit id="exportTab" datatype="html"><source> Portable export </source><target state="final"> Переносимый экспорт </target></trans-unit>
+      <trans-unit id="uploadWorkbook" datatype="html"><source>Upload workbook</source><target state="final">Загрузить таблицу</target></trans-unit>
+      <trans-unit id="uploadWorkbookHelp" datatype="html"><source> Excel .xlsx only, up to 20 MiB. The file is quarantined and parsed by a background worker. </source><target state="final"> Только Excel .xlsx размером до 20 МиБ. Файл помещается в карантин и разбирается фоновым обработчиком. </target></trans-unit>
+      <trans-unit id="xlsxWorkbook" datatype="html"><source>XLSX workbook</source><target state="final">Таблица XLSX</target></trans-unit>
+      <trans-unit id="uploadParse" datatype="html"><source> Upload and parse safely </source><target state="final"> Загрузить и безопасно разобрать </target></trans-unit>
+      <trans-unit id="importJobsEyebrow" datatype="html"><source>Background jobs</source><target state="final">Фоновые задания</target></trans-unit>
+      <trans-unit id="recentImports" datatype="html"><source>Recent imports</source><target state="final">Недавние импорты</target></trans-unit>
+      <trans-unit id="refreshAction" datatype="html"><source>Refresh</source><target state="final">Обновить</target></trans-unit>
+      <trans-unit id="noImports" datatype="html"><source>No import jobs yet.</source><target state="final">Заданий импорта пока нет.</target></trans-unit>
+      <trans-unit id="importWizardEyebrow" datatype="html"><source>Import wizard</source><target state="final">Мастер импорта</target></trans-unit>
+      <trans-unit id="closeAction" datatype="html"><source>Close</source><target state="final">Закрыть</target></trans-unit>
+      <trans-unit id="backgroundSafeToLeave" datatype="html"><source> This work continues in the background. It is safe to leave this page. </source><target state="final"> Работа продолжится в фоне. Эту страницу можно безопасно закрыть. </target></trans-unit>
+      <trans-unit id="importSteps" datatype="html"><source>Import steps</source><target state="final">Этапы импорта</target></trans-unit>
+      <trans-unit id="stepUploaded" datatype="html"><source>Uploaded</source><target state="final">Загружено</target></trans-unit>
+      <trans-unit id="stepMapped" datatype="html"><source>Mapped</source><target state="final">Сопоставлено</target></trans-unit>
+      <trans-unit id="stepPreviewed" datatype="html"><source>Previewed</source><target state="final">Проверено</target></trans-unit>
+      <trans-unit id="stepApplied" datatype="html"><source>Applied</source><target state="final">Применено</target></trans-unit>
+      <trans-unit id="chooseSheetHeader" datatype="html"><source>Choose sheet and header</source><target state="final">Выберите лист и строку заголовков</target></trans-unit>
+      <trans-unit id="chooseSheetHeaderHelp" datatype="html"><source> The header may be below row 1. Review the provided row context before mapping. </source><target state="final"> Заголовки могут находиться ниже первой строки. Перед сопоставлением проверьте показанный фрагмент таблицы. </target></trans-unit>
+      <trans-unit id="worksheet" datatype="html"><source>Worksheet</source><target state="final">Лист</target></trans-unit>
+      <trans-unit id="headerRow" datatype="html"><source>Header row</source><target state="final">Строка заголовков</target></trans-unit>
+      <trans-unit id="workbookContext" datatype="html"><source>Workbook context</source><target state="final">Фрагмент таблицы</target></trans-unit>
+      <trans-unit id="formulaBadge" datatype="html"><source>formula</source><target state="final">формула</target></trans-unit>
+      <trans-unit id="mapColumns" datatype="html"><source>Map columns explicitly</source><target state="final">Явно сопоставьте столбцы</target></trans-unit>
+      <trans-unit id="mapColumnsHelp" datatype="html"><source> Only Item name is required. Choose Ignore for every column you do not want to import. </source><target state="final"> Обязательно только название предмета. Для каждого ненужного столбца выберите «Игнорировать». </target></trans-unit>
+      <trans-unit id="targetField" datatype="html"><source>Target field</source><target state="final">Целевое поле</target></trans-unit>
+      <trans-unit id="ignoreColumn" datatype="html"><source>Ignore</source><target state="final">Игнорировать</target></trans-unit>
+      <trans-unit id="itemFields" datatype="html"><source>Item</source><target state="final">Предмет</target></trans-unit>
+      <trans-unit id="importManufacturer" datatype="html"><source>Model manufacturer</source><target state="final">Производитель модели</target></trans-unit>
+      <trans-unit id="importModelNumber" datatype="html"><source>Model number</source><target state="final">Номер модели</target></trans-unit>
+      <trans-unit id="importArticleNumber" datatype="html"><source>Article number</source><target state="final">Артикул</target></trans-unit>
+      <trans-unit id="colourLabel" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
+      <trans-unit id="vehicleTypeLabel" datatype="html"><source>Vehicle type</source><target state="final">Тип транспорта</target></trans-unit>
+      <trans-unit id="importProductionDate" datatype="html"><source>Production date</source><target state="final">Дата производства</target></trans-unit>
+      <trans-unit id="descriptionLabel" datatype="html"><source>Description</source><target state="final">Описание</target></trans-unit>
+      <trans-unit id="importPrivateNotes" datatype="html"><source>Private notes</source><target state="final">Личные заметки</target></trans-unit>
+      <trans-unit id="importHoldingRole" datatype="html"><source>Holding role</source><target state="final">Роль хранения</target></trans-unit>
+      <trans-unit id="categoryLabel" datatype="html"><source>Category</source><target state="final">Категория</target></trans-unit>
+      <trans-unit id="acquisitionSection" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
+      <trans-unit id="importAcquisitionDate" datatype="html"><source>Acquisition date</source><target state="final">Дата приобретения</target></trans-unit>
+      <trans-unit id="importSellerName" datatype="html"><source>Seller</source><target state="final">Продавец</target></trans-unit>
+      <trans-unit id="priceLabel" datatype="html"><source>Price</source><target state="final">Цена</target></trans-unit>
+      <trans-unit id="acquisitionNotes" datatype="html"><source>Acquisition notes</source><target state="final">Заметки о приобретении</target></trans-unit>
+      <trans-unit id="packagingSection" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
+      <trans-unit id="importPackagingStatus" datatype="html"><source>Packaging status</source><target state="final">Статус упаковки</target></trans-unit>
+      <trans-unit id="packagingDescription" datatype="html"><source>Packaging description</source><target state="final">Описание упаковки</target></trans-unit>
+      <trans-unit id="packagingAcquired" datatype="html"><source>Packaging acquired date</source><target state="final">Дата приобретения упаковки</target></trans-unit>
+      <trans-unit id="packagingSeller" datatype="html"><source>Packaging seller</source><target state="final">Продавец упаковки</target></trans-unit>
+      <trans-unit id="packagingSource" datatype="html"><source>Packaging source</source><target state="final">Источник упаковки</target></trans-unit>
+      <trans-unit id="packagingPrice" datatype="html"><source>Packaging price</source><target state="final">Цена упаковки</target></trans-unit>
+      <trans-unit id="packagingCurrency" datatype="html"><source>Packaging currency</source><target state="final">Валюта цены упаковки</target></trans-unit>
+      <trans-unit id="packagingNotes" datatype="html"><source>Packaging notes</source><target state="final">Заметки об упаковке</target></trans-unit>
+      <trans-unit id="customCharacteristics" datatype="html"><source>Custom characteristics</source><target state="final">Пользовательские характеристики</target></trans-unit>
+      <trans-unit id="newImportCharacteristic" datatype="html"><source>New characteristic…</source><target state="final">Новая характеристика…</target></trans-unit>
+      <trans-unit id="characteristicName" datatype="html"><source>Characteristic name</source><target state="final">Название характеристики</target></trans-unit>
+      <trans-unit id="characteristicType" datatype="html"><source>Characteristic type</source><target state="final">Тип характеристики</target></trans-unit>
+      <trans-unit id="characteristicTypeText" datatype="html"><source>Text</source><target state="final">Текст</target></trans-unit>
+      <trans-unit id="characteristicTypeNumber" datatype="html"><source> Number </source><target state="final"> Число </target></trans-unit>
+      <trans-unit id="characteristicTypeBoolean" datatype="html"><source> Yes / no </source><target state="final"> Да / нет </target></trans-unit>
+      <trans-unit id="characteristicTypeDate" datatype="html"><source> Historical date </source><target state="final"> Историческая дата </target></trans-unit>
+      <trans-unit id="characteristicTypeSelect" datatype="html"><source> One option </source><target state="final"> Один вариант </target></trans-unit>
+      <trans-unit id="characteristicTypeMultiSelect" datatype="html"><source> Multiple options </source><target state="final"> Несколько вариантов </target></trans-unit>
+      <trans-unit id="characteristicOptions" datatype="html"><source>Allowed options</source><target state="final">Допустимые варианты</target></trans-unit>
+      <trans-unit id="importCharacteristicOptionsPlaceholder" datatype="html"><source>One option per line or separated by semicolons</source><target state="final">Один вариант на строку или через точку с запятой</target></trans-unit>
+      <trans-unit id="defaultCurrency" datatype="html"><source>Default currency (optional)</source><target state="final">Валюта по умолчанию (необязательно)</target></trans-unit>
+      <trans-unit id="defaultAcquisitionType" datatype="html"><source>Default acquisition type</source><target state="final">Тип приобретения по умолчанию</target></trans-unit>
+      <trans-unit id="purchaseType" datatype="html"><source>Purchase</source><target state="final">Покупка</target></trans-unit>
+      <trans-unit id="giftType" datatype="html"><source>Gift</source><target state="final">Подарок</target></trans-unit>
+      <trans-unit id="exchangeType" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
+      <trans-unit id="inheritanceType" datatype="html"><source>Inheritance</source><target state="final">Наследство</target></trans-unit>
+      <trans-unit id="otherType" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="defaultPackagingStatus" datatype="html"><source>Default packaging status</source><target state="final">Статус упаковки по умолчанию</target></trans-unit>
+      <trans-unit id="noDefault" datatype="html"><source>No default</source><target state="final">Без значения по умолчанию</target></trans-unit>
+      <trans-unit id="importPackagingNone" datatype="html"><source>Absent</source><target state="final">Отсутствует</target></trans-unit>
+      <trans-unit id="skipInvalidRows" datatype="html"><source>Explicitly skip rows with blocking errors</source><target state="final">Явно пропустить строки с блокирующими ошибками</target></trans-unit>
+      <trans-unit id="categoryValueMapping" datatype="html"><source>Category value mapping</source><target state="final">Сопоставление значений категории</target></trans-unit>
+      <trans-unit id="categoryValueMappingHelp" datatype="html"><source> Each source value needs an explicit existing or new category. </source><target state="final"> Для каждого исходного значения нужно явно выбрать существующую или новую категорию. </target></trans-unit>
+      <trans-unit id="chooseCategory" datatype="html"><source>Choose…</source><target state="final">Выберите…</target></trans-unit>
+      <trans-unit id="createNewCategory" datatype="html"><source>Create new category</source><target state="final">Создать новую категорию</target></trans-unit>
+      <trans-unit id="buildPreview" datatype="html"><source> Build a new preview </source><target state="final"> Создать новый предпросмотр </target></trans-unit>
+      <trans-unit id="reviewPreview" datatype="html"><source>Review source → normalized preview</source><target state="final">Проверьте исходные и нормализованные данные</target></trans-unit>
+      <trans-unit id="reviewPreviewHelp" datatype="html"><source> This frozen preview is the only snapshot that can be applied. Mapping changes invalidate approval. </source><target state="final"> Применить можно только этот зафиксированный предпросмотр. Изменение сопоставления отменяет подтверждение. </target></trans-unit>
+      <trans-unit id="sourceRows" datatype="html"><source>Source rows</source><target state="final">Исходные строки</target></trans-unit>
+      <trans-unit id="readyRows" datatype="html"><source>Ready</source><target state="final">Готово</target></trans-unit>
+      <trans-unit id="warningRows" datatype="html"><source>Warnings</source><target state="final">Предупреждения</target></trans-unit>
+      <trans-unit id="errorRows" datatype="html"><source>Errors</source><target state="final">Ошибки</target></trans-unit>
+      <trans-unit id="skippedRows" datatype="html"><source>Skipped</source><target state="final">Пропущено</target></trans-unit>
+      <trans-unit id="embeddedMediaIgnored" datatype="html"><source> Embedded workbook images were detected and intentionally ignored as item media. </source><target state="final"> В таблице обнаружены встроенные изображения; они намеренно не импортируются как фотографии предметов. </target></trans-unit>
+      <trans-unit id="rowLabel" datatype="html"><source>Row <x id="INTERPOLATION" equiv-text="{{ row.source_row_number }}"/></source><target state="final">Строка <x id="INTERPOLATION" equiv-text="{{ row.source_row_number }}"/></target></trans-unit>
+      <trans-unit id="sourceValues" datatype="html"><source>Source</source><target state="final">Исходные данные</target></trans-unit>
+      <trans-unit id="normalizedValues" datatype="html"><source>Normalized</source><target state="final">Нормализованные данные</target></trans-unit>
+      <trans-unit id="previewReviewed" datatype="html"><source> I reviewed this exact preview and want to create these physical items. </source><target state="final"> Я проверил именно этот предпросмотр и хочу создать эти физические предметы. </target></trans-unit>
+      <trans-unit id="approveApply" datatype="html"><source> Approve and apply once </source><target state="final"> Подтвердить и применить один раз </target></trans-unit>
+      <trans-unit id="fixPreviewErrors" datatype="html"><source> Resolve blocking rows, map category values, or explicitly choose to skip invalid rows, then build a new preview. </source><target state="final"> Исправьте блокирующие строки, сопоставьте категории или явно разрешите пропуск ошибочных строк, затем создайте новый предпросмотр. </target></trans-unit>
+      <trans-unit id="importComplete" datatype="html"><source>Import completed</source><target state="final">Импорт завершён</target></trans-unit>
+      <trans-unit id="importCompleteHelp" datatype="html"><source> The approved snapshot was applied exactly once in one database transaction. </source><target state="final"> Подтверждённый снимок применён ровно один раз в одной транзакции базы данных. </target></trans-unit>
+      <trans-unit id="itemsCreated" datatype="html"><source>Items created: <x id="INTERPOLATION" equiv-text="{{ job.summary[&apos;applied&apos;] }}"/></source><target state="final">Создано предметов: <x id="INTERPOLATION" equiv-text="{{ job.summary[&apos;applied&apos;] }}"/></target></trans-unit>
+      <trans-unit id="categoriesCreated" datatype="html"><source>Categories created</source><target state="final">Создано категорий</target></trans-unit>
+      <trans-unit id="characteristicsCreated" datatype="html"><source>Custom characteristics created</source><target state="final">Создано пользовательских характеристик</target></trans-unit>
+      <trans-unit id="columnsIgnored" datatype="html"><source>Columns ignored</source><target state="final">Пропущено столбцов</target></trans-unit>
+      <trans-unit id="createPortableExport" datatype="html"><source>Create portable export</source><target state="final">Создать переносимый экспорт</target></trans-unit>
+      <trans-unit id="createPortableExportHelp" datatype="html"><source> A private ZIP contains a versioned manifest, structured XLSX, and original accepted photos. Generated files expire after 24 hours. </source><target state="final"> Приватный ZIP содержит версионированный манифест, структурированный XLSX и оригиналы принятых фотографий. Файл удаляется через 24 часа. </target></trans-unit>
+      <trans-unit id="exportScope" datatype="html"><source>Export scope</source><target state="final">Объём экспорта</target></trans-unit>
+      <trans-unit id="allCollectionsWishlist" datatype="html"><source>All collections and Wishlist</source><target state="final">Все коллекции и список желаний</target></trans-unit>
+      <trans-unit id="oneCollection" datatype="html"><source>One collection (Wishlist excluded)</source><target state="final">Одна коллекция (без списка желаний)</target></trans-unit>
+      <trans-unit id="collectionLabel" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="startExport" datatype="html"><source> Start background export </source><target state="final"> Запустить фоновый экспорт </target></trans-unit>
+      <trans-unit id="exportJobsEyebrow" datatype="html"><source>Private archives</source><target state="final">Приватные архивы</target></trans-unit>
+      <trans-unit id="recentExports" datatype="html"><source>Recent exports</source><target state="final">Недавние экспорты</target></trans-unit>
+      <trans-unit id="noExports" datatype="html"><source>No export jobs yet.</source><target state="final">Заданий экспорта пока нет.</target></trans-unit>
+      <trans-unit id="allDataExport" datatype="html"><source>All data</source><target state="final">Все данные</target></trans-unit>
+      <trans-unit id="expiresAt" datatype="html"><source>Expires <x id="INTERPOLATION" equiv-text="{{ job.expires_at }}"/></source><target state="final">Доступен до <x id="INTERPOLATION" equiv-text="{{ job.expires_at }}"/></target></trans-unit>
+      <trans-unit id="downloadZip" datatype="html"><source> Download ZIP </source><target state="final"> Скачать ZIP </target></trans-unit>
+      <trans-unit id="statusRunning" datatype="html"><source>Preparing</source><target state="final">Подготовка</target></trans-unit>
+      <trans-unit id="transferCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
+      <trans-unit id="xlsxOnlyError" datatype="html"><source>Choose an Excel .xlsx workbook.</source><target state="final">Выберите таблицу Excel в формате .xlsx.</target></trans-unit>
+      <trans-unit id="importUploading" datatype="html"><source>Uploading workbook to private quarantine…</source><target state="final">Таблица загружается в приватный карантин…</target></trans-unit>
+      <trans-unit id="importQueued" datatype="html"><source>Workbook queued for safe background parsing.</source><target state="final">Таблица поставлена в очередь безопасного фонового разбора.</target></trans-unit>
+      <trans-unit id="importUploadError" datatype="html"><source>Workbook upload could not be completed.</source><target state="final">Не удалось завершить загрузку таблицы.</target></trans-unit>
+      <trans-unit id="customField" datatype="html"><source>Custom field</source><target state="final">Пользовательское поле</target></trans-unit>
+      <trans-unit id="customDefinitionRequired" datatype="html"><source>Name and configure every new custom characteristic.</source><target state="final">Укажите название и настройте каждую новую пользовательскую характеристику.</target></trans-unit>
+      <trans-unit id="nameMappingRequired" datatype="html"><source>Map one column to Item name.</source><target state="final">Сопоставьте один столбец с названием предмета.</target></trans-unit>
+      <trans-unit id="previewQueued" datatype="html"><source>Preview queued. No items have been created yet.</source><target state="final">Предпросмотр поставлен в очередь. Предметы ещё не созданы.</target></trans-unit>
+      <trans-unit id="mappingSaveError" datatype="html"><source>Could not save this mapping.</source><target state="final">Не удалось сохранить сопоставление.</target></trans-unit>
+      <trans-unit id="importApplying" datatype="html"><source>Approved snapshot is applying atomically.</source><target state="final">Подтверждённый снимок применяется атомарно.</target></trans-unit>
+      <trans-unit id="applyImportError" datatype="html"><source>This preview could not be approved or applied.</source><target state="final">Не удалось подтвердить или применить этот предпросмотр.</target></trans-unit>
+      <trans-unit id="exportQueued" datatype="html"><source>Portable export queued in the background.</source><target state="final">Переносимый экспорт поставлен в фоновую очередь.</target></trans-unit>
+      <trans-unit id="exportCreateError" datatype="html"><source>Could not start the export.</source><target state="final">Не удалось запустить экспорт.</target></trans-unit>
+      <trans-unit id="exportDownloadError" datatype="html"><source>Export download is not available.</source><target state="final">Скачивание экспорта недоступно.</target></trans-unit>
+      <trans-unit id="statusAwaitingUpload" datatype="html"><source>Awaiting upload</source><target state="final">Ожидает загрузки</target></trans-unit>
+      <trans-unit id="statusUploaded" datatype="html"><source>Uploaded</source><target state="final">Загружено</target></trans-unit>
+      <trans-unit id="statusParsing" datatype="html"><source>Parsing safely</source><target state="final">Безопасный разбор</target></trans-unit>
+      <trans-unit id="statusMappingRequired" datatype="html"><source>Mapping required</source><target state="final">Нужно сопоставление</target></trans-unit>
+      <trans-unit id="statusPreviewing" datatype="html"><source>Building preview</source><target state="final">Создание предпросмотра</target></trans-unit>
+      <trans-unit id="statusReadyApply" datatype="html"><source>Ready for review</source><target state="final">Готово к проверке</target></trans-unit>
+      <trans-unit id="statusApplying" datatype="html"><source>Applying</source><target state="final">Применение</target></trans-unit>
+      <trans-unit id="statusCompleted" datatype="html"><source>Completed</source><target state="final">Завершено</target></trans-unit>
+      <trans-unit id="statusQueued" datatype="html"><source>Queued</source><target state="final">В очереди</target></trans-unit>
+      <trans-unit id="statusReady" datatype="html"><source>Ready to download</source><target state="final">Готово к скачиванию</target></trans-unit>
+      <trans-unit id="statusFailed" datatype="html"><source>Failed</source><target state="final">Ошибка</target></trans-unit>
+      <trans-unit id="statusExpired" datatype="html"><source>Expired</source><target state="final">Срок истёк</target></trans-unit>
+      <trans-unit id="issueFormula" datatype="html"><source>Formula cell was not executed or imported.</source><target state="final">Ячейка с формулой не вычислялась и не импортировалась.</target></trans-unit>
+      <trans-unit id="issueNameRequired" datatype="html"><source>Item name is required.</source><target state="final">Требуется название предмета.</target></trans-unit>
+      <trans-unit id="issueDate" datatype="html"><source>Date needs a different mapping or source value.</source><target state="final">Для даты нужно другое сопоставление или исходное значение.</target></trans-unit>
+      <trans-unit id="issueCategory" datatype="html"><source>Category value needs an explicit choice.</source><target state="final">Для значения категории нужен явный выбор.</target></trans-unit>
+      <trans-unit id="issueCurrency" datatype="html"><source>Currency is required with a price.</source><target state="final">Вместе с ценой требуется валюта.</target></trans-unit>
+      <trans-unit id="issueBlank" datatype="html"><source>Blank row was skipped.</source><target state="final">Пустая строка пропущена.</target></trans-unit>
+      <trans-unit id="issueDefaultCurrency" datatype="html"><source>Default currency was applied.</source><target state="final">Применена валюта по умолчанию.</target></trans-unit>
+      <trans-unit id="issuePackagingDefault" datatype="html"><source>Default packaging status was applied.</source><target state="final">Применён статус упаковки по умолчанию.</target></trans-unit>
+      <trans-unit id="issueApproximateDate" datatype="html"><source>Approximate date text was preserved.</source><target state="final">Приблизительный текст даты сохранён.</target></trans-unit>
+      <trans-unit id="rowReady" datatype="html"><source>Ready</source><target state="final">Готово</target></trans-unit>
+      <trans-unit id="rowWarning" datatype="html"><source>Warning</source><target state="final">Предупреждение</target></trans-unit>
+      <trans-unit id="rowError" datatype="html"><source>Error</source><target state="final">Ошибка</target></trans-unit>
+      <trans-unit id="rowSkipped" datatype="html"><source>Skipped</source><target state="final">Пропущено</target></trans-unit>
+      <trans-unit id="errorNotXlsx" datatype="html"><source>The file is not a valid .xlsx workbook.</source><target state="final">Файл не является корректной таблицей .xlsx.</target></trans-unit>
+      <trans-unit id="errorActiveContent" datatype="html"><source>Macros or external workbook links are not accepted.</source><target state="final">Макросы и внешние ссылки на другие таблицы не принимаются.</target></trans-unit>
+      <trans-unit id="errorImportSize" datatype="html"><source>The workbook exceeds the upload limit.</source><target state="final">Размер таблицы превышает ограничение.</target></trans-unit>
+      <trans-unit id="errorImportRows" datatype="html"><source>The workbook has too many rows.</source><target state="final">В таблице слишком много строк.</target></trans-unit>
+      <trans-unit id="errorImportColumns" datatype="html"><source>The workbook has too many columns.</source><target state="final">В таблице слишком много столбцов.</target></trans-unit>
+      <trans-unit id="errorImportCompression" datatype="html"><source>The workbook archive has an unsafe compression ratio.</source><target state="final">Архив таблицы имеет небезопасную степень сжатия.</target></trans-unit>
+      <trans-unit id="errorImportExpanded" datatype="html"><source>The workbook expands beyond the safe processing limit.</source><target state="final">Таблица распаковывается за пределы безопасного лимита обработки.</target></trans-unit>
+      <trans-unit id="errorImportExpandedText" datatype="html"><source>The workbook repeats too much expanded cell text.</source><target state="final">Таблица содержит слишком большой объём повторяющегося развёрнутого текста.</target></trans-unit>
+      <trans-unit id="errorImportMembers" datatype="html"><source>The workbook contains too many internal files.</source><target state="final">Таблица содержит слишком много внутренних файлов.</target></trans-unit>
+      <trans-unit id="errorImportSheets" datatype="html"><source>The workbook contains too many worksheets.</source><target state="final">Таблица содержит слишком много листов.</target></trans-unit>
+      <trans-unit id="errorImportCells" datatype="html"><source>The workbook contains too many cells.</source><target state="final">Таблица содержит слишком много ячеек.</target></trans-unit>
+      <trans-unit id="errorImportCellText" datatype="html"><source>A workbook cell exceeds the safe text limit.</source><target state="final">Текст одной из ячеек превышает безопасный лимит.</target></trans-unit>
+      <trans-unit id="errorImportMalformed" datatype="html"><source>The workbook is malformed or unsupported.</source><target state="final">Таблица повреждена или не поддерживается.</target></trans-unit>
+      <trans-unit id="errorImportUnsafeArchive" datatype="html"><source>The workbook archive structure is unsafe.</source><target state="final">Структура архива таблицы небезопасна.</target></trans-unit>
+      <trans-unit id="errorOriginalMissing" datatype="html"><source>An expected original photo is missing; no incomplete export was published.</source><target state="final">Ожидаемый оригинал фотографии отсутствует; неполный экспорт не опубликован.</target></trans-unit>
+      <trans-unit id="importStatusError" datatype="html"><source>Could not refresh import status.</source><target state="final">Не удалось обновить статус импорта.</target></trans-unit>
+      <trans-unit id="exportStatusError" datatype="html"><source>Could not refresh export status.</source><target state="final">Не удалось обновить статус экспорта.</target></trans-unit>
     </body>
   </file>
 </xliff>

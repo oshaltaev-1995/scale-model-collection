@@ -63,7 +63,7 @@ The final reverse proxy is open. It must provide:
 - safe client-IP handling from explicitly trusted proxies only;
 - access logs that omit secrets and signed query strings.
 
-The maximum accepted image input is 20 MiB; proxy configuration must allow the required protocol overhead without silently expanding the application limit. Import/export limits are configured separately and documented.
+The maximum accepted image input is 20 MiB; proxy configuration must allow the required protocol overhead without silently expanding the application limit. Phase 6 workbooks also have a 20 MiB input limit, but are uploaded directly by a scoped signed object-storage grant, so the current reverse proxy does not receive that body. If routing changes, proxy/API/worker limits must be reconciled before deployment. Import archive and export generation limits are listed in `PHASE6_IMPORT_EXPORT.md` and `.env.example`.
 
 ## 6. Frontend, Backend, and Worker
 
@@ -77,7 +77,7 @@ Expose versioned API routes plus liveness/readiness. Validate all required envir
 
 ### Worker
 
-Run email, media processing, export generation, import follow-up, purge, and other durable background work. Worker failure must not take down the API. The implemented collection-item purge handler locks the owner-scoped deletion generation, refuses early execution, and treats restored/stale/already-purged work as an idempotent no-op.
+Run email, media processing, export generation, import parsing/preview/application/expiry, purge, and other durable background work. Worker failure must not take down the API. Phase 6 handlers stream object data through bounded temporary files, renew leases during long work, reject stale mapping/application generations, and keep database operations idempotent. The implemented collection-item purge handler locks the owner-scoped deletion generation, refuses early execution, and treats restored/stale/already-purged work as an idempotent no-op.
 
 Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim transactions, renewable leases, fencing/ownership checks, bounded retries/backoff, terminal `dead` state, and idempotent handlers. Operational tooling must inspect dead work and safely retry eligible jobs.
 
@@ -106,6 +106,8 @@ Use a private S3-compatible provider through an application-owned adapter:
 The final S3 provider and geography remain open. Portable export includes original accepted photos.
 
 Local/CI runs Garage 2.3 on loopback as a maintained S3-compatibility target. It must not be copied into production configuration by implication. The application currently uses 300-second upload grants, 60-second read grants, and 24-hour stale-upload expiry. Processing writes retained originals plus versioned WebP derivatives; durable deletion jobs and the existing item-purge generation own remote cleanup. Monitor `process_media`, `expire_media_upload`, and `delete_media_objects` retry/dead states before external beta.
+
+Phase 6 adds `imports/{owner}/{job}/source.xlsx` and `exports/{owner}/{job}/collection-export.zip` namespaces. Import sources/frozen previews expire after 7 days; a completed import retains only its non-sensitive summary after cleanup. Generated exports expire 24 hours after becoming ready. Monitor `parse_import`, `preview_import`, `apply_import`, `generate_export`, and their expiry jobs. Capacity planning must include the configured 5 GiB maximum total original-photo input per export plus temporary worker disk headroom; this is an operational ceiling, not a promise that every VPS can safely generate that size without measurement.
 
 ## 9. Transactional Email
 

@@ -23,3 +23,8 @@ Phase 4 adds `20260823_0004_phase4_private_media.py`. It preserves all earlier r
 introduces private item-media/derivative metadata, processing state, quota/primary invariants,
 and cleanup bookkeeping. Image bytes remain in private object storage. It adds no wishlist,
 import/export execution, analytics, catalogue, AI, billing, marketplace, or community data.
+
+Phase 5 adds `20260823_0005_phase5_wishlist.py`. It preserves all earlier revisions and adds
+only the user-scoped wishlist aggregate, optional target collection, exact desired-price pair,
+and one-to-one fulfilment provenance. It adds no import/export, analytics aggregates,
+catalogue, AI, billing, marketplace, or community data.

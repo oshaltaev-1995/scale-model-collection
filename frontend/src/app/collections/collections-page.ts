@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import {
@@ -19,6 +19,7 @@ import {
 })
 export class CollectionsPage implements OnInit {
   private readonly api = inject(CollectionService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<CollectionItem[]>([]);
@@ -53,6 +54,15 @@ export class CollectionsPage implements OnInit {
   protected newCharacteristicOptions = '';
 
   ngOnInit(): void {
+    const requestedSection = this.route.snapshot.queryParamMap.get('section');
+    if (
+      ['collection', 'duplicate', 'former', 'archive', 'deleted'].includes(requestedSection ?? '')
+    ) {
+      this.section.set(
+        requestedSection as 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted',
+      );
+    }
+    this.showQuickAdd.set(this.route.snapshot.queryParamMap.get('quickAdd') === '1');
     this.loadCollections();
   }
 

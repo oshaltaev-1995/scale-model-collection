@@ -1,0 +1,97 @@
+<section class="daily-home">
+  <header>
+    <p class="eyebrow" i18n="@@dailyWorkspace">Daily workspace</p>
+    <h1 i18n="@@homeTitle">Home</h1>
+    <p i18n="@@homeIntro">
+      Find an item, continue documenting your collection, or record something you want.
+    </p>
+  </header>
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+  <div class="quick-actions">
+    <a class="primary" routerLink="/collections" [queryParams]="{ quickAdd: 1 }" i18n="@@quickAdd"
+      >Quick Add</a
+    >
+    <a routerLink="/wishlist" i18n="@@wishlistAdd">Add wanted model</a>
+  </div>
+  <section class="collection-summary">
+    <div>
+      <h2 i18n="@@defaultCollection">Default collection</h2>
+      @if (defaultCollection(); as collection) {
+        <a routerLink="/collections">{{ collection.name }} ★</a>
+        <p>
+          <span i18n="@@defaultCuratedCount">Collection</span>: {{ collection.item_count }} ·
+          <span i18n="@@duplicates">Duplicates</span>: {{ collection.duplicate_count }}
+        </p>
+      }
+    </div>
+    <nav aria-label="Daily views" i18n-aria-label="@@dailyViews">
+      <a
+        routerLink="/collections"
+        [queryParams]="{ section: 'collection' }"
+        i18n="@@currentCollectionNav"
+        >Current Collection</a
+      >
+      <a routerLink="/collections" [queryParams]="{ section: 'duplicate' }" i18n="@@duplicates"
+        >Duplicates</a
+      >
+      <a routerLink="/collections" [queryParams]="{ section: 'former' }" i18n="@@formerItems"
+        >Former Items</a
+      >
+      <a routerLink="/collections" [queryParams]="{ section: 'archive' }" i18n="@@archiveTab"
+        >Archive</a
+      >
+      <a routerLink="/collections" [queryParams]="{ section: 'deleted' }" i18n="@@recentlyDeleted"
+        >Recently Deleted</a
+      >
+    </nav>
+  </section>
+  <section>
+    <div class="section-heading">
+      <div>
+        <h2 i18n="@@personalSearchTitle">Search all your collections</h2>
+        <p i18n="@@recentItemsHelp">With no search term, recently updated items appear first.</p>
+      </div>
+    </div>
+    <form class="search" (ngSubmit)="search()">
+      <label class="sr-only" for="personal-search" i18n="@@personalSearchTitle"
+        >Search all your collections</label
+      >
+      <input
+        id="personal-search"
+        name="personalSearch"
+        [(ngModel)]="query"
+        placeholder="Name, maker, model, article or private notes"
+        i18n-placeholder="@@personalSearchPlaceholder"
+      />
+      <button type="submit" i18n="@@searchAction">Search</button>
+    </form>
+    @if (results().length === 0) {
+      <div class="empty">
+        <p i18n="@@personalSearchEmpty">No matching items in your collections.</p>
+      </div>
+    }
+    <div class="result-grid">
+      @for (item of results(); track item.id) {
+        <a class="result" [routerLink]="['/items', item.id]">
+          @if (item.primary_thumbnail_url) {
+            <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+          } @else {
+            <div class="placeholder" aria-hidden="true">◇</div>
+          }
+          <div>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.collection_name }} · {{ context(item) }}</p>
+            @if (item.model_manufacturer || item.scale) {
+              <small
+                >{{ item.model_manufacturer }}{{ item.model_manufacturer && item.scale ? ' · ' : ''
+                }}{{ item.scale }}</small
+              >
+            }
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+</section>

@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0 through 4 are complete. Phase 5 daily collection use and wishlist is the next separately reviewed implementation boundary.
+Phases 0 through 5 are complete. Phase 6 XLSX import and portable export is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -119,6 +119,12 @@ Valuation errors are voided/superseded. Current valuation is selected per curren
 ### Future catalogue
 
 Post-MVP, an item may optionally reference one `CatalogRelease`. The link is nullable, removable, and non-authoritative over personal data. MVP creates no catalogue table, foreign key, migration, API, job, or UI.
+
+### Wishlist and daily read models
+
+`WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a same-owner one-result fulfilment link. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item.
+
+The daily home uses existing collection counts and bounded owner-scoped PostgreSQL item search ordered from canonical timestamps. Search returns explicit collection/state context and joins the Phase 4 primary thumbnail in the same query. No recent-item table, global event log, analytics aggregate, external index, Wishlist media, or catalogue dependency is introduced. See `PHASE5_DAILY_USE_WISHLIST.md`.
 
 ## 7. Authoritative Transactions
 
@@ -240,7 +246,7 @@ Required coverage includes:
 
 Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
 
-Phases 0–4 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Phases 0–5 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 

@@ -34,7 +34,7 @@ records the basis for controls adopted in the source-of-truth documents.
 
 ## Current Product State
 
-Phases 0 through 4 are implemented. Phase 5 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
+Phases 0 through 5 are implemented. Phase 6 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
 
 Do not expand an approved phase into a larger application implementation.
 
@@ -172,6 +172,6 @@ For every task that changes the repository:
 
 ## Current Recommended Repository Task
 
-The next recommended task is Phase 5 — Daily Collection Use and Wishlist — as a separately reviewed slice. Do not begin it automatically from Phase 4. Preserve the implemented private-media boundary and keep wishlist conversion transactional and tenant scoped.
+The next recommended task is Phase 6 — XLSX Import and Portable Export — as a separately reviewed slice. Do not begin it automatically from Phase 5. Preserve Wishlist conversion provenance, retain legitimate duplicate-looking rows, and keep import approval/application and export generation idempotent and tenant scoped.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

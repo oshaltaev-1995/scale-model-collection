@@ -55,6 +55,12 @@ class HoldingRole(StrEnum):
     DUPLICATE = "duplicate"
 
 
+class WishlistPriority(StrEnum):
+    LOW = "low"
+    NORMAL = "normal"
+    HIGH = "high"
+
+
 class DispositionKind(StrEnum):
     SALE = "sale"
     EXCHANGE = "exchange"
@@ -299,6 +305,60 @@ class CollectionItem(TimestampMixin, Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class WishlistItem(TimestampMixin, Base):
+    __tablename__ = "wishlist_items"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["fulfilled_collection_item_id", "user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint("priority IN ('low', 'normal', 'high')", name="ck_wishlist_priority"),
+        CheckConstraint("maximum_price IS NULL OR maximum_price >= 0", name="ck_wishlist_price"),
+        CheckConstraint(
+            "(maximum_price IS NULL) = (currency IS NULL)", name="ck_wishlist_money_pair"
+        ),
+        CheckConstraint("currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_wishlist_currency"),
+        CheckConstraint(
+            "(fulfilled_at IS NULL) = (fulfilled_collection_item_id IS NULL)",
+            name="ck_wishlist_fulfilled_link",
+        ),
+        CheckConstraint(
+            "fulfilled_at IS NULL OR dismissed_at IS NULL", name="ck_wishlist_single_terminal_state"
+        ),
+        UniqueConstraint(
+            "fulfilled_collection_item_id", name="uq_wishlist_fulfilled_collection_item"
+        ),
+        Index("ix_wishlist_owner_state", "user_id", "fulfilled_at", "dismissed_at", "deleted_at"),
+        Index("ix_wishlist_owner_priority", "user_id", "priority", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    name: Mapped[str] = mapped_column(String(240), nullable=False)
+    manufacturer: Mapped[str | None] = mapped_column(String(160))
+    model_number: Mapped[str | None] = mapped_column(String(100))
+    article_number: Mapped[str | None] = mapped_column(String(100))
+    scale: Mapped[str | None] = mapped_column(String(32))
+    desired_variant: Mapped[str | None] = mapped_column(String(500))
+    desired_condition: Mapped[str | None] = mapped_column(String(100))
+    maximum_price: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+    currency: Mapped[str | None] = mapped_column(String(3))
+    priority: Mapped[str] = mapped_column(
+        String(16), default=WishlistPriority.NORMAL, nullable=False
+    )
+    notes: Mapped[str | None] = mapped_column(Text)
+    target_collection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("collections.id", ondelete="SET NULL")
+    )
+    fulfilled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    fulfilled_collection_item_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    dismissed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Acquisition(TimestampMixin, Base):

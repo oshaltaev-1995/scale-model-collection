@@ -185,6 +185,67 @@ export interface TimelineEntry {
   created_at: string;
 }
 
+export type WishlistPriority = 'low' | 'normal' | 'high';
+export type WishlistState = 'active' | 'fulfilled' | 'dismissed';
+
+export interface WishlistItem {
+  id: string;
+  name: string;
+  manufacturer: string | null;
+  model_number: string | null;
+  article_number: string | null;
+  scale: string | null;
+  desired_variant: string | null;
+  desired_condition: string | null;
+  maximum_price: string | null;
+  currency: string | null;
+  priority: WishlistPriority;
+  notes: string | null;
+  target_collection_id: string | null;
+  state: WishlistState;
+  fulfilled_at: string | null;
+  fulfilled_collection_item_id: string | null;
+  dismissed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WishlistPageResult {
+  items: WishlistItem[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export interface WishlistConversion {
+  wishlist: WishlistItem;
+  collection_item: CollectionItem;
+  already_fulfilled: boolean;
+}
+
+export interface PersonalSearchResult {
+  id: string;
+  collection_id: string;
+  collection_name: string;
+  name: string;
+  model_manufacturer: string | null;
+  model_number: string | null;
+  article_number: string | null;
+  scale: string | null;
+  holding_role: 'collection' | 'duplicate';
+  lifecycle_status: string;
+  archived_at: string | null;
+  primary_thumbnail_url: string | null;
+  primary_thumbnail_expires_at: string | null;
+}
+
+export interface PersonalSearchPage {
+  items: PersonalSearchResult[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CollectionService {
   private readonly apiBase = inject(API_BASE_URL);
@@ -485,5 +546,58 @@ export class CollectionService {
 
   deleteMedia(mediaId: string): Observable<void> {
     return this.http.delete<void>(`${this.apiBase}/media/${mediaId}`);
+  }
+
+  listWishlist(input: {
+    state: WishlistState;
+    q?: string;
+    priority?: WishlistPriority;
+    target_collection_id?: string;
+    scale?: string;
+    page?: number;
+  }): Observable<WishlistPageResult> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(input)) {
+      if (value !== undefined && value !== '') params = params.set(key, String(value));
+    }
+    return this.http.get<WishlistPageResult>(`${this.apiBase}/wishlist`, { params });
+  }
+
+  createWishlist(input: Record<string, unknown>): Observable<WishlistItem> {
+    return this.http.post<WishlistItem>(`${this.apiBase}/wishlist`, input);
+  }
+
+  updateWishlist(id: string, input: Record<string, unknown>): Observable<WishlistItem> {
+    return this.http.patch<WishlistItem>(`${this.apiBase}/wishlist/${id}`, input);
+  }
+
+  dismissWishlist(id: string): Observable<WishlistItem> {
+    return this.http.post<WishlistItem>(`${this.apiBase}/wishlist/${id}/dismiss`, {});
+  }
+
+  reactivateWishlist(id: string): Observable<WishlistItem> {
+    return this.http.post<WishlistItem>(`${this.apiBase}/wishlist/${id}/reactivate`, {});
+  }
+
+  deleteWishlist(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/wishlist/${id}`);
+  }
+
+  convertWishlist(id: string, input: Record<string, unknown>): Observable<WishlistConversion> {
+    return this.http.post<WishlistConversion>(`${this.apiBase}/wishlist/${id}/convert`, input);
+  }
+
+  personalSearch(input: {
+    q?: string;
+    view?: 'all' | 'current' | 'former' | 'archive';
+    role?: 'collection' | 'duplicate';
+    page?: number;
+    page_size?: number;
+  }): Observable<PersonalSearchPage> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(input)) {
+      if (value !== undefined && value !== '') params = params.set(key, String(value));
+    }
+    return this.http.get<PersonalSearchPage>(`${this.apiBase}/search/items`, { params });
   }
 }

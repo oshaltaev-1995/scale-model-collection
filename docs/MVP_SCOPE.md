@@ -88,8 +88,12 @@ MVP quality means:
 
 ### Wishlist
 
-- create, edit, remove, and convert wishlist items;
-- atomic/idempotent conversion to the selected or default collection.
+- separate user-scoped desired-item aggregate, never a `CollectionItem` lifecycle state;
+- name-only creation; optional identity, desired variant/condition, private notes, low/normal/high priority, exact maximum price/currency, and preferred target collection;
+- active, fulfilled, and dismissed views plus dismissal/reactivation;
+- atomic/idempotent conversion to a selected, still-valid preferred, or default owned collection;
+- curated/duplicate role selection and optional user-confirmed actual acquisition;
+- fulfilment provenance retained; desired price/condition/variant are not silently copied as actual facts.
 
 ### Search, filter, sort, table, and gallery
 
@@ -257,4 +261,4 @@ At minimum, automated or documented acceptance verifies:
 
 ## 8. Scope Control
 
-Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–4 are complete; each later phase still requires explicit review and approval.
+Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–5 are complete; each later phase still requires explicit review and approval.

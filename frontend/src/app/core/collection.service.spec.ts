@@ -167,4 +167,50 @@ describe('CollectionService', () => {
     expect(deletion.request.method).toBe('DELETE');
     deletion.flush(null);
   });
+
+  it('uses separate Wishlist state and transactional conversion endpoints', () => {
+    service.listWishlist({ state: 'active', priority: 'high', q: 'tram' }).subscribe();
+    const list = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/wishlist' &&
+        candidate.params.get('state') === 'active' &&
+        candidate.params.get('priority') === 'high' &&
+        candidate.params.get('q') === 'tram',
+    );
+    expect(list.request.method).toBe('GET');
+    list.flush({ items: [], page: 1, page_size: 24, total: 0 });
+
+    service
+      .convertWishlist('wish-a', {
+        target_collection_id: 'collection-a',
+        holding_role: 'duplicate',
+        acquisition: null,
+      })
+      .subscribe();
+    const conversion = http.expectOne('/api/v1/wishlist/wish-a/convert');
+    expect(conversion.request.body).toEqual({
+      target_collection_id: 'collection-a',
+      holding_role: 'duplicate',
+      acquisition: null,
+    });
+    conversion.flush({});
+
+    service.dismissWishlist('wish-a').subscribe();
+    const dismiss = http.expectOne('/api/v1/wishlist/wish-a/dismiss');
+    expect(dismiss.request.method).toBe('POST');
+    dismiss.flush({});
+  });
+
+  it('uses bounded tenant personal search with collection context', () => {
+    service.personalSearch({ q: 'bus', view: 'current', page_size: 12 }).subscribe();
+    const search = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/search/items' &&
+        candidate.params.get('q') === 'bus' &&
+        candidate.params.get('view') === 'current' &&
+        candidate.params.get('page_size') === '12',
+    );
+    expect(search.request.method).toBe('GET');
+    search.flush({ items: [], page: 1, page_size: 12, total: 0 });
+  });
 });

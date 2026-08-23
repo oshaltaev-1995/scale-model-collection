@@ -357,6 +357,85 @@
       <trans-unit id="mediaMakePrimary" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
       <trans-unit id="mediaDeletePhoto" datatype="html"><source>Delete photo</source><target state="final">Удалить фотографию</target></trans-unit>
       <trans-unit id="mediaPrimaryBadge" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
+      <trans-unit id="navHome" datatype="html"><source>Home</source><target state="final">Главная</target></trans-unit>
+      <trans-unit id="navWishlist" datatype="html"><source>Wishlist</source><target state="final">Список желаний</target></trans-unit>
+      <trans-unit id="dailyWorkspace" datatype="html"><source>Daily workspace</source><target state="final">Рабочая область</target></trans-unit>
+      <trans-unit id="homeTitle" datatype="html"><source>Home</source><target state="final">Главная</target></trans-unit>
+      <trans-unit id="homeIntro" datatype="html"><source> Find an item, continue documenting your collection, or record something you want. </source><target state="final"> Найдите модель, продолжите описывать коллекцию или запишите желаемую модель. </target></trans-unit>
+      <trans-unit id="defaultCollection" datatype="html"><source>Default collection</source><target state="final">Коллекция по умолчанию</target></trans-unit>
+      <trans-unit id="defaultCuratedCount" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="dailyViews" datatype="html"><source>Daily views</source><target state="final">Основные разделы</target></trans-unit>
+      <trans-unit id="currentCollectionNav" datatype="html"><source>Current Collection</source><target state="final">Текущая коллекция</target></trans-unit>
+      <trans-unit id="personalSearchTitle" datatype="html"><source>Search all your collections</source><target state="final">Поиск по всем коллекциям</target></trans-unit>
+      <trans-unit id="recentItemsHelp" datatype="html"><source>With no search term, recently updated items appear first.</source><target state="final">Без поискового запроса сначала показаны недавно изменённые модели.</target></trans-unit>
+      <trans-unit id="personalSearchPlaceholder" datatype="html"><source>Name, maker, model, article or private notes</source><target state="final">Название, производитель, модель, артикул или личные заметки</target></trans-unit>
+      <trans-unit id="personalSearchEmpty" datatype="html"><source>No matching items in your collections.</source><target state="final">В ваших коллекциях ничего не найдено.</target></trans-unit>
+      <trans-unit id="dailyCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
+      <trans-unit id="personalSearchError" datatype="html"><source>Could not search your items.</source><target state="final">Не удалось выполнить поиск по моделям.</target></trans-unit>
+      <trans-unit id="wishlistEyebrow" datatype="html"><source>Pre-ownership planning</source><target state="final">Планирование до приобретения</target></trans-unit>
+      <trans-unit id="wishlistTitle" datatype="html"><source>Wishlist</source><target state="final">Список желаний</target></trans-unit>
+      <trans-unit id="wishlistPrivacy" datatype="html"><source>Desired models are private and separate from owned items.</source><target state="final">Желаемые модели видны только вам и отделены от принадлежащих вам предметов.</target></trans-unit>
+      <trans-unit id="wishlistAdd" datatype="html"><source>Add wanted model</source><target state="final">Добавить желаемую модель</target></trans-unit>
+      <trans-unit id="wishlistStateTabs" datatype="html"><source>Wishlist states</source><target state="final">Состояния списка желаний</target></trans-unit>
+      <trans-unit id="wishlistActive" datatype="html"><source>Active Wishlist</source><target state="final">Активные</target></trans-unit>
+      <trans-unit id="wishlistFulfilled" datatype="html"><source>Fulfilled</source><target state="final">Приобретённые</target></trans-unit>
+      <trans-unit id="wishlistDismissed" datatype="html"><source>Dismissed</source><target state="final">Больше не нужны</target></trans-unit>
+      <trans-unit id="wishlistSearch" datatype="html"><source>Search Wishlist</source><target state="final">Поиск в списке желаний</target></trans-unit>
+      <trans-unit id="wishlistSearchPlaceholder" datatype="html"><source>Name, maker, article or notes</source><target state="final">Название, производитель, артикул или заметки</target></trans-unit>
+      <trans-unit id="priority" datatype="html"><source>Priority</source><target state="final">Приоритет</target></trans-unit>
+      <trans-unit id="allPriorities" datatype="html"><source>All priorities</source><target state="final">Все приоритеты</target></trans-unit>
+      <trans-unit id="priorityHigh" datatype="html"><source>High</source><target state="final">Высокий</target></trans-unit>
+      <trans-unit id="priorityNormal" datatype="html"><source>Normal</source><target state="final">Обычный</target></trans-unit>
+      <trans-unit id="priorityLow" datatype="html"><source>Low</source><target state="final">Низкий</target></trans-unit>
+      <trans-unit id="allCollections" datatype="html"><source>All collections</source><target state="final">Все коллекции</target></trans-unit>
+      <trans-unit id="applyWishlistFilters" datatype="html"><source>Apply</source><target state="final">Применить</target></trans-unit>
+      <trans-unit id="wishlistEmpty" datatype="html"><source>No Wishlist items in this view</source><target state="final">В этом разделе списка желаний пока пусто</target></trans-unit>
+      <trans-unit id="scaleLabel" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="desiredVariant" datatype="html"><source>Desired variant</source><target state="final">Желаемый вариант</target></trans-unit>
+      <trans-unit id="maximumPrice" datatype="html"><source>Maximum price</source><target state="final">Максимальная цена</target></trans-unit>
+      <trans-unit id="editAction" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
+      <trans-unit id="convertToCollection" datatype="html"><source> Acquired — convert </source><target state="final"> Приобретено — добавить в коллекцию </target></trans-unit>
+      <trans-unit id="noLongerWanted" datatype="html"><source> No longer wanted </source><target state="final"> Больше не нужно </target></trans-unit>
+      <trans-unit id="removeAction" datatype="html"><source> Remove </source><target state="final"> Удалить </target></trans-unit>
+      <trans-unit id="reactivateWishlist" datatype="html"><source> Reactivate </source><target state="final"> Вернуть в активные </target></trans-unit>
+      <trans-unit id="openAcquiredItem" datatype="html"><source>Open acquired item</source><target state="final">Открыть приобретённую модель</target></trans-unit>
+      <trans-unit id="closeDialog" datatype="html"><source>Close</source><target state="final">Закрыть</target></trans-unit>
+      <trans-unit id="wishlistEditTitle" datatype="html"><source>Edit Wishlist item</source><target state="final">Изменить желаемую модель</target></trans-unit>
+      <trans-unit id="wishlistCreateTitle" datatype="html"><source>Add to Wishlist</source><target state="final">Добавить в список желаний</target></trans-unit>
+      <trans-unit id="itemName" datatype="html"><source>Item name</source><target state="final">Название модели</target></trans-unit>
+      <trans-unit id="manufacturerLabel" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="desiredCondition" datatype="html"><source>Desired condition</source><target state="final">Желаемое состояние</target></trans-unit>
+      <trans-unit id="targetCollectionOptional" datatype="html"><source>Target collection (optional)</source><target state="final">Целевая коллекция (необязательно)</target></trans-unit>
+      <trans-unit id="notDecided" datatype="html"><source>Not decided</source><target state="final">Не выбрана</target></trans-unit>
+      <trans-unit id="notesLabel" datatype="html"><source>Notes</source><target state="final">Заметки</target></trans-unit>
+      <trans-unit id="cancelAction" datatype="html"><source>Cancel</source><target state="final">Отмена</target></trans-unit>
+      <trans-unit id="saveAction" datatype="html"><source>Save</source><target state="final">Сохранить</target></trans-unit>
+      <trans-unit id="convertWishlistEyebrow" datatype="html"><source>Wishlist → owned item</source><target state="final">Список желаний → приобретённая модель</target></trans-unit>
+      <trans-unit id="conversionMappingNotice" datatype="html"><source> Maximum price, desired condition and desired variant are not copied as actual acquisition facts. </source><target state="final"> Максимальная цена, желаемое состояние и желаемый вариант не копируются как факты приобретения. </target></trans-unit>
+      <trans-unit id="holdingRole" datatype="html"><source>Holding role</source><target state="final">Роль хранения</target></trans-unit>
+      <trans-unit id="curatedCollectionRole" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="duplicateRole" datatype="html"><source>Duplicate / reserve</source><target state="final">Дубликат / резерв</target></trans-unit>
+      <trans-unit id="actualCondition" datatype="html"><source>Actual condition (optional)</source><target state="final">Фактическое состояние (необязательно)</target></trans-unit>
+      <trans-unit id="recordActualAcquisition" datatype="html"><source>Record actual acquisition details</source><target state="final">Записать фактические сведения о приобретении</target></trans-unit>
+      <trans-unit id="actualAcquisition" datatype="html"><source>Actual acquisition</source><target state="final">Фактическое приобретение</target></trans-unit>
+      <trans-unit id="otherValue" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="conversionAcquisitionDate" datatype="html"><source>Date (optional)</source><target state="final">Дата (необязательно)</target></trans-unit>
+      <trans-unit id="datePrecision" datatype="html"><source>Date precision</source><target state="final">Точность даты</target></trans-unit>
+      <trans-unit id="precisionExact" datatype="html"><source>Exact day</source><target state="final">Точный день</target></trans-unit>
+      <trans-unit id="precisionApproximate" datatype="html"><source>Approximate</source><target state="final">Приблизительно</target></trans-unit>
+      <trans-unit id="dateDisplayText" datatype="html"><source>Display text</source><target state="final">Отображаемый текст</target></trans-unit>
+      <trans-unit id="sellerName" datatype="html"><source>Seller / source person</source><target state="final">Продавец / передавший человек</target></trans-unit>
+      <trans-unit id="sourceLabel" datatype="html"><source>Source</source><target state="final">Источник</target></trans-unit>
+      <trans-unit id="actualPrice" datatype="html"><source>Actual price</source><target state="final">Фактическая цена</target></trans-unit>
+      <trans-unit id="confirmConversion" datatype="html"><source> Create owned item </source><target state="final"> Создать приобретённую модель </target></trans-unit>
+      <trans-unit id="wishlistCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
+      <trans-unit id="wishlistLoadError" datatype="html"><source>Could not load Wishlist.</source><target state="final">Не удалось загрузить список желаний.</target></trans-unit>
+      <trans-unit id="wishlistMoneyPairError" datatype="html"><source>Maximum price and currency must be entered together.</source><target state="final">Максимальную цену и валюту нужно указать вместе.</target></trans-unit>
+      <trans-unit id="wishlistSaveError" datatype="html"><source>Could not save Wishlist item.</source><target state="final">Не удалось сохранить желаемую модель.</target></trans-unit>
+      <trans-unit id="wishlistDeleteConfirm" datatype="html"><source>Remove this Wishlist item?</source><target state="final">Удалить эту модель из списка желаний?</target></trans-unit>
+      <trans-unit id="actualMoneyPairError" datatype="html"><source>Actual price and currency must be entered together.</source><target state="final">Фактическую цену и валюту нужно указать вместе.</target></trans-unit>
+      <trans-unit id="approximateDisplayRequired" datatype="html"><source>Approximate dates need collector-friendly display text.</source><target state="final">Для приблизительной даты нужен понятный отображаемый текст.</target></trans-unit>
+      <trans-unit id="wishlistConvertError" datatype="html"><source>Could not convert this item.</source><target state="final">Не удалось добавить приобретённую модель в коллекцию.</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -1,0 +1,277 @@
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+
+import {
+  CollectionService,
+  CollectionSummary,
+  WishlistItem,
+  WishlistPriority,
+  WishlistState,
+} from '../core/collection.service';
+
+@Component({
+  imports: [FormsModule, RouterLink],
+  selector: 'app-wishlist-page',
+  styleUrl: './wishlist-page.scss',
+  templateUrl: './wishlist-page.html',
+})
+export class WishlistPage implements OnInit {
+  private readonly api = inject(CollectionService);
+  private readonly router = inject(Router);
+  protected readonly collections = signal<CollectionSummary[]>([]);
+  protected readonly items = signal<WishlistItem[]>([]);
+  protected readonly state = signal<WishlistState>('active');
+  protected readonly loading = signal(false);
+  protected readonly error = signal('');
+  protected readonly total = signal(0);
+  protected readonly showForm = signal(false);
+  protected readonly editingId = signal<string | null>(null);
+  protected readonly converting = signal<WishlistItem | null>(null);
+  protected search = '';
+  protected priorityFilter: '' | WishlistPriority = '';
+  protected targetFilter = '';
+  protected name = '';
+  protected manufacturer = '';
+  protected modelNumber = '';
+  protected articleNumber = '';
+  protected scale = '';
+  protected desiredVariant = '';
+  protected desiredCondition = '';
+  protected maximumPrice: number | null = null;
+  protected currency = '';
+  protected priority: WishlistPriority = 'normal';
+  protected notes = '';
+  protected targetCollectionId = '';
+  protected conversionCollectionId = '';
+  protected conversionRole: 'collection' | 'duplicate' = 'collection';
+  protected actualCondition = '';
+  protected recordAcquisition = false;
+  protected acquisitionType = 'purchase';
+  protected acquisitionDate = '';
+  protected acquisitionPrecision = 'exact_day';
+  protected acquisitionDisplay = '';
+  protected sellerName = '';
+  protected source = '';
+  protected actualPrice: number | null = null;
+  protected actualCurrency = '';
+  protected acquisitionNotes = '';
+
+  ngOnInit(): void {
+    this.api.listCollections().subscribe({
+      next: (rows) => this.collections.set(rows),
+      error: () =>
+        this.error.set($localize`:@@wishlistCollectionsError:Could not load collections.`),
+    });
+    this.load();
+  }
+
+  protected chooseState(state: WishlistState): void {
+    this.state.set(state);
+    this.load();
+  }
+
+  protected load(): void {
+    this.loading.set(true);
+    this.error.set('');
+    this.api
+      .listWishlist({
+        state: this.state(),
+        q: this.search,
+        priority: this.priorityFilter || undefined,
+        target_collection_id: this.targetFilter || undefined,
+      })
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.items.set(result.items);
+          this.total.set(result.total);
+        },
+        error: () => this.error.set($localize`:@@wishlistLoadError:Could not load Wishlist.`),
+      });
+  }
+
+  protected newItem(): void {
+    this.resetForm();
+    this.showForm.set(true);
+  }
+
+  protected edit(item: WishlistItem): void {
+    this.editingId.set(item.id);
+    this.name = item.name;
+    this.manufacturer = item.manufacturer ?? '';
+    this.modelNumber = item.model_number ?? '';
+    this.articleNumber = item.article_number ?? '';
+    this.scale = item.scale ?? '';
+    this.desiredVariant = item.desired_variant ?? '';
+    this.desiredCondition = item.desired_condition ?? '';
+    this.maximumPrice = item.maximum_price === null ? null : Number(item.maximum_price);
+    this.currency = item.currency ?? '';
+    this.priority = item.priority;
+    this.notes = item.notes ?? '';
+    this.targetCollectionId = item.target_collection_id ?? '';
+    this.showForm.set(true);
+  }
+
+  protected save(): void {
+    if (!this.name.trim()) return;
+    if ((this.maximumPrice === null) !== !this.currency.trim()) {
+      this.error.set(
+        $localize`:@@wishlistMoneyPairError:Maximum price and currency must be entered together.`,
+      );
+      return;
+    }
+    const input: Record<string, unknown> = {
+      name: this.name,
+      manufacturer: this.manufacturer || null,
+      model_number: this.modelNumber || null,
+      article_number: this.articleNumber || null,
+      scale: this.scale || null,
+      desired_variant: this.desiredVariant || null,
+      desired_condition: this.desiredCondition || null,
+      maximum_price: this.maximumPrice,
+      currency: this.currency || null,
+      priority: this.priority,
+      notes: this.notes || null,
+      target_collection_id: this.targetCollectionId || null,
+    };
+    const request = this.editingId()
+      ? this.api.updateWishlist(this.editingId()!, input)
+      : this.api.createWishlist(input);
+    this.loading.set(true);
+    request.pipe(finalize(() => this.loading.set(false))).subscribe({
+      next: () => {
+        this.showForm.set(false);
+        this.resetForm();
+        this.load();
+      },
+      error: () => this.error.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
+    });
+  }
+
+  protected dismiss(item: WishlistItem): void {
+    this.api.dismissWishlist(item.id).subscribe(() => this.load());
+  }
+
+  protected reactivate(item: WishlistItem): void {
+    this.api.reactivateWishlist(item.id).subscribe(() => this.load());
+  }
+
+  protected remove(item: WishlistItem): void {
+    if (!globalThis.confirm($localize`:@@wishlistDeleteConfirm:Remove this Wishlist item?`)) return;
+    this.api.deleteWishlist(item.id).subscribe(() => this.load());
+  }
+
+  protected startConversion(item: WishlistItem): void {
+    const defaultCollection = this.collections().find((row) => row.is_default);
+    const preferred = this.collections().find((row) => row.id === item.target_collection_id);
+    this.conversionCollectionId =
+      preferred?.id ?? defaultCollection?.id ?? this.collections()[0]?.id ?? '';
+    this.conversionRole = 'collection';
+    this.actualCondition = '';
+    this.recordAcquisition = false;
+    this.acquisitionType = 'purchase';
+    this.acquisitionDate = '';
+    this.acquisitionPrecision = 'exact_day';
+    this.acquisitionDisplay = '';
+    this.sellerName = '';
+    this.source = '';
+    this.actualPrice = null;
+    this.actualCurrency = '';
+    this.acquisitionNotes = '';
+    this.converting.set(item);
+  }
+
+  protected convert(): void {
+    const item = this.converting();
+    if (!item || !this.conversionCollectionId) return;
+    if (this.recordAcquisition && (this.actualPrice === null) !== !this.actualCurrency.trim()) {
+      this.error.set(
+        $localize`:@@actualMoneyPairError:Actual price and currency must be entered together.`,
+      );
+      return;
+    }
+    if (
+      this.recordAcquisition &&
+      this.acquisitionDate &&
+      this.acquisitionPrecision === 'approximate' &&
+      !this.acquisitionDisplay.trim()
+    ) {
+      this.error.set(
+        $localize`:@@approximateDisplayRequired:Approximate dates need collector-friendly display text.`,
+      );
+      return;
+    }
+    const input: Record<string, unknown> = {
+      target_collection_id: this.conversionCollectionId,
+      holding_role: this.conversionRole,
+      condition: this.actualCondition || null,
+      acquisition: null,
+    };
+    if (this.recordAcquisition) {
+      input['acquisition'] = {
+        acquisition_type: this.acquisitionType,
+        date: this.acquisitionDate
+          ? {
+              start: this.acquisitionDate,
+              end: null,
+              precision: this.acquisitionPrecision,
+              display_text: this.acquisitionDisplay || null,
+            }
+          : null,
+        seller_name: this.sellerName || null,
+        source: this.source || null,
+        price: this.actualPrice,
+        currency: this.actualCurrency || null,
+        notes: this.acquisitionNotes || null,
+      };
+    }
+    this.loading.set(true);
+    this.api
+      .convertWishlist(item.id, input)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.converting.set(null);
+          void this.router.navigate(['/items', result.collection_item.id]);
+        },
+        error: () =>
+          this.error.set($localize`:@@wishlistConvertError:Could not convert this item.`),
+      });
+  }
+
+  protected priorityLabel(value: WishlistPriority): string {
+    return {
+      low: $localize`:@@priorityLow:Low`,
+      normal: $localize`:@@priorityNormal:Normal`,
+      high: $localize`:@@priorityHigh:High`,
+    }[value];
+  }
+
+  protected collectionName(id: string | null): string | null {
+    return this.collections().find((row) => row.id === id)?.name ?? null;
+  }
+
+  protected formTitle(): string {
+    return this.editingId()
+      ? $localize`:@@wishlistEditTitle:Edit Wishlist item`
+      : $localize`:@@wishlistCreateTitle:Add to Wishlist`;
+  }
+
+  private resetForm(): void {
+    this.editingId.set(null);
+    this.name = '';
+    this.manufacturer = '';
+    this.modelNumber = '';
+    this.articleNumber = '';
+    this.scale = '';
+    this.desiredVariant = '';
+    this.desiredCondition = '';
+    this.maximumPrice = null;
+    this.currency = '';
+    this.priority = 'normal';
+    this.notes = '';
+    this.targetCollectionId = '';
+  }
+}

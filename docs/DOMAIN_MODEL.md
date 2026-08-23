@@ -433,17 +433,32 @@ WishlistItem
   id
   user_id
   name
-  desired_collection_id
   manufacturer
-  scale_id
-  vehicle_type_id
+  model_number
+  article_number
+  scale
+  desired_variant
+  desired_condition
+  maximum_price
+  currency
+  priority                 low | normal | high
   notes
+  target_collection_id     nullable preference
+  fulfilled_at
+  fulfilled_collection_item_id
+  dismissed_at
+  deleted_at
   created_at
-  converted_collection_item_id
-  converted_at
+  updated_at
 ```
 
-Conversion is atomic and idempotent: it creates one `CollectionItem`, records the link, and uses the selected target or current default collection.
+Only `name` is required; all other entry fields are optional and priority defaults to `normal`. Wishlist is user scoped rather than permanently collection scoped. `target_collection_id` means preferred collection if acquired. It may be absent and must reference an owned collection when supplied; deletion of that collection clears the preference rather than corrupting Wishlist history.
+
+State is derived: active has neither fulfilment nor dismissal timestamp; fulfilled has both `fulfilled_at` and one same-owner `fulfilled_collection_item_id`; dismissed has only `dismissed_at`. Fulfilled and dismissed are mutually exclusive. Dismissed entries can reactivate. Fulfilled provenance remains and cannot be reopened or removed until its owned item is separately resolved through existing correction/archive/delete rules.
+
+`maximum_price` is a private desired ceiling, uses exact decimal plus required currency, and is never an acquisition price. Wishlist has no media or catalogue persistence in MVP.
+
+Conversion is atomic and idempotent: lock the active Wishlist item, resolve an explicit/still-valid preferred/default owned collection, create one owned `CollectionItem` with selected `holding_role`, optionally create a user-confirmed `Acquisition`, record the fulfilment link, and commit. Safe automatic mapping is limited to name, manufacturer → model manufacturer, model number, article number, and scale. Desired variant, desired condition, and maximum price do not become actual item/acquisition facts automatically.
 
 ## 17. ImportJob
 
@@ -596,7 +611,7 @@ Archive requires a terminal lifecycle and changes only visibility state; unarchi
 
 ### Convert wishlist
 
-Lock the wishlist item, resolve target/default collection, create one owned collection-role item, record the conversion link, and commit atomically.
+Lock the owner-scoped active wishlist item, resolve an explicit target, still-valid preferred target, or default owned collection, create one owned item with the confirmed `collection | duplicate` role, optionally create a confirmed actual acquisition, record the one fulfilment link, audit, and commit atomically. A repeated successful request returns the existing linked item. Dismissed entries cannot convert. A failure rolls back every inserted/updated record.
 
 ### Apply import
 
@@ -626,6 +641,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
 20. Disposition does not auto-archive; archive accepts only terminal lifecycle states.
 21. Voiding the active disposition restores `owned`, the prior holding role, and clears archive.
 22. Current valuation excludes voided and superseded rows and is selected per currency.
+23. Wishlist is separate from ownership; its only required field is name and it has no lifecycle/catalogue/media dependency.
+24. Wishlist maximum price always has currency and never becomes actual acquisition price automatically.
+25. Wishlist fulfilment has exactly one same-owner linked item, is mutually exclusive with dismissal, and conversion creates at most one item under retry/concurrency.
 
 ## 24. Remaining Domain Decisions
 

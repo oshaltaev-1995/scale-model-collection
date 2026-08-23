@@ -12,6 +12,7 @@ from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
 from scale_model_collection.api.media import router as media_router
+from scale_model_collection.api.wishlist import router as wishlist_router
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.logging import configure_logging
@@ -73,4 +74,5 @@ def create_app(
     app.include_router(collections_router)
     app.include_router(history_router)
     app.include_router(media_router)
+    app.include_router(wishlist_router)
     return app

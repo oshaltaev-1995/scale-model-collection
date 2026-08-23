@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2, 3, and 4 were implemented on 2026-08-23. Phase 5 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 5 were implemented on 2026-08-23. Phase 6 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -286,6 +286,8 @@ Phases 1–3 complete; S3 adapter contract ready (final provider may remain conf
 
 ## 9. Phase 5 — Daily Collection Use and Wishlist
 
+**Status: complete on 2026-08-23.** Implementation details, field mapping, correction boundary, and validation are in `PHASE5_DAILY_USE_WISHLIST.md`.
+
 ### Dependencies
 
 Phases 2–4 complete; taxonomy policy resolved.
@@ -419,4 +421,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review, execute **Phase 5 — Daily Collection Use and Wishlist** as a separately reviewed task. Implement only the Phase 5 milestone: focused daily navigation/detail polish, wishlist persistence and state transitions, transactional wishlist-to-owned conversion, tenant isolation, RU/EN, and responsive workflows. Preserve the Phase 4 private-media invariants and stop before Phase 6 import/export.
+After owner review, execute **Phase 6 — XLSX Import and Portable Export** as a separately reviewed task. Implement only the Phase 6 milestone: quarantined XLSX ingestion, conservative mapping/preview, immutable exactly-once approval/application, and background multi-collection ZIP export with original photos. Use privacy-safe synthetic fixtures based on `DATASET_OBSERVATIONS.md`, preserve legitimate duplicate-looking rows and Wishlist/item semantics, and stop before Phase 7 analytics.

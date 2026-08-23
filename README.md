@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–4 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, and provider-neutral private photos. Phase 4 adds exact-key signed uploads, quarantine validation, retained originals, WebP derivatives, durable cleanup/purge integration, a responsive EN/RU item gallery, and primary thumbnails on collection cards. The final production S3 provider remains open.
+Phases 0–5 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, and a separate Wishlist. Phase 5 adds active/fulfilled/dismissed Wishlist workflows, locked transactional conversion to either curated or duplicate ownership, daily navigation, and tenant-safe personal search across collections. The final production S3 provider remains open.
 
 ## Quick start with Docker
 
@@ -87,6 +87,10 @@ state, and the purge-job boundary without media or any later-phase persistence. 
 Phase 4 migration `20260823_0004` adds private item media and derivative metadata. It uses
 the existing PostgreSQL durable worker for quarantine processing, expiry, photo cleanup, and
 item-purge integration. See [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md).
+Phase 5 migration `20260823_0005` adds the separate user-scoped Wishlist aggregate and
+one-result fulfilment provenance. It adds daily home/personal search without analytics
+aggregates or later-phase persistence. See
+[`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md).
 
 ## Repository map
 
@@ -114,6 +118,7 @@ Start documentation review with:
 - [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md)
 - [`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md)
 - [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md)
+- [`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

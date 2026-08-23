@@ -65,7 +65,7 @@ There are no state-changing `GET` endpoints. Missing/mismatched CSRF tokens or o
 - Storage keys, job payloads, imports, exports, media grants, and admin support operations are owner-scoped.
 - Repository/query abstractions should require owner context instead of relying on callers to remember it.
 
-Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. Phase 3 applies the same composite owner/item boundary to valuations, dispositions, and custom events; every history, archive, delete, restore, and timeline query also carries the authenticated owner predicate. Default switching and lifecycle corrections lock their authoritative rows, and tenant tests cover direct and nested foreign identifiers.
+Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. Phase 3 applies the same composite owner/item boundary to valuations, dispositions, and custom events; every history, archive, delete, restore, and timeline query also carries the authenticated owner predicate. Phase 5 keeps Wishlist user scoped, validates every target collection against the current owner, requires a same-owner fulfilment link, and locks conversion so retries/tabs cannot create a second item. Personal search always carries the owner predicate and excludes soft-deleted records. Default switching and lifecycle corrections lock their authoritative rows, and tenant tests cover direct and nested foreign identifiers.
 - PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
 Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.
@@ -147,6 +147,7 @@ Brevo is preferred but final provider/sending domain remain open. Email is sent 
 - Secrets come from environment/secret management, never source control or frontend bundles.
 - Separate secrets by environment and role; rotate documented credentials.
 - Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
+- Wishlist maximum price and conversion acquisition data are private; conversion audits store identifiers/action only, never desired/actual prices, notes, seller, or source.
 - Audit important account disable, session revocation, admin, correction, deletion/recovery, import/export, and job-retry actions.
 - Audit records identify actor, target, action, resource, time, and request/correlation ID without becoming a copy of private content.
 

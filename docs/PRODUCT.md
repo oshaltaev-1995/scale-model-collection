@@ -90,7 +90,9 @@ The timeline is a read model assembled from authoritative records:
 
 ### WishlistItem
 
-A wishlist entry is a desired model, not an owned physical item. Conversion creates a `CollectionItem` in the default collection unless the user chooses another target.
+A wishlist entry is a desired model, not an owned physical item or lifecycle state. Only its name is required. Manufacturer/model/article/scale, desired variant/condition, private notes, low/normal/high priority, maximum desired price/currency, and a preferred target collection are optional. The target is a preference and may remain undecided.
+
+Wishlist state is active, fulfilled, or dismissed. Fulfilment remains as provenance and links to exactly one created `CollectionItem`. Conversion is transactional and idempotent, uses a selected/still-valid preferred/default owned collection, and lets the user choose curated or duplicate holding role. Desired price, desired condition, and desired variant never become actual acquisition facts without separate confirmation.
 
 ### Future catalogue relationship
 

@@ -1,11 +1,13 @@
 @if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a class="brand" routerLink="/collections" i18n="Application name|Brand shown in the header">
+      <a class="brand" routerLink="/home" i18n="Application name|Brand shown in the header">
         Scale Model Collection
       </a>
       <nav aria-label="Workspace" i18n-aria-label="@@workspaceNavigation">
+        <a routerLink="/home" i18n="@@navHome">Home</a>
         <a routerLink="/collections" i18n="@@navCollections">Collections</a>
+        <a routerLink="/wishlist" i18n="@@navWishlist">Wishlist</a>
         <a routerLink="/account" i18n="@@navAccount">Account</a>
       </nav>
       <div class="sidebar-footer">

@@ -171,17 +171,12 @@
     </section>
   }
 
-  <div
-    class="role-tabs"
-    role="tablist"
-    aria-label="Holding role"
-    i18n-aria-label="@@holdingRoleTabs"
-  >
+  <div class="role-tabs" role="tablist" aria-label="Item views" i18n-aria-label="@@itemViewTabs">
     <button
       type="button"
       role="tab"
-      [attr.aria-selected]="role() === 'collection'"
-      (click)="chooseRole('collection')"
+      [attr.aria-selected]="section() === 'collection'"
+      (click)="chooseSection('collection')"
     >
       <span i18n="@@currentCollection">Collection</span>
       <strong>{{ selected()?.item_count || 0 }}</strong>
@@ -189,11 +184,38 @@
     <button
       type="button"
       role="tab"
-      [attr.aria-selected]="role() === 'duplicate'"
-      (click)="chooseRole('duplicate')"
+      [attr.aria-selected]="section() === 'duplicate'"
+      (click)="chooseSection('duplicate')"
     >
       <span i18n="@@duplicates">Duplicates</span>
       <strong>{{ selected()?.duplicate_count || 0 }}</strong>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="section() === 'former'"
+      (click)="chooseSection('former')"
+      i18n="@@formerItems"
+    >
+      Former Items
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="section() === 'archive'"
+      (click)="chooseSection('archive')"
+      i18n="@@archiveTab"
+    >
+      Archive
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="section() === 'deleted'"
+      (click)="chooseSection('deleted')"
+      i18n="@@recentlyDeleted"
+    >
+      Recently Deleted
     </button>
   </div>
 
@@ -279,11 +301,18 @@
 
   @if (!loading() && items().length === 0) {
     <div class="empty">
-      <h2 i18n="@@emptyItemsTitle">No items here yet</h2>
-      <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
-      <button class="primary" type="button" (click)="showQuickAdd.set(true)" i18n="@@addFirstItem">
-        Add an item
-      </button>
+      <h2>{{ emptyTitle() }}</h2>
+      @if (section() === 'collection' || section() === 'duplicate') {
+        <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
+        <button
+          class="primary"
+          type="button"
+          (click)="showQuickAdd.set(true)"
+          i18n="@@addFirstItem"
+        >
+          Add an item
+        </button>
+      }
     </div>
   } @else if (view() === 'table') {
     <div class="table-wrap">
@@ -301,15 +330,43 @@
           @for (item of items(); track item.id) {
             <tr>
               <td>
-                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                @if (section() === 'deleted') {
+                  <strong>{{ item.name }}</strong>
+                } @else {
+                  <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                }
+                @if (section() === 'former' || section() === 'archive') {
+                  <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
+                }
               </td>
               <td>{{ item.model_manufacturer || '—' }}</td>
               <td>{{ item.scale || '—' }}</td>
               <td>{{ item.condition || '—' }}</td>
               <td>
-                <button type="button" (click)="move(item)">
-                  {{ moveLabel() }}
-                </button>
+                @switch (section()) {
+                  @case ('collection') {
+                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                  }
+                  @case ('duplicate') {
+                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                  }
+                  @case ('former') {
+                    <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                      Archive
+                    </button>
+                  }
+                  @case ('archive') {
+                    <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+                      Unarchive
+                    </button>
+                    <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
+                      Delete
+                    </button>
+                  }
+                  @case ('deleted') {
+                    <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+                  }
+                }
               </td>
             </tr>
           }
@@ -322,15 +379,32 @@
         <article class="item-card">
           <div class="photo-placeholder" aria-hidden="true">1:43</div>
           <h2>
-            <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+            @if (section() === 'deleted') {
+              {{ item.name }}
+            } @else {
+              <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+            }
           </h2>
           <p>
             {{ item.model_manufacturer || manufacturerFallback() }} ·
             {{ item.scale || scaleFallback() }}
           </p>
-          <button type="button" (click)="move(item)">
-            {{ moveLabel() }}
-          </button>
+          @if (section() === 'collection' || section() === 'duplicate') {
+            <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+          } @else if (section() === 'former') {
+            <p class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</p>
+            <button type="button" (click)="archive(item)" i18n="@@archiveAction">Archive</button>
+          } @else if (section() === 'archive') {
+            <p class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</p>
+            <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+              Unarchive
+            </button>
+            <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
+              Delete
+            </button>
+          } @else {
+            <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+          }
         </article>
       }
     </div>

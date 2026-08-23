@@ -55,6 +55,23 @@ class HoldingRole(StrEnum):
     DUPLICATE = "duplicate"
 
 
+class DispositionKind(StrEnum):
+    SALE = "sale"
+    EXCHANGE = "exchange"
+    GIFT = "gift"
+    LOST = "lost"
+
+
+class CustomEventType(StrEnum):
+    RESTORATION = "restoration"
+    REPAIR = "repair"
+    DEFECT = "defect"
+    REPLACED_PART = "replaced_part"
+    PROVENANCE = "provenance"
+    NOTE = "note"
+    OTHER = "other"
+
+
 class DatePrecision(StrEnum):
     EXACT_DAY = "exact_day"
     MONTH = "month"
@@ -211,8 +228,24 @@ class CollectionItem(TimestampMixin, Base):
             "OR production_end >= production_start",
             name="ck_collection_items_production_bounds",
         ),
+        CheckConstraint(
+            "archived_at IS NULL OR lifecycle_status <> 'owned'",
+            name="ck_collection_items_archive_terminal",
+        ),
+        CheckConstraint(
+            "(deleted_at IS NULL AND purge_after IS NULL) OR "
+            "(deleted_at IS NOT NULL AND purge_after IS NOT NULL AND archived_at IS NOT NULL)",
+            name="ck_collection_items_deletion_state",
+        ),
         Index("ix_collection_items_owner_collection", "owner_user_id", "collection_id"),
         Index("ix_collection_items_collection_role", "collection_id", "holding_role"),
+        Index(
+            "ix_collection_items_collection_state",
+            "collection_id",
+            "lifecycle_status",
+            "archived_at",
+            "deleted_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -242,6 +275,9 @@ class CollectionItem(TimestampMixin, Base):
     category_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     description: Mapped[str | None] = mapped_column(Text)
     private_notes: Mapped[str | None] = mapped_column(Text)
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Acquisition(TimestampMixin, Base):
@@ -359,6 +395,172 @@ class ItemCharacteristicValue(TimestampMixin, Base):
     collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     value_json: Mapped[object] = mapped_column(JSONB, nullable=False)
+
+
+class Valuation(Base):
+    __tablename__ = "valuations"
+    __table_args__ = (
+        UniqueConstraint("id", "collection_item_id", name="uq_valuations_id_item"),
+        UniqueConstraint("supersedes_valuation_id", name="uq_valuations_one_superseder"),
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["supersedes_valuation_id", "collection_item_id"],
+            ["valuations.id", "valuations.collection_item_id"],
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint("amount >= 0", name="ck_valuations_amount"),
+        CheckConstraint("currency ~ '^[A-Z]{3}$'", name="ck_valuations_currency"),
+        CheckConstraint(
+            "valued_precision IN ('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_valuations_date_precision",
+        ),
+        CheckConstraint(
+            "valued_end IS NULL OR valued_start IS NULL OR valued_end >= valued_start",
+            name="ck_valuations_date_bounds",
+        ),
+        CheckConstraint(
+            "(voided_at IS NULL AND void_reason IS NULL) OR "
+            "(voided_at IS NOT NULL AND void_reason IS NOT NULL)",
+            name="ck_valuations_void_state",
+        ),
+        Index(
+            "ix_valuations_item_current",
+            "collection_item_id",
+            "currency",
+            "valued_end",
+            "valued_start",
+            "created_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    valued_start: Mapped[date | None] = mapped_column(Date)
+    valued_end: Mapped[date | None] = mapped_column(Date)
+    valued_precision: Mapped[str] = mapped_column(String(20), nullable=False)
+    valued_display_text: Mapped[str | None] = mapped_column(String(160))
+    amount: Mapped[Decimal] = mapped_column(Numeric(20, 4), nullable=False)
+    currency: Mapped[str] = mapped_column(String(3), nullable=False)
+    source: Mapped[str | None] = mapped_column(String(300))
+    notes: Mapped[str | None] = mapped_column(Text)
+    supersedes_valuation_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    void_reason: Mapped[str | None] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP")
+    )
+
+
+class Disposition(TimestampMixin, Base):
+    __tablename__ = "dispositions"
+    __table_args__ = (
+        UniqueConstraint("id", "collection_item_id", name="uq_dispositions_id_item"),
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["correction_of_id", "collection_item_id"],
+            ["dispositions.id", "dispositions.collection_item_id"],
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint(
+            "kind IN ('sale', 'exchange', 'gift', 'lost')", name="ck_dispositions_kind"
+        ),
+        CheckConstraint(
+            "prior_holding_role IN ('collection', 'duplicate')",
+            name="ck_dispositions_prior_holding_role",
+        ),
+        CheckConstraint(
+            "occurred_precision IN "
+            "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_dispositions_date_precision",
+        ),
+        CheckConstraint(
+            "occurred_end IS NULL OR occurred_start IS NULL OR occurred_end >= occurred_start",
+            name="ck_dispositions_date_bounds",
+        ),
+        CheckConstraint("amount IS NULL OR amount >= 0", name="ck_dispositions_amount"),
+        CheckConstraint("(amount IS NULL) = (currency IS NULL)", name="ck_dispositions_money_pair"),
+        CheckConstraint(
+            "currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_dispositions_currency"
+        ),
+        CheckConstraint("kind = 'sale' OR amount IS NULL", name="ck_dispositions_sale_money_only"),
+        CheckConstraint(
+            "(voided_at IS NULL AND void_reason IS NULL) OR "
+            "(voided_at IS NOT NULL AND void_reason IS NOT NULL)",
+            name="ck_dispositions_void_state",
+        ),
+        Index(
+            "uq_dispositions_one_active_item",
+            "collection_item_id",
+            unique=True,
+            postgresql_where=text("voided_at IS NULL"),
+        ),
+        Index("ix_dispositions_item_date", "collection_item_id", "occurred_start", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    occurred_start: Mapped[date | None] = mapped_column(Date)
+    occurred_end: Mapped[date | None] = mapped_column(Date)
+    occurred_precision: Mapped[str] = mapped_column(String(20), nullable=False)
+    occurred_display_text: Mapped[str | None] = mapped_column(String(160))
+    amount: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
+    currency: Mapped[str | None] = mapped_column(String(3))
+    counterparty: Mapped[str | None] = mapped_column(String(300))
+    channel: Mapped[str | None] = mapped_column(String(200))
+    notes: Mapped[str | None] = mapped_column(Text)
+    prior_holding_role: Mapped[str] = mapped_column(String(20), nullable=False)
+    correction_of_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    void_reason: Mapped[str | None] = mapped_column(String(500))
+
+
+class CustomEvent(TimestampMixin, Base):
+    __tablename__ = "custom_events"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "event_type IN "
+            "('restoration', 'repair', 'defect', 'replaced_part', 'provenance', 'note', 'other')",
+            name="ck_custom_events_type",
+        ),
+        CheckConstraint(
+            "occurred_precision IN "
+            "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
+            name="ck_custom_events_date_precision",
+        ),
+        CheckConstraint(
+            "occurred_end IS NULL OR occurred_start IS NULL OR occurred_end >= occurred_start",
+            name="ck_custom_events_date_bounds",
+        ),
+        Index("ix_custom_events_item_date", "collection_item_id", "occurred_start", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(30), nullable=False)
+    occurred_start: Mapped[date | None] = mapped_column(Date)
+    occurred_end: Mapped[date | None] = mapped_column(Date)
+    occurred_precision: Mapped[str] = mapped_column(String(20), nullable=False)
+    occurred_display_text: Mapped[str | None] = mapped_column(String(160))
+    title: Mapped[str | None] = mapped_column(String(240))
+    notes: Mapped[str | None] = mapped_column(Text)
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Session(Base):

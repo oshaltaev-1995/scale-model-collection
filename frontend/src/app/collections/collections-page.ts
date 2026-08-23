@@ -25,7 +25,9 @@ export class CollectionsPage implements OnInit {
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly selectedId = signal('');
-  protected readonly role = signal<'collection' | 'duplicate'>('collection');
+  protected readonly section = signal<
+    'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'
+  >('collection');
   protected readonly view = signal<'table' | 'gallery'>('table');
   protected readonly loading = signal(false);
   protected readonly total = signal(0);
@@ -91,18 +93,23 @@ export class CollectionsPage implements OnInit {
     this.api.listDefinitions(id).subscribe((rows) => this.definitions.set(rows));
   }
 
-  protected chooseRole(role: 'collection' | 'duplicate'): void {
-    this.role.set(role);
+  protected chooseSection(
+    section: 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted',
+  ): void {
+    this.section.set(section);
     this.page.set(1);
     this.loadItems();
   }
 
   protected loadItems(): void {
     if (!this.selectedId()) return;
+    const section = this.section();
+    const isCurrent = section === 'collection' || section === 'duplicate';
     this.loading.set(true);
     this.api
       .listItems(this.selectedId(), {
-        role: this.role(),
+        view: isCurrent ? 'current' : section,
+        role: isCurrent ? section : undefined,
         q: this.search,
         sort_by: this.sortBy,
         condition: this.filterCondition,
@@ -225,9 +232,58 @@ export class CollectionsPage implements OnInit {
   }
 
   protected moveLabel(): string {
-    return this.role() === 'collection'
+    return this.section() === 'collection'
       ? $localize`:@@moveToDuplicates:Move to duplicates`
       : $localize`:@@moveToCollection:Move to collection`;
+  }
+
+  protected archive(item: CollectionItem): void {
+    if (!globalThis.confirm($localize`:@@archiveConfirm:Archive this former item?`)) return;
+    this.api.archiveItem(item.id).subscribe({
+      next: () => this.loadCollections(this.selectedId()),
+      error: () => this.error.set($localize`:@@archiveError:Could not archive the item.`),
+    });
+  }
+
+  protected unarchive(item: CollectionItem): void {
+    this.api.unarchiveItem(item.id).subscribe({
+      next: () => this.loadCollections(this.selectedId()),
+      error: () => this.error.set($localize`:@@unarchiveError:Could not unarchive the item.`),
+    });
+  }
+
+  protected softDelete(item: CollectionItem): void {
+    const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
+    if (!globalThis.confirm(message)) return;
+    this.api.softDeleteItem(item.id).subscribe({
+      next: () => this.loadCollections(this.selectedId()),
+      error: () => this.error.set($localize`:@@deleteItemError:Could not delete the item.`),
+    });
+  }
+
+  protected restore(item: CollectionItem): void {
+    this.api.restoreItem(item.id).subscribe({
+      next: () => this.loadCollections(this.selectedId()),
+      error: () => this.error.set($localize`:@@restoreItemError:Could not restore the item.`),
+    });
+  }
+
+  protected lifecycleLabel(value: string): string {
+    const labels: Record<string, string> = {
+      owned: $localize`:@@lifecycleOwned:Owned`,
+      sold: $localize`:@@lifecycleSold:Sold`,
+      exchanged: $localize`:@@lifecycleExchanged:Exchanged`,
+      gifted: $localize`:@@lifecycleGifted:Gifted`,
+      lost: $localize`:@@lifecycleLost:Lost`,
+    };
+    return labels[value] ?? value;
+  }
+
+  protected emptyTitle(): string {
+    if (this.section() === 'former') return $localize`:@@emptyFormer:No former items`;
+    if (this.section() === 'archive') return $localize`:@@emptyArchive:Archive is empty`;
+    if (this.section() === 'deleted') return $localize`:@@emptyDeleted:Nothing recently deleted`;
+    return $localize`:@@emptyItemsTitle:No items here yet`;
   }
 
   protected manufacturerFallback(): string {

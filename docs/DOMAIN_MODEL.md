@@ -178,9 +178,11 @@ Rules:
 - role change does not create an acquisition or ownership episode;
 - disposed items are historical and do not count as current curated/duplicate holdings;
 - archive never deletes dependent records;
+- disposition never sets `archived_at`; terminal items remain in Former Items until explicit archive;
+- only terminal lifecycle states may be archived, and unarchive clears only `archived_at`;
+- voiding the active disposition restores `owned`, restores its recorded prior holding role, and clears archive;
 - normal item deletion is archive-first, then soft delete, 30-day recovery, then asynchronous purge;
 - no automatic deletion occurs;
-- whether disposition automatically archives is unresolved in `OPEN_QUESTIONS.md`.
 
 ## 8. Reference Taxonomies
 
@@ -289,7 +291,8 @@ Rules:
 - valuation history is append-oriented;
 - an error is voided or superseded, not silently destroyed;
 - a superseding valuation is a new record and retains the link to the earlier record;
-- current valuation is the latest non-void record ordered first by valuation date/boundary, then by deterministic creation order (`created_at`, then identifier if needed);
+- a superseded valuation is ineligible to be current even though its history remains visible;
+- current valuation is selected independently per currency from the latest non-void, non-superseded record, ordered first by valuation date/boundary, then by deterministic creation order (`created_at`, then identifier if needed);
 - values in different currencies are never combined without an explicit FX source.
 
 ## 12. Disposition
@@ -303,17 +306,19 @@ Disposition
   occurred_end
   occurred_precision
   occurred_display_text
-  counterparty_or_source
+  counterparty
+  channel
   amount                  primarily sale proceeds; optional
   currency
   notes
+  prior_holding_role      collection | duplicate
   voided_at
   void_reason
   correction_of_id
   created_at
 ```
 
-A successful disposition atomically creates the authoritative record and changes lifecycle to the corresponding value. A wrong disposition uses an explicit void/correction operation that restores or reapplies a coherent lifecycle; direct lifecycle editing cannot bypass it.
+A successful disposition atomically creates the authoritative record and changes lifecycle to the corresponding value. It stores the prior holding role and does not archive the item. A wrong disposition uses an explicit void/correction operation that restores `owned`, restores that prior role, clears archive, and preserves the voided record; direct lifecycle editing cannot bypass it. At most one non-void disposition may exist for an ownership episode.
 
 One `CollectionItem` represents one ownership episode. Reacquisition may create a new item/episode in MVP; episode-linking is deferred.
 
@@ -337,7 +342,7 @@ CustomEvent
 
 `CustomEvent` exists only for history without a specialised authoritative entity. It must not duplicate acquisition, packaging, valuation, or disposition facts.
 
-The timeline is a query/read model assembled from `Acquisition`, `PackagingRecord`, non-void and visibly corrected `Valuation`/`Disposition` records as policy requires, and `CustomEvent`. It may label source type and correction status, but it is never independently mutable business truth. There is no authoritative derived `ItemEvent` table in MVP.
+The timeline is a query/read model assembled from `Acquisition`, `PackagingRecord`, `Valuation`, `Disposition`, and `CustomEvent`. It retains visible void/supersession status so corrections remain explainable. It may label source type and correction status, but it is never independently mutable business truth. There is no authoritative derived `ItemEvent` table in MVP.
 
 ## 14. Media
 
@@ -559,19 +564,19 @@ Require `owned`, change `collection` ↔ `duplicate`, optionally expose the audi
 
 ### Add or correct valuation
 
-Append a valuation. Correction creates a superseding record or explicitly voids the erroneous record. Recompute current valuation through the documented query order, not a mutable duplicate field.
+Append a valuation. Correction creates a superseding record or explicitly voids the erroneous record. Recompute current valuation independently per currency from non-void, non-superseded rows through the documented query order, not a mutable duplicate field.
 
 ### Dispose item
 
-Require `owned`, create the disposition, change lifecycle, and audit in one transaction. Enqueue external follow-up with an outbox/job record in the same transaction where needed. Do not create a duplicate derived timeline row.
+Require `owned`, preserve the current holding role on the disposition, create the disposition, change lifecycle, and audit in one transaction. Do not change archive state. Enqueue external follow-up with an outbox/job record in the same transaction where needed. Do not create a duplicate derived timeline row.
 
 ### Void/correct disposition
 
-Lock the item and active disposition, record the explicit correction, restore/apply a coherent lifecycle, and audit atomically.
+Lock the item and active disposition, record the explicit correction, restore `owned` plus the recorded prior holding role, clear archive, and audit atomically.
 
 ### Archive, restore, and delete
 
-Archive/restore changes only visibility state. A normal delete requires archive, starts the recovery window, and schedules an idempotent purge after it expires. Restore cancels pending purge where allowed. No automatic delete occurs.
+Archive requires a terminal lifecycle and changes only visibility state; unarchive clears only visibility state. A normal delete requires an archived terminal item, starts the recovery window, and schedules an idempotent purge after it expires. Restore cancels the matching pending purge generation and leaves the item archived. No automatic delete occurs.
 
 ### Convert wishlist
 
@@ -602,11 +607,10 @@ Lock the immutable approved operation, verify it is not already applied, create 
 17. Original media remains private and canonical storage uses internal keys.
 18. Normal item deletion is archive-first and nothing is automatically deleted.
 19. Future catalogue links are optional, removable, and non-authoritative; no catalogue persistence is MVP.
+20. Disposition does not auto-archive; archive accepts only terminal lifecycle states.
+21. Voiding the active disposition restores `owned`, the prior holding role, and clears archive.
+22. Current valuation excludes voided and superseded rows and is selected per currency.
 
 ## 24. Remaining Domain Decisions
 
-Only this unresolved domain/UX decision remains:
-
-- whether disposition auto-archives or suggests/manual archive.
-
-See `OPEN_QUESTIONS.md`. This unresolved choice is not permission to invent policy during implementation.
+There is no unresolved Phase 3 domain decision. Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md` and do not alter these invariants.

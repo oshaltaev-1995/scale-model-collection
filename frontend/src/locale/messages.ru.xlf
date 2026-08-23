@@ -218,6 +218,97 @@
       <trans-unit id="filters" datatype="html"><source>Filters</source><target state="final">Фильтры</target></trans-unit>
       <trans-unit id="allValues" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
       <trans-unit id="applyFilters" datatype="html"><source>Apply filters</source><target state="final">Применить фильтры</target></trans-unit>
+      <trans-unit id="itemViewTabs" datatype="html"><source>Item views</source><target state="final">Разделы предметов</target></trans-unit>
+      <trans-unit id="formerItems" datatype="html"><source> Former Items </source><target state="final"> Бывшие предметы </target></trans-unit>
+      <trans-unit id="archiveTab" datatype="html"><source> Archive </source><target state="final"> Архив </target></trans-unit>
+      <trans-unit id="recentlyDeleted" datatype="html"><source> Recently Deleted </source><target state="final"> Недавно удалённые </target></trans-unit>
+      <trans-unit id="archiveAction" datatype="html"><source>Archive</source><target state="final">Архивировать</target></trans-unit>
+      <trans-unit id="archiveTableAction" datatype="html"><source> Archive </source><target state="final"> Архивировать </target></trans-unit>
+      <trans-unit id="unarchiveAction" datatype="html"><source>Unarchive</source><target state="final">Вернуть из архива</target></trans-unit>
+      <trans-unit id="unarchiveListAction" datatype="html"><source> Unarchive </source><target state="final"> Вернуть из архива </target></trans-unit>
+      <trans-unit id="delete" datatype="html"><source> Delete </source><target state="final"> Удалить </target></trans-unit>
+      <trans-unit id="restore" datatype="html"><source>Restore</source><target state="final">Восстановить</target></trans-unit>
+      <trans-unit id="archiveConfirm" datatype="html"><source>Archive this former item?</source><target state="final">Архивировать этот бывший предмет?</target></trans-unit>
+      <trans-unit id="archiveError" datatype="html"><source>Could not archive the item.</source><target state="final">Не удалось архивировать предмет.</target></trans-unit>
+      <trans-unit id="unarchiveError" datatype="html"><source>Could not unarchive the item.</source><target state="final">Не удалось вернуть предмет из архива.</target></trans-unit>
+      <trans-unit id="deleteRecoveryConfirm" datatype="html"><source>Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.</source><target state="final">Удалить этот архивный предмет? Он перейдёт в раздел «Недавно удалённые», откуда его можно восстановить в течение 30 дней. Сейчас предмет не будет удалён окончательно.</target></trans-unit>
+      <trans-unit id="deleteItemError" datatype="html"><source>Could not delete the item.</source><target state="final">Не удалось удалить предмет.</target></trans-unit>
+      <trans-unit id="restoreItemError" datatype="html"><source>Could not restore the item.</source><target state="final">Не удалось восстановить предмет.</target></trans-unit>
+      <trans-unit id="lifecycleOwned" datatype="html"><source>Owned</source><target state="final">Во владении</target></trans-unit>
+      <trans-unit id="lifecycleSold" datatype="html"><source>Sold</source><target state="final">Продано</target></trans-unit>
+      <trans-unit id="lifecycleExchanged" datatype="html"><source>Exchanged</source><target state="final">Обменено</target></trans-unit>
+      <trans-unit id="lifecycleGifted" datatype="html"><source>Gifted</source><target state="final">Подарено</target></trans-unit>
+      <trans-unit id="lifecycleLost" datatype="html"><source>Lost</source><target state="final">Утеряно</target></trans-unit>
+      <trans-unit id="emptyFormer" datatype="html"><source>No former items</source><target state="final">Бывших предметов нет</target></trans-unit>
+      <trans-unit id="emptyArchive" datatype="html"><source>Archive is empty</source><target state="final">Архив пуст</target></trans-unit>
+      <trans-unit id="emptyDeleted" datatype="html"><source>Nothing recently deleted</source><target state="final">Недавно удалённых предметов нет</target></trans-unit>
+      <trans-unit id="archivedBadge" datatype="html"><source>Archive</source><target state="final">В архиве</target></trans-unit>
+      <trans-unit id="itemSections" datatype="html"><source>Item sections</source><target state="final">Разделы предмета</target></trans-unit>
+      <trans-unit id="valuationsTitle" datatype="html"><source>Valuations</source><target state="final">Оценки стоимости</target></trans-unit>
+      <trans-unit id="historyTitle" datatype="html"><source>History</source><target state="final">История</target></trans-unit>
+      <trans-unit id="valuationsHelp" datatype="html"><source> Valuations remain historical. Current values are selected separately for each currency. </source><target state="final"> Оценки сохраняются в истории. Текущая оценка выбирается отдельно для каждой валюты. </target></trans-unit>
+      <trans-unit id="correctingValuation" datatype="html"><source> Creating a corrected replacement valuation. </source><target state="final"> Создаётся исправленная оценка взамен прежней. </target></trans-unit>
+      <trans-unit id="valuationAmount" datatype="html"><source>Amount</source><target state="final">Сумма</target></trans-unit>
+      <trans-unit id="valuationDate" datatype="html"><source>Valuation date</source><target state="final">Дата оценки</target></trans-unit>
+      <trans-unit id="valuationSource" datatype="html"><source>Valuation source</source><target state="final">Источник оценки</target></trans-unit>
+      <trans-unit id="notes" datatype="html"><source>Notes</source><target state="final">Заметки</target></trans-unit>
+      <trans-unit id="correctionReason" datatype="html"><source>Correction reason</source><target state="final">Причина исправления</target></trans-unit>
+      <trans-unit id="saveCorrection" datatype="html"><source>Save correction</source><target state="final">Сохранить исправление</target></trans-unit>
+      <trans-unit id="addValuation" datatype="html"><source>Add valuation</source><target state="final">Добавить оценку</target></trans-unit>
+      <trans-unit id="currentValuation" datatype="html"><source>Current</source><target state="final">Текущая</target></trans-unit>
+      <trans-unit id="correct" datatype="html"><source> Correct </source><target state="final"> Исправить </target></trans-unit>
+      <trans-unit id="void" datatype="html"><source>Void</source><target state="final">Аннулировать</target></trans-unit>
+      <trans-unit id="recordDisposition" datatype="html"><source>Record disposition</source><target state="final">Зафиксировать выбытие</target></trans-unit>
+      <trans-unit id="dispositionSeparateHelp" datatype="html"><source> This ends active ownership but does not archive the item. It will remain in Former Items. </source><target state="final"> Это завершит активное владение, но не архивирует предмет. Он останется в разделе «Бывшие предметы». </target></trans-unit>
+      <trans-unit id="dispositionType" datatype="html"><source>Action</source><target state="final">Действие</target></trans-unit>
+      <trans-unit id="dispositionSale" datatype="html"><source>Sale</source><target state="final">Продажа</target></trans-unit>
+      <trans-unit id="dispositionExchange" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
+      <trans-unit id="dispositionGift" datatype="html"><source>Gift</source><target state="final">Дарение</target></trans-unit>
+      <trans-unit id="dispositionLost" datatype="html"><source>Loss</source><target state="final">Утрата</target></trans-unit>
+      <trans-unit id="dispositionDate" datatype="html"><source>Disposition date</source><target state="final">Дата выбытия</target></trans-unit>
+      <trans-unit id="saleAmount" datatype="html"><source>Sale proceeds (optional)</source><target state="final">Сумма продажи (необязательно)</target></trans-unit>
+      <trans-unit id="counterparty" datatype="html"><source>Counterparty</source><target state="final">Контрагент</target></trans-unit>
+      <trans-unit id="channel" datatype="html"><source>Channel</source><target state="final">Канал</target></trans-unit>
+      <trans-unit id="confirmDisposition" datatype="html"><source> Review and confirm disposition </source><target state="final"> Проверить и подтвердить выбытие </target></trans-unit>
+      <trans-unit id="dispositionHistory" datatype="html"><source>Disposition</source><target state="final">Выбытие</target></trans-unit>
+      <trans-unit id="voided" datatype="html"><source>Voided</source><target state="final">Аннулировано</target></trans-unit>
+      <trans-unit id="voidReason" datatype="html"><source>Reason for correction</source><target state="final">Причина исправления</target></trans-unit>
+      <trans-unit id="voidDisposition" datatype="html"><source> Void disposition and restore ownership </source><target state="final"> Аннулировать выбытие и восстановить владение </target></trans-unit>
+      <trans-unit id="timelineAuthorityHelp" datatype="html"><source> This timeline is assembled from authoritative acquisition, packaging, valuation, disposition, and collector-event records. </source><target state="final"> Эта хронология составлена из основных записей о приобретении, упаковке, оценках, выбытии и событиях коллекционера. </target></trans-unit>
+      <trans-unit id="emptyTimeline" datatype="html"><source>No history has been recorded yet.</source><target state="final">История пока не записана.</target></trans-unit>
+      <trans-unit id="customEventTitle" datatype="html"><source>Collector event</source><target state="final">Событие коллекционера</target></trans-unit>
+      <trans-unit id="eventType" datatype="html"><source>Event type</source><target state="final">Тип события</target></trans-unit>
+      <trans-unit id="eventRestoration" datatype="html"><source>Restoration</source><target state="final">Реставрация</target></trans-unit>
+      <trans-unit id="eventRepair" datatype="html"><source>Repair</source><target state="final">Ремонт</target></trans-unit>
+      <trans-unit id="eventDefect" datatype="html"><source>Defect discovered</source><target state="final">Обнаружен дефект</target></trans-unit>
+      <trans-unit id="eventReplacedPart" datatype="html"><source>Part replaced</source><target state="final">Заменена деталь</target></trans-unit>
+      <trans-unit id="eventProvenance" datatype="html"><source>Provenance note</source><target state="final">Заметка о происхождении</target></trans-unit>
+      <trans-unit id="eventNote" datatype="html"><source>Collector note</source><target state="final">Заметка коллекционера</target></trans-unit>
+      <trans-unit id="eventOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="eventDate" datatype="html"><source>Event date</source><target state="final">Дата события</target></trans-unit>
+      <trans-unit id="eventTitleOptional" datatype="html"><source>Title (optional)</source><target state="final">Название (необязательно)</target></trans-unit>
+      <trans-unit id="saveEventChanges" datatype="html"><source>Save event changes</source><target state="final">Сохранить изменения события</target></trans-unit>
+      <trans-unit id="addHistoryEvent" datatype="html"><source>Add history event</source><target state="final">Добавить событие истории</target></trans-unit>
+      <trans-unit id="edit" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
+      <trans-unit id="remove" datatype="html"><source> Remove </source><target state="final"> Удалить </target></trans-unit>
+      <trans-unit id="valuationSaved" datatype="html"><source>Valuation saved.</source><target state="final">Оценка сохранена.</target></trans-unit>
+      <trans-unit id="valuationSaveError" datatype="html"><source>Could not save valuation.</source><target state="final">Не удалось сохранить оценку.</target></trans-unit>
+      <trans-unit id="valuationVoidReason" datatype="html"><source>Why is this valuation incorrect?</source><target state="final">Почему эта оценка неверна?</target></trans-unit>
+      <trans-unit id="valuationVoidError" datatype="html"><source>Could not void valuation.</source><target state="final">Не удалось аннулировать оценку.</target></trans-unit>
+      <trans-unit id="dispositionConfirm" datatype="html"><source>Confirm <x id="action" equiv-text="action" />?</source><target state="final">Подтвердить <x id="action" equiv-text="action" />?</target></trans-unit>
+      <trans-unit id="dispositionSaved" datatype="html"><source>Disposition recorded. The item remains in Former Items until you archive it.</source><target state="final">Выбытие записано. Предмет останется в разделе «Бывшие предметы», пока вы его не архивируете.</target></trans-unit>
+      <trans-unit id="dispositionError" datatype="html"><source>Could not record disposition.</source><target state="final">Не удалось записать выбытие.</target></trans-unit>
+      <trans-unit id="voidDispositionConfirm" datatype="html"><source>Void this disposition and restore ownership?</source><target state="final">Аннулировать выбытие и восстановить владение?</target></trans-unit>
+      <trans-unit id="voidDispositionError" datatype="html"><source>Could not void disposition.</source><target state="final">Не удалось аннулировать выбытие.</target></trans-unit>
+      <trans-unit id="customEventError" datatype="html"><source>Could not save history event.</source><target state="final">Не удалось сохранить событие истории.</target></trans-unit>
+      <trans-unit id="removeHistoryConfirm" datatype="html"><source>Remove this custom history event?</source><target state="final">Удалить это пользовательское событие истории?</target></trans-unit>
+      <trans-unit id="timelineAcquisition" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
+      <trans-unit id="timelinePackaging" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
+      <trans-unit id="timelineValuation" datatype="html"><source>Valuation</source><target state="final">Оценка</target></trans-unit>
+      <trans-unit id="timelineDisposition" datatype="html"><source>Disposition</source><target state="final">Выбытие</target></trans-unit>
+      <trans-unit id="timelineCustomEvent" datatype="html"><source>Collector event</source><target state="final">Событие коллекционера</target></trans-unit>
+      <trans-unit id="superseded" datatype="html"><source>Superseded</source><target state="final">Заменено</target></trans-unit>
+      <trans-unit id="dateNotRecorded" datatype="html"><source>Date not recorded</source><target state="final">Дата не указана</target></trans-unit>
     </body>
   </file>
 </xliff>

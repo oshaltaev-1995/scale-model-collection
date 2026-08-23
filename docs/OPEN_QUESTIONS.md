@@ -2,25 +2,9 @@
 
 ## Status
 
-This register contains only decisions that remain unresolved after the owner-decision reconciliation of 2026-08-21. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
+This register contains only decisions that remain unresolved after the owner-decision reconciliation and Phase 3 approval of 2026-08-23. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
 
-None of these questions blocked completed Phases 0–2. Production, affected feature design, and public/commercial launch gates remain blocked where stated below.
-
-## OQ-UX1 — Should a disposition automatically archive an item?
-
-### Why it matters
-
-Sale, exchange, gift, or loss ends current ownership, while archive only controls normal visibility. Automatically combining them is convenient but may hide a record before the user has finished documenting it.
-
-### Options
-
-1. Automatically archive after every successful disposition.
-2. Keep the item active and offer a prominent archive action.
-3. Ask during disposition, with a remembered user preference.
-
-### Recommendation, not a decision
-
-**Recommend Option 2 for MVP.** Keep disposition and archive semantically independent, then suggest archive after completion. This is predictable and avoids a hidden preference system. Owner approval is still required before the disposition UX is implemented.
+None of these questions blocked completed Phases 0–3. Production and public/commercial launch gates remain blocked where stated below.
 
 ## OQ-INF1 — Which production providers and topology will be used?
 

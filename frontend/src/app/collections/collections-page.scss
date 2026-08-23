@@ -72,6 +72,9 @@ button {
   display: flex;
   gap: 0.6rem;
 }
+.role-tabs {
+  flex-wrap: wrap;
+}
 .role-tabs button[aria-selected='true'] {
   background: #dce8fb;
   border-color: #4977b9;
@@ -219,6 +222,17 @@ td a,
   color: #7e1c19;
   padding: 0.75rem;
 }
+.danger {
+  border-color: #b83a32;
+  color: #8b211b;
+  margin-left: 0.35rem;
+}
+.lifecycle {
+  color: #526786;
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
 .pagination {
   display: flex;
   gap: 1rem;
@@ -253,6 +267,15 @@ td a,
   }
   .view-switch button {
     flex: 1;
+  }
+  .role-tabs {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role-tabs button {
+    justify-content: center;
+    min-width: 0;
   }
   th:nth-child(2),
   td:nth-child(2),

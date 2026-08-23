@@ -12,6 +12,24 @@ header {
   display: flex;
   justify-content: space-between;
 }
+.item-actions,
+.record-actions,
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.section-links {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d8dfeb;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+.section-links a {
+  color: #244f89;
+  font-weight: 750;
+  padding: 0.45rem;
+}
 h1 {
   font-size: clamp(1.75rem, 5vw, 3rem);
   margin: 0.2rem 0;
@@ -43,6 +61,10 @@ h1 {
   display: grid;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 1.5rem);
+}
+.stack-form {
+  display: grid;
+  gap: 1rem;
 }
 .fields {
   display: grid;
@@ -114,6 +136,63 @@ fieldset {
   background: #ffe4e1;
   padding: 0.75rem;
 }
+.notice {
+  background: #eef4ff;
+  border-radius: 0.6rem;
+  padding: 0.75rem;
+}
+.danger {
+  border-color: #b83a32;
+  color: #8b211b;
+}
+.record-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.record-list article,
+.disposition-record {
+  align-items: center;
+  border-top: 1px solid #e1e6ef;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+}
+.record-list article > div:first-child {
+  display: grid;
+  gap: 0.2rem;
+}
+.badge {
+  background: #dff5e8;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  width: fit-content;
+}
+.badge.muted {
+  background: #e8ebf0;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  border-left: 0.2rem solid #b8c9e2;
+  margin-left: 0.35rem;
+  padding: 0.25rem 0 1.25rem 1rem;
+}
+.timeline-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.timeline p {
+  margin: 0.35rem 0 0;
+  white-space: pre-wrap;
+}
 @media (max-width: 42rem) {
   header {
     align-items: flex-start;
@@ -129,5 +208,22 @@ fieldset {
   }
   .primary {
     width: 100%;
+  }
+  .item-actions,
+  .record-actions {
+    width: 100%;
+  }
+  .item-actions button,
+  .record-actions button {
+    flex: 1;
+  }
+  .section-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .record-list article,
+  .disposition-record {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

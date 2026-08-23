@@ -12,3 +12,9 @@ revision and introduces multiple-collection metadata, physical personal items,
 collection-scoped categories and characteristics, acquisition, and packaging.
 Lifecycle disposition, archive, deletion, media, catalogue, and analytics tables are
 deliberately absent.
+
+Phase 3 adds `20260823_0003_phase3_history_lifecycle.py`. It preserves both earlier
+revisions and introduces valuation, disposition, and custom-event history plus archive,
+recoverable-delete, and purge scheduling state. It adds no media, wishlist, import/export,
+analytics, global-catalogue, AI, billing, marketplace, or community persistence. Its
+downgrade is a destructive local/test aid, not an approved production rollback action.

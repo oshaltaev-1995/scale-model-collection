@@ -53,9 +53,10 @@ MVP quality means:
 - `archived_at` independent of lifecycle and holding role;
 - archive/restore views and archive-first item deletion;
 - provisional soft delete, 30-day recovery, then asynchronous purge;
+- disposition never auto-archives: terminal records stay in Former Items until explicit archive;
+- only terminal items can be archived; unarchive changes visibility only;
+- disposition void restores `owned`, the recorded prior holding role, and clears archive;
 - no automatic deletion.
-
-The disposition/archive UX choice remains open; implementation cannot silently choose it.
 
 ### Acquisition and packaging
 
@@ -69,7 +70,7 @@ The disposition/archive UX choice remains open; implementation cannot silently c
 
 - valuation history with source and notes;
 - void/supersede rather than silent deletion;
-- deterministic current valuation from latest non-void record;
+- deterministic current valuation per currency from the latest non-void, non-superseded record;
 - authoritative timeline assembled from `Acquisition`, `PackagingRecord`, `Valuation`, `Disposition`, and `CustomEvent`;
 - custom restoration, repair, defect, replaced-part, provenance, and historical notes;
 - no authoritative duplicate derived `ItemEvent` rows.
@@ -170,7 +171,7 @@ The disposition/archive UX choice remains open; implementation cannot silently c
 3. Import → map → preview → approve immutable operation → exactly-once atomic apply.
 4. Add documentation → acquisition/packaging/photos/valuation/custom history.
 5. Move owned item between curated and duplicate without lifecycle change.
-6. Dispose → authoritative disposition + lifecycle change in one transaction → optional archive flow per approved UX.
+6. Dispose → authoritative disposition + lifecycle change in one transaction → remain in Former Items → explicit archive if chosen.
 7. Archive → restore or explicit soft delete → recover within 30 days → asynchronous purge.
 8. Wishlist conversion → one item in selected/default collection.
 9. Export → background ZIP → time-limited private download with originals.
@@ -256,4 +257,4 @@ At minimum, automated or documented acceptance verifies:
 
 ## 8. Scope Control
 
-Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phase 0 is complete; each later phase still requires explicit review and approval.
+Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–3 are complete; each later phase still requires explicit review and approval.

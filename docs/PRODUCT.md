@@ -45,7 +45,9 @@ Reacquisition of the same physical object may create a new ownership episode in 
 
 Archive is orthogonal to lifecycle and holding role. `archived_at` hides an item from normal active views without destroying its acquisition, packaging, valuations, disposition, custom history, photos, or relevant analytics.
 
-Normal user-facing permanent deletion of a `CollectionItem` is archive-first. Deletion is provisionally soft delete, a 30-day recovery window, then asynchronous purge. Nothing is automatically deleted. Whether disposition automatically archives or merely suggests archive remains an open UX decision.
+Disposition never auto-archives. A terminal item remains visible in Former Items until the user explicitly archives it. Only terminal items (`sold`, `exchanged`, `gifted`, or `lost`) can be archived. Unarchive changes only visibility. Voiding the active disposition restores `owned`, restores the holding role recorded before disposition, and clears archive.
+
+Normal user-facing permanent deletion of a `CollectionItem` is archive-first. Deletion is provisionally soft delete, a 30-day recovery window, then asynchronous purge. Nothing is automatically deleted.
 
 ### Description and private notes
 
@@ -70,7 +72,7 @@ A packaging record may include description, separate acquisition date, seller/so
 
 ### Valuation
 
-Valuations form history. Incorrect entries are voided or superseded rather than silently erased. Current valuation is the latest non-void valuation ordered by valuation date and deterministic creation order.
+Valuations form history. Incorrect entries are voided or superseded rather than silently erased. Current valuation is the latest valuation that is neither void nor superseded, ordered by valuation date and deterministic creation order, independently per currency.
 
 Money is always an amount plus currency. Totals in different currencies remain separate; MVP has no automatic FX conversion.
 
@@ -118,7 +120,7 @@ The user changes an owned item's holding role between curated collection and dup
 
 ### Dispose, retain history, and archive
 
-The user records sale, exchange, gift, or loss. The operation records disposition and lifecycle atomically. The historical record remains accessible. Archive controls visibility separately; deletion is explicit and recoverable before purge.
+The user records sale, exchange, gift, or loss. The operation records disposition and lifecycle atomically and keeps the item in Former Items. Archive is a separate explicit action after disposition; deletion is explicit and recoverable before purge. Voiding a disposition restores ownership and the pre-disposition holding role without deleting history.
 
 ### Export portable data
 

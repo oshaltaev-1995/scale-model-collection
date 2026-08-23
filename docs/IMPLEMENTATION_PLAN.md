@@ -2,7 +2,7 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22 and Phase 2 on 2026-08-23. Phase 3 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 and 3 were implemented on 2026-08-23. Phase 4 requires a separate reviewed task.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -49,7 +49,7 @@ Owner accepts reconciliation
                                   -> public-launch legal/provider gate
 ```
 
-The disposition/archive UX question must be resolved before its Phase 3 workflow becomes irreversible. Final providers/topology do not block local development.
+The disposition/archive UX is resolved: disposition never auto-archives, and archive remains explicit. Final providers/topology do not block local development.
 
 ## 4. Phase 0 — Foundation Before Feature Coding
 
@@ -215,6 +215,8 @@ Phase 1 complete; condition/category policy approved.
 
 ## 7. Phase 3 — Valuations, Timeline, Lifecycle, and Archive
 
+**Status: complete.** See `PHASE3_HISTORY_LIFECYCLE.md` for the implementation record and validation evidence.
+
 ### Dependencies
 
 Phase 2 complete; disposition/archive UX approved before final workflow.
@@ -227,16 +229,16 @@ Phase 2 complete; disposition/archive UX approved before final workflow.
 - archive-first soft delete, 30-day recovery, and idempotent purge job;
 - `CustomEvent` for non-specialised history;
 - timeline read model from acquisition, packaging, valuations, disposition, and custom events only;
-- transactional/outbox job records for multi-record actions;
+- durable purge job records created atomically with soft deletion;
 - responsive history, disposition, archive, and correction UI; existing role changes remain visible where the history design requires it.
 
 ### Suggested tests
 
 - every disposition kind changes lifecycle atomically and retry does not duplicate;
-- correction preserves the erroneous record and restores coherent lifecycle;
+- correction preserves the erroneous record and restores `owned`, prior holding role, and active visibility;
 - archive never mutates lifecycle/role or dependent data;
 - delete requires archive, recovery works before deadline, purge is idempotent;
-- current valuation tie-breaker and void/supersede behaviour;
+- current valuation per-currency tie-breaker and void/supersede behaviour;
 - timeline contains one authoritative projection per source and cannot be edited as business truth;
 - all flows reject cross-user IDs and work at phone widths.
 
@@ -245,7 +247,7 @@ Phase 2 complete; disposition/archive UX approved before final workflow.
 - lifecycle, role, archive, and deletion are demonstrably independent;
 - historical corrections do not silently destroy facts;
 - no authoritative derived `ItemEvent` storage exists;
-- unresolved disposition/archive choice is implemented only after approval.
+- disposition leaves the item in Former Items and archive is always explicit.
 
 ## 8. Phase 4 — Private Media
 
@@ -415,4 +417,4 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review, execute **Phase 3 — Valuations, Timeline, Lifecycle, and Archive** as a separately reviewed task. Resolve `OQ-UX1` before disposition/archive UX is implemented. Add valuation correction, disposition/correction, archive/restore, archive-first deletion, `CustomEvent`, and the assembled timeline; preserve the Phase 2 holding-role behavior and stop before Phase 4 media.
+After owner review, execute **Phase 4 — Private Media** as a separately reviewed task. Implement only the provider-neutral private-media slice: quarantine, validated decoding, original retention, derivatives, short-lived grants, limits, tenant isolation, RU/EN, and responsive UI. Keep the final S3 provider open, enforce the HEIC/HEIF decoder gate, and stop before Phase 5 daily-use/wishlist work.

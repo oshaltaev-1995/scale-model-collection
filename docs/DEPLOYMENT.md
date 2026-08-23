@@ -77,7 +77,7 @@ Expose versioned API routes plus liveness/readiness. Validate all required envir
 
 ### Worker
 
-Run email, media processing, export generation, import follow-up, purge, and other durable background work. Worker failure must not take down the API.
+Run email, media processing, export generation, import follow-up, purge, and other durable background work. Worker failure must not take down the API. The implemented collection-item purge handler locks the owner-scoped deletion generation, refuses early execution, and treats restored/stale/already-purged work as an idempotent no-op.
 
 Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim transactions, renewable leases, fencing/ownership checks, bounded retries/backoff, terminal `dead` state, and idempotent handlers. Operational tooling must inspect dead work and safely retry eligible jobs.
 

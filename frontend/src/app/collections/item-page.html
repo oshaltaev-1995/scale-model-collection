@@ -6,13 +6,25 @@
         <p class="eyebrow" i18n="@@personalItem">Personal physical item</p>
         <h1>{{ current.name }}</h1>
       </div>
-      <button type="button" (click)="move()">
-        {{ moveLabel() }}
-      </button>
+      <div class="item-actions">
+        @if (current.lifecycle_status === 'owned') {
+          <button type="button" (click)="move()">{{ moveLabel() }}</button>
+        } @else if (current.archived_at) {
+          <button type="button" (click)="unarchive()" i18n="@@unarchiveAction">Unarchive</button>
+          <button class="danger" type="button" (click)="softDelete()" i18n="@@delete">
+            Delete
+          </button>
+        } @else {
+          <button type="button" (click)="archive()" i18n="@@archiveAction">Archive</button>
+        }
+      </div>
     </header>
     <p class="state">
-      <span>{{ current.lifecycle_status }}</span
-      ><span>{{ current.holding_role }}</span>
+      <span>{{ lifecycleLabel(current.lifecycle_status) }}</span
+      ><span>{{ holdingRoleLabel(current.holding_role) }}</span>
+      @if (current.archived_at) {
+        <span i18n="@@archivedBadge">Archive</span>
+      }
     </p>
     @if (saved()) {
       <p class="success" role="status">{{ saved() }}</p>
@@ -21,7 +33,14 @@
       <p class="error" role="alert">{{ error() }}</p>
     }
 
-    <form class="panel" (ngSubmit)="saveOverview()">
+    <nav class="section-links" aria-label="Item sections" i18n-aria-label="@@itemSections">
+      <a href="#overview" i18n="@@overviewTitle">Overview</a>
+      <a href="#characteristics" i18n="@@itemCharacteristicsTitle">Characteristics</a>
+      <a href="#valuations" i18n="@@valuationsTitle">Valuations</a>
+      <a href="#history" i18n="@@historyTitle">History</a>
+    </nav>
+
+    <form id="overview" class="panel" (ngSubmit)="saveOverview()">
       <h2 i18n="@@overviewTitle">Overview</h2>
       <p i18n="@@overviewHelp">
         Only name and collection are required. Unknown details can remain blank.
@@ -131,7 +150,7 @@
       <button class="primary" type="submit" i18n="@@saveOverview">Save overview</button>
     </form>
 
-    <form class="panel" (ngSubmit)="saveCharacteristics()">
+    <form id="characteristics" class="panel" (ngSubmit)="saveCharacteristics()">
       <h2 i18n="@@itemCharacteristicsTitle">Characteristics</h2>
       @if (definitions().length === 0) {
         <p i18n="@@noCharacteristics">No custom characteristics are defined for this collection.</p>
@@ -268,6 +287,334 @@
         ><button type="submit" i18n="@@savePackaging">Save packaging</button>
       </form>
     </div>
+
+    <section id="valuations" class="panel">
+      <div>
+        <h2 i18n="@@valuationsTitle">Valuations</h2>
+        <p i18n="@@valuationsHelp">
+          Valuations remain historical. Current values are selected separately for each currency.
+        </p>
+      </div>
+      <form class="stack-form" (ngSubmit)="saveValuation()">
+        @if (valuationCorrectionId) {
+          <p class="notice" i18n="@@correctingValuation">
+            Creating a corrected replacement valuation.
+          </p>
+        }
+        <div class="money">
+          <label
+            ><span i18n="@@valuationAmount">Amount</span
+            ><input
+              name="valuationAmount"
+              inputmode="decimal"
+              [(ngModel)]="valuationAmount"
+              required
+          /></label>
+          <label
+            ><span i18n="@@currency">Currency</span
+            ><input name="valuationCurrency" maxlength="3" [(ngModel)]="valuationCurrency" required
+          /></label>
+        </div>
+        <fieldset>
+          <legend i18n="@@valuationDate">Valuation date</legend>
+          <div class="fields">
+            <label
+              ><span i18n="@@precision">Precision</span
+              ><select name="valuationPrecision" [(ngModel)]="valuationPrecision">
+                <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                <option value="month" i18n="@@dateMonth">Month</option>
+                <option value="year" i18n="@@dateYear">Year</option>
+                <option value="range" i18n="@@dateRange">Range</option>
+                <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+                <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+              </select></label
+            >
+            @if (valuationPrecision !== 'unknown') {
+              <label
+                ><span i18n="@@startBoundary">Start boundary</span
+                ><input name="valuationStart" type="date" [(ngModel)]="valuationStart" required
+              /></label>
+              <label
+                ><span i18n="@@endBoundary">End boundary</span
+                ><input name="valuationEnd" type="date" [(ngModel)]="valuationEnd"
+              /></label>
+            }
+            <label
+              ><span i18n="@@displayText">Display text</span
+              ><input name="valuationDisplay" [(ngModel)]="valuationDisplay"
+            /></label>
+          </div>
+        </fieldset>
+        <div class="fields">
+          <label
+            ><span i18n="@@valuationSource">Valuation source</span
+            ><input name="valuationSource" [(ngModel)]="valuationSource"
+          /></label>
+          <label
+            ><span i18n="@@notes">Notes</span
+            ><textarea name="valuationNotes" [(ngModel)]="valuationNotes"></textarea>
+          </label>
+        </div>
+        @if (valuationCorrectionId) {
+          <label
+            ><span i18n="@@correctionReason">Correction reason</span
+            ><input
+              name="valuationCorrectionReason"
+              [(ngModel)]="valuationCorrectionReason"
+              required
+          /></label>
+        }
+        <button class="primary" type="submit">
+          @if (valuationCorrectionId) {
+            <span i18n="@@saveCorrection">Save correction</span>
+          } @else {
+            <span i18n="@@addValuation">Add valuation</span>
+          }
+        </button>
+      </form>
+      <div class="record-list">
+        @for (valuation of valuations(); track valuation.id) {
+          <article>
+            <div>
+              <strong>{{ valuation.amount }} {{ valuation.currency }}</strong>
+              <span>{{ dateLabel(valuation.date) }}</span>
+              @if (valuation.is_current) {
+                <span class="badge" i18n="@@currentValuation">Current</span>
+              }
+              @if (valuation.voided_at) {
+                <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
+              }
+            </div>
+            @if (!valuation.voided_at) {
+              <div class="record-actions">
+                <button
+                  type="button"
+                  (click)="startValuationCorrection(valuation)"
+                  i18n="@@correct"
+                >
+                  Correct
+                </button>
+                <button type="button" (click)="voidValuation(valuation)" i18n="@@void">Void</button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    @if (current.lifecycle_status === 'owned') {
+      <form class="panel" (ngSubmit)="dispose()">
+        <h2 i18n="@@recordDisposition">Record disposition</h2>
+        <p i18n="@@dispositionSeparateHelp">
+          This ends active ownership but does not archive the item. It will remain in Former Items.
+        </p>
+        <label
+          ><span i18n="@@dispositionType">Action</span
+          ><select name="dispositionKind" [(ngModel)]="dispositionKind">
+            <option value="sale" i18n="@@dispositionSale">Sale</option>
+            <option value="exchange" i18n="@@dispositionExchange">Exchange</option>
+            <option value="gift" i18n="@@dispositionGift">Gift</option>
+            <option value="lost" i18n="@@dispositionLost">Loss</option>
+          </select></label
+        >
+        <fieldset>
+          <legend i18n="@@dispositionDate">Disposition date</legend>
+          <div class="fields">
+            <label
+              ><span i18n="@@precision">Precision</span
+              ><select name="dispositionPrecision" [(ngModel)]="dispositionPrecision">
+                <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                <option value="month" i18n="@@dateMonth">Month</option>
+                <option value="year" i18n="@@dateYear">Year</option>
+                <option value="range" i18n="@@dateRange">Range</option>
+                <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+                <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+              </select></label
+            >
+            @if (dispositionPrecision !== 'unknown') {
+              <label
+                ><span i18n="@@startBoundary">Start boundary</span
+                ><input name="dispositionStart" type="date" [(ngModel)]="dispositionStart" required
+              /></label>
+              <label
+                ><span i18n="@@endBoundary">End boundary</span
+                ><input name="dispositionEnd" type="date" [(ngModel)]="dispositionEnd"
+              /></label>
+            }
+            <label
+              ><span i18n="@@displayText">Display text</span
+              ><input name="dispositionDisplay" [(ngModel)]="dispositionDisplay"
+            /></label>
+          </div>
+        </fieldset>
+        @if (dispositionKind === 'sale') {
+          <div class="money">
+            <label
+              ><span i18n="@@saleAmount">Sale proceeds (optional)</span
+              ><input name="dispositionAmount" inputmode="decimal" [(ngModel)]="dispositionAmount"
+            /></label>
+            <label
+              ><span i18n="@@currency">Currency</span
+              ><input name="dispositionCurrency" maxlength="3" [(ngModel)]="dispositionCurrency"
+            /></label>
+          </div>
+        }
+        @if (dispositionKind !== 'lost') {
+          <label
+            ><span i18n="@@counterparty">Counterparty</span
+            ><input name="dispositionCounterparty" [(ngModel)]="dispositionCounterparty"
+          /></label>
+        }
+        <label
+          ><span i18n="@@channel">Channel</span
+          ><input name="dispositionChannel" [(ngModel)]="dispositionChannel"
+        /></label>
+        <label
+          ><span i18n="@@notes">Notes</span
+          ><textarea name="dispositionNotes" [(ngModel)]="dispositionNotes"></textarea>
+        </label>
+        <button class="primary" type="submit" i18n="@@confirmDisposition">
+          Review and confirm disposition
+        </button>
+      </form>
+    } @else {
+      <section class="panel">
+        <h2 i18n="@@dispositionHistory">Disposition</h2>
+        @for (disposition of dispositions(); track disposition.id) {
+          <article class="disposition-record">
+            <strong>{{ dispositionLabel(disposition.kind) }}</strong>
+            <span>{{ dateLabel(disposition.date) }}</span>
+            @if (disposition.voided_at) {
+              <span class="badge muted" i18n="@@voided">Voided</span>
+            } @else {
+              <label
+                ><span i18n="@@voidReason">Reason for correction</span
+                ><input name="dispositionVoidReason" [(ngModel)]="dispositionVoidReason"
+              /></label>
+              <button
+                type="button"
+                (click)="voidActiveDisposition(disposition)"
+                i18n="@@voidDisposition"
+              >
+                Void disposition and restore ownership
+              </button>
+            }
+          </article>
+        }
+      </section>
+    }
+
+    <section id="history" class="panel">
+      <div>
+        <h2 i18n="@@historyTitle">History</h2>
+        <p i18n="@@timelineAuthorityHelp">
+          This timeline is assembled from authoritative acquisition, packaging, valuation,
+          disposition, and collector-event records.
+        </p>
+      </div>
+      <ol class="timeline">
+        @for (entry of timeline(); track entry.kind + entry.source_id) {
+          <li>
+            <div class="timeline-heading">
+              <strong>{{ timelineKindLabel(entry.kind) }}</strong>
+              <time>{{ dateLabel(entry.date) }}</time>
+              @if (entry.status !== 'active') {
+                <span class="badge muted">{{ statusLabel(entry.status) }}</span>
+              }
+            </div>
+            <p>{{ eventTypeLabel(entry.event_type) }}</p>
+            @if (entry.title) {
+              <p>{{ entry.title }}</p>
+            }
+            @if (entry.notes) {
+              <p>{{ entry.notes }}</p>
+            }
+            @if (entry.amount && entry.currency) {
+              <p>{{ entry.amount }} {{ entry.currency }}</p>
+            }
+          </li>
+        } @empty {
+          <li i18n="@@emptyTimeline">No history has been recorded yet.</li>
+        }
+      </ol>
+
+      <form class="stack-form" (ngSubmit)="saveCustomEvent()">
+        <h3 i18n="@@customEventTitle">Collector event</h3>
+        <label
+          ><span i18n="@@eventType">Event type</span
+          ><select name="customEventType" [(ngModel)]="customEventType">
+            <option value="restoration" i18n="@@eventRestoration">Restoration</option>
+            <option value="repair" i18n="@@eventRepair">Repair</option>
+            <option value="defect" i18n="@@eventDefect">Defect discovered</option>
+            <option value="replaced_part" i18n="@@eventReplacedPart">Part replaced</option>
+            <option value="provenance" i18n="@@eventProvenance">Provenance note</option>
+            <option value="note" i18n="@@eventNote">Collector note</option>
+            <option value="other" i18n="@@eventOther">Other</option>
+          </select></label
+        >
+        <fieldset>
+          <legend i18n="@@eventDate">Event date</legend>
+          <div class="fields">
+            <label
+              ><span i18n="@@precision">Precision</span
+              ><select name="customEventPrecision" [(ngModel)]="customEventPrecision">
+                <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                <option value="month" i18n="@@dateMonth">Month</option>
+                <option value="year" i18n="@@dateYear">Year</option>
+                <option value="range" i18n="@@dateRange">Range</option>
+                <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+                <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+              </select></label
+            >
+            @if (customEventPrecision !== 'unknown') {
+              <label
+                ><span i18n="@@startBoundary">Start boundary</span
+                ><input name="customEventStart" type="date" [(ngModel)]="customEventStart" required
+              /></label>
+              <label
+                ><span i18n="@@endBoundary">End boundary</span
+                ><input name="customEventEnd" type="date" [(ngModel)]="customEventEnd"
+              /></label>
+            }
+            <label
+              ><span i18n="@@displayText">Display text</span
+              ><input name="customEventDisplay" [(ngModel)]="customEventDisplay"
+            /></label>
+          </div>
+        </fieldset>
+        <label
+          ><span i18n="@@eventTitleOptional">Title (optional)</span
+          ><input name="customEventTitle" [(ngModel)]="customEventTitle"
+        /></label>
+        <label
+          ><span i18n="@@notes">Notes</span
+          ><textarea name="customEventNotes" [(ngModel)]="customEventNotes"></textarea>
+        </label>
+        <button class="primary" type="submit">
+          @if (customEventEditId) {
+            <span i18n="@@saveEventChanges">Save event changes</span>
+          } @else {
+            <span i18n="@@addHistoryEvent">Add history event</span>
+          }
+        </button>
+      </form>
+      <div class="record-list">
+        @for (event of customEvents(); track event.id) {
+          <article>
+            <div>
+              <strong>{{ eventTypeLabel(event.event_type) }}</strong>
+              <span>{{ dateLabel(event.date) }}</span>
+            </div>
+            <div class="record-actions">
+              <button type="button" (click)="editCustomEvent(event)" i18n="@@edit">Edit</button>
+              <button type="button" (click)="deleteCustomEvent(event)" i18n="@@remove">
+                Remove
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
   } @else {
     <p i18n="@@loadingItem">Loading item…</p>
   }

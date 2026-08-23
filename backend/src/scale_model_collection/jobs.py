@@ -20,7 +20,7 @@ from scale_model_collection.email import (
     PermanentEmailError,
     TransientEmailError,
 )
-from scale_model_collection.models import BackgroundJob, JobStatus
+from scale_model_collection.models import BackgroundJob, CollectionItem, JobStatus
 from scale_model_collection.security import decrypt_job_payload
 
 LOGGER = logging.getLogger("scale_model_collection.worker")
@@ -215,21 +215,24 @@ class Worker:
             payload = decrypt_job_payload(
                 job.payload_encrypted, job_id=str(job.id), settings=self.settings
             )
-            expires_at = datetime.fromisoformat(str(payload["expires_at"]))
-            if expires_at.tzinfo is None or expires_at <= job.claimed_at:
-                raise PermanentEmailError("authentication email intent expired")
-            command = EmailCommand(
-                intent_id=job.id,
-                recipient=str(payload["recipient"]),
-                locale=str(payload["locale"]),
-                link=str(payload["link"]),
-            )
-            if job.kind == "send_verification_email":
-                provider_id = await self.email_service.send_verification_email(command)
-            elif job.kind == "send_password_reset_email":
-                provider_id = await self.email_service.send_password_reset_email(command)
+            if job.kind == "purge_collection_item":
+                provider_id = await self._purge_collection_item(payload)
             else:
-                raise PermanentEmailError("unsupported Phase 1 job kind")
+                expires_at = datetime.fromisoformat(str(payload["expires_at"]))
+                if expires_at.tzinfo is None or expires_at <= job.claimed_at:
+                    raise PermanentEmailError("authentication email intent expired")
+                command = EmailCommand(
+                    intent_id=job.id,
+                    recipient=str(payload["recipient"]),
+                    locale=str(payload["locale"]),
+                    link=str(payload["link"]),
+                )
+                if job.kind == "send_verification_email":
+                    provider_id = await self.email_service.send_verification_email(command)
+                elif job.kind == "send_password_reset_email":
+                    provider_id = await self.email_service.send_password_reset_email(command)
+                else:
+                    raise PermanentEmailError("unsupported job kind")
         except PermanentEmailError as exc:
             await self._fail(job, str(exc), permanent=True)
         except AmbiguousEmailError:
@@ -267,6 +270,38 @@ class Worker:
                         "stale worker could not complete job", extra={"job_id": str(job.id)}
                     )
         return True
+
+    async def _purge_collection_item(self, payload: dict[str, Any]) -> str:
+        """Idempotently purge the matching expired soft-delete generation."""
+
+        try:
+            item_id = UUID(str(payload["item_id"]))
+            owner_user_id = UUID(str(payload["owner_user_id"]))
+            deleted_at = datetime.fromisoformat(str(payload["deleted_at"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid collection-item purge payload") from exc
+        if deleted_at.tzinfo is None:
+            raise PermanentEmailError("invalid collection-item purge timestamp")
+        async with self.sessions.begin() as session:
+            item = (
+                await session.execute(
+                    select(CollectionItem)
+                    .where(
+                        CollectionItem.id == item_id,
+                        CollectionItem.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if item is None:
+                return "already-purged"
+            if item.deleted_at != deleted_at:
+                return "stale-delete-generation"
+            now = await database_now(session)
+            if item.purge_after is None or item.purge_after > now:
+                raise TransientEmailError("collection-item purge is not due")
+            await session.delete(item)
+        return "purged"
 
     async def _fail(
         self,

@@ -40,6 +40,9 @@ export interface CollectionItem {
   category_id: string | null;
   description: string | null;
   private_notes: string | null;
+  archived_at: string | null;
+  deleted_at: string | null;
+  purge_after: string | null;
 }
 
 export interface ItemPage {
@@ -72,6 +75,63 @@ export interface CharacteristicValue {
   value: unknown;
 }
 
+export interface Valuation {
+  id: string;
+  collection_item_id: string;
+  date: HistoricalDate;
+  amount: string;
+  currency: string;
+  source: string | null;
+  notes: string | null;
+  supersedes_valuation_id: string | null;
+  voided_at: string | null;
+  void_reason: string | null;
+  created_at: string;
+  is_current: boolean;
+}
+
+export interface Disposition {
+  id: string;
+  collection_item_id: string;
+  kind: 'sale' | 'exchange' | 'gift' | 'lost';
+  date: HistoricalDate;
+  amount: string | null;
+  currency: string | null;
+  counterparty: string | null;
+  channel: string | null;
+  notes: string | null;
+  prior_holding_role: 'collection' | 'duplicate';
+  correction_of_id: string | null;
+  voided_at: string | null;
+  void_reason: string | null;
+  created_at: string;
+}
+
+export interface CustomEvent {
+  id: string;
+  collection_item_id: string;
+  event_type:
+    'restoration' | 'repair' | 'defect' | 'replaced_part' | 'provenance' | 'note' | 'other';
+  date: HistoricalDate;
+  title: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TimelineEntry {
+  kind: 'acquisition' | 'packaging' | 'valuation' | 'disposition' | 'custom_event';
+  source_id: string;
+  event_type: string;
+  date: HistoricalDate | null;
+  status: 'active' | 'voided' | 'superseded';
+  title: string | null;
+  notes: string | null;
+  amount: string | null;
+  currency: string | null;
+  created_at: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CollectionService {
   private readonly apiBase = inject(API_BASE_URL);
@@ -102,7 +162,11 @@ export class CollectionService {
   listItems(
     collectionId: string,
     input: {
-      role: 'collection' | 'duplicate';
+      role?: 'collection' | 'duplicate';
+      view?: 'current' | 'former' | 'archive' | 'deleted';
+      lifecycle?: string;
+      disposition_type?: string;
+      has_valuation?: boolean;
       q?: string;
       sort_by?: string;
       sort_direction?: string;
@@ -115,9 +179,9 @@ export class CollectionService {
       page_size?: number;
     },
   ): Observable<ItemPage> {
-    let params = new HttpParams().set('role', input.role);
+    let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {
-      if (key !== 'role' && value !== undefined && value !== '') {
+      if (value !== undefined && value !== '') {
         params = params.set(key, String(value));
       }
     }
@@ -142,6 +206,9 @@ export class CollectionService {
     delete safe['collection_id'];
     delete safe['lifecycle_status'];
     delete safe['holding_role'];
+    delete safe['archived_at'];
+    delete safe['deleted_at'];
+    delete safe['purge_after'];
     return this.http.patch<CollectionItem>(`${this.apiBase}/items/${id}`, safe);
   }
 
@@ -220,5 +287,96 @@ export class CollectionService {
 
   putPackaging(itemId: string, input: Record<string, unknown>): Observable<unknown> {
     return this.http.put(`${this.apiBase}/items/${itemId}/packaging`, input);
+  }
+
+  listValuations(itemId: string): Observable<Valuation[]> {
+    return this.http.get<Valuation[]>(`${this.apiBase}/items/${itemId}/valuations`);
+  }
+
+  addValuation(itemId: string, input: Record<string, unknown>): Observable<Valuation> {
+    return this.http.post<Valuation>(`${this.apiBase}/items/${itemId}/valuations`, input);
+  }
+
+  correctValuation(
+    itemId: string,
+    valuationId: string,
+    input: Record<string, unknown>,
+  ): Observable<Valuation> {
+    return this.http.post<Valuation>(
+      `${this.apiBase}/items/${itemId}/valuations/${valuationId}/correct`,
+      input,
+    );
+  }
+
+  voidValuation(itemId: string, valuationId: string, reason: string): Observable<Valuation> {
+    return this.http.post<Valuation>(
+      `${this.apiBase}/items/${itemId}/valuations/${valuationId}/void`,
+      { reason, confirmed: true },
+    );
+  }
+
+  listDispositions(itemId: string): Observable<Disposition[]> {
+    return this.http.get<Disposition[]>(`${this.apiBase}/items/${itemId}/dispositions`);
+  }
+
+  disposeItem(itemId: string, input: Record<string, unknown>): Observable<Disposition> {
+    return this.http.post<Disposition>(`${this.apiBase}/items/${itemId}/disposition`, {
+      ...input,
+      confirmed: true,
+    });
+  }
+
+  voidDisposition(itemId: string, dispositionId: string, reason: string): Observable<Disposition> {
+    return this.http.post<Disposition>(
+      `${this.apiBase}/items/${itemId}/dispositions/${dispositionId}/void`,
+      { reason, confirmed: true },
+    );
+  }
+
+  archiveItem(itemId: string): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/archive`, {
+      confirmed: true,
+    });
+  }
+
+  unarchiveItem(itemId: string): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/unarchive`, {});
+  }
+
+  softDeleteItem(itemId: string): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/soft-delete`, {
+      confirmed: true,
+    });
+  }
+
+  restoreItem(itemId: string): Observable<CollectionItem> {
+    return this.http.post<CollectionItem>(`${this.apiBase}/items/${itemId}/restore`, {});
+  }
+
+  listCustomEvents(itemId: string): Observable<CustomEvent[]> {
+    return this.http.get<CustomEvent[]>(`${this.apiBase}/items/${itemId}/custom-events`);
+  }
+
+  createCustomEvent(itemId: string, input: Record<string, unknown>): Observable<CustomEvent> {
+    return this.http.post<CustomEvent>(`${this.apiBase}/items/${itemId}/custom-events`, input);
+  }
+
+  updateCustomEvent(
+    itemId: string,
+    eventId: string,
+    input: Record<string, unknown>,
+  ): Observable<CustomEvent> {
+    return this.http.patch<CustomEvent>(
+      `${this.apiBase}/items/${itemId}/custom-events/${eventId}`,
+      input,
+    );
+  }
+
+  deleteCustomEvent(itemId: string, eventId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/items/${itemId}/custom-events/${eventId}`);
+  }
+
+  getTimeline(itemId: string): Observable<TimelineEntry[]> {
+    return this.http.get<TimelineEntry[]>(`${this.apiBase}/items/${itemId}/timeline`);
   }
 }

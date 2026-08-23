@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–2 are implemented. The application now includes identity/session security, multiple collections, locale-named onboarding defaults, personal physical items, collection/duplicate roles, acquisition, packaging, custom characteristics, collection-scoped categories, search, table/gallery foundations, and responsive Quick Add. Phase 3 history/lifecycle/archive work has not started.
+Phases 0–3 are implemented. In addition to identity, tenant-safe collections/items, acquisition, packaging, custom characteristics, search, and responsive Quick Add, the application now provides historical valuations, explicit dispositions and corrections, an assembled five-source timeline, `CustomEvent`, Former Items/archive/recently-deleted views, and archive-first recoverable deletion with durable purge scheduling. Phase 4 private media has not started.
 
 ## Quick start with Docker
 
@@ -79,8 +79,11 @@ token, audit, rate-limit, and background-job tables. The `worker` Compose servic
 local fake-email previews to `/tmp/smc-dev-emails` inside its container; it never logs raw
 verification/reset links. See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
 Phase 2 migration `20260823_0002` adds multiple-collection metadata and the personal-item
-aggregate without Phase 3 lifecycle, archive, media, or catalogue persistence. See
+aggregate without history, archive, media, or catalogue persistence. See
 [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md).
+Phase 3 migration `20260823_0003` adds valuations, dispositions, custom events, archive/delete
+state, and the purge-job boundary without media or any later-phase persistence. See
+[`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md).
 
 ## Repository map
 
@@ -106,6 +109,7 @@ Start documentation review with:
 - [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md)
 - [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md)
 - [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md)
+- [`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

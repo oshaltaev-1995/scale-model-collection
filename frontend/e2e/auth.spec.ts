@@ -202,3 +202,394 @@ test('Russian registration is localized and fits a representative phone viewport
   await expect(page.getByRole('button', { name: 'Создать аккаунт' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
+
+test('Russian Phase 3 disposition and history labels are localized', async ({ page }) => {
+  const origin = 'http://127.0.0.1:4201';
+  const itemId = 'item-phase-3-ru';
+  const collectionId = 'collection-phase-3-ru';
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
+  await page.route('**/api/v1/auth/csrf', async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+  );
+  await page.route('**/api/v1/auth/me', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'owner-phase-3-ru',
+        email: 'collector@example.com',
+        preferred_locale: 'ru',
+        preferred_currency: 'RUB',
+        status: 'active',
+        default_collection_id: collectionId,
+        default_collection_name: 'Моя коллекция',
+      }),
+    }),
+  );
+  for (const path of [
+    `**/api/v1/items/${itemId}/characteristics`,
+    `**/api/v1/items/${itemId}/valuations`,
+    `**/api/v1/items/${itemId}/dispositions`,
+    `**/api/v1/items/${itemId}/custom-events`,
+    `**/api/v1/items/${itemId}/timeline`,
+    '**/api/v1/collections/*/categories',
+    '**/api/v1/collections/*/characteristics',
+  ]) {
+    await page.route(path, async (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+  }
+  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: itemId,
+        collection_id: collectionId,
+        name: 'Модель с историей',
+        lifecycle_status: 'owned',
+        holding_role: 'collection',
+        vehicle_type: null,
+        prototype_brand: null,
+        prototype_model: null,
+        model_manufacturer: null,
+        model_number: null,
+        article_number: null,
+        series: null,
+        scale: '1:43',
+        colour: null,
+        production_date: null,
+        condition: null,
+        category_id: null,
+        description: null,
+        private_notes: null,
+        archived_at: null,
+        deleted_at: null,
+        purge_after: null,
+      }),
+    }),
+  );
+
+  await page.goto(`${origin}/items/${itemId}`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.getByRole('heading', { name: 'Зафиксировать выбытие' })).toBeVisible();
+  await expect(page.getByLabel('Действие')).toContainText('Продажа');
+  await expect(page.getByLabel('Действие')).toContainText('Обмен');
+  await expect(page.getByRole('heading', { name: 'Оценки стоимости' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'История' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Добавить событие истории' })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
+
+test('Phase 3 history and lifecycle remain explicit on a phone viewport', async ({ page }) => {
+  const origin = 'http://127.0.0.1:4200';
+  const collectionId = 'ba30ef72-aa56-44d9-8573-6eb634ff9743';
+  const itemId = 'item-phase-3';
+  const historicalDate = {
+    start: '2026-08-23',
+    end: '2026-08-23',
+    precision: 'exact_day',
+    display_text: '23 August 2026',
+  };
+  const item = {
+    id: itemId,
+    collection_id: collectionId,
+    name: 'Reserve history model',
+    lifecycle_status: 'owned',
+    holding_role: 'duplicate',
+    vehicle_type: null,
+    prototype_brand: null,
+    prototype_model: null,
+    model_manufacturer: null,
+    model_number: null,
+    article_number: null,
+    series: null,
+    scale: '1:43',
+    colour: null,
+    production_date: null,
+    condition: null,
+    category_id: null,
+    description: null,
+    private_notes: null,
+    archived_at: null as string | null,
+    deleted_at: null as string | null,
+    purge_after: null as string | null,
+  };
+  const valuations: Record<string, unknown>[] = [];
+  const customEvents: Record<string, unknown>[] = [];
+  const dispositions: Record<string, unknown>[] = [];
+
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
+  page.on('dialog', (dialog) => void dialog.accept());
+  await page.route('**/api/v1/auth/csrf', async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+  );
+  await page.route('**/api/v1/auth/me', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'owner-phase-3',
+        email: 'collector@example.com',
+        preferred_locale: 'en',
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: collectionId,
+        default_collection_name: 'My Collection',
+      }),
+    }),
+  );
+  await page.route('**/api/v1/collections', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: collectionId,
+          name: 'My Collection',
+          description: null,
+          is_default: true,
+          item_count: item.lifecycle_status === 'owned' && !item.archived_at ? 1 : 0,
+          duplicate_count:
+            item.lifecycle_status === 'owned' && item.holding_role === 'duplicate' ? 1 : 0,
+        },
+      ]),
+    }),
+  );
+  await page.route('**/api/v1/collections/*/items**', async (route) => {
+    const url = new URL(route.request().url());
+    const view = url.searchParams.get('view');
+    const role = url.searchParams.get('role');
+    const included =
+      (view === 'current' &&
+        role === item.holding_role &&
+        item.lifecycle_status === 'owned' &&
+        !item.archived_at &&
+        !item.deleted_at) ||
+      (view === 'former' &&
+        item.lifecycle_status !== 'owned' &&
+        !item.archived_at &&
+        !item.deleted_at) ||
+      (view === 'archive' && Boolean(item.archived_at) && !item.deleted_at) ||
+      (view === 'deleted' && Boolean(item.deleted_at));
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: included ? [item] : [],
+        page: 1,
+        page_size: 24,
+        total: +included,
+      }),
+    });
+  });
+  await page.route('**/api/v1/collections/*/categories', async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route('**/api/v1/collections/*/characteristics', async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/characteristics`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/valuations`, async (route) => {
+    if (route.request().method() === 'POST') {
+      const input = route.request().postDataJSON();
+      for (const valuation of valuations) valuation['is_current'] = false;
+      valuations.push({
+        id: `valuation-phase-3-${valuations.length + 1}`,
+        collection_item_id: itemId,
+        ...input,
+        supersedes_valuation_id: null,
+        voided_at: null,
+        void_reason: null,
+        created_at: '2026-08-23T10:00:00Z',
+        is_current: true,
+      });
+    }
+    await route.fulfill({
+      status: route.request().method() === 'POST' ? 201 : 200,
+      contentType: 'application/json',
+      body: JSON.stringify(route.request().method() === 'POST' ? valuations.at(-1) : valuations),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/custom-events`, async (route) => {
+    if (route.request().method() === 'POST') {
+      const input = route.request().postDataJSON();
+      customEvents.push({
+        id: 'event-phase-3',
+        collection_item_id: itemId,
+        ...input,
+        created_at: '2026-08-23T10:01:00Z',
+        updated_at: '2026-08-23T10:01:00Z',
+      });
+    }
+    await route.fulfill({
+      status: route.request().method() === 'POST' ? 201 : 200,
+      contentType: 'application/json',
+      body: JSON.stringify(
+        route.request().method() === 'POST' ? customEvents.at(-1) : customEvents,
+      ),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/dispositions`, async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(dispositions),
+    }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/disposition`, async (route) => {
+    const input = route.request().postDataJSON();
+    item.lifecycle_status = 'sold';
+    dispositions.push({
+      id: 'disposition-phase-3',
+      collection_item_id: itemId,
+      ...input,
+      prior_holding_role: 'duplicate',
+      correction_of_id: null,
+      voided_at: null,
+      void_reason: null,
+      created_at: '2026-08-23T10:02:00Z',
+    });
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify(dispositions[0]),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/dispositions/*/void`, async (route) => {
+    item.lifecycle_status = 'owned';
+    item.archived_at = null;
+    dispositions[0] = { ...dispositions[0], voided_at: '2026-08-23T10:03:00Z' };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(dispositions[0]),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/timeline`, async (route) => {
+    const timeline = [
+      ...valuations.map((valuation) => ({
+        kind: 'valuation',
+        source_id: valuation['id'],
+        event_type: 'valuation',
+        date: valuation['date'],
+        status: 'active',
+        title: null,
+        notes: valuation['notes'],
+        amount: valuation['amount'],
+        currency: valuation['currency'],
+        created_at: valuation['created_at'],
+      })),
+      ...customEvents.map((event) => ({
+        kind: 'custom_event',
+        source_id: event['id'],
+        event_type: event['event_type'],
+        date: event['date'],
+        status: 'active',
+        title: event['title'],
+        notes: event['notes'],
+        amount: null,
+        currency: null,
+        created_at: event['created_at'],
+      })),
+    ];
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(timeline),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/archive`, async (route) => {
+    item.archived_at = '2026-08-23T10:04:00Z';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(item),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/unarchive`, async (route) => {
+    item.archived_at = null;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(item),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/soft-delete`, async (route) => {
+    item.deleted_at = '2026-08-23T10:05:00Z';
+    item.purge_after = '2026-09-22T10:05:00Z';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(item),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/restore`, async (route) => {
+    item.deleted_at = null;
+    item.purge_after = null;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(item),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
+  );
+
+  await page.goto(`${origin}/items/${itemId}`);
+  const valuation = page.locator('#valuations');
+  await valuation.getByLabel('Amount').fill('125.00');
+  await valuation.getByLabel('Currency').fill('EUR');
+  await valuation.getByLabel('Start boundary').fill('2026-08-23');
+  await valuation.getByRole('button', { name: 'Add valuation' }).click();
+  await expect(valuation.getByText('125.00 EUR')).toBeVisible();
+  await valuation.getByLabel('Amount').fill('150.00');
+  await valuation.getByLabel('Currency').fill('EUR');
+  await valuation.getByLabel('Start boundary').fill('2026-08-23');
+  await valuation.getByRole('button', { name: 'Add valuation' }).click();
+  const newestValuation = valuation.locator('article').filter({ hasText: '150.00 EUR' });
+  await expect(newestValuation.getByText('Current')).toBeVisible();
+
+  const history = page.locator('#history');
+  await history.getByLabel('Event type').selectOption('repair');
+  await history.getByLabel('Start boundary').fill('2026-08-23');
+  await history.getByLabel('Title (optional)').fill('Axle repaired');
+  await history.getByRole('button', { name: 'Add history event' }).click();
+  await expect(history.getByText('Axle repaired')).toBeVisible();
+
+  const disposition = page.locator('form.panel').filter({ hasText: 'Record disposition' });
+  await disposition.getByLabel('Start boundary').fill('2026-08-23');
+  await disposition.getByRole('button', { name: 'Review and confirm disposition' }).click();
+  await expect(page.getByText('Disposition recorded.')).toBeVisible();
+  await page.getByRole('link', { name: '← Collections', exact: true }).click();
+  await page.getByRole('tab', { name: /Duplicates/ }).click();
+  await expect(page.getByRole('link', { name: item.name })).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Former Items' }).click();
+  await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await page.getByRole('button', { name: 'Archive' }).click();
+  await page.getByRole('tab', { name: 'Archive' }).click();
+  await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await page.getByRole('button', { name: 'Unarchive' }).click();
+  await page.getByRole('tab', { name: 'Former Items' }).click();
+  await page.getByRole('link', { name: item.name }).click();
+  await page.getByLabel('Reason for correction').fill('Sale was cancelled');
+  await page.getByRole('button', { name: 'Void disposition and restore ownership' }).click();
+  await expect(page.getByText('Owned', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: '← Collections', exact: true }).click();
+  await page.getByRole('tab', { name: /Duplicates/ }).click();
+  await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+
+  item.lifecycle_status = 'sold';
+  item.archived_at = '2026-08-23T10:06:00Z';
+  await page.getByRole('tab', { name: 'Archive' }).click();
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('tab', { name: 'Recently Deleted' }).click();
+  await expect(page.getByText(item.name)).toBeVisible();
+  await page.getByRole('button', { name: 'Restore' }).click();
+  await page.getByRole('tab', { name: 'Archive' }).click();
+  await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});

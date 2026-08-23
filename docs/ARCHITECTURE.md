@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0, 1, and 2 are complete. Phase 3 is the next separately reviewed implementation boundary.
+Phases 0, 1, 2, and 3 are complete. Phase 4 private media is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -90,7 +90,7 @@ visibility:   active | archived_at set
 deletion:     active | soft-deleted/recoverable | purged
 ```
 
-`archived` is not lifecycle. A duplicate is owned stock in an ordinary collection. Owned items move between holding roles without a new item, acquisition, or disposition. Archive does not destroy history/media. Normal deletion is archive-first and nothing is automatically deleted.
+`archived` is not lifecycle. A duplicate is owned stock in an ordinary collection. Owned items move between holding roles without a new item, acquisition, or disposition. Disposition preserves the prior role, transitions lifecycle, and never auto-archives. Only terminal items may be explicitly archived. Void restores `owned`, the prior role, and clears archive. Archive does not destroy history/media. Normal deletion is archive-first and nothing is automatically deleted.
 
 ### Dates, money, notes, and packaging
 
@@ -114,7 +114,7 @@ CustomEvent[] ---+
 
 Specialised records are authoritative. `CustomEvent` is only for restoration, repair, defect, replaced-part, provenance, or other history without a specialised entity. No authoritative derived `ItemEvent` table exists, and lifecycle operations never insert duplicate history rows.
 
-Valuation errors are voided/superseded. Current valuation is latest non-void by valuation date then deterministic creation order. Disposition and lifecycle change atomically; correction is an explicit history-preserving operation, not arbitrary lifecycle editing.
+Valuation errors are voided/superseded. Current valuation is selected per currency from the latest non-void, non-superseded row by valuation date then deterministic creation order. Disposition and lifecycle change atomically; correction is an explicit history-preserving operation, not arbitrary lifecycle editing.
 
 ### Future catalogue
 
@@ -210,7 +210,7 @@ MVP has narrow admin operations for account disable, session revocation, failed/
 
 ## 15. Delete and Retention
 
-Item archive is non-destructive and independent. Normal delete requires archive, then provisional soft delete → 30-day recovery → asynchronous idempotent purge. Backups expire under retention policy instead of per-user rewriting. Final legal handling is required before public/commercial launch.
+Item archive is non-destructive and independent, accepts only terminal items, and is never an automatic result of disposition. Normal delete requires an archived terminal item, then provisional soft delete → 30-day recovery → asynchronous idempotent purge. Restore cancels only the matching deletion generation and leaves the item archived. Backups expire under retention policy instead of per-user rewriting. Final legal handling is required before public/commercial launch.
 
 ## 16. Deployment, Observability, and Recovery
 
@@ -238,13 +238,12 @@ Required coverage includes:
 
 Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
 
-Phase 0 is complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Phases 0–3 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
-- whether disposition automatically archives or suggests/manual archive;
 - production compute and providers, reverse proxy, geography, brand/domain, and sending domain;
 - final public/commercial legal/privacy policy.
 

@@ -1,0 +1,659 @@
+"""Real-PostgreSQL Phase 3 history, lifecycle, archive, and recovery tests."""
+
+import asyncio
+import os
+from collections.abc import AsyncIterator
+from datetime import timedelta
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import func, select, text, update
+
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.email import EmailCommand
+from scale_model_collection.factory import create_app
+from scale_model_collection.jobs import Worker
+from scale_model_collection.models import (
+    BackgroundJob,
+    CollectionItem,
+    CustomEvent,
+    Disposition,
+    JobStatus,
+)
+from scale_model_collection.security import decrypt_job_payload, utcnow
+
+ORIGIN = "http://testserver"
+TABLES = (
+    "auth_rate_limits, audit_events, background_jobs, password_reset_tokens, "
+    "email_verification_tokens, sessions, custom_events, dispositions, valuations, "
+    "item_characteristic_values, packaging_records, acquisitions, collection_items, "
+    "characteristic_definitions, collection_categories, collections, users"
+)
+
+
+def _database_url() -> str:
+    value = os.getenv("SMC_DATABASE_URL")
+    if value:
+        return value
+    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
+        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
+    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+
+
+@pytest.fixture
+async def phase3_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings]]:
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="phase3-worker",
+    )
+    database = Database(_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(text(f"TRUNCATE {TABLES} RESTART IDENTITY CASCADE"))
+    app = create_app(settings=settings, database=database)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings
+    await database.dispose()
+
+
+async def _headers(client: AsyncClient) -> dict[str, str]:
+    response = await client.get("/api/v1/auth/csrf")
+    assert response.status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+async def _register_verify_login(
+    client: AsyncClient, database: Database, settings: Settings, *, email: str
+) -> dict[str, str]:
+    headers = await _headers(client)
+    response = await client.post(
+        "/api/v1/auth/register",
+        headers=headers,
+        json={
+            "email": email,
+            "password": "a secure password for phase three",
+            "preferred_locale": "en",
+            "preferred_currency": "EUR",
+        },
+    )
+    assert response.status_code == 202
+    async with database.sessions() as session:
+        job = (
+            (
+                await session.execute(
+                    select(BackgroundJob)
+                    .where(BackgroundJob.kind == "send_verification_email")
+                    .order_by(BackgroundJob.created_at.desc())
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert job is not None and job.payload_encrypted is not None
+        payload = decrypt_job_payload(job.payload_encrypted, job_id=str(job.id), settings=settings)
+    token = parse_qs(urlparse(str(payload["link"])).query)["token"][0]
+    assert (
+        await client.post("/api/v1/auth/verify-email", headers=headers, json={"token": token})
+    ).status_code == 200
+    assert (
+        await client.post(
+            "/api/v1/auth/login",
+            headers=headers,
+            json={"email": email, "password": "a secure password for phase three"},
+        )
+    ).status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+async def _create_item(
+    client: AsyncClient, headers: dict[str, str], *, name: str = "Phase 3 item"
+) -> tuple[str, str]:
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    response = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={"name": name},
+    )
+    assert response.status_code == 201, response.text
+    return collection_id, response.json()["id"]
+
+
+def _exact(day: str) -> dict[str, object]:
+    return {"start": day, "end": None, "precision": "exact_day", "display_text": day}
+
+
+@pytest.mark.integration
+async def test_valuation_history_current_currency_tie_correction_and_void(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="valuation-owner@example.com"
+    )
+    _, item_id = await _create_item(client, headers)
+    first = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={"date": _exact("2025-01-01"), "amount": "100.0000", "currency": "rub"},
+    )
+    second = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={"date": _exact("2025-01-01"), "amount": "110.0000", "currency": "RUB"},
+    )
+    eur = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={"date": _exact("2024-06-01"), "amount": "20.0000", "currency": "EUR"},
+    )
+    unknown = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={
+            "date": {"start": None, "end": None, "precision": "unknown"},
+            "amount": "999.0000",
+            "currency": "RUB",
+        },
+    )
+    assert all(row.status_code == 201 for row in [first, second, eur, unknown])
+    current = (await client.get(f"/api/v1/items/{item_id}/valuations/current")).json()
+    assert {row["currency"] for row in current} == {"EUR", "RUB"}
+    assert next(row for row in current if row["currency"] == "RUB")["id"] == second.json()["id"]
+
+    corrections = await asyncio.gather(
+        client.post(
+            f"/api/v1/items/{item_id}/valuations/{second.json()['id']}/correct",
+            headers=headers,
+            json={
+                "date": _exact("2025-02-01"),
+                "amount": "120.0000",
+                "currency": "RUB",
+                "reason": "Corrected entry",
+            },
+        ),
+        client.post(
+            f"/api/v1/items/{item_id}/valuations/{second.json()['id']}/correct",
+            headers=headers,
+            json={
+                "date": _exact("2025-03-01"),
+                "amount": "130.0000",
+                "currency": "RUB",
+                "reason": "Competing correction",
+            },
+        ),
+    )
+    assert sorted(response.status_code for response in corrections) == [201, 409]
+    replacement = next(response.json() for response in corrections if response.status_code == 201)
+    assert replacement["supersedes_valuation_id"] == second.json()["id"]
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/valuations/{replacement['id']}/void",
+            headers=headers,
+            json={"reason": "Not a valid estimate", "confirmed": True},
+        )
+    ).status_code == 200
+    current = (await client.get(f"/api/v1/items/{item_id}/valuations/current")).json()
+    assert next(row for row in current if row["currency"] == "RUB")["id"] == first.json()["id"]
+    history = (await client.get(f"/api/v1/items/{item_id}/valuations")).json()
+    assert len(history) == 5
+    assert sum(row["is_current"] for row in history) == 2
+    timeline = (await client.get(f"/api/v1/items/{item_id}/timeline")).json()
+    statuses = {row["source_id"]: row["status"] for row in timeline if row["kind"] == "valuation"}
+    assert statuses[second.json()["id"]] == "superseded"
+    assert statuses[replacement["id"]] == "voided"
+
+
+@pytest.mark.integration
+async def test_dispositions_views_archive_and_void_restore_prior_role(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="disposition-owner@example.com"
+    )
+    collection_id, item_id = await _create_item(client, headers, name="Duplicate for sale")
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/holding-role",
+            headers=headers,
+            json={"holding_role": "duplicate"},
+        )
+    ).status_code == 200
+    sale = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={
+            "kind": "sale",
+            "date": _exact("2026-08-23"),
+            "amount": "50.0000",
+            "currency": "EUR",
+            "counterparty": "Private buyer",
+            "channel": "collector fair",
+            "confirmed": True,
+        },
+    )
+    assert sale.status_code == 201, sale.text
+    assert sale.json()["prior_holding_role"] == "duplicate"
+    disposed = (await client.get(f"/api/v1/items/{item_id}")).json()
+    assert disposed["lifecycle_status"] == "sold" and disposed["archived_at"] is None
+    current = await client.get(
+        f"/api/v1/collections/{collection_id}/items",
+        params={"view": "current", "role": "duplicate"},
+    )
+    former = await client.get(
+        f"/api/v1/collections/{collection_id}/items", params={"view": "former"}
+    )
+    assert current.json()["total"] == 0 and former.json()["total"] == 1
+
+    archived = await client.post(
+        f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+    )
+    assert archived.status_code == 200
+    assert archived.json()["lifecycle_status"] == "sold"
+    archive_view = await client.get(
+        f"/api/v1/collections/{collection_id}/items", params={"view": "archive"}
+    )
+    assert archive_view.json()["total"] == 1
+    unarchived = await client.post(f"/api/v1/items/{item_id}/unarchive", headers=headers, json={})
+    assert unarchived.status_code == 200
+    assert unarchived.json()["lifecycle_status"] == "sold"
+    assert unarchived.json()["archived_at"] is None
+    assert (
+        await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "former"})
+    ).json()["total"] == 1
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    voids = await asyncio.gather(
+        client.post(
+            f"/api/v1/items/{item_id}/dispositions/{sale.json()['id']}/void",
+            headers=headers,
+            json={"reason": "Recorded against the wrong item", "confirmed": True},
+        ),
+        client.post(
+            f"/api/v1/items/{item_id}/dispositions/{sale.json()['id']}/void",
+            headers=headers,
+            json={"reason": "Recorded against the wrong item", "confirmed": True},
+        ),
+    )
+    assert all(response.status_code == 200 for response in voids)
+    restored = (await client.get(f"/api/v1/items/{item_id}")).json()
+    assert restored["lifecycle_status"] == "owned"
+    assert restored["holding_role"] == "duplicate"
+    assert restored["archived_at"] is None
+
+    expected = {"exchange": "exchanged", "gift": "gifted", "lost": "lost"}
+    for kind, lifecycle in expected.items():
+        _, another_id = await _create_item(client, headers, name=f"Item for {kind}")
+        response = await client.post(
+            f"/api/v1/items/{another_id}/disposition",
+            headers=headers,
+            json={"kind": kind, "date": _exact("2026-08-23"), "confirmed": True},
+        )
+        assert response.status_code == 201
+        assert (await client.get(f"/api/v1/items/{another_id}")).json()[
+            "lifecycle_status"
+        ] == lifecycle
+
+
+@pytest.mark.integration
+async def test_concurrent_disposition_and_transaction_rollback(
+    phase3_context: tuple[AsyncClient, Database, Settings], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="race-owner@example.com"
+    )
+    _, item_id = await _create_item(client, headers, name="Raced disposition")
+    results = await asyncio.gather(
+        client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "sale", "date": _exact("2026-01-01"), "confirmed": True},
+        ),
+        client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "exchange", "date": _exact("2026-01-01"), "confirmed": True},
+        ),
+    )
+    assert sorted(response.status_code for response in results) == [201, 409]
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(Disposition)
+                .where(Disposition.collection_item_id == item_id, Disposition.voided_at.is_(None))
+            )
+            == 1
+        )
+
+    _, rollback_id = await _create_item(client, headers, name="Rollback disposition")
+
+    def fail_audit(*_args: object, **_kwargs: object) -> None:
+        raise RuntimeError("synthetic audit failure")
+
+    monkeypatch.setattr("scale_model_collection.api.history.audit", fail_audit)
+    with pytest.raises(RuntimeError, match="synthetic audit failure"):
+        await client.post(
+            f"/api/v1/items/{rollback_id}/disposition",
+            headers=headers,
+            json={"kind": "gift", "date": _exact("2026-02-01"), "confirmed": True},
+        )
+    async with database.sessions() as session:
+        item = await session.get(CollectionItem, rollback_id)
+        count = await session.scalar(
+            select(func.count())
+            .select_from(Disposition)
+            .where(Disposition.collection_item_id == rollback_id)
+        )
+    assert item is not None and item.lifecycle_status == "owned"
+    assert count == 0
+
+
+@pytest.mark.integration
+async def test_archive_soft_delete_restore_and_idempotent_purge(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="deletion-owner@example.com"
+    )
+    collection_id, owned_id = await _create_item(client, headers, name="Still owned")
+    rejected = await client.post(
+        f"/api/v1/items/{owned_id}/archive", headers=headers, json={"confirmed": True}
+    )
+    assert rejected.status_code == 409
+    assert (
+        await client.post(
+            f"/api/v1/items/{owned_id}/soft-delete", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 409
+
+    _, item_id = await _create_item(client, headers, name="Recoverable item")
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "gift", "date": _exact("2025-01-01"), "confirmed": True},
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    deleted = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+    )
+    assert deleted.status_code == 200 and deleted.json()["purge_after"] is not None
+    assert (await client.get(f"/api/v1/items/{item_id}")).status_code == 404
+    assert (
+        await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "archive"})
+    ).json()["total"] == 0
+    assert (
+        await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "deleted"})
+    ).json()["total"] == 1
+    restored = await client.post(f"/api/v1/items/{item_id}/restore", headers=headers, json={})
+    assert restored.status_code == 200
+    assert restored.json()["archived_at"] is not None and restored.json()["deleted_at"] is None
+    assert (
+        await client.get(f"/api/v1/collections/{collection_id}/items", params={"view": "archive"})
+    ).json()["total"] == 1
+
+    deleted_again = await client.post(
+        f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+    )
+    assert deleted_again.status_code == 200
+    async with database.sessions.begin() as session:
+        past = utcnow() - timedelta(seconds=1)
+        await session.execute(
+            update(CollectionItem).where(CollectionItem.id == item_id).values(purge_after=past)
+        )
+        await session.execute(
+            update(BackgroundJob)
+            .where(
+                BackgroundJob.kind == "purge_collection_item",
+                BackgroundJob.status == JobStatus.QUEUED,
+            )
+            .values(run_after=past)
+        )
+
+    class NoEmail:
+        async def send_verification_email(self, _command: EmailCommand) -> str:
+            raise AssertionError("purge must not send email")
+
+        async def send_password_reset_email(self, _command: EmailCommand) -> str:
+            raise AssertionError("purge must not send email")
+
+    worker = Worker(database.sessions, settings, NoEmail())
+    assert await worker.run_once()
+    async with database.sessions() as session:
+        assert await session.get(CollectionItem, item_id) is None
+        purge_jobs = (
+            await session.execute(
+                select(BackgroundJob).where(BackgroundJob.kind == "purge_collection_item")
+            )
+        ).scalars()
+        assert all(job.status == JobStatus.SUCCEEDED for job in purge_jobs)
+
+
+@pytest.mark.integration
+async def test_custom_events_and_authoritative_timeline_ordering(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="timeline-owner@example.com"
+    )
+    _, item_id = await _create_item(client, headers)
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/acquisition",
+            headers=headers,
+            json={"acquisition_type": "purchase", "date": _exact("2020-01-01")},
+        )
+    ).status_code == 200
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/packaging",
+            headers=headers,
+            json={"status": "present", "acquired_date": _exact("2021-01-01")},
+        )
+    ).status_code == 200
+    valuation = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={
+            "date": {"start": None, "end": None, "precision": "unknown"},
+            "amount": "10.0000",
+            "currency": "EUR",
+        },
+    )
+    event = await client.post(
+        f"/api/v1/items/{item_id}/custom-events",
+        headers=headers,
+        json={
+            "event_type": "restoration",
+            "date": {
+                "start": "2022-01-01",
+                "end": "2022-12-31",
+                "precision": "year",
+                "display_text": "2022",
+            },
+            "title": "Careful restoration",
+        },
+    )
+    assert valuation.status_code == event.status_code == 201
+    edited = await client.patch(
+        f"/api/v1/items/{item_id}/custom-events/{event.json()['id']}",
+        headers=headers,
+        json={"notes": "Replaced a worn part"},
+    )
+    assert edited.status_code == 200
+    disposition = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={"kind": "lost", "date": _exact("2023-01-01"), "confirmed": True},
+    )
+    assert disposition.status_code == 201
+    timeline = (await client.get(f"/api/v1/items/{item_id}/timeline")).json()
+    assert [row["kind"] for row in timeline] == [
+        "acquisition",
+        "packaging",
+        "custom_event",
+        "disposition",
+        "valuation",
+    ]
+    assert timeline[-1]["date"]["precision"] == "unknown"
+    assert (
+        await client.delete(
+            f"/api/v1/items/{item_id}/custom-events/{event.json()['id']}", headers=headers
+        )
+    ).status_code == 204
+    assert (await client.get(f"/api/v1/items/{item_id}/custom-events")).json() == []
+    async with database.sessions() as session:
+        stored = await session.get(CustomEvent, event.json()["id"])
+        assert stored is not None and stored.voided_at is not None
+        table_exists = await session.scalar(text("SELECT to_regclass('public.item_events')"))
+        assert table_exists is None
+
+
+@pytest.mark.integration
+async def test_phase3_resources_are_tenant_scoped(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase3_context
+    headers = await _register_verify_login(
+        owner, database, settings, email="private-owner@example.com"
+    )
+    _, item_id = await _create_item(owner, headers, name="Private history")
+    valuation = await owner.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={"date": _exact("2025-01-01"), "amount": "1.0000", "currency": "EUR"},
+    )
+    event = await owner.post(
+        f"/api/v1/items/{item_id}/custom-events",
+        headers=headers,
+        json={"event_type": "note", "date": _exact("2025-01-01"), "title": "Private"},
+    )
+    disposition = await owner.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={"kind": "sale", "date": _exact("2026-01-01"), "confirmed": True},
+    )
+    assert disposition.status_code == 201
+    assert (
+        await owner.post(
+            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    assert (
+        await owner.post(
+            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    other = AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    )
+    try:
+        other_headers = await _register_verify_login(
+            other, database, settings, email="other-history@example.com"
+        )
+        assert (await other.get(f"/api/v1/items/{item_id}/valuations")).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/valuations",
+                headers=other_headers,
+                json={"date": _exact("2025-01-01"), "amount": "2", "currency": "EUR"},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/valuations/{valuation.json()['id']}/correct",
+                headers=other_headers,
+                json={
+                    "date": _exact("2025-01-01"),
+                    "amount": "2",
+                    "currency": "EUR",
+                    "reason": "stolen",
+                },
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/disposition",
+                headers=other_headers,
+                json={"kind": "sale", "date": _exact("2025-01-01"), "confirmed": True},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/dispositions/{disposition.json()['id']}/void",
+                headers=other_headers,
+                json={"reason": "stolen", "confirmed": True},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/archive",
+                headers=other_headers,
+                json={"confirmed": True},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/soft-delete",
+                headers=other_headers,
+                json={"confirmed": True},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(f"/api/v1/items/{item_id}/unarchive", headers=other_headers, json={})
+        ).status_code == 404
+        assert (
+            await other.post(f"/api/v1/items/{item_id}/restore", headers=other_headers, json={})
+        ).status_code == 404
+        assert (await other.get(f"/api/v1/items/{item_id}/timeline")).status_code == 404
+        assert (await other.get(f"/api/v1/items/{item_id}/custom-events")).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/items/{item_id}/custom-events",
+                headers=other_headers,
+                json={"event_type": "note", "date": _exact("2025-01-01")},
+            )
+        ).status_code == 404
+        assert (
+            await other.patch(
+                f"/api/v1/items/{item_id}/custom-events/{event.json()['id']}",
+                headers=other_headers,
+                json={"title": "stolen"},
+            )
+        ).status_code == 404
+        assert (
+            await other.delete(
+                f"/api/v1/items/{item_id}/custom-events/{event.json()['id']}",
+                headers=other_headers,
+            )
+        ).status_code == 404
+    finally:
+        await other.aclose()

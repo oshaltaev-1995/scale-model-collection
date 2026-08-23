@@ -65,7 +65,7 @@ There are no state-changing `GET` endpoints. Missing/mismatched CSRF tokens or o
 - Storage keys, job payloads, imports, exports, media grants, and admin support operations are owner-scoped.
 - Repository/query abstractions should require owner context instead of relying on callers to remember it.
 
-Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. API queries still apply the authenticated owner predicate to collections, items, categories, characteristic definitions/values, acquisition, and packaging. Default switching locks the owner row, and tenant tests cover direct and nested foreign identifiers.
+Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. Phase 3 applies the same composite owner/item boundary to valuations, dispositions, and custom events; every history, archive, delete, restore, and timeline query also carries the authenticated owner predicate. Default switching and lifecycle corrections lock their authoritative rows, and tenant tests cover direct and nested foreign identifiers.
 - PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
 Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.
@@ -168,7 +168,7 @@ Provisionally:
 - 30-day recovery window;
 - asynchronous idempotent purge.
 
-Collection-item deletion is normally archive-first. Nothing is automatically deleted. Purge includes canonical database records and storage objects according to an explicit ownership manifest; dependent jobs are safe to retry. Backups expire under approved retention rather than being rewritten immediately for individual deletion. Final legal policy is required before public/commercial launch.
+Collection-item deletion is archive-first and limited to archived terminal items. Nothing is automatically deleted. The durable purge job carries the owner, item, and deletion-generation identifiers; at execution it reauthorises/locks that exact generation, runs only after `purge_after`, and treats restore, replacement, or prior purge as an idempotent no-op. Purge includes canonical database records and, once media exists, storage objects according to an explicit ownership manifest. Backups expire under approved retention rather than being rewritten immediately for individual deletion. Final legal policy is required before public/commercial launch.
 
 ## 16. Database, Network, and Containers
 

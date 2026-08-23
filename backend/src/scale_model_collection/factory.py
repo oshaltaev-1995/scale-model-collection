@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
+from scale_model_collection.api.history import router as history_router
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.logging import configure_logging
@@ -61,4 +62,5 @@ def create_app(
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(collections_router)
+    app.include_router(history_router)
     return app

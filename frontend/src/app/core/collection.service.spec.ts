@@ -24,11 +24,25 @@ describe('CollectionService', () => {
   afterEach(() => http.verify());
 
   it('uses the selected holding role and collection for list requests', () => {
-    service.listItems('collection-a', { role: 'duplicate', q: 'roadster', page: 2 }).subscribe();
+    service
+      .listItems('collection-a', {
+        role: 'duplicate',
+        view: 'current',
+        lifecycle: 'owned',
+        disposition_type: 'sale',
+        has_valuation: true,
+        q: 'roadster',
+        page: 2,
+      })
+      .subscribe();
     const request = http.expectOne(
       (candidate) =>
         candidate.url === '/api/v1/collections/collection-a/items' &&
         candidate.params.get('role') === 'duplicate' &&
+        candidate.params.get('view') === 'current' &&
+        candidate.params.get('lifecycle') === 'owned' &&
+        candidate.params.get('disposition_type') === 'sale' &&
+        candidate.params.get('has_valuation') === 'true' &&
         candidate.params.get('q') === 'roadster' &&
         candidate.params.get('page') === '2',
     );
@@ -42,10 +56,66 @@ describe('CollectionService', () => {
         name: 'A model',
         lifecycle_status: 'sold',
         holding_role: 'duplicate',
+        archived_at: '2026-08-23T10:00:00Z',
+        deleted_at: '2026-08-23T11:00:00Z',
+        purge_after: '2026-09-22T11:00:00Z',
       })
       .subscribe();
     const request = http.expectOne('/api/v1/items/item-a');
     expect(request.request.body).toEqual({ name: 'A model' });
     request.flush({});
+  });
+
+  it('uses append, correction, and explicit void endpoints for valuations', () => {
+    service.addValuation('item-a', { amount: '100.00', currency: 'EUR' }).subscribe();
+    const add = http.expectOne('/api/v1/items/item-a/valuations');
+    expect(add.request.method).toBe('POST');
+    add.flush({});
+
+    service
+      .correctValuation('item-a', 'valuation-a', { amount: '125.00', reason: 'Updated' })
+      .subscribe();
+    const correction = http.expectOne('/api/v1/items/item-a/valuations/valuation-a/correct');
+    expect(correction.request.method).toBe('POST');
+    correction.flush({});
+
+    service.voidValuation('item-a', 'valuation-b', 'Entered in error').subscribe();
+    const voided = http.expectOne('/api/v1/items/item-a/valuations/valuation-b/void');
+    expect(voided.request.body).toEqual({ reason: 'Entered in error', confirmed: true });
+    voided.flush({});
+  });
+
+  it('keeps disposition, archive, and delete as separate explicit operations', () => {
+    service.disposeItem('item-a', { kind: 'sale' }).subscribe();
+    const disposition = http.expectOne('/api/v1/items/item-a/disposition');
+    expect(disposition.request.body).toEqual({ kind: 'sale', confirmed: true });
+    disposition.flush({});
+
+    service.archiveItem('item-a').subscribe();
+    const archive = http.expectOne('/api/v1/items/item-a/archive');
+    expect(archive.request.body).toEqual({ confirmed: true });
+    archive.flush({});
+
+    service.softDeleteItem('item-a').subscribe();
+    const deletion = http.expectOne('/api/v1/items/item-a/soft-delete');
+    expect(deletion.request.body).toEqual({ confirmed: true });
+    deletion.flush({});
+
+    service.restoreItem('item-a').subscribe();
+    const restore = http.expectOne('/api/v1/items/item-a/restore');
+    expect(restore.request.method).toBe('POST');
+    restore.flush({});
+  });
+
+  it('uses the dedicated custom-event and assembled timeline endpoints', () => {
+    service.createCustomEvent('item-a', { event_type: 'repair', notes: 'Fixed axle' }).subscribe();
+    const create = http.expectOne('/api/v1/items/item-a/custom-events');
+    expect(create.request.method).toBe('POST');
+    create.flush({});
+
+    service.getTimeline('item-a').subscribe();
+    const timeline = http.expectOne('/api/v1/items/item-a/timeline');
+    expect(timeline.request.method).toBe('GET');
+    timeline.flush([]);
   });
 });

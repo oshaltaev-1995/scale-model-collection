@@ -1,6 +1,6 @@
 """Phase 2 collection, personal-item, acquisition, packaging, and characteristic API."""
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any, Literal
 from uuid import UUID
@@ -19,11 +19,13 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    Disposition,
     HoldingRole,
     ItemCharacteristicValue,
     LifecycleStatus,
     PackagingRecord,
     User,
+    Valuation,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
@@ -290,6 +292,9 @@ class ItemResponse(BaseModel):
     category_id: UUID | None
     description: str | None
     private_notes: str | None
+    archived_at: datetime | None
+    deleted_at: datetime | None
+    purge_after: datetime | None
 
 
 class ItemPage(BaseModel):
@@ -431,6 +436,9 @@ def _item_response(item: CollectionItem) -> ItemResponse:
         category_id=item.category_id,
         description=item.description,
         private_notes=item.private_notes,
+        archived_at=item.archived_at,
+        deleted_at=item.deleted_at,
+        purge_after=item.purge_after,
     )
 
 
@@ -449,11 +457,20 @@ async def _owned_collection(
 
 
 async def _owned_item(
-    session: AsyncSession, owner_user_id: UUID, item_id: UUID, *, lock: bool = False
+    session: AsyncSession,
+    owner_user_id: UUID,
+    item_id: UUID,
+    *,
+    lock: bool = False,
+    include_deleted: bool = False,
 ) -> CollectionItem:
-    statement = select(CollectionItem).where(
-        CollectionItem.id == item_id, CollectionItem.owner_user_id == owner_user_id
-    )
+    predicates: list[ColumnElement[bool]] = [
+        CollectionItem.id == item_id,
+        CollectionItem.owner_user_id == owner_user_id,
+    ]
+    if not include_deleted:
+        predicates.append(CollectionItem.deleted_at.is_(None))
+    statement = select(CollectionItem).where(*predicates)
     if lock:
         statement = statement.with_for_update()
     value = (await session.execute(statement)).scalar_one_or_none()
@@ -496,10 +513,16 @@ async def list_collections(auth: CurrentAuth, session: DBSession) -> list[Collec
             select(
                 Collection,
                 func.count(CollectionItem.id).filter(
-                    CollectionItem.holding_role == HoldingRole.COLLECTION
+                    CollectionItem.holding_role == HoldingRole.COLLECTION,
+                    CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                    CollectionItem.archived_at.is_(None),
+                    CollectionItem.deleted_at.is_(None),
                 ),
                 func.count(CollectionItem.id).filter(
-                    CollectionItem.holding_role == HoldingRole.DUPLICATE
+                    CollectionItem.holding_role == HoldingRole.DUPLICATE,
+                    CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                    CollectionItem.archived_at.is_(None),
+                    CollectionItem.deleted_at.is_(None),
                 ),
             )
             .outerjoin(
@@ -831,6 +854,10 @@ async def list_items(
     auth: CurrentAuth,
     session: DBSession,
     role: Literal["collection", "duplicate"] | None = None,
+    view: Literal["current", "former", "archive", "deleted"] = "current",
+    lifecycle: Literal["owned", "sold", "exchanged", "gifted", "lost"] | None = None,
+    disposition_type: Literal["sale", "exchange", "gift", "lost"] | None = None,
+    has_valuation: bool | None = None,
     q: Annotated[str | None, Query(max_length=200)] = None,
     condition: ConditionValue | None = None,
     manufacturer: Annotated[str | None, Query(max_length=160)] = None,
@@ -847,8 +874,54 @@ async def list_items(
         CollectionItem.owner_user_id == auth.user.id,
         CollectionItem.collection_id == collection_id,
     ]
+    if view == "current":
+        predicates.extend(
+            [
+                CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                CollectionItem.archived_at.is_(None),
+                CollectionItem.deleted_at.is_(None),
+            ]
+        )
+    elif view == "former":
+        predicates.extend(
+            [
+                CollectionItem.lifecycle_status != LifecycleStatus.OWNED,
+                CollectionItem.archived_at.is_(None),
+                CollectionItem.deleted_at.is_(None),
+            ]
+        )
+    elif view == "archive":
+        predicates.extend(
+            [CollectionItem.archived_at.is_not(None), CollectionItem.deleted_at.is_(None)]
+        )
+    else:
+        predicates.append(CollectionItem.deleted_at.is_not(None))
     if role:
         predicates.append(CollectionItem.holding_role == role)
+    if lifecycle:
+        predicates.append(CollectionItem.lifecycle_status == lifecycle)
+    if disposition_type:
+        predicates.append(
+            select(Disposition.id)
+            .where(
+                Disposition.collection_item_id == CollectionItem.id,
+                Disposition.owner_user_id == auth.user.id,
+                Disposition.kind == disposition_type,
+                Disposition.voided_at.is_(None),
+            )
+            .exists()
+        )
+    if has_valuation is not None:
+        valuation_exists = (
+            select(Valuation.id)
+            .where(
+                Valuation.collection_item_id == CollectionItem.id,
+                Valuation.owner_user_id == auth.user.id,
+                Valuation.voided_at.is_(None),
+            )
+            .exists()
+        )
+        predicates.append(valuation_exists if has_valuation else ~valuation_exists)
     if condition:
         predicates.append(CollectionItem.condition == condition)
     if manufacturer:

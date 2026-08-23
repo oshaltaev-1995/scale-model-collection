@@ -34,7 +34,7 @@ records the basis for controls adopted in the source-of-truth documents.
 
 ## Current Product State
 
-Phases 0, 1, and 2 are implemented. Phase 3 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
+Phases 0, 1, 2, and 3 are implemented. Phase 4 and every later feature phase require a separately reviewed task and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
 
 Do not expand an approved phase into a larger application implementation.
 
@@ -66,6 +66,8 @@ Do not introduce microservices, Kubernetes, Redis, RabbitMQ or another major inf
 - Item creation explicitly requires only target collection and name.
 - `holding_role` (`collection` or `duplicate`) is independent of ownership lifecycle.
 - Archive is orthogonal to lifecycle and holding role; `archived` is not a lifecycle value.
+- Disposition never auto-archives; only terminal items can be explicitly archived.
+- Voiding a disposition restores `owned`, the recorded prior holding role, and clears archive.
 - A CollectionItem must not require a global catalogue record.
 - Sold/exchanged/gifted items remain historical records.
 - Valuation history must not be silently overwritten.
@@ -170,6 +172,6 @@ For every task that changes the repository:
 
 ## Current Recommended Repository Task
 
-The next recommended task is Phase 3 — Valuations, Timeline, Lifecycle, and Archive — as a separately reviewed slice. Resolve `OQ-UX1` before disposition/archive UX work, and do not begin Phase 3 automatically from a Phase 2 task.
+The next recommended task is Phase 4 — Private Media — as a separately reviewed slice. Do not begin it automatically from a Phase 3 task; keep the S3 provider open behind the approved provider-neutral boundary.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

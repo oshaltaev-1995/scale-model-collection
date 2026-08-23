@@ -309,6 +309,54 @@
       <trans-unit id="timelineCustomEvent" datatype="html"><source>Collector event</source><target state="final">Событие коллекционера</target></trans-unit>
       <trans-unit id="superseded" datatype="html"><source>Superseded</source><target state="final">Заменено</target></trans-unit>
       <trans-unit id="dateNotRecorded" datatype="html"><source>Date not recorded</source><target state="final">Дата не указана</target></trans-unit>
+      <trans-unit id="workspaceNavigation" datatype="html"><source>Workspace</source><target state="final">Рабочая область</target></trans-unit>
+      <trans-unit id="mediaLoadError" datatype="html"><source>Could not load private photos.</source><target state="final">Не удалось загрузить личные фотографии.</target></trans-unit>
+      <trans-unit id="mediaReadError" datatype="html"><source>Could not open this private photo.</source><target state="final">Не удалось открыть эту личную фотографию.</target></trans-unit>
+      <trans-unit id="mediaProcessingMessage" datatype="html"><source>Upload complete. Private derivatives are processing.</source><target state="final">Загрузка завершена. Личные оптимизированные копии обрабатываются.</target></trans-unit>
+      <trans-unit id="mediaTooLarge" datatype="html"><source>This photo is larger than 20 MiB.</source><target state="final">Размер фотографии превышает 20 МиБ.</target></trans-unit>
+      <trans-unit id="mediaLimitReached" datatype="html"><source>An item can have at most 10 active photos.</source><target state="final">У модели может быть не более 10 активных фотографий.</target></trans-unit>
+      <trans-unit id="mediaHeifDisabled" datatype="html"><source>HEIC/HEIF is temporarily unavailable. Convert the photo to JPEG, PNG or WebP.</source><target state="final">HEIC/HEIF временно недоступен. Преобразуйте фотографию в JPEG, PNG или WebP.</target></trans-unit>
+      <trans-unit id="mediaUnsupported" datatype="html"><source>Use JPEG, PNG, WebP, HEIC or HEIF.</source><target state="final">Используйте JPEG, PNG, WebP, HEIC или HEIF.</target></trans-unit>
+      <trans-unit id="mediaUploadFailed" datatype="html"><source>The private upload failed. Please try again.</source><target state="final">Не удалось загрузить личную фотографию. Повторите попытку.</target></trans-unit>
+      <trans-unit id="mediaPrimaryError" datatype="html"><source>Could not set the primary photo.</source><target state="final">Не удалось назначить основную фотографию.</target></trans-unit>
+      <trans-unit id="mediaOrderError" datatype="html"><source>Could not reorder photos.</source><target state="final">Не удалось изменить порядок фотографий.</target></trans-unit>
+      <trans-unit id="mediaTypeError" datatype="html"><source>Could not update the photo type.</source><target state="final">Не удалось изменить тип фотографии.</target></trans-unit>
+      <trans-unit id="mediaDeleteConfirm" datatype="html"><source>Delete this private photo?</source><target state="final">Удалить эту личную фотографию?</target></trans-unit>
+      <trans-unit id="mediaDeleteError" datatype="html"><source>Could not delete the photo.</source><target state="final">Не удалось удалить фотографию.</target></trans-unit>
+      <trans-unit id="photoGeneral" datatype="html"><source>General</source><target state="final">Общий вид</target></trans-unit>
+      <trans-unit id="photoUnspecified" datatype="html"><source>Photo</source><target state="final">Фотография</target></trans-unit>
+      <trans-unit id="photoTypeUnspecified" datatype="html"><source>Not specified</source><target state="final">Не указан</target></trans-unit>
+      <trans-unit id="photoFront" datatype="html"><source>Front</source><target state="final">Спереди</target></trans-unit>
+      <trans-unit id="photoRear" datatype="html"><source>Rear</source><target state="final">Сзади</target></trans-unit>
+      <trans-unit id="photoSide" datatype="html"><source>Side</source><target state="final">Сбоку</target></trans-unit>
+      <trans-unit id="photoBottom" datatype="html"><source>Bottom</source><target state="final">Снизу</target></trans-unit>
+      <trans-unit id="photoInterior" datatype="html"><source>Interior</source><target state="final">Интерьер</target></trans-unit>
+      <trans-unit id="photoPackaging" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
+      <trans-unit id="photoMarking" datatype="html"><source>Marking</source><target state="final">Маркировка</target></trans-unit>
+      <trans-unit id="photoDefect" datatype="html"><source>Defect</source><target state="final">Дефект</target></trans-unit>
+      <trans-unit id="photoOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="mediaExpired" datatype="html"><source>Upload expired</source><target state="final">Срок загрузки истёк</target></trans-unit>
+      <trans-unit id="mediaRejected" datatype="html"><source>Photo rejected</source><target state="final">Фотография отклонена</target></trans-unit>
+      <trans-unit id="mediaDimensionTooLarge" datatype="html"><source>Image width or height is too large.</source><target state="final">Ширина или высота изображения слишком велика.</target></trans-unit>
+      <trans-unit id="mediaPixelsTooLarge" datatype="html"><source>Decoded image resolution is too large.</source><target state="final">Разрешение декодированного изображения слишком велико.</target></trans-unit>
+      <trans-unit id="mediaCorrupt" datatype="html"><source>The photo file is corrupt.</source><target state="final">Файл фотографии повреждён.</target></trans-unit>
+      <trans-unit id="mediaAnimated" datatype="html"><source>Animated or multi-frame photos are not supported.</source><target state="final">Анимированные и многокадровые фотографии не поддерживаются.</target></trans-unit>
+      <trans-unit id="mediaProcessingFailed" datatype="html"><source>Photo processing failed. You can remove it and try again.</source><target state="final">Не удалось обработать фотографию. Удалите её и повторите попытку.</target></trans-unit>
+      <trans-unit id="mediaReady" datatype="html"><source>Ready</source><target state="final">Готово</target></trans-unit>
+      <trans-unit id="mediaProcessing" datatype="html"><source>Processing</source><target state="final">Обработка</target></trans-unit>
+      <trans-unit id="mediaPrivateEyebrow" datatype="html"><source>Private media</source><target state="final">Личные медиафайлы</target></trans-unit>
+      <trans-unit id="mediaPhotosTitle" datatype="html"><source>Item photos</source><target state="final">Фотографии модели</target></trans-unit>
+      <trans-unit id="mediaNoPhoto" datatype="html"><source>No private photo yet</source><target state="final">Личных фотографий пока нет</target></trans-unit>
+      <trans-unit id="mediaPrivateHelp" datatype="html"><source>Originals stay private and are retained for portable export. Optimised copies are used in the gallery.</source><target state="final">Оригиналы остаются личными и сохраняются для переносимого экспорта. В галерее используются оптимизированные копии.</target></trans-unit>
+      <trans-unit id="mediaUploading" datatype="html"><source>Uploading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="mediaAddPhotos" datatype="html"><source>Add photos</source><target state="final">Добавить фотографии</target></trans-unit>
+      <trans-unit id="mediaLimits" datatype="html"><source>JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</source><target state="final">JPEG, PNG, WebP, HEIC или HEIF · до 20 МиБ · 10 фотографий</target></trans-unit>
+      <trans-unit id="mediaPhotoType" datatype="html"><source>Photo type</source><target state="final">Тип фотографии</target></trans-unit>
+      <trans-unit id="mediaMoveLeft" datatype="html"><source>Move photo left</source><target state="final">Переместить фотографию влево</target></trans-unit>
+      <trans-unit id="mediaMoveRight" datatype="html"><source>Move photo right</source><target state="final">Переместить фотографию вправо</target></trans-unit>
+      <trans-unit id="mediaMakePrimary" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
+      <trans-unit id="mediaDeletePhoto" datatype="html"><source>Delete photo</source><target state="final">Удалить фотографию</target></trans-unit>
+      <trans-unit id="mediaPrimaryBadge" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
     </body>
   </file>
 </xliff>

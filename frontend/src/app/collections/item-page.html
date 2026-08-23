@@ -33,6 +33,132 @@
       <p class="error" role="alert">{{ error() }}</p>
     }
 
+    <section class="media-panel" aria-labelledby="photos-title">
+      <div class="media-hero">
+        @if (derivative(selectedMedia(), 'detail'); as hero) {
+          <img
+            [src]="hero.url"
+            [alt]="current.name + ' — ' + photoTypeLabel(selectedMedia()!.photo_type)"
+          />
+        } @else {
+          <div class="media-placeholder">
+            <span aria-hidden="true">◇</span>
+            <strong i18n="@@mediaNoPhoto">No private photo yet</strong>
+          </div>
+        }
+      </div>
+      <div class="media-summary">
+        <p class="eyebrow" i18n="@@mediaPrivateEyebrow">Private media</p>
+        <h2 id="photos-title" i18n="@@mediaPhotosTitle">Item photos</h2>
+        <p i18n="@@mediaPrivateHelp">
+          Originals stay private and are retained for portable export. Optimised copies are used in
+          the gallery.
+        </p>
+        <label class="upload-button" [class.disabled]="uploading() || activeMediaCount() >= 10">
+          <span>
+            @if (uploading()) {
+              <span i18n="@@mediaUploading">Uploading…</span>
+            } @else {
+              <span i18n="@@mediaAddPhotos">Add photos</span>
+            }
+          </span>
+          <input
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+            [disabled]="uploading() || activeMediaCount() >= 10"
+            (change)="uploadFiles($event)"
+          />
+        </label>
+        <small i18n="@@mediaLimits">JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</small>
+        @if (mediaMessage()) {
+          <p class="notice" role="status">{{ mediaMessage() }}</p>
+        }
+      </div>
+      @if (media().length) {
+        <div class="media-strip" aria-label="Item photos" i18n-aria-label="@@mediaPhotosTitle">
+          @for (photo of media(); track photo.id) {
+            <article class="media-tile" [class.selected]="selectedMedia()?.id === photo.id">
+              <button
+                class="media-thumb"
+                type="button"
+                [disabled]="photo.processing_status !== 'ready'"
+                (click)="selectPhoto(photo)"
+                [attr.aria-label]="photoTypeLabel(photo.photo_type)"
+              >
+                @if (derivative(photo, 'thumbnail'); as thumbnail) {
+                  <img
+                    [src]="thumbnail.url"
+                    [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
+                  />
+                } @else {
+                  <span>{{ mediaStatusLabel(photo) }}</span>
+                }
+              </button>
+              <div class="media-tile-meta">
+                <select
+                  [ngModel]="photo.photo_type"
+                  (ngModelChange)="changePhotoType(photo, $event)"
+                  [name]="'photo-type-' + photo.id"
+                  aria-label="Photo type"
+                  i18n-aria-label="@@mediaPhotoType"
+                >
+                  <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
+                  <option value="general" i18n="@@photoGeneral">General</option>
+                  <option value="front" i18n="@@photoFront">Front</option>
+                  <option value="rear" i18n="@@photoRear">Rear</option>
+                  <option value="side" i18n="@@photoSide">Side</option>
+                  <option value="bottom" i18n="@@photoBottom">Bottom</option>
+                  <option value="interior" i18n="@@photoInterior">Interior</option>
+                  <option value="packaging" i18n="@@photoPackaging">Packaging</option>
+                  <option value="marking" i18n="@@photoMarking">Marking</option>
+                  <option value="defect" i18n="@@photoDefect">Defect</option>
+                  <option value="other" i18n="@@photoOther">Other</option>
+                </select>
+                <div class="media-actions">
+                  <button
+                    type="button"
+                    (click)="movePhoto(photo, -1)"
+                    [disabled]="!canMovePhoto(photo, -1)"
+                    aria-label="Move photo left"
+                    i18n-aria-label="@@mediaMoveLeft"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    (click)="movePhoto(photo, 1)"
+                    [disabled]="!canMovePhoto(photo, 1)"
+                    aria-label="Move photo right"
+                    i18n-aria-label="@@mediaMoveRight"
+                  >
+                    →
+                  </button>
+                  @if (photo.processing_status === 'ready' && !photo.is_primary) {
+                    <button type="button" (click)="setPrimary(photo)" i18n="@@mediaMakePrimary">
+                      Primary
+                    </button>
+                  }
+                  <button
+                    class="danger"
+                    type="button"
+                    (click)="removePhoto(photo)"
+                    aria-label="Delete photo"
+                    i18n-aria-label="@@mediaDeletePhoto"
+                  >
+                    ×
+                  </button>
+                </div>
+                @if (photo.is_primary) {
+                  <small class="badge" i18n="@@mediaPrimaryBadge">Primary</small>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
     <nav class="section-links" aria-label="Item sections" i18n-aria-label="@@itemSections">
       <a href="#overview" i18n="@@overviewTitle">Overview</a>
       <a href="#characteristics" i18n="@@itemCharacteristicsTitle">Characteristics</a>

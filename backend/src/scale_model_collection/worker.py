@@ -7,6 +7,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.email import build_email_service
 from scale_model_collection.jobs import Worker
 from scale_model_collection.logging import configure_logging
+from scale_model_collection.storage import build_object_storage
 
 
 async def main() -> None:
@@ -16,7 +17,12 @@ async def main() -> None:
     configure_logging(level=settings.log_level, use_json=bool(settings.log_json))
     database = Database(settings.database_url.get_secret_value())
     try:
-        worker = Worker(database.sessions, settings, build_email_service(settings))
+        worker = Worker(
+            database.sessions,
+            settings,
+            build_email_service(settings),
+            build_object_storage(settings),
+        )
         await worker.run_forever()
     finally:
         await database.dispose()

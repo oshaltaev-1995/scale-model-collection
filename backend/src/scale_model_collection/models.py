@@ -81,6 +81,27 @@ class DatePrecision(StrEnum):
     UNKNOWN = "unknown"
 
 
+class MediaStatus(StrEnum):
+    AWAITING_UPLOAD = "awaiting_upload"
+    QUARANTINED = "quarantined"
+    PROCESSING = "processing"
+    READY = "ready"
+    FAILED = "failed"
+
+
+class MediaType(StrEnum):
+    GENERAL = "general"
+    FRONT = "front"
+    REAR = "rear"
+    SIDE = "side"
+    BOTTOM = "bottom"
+    INTERIOR = "interior"
+    PACKAGING = "packaging"
+    MARKING = "marking"
+    DEFECT = "defect"
+    OTHER = "other"
+
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP")
@@ -561,6 +582,106 @@ class CustomEvent(TimestampMixin, Base):
     title: Mapped[str | None] = mapped_column(String(240))
     notes: Mapped[str | None] = mapped_column(Text)
     voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Media(TimestampMixin, Base):
+    __tablename__ = "media"
+    __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_media_id_owner"),
+        UniqueConstraint("quarantine_storage_key", name="uq_media_quarantine_storage_key"),
+        UniqueConstraint("original_storage_key", name="uq_media_original_storage_key"),
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "processing_status IN "
+            "('awaiting_upload', 'quarantined', 'processing', 'ready', 'failed')",
+            name="ck_media_processing_status",
+        ),
+        CheckConstraint(
+            "photo_type IS NULL OR photo_type IN "
+            "('general', 'front', 'rear', 'side', 'bottom', 'interior', "
+            "'packaging', 'marking', 'defect', 'other')",
+            name="ck_media_photo_type",
+        ),
+        CheckConstraint("sort_order >= 0", name="ck_media_sort_order"),
+        CheckConstraint("byte_size IS NULL OR byte_size >= 0", name="ck_media_byte_size"),
+        CheckConstraint("width IS NULL OR width > 0", name="ck_media_width"),
+        CheckConstraint("height IS NULL OR height > 0", name="ck_media_height"),
+        CheckConstraint(
+            "processing_status <> 'ready' OR "
+            "(original_storage_key IS NOT NULL AND detected_media_type IS NOT NULL "
+            "AND byte_size IS NOT NULL AND width IS NOT NULL AND height IS NOT NULL)",
+            name="ck_media_ready_metadata",
+        ),
+        CheckConstraint(
+            "NOT is_primary OR (processing_status = 'ready' AND deleted_at IS NULL)",
+            name="ck_media_primary_ready_active",
+        ),
+        Index(
+            "uq_media_one_active_primary_item",
+            "collection_item_id",
+            unique=True,
+            postgresql_where=text("is_primary AND deleted_at IS NULL"),
+        ),
+        Index(
+            "ix_media_item_active_order",
+            "collection_item_id",
+            "deleted_at",
+            "sort_order",
+            "created_at",
+        ),
+        Index("ix_media_stale_upload", "processing_status", "upload_expires_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    quarantine_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    original_storage_key: Mapped[str | None] = mapped_column(String(500))
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    declared_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    detected_media_type: Mapped[str | None] = mapped_column(String(100))
+    byte_size: Mapped[int | None] = mapped_column(Integer)
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    processing_status: Mapped[str] = mapped_column(
+        String(24), default=MediaStatus.AWAITING_UPLOAD, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    photo_type: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    is_primary: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class MediaDerivative(TimestampMixin, Base):
+    __tablename__ = "media_derivatives"
+    __table_args__ = (
+        UniqueConstraint("media_id", "kind", name="uq_media_derivatives_media_kind"),
+        UniqueConstraint("storage_key", name="uq_media_derivatives_storage_key"),
+        CheckConstraint(
+            "kind IN ('thumbnail', 'gallery', 'detail')", name="ck_media_derivatives_kind"
+        ),
+        CheckConstraint("byte_size >= 0", name="ck_media_derivatives_byte_size"),
+        CheckConstraint("width > 0", name="ck_media_derivatives_width"),
+        CheckConstraint("height > 0", name="ck_media_derivatives_height"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("media.id", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class Session(Base):

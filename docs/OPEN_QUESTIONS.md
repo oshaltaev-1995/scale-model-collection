@@ -2,9 +2,9 @@
 
 ## Status
 
-This register contains only decisions that remain unresolved after the owner-decision reconciliation and Phase 3 approval of 2026-08-23. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
+This register contains only decisions that remain unresolved after the owner-decision reconciliation and completion of Phase 4 on 2026-08-23. Resolved questions are intentionally absent; Git history preserves the earlier options and rationale.
 
-None of these questions blocked completed Phases 0–3. Production and public/commercial launch gates remain blocked where stated below.
+None of these questions blocked completed Phases 0–4. Production and public/commercial launch gates remain blocked where stated below.
 
 ## OQ-INF1 — Which production providers and topology will be used?
 

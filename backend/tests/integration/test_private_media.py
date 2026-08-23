@@ -1,0 +1,807 @@
+"""Real-PostgreSQL Phase 4 media workflow, concurrency, and storage contracts."""
+
+import asyncio
+import os
+from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
+from io import BytesIO
+from urllib.parse import parse_qs, urlparse
+from uuid import UUID, uuid4
+
+import httpx
+import pytest
+from httpx import ASGITransport, AsyncClient
+from PIL import Image
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import func, select, text, update
+
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.email import EmailCommand
+from scale_model_collection.factory import create_app
+from scale_model_collection.jobs import Worker
+from scale_model_collection.models import BackgroundJob, Media
+from scale_model_collection.security import decrypt_job_payload
+from scale_model_collection.storage import (
+    ObjectMetadata,
+    ReadGrant,
+    S3ObjectStorage,
+    StorageError,
+    StorageNotFound,
+    UploadGrant,
+)
+
+ORIGIN = "http://testserver"
+TABLES = (
+    "auth_rate_limits, audit_events, background_jobs, password_reset_tokens, "
+    "email_verification_tokens, sessions, media_derivatives, media, custom_events, "
+    "dispositions, valuations, item_characteristic_values, packaging_records, acquisitions, "
+    "collection_items, characteristic_definitions, collection_categories, collections, users"
+)
+
+
+class MemoryStorage:
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+        self.upload_keys: list[str] = []
+
+    async def ensure_bucket(self, *, allowed_origin: str) -> None:
+        return None
+
+    async def create_upload_grant(
+        self, *, key: str, max_bytes: int, expires_seconds: int
+    ) -> UploadGrant:
+        self.upload_keys.append(key)
+        return UploadGrant(
+            url="https://storage.test/upload",
+            fields={"key": key, "policy": "test-only"},
+            expires_at=datetime.now(UTC) + timedelta(seconds=expires_seconds),
+        )
+
+    async def create_read_grant(self, *, key: str, expires_seconds: int) -> ReadGrant:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return ReadGrant(
+            url=f"https://storage.test/read/{key}?signature=short-lived",
+            expires_at=datetime.now(UTC) + timedelta(seconds=expires_seconds),
+        )
+
+    async def head(self, *, key: str) -> ObjectMetadata:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return ObjectMetadata(byte_size=len(self.objects[key]), content_type=None)
+
+    async def get(self, *, key: str) -> bytes:
+        if key not in self.objects:
+            raise StorageNotFound("missing")
+        return self.objects[key]
+
+    async def put(self, *, key: str, body: bytes, content_type: str) -> None:
+        self.objects[key] = body
+
+    async def copy(self, *, source_key: str, destination_key: str) -> None:
+        if source_key not in self.objects:
+            raise StorageNotFound("missing")
+        self.objects[destination_key] = self.objects[source_key]
+
+    async def delete(self, *, key: str) -> None:
+        self.objects.pop(key, None)
+
+
+class FailOnceMemoryStorage(MemoryStorage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.fail_next_delete = True
+
+    async def delete(self, *, key: str) -> None:
+        if self.fail_next_delete and key.startswith("originals/"):
+            self.fail_next_delete = False
+            raise StorageError("simulated retryable storage failure")
+        await super().delete(key=key)
+
+
+class FailDerivativeOnceStorage(MemoryStorage):
+    def __init__(self) -> None:
+        super().__init__()
+        self.failed = False
+
+    async def put(self, *, key: str, body: bytes, content_type: str) -> None:
+        if not self.failed and key.endswith("/gallery.webp"):
+            self.failed = True
+            raise StorageError("simulated partial derivative write")
+        await super().put(key=key, body=body, content_type=content_type)
+
+
+class NullEmail:
+    async def send_verification_email(self, command: EmailCommand) -> str:
+        return f"verification:{command.intent_id}"
+
+    async def send_password_reset_email(self, command: EmailCommand) -> str:
+        return f"reset:{command.intent_id}"
+
+
+def _database_url() -> str:
+    value = os.getenv("SMC_DATABASE_URL")
+    if value:
+        return value
+    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
+        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
+    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+
+
+@pytest.fixture
+async def media_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings, MemoryStorage]]:
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="phase4-worker",
+        worker_lease_seconds=10,
+    )
+    database = Database(_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(text(f"TRUNCATE {TABLES} RESTART IDENTITY CASCADE"))
+    storage = MemoryStorage()
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings, storage
+    await database.dispose()
+
+
+async def _headers(client: AsyncClient) -> dict[str, str]:
+    response = await client.get("/api/v1/auth/csrf")
+    assert response.status_code == 200
+    return {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN", ""),
+        "Content-Type": "application/json",
+    }
+
+
+async def _register_login(
+    client: AsyncClient, database: Database, settings: Settings, email: str
+) -> dict[str, str]:
+    headers = await _headers(client)
+    assert (
+        await client.post(
+            "/api/v1/auth/register",
+            headers=headers,
+            json={
+                "email": email,
+                "password": "a secure password for phase four",
+                "preferred_locale": "en",
+                "preferred_currency": "EUR",
+            },
+        )
+    ).status_code == 202
+    async with database.sessions() as session:
+        job = (
+            (
+                await session.execute(
+                    select(BackgroundJob)
+                    .where(BackgroundJob.kind == "send_verification_email")
+                    .order_by(BackgroundJob.created_at.desc())
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert job is not None and job.payload_encrypted is not None
+        payload = decrypt_job_payload(job.payload_encrypted, job_id=str(job.id), settings=settings)
+    token = parse_qs(urlparse(str(payload["link"])).query)["token"][0]
+    assert (
+        await client.post("/api/v1/auth/verify-email", headers=headers, json={"token": token})
+    ).status_code == 200
+    assert (
+        await client.post(
+            "/api/v1/auth/login",
+            headers=headers,
+            json={"email": email, "password": "a secure password for phase four"},
+        )
+    ).status_code == 200
+    return await _headers(client)
+
+
+async def _create_item(
+    client: AsyncClient, headers: dict[str, str], name: str = "Photo item"
+) -> str:
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    response = await client.post(
+        f"/api/v1/collections/{collection_id}/items", headers=headers, json={"name": name}
+    )
+    assert response.status_code == 201
+    return str(response.json()["id"])
+
+
+def _jpeg() -> bytes:
+    image = Image.new("RGB", (120, 80), "orange")
+    exif = Image.Exif()
+    exif[270] = "private original metadata"
+    output = BytesIO()
+    image.save(output, format="JPEG", exif=exif)
+    return output.getvalue()
+
+
+async def _run_until_media_ready(
+    database: Database, settings: Settings, storage: MemoryStorage, media_id: str
+) -> None:
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    for _ in range(5):
+        await worker.run_once()
+        async with database.sessions() as session:
+            state = await session.scalar(
+                select(Media.processing_status).where(Media.id == media_id)
+            )
+        if state == "ready":
+            return
+    raise AssertionError("media did not become ready")
+
+
+async def _upload_ready(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    storage: MemoryStorage,
+    headers: dict[str, str],
+    item_id: str,
+    filename: str,
+) -> str:
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": filename, "media_type": "image/jpeg"},
+    )
+    assert intent.status_code == 201, intent.text
+    media_id = str(intent.json()["media"]["id"])
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _jpeg()
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    ).status_code == 200
+    await _run_until_media_ready(database, settings, storage, media_id)
+    return media_id
+
+
+@pytest.mark.integration
+async def test_private_upload_processing_gallery_tenant_and_delete(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "media-owner@example.com")
+    item_id = await _create_item(client, headers)
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "phone-photo.jpg", "media_type": "image/jpeg", "photo_type": "front"},
+    )
+    assert intent.status_code == 201, intent.text
+    media_id = intent.json()["media"]["id"]
+    original = _jpeg()
+    storage.objects[storage.upload_keys[-1]] = original
+    first_finalize = await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    second_finalize = await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    assert first_finalize.json()["processing_status"] == "quarantined"
+    assert second_finalize.status_code == 200
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.kind == "process_media")
+            )
+        ) == 1
+
+    await _run_until_media_ready(database, settings, storage, media_id)
+    gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
+    assert len(gallery) == 1
+    assert gallery[0]["processing_status"] == "ready"
+    assert gallery[0]["is_primary"] is True
+    assert {row["kind"] for row in gallery[0]["derivatives"]} == {
+        "thumbnail",
+        "gallery",
+        "detail",
+    }
+    original_keys = [key for key in storage.objects if key.startswith("originals/")]
+    assert len(original_keys) == 1 and storage.objects[original_keys[0]] == original
+    with Image.open(
+        BytesIO(next(body for key, body in storage.objects.items() if "thumbnail" in key))
+    ) as derivative:
+        assert not derivative.getexif()
+
+    grant = await client.get(f"/api/v1/media/{media_id}/read-grant?kind=detail")
+    assert grant.status_code == 200 and "signature=short-lived" in grant.json()["url"]
+    assert (
+        await client.patch(
+            f"/api/v1/media/{media_id}/type",
+            headers=headers,
+            json={"photo_type": "marking"},
+        )
+    ).json()["photo_type"] == "marking"
+
+    second_media_id = await _upload_ready(
+        client, database, settings, storage, headers, item_id, "second.jpg"
+    )
+    assert (await client.post(f"/api/v1/media/{second_media_id}/primary", headers=headers)).json()[
+        "is_primary"
+    ] is True
+    concurrent_primary = await asyncio.gather(
+        client.post(f"/api/v1/media/{media_id}/primary", headers=headers),
+        client.post(f"/api/v1/media/{second_media_id}/primary", headers=headers),
+    )
+    assert [response.status_code for response in concurrent_primary] == [200, 200]
+    assert (
+        sum(
+            row["is_primary"] for row in (await client.get(f"/api/v1/items/{item_id}/media")).json()
+        )
+        == 1
+    )
+    reordered = await client.post(
+        f"/api/v1/items/{item_id}/media/reorder",
+        headers=headers,
+        json={"media_ids": [second_media_id, media_id]},
+    )
+    assert [row["id"] for row in reordered.json()] == [second_media_id, media_id]
+    assert (
+        await client.delete(f"/api/v1/media/{second_media_id}", headers=headers)
+    ).status_code == 204
+    promoted = (await client.get(f"/api/v1/items/{item_id}/media")).json()
+    assert len(promoted) == 1 and promoted[0]["id"] == media_id
+    assert promoted[0]["is_primary"] is True
+
+    client.cookies.clear()
+    foreign_headers = await _register_login(
+        client, database, settings, "other-media-owner@example.com"
+    )
+    assert (await client.get(f"/api/v1/items/{item_id}/media")).status_code == 404
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/media/upload-intent",
+            headers=foreign_headers,
+            json={"filename": "forbidden.jpg", "media_type": "image/jpeg"},
+        )
+    ).status_code == 404
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=foreign_headers)
+    ).status_code == 404
+    assert (await client.get(f"/api/v1/media/{media_id}/read-grant")).status_code == 404
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/primary", headers=foreign_headers)
+    ).status_code == 404
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/media/reorder",
+            headers=foreign_headers,
+            json={"media_ids": [media_id]},
+        )
+    ).status_code == 404
+    assert (
+        await client.patch(
+            f"/api/v1/media/{media_id}/type",
+            headers=foreign_headers,
+            json={"photo_type": "side"},
+        )
+    ).status_code == 404
+    assert (
+        await client.delete(f"/api/v1/media/{media_id}", headers=foreign_headers)
+    ).status_code == 404
+
+    client.cookies.clear()
+    headers = await _headers(client)
+    assert (
+        await client.post(
+            "/api/v1/auth/login",
+            headers=headers,
+            json={
+                "email": "media-owner@example.com",
+                "password": "a secure password for phase four",
+            },
+        )
+    ).status_code == 200
+    headers = await _headers(client)
+    assert (await client.delete(f"/api/v1/media/{media_id}", headers=headers)).status_code == 204
+    assert (await client.delete(f"/api/v1/media/{media_id}", headers=headers)).status_code == 204
+    assert (await client.get(f"/api/v1/items/{item_id}/media")).json() == []
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    for _ in range(4):
+        await worker.run_once()
+    assert not any(
+        f"/{media_id}/" in key or f"/{second_media_id}/" in key for key in storage.objects
+    )
+
+
+@pytest.mark.integration
+async def test_photo_quota_is_race_safe_and_invalid_bytes_never_activate(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "quota-owner@example.com")
+    item_id = await _create_item(client, headers)
+
+    responses = await asyncio.gather(
+        *(
+            client.post(
+                f"/api/v1/items/{item_id}/media/upload-intent",
+                headers=headers,
+                json={"filename": f"photo-{index}.png", "media_type": "image/png"},
+            )
+            for index in range(11)
+        )
+    )
+    assert sorted(response.status_code for response in responses) == [201] * 10 + [409]
+
+    expiring = next(response for response in responses if response.status_code == 201)
+    expiring_id = expiring.json()["media"]["id"]
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(Media)
+            .where(Media.id == expiring_id)
+            .values(upload_expires_at=datetime.now(UTC) - timedelta(seconds=1))
+        )
+    expired = await client.post(f"/api/v1/media/{expiring_id}/finalize", headers=headers)
+    assert expired.status_code == 410
+    async with database.sessions() as session:
+        expired_row = await session.get(Media, UUID(expiring_id))
+        assert expired_row is not None
+        assert expired_row.processing_status == "failed"
+        assert expired_row.error_code == "MEDIA_UPLOAD_EXPIRED"
+    replacement = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "replacement.png", "media_type": "image/png"},
+    )
+    assert replacement.status_code == 201
+
+    accepted = next(
+        response
+        for response in responses
+        if response.status_code == 201 and response.json()["media"]["id"] != expiring_id
+    )
+    media_id = accepted.json()["media"]["id"]
+    storage.objects[accepted.json()["upload"]["fields"]["key"]] = b"not a png"
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    ).status_code == 200
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    for _ in range(5):
+        await worker.run_once()
+    row = next(
+        media
+        for media in (await client.get(f"/api/v1/items/{item_id}/media")).json()
+        if media["id"] == media_id
+    )
+    assert row["processing_status"] == "failed"
+    assert row["error_code"] == "MEDIA_CORRUPT"
+
+
+@pytest.mark.integration
+async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cleanup(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "purge-owner@example.com")
+    item_id = await _create_item(client, headers, "Recoverable photo item")
+    media_id = await _upload_ready(
+        client, database, settings, storage, headers, item_id, "recoverable.jpg"
+    )
+    initial_keys = set(storage.objects)
+    assert initial_keys
+
+    historical_date = {
+        "start": "2026-08-23",
+        "end": "2026-08-23",
+        "precision": "exact_day",
+        "display_text": "23 August 2026",
+    }
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "gift", "date": historical_date, "confirmed": True},
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    assert set(storage.objects) == initial_keys
+    assert (await client.get(f"/api/v1/items/{item_id}/media")).status_code == 404
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/media/upload-intent",
+            headers=headers,
+            json={"filename": "deleted.jpg", "media_type": "image/jpeg"},
+        )
+    ).status_code == 404
+
+    assert (
+        await client.post(f"/api/v1/items/{item_id}/restore", headers=headers, json={})
+    ).status_code == 200
+    restored = (await client.get(f"/api/v1/items/{item_id}/media")).json()
+    assert len(restored) == 1 and restored[0]["id"] == media_id
+    assert set(storage.objects) == initial_keys
+
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    async with database.sessions.begin() as session:
+        await session.execute(
+            text(
+                "UPDATE collection_items SET purge_after = clock_timestamp() - interval '1 second' "
+                "WHERE id = :item_id"
+            ),
+            {"item_id": item_id},
+        )
+        await session.execute(
+            update(BackgroundJob)
+            .where(BackgroundJob.kind == "purge_collection_item")
+            .values(run_after=func.clock_timestamp())
+        )
+
+    failing_storage = FailOnceMemoryStorage()
+    failing_storage.objects = storage.objects
+    worker = Worker(database.sessions, settings, NullEmail(), failing_storage)
+    assert await worker.run_once() is True
+    async with database.sessions() as session:
+        assert await session.get(Media, UUID(media_id)) is not None
+        purge_job = (
+            (
+                await session.execute(
+                    select(BackgroundJob)
+                    .where(BackgroundJob.kind == "purge_collection_item")
+                    .order_by(BackgroundJob.created_at.desc())
+                )
+            )
+            .scalars()
+            .first()
+        )
+        assert purge_job is not None and purge_job.status == "retry_wait"
+
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob)
+            .where(BackgroundJob.id == purge_job.id)
+            .values(run_after=func.clock_timestamp())
+        )
+    assert await worker.run_once() is True
+    async with database.sessions() as session:
+        assert await session.get(Media, UUID(media_id)) is None
+    assert not failing_storage.objects
+
+
+@pytest.mark.integration
+async def test_processing_retry_after_partial_derivative_write_is_idempotent(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "retry-owner@example.com")
+    item_id = await _create_item(client, headers, "Retryable processing item")
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "retry.jpg", "media_type": "image/jpeg"},
+    )
+    assert intent.status_code == 201
+    media_id = str(intent.json()["media"]["id"])
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _jpeg()
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    ).status_code == 200
+
+    flaky = FailDerivativeOnceStorage()
+    flaky.objects = storage.objects
+    worker = Worker(database.sessions, settings, NullEmail(), flaky)
+    for _ in range(4):
+        assert await worker.run_once() is True
+        async with database.sessions() as session:
+            current_status = await session.scalar(
+                select(BackgroundJob.status).where(
+                    BackgroundJob.idempotency_key == f"media-process:{media_id}"
+                )
+            )
+        if current_status == "retry_wait":
+            break
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        process_job = await session.scalar(
+            select(BackgroundJob).where(
+                BackgroundJob.idempotency_key == f"media-process:{media_id}"
+            )
+        )
+        assert row is not None and row.processing_status == "processing"
+        assert process_job is not None and process_job.status == "retry_wait"
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob)
+            .where(BackgroundJob.id == process_job.id)
+            .values(run_after=func.clock_timestamp())
+        )
+    assert await worker.run_once() is True
+    gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
+    assert len(gallery) == 1 and gallery[0]["processing_status"] == "ready"
+    assert len([key for key in flaky.objects if f"/{media_id}/v1/" in key]) == 3
+
+
+@pytest.mark.integration
+async def test_stale_unfinished_upload_cleanup_releases_quota(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "stale-owner@example.com")
+    item_id = await _create_item(client, headers, "Stale upload item")
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "abandoned.jpg", "media_type": "image/jpeg"},
+    )
+    media_id = str(intent.json()["media"]["id"])
+    owner_id: UUID
+    expired_at = datetime.now(UTC) - timedelta(seconds=1)
+    quarantine_key = intent.json()["upload"]["fields"]["key"]
+    storage.objects[quarantine_key] = b"abandoned"
+    async with database.sessions.begin() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        owner_id = row.owner_user_id
+        row.upload_expires_at = expired_at
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    result = await worker._expire_media_upload(  # noqa: SLF001 - handler contract test
+        {
+            "media_id": media_id,
+            "owner_user_id": str(owner_id),
+            "upload_expires_at": expired_at.isoformat(),
+        }
+    )
+    assert result == "media-upload-expired"
+    assert quarantine_key not in storage.objects
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None and row.processing_status == "failed"
+
+
+@pytest.mark.integration
+async def test_real_s3_presigned_post_head_get_and_delete_contract() -> None:
+    endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
+    access_key = os.getenv("SMC_S3_ACCESS_KEY")
+    secret_key = os.getenv("SMC_S3_SECRET_KEY")
+    if not endpoint or not access_key or not secret_key:
+        pytest.skip("configure the local/CI S3-compatible service to run its contract test")
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        s3_endpoint_url=AnyHttpUrl(endpoint),
+        s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
+        s3_region=os.getenv("SMC_S3_REGION", "garage"),
+        s3_bucket=os.getenv("SMC_S3_BUCKET", "smc-private-media"),
+        s3_access_key=SecretStr(access_key),
+        s3_secret_key=SecretStr(secret_key),
+        s3_manage_bucket=True,
+    )
+    storage = S3ObjectStorage(settings)
+    await storage.ensure_bucket(allowed_origin=ORIGIN)
+    key = f"contract/{uuid4()}"
+    grant = await storage.create_upload_grant(key=key, max_bytes=1024, expires_seconds=60)
+    assert timedelta(seconds=0) < grant.expires_at - datetime.now(UTC) <= timedelta(seconds=60)
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            grant.url,
+            data=grant.fields,
+            files={"file": ("probe.txt", b"private")},
+            headers={"Origin": ORIGIN},
+        )
+        wrong_fields = {**grant.fields, "key": f"contract/{uuid4()}"}
+        wrong_key = await client.post(
+            grant.url, data=wrong_fields, files={"file": ("probe.txt", b"private")}
+        )
+        oversized = await client.post(
+            grant.url, data=grant.fields, files={"file": ("probe.bin", b"x" * 1025)}
+        )
+        unsigned_listing = await client.get(f"{endpoint.rstrip('/')}/{settings.s3_bucket}")
+    assert response.status_code == 204
+    assert response.headers.get("access-control-allow-origin") == ORIGIN
+    assert wrong_key.status_code != 204
+    assert oversized.status_code != 204
+    assert unsigned_listing.status_code in {401, 403}
+    assert (await storage.head(key=key)).byte_size == 7
+    assert await storage.get(key=key) == b"private"
+    read = await storage.create_read_grant(key=key, expires_seconds=60)
+    assert "X-Amz-Signature" in read.url
+    assert timedelta(seconds=0) < read.expires_at - datetime.now(UTC) <= timedelta(seconds=60)
+    await storage.delete(key=key)
+    with pytest.raises(StorageNotFound):
+        await storage.head(key=key)
+
+
+@pytest.mark.integration
+async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
+    endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
+    access_key = os.getenv("SMC_S3_ACCESS_KEY")
+    secret_key = os.getenv("SMC_S3_SECRET_KEY")
+    if not endpoint or not access_key or not secret_key:
+        pytest.skip("configure the local/CI S3-compatible service to run its end-to-end test")
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(_database_url()),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+        worker_id="phase4-s3-worker",
+        worker_lease_seconds=10,
+        s3_endpoint_url=AnyHttpUrl(endpoint),
+        s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
+        s3_region=os.getenv("SMC_S3_REGION", "garage"),
+        s3_bucket=os.getenv("SMC_S3_BUCKET", "smc-private-media"),
+        s3_access_key=SecretStr(access_key),
+        s3_secret_key=SecretStr(secret_key),
+        s3_manage_bucket=True,
+    )
+    database = Database(_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(text(f"TRUNCATE {TABLES} RESTART IDENTITY CASCADE"))
+    storage = S3ObjectStorage(settings)
+    await storage.ensure_bucket(allowed_origin=ORIGIN)
+    app = create_app(settings=settings, database=database, storage=storage)
+    original = _jpeg()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        headers = await _register_login(client, database, settings, "s3-owner@example.com")
+        item_id = await _create_item(client, headers, "Real private storage item")
+        intent = await client.post(
+            f"/api/v1/items/{item_id}/media/upload-intent",
+            headers=headers,
+            json={"filename": "iphone.jpg", "media_type": "image/jpeg"},
+        )
+        assert intent.status_code == 201, intent.text
+        body = intent.json()
+        media_id = str(body["media"]["id"])
+        async with httpx.AsyncClient() as storage_client:
+            uploaded = await storage_client.post(
+                body["upload"]["url"],
+                data=body["upload"]["fields"],
+                files={"file": ("iphone.jpg", original, "image/jpeg")},
+            )
+        assert uploaded.status_code == 204
+        assert (
+            await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+        ).status_code == 200
+        worker = Worker(database.sessions, settings, NullEmail(), storage)
+        for _ in range(5):
+            await worker.run_once()
+            gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
+            if gallery and gallery[0]["processing_status"] == "ready":
+                break
+        assert gallery[0]["processing_status"] == "ready"
+        assert gallery[0]["is_primary"] is True
+        assert {row["kind"] for row in gallery[0]["derivatives"]} == {
+            "thumbnail",
+            "gallery",
+            "detail",
+        }
+        async with httpx.AsyncClient() as storage_client:
+            private_read = await storage_client.get(gallery[0]["derivatives"][0]["url"])
+        assert private_read.status_code == 200
+        async with database.sessions() as session:
+            media = await session.get(Media, UUID(media_id))
+            assert media is not None and media.original_storage_key is not None
+            original_key = media.original_storage_key
+        assert await storage.get(key=original_key) == original
+        assert (
+            await client.delete(f"/api/v1/media/{media_id}", headers=headers)
+        ).status_code == 204
+        for _ in range(3):
+            await worker.run_once()
+        with pytest.raises(StorageNotFound):
+            await storage.head(key=original_key)
+    await database.dispose()

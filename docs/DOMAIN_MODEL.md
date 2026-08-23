@@ -349,18 +349,27 @@ The timeline is a query/read model assembled from `Acquisition`, `PackagingRecor
 ```text
 Media
   id
-  user_id
+  owner_user_id
   collection_item_id
-  original_storage_key
+  quarantine_storage_key
+  original_storage_key     nullable until ready
   original_filename
+  declared_media_type
   detected_media_type
   byte_size
   width
   height
-  processing_status
+  processing_status        awaiting_upload | quarantined | processing | ready | failed
+  error_code
+  photo_type               nullable; general | front | rear | side | bottom |
+                           interior | packaging | marking | defect | other
   sort_order
+  is_primary
+  upload_expires_at
   deleted_at
+  objects_deleted_at
   created_at
+  updated_at
 
 MediaDerivative
   id
@@ -385,6 +394,13 @@ Rules:
 - accepted originals remain private and retained until explicit deletion or a future approved policy;
 - portable export uses original accepted photos;
 - canonical data stores internal keys, not permanent public URLs.
+- upload and read grants default to 5 minutes and 60 seconds respectively and are never persisted;
+- awaiting, quarantined, processing, and ready records count toward the race-safe 10-photo limit; failed, expired, and deleted records do not;
+- photo type is optional; `general` is a real stable type rather than a substitute for unclassified;
+- at most one active primary exists per item; deleting it promotes the first remaining ready photo by deterministic order;
+- photo deletion is immediately inactive with durable object cleanup and no separate recovery bin;
+- item soft delete preserves media for its 30-day recovery period; permanent item purge deletes all required objects before the database aggregate;
+- local/CI Garage validates the provider-neutral S3 contract but does not decide the production provider.
 
 ## 15. Custom Characteristics
 

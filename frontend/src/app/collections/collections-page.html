@@ -377,7 +377,13 @@
     <div class="gallery-grid">
       @for (item of items(); track item.id) {
         <article class="item-card">
-          <div class="photo-placeholder" aria-hidden="true">1:43</div>
+          @if (item.primary_thumbnail_url) {
+            <a [routerLink]="['/items', item.id]" class="card-photo">
+              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+            </a>
+          } @else {
+            <div class="photo-placeholder" aria-hidden="true">◇</div>
+          }
           <h2>
             @if (section() === 'deleted') {
               {{ item.name }}

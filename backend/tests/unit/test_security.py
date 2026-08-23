@@ -18,6 +18,15 @@ from scale_model_collection.security import (
     utcnow,
 )
 
+PRODUCTION_STORAGE = {
+    "s3_endpoint_url": "https://storage.internal.example",
+    "s3_public_endpoint_url": "https://storage.example",
+    "s3_region": "eu-test-1",
+    "s3_bucket": "private-media",
+    "s3_access_key": SecretStr("storage-access-key"),
+    "s3_secret_key": SecretStr("storage-secret-key"),
+}
+
 
 def test_password_boundaries_and_email_normalization(settings: Settings) -> None:
     assert normalize_email("  Collector@Example.COM ") == "collector@example.com"
@@ -73,6 +82,7 @@ def test_provider_credentials_can_remain_worker_only() -> None:
         csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
         email_provider="brevo",
         email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+        **PRODUCTION_STORAGE,
     )
     assert settings.process_role == "api"
 
@@ -86,11 +96,34 @@ def test_provider_credentials_can_remain_worker_only() -> None:
             csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
             email_provider="brevo",
             email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+            **PRODUCTION_STORAGE,
         )
     except ValueError as exc:
         assert "Brevo" in str(exc)
     else:
         raise AssertionError("production worker accepted incomplete provider configuration")
+
+
+def test_non_local_storage_requires_tls_and_external_bucket_provisioning() -> None:
+    unsafe_storage = {
+        **PRODUCTION_STORAGE,
+        "s3_endpoint_url": "http://storage.internal.example",
+        "s3_manage_bucket": True,
+    }
+    try:
+        Settings(
+            environment=RuntimeEnvironment.PRODUCTION,
+            database_url=SecretStr("postgresql+psycopg://app:secure@db/app"),
+            public_app_url="https://collection.example",
+            session_cookie_name="__Host-smc-session",
+            csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
+            email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+            **unsafe_storage,
+        )
+    except ValueError as exc:
+        assert "bucket creation" in str(exc) or "HTTPS" in str(exc)
+    else:
+        raise AssertionError("production accepted local bucket management or plaintext S3")
 
 
 def test_token_digest_is_fixed_length_and_deterministic() -> None:
@@ -113,6 +146,7 @@ def test_production_session_cookie_has_approved_host_attributes() -> None:
         email_reset_template_en=3,
         email_reset_template_ru=4,
         email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+        **PRODUCTION_STORAGE,
     )
     response = Response()
     set_session_cookies(

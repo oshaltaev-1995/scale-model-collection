@@ -105,6 +105,8 @@ Use a private S3-compatible provider through an application-owned adapter:
 
 The final S3 provider and geography remain open. Portable export includes original accepted photos.
 
+Local/CI runs Garage 2.3 on loopback as a maintained S3-compatibility target. It must not be copied into production configuration by implication. The application currently uses 300-second upload grants, 60-second read grants, and 24-hour stale-upload expiry. Processing writes retained originals plus versioned WebP derivatives; durable deletion jobs and the existing item-purge generation own remote cleanup. Monitor `process_media`, `expire_media_upload`, and `delete_media_objects` retry/dead states before external beta.
+
 ## 9. Transactional Email
 
 Brevo is preferred but final provider and sending domain remain open. The worker calls an application-owned adapter. PostgreSQL job/idempotency state remains authoritative, not the provider's idempotency TTL. Configure SPF, DKIM, DMARC, bounce handling, sandbox/test policy, and secret rotation before external beta.

@@ -11,20 +11,24 @@ from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
+from scale_model_collection.api.media import router as media_router
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.request_id import RequestIdMiddleware
+from scale_model_collection.storage import ObjectStorage, build_object_storage
 
 
 def create_app(
     settings: Settings | None = None,
     database: DatabaseHealth | None = None,
+    storage: ObjectStorage | None = None,
 ) -> FastAPI:
     """Build an application from explicit or environment-loaded dependencies."""
 
     resolved_settings = settings or get_settings()
     resolved_database = database or Database(resolved_settings.database_url.get_secret_value())
+    resolved_storage = storage or build_object_storage(resolved_settings)
     logger = configure_logging(
         level=resolved_settings.log_level,
         use_json=bool(resolved_settings.log_json),
@@ -34,6 +38,10 @@ def create_app(
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         logger.info("application started")
         try:
+            if resolved_settings.storage_configured:
+                await resolved_storage.ensure_bucket(
+                    allowed_origin=str(resolved_settings.public_app_url).rstrip("/")
+                )
             yield
         finally:
             await resolved_database.dispose()
@@ -47,6 +55,7 @@ def create_app(
     )
     app.state.settings = resolved_settings
     app.state.database = resolved_database
+    app.state.storage = resolved_storage
     app.state.logger = logger
     app.add_middleware(RequestIdMiddleware)
 
@@ -63,4 +72,5 @@ def create_app(
     app.include_router(auth_router)
     app.include_router(collections_router)
     app.include_router(history_router)
+    app.include_router(media_router)
     return app

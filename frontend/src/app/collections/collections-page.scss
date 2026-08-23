@@ -162,6 +162,22 @@ td a,
   min-height: 8rem;
   place-items: center;
 }
+.card-photo {
+  background: #eef2f7;
+  border-radius: 0.7rem;
+  display: block;
+  height: 10rem;
+  overflow: hidden;
+}
+.card-photo img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 160ms ease;
+  width: 100%;
+}
+.card-photo:hover img {
+  transform: scale(1.025);
+}
 .empty {
   background: rgba(255, 255, 255, 0.75);
   border: 1px dashed #aab8cc;

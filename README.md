@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–3 are implemented. In addition to identity, tenant-safe collections/items, acquisition, packaging, custom characteristics, search, and responsive Quick Add, the application now provides historical valuations, explicit dispositions and corrections, an assembled five-source timeline, `CustomEvent`, Former Items/archive/recently-deleted views, and archive-first recoverable deletion with durable purge scheduling. Phase 4 private media has not started.
+Phases 0–4 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, and provider-neutral private photos. Phase 4 adds exact-key signed uploads, quarantine validation, retained originals, WebP derivatives, durable cleanup/purge integration, a responsive EN/RU item gallery, and primary thumbnails on collection cards. The final production S3 provider remains open.
 
 ## Quick start with Docker
 
@@ -27,14 +27,14 @@ Useful commands:
 ```bash
 make logs       # follow all service logs
 make migrate    # upgrade the local database to Alembic head
-make worker-once # process one due auth-email job for diagnostics
+make worker-once # process one due durable job for diagnostics
 make stop       # stop containers and preserve data
-make reset-local # delete containers and the local PostgreSQL volume
+make reset-local # delete containers plus local PostgreSQL and Garage volumes
 ```
 
-`reset-local` permanently removes local development database data. It does not remove source files.
+`reset-local` permanently removes local development database data and private local media objects. It does not remove source files.
 
-The Compose network is private, and its three ports bind only to host loopback. The checked-in credentials are conspicuous local placeholders; use independently managed secrets for any non-local environment.
+The Compose network is private, and its PostgreSQL, Garage S3, API, and frontend ports bind only to host loopback. The checked-in credentials are conspicuous local placeholders; use independently managed secrets for any non-local environment. Garage is only the maintained local/CI S3-compatible validation target, not the selected production provider.
 
 ## Host development and checks
 
@@ -84,6 +84,9 @@ aggregate without history, archive, media, or catalogue persistence. See
 Phase 3 migration `20260823_0003` adds valuations, dispositions, custom events, archive/delete
 state, and the purge-job boundary without media or any later-phase persistence. See
 [`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md).
+Phase 4 migration `20260823_0004` adds private item media and derivative metadata. It uses
+the existing PostgreSQL durable worker for quarantine processing, expiry, photo cleanup, and
+item-purge integration. See [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md).
 
 ## Repository map
 
@@ -110,6 +113,7 @@ Start documentation review with:
 - [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md)
 - [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md)
 - [`docs/PHASE3_HISTORY_LIFECYCLE.md`](docs/PHASE3_HISTORY_LIFECYCLE.md)
+- [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

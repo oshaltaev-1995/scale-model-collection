@@ -3,6 +3,64 @@
   min-height: 100dvh;
 }
 
+.app-shell {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.app-sidebar {
+  background: #102b55;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+}
+
+.app-sidebar .brand {
+  color: #fff;
+  font-size: 1.05rem;
+  padding: 0.5rem;
+}
+
+.app-sidebar nav {
+  align-items: stretch;
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.app-sidebar nav a {
+  border-radius: 0.6rem;
+  color: #e7effd;
+  justify-content: flex-start;
+  padding: 0 0.75rem;
+  text-align: left;
+}
+
+.app-sidebar nav a:hover {
+  background: #1d4278;
+}
+
+.sidebar-footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.languages {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.languages a,
+.app-sidebar .nav-action {
+  color: #e7effd;
+}
+
 .site-header {
   align-items: center;
   display: flex;
@@ -54,6 +112,10 @@ main {
   place-items: start center;
 }
 
+.app-shell main {
+  min-width: 0;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #f0a726;
@@ -61,6 +123,47 @@ a:focus-visible {
 }
 
 @media (max-width: 38rem) {
+  .app-shell {
+    display: block;
+  }
+
+  .app-sidebar {
+    align-items: center;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: auto;
+    padding: 0.75rem 1rem;
+    position: static;
+  }
+
+  .app-sidebar .brand {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-sidebar nav {
+    display: flex;
+    grid-column: 1 / -1;
+    margin-top: 0;
+    order: 3;
+  }
+
+  .sidebar-footer {
+    align-items: center;
+    display: flex;
+    margin-top: 0;
+  }
+
+  .languages {
+    display: none;
+  }
+
+  .app-sidebar .nav-action {
+    min-width: auto;
+  }
+
   .site-header {
     align-items: flex-start;
     flex-direction: column;

@@ -43,6 +43,59 @@ export interface CollectionItem {
   archived_at: string | null;
   deleted_at: string | null;
   purge_after: string | null;
+  primary_media_id: string | null;
+  primary_thumbnail_url: string | null;
+  primary_thumbnail_expires_at: string | null;
+}
+
+export type PhotoType =
+  | 'general'
+  | 'front'
+  | 'rear'
+  | 'side'
+  | 'bottom'
+  | 'interior'
+  | 'packaging'
+  | 'marking'
+  | 'defect'
+  | 'other';
+
+export interface MediaDerivative {
+  kind: 'thumbnail' | 'gallery' | 'detail';
+  media_type: string;
+  byte_size: number;
+  width: number;
+  height: number;
+  url: string;
+  url_expires_at: string;
+}
+
+export interface ItemMedia {
+  id: string;
+  collection_item_id: string;
+  original_filename: string;
+  declared_media_type: string;
+  detected_media_type: string | null;
+  byte_size: number | null;
+  width: number | null;
+  height: number | null;
+  processing_status: 'awaiting_upload' | 'quarantined' | 'processing' | 'ready' | 'failed';
+  error_code: string | null;
+  photo_type: PhotoType | null;
+  sort_order: number;
+  is_primary: boolean;
+  upload_expires_at: string;
+  derivatives: MediaDerivative[];
+}
+
+export interface UploadIntent {
+  media: ItemMedia;
+  upload: {
+    url: string;
+    fields: Record<string, string>;
+    expires_at: string;
+    maximum_bytes: number;
+  };
 }
 
 export interface ItemPage {
@@ -209,6 +262,9 @@ export class CollectionService {
     delete safe['archived_at'];
     delete safe['deleted_at'];
     delete safe['purge_after'];
+    delete safe['primary_media_id'];
+    delete safe['primary_thumbnail_url'];
+    delete safe['primary_thumbnail_expires_at'];
     return this.http.patch<CollectionItem>(`${this.apiBase}/items/${id}`, safe);
   }
 
@@ -378,5 +434,56 @@ export class CollectionService {
 
   getTimeline(itemId: string): Observable<TimelineEntry[]> {
     return this.http.get<TimelineEntry[]>(`${this.apiBase}/items/${itemId}/timeline`);
+  }
+
+  listMedia(itemId: string): Observable<ItemMedia[]> {
+    return this.http.get<ItemMedia[]>(`${this.apiBase}/items/${itemId}/media`);
+  }
+
+  createUploadIntent(
+    itemId: string,
+    filename: string,
+    mediaType: string,
+    photoType: PhotoType | null = null,
+  ): Observable<UploadIntent> {
+    return this.http.post<UploadIntent>(`${this.apiBase}/items/${itemId}/media/upload-intent`, {
+      filename,
+      media_type: mediaType,
+      photo_type: photoType,
+    });
+  }
+
+  finalizeUpload(mediaId: string): Observable<ItemMedia> {
+    return this.http.post<ItemMedia>(`${this.apiBase}/media/${mediaId}/finalize`, {});
+  }
+
+  getMediaReadGrant(
+    mediaId: string,
+    kind: 'thumbnail' | 'gallery' | 'detail' = 'detail',
+  ): Observable<{ media_id: string; kind: string; url: string; expires_at: string }> {
+    return this.http.get<{ media_id: string; kind: string; url: string; expires_at: string }>(
+      `${this.apiBase}/media/${mediaId}/read-grant`,
+      { params: { kind } },
+    );
+  }
+
+  setPrimaryMedia(mediaId: string): Observable<ItemMedia> {
+    return this.http.post<ItemMedia>(`${this.apiBase}/media/${mediaId}/primary`, {});
+  }
+
+  reorderMedia(itemId: string, mediaIds: string[]): Observable<ItemMedia[]> {
+    return this.http.post<ItemMedia[]>(`${this.apiBase}/items/${itemId}/media/reorder`, {
+      media_ids: mediaIds,
+    });
+  }
+
+  updateMediaType(mediaId: string, photoType: PhotoType | null): Observable<ItemMedia> {
+    return this.http.patch<ItemMedia>(`${this.apiBase}/media/${mediaId}/type`, {
+      photo_type: photoType,
+    });
+  }
+
+  deleteMedia(mediaId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/media/${mediaId}`);
   }
 }

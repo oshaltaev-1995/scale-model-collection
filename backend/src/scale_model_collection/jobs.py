@@ -20,8 +20,17 @@ from scale_model_collection.email import (
     PermanentEmailError,
     TransientEmailError,
 )
-from scale_model_collection.models import BackgroundJob, CollectionItem, JobStatus
+from scale_model_collection.media_processing import ImageRejected, process_image
+from scale_model_collection.models import (
+    BackgroundJob,
+    CollectionItem,
+    JobStatus,
+    Media,
+    MediaDerivative,
+    MediaStatus,
+)
 from scale_model_collection.security import decrypt_job_payload
+from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
 LOGGER = logging.getLogger("scale_model_collection.worker")
 RETRY_DELAYS_SECONDS = (60, 300, 1_800, 7_200, 28_800)
@@ -197,10 +206,12 @@ class Worker:
         sessions: async_sessionmaker[AsyncSession],
         settings: Settings,
         email_service: EmailService,
+        storage: ObjectStorage | None = None,
     ) -> None:
         self.sessions = sessions
         self.settings = settings
         self.email_service = email_service
+        self.storage = storage or UnavailableStorage()
 
     async def run_once(self) -> bool:
         async with self.sessions.begin() as session:
@@ -217,6 +228,12 @@ class Worker:
             )
             if job.kind == "purge_collection_item":
                 provider_id = await self._purge_collection_item(payload)
+            elif job.kind == "process_media":
+                provider_id = await self._with_lease_renewal(job, self._process_media(payload))
+            elif job.kind == "expire_media_upload":
+                provider_id = await self._expire_media_upload(payload)
+            elif job.kind == "delete_media_objects":
+                provider_id = await self._delete_media_objects(payload)
             else:
                 expires_at = datetime.fromisoformat(str(payload["expires_at"]))
                 if expires_at.tzinfo is None or expires_at <= job.claimed_at:
@@ -255,6 +272,8 @@ class Worker:
             )
         except OSError as exc:
             await self._fail(job, str(exc), permanent=False)
+        except StorageError:
+            await self._fail(job, "private storage operation failed", permanent=False)
         except Exception:
             LOGGER.exception("job handler failed", extra={"job_id": str(job.id)})
             await self._fail(job, "unexpected handler failure", permanent=False)
@@ -271,6 +290,339 @@ class Worker:
                     )
         return True
 
+    async def _with_lease_renewal(self, job: ClaimedJob, operation: Any) -> str:
+        """Renew a long handler's fenced lease until it finishes."""
+
+        stopped = asyncio.Event()
+
+        async def renew() -> None:
+            interval = max(self.settings.worker_lease_seconds / 3, 1)
+            while True:
+                try:
+                    await asyncio.wait_for(stopped.wait(), timeout=interval)
+                    return
+                except TimeoutError:
+                    async with self.sessions.begin() as session:
+                        current = await renew_lease(
+                            session,
+                            job_id=job.id,
+                            worker_id=self.settings.worker_id,
+                            lease_token=job.lease_token,
+                            lease_seconds=self.settings.worker_lease_seconds,
+                        )
+                    if not current:
+                        return
+
+        renewal = asyncio.create_task(renew())
+        try:
+            return str(await operation)
+        finally:
+            stopped.set()
+            await renewal
+
+    @staticmethod
+    def _media_payload(payload: dict[str, Any]) -> tuple[UUID, UUID]:
+        try:
+            return UUID(str(payload["media_id"])), UUID(str(payload["owner_user_id"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid media job payload") from exc
+
+    async def _delete_deterministic_media_keys(self, media_id: UUID, owner_user_id: UUID) -> None:
+        keys = [
+            f"quarantine/{owner_user_id}/{media_id}/upload",
+            f"originals/{owner_user_id}/{media_id}/original",
+            *(
+                f"derivatives/{owner_user_id}/{media_id}/v1/{kind}.webp"
+                for kind in ("thumbnail", "gallery", "detail")
+            ),
+        ]
+        for key in keys:
+            await self.storage.delete(key=key)
+
+    async def _process_media(self, payload: dict[str, Any]) -> str:
+        media_id, owner_user_id = self._media_payload(payload)
+        cleanup_deleted = False
+        async with self.sessions.begin() as session:
+            item_id = await session.scalar(
+                select(Media.collection_item_id).where(
+                    Media.id == media_id, Media.owner_user_id == owner_user_id
+                )
+            )
+            if item_id is None:
+                await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                return "media-missing"
+            item = (
+                await session.execute(
+                    select(CollectionItem)
+                    .where(
+                        CollectionItem.id == item_id,
+                        CollectionItem.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if item is None:
+                await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                return "item-missing"
+            row = (
+                await session.execute(
+                    select(Media)
+                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                await self._delete_deterministic_media_keys(media_id, owner_user_id)
+                return "media-missing"
+            if row.deleted_at is not None:
+                cleanup_deleted = True
+            else:
+                if row.processing_status == MediaStatus.READY:
+                    return "media-ready"
+                if row.processing_status == MediaStatus.FAILED:
+                    return "media-failed"
+                if row.processing_status not in {
+                    MediaStatus.QUARANTINED,
+                    MediaStatus.PROCESSING,
+                }:
+                    raise PermanentEmailError("media upload was not finalized")
+                row.processing_status = MediaStatus.PROCESSING
+                quarantine_key = row.quarantine_storage_key
+                declared_media_type = row.declared_media_type
+        if cleanup_deleted:
+            keys = await self._media_object_keys(media_id, owner_user_id)
+            for key in dict.fromkeys(keys):
+                await self.storage.delete(key=key)
+            await self._delete_deterministic_media_keys(media_id, owner_user_id)
+            return "media-deleted"
+        LOGGER.info("media processing started", extra={"media_id": str(media_id)})
+
+        data = await self.storage.get(key=quarantine_key)
+        try:
+            processed = await asyncio.to_thread(
+                process_image, data, declared_media_type, self.settings
+            )
+        except ImageRejected as exc:
+            await self.storage.delete(key=quarantine_key)
+            async with self.sessions.begin() as session:
+                row = (
+                    await session.execute(
+                        select(Media)
+                        .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                        .with_for_update()
+                    )
+                ).scalar_one_or_none()
+                if row is not None and row.deleted_at is None:
+                    row.processing_status = MediaStatus.FAILED
+                    row.error_code = exc.code
+                    row.is_primary = False
+            LOGGER.info(
+                "media processing rejected",
+                extra={"media_id": str(media_id), "error_code": exc.code},
+            )
+            return f"rejected:{exc.code}"
+
+        original_key = f"originals/{owner_user_id}/{media_id}/original"
+        derivative_keys = {
+            derivative.kind: (f"derivatives/{owner_user_id}/{media_id}/v1/{derivative.kind}.webp")
+            for derivative in processed.derivatives
+        }
+        await self.storage.copy(source_key=quarantine_key, destination_key=original_key)
+        for derivative in processed.derivatives:
+            await self.storage.put(
+                key=derivative_keys[derivative.kind],
+                body=derivative.body,
+                content_type=derivative.media_type,
+            )
+        await self.storage.delete(key=quarantine_key)
+
+        remove_generated = False
+        completion = "media-ready"
+        async with self.sessions.begin() as session:
+            item = (
+                await session.execute(
+                    select(CollectionItem)
+                    .where(
+                        CollectionItem.id == item_id,
+                        CollectionItem.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if item is None:
+                remove_generated = True
+                completion = "item-missing"
+            row = (
+                await session.execute(
+                    select(Media)
+                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None or row.deleted_at is not None or item is None:
+                remove_generated = True
+                if completion == "media-ready":
+                    completion = "media-deleted-during-processing"
+            else:
+                existing = {
+                    derivative.kind: derivative
+                    for derivative in (
+                        (
+                            await session.execute(
+                                select(MediaDerivative).where(MediaDerivative.media_id == media_id)
+                            )
+                        )
+                        .scalars()
+                        .all()
+                    )
+                }
+                for generated in processed.derivatives:
+                    stored_derivative = existing.get(generated.kind)
+                    if stored_derivative is None:
+                        stored_derivative = MediaDerivative(media_id=media_id, kind=generated.kind)
+                        session.add(stored_derivative)
+                    stored_derivative.storage_key = derivative_keys[generated.kind]
+                    stored_derivative.media_type = generated.media_type
+                    stored_derivative.byte_size = len(generated.body)
+                    stored_derivative.width = generated.width
+                    stored_derivative.height = generated.height
+                has_primary = bool(
+                    await session.scalar(
+                        select(Media.id).where(
+                            Media.collection_item_id == row.collection_item_id,
+                            Media.owner_user_id == owner_user_id,
+                            Media.deleted_at.is_(None),
+                            Media.is_primary.is_(True),
+                        )
+                    )
+                )
+                row.original_storage_key = original_key
+                row.detected_media_type = processed.detected_media_type
+                row.byte_size = processed.byte_size
+                row.width = processed.width
+                row.height = processed.height
+                row.processing_status = MediaStatus.READY
+                row.error_code = None
+                if not has_primary:
+                    row.is_primary = True
+        if remove_generated:
+            await self.storage.delete(key=original_key)
+            for key in derivative_keys.values():
+                await self.storage.delete(key=key)
+        LOGGER.info("media processing completed", extra={"media_id": str(media_id)})
+        return completion
+
+    async def _expire_media_upload(self, payload: dict[str, Any]) -> str:
+        media_id, owner_user_id = self._media_payload(payload)
+        try:
+            expected_expiry = datetime.fromisoformat(str(payload["upload_expires_at"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid media expiry payload") from exc
+        if expected_expiry.tzinfo is None:
+            raise PermanentEmailError("invalid media expiry timestamp")
+        async with self.sessions.begin() as session:
+            row = (
+                await session.execute(
+                    select(Media)
+                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None or row.upload_expires_at != expected_expiry:
+                return "stale-media-expiry"
+            if row.deleted_at is not None:
+                return "media-already-deleted"
+            if row.processing_status in {MediaStatus.READY, MediaStatus.FAILED}:
+                return "media-upload-settled"
+            now = await database_now(session)
+            if row.upload_expires_at > now:
+                raise TransientEmailError("media upload expiry is not due")
+            if row.processing_status in {MediaStatus.QUARANTINED, MediaStatus.PROCESSING}:
+                process_status = await session.scalar(
+                    select(BackgroundJob.status).where(
+                        BackgroundJob.idempotency_key == f"media-process:{media_id}"
+                    )
+                )
+                if process_status != JobStatus.DEAD:
+                    raise TransientEmailError("media processing is still recoverable")
+            expired_status = row.processing_status
+            quarantine_key = row.quarantine_storage_key
+            original_key = f"originals/{owner_user_id}/{media_id}/original"
+            derivative_keys = [
+                f"derivatives/{owner_user_id}/{media_id}/v1/{kind}.webp"
+                for kind in ("thumbnail", "gallery", "detail")
+            ]
+        for key in (quarantine_key, original_key, *derivative_keys):
+            await self.storage.delete(key=key)
+        async with self.sessions.begin() as session:
+            row = (
+                await session.execute(
+                    select(Media)
+                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is not None and row.processing_status == expired_status:
+                prior_status = expired_status
+                row.processing_status = MediaStatus.FAILED
+                row.error_code = (
+                    "MEDIA_UPLOAD_EXPIRED"
+                    if prior_status == MediaStatus.AWAITING_UPLOAD
+                    else "MEDIA_PROCESSING_FAILED"
+                )
+                row.is_primary = False
+        LOGGER.info("stale media cleaned", extra={"media_id": str(media_id)})
+        return "media-upload-expired"
+
+    async def _media_object_keys(self, media_id: UUID, owner_user_id: UUID) -> list[str]:
+        async with self.sessions() as session:
+            row = (
+                await session.execute(
+                    select(Media).where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                return []
+            derivative_keys = (
+                await session.execute(
+                    select(MediaDerivative.storage_key).where(MediaDerivative.media_id == media_id)
+                )
+            ).scalars()
+            return list(
+                dict.fromkeys(
+                    [
+                        row.quarantine_storage_key,
+                        *([row.original_storage_key] if row.original_storage_key else []),
+                        *derivative_keys,
+                    ]
+                )
+            )
+
+    async def _delete_media_objects(self, payload: dict[str, Any]) -> str:
+        media_id, owner_user_id = self._media_payload(payload)
+        try:
+            deleted_at = datetime.fromisoformat(str(payload["deleted_at"]))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid media deletion payload") from exc
+        keys = await self._media_object_keys(media_id, owner_user_id)
+        for key in keys:
+            await self.storage.delete(key=key)
+        async with self.sessions.begin() as session:
+            row = (
+                await session.execute(
+                    select(Media)
+                    .where(Media.id == media_id, Media.owner_user_id == owner_user_id)
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if row is None:
+                return "media-already-purged"
+            if row.deleted_at != deleted_at:
+                return "stale-media-delete"
+            row.objects_deleted_at = await database_now(session)
+        LOGGER.info("media objects deleted", extra={"media_id": str(media_id)})
+        return "media-objects-deleted"
+
     async def _purge_collection_item(self, payload: dict[str, Any]) -> str:
         """Idempotently purge the matching expired soft-delete generation."""
 
@@ -282,6 +634,59 @@ class Worker:
             raise PermanentEmailError("invalid collection-item purge payload") from exc
         if deleted_at.tzinfo is None:
             raise PermanentEmailError("invalid collection-item purge timestamp")
+        async with self.sessions.begin() as session:
+            item = (
+                await session.execute(
+                    select(CollectionItem)
+                    .where(
+                        CollectionItem.id == item_id,
+                        CollectionItem.owner_user_id == owner_user_id,
+                    )
+                    .with_for_update()
+                )
+            ).scalar_one_or_none()
+            if item is None:
+                return "already-purged"
+            if item.deleted_at != deleted_at:
+                return "stale-delete-generation"
+            now = await database_now(session)
+            if item.purge_after is None or item.purge_after > now:
+                raise TransientEmailError("collection-item purge is not due")
+            unsettled_media = int(
+                (
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(Media)
+                        .where(
+                            Media.collection_item_id == item_id,
+                            Media.owner_user_id == owner_user_id,
+                            Media.processing_status.in_(
+                                [
+                                    MediaStatus.AWAITING_UPLOAD,
+                                    MediaStatus.QUARANTINED,
+                                    MediaStatus.PROCESSING,
+                                ]
+                            ),
+                        )
+                    )
+                )
+                or 0
+            )
+            if unsettled_media:
+                raise TransientEmailError("collection-item media cleanup is not settled")
+            media_ids = list(
+                (
+                    await session.execute(
+                        select(Media.id).where(
+                            Media.collection_item_id == item_id,
+                            Media.owner_user_id == owner_user_id,
+                        )
+                    )
+                ).scalars()
+            )
+        for media_id in media_ids:
+            for key in await self._media_object_keys(media_id, owner_user_id):
+                await self.storage.delete(key=key)
         async with self.sessions.begin() as session:
             item = (
                 await session.execute(

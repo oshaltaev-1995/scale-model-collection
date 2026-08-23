@@ -18,3 +18,8 @@ revisions and introduces valuation, disposition, and custom-event history plus a
 recoverable-delete, and purge scheduling state. It adds no media, wishlist, import/export,
 analytics, global-catalogue, AI, billing, marketplace, or community persistence. Its
 downgrade is a destructive local/test aid, not an approved production rollback action.
+
+Phase 4 adds `20260823_0004_phase4_private_media.py`. It preserves all earlier revisions and
+introduces private item-media/derivative metadata, processing state, quota/primary invariants,
+and cleanup bookkeeping. Image bytes remain in private object storage. It adds no wishlist,
+import/export execution, analytics, catalogue, AI, billing, marketplace, or community data.

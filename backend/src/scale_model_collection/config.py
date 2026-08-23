@@ -68,12 +68,22 @@ class Settings(BaseSettings):
     worker_lease_seconds: int = Field(default=300, ge=10)
     worker_max_attempts: int = Field(default=6, ge=1, le=20)
 
-    # Provider-neutral future boundaries. These are optional until their modules exist.
+    # Phase 4 provider-neutral private object storage and image pipeline.
     s3_endpoint_url: AnyHttpUrl | None = None
+    s3_public_endpoint_url: AnyHttpUrl | None = None
     s3_region: str | None = None
     s3_bucket: str | None = None
     s3_access_key: SecretStr | None = None
     s3_secret_key: SecretStr | None = None
+    s3_manage_bucket: bool = False
+    s3_upload_grant_seconds: int = Field(default=300, ge=30, le=900)
+    s3_read_grant_seconds: int = Field(default=60, ge=15, le=300)
+    media_upload_expiry_hours: int = Field(default=24, ge=1, le=168)
+    media_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
+    media_max_pixels: int = Field(default=50_000_000, ge=1)
+    media_max_dimension: int = Field(default=12_000, ge=1)
+    media_max_photos_per_item: int = Field(default=10, ge=1, le=100)
+    media_heif_enabled: bool = True
     email_sending_domain: str | None = None
 
     @model_validator(mode="after")
@@ -88,6 +98,7 @@ class Settings(BaseSettings):
         if parsed_database.scheme != "postgresql+psycopg":
             raise ValueError("SMC_DATABASE_URL must use the PostgreSQL psycopg driver")
 
+        storage_configured = self.storage_configured
         if self.environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}:
             if self.debug:
                 raise ValueError("debug mode is forbidden outside local/test environments")
@@ -117,6 +128,22 @@ class Settings(BaseSettings):
                 if any(value is None for value in brevo_required):
                     raise ValueError("Brevo key, sender, and RU/EN templates are required")
 
+            if not storage_configured:
+                raise ValueError("private S3-compatible storage settings are required")
+            if self.s3_manage_bucket:
+                raise ValueError("bucket creation/CORS management is local/test only")
+            if self.s3_endpoint_url is not None and self.s3_endpoint_url.scheme != "https":
+                raise ValueError("non-local object storage endpoints must use HTTPS")
+            if (
+                self.s3_public_endpoint_url is not None
+                and self.s3_public_endpoint_url.scheme != "https"
+            ):
+                raise ValueError("non-local public object storage endpoints must use HTTPS")
+            if self.s3_secret_key is not None and "change-me" in (
+                self.s3_secret_key.get_secret_value().lower()
+            ):
+                raise ValueError("non-local object storage credentials must not be placeholders")
+
         if self.environment is RuntimeEnvironment.PRODUCTION:
             if parsed_database.hostname in {None, "localhost", "127.0.0.1", "::1"}:
                 raise ValueError("production database must not use a loopback host")
@@ -127,6 +154,21 @@ class Settings(BaseSettings):
                 RuntimeEnvironment.PRODUCTION,
             }
         return self
+
+    @property
+    def storage_configured(self) -> bool:
+        values = (
+            self.s3_endpoint_url,
+            self.s3_public_endpoint_url,
+            self.s3_region,
+            self.s3_bucket,
+            self.s3_access_key,
+            self.s3_secret_key,
+        )
+        supplied = [value is not None for value in values]
+        if any(supplied) and not all(supplied):
+            raise ValueError("all private S3-compatible storage settings must be supplied together")
+        return all(supplied)
 
     @property
     def secure_cookies(self) -> bool:

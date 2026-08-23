@@ -257,4 +257,4 @@ At minimum, automated or documented acceptance verifies:
 
 ## 8. Scope Control
 
-Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–3 are complete; each later phase still requires explicit review and approval.
+Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–4 are complete; each later phase still requires explicit review and approval.

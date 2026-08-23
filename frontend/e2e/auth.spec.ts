@@ -161,12 +161,29 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
                 model_manufacturer: null,
                 scale: '1:43',
                 condition: null,
+                primary_media_id: 'media-card',
+                primary_thumbnail_url:
+                  'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA==',
+                primary_thumbnail_expires_at: '2026-08-23T12:01:00Z',
+              },
+              {
+                id: 'item-2',
+                collection_id: collectionId,
+                name: 'Reserve model without photo',
+                lifecycle_status: 'owned',
+                holding_role: 'duplicate',
+                model_manufacturer: null,
+                scale: '1:43',
+                condition: null,
+                primary_media_id: null,
+                primary_thumbnail_url: null,
+                primary_thumbnail_expires_at: null,
               },
             ]
           : [],
         page: 1,
         page_size: 24,
-        total: duplicate ? 1 : 0,
+        total: duplicate ? 2 : 0,
       }),
     });
   });
@@ -182,9 +199,11 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
   await expect(page.getByLabel('Target collection')).toHaveValue(collectionId);
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
-  await expect(page.getByRole('link', { name: 'Reserve model' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Reserve model', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Gallery' }).click();
-  await expect(page.locator('.item-card')).toBeVisible();
+  await expect(page.locator('.item-card')).toHaveCount(2);
+  await expect(page.locator('.card-photo img')).toBeVisible();
+  await expect(page.locator('.photo-placeholder')).toHaveCount(1);
   await expectNoHorizontalOverflow(page);
 });
 
@@ -591,5 +610,204 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('button', { name: 'Restore' }).click();
   await page.getByRole('tab', { name: 'Archive' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
+
+test('private photo upload processes into a responsive item gallery', async ({ page }) => {
+  const origin = 'http://127.0.0.1:4200';
+  const itemId = 'item-phase-4';
+  const collectionId = 'collection-phase-4';
+  const mediaId = 'media-phase-4';
+  let uploaded = false;
+  let finalized = false;
+  let mediaPolls = 0;
+  let uploadedExactKey = false;
+  let photoType: string | null = null;
+
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
+  page.on('dialog', (dialog) => void dialog.accept());
+  await page.route('**/api/v1/auth/csrf', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+  );
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'owner-phase-4',
+        email: 'collector@example.com',
+        preferred_locale: 'en',
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: collectionId,
+        default_collection_name: 'My Collection',
+      }),
+    }),
+  );
+  for (const path of [
+    `**/api/v1/items/${itemId}/characteristics`,
+    `**/api/v1/items/${itemId}/valuations`,
+    `**/api/v1/items/${itemId}/dispositions`,
+    `**/api/v1/items/${itemId}/custom-events`,
+    `**/api/v1/items/${itemId}/timeline`,
+    '**/api/v1/collections/*/categories',
+    '**/api/v1/collections/*/characteristics',
+  ]) {
+    await page.route(path, (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+  }
+  await page.route(`**/api/v1/items/${itemId}`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: itemId,
+        collection_id: collectionId,
+        name: 'Phone camera model',
+        lifecycle_status: 'owned',
+        holding_role: 'collection',
+        vehicle_type: null,
+        prototype_brand: null,
+        prototype_model: null,
+        model_manufacturer: null,
+        model_number: null,
+        article_number: null,
+        series: null,
+        scale: '1:43',
+        colour: null,
+        production_date: null,
+        condition: null,
+        category_id: null,
+        description: null,
+        private_notes: null,
+        archived_at: null,
+        deleted_at: null,
+        purge_after: null,
+        primary_media_id: null,
+        primary_thumbnail_url: null,
+        primary_thumbnail_expires_at: null,
+      }),
+    }),
+  );
+  const mediaBody = () => ({
+    id: mediaId,
+    collection_item_id: itemId,
+    original_filename: 'phone-photo.jpg',
+    declared_media_type: 'image/jpeg',
+    detected_media_type: finalized ? 'image/jpeg' : null,
+    byte_size: 68,
+    width: finalized ? 1 : null,
+    height: finalized ? 1 : null,
+    processing_status:
+      finalized && mediaPolls > 1 ? 'ready' : finalized ? 'processing' : 'awaiting_upload',
+    error_code: null,
+    photo_type: photoType,
+    sort_order: 0,
+    is_primary: finalized && mediaPolls > 1,
+    upload_expires_at: '2026-08-24T00:00:00Z',
+    derivatives:
+      finalized && mediaPolls > 1
+        ? ['thumbnail', 'gallery', 'detail'].map((kind) => ({
+            kind,
+            media_type: 'image/webp',
+            byte_size: 68,
+            width: 1,
+            height: 1,
+            url: `${origin}/private-test-image.webp?grant=short-lived`,
+            url_expires_at: '2026-08-23T12:01:00Z',
+          }))
+        : [],
+  });
+  await page.route(`**/api/v1/items/${itemId}/media`, async (route) => {
+    if (finalized) mediaPolls += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(uploaded ? [mediaBody()] : []),
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}/media/upload-intent`, (route) =>
+    route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        media: mediaBody(),
+        upload: {
+          url: 'https://storage.test/private-upload',
+          fields: { key: `quarantine/owner-phase-4/${mediaId}/upload`, policy: 'signed' },
+          expires_at: '2026-08-23T12:05:00Z',
+          maximum_bytes: 20 * 1024 * 1024,
+        },
+      }),
+    }),
+  );
+  await page.route('https://storage.test/private-upload', async (route) => {
+    uploadedExactKey =
+      route.request().method() === 'POST' &&
+      (route.request().postData() ?? '').includes(`quarantine/owner-phase-4/${mediaId}/upload`);
+    uploaded = true;
+    await route.fulfill({
+      status: 204,
+      headers: { 'access-control-allow-origin': origin },
+      body: '',
+    });
+  });
+  await page.route(`**/api/v1/media/${mediaId}/finalize`, (route) => {
+    finalized = true;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(mediaBody()),
+    });
+  });
+  await page.route(`**/api/v1/media/${mediaId}/read-grant**`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        media_id: mediaId,
+        kind: 'detail',
+        url: `${origin}/private-test-image.webp?grant=refreshed`,
+        expires_at: '2026-08-23T12:01:00Z',
+      }),
+    }),
+  );
+  await page.route(`**/api/v1/media/${mediaId}/type`, async (route) => {
+    photoType = String((route.request().postDataJSON() as { photo_type: string }).photo_type);
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(mediaBody()),
+    });
+  });
+  await page.route(`**/api/v1/media/${mediaId}`, async (route) => {
+    uploaded = false;
+    await route.fulfill({ status: 204, body: '' });
+  });
+  await page.route('**/private-test-image.webp**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'image/webp',
+      body: Buffer.from(
+        'UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEAAUAmJaQAA3AA/v89WAAAAA==',
+        'base64',
+      ),
+    }),
+  );
+
+  await page.goto(`${origin}/items/${itemId}`);
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'phone-photo.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from('/9j/2Q==', 'base64'),
+  });
+  await expect(page.getByText('Processing', { exact: true })).toBeVisible();
+  await expect(page.locator('.media-hero img')).toBeVisible();
+  expect(uploadedExactKey).toBe(true);
+  await page.getByLabel('Photo type').selectOption('front');
+  await expect(page.getByLabel('Photo type')).toHaveValue('front');
+  await page.getByRole('button', { name: 'Delete photo' }).click();
+  await expect(page.getByText('No private photo yet')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

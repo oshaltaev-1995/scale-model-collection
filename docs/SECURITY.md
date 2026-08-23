@@ -114,6 +114,8 @@ Pipeline:
 
 The accepted original remains private and retained until explicit deletion or a future approved retention policy. Derivatives never replace the only original. User-controlled filenames are metadata only, not storage paths.
 
+Implemented Phase 4 defaults are a 300-second exact-key signed POST, 60-second authorised derivative GET, and 24-hour unfinished-upload expiry. JPEG/PNG/WebP and gated HEIC/HEIF are fully decoded; animated/multi-frame input is rejected. WebP derivatives are orientation-normalised and metadata stripped. Only ready media is trusted display content. Photo deletion and final item purge use durable idempotent object cleanup; item soft delete preserves originals/derivatives through recovery. Garage 2.3 validates this contract in local/CI and is not a production-provider decision.
+
 ## 10. Private Object Storage
 
 - Use a private S3-compatible bucket/container.

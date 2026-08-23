@@ -2,17 +2,18 @@
 
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-from sqlalchemy import Select, asc, delete, desc, func, or_, select, update
+from sqlalchemy import and_, asc, delete, desc, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
     CharacteristicDefinition,
@@ -23,10 +24,13 @@ from scale_model_collection.models import (
     HoldingRole,
     ItemCharacteristicValue,
     LifecycleStatus,
+    Media,
+    MediaDerivative,
     PackagingRecord,
     User,
     Valuation,
 )
+from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
 
@@ -295,6 +299,9 @@ class ItemResponse(BaseModel):
     archived_at: datetime | None
     deleted_at: datetime | None
     purge_after: datetime | None
+    primary_media_id: UUID | None = None
+    primary_thumbnail_url: str | None = None
+    primary_thumbnail_expires_at: datetime | None = None
 
 
 class ItemPage(BaseModel):
@@ -415,7 +422,13 @@ def _collection_response(row: Collection, counts: tuple[int, int] = (0, 0)) -> C
     )
 
 
-def _item_response(item: CollectionItem) -> ItemResponse:
+def _item_response(
+    item: CollectionItem,
+    *,
+    primary_media_id: UUID | None = None,
+    primary_thumbnail_url: str | None = None,
+    primary_thumbnail_expires_at: datetime | None = None,
+) -> ItemResponse:
     return ItemResponse(
         id=item.id,
         collection_id=item.collection_id,
@@ -439,6 +452,9 @@ def _item_response(item: CollectionItem) -> ItemResponse:
         archived_at=item.archived_at,
         deleted_at=item.deleted_at,
         purge_after=item.purge_after,
+        primary_media_id=primary_media_id,
+        primary_thumbnail_url=primary_thumbnail_url,
+        primary_thumbnail_expires_at=primary_thumbnail_expires_at,
     )
 
 
@@ -851,6 +867,7 @@ async def create_item(
 @router.get("/collections/{collection_id}/items", response_model=ItemPage)
 async def list_items(
     collection_id: UUID,
+    request: Request,
     auth: CurrentAuth,
     session: DBSession,
     role: Literal["collection", "duplicate"] | None = None,
@@ -953,16 +970,53 @@ async def list_items(
         "scale": CollectionItem.scale,
     }
     order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
-    statement: Select[tuple[CollectionItem]] = (
-        select(CollectionItem)
+    statement = (
+        select(CollectionItem, Media.id, MediaDerivative.storage_key)
+        .outerjoin(
+            Media,
+            and_(
+                Media.collection_item_id == CollectionItem.id,
+                Media.owner_user_id == auth.user.id,
+                Media.is_primary.is_(True),
+                Media.processing_status == "ready",
+                Media.deleted_at.is_(None),
+            ),
+        )
+        .outerjoin(
+            MediaDerivative,
+            and_(
+                MediaDerivative.media_id == Media.id,
+                MediaDerivative.kind == "thumbnail",
+            ),
+        )
         .where(*predicates)
         .order_by(order.nulls_last(), CollectionItem.id)
         .offset((page - 1) * page_size)
         .limit(page_size)
     )
-    rows = (await session.execute(statement)).scalars().all()
+    rows = (await session.execute(statement)).all()
+    storage = cast(ObjectStorage, request.app.state.storage)
+    settings = cast(Settings, request.app.state.settings)
+    grants: dict[UUID, tuple[str, datetime]] = {}
+    try:
+        for _item, media_id, storage_key in rows:
+            if media_id is not None and storage_key is not None:
+                grant = await storage.create_read_grant(
+                    key=storage_key, expires_seconds=settings.s3_read_grant_seconds
+                )
+                grants[media_id] = (grant.url, grant.expires_at)
+    except StorageError as exc:
+        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
     return ItemPage(
-        items=[_item_response(item) for item in rows],
+        items=[
+            _item_response(
+                item,
+                primary_media_id=media_id,
+                primary_thumbnail_url=grants[media_id][0] if media_id in grants else None,
+                primary_thumbnail_expires_at=grants[media_id][1] if media_id in grants else None,
+            )
+            for item, media_id, _storage_key in rows
+        ],
         page=page,
         page_size=page_size,
         total=total,
@@ -1014,7 +1068,10 @@ def _acquisition_response(row: Acquisition) -> AcquisitionResponse:
     return AcquisitionResponse(
         id=row.id,
         collection_item_id=row.collection_item_id,
-        acquisition_type=row.acquisition_type,
+        acquisition_type=cast(
+            Literal["purchase", "gift", "exchange", "inheritance", "other"],
+            row.acquisition_type,
+        ),
         date=_date_from_columns(row, "date"),
         seller_name=row.seller_name,
         source=row.source,
@@ -1079,7 +1136,7 @@ def _packaging_response(row: PackagingRecord) -> PackagingResponse:
     return PackagingResponse(
         id=row.id,
         collection_item_id=row.collection_item_id,
-        status=row.status,
+        status=cast(Literal["present", "none", "unknown"], row.status),
         description=row.description,
         acquired_date=_date_from_columns(row, "acquired"),
         seller_name=row.seller_name,

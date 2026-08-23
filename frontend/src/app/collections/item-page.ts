@@ -1,6 +1,7 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 
 import {
   Category,
@@ -11,6 +12,9 @@ import {
   CustomEvent,
   Disposition,
   HistoricalDate,
+  ItemMedia,
+  MediaDerivative,
+  PhotoType,
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
@@ -23,7 +27,7 @@ type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
   styleUrl: './item-page.scss',
   templateUrl: './item-page.html',
 })
-export class ItemPage implements OnInit {
+export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -37,6 +41,21 @@ export class ItemPage implements OnInit {
   protected readonly dispositions = signal<Disposition[]>([]);
   protected readonly timeline = signal<TimelineEntry[]>([]);
   protected readonly customEvents = signal<CustomEvent[]>([]);
+  protected readonly media = signal<ItemMedia[]>([]);
+  protected readonly selectedMediaId = signal('');
+  protected readonly uploading = signal(false);
+  protected readonly mediaMessage = signal('');
+  protected readonly activeMediaCount = computed(
+    () => this.media().filter((row) => row.processing_status !== 'failed').length,
+  );
+  protected readonly selectedMedia = computed(
+    () =>
+      this.media().find((row) => row.id === this.selectedMediaId()) ??
+      this.media().find((row) => row.is_primary && row.processing_status === 'ready') ??
+      this.media().find((row) => row.processing_status === 'ready') ??
+      null,
+  );
+  private mediaPoll: ReturnType<typeof setTimeout> | undefined;
   protected productionPrecision = '';
   protected productionStart = '';
   protected productionEnd = '';
@@ -92,9 +111,245 @@ export class ItemPage implements OnInit {
         this.productionDisplay = item.production_date?.display_text ?? '';
         this.loadCollectionData(item);
         this.loadHistory(item.id);
+        this.loadMedia(item.id);
       },
       error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.mediaPoll) clearTimeout(this.mediaPoll);
+  }
+
+  private loadMedia(itemId: string, poll = true): void {
+    this.api.listMedia(itemId).subscribe({
+      next: (rows) => {
+        this.media.set(rows);
+        const current = this.selectedMediaId();
+        if (!rows.some((row) => row.id === current && row.processing_status === 'ready')) {
+          this.selectedMediaId.set(
+            rows.find((row) => row.is_primary && row.processing_status === 'ready')?.id ??
+              rows.find((row) => row.processing_status === 'ready')?.id ??
+              '',
+          );
+        }
+        if (
+          poll &&
+          rows.some((row) =>
+            ['awaiting_upload', 'quarantined', 'processing'].includes(row.processing_status),
+          )
+        ) {
+          if (this.mediaPoll) clearTimeout(this.mediaPoll);
+          this.mediaPoll = setTimeout(() => this.loadMedia(itemId), 1500);
+        }
+      },
+      error: () => this.error.set($localize`:@@mediaLoadError:Could not load private photos.`),
+    });
+  }
+
+  protected derivative(
+    row: ItemMedia | null,
+    kind: MediaDerivative['kind'],
+  ): MediaDerivative | null {
+    return row?.derivatives.find((candidate) => candidate.kind === kind) ?? null;
+  }
+
+  protected async selectPhoto(row: ItemMedia): Promise<void> {
+    if (row.processing_status !== 'ready') return;
+    this.selectedMediaId.set(row.id);
+    try {
+      const grant = await firstValueFrom(this.api.getMediaReadGrant(row.id, 'detail'));
+      this.media.update((rows) =>
+        rows.map((candidate) =>
+          candidate.id === row.id
+            ? {
+                ...candidate,
+                derivatives: candidate.derivatives.map((value) =>
+                  value.kind === 'detail'
+                    ? { ...value, url: grant.url, url_expires_at: grant.expires_at }
+                    : value,
+                ),
+              }
+            : candidate,
+        ),
+      );
+    } catch {
+      this.error.set($localize`:@@mediaReadError:Could not open this private photo.`);
+    }
+  }
+
+  protected async uploadFiles(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const files = [...(input.files ?? [])];
+    const item = this.item();
+    if (!item || files.length === 0 || this.uploading()) return;
+    this.uploading.set(true);
+    this.error.set('');
+    try {
+      for (const file of files) await this.uploadFile(item.id, file);
+      this.mediaMessage.set(
+        $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
+      );
+      this.loadMedia(item.id);
+    } catch (reason) {
+      this.error.set(this.mediaError(reason));
+      this.loadMedia(item.id);
+    } finally {
+      this.uploading.set(false);
+      input.value = '';
+    }
+  }
+
+  private async uploadFile(itemId: string, file: File): Promise<void> {
+    if (file.size > 20 * 1024 * 1024) throw new Error('MEDIA_FILE_TOO_LARGE');
+    const mediaType = this.uploadMediaType(file);
+    const intent = await firstValueFrom(this.api.createUploadIntent(itemId, file.name, mediaType));
+    const body = new FormData();
+    for (const [key, value] of Object.entries(intent.upload.fields)) body.append(key, value);
+    body.append('file', file, file.name);
+    let response: Response;
+    try {
+      response = await fetch(intent.upload.url, { method: 'POST', body, credentials: 'omit' });
+    } catch (reason) {
+      await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);
+      throw reason;
+    }
+    if (!response.ok) {
+      await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);
+      throw new Error('MEDIA_DIRECT_UPLOAD_FAILED');
+    }
+    await firstValueFrom(this.api.finalizeUpload(intent.media.id));
+  }
+
+  private uploadMediaType(file: File): string {
+    const declared = file.type.toLowerCase();
+    if (['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'].includes(declared)) {
+      return declared;
+    }
+    const extension = file.name.toLowerCase().split('.').pop();
+    const types: Record<string, string> = {
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+      heic: 'image/heic',
+      heif: 'image/heif',
+    };
+    const inferred = extension ? types[extension] : undefined;
+    if (!inferred) throw new Error('MEDIA_TYPE_UNSUPPORTED');
+    return inferred;
+  }
+
+  private mediaError(reason: unknown): string {
+    const responseCode =
+      typeof reason === 'object' && reason !== null && 'error' in reason
+        ? ((reason as { error?: { code?: string; detail?: { code?: string } } }).error?.detail
+            ?.code ?? (reason as { error?: { code?: string } }).error?.code)
+        : undefined;
+    const code = responseCode ?? (reason instanceof Error ? reason.message : '');
+    const messages: Record<string, string> = {
+      MEDIA_FILE_TOO_LARGE: $localize`:@@mediaTooLarge:This photo is larger than 20 MiB.`,
+      MEDIA_PHOTO_LIMIT_REACHED: $localize`:@@mediaLimitReached:An item can have at most 10 active photos.`,
+      MEDIA_HEIF_DISABLED: $localize`:@@mediaHeifDisabled:HEIC/HEIF is temporarily unavailable. Convert the photo to JPEG, PNG or WebP.`,
+      MEDIA_TYPE_UNSUPPORTED: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
+      MEDIA_DIRECT_UPLOAD_FAILED: $localize`:@@mediaUploadFailed:The private upload failed. Please try again.`,
+    };
+    return (
+      messages[code] ?? $localize`:@@mediaUploadFailed:The private upload failed. Please try again.`
+    );
+  }
+
+  protected setPrimary(row: ItemMedia): void {
+    this.api.setPrimaryMedia(row.id).subscribe({
+      next: () => {
+        this.selectedMediaId.set(row.id);
+        this.loadMedia(row.collection_item_id, false);
+      },
+      error: () => this.error.set($localize`:@@mediaPrimaryError:Could not set the primary photo.`),
+    });
+  }
+
+  protected movePhoto(row: ItemMedia, offset: -1 | 1): void {
+    const item = this.item();
+    const rows = this.media().filter((candidate) => candidate.processing_status !== 'failed');
+    const index = rows.findIndex((candidate) => candidate.id === row.id);
+    const target = index + offset;
+    if (!item || index < 0 || target < 0 || target >= rows.length) return;
+    const reordered = [...rows];
+    [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
+    this.api
+      .reorderMedia(
+        item.id,
+        reordered.map((candidate) => candidate.id),
+      )
+      .subscribe({
+        next: (result) =>
+          this.media.set([
+            ...result,
+            ...this.media().filter((candidate) => candidate.processing_status === 'failed'),
+          ]),
+        error: () => this.error.set($localize`:@@mediaOrderError:Could not reorder photos.`),
+      });
+  }
+
+  protected canMovePhoto(row: ItemMedia, offset: -1 | 1): boolean {
+    const rows = this.media().filter((candidate) => candidate.processing_status !== 'failed');
+    const index = rows.findIndex((candidate) => candidate.id === row.id);
+    return index >= 0 && index + offset >= 0 && index + offset < rows.length;
+  }
+
+  protected changePhotoType(row: ItemMedia, photoType: PhotoType | null): void {
+    this.api.updateMediaType(row.id, photoType).subscribe({
+      next: (updated) =>
+        this.media.update((rows) =>
+          rows.map((candidate) => (candidate.id === updated.id ? updated : candidate)),
+        ),
+      error: () => this.error.set($localize`:@@mediaTypeError:Could not update the photo type.`),
+    });
+  }
+
+  protected removePhoto(row: ItemMedia): void {
+    if (!globalThis.confirm($localize`:@@mediaDeleteConfirm:Delete this private photo?`)) return;
+    this.api.deleteMedia(row.id).subscribe({
+      next: () => this.loadMedia(row.collection_item_id, false),
+      error: () => this.error.set($localize`:@@mediaDeleteError:Could not delete the photo.`),
+    });
+  }
+
+  protected photoTypeLabel(value: PhotoType | null): string {
+    if (value === null) return $localize`:@@photoUnspecified:Photo`;
+    const labels: Record<PhotoType, string> = {
+      general: $localize`:@@photoGeneral:General`,
+      front: $localize`:@@photoFront:Front`,
+      rear: $localize`:@@photoRear:Rear`,
+      side: $localize`:@@photoSide:Side`,
+      bottom: $localize`:@@photoBottom:Bottom`,
+      interior: $localize`:@@photoInterior:Interior`,
+      packaging: $localize`:@@photoPackaging:Packaging`,
+      marking: $localize`:@@photoMarking:Marking`,
+      defect: $localize`:@@photoDefect:Defect`,
+      other: $localize`:@@photoOther:Other`,
+    };
+    return labels[value];
+  }
+
+  protected mediaStatusLabel(row: ItemMedia): string {
+    if (row.processing_status === 'failed') {
+      const failures: Record<string, string> = {
+        MEDIA_UPLOAD_EXPIRED: $localize`:@@mediaExpired:Upload expired`,
+        MEDIA_FILE_TOO_LARGE: $localize`:@@mediaTooLarge:This photo is larger than 20 MiB.`,
+        MEDIA_DIMENSION_TOO_LARGE: $localize`:@@mediaDimensionTooLarge:Image width or height is too large.`,
+        MEDIA_IMAGE_TOO_LARGE: $localize`:@@mediaPixelsTooLarge:Decoded image resolution is too large.`,
+        MEDIA_CORRUPT: $localize`:@@mediaCorrupt:The photo file is corrupt.`,
+        MEDIA_ANIMATED_NOT_SUPPORTED: $localize`:@@mediaAnimated:Animated or multi-frame photos are not supported.`,
+        MEDIA_UNSUPPORTED_FORMAT: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
+        MEDIA_TYPE_MISMATCH: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
+        MEDIA_PROCESSING_FAILED: $localize`:@@mediaProcessingFailed:Photo processing failed. You can remove it and try again.`,
+      };
+      return failures[row.error_code ?? ''] ?? $localize`:@@mediaRejected:Photo rejected`;
+    }
+    if (row.processing_status === 'ready') return $localize`:@@mediaReady:Ready`;
+    return $localize`:@@mediaProcessing:Processing`;
   }
 
   private reloadItem(): void {

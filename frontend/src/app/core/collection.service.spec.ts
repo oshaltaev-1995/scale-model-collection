@@ -59,6 +59,9 @@ describe('CollectionService', () => {
         archived_at: '2026-08-23T10:00:00Z',
         deleted_at: '2026-08-23T11:00:00Z',
         purge_after: '2026-09-22T11:00:00Z',
+        primary_media_id: 'media-a',
+        primary_thumbnail_url: 'https://storage.test/signed',
+        primary_thumbnail_expires_at: '2026-08-23T11:01:00Z',
       })
       .subscribe();
     const request = http.expectOne('/api/v1/items/item-a');
@@ -117,5 +120,51 @@ describe('CollectionService', () => {
     const timeline = http.expectOne('/api/v1/items/item-a/timeline');
     expect(timeline.request.method).toBe('GET');
     timeline.flush([]);
+  });
+
+  it('keeps media upload, finalization, ordering, and deletion as explicit operations', () => {
+    service.createUploadIntent('item-a', 'phone.heic', 'image/heic', 'front').subscribe();
+    const intent = http.expectOne('/api/v1/items/item-a/media/upload-intent');
+    expect(intent.request.method).toBe('POST');
+    expect(intent.request.body).toEqual({
+      filename: 'phone.heic',
+      media_type: 'image/heic',
+      photo_type: 'front',
+    });
+    intent.flush({});
+
+    service.finalizeUpload('media-a').subscribe();
+    const finalize = http.expectOne('/api/v1/media/media-a/finalize');
+    expect(finalize.request.method).toBe('POST');
+    finalize.flush({});
+
+    service.reorderMedia('item-a', ['media-b', 'media-a']).subscribe();
+    const reorder = http.expectOne('/api/v1/items/item-a/media/reorder');
+    expect(reorder.request.body).toEqual({ media_ids: ['media-b', 'media-a'] });
+    reorder.flush([]);
+
+    service.setPrimaryMedia('media-b').subscribe();
+    const primary = http.expectOne('/api/v1/media/media-b/primary');
+    expect(primary.request.method).toBe('POST');
+    primary.flush({});
+
+    service.updateMediaType('media-b', null).subscribe();
+    const untyped = http.expectOne('/api/v1/media/media-b/type');
+    expect(untyped.request.body).toEqual({ photo_type: null });
+    untyped.flush({});
+
+    service.getMediaReadGrant('media-a', 'detail').subscribe();
+    const grant = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/media/media-a/read-grant' &&
+        candidate.params.get('kind') === 'detail',
+    );
+    expect(grant.request.method).toBe('GET');
+    grant.flush({});
+
+    service.deleteMedia('media-a').subscribe();
+    const deletion = http.expectOne('/api/v1/media/media-a');
+    expect(deletion.request.method).toBe('DELETE');
+    deletion.flush(null);
   });
 });

@@ -4,7 +4,7 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0, 1, 2, and 3 are complete. Phase 4 private media is the next separately reviewed implementation boundary.
+Phases 0 through 4 are complete. Phase 5 daily collection use and wishlist is the next separately reviewed implementation boundary.
 
 ## 2. Boundaries and Style
 
@@ -177,6 +177,8 @@ authorised upload intent
 
 Failed processing never activates media and cleanup is idempotent. Derivatives never replace the only original. Originals persist until explicit deletion/future approved policy and are used in portable export.
 
+The implemented adapter uses internal keys and 5-minute exact-key signed POST grants plus 60-second authorised read grants. Uploads expire after 24 hours. Active quota states are awaiting, quarantined, processing, and ready; failed/expired/deleted records do not count. Processing produces non-upscaled WebP boxes at 320, 960, and 1600 pixels. Local/CI uses Garage 2.3 as a real private S3-compatible contract target only; production provider choice remains open. See `PHASE4_PRIVATE_MEDIA.md`.
+
 ## 11. Import and Export
 
 Import authorises a private upload, identifies the source table, maps columns, parses conservatively into an immutable preview, displays warnings/source text, accepts owner approval, then applies the immutable operation exactly once and atomically where practical. Formula/summary cells are not facts by default. Similar rows remain separate. Future batch resumption requires an explicit row ledger before adoption.
@@ -238,7 +240,7 @@ Required coverage includes:
 
 Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
 
-Phases 0–3 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Phases 0–4 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 

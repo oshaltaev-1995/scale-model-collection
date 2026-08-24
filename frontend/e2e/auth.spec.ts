@@ -100,6 +100,66 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
 
+test('verification link preserves its token and posts to the verification endpoint', async ({
+  page,
+}) => {
+  const origin = 'http://127.0.0.1:4200';
+  const token = 'browser-token_+/=';
+  await mockAnonymousSession(page, origin);
+  let submittedToken = '';
+  await page.route('**/api/v1/auth/verify-email', async (route) => {
+    submittedToken = String((route.request().postDataJSON() as { token: string }).token);
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"code":"AUTH_EMAIL_VERIFIED"}',
+    });
+  });
+
+  await page.goto(`${origin}/verify-email?token=${encodeURIComponent(token)}`);
+  await expect(page.getByLabel('Secure token')).toHaveValue(token);
+  const verify = page.getByRole('button', { name: 'Verify email' });
+  await expect(verify).toBeEnabled();
+  await verify.click();
+
+  await expect.poll(() => submittedToken).toBe(token);
+  await expect(page.getByText('Email verified. You can now sign in.')).toBeVisible();
+});
+
+test('Russian local reset link resolves at the router root and preserves its token', async ({
+  page,
+}) => {
+  const origin = 'http://127.0.0.1:4201';
+  const token = 'reset-browser-token_+/=';
+  await mockAnonymousSession(page, origin);
+  let submitted: { token: string; password: string } | undefined;
+  await page.route('**/api/v1/auth/reset-password', async (route) => {
+    submitted = route.request().postDataJSON() as { token: string; password: string };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"code":"AUTH_PASSWORD_RESET"}',
+    });
+  });
+
+  await page.goto(`${origin}/reset-password?token=${encodeURIComponent(token)}`);
+  await expect(page.getByRole('heading', { name: 'Выберите новый пароль' })).toBeVisible();
+  await expect(page.getByLabel('Защищённый токен')).toHaveValue(token);
+  const reset = page.getByRole('button', { name: 'Обновить пароль' });
+  await expect(reset).toBeDisabled();
+  await page.getByLabel('Пароль').fill('correct horse battery staple');
+  await expect(reset).toBeEnabled();
+  await reset.click();
+
+  await expect
+    .poll(() => submitted)
+    .toEqual({
+      token,
+      password: 'correct horse battery staple',
+    });
+  await expect(page.getByText('Пароль обновлён. Войдите с новым паролем.')).toBeVisible();
+});
+
 test('Quick Add is mobile-safe and switches between collection and duplicates', async ({
   page,
 }) => {

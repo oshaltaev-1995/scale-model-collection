@@ -24,7 +24,10 @@ export class AuthPage {
   protected readonly error = signal('');
   protected readonly success = signal('');
   protected readonly form = new FormGroup({
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
     password: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
@@ -41,7 +44,29 @@ export class AuthPage {
     }),
   });
 
+  protected canSubmit(): boolean {
+    const controls = this.form.controls;
+    switch (this.mode) {
+      case 'register':
+        return (
+          controls.email.valid &&
+          controls.password.valid &&
+          controls.locale.valid &&
+          controls.currency.valid
+        );
+      case 'login':
+        return controls.email.valid && controls.password.valid;
+      case 'verify':
+        return controls.token.value.trim().length > 0;
+      case 'forgot':
+        return controls.email.valid;
+      case 'reset':
+        return controls.token.value.trim().length > 0 && controls.password.valid;
+    }
+  }
+
   protected submit(): void {
+    if (this.busy() || !this.canSubmit()) return;
     this.error.set('');
     this.success.set('');
     this.busy.set(true);

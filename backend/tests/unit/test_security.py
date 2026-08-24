@@ -26,6 +26,10 @@ PRODUCTION_STORAGE = {
     "s3_access_key": SecretStr("storage-access-key"),
     "s3_secret_key": SecretStr("storage-secret-key"),
 }
+PRODUCTION_LOCALE_PATHS = {
+    "public_app_locale_path_en": "/en",
+    "public_app_locale_path_ru": "/ru",
+}
 
 
 def test_password_boundaries_and_email_normalization(settings: Settings) -> None:
@@ -66,6 +70,7 @@ def test_non_local_rejects_unsafe_cookie_and_placeholder_secrets() -> None:
             database_url=SecretStr("postgresql+psycopg://app:secure@db/app"),
             public_app_url="https://example.com",
             session_cookie_name="smc-session",
+            **PRODUCTION_LOCALE_PATHS,
         )
     except ValueError as exc:
         assert "__Host-" in str(exc)
@@ -82,6 +87,7 @@ def test_provider_credentials_can_remain_worker_only() -> None:
         csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
         email_provider="brevo",
         email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+        **PRODUCTION_LOCALE_PATHS,
         **PRODUCTION_STORAGE,
     )
     assert settings.process_role == "api"
@@ -96,6 +102,7 @@ def test_provider_credentials_can_remain_worker_only() -> None:
             csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
             email_provider="brevo",
             email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+            **PRODUCTION_LOCALE_PATHS,
             **PRODUCTION_STORAGE,
         )
     except ValueError as exc:
@@ -118,6 +125,7 @@ def test_non_local_storage_requires_tls_and_external_bucket_provisioning() -> No
             session_cookie_name="__Host-smc-session",
             csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
             email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+            **PRODUCTION_LOCALE_PATHS,
             **unsafe_storage,
         )
     except ValueError as exc:
@@ -146,6 +154,7 @@ def test_production_session_cookie_has_approved_host_attributes() -> None:
         email_reset_template_en=3,
         email_reset_template_ru=4,
         email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+        **PRODUCTION_LOCALE_PATHS,
         **PRODUCTION_STORAGE,
     )
     response = Response()

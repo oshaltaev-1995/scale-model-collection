@@ -116,6 +116,12 @@ custom-header convention. A representative phone Playwright flow verifies RU and
 actual XSRF header emission, authenticated navigation, and absence of auth material in
 `localStorage`/`sessionStorage`.
 
+Email action links use the configured public origin plus an explicit per-locale Angular mount
+path. Local EN/RU development servers use empty mount paths because each serves router paths at
+its own origin root. The standard localised production output uses `/en` and `/ru`; staging and
+production must configure both mount paths to match how those immutable builds are published.
+The raw token is URL-encoded only as the `token` query value and is not written to logs.
+
 ## Operations and Configuration
 
 `compose.yaml` adds a private worker service built from the backend image. Relevant settings are

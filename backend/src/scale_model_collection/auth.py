@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Annotated, cast
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 from uuid import UUID, uuid4
 
 from fastapi import Depends, HTTPException, Request, Response, status
@@ -236,8 +236,9 @@ async def enforce_rate_limit(
 
 def _action_link(settings: Settings, locale: str, path: str, token: str) -> str:
     root = str(settings.public_app_url).rstrip("/")
-    localized = f"/ru{path}" if locale == "ru" else path
-    return f"{root}{localized}?token={token}"
+    locale_path = settings.public_app_locale_path(locale)
+    route_path = f"/{path.lstrip('/')}"
+    return f"{root}{locale_path}{route_path}?{urlencode({'token': token})}"
 
 
 def enqueue_email_job(

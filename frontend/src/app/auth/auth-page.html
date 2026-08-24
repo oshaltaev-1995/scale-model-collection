@@ -81,7 +81,7 @@
       <p class="message success" role="status">{{ success() }}</p>
     }
 
-    <button type="submit" [disabled]="busy() || form.invalid">
+    <button type="submit" [disabled]="busy() || !canSubmit()">
       @switch (mode) {
         @case ('register') {
           <span i18n="@@registerAction">Create account</span>

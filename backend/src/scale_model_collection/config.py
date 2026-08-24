@@ -5,7 +5,7 @@ from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import AnyHttpUrl, Field, SecretStr, model_validator
+from pydantic import AnyHttpUrl, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     environment: RuntimeEnvironment = RuntimeEnvironment.LOCAL
     database_url: SecretStr
     public_app_url: AnyHttpUrl = AnyHttpUrl("http://localhost:4200")
+    public_app_locale_path_en: str | None = None
+    public_app_locale_path_ru: str | None = None
     debug: bool = False
     log_level: str = "INFO"
     log_json: bool | None = None
@@ -101,6 +103,28 @@ class Settings(BaseSettings):
     export_retention_hours: int = Field(default=24, ge=1, le=168)
     export_max_original_bytes: int = Field(default=5 * 1024 * 1024 * 1024, ge=1)
 
+    @field_validator("public_app_locale_path_en", "public_app_locale_path_ru")
+    @classmethod
+    def validate_public_app_locale_path(cls, value: str | None) -> str | None:
+        """Accept only an explicit URL path prefix, never a second URL or query."""
+
+        if value is None:
+            return None
+        if value == "":
+            return ""
+        parsed = urlparse(value)
+        if (
+            not value.startswith("/")
+            or parsed.scheme
+            or parsed.netloc
+            or parsed.params
+            or parsed.query
+            or parsed.fragment
+            or any(segment in {".", ".."} for segment in parsed.path.split("/"))
+        ):
+            raise ValueError("public app locale paths must be empty or absolute URL paths")
+        return "/" + parsed.path.strip("/")
+
     @model_validator(mode="after")
     def validate_runtime_safety(self) -> Settings:
         """Reject production/staging settings that weaken current safety boundaries."""
@@ -119,6 +143,10 @@ class Settings(BaseSettings):
                 raise ValueError("debug mode is forbidden outside local/test environments")
             if self.public_app_url.scheme != "https":
                 raise ValueError("staging and production public URLs must use HTTPS")
+            if self.public_app_locale_path_en is None or self.public_app_locale_path_ru is None:
+                raise ValueError(
+                    "staging and production must explicitly configure both public app locale paths"
+                )
             if not parsed_database.password or "change-me" in parsed_database.password.lower():
                 raise ValueError("non-local database credentials must be supplied securely")
             if not self.session_cookie_name.startswith("__Host-"):
@@ -188,6 +216,18 @@ class Settings(BaseSettings):
     @property
     def secure_cookies(self) -> bool:
         return self.environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}
+
+    def public_app_locale_path(self, locale: str) -> str:
+        """Return the configured mount path for one supported Angular locale."""
+
+        paths = {
+            "en": self.public_app_locale_path_en or "",
+            "ru": self.public_app_locale_path_ru or "",
+        }
+        try:
+            return paths[locale]
+        except KeyError as exc:
+            raise ValueError("unsupported public app locale") from exc
 
 
 @lru_cache(maxsize=1)

@@ -1,0 +1,115 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+
+import { AuthService } from '../core/auth.service';
+import { AuthPage } from './auth-page';
+
+type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
+
+async function render(mode: AuthMode, token = ''): Promise<ComponentFixture<AuthPage>> {
+  const auth = {
+    handleError: () => 'error',
+    login: () => of({}),
+    register: () => of({ code: 'AUTH_REGISTRATION_ACCEPTED' }),
+    requestPasswordReset: () => of({ code: 'AUTH_RESET_ACCEPTED' }),
+    resendVerification: () => of({ code: 'AUTH_VERIFICATION_ACCEPTED' }),
+    resetPassword: () => of({ code: 'AUTH_PASSWORD_RESET' }),
+    verifyEmail: () => of({ code: 'AUTH_EMAIL_VERIFIED' }),
+  };
+  await TestBed.configureTestingModule({
+    imports: [AuthPage],
+    providers: [
+      provideRouter([]),
+      { provide: AuthService, useValue: auth },
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: {
+            data: { mode },
+            queryParamMap: convertToParamMap(token ? { token } : {}),
+          },
+        },
+      },
+    ],
+  }).compileComponents();
+  const fixture = TestBed.createComponent(AuthPage);
+  fixture.detectChanges();
+  return fixture;
+}
+
+function fill(fixture: ComponentFixture<AuthPage>, selector: string, value: string): void {
+  const input = fixture.nativeElement.querySelector(selector) as HTMLInputElement;
+  input.value = value;
+  input.dispatchEvent(new Event('input'));
+  fixture.detectChanges();
+}
+
+function submitButton(fixture: ComponentFixture<AuthPage>): HTMLButtonElement {
+  return fixture.nativeElement.querySelector('form button[type="submit"]') as HTMLButtonElement;
+}
+
+describe('AuthPage mode-specific submission', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('requires a valid email and password for registration', async () => {
+    const fixture = await render('register');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#email', 'collector@example.com');
+    fill(fixture, '#password', 'correct horse battery staple');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('requires complete valid credentials for login', async () => {
+    const fixture = await render('login');
+    fill(fixture, '#email', 'not-an-email');
+    fill(fixture, '#password', 'correct horse battery staple');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#email', 'collector@example.com');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('requires only a non-blank token for verification', async () => {
+    const fixture = await render('verify');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#token', '   ');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#token', 'verification-token');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('requires only a valid email for forgot password', async () => {
+    const fixture = await render('forgot');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#email', 'invalid');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#email', 'collector@example.com');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('requires only a non-blank token and valid password for reset', async () => {
+    const fixture = await render('reset', 'reset-token');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#password', 'too short');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    fill(fixture, '#password', 'correct horse battery staple');
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('prefills an encoded query token without adding JSON quotes', async () => {
+    const token = 'raw-token_+/=';
+    const fixture = await render('verify', token);
+    const input = fixture.nativeElement.querySelector('#token') as HTMLInputElement;
+
+    expect(input.value).toBe(token);
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+});

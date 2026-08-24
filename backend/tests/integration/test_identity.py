@@ -1,9 +1,11 @@
 """Real-PostgreSQL Phase 1 identity, CSRF, tenant, transaction, and queue tests."""
 
 import asyncio
+import json
 import os
 from collections.abc import AsyncIterator
 from datetime import timedelta
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -14,6 +16,7 @@ from sqlalchemy.exc import IntegrityError
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
+from scale_model_collection.email import FileEmailService
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker, claim_job, complete_job, renew_lease
 from scale_model_collection.models import (
@@ -666,6 +669,39 @@ async def test_worker_processes_auth_email_once_and_erases_sensitive_payload(
     assert job.status == JobStatus.SUCCEEDED
     assert job.payload_encrypted is None
     assert len(email.intents) == 1
+
+
+@pytest.mark.integration
+async def test_local_file_verification_link_verifies_and_allows_login(
+    identity_context: tuple[AsyncClient, Database, Settings], tmp_path: Path
+) -> None:
+    client, database, settings = identity_context
+    headers = await _register(client)
+    worker = Worker(database.sessions, settings, FileEmailService(str(tmp_path)))
+
+    assert await worker.run_once()
+    previews = await asyncio.to_thread(lambda: list(tmp_path.glob("*.json")))
+    assert len(previews) == 1
+    preview_text = await asyncio.to_thread(previews[0].read_text, encoding="utf-8")
+    preview = json.loads(preview_text)
+    link = urlparse(preview["link"])
+    token = parse_qs(link.query)["token"][0]
+    assert preview["kind"] == "verification"
+    assert link.path == "/verify-email"
+    assert token and not token.startswith('"') and not token.endswith('"')
+
+    verified = await client.post(
+        "/api/v1/auth/verify-email", headers=headers, json={"token": token}
+    )
+    assert verified.status_code == 200
+    assert verified.json() == {"code": "AUTH_EMAIL_VERIFIED"}
+
+    logged_in = await client.post(
+        "/api/v1/auth/login",
+        headers=headers,
+        json={"email": "owner@example.com", "password": "a secure password for tests"},
+    )
+    assert logged_in.status_code == 200
 
 
 @pytest.mark.integration

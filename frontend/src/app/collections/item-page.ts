@@ -1,4 +1,13 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  Component,
+  computed,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, firstValueFrom } from 'rxjs';
@@ -12,14 +21,18 @@ import {
   CustomEvent,
   Disposition,
   HistoricalDate,
+  AcquisitionRecord,
   ItemMedia,
   MediaDerivative,
+  PackagingRecord,
   PhotoType,
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
+type ItemTab = 'overview' | 'characteristics' | 'history' | 'photos';
+type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -32,8 +45,14 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
+  protected readonly draft = signal<EditorItem | null>(null);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
+  protected readonly editing = signal(false);
+  protected readonly activeTab = signal<ItemTab>('overview');
+  protected readonly photoManagement = signal(false);
+  protected readonly actionMenuOpen = signal(false);
+  protected readonly dialog = signal<ItemDialog>(null);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly values = signal<Record<string, unknown>>({});
@@ -43,6 +62,8 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly dispositions = signal<Disposition[]>([]);
   protected readonly timeline = signal<TimelineEntry[]>([]);
   protected readonly customEvents = signal<CustomEvent[]>([]);
+  protected readonly acquisition = signal<AcquisitionRecord | null>(null);
+  protected readonly packaging = signal<PackagingRecord | null>(null);
   protected readonly media = signal<ItemMedia[]>([]);
   protected readonly selectedMediaId = signal('');
   protected readonly uploading = signal(false);
@@ -57,20 +78,41 @@ export class ItemPage implements OnInit, OnDestroy {
       this.media().find((row) => row.processing_status === 'ready') ??
       null,
   );
+  protected readonly currentValuations = computed(() =>
+    this.valuations().filter((row) => row.is_current && !row.voided_at),
+  );
+  protected readonly activeDisposition = computed(
+    () => this.dispositions().find((row) => !row.voided_at) ?? null,
+  );
+  protected readonly categoryName = computed(
+    () => this.categories().find((row) => row.id === this.item()?.category_id)?.name ?? '',
+  );
   private mediaPoll: ReturnType<typeof setTimeout> | undefined;
   protected productionPrecision = '';
   protected productionStart = '';
   protected productionEnd = '';
   protected productionDisplay = '';
   protected acquisitionType = 'purchase';
-  protected acquisitionDate = '';
+  protected acquisitionPrecision: HistoricalDate['precision'] = 'exact_day';
+  protected acquisitionStart = '';
+  protected acquisitionEnd = '';
+  protected acquisitionDisplay = '';
   protected acquisitionSeller = '';
   protected acquisitionSource = '';
   protected acquisitionPrice = '';
   protected acquisitionCurrency = '';
+  protected acquisitionNotes = '';
   protected packagingStatus = 'unknown';
   protected packagingDescription = '';
-  protected packagingDate = '';
+  protected packagingPrecision: HistoricalDate['precision'] = 'exact_day';
+  protected packagingStart = '';
+  protected packagingEnd = '';
+  protected packagingDisplay = '';
+  protected packagingSeller = '';
+  protected packagingSource = '';
+  protected packagingPrice = '';
+  protected packagingCurrency = '';
+  protected packagingNotes = '';
   protected valuationAmount = '';
   protected valuationCurrency = '';
   protected valuationSource = '';
@@ -100,22 +142,28 @@ export class ItemPage implements OnInit, OnDestroy {
   protected customEventTitle = '';
   protected customEventNotes = '';
   protected customEventEditId = '';
+  private messageTimer: ReturnType<typeof setTimeout> | undefined;
+  private dialogReturnFocus: HTMLElement | null = null;
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('itemId');
     if (!id) return;
+    const requestedTab = this.route.snapshot.queryParamMap.get('tab');
+    if (this.isItemTab(requestedTab)) this.activeTab.set(requestedTab);
     this.api
       .getItem(id)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (item) => {
           this.item.set(item);
+          this.draft.set(structuredClone(item));
           this.productionPrecision = item.production_date?.precision ?? '';
           this.productionStart = item.production_date?.start ?? '';
           this.productionEnd = item.production_date?.end ?? '';
           this.productionDisplay = item.production_date?.display_text ?? '';
           this.loadCollectionData(item);
           this.loadHistory(item.id);
+          this.loadSupportingRecords(item.id);
           this.loadMedia(item.id);
         },
         error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
@@ -124,6 +172,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     if (this.mediaPoll) clearTimeout(this.mediaPoll);
+    if (this.messageTimer) clearTimeout(this.messageTimer);
   }
 
   private loadMedia(itemId: string, poll = true): void {
@@ -362,7 +411,9 @@ export class ItemPage implements OnInit, OnDestroy {
     if (!item) return;
     this.api.getItem(item.id).subscribe((updated) => {
       this.item.set(updated);
+      this.draft.set(structuredClone(updated));
       this.loadHistory(updated.id);
+      this.loadSupportingRecords(updated.id);
     });
   }
 
@@ -371,6 +422,116 @@ export class ItemPage implements OnInit, OnDestroy {
     this.api.listDispositions(itemId).subscribe((rows) => this.dispositions.set(rows));
     this.api.listCustomEvents(itemId).subscribe((rows) => this.customEvents.set(rows));
     this.api.getTimeline(itemId).subscribe((rows) => this.timeline.set(rows));
+  }
+
+  private loadSupportingRecords(itemId: string): void {
+    this.api.getAcquisition(itemId).subscribe((row) => {
+      this.acquisition.set(row);
+      this.acquisitionType = row?.acquisition_type ?? 'purchase';
+      this.acquisitionPrecision = row?.date?.precision ?? 'exact_day';
+      this.acquisitionStart = row?.date?.start ?? '';
+      this.acquisitionEnd = row?.date?.end ?? '';
+      this.acquisitionDisplay = row?.date?.display_text ?? '';
+      this.acquisitionSeller = row?.seller_name ?? '';
+      this.acquisitionSource = row?.source ?? '';
+      this.acquisitionPrice = row?.price ?? '';
+      this.acquisitionCurrency = row?.currency ?? '';
+      this.acquisitionNotes = row?.notes ?? '';
+    });
+    this.api.getPackaging(itemId).subscribe((row) => {
+      this.packaging.set(row);
+      this.packagingStatus = row?.status ?? 'unknown';
+      this.packagingDescription = row?.description ?? '';
+      this.packagingPrecision = row?.acquired_date?.precision ?? 'exact_day';
+      this.packagingStart = row?.acquired_date?.start ?? '';
+      this.packagingEnd = row?.acquired_date?.end ?? '';
+      this.packagingDisplay = row?.acquired_date?.display_text ?? '';
+      this.packagingSeller = row?.seller_name ?? '';
+      this.packagingSource = row?.source ?? '';
+      this.packagingPrice = row?.acquisition_price ?? '';
+      this.packagingCurrency = row?.currency ?? '';
+      this.packagingNotes = row?.notes ?? '';
+    });
+  }
+
+  protected selectTab(tab: ItemTab): void {
+    this.activeTab.set(tab);
+    this.photoManagement.set(false);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  protected tabKeydown(event: KeyboardEvent, current: ItemTab): void {
+    const tabs: ItemTab[] = ['overview', 'characteristics', 'history', 'photos'];
+    const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!offset) return;
+    event.preventDefault();
+    const next = tabs[(tabs.indexOf(current) + offset + tabs.length) % tabs.length];
+    this.selectTab(next);
+    setTimeout(() => document.querySelector<HTMLElement>(`#tab-${next}`)?.focus());
+  }
+
+  protected startEdit(): void {
+    const item = this.item();
+    if (!item) return;
+    this.draft.set(structuredClone(item));
+    this.productionPrecision = item.production_date?.precision ?? '';
+    this.productionStart = item.production_date?.start ?? '';
+    this.productionEnd = item.production_date?.end ?? '';
+    this.productionDisplay = item.production_date?.display_text ?? '';
+    this.clearMessages();
+    this.editing.set(true);
+  }
+
+  protected cancelEdit(): void {
+    const item = this.item();
+    if (item) this.draft.set(structuredClone(item));
+    this.clearMessages();
+    this.editing.set(false);
+  }
+
+  protected openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
+    this.dialogReturnFocus =
+      trigger instanceof HTMLElement
+        ? trigger
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    this.actionMenuOpen.set(false);
+    this.dialog.set(kind);
+    setTimeout(() => document.querySelector<HTMLElement>('.dialog button')?.focus());
+  }
+
+  protected openDisposition(kind: Disposition['kind'], trigger?: EventTarget | null): void {
+    this.dispositionKind = kind;
+    this.openDialog('disposition', trigger);
+  }
+
+  protected closeDialog(): void {
+    this.dialog.set(null);
+    const target = this.dialogReturnFocus;
+    this.dialogReturnFocus = null;
+    setTimeout(() => target?.focus());
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeTransientUi(): void {
+    if (this.dialog()) this.closeDialog();
+    this.actionMenuOpen.set(false);
+  }
+
+  protected toggleActionMenu(): void {
+    this.actionMenuOpen.update((open) => !open);
+  }
+
+  protected restore(): void {
+    const item = this.item();
+    if (!item) return;
+    this.api.restoreItem(item.id).subscribe((updated) => this.item.set(updated));
   }
 
   private loadCollectionData(item: CollectionItem): void {
@@ -403,23 +564,59 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected saveOverview(): void {
     const item = this.item();
-    if (!item || this.saving()) return;
+    const draft = this.draft();
+    if (!item || !draft || this.saving()) return;
     const production_date = this.historicalDate(
       this.productionPrecision,
       this.productionStart,
       this.productionEnd,
       this.productionDisplay,
     );
+    if (this.productionPrecision && !production_date) {
+      this.error.set(
+        $localize`:@@productionDateValidation:Complete the production date for the selected precision.`,
+      );
+      return;
+    }
+    if (!draft.name.trim()) {
+      this.error.set($localize`:@@itemNameValidation:Enter an item name.`);
+      return;
+    }
+    this.clearMessages();
     this.saving.set(true);
     this.api
-      .updateItem(item.id, { ...item, production_date })
+      .updateItem(item.id, {
+        name: draft.name,
+        vehicle_type: draft.vehicle_type,
+        prototype_brand: draft.prototype_brand,
+        prototype_model: draft.prototype_model,
+        model_manufacturer: draft.model_manufacturer,
+        model_number: draft.model_number,
+        article_number: draft.article_number,
+        series: draft.series,
+        scale: draft.scale,
+        colour: draft.colour,
+        production_date,
+        condition: draft.condition,
+        category_id: draft.category_id,
+        description: draft.description,
+        private_notes: draft.private_notes,
+      })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (updated) => {
           this.item.set(updated);
-          this.saved.set($localize`:@@overviewSaved:Overview saved.`);
+          this.draft.set(structuredClone(updated));
+          this.editing.set(false);
+          this.showSaved($localize`:@@overviewSaved:Overview saved.`);
         },
-        error: () => this.error.set($localize`:@@overviewSaveError:Could not save overview.`),
+        error: (reason: unknown) =>
+          this.error.set(
+            this.validationMessage(
+              reason,
+              $localize`:@@overviewSaveError:Could not save overview.`,
+            ),
+          ),
       });
   }
 
@@ -453,43 +650,97 @@ export class ItemPage implements OnInit, OnDestroy {
   protected saveAcquisition(): void {
     const item = this.item();
     if (!item || this.saving()) return;
+    const date = this.historicalDate(
+      this.acquisitionPrecision,
+      this.acquisitionStart,
+      this.acquisitionEnd,
+      this.acquisitionDisplay,
+    );
+    if ((this.acquisitionStart || this.acquisitionDisplay) && !date) {
+      this.error.set($localize`:@@acquisitionDateValidation:Complete the acquisition date.`);
+      return;
+    }
+    if (this.acquisitionPrice && !this.acquisitionCurrency.trim()) {
+      this.error.set(
+        $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
+      );
+      return;
+    }
+    this.clearMessages();
     this.saving.set(true);
     this.api
       .putAcquisition(item.id, {
         acquisition_type: this.acquisitionType,
-        date: this.historicalDate('exact_day', this.acquisitionDate, '', this.acquisitionDate),
+        date,
         seller_name: this.acquisitionSeller || null,
         source: this.acquisitionSource || null,
         price: this.acquisitionPrice || null,
         currency: this.acquisitionPrice ? this.acquisitionCurrency : null,
-        notes: null,
+        notes: this.acquisitionNotes || null,
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
-        next: () => this.saved.set($localize`:@@acquisitionSaved:Acquisition saved.`),
-        error: () => this.error.set($localize`:@@acquisitionSaveError:Could not save acquisition.`),
+        next: () => {
+          this.loadSupportingRecords(item.id);
+          this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
+        },
+        error: (reason: unknown) =>
+          this.error.set(
+            this.validationMessage(
+              reason,
+              $localize`:@@acquisitionSaveError:Could not save acquisition.`,
+            ),
+          ),
       });
   }
 
   protected savePackaging(): void {
     const item = this.item();
     if (!item || this.saving()) return;
+    const acquiredDate = this.historicalDate(
+      this.packagingPrecision,
+      this.packagingStart,
+      this.packagingEnd,
+      this.packagingDisplay,
+    );
+    if ((this.packagingStart || this.packagingDisplay) && !acquiredDate) {
+      this.error.set(
+        $localize`:@@packagingDateValidation:Complete the packaging acquisition date.`,
+      );
+      return;
+    }
+    if (this.packagingPrice && !this.packagingCurrency.trim()) {
+      this.error.set(
+        $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
+      );
+      return;
+    }
+    this.clearMessages();
     this.saving.set(true);
     this.api
       .putPackaging(item.id, {
         status: this.packagingStatus,
         description: this.packagingDescription || null,
-        acquired_date: this.historicalDate('exact_day', this.packagingDate, '', this.packagingDate),
-        seller_name: null,
-        source: null,
-        acquisition_price: null,
-        currency: null,
-        notes: null,
+        acquired_date: acquiredDate,
+        seller_name: this.packagingSeller || null,
+        source: this.packagingSource || null,
+        acquisition_price: this.packagingPrice || null,
+        currency: this.packagingPrice ? this.packagingCurrency : null,
+        notes: this.packagingNotes || null,
       })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
-        next: () => this.saved.set($localize`:@@packagingSaved:Packaging saved.`),
-        error: () => this.error.set($localize`:@@packagingSaveError:Could not save packaging.`),
+        next: () => {
+          this.loadSupportingRecords(item.id);
+          this.showSaved($localize`:@@packagingSaved:Packaging saved.`);
+        },
+        error: (reason: unknown) =>
+          this.error.set(
+            this.validationMessage(
+              reason,
+              $localize`:@@packagingSaveError:Could not save packaging.`,
+            ),
+          ),
       });
   }
 
@@ -540,7 +791,8 @@ export class ItemPage implements OnInit, OnDestroy {
       next: () => {
         this.resetValuationForm();
         this.loadHistory(item.id);
-        this.saved.set($localize`:@@valuationSaved:Valuation saved.`);
+        this.closeDialog();
+        this.showSaved($localize`:@@valuationSaved:Valuation saved.`);
       },
       error: () => this.error.set($localize`:@@valuationSaveError:Could not save valuation.`),
     });
@@ -556,6 +808,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.valuationStart = valuation.date.start ?? '';
     this.valuationEnd = valuation.date.end ?? '';
     this.valuationDisplay = valuation.date.display_text ?? '';
+    this.openDialog('valuation');
   }
 
   protected voidValuation(valuation: Valuation): void {
@@ -613,7 +866,8 @@ export class ItemPage implements OnInit, OnDestroy {
       .subscribe({
         next: () => {
           this.reloadItem();
-          this.saved.set(
+          this.closeDialog();
+          this.showSaved(
             $localize`:@@dispositionSaved:Disposition recorded. The item remains in Former Items until you archive it.`,
           );
         },
@@ -634,6 +888,7 @@ export class ItemPage implements OnInit, OnDestroy {
       next: () => {
         this.dispositionVoidReason = '';
         this.reloadItem();
+        this.closeDialog();
       },
       error: () => this.error.set($localize`:@@voidDispositionError:Could not void disposition.`),
     });
@@ -683,6 +938,8 @@ export class ItemPage implements OnInit, OnDestroy {
       next: () => {
         this.resetCustomEventForm();
         this.loadHistory(item.id);
+        this.closeDialog();
+        this.showSaved($localize`:@@customEventSaved:History event saved.`);
       },
       error: () => this.error.set($localize`:@@customEventError:Could not save history event.`),
     });
@@ -697,6 +954,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.customEventDisplay = event.date.display_text ?? '';
     this.customEventTitle = event.title ?? '';
     this.customEventNotes = event.notes ?? '';
+    this.openDialog('event');
   }
 
   protected deleteCustomEvent(event: CustomEvent): void {
@@ -745,6 +1003,38 @@ export class ItemPage implements OnInit, OnDestroy {
     return value === 'duplicate'
       ? $localize`:@@duplicates:Duplicates`
       : $localize`:@@currentCollection:Collection`;
+  }
+
+  protected conditionLabel(value: string | null): string {
+    if (!value) return '';
+    const labels: Record<string, string> = {
+      mint: $localize`:@@conditionMint:Mint`,
+      excellent: $localize`:@@conditionExcellent:Excellent`,
+      good: $localize`:@@conditionGood:Good`,
+      fair: $localize`:@@conditionFair:Fair`,
+      poor: $localize`:@@conditionPoor:Poor`,
+      damaged: $localize`:@@conditionDamaged:Damaged`,
+      unknown: $localize`:@@conditionUnknown:Unknown`,
+      other: $localize`:@@conditionOther:Other`,
+    };
+    return labels[value] ?? value;
+  }
+
+  protected characteristicValue(definition: CharacteristicDefinition): string {
+    const value = this.values()[definition.id];
+    if (value === true) return $localize`:@@yes:Yes`;
+    if (value === false) return $localize`:@@no:No`;
+    if (Array.isArray(value)) return value.join(', ');
+    if (value && typeof value === 'object' && 'precision' in value) {
+      return this.dateLabel(value as HistoricalDate);
+    }
+    return value === undefined || value === null ? '' : String(value);
+  }
+
+  protected hasAdvancedFields(item: CollectionItem): boolean {
+    return Boolean(
+      item.prototype_brand || item.prototype_model || item.series || item.vehicle_type,
+    );
   }
 
   protected timelineKindLabel(kind: string): string {
@@ -812,11 +1102,68 @@ export class ItemPage implements OnInit, OnDestroy {
     displayText: string,
   ): HistoricalDate | null {
     if (!precision || (precision !== 'unknown' && !start)) return null;
+    if (precision === 'range' && !end) return null;
+    if (precision === 'approximate' && !displayText.trim()) return null;
+    if (precision === 'month') {
+      const parsed = new Date(`${start}T00:00:00Z`);
+      if (Number.isNaN(parsed.getTime())) return null;
+      const year = parsed.getUTCFullYear();
+      const month = parsed.getUTCMonth();
+      const first = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+      const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const last = `${year}-${String(month + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+      return {
+        precision: 'month',
+        start: first,
+        end: last,
+        display_text: displayText.trim() || `${year}-${String(month + 1).padStart(2, '0')}`,
+      };
+    }
+    if (precision === 'year') {
+      const year = Number(start.slice(0, 4));
+      if (!Number.isInteger(year) || year < 1 || year > 9999) return null;
+      return {
+        precision: 'year',
+        start: `${String(year).padStart(4, '0')}-01-01`,
+        end: `${String(year).padStart(4, '0')}-12-31`,
+        display_text: displayText.trim() || String(year),
+      };
+    }
     return {
       precision: precision as HistoricalDate['precision'],
       start: precision === 'unknown' ? null : start,
-      end: end || null,
+      end: precision === 'unknown' || precision === 'exact_day' ? null : end || null,
       display_text: displayText || null,
     };
+  }
+
+  private isItemTab(value: string | null): value is ItemTab {
+    return value !== null && ['overview', 'characteristics', 'history', 'photos'].includes(value);
+  }
+
+  private clearMessages(): void {
+    this.saved.set('');
+    this.error.set('');
+    if (this.messageTimer) clearTimeout(this.messageTimer);
+  }
+
+  private showSaved(message: string): void {
+    this.clearMessages();
+    this.saved.set(message);
+    this.messageTimer = setTimeout(() => this.saved.set(''), 3500);
+  }
+
+  private validationMessage(reason: unknown, fallback: string): string {
+    if (!(reason instanceof HttpErrorResponse) || reason.status !== 422) return fallback;
+    const details = Array.isArray(reason.error?.detail) ? reason.error.detail : [];
+    const field = details[0]?.loc?.at?.(-1);
+    const fields: Record<string, string> = {
+      name: $localize`:@@itemNameValidation:Enter an item name.`,
+      production_date: $localize`:@@productionDateValidation:Complete the production date for the selected precision.`,
+      date: $localize`:@@dateSectionValidation:Complete the date for the selected precision.`,
+      currency: $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
+      category_id: $localize`:@@categoryValidation:Choose a valid category from this collection.`,
+    };
+    return typeof field === 'string' && fields[field] ? fields[field] : fallback;
   }
 }

@@ -128,6 +128,50 @@ export interface CharacteristicValue {
   value: unknown;
 }
 
+export interface AcquisitionRecord {
+  id: string;
+  collection_item_id: string;
+  acquisition_type: 'purchase' | 'gift' | 'exchange' | 'inheritance' | 'other';
+  date: HistoricalDate | null;
+  seller_name: string | null;
+  source: string | null;
+  price: string | null;
+  currency: string | null;
+  notes: string | null;
+}
+
+export interface PackagingRecord {
+  id: string;
+  collection_item_id: string;
+  status: 'present' | 'none' | 'unknown';
+  description: string | null;
+  acquired_date: HistoricalDate | null;
+  seller_name: string | null;
+  source: string | null;
+  acquisition_price: string | null;
+  currency: string | null;
+  notes: string | null;
+}
+
+export type ItemUpdateInput = Pick<
+  CollectionItem,
+  | 'name'
+  | 'vehicle_type'
+  | 'prototype_brand'
+  | 'prototype_model'
+  | 'model_manufacturer'
+  | 'model_number'
+  | 'article_number'
+  | 'series'
+  | 'scale'
+  | 'colour'
+  | 'production_date'
+  | 'condition'
+  | 'category_id'
+  | 'description'
+  | 'private_notes'
+>;
+
 export interface Valuation {
   id: string;
   collection_item_id: string;
@@ -315,17 +359,27 @@ export class CollectionService {
   }
 
   updateItem(id: string, input: Partial<CollectionItem>): Observable<CollectionItem> {
-    const safe: Record<string, unknown> = { ...input };
-    delete safe['id'];
-    delete safe['collection_id'];
-    delete safe['lifecycle_status'];
-    delete safe['holding_role'];
-    delete safe['archived_at'];
-    delete safe['deleted_at'];
-    delete safe['purge_after'];
-    delete safe['primary_media_id'];
-    delete safe['primary_thumbnail_url'];
-    delete safe['primary_thumbnail_expires_at'];
+    const allowed = [
+      'name',
+      'vehicle_type',
+      'prototype_brand',
+      'prototype_model',
+      'model_manufacturer',
+      'model_number',
+      'article_number',
+      'series',
+      'scale',
+      'colour',
+      'production_date',
+      'condition',
+      'category_id',
+      'description',
+      'private_notes',
+    ] as const;
+    const safe: Partial<ItemUpdateInput> = {};
+    for (const key of allowed) {
+      if (key in input) safe[key] = input[key] as never;
+    }
     return this.http.patch<CollectionItem>(`${this.apiBase}/items/${id}`, safe);
   }
 
@@ -402,8 +456,16 @@ export class CollectionService {
     return this.http.put(`${this.apiBase}/items/${itemId}/acquisition`, input);
   }
 
+  getAcquisition(itemId: string): Observable<AcquisitionRecord | null> {
+    return this.http.get<AcquisitionRecord | null>(`${this.apiBase}/items/${itemId}/acquisition`);
+  }
+
   putPackaging(itemId: string, input: Record<string, unknown>): Observable<unknown> {
     return this.http.put(`${this.apiBase}/items/${itemId}/packaging`, input);
+  }
+
+  getPackaging(itemId: string): Observable<PackagingRecord | null> {
+    return this.http.get<PackagingRecord | null>(`${this.apiBase}/items/${itemId}/packaging`);
   }
 
   listValuations(itemId: string): Observable<Valuation[]> {

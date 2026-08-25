@@ -1,14 +1,45 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
+import { map } from 'rxjs';
 
 import { AuthPage } from './auth/auth-page';
+import { AuthService } from './core/auth.service';
+
+export const guestOnlyGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth
+    .ensureInitialized()
+    .pipe(map((user) => (user ? router.createUrlTree(['/home']) : true)));
+};
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
-  { path: 'login', component: AuthPage, data: { mode: 'login' } },
-  { path: 'register', component: AuthPage, data: { mode: 'register' } },
-  { path: 'verify-email', component: AuthPage, data: { mode: 'verify' } },
-  { path: 'forgot-password', component: AuthPage, data: { mode: 'forgot' } },
-  { path: 'reset-password', component: AuthPage, data: { mode: 'reset' } },
+  { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
+  {
+    path: 'register',
+    component: AuthPage,
+    canActivate: [guestOnlyGuard],
+    data: { mode: 'register' },
+  },
+  {
+    path: 'verify-email',
+    component: AuthPage,
+    canActivate: [guestOnlyGuard],
+    data: { mode: 'verify' },
+  },
+  {
+    path: 'forgot-password',
+    component: AuthPage,
+    canActivate: [guestOnlyGuard],
+    data: { mode: 'forgot' },
+  },
+  {
+    path: 'reset-password',
+    component: AuthPage,
+    canActivate: [guestOnlyGuard],
+    data: { mode: 'reset' },
+  },
   {
     path: 'account',
     loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),

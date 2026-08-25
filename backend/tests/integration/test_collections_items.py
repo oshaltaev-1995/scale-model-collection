@@ -285,6 +285,33 @@ async def test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filte
         json={"name": "Special model, documented", "category_id": category.json()["id"]},
     )
     assert retained_category.status_code == 200
+    canonical_year_update = await client.patch(
+        f"/api/v1/items/{item_id}",
+        headers=headers,
+        json={
+            "name": "Special model, documented",
+            "production_date": {
+                "start": "1978-01-01",
+                "end": "1978-12-31",
+                "precision": "year",
+                "display_text": "1978",
+            },
+        },
+    )
+    assert canonical_year_update.status_code == 200, canonical_year_update.text
+    rejected_incomplete_year = await client.patch(
+        f"/api/v1/items/{item_id}",
+        headers=headers,
+        json={
+            "production_date": {
+                "start": "1978-06-15",
+                "end": None,
+                "precision": "year",
+                "display_text": "1978",
+            }
+        },
+    )
+    assert rejected_incomplete_year.status_code == 422
     deactivated_definition = await client.patch(
         f"/api/v1/collections/{collection_id}/characteristics/{definition.json()['id']}",
         headers=headers,

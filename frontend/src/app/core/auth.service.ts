@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, Observable, of, tap } from 'rxjs';
+import { catchError, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
@@ -26,14 +26,27 @@ export class AuthService {
   private readonly router = inject(Router);
   readonly user = signal<AuthUser | null>(null);
   readonly initialized = signal(false);
+  private initialization: Observable<AuthUser | null> | null = null;
 
   initialize(): void {
-    this.bootstrapCsrf()
-      .pipe(
-        catchError(() => of({ code: 'AUTH_CSRF_UNAVAILABLE' })),
-        tap(() => this.loadCurrentUser()),
-      )
-      .subscribe();
+    this.ensureInitialized().subscribe();
+  }
+
+  ensureInitialized(): Observable<AuthUser | null> {
+    if (this.initialized()) return of(this.user());
+    if (this.initialization) return this.initialization;
+    this.initialization = this.bootstrapCsrf().pipe(
+      catchError(() => of({ code: 'AUTH_CSRF_UNAVAILABLE' })),
+      switchMap(() =>
+        this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(catchError(() => of(null))),
+      ),
+      tap((user) => {
+        this.user.set(user);
+        this.initialized.set(true);
+      }),
+      shareReplay({ bufferSize: 1, refCount: false }),
+    );
+    return this.initialization;
   }
 
   bootstrapCsrf(): Observable<StatusResponse> {

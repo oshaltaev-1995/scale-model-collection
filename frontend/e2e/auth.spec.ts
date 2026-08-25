@@ -318,6 +318,17 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
   }
+  for (const path of [
+    `**/api/v1/items/${itemId}/acquisition`,
+    `**/api/v1/items/${itemId}/packaging`,
+  ]) {
+    await page.route(path, async (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+    );
+  }
+  await page.route(`**/api/v1/items/${itemId}/media`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
   await page.route(`**/api/v1/items/${itemId}`, async (route) =>
     route.fulfill({
       status: 200,
@@ -351,12 +362,15 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
 
   await page.goto(`${origin}/items/${itemId}`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.getByRole('heading', { name: 'Зафиксировать выбытие' })).toBeVisible();
-  await expect(page.getByLabel('Действие')).toContainText('Продажа');
-  await expect(page.getByLabel('Действие')).toContainText('Обмен');
-  await expect(page.getByRole('heading', { name: 'Оценки стоимости' })).toBeVisible();
+  await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Продать' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Обменять' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Подарить' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Отметить потерянной' })).toBeVisible();
+  await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
+  await page.getByRole('tab', { name: 'История' }).click();
   await expect(page.getByRole('heading', { name: 'История' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Добавить событие истории' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Добавить событие' }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
@@ -469,6 +483,17 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
   await page.route(`**/api/v1/items/${itemId}/characteristics`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  for (const path of [
+    `**/api/v1/items/${itemId}/acquisition`,
+    `**/api/v1/items/${itemId}/packaging`,
+  ]) {
+    await page.route(path, async (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+    );
+  }
+  await page.route(`**/api/v1/items/${itemId}/media`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
   await page.route(`**/api/v1/items/${itemId}/valuations`, async (route) => {
@@ -619,27 +644,34 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   );
 
   await page.goto(`${origin}/items/${itemId}`);
-  const valuation = page.locator('#valuations');
-  await valuation.getByLabel('Amount').fill('125.00');
-  await valuation.getByLabel('Currency').fill('EUR');
-  await valuation.getByLabel('Start boundary').fill('2026-08-23');
-  await valuation.getByRole('button', { name: 'Add valuation' }).click();
-  await expect(valuation.getByText('125.00 EUR')).toBeVisible();
-  await valuation.getByLabel('Amount').fill('150.00');
-  await valuation.getByLabel('Currency').fill('EUR');
-  await valuation.getByLabel('Start boundary').fill('2026-08-23');
-  await valuation.getByRole('button', { name: 'Add valuation' }).click();
-  const newestValuation = valuation.locator('article').filter({ hasText: '150.00 EUR' });
+  for (const amount of ['125.00', '150.00']) {
+    await page.getByRole('button', { name: 'More item actions' }).click();
+    await page.getByRole('menuitem', { name: 'Add valuation' }).click();
+    const valuationDialog = page.getByRole('dialog');
+    await valuationDialog.getByLabel('Amount').fill(amount);
+    await valuationDialog.getByLabel('Currency').fill('EUR');
+    await valuationDialog.getByLabel('Start boundary').fill('2026-08-23');
+    await valuationDialog.getByRole('button', { name: 'Add valuation' }).click();
+    await expect(valuationDialog).toBeHidden();
+  }
+  await page.getByRole('tab', { name: 'History' }).click();
+  const history = page.getByRole('tabpanel');
+  await expect(history.locator('strong').filter({ hasText: '125.00 EUR' })).toBeVisible();
+  const newestValuation = history.locator('article').filter({ hasText: '150.00 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
 
-  const history = page.locator('#history');
-  await history.getByLabel('Event type').selectOption('repair');
-  await history.getByLabel('Start boundary').fill('2026-08-23');
-  await history.getByLabel('Title (optional)').fill('Axle repaired');
-  await history.getByRole('button', { name: 'Add history event' }).click();
+  await page.getByRole('button', { name: 'Add event', exact: true }).first().click();
+  const eventDialog = page.getByRole('dialog');
+  await eventDialog.getByLabel('Event type').selectOption('repair');
+  await eventDialog.getByLabel('Start boundary').fill('2026-08-23');
+  await eventDialog.getByLabel('Title (optional)').fill('Axle repaired');
+  await eventDialog.getByRole('button', { name: 'Add history event' }).click();
+  await expect(eventDialog).toBeHidden();
   await expect(history.getByText('Axle repaired')).toBeVisible();
 
-  const disposition = page.locator('form.panel').filter({ hasText: 'Record disposition' });
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('menuitem', { name: 'Sell' }).click();
+  const disposition = page.getByRole('dialog');
   await disposition.getByLabel('Start boundary').fill('2026-08-23');
   await disposition.getByRole('button', { name: 'Review and confirm disposition' }).click();
   await expect(page.getByText('Disposition recorded.')).toBeVisible({ timeout: 10_000 });
@@ -654,6 +686,8 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('button', { name: 'Unarchive' }).click();
   await page.getByRole('tab', { name: 'Former Items' }).click();
   await page.getByRole('link', { name: item.name }).click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('menuitem', { name: 'Void disposition' }).click();
   await page.getByLabel('Reason for correction').fill('Sale was cancelled');
   await page.getByRole('button', { name: 'Void disposition and restore ownership' }).click();
   await expect(page.getByText('Owned', { exact: true })).toBeVisible();
@@ -715,6 +749,14 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   ]) {
     await page.route(path, (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+  }
+  for (const path of [
+    `**/api/v1/items/${itemId}/acquisition`,
+    `**/api/v1/items/${itemId}/packaging`,
+  ]) {
+    await page.route(path, (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
     );
   }
   await page.route(`**/api/v1/items/${itemId}`, (route) =>
@@ -857,17 +899,22 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   );
 
   await page.goto(`${origin}/items/${itemId}`);
+  await page.getByRole('tab', { name: 'Photos' }).click();
+  await page.getByRole('button', { name: 'Manage photos' }).click();
   await page.locator('input[type="file"]').setInputFiles({
     name: 'phone-photo.jpg',
     mimeType: 'image/jpeg',
     buffer: Buffer.from('/9j/2Q==', 'base64'),
   });
-  await expect(page.getByText('Processing', { exact: true })).toBeVisible();
+  await expect(
+    page.locator('.manage-placeholder').getByText('Processing', { exact: true }),
+  ).toBeVisible();
   await expect(page.locator('.media-hero img')).toBeVisible();
   expect(uploadedExactKey).toBe(true);
   await page.getByLabel('Photo type').selectOption('front');
   await expect(page.getByLabel('Photo type')).toHaveValue('front');
   await page.getByRole('button', { name: 'Delete photo' }).click();
-  await expect(page.getByText('No private photo yet')).toBeVisible();
+  await page.getByRole('button', { name: 'Done managing' }).click();
+  await expect(page.locator('.photo-grid').getByText('No private photo yet')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

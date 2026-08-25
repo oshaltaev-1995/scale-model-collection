@@ -255,7 +255,7 @@
       <trans-unit id="correctionReason" datatype="html"><source>Correction reason</source><target state="final">Причина исправления</target></trans-unit>
       <trans-unit id="saveCorrection" datatype="html"><source>Save correction</source><target state="final">Сохранить исправление</target></trans-unit>
       <trans-unit id="addValuation" datatype="html"><source>Add valuation</source><target state="final">Добавить оценку</target></trans-unit>
-      <trans-unit id="currentValuation" datatype="html"><source>Current</source><target state="final">Текущая</target></trans-unit>
+      <trans-unit id="currentValuation" datatype="html"><source>Current valuation</source><target state="final">Текущая оценка</target></trans-unit>
       <trans-unit id="correct" datatype="html"><source> Correct </source><target state="final"> Исправить </target></trans-unit>
       <trans-unit id="void" datatype="html"><source>Void</source><target state="final">Аннулировать</target></trans-unit>
       <trans-unit id="recordDisposition" datatype="html"><source>Record disposition</source><target state="final">Зафиксировать выбытие</target></trans-unit>
@@ -673,6 +673,42 @@
       <trans-unit id="valuationsOutsideTrend" datatype="html"><source>current valuations have dates too imprecise for the trend.</source><target state="final">текущих оценок имеют даты, недостаточно точные для графика.</target></trans-unit>
       <trans-unit id="noTrendData" datatype="html"><source>No precise dated valuations for a trend.</source><target state="final">Нет оценок с точными датами для отображения динамики.</target></trans-unit>
       <trans-unit id="noRecordedCategories" datatype="html"><source>No assigned categories</source><target state="final">Нет назначенных категорий</target></trans-unit>
+      <trans-unit id="acquisitionDateValidation" datatype="html"><source>Complete the acquisition date.</source><target state="final">Заполните дату приобретения.</target></trans-unit>
+      <trans-unit id="acquisitionSaveBoundary" datatype="html"><source>Acquisition is saved separately from item information.</source><target state="final">Сведения о приобретении сохраняются отдельно от данных модели.</target></trans-unit>
+      <trans-unit id="addEventAction" datatype="html"><source>Add event</source><target state="final">Добавить событие</target></trans-unit>
+      <trans-unit id="additionalFields" datatype="html"><source>Additional fields</source><target state="final">Дополнительные поля</target></trans-unit>
+      <trans-unit id="additionalFieldsHelp" datatype="html"><source>Optional specialist details. They are not required for an ordinary personal item.</source><target state="final">Необязательные специальные сведения. Для обычной модели они не требуются.</target></trans-unit>
+      <trans-unit id="basicInformation" datatype="html"><source>Basic information</source><target state="final">Основные сведения</target></trans-unit>
+      <trans-unit id="cancel" datatype="html"><source>Cancel</source><target state="final">Отмена</target></trans-unit>
+      <trans-unit id="categoryValidation" datatype="html"><source>Choose a valid category from this collection.</source><target state="final">Выберите допустимую категорию этой коллекции.</target></trans-unit>
+      <trans-unit id="customEventSaved" datatype="html"><source>History event saved.</source><target state="final">Событие истории сохранено.</target></trans-unit>
+      <trans-unit id="dateCanonicalHint" datatype="html"><source>Choose any day in the intended month or year; canonical boundaries are saved automatically.</source><target state="final">Выберите любой день нужного месяца или года; границы периода сохранятся автоматически.</target></trans-unit>
+      <trans-unit id="dateSectionValidation" datatype="html"><source>Complete the date for the selected precision.</source><target state="final">Заполните дату для выбранной точности.</target></trans-unit>
+      <trans-unit id="doneManagingPhotos" datatype="html"><source>Done managing</source><target state="final">Завершить управление</target></trans-unit>
+      <trans-unit id="editCharacteristics" datatype="html"><source>Edit characteristics</source><target state="final">Изменить характеристики</target></trans-unit>
+      <trans-unit id="editItemAction" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
+      <trans-unit id="editItemTitle" datatype="html"><source>Edit item information</source><target state="final">Изменение сведений о модели</target></trans-unit>
+      <trans-unit id="editModeEyebrow" datatype="html"><source>Edit mode</source><target state="final">Режим редактирования</target></trans-unit>
+      <trans-unit id="emptyCharacteristics" datatype="html"><source>No characteristics have been recorded yet.</source><target state="final">Характеристики пока не указаны.</target></trans-unit>
+      <trans-unit id="emptyOverview" datatype="html"><source>No additional information has been recorded yet.</source><target state="final">Дополнительные сведения пока не указаны.</target></trans-unit>
+      <trans-unit id="exchangeAction" datatype="html"><source>Exchange</source><target state="final">Обменять</target></trans-unit>
+      <trans-unit id="giftAction" datatype="html"><source>Gift</source><target state="final">Подарить</target></trans-unit>
+      <trans-unit id="itemNameValidation" datatype="html"><source>Enter an item name.</source><target state="final">Введите название модели.</target></trans-unit>
+      <trans-unit id="itemStateLabel" datatype="html"><source>Item state</source><target state="final">Состояние модели</target></trans-unit>
+      <trans-unit id="managePhotos" datatype="html"><source>Manage photos</source><target state="final">Управлять фотографиями</target></trans-unit>
+      <trans-unit id="markLostAction" datatype="html"><source>Mark lost</source><target state="final">Отметить потерянной</target></trans-unit>
+      <trans-unit id="moneyCurrencyValidation" datatype="html"><source>Enter a three-letter currency for the amount.</source><target state="final">Укажите трёхбуквенный код валюты для суммы.</target></trans-unit>
+      <trans-unit id="moreItemActions" datatype="html"><source>More item actions</source><target state="final">Дополнительные действия с моделью</target></trans-unit>
+      <trans-unit id="packagingDateValidation" datatype="html"><source>Complete the packaging acquisition date.</source><target state="final">Заполните дату приобретения упаковки.</target></trans-unit>
+      <trans-unit id="packagingSaveBoundary" datatype="html"><source>Packaging is saved separately from item information.</source><target state="final">Сведения об упаковке сохраняются отдельно от данных модели.</target></trans-unit>
+      <trans-unit id="photosTab" datatype="html"><source>Photos</source><target state="final">Фотографии</target></trans-unit>
+      <trans-unit id="productionDateValidation" datatype="html"><source>Complete the production date for the selected precision.</source><target state="final">Заполните дату производства для выбранной точности.</target></trans-unit>
+      <trans-unit id="restoreAction" datatype="html"><source>Restore</source><target state="final">Восстановить</target></trans-unit>
+      <trans-unit id="saveItemInformation" datatype="html"><source>Save item information</source><target state="final">Сохранить сведения о модели</target></trans-unit>
+      <trans-unit id="sellAction" datatype="html"><source>Sell</source><target state="final">Продать</target></trans-unit>
+      <trans-unit id="voidDispositionHelp" datatype="html"><source>Voiding restores ownership and the prior holding role. Enter a correction reason.</source><target state="final">Аннулирование восстановит владение и прежнюю роль хранения. Укажите причину исправления.</target></trans-unit>
+      <trans-unit id="voidDispositionShort" datatype="html"><source>Void disposition</source><target state="final">Аннулировать выбытие</target></trans-unit>
+      <trans-unit id="currentValuationBadge" datatype="html"><source>Current</source><target state="final">Текущая</target></trans-unit>
     </body>
   </file>
 </xliff>

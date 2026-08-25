@@ -56,6 +56,12 @@ app-analytics-page {
     margin: 0;
     padding: 0.75rem 1rem;
   }
+  .state-summary {
+    background: linear-gradient(145deg, rgb(255 255 255 / 76%), rgb(234 241 251 / 58%));
+    border: 1px solid #d7e1ee;
+    border-radius: 1rem;
+    padding: clamp(1rem, 2vw, 1.25rem);
+  }
   h2 {
     font-size: 1.25rem;
     margin: 0 0 1rem;
@@ -78,6 +84,7 @@ app-analytics-page {
     border-radius: 0.8rem;
     display: grid;
     gap: 0.2rem;
+    min-width: 0;
     padding: 1rem;
   }
   .stat-grid strong {
@@ -103,7 +110,7 @@ app-analytics-page {
     background: #fff;
     border: 1px solid #d7dfec;
     border-radius: 1rem;
-    box-shadow: 0 0.5rem 1.5rem #1b31520a;
+    box-shadow: 0 0.35rem 1rem #1b315208;
     min-width: 0;
     padding: clamp(1rem, 3vw, 1.5rem);
   }
@@ -119,17 +126,26 @@ app-analytics-page {
     font-size: 1.5rem;
   }
   .analytics-section > summary {
+    border-radius: 0.45rem;
     cursor: pointer;
     list-style: none;
+    min-height: 2.75rem;
+    padding: 0.1rem;
   }
   .analytics-section > summary::-webkit-details-marker {
     display: none;
   }
   .analytics-section > summary::after {
-    color: var(--smc-muted);
+    align-content: center;
+    border: 1px solid var(--smc-border);
+    border-radius: 50%;
+    color: var(--smc-navy-800);
     content: '⌃';
-    font-size: 0.9rem;
+    flex: 0 0 1.9rem;
+    font-size: 0.85rem;
+    height: 1.9rem;
     margin-left: 0.75rem;
+    text-align: center;
   }
   .analytics-section:not([open]) > summary::after {
     content: '⌄';
@@ -289,6 +305,12 @@ app-analytics-page {
     }
     .stat-grid article:last-child:nth-child(odd) {
       grid-column: 1 / -1;
+    }
+    .state-summary {
+      margin-inline: -0.15rem;
+    }
+    .analytics-section:not([open]) {
+      padding-block: 0.7rem;
     }
     .bar-chart li {
       grid-template-columns: 4.5rem minmax(3rem, 1fr) 2rem;

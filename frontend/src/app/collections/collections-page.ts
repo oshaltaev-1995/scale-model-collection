@@ -17,6 +17,13 @@ import {
   templateUrl: './collections-page.html',
 })
 export class CollectionsPage implements OnInit {
+  private readonly itemSections = [
+    'collection',
+    'duplicate',
+    'former',
+    'archive',
+    'deleted',
+  ] as const;
   private readonly api = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -108,6 +115,24 @@ export class CollectionsPage implements OnInit {
     this.section.set(section);
     this.page.set(1);
     this.loadItems();
+  }
+
+  protected navigateStateTabs(event: KeyboardEvent): void {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = this.itemSections.indexOf(this.section());
+    let nextIndex: number;
+    if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = this.itemSections.length - 1;
+    else if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % this.itemSections.length;
+    else nextIndex = (currentIndex - 1 + this.itemSections.length) % this.itemSections.length;
+    this.chooseSection(this.itemSections[nextIndex]);
+    const tablist = event.currentTarget as HTMLElement;
+    setTimeout(() => {
+      const selected = tablist.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      selected?.focus();
+      selected?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
   }
 
   protected loadItems(): void {

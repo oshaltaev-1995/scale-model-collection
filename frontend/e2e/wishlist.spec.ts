@@ -211,6 +211,60 @@ test('phone daily home personal search keeps collection context', async ({ page 
   await expect(page).toHaveURL(new RegExp(`/items/${itemId}$`));
 });
 
+test('phone Wishlist keeps active filters visible while the filter form is collapsed', async ({
+  page,
+}) => {
+  await mockSession(page);
+  const requestedUrls: URL[] = [];
+  await page.route('**/api/v1/wishlist**', (route) => {
+    requestedUrls.push(new URL(route.request().url()));
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            id: wishlistId,
+            name: 'Compact mobile wish',
+            manufacturer: 'Synthetic Maker',
+            model_number: null,
+            article_number: null,
+            scale: '1:43',
+            desired_variant: null,
+            desired_condition: null,
+            maximum_price: null,
+            currency: null,
+            priority: 'normal',
+            notes: null,
+            target_collection_id: defaultCollectionId,
+            state: 'active',
+            fulfilled_at: null,
+            fulfilled_collection_item_id: null,
+            dismissed_at: null,
+            created_at: '2026-08-25T10:00:00Z',
+            updated_at: '2026-08-25T10:00:00Z',
+          },
+        ],
+        page: 1,
+        page_size: 24,
+        total: 1,
+      }),
+    });
+  });
+
+  await page.goto(`${origin}/wishlist`);
+  const filters = page.getByRole('button', { name: 'Filters' });
+  await expect(filters).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('heading', { name: 'Compact mobile wish' })).toBeVisible();
+  await filters.click();
+  await page.getByLabel('Search Wishlist').fill('compact');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByRole('button', { name: /Filters/ })).toContainText('1');
+  await expect(page.getByLabel('Search Wishlist')).toBeHidden();
+  await page.getByRole('button', { name: 'Fulfilled' }).click();
+  expect(requestedUrls.at(-1)?.searchParams.get('q')).toBe('compact');
+});
+
 test('Russian phone Wishlist renders localized system states', async ({ page }) => {
   const ruOrigin = 'http://127.0.0.1:4201';
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase5-csrf', url: ruOrigin }]);

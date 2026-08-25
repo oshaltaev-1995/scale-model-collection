@@ -30,6 +30,7 @@ export class WishlistPage implements OnInit {
   protected readonly showForm = signal(false);
   protected readonly editingId = signal<string | null>(null);
   protected readonly converting = signal<WishlistItem | null>(null);
+  protected readonly filtersOpen = signal(!this.mobileViewport());
   protected search = '';
   protected priorityFilter: '' | WishlistPriority = '';
   protected targetFilter = '';
@@ -91,6 +92,27 @@ export class WishlistPage implements OnInit {
         },
         error: () => this.error.set($localize`:@@wishlistLoadError:Could not load Wishlist.`),
       });
+  }
+
+  protected applyFilters(): void {
+    this.load();
+    if (this.mobileViewport()) this.filtersOpen.set(false);
+  }
+
+  protected clearFilters(): void {
+    this.search = '';
+    this.priorityFilter = '';
+    this.targetFilter = '';
+    this.load();
+    if (this.mobileViewport()) this.filtersOpen.set(false);
+  }
+
+  protected activeFilterCount(): number {
+    return (
+      Number(Boolean(this.search.trim())) +
+      Number(Boolean(this.priorityFilter)) +
+      Number(Boolean(this.targetFilter))
+    );
   }
 
   protected newItem(): void {
@@ -288,5 +310,12 @@ export class WishlistPage implements OnInit {
     this.priority = 'normal';
     this.notes = '';
     this.targetCollectionId = '';
+  }
+
+  private mobileViewport(): boolean {
+    return (
+      typeof globalThis.matchMedia === 'function' &&
+      globalThis.matchMedia('(max-width: 46rem)').matches
+    );
   }
 }

@@ -15,7 +15,15 @@ app-item-page {
   .back {
     color: #315b91;
     font-weight: 750;
+    text-decoration-color: #7895bb;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.15em;
     width: fit-content;
+  }
+
+  .back:hover {
+    color: #173f75;
+    text-decoration-color: currentColor;
   }
 
   .item-hero,
@@ -28,8 +36,8 @@ app-item-page {
 
   .item-hero {
     display: grid;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.85fr);
+    gap: clamp(1.25rem, 2.5vw, 2.15rem);
+    grid-template-columns: minmax(0, 1.28fr) minmax(19rem, 0.92fr);
     padding: clamp(0.75rem, 2vw, 1.25rem);
   }
 

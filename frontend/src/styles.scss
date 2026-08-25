@@ -414,3 +414,76 @@ app-transfers-page .selected-header td {
   background: #e2edfc;
   font-weight: 700;
 }
+
+/* Wishlist progressive filters are shared-shell polish. Keeping these selectors
+   globally scoped avoids inflating the lazy component stylesheet budget. */
+app-wishlist-page .filter-toggle {
+  display: none;
+}
+
+app-wishlist-page .filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+app-wishlist-page .filter-actions button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 46rem) {
+  app-wishlist-page .wishlist-workspace {
+    gap: 0.9rem;
+  }
+
+  app-wishlist-page .page-header {
+    gap: 0.75rem;
+  }
+
+  app-wishlist-page .page-header p:last-child {
+    line-height: 1.4;
+  }
+
+  app-wishlist-page .state-tabs {
+    padding-bottom: 0.15rem;
+  }
+
+  app-wishlist-page .filter-toggle {
+    align-items: center;
+    background: var(--smc-surface);
+    border-color: var(--smc-border);
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  app-wishlist-page .filter-count {
+    align-content: center;
+    background: var(--smc-blue-100);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    padding-inline: 0.4rem;
+    text-align: center;
+  }
+
+  app-wishlist-page .filter-chevron {
+    font-size: 1.2rem;
+    margin-left: auto;
+  }
+
+  app-wishlist-page .wishlist-card {
+    padding: 0.9rem;
+  }
+
+  app-wishlist-page .wishlist-card dl {
+    gap: 0.3rem;
+    margin-block: 0.8rem;
+  }
+
+  app-wishlist-page .wishlist-card .notes {
+    margin-bottom: 0;
+    padding-top: 0.6rem;
+  }
+}

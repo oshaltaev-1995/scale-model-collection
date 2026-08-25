@@ -149,6 +149,14 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByText('2,400 RUB')).toBeVisible();
   await expect(page.getByText('My Collection · Buses')).toBeVisible();
   await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(7);
+  const acquisitions = page.locator('details').filter({ hasText: 'Acquisitions' }).first();
+  const disclosure = acquisitions.locator('summary');
+  expect((await disclosure.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await disclosure.click();
+  await expect(acquisitions).not.toHaveAttribute('open', '');
+  await expect(page.getByRole('heading', { name: 'Collection state' })).toBeVisible();
+  await disclosure.click();
+  await expect(acquisitions).toHaveAttribute('open', '');
   await page.getByLabel('Scope').selectOption('collection');
   await expect(page.getByText(/Showing:\s*My Collection/)).toBeVisible();
   expect(requests.at(-1)?.searchParams.get('collection_id')).toBe(collectionId);

@@ -216,7 +216,7 @@ main {
     position: fixed;
     right: 0;
     top: 0;
-    width: min(88vw, 22rem);
+    width: min(84vw, 20rem);
     z-index: 21;
   }
 
@@ -263,12 +263,15 @@ main {
 
   .mobile-drawer-footer {
     border-top: 1px solid var(--smc-border);
+    gap: 0.75rem;
     margin-top: auto;
     padding-top: 1rem;
   }
 
   .mobile-drawer .languages {
     display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
   .drawer-logout {
@@ -278,6 +281,8 @@ main {
     font: inherit;
     font-weight: 750;
     min-height: 2.75rem;
+    padding-inline: 0.4rem;
+    white-space: normal;
   }
 
   .site-header {

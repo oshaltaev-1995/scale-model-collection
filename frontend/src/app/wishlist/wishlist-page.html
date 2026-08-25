@@ -45,36 +45,61 @@
     </button>
   </nav>
 
-  <form class="filters ui-surface" (ngSubmit)="load()">
-    <label>
-      <span i18n="@@wishlistSearch">Search Wishlist</span>
-      <input
-        name="wishlistSearch"
-        [(ngModel)]="search"
-        placeholder="Name, maker, article or notes"
-        i18n-placeholder="@@wishlistSearchPlaceholder"
-      />
-    </label>
-    <label>
-      <span i18n="@@priority">Priority</span>
-      <select name="priorityFilter" [(ngModel)]="priorityFilter">
-        <option value="" i18n="@@allPriorities">All priorities</option>
-        <option value="high" i18n="@@priorityHigh">High</option>
-        <option value="normal" i18n="@@priorityNormal">Normal</option>
-        <option value="low" i18n="@@priorityLow">Low</option>
-      </select>
-    </label>
-    <label>
-      <span i18n="@@targetCollection">Target collection</span>
-      <select name="targetFilter" [(ngModel)]="targetFilter">
-        <option value="" i18n="@@allCollections">All collections</option>
-        @for (collection of collections(); track collection.id) {
-          <option [value]="collection.id">{{ collection.name }}</option>
+  <button
+    class="filter-toggle"
+    type="button"
+    aria-controls="wishlist-filters"
+    [attr.aria-expanded]="filtersOpen()"
+    (click)="filtersOpen.set(!filtersOpen())"
+  >
+    <span i18n="@@filters">Filters</span>
+    @if (activeFilterCount()) {
+      <span class="filter-count" aria-label="Active filters" i18n-aria-label="@@activeFilters">
+        {{ activeFilterCount() }}
+      </span>
+    }
+    <span class="filter-chevron" aria-hidden="true">{{ filtersOpen() ? '−' : '+' }}</span>
+  </button>
+
+  @if (filtersOpen()) {
+    <form id="wishlist-filters" class="filters ui-surface" (ngSubmit)="applyFilters()">
+      <label>
+        <span i18n="@@wishlistSearch">Search Wishlist</span>
+        <input
+          name="wishlistSearch"
+          [(ngModel)]="search"
+          placeholder="Name, maker, article or notes"
+          i18n-placeholder="@@wishlistSearchPlaceholder"
+        />
+      </label>
+      <label>
+        <span i18n="@@priority">Priority</span>
+        <select name="priorityFilter" [(ngModel)]="priorityFilter">
+          <option value="" i18n="@@allPriorities">All priorities</option>
+          <option value="high" i18n="@@priorityHigh">High</option>
+          <option value="normal" i18n="@@priorityNormal">Normal</option>
+          <option value="low" i18n="@@priorityLow">Low</option>
+        </select>
+      </label>
+      <label>
+        <span i18n="@@targetCollection">Target collection</span>
+        <select name="targetFilter" [(ngModel)]="targetFilter">
+          <option value="" i18n="@@allCollections">All collections</option>
+          @for (collection of collections(); track collection.id) {
+            <option [value]="collection.id">{{ collection.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="filter-actions">
+        @if (activeFilterCount()) {
+          <button type="button" (click)="clearFilters()" i18n="@@clearFilters">
+            Clear filters
+          </button>
         }
-      </select>
-    </label>
-    <button type="submit" i18n="@@applyWishlistFilters">Apply</button>
-  </form>
+        <button class="primary" type="submit" i18n="@@applyWishlistFilters">Apply</button>
+      </div>
+    </form>
+  }
 
   @if (!loading() && items().length === 0) {
     <div class="empty-state ui-empty-state">

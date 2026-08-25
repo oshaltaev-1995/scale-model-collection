@@ -721,6 +721,10 @@
       <trans-unit id="accountSecurity" datatype="html"><source>Security</source><target state="final">Безопасность</target></trans-unit>
       <trans-unit id="logoutAllHelp" datatype="html"><source>If a device is lost or unfamiliar, end every active session and sign in again.</source><target state="final">Если устройство потеряно или незнакомо, завершите все активные сеансы и войдите снова.</target></trans-unit>
       <trans-unit id="logoutAllDevices" datatype="html"><source>Log out all devices</source><target state="final">Выйти на всех устройствах</target></trans-unit>
+      <trans-unit id="stateNavigationHint" datatype="html"><source> Scroll horizontally for more item views. </source><target state="final"> Прокрутите по горизонтали, чтобы увидеть остальные разделы. </target></trans-unit>
+      <trans-unit id="noPhoto" datatype="html"><source>No photo</source><target state="final">Нет фото</target></trans-unit>
+      <trans-unit id="activeFilters" datatype="html"><source>Active filters</source><target state="final">Активные фильтры</target></trans-unit>
+      <trans-unit id="clearFilters" datatype="html"><source> Clear filters </source><target state="final"> Сбросить фильтры </target></trans-unit>
     </body>
   </file>
 </xliff>

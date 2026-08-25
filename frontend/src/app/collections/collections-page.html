@@ -175,57 +175,66 @@
     </section>
   }
 
-  <div
-    class="role-tabs ui-tabs"
-    role="tablist"
-    aria-label="Item views"
-    i18n-aria-label="@@itemViewTabs"
-  >
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="section() === 'collection'"
-      (click)="chooseSection('collection')"
+  <div class="state-navigation">
+    <span id="state-navigation-hint" class="sr-only" i18n="@@stateNavigationHint">
+      Scroll horizontally for more item views.
+    </span>
+    <div
+      class="role-tabs ui-tabs"
+      role="tablist"
+      aria-label="Item views"
+      i18n-aria-label="@@itemViewTabs"
+      aria-describedby="state-navigation-hint"
+      tabindex="-1"
+      (keydown)="navigateStateTabs($event)"
+      data-testid="collection-state-navigation"
     >
-      <span i18n="@@currentCollection">Collection</span>
-      <strong>{{ selected()?.item_count || 0 }}</strong>
-    </button>
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="section() === 'duplicate'"
-      (click)="chooseSection('duplicate')"
-    >
-      <span i18n="@@duplicates">Duplicates</span>
-      <strong>{{ selected()?.duplicate_count || 0 }}</strong>
-    </button>
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="section() === 'former'"
-      (click)="chooseSection('former')"
-      i18n="@@formerItems"
-    >
-      Former Items
-    </button>
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="section() === 'archive'"
-      (click)="chooseSection('archive')"
-      i18n="@@archiveTab"
-    >
-      Archive
-    </button>
-    <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="section() === 'deleted'"
-      (click)="chooseSection('deleted')"
-      i18n="@@recentlyDeleted"
-    >
-      Recently Deleted
-    </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="section() === 'collection'"
+        (click)="chooseSection('collection')"
+      >
+        <span i18n="@@currentCollection">Collection</span>
+        <strong>{{ selected()?.item_count || 0 }}</strong>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="section() === 'duplicate'"
+        (click)="chooseSection('duplicate')"
+      >
+        <span i18n="@@duplicates">Duplicates</span>
+        <strong>{{ selected()?.duplicate_count || 0 }}</strong>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="section() === 'former'"
+        (click)="chooseSection('former')"
+        i18n="@@formerItems"
+      >
+        Former Items
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="section() === 'archive'"
+        (click)="chooseSection('archive')"
+        i18n="@@archiveTab"
+      >
+        Archive
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="section() === 'deleted'"
+        (click)="chooseSection('deleted')"
+        i18n="@@recentlyDeleted"
+      >
+        Recently Deleted
+      </button>
+    </div>
   </div>
 
   <div class="toolbar ui-surface">
@@ -388,7 +397,15 @@
           @if (item.primary_thumbnail_url) {
             <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
           } @else {
-            <div class="mobile-photo-placeholder" aria-hidden="true">◇</div>
+            <div
+              class="mobile-photo-placeholder no-photo-placeholder"
+              role="img"
+              aria-label="No photo"
+              i18n-aria-label="@@noPhoto"
+            >
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <small i18n="@@noPhoto">No photo</small>
+            </div>
           }
           <div class="mobile-item-copy">
             @if (section() === 'deleted') {
@@ -458,7 +475,15 @@
               <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
             </a>
           } @else {
-            <div class="photo-placeholder" aria-hidden="true">◇</div>
+            <div
+              class="photo-placeholder no-photo-placeholder"
+              role="img"
+              aria-label="No photo"
+              i18n-aria-label="@@noPhoto"
+            >
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <span i18n="@@noPhoto">No photo</span>
+            </div>
           }
           <h2>
             @if (section() === 'deleted') {

@@ -1,7 +1,7 @@
 <section class="wishlist-workspace">
-  <header class="page-header">
+  <header class="page-header ui-page-header">
     <div>
-      <p class="eyebrow" i18n="@@wishlistEyebrow">Pre-ownership planning</p>
+      <p class="eyebrow ui-eyebrow" i18n="@@wishlistEyebrow">Pre-ownership planning</p>
       <h1 i18n="@@wishlistTitle">Wishlist</h1>
       <p i18n="@@wishlistPrivacy">Desired models are private and separate from owned items.</p>
     </div>
@@ -14,7 +14,11 @@
     <p class="alert" role="alert">{{ error() }}</p>
   }
 
-  <nav class="state-tabs" aria-label="Wishlist states" i18n-aria-label="@@wishlistStateTabs">
+  <nav
+    class="state-tabs ui-tabs"
+    aria-label="Wishlist states"
+    i18n-aria-label="@@wishlistStateTabs"
+  >
     <button
       type="button"
       [attr.aria-current]="state() === 'active'"
@@ -41,7 +45,7 @@
     </button>
   </nav>
 
-  <form class="filters" (ngSubmit)="load()">
+  <form class="filters ui-surface" (ngSubmit)="load()">
     <label>
       <span i18n="@@wishlistSearch">Search Wishlist</span>
       <input
@@ -73,7 +77,7 @@
   </form>
 
   @if (!loading() && items().length === 0) {
-    <div class="empty-state">
+    <div class="empty-state ui-empty-state">
       <h2 i18n="@@wishlistEmpty">No Wishlist items in this view</h2>
       @if (state() === 'active') {
         <button type="button" (click)="newItem()" i18n="@@wishlistAdd">Add wanted model</button>
@@ -83,7 +87,7 @@
 
   <div class="wishlist-grid">
     @for (item of items(); track item.id) {
-      <article class="wishlist-card">
+      <article class="wishlist-card ui-surface">
         <div class="card-heading">
           <div>
             <h2>{{ item.name }}</h2>
@@ -91,9 +95,12 @@
               <p>{{ item.manufacturer }}</p>
             }
           </div>
-          <span class="priority" [class.high]="item.priority === 'high'">{{
-            priorityLabel(item.priority)
-          }}</span>
+          <span
+            class="priority"
+            [class.high]="item.priority === 'high'"
+            [class.low]="item.priority === 'low'"
+            >{{ priorityLabel(item.priority) }}</span
+          >
         </div>
         <dl>
           @if (item.scale) {
@@ -132,7 +139,6 @@
         }
         <div class="actions">
           @if (item.state === 'active') {
-            <button type="button" (click)="edit(item)" i18n="@@editAction">Edit</button>
             <button
               class="primary"
               type="button"
@@ -141,19 +147,39 @@
             >
               Acquired — convert
             </button>
-            <button type="button" (click)="dismiss(item)" i18n="@@noLongerWanted">
-              No longer wanted
-            </button>
-            <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
-              Remove
-            </button>
+            <details class="card-action-menu">
+              <summary aria-label="More Wishlist actions" i18n-aria-label="@@moreWishlistActions">
+                •••
+              </summary>
+              <div>
+                <button type="button" (click)="edit(item)" i18n="@@editAction">Edit</button>
+                <button type="button" (click)="dismiss(item)" i18n="@@noLongerWanted">
+                  No longer wanted
+                </button>
+                <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
+                  Remove
+                </button>
+              </div>
+            </details>
           } @else if (item.state === 'dismissed') {
-            <button type="button" (click)="reactivate(item)" i18n="@@reactivateWishlist">
+            <button
+              class="primary"
+              type="button"
+              (click)="reactivate(item)"
+              i18n="@@reactivateWishlist"
+            >
               Reactivate
             </button>
-            <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
-              Remove
-            </button>
+            <details class="card-action-menu">
+              <summary aria-label="More Wishlist actions" i18n-aria-label="@@moreWishlistActions">
+                •••
+              </summary>
+              <div>
+                <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
+                  Remove
+                </button>
+              </div>
+            </details>
           } @else if (item.fulfilled_collection_item_id) {
             <a
               [routerLink]="['/items', item.fulfilled_collection_item_id]"
@@ -168,12 +194,18 @@
 
   @if (showForm()) {
     <div class="modal-backdrop" role="presentation">
-      <form class="dialog" (ngSubmit)="save()">
+      <form
+        appDialogFocus
+        class="dialog ui-surface"
+        role="dialog"
+        aria-modal="true"
+        (ngSubmit)="save()"
+      >
         <header>
           <h2>{{ formTitle() }}</h2>
           <button
             type="button"
-            (click)="showForm.set(false)"
+            (click)="closeForm()"
             aria-label="Close"
             i18n-aria-label="@@closeDialog"
           >
@@ -246,7 +278,7 @@
           </label>
         </div>
         <footer>
-          <button type="button" (click)="showForm.set(false)" i18n="@@cancelAction">Cancel</button
+          <button type="button" (click)="closeForm()" i18n="@@cancelAction">Cancel</button
           ><button class="primary" type="submit" i18n="@@saveAction">Save</button>
         </footer>
       </form>
@@ -255,7 +287,13 @@
 
   @if (converting(); as wanted) {
     <div class="modal-backdrop" role="presentation">
-      <form class="dialog" (ngSubmit)="convert()">
+      <form
+        appDialogFocus
+        class="dialog ui-surface"
+        role="dialog"
+        aria-modal="true"
+        (ngSubmit)="convert()"
+      >
         <header>
           <div>
             <p class="eyebrow" i18n="@@convertWishlistEyebrow">Wishlist → owned item</p>
@@ -263,7 +301,7 @@
           </div>
           <button
             type="button"
-            (click)="converting.set(null)"
+            (click)="closeConversion()"
             aria-label="Close"
             i18n-aria-label="@@closeDialog"
           >
@@ -368,7 +406,7 @@
           </fieldset>
         }
         <footer>
-          <button type="button" (click)="converting.set(null)" i18n="@@cancelAction">Cancel</button
+          <button type="button" (click)="closeConversion()" i18n="@@cancelAction">Cancel</button
           ><button class="primary" type="submit" i18n="@@confirmConversion">
             Create owned item
           </button>

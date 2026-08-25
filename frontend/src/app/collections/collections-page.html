@@ -1,7 +1,7 @@
 <section class="workspace">
-  <header class="workspace-header">
+  <header class="workspace-header ui-page-header">
     <div>
-      <p class="eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
+      <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
       <h1>{{ workspaceTitle() }}</h1>
       @if (selected()?.description) {
         <p>{{ selected()?.description }}</p>
@@ -16,28 +16,32 @@
     <p class="alert" role="alert">{{ error() }}</p>
   }
 
-  <div class="collection-bar">
-    <label for="collection" i18n="@@collectionSelector">Collection</label>
-    <select id="collection" [ngModel]="selectedId()" (ngModelChange)="selectCollection($event)">
-      @for (collection of collections(); track collection.id) {
-        <option [value]="collection.id">
-          {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
-        </option>
+  <div class="collection-bar ui-surface">
+    <label class="collection-selector" for="collection">
+      <span i18n="@@collectionSelector">Collection</span>
+      <select id="collection" [ngModel]="selectedId()" (ngModelChange)="selectCollection($event)">
+        @for (collection of collections(); track collection.id) {
+          <option [value]="collection.id">
+            {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+          </option>
+        }
+      </select>
+    </label>
+    <div class="collection-actions">
+      <button
+        type="button"
+        (click)="showCollectionForm.set(!showCollectionForm())"
+        i18n="@@newCollection"
+      >
+        New collection
+      </button>
+      @if (selected() && !selected()?.is_default) {
+        <button type="button" (click)="setDefault()" i18n="@@setDefault">Set as default</button>
       }
-    </select>
-    <button
-      type="button"
-      (click)="showCollectionForm.set(!showCollectionForm())"
-      i18n="@@newCollection"
-    >
-      New collection
-    </button>
-    @if (selected() && !selected()?.is_default) {
-      <button type="button" (click)="setDefault()" i18n="@@setDefault">Set as default</button>
-    }
-    <button type="button" (click)="showSettings.set(!showSettings())" i18n="@@collectionSettings">
-      Settings
-    </button>
+      <button type="button" (click)="showSettings.set(!showSettings())" i18n="@@collectionSettings">
+        Settings
+      </button>
+    </div>
   </div>
 
   @if (showCollectionForm()) {
@@ -171,7 +175,12 @@
     </section>
   }
 
-  <div class="role-tabs" role="tablist" aria-label="Item views" i18n-aria-label="@@itemViewTabs">
+  <div
+    class="role-tabs ui-tabs"
+    role="tablist"
+    aria-label="Item views"
+    i18n-aria-label="@@itemViewTabs"
+  >
     <button
       type="button"
       role="tab"
@@ -219,7 +228,7 @@
     </button>
   </div>
 
-  <div class="toolbar">
+  <div class="toolbar ui-surface">
     <form class="search" (ngSubmit)="loadItems()">
       <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
       <input
@@ -300,7 +309,7 @@
   </div>
 
   @if (!loading() && items().length === 0) {
-    <div class="empty">
+    <div class="empty ui-empty-state">
       <h2>{{ emptyTitle() }}</h2>
       @if (section() === 'collection' || section() === 'duplicate') {
         <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
@@ -315,7 +324,7 @@
       }
     </div>
   } @else if (view() === 'table') {
-    <div class="table-wrap">
+    <div class="table-wrap desktop-item-table">
       <table>
         <thead>
           <tr>
@@ -373,6 +382,73 @@
         </tbody>
       </table>
     </div>
+    <div class="mobile-item-list">
+      @for (item of items(); track item.id) {
+        <article class="mobile-item-row ui-surface">
+          @if (item.primary_thumbnail_url) {
+            <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+          } @else {
+            <div class="mobile-photo-placeholder" aria-hidden="true">◇</div>
+          }
+          <div class="mobile-item-copy">
+            @if (section() === 'deleted') {
+              <strong>{{ item.name }}</strong>
+            } @else {
+              <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+            }
+            @if (item.model_manufacturer || item.model_number) {
+              <small>
+                {{ item.model_manufacturer
+                }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+                }}{{ item.model_number }}
+              </small>
+            }
+            <div class="mobile-item-meta">
+              @if (item.scale) {
+                <span>{{ item.scale }}</span>
+              }
+              @if (item.condition) {
+                <span>{{ item.condition }}</span>
+              }
+              @if (section() === 'former' || section() === 'archive') {
+                <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>
+              }
+            </div>
+          </div>
+          <details class="row-actions">
+            <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
+              •••
+            </summary>
+            <div>
+              @switch (section()) {
+                @case ('collection') {
+                  <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                }
+                @case ('duplicate') {
+                  <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                }
+                @case ('former') {
+                  <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                    Archive
+                  </button>
+                }
+                @case ('archive') {
+                  <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+                    Unarchive
+                  </button>
+                  <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
+                    Delete
+                  </button>
+                }
+                @case ('deleted') {
+                  <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+                }
+              }
+            </div>
+          </details>
+        </article>
+      }
+    </div>
   } @else {
     <div class="gallery-grid">
       @for (item of items(); track item.id) {
@@ -395,22 +471,29 @@
             {{ item.model_manufacturer || manufacturerFallback() }} ·
             {{ item.scale || scaleFallback() }}
           </p>
-          @if (section() === 'collection' || section() === 'duplicate') {
-            <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-          } @else if (section() === 'former') {
-            <p class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</p>
-            <button type="button" (click)="archive(item)" i18n="@@archiveAction">Archive</button>
-          } @else if (section() === 'archive') {
-            <p class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</p>
-            <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
-              Unarchive
-            </button>
-            <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
-              Delete
-            </button>
-          } @else {
-            <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
-          }
+          <details class="card-actions row-actions">
+            <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
+              •••
+            </summary>
+            <div>
+              @if (section() === 'collection' || section() === 'duplicate') {
+                <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+              } @else if (section() === 'former') {
+                <button type="button" (click)="archive(item)" i18n="@@archiveAction">
+                  Archive
+                </button>
+              } @else if (section() === 'archive') {
+                <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+                  Unarchive
+                </button>
+                <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
+                  Delete
+                </button>
+              } @else {
+                <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+              }
+            </div>
+          </details>
         </article>
       }
     </div>

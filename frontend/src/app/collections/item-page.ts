@@ -29,15 +29,15 @@ import {
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
 type ItemTab = 'overview' | 'characteristics' | 'history' | 'photos';
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, RouterLink],
   selector: 'app-item-page',
-  styleUrl: './item-page.scss',
   templateUrl: './item-page.html',
 })
 export class ItemPage implements OnInit, OnDestroy {
@@ -521,11 +521,16 @@ export class ItemPage implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   protected closeTransientUi(): void {
     if (this.dialog()) this.closeDialog();
-    this.actionMenuOpen.set(false);
+    if (this.actionMenuOpen()) {
+      this.actionMenuOpen.set(false);
+      setTimeout(() => document.querySelector<HTMLElement>('.icon-action')?.focus());
+    }
   }
 
   protected toggleActionMenu(): void {
-    this.actionMenuOpen.update((open) => !open);
+    const opening = !this.actionMenuOpen();
+    this.actionMenuOpen.set(opening);
+    if (opening) setTimeout(() => document.querySelector<HTMLElement>('.menu button')?.focus());
   }
 
   protected restore(): void {
@@ -641,7 +646,7 @@ export class ItemPage implements OnInit, OnDestroy {
       .putValues(item.id, values)
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
-        next: () => this.saved.set($localize`:@@characteristicsSaved:Characteristics saved.`),
+        next: () => this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`),
         error: () =>
           this.error.set($localize`:@@characteristicsSaveError:Could not save characteristics.`),
       });

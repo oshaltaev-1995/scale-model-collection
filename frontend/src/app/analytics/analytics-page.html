@@ -1,7 +1,7 @@
 <section class="analytics" [attr.aria-busy]="loading()">
-  <header class="analytics-header">
+  <header class="analytics-header ui-page-header">
     <div>
-      <p class="eyebrow" i18n="@@analyticsEyebrow">Private collection insights</p>
+      <p class="eyebrow ui-eyebrow" i18n="@@analyticsEyebrow">Private collection insights</p>
       <h1 i18n="@@analyticsTitle">Analytics</h1>
       <p i18n="@@analyticsIntroduction">
         Values come from your collection records. Monetary totals are always separated by currency.
@@ -9,7 +9,7 @@
     </div>
   </header>
 
-  <form class="analytics-filters" (ngSubmit)="load()">
+  <form class="analytics-filters ui-surface" (ngSubmit)="load()">
     <label for="analytics-scope" i18n="@@analyticsScope">Scope</label>
     <select id="analytics-scope" name="scope" [(ngModel)]="scope" (ngModelChange)="scopeChanged()">
       <option value="all" i18n="@@allCollections">All collections</option>
@@ -62,7 +62,7 @@
 
     <section aria-labelledby="state-title">
       <h2 id="state-title" i18n="@@collectionStateTitle">Collection state</h2>
-      <div class="stat-grid">
+      <div class="stat-grid" data-testid="analytics-state-grid">
         <article>
           <strong>{{ data.overview.state.curated }}</strong
           ><span i18n="@@curatedItems">Curated items</span>
@@ -98,11 +98,11 @@
     </section>
 
     <div class="section-grid">
-      <section class="panel" aria-labelledby="acquisition-title">
-        <header>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="acquisition-title">
+        <summary>
           <h2 id="acquisition-title" i18n="@@acquisitionAnalytics">Acquisitions</h2>
           <strong>{{ data.acquisitions.recorded_count }}</strong>
-        </header>
+        </summary>
         <h3 i18n="@@acquisitionTypes">Acquisition types</h3>
         <ul class="ranked-list">
           @for (row of data.acquisitions.by_type; track row.key) {
@@ -132,13 +132,13 @@
             <span i18n="@@purchasesMissingPrice">purchases have no recorded price.</span>
           </p>
         }
-      </section>
+      </details>
 
-      <section class="panel" aria-labelledby="disposition-title">
-        <header>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="disposition-title">
+        <summary>
           <h2 id="disposition-title" i18n="@@dispositionAnalytics">Dispositions</h2>
           <strong>{{ data.dispositions.recorded_count }}</strong>
-        </header>
+        </summary>
         <h3 i18n="@@dispositionTypes">Disposition types</h3>
         <ul class="ranked-list">
           @for (row of data.dispositions.by_type; track row.key) {
@@ -161,10 +161,10 @@
         <p class="definition" i18n="@@proceedsDefinition">
           Only non-void sales with a recorded amount are sale proceeds.
         </p>
-      </section>
+      </details>
     </div>
 
-    <section class="panel full" aria-labelledby="activity-title">
+    <section class="panel full ui-surface" aria-labelledby="activity-title">
       <header>
         <h2 id="activity-title" i18n="@@acquisitionActivity">Acquisition activity</h2>
       </header>
@@ -199,8 +199,8 @@
     </section>
 
     <div class="section-grid">
-      <section class="panel" aria-labelledby="composition-title">
-        <header><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></header>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="composition-title">
+        <summary><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></summary>
         <h3 i18n="@@manufacturerColumn">Manufacturer</h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.manufacturers); track row.key) {
@@ -229,13 +229,13 @@
             <li class="muted" i18n="@@noRecordedData">No recorded data</li>
           }
         </ul>
-      </section>
+      </details>
 
-      <section class="panel" aria-labelledby="valuation-title">
-        <header>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="valuation-title">
+        <summary>
           <h2 id="valuation-title" i18n="@@valuationAnalytics">Current valuation</h2>
           <strong>{{ data.valuations.current.valued_item_count }}</strong>
-        </header>
+        </summary>
         <ul class="valuation-total">
           @for (row of data.valuations.current.totals; track row.currency) {
             <li>{{ amount(row) }}</li>
@@ -280,12 +280,12 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
     </div>
 
     <div class="section-grid">
-      <section class="panel" aria-labelledby="categories-title">
-        <header><h2 id="categories-title" i18n="@@categoriesTitle">Categories</h2></header>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="categories-title">
+        <summary><h2 id="categories-title" i18n="@@categoriesTitle">Categories</h2></summary>
         <ul class="ranked-list">
           @for (row of data.composition.categories; track row.category_id) {
             <li>
@@ -299,9 +299,9 @@
         <p class="definition" i18n="@@categoriesNotMerged">
           Categories remain scoped to their collection; matching labels are not merged.
         </p>
-      </section>
-      <section class="panel" aria-labelledby="wishlist-title">
-        <header><h2 id="wishlist-title" i18n="@@navWishlist">Wishlist</h2></header>
+      </details>
+      <details class="panel ui-surface analytics-section" open aria-labelledby="wishlist-title">
+        <summary><h2 id="wishlist-title" i18n="@@navWishlist">Wishlist</h2></summary>
         <div class="mini-stats">
           <div>
             <strong>{{ data.overview.wishlist.active }}</strong
@@ -323,7 +323,7 @@
         <p class="definition" i18n="@@analyticsWishlistDefinition">
           Wishlist maximum prices are planning data, not spending.
         </p>
-      </section>
+      </details>
     </div>
   }
 </section>

@@ -1,7 +1,7 @@
 <section class="transfer-workspace">
-  <header class="page-header">
+  <header class="page-header ui-page-header">
     <div>
-      <p class="eyebrow" i18n="@@transferEyebrow">Private data portability</p>
+      <p class="eyebrow ui-eyebrow" i18n="@@transferEyebrow">Private data portability</p>
       <h1 i18n="@@transferTitle">Import & export</h1>
       <p i18n="@@transferPrivacy">
         Workbooks and generated archives stay private. Similar rows are never deduplicated.
@@ -16,7 +16,7 @@
     <p class="alert" role="status">{{ notice() }}</p>
   }
 
-  <nav class="tabs" aria-label="Import and export" i18n-aria-label="@@transferTabs">
+  <nav class="tabs ui-tabs" aria-label="Import and export" i18n-aria-label="@@transferTabs">
     <button
       type="button"
       [attr.aria-current]="tab() === 'import'"

@@ -1,10 +1,12 @@
 <section class="daily-home">
-  <header>
-    <p class="eyebrow" i18n="@@dailyWorkspace">Daily workspace</p>
-    <h1 i18n="@@homeTitle">Home</h1>
-    <p i18n="@@homeIntro">
-      Find an item, continue documenting your collection, or record something you want.
-    </p>
+  <header class="ui-page-header">
+    <div>
+      <p class="eyebrow ui-eyebrow" i18n="@@dailyWorkspace">Daily workspace</p>
+      <h1 i18n="@@homeTitle">Home</h1>
+      <p i18n="@@homeIntro">
+        Find an item, continue documenting your collection, or record something you want.
+      </p>
+    </div>
   </header>
   @if (error()) {
     <p class="alert" role="alert">{{ error() }}</p>
@@ -15,7 +17,7 @@
     >
     <a routerLink="/wishlist" i18n="@@wishlistAdd">Add wanted model</a>
   </div>
-  <section class="collection-summary">
+  <section class="collection-summary ui-surface">
     <div>
       <h2 i18n="@@defaultCollection">Default collection</h2>
       @if (defaultCollection(); as collection) {
@@ -68,7 +70,7 @@
       <button type="submit" i18n="@@searchAction">Search</button>
     </form>
     @if (results().length === 0) {
-      <div class="empty">
+      <div class="empty ui-empty-state">
         <p i18n="@@personalSearchEmpty">No matching items in your collections.</p>
       </div>
     }

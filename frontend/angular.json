@@ -36,7 +36,13 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "src/styles.scss",
+              "src/app/collections/item-page.scss",
+              "src/app/collections/collections-page.scss",
+              "src/app/analytics/analytics-page.scss",
+              "src/app/transfers/transfers-page.scss"
+            ],
             "polyfills": ["@angular/localize/init"]
           },
           "configurations": {

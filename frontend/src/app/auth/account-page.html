@@ -1,17 +1,60 @@
-<section class="account-card">
+<section class="account-workspace">
   @if (auth.user(); as user) {
-    <p class="eyebrow" i18n="@@accountEyebrow">Account ready</p>
-    <h1 i18n="@@accountTitle">You are securely signed in</h1>
-    <p>
-      <span i18n="@@accountEmail">Email:</span> <strong>{{ user.email }}</strong>
-    </p>
-    <div class="collection-proof">
-      <span i18n="@@defaultCollectionLabel">Default collection</span>
-      <strong>{{ collectionName() }}</strong>
+    <header class="ui-page-header">
+      <div>
+        <p class="eyebrow ui-eyebrow" i18n="@@accountEyebrow">Account ready</p>
+        <h1 i18n="@@accountHeading">Account</h1>
+        <p i18n="@@accountTitle">You are securely signed in</p>
+      </div>
+    </header>
+    @if (error()) {
+      <p class="account-error" role="alert">{{ error() }}</p>
+    }
+    <div class="account-grid">
+      <section class="account-card ui-surface" aria-labelledby="profile-title">
+        <h2 id="profile-title" i18n="@@profileSection">Profile</h2>
+        <dl>
+          <div>
+            <dt i18n="@@accountEmail">Email</dt>
+            <dd>{{ user.email }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@languageLabel">Language</dt>
+            <dd>{{ user.preferred_locale.toUpperCase() }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@currencyLabel">Preferred currency</dt>
+            <dd>{{ user.preferred_currency }}</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="account-card ui-surface" aria-labelledby="collection-title">
+        <h2 id="collection-title" i18n="@@defaultCollectionLabel">Default collection</h2>
+        <strong class="collection-name">{{ collectionName() }}</strong>
+        <a class="secondary-link" routerLink="/collections" i18n="@@openCollections"
+          >Open your collections</a
+        >
+      </section>
+      <section class="account-card ui-surface security-card" aria-labelledby="security-title">
+        <h2 id="security-title" i18n="@@accountSecurity">Security</h2>
+        <p i18n="@@logoutAllHelp">
+          If a device is lost or unfamiliar, end every active session and sign in again.
+        </p>
+        <button
+          class="danger-action"
+          type="button"
+          [disabled]="busy()"
+          (click)="logoutAll()"
+          i18n="@@logoutAllDevices"
+        >
+          Log out all devices
+        </button>
+      </section>
     </div>
-    <p><a routerLink="/collections" i18n="@@openCollections">Open your collections</a></p>
   } @else {
-    <p i18n="@@sessionChecking">Checking your secure session…</p>
-    <a routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+    <div class="account-card ui-surface">
+      <p i18n="@@sessionChecking">Checking your secure session…</p>
+      <a routerLink="/login" i18n="@@returnLogin">Return to sign in</a>
+    </div>
   }
 </section>

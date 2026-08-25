@@ -14,7 +14,6 @@ import {
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-collections-page',
-  styleUrl: './collections-page.scss',
   templateUrl: './collections-page.html',
 })
 export class CollectionsPage implements OnInit {

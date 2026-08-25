@@ -146,6 +146,11 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await page.getByLabel('Target collection (optional)').selectOption(secondCollectionId);
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByRole('heading', { name: 'Wanted electric bus' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Edit' })).toBeHidden();
+  const secondaryActions = page.getByLabel('More Wishlist actions');
+  await secondaryActions.click();
+  await expect(page.getByRole('button', { name: 'Edit' })).toBeVisible();
+  await secondaryActions.click();
   await page.getByRole('button', { name: 'Acquired — convert' }).click();
   await expect(
     page.getByText('Maximum price, desired condition and desired variant'),

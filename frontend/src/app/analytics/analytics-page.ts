@@ -16,7 +16,6 @@ import { CollectionService, CollectionSummary } from '../core/collection.service
 @Component({
   imports: [FormsModule],
   selector: 'app-analytics-page',
-  styleUrl: './analytics-page.scss',
   templateUrl: './analytics-page.html',
 })
 export class AnalyticsPage implements OnInit {

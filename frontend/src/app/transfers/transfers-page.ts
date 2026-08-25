@@ -27,7 +27,6 @@ interface ColumnMapping {
 @Component({
   imports: [FormsModule, JsonPipe],
   selector: 'app-transfers-page',
-  styleUrl: './transfers-page.scss',
   templateUrl: './transfers-page.html',
 })
 export class TransfersPage implements OnInit {

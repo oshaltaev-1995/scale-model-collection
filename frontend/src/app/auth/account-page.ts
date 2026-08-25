@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
@@ -11,6 +11,8 @@ import { AuthService } from '../core/auth.service';
 })
 export class AccountPage {
   protected readonly auth = inject(AuthService);
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
   private readonly router = inject(Router);
 
   constructor() {
@@ -21,5 +23,17 @@ export class AccountPage {
 
   protected collectionName(): string {
     return this.auth.user()?.default_collection_name ?? '';
+  }
+
+  protected logoutAll(): void {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set('');
+    this.auth.logoutAll().subscribe({
+      error: (error) => {
+        this.error.set(this.auth.handleError(error));
+        this.busy.set(false);
+      },
+    });
   }
 }

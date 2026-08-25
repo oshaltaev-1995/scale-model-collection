@@ -247,6 +247,11 @@ describe('ItemPage collector view and edit modes', () => {
       'details.additional-fields',
     ) as HTMLDetailsElement;
     expect(additional.open).toBe(false);
+    const editSections = [
+      ...fixture.nativeElement.querySelectorAll('details.edit-disclosure'),
+    ] as HTMLDetailsElement[];
+    expect(editSections).toHaveLength(3);
+    expect(editSections.every((section) => !section.open)).toBe(true);
     click(fixture, 'Cancel');
     expect(api.updateItem).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(baseItem.name);
@@ -279,6 +284,7 @@ describe('ItemPage tabs, photos, and contextual actions', () => {
 
   it('switches one real tab panel at a time and supports arrow-key navigation', async () => {
     const { fixture } = await render();
+    expect(fixture.nativeElement.querySelector('.item-hero.compact')).toBeNull();
     const overview = fixture.nativeElement.querySelector('#tab-overview') as HTMLButtonElement;
     overview.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     fixture.detectChanges();
@@ -286,6 +292,10 @@ describe('ItemPage tabs, photos, and contextual actions', () => {
       'panel-characteristics',
     );
     expect(fixture.nativeElement.querySelectorAll('[role="tabpanel"]')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('.item-hero.compact')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.item-hero.compact .hero-thumbnails'),
+    ).not.toBeNull();
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {

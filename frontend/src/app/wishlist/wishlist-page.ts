@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -10,9 +10,10 @@ import {
   WishlistPriority,
   WishlistState,
 } from '../core/collection.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, RouterLink],
   selector: 'app-wishlist-page',
   styleUrl: './wishlist-page.scss',
   templateUrl: './wishlist-page.html',
@@ -95,6 +96,20 @@ export class WishlistPage implements OnInit {
   protected newItem(): void {
     this.resetForm();
     this.showForm.set(true);
+  }
+
+  protected closeForm(): void {
+    this.showForm.set(false);
+  }
+
+  protected closeConversion(): void {
+    this.converting.set(null);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeDialog(): void {
+    if (this.showForm()) this.closeForm();
+    else if (this.converting()) this.closeConversion();
   }
 
   protected edit(item: WishlistItem): void {

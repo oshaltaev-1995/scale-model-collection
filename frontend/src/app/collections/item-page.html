@@ -9,7 +9,12 @@
       <p class="flash error" role="alert">{{ error() }}</p>
     }
 
-    <section class="item-hero" aria-labelledby="item-title">
+    <section
+      class="item-hero"
+      [class.compact]="editing() || activeTab() !== 'overview'"
+      [class.editing]="editing()"
+      aria-labelledby="item-title"
+    >
       <div class="hero-gallery">
         <div class="media-hero">
           @if (derivative(selectedMedia(), 'detail'); as hero) {
@@ -336,18 +341,27 @@
                 </p>
               }
             </fieldset>
-            <label
-              ><span i18n="@@description">Description</span
-              ><textarea name="description" [(ngModel)]="editable.description" rows="4"></textarea>
-            </label>
-            <label class="private-field"
-              ><span i18n="@@privateNotes">Private notes</span
-              ><textarea
-                name="privateNotes"
-                [(ngModel)]="editable.private_notes"
-                rows="5"
-              ></textarea>
-            </label>
+            <details class="additional-fields narrative-fields">
+              <summary i18n="@@descriptionPrivateNotes">Description & private notes</summary>
+              <div class="stack-form">
+                <label
+                  ><span i18n="@@description">Description</span
+                  ><textarea
+                    name="description"
+                    [(ngModel)]="editable.description"
+                    rows="4"
+                  ></textarea>
+                </label>
+                <label class="private-field"
+                  ><span i18n="@@privateNotes">Private notes</span
+                  ><textarea
+                    name="privateNotes"
+                    [(ngModel)]="editable.private_notes"
+                    rows="5"
+                  ></textarea>
+                </label>
+              </div>
+            </details>
             <details class="additional-fields">
               <summary i18n="@@additionalFields">Additional fields</summary>
               <p class="hint" i18n="@@additionalFieldsHelp">
@@ -382,249 +396,283 @@
           </form>
 
           <div class="edit-sections">
-            <form class="panel stack-form" (ngSubmit)="saveAcquisition()">
-              <h3 i18n="@@acquisitionTitle">Acquisition</h3>
-              <p class="section-boundary" i18n="@@acquisitionSaveBoundary">
-                Acquisition is saved separately from item information.
-              </p>
-              <label
-                ><span i18n="@@acquisitionType">Type</span
-                ><select name="acquisitionType" [(ngModel)]="acquisitionType">
-                  <option value="purchase" i18n="@@acquisitionPurchase">Purchase</option>
-                  <option value="gift" i18n="@@acquisitionGift">Gift</option>
-                  <option value="exchange" i18n="@@acquisitionExchange">Exchange</option>
-                  <option value="inheritance" i18n="@@acquisitionInheritance">Inheritance</option>
-                  <option value="other" i18n="@@acquisitionOther">Other</option>
-                </select></label
-              >
-              <fieldset class="date-fields">
-                <legend i18n="@@acquisitionDate">Date</legend>
+            <details class="edit-disclosure">
+              <summary>
+                <span i18n="@@acquisitionTitle">Acquisition</span>
+                <small i18n="@@savedSeparately">Saved separately</small>
+              </summary>
+              <form class="panel stack-form" (ngSubmit)="saveAcquisition()">
+                <h3 class="sr-only" i18n="@@acquisitionTitle">Acquisition</h3>
+                <p class="section-boundary" i18n="@@acquisitionSaveBoundary">
+                  Acquisition is saved separately from item information.
+                </p>
+                <label
+                  ><span i18n="@@acquisitionType">Type</span
+                  ><select name="acquisitionType" [(ngModel)]="acquisitionType">
+                    <option value="purchase" i18n="@@acquisitionPurchase">Purchase</option>
+                    <option value="gift" i18n="@@acquisitionGift">Gift</option>
+                    <option value="exchange" i18n="@@acquisitionExchange">Exchange</option>
+                    <option value="inheritance" i18n="@@acquisitionInheritance">Inheritance</option>
+                    <option value="other" i18n="@@acquisitionOther">Other</option>
+                  </select></label
+                >
+                <fieldset class="date-fields">
+                  <legend i18n="@@acquisitionDate">Date</legend>
+                  <div class="fields">
+                    <label
+                      ><span i18n="@@precision">Precision</span
+                      ><select name="acquisitionPrecision" [(ngModel)]="acquisitionPrecision">
+                        <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                        <option value="month" i18n="@@dateMonth">Month</option>
+                        <option value="year" i18n="@@dateYear">Year</option>
+                        <option value="range" i18n="@@dateRange">Range</option>
+                        <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+                        <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+                      </select></label
+                    >
+                    @if (acquisitionPrecision !== 'unknown') {
+                      <label
+                        ><span i18n="@@startBoundary">Start boundary</span
+                        ><input name="acquisitionStart" type="date" [(ngModel)]="acquisitionStart"
+                      /></label>
+                    }
+                    @if (acquisitionPrecision === 'range') {
+                      <label
+                        ><span i18n="@@endBoundary">End boundary</span
+                        ><input name="acquisitionEnd" type="date" [(ngModel)]="acquisitionEnd"
+                      /></label>
+                    }
+                    @if (
+                      acquisitionPrecision === 'range' || acquisitionPrecision === 'approximate'
+                    ) {
+                      <label
+                        ><span i18n="@@displayText">Display text</span
+                        ><input name="acquisitionDisplay" [(ngModel)]="acquisitionDisplay"
+                      /></label>
+                    }
+                  </div>
+                </fieldset>
                 <div class="fields">
                   <label
-                    ><span i18n="@@precision">Precision</span
-                    ><select name="acquisitionPrecision" [(ngModel)]="acquisitionPrecision">
-                      <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
-                      <option value="month" i18n="@@dateMonth">Month</option>
-                      <option value="year" i18n="@@dateYear">Year</option>
-                      <option value="range" i18n="@@dateRange">Range</option>
-                      <option value="approximate" i18n="@@dateApproximate">Approximate</option>
-                      <option value="unknown" i18n="@@dateUnknown">Unknown</option>
-                    </select></label
-                  >
-                  @if (acquisitionPrecision !== 'unknown') {
-                    <label
-                      ><span i18n="@@startBoundary">Start boundary</span
-                      ><input name="acquisitionStart" type="date" [(ngModel)]="acquisitionStart"
-                    /></label>
-                  }
-                  @if (acquisitionPrecision === 'range') {
-                    <label
-                      ><span i18n="@@endBoundary">End boundary</span
-                      ><input name="acquisitionEnd" type="date" [(ngModel)]="acquisitionEnd"
-                    /></label>
-                  }
-                  @if (acquisitionPrecision === 'range' || acquisitionPrecision === 'approximate') {
-                    <label
-                      ><span i18n="@@displayText">Display text</span
-                      ><input name="acquisitionDisplay" [(ngModel)]="acquisitionDisplay"
-                    /></label>
-                  }
+                    ><span i18n="@@seller">Seller</span
+                    ><input name="acquisitionSeller" [(ngModel)]="acquisitionSeller" /></label
+                  ><label
+                    ><span i18n="@@source">Source</span
+                    ><input name="acquisitionSource" [(ngModel)]="acquisitionSource"
+                  /></label>
                 </div>
-              </fieldset>
-              <div class="fields">
+                <div class="money">
+                  <label
+                    ><span i18n="@@price">Price</span
+                    ><input
+                      name="acquisitionPrice"
+                      inputmode="decimal"
+                      [(ngModel)]="acquisitionPrice" /></label
+                  ><label
+                    ><span i18n="@@currency">Currency</span
+                    ><input
+                      name="acquisitionCurrency"
+                      maxlength="3"
+                      [(ngModel)]="acquisitionCurrency"
+                  /></label>
+                </div>
                 <label
-                  ><span i18n="@@seller">Seller</span
-                  ><input name="acquisitionSeller" [(ngModel)]="acquisitionSeller" /></label
-                ><label
-                  ><span i18n="@@source">Source</span
-                  ><input name="acquisitionSource" [(ngModel)]="acquisitionSource"
-                /></label>
-              </div>
-              <div class="money">
+                  ><span i18n="@@notes">Notes</span
+                  ><textarea
+                    name="acquisitionNotes"
+                    [(ngModel)]="acquisitionNotes"
+                  ></textarea></label
+                ><button
+                  class="primary"
+                  type="submit"
+                  [disabled]="saving()"
+                  i18n="@@saveAcquisition"
+                >
+                  Save acquisition
+                </button>
+              </form>
+            </details>
+            <details class="edit-disclosure">
+              <summary>
+                <span i18n="@@packagingTitle">Packaging</span>
+                <small i18n="@@savedSeparately">Saved separately</small>
+              </summary>
+              <form class="panel stack-form" (ngSubmit)="savePackaging()">
+                <h3 class="sr-only" i18n="@@packagingTitle">Packaging</h3>
+                <p class="section-boundary" i18n="@@packagingSaveBoundary">
+                  Packaging is saved separately from item information.
+                </p>
                 <label
-                  ><span i18n="@@price">Price</span
-                  ><input
-                    name="acquisitionPrice"
-                    inputmode="decimal"
-                    [(ngModel)]="acquisitionPrice" /></label
+                  ><span i18n="@@packagingStatus">Status</span
+                  ><select name="packagingStatus" [(ngModel)]="packagingStatus">
+                    <option value="present" i18n="@@packagingPresent">Present</option>
+                    <option value="none" i18n="@@packagingNone">None</option>
+                    <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+                  </select></label
                 ><label
-                  ><span i18n="@@currency">Currency</span
-                  ><input
-                    name="acquisitionCurrency"
-                    maxlength="3"
-                    [(ngModel)]="acquisitionCurrency"
-                /></label>
-              </div>
-              <label
-                ><span i18n="@@notes">Notes</span
-                ><textarea name="acquisitionNotes" [(ngModel)]="acquisitionNotes"></textarea></label
-              ><button class="primary" type="submit" [disabled]="saving()" i18n="@@saveAcquisition">
-                Save acquisition
-              </button>
-            </form>
-            <form class="panel stack-form" (ngSubmit)="savePackaging()">
-              <h3 i18n="@@packagingTitle">Packaging</h3>
-              <p class="section-boundary" i18n="@@packagingSaveBoundary">
-                Packaging is saved separately from item information.
-              </p>
-              <label
-                ><span i18n="@@packagingStatus">Status</span
-                ><select name="packagingStatus" [(ngModel)]="packagingStatus">
-                  <option value="present" i18n="@@packagingPresent">Present</option>
-                  <option value="none" i18n="@@packagingNone">None</option>
-                  <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
-                </select></label
-              ><label
-                ><span i18n="@@description">Description</span
-                ><textarea
-                  name="packagingDescription"
-                  [(ngModel)]="packagingDescription"
-                ></textarea>
-              </label>
-              <fieldset class="date-fields">
-                <legend i18n="@@packagingAcquisitionDate">Separate acquisition date</legend>
+                  ><span i18n="@@description">Description</span
+                  ><textarea
+                    name="packagingDescription"
+                    [(ngModel)]="packagingDescription"
+                  ></textarea>
+                </label>
+                <fieldset class="date-fields">
+                  <legend i18n="@@packagingAcquisitionDate">Separate acquisition date</legend>
+                  <div class="fields">
+                    <label
+                      ><span i18n="@@precision">Precision</span
+                      ><select name="packagingPrecision" [(ngModel)]="packagingPrecision">
+                        <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
+                        <option value="month" i18n="@@dateMonth">Month</option>
+                        <option value="year" i18n="@@dateYear">Year</option>
+                        <option value="range" i18n="@@dateRange">Range</option>
+                        <option value="approximate" i18n="@@dateApproximate">Approximate</option>
+                        <option value="unknown" i18n="@@dateUnknown">Unknown</option>
+                      </select></label
+                    >
+                    @if (packagingPrecision !== 'unknown') {
+                      <label
+                        ><span i18n="@@startBoundary">Start boundary</span
+                        ><input name="packagingStart" type="date" [(ngModel)]="packagingStart"
+                      /></label>
+                    }
+                    @if (packagingPrecision === 'range') {
+                      <label
+                        ><span i18n="@@endBoundary">End boundary</span
+                        ><input name="packagingEnd" type="date" [(ngModel)]="packagingEnd"
+                      /></label>
+                    }
+                    @if (packagingPrecision === 'range' || packagingPrecision === 'approximate') {
+                      <label
+                        ><span i18n="@@displayText">Display text</span
+                        ><input name="packagingDisplay" [(ngModel)]="packagingDisplay"
+                      /></label>
+                    }
+                  </div>
+                </fieldset>
                 <div class="fields">
                   <label
-                    ><span i18n="@@precision">Precision</span
-                    ><select name="packagingPrecision" [(ngModel)]="packagingPrecision">
-                      <option value="exact_day" i18n="@@dateExactDay">Exact day</option>
-                      <option value="month" i18n="@@dateMonth">Month</option>
-                      <option value="year" i18n="@@dateYear">Year</option>
-                      <option value="range" i18n="@@dateRange">Range</option>
-                      <option value="approximate" i18n="@@dateApproximate">Approximate</option>
-                      <option value="unknown" i18n="@@dateUnknown">Unknown</option>
-                    </select></label
-                  >
-                  @if (packagingPrecision !== 'unknown') {
-                    <label
-                      ><span i18n="@@startBoundary">Start boundary</span
-                      ><input name="packagingStart" type="date" [(ngModel)]="packagingStart"
-                    /></label>
-                  }
-                  @if (packagingPrecision === 'range') {
-                    <label
-                      ><span i18n="@@endBoundary">End boundary</span
-                      ><input name="packagingEnd" type="date" [(ngModel)]="packagingEnd"
-                    /></label>
-                  }
-                  @if (packagingPrecision === 'range' || packagingPrecision === 'approximate') {
-                    <label
-                      ><span i18n="@@displayText">Display text</span
-                      ><input name="packagingDisplay" [(ngModel)]="packagingDisplay"
-                    /></label>
-                  }
+                    ><span i18n="@@seller">Seller</span
+                    ><input name="packagingSeller" [(ngModel)]="packagingSeller" /></label
+                  ><label
+                    ><span i18n="@@source">Source</span
+                    ><input name="packagingSource" [(ngModel)]="packagingSource"
+                  /></label>
                 </div>
-              </fieldset>
-              <div class="fields">
+                <div class="money">
+                  <label
+                    ><span i18n="@@price">Price</span
+                    ><input
+                      name="packagingPrice"
+                      inputmode="decimal"
+                      [(ngModel)]="packagingPrice" /></label
+                  ><label
+                    ><span i18n="@@currency">Currency</span
+                    ><input name="packagingCurrency" maxlength="3" [(ngModel)]="packagingCurrency"
+                  /></label>
+                </div>
                 <label
-                  ><span i18n="@@seller">Seller</span
-                  ><input name="packagingSeller" [(ngModel)]="packagingSeller" /></label
-                ><label
-                  ><span i18n="@@source">Source</span
-                  ><input name="packagingSource" [(ngModel)]="packagingSource"
-                /></label>
-              </div>
-              <div class="money">
-                <label
-                  ><span i18n="@@price">Price</span
-                  ><input
-                    name="packagingPrice"
-                    inputmode="decimal"
-                    [(ngModel)]="packagingPrice" /></label
-                ><label
-                  ><span i18n="@@currency">Currency</span
-                  ><input name="packagingCurrency" maxlength="3" [(ngModel)]="packagingCurrency"
-                /></label>
-              </div>
-              <label
-                ><span i18n="@@notes">Notes</span
-                ><textarea name="packagingNotes" [(ngModel)]="packagingNotes"></textarea></label
-              ><button class="primary" type="submit" [disabled]="saving()" i18n="@@savePackaging">
-                Save packaging
-              </button>
-            </form>
+                  ><span i18n="@@notes">Notes</span
+                  ><textarea name="packagingNotes" [(ngModel)]="packagingNotes"></textarea></label
+                ><button class="primary" type="submit" [disabled]="saving()" i18n="@@savePackaging">
+                  Save packaging
+                </button>
+              </form>
+            </details>
           </div>
           @if (definitions().length) {
-            <form class="panel stack-form" (ngSubmit)="saveCharacteristics()">
-              <h3 i18n="@@itemCharacteristicsTitle">Characteristics</h3>
-              <div class="fields">
-                @for (definition of definitions(); track definition.id) {
-                  @if (definition.is_active) {
-                    <div class="characteristic-field">
-                      <span [id]="'characteristic-' + definition.id">{{ definition.name }}</span>
-                      @switch (definition.value_type) {
-                        @case ('boolean') {
-                          <select
-                            [ngModel]="values()[definition.id]"
-                            (ngModelChange)="setValue(definition.id, $event)"
-                            [name]="definition.id"
-                            [attr.aria-labelledby]="'characteristic-' + definition.id"
-                          >
-                            <option [ngValue]="undefined" i18n="@@notRecorded">Not recorded</option>
-                            <option [ngValue]="true" i18n="@@yes">Yes</option>
-                            <option [ngValue]="false" i18n="@@no">No</option>
-                          </select>
+            <details class="edit-disclosure">
+              <summary>
+                <span i18n="@@itemCharacteristicsTitle">Characteristics</span>
+                <small i18n="@@optionalSection">Optional section</small>
+              </summary>
+              <form class="panel stack-form" (ngSubmit)="saveCharacteristics()">
+                <h3 class="sr-only" i18n="@@itemCharacteristicsTitle">Characteristics</h3>
+                <div class="fields">
+                  @for (definition of definitions(); track definition.id) {
+                    @if (definition.is_active) {
+                      <div class="characteristic-field">
+                        <span [id]="'characteristic-' + definition.id">{{ definition.name }}</span>
+                        @switch (definition.value_type) {
+                          @case ('boolean') {
+                            <select
+                              [ngModel]="values()[definition.id]"
+                              (ngModelChange)="setValue(definition.id, $event)"
+                              [name]="definition.id"
+                              [attr.aria-labelledby]="'characteristic-' + definition.id"
+                            >
+                              <option [ngValue]="undefined" i18n="@@notRecorded">
+                                Not recorded
+                              </option>
+                              <option [ngValue]="true" i18n="@@yes">Yes</option>
+                              <option [ngValue]="false" i18n="@@no">No</option>
+                            </select>
+                          }
+                          @case ('select') {
+                            <select
+                              [ngModel]="values()[definition.id]"
+                              (ngModelChange)="setValue(definition.id, $event)"
+                              [name]="definition.id"
+                              [attr.aria-labelledby]="'characteristic-' + definition.id"
+                            >
+                              <option value="" i18n="@@notRecorded">Not recorded</option>
+                              @for (option of definition.options || []; track option) {
+                                <option [value]="option">{{ option }}</option>
+                              }
+                            </select>
+                          }
+                          @case ('multi_select') {
+                            <span class="checks">
+                              @for (option of definition.options || []; track option) {
+                                <label
+                                  ><input
+                                    type="checkbox"
+                                    [checked]="multiChecked(definition.id, option)"
+                                    (change)="
+                                      toggleMulti(
+                                        definition.id,
+                                        option,
+                                        $any($event.target).checked
+                                      )
+                                    "
+                                  />{{ option }}</label
+                                >
+                              }
+                            </span>
+                          }
+                          @case ('date') {
+                            <input
+                              type="date"
+                              [ngModel]="values()[definition.id]"
+                              (ngModelChange)="setValue(definition.id, $event)"
+                              [name]="definition.id"
+                              [attr.aria-labelledby]="'characteristic-' + definition.id"
+                            />
+                          }
+                          @default {
+                            <input
+                              type="text"
+                              [ngModel]="values()[definition.id]"
+                              (ngModelChange)="setValue(definition.id, $event)"
+                              [name]="definition.id"
+                              [attr.aria-labelledby]="'characteristic-' + definition.id"
+                            />
+                          }
                         }
-                        @case ('select') {
-                          <select
-                            [ngModel]="values()[definition.id]"
-                            (ngModelChange)="setValue(definition.id, $event)"
-                            [name]="definition.id"
-                            [attr.aria-labelledby]="'characteristic-' + definition.id"
-                          >
-                            <option value="" i18n="@@notRecorded">Not recorded</option>
-                            @for (option of definition.options || []; track option) {
-                              <option [value]="option">{{ option }}</option>
-                            }
-                          </select>
-                        }
-                        @case ('multi_select') {
-                          <span class="checks">
-                            @for (option of definition.options || []; track option) {
-                              <label
-                                ><input
-                                  type="checkbox"
-                                  [checked]="multiChecked(definition.id, option)"
-                                  (change)="
-                                    toggleMulti(definition.id, option, $any($event.target).checked)
-                                  "
-                                />{{ option }}</label
-                              >
-                            }
-                          </span>
-                        }
-                        @case ('date') {
-                          <input
-                            type="date"
-                            [ngModel]="values()[definition.id]"
-                            (ngModelChange)="setValue(definition.id, $event)"
-                            [name]="definition.id"
-                            [attr.aria-labelledby]="'characteristic-' + definition.id"
-                          />
-                        }
-                        @default {
-                          <input
-                            type="text"
-                            [ngModel]="values()[definition.id]"
-                            (ngModelChange)="setValue(definition.id, $event)"
-                            [name]="definition.id"
-                            [attr.aria-labelledby]="'characteristic-' + definition.id"
-                          />
-                        }
-                      }
-                    </div>
+                      </div>
+                    }
                   }
-                }
-              </div>
-              <button
-                class="primary"
-                type="submit"
-                [disabled]="saving()"
-                i18n="@@saveCharacteristics"
-              >
-                Save characteristics
-              </button>
-            </form>
+                </div>
+                <button
+                  class="primary"
+                  type="submit"
+                  [disabled]="saving()"
+                  i18n="@@saveCharacteristics"
+                >
+                  Save characteristics
+                </button>
+              </form>
+            </details>
           }
         </section>
       }
@@ -1029,7 +1077,13 @@
 
     @if (dialog()) {
       <div class="dialog-backdrop">
-        <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <section
+          appDialogFocus
+          class="dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialog-title"
+        >
           <div class="dialog-heading">
             <h2 id="dialog-title">
               @switch (dialog()) {

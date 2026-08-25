@@ -45,7 +45,7 @@ p {
 }
 .collection-summary {
   align-items: center;
-  background: #f3f6fb;
+  background: #fff;
   border-radius: 0.8rem;
   justify-content: space-between;
   padding: 1rem;
@@ -90,6 +90,8 @@ button {
   min-height: 5.5rem;
   padding: 0.65rem;
   text-decoration: none;
+  background: #fff;
+  box-shadow: 0 0.45rem 1.2rem rgb(23 49 88 / 5%);
 }
 .result img,
 .placeholder {

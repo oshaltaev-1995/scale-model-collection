@@ -31,11 +31,22 @@ p {
 }
 .primary {
   background: #163f76;
+  border-color: #163f76;
   color: white;
 }
 button,
 a {
   min-height: 2.75rem;
+}
+button {
+  background: #fff;
+  border: 1px solid #aebbd0;
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-navy-800);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  padding: 0.6rem 0.85rem;
 }
 .state-tabs {
   display: flex;
@@ -48,7 +59,7 @@ a {
 }
 .filters {
   align-items: end;
-  background: #f3f6fb;
+  background: #fff;
   border-radius: 0.8rem;
   display: grid;
   gap: 0.75rem;
@@ -80,6 +91,7 @@ textarea {
   border-radius: 0.8rem;
   box-shadow: 0 7px 20px #1731580d;
   padding: 1rem;
+  position: relative;
 }
 .wishlist-card h2 {
   font-size: 1.08rem;
@@ -95,6 +107,10 @@ textarea {
 .priority.high {
   background: #ffe3cd;
   color: #8b3d00;
+}
+.priority.low {
+  background: #f0f2f5;
+  color: #586578;
 }
 dl {
   display: grid;
@@ -122,6 +138,44 @@ dd {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
+}
+.actions .primary {
+  flex: 1;
+}
+.card-action-menu {
+  position: relative;
+}
+.card-action-menu summary {
+  align-content: center;
+  border: 1px solid #aebbd0;
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-navy-800);
+  cursor: pointer;
+  font-weight: 800;
+  height: 2.75rem;
+  list-style: none;
+  min-width: 2.75rem;
+  text-align: center;
+}
+.card-action-menu summary::-webkit-details-marker {
+  display: none;
+}
+.card-action-menu > div {
+  background: #fff;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.7rem;
+  bottom: calc(100% + 0.4rem);
+  box-shadow: var(--smc-shadow);
+  display: grid;
+  min-width: 12rem;
+  padding: 0.35rem;
+  position: absolute;
+  right: 0;
+  z-index: 5;
+}
+.card-action-menu > div button {
+  border: 0;
+  text-align: left;
 }
 .actions a {
   align-content: center;
@@ -203,6 +257,12 @@ dd {
   }
   .wishlist-grid {
     grid-template-columns: 1fr;
+  }
+  .actions {
+    align-items: stretch;
+  }
+  .actions .primary {
+    min-width: 0;
   }
   .dialog footer {
     align-items: stretch;

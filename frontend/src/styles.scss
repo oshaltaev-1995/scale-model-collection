@@ -1,3 +1,33 @@
+:root {
+  --smc-navy-950: #0f2b55;
+  --smc-navy-800: #173f75;
+  --smc-blue-700: #245b9e;
+  --smc-blue-100: #e5eefb;
+  --smc-canvas: #edf2f8;
+  --smc-surface: #ffffff;
+  --smc-surface-subtle: #f6f8fb;
+  --smc-text: #172238;
+  --smc-muted: #60708a;
+  --smc-border: #d5deea;
+  --smc-danger: #982c36;
+  --smc-danger-surface: #fff0f1;
+  --smc-private-surface: #fff7dc;
+  --smc-private-border: #ead58f;
+  --smc-focus: #f0a726;
+  --smc-radius-sm: 0.6rem;
+  --smc-radius-md: 0.85rem;
+  --smc-radius-lg: 1.1rem;
+  --smc-shadow: 0 0.75rem 2rem rgb(23 49 88 / 8%);
+  --smc-control-height: 2.75rem;
+  --smc-content-width: 78rem;
+  --smc-space-1: 0.25rem;
+  --smc-space-2: 0.5rem;
+  --smc-space-3: 0.75rem;
+  --smc-space-4: 1rem;
+  --smc-space-5: 1.5rem;
+  --smc-space-6: 2rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -15,8 +45,8 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at top, #f7f9fc, #e9eef7);
-  color: #172238;
+  background: var(--smc-canvas);
+  color: var(--smc-text);
   margin: 0;
 }
 
@@ -31,6 +61,87 @@ a {
   overflow: hidden;
   position: absolute;
   width: 1px;
+}
+
+.ui-eyebrow {
+  color: var(--smc-blue-700);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  margin: 0 0 var(--smc-space-2);
+  text-transform: uppercase;
+}
+
+.ui-page-header {
+  align-items: end;
+  display: flex;
+  gap: var(--smc-space-4);
+  justify-content: space-between;
+}
+
+.ui-page-header h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.ui-page-header p:last-child {
+  color: var(--smc-muted);
+  line-height: 1.55;
+  margin-bottom: 0;
+  max-width: 48rem;
+}
+
+.ui-surface {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--smc-radius-lg);
+  box-shadow: var(--smc-shadow);
+}
+
+.ui-empty-state {
+  background: rgb(255 255 255 / 72%);
+  border: 1px dashed #aebed4;
+  border-radius: var(--smc-radius-md);
+  padding: var(--smc-space-6);
+  text-align: center;
+}
+
+.ui-tabs {
+  display: flex;
+  gap: var(--smc-space-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ui-tabs button {
+  flex: 0 0 auto;
+}
+
+.ui-tabs button[aria-current='true'],
+.ui-tabs button[aria-selected='true'],
+.ui-tabs button[aria-pressed='true'] {
+  background: var(--smc-blue-100);
+  border-color: #5c82ba;
+  color: var(--smc-navy-800);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--smc-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 46rem) {
+  .ui-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
 
 /* Shared form and surface primitives for the two densest workspaces. Keeping these
@@ -56,13 +167,23 @@ app-item-page select,
 app-item-page textarea,
 app-item-page button,
 app-transfers-page input,
-app-transfers-page select {
+app-transfers-page select,
+app-transfers-page textarea,
+app-transfers-page button {
   border: 1px solid #b9c5d6;
   border-radius: 0.6rem;
   font: inherit;
   min-height: 2.75rem;
   padding: 0.65rem;
   width: 100%;
+}
+
+app-transfers-page button {
+  background: #fff;
+  color: var(--smc-navy-800);
+  cursor: pointer;
+  font-weight: 750;
+  width: auto;
 }
 
 app-item-page button {

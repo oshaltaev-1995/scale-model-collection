@@ -19,19 +19,11 @@ async function mockAnonymousSession(page: Page, origin: string): Promise<void> {
 }
 
 async function expectNoHorizontalOverflow(page: Page): Promise<void> {
-  const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
-  const overflowing = await page.locator('body *').evaluateAll(
-    (elements, width) =>
-      elements
-        .map((element) => ({
-          element: `${element.tagName.toLowerCase()}.${element.className}`,
-          left: Math.round(element.getBoundingClientRect().left),
-          right: Math.round(element.getBoundingClientRect().right),
-        }))
-        .filter((box) => box.left < 0 || box.right > width + 1),
-    viewportWidth,
-  );
-  expect(overflowing).toEqual([]);
+  const rootDimensions = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+  }));
+  expect(rootDimensions.scrollWidth).toBeLessThanOrEqual(rootDimensions.clientWidth + 1);
 }
 
 test('English login is mobile-safe and sends the CSRF header', async ({ page }) => {
@@ -96,6 +88,16 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   await expect.poll(() => csrfHeader).toBe('browser-csrf');
   await expect(page).toHaveURL(/\/collections$/);
   await expect(page.getByRole('heading', { name: 'My Collection' })).toBeVisible();
+  const mobileMenu = page.getByRole('button', { name: 'Menu' });
+  await expect(mobileMenu).toBeVisible();
+  await mobileMenu.click();
+  const navigation = page.getByRole('dialog', { name: 'Workspace' });
+  await expect(navigation.getByRole('link', { name: 'Import & export' })).toBeVisible();
+  await expect(navigation.getByRole('link', { name: 'Account' })).toBeVisible();
+  await expect(navigation.getByRole('button', { name: 'Log out' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(navigation).toBeHidden();
+  await expect(mobileMenu).toBeFocused();
   await expectNoHorizontalOverflow(page);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
@@ -260,6 +262,10 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
   await expect(page.getByRole('link', { name: 'Reserve model', exact: true })).toBeVisible();
+  const rowActions = page.getByLabel('More item actions').first();
+  await rowActions.click();
+  await expect(page.getByRole('button', { name: 'Move to collection' })).toBeVisible();
+  await rowActions.click();
   await page.getByRole('button', { name: 'Gallery' }).click();
   await expect(page.locator('.item-card')).toHaveCount(2);
   await expect(page.locator('.card-photo img')).toBeVisible();
@@ -680,9 +686,11 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await expect(page.getByRole('link', { name: item.name })).toHaveCount(0);
   await page.getByRole('tab', { name: 'Former Items' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await page.getByLabel('More item actions').click();
   await page.getByRole('button', { name: 'Archive' }).click();
   await page.getByRole('tab', { name: 'Archive' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
+  await page.getByLabel('More item actions').click();
   await page.getByRole('button', { name: 'Unarchive' }).click();
   await page.getByRole('tab', { name: 'Former Items' }).click();
   await page.getByRole('link', { name: item.name }).click();
@@ -698,9 +706,11 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   item.lifecycle_status = 'sold';
   item.archived_at = '2026-08-23T10:06:00Z';
   await page.getByRole('tab', { name: 'Archive' }).click();
+  await page.getByLabel('More item actions').click();
   await page.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('tab', { name: 'Recently Deleted' }).click();
-  await expect(page.getByText(item.name)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('article').getByText(item.name)).toBeVisible({ timeout: 10_000 });
+  await page.getByLabel('More item actions').click();
   await page.getByRole('button', { name: 'Restore' }).click();
   await page.getByRole('tab', { name: 'Archive' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();

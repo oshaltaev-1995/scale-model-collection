@@ -148,6 +148,7 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByText('310 EUR')).toBeVisible();
   await expect(page.getByText('2,400 RUB')).toBeVisible();
   await expect(page.getByText('My Collection · Buses')).toBeVisible();
+  await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(7);
   await page.getByLabel('Scope').selectOption('collection');
   await expect(page.getByText(/Showing:\s*My Collection/)).toBeVisible();
   expect(requests.at(-1)?.searchParams.get('collection_id')).toBe(collectionId);

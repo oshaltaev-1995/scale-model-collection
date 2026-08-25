@@ -1,34 +1,80 @@
 :host {
-  width: min(100%, 42rem);
+  display: block;
+  width: min(100%, 76rem);
+}
+.account-workspace {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+.account-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .account-card {
-  background: rgb(255 255 255 / 96%);
-  border: 1px solid #d8dfeb;
-  border-radius: 1.25rem;
-  box-shadow: 0 1.5rem 4rem rgb(31 47 78 / 12%);
-  padding: clamp(1.5rem, 6vw, 3.5rem);
+  padding: clamp(1rem, 3vw, 1.5rem);
 }
-.eyebrow {
-  color: #355fa8;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.account-card h2 {
+  margin-top: 0;
 }
-h1 {
-  font-size: clamp(1.85rem, 8vw, 3rem);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-.collection-proof {
-  background: #eef3fb;
-  border-radius: 0.8rem;
+.account-card dl {
   display: grid;
-  gap: 0.35rem;
-  margin: 1.5rem 0;
-  padding: 1rem;
+  gap: 0.75rem;
+  margin: 0;
 }
-.scope-note {
-  color: #526079;
-  line-height: 1.6;
+.account-card dl div {
+  display: grid;
+  gap: 0.2rem;
+}
+.account-card dt {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+}
+.account-card dd {
+  font-weight: 750;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.collection-name {
+  display: block;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.secondary-link {
+  color: var(--smc-navy-800);
+  font-weight: 750;
+  min-height: 2.75rem;
+  place-content: center;
+}
+.security-card {
+  grid-column: 1 / -1;
+}
+.security-card p {
+  color: var(--smc-muted);
+  max-width: 48rem;
+}
+.danger-action {
+  background: var(--smc-danger-surface);
+  border: 1px solid #d58a91;
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-danger);
+  font: inherit;
+  font-weight: 750;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+}
+.account-error {
+  background: var(--smc-danger-surface);
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-danger);
+  padding: 0.75rem;
+}
+@media (max-width: 42rem) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+  .security-card {
+    grid-column: auto;
+  }
 }

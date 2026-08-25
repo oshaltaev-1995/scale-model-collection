@@ -5823,6 +5823,18 @@
           <context context-type="linenumber">259</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="openNavigation" datatype="html"><source>Menu</source></trans-unit>
+      <trans-unit id="closeNavigation" datatype="html"><source>Close navigation</source></trans-unit>
+      <trans-unit id="navigationTitle" datatype="html"><source>Navigate</source></trans-unit>
+      <trans-unit id="descriptionPrivateNotes" datatype="html"><source>Description &amp; private notes</source></trans-unit>
+      <trans-unit id="savedSeparately" datatype="html"><source>Saved separately</source></trans-unit>
+      <trans-unit id="optionalSection" datatype="html"><source>Optional section</source></trans-unit>
+      <trans-unit id="moreWishlistActions" datatype="html"><source>More Wishlist actions</source></trans-unit>
+      <trans-unit id="accountHeading" datatype="html"><source>Account</source></trans-unit>
+      <trans-unit id="profileSection" datatype="html"><source>Profile</source></trans-unit>
+      <trans-unit id="accountSecurity" datatype="html"><source>Security</source></trans-unit>
+      <trans-unit id="logoutAllHelp" datatype="html"><source>If a device is lost or unfamiliar, end every active session and sign in again.</source></trans-unit>
+      <trans-unit id="logoutAllDevices" datatype="html"><source>Log out all devices</source></trans-unit>
     </body>
   </file>
 </xliff>

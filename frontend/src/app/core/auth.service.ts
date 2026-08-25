@@ -109,6 +109,15 @@ export class AuthService {
     );
   }
 
+  logoutAll(): Observable<StatusResponse> {
+    return this.http.post<StatusResponse>(`${this.apiBase}/auth/logout-all`, {}).pipe(
+      tap(() => {
+        this.user.set(null);
+        void this.router.navigate(['/login']);
+      }),
+    );
+  }
+
   handleError(error: unknown): string {
     const code =
       error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import zipfile
 from collections.abc import Sequence
@@ -23,17 +24,116 @@ _CELL_ELEMENT = re.compile(rb'<c\b[^>]*\br="([A-Z]{1,4})([1-9][0-9]*)"[^>]*>.*?<
 _DANGEROUS_XML = re.compile(rb"<!\s*(?:DOCTYPE|ENTITY)\b", re.I)
 _EXTERNAL_RELATIONSHIP = re.compile(rb'TargetMode\s*=\s*["\']External["\']', re.I)
 _WORKSHEET_NAME = re.compile(r"^xl/worksheets/sheet([1-9][0-9]*)\.xml$")
-_YEAR = re.compile(r"^(?P<year>1[0-9]{3}|20[0-9]{2}|21[0-9]{2})$")
-_MONTH_YEAR = re.compile(r"^(?P<month>0?[1-9]|1[0-2])[./-](?P<year>[12][0-9]{3})$")
+_YEAR_VALUE = r"(?:1[0-9]{3}|20[0-9]{2}|21[0-9]{2})"
+_SINGLE_YEAR_SUFFIX = r"(?:\s*(?:г(?:од(?:а)?)?\.{0,2}|year))?"
+_RANGE_YEAR_SUFFIX = r"(?:\s*(?:гг\.{0,2}|years?))?"
+_ANY_YEAR_SUFFIX = r"(?:\s*(?:г(?:од(?:а)?)?\.{0,2}|гг\.{0,2}|years?))?"
+_YEAR = re.compile(rf"^(?P<year>{_YEAR_VALUE}){_SINGLE_YEAR_SUFFIX}$", re.I)
+_MONTH_YEAR = re.compile(
+    rf"^(?P<month>0?[1-9]|1[0-2])[./-](?P<year>[12][0-9]{{3}})"
+    rf"{_SINGLE_YEAR_SUFFIX}$",
+    re.I,
+)
 _DAY_MONTH_YEAR = re.compile(
     r"^(?P<day>0?[1-9]|[12][0-9]|3[01])[./-](?P<month>0?[1-9]|1[0-2])"
     r"[./-](?P<year>[12][0-9]{3})$"
 )
 _YEAR_RANGE = re.compile(
-    r"^(?P<start>1[0-9]{3}|20[0-9]{2}|21[0-9]{2})\s*[-–—]\s*"
-    r"(?P<end>1[0-9]{3}|20[0-9]{2}|21[0-9]{2})$"
+    rf"^(?P<start>{_YEAR_VALUE})\s*[-–—/]\s*(?P<end>{_YEAR_VALUE})"
+    rf"{_RANGE_YEAR_SUFFIX}$",
+    re.I,
 )
-_APPROXIMATE = re.compile(r"(?:^|\s)(?:около|примерно|приблизительно|approx\.?|circa|c\.)", re.I)
+_MONTH_YEAR_RANGE = re.compile(
+    r"^(?P<start_month>0?[1-9]|1[0-2])[./-](?P<start_year>[12][0-9]{3})"
+    r"\s*(?:[-–—]|to)\s*"
+    rf"(?P<end_month>0?[1-9]|1[0-2])[./-](?P<end_year>[12][0-9]{{3}})"
+    rf"{_ANY_YEAR_SUFFIX}$",
+    re.I,
+)
+_MONTH_NAMES = {
+    "январь": 1,
+    "января": 1,
+    "февраль": 2,
+    "февраля": 2,
+    "март": 3,
+    "марта": 3,
+    "апрель": 4,
+    "апреля": 4,
+    "май": 5,
+    "мая": 5,
+    "июнь": 6,
+    "июня": 6,
+    "июль": 7,
+    "июля": 7,
+    "август": 8,
+    "августа": 8,
+    "сентябрь": 9,
+    "сентября": 9,
+    "октябрь": 10,
+    "октября": 10,
+    "ноябрь": 11,
+    "ноября": 11,
+    "декабрь": 12,
+    "декабря": 12,
+    "january": 1,
+    "jan": 1,
+    "february": 2,
+    "feb": 2,
+    "march": 3,
+    "mar": 3,
+    "april": 4,
+    "apr": 4,
+    "may": 5,
+    "june": 6,
+    "jun": 6,
+    "july": 7,
+    "jul": 7,
+    "august": 8,
+    "aug": 8,
+    "september": 9,
+    "sep": 9,
+    "sept": 9,
+    "october": 10,
+    "oct": 10,
+    "november": 11,
+    "nov": 11,
+    "december": 12,
+    "dec": 12,
+}
+_MONTH_NAME_VALUE = "|".join(sorted(map(re.escape, _MONTH_NAMES), key=len, reverse=True))
+_NAMED_MONTH_YEAR = re.compile(
+    rf"^(?P<month>{_MONTH_NAME_VALUE})\s+(?P<year>{_YEAR_VALUE})"
+    rf"{_SINGLE_YEAR_SUFFIX}$",
+    re.I,
+)
+_NAMED_MONTH_SAME_MONTH_YEAR_RANGE = re.compile(
+    rf"^(?P<month>{_MONTH_NAME_VALUE})\s+(?P<start>{_YEAR_VALUE})\s*/\s*"
+    rf"(?P<end>{_YEAR_VALUE}){_ANY_YEAR_SUFFIX}$",
+    re.I,
+)
+_NAMED_MONTH_YEAR_RANGE = re.compile(
+    rf"^(?P<start_month>{_MONTH_NAME_VALUE})\s+(?P<start_year>{_YEAR_VALUE})"
+    rf"{_SINGLE_YEAR_SUFFIX}\s*(?:[-–—]|to)\s*"
+    rf"(?P<end_month>{_MONTH_NAME_VALUE})\s+(?P<end_year>{_YEAR_VALUE})"
+    rf"{_SINGLE_YEAR_SUFFIX}$",
+    re.I,
+)
+_APPROXIMATE_YEAR_PART = re.compile(
+    rf"^(?P<part>начало|середина|конец|early|beginning|start|mid(?:dle)?|late|end)\s+"
+    rf"(?P<year>{_YEAR_VALUE}){_SINGLE_YEAR_SUFFIX}$",
+    re.I,
+)
+_APPROXIMATE_DECADE_PART = re.compile(
+    r"^(?P<part>начало|середина|конец|early|beginning|start|mid(?:dle)?|late|end)\s+"
+    r"(?P<decade>(?:1[0-9]{2}|20[0-9])0)\s*-?х\s*(?:гг\.{0,2})?$",
+    re.I,
+)
+_APPROXIMATE_YEAR = re.compile(
+    rf"^(?:около|примерно|приблизительно|approx\.?|circa|c\.|[~≈])\s*"
+    rf"(?P<start>{_YEAR_VALUE})(?:\s*[-–—/]\s*(?P<end>{_YEAR_VALUE}))?"
+    rf"{_ANY_YEAR_SUFFIX}$",
+    re.I,
+)
 _CURRENCY = re.compile(r"^[A-Z]{3}$")
 _ALLOWED_CONDITIONS = {
     "mint",
@@ -398,6 +498,38 @@ def _decimal(value: object, field: str, issues: list[dict[str, object]]) -> str 
     return format(number, "f")
 
 
+def _month_boundaries(year: int, month: int) -> tuple[date, date]:
+    start = date(year, month, 1)
+    next_month = date(year + (month == 12), 1 if month == 12 else month + 1, 1)
+    return start, date.fromordinal(next_month.toordinal() - 1)
+
+
+def _date_result(
+    start: date | None,
+    end: date | None,
+    precision: str,
+    display: str,
+) -> dict[str, object]:
+    return {
+        "start": start.isoformat() if start else None,
+        "end": end.isoformat() if end else None,
+        "precision": precision,
+        "display_text": display,
+    }
+
+
+def _approximate_result(
+    *,
+    start: date,
+    end: date,
+    display: str,
+    field: str,
+    issues: list[dict[str, object]],
+) -> dict[str, object]:
+    issues.append(_issue("APPROXIMATE_DATE_PRESERVED", field=field))
+    return _date_result(start, end, "approximate", display)
+
+
 def _historical_date(
     value: object, field: str, issues: list[dict[str, object]]
 ) -> dict[str, object] | None:
@@ -408,6 +540,14 @@ def _historical_date(
     if isinstance(value, date):
         iso = value.isoformat()
         return {"start": iso, "end": iso, "precision": "exact_day", "display_text": iso}
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        numeric_value = float(value)
+        numeric_year = int(numeric_value) if math.isfinite(numeric_value) else 0
+        if numeric_value.is_integer() and 1000 <= numeric_year <= 2199:
+            display = str(numeric_year)
+            return _date_result(
+                date(numeric_year, 1, 1), date(numeric_year, 12, 31), "year", display
+            )
     display = str(value).strip()
     if display.casefold() in {"unknown", "неизвестно", "неизв.", "?"}:
         return {"start": None, "end": None, "precision": "unknown", "display_text": display}
@@ -416,12 +556,7 @@ def _historical_date(
     except ValueError:
         exact = None
     if exact is not None:
-        return {
-            "start": exact.isoformat(),
-            "end": exact.isoformat(),
-            "precision": "exact_day",
-            "display_text": display,
-        }
+        return _date_result(exact, exact, "exact_day", display)
     if match := _DAY_MONTH_YEAR.match(display):
         try:
             exact = date(
@@ -430,51 +565,80 @@ def _historical_date(
         except ValueError:
             pass
         else:
-            return {
-                "start": exact.isoformat(),
-                "end": exact.isoformat(),
-                "precision": "exact_day",
-                "display_text": display,
-            }
+            return _date_result(exact, exact, "exact_day", display)
+    if match := _NAMED_MONTH_SAME_MONTH_YEAR_RANGE.match(display):
+        month = _MONTH_NAMES[match.group("month").casefold()]
+        start_year, end_year = int(match.group("start")), int(match.group("end"))
+        if end_year >= start_year:
+            start, _ = _month_boundaries(start_year, month)
+            _, end = _month_boundaries(end_year, month)
+            return _date_result(start, end, "range", display)
+    if match := _NAMED_MONTH_YEAR_RANGE.match(display):
+        start_month = _MONTH_NAMES[match.group("start_month").casefold()]
+        end_month = _MONTH_NAMES[match.group("end_month").casefold()]
+        start_year, end_year = int(match.group("start_year")), int(match.group("end_year"))
+        start, _ = _month_boundaries(start_year, start_month)
+        _, end = _month_boundaries(end_year, end_month)
+        if end >= start:
+            return _date_result(start, end, "range", display)
+    if match := _MONTH_YEAR_RANGE.match(display):
+        start_year, end_year = int(match.group("start_year")), int(match.group("end_year"))
+        start_month, end_month = int(match.group("start_month")), int(match.group("end_month"))
+        start, _ = _month_boundaries(start_year, start_month)
+        _, end = _month_boundaries(end_year, end_month)
+        if end >= start:
+            return _date_result(start, end, "range", display)
+    if match := _NAMED_MONTH_YEAR.match(display):
+        year = int(match.group("year"))
+        month = _MONTH_NAMES[match.group("month").casefold()]
+        start, end = _month_boundaries(year, month)
+        return _date_result(start, end, "month", display)
     if match := _MONTH_YEAR.match(display):
         year, month = int(match.group("year")), int(match.group("month"))
-        start = date(year, month, 1)
-        end = date(year + (month == 12), 1 if month == 12 else month + 1, 1)
-        end = date.fromordinal(end.toordinal() - 1)
-        return {
-            "start": start.isoformat(),
-            "end": end.isoformat(),
-            "precision": "month",
-            "display_text": display,
-        }
+        start, end = _month_boundaries(year, month)
+        return _date_result(start, end, "month", display)
     if match := _YEAR.match(display):
         year = int(match.group("year"))
-        return {
-            "start": f"{year:04d}-01-01",
-            "end": f"{year:04d}-12-31",
-            "precision": "year",
-            "display_text": display,
-        }
+        return _date_result(date(year, 1, 1), date(year, 12, 31), "year", display)
     if match := _YEAR_RANGE.match(display):
         start_year, end_year = int(match.group("start")), int(match.group("end"))
         if end_year >= start_year:
-            return {
-                "start": f"{start_year:04d}-01-01",
-                "end": f"{end_year:04d}-12-31",
-                "precision": "range",
-                "display_text": display,
-            }
-    if _APPROXIMATE.search(display) or display.startswith(("~", "≈")):
-        years = re.findall(r"(?:1[0-9]{3}|20[0-9]{2}|21[0-9]{2})", display)
-        approximate_start = f"{years[0]}-01-01" if years else None
-        approximate_end = f"{years[-1]}-12-31" if years else None
-        issues.append(_issue("APPROXIMATE_DATE_PRESERVED", field=field))
-        return {
-            "start": approximate_start,
-            "end": approximate_end,
-            "precision": "approximate",
-            "display_text": display,
-        }
+            return _date_result(date(start_year, 1, 1), date(end_year, 12, 31), "range", display)
+    if match := _APPROXIMATE_YEAR_PART.match(display):
+        year = int(match.group("year"))
+        part = match.group("part").casefold()
+        if part in {"начало", "early", "beginning", "start"}:
+            start, end = date(year, 1, 1), date(year, 4, 30)
+        elif part in {"середина", "mid", "middle"}:
+            start, end = date(year, 5, 1), date(year, 8, 31)
+        else:
+            start, end = date(year, 9, 1), date(year, 12, 31)
+        return _approximate_result(
+            start=start, end=end, display=display, field=field, issues=issues
+        )
+    if match := _APPROXIMATE_DECADE_PART.match(display):
+        decade = int(match.group("decade"))
+        part = match.group("part").casefold()
+        if part in {"начало", "early", "beginning", "start"}:
+            start, end = date(decade, 1, 1), date(decade + 2, 12, 31)
+        elif part in {"середина", "mid", "middle"}:
+            start, end = date(decade + 3, 1, 1), date(decade + 6, 12, 31)
+        else:
+            start, end = date(decade + 7, 1, 1), date(decade + 9, 12, 31)
+        return _approximate_result(
+            start=start, end=end, display=display, field=field, issues=issues
+        )
+    if match := _APPROXIMATE_YEAR.match(display):
+        start_year = int(match.group("start"))
+        end_year = int(match.group("end") or start_year)
+        if end_year >= start_year:
+            return _approximate_result(
+                start=date(start_year, 1, 1),
+                end=date(end_year, 12, 31),
+                display=display,
+                field=field,
+                issues=issues,
+            )
     issues.append(_issue("DATE_UNRECOGNISED", field=field, blocking=True))
     return None
 

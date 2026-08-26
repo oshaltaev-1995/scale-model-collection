@@ -10,6 +10,7 @@ from scale_model_collection.config import Settings
 from scale_model_collection.portable_export import _write_workbook
 from scale_model_collection.xlsx_import import (
     WorkbookRejected,
+    _historical_date,
     build_preview,
     inspect_workbook,
 )
@@ -132,6 +133,95 @@ def test_header_selection_dates_duplicates_and_formula_are_explicit(
     assert any(issue["code"] == "APPROXIMATE_DATE_PRESERVED" for issue in preview.rows[0].issues)
     assert preview.summary["warning"] == 1
     assert preview.summary["skipped"] == 1
+
+
+@pytest.mark.parametrize(
+    ("source", "start", "end", "precision"),
+    [
+        ("март 2001 г.", "2001-03-01", "2001-03-31", "month"),
+        ("March 2001", "2001-03-01", "2001-03-31", "month"),
+        ("03/2001", "2001-03-01", "2001-03-31", "month"),
+        ("2001 год", "2001-01-01", "2001-12-31", "year"),
+        ("2002 г..", "2002-01-01", "2002-12-31", "year"),
+        (2001.0, "2001-01-01", "2001-12-31", "year"),
+        ("1999–2001 гг.", "1999-01-01", "2001-12-31", "range"),
+        ("1999/2001", "1999-01-01", "2001-12-31", "range"),
+        ("март 1999/2001 г.", "1999-03-01", "2001-03-31", "range"),
+        ("03/1999–04/2001", "1999-03-01", "2001-04-30", "range"),
+        ("March 1999 to April 2001", "1999-03-01", "2001-04-30", "range"),
+    ],
+)
+def test_historical_date_localized_exact_periods(
+    source: object, start: str, end: str, precision: str
+) -> None:
+    issues: list[dict[str, object]] = []
+
+    result = _historical_date(source, "item.production_date", issues)
+
+    assert result == {
+        "start": start,
+        "end": end,
+        "precision": precision,
+        "display_text": str(int(source)) if isinstance(source, float) else str(source).strip(),
+    }
+    assert issues == []
+
+
+@pytest.mark.parametrize(
+    ("source", "start", "end"),
+    [
+        ("начало 2001 г.", "2001-01-01", "2001-04-30"),
+        ("середина 2001 г.", "2001-05-01", "2001-08-31"),
+        ("конец 2001 г.", "2001-09-01", "2001-12-31"),
+        ("early 2001", "2001-01-01", "2001-04-30"),
+        ("beginning 2001", "2001-01-01", "2001-04-30"),
+        ("mid 2001", "2001-05-01", "2001-08-31"),
+        ("late 2001", "2001-09-01", "2001-12-31"),
+        ("середина 1990-х гг.", "1993-01-01", "1996-12-31"),
+        ("середина 1980х гг.", "1983-01-01", "1986-12-31"),
+        ("~2001 г.", "2001-01-01", "2001-12-31"),
+        ("approx. 1999-2001", "1999-01-01", "2001-12-31"),
+    ],
+)
+def test_historical_date_approximate_periods(source: str, start: str, end: str) -> None:
+    issues: list[dict[str, object]] = []
+
+    result = _historical_date(source, "item.production_date", issues)
+
+    assert result == {
+        "start": start,
+        "end": end,
+        "precision": "approximate",
+        "display_text": source,
+    }
+    assert issues == [
+        {
+            "code": "APPROXIMATE_DATE_PRESERVED",
+            "blocking": False,
+            "field": "item.production_date",
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "spring 2001",
+        "2001/12",
+        "март 2001/1999 г.",
+        "approximately someday",
+        "31.02.2001",
+        "2001 г...",
+        "Репринт",
+        float("nan"),
+        float("inf"),
+    ],
+)
+def test_historical_date_ambiguous_or_invalid_values_fail_closed(source: object) -> None:
+    issues: list[dict[str, object]] = []
+
+    assert _historical_date(source, "packaging.date", issues) is None
+    assert issues == [{"code": "DATE_UNRECOGNISED", "blocking": True, "field": "packaging.date"}]
 
 
 def test_active_external_content_is_rejected(tmp_path: Path, settings: Settings) -> None:

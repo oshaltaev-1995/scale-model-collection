@@ -20,7 +20,25 @@
           </div>
           <div>
             <dt i18n="@@languageLabel">Language</dt>
-            <dd>{{ user.preferred_locale.toUpperCase() }}</dd>
+            <dd class="account-language">
+              <a
+                [href]="locale.url('en')"
+                lang="en"
+                hreflang="en"
+                [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+                (click)="changeLocale($event, 'en')"
+                >English</a
+              >
+              <span aria-hidden="true">/</span>
+              <a
+                [href]="locale.url('ru')"
+                lang="ru"
+                hreflang="ru"
+                [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+                (click)="changeLocale($event, 'ru')"
+                >Русский</a
+              >
+            </dd>
           </div>
           <div>
             <dt i18n="@@currencyLabel">Preferred currency</dt>

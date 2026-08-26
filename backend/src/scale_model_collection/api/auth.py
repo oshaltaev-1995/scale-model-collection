@@ -75,6 +75,10 @@ class StatusResponse(BaseModel):
     code: str
 
 
+class LocaleRequest(BaseModel):
+    preferred_locale: Literal["en", "ru"]
+
+
 class UserResponse(BaseModel):
     id: UUID
     email: str
@@ -374,6 +378,24 @@ async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
         default_collection_id=collection.id,
         default_collection_name=collection.name,
     )
+
+
+@router.patch("/me/locale", response_model=StatusResponse)
+async def update_locale(
+    payload: LocaleRequest, request: Request, session: DBSession, auth: UnsafeAuth
+) -> StatusResponse:
+    auth.user.preferred_locale = payload.preferred_locale
+    audit(
+        session,
+        action="account.locale_changed",
+        target_user_id=auth.user.id,
+        resource_type="user",
+        resource_id=auth.user.id,
+        request_id=_request_id(request),
+        actor_user_id=auth.user.id,
+    )
+    await session.commit()
+    return StatusResponse(code="AUTH_LOCALE_UPDATED")
 
 
 @router.post(

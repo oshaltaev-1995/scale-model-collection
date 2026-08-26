@@ -3,6 +3,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { of } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { LocaleService } from '../core/locale.service';
 import { AuthPage } from './auth-page';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
@@ -22,6 +23,10 @@ async function render(mode: AuthMode, token = ''): Promise<ComponentFixture<Auth
     providers: [
       provideRouter([]),
       { provide: AuthService, useValue: auth },
+      {
+        provide: LocaleService,
+        useValue: { current: 'en', updatePreference: () => of(true) },
+      },
       {
         provide: ActivatedRoute,
         useValue: {

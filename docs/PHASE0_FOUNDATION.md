@@ -52,7 +52,9 @@ Phase 1-approved session/CSRF values and future provider-neutral S3/email settin
 
 Unit tests inject a controlled database boundary so liveness and error behavior remain deterministic. Integration tests require real PostgreSQL in CI and exercise connectivity plus owner-scoped retrieval with two synthetic owners. The cross-owner request returns 404, establishing the pattern future private-resource repositories and APIs must repeat.
 
-The Playwright smoke suite uses a representative phone profile and independently serves the EN and RU Angular configurations. It checks translated content, document locale, and horizontal viewport fit.
+The Playwright smoke suite uses a representative phone profile and serves both Angular locale
+trees through one isolated same-origin gateway under `/en` and `/ru`. It checks translated
+content, document locale, locale-route behaviour, and horizontal viewport fit.
 
 ## Database and migrations
 

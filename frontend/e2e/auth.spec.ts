@@ -19,6 +19,45 @@ async function mockAnonymousSession(page: Page, origin: string): Promise<void> {
   });
 }
 
+test('root locale chooser prefers an authenticated account and otherwise remembers a guest', async ({
+  page,
+}) => {
+  const gateway = new URL(englishOrigin).origin;
+  await page.context().addCookies([{ name: 'smc-locale', value: 'en', url: gateway }]);
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'owner-root-locale',
+        email: 'root-locale@example.test',
+        preferred_locale: 'ru',
+        preferred_currency: 'RUB',
+        status: 'active',
+        default_collection_id: 'collection-root-locale',
+        default_collection_name: 'Моя коллекция',
+      }),
+    }),
+  );
+
+  await page.goto(gateway);
+  await expect(page).toHaveURL(`${russianOrigin}/home`);
+
+  await page.unroute('**/api/v1/auth/me');
+  await page.context().clearCookies();
+  await page.context().addCookies([{ name: 'smc-locale', value: 'ru', url: gateway }]);
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+
+  await page.goto(gateway);
+  await expect(page).toHaveURL(`${russianOrigin}/login`);
+});
+
 async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   const rootDimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
@@ -129,7 +168,7 @@ test('verification link preserves its token and posts to the verification endpoi
   await expect(page.getByText('Email verified. You can now sign in.')).toBeVisible();
 });
 
-test('Russian local reset link resolves at the router root and preserves its token', async ({
+test('Russian local reset link resolves at its locale mount and preserves its token', async ({
   page,
 }) => {
   const origin = russianOrigin;
@@ -378,6 +417,120 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await page.getByRole('tab', { name: 'История' }).click();
   await expect(page.getByRole('heading', { name: 'История' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Добавить событие' }).first()).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+});
+
+test('locale switching preserves an item deep link, query state and user-entered data', async ({
+  page,
+}) => {
+  const itemId = 'item-locale-preservation';
+  const collectionId = 'collection-locale-preservation';
+  const item = {
+    id: itemId,
+    collection_id: collectionId,
+    name: 'Москвич 427',
+    lifecycle_status: 'owned',
+    holding_role: 'collection',
+    vehicle_type: null,
+    prototype_brand: null,
+    prototype_model: null,
+    model_manufacturer: 'Московский завод масштабных моделей',
+    model_number: 'A2',
+    article_number: 'АРТ-427',
+    series: null,
+    scale: '1:43',
+    colour: 'Тёмно-зелёный',
+    production_date: null,
+    condition: 'excellent',
+    category_id: null,
+    description: 'Пользовательское описание остаётся без перевода.',
+    private_notes: 'Личная заметка коллекционера.',
+    archived_at: null,
+    deleted_at: null,
+    purge_after: null,
+  };
+  await page
+    .context()
+    .addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: russianOrigin }]);
+  await page.route('**/api/v1/auth/csrf', async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+  );
+  await page.route('**/api/v1/auth/me', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'owner-locale',
+        email: 'locale@example.com',
+        preferred_locale: 'ru',
+        preferred_currency: 'RUB',
+        status: 'active',
+        default_collection_id: collectionId,
+        default_collection_name: 'Моя коллекция',
+      }),
+    }),
+  );
+  let updatedLocale = '';
+  await page.route('**/api/v1/auth/me/locale', async (route) => {
+    updatedLocale = String(
+      (route.request().postDataJSON() as { preferred_locale: string }).preferred_locale,
+    );
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"code":"AUTH_LOCALE_UPDATED"}',
+    });
+  });
+  await page.route(`**/api/v1/items/${itemId}`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
+  );
+  for (const path of [
+    `**/api/v1/items/${itemId}/characteristics`,
+    `**/api/v1/items/${itemId}/valuations`,
+    `**/api/v1/items/${itemId}/dispositions`,
+    `**/api/v1/items/${itemId}/custom-events`,
+    `**/api/v1/items/${itemId}/timeline`,
+    `**/api/v1/items/${itemId}/media`,
+    '**/api/v1/collections/*/categories',
+    '**/api/v1/collections/*/characteristics',
+  ]) {
+    await page.route(path, async (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+  }
+  for (const path of [
+    `**/api/v1/items/${itemId}/acquisition`,
+    `**/api/v1/items/${itemId}/packaging`,
+  ]) {
+    await page.route(path, async (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+    );
+  }
+
+  await page.goto(`${russianOrigin}/items/${itemId}?tab=history`);
+  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}\\?tab=history$`));
+  await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'История' })).toHaveAttribute('aria-selected', 'true');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Меню' }).click();
+  await page.getByRole('link', { name: 'EN', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/en/items/${itemId}\\?tab=history$`));
+  await expect.poll(() => updatedLocale).toBe('en');
+  await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'History' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('tab', { name: 'Overview' }).click();
+  await expect(page.getByText(item.description)).toBeVisible();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: 'RU', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}\\?tab=overview$`));
+  await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Основные сведения' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByText(item.description)).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
@@ -663,8 +816,8 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   }
   await page.getByRole('tab', { name: 'History' }).click();
   const history = page.getByRole('tabpanel');
-  await expect(history.locator('strong').filter({ hasText: '125.00 EUR' })).toBeVisible();
-  const newestValuation = history.locator('article').filter({ hasText: '150.00 EUR' });
+  await expect(history.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
+  const newestValuation = history.locator('article').filter({ hasText: '150 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
 
   await page.getByRole('button', { name: 'Add event', exact: true }).first().click();
@@ -862,7 +1015,7 @@ test('private photo upload processes into a responsive item gallery', async ({ p
     uploaded = true;
     await route.fulfill({
       status: 204,
-      headers: { 'access-control-allow-origin': origin },
+      headers: { 'access-control-allow-origin': new URL(origin).origin },
       body: '',
     });
   });

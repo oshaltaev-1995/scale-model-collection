@@ -50,10 +50,8 @@
       <trans-unit id="accountTitle" datatype="html"><source>You are securely signed in</source><target state="final">Вы вошли в защищённый аккаунт</target></trans-unit>
       <trans-unit id="accountEmail" datatype="html"><source>Email:</source><target state="final">Электронная почта:</target></trans-unit>
       <trans-unit id="defaultCollectionLabel" datatype="html"><source>Default collection</source><target state="final">Коллекция по умолчанию</target></trans-unit>
-      <trans-unit id="phaseOneScope" datatype="html"><source>Phase 1 confirms onboarding and the tenant boundary. Collection management begins in the next reviewed phase.</source><target state="final">Этап 1 подтверждает регистрацию и изоляцию пользователей. Управление коллекцией начнётся на следующем согласованном этапе.</target></trans-unit>
       <trans-unit id="sessionChecking" datatype="html"><source>Checking your secure session…</source><target state="final">Проверяем защищённый сеанс…</target></trans-unit>
       <trans-unit id="returnLogin" datatype="html"><source>Return to sign in</source><target state="final">Вернуться ко входу</target></trans-unit>
-      <trans-unit id="defaultCollectionName" datatype="html"><source>My Collection</source><target state="final">Моя коллекция</target></trans-unit>
       <trans-unit id="verificationGeneric" datatype="html"><source>If the account is eligible, a new email is on its way.</source><target state="final">Если аккаунт подходит, новое письмо уже отправляется.</target></trans-unit>
       <trans-unit id="registrationAccepted" datatype="html"><source>Check your email to finish registration.</source><target state="final">Проверьте почту, чтобы завершить регистрацию.</target></trans-unit>
       <trans-unit id="verificationComplete" datatype="html"><source>Email verified. You can now sign in.</source><target state="final">Почта подтверждена. Теперь можно войти.</target></trans-unit>
@@ -106,7 +104,6 @@
       <trans-unit id="characteristicNamePlaceholder" datatype="html"><source>Characteristic name</source><target state="final">Название характеристики</target></trans-unit>
       <trans-unit id="characteristicOptionsPlaceholder" datatype="html"><source>Options, separated by commas</source><target state="final">Варианты через запятую</target></trans-unit>
       <trans-unit id="addCharacteristic" datatype="html"><source>Add characteristic</source><target state="final">Добавить характеристику</target></trans-unit>
-      <trans-unit id="holdingRoleTabs" datatype="html"><source>Holding role</source><target state="final">Роль хранения</target></trans-unit>
       <trans-unit id="currentCollection" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
       <trans-unit id="duplicates" datatype="html"><source>Duplicates</source><target state="final">Дубликаты</target></trans-unit>
       <trans-unit id="searchItems" datatype="html"><source>Search items</source><target state="final">Поиск моделей</target></trans-unit>
@@ -140,7 +137,6 @@
       <trans-unit id="backCollections" datatype="html"><source>← Collections</source><target state="final">← Коллекции</target></trans-unit>
       <trans-unit id="personalItem" datatype="html"><source>Personal physical item</source><target state="final">Личный физический экземпляр</target></trans-unit>
       <trans-unit id="overviewTitle" datatype="html"><source>Overview</source><target state="final">Основные сведения</target></trans-unit>
-      <trans-unit id="overviewHelp" datatype="html"><source>Only name and collection are required. Unknown details can remain blank.</source><target state="final">Обязательны только название и коллекция. Неизвестные сведения можно не заполнять.</target></trans-unit>
       <trans-unit id="overviewItemName" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
       <trans-unit id="vehicleType" datatype="html"><source>Vehicle type</source><target state="final">Тип транспорта</target></trans-unit>
       <trans-unit id="prototypeBrand" datatype="html"><source>Prototype brand</source><target state="final">Марка прототипа</target></trans-unit>
@@ -160,14 +156,12 @@
       <trans-unit id="displayText" datatype="html"><source>Display text</source><target state="final">Отображаемый текст</target></trans-unit>
       <trans-unit id="description" datatype="html"><source>Description</source><target state="final">Описание</target></trans-unit>
       <trans-unit id="privateNotes" datatype="html"><source>Private notes</source><target state="final">Личные заметки</target></trans-unit>
-      <trans-unit id="saveOverview" datatype="html"><source>Save overview</source><target state="final">Сохранить основные сведения</target></trans-unit>
       <trans-unit id="itemCharacteristicsTitle" datatype="html"><source>Characteristics</source><target state="final">Характеристики</target></trans-unit>
       <trans-unit id="noCharacteristics" datatype="html"><source>No custom characteristics are defined for this collection.</source><target state="final">Для этой коллекции нет пользовательских характеристик.</target></trans-unit>
       <trans-unit id="saveCharacteristics" datatype="html"><source>Save characteristics</source><target state="final">Сохранить характеристики</target></trans-unit>
       <trans-unit id="acquisitionTitle" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
       <trans-unit id="saveAcquisition" datatype="html"><source>Save acquisition</source><target state="final">Сохранить приобретение</target></trans-unit>
       <trans-unit id="packagingTitle" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
-      <trans-unit id="packagingSemantics" datatype="html"><source>No record means not recorded. “None” means explicitly absent.</source><target state="final">Нет записи — сведения не указаны. «Нет» означает, что упаковка отсутствует.</target></trans-unit>
       <trans-unit id="savePackaging" datatype="html"><source>Save packaging</source><target state="final">Сохранить упаковку</target></trans-unit>
       <trans-unit id="loadingItem" datatype="html"><source>Loading item…</source><target state="final">Загружаем модель…</target></trans-unit>
       <trans-unit id="collectionsTitle" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
@@ -246,8 +240,6 @@
       <trans-unit id="itemSections" datatype="html"><source>Item sections</source><target state="final">Разделы предмета</target></trans-unit>
       <trans-unit id="valuationsTitle" datatype="html"><source>Valuations</source><target state="final">Оценки стоимости</target></trans-unit>
       <trans-unit id="historyTitle" datatype="html"><source>History</source><target state="final">История</target></trans-unit>
-      <trans-unit id="valuationsHelp" datatype="html"><source> Valuations remain historical. Current values are selected separately for each currency. </source><target state="final"> Оценки сохраняются в истории. Текущая оценка выбирается отдельно для каждой валюты. </target></trans-unit>
-      <trans-unit id="correctingValuation" datatype="html"><source> Creating a corrected replacement valuation. </source><target state="final"> Создаётся исправленная оценка взамен прежней. </target></trans-unit>
       <trans-unit id="valuationAmount" datatype="html"><source>Amount</source><target state="final">Сумма</target></trans-unit>
       <trans-unit id="valuationDate" datatype="html"><source>Valuation date</source><target state="final">Дата оценки</target></trans-unit>
       <trans-unit id="valuationSource" datatype="html"><source>Valuation source</source><target state="final">Источник оценки</target></trans-unit>
@@ -258,9 +250,7 @@
       <trans-unit id="currentValuation" datatype="html"><source>Current valuation</source><target state="final">Текущая оценка</target></trans-unit>
       <trans-unit id="correct" datatype="html"><source> Correct </source><target state="final"> Исправить </target></trans-unit>
       <trans-unit id="void" datatype="html"><source>Void</source><target state="final">Аннулировать</target></trans-unit>
-      <trans-unit id="recordDisposition" datatype="html"><source>Record disposition</source><target state="final">Зафиксировать выбытие</target></trans-unit>
       <trans-unit id="dispositionSeparateHelp" datatype="html"><source> This ends active ownership but does not archive the item. It will remain in Former Items. </source><target state="final"> Это завершит активное владение, но не архивирует предмет. Он останется в разделе «Бывшие предметы». </target></trans-unit>
-      <trans-unit id="dispositionType" datatype="html"><source>Action</source><target state="final">Действие</target></trans-unit>
       <trans-unit id="dispositionSale" datatype="html"><source>Sale</source><target state="final">Продажа</target></trans-unit>
       <trans-unit id="dispositionExchange" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
       <trans-unit id="dispositionGift" datatype="html"><source>Gift</source><target state="final">Дарение</target></trans-unit>
@@ -270,13 +260,11 @@
       <trans-unit id="counterparty" datatype="html"><source>Counterparty</source><target state="final">Контрагент</target></trans-unit>
       <trans-unit id="channel" datatype="html"><source>Channel</source><target state="final">Канал</target></trans-unit>
       <trans-unit id="confirmDisposition" datatype="html"><source> Review and confirm disposition </source><target state="final"> Проверить и подтвердить выбытие </target></trans-unit>
-      <trans-unit id="dispositionHistory" datatype="html"><source>Disposition</source><target state="final">Выбытие</target></trans-unit>
       <trans-unit id="voided" datatype="html"><source>Voided</source><target state="final">Аннулировано</target></trans-unit>
       <trans-unit id="voidReason" datatype="html"><source>Reason for correction</source><target state="final">Причина исправления</target></trans-unit>
       <trans-unit id="voidDisposition" datatype="html"><source> Void disposition and restore ownership </source><target state="final"> Аннулировать выбытие и восстановить владение </target></trans-unit>
       <trans-unit id="timelineAuthorityHelp" datatype="html"><source> This timeline is assembled from authoritative acquisition, packaging, valuation, disposition, and collector-event records. </source><target state="final"> Эта хронология составлена из основных записей о приобретении, упаковке, оценках, выбытии и событиях коллекционера. </target></trans-unit>
       <trans-unit id="emptyTimeline" datatype="html"><source>No history has been recorded yet.</source><target state="final">История пока не записана.</target></trans-unit>
-      <trans-unit id="customEventTitle" datatype="html"><source>Collector event</source><target state="final">Событие коллекционера</target></trans-unit>
       <trans-unit id="eventType" datatype="html"><source>Event type</source><target state="final">Тип события</target></trans-unit>
       <trans-unit id="eventRestoration" datatype="html"><source>Restoration</source><target state="final">Реставрация</target></trans-unit>
       <trans-unit id="eventRepair" datatype="html"><source>Repair</source><target state="final">Ремонт</target></trans-unit>
@@ -289,8 +277,6 @@
       <trans-unit id="eventTitleOptional" datatype="html"><source>Title (optional)</source><target state="final">Название (необязательно)</target></trans-unit>
       <trans-unit id="saveEventChanges" datatype="html"><source>Save event changes</source><target state="final">Сохранить изменения события</target></trans-unit>
       <trans-unit id="addHistoryEvent" datatype="html"><source>Add history event</source><target state="final">Добавить событие истории</target></trans-unit>
-      <trans-unit id="edit" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
-      <trans-unit id="remove" datatype="html"><source> Remove </source><target state="final"> Удалить </target></trans-unit>
       <trans-unit id="valuationSaved" datatype="html"><source>Valuation saved.</source><target state="final">Оценка сохранена.</target></trans-unit>
       <trans-unit id="valuationSaveError" datatype="html"><source>Could not save valuation.</source><target state="final">Не удалось сохранить оценку.</target></trans-unit>
       <trans-unit id="valuationVoidReason" datatype="html"><source>Why is this valuation incorrect?</source><target state="final">Почему эта оценка неверна?</target></trans-unit>
@@ -344,7 +330,6 @@
       <trans-unit id="mediaProcessingFailed" datatype="html"><source>Photo processing failed. You can remove it and try again.</source><target state="final">Не удалось обработать фотографию. Удалите её и повторите попытку.</target></trans-unit>
       <trans-unit id="mediaReady" datatype="html"><source>Ready</source><target state="final">Готово</target></trans-unit>
       <trans-unit id="mediaProcessing" datatype="html"><source>Processing</source><target state="final">Обработка</target></trans-unit>
-      <trans-unit id="mediaPrivateEyebrow" datatype="html"><source>Private media</source><target state="final">Личные медиафайлы</target></trans-unit>
       <trans-unit id="mediaPhotosTitle" datatype="html"><source>Item photos</source><target state="final">Фотографии модели</target></trans-unit>
       <trans-unit id="mediaNoPhoto" datatype="html"><source>No private photo yet</source><target state="final">Личных фотографий пока нет</target></trans-unit>
       <trans-unit id="mediaPrivateHelp" datatype="html"><source>Originals stay private and are retained for portable export. Optimised copies are used in the gallery.</source><target state="final">Оригиналы остаются личными и сохраняются для переносимого экспорта. В галерее используются оптимизированные копии.</target></trans-unit>
@@ -725,6 +710,10 @@
       <trans-unit id="noPhoto" datatype="html"><source>No photo</source><target state="final">Нет фото</target></trans-unit>
       <trans-unit id="activeFilters" datatype="html"><source>Active filters</source><target state="final">Активные фильтры</target></trans-unit>
       <trans-unit id="clearFilters" datatype="html"><source> Clear filters </source><target state="final"> Сбросить фильтры </target></trans-unit>
+      <trans-unit id="unknownValue" datatype="html"><source>Unknown value</source><target state="final">Неизвестное значение</target></trans-unit>
+      <trans-unit id="unknownStatus" datatype="html"><source>Unknown status</source><target state="final">Неизвестный статус</target></trans-unit>
+      <trans-unit id="unknownImportIssue" datatype="html"><source>Unrecognised import issue</source><target state="final">Неизвестная проблема импорта</target></trans-unit>
+      <trans-unit id="unknownTransferError" datatype="html"><source>Import or export could not be completed.</source><target state="final">Не удалось выполнить импорт или экспорт.</target></trans-unit>
     </body>
   </file>
 </xliff>

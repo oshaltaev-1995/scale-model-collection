@@ -731,14 +731,14 @@
                   <small><span i18n="@@source">Source</span>: {{ acquired.source }}</small>
                 }
                 @if (acquired.price && acquired.currency) {
-                  <small>{{ acquired.price }} {{ acquired.currency }}</small>
+                  <small>{{ money(acquired.price, acquired.currency) }}</small>
                 }
               </article>
             }
             @for (valuation of currentValuations(); track valuation.currency) {
               <article class="info-card">
                 <span i18n="@@currentValuation">Current valuation</span
-                ><strong>{{ valuation.amount }} {{ valuation.currency }}</strong
+                ><strong>{{ money(valuation.amount, valuation.currency) }}</strong
                 ><small>{{ dateLabel(valuation.date) }}</small>
               </article>
             }
@@ -897,7 +897,7 @@
                   <p>{{ entry.notes }}</p>
                 }
                 @if (entry.amount && entry.currency) {
-                  <p>{{ entry.amount }} {{ entry.currency }}</p>
+                  <p>{{ money(entry.amount, entry.currency) }}</p>
                 }
               </li>
             } @empty {
@@ -910,7 +910,7 @@
               @for (valuation of valuations(); track valuation.id) {
                 <article>
                   <div>
-                    <strong>{{ valuation.amount }} {{ valuation.currency }}</strong
+                    <strong>{{ money(valuation.amount, valuation.currency) }}</strong
                     ><span>{{ dateLabel(valuation.date) }}</span>
                     @if (valuation.is_current) {
                       <span class="badge" i18n="@@currentValuationBadge">Current</span>

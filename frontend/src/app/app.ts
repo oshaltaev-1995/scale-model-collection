@@ -2,6 +2,7 @@ import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthService } from './core/auth.service';
+import { AppLocale, LocaleService } from './core/locale.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 
 @Component({
@@ -12,6 +13,7 @@ import { DialogFocusDirective } from './ui/dialog-focus.directive';
 })
 export class App implements OnInit {
   protected readonly auth = inject(AuthService);
+  protected readonly locale = inject(LocaleService);
   protected readonly mobileMenuOpen = signal(false);
 
   ngOnInit(): void {
@@ -21,6 +23,10 @@ export class App implements OnInit {
   protected logout(): void {
     this.closeMobileMenu(false);
     this.auth.logout().subscribe();
+  }
+
+  protected changeLocale(event: Event, locale: AppLocale): void {
+    this.locale.switch(event, locale, Boolean(this.auth.user()));
   }
 
   protected openMobileMenu(): void {

@@ -36,6 +36,11 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+.account-language {
+  align-items: baseline;
+  display: flex;
+  gap: 0.35rem;
+}
 .collection-name {
   display: block;
   font-size: 1.25rem;

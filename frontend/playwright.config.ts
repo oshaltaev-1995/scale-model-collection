@@ -1,15 +1,20 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const englishOrigin = process.env['SMC_E2E_ORIGIN'] ?? 'http://127.0.0.1:14300';
-const russianOrigin = process.env['SMC_E2E_RU_ORIGIN'] ?? 'http://127.0.0.1:14301';
+const englishOrigin = process.env['SMC_E2E_ORIGIN'] ?? 'http://127.0.0.1:14300/en';
+const russianOrigin = process.env['SMC_E2E_RU_ORIGIN'] ?? 'http://127.0.0.1:14300/ru';
 const backendTarget = process.env['SMC_E2E_BACKEND_PROXY_TARGET'] ?? 'http://127.0.0.1:18100';
 
-function localPort(origin: string): number {
+function gateway(origin: string): URL {
   const parsed = new URL(origin);
   if (parsed.protocol !== 'http:' || parsed.hostname !== '127.0.0.1' || !parsed.port) {
     throw new Error('Playwright origins must use explicit 127.0.0.1 HTTP ports');
   }
-  return Number(parsed.port);
+  return new URL(parsed.origin);
+}
+
+const gatewayOrigin = gateway(englishOrigin);
+if (gateway(russianOrigin).origin !== gatewayOrigin.origin) {
+  throw new Error('English and Russian Playwright origins must use the same localized gateway');
 }
 
 export default defineConfig({
@@ -28,26 +33,10 @@ export default defineConfig({
       use: { ...devices['Pixel 7'] },
     },
   ],
-  webServer: [
-    ...(process.env['SMC_E2E_LOCALE'] !== 'ru'
-      ? [
-          {
-            command: `env SMC_BACKEND_PROXY_TARGET=${backendTarget} npx ng serve --configuration development --host 127.0.0.1 --port ${localPort(englishOrigin)}`,
-            url: englishOrigin,
-            reuseExistingServer: false,
-            timeout: 120_000,
-          },
-        ]
-      : []),
-    ...(process.env['SMC_E2E_LOCALE'] !== 'en'
-      ? [
-          {
-            command: `env SMC_BACKEND_PROXY_TARGET=${backendTarget} npx ng serve --configuration ru --host 127.0.0.1 --port ${localPort(russianOrigin)}`,
-            url: russianOrigin,
-            reuseExistingServer: false,
-            timeout: 120_000,
-          },
-        ]
-      : []),
-  ],
+  webServer: {
+    command: `env SMC_BACKEND_PROXY_TARGET=${backendTarget} SMC_LOCALIZED_HOST=127.0.0.1 SMC_LOCALIZED_PORT=${gatewayOrigin.port} SMC_LOCALIZED_WATCH=false node tools/localized-dev-server.mjs`,
+    url: `${gatewayOrigin.origin}/en/login`,
+    reuseExistingServer: false,
+    timeout: 180_000,
+  },
 });

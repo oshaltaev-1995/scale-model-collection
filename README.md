@@ -19,7 +19,9 @@ make up
 
 Then open:
 
-- application: <http://localhost:4200>
+- application (locale chooser): <http://localhost:4200>
+- English: <http://localhost:4200/en/>
+- Russian: <http://localhost:4200/ru/>
 - local transactional-mail inbox: <http://localhost:8025>
 
 The API endpoints are:
@@ -66,12 +68,19 @@ npm --prefix frontend ci
 npm --prefix frontend run format:check
 npm --prefix frontend run lint
 npm --prefix frontend test
+npm --prefix frontend run i18n:check
 npm --prefix frontend run build
 npx --prefix frontend playwright install chromium
 make e2e
 ```
 
-For host-side frontend development, `npm --prefix frontend start` proxies `/api` and `/health` to `http://localhost:8000`. Compose overrides the proxy target with the internal backend service name. Playwright uses dedicated loopback ports `14300`/`14301`, never reuses the manual app on `4200`, and points unmocked API requests at the isolated automation backend on `18100`.
+For host-side frontend development, `npm --prefix frontend start` builds both locale trees in
+watch mode, serves `/en/` and `/ru/` on port 4200, and proxies `/api` and `/health` to
+`http://localhost:8000`. Compose overrides the proxy target with the internal backend service
+name. The locale chooser at `/` prefers an authenticated account preference, then the
+`smc-locale` cookie, then the browser language, with EN as the final fallback. Playwright uses the same
+locale paths on its dedicated loopback origin `http://127.0.0.1:14300`, never reuses the manual
+app on `4200`, and points unmocked API requests at the isolated automation backend on `18100`.
 
 Isolation-focused commands:
 

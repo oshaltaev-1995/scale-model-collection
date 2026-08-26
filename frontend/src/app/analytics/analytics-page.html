@@ -107,7 +107,7 @@
         <ul class="ranked-list">
           @for (row of data.acquisitions.by_type; track row.key) {
             <li>
-              <span>{{ row.key }}</span
+              <span>{{ acquisitionTypeLabel(row.key) }}</span
               ><strong>{{ row.count }}</strong>
             </li>
           } @empty {
@@ -143,7 +143,7 @@
         <ul class="ranked-list">
           @for (row of data.dispositions.by_type; track row.key) {
             <li>
-              <span>{{ row.key }}</span
+              <span>{{ dispositionTypeLabel(row.key) }}</span
               ><strong>{{ row.count }}</strong>
             </li>
           } @empty {
@@ -176,7 +176,7 @@
         >
           @for (row of data.acquisitions.by_period; track row.period) {
             <li>
-              <span>{{ row.period }}</span>
+              <span>{{ periodValue(row.period) }}</span>
               <div><i [style.width.%]="percentage(row.count)"></i></div>
               <strong>{{ row.count }}</strong>
             </li>
@@ -268,7 +268,7 @@
             <tbody>
               @for (row of data.valuations.trend; track row.period + row.currency) {
                 <tr>
-                  <th scope="row">{{ row.period }}</th>
+                  <th scope="row">{{ periodValue(row.period) }}</th>
                   <td>{{ row.currency }}</td>
                   <td>{{ amount(row) }}</td>
                 </tr>

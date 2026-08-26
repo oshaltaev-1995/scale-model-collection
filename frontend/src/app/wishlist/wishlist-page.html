@@ -149,7 +149,7 @@
           @if (item.maximum_price !== null) {
             <div>
               <dt i18n="@@maximumPrice">Maximum price</dt>
-              <dd>{{ item.maximum_price }} {{ item.currency }}</dd>
+              <dd>{{ money(item.maximum_price, item.currency) }}</dd>
             </div>
           }
           @if (collectionName(item.target_collection_id); as collection) {

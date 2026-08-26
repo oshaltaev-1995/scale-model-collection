@@ -18,14 +18,14 @@ def _settings(*, en_path: str | None = None, ru_path: str | None = None) -> Sett
     )
 
 
-def test_local_auth_links_use_router_root_for_both_locales() -> None:
-    settings = _settings()
+def test_local_auth_links_use_localized_mounts_for_both_locales() -> None:
+    settings = _settings(en_path="/en", ru_path="/ru")
 
     assert _action_link(settings, "en", "/verify-email", "verify-token") == (
-        "http://localhost:4200/verify-email?token=verify-token"
+        "http://localhost:4200/en/verify-email?token=verify-token"
     )
     assert _action_link(settings, "ru", "/reset-password", "reset-token") == (
-        "http://localhost:4200/reset-password?token=reset-token"
+        "http://localhost:4200/ru/reset-password?token=reset-token"
     )
 
 

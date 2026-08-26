@@ -359,7 +359,7 @@
               </td>
               <td>{{ item.model_manufacturer || '—' }}</td>
               <td>{{ item.scale || '—' }}</td>
-              <td>{{ item.condition || '—' }}</td>
+              <td>{{ conditionLabel(item.condition) }}</td>
               <td>
                 @switch (section()) {
                   @case ('collection') {
@@ -425,7 +425,7 @@
                 <span>{{ item.scale }}</span>
               }
               @if (item.condition) {
-                <span>{{ item.condition }}</span>
+                <span>{{ conditionLabel(item.condition) }}</span>
               }
               @if (section() === 'former' || section() === 'archive') {
                 <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>

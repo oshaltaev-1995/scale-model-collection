@@ -310,7 +310,22 @@ export class CollectionsPage implements OnInit {
       gifted: $localize`:@@lifecycleGifted:Gifted`,
       lost: $localize`:@@lifecycleLost:Lost`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  protected conditionLabel(value: string | null): string {
+    if (!value) return '—';
+    const labels: Record<string, string> = {
+      mint: $localize`:@@conditionMint:Mint`,
+      excellent: $localize`:@@conditionExcellent:Excellent`,
+      good: $localize`:@@conditionGood:Good`,
+      fair: $localize`:@@conditionFair:Fair`,
+      poor: $localize`:@@conditionPoor:Poor`,
+      damaged: $localize`:@@conditionDamaged:Damaged`,
+      unknown: $localize`:@@conditionUnknown:Unknown`,
+      other: $localize`:@@conditionOther:Other`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected emptyTitle(): string {

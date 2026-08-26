@@ -4,8 +4,8 @@ x-backend-environment: &backend-environment
   SMC_ENVIRONMENT: test
   SMC_DATABASE_URL: postgresql+psycopg://smc_test:test-only-password@postgres:5432/${SMC_AUTOMATION_POSTGRES_DB:-smc_automation_test}
   SMC_PUBLIC_APP_URL: ${SMC_AUTOMATION_PUBLIC_APP_URL:-http://127.0.0.1:14300}
-  SMC_PUBLIC_APP_LOCALE_PATH_EN: ""
-  SMC_PUBLIC_APP_LOCALE_PATH_RU: ""
+  SMC_PUBLIC_APP_LOCALE_PATH_EN: /en
+  SMC_PUBLIC_APP_LOCALE_PATH_RU: /ru
   SMC_SESSION_COOKIE_NAME: smc-test-session
   SMC_CSRF_SIGNING_SECRET: automation-only-csrf-signing-secret
   SMC_EMAIL_PROVIDER: smtp

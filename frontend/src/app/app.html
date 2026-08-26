@@ -50,9 +50,23 @@
       </nav>
       <div class="sidebar-footer">
         <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
-          <a href="/" lang="en" hreflang="en">EN</a>
+          <a
+            [href]="locale.url('en')"
+            lang="en"
+            hreflang="en"
+            [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+            (click)="changeLocale($event, 'en')"
+            >EN</a
+          >
           <span aria-hidden="true">/</span>
-          <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+          <a
+            [href]="locale.url('ru')"
+            lang="ru"
+            hreflang="ru"
+            [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+            (click)="changeLocale($event, 'ru')"
+            >RU</a
+          >
         </div>
         <button class="nav-action" type="button" (click)="logout()" i18n="@@navLogout">
           Log out
@@ -151,9 +165,23 @@
         </nav>
         <div class="mobile-drawer-footer">
           <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
-            <a href="/" lang="en" hreflang="en">EN</a>
+            <a
+              [href]="locale.url('en')"
+              lang="en"
+              hreflang="en"
+              [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+              (click)="changeLocale($event, 'en')"
+              >EN</a
+            >
             <span aria-hidden="true">/</span>
-            <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+            <a
+              [href]="locale.url('ru')"
+              lang="ru"
+              hreflang="ru"
+              [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+              (click)="changeLocale($event, 'ru')"
+              >RU</a
+            >
           </div>
           <button class="drawer-logout" type="button" (click)="logout()" i18n="@@navLogout">
             Log out
@@ -171,9 +199,23 @@
     <nav aria-label="Language" i18n-aria-label="Language switcher label">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>
-      <a href="/" lang="en" hreflang="en">EN</a>
+      <a
+        [href]="locale.url('en')"
+        lang="en"
+        hreflang="en"
+        [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+        (click)="changeLocale($event, 'en')"
+        >EN</a
+      >
       <span aria-hidden="true">/</span>
-      <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+      <a
+        [href]="locale.url('ru')"
+        lang="ru"
+        hreflang="ru"
+        [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+        (click)="changeLocale($event, 'ru')"
+        >RU</a
+      >
     </nav>
   </header>
   <main><router-outlet /></main>

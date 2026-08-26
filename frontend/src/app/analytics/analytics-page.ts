@@ -12,6 +12,7 @@ import {
   ValuationScope,
 } from '../core/analytics.service';
 import { CollectionService, CollectionSummary } from '../core/collection.service';
+import { DisplayFormatService } from '../core/display-format.service';
 
 @Component({
   imports: [FormsModule],
@@ -21,6 +22,7 @@ import { CollectionService, CollectionSummary } from '../core/collection.service
 export class AnalyticsPage implements OnInit {
   private readonly analyticsApi = inject(AnalyticsService);
   private readonly collectionApi = inject(CollectionService);
+  private readonly display = inject(DisplayFormatService);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly report = signal<AnalyticsResponse | null>(null);
   protected readonly loading = signal(true);
@@ -72,12 +74,36 @@ export class AnalyticsPage implements OnInit {
   }
 
   protected amount(row: MoneyTotal): string {
-    const value = Number(row.amount);
-    return `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)} ${row.currency}`;
+    return this.display.money(row.amount, row.currency);
+  }
+
+  protected acquisitionTypeLabel(value: string): string {
+    const labels: Record<string, string> = {
+      purchase: $localize`:@@acquisitionPurchase:Purchase`,
+      exchange: $localize`:@@dispositionExchange:Exchange`,
+      gift: $localize`:@@dispositionGift:Gift`,
+      inheritance: $localize`:@@acquisitionInheritance:Inheritance`,
+      other: $localize`:@@eventOther:Other`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  protected dispositionTypeLabel(value: string): string {
+    const labels: Record<string, string> = {
+      sale: $localize`:@@dispositionSale:Sale`,
+      exchange: $localize`:@@dispositionExchange:Exchange`,
+      gift: $localize`:@@dispositionGift:Gift`,
+      lost: $localize`:@@dispositionLost:Loss`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected percentage(value: number): number {
     return Math.max(2, Math.round((value / this.maxAcquisitionCount()) * 100));
+  }
+
+  protected periodValue(value: string): string {
+    return this.display.period(value);
   }
 
   protected top(distribution: Distribution, limit = 8): NamedCount[] {

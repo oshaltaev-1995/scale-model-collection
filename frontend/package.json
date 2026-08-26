@@ -3,12 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --proxy-config proxy.conf.cjs",
-    "start:container": "ng serve --host 0.0.0.0 --poll 1000 --proxy-config proxy.conf.cjs",
-    "build": "ng build --localize",
+    "start": "node tools/localized-dev-server.mjs",
+    "start:container": "node tools/localized-dev-server.mjs",
+    "build": "ng build --localize && node tools/write-localized-root.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "test:e2e": "playwright test",
+    "i18n:check": "node tools/check-i18n.mjs",
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

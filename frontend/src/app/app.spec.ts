@@ -6,6 +6,7 @@ import { vi } from 'vitest';
 
 import { App } from './app';
 import { AuthService } from './core/auth.service';
+import { LocaleService } from './core/locale.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -16,7 +17,14 @@ describe('App', () => {
     };
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), { provide: AuthService, useValue: auth }],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: auth },
+        {
+          provide: LocaleService,
+          useValue: { current: 'en', url: () => '/en/', switch: vi.fn() },
+        },
+      ],
     }).compileComponents();
   });
 

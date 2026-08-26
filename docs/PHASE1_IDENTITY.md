@@ -118,9 +118,9 @@ actual XSRF header emission, authenticated navigation, and absence of auth mater
 `localStorage`/`sessionStorage`.
 
 Email action links use the configured public origin plus an explicit per-locale Angular mount
-path. Local EN/RU development servers use empty mount paths because each serves router paths at
-its own origin root. The standard localised production output uses `/en` and `/ru`; staging and
-production must configure both mount paths to match how those immutable builds are published.
+path. Local development and standard localised production output both use `/en` and `/ru` on one
+same-origin gateway. Staging and production must configure both mount paths to match how those
+immutable builds are published.
 The raw token is URL-encoded only as the `token` query value and is not written to logs.
 
 ## Operations and Configuration

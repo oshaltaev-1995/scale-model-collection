@@ -78,7 +78,9 @@ async def _bootstrap(client: AsyncClient) -> dict[str, str]:
     return {"Origin": ORIGIN, "X-XSRF-TOKEN": csrf, "Content-Type": "application/json"}
 
 
-async def _register(client: AsyncClient, email: str = "owner@example.com") -> dict[str, str]:
+async def _register(
+    client: AsyncClient, email: str = "owner@example.com", locale: str = "en"
+) -> dict[str, str]:
     headers = await _bootstrap(client)
     response = await client.post(
         "/api/v1/auth/register",
@@ -86,7 +88,7 @@ async def _register(client: AsyncClient, email: str = "owner@example.com") -> di
         json={
             "email": email,
             "password": "a secure password for tests",
-            "preferred_locale": "en",
+            "preferred_locale": locale,
             "preferred_currency": "EUR",
         },
     )
@@ -181,6 +183,36 @@ async def test_russian_registration_persists_localized_default_name(
     async with database.sessions() as session:
         collection = (await session.execute(select(Collection))).scalar_one()
     assert collection.name == "Моя коллекция"
+
+
+@pytest.mark.integration
+async def test_authenticated_locale_preference_update_is_csrf_protected_and_persisted(
+    identity_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = identity_context
+    await _register(client)
+    await _verify(client, database, settings)
+    await _login(client)
+
+    rejected = await client.patch("/api/v1/auth/me/locale", json={"preferred_locale": "ru"})
+    assert rejected.status_code == 403
+
+    csrf = client.cookies.get("XSRF-TOKEN")
+    updated = await client.patch(
+        "/api/v1/auth/me/locale",
+        headers={"Origin": ORIGIN, "X-XSRF-TOKEN": csrf, "Content-Type": "application/json"},
+        json={"preferred_locale": "ru"},
+    )
+    assert updated.status_code == 200
+    assert updated.json() == {"code": "AUTH_LOCALE_UPDATED"}
+    assert (await client.get("/api/v1/auth/me")).json()["preferred_locale"] == "ru"
+
+    invalid = await client.patch(
+        "/api/v1/auth/me/locale",
+        headers={"Origin": ORIGIN, "X-XSRF-TOKEN": csrf, "Content-Type": "application/json"},
+        json={"preferred_locale": "de"},
+    )
+    assert invalid.status_code == 422
 
 
 @pytest.mark.integration
@@ -685,7 +717,7 @@ async def test_local_file_verification_link_verifies_and_allows_login(
     link = urlparse(preview["link"])
     token = parse_qs(link.query)["token"][0]
     assert preview["kind"] == "verification"
-    assert link.path == "/verify-email"
+    assert link.path in {"/verify-email", "/en/verify-email"}
     assert token and not token.startswith('"') and not token.endswith('"')
 
     verified = await client.post(
@@ -714,12 +746,17 @@ async def test_local_smtp_verification_and_reset_reach_mailpit(
 
     client, database, settings = identity_context
     assert settings.email_provider == "smtp"
-    recipient = f"mail-flow-{uuid4()}@example.com"
-    headers = await _register(client, recipient)
+    recipients = {
+        "en": f"mail-flow-en-{uuid4()}@example.com",
+        "ru": f"mail-flow-ru-{uuid4()}@example.com",
+    }
+    await _register(client, recipients["en"], "en")
+    headers = await _register(client, recipients["ru"], "ru")
     worker = Worker(database.sessions, settings, SMTPEmailService(settings))
     assert await worker.run_once()
+    assert await worker.run_once()
 
-    async def latest_link(path: str) -> str:
+    async def latest_link(recipient: str, path: str) -> str:
         async with AsyncClient(base_url=mailpit_url) as mailpit:
             for _ in range(20):
                 response = await mailpit.get(
@@ -727,28 +764,32 @@ async def test_local_smtp_verification_and_reset_reach_mailpit(
                 )
                 if response.status_code == 200:
                     links = re.findall(r"http://[^\s]+", response.text)
-                    matches = [link for link in links if urlparse(link).path == path]
+                    matches = [link for link in links if urlparse(link).path.endswith(path)]
                     if matches:
                         return matches[0]
                 await asyncio.sleep(0.1)
         raise AssertionError(f"Mailpit did not receive {path}")
 
-    verification_link = await latest_link("/verify-email")
-    verification_token = parse_qs(urlparse(verification_link).query)["token"][0]
-    verified = await client.post(
-        "/api/v1/auth/verify-email", headers=headers, json={"token": verification_token}
-    )
-    assert verified.status_code == 200
+    for locale, recipient in recipients.items():
+        verification_link = await latest_link(recipient, "/verify-email")
+        assert urlparse(verification_link).path == f"/{locale}/verify-email"
+        verification_token = parse_qs(urlparse(verification_link).query)["token"][0]
+        verified = await client.post(
+            "/api/v1/auth/verify-email", headers=headers, json={"token": verification_token}
+        )
+        assert verified.status_code == 200
 
-    reset_requested = await client.post(
-        "/api/v1/auth/request-password-reset",
-        headers=headers,
-        json={"email": recipient},
-    )
-    assert reset_requested.status_code == 202
-    assert await worker.run_once()
-    reset_link = await latest_link("/reset-password")
-    assert parse_qs(urlparse(reset_link).query)["token"][0]
+    for locale, recipient in recipients.items():
+        reset_requested = await client.post(
+            "/api/v1/auth/request-password-reset",
+            headers=headers,
+            json={"email": recipient},
+        )
+        assert reset_requested.status_code == 202
+        assert await worker.run_once()
+        reset_link = await latest_link(recipient, "/reset-password")
+        assert urlparse(reset_link).path == f"/{locale}/reset-password"
+        assert parse_qs(urlparse(reset_link).query)["token"][0]
 
 
 @pytest.mark.integration

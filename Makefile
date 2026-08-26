@@ -82,7 +82,7 @@ frontend-check:
 	npm --prefix frontend run build
 
 e2e: automation-up
-	SMC_E2E_ORIGIN=http://127.0.0.1:14300 SMC_E2E_RU_ORIGIN=http://127.0.0.1:14301 SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
+	SMC_E2E_ORIGIN=http://127.0.0.1:14300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:14300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
 
 visual-review-up:
 	$(VISUAL_COMPOSE) up --detach --wait postgres garage mailpit
@@ -91,7 +91,7 @@ visual-review-up:
 	$(VISUAL_COMPOSE) up --detach --wait backend worker
 
 visual-review-check: visual-review-up
-	SMC_E2E_ORIGIN=http://127.0.0.1:24300 SMC_E2E_RU_ORIGIN=http://127.0.0.1:24301 SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:28100 npm --prefix frontend run test:e2e
+	SMC_E2E_ORIGIN=http://127.0.0.1:24300/en SMC_E2E_RU_ORIGIN=http://127.0.0.1:24300/ru SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:28100 npm --prefix frontend run test:e2e
 
 visual-review-down:
 	$(VISUAL_COMPOSE) down

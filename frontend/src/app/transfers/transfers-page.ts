@@ -312,7 +312,7 @@ export class TransfersPage implements OnInit {
       failed: $localize`:@@statusFailed:Failed`,
       expired: $localize`:@@statusExpired:Expired`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownStatus:Unknown status`;
   }
 
   protected issueLabel(code: string): string {
@@ -327,7 +327,7 @@ export class TransfersPage implements OnInit {
       DEFAULT_PACKAGING_STATUS_APPLIED: $localize`:@@issuePackagingDefault:Default packaging status was applied.`,
       APPROXIMATE_DATE_PRESERVED: $localize`:@@issueApproximateDate:Approximate date text was preserved.`,
     };
-    return labels[code] ?? code;
+    return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
   }
 
   protected rowStatusLabel(value: ImportPreviewRow['status']): string {
@@ -358,7 +358,9 @@ export class TransfersPage implements OnInit {
       IMPORT_UNSAFE_ARCHIVE: $localize`:@@errorImportUnsafeArchive:The workbook archive structure is unsafe.`,
       EXPORT_ORIGINAL_MISSING: $localize`:@@errorOriginalMissing:An expected original photo is missing; no incomplete export was published.`,
     };
-    return labels[code] ?? code;
+    return (
+      labels[code] ?? $localize`:@@unknownTransferError:Import or export could not be completed.`
+    );
   }
 
   protected formatBytes(value: number | null): string {

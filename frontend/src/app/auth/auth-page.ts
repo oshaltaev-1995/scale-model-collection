@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { LocaleService } from '../core/locale.service';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
@@ -17,6 +18,7 @@ type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 export class AuthPage {
   private readonly auth = inject(AuthService);
   private readonly document = inject(DOCUMENT);
+  private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
@@ -95,7 +97,11 @@ export class AuthPage {
           .login(value.email, value.password)
           .pipe(finalize(() => this.busy.set(false)))
           .subscribe({
-            next: () => void this.router.navigate(['/collections']),
+            next: (user) => {
+              const navigate = () => void this.router.navigate(['/collections']);
+              if (user.preferred_locale === this.locale.current) navigate();
+              else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
+            },
             error: (error: unknown) => this.error.set(this.auth.handleError(error)),
           });
         return;

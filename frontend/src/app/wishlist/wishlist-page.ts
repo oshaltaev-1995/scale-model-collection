@@ -10,6 +10,7 @@ import {
   WishlistPriority,
   WishlistState,
 } from '../core/collection.service';
+import { DisplayFormatService } from '../core/display-format.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
@@ -20,6 +21,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 })
 export class WishlistPage implements OnInit {
   private readonly api = inject(CollectionService);
+  private readonly display = inject(DisplayFormatService);
   private readonly router = inject(Router);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<WishlistItem[]>([]);
@@ -284,6 +286,10 @@ export class WishlistPage implements OnInit {
       normal: $localize`:@@priorityNormal:Normal`,
       high: $localize`:@@priorityHigh:High`,
     }[value];
+  }
+
+  protected money(amount: string | null, currency: string | null): string {
+    return this.display.money(amount, currency);
   }
 
   protected collectionName(id: string | null): string | null {

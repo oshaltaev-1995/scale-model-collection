@@ -1,0 +1,123 @@
+import { spawn } from 'node:child_process';
+import { createReadStream } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
+import { createServer, request as httpRequest } from 'node:http';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const toolsDirectory = dirname(fileURLToPath(import.meta.url));
+const projectDirectory = resolve(toolsDirectory, '..');
+const outputDirectory = resolve(projectDirectory, 'dist/scale-model-collection/browser');
+const host = process.env['SMC_LOCALIZED_HOST'] ?? '0.0.0.0';
+const port = Number(process.env['SMC_LOCALIZED_PORT'] ?? '4200');
+const watch = process.env['SMC_LOCALIZED_WATCH'] !== 'false';
+const backend = new URL(process.env['SMC_BACKEND_PROXY_TARGET'] ?? 'http://localhost:8000');
+const rootDocument = resolve(toolsDirectory, 'locale-root.html');
+const mimeTypes = {
+  '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.ico': 'image/x-icon',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+};
+
+function proxy(req, res) {
+  const upstream = httpRequest(
+    new URL(req.url ?? '/', backend),
+    { method: req.method, headers: { ...req.headers, host: backend.host } },
+    (response) => {
+      res.writeHead(response.statusCode ?? 502, response.headers);
+      response.pipe(res);
+    },
+  );
+  upstream.on('error', () => {
+    if (!res.headersSent) res.writeHead(502, { 'content-type': 'text/plain; charset=utf-8' });
+    res.end('Backend unavailable');
+  });
+  req.pipe(upstream);
+}
+
+async function existingFile(path) {
+  try {
+    return (await stat(path)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+function serveFile(res, path) {
+  res.writeHead(200, {
+    'cache-control': 'no-store',
+    'content-type': mimeTypes[extname(path)] ?? 'application/octet-stream',
+  });
+  createReadStream(path).pipe(res);
+}
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/health')) {
+    proxy(req, res);
+    return;
+  }
+  if (url.pathname === '/') {
+    res.writeHead(200, {
+      'cache-control': 'no-store',
+      'content-type': 'text/html; charset=utf-8',
+    });
+    res.end(await readFile(rootDocument));
+    return;
+  }
+  if (url.pathname === '/en' || url.pathname === '/ru') {
+    res.writeHead(308, { location: `${url.pathname}/${url.search}` });
+    res.end();
+    return;
+  }
+  const match = url.pathname.match(/^\/(en|ru)(?:\/(.*))?$/u);
+  if (!match) {
+    res.writeHead(302, { location: '/' });
+    res.end();
+    return;
+  }
+  const locale = match[1];
+  const relative = decodeURIComponent(match[2] ?? '');
+  const localeDirectory = resolve(outputDirectory, locale);
+  const requested = resolve(localeDirectory, relative || 'index.html');
+  const safe = requested === localeDirectory || requested.startsWith(`${localeDirectory}${sep}`);
+  const candidate =
+    safe && (await existingFile(requested)) ? requested : resolve(localeDirectory, 'index.html');
+  if (!(await existingFile(candidate))) {
+    res.writeHead(503, { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '1' });
+    res.end('Localized frontend is building');
+    return;
+  }
+  serveFile(res, candidate);
+});
+
+const angular = watch
+  ? spawn(
+      resolve(projectDirectory, 'node_modules/.bin/ng'),
+      ['build', '--watch', '--configuration', 'development', '--localize', '--poll', '1000'],
+      { cwd: projectDirectory, env: process.env, stdio: 'inherit' },
+    )
+  : null;
+
+angular?.on('exit', (code) => {
+  if (code && code !== 0) process.exitCode = code;
+  server.close();
+});
+
+server.listen(port, host, () => {
+  console.log(`Localized frontend: http://${host}:${port}/en/ and /ru/`);
+});
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => {
+    angular?.kill(signal);
+    server.close(() => process.exit(0));
+  });
+}

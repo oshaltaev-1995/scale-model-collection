@@ -22,8 +22,8 @@ Container rebuilds and `docker compose up` were not the cause: the dev PostgreSQ
 | Purpose | Compose project/file | Database | Media bucket/volume | Primary ports |
 |---|---|---|---|---|
 | Manual development | `compose.yaml` / `scale-model-collection` | `smc_local` | `smc-private-media`; dev Garage volume | app 4200, API 8000, S3 3900 |
-| Automated backend/E2E | `compose.automation.yaml` / `scale-model-collection-automation` | `smc_automation_test` | `smc-automation-private-media-test`; automation Garage volume | UI 14300/14301, API 18100, S3 13900 |
-| Visual review | `compose.automation.yaml` / `scale-model-collection-visual` | `smc_visual_test` | `smc-visual-private-media-test`; visual Garage volume | UI 24300/24301, API 28100, S3 23900 |
+| Automated backend/E2E | `compose.automation.yaml` / `scale-model-collection-automation` | `smc_automation_test` | `smc-automation-private-media-test`; automation Garage volume | UI 14300 (`/en`, `/ru`), API 18100, S3 13900 |
+| Visual review | `compose.automation.yaml` / `scale-model-collection-visual` | `smc_visual_test` | `smc-visual-private-media-test`; visual Garage volume | UI 24300 (`/en`, `/ru`), API 28100, S3 23900 |
 | CI | ephemeral GitHub runner services | `smc_test` | ephemeral `smc-private-media-test` | runner-local only |
 
 Compose project names give PostgreSQL, Garage, and Mailpit distinct named volumes. Normal `make up`, `make stop`, container recreation, and `docker compose up -d --build` preserve the manual volumes. Automation can reset its own project without addressing a dev volume.
@@ -60,7 +60,9 @@ make visual-review-check # browser checks against the visual-only stack
 make visual-review-down  # stop visual stack; preserve its synthetic data
 ```
 
-Screenshot scripts under `artifacts/ui-review/` must target `http://127.0.0.1:24300` (RU: `24301`) after `make visual-review-up`. They must never seed through `localhost:4200` or use the dev database/bucket.
+Screenshot scripts under `artifacts/ui-review/` must target `http://127.0.0.1:24300/en`
+or `http://127.0.0.1:24300/ru` after `make visual-review-up`. They must never seed through
+`localhost:4200` or use the dev database/bucket.
 
 ## Local mail architecture
 
@@ -84,7 +86,8 @@ The file adapter remains only for deterministic low-level tests that assert encr
 
 1. Start with `make up` and migrate if required.
 2. Register at <http://localhost:4200/register>.
-3. Open <http://localhost:8025> and select the verification email.
+3. Open <http://localhost:8025> and select the verification email. EN links open under `/en/`;
+   RU links open under `/ru/` on the same local application origin.
 4. Click the verification link and sign in.
 5. Use Forgot password; open the reset message in the same inbox and click its link.
 
@@ -109,4 +112,5 @@ Also inspect `docker volume ls`: dev, automation, and visual PostgreSQL/Garage v
 - **Existing `.env` still uses `file`:** update only the local provider/SMTP values from `.env.example`, then recreate the worker with `docker compose up -d --force-recreate worker mailpit`.
 - **A test says “unsafe destructive test target”:** use `make backend-test`; do not bypass the guard or rename the dev database.
 - **Automation port conflict:** override the documented `SMC_AUTOMATION_*_PORT` values while preserving the automation Compose project and `*_test`/`*-test` names.
-- **Visual screenshots show manual data:** stop immediately. Verify the capture origin is `24300`/`24301` and the API target is `28100` before seeding again.
+- **Visual screenshots show manual data:** stop immediately. Verify the capture origin is
+  `24300/en` or `24300/ru` and the API target is `28100` before seeding again.

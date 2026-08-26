@@ -46,13 +46,13 @@ async def test_local_smtp_builds_clickable_verification_and_reset_messages(
         intent_id=uuid4(),
         recipient="collector@example.test",
         locale="en",
-        link="http://127.0.0.1:14300/verify-email?token=secret",
+        link="http://127.0.0.1:14300/en/verify-email?token=secret",
     )
     reset = EmailCommand(
         intent_id=uuid4(),
         recipient="collector@example.test",
         locale="ru",
-        link="http://127.0.0.1:14301/reset-password?token=secret",
+        link="http://127.0.0.1:14300/ru/reset-password?token=secret",
     )
 
     assert await service.send_verification_email(verification) == f"smtp:{verification.intent_id}"

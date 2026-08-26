@@ -29,6 +29,7 @@ import {
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
+import { DisplayFormatService } from '../core/display-format.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
@@ -42,6 +43,7 @@ type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | n
 })
 export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
+  private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
@@ -990,7 +992,7 @@ export class ItemPage implements OnInit, OnDestroy {
       gift: $localize`:@@dispositionGift:Gift`,
       lost: $localize`:@@dispositionLost:Loss`,
     };
-    return labels[kind] ?? kind;
+    return labels[kind] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected lifecycleLabel(value: string): string {
@@ -1001,13 +1003,15 @@ export class ItemPage implements OnInit, OnDestroy {
       gifted: $localize`:@@lifecycleGifted:Gifted`,
       lost: $localize`:@@lifecycleLost:Lost`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected holdingRoleLabel(value: string): string {
-    return value === 'duplicate'
-      ? $localize`:@@duplicates:Duplicates`
-      : $localize`:@@currentCollection:Collection`;
+    const labels: Record<string, string> = {
+      collection: $localize`:@@currentCollection:Collection`,
+      duplicate: $localize`:@@duplicates:Duplicates`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected conditionLabel(value: string | null): string {
@@ -1022,7 +1026,7 @@ export class ItemPage implements OnInit, OnDestroy {
       unknown: $localize`:@@conditionUnknown:Unknown`,
       other: $localize`:@@conditionOther:Other`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected characteristicValue(definition: CharacteristicDefinition): string {
@@ -1050,7 +1054,7 @@ export class ItemPage implements OnInit, OnDestroy {
       disposition: $localize`:@@timelineDisposition:Disposition`,
       custom_event: $localize`:@@timelineCustomEvent:Collector event`,
     };
-    return labels[kind] ?? kind;
+    return labels[kind] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected eventTypeLabel(value: string): string {
@@ -1073,7 +1077,7 @@ export class ItemPage implements OnInit, OnDestroy {
       note: $localize`:@@eventNote:Collector note`,
       other: $localize`:@@eventOther:Other`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected statusLabel(value: string): string {
@@ -1081,7 +1085,7 @@ export class ItemPage implements OnInit, OnDestroy {
       voided: $localize`:@@voided:Voided`,
       superseded: $localize`:@@superseded:Superseded`,
     };
-    return labels[value] ?? value;
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected valuationStatusLabel(valuation: Valuation): string {
@@ -1092,12 +1096,11 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected dateLabel(value: HistoricalDate | null): string {
-    if (!value) return $localize`:@@dateNotRecorded:Date not recorded`;
-    if (value.display_text) return value.display_text;
-    if (value.precision === 'unknown') return $localize`:@@dateUnknown:Unknown`;
-    return value.end && value.end !== value.start
-      ? `${value.start ?? ''} – ${value.end}`
-      : (value.start ?? '');
+    return this.display.historicalDate(value);
+  }
+
+  protected money(amount: string | null, currency: string | null): string {
+    return this.display.money(amount, currency);
   }
 
   private historicalDate(

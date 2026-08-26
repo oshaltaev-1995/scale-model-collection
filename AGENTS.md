@@ -96,6 +96,11 @@ Do not introduce microservices, Kubernetes, Redis, RabbitMQ or another major inf
 
 Do not hardcode Russian business states in persistence or API contracts.
 
+All new user-facing system strings must support both EN and RU. Do not hard-code visible
+English strings in components when the Angular i18n mechanism applies. User-entered or imported
+content is never translated. Check every new route, dialog, and action in both locales before
+completion.
+
 Use stable codes, for example:
 
 ```text

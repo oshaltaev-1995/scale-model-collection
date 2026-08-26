@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
+import { AppLocale, LocaleService } from '../core/locale.service';
 
 @Component({
   imports: [RouterLink],
@@ -13,6 +14,7 @@ export class AccountPage {
   protected readonly auth = inject(AuthService);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  protected readonly locale = inject(LocaleService);
   private readonly router = inject(Router);
 
   constructor() {
@@ -35,5 +37,9 @@ export class AccountPage {
         this.busy.set(false);
       },
     });
+  }
+
+  protected changeLocale(event: Event, locale: AppLocale): void {
+    this.locale.switch(event, locale, true);
   }
 }

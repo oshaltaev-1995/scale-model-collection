@@ -66,8 +66,16 @@
               "extractLicenses": false,
               "sourceMap": true
             },
+            "en": {
+              "localize": ["en"],
+              "baseHref": "/en/",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
             "ru": {
               "localize": ["ru"],
+              "baseHref": "/ru/",
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
@@ -83,6 +91,9 @@
             },
             "development": {
               "buildTarget": "scale-model-collection:build:development"
+            },
+            "en": {
+              "buildTarget": "scale-model-collection:build:en"
             },
             "ru": {
               "buildTarget": "scale-model-collection:build:ru"

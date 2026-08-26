@@ -5839,6 +5839,10 @@
       <trans-unit id="noPhoto" datatype="html"><source>No photo</source></trans-unit>
       <trans-unit id="activeFilters" datatype="html"><source>Active filters</source></trans-unit>
       <trans-unit id="clearFilters" datatype="html"><source> Clear filters </source></trans-unit>
+      <trans-unit id="unknownValue" datatype="html"><source>Unknown value</source></trans-unit>
+      <trans-unit id="unknownStatus" datatype="html"><source>Unknown status</source></trans-unit>
+      <trans-unit id="unknownImportIssue" datatype="html"><source>Unrecognised import issue</source></trans-unit>
+      <trans-unit id="unknownTransferError" datatype="html"><source>Import or export could not be completed.</source></trans-unit>
     </body>
   </file>
 </xliff>

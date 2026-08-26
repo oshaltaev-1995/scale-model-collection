@@ -39,6 +39,24 @@ services:
       start_period: 5s
     networks: [application]
 
+  mailpit:
+    image: axllent/mailpit:v1.31.0
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 500
+    ports:
+      - "127.0.0.1:${SMC_MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${SMC_MAILPIT_UI_PORT:-8025}:8025"
+    volumes:
+      - mailpit-data:/data
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks: [application]
+
   backend:
     image: scale-model-collection-backend:local
     build:
@@ -111,9 +129,14 @@ services:
       SMC_PUBLIC_APP_LOCALE_PATH_RU: ${SMC_PUBLIC_APP_LOCALE_PATH_RU:-}
       SMC_PROCESS_ROLE: worker
       SMC_CSRF_SIGNING_SECRET: ${SMC_CSRF_SIGNING_SECRET:?Set the local CSRF secret in .env}
-      SMC_EMAIL_PROVIDER: ${SMC_EMAIL_PROVIDER:-file}
+      SMC_EMAIL_PROVIDER: ${SMC_EMAIL_PROVIDER:-smtp}
       SMC_EMAIL_PAYLOAD_KEY: ${SMC_EMAIL_PAYLOAD_KEY:?Set the local email payload key in .env}
       SMC_EMAIL_FILE_DIRECTORY: ${SMC_EMAIL_FILE_DIRECTORY:-/tmp/smc-dev-emails}
+      SMC_EMAIL_SENDER_ADDRESS: ${SMC_EMAIL_SENDER_ADDRESS:-no-reply@smc.localhost}
+      SMC_EMAIL_SENDER_NAME: ${SMC_EMAIL_SENDER_NAME:-Scale Model Collection}
+      SMC_EMAIL_SMTP_HOST: ${SMC_EMAIL_SMTP_HOST:-mailpit}
+      SMC_EMAIL_SMTP_PORT: ${SMC_EMAIL_SMTP_PORT:-1025}
+      SMC_EMAIL_SMTP_TIMEOUT_SECONDS: ${SMC_EMAIL_SMTP_TIMEOUT_SECONDS:-15}
       SMC_WORKER_ID: ${SMC_WORKER_ID:-worker-local}
       SMC_WORKER_POLL_SECONDS: ${SMC_WORKER_POLL_SECONDS:-1}
       SMC_WORKER_LEASE_SECONDS: ${SMC_WORKER_LEASE_SECONDS:-300}
@@ -150,6 +173,8 @@ services:
         condition: service_healthy
       backend:
         condition: service_healthy
+      mailpit:
+        condition: service_healthy
     networks: [application]
 
   frontend:
@@ -174,6 +199,7 @@ volumes:
   backend-venv:
   frontend-node-modules:
   garage-data:
+  mailpit-data:
   postgres-data:
 
 networks:

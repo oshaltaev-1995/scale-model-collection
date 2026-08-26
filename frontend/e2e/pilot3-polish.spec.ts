@@ -1,6 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
+import { englishOrigin, russianOrigin } from './environment';
 
-const origin = 'http://127.0.0.1:4200';
+const origin = englishOrigin;
 const collectionId = '22222222-2222-4222-8222-222222222222';
 const itemId = '55555555-5555-4555-8555-555555555555';
 
@@ -137,7 +138,7 @@ test('mobile drawer preserves page context and restores keyboard focus', async (
 });
 
 test('Russian collection-state and no-photo strings fit the mobile workspace', async ({ page }) => {
-  const ruOrigin = 'http://127.0.0.1:4201';
+  const ruOrigin = russianOrigin;
   await mockCollectionWorkspace(page, ruOrigin);
   await page.goto(`${ruOrigin}/collections`);
   await page.getByRole('button', { name: 'Галерея' }).click();

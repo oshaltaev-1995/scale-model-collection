@@ -1,6 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
+import { englishOrigin, russianOrigin } from './environment';
 
-const origin = 'http://127.0.0.1:4200';
+const origin = englishOrigin;
 const collectionId = '22222222-2222-4222-8222-222222222222';
 
 async function mockSession(page: Page, siteOrigin = origin): Promise<void> {
@@ -164,7 +165,7 @@ test('phone analytics keeps currencies separate and switches to one collection',
 });
 
 test('Russian phone analytics explains private currency-separated totals', async ({ page }) => {
-  const ruOrigin = 'http://127.0.0.1:4201';
+  const ruOrigin = russianOrigin;
   await mockSession(page, ruOrigin);
   await page.route('**/api/v1/analytics/summary**', (route) =>
     route.fulfill({

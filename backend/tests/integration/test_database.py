@@ -1,6 +1,5 @@
 """PostgreSQL-backed foundation tests."""
 
-import os
 from typing import Annotated
 from uuid import UUID, uuid4
 
@@ -9,18 +8,14 @@ from fastapi import FastAPI, Header, HTTPException
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import Column, MetaData, String, Table, Uuid, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.database import Database
 from scale_model_collection.tenancy import scope_to_owner
 
 
 def _database_url() -> str:
-    database_url = os.getenv("SMC_DATABASE_URL")
-    if database_url:
-        return database_url
-    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
-        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
-    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+    return isolated_database_url()
 
 
 @pytest.mark.integration

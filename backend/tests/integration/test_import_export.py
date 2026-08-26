@@ -1,7 +1,6 @@
 """Real-PostgreSQL Phase 6 import/export isolation, atomicity, and portability tests."""
 
 import asyncio
-import os
 import zipfile
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
@@ -15,6 +14,7 @@ import xlsxwriter  # type: ignore[import-untyped]
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
+from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -103,12 +103,7 @@ class NullEmail:
 
 
 def _database_url() -> str:
-    value = os.getenv("SMC_DATABASE_URL")
-    if value:
-        return value
-    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
-        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
-    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+    return isolated_database_url()
 
 
 @pytest.fixture

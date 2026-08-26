@@ -1,4 +1,23 @@
-.PHONY: up stop reset-local logs migrate worker-once backend-check frontend-check check
+AUTOMATION_COMPOSE = docker compose -f compose.automation.yaml
+HERMETIC_TEST_ENV = env -u SMC_PUBLIC_APP_LOCALE_PATH_EN -u SMC_PUBLIC_APP_LOCALE_PATH_RU -u SMC_SESSION_COOKIE_NAME -u SMC_CSRF_SIGNING_SECRET -u SMC_EMAIL_PROVIDER -u SMC_EMAIL_PAYLOAD_KEY -u SMC_EMAIL_SENDER_ADDRESS -u SMC_EMAIL_SENDER_NAME -u SMC_EMAIL_SMTP_HOST -u SMC_EMAIL_SMTP_PORT -u SMC_EMAIL_SMTP_TIMEOUT_SECONDS -u SMC_S3_MANAGE_BUCKET
+VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
+VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
+
+.PHONY: help up stop dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
+
+help:
+	@echo "Manual local development:"
+	@echo "  make up                         Start persistent dev app + Mailpit"
+	@echo "  make stop                       Stop dev containers; preserve data"
+	@echo "  make dev-reset CONFIRM=delete-local-dev-data"
+	@echo "                                  DESTRUCTIVE: delete only dev DB/media/mail"
+	@echo "Automation (isolated from dev data):"
+	@echo "  make backend-test               Backend tests on isolated DB/media"
+	@echo "  make frontend-test              Frontend unit tests"
+	@echo "  make e2e                        Playwright on isolated ports/services"
+	@echo "  make mail-test                   Durable verification/reset -> Mailpit"
+	@echo "  make visual-review-up            Start isolated visual-review stack"
+	@echo "  make visual-review-check         Playwright against visual stack"
 
 up:
 	docker compose up --build --detach
@@ -6,9 +25,8 @@ up:
 stop:
 	docker compose down
 
-reset-local:
-	@echo "Deleting local containers, PostgreSQL data, and private Garage media"
-	docker compose down --volumes
+dev-reset:
+	python3 scripts/dev_reset.py --confirm "$(CONFIRM)"
 
 logs:
 	docker compose logs --follow
@@ -19,12 +37,42 @@ migrate:
 worker-once:
 	docker compose exec worker uv run python -c "import asyncio; from scale_model_collection.config import get_settings; from scale_model_collection.database import Database; from scale_model_collection.email import build_email_service; from scale_model_collection.jobs import Worker; from scale_model_collection.storage import build_object_storage; s=get_settings(); d=Database(s.database_url.get_secret_value()); asyncio.run(Worker(d.sessions,s,build_email_service(s),build_object_storage(s)).run_once())"
 
-backend-check:
-	uv sync --directory backend --locked
-	uv run --directory backend ruff format --check .
-	uv run --directory backend ruff check .
-	uv run --directory backend mypy
-	uv run --directory backend pytest
+automation-infra:
+	$(AUTOMATION_COMPOSE) up --detach --wait postgres garage mailpit
+
+automation-build:
+	$(AUTOMATION_COMPOSE) build backend
+
+automation-migrate: automation-infra automation-build
+	$(AUTOMATION_COMPOSE) run --rm backend uv run alembic upgrade head
+
+automation-up: automation-migrate
+	$(AUTOMATION_COMPOSE) up --detach --wait backend worker
+
+automation-down:
+	$(AUTOMATION_COMPOSE) down
+
+automation-reset:
+	@test "$(CONFIRM)" = "delete-automation-data" || (echo "Refusing: rerun with CONFIRM=delete-automation-data" && exit 2)
+	$(AUTOMATION_COMPOSE) down --volumes
+
+backend-test: automation-migrate
+	$(AUTOMATION_COMPOSE) stop backend worker
+	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
+
+backend-check: automation-migrate
+	$(AUTOMATION_COMPOSE) run --rm backend uv run ruff format --check .
+	$(AUTOMATION_COMPOSE) run --rm backend uv run ruff check .
+	$(AUTOMATION_COMPOSE) run --rm backend uv run mypy
+	$(AUTOMATION_COMPOSE) stop backend worker
+	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
+
+mail-test: automation-migrate
+	$(AUTOMATION_COMPOSE) stop backend worker
+	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_MAIL_TESTS=1 -e SMC_MAILPIT_API_URL=http://mailpit:8025 backend uv run pytest tests/integration/test_identity.py -k local_smtp_verification_and_reset_reach_mailpit
+
+frontend-test:
+	npm --prefix frontend test
 
 frontend-check:
 	npm --prefix frontend ci
@@ -32,5 +80,24 @@ frontend-check:
 	npm --prefix frontend run lint
 	npm --prefix frontend test
 	npm --prefix frontend run build
+
+e2e: automation-up
+	SMC_E2E_ORIGIN=http://127.0.0.1:14300 SMC_E2E_RU_ORIGIN=http://127.0.0.1:14301 SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:18100 npm --prefix frontend run test:e2e
+
+visual-review-up:
+	$(VISUAL_COMPOSE) up --detach --wait postgres garage mailpit
+	$(VISUAL_COMPOSE) build backend
+	$(VISUAL_COMPOSE) run --rm backend uv run alembic upgrade head
+	$(VISUAL_COMPOSE) up --detach --wait backend worker
+
+visual-review-check: visual-review-up
+	SMC_E2E_ORIGIN=http://127.0.0.1:24300 SMC_E2E_RU_ORIGIN=http://127.0.0.1:24301 SMC_E2E_BACKEND_PROXY_TARGET=http://127.0.0.1:28100 npm --prefix frontend run test:e2e
+
+visual-review-down:
+	$(VISUAL_COMPOSE) down
+
+visual-review-reset:
+	@test "$(CONFIRM)" = "delete-visual-data" || (echo "Refusing: rerun with CONFIRM=delete-visual-data" && exit 2)
+	$(VISUAL_COMPOSE) down --volumes
 
 check: backend-check frontend-check

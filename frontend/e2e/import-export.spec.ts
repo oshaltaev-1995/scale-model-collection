@@ -1,6 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
+import { englishOrigin, russianOrigin } from './environment';
 
-const origin = 'http://127.0.0.1:4200';
+const origin = englishOrigin;
 const userId = '11111111-1111-4111-8111-111111111111';
 const collectionId = '22222222-2222-4222-8222-222222222222';
 const importId = '33333333-3333-4333-8333-333333333333';
@@ -434,7 +435,7 @@ test('phone portable export supports a selected collection and safe failed/expir
 });
 
 test('Russian phone transfer workspace localizes import and export states', async ({ page }) => {
-  const ruOrigin = 'http://127.0.0.1:4201';
+  const ruOrigin = russianOrigin;
   await mockSession(page, ruOrigin, 'ru');
   await page.route('**/api/v1/imports**', (route) =>
     route.fulfill({

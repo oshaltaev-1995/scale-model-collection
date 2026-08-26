@@ -117,6 +117,13 @@ User-entered text remains as entered.
 - Avoid destructive migrations without an explicit recovery plan.
 - Use transactions for sale/exchange/wishlist conversion and similar aggregate operations.
 
+## Local Development Isolation
+
+- Automated tests, E2E runs, visual-review workflows, and synthetic-data seeding must never mutate or reset the normal manual local-development database or media store.
+- Use the isolated automation/visual Compose projects and their documented `*_test` databases and `*-test` buckets.
+- Before any destructive/reset command, verify the target is explicitly test/E2E/visual, or use the separately confirmed `make dev-reset` command for an intentional manual-development reset.
+- Codex must not use the manual development database or Garage bucket as scratch/test state.
+
 ## Implementation Workflow
 
 Before editing code:

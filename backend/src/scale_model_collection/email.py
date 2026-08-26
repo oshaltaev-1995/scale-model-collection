@@ -1,8 +1,13 @@
 """Provider-neutral transactional email boundary and Phase 1 adapters."""
 
+import asyncio
+import html
 import json
 import os
+import smtplib
 from dataclasses import dataclass
+from email.message import EmailMessage
+from email.utils import formataddr
 from pathlib import Path
 from typing import Protocol
 from uuid import UUID
@@ -73,6 +78,71 @@ class FileEmailService:
         return await self._write("password_reset", command)
 
 
+class SMTPEmailService:
+    """Local/test SMTP adapter for a development mail catcher such as Mailpit."""
+
+    def __init__(self, settings: Settings) -> None:
+        if settings.email_smtp_host is None or settings.email_sender_address is None:
+            raise ValueError("local SMTP requires a host and sender address")
+        self.host = settings.email_smtp_host
+        self.port = settings.email_smtp_port
+        self.timeout = settings.email_smtp_timeout_seconds
+        self.sender = formataddr((settings.email_sender_name, settings.email_sender_address))
+
+    def _message(self, kind: str, command: EmailCommand) -> EmailMessage:
+        copy = {
+            ("verification", "en"): (
+                "Verify your Scale Model Collection email",
+                "Verify your email address",
+            ),
+            ("verification", "ru"): (
+                "Подтвердите адрес электронной почты",
+                "Подтвердить адрес электронной почты",
+            ),
+            ("password_reset", "en"): (
+                "Reset your Scale Model Collection password",
+                "Reset your password",
+            ),
+            ("password_reset", "ru"): (
+                "Сбросьте пароль Scale Model Collection",
+                "Сбросить пароль",
+            ),
+        }
+        subject, action = copy[(kind, command.locale)]
+        message = EmailMessage()
+        message["Subject"] = subject
+        message["From"] = self.sender
+        message["To"] = command.recipient
+        message["Message-ID"] = f"<{command.intent_id}@local.scale-model-collection.invalid>"
+        message.set_content(f"{action}:\n\n{command.link}\n")
+        safe_link = html.escape(command.link, quote=True)
+        message.add_alternative(
+            f'<p><a href="{safe_link}">{html.escape(action)}</a></p>', subtype="html"
+        )
+        return message
+
+    def _send_sync(self, message: EmailMessage) -> None:
+        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as client:
+            client.send_message(message)
+
+    async def _send(self, kind: str, command: EmailCommand) -> str:
+        try:
+            await asyncio.to_thread(self._send_sync, self._message(kind, command))
+        except smtplib.SMTPResponseException as exc:
+            if 400 <= exc.smtp_code < 500:
+                raise TransientEmailError("local SMTP temporarily rejected the message") from exc
+            raise PermanentEmailError("local SMTP rejected the message") from exc
+        except (smtplib.SMTPException, OSError) as exc:
+            raise TransientEmailError("local SMTP delivery failed") from exc
+        return f"smtp:{command.intent_id}"
+
+    async def send_verification_email(self, command: EmailCommand) -> str:
+        return await self._send("verification", command)
+
+    async def send_password_reset_email(self, command: EmailCommand) -> str:
+        return await self._send("password_reset", command)
+
+
 class BrevoEmailService:
     """Brevo transport adapter; domain code never sees provider response types."""
 
@@ -134,6 +204,8 @@ class BrevoEmailService:
 def build_email_service(settings: Settings) -> EmailService:
     if settings.email_provider == "file":
         return FileEmailService(settings.email_file_directory)
+    if settings.email_provider == "smtp":
+        return SMTPEmailService(settings)
     if settings.email_provider == "brevo":
         return BrevoEmailService(settings)
     raise ValueError("unsupported email provider")

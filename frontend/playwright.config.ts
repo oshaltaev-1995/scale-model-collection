@@ -1,5 +1,17 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const englishOrigin = process.env['SMC_E2E_ORIGIN'] ?? 'http://127.0.0.1:14300';
+const russianOrigin = process.env['SMC_E2E_RU_ORIGIN'] ?? 'http://127.0.0.1:14301';
+const backendTarget = process.env['SMC_E2E_BACKEND_PROXY_TARGET'] ?? 'http://127.0.0.1:18100';
+
+function localPort(origin: string): number {
+  const parsed = new URL(origin);
+  if (parsed.protocol !== 'http:' || parsed.hostname !== '127.0.0.1' || !parsed.port) {
+    throw new Error('Playwright origins must use explicit 127.0.0.1 HTTP ports');
+  }
+  return Number(parsed.port);
+}
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -20,9 +32,9 @@ export default defineConfig({
     ...(process.env['SMC_E2E_LOCALE'] !== 'ru'
       ? [
           {
-            command: 'npx ng serve --configuration development --host 127.0.0.1 --port 4200',
-            url: 'http://127.0.0.1:4200',
-            reuseExistingServer: !process.env['CI'],
+            command: `env SMC_BACKEND_PROXY_TARGET=${backendTarget} npx ng serve --configuration development --host 127.0.0.1 --port ${localPort(englishOrigin)}`,
+            url: englishOrigin,
+            reuseExistingServer: false,
             timeout: 120_000,
           },
         ]
@@ -30,9 +42,9 @@ export default defineConfig({
     ...(process.env['SMC_E2E_LOCALE'] !== 'en'
       ? [
           {
-            command: 'npx ng serve --configuration ru --host 127.0.0.1 --port 4201',
-            url: 'http://127.0.0.1:4201',
-            reuseExistingServer: !process.env['CI'],
+            command: `env SMC_BACKEND_PROXY_TARGET=${backendTarget} npx ng serve --configuration ru --host 127.0.0.1 --port ${localPort(russianOrigin)}`,
+            url: russianOrigin,
+            reuseExistingServer: false,
             timeout: 120_000,
           },
         ]

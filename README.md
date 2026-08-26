@@ -17,7 +17,12 @@ cp .env.example .env
 make up
 ```
 
-Then open <http://localhost:4200>. The API endpoints are:
+Then open:
+
+- application: <http://localhost:4200>
+- local transactional-mail inbox: <http://localhost:8025>
+
+The API endpoints are:
 
 - liveness: <http://localhost:8000/health/live>
 - readiness (includes PostgreSQL): <http://localhost:8000/health/ready>
@@ -29,28 +34,30 @@ make logs       # follow all service logs
 make migrate    # upgrade the local database to Alembic head
 make worker-once # process one due durable job for diagnostics
 make stop       # stop containers and preserve data
-make reset-local # delete containers plus local PostgreSQL and Garage volumes
+make dev-reset CONFIRM=delete-local-dev-data # explicit destructive local reset
 ```
 
-`reset-local` permanently removes local development database data and private local media objects. It does not remove source files.
+`dev-reset` is the only normal command that deletes manual-development PostgreSQL, Garage, and Mailpit volumes. It validates `.env` and requires the exact confirmation value. Normal startup, rebuilds, tests, E2E, and visual review do not reset manual data.
 
-The Compose network is private, and its PostgreSQL, Garage S3, API, and frontend ports bind only to host loopback. The checked-in credentials are conspicuous local placeholders; use independently managed secrets for any non-local environment. Garage is only the maintained local/CI S3-compatible validation target, not the selected production provider.
+The Compose network is private, and its PostgreSQL, Garage S3, Mailpit SMTP/UI, API, and frontend ports bind only to host loopback. The checked-in credentials are conspicuous local placeholders; use independently managed secrets for any non-local environment. Garage and Mailpit are local/CI development tools, not selected production providers.
+
+Registration and password-reset jobs are sent by the worker through the provider-neutral SMTP adapter to Mailpit. Open the inbox and click the verification/reset link; terminal JSON extraction is not part of the normal local workflow. The file adapter remains available only for specialised automated tests. Staging/production reject both local adapters.
 
 ## Host development and checks
 
 Pinned baseline tools are Python 3.14.7 with uv 0.12.5, Node.js 24.19.0 LTS with npm 11.17.0, and PostgreSQL 18.6. Dependency lockfiles are committed.
 
-Backend:
+Backend formatting/type checks may run on the host, but destructive integration tests must use the isolated automation stack:
 
 ```bash
 uv sync --directory backend --locked
 uv run --directory backend ruff format --check .
 uv run --directory backend ruff check .
 uv run --directory backend mypy
-uv run --directory backend pytest
+make backend-test
 ```
 
-Database integration tests run automatically in CI. To require them locally, point to a disposable PostgreSQL database and set `SMC_RUN_DATABASE_TESTS=1`; the suite fails instead of silently skipping when that flag is set without a URL.
+The integration-test guard requires all three conditions before broad cleanup: `SMC_RUN_DATABASE_TESTS=1`, `SMC_ENVIRONMENT=test`, and a database name ending in `_test`. Real S3 tests additionally require `SMC_RUN_S3_TESTS=1` and a bucket ending in `-test`/`_test`. `make backend-test` supplies these only inside `compose.automation.yaml`.
 
 Frontend:
 
@@ -61,10 +68,23 @@ npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix frontend run build
 npx --prefix frontend playwright install chromium
-npm --prefix frontend run test:e2e
+make e2e
 ```
 
-For host-side frontend development, `npm --prefix frontend start` proxies `/api` and `/health` to `http://localhost:8000`. Compose overrides the proxy target with the internal backend service name.
+For host-side frontend development, `npm --prefix frontend start` proxies `/api` and `/health` to `http://localhost:8000`. Compose overrides the proxy target with the internal backend service name. Playwright uses dedicated loopback ports `14300`/`14301`, never reuses the manual app on `4200`, and points unmocked API requests at the isolated automation backend on `18100`.
+
+Isolation-focused commands:
+
+```bash
+make backend-test        # disposable test DB + test Garage project
+make frontend-test       # frontend unit tests
+make e2e                 # isolated backend/media + Playwright ports
+make mail-test           # durable verification/reset jobs through isolated Mailpit
+make visual-review-up    # separate visual DB/media project
+make visual-review-check # browser checks against the visual project
+```
+
+See [`docs/LOCAL_DEV_ISOLATION_MAIL.md`](docs/LOCAL_DEV_ISOLATION_MAIL.md) for resource identities, safety guards, visual-review rules, and troubleshooting.
 
 Alembic:
 
@@ -75,9 +95,9 @@ docker compose exec backend uv run alembic upgrade head
 
 Phase 0 deliberately had no schema revision. See [`docs/PHASE0_FOUNDATION.md`](docs/PHASE0_FOUNDATION.md) for its design and validation details.
 Phase 1 migration `20260822_0001` creates only identity, onboarding collection, session,
-token, audit, rate-limit, and background-job tables. The `worker` Compose service writes
-local fake-email previews to `/tmp/smc-dev-emails` inside its container; it never logs raw
-verification/reset links. See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
+token, audit, rate-limit, and background-job tables. The local `worker` sends verification/reset
+messages through SMTP to the browser inbox at <http://localhost:8025>; it never logs raw links.
+See [`docs/PHASE1_IDENTITY.md`](docs/PHASE1_IDENTITY.md).
 Phase 2 migration `20260823_0002` adds multiple-collection metadata and the personal-item
 aggregate without history, archive, media, or catalogue persistence. See
 [`docs/PHASE2_COLLECTIONS_ITEMS.md`](docs/PHASE2_COLLECTIONS_ITEMS.md).
@@ -127,6 +147,7 @@ Start documentation review with:
 - [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md)
 - [`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md)
 - [`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md)
+- [`docs/LOCAL_DEV_ISOLATION_MAIL.md`](docs/LOCAL_DEV_ISOLATION_MAIL.md)
 - [`AGENTS.md`](AGENTS.md)
 
 ## Scope boundaries

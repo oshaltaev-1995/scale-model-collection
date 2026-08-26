@@ -147,6 +147,8 @@ The final S3 and backup providers/geography remain open.
 
 Brevo is preferred but final provider/sending domain remain open. Email is sent by the worker through an application-owned adapter. The application job/idempotency record is authoritative; provider idempotency TTL alone is insufficient. Do not place secrets or unnecessary private data in provider metadata. Webhooks, if used, require signature/authenticity verification and replay-safe processing.
 
+Local development uses a loopback-only Mailpit SMTP catcher through a local-only adapter. Staging and production configuration rejects Mailpit/local SMTP and the file adapter. Raw verification/reset tokens remain confined to encrypted queued payloads and the intended local inbox message; they are not logged.
+
 ## 13. Secrets, Logging, and Audit
 
 - Secrets come from environment/secret management, never source control or frontend bundles.
@@ -185,6 +187,7 @@ Collection-item deletion is archive-first and limited to archived terminal items
 - Containers run without unnecessary privileges, use pinned/scanned dependencies, and avoid writable host mounts in production.
 - Migrations run as a controlled deployment step, not concurrently from every app replica.
 - Least-privilege database/object-storage credentials are used by role.
+- Destructive integration fixtures require an explicit test environment and validated `*_test` database; real storage tests require a separately named test bucket. Automated workflows never target manual local-development persistence.
 
 ## 17. Backups and Recovery Security
 

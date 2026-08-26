@@ -92,8 +92,9 @@ remain Phase 8 private-beta gates.
 Brevo is implemented behind the adapter and remains the preferred, not final, provider. An
 ambiguous Brevo outcome is retried only while still within a conservative part of its documented
 idempotency window; later ambiguity becomes inspectable dead work instead of claiming duplicate
-prevention. Local/test uses a mode-0600 file adapter under `/tmp/smc-dev-emails`; CI needs no
-live provider or credentials, and raw links are never logged.
+prevention. Normal local development uses the same provider-neutral boundary with a local-only
+SMTP adapter and Mailpit browser inbox. The mode-0600 file adapter remains for specialised
+low-level tests; CI needs no live provider or credentials, and raw links are never logged.
 
 ## API and Tenant Boundary
 
@@ -124,11 +125,12 @@ The raw token is URL-encoded only as the `token` query value and is not written 
 
 ## Operations and Configuration
 
-`compose.yaml` adds a private worker service built from the backend image. Relevant settings are
+`compose.yaml` adds a private worker service built from the backend image and a loopback-only
+Mailpit v1.31.0 local inbox. Relevant settings are
 documented in `.env.example`: session/token lifetimes, cookie/CSRF names and secrets, Argon2id,
 rate limits, encryption key, provider/templates, and lease/retry controls. Non-local settings
-reject HTTP public URLs, non-`__Host-` session cookies, and placeholder security keys. The worker
-role additionally rejects the local file adapter and incomplete Brevo configuration, allowing the
+reject HTTP public URLs, non-`__Host-` session cookies, placeholder security keys, and both local
+email adapters. The worker additionally rejects incomplete Brevo configuration, allowing the
 provider API key to remain absent from the API process.
 
 Phase 1 rate limits use a concurrency-safe PostgreSQL upsert keyed by flow and normalised account

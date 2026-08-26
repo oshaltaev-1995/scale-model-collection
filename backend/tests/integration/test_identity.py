@@ -3,20 +3,23 @@
 import asyncio
 import json
 import os
+import re
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from sqlalchemy.exc import IntegrityError
+from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
-from scale_model_collection.email import FileEmailService
+from scale_model_collection.email import FileEmailService, SMTPEmailService
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker, claim_job, complete_job, renew_lease
 from scale_model_collection.models import (
@@ -43,12 +46,7 @@ TABLES = (
 
 
 def _database_url() -> str:
-    database_url = os.getenv("SMC_DATABASE_URL")
-    if database_url:
-        return database_url
-    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
-        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
-    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+    return isolated_database_url()
 
 
 @pytest.fixture
@@ -193,7 +191,7 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     await _register(client)
     await _verify(client, database, settings)
     await _login(client)
-    assert client.cookies.get("smc-session")
+    assert client.cookies.get(settings.session_cookie_name)
     session_csrf = client.cookies.get("XSRF-TOKEN")
     me = await client.get("/api/v1/auth/me")
     assert me.status_code == 200
@@ -577,7 +575,7 @@ async def test_logout_all_revokes_other_sessions_and_idle_expiry_is_recorded(
     client.cookies.clear()
     await _bootstrap(client)
     await _login(client)
-    raw_session = client.cookies.get("smc-session")
+    raw_session = client.cookies.get(settings.session_cookie_name)
     async with database.sessions.begin() as session:
         await session.execute(
             update(Session)
@@ -702,6 +700,55 @@ async def test_local_file_verification_link_verifies_and_allows_login(
         json={"email": "owner@example.com", "password": "a secure password for tests"},
     )
     assert logged_in.status_code == 200
+
+
+@pytest.mark.integration
+async def test_local_smtp_verification_and_reset_reach_mailpit(
+    identity_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    if os.getenv("SMC_RUN_MAIL_TESTS") != "1":
+        pytest.skip("set SMC_RUN_MAIL_TESTS=1 in the isolated automation stack")
+    mailpit_url = os.getenv("SMC_MAILPIT_API_URL", "")
+    if mailpit_url != "http://mailpit:8025":
+        pytest.fail("mail integration must target the isolated Compose Mailpit service")
+
+    client, database, settings = identity_context
+    assert settings.email_provider == "smtp"
+    recipient = f"mail-flow-{uuid4()}@example.com"
+    headers = await _register(client, recipient)
+    worker = Worker(database.sessions, settings, SMTPEmailService(settings))
+    assert await worker.run_once()
+
+    async def latest_link(path: str) -> str:
+        async with AsyncClient(base_url=mailpit_url) as mailpit:
+            for _ in range(20):
+                response = await mailpit.get(
+                    "/view/latest.txt", params={"query": f"to:{recipient}"}
+                )
+                if response.status_code == 200:
+                    links = re.findall(r"http://[^\s]+", response.text)
+                    matches = [link for link in links if urlparse(link).path == path]
+                    if matches:
+                        return matches[0]
+                await asyncio.sleep(0.1)
+        raise AssertionError(f"Mailpit did not receive {path}")
+
+    verification_link = await latest_link("/verify-email")
+    verification_token = parse_qs(urlparse(verification_link).query)["token"][0]
+    verified = await client.post(
+        "/api/v1/auth/verify-email", headers=headers, json={"token": verification_token}
+    )
+    assert verified.status_code == 200
+
+    reset_requested = await client.post(
+        "/api/v1/auth/request-password-reset",
+        headers=headers,
+        json={"email": recipient},
+    )
+    assert reset_requested.status_code == 202
+    assert await worker.run_once()
+    reset_link = await latest_link("/reset-password")
+    assert parse_qs(urlparse(reset_link).query)["token"][0]
 
 
 @pytest.mark.integration

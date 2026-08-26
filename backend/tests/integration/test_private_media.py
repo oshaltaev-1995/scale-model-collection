@@ -15,6 +15,7 @@ from httpx import ASGITransport, AsyncClient
 from PIL import Image
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
+from tests.destructive_safety import isolated_database_url, isolated_s3_bucket
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -122,12 +123,7 @@ class NullEmail:
 
 
 def _database_url() -> str:
-    value = os.getenv("SMC_DATABASE_URL")
-    if value:
-        return value
-    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
-        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
-    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+    return isolated_database_url()
 
 
 @pytest.fixture
@@ -672,6 +668,7 @@ async def test_stale_unfinished_upload_cleanup_releases_quota(
 
 @pytest.mark.integration
 async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Path) -> None:
+    bucket = isolated_s3_bucket()
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
     secret_key = os.getenv("SMC_S3_SECRET_KEY")
@@ -684,7 +681,7 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Pat
         s3_endpoint_url=AnyHttpUrl(endpoint),
         s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
         s3_region=os.getenv("SMC_S3_REGION", "garage"),
-        s3_bucket=os.getenv("SMC_S3_BUCKET", "smc-private-media"),
+        s3_bucket=bucket,
         s3_access_key=SecretStr(access_key),
         s3_secret_key=SecretStr(secret_key),
         s3_manage_bucket=True,
@@ -735,6 +732,7 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Pat
 
 @pytest.mark.integration
 async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
+    bucket = isolated_s3_bucket()
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
     secret_key = os.getenv("SMC_S3_SECRET_KEY")
@@ -753,7 +751,7 @@ async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
         s3_endpoint_url=AnyHttpUrl(endpoint),
         s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
         s3_region=os.getenv("SMC_S3_REGION", "garage"),
-        s3_bucket=os.getenv("SMC_S3_BUCKET", "smc-private-media"),
+        s3_bucket=bucket,
         s3_access_key=SecretStr(access_key),
         s3_secret_key=SecretStr(secret_key),
         s3_manage_bucket=True,

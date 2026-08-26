@@ -124,6 +124,7 @@ def test_non_local_storage_requires_tls_and_external_bucket_provisioning() -> No
             public_app_url="https://collection.example",
             session_cookie_name="__Host-smc-session",
             csrf_signing_secret=SecretStr("a-real-non-placeholder-csrf-signing-secret"),
+            email_provider="brevo",
             email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
             **PRODUCTION_LOCALE_PATHS,
             **unsafe_storage,

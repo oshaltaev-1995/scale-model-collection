@@ -1,4 +1,5 @@
 import { expect, Page, test } from '@playwright/test';
+import { englishOrigin, russianOrigin } from './environment';
 
 async function mockAnonymousSession(page: Page, origin: string): Promise<void> {
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
@@ -27,7 +28,7 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 }
 
 test('English login is mobile-safe and sends the CSRF header', async ({ page }) => {
-  const origin = 'http://127.0.0.1:4200';
+  const origin = englishOrigin;
   await mockAnonymousSession(page, origin);
   let csrfHeader = '';
   await page.route('**/api/v1/auth/login', async (route) => {
@@ -105,7 +106,7 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
 test('verification link preserves its token and posts to the verification endpoint', async ({
   page,
 }) => {
-  const origin = 'http://127.0.0.1:4200';
+  const origin = englishOrigin;
   const token = 'browser-token_+/=';
   await mockAnonymousSession(page, origin);
   let submittedToken = '';
@@ -131,7 +132,7 @@ test('verification link preserves its token and posts to the verification endpoi
 test('Russian local reset link resolves at the router root and preserves its token', async ({
   page,
 }) => {
-  const origin = 'http://127.0.0.1:4201';
+  const origin = russianOrigin;
   const token = 'reset-browser-token_+/=';
   await mockAnonymousSession(page, origin);
   let submitted: { token: string; password: string } | undefined;
@@ -165,7 +166,7 @@ test('Russian local reset link resolves at the router root and preserves its tok
 test('Quick Add is mobile-safe and switches between collection and duplicates', async ({
   page,
 }) => {
-  const origin = 'http://127.0.0.1:4200';
+  const origin = englishOrigin;
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
   const collectionId = 'ba30ef72-aa56-44d9-8573-6eb634ff9743';
   await page.route('**/api/v1/auth/csrf', async (route) =>
@@ -276,7 +277,7 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
 test('Russian registration is localized and fits a representative phone viewport', async ({
   page,
 }) => {
-  const origin = 'http://127.0.0.1:4201';
+  const origin = russianOrigin;
   await mockAnonymousSession(page, origin);
   await page.goto(`${origin}/register`);
 
@@ -289,7 +290,7 @@ test('Russian registration is localized and fits a representative phone viewport
 });
 
 test('Russian Phase 3 disposition and history labels are localized', async ({ page }) => {
-  const origin = 'http://127.0.0.1:4201';
+  const origin = russianOrigin;
   const itemId = 'item-phase-3-ru';
   const collectionId = 'collection-phase-3-ru';
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
@@ -381,7 +382,7 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
 });
 
 test('Phase 3 history and lifecycle remain explicit on a phone viewport', async ({ page }) => {
-  const origin = 'http://127.0.0.1:4200';
+  const origin = englishOrigin;
   const collectionId = 'ba30ef72-aa56-44d9-8573-6eb634ff9743';
   const itemId = 'item-phase-3';
   const historicalDate = {
@@ -718,7 +719,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
 });
 
 test('private photo upload processes into a responsive item gallery', async ({ page }) => {
-  const origin = 'http://127.0.0.1:4200';
+  const origin = englishOrigin;
   const itemId = 'item-phase-4';
   const collectionId = 'collection-phase-4';
   const mediaId = 'media-phase-4';

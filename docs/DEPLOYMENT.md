@@ -10,7 +10,7 @@ Phase 0 local Docker work is complete. Production topology is not selected until
 
 ### Local
 
-Docker Compose provides PostgreSQL and other required local dependencies. Frontend/backend/worker may run in containers or documented host development commands. Local configuration is reproducible and uses no production secrets.
+Docker Compose provides persistent manual-development PostgreSQL/Garage state plus a loopback-only Mailpit inbox. Frontend/backend/worker may run in containers or documented host development commands. Local configuration is reproducible and uses no production secrets. Tests, E2E, and visual review run in separately named Compose projects with their own database/media volumes; rebuilds and automated cleanup cannot target manual data.
 
 ### Staging
 
@@ -112,6 +112,8 @@ Phase 6 adds `imports/{owner}/{job}/source.xlsx` and `exports/{owner}/{job}/coll
 ## 9. Transactional Email
 
 Brevo is preferred but final provider and sending domain remain open. The worker calls an application-owned adapter. PostgreSQL job/idempotency state remains authoritative, not the provider's idempotency TTL. Configure SPF, DKIM, DMARC, bounce handling, sandbox/test policy, and secret rotation before external beta.
+
+Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP ports bind to host loopback, local SMTP requires no Brevo key, and non-local typed configuration rejects local SMTP/file providers. Mailpit is not part of the production topology.
 
 ## 10. Configuration and Secrets
 

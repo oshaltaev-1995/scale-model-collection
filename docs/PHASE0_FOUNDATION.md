@@ -60,7 +60,7 @@ Alembic imports the same typed database URL as the API and discovers future SQLA
 
 ## Local operation
 
-Copy `.env.example` to `.env`, then use `make up`, `make logs`, `make migrate`, and `make stop`. `make reset-local` is explicitly destructive to the local PostgreSQL volume. Host ports bind to `127.0.0.1`; production database exposure remains prohibited.
+Copy `.env.example` to `.env`, then use `make up`, `make logs`, `make migrate`, and `make stop`. Manual-development PostgreSQL and Garage volumes are persistent and separate from the automation and visual-review projects. `make dev-reset CONFIRM=delete-local-dev-data` is the guarded, explicitly destructive local reset. Host ports bind to `127.0.0.1`; production database exposure remains prohibited. See [`LOCAL_DEV_ISOLATION_MAIL.md`](LOCAL_DEV_ISOLATION_MAIL.md).
 
 ## Production measurement plan
 

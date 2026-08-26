@@ -1,7 +1,6 @@
 """Real-PostgreSQL Phase 5 Wishlist, conversion, and personal-search tests."""
 
 import asyncio
-import os
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from urllib.parse import parse_qs, urlparse
@@ -11,6 +10,7 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text
+from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -22,12 +22,7 @@ ORIGIN = "http://testserver"
 
 
 def _database_url() -> str:
-    value = os.getenv("SMC_DATABASE_URL")
-    if value:
-        return value
-    if os.getenv("SMC_RUN_DATABASE_TESTS") == "1":
-        pytest.fail("SMC_DATABASE_URL is required when database integration tests are enabled")
-    pytest.skip("set SMC_DATABASE_URL to run PostgreSQL integration tests")
+    return isolated_database_url()
 
 
 @pytest.fixture

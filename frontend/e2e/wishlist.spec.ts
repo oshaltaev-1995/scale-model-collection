@@ -1,6 +1,7 @@
 import { expect, Page, test } from '@playwright/test';
+import { englishOrigin, russianOrigin } from './environment';
 
-const origin = 'http://127.0.0.1:4200';
+const origin = englishOrigin;
 const userId = '11111111-1111-4111-8111-111111111111';
 const defaultCollectionId = '22222222-2222-4222-8222-222222222222';
 const secondCollectionId = '33333333-3333-4333-8333-333333333333';
@@ -266,7 +267,7 @@ test('phone Wishlist keeps active filters visible while the filter form is colla
 });
 
 test('Russian phone Wishlist renders localized system states', async ({ page }) => {
-  const ruOrigin = 'http://127.0.0.1:4201';
+  const ruOrigin = russianOrigin;
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase5-csrf', url: ruOrigin }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),

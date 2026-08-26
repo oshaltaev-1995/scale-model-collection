@@ -55,7 +55,7 @@ class Settings(BaseSettings):
 
     # Auth-email queue and provider-neutral adapter.
     process_role: Literal["api", "worker"] = "api"
-    email_provider: Literal["file", "brevo"] = "file"
+    email_provider: Literal["file", "smtp", "brevo"] = "file"
     email_api_key: SecretStr | None = None
     email_sender_address: str | None = None
     email_sender_name: str = "Scale Model Collection"
@@ -65,6 +65,9 @@ class Settings(BaseSettings):
     email_reset_template_ru: int | None = None
     email_payload_key: SecretStr = SecretStr("bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=")
     email_file_directory: str = "/tmp/smc-dev-emails"  # noqa: S108 - local-only fake inbox
+    email_smtp_host: str | None = None
+    email_smtp_port: int = Field(default=1025, ge=1, le=65_535)
+    email_smtp_timeout_seconds: float = Field(default=15, ge=1, le=60)
     worker_id: str = "worker-local"
     worker_poll_seconds: float = Field(default=1.0, ge=0.05)
     worker_lease_seconds: int = Field(default=300, ge=10)
@@ -157,8 +160,8 @@ class Settings(BaseSettings):
                 "bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE="
             ):
                 raise ValueError("a non-placeholder email payload key is required")
-            if self.process_role == "worker" and self.email_provider == "file":
-                raise ValueError("the file email adapter is forbidden outside local/test")
+            if self.email_provider in {"file", "smtp"}:
+                raise ValueError("local email adapters are forbidden outside local/test")
             if self.process_role == "worker" and self.email_provider == "brevo":
                 brevo_required = (
                     self.email_api_key,
@@ -186,6 +189,10 @@ class Settings(BaseSettings):
                 self.s3_secret_key.get_secret_value().lower()
             ):
                 raise ValueError("non-local object storage credentials must not be placeholders")
+
+        if self.process_role == "worker" and self.email_provider == "smtp":
+            if not self.email_smtp_host or not self.email_sender_address:
+                raise ValueError("local SMTP requires a host and sender address")
 
         if self.environment is RuntimeEnvironment.PRODUCTION:
             if parsed_database.hostname in {None, "localhost", "127.0.0.1", "::1"}:

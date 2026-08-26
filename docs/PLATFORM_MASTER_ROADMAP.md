@@ -1,8 +1,8 @@
 # Platform Master Roadmap
 
-**Project:** Scale Model Collection / future collector platform  
-**Repository:** `oshaltaev-1995/scale-model-collection`  
-**Status:** Canonical forward-looking product roadmap  
+**Project:** Scale Model Collection / future collector platform
+**Repository:** `oshaltaev-1995/scale-model-collection`
+**Status:** Canonical forward-looking product roadmap
 **Last updated:** 2026-08-26
 
 ---

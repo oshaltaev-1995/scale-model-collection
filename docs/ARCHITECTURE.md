@@ -4,7 +4,9 @@
 
 This document integrates the approved MVP design. Authority is `MVP_SCOPE.md` for delivery scope, `DOMAIN_MODEL.md` for domain terms and invariants, `SECURITY.md` for controls, and `DEPLOYMENT.md` for operations. `TECHNICAL_DECISIONS_RESEARCH.md` supplies evidence; `DATASET_OBSERVATIONS.md` supplies real-world data-shape evidence but is not a universal schema. `OPEN_QUESTIONS.md` contains only unresolved decisions.
 
-Phases 0 through 7 are complete. Phase 8 private-beta readiness is the next separately reviewed implementation boundary.
+Legacy Collection MVP Phases 0 through 7 are complete. Legacy Phase 8 remains historical planning
+but is no longer the immediate implementation boundary. `PLATFORM_MASTER_ROADMAP.md` governs
+forward sequencing and schedules production hardening at Platform Phase 7.
 
 ## 2. Boundaries and Style
 
@@ -246,9 +248,13 @@ Required coverage includes:
 
 ## 18. Sequence and Gates
 
-Follow `IMPLEMENTATION_PLAN.md`: Phase 0 foundation; identity/tenant; collections/items; history/state/archive; media; daily UX/wishlist; import/export; analytics; private-beta readiness.
+`IMPLEMENTATION_PLAN.md` records the completed legacy sequence through Phase 7.
+`PLATFORM_MASTER_ROADMAP.md` is the canonical forward plan. Legacy Phase 8 is superseded as the
+immediate next step; production hardening is scheduled at Platform Phase 7 after the earlier
+master-roadmap packages and reconciliation gates.
 
-Phases 0–7 are complete. Public/commercial launch additionally requires qualified legal/privacy review and final provider/topology/geography/domain decisions.
+Public/commercial launch additionally requires qualified legal/privacy review and final
+provider/topology/geography/domain decisions.
 
 ## 19. Current and Open Decisions
 

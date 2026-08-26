@@ -8,6 +8,9 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, portable ZIP export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
 
+See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
+forward-looking product roadmap. Phase records remain the historical implementation record.
+
 ## Quick start with Docker
 
 Prerequisites: Docker with Compose and `make`.
@@ -139,6 +142,7 @@ analytics query review. It adds no aggregate tables or cached analytics persiste
 
 Start documentation review with:
 
+- [`docs/PLATFORM_MASTER_ROADMAP.md`](docs/PLATFORM_MASTER_ROADMAP.md) — canonical forward-looking product roadmap
 - [`docs/PRODUCT.md`](docs/PRODUCT.md)
 - [`docs/DOMAIN_MODEL.md`](docs/DOMAIN_MODEL.md)
 - [`docs/MVP_SCOPE.md`](docs/MVP_SCOPE.md)

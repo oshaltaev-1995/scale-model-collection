@@ -2,7 +2,10 @@
 
 ## 1. Status and Scope Guardrails
 
-**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22; Phases 2 through 7 were implemented on 2026-08-23. Phase 8 requires a separate reviewed task.**
+**The owner accepted the reconciled baseline. Phases 0 and 1 were implemented on 2026-08-22;
+Phases 2 through 7 were implemented on 2026-08-23. This document preserves that historical
+implementation plan. `PLATFORM_MASTER_ROADMAP.md` is the canonical forward execution plan;
+legacy Phase 8 is no longer the immediate next phase.**
 
 This plan contains no application implementation. When approved, work proceeds in small reviewable milestones. MVP excludes AI, billing, global catalogue implementation, marketplace, community/social features, microservices, Kubernetes, Redis, and RabbitMQ.
 
@@ -16,6 +19,7 @@ Document authority:
 - `OPEN_QUESTIONS.md` — only genuinely unresolved decisions;
 - `TECHNICAL_DECISIONS_RESEARCH.md` — evidence and implementation detail;
 - `DATASET_OBSERVATIONS.md` — real-world data-shape/import evidence, not a universal schema.
+- `PLATFORM_MASTER_ROADMAP.md` — canonical forward roadmap and execution sequence.
 
 ## 2. Cross-Cutting Definition of Done
 
@@ -45,8 +49,8 @@ Owner accepts reconciliation
                   -> Phase 5 daily collection UX
                       -> Phase 6 import/export
                           -> Phase 7 analytics/hardening
-                              -> Phase 8 private-beta readiness
-                                  -> public-launch legal/provider gate
+                              -> legacy Phase 8 plan (superseded as the immediate next step)
+                                  -> forward sequencing in PLATFORM_MASTER_ROADMAP.md
 ```
 
 The disposition/archive UX is resolved: disposition never auto-archives, and archive remains explicit. Final providers/topology do not block local development.
@@ -103,9 +107,9 @@ Create a reproducible, testable monorepo foundation without implementing product
    - one positive and one forbidden/not-found cross-user test;
    - CI must run it from the start.
 10. Production measurement plan
-   - capture VDSina CPU/RAM/disk/network/workload baseline;
-   - define Argon2id, image, PostgreSQL, queue, backup, and restore benchmarks;
-   - do not decide topology yet.
+    - capture VDSina CPU/RAM/disk/network/workload baseline;
+    - define Argon2id, image, PostgreSQL, queue, backup, and restore benchmarks;
+    - do not decide topology yet.
 
 ### Suggested tests
 
@@ -384,7 +388,12 @@ Canonical collection, lifecycle, valuation, and import data complete.
 - no manually maintained aggregate tables exist without measured/approved need;
 - query performance meets measured MVP budgets.
 
-## 12. Phase 8 — Private-Beta Readiness
+## 12. Legacy Phase 8 — Private-Beta Readiness (Superseded as Immediate Plan)
+
+This section is retained as historical planning context. It is not the immediate execution plan.
+The useful operational work is scheduled under Platform Phase 7 — Production Hardening in
+`PLATFORM_MASTER_ROADMAP.md`, after the preceding master-roadmap packages and their reconciliation
+gates.
 
 ### Dependencies
 
@@ -425,4 +434,6 @@ This is not an automatic implementation phase. Before public/commercial launch, 
 
 ## 14. Recommended Next Codex Task
 
-After owner review and the required production-provider decisions, execute **Phase 8 — Private-Beta Readiness** as a separately reviewed task. Harden queue/admin operations, enforce admin MFA, establish encrypted off-server backup and isolated restore evidence, add monitoring/runbooks, measure the target VPS, and preserve the provider-neutral modular monolith. Do not begin Phase 8 automatically.
+Use the recommended immediate sequence in `PLATFORM_MASTER_ROADMAP.md`. Reconcile every requested
+roadmap package against the current repository before implementation, and stop at each reviewed
+package boundary. Do not begin legacy Phase 8 or any master-roadmap package automatically.

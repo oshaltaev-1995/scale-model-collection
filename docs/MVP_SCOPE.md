@@ -261,4 +261,7 @@ At minimum, automated or documented acceptance verifies:
 
 ## 8. Scope Control
 
-Any request to add an excluded capability requires an explicit owner-approved scope/document change. Phases 0–7 are complete; Phase 8 and each later task still require explicit review and approval.
+Any request to add an excluded capability requires an explicit owner-approved scope/document
+change. Legacy Phases 0–7 are complete. Legacy Phase 8 is no longer the immediate execution plan;
+forward packages follow `PLATFORM_MASTER_ROADMAP.md` and each still requires explicit review and
+approval.

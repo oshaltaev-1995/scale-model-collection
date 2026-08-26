@@ -22,6 +22,7 @@ For any non-trivial task, read the relevant documents:
 - `docs/TECHNICAL_DECISIONS_RESEARCH.md` — technical evidence for approved controls
 - `docs/DATASET_OBSERVATIONS.md` — privacy-safe real-world domain/import observations
 - `docs/IMPLEMENTATION_PLAN.md` — approved ordering, dependencies and exit criteria
+- `docs/PLATFORM_MASTER_ROADMAP.md` — canonical forward-looking product roadmap
 
 If documents conflict, stop and report the conflict before implementation.
 
@@ -31,10 +32,14 @@ domain names and invariants, `SECURITY.md` for security controls, and
 decisions but does not override them. Recommendations in `OPEN_QUESTIONS.md` are
 not decisions until the owner approves them. `TECHNICAL_DECISIONS_RESEARCH.md`
 records the basis for controls adopted in the source-of-truth documents.
+`PLATFORM_MASTER_ROADMAP.md` governs forward roadmap sequencing while preserving
+the source-of-truth authority above and the historical implementation records.
 
 ## Current Product State
 
-Phases 0 through 7 are implemented. Phase 8 and every later task require a separately reviewed request and must follow `docs/IMPLEMENTATION_PLAN.md` in order.
+Legacy Collection MVP Phases 0 through 7 are implemented. Legacy Phase 8 is not the immediate
+execution plan; future product/platform packages follow `docs/PLATFORM_MASTER_ROADMAP.md` and
+require separately reviewed requests.
 
 Do not expand an approved phase into a larger application implementation.
 
@@ -182,8 +187,12 @@ For every task that changes the repository:
 8. Verify the worktree is clean and the resulting local `HEAD` is present on the remote.
 9. Do not leave successfully completed work only in the local repository.
 
-## Current Recommended Repository Task
+## Roadmap Execution
 
-The next recommended task is Phase 8 — Private-Beta Readiness — as a separately reviewed slice. Do not begin it automatically from Phase 7. It requires owner decisions where production providers/topology are involved and must preserve the provider-neutral architecture, PostgreSQL queue, audited narrow administration, backup/restore targets, tenant isolation, and private-data boundaries.
+Before implementing a package from `docs/PLATFORM_MASTER_ROADMAP.md`, reconcile it against the
+current code, migrations, tests, and source-of-truth documentation. Classify requirements as
+complete, partial, missing, or conflicting; do not rebuild working functionality to match roadmap
+numbering. If a roadmap requirement conflicts with approved domain behaviour, stop and report it.
+Never begin the next roadmap package automatically.
 
 When proposing framework/library versions, verify current stable versions from official primary documentation at implementation time.

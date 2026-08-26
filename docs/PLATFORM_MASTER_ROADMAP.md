@@ -1,0 +1,1549 @@
+# Platform Master Roadmap
+
+**Project:** Scale Model Collection / future collector platform  
+**Repository:** `oshaltaev-1995/scale-model-collection`  
+**Status:** Canonical forward-looking product roadmap  
+**Last updated:** 2026-08-26
+
+---
+
+## 1. Purpose
+
+This document defines the next product-development program for the project.
+
+The project began as a private collection-management application for scale-model collectors. The long-term direction is broader: a modern collector platform that can eventually combine collection management, a shared catalogue, public/private profiles, social discovery, discussions, notifications, moderation, and later trading/marketplace capabilities.
+
+The immediate strategy is deliberately local-first:
+
+> Build and reconcile the platform locally as far as practical, validate the product with real usage, and perform the first production hardening/deployment only after the planned pre-alpha platform layers are complete.
+
+This reduces duplicated infrastructure work and allows the production architecture to be based on the real alpha candidate rather than an intermediate collection-only MVP.
+
+---
+
+## 2. Relationship to historical implementation phases
+
+This Master Roadmap defines a **new product-development program**.
+
+Its phase numbering does **not** correspond directly to the historical Collection MVP Phase 0–8 implementation plan.
+
+Historical status:
+
+- Legacy Phase 0 — Foundation — complete
+- Legacy Phase 1 — Identity / Sessions — complete
+- Legacy Phase 2 — Collections / Items — complete
+- Legacy Phase 3 — History / Lifecycle — complete
+- Legacy Phase 4 — Private Media — complete
+- Legacy Phase 5 — Daily Use / Wishlist — complete
+- Legacy Phase 6 — Import / Export — complete
+- Legacy Phase 7 — Analytics / Hardening — complete
+- Legacy Phase 8 — original Private-Beta Readiness plan — **superseded as the immediate next step**
+
+The useful parts of the old Phase 8 are not discarded. They are split into:
+
+1. **durable architecture/readiness work** that can be done locally whenever it is useful; and
+2. **real production infrastructure work** that is deferred to Platform Phase 7 — Production Hardening.
+
+The existing repository is authoritative for already implemented and approved behaviour.
+
+Before implementing any package in this roadmap:
+
+- reconcile roadmap requirements against current code, migrations, tests, and documentation;
+- classify each requirement as `COMPLETE`, `PARTIAL`, `MISSING`, or `CONFLICT`;
+- do not rebuild working functionality merely to match roadmap numbering;
+- do not silently replace approved domain behaviour;
+- if roadmap requirements conflict with existing approved behaviour, stop and report the conflict before implementation.
+
+---
+
+## 3. Current baseline
+
+The current application already contains substantially more than a minimal collection CRUD baseline.
+
+Implemented baseline includes, among other things:
+
+- user registration, email verification, login, logout, logout-all, password reset;
+- opaque PostgreSQL-backed sessions;
+- CSRF/origin protections;
+- multiple collections per user with one default collection;
+- physical `CollectionItem` records;
+- holding roles including normal collection and duplicates;
+- lifecycle/disposition history;
+- archive and recoverable deletion;
+- acquisition and packaging records;
+- valuations;
+- custom collector events;
+- collection-scoped rarity/category data;
+- custom characteristics;
+- private photos and derivatives;
+- wishlist;
+- XLSX import;
+- portable export with photos;
+- analytics;
+- responsive desktop/mobile UI;
+- EN/RU localisation foundation;
+- isolated development/test/E2E/visual-review environments;
+- local Mailpit email flow;
+- CI and regression coverage.
+
+Therefore the first step of the Master Roadmap is **reconciliation**, not blind reimplementation.
+
+---
+
+# 4. Pre-roadmap stabilization
+
+Before beginning Platform Phase 2, establish a clean local baseline.
+
+## 4.1 Finish EN/RU localisation repair
+
+Requirements:
+
+- EN and RU both function as complete application locales;
+- language switching changes system UI, not user data;
+- selected locale survives navigation and refresh;
+- auth flows preserve locale;
+- local development can test both languages;
+- visible machine codes are localized;
+- dates and money use human-readable locale-aware presentation;
+- no meaningless monetary formatting such as `125.0000 EUR`;
+- RU layouts remain responsive;
+- localisation completeness has automated coverage.
+
+## 4.2 Manual real-use pass
+
+Use the application with real representative collection data.
+
+Exercise:
+
+- creating collections;
+- adding items;
+- adding photos;
+- editing items;
+- acquisition;
+- packaging;
+- valuations;
+- history events;
+- duplicates;
+- archive;
+- wishlist;
+- import;
+- export;
+- analytics;
+- mobile navigation;
+- EN/RU switching.
+
+Fix immediately only issues that materially interfere with normal usage.
+
+### Fix immediately
+
+- data loss;
+- incorrect persistence;
+- broken auth;
+- broken localisation;
+- wrong route behaviour;
+- incorrect lifecycle behaviour;
+- failed valid form submissions;
+- missing photos;
+- unsafe destructive behaviour;
+- obvious broken UI;
+- severe usability blockers.
+
+### Record but defer
+
+- optional new analytics;
+- alternative layouts;
+- additional filters;
+- speculative fields;
+- new catalogue ideas;
+- community ideas;
+- marketplace ideas;
+- minor cosmetic polish.
+
+## 4.3 Stable baseline checkpoint
+
+Before Platform Phase 2:
+
+- all current tests green;
+- CI green;
+- manual dev data preserved;
+- EN/RU usable;
+- no known critical collection-core bug;
+- repository docs reconciled enough to describe current behaviour accurately.
+
+---
+
+# 5. Platform Phase 2 — Collection Core Reconciliation & Completion
+
+## Goal
+
+Turn the current collection application into a stable collection-core module that can support the future catalogue, profiles, social layers, and shared platform features without losing the current physical-item model.
+
+This phase starts with an audit.
+
+## P2.1 — Collection domain reconciliation audit
+
+Create a formal matrix comparing the Master Roadmap requirements with the existing repository.
+
+For every requirement classify:
+
+- `COMPLETE`
+- `PARTIAL`
+- `MISSING`
+- `CONFLICT`
+- `DEFERRED BY DESIGN`
+
+Audit at minimum:
+
+- User
+- Collection
+- CollectionItem
+- holding role
+- lifecycle
+- archive/delete
+- acquisition
+- packaging
+- valuation
+- disposition
+- custom events
+- custom categories
+- characteristics
+- photos
+- wishlist
+- import/export
+- analytics
+- ownership/privacy assumptions
+
+Deliverable:
+
+`docs/PLATFORM_P2_RECONCILIATION.md`
+
+No implementation until this audit is reviewed.
+
+## P2.2 — Stable physical-item identity model
+
+Confirm that `CollectionItem` remains the authoritative representation of one physical collectible / ownership episode.
+
+Requirements:
+
+- physical item must not be replaced by future catalogue records;
+- catalogue linkage must remain optional;
+- one catalogue model may correspond to many users' physical items;
+- user-specific facts stay on `CollectionItem`;
+- acquisition/disposition/history remain ownership-specific.
+
+Clarify any missing identifiers or invariants only if reconciliation shows a real gap.
+
+## P2.3 — Collection organization completion
+
+Reconcile and complete:
+
+- multiple collections;
+- default collection;
+- normal holdings;
+- duplicates/reserve/exchange stock;
+- former items;
+- archive;
+- recently deleted/recovery;
+- collection-scoped categories;
+- collection browsing;
+- table/gallery modes;
+- search/filter/sort.
+
+Do not implement cross-collection movement until category/custom-characteristic transfer semantics are explicitly resolved.
+
+## P2.4 — Item information model completion
+
+Audit common and advanced fields.
+
+Normal collector-facing information should remain restrained.
+
+Typical common fields:
+
+- item name;
+- model manufacturer;
+- model number;
+- scale;
+- colour;
+- production period;
+- article;
+- condition;
+- collector category;
+- description;
+- private notes.
+
+Advanced fields may include:
+
+- prototype brand;
+- prototype model;
+- series;
+- vehicle type;
+- custom characteristics.
+
+Do not add fields solely because they are common in generic catalogues.
+
+## P2.5 — Ownership/history completion
+
+Ensure the existing authoritative timeline remains coherent across:
+
+- acquisition;
+- packaging;
+- valuation;
+- disposition;
+- custom collector events.
+
+Do not introduce a duplicated generic event table that copies authoritative domain data.
+
+Review:
+
+- correction/void behaviour;
+- restoration of ownership after voided disposition;
+- approximate dates;
+- source display;
+- currency display;
+- history ordering.
+
+## P2.6 — Media completion
+
+Reconcile current media implementation against future platform needs.
+
+Keep:
+
+- private-by-default media;
+- originals;
+- derivatives;
+- primary photo;
+- ordering;
+- photo types;
+- per-item limits;
+- safe validation.
+
+Prepare interfaces so future catalogue/public-profile media can be added without conflating private ownership photos with shared catalogue media.
+
+Do not make current item photos public merely because social features are coming later.
+
+## P2.7 — Wishlist completion
+
+Confirm Wishlist remains separate from ownership.
+
+Reconcile:
+
+- active;
+- fulfilled;
+- dismissed;
+- target collection;
+- priority;
+- desired price;
+- desired condition/variant where supported;
+- transactional conversion to `CollectionItem`.
+
+Future catalogue linkage may be added later, but must not be required for Wishlist usage.
+
+## P2.8 — Import/export portability completion
+
+Confirm that collection data remains portable.
+
+Import/export must remain able to represent the physical-item model even after catalogue/social features exist.
+
+Do not make a global catalogue mandatory for importing legacy personal data.
+
+## P2.9 — Collection analytics baseline
+
+Keep analytics private and collection-oriented.
+
+Confirm canonical calculations for:
+
+- current items;
+- duplicates;
+- former items;
+- archive;
+- acquisitions;
+- spending;
+- dispositions;
+- sale proceeds;
+- composition;
+- valuations;
+- wishlist counts.
+
+Currencies must not be silently combined.
+
+This phase should not turn Analytics into a public social-ranking system.
+
+## P2.10 — Collection Core exit criteria
+
+Phase 2 is complete when:
+
+1. reconciliation is documented;
+2. all already-complete functionality is preserved;
+3. remaining genuine collection-core gaps are closed;
+4. physical-item identity is stable;
+5. catalogue linkage can later be optional;
+6. privacy boundaries are explicit;
+7. tests and docs match actual behaviour;
+8. no unnecessary reimplementation occurred.
+
+---
+
+# 6. Platform Phase 3 — Shared Catalogue
+
+## Goal
+
+Add a shared catalogue layer without replacing the user's physical collection records.
+
+The catalogue describes **what a model/release is**.
+
+`CollectionItem` describes **the user's physical example and ownership history**.
+
+## P3.1 — Catalogue domain model
+
+Introduce catalogue entities only after domain design review.
+
+Likely concepts may include:
+
+- CatalogueItem / ModelRelease;
+- manufacturer;
+- brand/series;
+- article/model number;
+- scale;
+- prototype vehicle identity;
+- release period;
+- variant;
+- colour/livery where appropriate;
+- catalogue media;
+- source/provenance metadata.
+
+Avoid premature over-normalization.
+
+Do not model every possible collector domain globally on day one.
+
+## P3.2 — Optional CollectionItem linkage
+
+Allow a physical `CollectionItem` to link to a catalogue record.
+
+Requirements:
+
+- linkage optional;
+- unlinking does not delete personal data;
+- personal fields may override or supplement catalogue facts where appropriate;
+- catalogue edits must never overwrite user-specific acquisition/history/notes;
+- imports may remain unlinked.
+
+## P3.3 — Catalogue search and discovery
+
+Implement catalogue search that helps users find existing shared records before creating new ones.
+
+Search may include:
+
+- manufacturer;
+- model name;
+- article/model number;
+- scale;
+- series;
+- prototype.
+
+Do not require perfect entity matching.
+
+## P3.4 — Catalogue contribution workflow
+
+Users should be able to propose new catalogue entries or corrections.
+
+Initial workflow should favor safety over unrestricted mutation.
+
+Possible states:
+
+- draft;
+- submitted;
+- accepted;
+- rejected;
+- merged.
+
+Exact moderation flow should be coordinated with Phase 6.
+
+## P3.5 — Duplicate detection and merge strategy
+
+Introduce cautious duplicate detection.
+
+Use suggestions, not destructive automatic merging.
+
+Support eventual administrative merge while preserving:
+
+- user links;
+- references;
+- media;
+- contribution history.
+
+## P3.6 — Catalogue media
+
+Separate shared catalogue media from private collection-item photos.
+
+Define:
+
+- ownership/licensing/provenance expectations;
+- upload rules;
+- moderation;
+- primary image;
+- duplicates.
+
+Do not silently publish users' private item photos into catalogue media.
+
+## P3.7 — Catalogue provenance
+
+Shared facts should have traceable provenance where practical.
+
+Potential sources:
+
+- manufacturer documentation;
+- packaging;
+- collector references;
+- user contributions;
+- later external datasets.
+
+Avoid presenting uncertain catalogue data as unquestionable fact.
+
+## P3.8 — Catalogue exit criteria
+
+Phase 3 is complete when:
+
+1. shared catalogue records exist;
+2. physical items can optionally link to them;
+3. catalogue does not replace personal ownership data;
+4. search/discovery works;
+5. contribution/correction flow exists;
+6. duplicate strategy exists;
+7. catalogue media is separated from private media;
+8. privacy is preserved.
+
+---
+
+# 7. Platform Phase 4 — Profiles, Privacy & Sharing
+
+## Goal
+
+Introduce user-facing identities and controlled sharing while keeping private collections private by default.
+
+## P4.1 — Public profile identity
+
+Add a public profile layer distinct from authentication identity.
+
+Possible fields:
+
+- display name;
+- avatar;
+- short bio;
+- location at coarse optional level;
+- collecting interests;
+- joined date;
+- optional links.
+
+Do not expose email address.
+
+Do not use private account fields as public profile fields automatically.
+
+## P4.2 — Privacy model
+
+Define explicit visibility levels.
+
+Likely scopes:
+
+- private;
+- followers/approved audience if introduced;
+- public.
+
+Visibility may apply to:
+
+- profile;
+- collections;
+- individual items;
+- wishlist;
+- activity.
+
+Default should remain privacy-preserving.
+
+## P4.3 — Public collection views
+
+Allow selected collections/items to have public read-only views.
+
+Public views should exclude by default:
+
+- private notes;
+- purchase price;
+- seller;
+- private valuation details;
+- private operational metadata.
+
+Public rendering must be based on explicit visibility rules, not accidental frontend hiding.
+
+## P4.4 — Shareable links
+
+Add stable public/share routes where appropriate.
+
+Do not expose internal/private UUID access without authorization merely because a route exists.
+
+## P4.5 — Public profile collections
+
+Show only explicitly shared content.
+
+Support:
+
+- collection summaries;
+- selected items;
+- catalogue-linked identity where useful.
+
+Do not automatically expose total financial value or personal collection totals.
+
+## P4.6 — Privacy controls UX
+
+Visibility controls must be understandable.
+
+Avoid dozens of low-level toggles.
+
+Prefer sensible defaults and clear scopes.
+
+## P4.7 — Privacy/security audit
+
+Test:
+
+- private profile access;
+- private collection access;
+- public item access;
+- mixed visibility;
+- deleted/archived content;
+- direct URL attempts;
+- API tenant isolation.
+
+No private data may be exposed by relying only on UI visibility.
+
+## P4.8 — Profiles/Privacy exit criteria
+
+Phase 4 is complete when:
+
+1. public profiles exist;
+2. authentication identity remains private;
+3. explicit visibility model exists;
+4. public collections/items work;
+5. sensitive ownership fields remain private;
+6. API authorization enforces visibility;
+7. privacy tests are comprehensive.
+
+---
+
+# 8. Platform Phase 5 — Social Layer & Activity Feed
+
+## Goal
+
+Create a lightweight social discovery layer around collecting without immediately building a full forum or marketplace.
+
+## P5.1 — Follow model
+
+Allow users to follow public profiles where appropriate.
+
+Define:
+
+- follow/unfollow;
+- follower/following counts if useful;
+- privacy interaction;
+- blocked users later if required.
+
+Do not introduce complex friendship semantics unless needed.
+
+## P5.2 — Activity model
+
+Define which events may become social activities.
+
+Examples:
+
+- user added a public item;
+- user completed a collection milestone;
+- user published a catalogue contribution;
+- user shared a new collection;
+- user updated selected public content.
+
+Do not expose private acquisition prices, sellers, valuations, notes, or private item actions.
+
+## P5.3 — Feed
+
+Create a feed based on approved public activity.
+
+Initial feed may prioritize:
+
+- followed users;
+- relevant catalogue/collecting interests;
+- recent public contributions.
+
+Avoid opaque algorithmic ranking initially.
+
+Chronological or lightly ranked feed is sufficient.
+
+## P5.4 — Reactions
+
+Introduce a minimal reaction/like mechanism if useful.
+
+Avoid excessive engagement mechanics.
+
+No gamified pressure loops.
+
+## P5.5 — Saved/bookmarked public content
+
+Optionally allow saving public catalogue/social content for later reference.
+
+Keep this separate from Wishlist unless the product semantics clearly overlap.
+
+## P5.6 — Feed privacy enforcement
+
+Every activity entry must derive from content that is actually visible to the viewer.
+
+Visibility changes must propagate correctly.
+
+If content becomes private, corresponding feed access must disappear.
+
+## P5.7 — Social exit criteria
+
+Phase 5 is complete when:
+
+1. public users can be followed;
+2. public activity can be produced safely;
+3. feed works;
+4. private events never leak;
+5. visibility changes are respected;
+6. basic interaction is available without turning the app into a generic social network.
+
+---
+
+# 9. Platform Phase 6 — Discussions, Notifications & Moderation
+
+## Goal
+
+Add the community-management layer required before inviting a larger closed alpha.
+
+This phase provides the beginnings of the modern alternative to fragmented forum/group discussion.
+
+## P6.1 — Comments / discussions
+
+Allow discussions around suitable public entities.
+
+Possible targets:
+
+- catalogue entries;
+- public collection items;
+- public posts/activity;
+- dedicated discussion topics if justified.
+
+Start with a small coherent model.
+
+Do not immediately build a legacy forum clone with deep subforum hierarchy.
+
+## P6.2 — Discussion structure
+
+Support:
+
+- comments/messages;
+- authorship;
+- timestamps;
+- edit/delete rules;
+- pagination;
+- reply structure if needed.
+
+Avoid unlimited deeply nested threads.
+
+## P6.3 — Notifications domain
+
+Introduce durable notifications for meaningful events.
+
+Potential types:
+
+- reply;
+- comment;
+- mention;
+- follow;
+- catalogue contribution decision;
+- moderation action;
+- important account event.
+
+Keep in-app notification semantics independent of email delivery.
+
+## P6.4 — Notification preferences
+
+Allow users to control appropriate notification channels.
+
+Start simple:
+
+- in-app;
+- email for selected classes.
+
+Do not create dozens of toggles initially.
+
+## P6.5 — Mentions
+
+If mentions are implemented:
+
+- validate target users;
+- avoid notification spam;
+- handle renamed/deleted accounts safely.
+
+## P6.6 — Reporting
+
+Users need a way to report:
+
+- comments;
+- public profiles;
+- public collection content;
+- catalogue content;
+- other user-generated public material.
+
+Reports must be durable and auditable.
+
+## P6.7 — Moderation roles
+
+Define narrow moderation permissions.
+
+Possible roles:
+
+- user;
+- moderator;
+- admin.
+
+Keep moderation powers explicit and auditable.
+
+Do not grant broad database-like access through the UI.
+
+## P6.8 — Moderation queue
+
+Provide a practical moderation workflow:
+
+- pending reports;
+- content review;
+- action;
+- reason;
+- audit trail.
+
+Potential actions:
+
+- no action;
+- hide;
+- remove;
+- warn;
+- restrict;
+- suspend.
+
+Exact policy can evolve, but technical state transitions must be explicit.
+
+## P6.9 — Abuse controls
+
+Introduce proportionate controls:
+
+- rate limits;
+- spam protection;
+- repeated-report handling;
+- blocked/restricted accounts where required;
+- safe URL/content handling.
+
+Do not overbuild machine-learning moderation before real usage exists.
+
+## P6.10 — Notifications worker integration
+
+Use durable background jobs where email or asynchronous fan-out is appropriate.
+
+Do not introduce Redis/RabbitMQ merely because social features exist unless measured load justifies it.
+
+## P6.11 — Discussions/Notifications/Moderation exit criteria
+
+Phase 6 is complete when:
+
+1. public discussions work;
+2. notifications work;
+3. users can report content;
+4. moderators have a safe queue;
+5. moderation actions are audited;
+6. spam/rate-limit basics exist;
+7. private content cannot be pulled into public discussion accidentally;
+8. email notification delivery remains provider-neutral.
+
+---
+
+# 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
+
+## Goal
+
+Take the completed local alpha candidate and make it safe, observable, recoverable, and deployable as an internet service.
+
+This phase absorbs the majority of the historical Phase 8 Private-Beta Readiness plan.
+
+Production infrastructure should be finalized **here**, after the application shape is known.
+
+## P7.1 — Production topology
+
+Define final initial topology.
+
+Expected starting shape:
+
+- reverse proxy;
+- Angular frontend;
+- FastAPI backend;
+- durable worker;
+- PostgreSQL;
+- private S3-compatible storage;
+- transactional email provider;
+- monitoring/observability;
+- off-host backups.
+
+Remain a modular monolith.
+
+No Kubernetes unless a measured requirement appears.
+
+## P7.2 — Capacity planning
+
+Use real measurements.
+
+Known current reference VPS:
+
+- 2 vCPU;
+- ~4 GB RAM;
+- 80 GB disk.
+
+This server is already used by other workloads and should not be assumed to be the final Collector production host.
+
+Before deployment:
+
+- choose production VPS size/provider;
+- benchmark image processing;
+- benchmark imports/exports;
+- check worker concurrency;
+- check PostgreSQL memory;
+- establish reasonable resource limits.
+
+A separate Collector production machine is preferred.
+
+## P7.3 — Environment separation
+
+Finalize:
+
+- local;
+- automation/test;
+- staging;
+- production.
+
+Ensure:
+
+- no development providers in production;
+- no test database names;
+- no Mailpit/file mail adapter;
+- no local Garage assumptions;
+- no debug configuration.
+
+## P7.4 — Domain and DNS
+
+Choose:
+
+- final brand;
+- `.com` domain if available/preferred;
+- app hostname;
+- API routing;
+- sending domain.
+
+Configure DNS only after the production candidate is ready.
+
+## P7.5 — Reverse proxy / TLS
+
+Implement:
+
+- HTTPS;
+- HSTS where appropriate;
+- secure proxy headers;
+- trusted proxy configuration;
+- upload limits;
+- request timeouts;
+- compression where appropriate;
+- static asset caching.
+
+Validate real client IP handling for rate limits/audit logs.
+
+## P7.6 — Production PostgreSQL
+
+Configure:
+
+- dedicated credentials;
+- backup strategy;
+- migration procedure;
+- connection limits;
+- reasonable PostgreSQL memory settings;
+- storage monitoring.
+
+Do not expose PostgreSQL publicly.
+
+## P7.7 — Production object storage
+
+Choose S3-compatible provider/geography.
+
+Configure:
+
+- private buckets;
+- lifecycle/versioning/protection;
+- CORS narrowly;
+- presigned URLs;
+- retention/purge behaviour;
+- backup/protection expectations.
+
+Validate HEIC/image pipeline against real storage.
+
+## P7.8 — Transactional email
+
+Configure real provider, initially Brevo unless changed by explicit decision.
+
+Complete:
+
+- sending domain;
+- SPF;
+- DKIM;
+- DMARC strategy;
+- sender identity;
+- API credentials;
+- verification email;
+- reset email;
+- notification email;
+- bounce/error handling where supported.
+
+Do not use provider delivery as application idempotency truth.
+
+## P7.9 — Secrets
+
+Move all production secrets out of repository and local defaults.
+
+Cover:
+
+- DB credentials;
+- session/security secrets where applicable;
+- Brevo key;
+- object-storage credentials;
+- admin recovery secrets;
+- monitoring credentials.
+
+Document rotation procedure.
+
+## P7.10 — Worker reliability
+
+Validate:
+
+- leasing;
+- retry/backoff;
+- fencing;
+- dead jobs;
+- idempotency;
+- graceful shutdown;
+- stuck-job detection;
+- heartbeat/health.
+
+Add operational visibility for failed/dead jobs.
+
+## P7.11 — Health and readiness
+
+Production endpoints should distinguish:
+
+- process alive;
+- DB reachable;
+- critical dependencies ready;
+- worker state where appropriate.
+
+Do not leak secrets or internal topology.
+
+## P7.12 — Observability
+
+Implement minimum viable production observability:
+
+- structured logs;
+- request IDs;
+- error logging;
+- worker failure monitoring;
+- disk/memory/CPU;
+- PostgreSQL health;
+- storage/email errors;
+- uptime checks;
+- alerting.
+
+Avoid building an enterprise observability stack for a small closed alpha.
+
+## P7.13 — Backup / restore
+
+Production backup requirements:
+
+- encrypted PostgreSQL backups;
+- off-host storage;
+- media protection/versioning as appropriate;
+- documented retention;
+- automated verification;
+- actual restore drill.
+
+Initial private/closed-alpha targets may remain approximately:
+
+- RPO <= 24h
+- RTO <= 8h
+
+Final targets should be reviewed before broader public launch.
+
+## P7.14 — Migrations and deploy safety
+
+Define safe deployment procedure:
+
+1. predeploy backup;
+2. migration review;
+3. deploy;
+4. health checks;
+5. smoke tests;
+6. rollback procedure.
+
+Avoid irreversible migration patterns without explicit review.
+
+## P7.15 — Admin recovery
+
+Provide narrow audited operational tools for:
+
+- account recovery;
+- verification recovery;
+- stuck jobs;
+- selected moderation/admin repair actions.
+
+Require strong authentication/MFA before external alpha where planned.
+
+Do not build a generic database admin interface.
+
+## P7.16 — Security hardening
+
+Perform focused security review:
+
+- session cookies;
+- CSRF;
+- origin/referrer;
+- rate limits;
+- auth enumeration;
+- reset/verification tokens;
+- object access;
+- public/private authorization;
+- SSRF/file handling;
+- upload validation;
+- moderation permissions;
+- secrets;
+- dependency audit;
+- proxy trust.
+
+Fix critical/high findings before alpha.
+
+## P7.17 — Production smoke/E2E
+
+Create smoke coverage for deployed environment:
+
+- root/app load;
+- login;
+- registration/verification where safe;
+- collection read;
+- item read;
+- photo read;
+- catalogue read;
+- public profile;
+- feed;
+- discussion;
+- notification;
+- worker;
+- logout.
+
+Use dedicated smoke accounts/data.
+
+Do not use real user private data.
+
+## P7.18 — Deployment and rollback
+
+Document exact commands/procedure for:
+
+- first deploy;
+- normal deploy;
+- failed deploy;
+- rollback;
+- database restore;
+- media incident;
+- worker recovery.
+
+Run a real rollback rehearsal before inviting users.
+
+## P7.19 — Closed-alpha readiness review
+
+Before opening access:
+
+- known critical bugs = 0;
+- backups verified;
+- restore tested;
+- monitoring active;
+- email works;
+- privacy controls tested;
+- moderation available;
+- admin recovery available;
+- capacity acceptable;
+- deployment repeatable;
+- security review complete;
+- terms/privacy/legal minimum reviewed.
+
+## P7.20 — Phase 7 exit criteria
+
+Phase 7 is complete when:
+
+1. production infrastructure exists;
+2. HTTPS/domain work;
+3. real PostgreSQL works;
+4. real private S3 works;
+5. transactional email works;
+6. secrets are protected;
+7. worker is observable/recoverable;
+8. backups run off-host;
+9. restore drill passes;
+10. deploy/rollback are documented and rehearsed;
+11. production smoke tests pass;
+12. security review passes;
+13. closed alpha can begin safely.
+
+---
+
+# 11. Closed Alpha
+
+Closed Alpha is not merely another implementation phase.
+
+It is the first period where real external collector behaviour becomes a primary source of requirements.
+
+Initial alpha should be deliberately small.
+
+Goals:
+
+- verify onboarding;
+- verify collection creation/import;
+- verify catalogue usefulness;
+- verify privacy expectations;
+- verify public profile/social value;
+- verify discussion quality;
+- verify notifications;
+- observe performance;
+- observe moderation load;
+- collect failure cases.
+
+Do not immediately optimize for growth.
+
+---
+
+# 12. Post-alpha product directions
+
+The following are **future directions**, not commitments to implement before closed alpha.
+
+Their priority should be decided from real usage.
+
+## 12.1 — Trading / Exchange / Marketplace
+
+Potential future scope:
+
+- public duplicate listings;
+- wanted/trade matching;
+- offers;
+- sale listings;
+- transaction workflow;
+- reputation;
+- dispute handling;
+- marketplace moderation.
+
+Do not implement payments merely because listings exist.
+
+Legal/tax/platform obligations must be reviewed before real marketplace operation.
+
+## 12.2 — Billing / SaaS plans
+
+Potential monetization:
+
+- free collection limit;
+- paid larger collections;
+- media/storage limits;
+- advanced exports;
+- advanced analytics;
+- premium tools.
+
+Pricing should be validated after usage exists.
+
+Do not let billing architecture distort the core product prematurely.
+
+## 12.3 — AI assistance
+
+Potential features:
+
+- photo recognition suggestions;
+- OCR of packaging/markings;
+- catalogue-match suggestions;
+- duplicate detection assistance;
+- data-entry suggestions.
+
+AI outputs must be suggestions requiring user confirmation.
+
+Do not silently overwrite collector records.
+
+## 12.4 — PWA / Native mobile
+
+Responsive web remains the primary client until real usage justifies more.
+
+Possible sequence:
+
+1. responsive web;
+2. PWA/offline improvements;
+3. native/mobile wrapper or dedicated app if justified.
+
+Do not duplicate the product across platforms too early.
+
+## 12.5 — Broader collector domains
+
+The initial platform is centered on scale models.
+
+Architecture should avoid unnecessary assumptions that make later expansion impossible, but current product design should not become generic to the point of losing scale-model collector usefulness.
+
+Expansion to trains, motorcycles, buses, other transport models, or adjacent collectible categories should be evidence-driven.
+
+---
+
+# 13. Cross-cutting principles
+
+These rules apply to every phase.
+
+## 13.1 — Existing behaviour first
+
+Before implementation:
+
+- read current code;
+- read migrations;
+- read tests;
+- read source-of-truth docs.
+
+Do not assume a roadmap package is missing.
+
+## 13.2 — Privacy by default
+
+Private collector data remains private unless explicitly shared.
+
+Never expose:
+
+- private notes;
+- seller information;
+- private valuation;
+- purchase history;
+- private wishlist;
+- personal financial totals;
+
+through public/social features without explicit product rules.
+
+## 13.3 — Physical item != catalogue record
+
+This distinction is foundational.
+
+A catalogue record is shared descriptive knowledge.
+
+A `CollectionItem` is a user's physical collectible / ownership episode.
+
+Never collapse them into one entity.
+
+## 13.4 — RU and EN from every package
+
+All new user-facing system UI must support:
+
+- English;
+- Russian.
+
+User-entered/imported content is never automatically translated.
+
+Every new route/dialog/action must be checked in both locales.
+
+## 13.5 — Responsive from every package
+
+Desktop and mobile are first-class.
+
+Do not implement a desktop-only feature and postpone mobile indefinitely.
+
+## 13.6 — Accessibility
+
+Maintain:
+
+- semantic navigation;
+- keyboard controls;
+- visible focus;
+- correct labels;
+- dialog focus management;
+- non-colour-only status indication;
+- practical touch targets.
+
+## 13.7 — No unnecessary distributed architecture
+
+Remain a modular monolith until evidence requires otherwise.
+
+Current preferred architecture:
+
+- Angular;
+- FastAPI;
+- PostgreSQL;
+- durable PostgreSQL job queue;
+- S3-compatible storage;
+- provider-neutral email.
+
+Do not add:
+
+- Kubernetes;
+- Redis;
+- RabbitMQ;
+- microservices;
+
+without a measured need.
+
+## 13.8 — Durable jobs for asynchronous work
+
+Use the existing worker architecture for suitable asynchronous tasks.
+
+Examples:
+
+- email;
+- image processing;
+- exports;
+- notification fan-out;
+- maintenance/purge jobs.
+
+Handlers must remain idempotent.
+
+## 13.9 — No destructive test access to manual dev data
+
+Automation must remain isolated from manual development.
+
+Automated tests, E2E, visual review, and synthetic seeding must never reset or mutate the normal manual development DB/media store.
+
+## 13.10 — Data portability
+
+Users should be able to export their personal collection data.
+
+Future social/catalogue features must not make personal collection records hostage to the platform.
+
+## 13.11 — No silent currency conversion
+
+Currencies remain distinct unless explicit FX behaviour is intentionally designed later.
+
+## 13.12 — Incremental moderation
+
+Build moderation proportionate to actual public functionality.
+
+Do not build a giant policy engine before users exist.
+
+But do not launch public UGC without reporting/moderation basics.
+
+---
+
+# 14. Phase execution protocol
+
+For every roadmap package:
+
+1. verify correct repository/worktree;
+2. read `AGENTS.md`;
+3. read source-of-truth docs;
+4. perform reconciliation against current code;
+5. identify `COMPLETE / PARTIAL / MISSING / CONFLICT`;
+6. implement only real gaps;
+7. preserve approved behaviour;
+8. update tests;
+9. validate EN/RU;
+10. validate desktop/mobile;
+11. update docs;
+12. run regression suite;
+13. commit;
+14. normal push;
+15. verify CI;
+16. stop at package boundary.
+
+Never force push.
+
+Do not automatically begin the next package.
+
+---
+
+# 15. Recommended immediate sequence
+
+Current recommended execution order:
+
+```text
+Legacy Collection MVP Phases 0–7
+        ✅
+
+Pilot 1–3 UX
+        ✅
+
+Local DB/E2E/media isolation + Mailpit
+        ✅
+
+EN/RU localisation repair
+        ↓
+
+Manual real-use pass
+        ↓
+
+Actual bugfix package(s), only where justified
+        ↓
+
+P2 reconciliation audit
+        ↓
+
+P2 Collection Core completion
+        ↓
+
+P3 Shared Catalogue
+        ↓
+
+P4 Profiles + Privacy
+        ↓
+
+P5 Social Layer + Feed
+        ↓
+
+P6 Discussions + Notifications + Moderation
+        ↓
+
+P7 Production Hardening
+        ↓
+
+First real production deployment
+        ↓
+
+Closed Alpha
+        ↓
+
+Roadmap reprioritization from real user evidence
+```
+
+---
+
+# 16. Explicit non-goals before Closed Alpha
+
+Unless a later reviewed decision changes this roadmap, do not prioritize before Closed Alpha:
+
+- real-money payment processing;
+- complex marketplace transactions;
+- native mobile application;
+- opaque recommendation algorithms;
+- ad platform;
+- advanced gamification;
+- microservice decomposition;
+- Kubernetes;
+- generalized support for every collectible category;
+- AI auto-editing without confirmation.
+
+---
+
+# 17. Definition of success for the Master Roadmap
+
+The Master Roadmap has succeeded when the project reaches Closed Alpha with:
+
+- a strong private collection core;
+- optional shared catalogue linkage;
+- safe public profiles and sharing;
+- a useful social feed;
+- discussions;
+- notifications;
+- moderation;
+- reliable EN/RU UX;
+- responsive desktop/mobile;
+- production-grade privacy and security;
+- repeatable deployment;
+- off-host backups and tested restore;
+- observable worker/infrastructure health;
+- enough real users to determine the next product direction from evidence rather than speculation.
+
+At that point, the roadmap should be reviewed and rewritten from actual alpha usage rather than extended mechanically.

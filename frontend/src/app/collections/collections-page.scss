@@ -25,7 +25,7 @@ app-collections-page {
   h1 {
     font-family: var(--smc-font-display);
     font-size: clamp(1.75rem, 5vw, 3rem);
-    font-weight: 600;
+    font-weight: 540;
     margin-bottom: 0.25rem;
   }
   .eyebrow {
@@ -47,13 +47,13 @@ app-collections-page {
   }
   button {
     background: var(--smc-surface);
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     cursor: pointer;
     font-weight: 750;
   }
   .primary {
-    background: var(--smc-green-800);
-    border-color: var(--smc-green-800);
+    background: var(--smc-primary);
+    border-color: var(--smc-primary);
     color: var(--smc-ivory);
   }
   .collection-bar,
@@ -166,7 +166,7 @@ app-collections-page {
   }
   td a,
   .item-card a {
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     font-weight: 800;
     text-decoration-color: var(--smc-muted);
     text-decoration-thickness: 0.08em;
@@ -175,7 +175,7 @@ app-collections-page {
   td a:hover,
   .item-card a:hover,
   .mobile-item-copy a:hover {
-    color: var(--smc-green-800);
+    color: var(--smc-green-700);
     text-decoration-color: currentColor;
   }
   .gallery-grid {
@@ -541,7 +541,7 @@ app-collections-page {
     }
     .mobile-item-copy a,
     .mobile-item-copy strong {
-      color: var(--smc-green-800);
+      color: var(--smc-graphite);
       font-weight: 800;
       overflow-wrap: anywhere;
     }
@@ -554,9 +554,9 @@ app-collections-page {
       gap: 0.35rem;
     }
     .mobile-item-meta span {
-      background: var(--smc-blue-100);
+      background: var(--smc-surface-subtle);
       border-radius: 999px;
-      color: var(--smc-green-800);
+      color: var(--smc-graphite);
       font-size: 0.72rem;
       font-weight: 750;
       padding: 0.2rem 0.45rem;

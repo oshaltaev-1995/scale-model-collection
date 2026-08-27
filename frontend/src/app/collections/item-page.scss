@@ -22,7 +22,7 @@ app-item-page {
   }
 
   .back:hover {
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     text-decoration-color: currentColor;
   }
 
@@ -222,8 +222,9 @@ app-item-page {
   h1 {
     font-family: var(--smc-font-display);
     font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1.05;
+    font-weight: 540;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     margin: 0;
     overflow-wrap: anywhere;
   }
@@ -263,9 +264,10 @@ app-item-page {
 
   .state span,
   .badge {
-    background: var(--smc-brass-soft);
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
     border-radius: 2rem;
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     font-size: 0.78rem;
     font-weight: 750;
     padding: 0.3rem 0.65rem;
@@ -350,7 +352,7 @@ app-item-page {
 
   .tabs button[aria-selected='true'] {
     border-color: var(--smc-muted);
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
   }
 
   .collector-record,
@@ -396,11 +398,12 @@ app-item-page {
   .text-card,
   .read-section,
   .history-records {
-    background: var(--smc-surface-subtle);
-    border: 1px solid var(--smc-border);
-    border-radius: 0.8rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--smc-border);
     min-width: 0;
-    padding: 1rem;
+    padding: 1rem 0 0;
   }
 
   .info-card {
@@ -427,7 +430,10 @@ app-item-page {
 
   .private-note {
     background: var(--smc-private-surface);
-    border-color: var(--smc-private-border);
+    border: 0;
+    border-left: 3px solid var(--smc-private-border);
+    border-radius: 0.35rem;
+    padding: 0.9rem 1rem;
   }
 
   .text-card h2 {
@@ -634,7 +640,7 @@ app-item-page {
   }
 
   .upload-button {
-    background: var(--smc-green-800);
+    background: var(--smc-primary);
     border-radius: 0.65rem;
     color: var(--smc-surface);
     cursor: pointer;
@@ -783,5 +789,17 @@ app-item-page {
     .manage-grid {
       grid-template-columns: 1fr;
     }
+  }
+}
+
+html[lang='ru'] app-item-page h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 510;
+  line-height: 1.1;
+}
+
+@media (max-width: 45rem) {
+  html[lang='ru'] app-item-page h1 {
+    font-size: clamp(1.75rem, 8vw, 2.35rem);
   }
 }

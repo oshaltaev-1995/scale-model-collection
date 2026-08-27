@@ -23,7 +23,7 @@ p {
 }
 h1 {
   font-family: var(--smc-font-display);
-  font-weight: 600;
+  font-weight: 540;
 }
 .quick-actions,
 .collection-summary,
@@ -37,14 +37,14 @@ h1 {
   align-content: center;
   border: 1px solid var(--smc-border);
   border-radius: 0.55rem;
-  color: var(--smc-green-800);
+  color: var(--smc-graphite);
   font-weight: 750;
   min-height: 2.75rem;
   padding: 0 0.9rem;
   text-decoration: none;
 }
 .quick-actions .primary {
-  background: var(--smc-green-950);
+  background: var(--smc-primary);
   color: var(--smc-ivory);
 }
 .collection-summary {
@@ -75,7 +75,7 @@ input {
   border-radius: 0.5rem 0 0 0.5rem;
 }
 button {
-  background: var(--smc-green-950);
+  background: var(--smc-primary);
   border-radius: 0 0.5rem 0.5rem 0;
   color: var(--smc-ivory);
 }

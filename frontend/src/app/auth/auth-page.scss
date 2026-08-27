@@ -88,10 +88,10 @@
 h1 {
   color: var(--smc-graphite);
   font-family: var(--smc-font-display);
-  font-size: clamp(2.15rem, 5vw, 3.4rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 520;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   margin: 0;
 }
 
@@ -134,8 +134,8 @@ select:focus {
 }
 
 button {
-  background: var(--smc-green-950);
-  border: 1px solid var(--smc-green-950);
+  background: var(--smc-primary);
+  border: 1px solid #0b110f;
   border-radius: var(--smc-radius-sm);
   color: var(--smc-ivory);
   cursor: pointer;
@@ -145,11 +145,13 @@ button {
   padding: 0.75rem 1.1rem;
   transition:
     background 120ms ease,
+    box-shadow 120ms ease,
     transform 120ms ease;
 }
 
 button:hover:not(:disabled) {
-  background: var(--smc-green-800);
+  background: var(--smc-primary-hover);
+  box-shadow: 0 0.45rem 1.2rem rgb(18 25 22 / 18%);
   transform: translateY(-1px);
 }
 
@@ -189,7 +191,7 @@ button:disabled {
 .secondary-action {
   background: var(--smc-paper);
   border-color: var(--smc-border-strong);
-  color: var(--smc-green-800);
+  color: var(--smc-graphite);
 }
 
 nav {
@@ -200,7 +202,7 @@ nav {
 }
 
 nav a {
-  color: var(--smc-green-700);
+  color: var(--smc-graphite);
   font-weight: 700;
   min-height: 2.75rem;
   place-content: center;
@@ -248,10 +250,25 @@ nav a {
   }
 
   h1 {
-    font-size: clamp(2rem, 11vw, 2.65rem);
+    font-size: clamp(1.85rem, 9vw, 2.4rem);
+    line-height: 1.1;
   }
 
   form {
     margin-top: 1.15rem;
+  }
+}
+
+:host-context(html[lang='ru']) h1 {
+  font-size: clamp(2rem, 4.1vw, 2.95rem);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
+}
+
+@media (max-width: 46rem) {
+  :host-context(html[lang='ru']) h1 {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
+    line-height: 1.12;
   }
 }

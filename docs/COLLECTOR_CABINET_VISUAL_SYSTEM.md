@@ -10,23 +10,26 @@ The system should frame real model photography rather than compete with it. It a
 
 Project-owned CSS tokens define the palette:
 
-- bottle green #102B26 and deep green-black #17211E for navigation and primary controls;
-- museum ivory #F3EFE5 for the workspace;
-- paper #FAF8F2 and raised warm paper for cards, dialogs and forms;
+- near-black green #17211E for navigation and #151D1A for primary controls;
+- subdued green #293832/#40534B for rare hover and supporting accents;
+- museum ivory #F2F0E9 for the workspace;
+- paper #FAF9F5 and raised warm paper for cards, dialogs and forms;
 - graphite/ink for text;
 - walnut #65452F for restrained metadata and framing;
 - brass #B58A45 with a warmer hover/focus variant for selection, thin markers and focus;
 - functional red/green surfaces remain reserved for danger, error and success.
 
-The sidebar is the darkest surface. The workspace is warm ivory, catalogue records use warm paper, and dialogs lift slightly without ornate frames. Brass and walnut remain accents: normal primary buttons are bottle green, ordinary cards do not receive gold borders, and input fields are not brown.
+The sidebar is the darkest surface. The workspace is warm ivory, catalogue records use warm paper, and dialogs lift slightly without ornate frames. Brass and walnut remain accents: normal primary buttons are deep near-black, ordinary cards do not receive gold borders, and input fields are not brown.
 
 ## Typography
 
-Controls, forms, tables, navigation and analytics use the existing system-safe modern sans stack. A system serif stack is used selectively for authentication headings, collection/page titles and item/model titles. Serif is not applied to dense operational content.
+Controls, forms, tables, navigation and analytics use the existing system-safe modern sans stack. Literata Variable is self-hosted and used selectively for authentication headings, collection titles, selected Home headings and item/model titles. It is not applied to navigation, buttons, settings, Wishlist, Analytics or dense operational content.
+
+The font dependency is pinned to `@fontsource-variable/literata` 5.3.0 under OFL-1.1. Only the normal variable Latin and Cyrillic WOFF2 subsets are loaded (about 80 KiB uncompressed in total), with `font-display: swap`; no runtime CDN or third-party font request is required. PT Serif, Georgia and the platform serif stack remain progressively safer fallbacks.
 
 ## Navigation
 
-The desktop sidebar uses bottle green, warm text, a thin brass active marker, subtle dividers and secondary account/language controls. The current Scale Model Collection name remains unchanged.
+The desktop sidebar uses near-black green, warm text, a thin brass active marker, subtle dividers and secondary account/language controls. The current Scale Model Collection name remains unchanged.
 
 Mobile keeps the established compact header and accessible overlay drawer. The drawer uses warm paper, the same active marker vocabulary, the existing width, backdrop, Escape handling, focus containment and focus restoration.
 
@@ -36,7 +39,7 @@ Authentication now uses the approved split desktop composition:
 
 - a clean collector display-case scene from the approved local reference on the left;
 - a warm, restrained form surface on the right;
-- one strong bottle-green primary action;
+- one strong deep near-black primary action;
 - existing account links and compact locale navigation.
 
 The production asset is an unchanged copy of the approved cabinet mood image. It contains no embedded example form or copied candidate logo. On phones it becomes a short, carefully cropped banner so the form and primary action remain immediately reachable. Registration still asks only for email and password.
@@ -47,17 +50,17 @@ Home keeps its operational hierarchy while using warmer surfaces and restrained 
 
 The unified Item Detail remains one page with no permanent tabs. It keeps the Volga reference’s photo-first gallery and compact identity, now with a museum-catalogue title and grouped definition-list-like facts instead of a grid of unrelated SaaS widgets. Acquisition, packaging, valuation, notes and collector facts keep their approved semantics. Private notes use a warm private surface, not a warning colour. Photo management and lifecycle actions remain contextual and keyboard accessible.
 
-Wishlist, Analytics, Import & Export, Account and Collection Settings use the same paper surfaces, bottle-green actions, brass selections, input system, menus and dialogs. Analytics remains light and legible; its data model, functional colours and currency separation are unchanged.
+Wishlist, Analytics, Import & Export, Account and Collection Settings use the same paper surfaces, deep primary actions, restrained selections, input system, menus and dialogs. Analytics remains light and legible; its data model, functional colours and currency separation are unchanged.
 
 ## Shared controls and interaction
 
-Shared tokens cover surface, border, radius, shadow, spacing, typography, control height and focus. Primary controls are bottle green; secondary controls are warm paper with a restrained border; danger remains muted red. Inputs have warm light surfaces and brass/green focus. Menus and dialogs use raised warm paper with the established focus directive.
+Shared tokens cover surface, border, radius, shadow, spacing, typography, control height and focus. Primary controls are near-black; secondary controls are warm paper with a restrained border; danger remains muted red. Inputs have warm light surfaces and a brass focus ring. Menus and dialogs use raised warm paper with the established focus directive.
 
 Hover lift is limited to browse cards and remains subtle. States retain text labels and are never communicated by colour alone.
 
 ## Accessibility and responsive behaviour
 
-- Bottle green, ivory, graphite and brass combinations are used with readable text contrast.
+- Near-black green, ivory, graphite and brass combinations are used with readable text contrast.
 - Visible focus remains a strong warm-gold outline.
 - Existing semantic navigation, buttons/links, touch targets, dialog/drawer focus management and Escape behaviour are preserved.
 - Mobile auth uses a compact banner; collection cards, the unified item record, Wishlist, Analytics, transfers and account settings stack without document-level horizontal overflow.
@@ -82,10 +85,27 @@ artifacts/ui-review/collector-cabinet/
 
 The set covers authentication, Home, gallery/table collection browsing, unified item variants, Wishlist, Analytics, Import & Export, Account, Collection Settings and the mobile drawer at 1440×1000, 1920×1080 and Pixel 7 widths. Screenshots remain untracked.
 
+## Correction pass
+
+The post-rollout correction keeps the Collector Cabinet composition and interaction model while tightening its visual hierarchy:
+
+- Literata replaces the previous generic system serif for display roles because its Cyrillic is calmer and more contemporary at the large sizes used by Russian authentication and item titles. RU headings use slightly lighter weights and more forgiving line-height than their Latin equivalents.
+- Serif use is narrower. Operational page titles, navigation, settings, Analytics, Wishlist, controls and metadata remain sans-serif so the product reads as a modern application rather than an editorial theme.
+- The sidebar and primary controls move from conspicuous bottle green to near-black green. Mid-green is reserved for low-frequency hover and real item-colour cues; brass is reserved for focus, active markers and selected media.
+- The authentication split remains unchanged, while its active CTA has stronger dark authority. The compact mobile header keeps the EN/RU switch on one line, and the banner/form composition remains usable with long Russian copy.
+- Item information beneath the hero uses dividers and typographic grouping inside the existing record sections instead of nesting every description/history block in another box. Private notes keep their distinct warm treatment.
+- Gallery cards retain warm paper and allow real photographs to provide colour. Analytics uses neutral paper, graphite figures and subdued bars rather than competing green and gold surfaces.
+
+The correction was reviewed with synthetic EN/RU data at desktop 1440×1000, desktop 1920×1080 and Pixel 7 dimensions. The local review set is stored under:
+
+artifacts/ui-review/collector-cabinet-correction/
+
+It includes RU login and registration, collection gallery, photo-rich item, Wishlist, Analytics, Account and open mobile navigation, plus the corresponding required English authentication view. The captures remain ignored by Git.
+
 ## Deliberately deferred
 
 - final commercial brand, product name, logo and domain;
-- a bespoke webfont or larger font dependency;
+- additional display type styles, italic display treatment or a larger font payload;
 - persisted collector ordering and cross-collection movement;
 - Platform P2 and every later roadmap package;
 - catalogue, profiles, social, marketplace, billing and AI work.

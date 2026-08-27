@@ -38,8 +38,8 @@ app-transfers-page {
   }
 
   h1 {
-    font-family: var(--smc-font-display);
-    font-weight: 600;
+    font-family: var(--smc-font-ui);
+    font-weight: 750;
   }
 
   .eyebrow {
@@ -79,7 +79,7 @@ app-transfers-page {
 
   .step-number {
     align-items: center;
-    background: var(--smc-green-950);
+    background: var(--smc-primary);
     border-radius: 50%;
     color: var(--smc-ivory);
     display: inline-flex;
@@ -108,7 +108,7 @@ app-transfers-page {
     background: var(--smc-surface-subtle);
     border: 0;
     border-radius: 0.4rem;
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     cursor: pointer;
     font: inherit;
     font-weight: 750;
@@ -118,7 +118,7 @@ app-transfers-page {
   }
 
   .primary {
-    background: var(--smc-green-950);
+    background: var(--smc-primary);
     color: var(--smc-ivory);
   }
 
@@ -188,7 +188,7 @@ app-transfers-page {
     animation: spin 0.8s linear infinite;
     border: 3px solid var(--smc-border);
     border-radius: 50%;
-    border-top-color: var(--smc-green-800);
+    border-top-color: var(--smc-graphite);
     display: inline-block;
     height: 1.5rem;
     width: 1.5rem;

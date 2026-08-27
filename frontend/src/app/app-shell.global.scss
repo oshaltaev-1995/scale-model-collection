@@ -10,7 +10,7 @@ app-root {
 }
 
 .app-sidebar {
-  background: linear-gradient(180deg, rgb(255 255 255 / 3%), transparent 28%), var(--smc-green-950);
+  background: linear-gradient(180deg, rgb(255 255 255 / 2%), transparent 28%), var(--smc-shell);
   border-right: 1px solid rgb(181 138 69 / 24%);
   color: var(--smc-ivory);
   display: flex;
@@ -23,9 +23,9 @@ app-root {
 
 .app-sidebar .brand {
   color: var(--smc-ivory);
-  font-family: var(--smc-font-display);
-  font-size: 1.16rem;
-  font-weight: 600;
+  font-family: var(--smc-font-ui);
+  font-size: 1.05rem;
+  font-weight: 750;
   letter-spacing: 0.01em;
   line-height: 1.15;
   padding: 0.55rem 0.75rem 1.4rem;
@@ -131,7 +131,7 @@ nav {
 .nav-action {
   background: transparent;
   border: 0;
-  color: var(--smc-green-800);
+  color: var(--smc-graphite);
   cursor: pointer;
   font: inherit;
   font-size: 0.875rem;
@@ -141,7 +141,7 @@ nav {
 }
 
 nav a {
-  color: var(--smc-green-800);
+  color: var(--smc-graphite);
   font-size: 0.875rem;
   font-weight: 700;
   min-height: 2.75rem;
@@ -173,8 +173,8 @@ app-root:has(.site-header) .site-header {
 }
 
 app-root:has(.site-header) .site-header .brand {
-  color: var(--smc-green-950);
-  font-family: var(--smc-font-display);
+  color: var(--smc-graphite);
+  font-family: var(--smc-font-ui);
   font-size: 1.05rem;
   font-weight: 600;
 }
@@ -195,7 +195,7 @@ app-root:has(.site-header) main {
 
   .mobile-header {
     align-items: center;
-    background: var(--smc-green-950);
+    background: var(--smc-shell);
     border-bottom: 1px solid rgb(181 138 69 / 32%);
     color: var(--smc-ivory);
     display: flex;
@@ -209,8 +209,8 @@ app-root:has(.site-header) main {
 
   .mobile-header .brand {
     color: var(--smc-ivory);
-    font-family: var(--smc-font-display);
-    font-weight: 600;
+    font-family: var(--smc-font-ui);
+    font-weight: 750;
     max-width: calc(100% - 7rem);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -288,7 +288,7 @@ app-root:has(.site-header) main {
 
   .mobile-drawer-header {
     border-bottom: 1px solid var(--smc-border);
-    color: var(--smc-green-950);
+    color: var(--smc-graphite);
     padding-bottom: 0.8rem;
   }
 
@@ -310,7 +310,7 @@ app-root:has(.site-header) main {
 
   .mobile-drawer nav a {
     border-radius: var(--smc-radius-sm);
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
     justify-content: flex-start;
     padding: 0 0.8rem;
     text-align: left;
@@ -336,7 +336,7 @@ app-root:has(.site-header) main {
   }
 
   .mobile-drawer .languages a {
-    color: var(--smc-green-800);
+    color: var(--smc-graphite);
   }
 
   .drawer-logout {
@@ -369,7 +369,25 @@ app-root:has(.site-header) main {
   app-root:has(.site-header) .site-header {
     align-items: center;
     flex-direction: row;
+    gap: 0.75rem;
     padding-bottom: 0.5rem;
+  }
+
+  app-root:has(.site-header) .site-header .brand {
+    flex: 1 1 auto;
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  app-root:has(.site-header) .site-header nav {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+  }
+
+  app-root:has(.site-header) .site-header nav a {
+    min-width: 2rem;
+    padding-inline: 0.25rem;
   }
 
   app-root:has(.site-header) .site-header nav > a:first-child,

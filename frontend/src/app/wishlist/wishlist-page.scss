@@ -30,8 +30,8 @@ p {
   margin-top: 0;
 }
 .primary {
-  background: var(--smc-green-950);
-  border-color: var(--smc-green-950);
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
   color: var(--smc-ivory);
 }
 button,
@@ -42,7 +42,7 @@ button {
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);
   border-radius: var(--smc-radius-sm);
-  color: var(--smc-navy-800);
+  color: var(--smc-graphite);
   cursor: pointer;
   font: inherit;
   font-weight: 750;
@@ -150,7 +150,7 @@ dd {
   align-content: center;
   border: 1px solid var(--smc-border);
   border-radius: var(--smc-radius-sm);
-  color: var(--smc-navy-800);
+  color: var(--smc-graphite);
   cursor: pointer;
   font-weight: 800;
   height: 2.75rem;
@@ -180,7 +180,7 @@ dd {
 }
 .actions a {
   align-content: center;
-  color: var(--smc-green-800);
+  color: var(--smc-graphite);
   font-weight: 700;
 }
 .danger {

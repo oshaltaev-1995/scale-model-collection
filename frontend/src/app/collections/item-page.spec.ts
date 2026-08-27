@@ -127,7 +127,12 @@ const media: ItemMedia[] = [
   },
 ];
 
-function makeApi(item: CollectionItem, withMedia = true) {
+function makeApi(
+  item: CollectionItem,
+  withMedia = true,
+  withCharacteristics = true,
+  withHistory = false,
+) {
   return {
     getItem: vi.fn(() => of(item)),
     listCategories: vi.fn(() =>
@@ -142,22 +147,76 @@ function makeApi(item: CollectionItem, withMedia = true) {
       ]),
     ),
     listDefinitions: vi.fn(() =>
-      of([
-        {
-          id: 'definition-a',
-          collection_id: 'collection-a',
-          name: 'Material',
-          value_type: 'text',
-          options: null,
-          sort_order: 0,
-          is_active: true,
-        },
-      ]),
+      of(
+        withCharacteristics
+          ? [
+              {
+                id: 'definition-a',
+                collection_id: 'collection-a',
+                name: 'Material',
+                value_type: 'text',
+                options: null,
+                sort_order: 0,
+                is_active: true,
+              },
+            ]
+          : [],
+      ),
     ),
-    getValues: vi.fn(() => of([{ definition_id: 'definition-a', value: 'Metal' }])),
-    listValuations: vi.fn(() => of([])),
+    getValues: vi.fn(() =>
+      of(withCharacteristics ? [{ definition_id: 'definition-a', value: 'Metal' }] : []),
+    ),
+    listValuations: vi.fn(() =>
+      of(
+        withHistory
+          ? [
+              {
+                id: 'valuation-a',
+                collection_item_id: item.id,
+                date: {
+                  start: '2026-01-01',
+                  end: '2026-12-31',
+                  precision: 'year',
+                  display_text: '2026',
+                },
+                amount: '125.00',
+                currency: 'EUR',
+                source: 'Synthetic appraisal',
+                notes: null,
+                supersedes_valuation_id: null,
+                voided_at: null,
+                void_reason: null,
+                created_at: '2026-01-02T00:00:00Z',
+                is_current: true,
+              },
+            ]
+          : [],
+      ),
+    ),
     listDispositions: vi.fn(() => of([])),
-    listCustomEvents: vi.fn(() => of([])),
+    listCustomEvents: vi.fn(() =>
+      of(
+        withHistory
+          ? [
+              {
+                id: 'event-a',
+                collection_item_id: item.id,
+                event_type: 'restoration',
+                date: {
+                  start: '2025-01-01',
+                  end: '2025-12-31',
+                  precision: 'year',
+                  display_text: '2025',
+                },
+                title: 'Restoration complete',
+                notes: 'Synthetic repair note.',
+                created_at: '2025-01-02T00:00:00Z',
+                updated_at: '2025-01-02T00:00:00Z',
+              },
+            ]
+          : [],
+      ),
+    ),
     getTimeline: vi.fn(() => of([])),
     getAcquisition: vi.fn(() => of(null)),
     getPackaging: vi.fn(() => of(null)),
@@ -185,8 +244,13 @@ function makeApi(item: CollectionItem, withMedia = true) {
   };
 }
 
-async function render(item: CollectionItem = baseItem, withMedia = true) {
-  const api = makeApi(item, withMedia);
+async function render(
+  item: CollectionItem = baseItem,
+  withMedia = true,
+  withCharacteristics = true,
+  withHistory = false,
+) {
+  const api = makeApi(item, withMedia, withCharacteristics, withHistory);
   await TestBed.configureTestingModule({
     imports: [ItemPage],
     providers: [
@@ -296,6 +360,37 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Details about this model');
     expect(fixture.nativeElement.textContent).not.toContain('Model facts');
     expect(fixture.nativeElement.textContent).not.toContain('Collector details');
+  });
+
+  it('consolidates advanced fields, custom history and valuation records in one disclosure', async () => {
+    const { fixture } = await render(baseItem, true, true, true);
+    const additional = fixture.nativeElement.querySelector(
+      'details.item-additional',
+    ) as HTMLDetailsElement;
+    expect(additional).not.toBeNull();
+    expect(additional.open).toBe(false);
+    expect(additional.querySelector('summary')?.textContent?.trim()).toBe('Additional');
+    expect(fixture.nativeElement.querySelector('.supporting-records')).toBeNull();
+    expect(additional.textContent).toContain('VAZ');
+    expect(additional.textContent).toContain('Metal');
+    expect(additional.textContent).toContain('Restoration complete');
+    expect(additional.textContent).toContain('125 EUR');
+  });
+
+  it('does not render an Additional disclosure without secondary information', async () => {
+    const { fixture } = await render(
+      {
+        ...baseItem,
+        prototype_brand: null,
+        prototype_model: null,
+        series: null,
+        vehicle_type: null,
+      },
+      false,
+      false,
+      false,
+    );
+    expect(fixture.nativeElement.querySelector('details.item-additional')).toBeNull();
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {

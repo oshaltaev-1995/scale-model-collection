@@ -119,6 +119,21 @@ artifacts/ui-review/collector-cabinet-final-cleanup/
 
 They cover RU/EN authentication, short and long item identities, photo/no-photo records, gallery, Analytics and mobile navigation at 1440×1000, 1920×1080 and Pixel 7 dimensions. They remain ignored by Git.
 
+## UI-freeze hotfix
+
+The final hotfix establishes Collector Cabinet as the frozen collector-facing baseline:
+
+- On desktop the unchanged `collector-cabinet-mood.jpeg` hero uses a left-anchored cover crop that removes the non-essential dark wall while keeping the complete Volga and display case recognizable. Below 58rem the auth layout stacks into an editorial banner; phones cap that banner at 18vh so the form appears promptly without stretching the scene.
+- Narrow authenticated and anonymous headers use the localized short identity **Collection / Коллекция**. Desktop continues to show the full working product name; this is responsive presentation, not a rename.
+- Gallery model links retain their complete semantic text and title while their visible label is fixed to two sans-serif lines. Photos remain the dominant card element.
+- Advanced model fields, recorded custom characteristics, custom events and valuation history share one collapsed **Additional / Дополнительно** disclosure. It is omitted when no secondary information exists. Acquisition, packaging, category, article and compact current valuation remain in the primary record.
+
+The final isolated review set is stored locally under:
+
+artifacts/ui-review/collector-cabinet-ui-freeze/
+
+It covers RU/EN authentication, gallery, Item Detail with and without secondary information, the open mobile drawer, 1440×1000, 1920×1080, Pixel 7 and an 820px tablet check. Screenshots remain ignored by Git. Future broad visual changes require real user evidence or new roadmap functionality; this freeze does not prevent focused usability or accessibility fixes.
+
 ## Deliberately deferred
 
 - final commercial brand, product name, logo and domain;

@@ -5827,6 +5827,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="openNavigation" datatype="html"><source>Menu</source></trans-unit>
+      <trans-unit id="mobileProductName" datatype="html"><source>Collection</source></trans-unit>
       <trans-unit id="closeNavigation" datatype="html"><source>Close navigation</source></trans-unit>
       <trans-unit id="navigationTitle" datatype="html"><source>Navigate</source></trans-unit>
       <trans-unit id="descriptionPrivateNotes" datatype="html"><source>Description &amp; private notes</source></trans-unit>
@@ -5858,7 +5859,7 @@
       <trans-unit id="dispositionTitle" datatype="html"><source>Disposition</source></trans-unit>
       <trans-unit id="modelFacts" datatype="html"><source>Model facts</source></trans-unit>
       <trans-unit id="collectorDetails" datatype="html"><source>Collector details</source></trans-unit>
-      <trans-unit id="additionalInformation" datatype="html"><source>Additional information</source></trans-unit>
+      <trans-unit id="additionalInformation" datatype="html"><source>Additional</source></trans-unit>
       <trans-unit id="collectorHistoryHelp" datatype="html"><source>Restoration, repairs, provenance notes and valuation history appear here when recorded.</source></trans-unit>
       <trans-unit id="edit" datatype="html"><source>Edit</source></trans-unit>
       <trans-unit id="exportFormat" datatype="html"><source>Export format</source></trans-unit>

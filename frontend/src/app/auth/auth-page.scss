@@ -32,8 +32,8 @@
 
 .auth-hero img {
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: 10% center;
   width: 100%;
 }
 
@@ -210,33 +210,38 @@ nav a {
 
 @media (max-width: 58rem) {
   .auth-shell {
-    grid-template-columns: minmax(0, 52fr) minmax(24rem, 48fr);
-  }
-
-  .auth-card {
-    padding: clamp(1.75rem, 4vw, 3rem);
-  }
-}
-
-@media (max-width: 46rem) {
-  .auth-shell {
     border-radius: var(--smc-radius-lg);
     display: block;
     min-height: 0;
   }
 
   .auth-hero {
-    height: clamp(8rem, 24vh, 11.5rem);
+    height: clamp(12rem, 28vh, 16rem);
     min-height: 0;
   }
 
   .auth-hero img {
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: center 50%;
   }
 
   .auth-hero-caption {
     display: none;
+  }
+
+  .auth-card {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .auth-card > * {
+    justify-self: center;
+    width: min(100%, 36rem);
+  }
+}
+
+@media (max-width: 46rem) {
+  .auth-hero {
+    height: clamp(7rem, 18vh, 9.5rem);
   }
 
   .cabinet-mark {

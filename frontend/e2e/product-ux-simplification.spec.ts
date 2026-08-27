@@ -15,15 +15,18 @@ const cabinetCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET'] === '1';
 const cabinetCorrectionCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET_CORRECTION'] === '1';
 const cabinetFinalCleanupCapture =
   process.env['SMC_CAPTURE_COLLECTOR_CABINET_FINAL_CLEANUP'] === '1';
+const cabinetUiFreezeCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET_UI_FREEZE'] === '1';
 const screenshotDirectory = path.resolve(
   process.cwd(),
-  cabinetFinalCleanupCapture
-    ? '../artifacts/ui-review/collector-cabinet-final-cleanup'
-    : cabinetCorrectionCapture
-      ? '../artifacts/ui-review/collector-cabinet-correction'
-      : cabinetCapture
-        ? '../artifacts/ui-review/collector-cabinet'
-        : '../artifacts/ui-review/product-ux-simplification',
+  cabinetUiFreezeCapture
+    ? '../artifacts/ui-review/collector-cabinet-ui-freeze'
+    : cabinetFinalCleanupCapture
+      ? '../artifacts/ui-review/collector-cabinet-final-cleanup'
+      : cabinetCorrectionCapture
+        ? '../artifacts/ui-review/collector-cabinet-correction'
+        : cabinetCapture
+          ? '../artifacts/ui-review/collector-cabinet'
+          : '../artifacts/ui-review/product-ux-simplification',
 );
 
 const historicalDate = (displayText: string) => ({
@@ -53,13 +56,13 @@ function syntheticItem(
           : 'Synthetic collector model A14',
     lifecycle_status: options.sold ? 'sold' : 'owned',
     holding_role: 'collection',
-    vehicle_type: 'Passenger car',
-    prototype_brand: 'Example Works',
-    prototype_model: 'Model 14',
+    vehicle_type: options.shortTitle ? null : 'Passenger car',
+    prototype_brand: options.shortTitle ? null : 'Example Works',
+    prototype_model: options.shortTitle ? null : 'Model 14',
     model_manufacturer: 'Synthetic Miniatures',
     model_number: options.sold ? 'F-07' : 'A14',
     article_number: options.sold ? null : 'ART-014',
-    series: 'Museum line',
+    series: options.shortTitle ? null : 'Museum line',
     scale: '1:43',
     colour: options.sold ? 'Ivory with specialist trim' : 'Green',
     production_date: historicalDate(options.sold ? 'late 1984' : '1986'),
@@ -381,9 +384,16 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify([
-          { definition_id: '60000000-0000-4000-8000-000000000001', value: 'Raised base mark' },
-        ]),
+        body: JSON.stringify(
+          id === shortTitleItemId
+            ? []
+            : [
+                {
+                  definition_id: '60000000-0000-4000-8000-000000000001',
+                  value: 'Raised base mark',
+                },
+              ],
+        ),
       });
       return;
     }
@@ -391,22 +401,26 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify([
-          {
-            id: '70000000-0000-4000-8000-000000000001',
-            collection_item_id: id,
-            date: historicalDate('2026'),
-            amount: '125.00',
-            currency: 'EUR',
-            source: 'Synthetic appraisal',
-            notes: null,
-            supersedes_valuation_id: null,
-            voided_at: null,
-            void_reason: null,
-            created_at: '2026-01-02T00:00:00Z',
-            is_current: true,
-          },
-        ]),
+        body: JSON.stringify(
+          id === shortTitleItemId
+            ? []
+            : [
+                {
+                  id: '70000000-0000-4000-8000-000000000001',
+                  collection_item_id: id,
+                  date: historicalDate('2026'),
+                  amount: '125.00',
+                  currency: 'EUR',
+                  source: 'Synthetic appraisal',
+                  notes: null,
+                  supersedes_valuation_id: null,
+                  voided_at: null,
+                  void_reason: null,
+                  created_at: '2026-01-02T00:00:00Z',
+                  is_current: true,
+                },
+              ],
+        ),
       });
       return;
     }
@@ -443,18 +457,22 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify([
-          {
-            id: '90000000-0000-4000-8000-000000000001',
-            collection_item_id: id,
-            event_type: 'provenance',
-            date: historicalDate('circa 1995'),
-            title: 'Provenance recorded',
-            notes: 'Synthetic ownership note for layout review.',
-            created_at: '2026-01-01T00:00:00Z',
-            updated_at: '2026-01-01T00:00:00Z',
-          },
-        ]),
+        body: JSON.stringify(
+          id === shortTitleItemId
+            ? []
+            : [
+                {
+                  id: '90000000-0000-4000-8000-000000000001',
+                  collection_item_id: id,
+                  event_type: 'provenance',
+                  date: historicalDate('circa 1995'),
+                  title: 'Provenance recorded',
+                  notes: 'Synthetic ownership note for layout review.',
+                  created_at: '2026-01-01T00:00:00Z',
+                  updated_at: '2026-01-01T00:00:00Z',
+                },
+              ],
+        ),
       });
       return;
     }
@@ -525,17 +543,22 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
   );
 }
 
-async function capture(page: Page, filename: string): Promise<void> {
+async function capture(page: Page, filename: string, fullPage = true): Promise<void> {
   if (
     process.env['SMC_CAPTURE_PRODUCT_UX'] !== '1' &&
     !cabinetCapture &&
     !cabinetCorrectionCapture &&
-    !cabinetFinalCleanupCapture
+    !cabinetFinalCleanupCapture &&
+    !cabinetUiFreezeCapture
   )
     return;
   await mkdir(screenshotDirectory, { recursive: true });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: path.join(screenshotDirectory, filename), fullPage: true });
+  await page.evaluate(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  });
+  await page.screenshot({ path: path.join(screenshotDirectory, filename), fullPage });
 }
 
 async function expectNoHorizontalOverflow(page: Page): Promise<void> {
@@ -890,9 +913,10 @@ test('Collector Cabinet correction keeps Russian display type balanced across ke
   await capture(page, 'mobile-navigation-open-ru.png');
 });
 
-test('final Collector Cabinet cleanup preserves the cabinet scene and compact record hierarchy', async ({
+test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates secondary records', async ({
   page,
 }) => {
+  test.setTimeout(cabinetUiFreezeCapture ? 90_000 : 30_000);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
   );
@@ -910,7 +934,12 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
   await page.getByLabel('Пароль').fill('safe-synthetic-password');
   expect(
     await page.locator('.auth-hero img').evaluate((element) => getComputedStyle(element).objectFit),
-  ).toBe('contain');
+  ).toBe('cover');
+  expect(
+    await page
+      .locator('.auth-hero img')
+      .evaluate((element) => getComputedStyle(element).objectPosition),
+  ).toBe('10% 50%');
   await expectNoHorizontalOverflow(page);
   await capture(page, 'login-ru-1440.png');
 
@@ -935,6 +964,14 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
   expect(
     await firstCardTitle.evaluate((element) => getComputedStyle(element).webkitLineClamp),
   ).toBe('2');
+  const galleryTitleBox = await firstCardTitle.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      height: element.getBoundingClientRect().height,
+      lineHeight: Number.parseFloat(style.lineHeight),
+    };
+  });
+  expect(galleryTitleBox.height).toBeLessThanOrEqual(galleryTitleBox.lineHeight * 2 + 1);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-ru-1440.png');
 
@@ -953,10 +990,23 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
   await expect(page.getByText('Личный физический экземпляр')).toHaveCount(0);
   await expect(page.getByText('Карточка коллекции')).toHaveCount(0);
   await expect(page.getByText('Сведения об этой модели')).toHaveCount(0);
-  await expect(page.locator('details.collector-facts')).not.toHaveAttribute('open', '');
+  const additional = page.locator('details.item-additional');
+  await expect(additional).toHaveCount(1);
+  await expect(additional).not.toHaveAttribute('open', '');
+  await expect(additional.locator('summary')).toHaveText('Дополнительно');
+  await expect(page.locator('.supporting-records')).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'item-long-title-ru-1440.png');
   await capture(page, 'item-with-photos-ru-1440.png');
+  await additional.locator('summary').click();
+  await expect(additional.getByText('Provenance recorded')).toBeVisible();
+  await expect(additional.getByText('125 EUR')).toBeVisible();
+  await capture(page, 'item-with-secondary-info-ru-1440.png');
+
+  await page.goto(`${russianOrigin}/items/${shortTitleItemId}`);
+  await expect(page.locator('details.item-additional')).toHaveCount(0);
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'item-without-secondary-info-ru-1440.png');
 
   await page.goto(`${russianOrigin}/items/${noPhotoItemId}`);
   await capture(page, 'item-no-photos-ru-1440.png');
@@ -983,6 +1033,20 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
   await page.goto(`${russianOrigin}/items/${itemId}`);
   await capture(page, 'item-with-photos-ru-1920.png');
 
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.unroute('**/api/v1/auth/me');
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+  await page.goto(`${russianOrigin}/login`);
+  await expect(page.locator('.auth-shell')).toHaveCSS('display', 'block');
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'login-ru-tablet.png', false);
+
   await page.setViewportSize({ width: 412, height: 915 });
   await page.unroute('**/api/v1/auth/me');
   await page.route('**/api/v1/auth/me', (route) =>
@@ -998,8 +1062,19 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
   ] as const) {
     await page.goto(`${russianOrigin}/${route}`);
     await expect(page.locator('.auth-hero-caption')).toBeHidden();
+    await expect(page.locator('.site-brand-short')).toHaveText('Коллекция');
+    await expect(page.locator('.site-brand-full')).toBeHidden();
+    const headerBottom = await page
+      .locator('.site-header')
+      .evaluate((element) => element.getBoundingClientRect().bottom);
+    const authTop = await page
+      .locator('.auth-shell')
+      .evaluate((element) => element.getBoundingClientRect().top);
+    expect(authTop - headerBottom).toBeLessThanOrEqual(24);
+    const heroHeight = await page.locator('.auth-hero').evaluate((element) => element.clientHeight);
+    expect(heroHeight).toBeLessThanOrEqual(152);
     await expectNoHorizontalOverflow(page);
-    await capture(page, filename);
+    await capture(page, filename, false);
   }
 
   await page.unroute('**/api/v1/auth/me');
@@ -1014,6 +1089,25 @@ test('final Collector Cabinet cleanup preserves the cabinet scene and compact re
     await expectNoHorizontalOverflow(page);
     await capture(page, filename);
   }
+
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+  await page.locator('details.item-additional > summary').click();
+  await expect(
+    page.locator('details.item-additional').getByText('Provenance recorded'),
+  ).toBeVisible();
+  await capture(page, 'item-with-secondary-info-ru-mobile.png');
+
+  await page.goto(`${russianOrigin}/collections`);
+  await expect(page.locator('.mobile-brand-short')).toHaveText('Коллекция');
+  const mobileCardTitle = page.locator('.item-card .card-title').first();
+  const mobileTitleBox = await mobileCardTitle.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      height: element.getBoundingClientRect().height,
+      lineHeight: Number.parseFloat(style.lineHeight),
+    };
+  });
+  expect(mobileTitleBox.height).toBeLessThanOrEqual(mobileTitleBox.lineHeight * 2 + 1);
 
   await page.goto(`${russianOrigin}/home`);
   await page.locator('.mobile-menu-button').click();

@@ -1053,6 +1053,15 @@ export class ItemPage implements OnInit, OnDestroy {
     );
   }
 
+  protected hasSecondaryInformation(item: CollectionItem): boolean {
+    return Boolean(
+      this.hasAdvancedFields(item) ||
+      this.hasRecordedCharacteristics() ||
+      this.customEvents().length ||
+      this.valuations().length,
+    );
+  }
+
   protected eventTypeLabel(value: string): string {
     const labels: Record<string, string> = {
       purchase: $localize`:@@acquisitionPurchase:Purchase`,

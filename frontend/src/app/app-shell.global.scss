@@ -88,6 +88,10 @@ app-root {
   display: none;
 }
 
+.site-brand-short {
+  display: none;
+}
+
 .sidebar-footer {
   border-top: 1px solid rgb(181 138 69 / 24%);
   display: grid;
@@ -211,10 +215,7 @@ app-root:has(.site-header) main {
     color: var(--smc-ivory);
     font-family: var(--smc-font-ui);
     font-weight: 750;
-    max-width: calc(100% - 7rem);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
   }
 
   .mobile-menu-button {
@@ -379,6 +380,14 @@ app-root:has(.site-header) main {
     min-width: 0;
   }
 
+  app-root:has(.site-header) .site-header .site-brand-full {
+    display: none;
+  }
+
+  app-root:has(.site-header) .site-header .site-brand-short {
+    display: block;
+  }
+
   app-root:has(.site-header) .site-header nav {
     flex: 0 0 auto;
     flex-wrap: nowrap;
@@ -398,5 +407,9 @@ app-root:has(.site-header) main {
   app-root:has(.site-header) main {
     min-height: calc(100dvh - 4rem);
     padding: 0.5rem 0.75rem 1rem;
+  }
+
+  app-root:has(.site-header) main > router-outlet {
+    display: none;
   }
 }

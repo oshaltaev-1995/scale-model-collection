@@ -194,14 +194,17 @@ app-collections-page {
     overflow: hidden;
   }
   .item-card h2 {
-    font-size: 1.05rem;
-    line-height: 1.25;
+    font-size: 1rem;
+    line-height: 1.2;
     margin: 0.75rem 0 0.45rem;
   }
   .card-title {
     display: -webkit-box;
     font-family: var(--smc-font-ui);
     font-weight: 720;
+    line-height: 1.2;
+    max-height: 2.4em;
+    min-height: 2.4em;
     overflow: hidden;
     text-decoration: none;
     -webkit-box-orient: vertical;

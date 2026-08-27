@@ -445,10 +445,10 @@ app-item-page {
     padding: 0;
   }
 
-  .additional-details > summary,
-  .valuation-history > summary {
+  .additional-details > summary {
     cursor: pointer;
     font-weight: 800;
+    min-height: var(--smc-control-height);
     padding: 1rem 1.25rem;
   }
 
@@ -458,27 +458,15 @@ app-item-page {
     padding: 0 1.25rem 1.25rem;
   }
 
-  .additional-details .read-section:first-child {
+  .additional-details-content > :first-child {
     border-top: 0;
     padding-top: 0;
   }
 
   .characteristic-facts h2,
-  .custom-history h2 {
+  .custom-history h2,
+  .valuation-history h2 {
     font-size: 1.05rem;
-  }
-
-  .supporting-records {
-    gap: 1.1rem;
-  }
-
-  .valuation-history {
-    border-top: 1px solid var(--smc-border);
-    padding-top: 0;
-  }
-
-  .valuation-history > summary {
-    padding-inline: 0;
   }
 
   .valuation-history article {

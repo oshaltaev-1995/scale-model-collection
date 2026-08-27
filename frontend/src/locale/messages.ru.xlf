@@ -696,6 +696,7 @@
       <trans-unit id="voidDispositionShort" datatype="html"><source>Void disposition</source><target state="final">Аннулировать выбытие</target></trans-unit>
       <trans-unit id="currentValuationBadge" datatype="html"><source>Current</source><target state="final">Текущая</target></trans-unit>
       <trans-unit id="openNavigation" datatype="html"><source>Menu</source><target state="final">Меню</target></trans-unit>
+      <trans-unit id="mobileProductName" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
       <trans-unit id="closeNavigation" datatype="html"><source>Close navigation</source><target state="final">Закрыть навигацию</target></trans-unit>
       <trans-unit id="navigationTitle" datatype="html"><source>Navigate</source><target state="final">Навигация</target></trans-unit>
       <trans-unit id="descriptionPrivateNotes" datatype="html"><source>Description &amp; private notes</source><target state="final">Описание и личные заметки</target></trans-unit>
@@ -727,7 +728,7 @@
       <trans-unit id="dispositionTitle" datatype="html"><source>Disposition</source><target state="final">Выбытие</target></trans-unit>
       <trans-unit id="modelFacts" datatype="html"><source>Model facts</source><target state="final">Сведения о модели</target></trans-unit>
       <trans-unit id="collectorDetails" datatype="html"><source>Collector details</source><target state="final">Коллекционные сведения</target></trans-unit>
-      <trans-unit id="additionalInformation" datatype="html"><source>Additional information</source><target state="final">Дополнительная информация</target></trans-unit>
+      <trans-unit id="additionalInformation" datatype="html"><source>Additional</source><target state="final">Дополнительно</target></trans-unit>
       <trans-unit id="collectorHistoryHelp" datatype="html"><source>Restoration, repairs, provenance notes and valuation history appear here when recorded.</source><target state="final">Здесь показываются сведения о реставрации, ремонте, происхождении и история оценок, если они записаны.</target></trans-unit>
       <trans-unit id="edit" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
       <trans-unit id="exportFormat" datatype="html"><source>Export format</source><target state="final">Формат экспорта</target></trans-unit>

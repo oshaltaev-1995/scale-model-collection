@@ -831,10 +831,10 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
     await valuationDialog.getByRole('button', { name: 'Add valuation' }).click();
     await expect(valuationDialog).toBeHidden();
   }
-  const history = page.locator('.supporting-records');
-  await history.locator('details.valuation-history > summary').click();
-  await expect(history.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
-  const newestValuation = history.locator('article').filter({ hasText: '150 EUR' });
+  const additional = page.locator('details.item-additional');
+  await additional.locator('summary').click();
+  await expect(additional.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
+  const newestValuation = additional.locator('article').filter({ hasText: '150 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
 
   await page.getByRole('button', { name: 'More item actions' }).click();
@@ -845,7 +845,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await eventDialog.getByLabel('Title (optional)').fill('Axle repaired');
   await eventDialog.getByRole('button', { name: 'Add history event' }).click();
   await expect(eventDialog).toBeHidden();
-  await expect(history.getByText('Axle repaired')).toBeVisible();
+  await expect(additional.getByText('Axle repaired')).toBeVisible();
 
   await page.getByRole('button', { name: 'More item actions' }).click();
   await page.getByRole('menuitem', { name: 'Sell' }).click();

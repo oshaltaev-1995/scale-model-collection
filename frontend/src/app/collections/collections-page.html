@@ -555,18 +555,13 @@
           }
           <h2>
             @if (section() === 'deleted') {
-              {{ item.name }}
+              <span class="card-title" [title]="item.name">{{ item.name }}</span>
             } @else {
-              <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+              <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
+                item.name
+              }}</a>
             }
           </h2>
-          @if (item.model_manufacturer || item.model_number) {
-            <p class="card-identity">
-              {{ item.model_manufacturer
-              }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
-              }}{{ item.model_number }}
-            </p>
-          }
           <div class="card-metadata">
             @if (item.colour) {
               <span class="colour-value">
@@ -585,6 +580,13 @@
               <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
             }
           </div>
+          @if (item.model_manufacturer || item.model_number) {
+            <p class="card-identity">
+              {{ item.model_manufacturer
+              }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+              }}{{ item.model_number }}
+            </p>
+          }
           <details class="card-actions row-actions">
             <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
               •••

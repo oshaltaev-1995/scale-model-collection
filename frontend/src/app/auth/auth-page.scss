@@ -9,8 +9,8 @@
   border-radius: 1.15rem;
   box-shadow: var(--smc-shadow-raised);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(26rem, 0.88fr);
-  min-height: min(47rem, calc(100dvh - 7rem));
+  grid-template-columns: minmax(0, 54fr) minmax(26rem, 46fr);
+  min-height: min(40rem, calc(100dvh - 7rem));
   overflow: hidden;
 }
 
@@ -32,8 +32,8 @@
 
 .auth-hero img {
   height: 100%;
-  object-fit: cover;
-  object-position: 42% center;
+  object-fit: contain;
+  object-position: center;
   width: 100%;
 }
 
@@ -210,7 +210,7 @@ nav a {
 
 @media (max-width: 58rem) {
   .auth-shell {
-    grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1fr);
+    grid-template-columns: minmax(0, 52fr) minmax(24rem, 48fr);
   }
 
   .auth-card {
@@ -226,18 +226,17 @@ nav a {
   }
 
   .auth-hero {
-    height: 8.25rem;
+    height: clamp(8rem, 24vh, 11.5rem);
     min-height: 0;
   }
 
   .auth-hero img {
-    object-position: 50% 48%;
+    object-fit: contain;
+    object-position: center;
   }
 
   .auth-hero-caption {
-    bottom: 0.9rem;
-    font-size: 1rem;
-    left: 1rem;
+    display: none;
   }
 
   .cabinet-mark {

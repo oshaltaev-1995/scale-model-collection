@@ -434,9 +434,9 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await expect(page.getByRole('menuitem', { name: 'Обменять' })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: 'Подарить' })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: 'Отметить потерянной' })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Добавить событие' })).toBeVisible();
   await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
-  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Добавить событие' }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });
 
@@ -530,7 +530,8 @@ test('locale switching preserves an item deep link, query state and user-entered
   await page.goto(`${russianOrigin}/items/${itemId}`);
   await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}$`));
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toBeVisible();
+  await expect(page.getByText(item.description)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
 
@@ -539,13 +540,13 @@ test('locale switching preserves an item deep link, query state and user-entered
   await expect(page).toHaveURL(new RegExp(`/en/items/${itemId}$`));
   await expect.poll(() => updatedLocale).toBe('en');
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Additional information' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Additional information' })).toHaveCount(0);
   await expect(page.getByText(item.description)).toBeVisible();
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('link', { name: 'RU', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}$`));
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Сведения об этой модели' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Сведения об этой модели' })).toHaveCount(0);
   await expect(page.getByText(item.description)).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
@@ -830,12 +831,14 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
     await valuationDialog.getByRole('button', { name: 'Add valuation' }).click();
     await expect(valuationDialog).toBeHidden();
   }
-  const history = page.locator('.additional-information');
+  const history = page.locator('.supporting-records');
+  await history.locator('details.valuation-history > summary').click();
   await expect(history.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
   const newestValuation = history.locator('article').filter({ hasText: '150 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Add event', exact: true }).first().click();
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await page.getByRole('menuitem', { name: 'Add event', exact: true }).click();
   const eventDialog = page.getByRole('dialog');
   await eventDialog.getByLabel('Event type').selectOption('repair');
   await eventDialog.getByLabel('Start boundary').fill('2026-08-23');

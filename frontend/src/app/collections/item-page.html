@@ -69,7 +69,6 @@
       </div>
 
       <div class="item-summary">
-        <p class="eyebrow" i18n="@@personalItem">Personal physical item</p>
         <h1 id="item-title">{{ current.name }}</h1>
         @if (current.model_manufacturer || current.model_number || current.colour) {
           <p class="identity-line">
@@ -713,12 +712,6 @@
         </section>
       }
     } @else {
-      <div class="collector-record-heading">
-        <div>
-          <p class="eyebrow" i18n="@@collectorRecordEyebrow">Collection record</p>
-          <h2 i18n="@@collectorRecordTitle">Details about this model</h2>
-        </div>
-      </div>
       <section
         class="collector-record"
         aria-label="Item details"
@@ -809,6 +802,7 @@
           !categoryName() &&
           !current.article_number &&
           !packaging() &&
+          !activeDisposition() &&
           !current.description &&
           !current.private_notes
         ) {
@@ -817,141 +811,131 @@
           </p>
         }
       </section>
-      <section class="collector-section collector-facts" aria-labelledby="collector-facts-title">
-        @if (hasAdvancedFields(current)) {
-          <section class="read-section">
-            <h2 id="collector-facts-title" i18n="@@modelFacts">Model facts</h2>
-            <dl class="read-list">
-              @if (current.prototype_brand) {
-                <div>
-                  <dt i18n="@@prototypeBrand">Prototype brand</dt>
-                  <dd>{{ current.prototype_brand }}</dd>
-                </div>
-              }
-              @if (current.prototype_model) {
-                <div>
-                  <dt i18n="@@prototypeModel">Prototype model</dt>
-                  <dd>{{ current.prototype_model }}</dd>
-                </div>
-              }
-              @if (current.series) {
-                <div>
-                  <dt i18n="@@series">Series</dt>
-                  <dd>{{ current.series }}</dd>
-                </div>
-              }
-              @if (current.vehicle_type) {
-                <div>
-                  <dt i18n="@@vehicleType">Vehicle type</dt>
-                  <dd>{{ current.vehicle_type }}</dd>
-                </div>
-              }
-            </dl>
-          </section>
-        }
-        <section class="read-section">
-          <div class="section-heading">
-            <h2 i18n="@@collectorDetails">Collector details</h2>
-            @if (!current.deleted_at) {
-              <button type="button" (click)="startEdit()" i18n="@@editCharacteristics">
-                Edit characteristics
-              </button>
-            }
-          </div>
-          <dl class="read-list">
-            @for (definition of definitions(); track definition.id) {
-              @if (characteristicValue(definition)) {
-                <div>
-                  <dt>{{ definition.name }}</dt>
-                  <dd>{{ characteristicValue(definition) }}</dd>
-                </div>
-              }
-            } @empty {
-              <div class="empty-row" i18n="@@noCharacteristics">
-                No custom characteristics are defined for this collection.
-              </div>
-            }
-          </dl>
-        </section>
-      </section>
-      <section
-        class="collector-section additional-information"
-        aria-labelledby="additional-information-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="additional-information-title" i18n="@@additionalInformation">
-              Additional information
-            </h2>
-            <p i18n="@@collectorHistoryHelp">
-              Restoration, repairs, provenance notes and valuation history appear here when
-              recorded.
-            </p>
-          </div>
-          @if (!current.deleted_at) {
-            <button
-              type="button"
-              (click)="openDialog('event', $event.currentTarget)"
-              i18n="@@addEventAction"
-            >
-              Add event
-            </button>
-          }
-        </div>
-        @if (customEvents().length) {
-          <ol class="timeline collector-events">
-            @for (entry of customEvents(); track entry.id) {
-              <li>
-                <div class="timeline-heading">
-                  <strong>{{ entry.title || eventTypeLabel(entry.event_type) }}</strong
-                  ><time>{{ dateLabel(entry.date) }}</time>
-                </div>
-                @if (entry.notes) {
-                  <p>{{ entry.notes }}</p>
-                }
-                <div class="record-actions">
-                  <button type="button" (click)="editCustomEvent(entry)" i18n="@@edit">Edit</button>
-                  <button type="button" (click)="deleteCustomEvent(entry)" i18n="@@delete">
-                    Delete
-                  </button>
-                </div>
-              </li>
-            }
-          </ol>
-        }
-        @if (valuations().length) {
-          <section class="history-records">
-            <h3 i18n="@@valuationsTitle">Valuations</h3>
-            @for (valuation of valuations(); track valuation.id) {
-              <article>
-                <div>
-                  <strong>{{ money(valuation.amount, valuation.currency) }}</strong
-                  ><span>{{ dateLabel(valuation.date) }}</span>
-                  @if (valuation.is_current) {
-                    <span class="badge" i18n="@@currentValuationBadge">Current</span>
+      @if (hasAdvancedFields(current) || hasRecordedCharacteristics()) {
+        <details class="collector-section collector-facts additional-details">
+          <summary i18n="@@additionalFields">Additional fields</summary>
+          <div class="additional-details-content">
+            @if (hasAdvancedFields(current)) {
+              <section class="read-section advanced-facts">
+                <dl class="read-list">
+                  @if (current.prototype_brand) {
+                    <div>
+                      <dt i18n="@@prototypeBrand">Prototype brand</dt>
+                      <dd>{{ current.prototype_brand }}</dd>
+                    </div>
                   }
-                  @if (valuation.voided_at) {
-                    <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
+                  @if (current.prototype_model) {
+                    <div>
+                      <dt i18n="@@prototypeModel">Prototype model</dt>
+                      <dd>{{ current.prototype_model }}</dd>
+                    </div>
                   }
-                </div>
-                @if (!valuation.voided_at) {
-                  <div class="record-actions">
-                    <button
-                      type="button"
-                      (click)="startValuationCorrection(valuation)"
-                      i18n="@@correct"
-                    >
-                      Correct</button
-                    ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
-                      Void
+                  @if (current.series) {
+                    <div>
+                      <dt i18n="@@series">Series</dt>
+                      <dd>{{ current.series }}</dd>
+                    </div>
+                  }
+                  @if (current.vehicle_type) {
+                    <div>
+                      <dt i18n="@@vehicleType">Vehicle type</dt>
+                      <dd>{{ current.vehicle_type }}</dd>
+                    </div>
+                  }
+                </dl>
+              </section>
+            }
+            @if (hasRecordedCharacteristics()) {
+              <section class="read-section characteristic-facts">
+                <div class="section-heading">
+                  <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
+                  @if (!current.deleted_at) {
+                    <button type="button" (click)="startEdit()" i18n="@@editCharacteristics">
+                      Edit characteristics
                     </button>
-                  </div>
-                }
-              </article>
+                  }
+                </div>
+                <dl class="read-list">
+                  @for (definition of definitions(); track definition.id) {
+                    @if (characteristicValue(definition)) {
+                      <div>
+                        <dt>{{ definition.name }}</dt>
+                        <dd>{{ characteristicValue(definition) }}</dd>
+                      </div>
+                    }
+                  }
+                </dl>
+              </section>
             }
-          </section>
-        }
-      </section>
+          </div>
+        </details>
+      }
+      @if (customEvents().length || valuations().length) {
+        <section
+          class="collector-section supporting-records"
+          aria-label="Additional information"
+          i18n-aria-label="@@additionalInformation"
+        >
+          @if (customEvents().length) {
+            <section class="custom-history">
+              <h2 i18n="@@additionalInformation">Additional information</h2>
+              <ol class="timeline collector-events">
+                @for (entry of customEvents(); track entry.id) {
+                  <li>
+                    <div class="timeline-heading">
+                      <strong>{{ entry.title || eventTypeLabel(entry.event_type) }}</strong
+                      ><time>{{ dateLabel(entry.date) }}</time>
+                    </div>
+                    @if (entry.notes) {
+                      <p>{{ entry.notes }}</p>
+                    }
+                    <div class="record-actions">
+                      <button type="button" (click)="editCustomEvent(entry)" i18n="@@edit">
+                        Edit
+                      </button>
+                      <button type="button" (click)="deleteCustomEvent(entry)" i18n="@@delete">
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                }
+              </ol>
+            </section>
+          }
+          @if (valuations().length) {
+            <details class="history-records valuation-history">
+              <summary i18n="@@valuationsTitle">Valuations</summary>
+              @for (valuation of valuations(); track valuation.id) {
+                <article>
+                  <div>
+                    <strong>{{ money(valuation.amount, valuation.currency) }}</strong
+                    ><span>{{ dateLabel(valuation.date) }}</span>
+                    @if (valuation.is_current) {
+                      <span class="badge" i18n="@@currentValuationBadge">Current</span>
+                    }
+                    @if (valuation.voided_at) {
+                      <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
+                    }
+                  </div>
+                  @if (!valuation.voided_at) {
+                    <div class="record-actions">
+                      <button
+                        type="button"
+                        (click)="startValuationCorrection(valuation)"
+                        i18n="@@correct"
+                      >
+                        Correct</button
+                      ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
+                        Void
+                      </button>
+                    </div>
+                  }
+                </article>
+              }
+            </details>
+          }
+        </section>
+      }
       @if (photoManagement()) {
         <div class="photo-management-backdrop">
           <section

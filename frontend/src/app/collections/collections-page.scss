@@ -167,9 +167,11 @@ app-collections-page {
   td a,
   .item-card a {
     color: var(--smc-graphite);
-    font-weight: 800;
+  }
+  td a {
+    font-weight: 750;
     text-decoration-color: var(--smc-muted);
-    text-decoration-thickness: 0.08em;
+    text-decoration-thickness: 0.07em;
     text-underline-offset: 0.15em;
   }
   td a:hover,
@@ -190,6 +192,25 @@ app-collections-page {
     padding: 1rem;
     position: relative;
     overflow: hidden;
+  }
+  .item-card h2 {
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin: 0.75rem 0 0.45rem;
+  }
+  .card-title {
+    display: -webkit-box;
+    font-family: var(--smc-font-ui);
+    font-weight: 720;
+    overflow: hidden;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  a.card-title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.16em;
   }
   .photo-placeholder {
     background: linear-gradient(145deg, var(--smc-surface-subtle), var(--smc-surface-subtle));
@@ -354,7 +375,8 @@ app-collections-page {
   }
   .card-identity {
     color: var(--smc-muted);
-    margin-bottom: 0.45rem;
+    font-size: 0.8rem;
+    margin: 0.4rem 0 0;
   }
   .card-metadata {
     align-items: center;

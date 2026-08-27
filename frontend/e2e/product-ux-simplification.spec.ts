@@ -10,15 +10,20 @@ const extraCollectionId = '20000000-0000-4000-8000-000000000002';
 const itemId = '30000000-0000-4000-8000-000000000001';
 const noPhotoItemId = '30000000-0000-4000-8000-000000000002';
 const soldItemId = '30000000-0000-4000-8000-000000000003';
+const shortTitleItemId = '30000000-0000-4000-8000-000000000004';
 const cabinetCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET'] === '1';
 const cabinetCorrectionCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET_CORRECTION'] === '1';
+const cabinetFinalCleanupCapture =
+  process.env['SMC_CAPTURE_COLLECTOR_CABINET_FINAL_CLEANUP'] === '1';
 const screenshotDirectory = path.resolve(
   process.cwd(),
-  cabinetCorrectionCapture
-    ? '../artifacts/ui-review/collector-cabinet-correction'
-    : cabinetCapture
-      ? '../artifacts/ui-review/collector-cabinet'
-      : '../artifacts/ui-review/product-ux-simplification',
+  cabinetFinalCleanupCapture
+    ? '../artifacts/ui-review/collector-cabinet-final-cleanup'
+    : cabinetCorrectionCapture
+      ? '../artifacts/ui-review/collector-cabinet-correction'
+      : cabinetCapture
+        ? '../artifacts/ui-review/collector-cabinet'
+        : '../artifacts/ui-review/product-ux-simplification',
 );
 
 const historicalDate = (displayText: string) => ({
@@ -30,7 +35,7 @@ const historicalDate = (displayText: string) => ({
 
 function syntheticItem(
   id: string,
-  options: { photos?: boolean; russian?: boolean; sold?: boolean } = {},
+  options: { photos?: boolean; russian?: boolean; shortTitle?: boolean; sold?: boolean } = {},
 ) {
   return {
     id,
@@ -39,9 +44,13 @@ function syntheticItem(
       ? options.russian
         ? 'Бывшая коллекционная модель специальной серии'
         : 'Former synthetic estate model'
-      : options.russian
-        ? 'ГАЗ-24 «Волга»: коллекционная модель специальной серии'
-        : 'Synthetic collector model A14',
+      : options.shortTitle
+        ? options.russian
+          ? 'ГАЗ-24 «Волга»'
+          : 'GAZ-24 Volga'
+        : options.russian
+          ? 'ГАЗ-24 «Волга»: коллекционная модель специальной серии'
+          : 'Synthetic collector model A14',
     lifecycle_status: options.sold ? 'sold' : 'owned',
     holding_role: 'collection',
     vehicle_type: 'Passenger car',
@@ -497,9 +506,11 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
     const item =
       id === soldItemId
         ? syntheticItem(soldItemId, { russian: isRussian, sold: true })
-        : id === noPhotoItemId
-          ? syntheticItem(noPhotoItemId, { russian: isRussian })
-          : syntheticItem(itemId, { photos: true, russian: isRussian });
+        : id === shortTitleItemId
+          ? syntheticItem(shortTitleItemId, { russian: isRussian, shortTitle: true })
+          : id === noPhotoItemId
+            ? syntheticItem(noPhotoItemId, { russian: isRussian })
+            : syntheticItem(itemId, { photos: true, russian: isRussian });
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -515,7 +526,12 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
 }
 
 async function capture(page: Page, filename: string): Promise<void> {
-  if (process.env['SMC_CAPTURE_PRODUCT_UX'] !== '1' && !cabinetCapture && !cabinetCorrectionCapture)
+  if (
+    process.env['SMC_CAPTURE_PRODUCT_UX'] !== '1' &&
+    !cabinetCapture &&
+    !cabinetCorrectionCapture &&
+    !cabinetFinalCleanupCapture
+  )
     return;
   await mkdir(screenshotDirectory, { recursive: true });
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -540,10 +556,13 @@ test('unified record exposes collector facts without permanent technical tabs', 
   await expect(page.getByRole('heading', { name: 'Synthetic collector model A14' })).toBeVisible();
   await expect(page.getByText('Synthetic specialist shop')).toBeVisible();
   await expect(page.getByText('Original box with insert and dated stamp')).toBeVisible();
+  await page.locator('details.collector-facts > summary').click();
   await expect(page.getByText('Raised base mark')).toBeVisible();
   await expect(page.getByRole('tab')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Manage photos' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Add event' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Add event' })).toBeVisible();
+  await page.getByRole('button', { name: 'More item actions' }).click();
   await expectNoHorizontalOverflow(page);
   await capture(page, 'item-with-photos-1440.png');
 
@@ -858,6 +877,138 @@ test('Collector Cabinet correction keeps Russian display type balanced across ke
     ['collections', 'collections-gallery-ru-mobile.png'],
     [`items/${itemId}`, 'item-with-photos-ru-mobile.png'],
     ['analytics', 'analytics-ru-mobile.png'],
+  ] as const) {
+    await page.goto(`${russianOrigin}/${route}`);
+    await expectNoHorizontalOverflow(page);
+    await capture(page, filename);
+  }
+
+  await page.goto(`${russianOrigin}/home`);
+  await page.locator('.mobile-menu-button').click();
+  await expect(page.locator('.mobile-drawer')).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'mobile-navigation-open-ru.png');
+});
+
+test('final Collector Cabinet cleanup preserves the cabinet scene and compact record hierarchy', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/auth/csrf', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
+  );
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${russianOrigin}/login`);
+  await page.getByLabel('Электронная почта').fill('visual-review@example.test');
+  await page.getByLabel('Пароль').fill('safe-synthetic-password');
+  expect(
+    await page.locator('.auth-hero img').evaluate((element) => getComputedStyle(element).objectFit),
+  ).toBe('contain');
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'login-ru-1440.png');
+
+  await page.goto(`${englishOrigin}/login`);
+  await page.getByLabel('Email').fill('visual-review@example.test');
+  await page.getByLabel('Password').fill('safe-synthetic-password');
+  await capture(page, 'login-en-1440.png');
+
+  await page.goto(`${russianOrigin}/register`);
+  await page.getByLabel('Электронная почта').fill('visual-review@example.test');
+  await page.getByLabel('Пароль').fill('safe-synthetic-password');
+  await capture(page, 'register-ru-1440.png');
+
+  await page.unroute('**/api/v1/auth/me');
+  await mockAuthenticatedWorkspace(page, russianOrigin);
+
+  await page.goto(`${russianOrigin}/collections`);
+  const firstCardTitle = page.locator('.item-card .card-title').first();
+  expect(
+    await firstCardTitle.evaluate((element) => getComputedStyle(element).fontFamily),
+  ).not.toContain('Literata Variable');
+  expect(
+    await firstCardTitle.evaluate((element) => getComputedStyle(element).webkitLineClamp),
+  ).toBe('2');
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'collections-gallery-ru-1440.png');
+
+  await page.goto(`${russianOrigin}/items/${shortTitleItemId}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'ГАЗ-24 «Волга»' })).toBeVisible();
+  await capture(page, 'item-short-title-ru-1440.png');
+
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+  const itemTitle = page.getByRole('heading', {
+    level: 1,
+    name: 'ГАЗ-24 «Волга»: коллекционная модель специальной серии',
+  });
+  expect(await itemTitle.evaluate((element) => getComputedStyle(element).fontFamily)).not.toContain(
+    'Literata Variable',
+  );
+  await expect(page.getByText('Личный физический экземпляр')).toHaveCount(0);
+  await expect(page.getByText('Карточка коллекции')).toHaveCount(0);
+  await expect(page.getByText('Сведения об этой модели')).toHaveCount(0);
+  await expect(page.locator('details.collector-facts')).not.toHaveAttribute('open', '');
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'item-long-title-ru-1440.png');
+  await capture(page, 'item-with-photos-ru-1440.png');
+
+  await page.goto(`${russianOrigin}/items/${noPhotoItemId}`);
+  await capture(page, 'item-no-photos-ru-1440.png');
+
+  await page.goto(`${russianOrigin}/analytics`);
+  await capture(page, 'analytics-ru-1440.png');
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.unroute('**/api/v1/auth/me');
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+  await page.goto(`${russianOrigin}/login`);
+  await capture(page, 'login-ru-1920.png');
+
+  await page.unroute('**/api/v1/auth/me');
+  await mockAuthenticatedWorkspace(page, russianOrigin);
+  await page.goto(`${russianOrigin}/collections`);
+  await capture(page, 'collections-gallery-ru-1920.png');
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+  await capture(page, 'item-with-photos-ru-1920.png');
+
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.unroute('**/api/v1/auth/me');
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+  for (const [route, filename] of [
+    ['login', 'login-ru-mobile.png'],
+    ['register', 'register-ru-mobile.png'],
+  ] as const) {
+    await page.goto(`${russianOrigin}/${route}`);
+    await expect(page.locator('.auth-hero-caption')).toBeHidden();
+    await expectNoHorizontalOverflow(page);
+    await capture(page, filename);
+  }
+
+  await page.unroute('**/api/v1/auth/me');
+  await mockAuthenticatedWorkspace(page, russianOrigin);
+  for (const [route, filename] of [
+    ['collections', 'collections-gallery-ru-mobile.png'],
+    [`items/${itemId}`, 'item-long-title-ru-mobile.png'],
+    [`items/${itemId}`, 'item-with-photos-ru-mobile.png'],
+    [`items/${noPhotoItemId}`, 'item-no-photos-ru-mobile.png'],
   ] as const) {
     await page.goto(`${russianOrigin}/${route}`);
     await expectNoHorizontalOverflow(page);

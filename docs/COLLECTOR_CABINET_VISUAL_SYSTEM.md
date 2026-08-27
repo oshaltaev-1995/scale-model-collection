@@ -12,7 +12,7 @@ Project-owned CSS tokens define the palette:
 
 - near-black green #17211E for navigation and #151D1A for primary controls;
 - subdued green #293832/#40534B for rare hover and supporting accents;
-- museum ivory #F2F0E9 for the workspace;
+- museum ivory #EFEDE5 for the workspace;
 - paper #FAF9F5 and raised warm paper for cards, dialogs and forms;
 - graphite/ink for text;
 - walnut #65452F for restrained metadata and framing;
@@ -23,7 +23,7 @@ The sidebar is the darkest surface. The workspace is warm ivory, catalogue recor
 
 ## Typography
 
-Controls, forms, tables, navigation and analytics use the existing system-safe modern sans stack. Literata Variable is self-hosted and used selectively for authentication headings, collection titles, selected Home headings and item/model titles. It is not applied to navigation, buttons, settings, Wishlist, Analytics or dense operational content.
+Controls, forms, tables, navigation, item/model identity and analytics use the existing system-safe modern sans stack. Literata Variable is self-hosted and used only for authentication headings, collection-level titles and the selected Home title. It is not applied to item names, gallery/table model names, navigation, buttons, settings, Wishlist, Analytics or dense operational content.
 
 The font dependency is pinned to `@fontsource-variable/literata` 5.3.0 under OFL-1.1. Only the normal variable Latin and Cyrillic WOFF2 subsets are loaded (about 80 KiB uncompressed in total), with `font-display: swap`; no runtime CDN or third-party font request is required. PT Serif, Georgia and the platform serif stack remain progressively safer fallbacks.
 
@@ -42,13 +42,13 @@ Authentication now uses the approved split desktop composition:
 - one strong deep near-black primary action;
 - existing account links and compact locale navigation.
 
-The production asset is an unchanged copy of the approved cabinet mood image. It contains no embedded example form or copied candidate logo. On phones it becomes a short, carefully cropped banner so the form and primary action remain immediately reachable. Registration still asks only for email and password.
+The production asset is an unchanged copy of the approved cabinet mood image. It contains no embedded example form or copied candidate logo. The scene uses `object-fit: contain` against the near-black hero surface so the complete Volga, glass case and display plinth remain visible instead of being cropped to fill a tall panel. Desktop keeps an approximately 54/46 image/form split. On phones the same complete scene becomes a capped 24vh banner and its redundant product caption is hidden, so the form and primary action remain immediately reachable. Registration still asks only for email and password.
 
 ## Collector-facing pages
 
 Home keeps its operational hierarchy while using warmer surfaces and restrained actions. Collections remains gallery-first: photos are the dominant colour, cards resemble catalogue exhibits, metadata stays compact, and table view remains an efficient tool.
 
-The unified Item Detail remains one page with no permanent tabs. It keeps the Volga reference’s photo-first gallery and compact identity, now with a museum-catalogue title and grouped definition-list-like facts instead of a grid of unrelated SaaS widgets. Acquisition, packaging, valuation, notes and collector facts keep their approved semantics. Private notes use a warm private surface, not a warning colour. Photo management and lifecycle actions remain contextual and keyboard accessible.
+The unified Item Detail remains one page with no permanent tabs. It keeps the Volga reference’s photo-first gallery and compact identity, with a strong modern sans item name and grouped definition-list-like facts instead of a grid of unrelated SaaS widgets. Acquisition, packaging, one compact current valuation, description and private notes form the main record. Specialist model fields and recorded custom characteristics use a collapsed Additional fields disclosure. Custom history is rendered only when present, and valuation correction/history remains available in a compact disclosure. Private notes use a warm private surface, not a warning colour. Photo management and lifecycle actions remain contextual and keyboard accessible.
 
 Wishlist, Analytics, Import & Export, Account and Collection Settings use the same paper surfaces, deep primary actions, restrained selections, input system, menus and dialogs. Analytics remains light and legible; its data model, functional colours and currency separation are unchanged.
 
@@ -101,6 +101,23 @@ The correction was reviewed with synthetic EN/RU data at desktop 1440×1000, des
 artifacts/ui-review/collector-cabinet-correction/
 
 It includes RU login and registration, collection gallery, photo-rich item, Wishlist, Analytics, Account and open mobile navigation, plus the corresponding required English authentication view. The captures remain ignored by Git.
+
+## Final targeted cleanup
+
+The final cleanup corrects the remaining hierarchy issues without changing the established navigation, domain behaviour or unified record:
+
+- `auth-layout-reference.jpeg` is treated strictly as a composition reference. Its embedded cabinet artwork, example logo and form are never used as production assets. `collector-cabinet-mood.jpeg` remains the sole auth hero source, with containment rather than destructive cover cropping.
+- Literata is restricted to the approved display roles. Item identity and gallery model names now use the modern UI sans stack.
+- Gallery cards retain full semantic link text while visually clamping model names to two lines. Permanent heavy underlines are removed; underline returns on hover, with the existing visible focus ring for keyboard users. Metadata follows photo, name, colour/date, then manufacturer/model number.
+- The item hero removes internal record jargon. The lower record begins directly with meaningful facts, reveals descriptions and private notes only when present, and moves specialist model fields/custom characteristics into one secondary disclosure.
+- The current valuation stays in the main facts. Its correction and historical records remain available without presenting a second permanent accounting-style panel. Custom event history is omitted when empty.
+- The warmer canvas is one luminance step darker than paper surfaces, improving workspace/card separation without bright white cards or stronger borders.
+
+Final synthetic visual-review captures are generated locally under:
+
+artifacts/ui-review/collector-cabinet-final-cleanup/
+
+They cover RU/EN authentication, short and long item identities, photo/no-photo records, gallery, Analytics and mobile navigation at 1440×1000, 1920×1080 and Pixel 7 dimensions. They remain ignored by Git.
 
 ## Deliberately deferred
 

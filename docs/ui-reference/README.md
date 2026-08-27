@@ -19,11 +19,11 @@ The owner-supplied references under collector-cabinet/ are preserved unchanged. 
 
 ### `auth-layout-reference.jpeg`
 
-This is the primary authentication composition reference: split desktop layout, an emotional collector display scene on the left, a restrained form on the right, compact locale navigation and one strong primary action. The implemented mobile shell uses a short scene banner rather than forcing the desktop split.
+This is an authentication **layout/composition reference only**: split desktop layout, an emotional collector display area on the left, a restrained form on the right, compact locale navigation and one strong primary action. Its embedded cabinet artwork, candidate logo, sample copy and form are not production assets. The implemented mobile shell uses a short scene banner rather than forcing the desktop split.
 
 ### `collector-cabinet-mood.jpeg`
 
-This is the primary atmosphere, material and lighting reference: bottle green, warm museum lighting, restrained brass, secondary walnut and a private display-case mood. An unchanged copy is used as the auth hero scene. Ordinary cards and inputs remain warm paper rather than literal wood.
+This is the primary atmosphere, material and lighting reference: bottle green, warm museum lighting, restrained brass, secondary walnut and a private display-case mood. An unchanged copy is the actual auth hero scene. The implementation must preserve the complete Volga, display case and plinth through deliberate responsive fitting rather than destructive cropping. Ordinary cards and inputs remain warm paper rather than literal wood.
 
 ### `brand-direction-reference.jpeg`
 

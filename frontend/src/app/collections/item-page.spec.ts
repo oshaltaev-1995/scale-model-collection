@@ -286,11 +286,16 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   it('presents facts, collector information and photos in one unified record without tabs', async () => {
     const { fixture } = await render();
     expect(fixture.nativeElement.querySelector('[role="tablist"]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.collector-facts')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.additional-information')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('details.collector-facts')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.supporting-records')).toBeNull();
     expect(fixture.nativeElement.querySelector('.hero-gallery')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.photo-section')).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('Personal physical item');
+    expect(fixture.nativeElement.textContent).not.toContain('Collection record');
+    expect(fixture.nativeElement.textContent).not.toContain('Details about this model');
+    expect(fixture.nativeElement.textContent).not.toContain('Model facts');
+    expect(fixture.nativeElement.textContent).not.toContain('Collector details');
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {

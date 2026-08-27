@@ -31,7 +31,7 @@
   --smc-brass: #b58a45;
   --smc-brass-hover: #c69a52;
   --smc-brass-soft: #f0ebe1;
-  --smc-ivory: #f2f0e9;
+  --smc-ivory: #efede5;
   --smc-paper: #faf9f5;
   --smc-paper-raised: #fffefa;
   --smc-graphite: #202321;
@@ -204,12 +204,16 @@ a:hover {
 /* Collector Cabinet presentation layer: shared across lazy routes while their
    layout and behaviour remain component-owned. */
 app-home-page h1,
-app-collections-page h1,
-app-item-page h1 {
+app-collections-page h1 {
   color: var(--smc-graphite);
   font-family: var(--smc-font-display);
   font-weight: 540;
   letter-spacing: -0.025em;
+}
+
+app-item-page h1 {
+  color: var(--smc-graphite);
+  font-family: var(--smc-font-ui);
 }
 
 app-home-page .ui-page-header h1,

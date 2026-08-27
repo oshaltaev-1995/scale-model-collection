@@ -220,11 +220,11 @@ app-item-page {
   }
 
   h1 {
-    font-family: var(--smc-font-display);
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 540;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-family: var(--smc-font-ui);
+    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    font-weight: 760;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
     margin: 0;
     overflow-wrap: anywhere;
   }
@@ -363,18 +363,6 @@ app-item-page {
     padding: clamp(1rem, 3vw, 1.6rem);
   }
 
-  .collector-record-heading {
-    align-items: center;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-    margin-top: 0.5rem;
-  }
-
-  .collector-record-heading h2 {
-    margin: 0;
-  }
-
   .collector-record {
     display: grid;
     gap: 1.15rem;
@@ -451,6 +439,50 @@ app-item-page {
 
   .read-list {
     margin-top: 0.8rem;
+  }
+
+  .additional-details {
+    padding: 0;
+  }
+
+  .additional-details > summary,
+  .valuation-history > summary {
+    cursor: pointer;
+    font-weight: 800;
+    padding: 1rem 1.25rem;
+  }
+
+  .additional-details-content {
+    display: grid;
+    gap: 1rem;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .additional-details .read-section:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .characteristic-facts h2,
+  .custom-history h2 {
+    font-size: 1.05rem;
+  }
+
+  .supporting-records {
+    gap: 1.1rem;
+  }
+
+  .valuation-history {
+    border-top: 1px solid var(--smc-border);
+    padding-top: 0;
+  }
+
+  .valuation-history > summary {
+    padding-inline: 0;
+  }
+
+  .valuation-history article {
+    margin-inline: 0;
   }
 
   .empty-state,

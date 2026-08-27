@@ -50,6 +50,14 @@ describe('CollectionService', () => {
     request.flush({ items: [], page: 2, page_size: 24, total: 0 });
   });
 
+  it('uses the dedicated collection deletion endpoint without an item cascade payload', () => {
+    service.deleteCollection('collection-a').subscribe();
+    const request = http.expectOne('/api/v1/collections/collection-a');
+    expect(request.request.method).toBe('DELETE');
+    expect(request.request.body).toBeNull();
+    request.flush(null);
+  });
+
   it('never sends lifecycle or holding role through the overview update endpoint', () => {
     service
       .updateItem('item-a', {

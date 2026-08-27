@@ -118,6 +118,8 @@ class PreviewApprovalRequest(StrictRequest):
 class ExportCreateRequest(StrictRequest):
     scope: Literal["all", "collection"]
     collection_id: UUID | None = None
+    output_kind: Literal["portable_backup", "readable_xlsx"] = "portable_backup"
+    locale: Literal["en", "ru"] = "en"
 
     @model_validator(mode="after")
     def collection_matches_scope(self) -> ExportCreateRequest:
@@ -175,6 +177,8 @@ class ImportPreviewPage(BaseModel):
 class ExportResponse(BaseModel):
     id: UUID
     scope: str
+    output_kind: str
+    locale: str
     collection_id: UUID | None
     status: str
     snapshot_at: datetime | None
@@ -258,6 +262,8 @@ def _export_response(row: ExportJob) -> ExportResponse:
     return ExportResponse(
         id=row.id,
         scope=row.scope,
+        output_kind=row.output_kind,
+        locale=row.locale,
         collection_id=row.collection_id,
         status=row.status,
         snapshot_at=row.snapshot_at,
@@ -750,6 +756,8 @@ async def create_export(
             id=export_id,
             owner_user_id=auth.user.id,
             scope=payload.scope,
+            output_kind=payload.output_kind,
+            locale=payload.locale,
             collection_id=payload.collection_id,
             status=ExportStatus.QUEUED,
         )
@@ -833,4 +841,9 @@ async def export_download_grant(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    return DownloadGrantResponse(url=grant.url, expires_at=grant.expires_at)
+    filename = (
+        "collection-readable.xlsx"
+        if row.output_kind == "readable_xlsx"
+        else "collection-backup.zip"
+    )
+    return DownloadGrantResponse(url=grant.url, expires_at=grant.expires_at, filename=filename)

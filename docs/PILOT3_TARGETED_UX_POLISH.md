@@ -1,5 +1,7 @@
 # Pilot 3 — Targeted UX polish
 
+> Historical implementation note: `PRODUCT_UX_SIMPLIFICATION.md` supersedes references to permanent Item Detail tabs while preserving Pilot 3's targeted mobile, drawer, empty-state and density improvements.
+
 ## Purpose and boundary
 
 Pilot 3 corrects the remaining visible interaction and density issues found after the Pilot 2 app-wide review. It preserves the project-owned design system, authenticated shell, mobile drawer, Item Detail View/Edit model, domain rules, APIs, analytics calculations, media security, import/export behaviour, and RU/EN architecture.

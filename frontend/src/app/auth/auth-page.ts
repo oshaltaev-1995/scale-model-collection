@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -17,7 +16,6 @@ type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 })
 export class AuthPage {
   private readonly auth = inject(AuthService);
-  private readonly document = inject(DOCUMENT);
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -34,13 +32,6 @@ export class AuthPage {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(15), Validators.maxLength(128)],
     }),
-    locale: new FormControl<'en' | 'ru'>(
-      this.document.documentElement.lang === 'ru' ? 'ru' : 'en',
-      {
-        nonNullable: true,
-      },
-    ),
-    currency: new FormControl('EUR', { nonNullable: true }),
     token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
       nonNullable: true,
     }),
@@ -50,12 +41,7 @@ export class AuthPage {
     const controls = this.form.controls;
     switch (this.mode) {
       case 'register':
-        return (
-          controls.email.valid &&
-          controls.password.valid &&
-          controls.locale.valid &&
-          controls.currency.valid
-        );
+        return controls.email.valid && controls.password.valid;
       case 'login':
         return controls.email.valid && controls.password.valid;
       case 'verify':
@@ -79,8 +65,7 @@ export class AuthPage {
         request = this.auth.register({
           email: value.email,
           password: value.password,
-          preferred_locale: value.locale,
-          preferred_currency: value.currency,
+          preferred_locale: this.locale.current,
         });
         break;
       case 'verify':

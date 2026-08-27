@@ -16,7 +16,7 @@ Alembic revision `20260823_0002` follows, and does not alter, Phase 1 revision `
 
 ## Collections and Default Invariant
 
-Users can list, create, view, rename, describe, select, and set a default collection. Phase 2 deliberately exposes no collection delete operation.
+Users can list, create, view, rename, describe, select, and set a default collection. The later collector-facing UX package adds narrowly safe collection deletion: only an owned, empty, non-default collection can be deleted; every physical item state blocks deletion and no item cascade is available.
 
 Registration persists `My Collection` for EN or `Моя коллекция` for RU, based on the submitted locale. It is an ordinary editable name thereafter, not UI substitution. A deferrable composite foreign key makes `User.default_collection_id` point to that user's own collection, while a PostgreSQL partial unique index permits at most one default flag per owner. Registration establishes both atomically; default changes lock the owner row and update the pointer and all flags transactionally, so concurrent changes finish with exactly one default.
 
@@ -79,7 +79,7 @@ The item query is owner- and collection-scoped and provides:
 - bounded pagination;
 - table and gallery foundations.
 
-Angular provides a responsive collection selector, default indication/change, collection settings, table/gallery switch, and phone-width Quick Add. Quick Add needs only target collection and name and proceeds to the item editor. The editor includes Overview and typed Characteristics plus acquisition and packaging foundations. EN/RU labels use Angular localization and no credentials are stored in browser storage.
+Angular provides a responsive collection selector, default indication/change, progressive collection settings, table/gallery switch, and phone-width Quick Add. Quick Add needs only target collection and name and proceeds to the item editor. Normal item viewing is a unified photo-first collector record; editing keeps typed characteristics plus acquisition and packaging save boundaries. EN/RU labels use Angular localization and no credentials are stored in browser storage.
 
 ## Security and Tests
 

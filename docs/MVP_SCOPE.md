@@ -118,6 +118,13 @@ MVP quality means:
 - generated package expiry after a configurable period;
 - no expiry or deletion of source records/photos caused by export cleanup.
 
+### Human-readable XLSX export
+
+- asynchronous all-collections or selected-collection workbook;
+- one physical item per row with readable current/former/Wishlist sheets;
+- EN/RU labels, frozen/filterable headers, wrapped long text and explicit currencies;
+- no internal identifiers or photos; the portable ZIP remains the complete backup.
+
 ### Analytics
 
 - current curated count and duplicate count;

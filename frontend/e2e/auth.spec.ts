@@ -301,7 +301,9 @@ test('Quick Add is mobile-safe and switches between collection and duplicates', 
   await expect(page.getByLabel('Target collection')).toHaveValue(collectionId);
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
-  await expect(page.getByRole('link', { name: 'Reserve model', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Reserve model', exact: true }).first(),
+  ).toBeVisible();
   const rowActions = page.getByLabel('More item actions').first();
   await rowActions.click();
   await expect(page.getByRole('button', { name: 'Move to collection' })).toBeVisible();
@@ -318,13 +320,32 @@ test('Russian registration is localized and fits a representative phone viewport
 }) => {
   const origin = russianOrigin;
   await mockAnonymousSession(page, origin);
+  let registrationPayload: Record<string, unknown> = {};
+  await page.route('**/api/v1/auth/register', async (route) => {
+    registrationPayload = route.request().postDataJSON() as Record<string, unknown>;
+    await route.fulfill({
+      status: 202,
+      contentType: 'application/json',
+      body: '{"code":"AUTH_REGISTRATION_ACCEPTED"}',
+    });
+  });
   await page.goto(`${origin}/register`);
 
   await expect(
     page.getByRole('heading', { name: 'Начните вести свою личную коллекцию' }),
   ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.getByRole('button', { name: 'Создать аккаунт' })).toBeVisible();
+  await expect(page.locator('.auth-card select')).toHaveCount(0);
+  await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);
+  await page.getByLabel('Электронная почта').fill('new-collector@example.test');
+  await page.getByLabel('Пароль').fill('a secure password for registration');
+  await page.getByRole('button', { name: 'Создать аккаунт' }).click();
+  await expect(page.getByRole('status')).toContainText('Проверьте почту');
+  expect(registrationPayload).toEqual({
+    email: 'new-collector@example.test',
+    password: 'a secure password for registration',
+    preferred_locale: 'ru',
+  });
   await expectNoHorizontalOverflow(page);
 });
 
@@ -414,8 +435,7 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await expect(page.getByRole('menuitem', { name: 'Подарить' })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: 'Отметить потерянной' })).toBeVisible();
   await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
-  await page.getByRole('tab', { name: 'История' }).click();
-  await expect(page.getByRole('heading', { name: 'История' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Добавить событие' }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
@@ -507,29 +527,25 @@ test('locale switching preserves an item deep link, query state and user-entered
     );
   }
 
-  await page.goto(`${russianOrigin}/items/${itemId}?tab=history`);
-  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}\\?tab=history$`));
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}$`));
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'История' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
 
   await page.getByRole('button', { name: 'Меню' }).click();
   await page.getByRole('link', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/en/items/${itemId}\\?tab=history$`));
+  await expect(page).toHaveURL(new RegExp(`/en/items/${itemId}$`));
   await expect.poll(() => updatedLocale).toBe('en');
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'History' })).toHaveAttribute('aria-selected', 'true');
-  await page.getByRole('tab', { name: 'Overview' }).click();
+  await expect(page.getByRole('heading', { name: 'Additional information' })).toBeVisible();
   await expect(page.getByText(item.description)).toBeVisible();
   await page.getByRole('button', { name: 'Menu' }).click();
   await page.getByRole('link', { name: 'RU', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}\\?tab=overview$`));
+  await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}$`));
   await expect(page.getByRole('heading', { name: item.name })).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'Основные сведения' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
+  await expect(page.getByRole('heading', { name: 'Сведения об этой модели' })).toBeVisible();
   await expect(page.getByText(item.description)).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
@@ -814,8 +830,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
     await valuationDialog.getByRole('button', { name: 'Add valuation' }).click();
     await expect(valuationDialog).toBeHidden();
   }
-  await page.getByRole('tab', { name: 'History' }).click();
-  const history = page.getByRole('tabpanel');
+  const history = page.locator('.additional-information');
   await expect(history.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
   const newestValuation = history.locator('article').filter({ hasText: '150 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
@@ -852,7 +867,10 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('menuitem', { name: 'Void disposition' }).click();
   await page.getByLabel('Reason for correction').fill('Sale was cancelled');
   await page.getByRole('button', { name: 'Void disposition and restore ownership' }).click();
-  await expect(page.getByText('Owned', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sold', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'More item actions' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Sell' })).toBeVisible();
+  await page.getByRole('button', { name: 'More item actions' }).click();
   await page.getByRole('link', { name: '← Collections', exact: true }).click();
   await page.getByRole('tab', { name: /Duplicates/ }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
@@ -1063,7 +1081,6 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   );
 
   await page.goto(`${origin}/items/${itemId}`);
-  await page.getByRole('tab', { name: 'Photos' }).click();
   await page.getByRole('button', { name: 'Manage photos' }).click();
   await page.locator('input[type="file"]').setInputFiles({
     name: 'phone-photo.jpg',
@@ -1079,6 +1096,6 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   await expect(page.getByLabel('Photo type')).toHaveValue('front');
   await page.getByRole('button', { name: 'Delete photo' }).click();
   await page.getByRole('button', { name: 'Done managing' }).click();
-  await expect(page.locator('.photo-grid').getByText('No private photo yet')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'No photo' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

@@ -59,8 +59,8 @@
   }
 
   @if (showSettings()) {
-    <section class="settings-panel">
-      <div>
+    <section class="settings-panel ui-surface">
+      <div class="collection-details">
         <h2 i18n="@@editCollectionTitle">Collection details</h2>
         <form class="stack-form" (ngSubmit)="saveCollection()">
           <label for="edit-collection-name" i18n="@@collectionName">Collection name</label>
@@ -83,95 +83,123 @@
           <button type="submit" i18n="@@saveCollection">Save collection</button>
         </form>
       </div>
-      <div>
-        <h2 i18n="@@categoriesTitle">Categories</h2>
-        <p i18n="@@categoriesHelp">
-          Categories belong only to this collection. Inactive categories stay on existing items.
-        </p>
-        <form class="inline-form" (ngSubmit)="createCategory()">
-          <input
-            name="categoryName"
-            [(ngModel)]="newCategoryName"
-            placeholder="New category"
-            i18n-placeholder="@@newCategoryPlaceholder"
-          />
-          <button type="submit" i18n="@@addCategory">Add category</button>
-        </form>
-        <ul class="compact-list">
-          @for (category of categories(); track category.id) {
-            <li>
+      <details class="advanced-settings">
+        <summary i18n="@@advancedCollectionSettings">Advanced</summary>
+        <div class="advanced-settings-grid">
+          <div>
+            <h2 i18n="@@categoriesTitle">Categories</h2>
+            <p i18n="@@categoriesHelp">
+              Categories belong only to this collection. Inactive categories stay on existing items.
+            </p>
+            <form class="inline-form" (ngSubmit)="createCategory()">
               <input
-                [(ngModel)]="category.name"
-                [name]="'category-' + category.id"
-                (change)="saveCategory(category)"
+                name="categoryName"
+                [(ngModel)]="newCategoryName"
+                placeholder="New category"
+                i18n-placeholder="@@newCategoryPlaceholder"
               />
+              <button type="submit" i18n="@@addCategory">Add category</button>
+            </form>
+            <ul class="compact-list">
+              @for (category of categories(); track category.id) {
+                <li>
+                  <input
+                    [(ngModel)]="category.name"
+                    [name]="'category-' + category.id"
+                    (change)="saveCategory(category)"
+                  />
+                  <input
+                    class="order"
+                    type="number"
+                    min="0"
+                    [(ngModel)]="category.sort_order"
+                    [name]="'category-order-' + category.id"
+                    (change)="saveCategory(category)"
+                    aria-label="Sort order"
+                    i18n-aria-label="@@sortOrder"
+                  />
+                  <button type="button" (click)="toggleCategory(category)">
+                    {{ categoryAction(category) }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
+            <form class="stack-form" (ngSubmit)="createCharacteristic()">
               <input
-                class="order"
-                type="number"
-                min="0"
-                [(ngModel)]="category.sort_order"
-                [name]="'category-order-' + category.id"
-                (change)="saveCategory(category)"
-                aria-label="Sort order"
-                i18n-aria-label="@@sortOrder"
+                name="characteristicName"
+                [(ngModel)]="newCharacteristicName"
+                placeholder="Characteristic name"
+                i18n-placeholder="@@characteristicNamePlaceholder"
               />
-              <button type="button" (click)="toggleCategory(category)">
-                {{ categoryAction(category) }}
-              </button>
-            </li>
-          }
-        </ul>
-      </div>
-      <div>
-        <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
-        <form class="stack-form" (ngSubmit)="createCharacteristic()">
-          <input
-            name="characteristicName"
-            [(ngModel)]="newCharacteristicName"
-            placeholder="Characteristic name"
-            i18n-placeholder="@@characteristicNamePlaceholder"
-          />
-          <select name="characteristicType" [(ngModel)]="newCharacteristicType">
-            <option value="text" i18n="@@characteristicText">Text</option>
-            <option value="number" i18n="@@characteristicNumber">Number</option>
-            <option value="boolean" i18n="@@characteristicBoolean">Yes / no</option>
-            <option value="date" i18n="@@characteristicDate">Date</option>
-            <option value="select" i18n="@@characteristicSelect">Select</option>
-            <option value="multi_select" i18n="@@characteristicMultiSelect">Multiple select</option>
-          </select>
-          @if (newCharacteristicType === 'select' || newCharacteristicType === 'multi_select') {
-            <input
-              name="characteristicOptions"
-              [(ngModel)]="newCharacteristicOptions"
-              placeholder="Options, separated by commas"
-              i18n-placeholder="@@characteristicOptionsPlaceholder"
-            />
-          }
-          <button type="submit" i18n="@@addCharacteristic">Add characteristic</button>
-        </form>
-        <ul class="compact-list">
-          @for (definition of definitions(); track definition.id) {
-            <li>
-              <input
-                [(ngModel)]="definition.name"
-                [name]="'definition-' + definition.id"
-                (change)="saveDefinition(definition)"
-              />
-              <input
-                class="order"
-                type="number"
-                min="0"
-                [(ngModel)]="definition.sort_order"
-                [name]="'definition-order-' + definition.id"
-                (change)="saveDefinition(definition)"
-                aria-label="Sort order"
-                i18n-aria-label="@@sortOrder"
-              />
-              <small>{{ definition.value_type }}</small>
-            </li>
-          }
-        </ul>
-      </div>
+              <select name="characteristicType" [(ngModel)]="newCharacteristicType">
+                <option value="text" i18n="@@characteristicText">Text</option>
+                <option value="number" i18n="@@characteristicNumber">Number</option>
+                <option value="boolean" i18n="@@characteristicBoolean">Yes / no</option>
+                <option value="date" i18n="@@characteristicDate">Date</option>
+                <option value="select" i18n="@@characteristicSelect">Select</option>
+                <option value="multi_select" i18n="@@characteristicMultiSelect">
+                  Multiple select
+                </option>
+              </select>
+              @if (newCharacteristicType === 'select' || newCharacteristicType === 'multi_select') {
+                <input
+                  name="characteristicOptions"
+                  [(ngModel)]="newCharacteristicOptions"
+                  placeholder="Options, separated by commas"
+                  i18n-placeholder="@@characteristicOptionsPlaceholder"
+                />
+              }
+              <button type="submit" i18n="@@addCharacteristic">Add characteristic</button>
+            </form>
+            <ul class="compact-list">
+              @for (definition of definitions(); track definition.id) {
+                <li>
+                  <input
+                    [(ngModel)]="definition.name"
+                    [name]="'definition-' + definition.id"
+                    (change)="saveDefinition(definition)"
+                  />
+                  <input
+                    class="order"
+                    type="number"
+                    min="0"
+                    [(ngModel)]="definition.sort_order"
+                    [name]="'definition-order-' + definition.id"
+                    (change)="saveDefinition(definition)"
+                    aria-label="Sort order"
+                    i18n-aria-label="@@sortOrder"
+                  />
+                  <small>{{ definition.value_type }}</small>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </details>
+      <section class="danger-zone" aria-labelledby="collection-danger-title">
+        <h2 id="collection-danger-title" i18n="@@collectionDangerZone">Delete collection</h2>
+        @if (selected()?.is_default) {
+          <p i18n="@@defaultCollectionDeleteHelp">
+            The default collection cannot be deleted. Choose another collection as the default
+            first.
+          </p>
+        } @else {
+          <p i18n="@@collectionDeleteHelp">
+            Only an entirely empty collection can be deleted. Items are never cascade-deleted.
+          </p>
+          <button
+            class="danger"
+            type="button"
+            (click)="deleteCollection()"
+            i18n="@@deleteCollection"
+          >
+            Delete collection
+          </button>
+        }
+      </section>
     </section>
   }
 
@@ -251,10 +279,10 @@
     </form>
     <label for="sort" i18n="@@sortItems">Sort</label>
     <select id="sort" [(ngModel)]="sortBy" (ngModelChange)="loadItems()">
-      <option value="created_at" i18n="@@sortNewest">Newest</option>
+      <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
       <option value="name" i18n="@@sortName">Name</option>
+      <option value="production_date" i18n="@@sortProductionDate">Production date</option>
       <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
-      <option value="scale" i18n="@@sortScale">Scale</option>
     </select>
     <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
       <button
@@ -338,9 +366,10 @@
         <thead>
           <tr>
             <th i18n="@@itemNameColumn">Name</th>
+            <th i18n="@@colourLabel">Colour</th>
+            <th i18n="@@productionDate">Production date</th>
             <th i18n="@@manufacturerColumn">Manufacturer</th>
-            <th i18n="@@scaleColumn">Scale</th>
-            <th i18n="@@conditionColumn">Condition</th>
+            <th i18n="@@modelNumber">Model number</th>
             <th></th>
           </tr>
         </thead>
@@ -357,34 +386,66 @@
                   <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
                 }
               </td>
-              <td>{{ item.model_manufacturer || '—' }}</td>
-              <td>{{ item.scale || '—' }}</td>
-              <td>{{ conditionLabel(item.condition) }}</td>
               <td>
-                @switch (section()) {
-                  @case ('collection') {
-                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                  }
-                  @case ('duplicate') {
-                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                  }
-                  @case ('former') {
-                    <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
-                      Archive
-                    </button>
-                  }
-                  @case ('archive') {
-                    <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
-                      Unarchive
-                    </button>
-                    <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
-                      Delete
-                    </button>
-                  }
-                  @case ('deleted') {
-                    <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
-                  }
+                @if (item.colour) {
+                  <span class="colour-value">
+                    <span
+                      class="colour-swatch"
+                      [style.background-color]="colourStyle(item.colour)"
+                      aria-hidden="true"
+                    ></span>
+                    {{ item.colour }}
+                  </span>
+                } @else {
+                  —
                 }
+              </td>
+              <td>{{ productionLabel(item) }}</td>
+              <td>{{ item.model_manufacturer || '—' }}</td>
+              <td>{{ item.model_number || item.article_number || '—' }}</td>
+              <td>
+                <details class="row-actions">
+                  <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
+                    •••
+                  </summary>
+                  <div>
+                    @switch (section()) {
+                      @case ('collection') {
+                        <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                      }
+                      @case ('duplicate') {
+                        <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                      }
+                      @case ('former') {
+                        <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                          Archive
+                        </button>
+                      }
+                      @case ('archive') {
+                        <button
+                          type="button"
+                          (click)="unarchive(item)"
+                          i18n="@@unarchiveListAction"
+                        >
+                          Unarchive
+                        </button>
+                        <button
+                          class="danger"
+                          type="button"
+                          (click)="softDelete(item)"
+                          i18n="@@delete"
+                        >
+                          Delete
+                        </button>
+                      }
+                      @case ('deleted') {
+                        <button type="button" (click)="restore(item)" i18n="@@restore">
+                          Restore
+                        </button>
+                      }
+                    }
+                  </div>
+                </details>
               </td>
             </tr>
           }
@@ -421,11 +482,18 @@
               </small>
             }
             <div class="mobile-item-meta">
-              @if (item.scale) {
-                <span>{{ item.scale }}</span>
+              @if (item.colour) {
+                <span class="colour-value">
+                  <span
+                    class="colour-swatch"
+                    [style.background-color]="colourStyle(item.colour)"
+                    aria-hidden="true"
+                  ></span>
+                  {{ item.colour }}
+                </span>
               }
-              @if (item.condition) {
-                <span>{{ conditionLabel(item.condition) }}</span>
+              @if (item.production_date) {
+                <span>{{ productionLabel(item) }}</span>
               }
               @if (section() === 'former' || section() === 'archive') {
                 <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>
@@ -492,10 +560,31 @@
               <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
             }
           </h2>
-          <p>
-            {{ item.model_manufacturer || manufacturerFallback() }} ·
-            {{ item.scale || scaleFallback() }}
-          </p>
+          @if (item.model_manufacturer || item.model_number) {
+            <p class="card-identity">
+              {{ item.model_manufacturer
+              }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+              }}{{ item.model_number }}
+            </p>
+          }
+          <div class="card-metadata">
+            @if (item.colour) {
+              <span class="colour-value">
+                <span
+                  class="colour-swatch"
+                  [style.background-color]="colourStyle(item.colour)"
+                  aria-hidden="true"
+                ></span>
+                {{ item.colour }}
+              </span>
+            }
+            @if (item.production_date) {
+              <span>{{ productionLabel(item) }}</span>
+            }
+            @if (section() === 'former' || section() === 'archive') {
+              <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
+            }
+          </div>
           <details class="card-actions row-actions">
             <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
               •••

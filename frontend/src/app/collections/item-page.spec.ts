@@ -232,7 +232,8 @@ describe('ItemPage collector view and edit modes', () => {
       false,
     );
     expect(fixture.nativeElement.querySelector('input[name="name"]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('[role="tabpanel"]')?.id).toBe('panel-overview');
+    expect(fixture.nativeElement.querySelector('.collector-record')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="tablist"]')).toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('Article number');
   });
 
@@ -279,31 +280,25 @@ describe('ItemPage collector view and edit modes', () => {
   });
 });
 
-describe('ItemPage tabs, photos, and contextual actions', () => {
+describe('ItemPage unified view, photos, and contextual actions', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('switches one real tab panel at a time and supports arrow-key navigation', async () => {
+  it('presents facts, collector information and photos in one unified record without tabs', async () => {
     const { fixture } = await render();
-    expect(fixture.nativeElement.querySelector('.item-hero.compact')).toBeNull();
-    const overview = fixture.nativeElement.querySelector('#tab-overview') as HTMLButtonElement;
-    overview.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('[role="tabpanel"]')?.id).toBe(
-      'panel-characteristics',
-    );
-    expect(fixture.nativeElement.querySelectorAll('[role="tabpanel"]')).toHaveLength(1);
-    expect(fixture.nativeElement.querySelector('.item-hero.compact')).not.toBeNull();
-    expect(
-      fixture.nativeElement.querySelector('.item-hero.compact .hero-thumbnails'),
-    ).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="tablist"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.collector-facts')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.additional-information')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-gallery')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.photo-section')).toBeNull();
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {
     const { fixture, api } = await render();
-    click(fixture, 'Photos');
-    expect(fixture.nativeElement.querySelector('.photo-grid')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.photo-grid select')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-gallery select')).toBeNull();
     click(fixture, 'Manage photos');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelectorAll('.manage-card select')).toHaveLength(2);
     click(fixture, 'Primary');
     expect(api.setPrimaryMedia).toHaveBeenCalledWith('media-b');
@@ -314,7 +309,7 @@ describe('ItemPage tabs, photos, and contextual actions', () => {
     fixture.detectChanges();
     expect(api.deleteMedia).toHaveBeenCalledWith('media-a');
     click(fixture, 'Done managing');
-    expect(fixture.nativeElement.querySelector('.photo-grid')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
   });
 
   it('shows state-valid actions for owned, former archived, and deleted items', async () => {

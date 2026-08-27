@@ -422,6 +422,47 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         with zipfile.ZipFile(BytesIO(archive.read("collection.xlsx"))) as workbook_archive:
             assert b"Wishlist" not in workbook_archive.read("xl/workbook.xml")
 
+    readable_export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "all", "output_kind": "readable_xlsx", "locale": "ru"},
+    )
+    assert readable_export.status_code == 201
+    readable_export_id = readable_export.json()["id"]
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            ExportJob,
+            readable_export_id,
+            {"ready", "failed"},
+        )
+        == "ready"
+    )
+    readable_bytes = storage.objects[
+        f"exports/{owner_item.owner_user_id}/{readable_export_id}/collection-readable.xlsx"
+    ]
+    with zipfile.ZipFile(BytesIO(readable_bytes)) as workbook_archive:
+        workbook_xml = workbook_archive.read("xl/workbook.xml")
+        assert "Коллекция".encode() in workbook_xml
+        document_xml = b"".join(
+            workbook_archive.read(name)
+            for name in workbook_archive.namelist()
+            if name.endswith(".xml")
+        )
+        assert b"owner_user_id" not in document_xml
+        assert str(owner_item.id).encode() not in document_xml
+        assert "В собственности".encode() in document_xml
+    readable_grant = await client.post(
+        f"/api/v1/exports/{readable_export_id}/download-grant", headers=headers
+    )
+    assert readable_grant.status_code == 200
+    assert readable_grant.json()["filename"] == "collection-readable.xlsx"
+    readable_status = (await client.get(f"/api/v1/exports/{readable_export_id}")).json()
+    assert readable_status["output_kind"] == "readable_xlsx"
+    assert readable_status["manifest"]["photos_included"] is False
+
     del storage.objects[original_key]
     missing_original_export = await client.post(
         "/api/v1/exports", headers=headers, json={"scope": "all"}

@@ -317,6 +317,10 @@ export class CollectionService {
     return this.http.post<CollectionSummary>(`${this.apiBase}/collections/${id}/default`, {});
   }
 
+  deleteCollection(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/collections/${id}`);
+  }
+
   listItems(
     collectionId: string,
     input: {

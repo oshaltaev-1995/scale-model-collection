@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -10,6 +11,8 @@ import {
   CollectionService,
   CollectionSummary,
 } from '../core/collection.service';
+import { DisplayFormatService } from '../core/display-format.service';
+import { colourSwatch } from '../ui/colour-swatch';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -25,6 +28,7 @@ export class CollectionsPage implements OnInit {
     'deleted',
   ] as const;
   private readonly api = inject(CollectionService);
+  private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly collections = signal<CollectionSummary[]>([]);
@@ -35,7 +39,7 @@ export class CollectionsPage implements OnInit {
   protected readonly section = signal<
     'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'
   >('collection');
-  protected readonly view = signal<'table' | 'gallery'>('table');
+  protected readonly view = signal<'table' | 'gallery'>('gallery');
   protected readonly loading = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
@@ -211,6 +215,30 @@ export class CollectionsPage implements OnInit {
       .subscribe(() => this.loadCollections(this.selectedId()));
   }
 
+  protected deleteCollection(): void {
+    const selected = this.selected();
+    if (!selected || selected.is_default) return;
+    const message = $localize`:@@deleteCollectionConfirm:Delete this empty collection? Collection settings will also be removed. This cannot be undone.`;
+    if (!globalThis.confirm(message)) return;
+    this.error.set('');
+    this.api.deleteCollection(selected.id).subscribe({
+      next: () => {
+        this.showSettings.set(false);
+        this.loadCollections();
+      },
+      error: (reason: unknown) => {
+        const code = reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
+        const messages: Record<string, string> = {
+          COLLECTION_DEFAULT_DELETE_FORBIDDEN: $localize`:@@defaultCollectionDeleteError:The default collection cannot be deleted. Choose another default first.`,
+          COLLECTION_NOT_EMPTY: $localize`:@@nonEmptyCollectionDeleteError:This collection still contains items, including former, archived or recently deleted items. Remove those items first.`,
+        };
+        this.error.set(
+          messages[code] ?? $localize`:@@collectionDeleteError:Could not delete the collection.`,
+        );
+      },
+    });
+  }
+
   protected move(item: CollectionItem): void {
     const target = item.holding_role === 'collection' ? 'duplicate' : 'collection';
     this.api
@@ -326,6 +354,14 @@ export class CollectionsPage implements OnInit {
       other: $localize`:@@conditionOther:Other`,
     };
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  protected colourStyle(value: string | null): string {
+    return colourSwatch(value);
+  }
+
+  protected productionLabel(item: CollectionItem): string {
+    return item.production_date ? this.display.historicalDate(item.production_date) : '—';
   }
 
   protected emptyTitle(): string {

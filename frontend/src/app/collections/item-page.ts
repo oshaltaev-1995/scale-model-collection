@@ -26,14 +26,13 @@ import {
   MediaDerivative,
   PackagingRecord,
   PhotoType,
-  TimelineEntry,
   Valuation,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
-type ItemTab = 'overview' | 'characteristics' | 'history' | 'photos';
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
 
 @Component({
@@ -51,7 +50,6 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly editing = signal(false);
-  protected readonly activeTab = signal<ItemTab>('overview');
   protected readonly photoManagement = signal(false);
   protected readonly actionMenuOpen = signal(false);
   protected readonly dialog = signal<ItemDialog>(null);
@@ -62,7 +60,6 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly valuations = signal<Valuation[]>([]);
   protected readonly dispositions = signal<Disposition[]>([]);
-  protected readonly timeline = signal<TimelineEntry[]>([]);
   protected readonly customEvents = signal<CustomEvent[]>([]);
   protected readonly acquisition = signal<AcquisitionRecord | null>(null);
   protected readonly packaging = signal<PackagingRecord | null>(null);
@@ -150,8 +147,6 @@ export class ItemPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('itemId');
     if (!id) return;
-    const requestedTab = this.route.snapshot.queryParamMap.get('tab');
-    if (this.isItemTab(requestedTab)) this.activeTab.set(requestedTab);
     this.api
       .getItem(id)
       .pipe(finalize(() => this.loading.set(false)))
@@ -423,7 +418,6 @@ export class ItemPage implements OnInit, OnDestroy {
     this.api.listValuations(itemId).subscribe((rows) => this.valuations.set(rows));
     this.api.listDispositions(itemId).subscribe((rows) => this.dispositions.set(rows));
     this.api.listCustomEvents(itemId).subscribe((rows) => this.customEvents.set(rows));
-    this.api.getTimeline(itemId).subscribe((rows) => this.timeline.set(rows));
   }
 
   private loadSupportingRecords(itemId: string): void {
@@ -454,27 +448,6 @@ export class ItemPage implements OnInit, OnDestroy {
       this.packagingCurrency = row?.currency ?? '';
       this.packagingNotes = row?.notes ?? '';
     });
-  }
-
-  protected selectTab(tab: ItemTab): void {
-    this.activeTab.set(tab);
-    this.photoManagement.set(false);
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { tab },
-      queryParamsHandling: 'merge',
-      replaceUrl: true,
-    });
-  }
-
-  protected tabKeydown(event: KeyboardEvent, current: ItemTab): void {
-    const tabs: ItemTab[] = ['overview', 'characteristics', 'history', 'photos'];
-    const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!offset) return;
-    event.preventDefault();
-    const next = tabs[(tabs.indexOf(current) + offset + tabs.length) % tabs.length];
-    this.selectTab(next);
-    setTimeout(() => document.querySelector<HTMLElement>(`#tab-${next}`)?.focus());
   }
 
   protected startEdit(): void {
@@ -520,9 +493,27 @@ export class ItemPage implements OnInit, OnDestroy {
     setTimeout(() => target?.focus());
   }
 
+  protected openPhotoManagement(trigger?: EventTarget | null): void {
+    this.dialogReturnFocus =
+      trigger instanceof HTMLElement
+        ? trigger
+        : document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    this.photoManagement.set(true);
+  }
+
+  protected closePhotoManagement(): void {
+    this.photoManagement.set(false);
+    const target = this.dialogReturnFocus;
+    this.dialogReturnFocus = null;
+    setTimeout(() => target?.focus());
+  }
+
   @HostListener('document:keydown.escape')
   protected closeTransientUi(): void {
     if (this.dialog()) this.closeDialog();
+    if (this.photoManagement()) this.closePhotoManagement();
     if (this.actionMenuOpen()) {
       this.actionMenuOpen.set(false);
       setTimeout(() => document.querySelector<HTMLElement>('.icon-action')?.focus());
@@ -1014,6 +1005,22 @@ export class ItemPage implements OnInit, OnDestroy {
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
+  protected hasExceptionalState(item: CollectionItem): boolean {
+    return (
+      item.lifecycle_status !== 'owned' ||
+      item.holding_role === 'duplicate' ||
+      Boolean(item.archived_at || item.deleted_at)
+    );
+  }
+
+  protected colourStyle(value: string | null): string {
+    return colourSwatch(value);
+  }
+
+  protected hasRecordedCharacteristics(): boolean {
+    return this.definitions().some((definition) => this.characteristicValue(definition) !== '');
+  }
+
   protected conditionLabel(value: string | null): string {
     if (!value) return '';
     const labels: Record<string, string> = {
@@ -1044,17 +1051,6 @@ export class ItemPage implements OnInit, OnDestroy {
     return Boolean(
       item.prototype_brand || item.prototype_model || item.series || item.vehicle_type,
     );
-  }
-
-  protected timelineKindLabel(kind: string): string {
-    const labels: Record<string, string> = {
-      acquisition: $localize`:@@timelineAcquisition:Acquisition`,
-      packaging: $localize`:@@timelinePackaging:Packaging`,
-      valuation: $localize`:@@timelineValuation:Valuation`,
-      disposition: $localize`:@@timelineDisposition:Disposition`,
-      custom_event: $localize`:@@timelineCustomEvent:Collector event`,
-    };
-    return labels[kind] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
   protected eventTypeLabel(value: string): string {
@@ -1143,10 +1139,6 @@ export class ItemPage implements OnInit, OnDestroy {
       end: precision === 'unknown' || precision === 'exact_day' ? null : end || null,
       display_text: displayText || null,
     };
-  }
-
-  private isItemTab(value: string | null): value is ItemTab {
-    return value !== null && ['overview', 'characteristics', 'history', 'photos'].includes(value);
   }
 
   private clearMessages(): void {

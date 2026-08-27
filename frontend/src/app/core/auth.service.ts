@@ -70,7 +70,6 @@ export class AuthService {
     email: string;
     password: string;
     preferred_locale: 'en' | 'ru';
-    preferred_currency: string;
   }): Observable<StatusResponse> {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/register`, input);
   }

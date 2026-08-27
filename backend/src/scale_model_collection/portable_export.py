@@ -81,7 +81,15 @@ async def _snapshot(
     *,
     export_id: UUID,
     owner_user_id: UUID,
-) -> tuple[dict[str, list[dict[str, object]]], list[dict[str, object]], datetime, str, UUID | None]:
+) -> tuple[
+    dict[str, list[dict[str, object]]],
+    list[dict[str, object]],
+    datetime,
+    str,
+    UUID | None,
+    str,
+    str,
+]:
     async with sessions() as session:
         async with session.begin():
             await session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
@@ -267,7 +275,15 @@ async def _snapshot(
             }
             if job.scope == "all":
                 tables["Wishlist"] = [_row(value) for value in wishlist]
-            return tables, media_manifest, snapshot_at, job.scope, job.collection_id
+            return (
+                tables,
+                media_manifest,
+                snapshot_at,
+                job.scope,
+                job.collection_id,
+                job.output_kind,
+                job.locale,
+            )
 
 
 def _write_workbook(path: Path, tables: dict[str, list[dict[str, object]]]) -> None:
@@ -314,6 +330,289 @@ def _write_workbook(path: Path, tables: dict[str, list[dict[str, object]]]) -> N
         workbook.close()
 
 
+def _display_date(row: dict[str, object] | None, prefix: str) -> str:
+    if row is None:
+        return ""
+    display = row.get(f"{prefix}_display_text")
+    if display:
+        return str(display)
+    start = row.get(f"{prefix}_start")
+    end = row.get(f"{prefix}_end")
+    if start and end and start != end:
+        return f"{start} – {end}"
+    return str(start or "")
+
+
+def _human_code(locale: str, group: str, value: object) -> str:
+    codes = {
+        "condition": {
+            "mint": ("Mint", "Идеальное"),
+            "excellent": ("Excellent", "Отличное"),
+            "good": ("Good", "Хорошее"),
+            "fair": ("Fair", "Удовлетворительное"),
+            "poor": ("Poor", "Плохое"),
+            "damaged": ("Damaged", "Повреждённое"),
+            "unknown": ("Unknown", "Неизвестно"),
+            "other": ("Other", "Другое"),
+        },
+        "packaging": {
+            "present": ("Present", "Есть"),
+            "none": ("None", "Нет"),
+            "unknown": ("Unknown", "Неизвестно"),
+        },
+        "lifecycle": {
+            "owned": ("Owned", "В собственности"),
+            "sold": ("Sold", "Продано"),
+            "exchanged": ("Exchanged", "Обменяно"),
+            "gifted": ("Gifted", "Подарено"),
+            "lost": ("Lost", "Утеряно"),
+        },
+        "holding": {
+            "collection": ("Collection", "Коллекция"),
+            "duplicate": ("Duplicate", "Дубликат"),
+        },
+        "disposition": {
+            "sale": ("Sale", "Продажа"),
+            "exchange": ("Exchange", "Обмен"),
+            "gift": ("Gift", "Дарение"),
+            "lost": ("Lost", "Утеря"),
+        },
+        "wishlist": {
+            "active": ("Active", "Активно"),
+            "fulfilled": ("Fulfilled", "Исполнено"),
+            "dismissed": ("Dismissed", "Отклонено"),
+        },
+    }
+    raw = str(value or "")
+    pair = codes.get(group, {}).get(raw)
+    if pair is None:
+        return raw
+    return pair[1] if locale == "ru" else pair[0]
+
+
+def _human_tables(
+    tables: dict[str, list[dict[str, object]]], locale: str
+) -> dict[str, list[dict[str, object]]]:
+    """Flatten canonical records into a readable workbook without internal identifiers."""
+
+    ru = locale == "ru"
+    labels = {
+        "collection": "Коллекция" if ru else "Collection",
+        "former": "Бывшие" if ru else "Former Items",
+        "wishlist": "Желаемые модели" if ru else "Wishlist",
+    }
+    collections = {str(row["id"]): str(row["name"]) for row in tables["Collections"]}
+    categories = {str(row["id"]): str(row["name"]) for row in tables["Categories"]}
+    acquisitions = {str(row["collection_item_id"]): row for row in tables["Acquisitions"]}
+    packaging = {str(row["collection_item_id"]): row for row in tables["Packaging"]}
+    dispositions = {
+        str(row["collection_item_id"]): row
+        for row in tables["Dispositions"]
+        if not row.get("voided_at")
+    }
+    definition_names = {
+        str(row["id"]): str(row["name"]) for row in tables["CharacteristicDefinitions"]
+    }
+    characteristic_values: dict[str, dict[str, object]] = {}
+    for row in tables["CharacteristicValues"]:
+        name = definition_names.get(str(row["definition_id"]))
+        if name:
+            characteristic_values.setdefault(str(row["collection_item_id"]), {})[name] = row[
+                "value_json"
+            ]
+    valuations: dict[str, list[dict[str, object]]] = {}
+    for row in tables["Valuations"]:
+        if not row.get("voided_at"):
+            valuations.setdefault(str(row["collection_item_id"]), []).append(row)
+
+    standard_headers = {
+        "Collection": "Коллекция" if ru else "Collection",
+        "Name": "Название" if ru else "Name",
+        "Manufacturer": "Производитель модели" if ru else "Model manufacturer",
+        "Model number": "Номер модели" if ru else "Model number",
+        "Article number": "Артикул" if ru else "Article number",
+        "Colour": "Цвет" if ru else "Colour",
+        "Production date": "Период производства" if ru else "Production date / period",
+        "Scale": "Масштаб" if ru else "Scale",
+        "Condition": "Состояние" if ru else "Condition",
+        "Category": "Категория" if ru else "Collector category",
+        "Acquisition date": "Дата приобретения" if ru else "Acquisition date",
+        "Seller": "Продавец" if ru else "Seller",
+        "Source": "Источник" if ru else "Source",
+        "Acquisition price": "Цена приобретения" if ru else "Acquisition price",
+        "Acquisition currency": "Валюта приобретения" if ru else "Acquisition currency",
+        "Packaging": "Упаковка" if ru else "Packaging",
+        "Packaging description": "Описание упаковки" if ru else "Packaging description",
+        "Packaging acquired": "Приобретение упаковки" if ru else "Packaging acquired",
+        "Packaging price": "Цена упаковки" if ru else "Packaging price",
+        "Packaging currency": "Валюта упаковки" if ru else "Packaging currency",
+        "Current valuations": "Текущие оценки" if ru else "Current valuations",
+        "Description": "Описание" if ru else "Description",
+        "Private notes": "Личные заметки" if ru else "Private notes",
+        "Lifecycle": "Статус владения" if ru else "Lifecycle",
+        "Holding role": "Роль экземпляра" if ru else "Holding role",
+        "Disposition": "Выбытие" if ru else "Disposition",
+        "Disposition date": "Дата выбытия" if ru else "Disposition date",
+        "Archived": "В архиве" if ru else "Archived",
+        "Recently deleted": "Недавно удалено" if ru else "Recently deleted",
+    }
+
+    current_rows: list[dict[str, object]] = []
+    former_rows: list[dict[str, object]] = []
+    for item in tables["CollectionItems"]:
+        item_id = str(item["id"])
+        acquired = acquisitions.get(item_id)
+        box = packaging.get(item_id)
+        disposition = dispositions.get(item_id)
+        latest_by_currency: dict[str, dict[str, object]] = {}
+        for valuation in sorted(
+            valuations.get(item_id, []),
+            key=lambda row: (str(row.get("valued_start") or ""), str(row.get("created_at") or "")),
+        ):
+            latest_by_currency[str(valuation["currency"])] = valuation
+        export_row: dict[str, object] = {
+            standard_headers["Collection"]: collections.get(str(item["collection_id"]), ""),
+            standard_headers["Name"]: item.get("name"),
+            standard_headers["Manufacturer"]: item.get("model_manufacturer"),
+            standard_headers["Model number"]: item.get("model_number"),
+            standard_headers["Article number"]: item.get("article_number"),
+            standard_headers["Colour"]: item.get("colour"),
+            standard_headers["Production date"]: _display_date(item, "production"),
+            standard_headers["Scale"]: item.get("scale"),
+            standard_headers["Condition"]: _human_code(locale, "condition", item.get("condition")),
+            standard_headers["Category"]: categories.get(str(item.get("category_id")), ""),
+            standard_headers["Acquisition date"]: _display_date(acquired, "date"),
+            standard_headers["Seller"]: acquired.get("seller_name") if acquired else None,
+            standard_headers["Source"]: acquired.get("source") if acquired else None,
+            standard_headers["Acquisition price"]: acquired.get("price") if acquired else None,
+            standard_headers["Acquisition currency"]: acquired.get("currency")
+            if acquired
+            else None,
+            standard_headers["Packaging"]: (
+                _human_code(locale, "packaging", box.get("status")) if box else None
+            ),
+            standard_headers["Packaging description"]: box.get("description") if box else None,
+            standard_headers["Packaging acquired"]: _display_date(box, "acquired"),
+            standard_headers["Packaging price"]: box.get("acquisition_price") if box else None,
+            standard_headers["Packaging currency"]: box.get("currency") if box else None,
+            standard_headers["Current valuations"]: "; ".join(
+                f"{currency} {value['amount']}"
+                for currency, value in sorted(latest_by_currency.items())
+            ),
+            standard_headers["Description"]: item.get("description"),
+            standard_headers["Private notes"]: item.get("private_notes"),
+            standard_headers["Lifecycle"]: _human_code(
+                locale, "lifecycle", item.get("lifecycle_status")
+            ),
+            standard_headers["Holding role"]: _human_code(
+                locale, "holding", item.get("holding_role")
+            ),
+            standard_headers["Disposition"]: (
+                _human_code(locale, "disposition", disposition.get("kind")) if disposition else None
+            ),
+            standard_headers["Disposition date"]: _display_date(disposition, "occurred"),
+            standard_headers["Archived"]: bool(item.get("archived_at")),
+            standard_headers["Recently deleted"]: bool(item.get("deleted_at")),
+            **characteristic_values.get(item_id, {}),
+        }
+        (current_rows if item.get("lifecycle_status") == "owned" else former_rows).append(
+            export_row
+        )
+
+    result = {labels["collection"]: current_rows, labels["former"]: former_rows}
+    if "Wishlist" in tables:
+        wishlist_rows: list[dict[str, object]] = []
+        for item in tables["Wishlist"]:
+            state = (
+                "fulfilled"
+                if item.get("fulfilled_at")
+                else "dismissed"
+                if item.get("dismissed_at")
+                else "active"
+            )
+            wishlist_rows.append(
+                {
+                    "Название" if ru else "Name": item.get("name"),
+                    "Производитель" if ru else "Manufacturer": item.get("manufacturer"),
+                    "Номер модели" if ru else "Model number": item.get("model_number"),
+                    "Приоритет" if ru else "Priority": item.get("priority"),
+                    "Целевая коллекция" if ru else "Target collection": collections.get(
+                        str(item.get("target_collection_id")), ""
+                    ),
+                    "Максимальная цена" if ru else "Maximum price": item.get("maximum_price"),
+                    "Валюта" if ru else "Currency": item.get("currency"),
+                    "Статус" if ru else "State": _human_code(locale, "wishlist", state),
+                    "Заметки" if ru else "Notes": item.get("notes"),
+                }
+            )
+        result[labels["wishlist"]] = wishlist_rows
+    return result
+
+
+def _write_human_workbook(
+    path: Path, tables: dict[str, list[dict[str, object]]], locale: str
+) -> None:
+    workbook = xlsxwriter.Workbook(
+        path,
+        {"constant_memory": True, "strings_to_formulas": False, "strings_to_urls": False},
+    )
+    title_format = workbook.add_format(
+        {"bold": True, "font_size": 16, "font_color": "#17385F", "bottom": 2}
+    )
+    header_format = workbook.add_format(
+        {
+            "bold": True,
+            "bg_color": "#1F4E78",
+            "font_color": "#FFFFFF",
+            "text_wrap": True,
+            "valign": "vcenter",
+        }
+    )
+    wrap_format = workbook.add_format({"text_wrap": True, "valign": "top"})
+    try:
+        for sheet_name, rows in tables.items():
+            worksheet = workbook.add_worksheet(sheet_name[:31])
+            headers = list(rows[0]) if rows else ["Нет записей" if locale == "ru" else "No records"]
+            if len(headers) == 1:
+                worksheet.write_string(0, 0, sheet_name, title_format)
+            else:
+                worksheet.merge_range(0, 0, 0, len(headers) - 1, sheet_name, title_format)
+            for column, header in enumerate(headers):
+                worksheet.write_string(2, column, header, header_format)
+            for row_number, row in enumerate(rows, start=3):
+                for column, header in enumerate(headers):
+                    value = row.get(header)
+                    if value is None:
+                        worksheet.write_blank(row_number, column, None, wrap_format)
+                    elif isinstance(value, bool):
+                        worksheet.write_boolean(row_number, column, value, wrap_format)
+                    elif isinstance(value, (int, float)) and not isinstance(value, bool):
+                        worksheet.write_number(row_number, column, value, wrap_format)
+                    elif isinstance(value, (dict, list)):
+                        worksheet.write_string(
+                            row_number,
+                            column,
+                            json.dumps(value, ensure_ascii=False, sort_keys=True),
+                            wrap_format,
+                        )
+                    else:
+                        worksheet.write_string(row_number, column, str(value), wrap_format)
+            worksheet.freeze_panes(3, 0)
+            worksheet.autofilter(2, 0, max(len(rows) + 2, 3), len(headers) - 1)
+            for column, header in enumerate(headers):
+                width = (
+                    34
+                    if any(
+                        term in header.lower() for term in ("notes", "description", "замет", "опис")
+                    )
+                    else 20
+                )
+                worksheet.set_column(column, column, width)
+            worksheet.set_row(2, 34)
+    finally:
+        workbook.close()
+
+
 def _sha256(path: Path) -> bytes:
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -341,6 +640,100 @@ async def _mark_export_failed(
 def _export_lock_key(export_id: UUID) -> int:
     value = int.from_bytes(export_id.bytes[:8], "big", signed=False)
     return value if value < 2**63 else value - 2**64
+
+
+async def _generate_human_export(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    export_id: UUID,
+    owner_user_id: UUID,
+    tables: dict[str, list[dict[str, object]]],
+    snapshot_at: datetime,
+    scope: str,
+    collection_id: UUID | None,
+    locale: str,
+) -> str:
+    with TemporaryDirectory(prefix="smc-readable-export-") as directory:
+        workbook_path = Path(directory) / "collection-readable.xlsx"
+        human_tables = _human_tables(tables, locale)
+        await asyncio.to_thread(_write_human_workbook, workbook_path, human_tables, locale)
+        digest = await asyncio.to_thread(_sha256, workbook_path)
+        storage_key = f"exports/{owner_user_id}/{export_id}/collection-readable.xlsx"
+        await storage.put_path(
+            key=storage_key,
+            path=workbook_path,
+            content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        )
+        byte_size = workbook_path.stat().st_size
+    manifest: dict[str, object] = {
+        "format": "scale-model-collection-readable-xlsx",
+        "version": "1.0",
+        "export_id": str(export_id),
+        "scope": scope,
+        "collection_id": str(collection_id) if collection_id else None,
+        "locale": locale,
+        "snapshot_at": snapshot_at.isoformat(),
+        "sheets": {name: len(rows) for name, rows in human_tables.items()},
+        "photos_included": False,
+    }
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ExportJob)
+                .where(ExportJob.id == export_id, ExportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            await storage.delete(key=storage_key)
+            return "export-missing"
+        if row.status == ExportStatus.READY:
+            return "export-ready"
+        ready_at = await _database_now(session)
+        expires_at = ready_at + timedelta(hours=settings.export_retention_hours)
+        row.status = ExportStatus.READY
+        row.snapshot_at = snapshot_at
+        row.storage_key = storage_key
+        row.byte_size = byte_size
+        row.sha256 = digest
+        row.manifest_json = manifest
+        row.warnings_json = []
+        row.error_code = None
+        row.expires_at = expires_at
+        cleanup_id = UUID(bytes=hashlib.sha256(f"export-expiry:{export_id}".encode()).digest()[:16])
+        session.add(
+            BackgroundJob(
+                id=cleanup_id,
+                kind="expire_export",
+                payload_encrypted=encrypt_job_payload(
+                    {
+                        "export_id": str(export_id),
+                        "owner_user_id": str(owner_user_id),
+                        "expires_at": expires_at.isoformat(),
+                    },
+                    job_id=str(cleanup_id),
+                    settings=settings,
+                ),
+                idempotency_key=f"export-expiry:{export_id}:{expires_at.isoformat()}",
+                status=JobStatus.QUEUED,
+                attempts=0,
+                max_attempts=settings.worker_max_attempts,
+                run_after=expires_at,
+            )
+        )
+        session.add(
+            AuditEvent(
+                actor_user_id=owner_user_id,
+                target_user_id=owner_user_id,
+                action="export.completed",
+                resource_type="export_job",
+                resource_id=row.id,
+                request_id=None,
+            )
+        )
+    return "export-created"
 
 
 async def generate_export(
@@ -393,12 +786,26 @@ async def _generate_export_once(
         row.status = ExportStatus.RUNNING
         row.error_code = None
     try:
-        tables, photos, snapshot_at, scope, collection_id = await _snapshot(
+        tables, photos, snapshot_at, scope, collection_id, output_kind, locale = await _snapshot(
             sessions, export_id=export_id, owner_user_id=owner_user_id
         )
     except ValueError:
         await _mark_export_failed(sessions, export_id, owner_user_id, "EXPORT_SCOPE_INVALID")
         return "rejected:EXPORT_SCOPE_INVALID"
+
+    if output_kind == "readable_xlsx":
+        return await _generate_human_export(
+            sessions,
+            storage,
+            settings,
+            export_id=export_id,
+            owner_user_id=owner_user_id,
+            tables=tables,
+            snapshot_at=snapshot_at,
+            scope=scope,
+            collection_id=collection_id,
+            locale=locale,
+        )
 
     try:
         total_original_bytes = 0

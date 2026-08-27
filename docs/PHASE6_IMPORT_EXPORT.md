@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-Phase 6 was implemented on 2026-08-23. It adds private quarantined XLSX ingestion, explicit mapping and immutable preview approval, exactly-once atomic application, and a background portable ZIP export. It does not add analytics, XLSX/ZIP round-trip re-import, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+Phase 6 was implemented on 2026-08-23. It adds private quarantined XLSX ingestion, explicit mapping and immutable preview approval, exactly-once atomic application, and a background portable ZIP export. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, XLSX/ZIP round-trip re-import, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
 
 The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
 
@@ -124,6 +124,21 @@ exports/{owner_user_id}/{export_job_id}/collection-export.zip
 ```
 
 It stays private. Each authorised download request rechecks ownership/readiness/expiry and creates a fresh 60-second signed read grant. The generated archive expires 24 hours after it becomes ready; an idempotent cleanup job deletes only the archive and clears its internal key. Source data and original photos are unaffected.
+
+## Human-readable XLSX
+
+The export job can alternatively produce `collection-readable.xlsx`. It uses the same owner-scoped, repeatable-read snapshot and all/selected-collection scope, but is designed for a person rather than round-trip canonical backup:
+
+- one physical item per row on Collection and Former Items sheets;
+- Wishlist sheet for all-data scope;
+- EN or RU sheet/header labels from the requested export locale;
+- title/header styling, frozen header, autofilter, practical widths and wrapped long text;
+- collector-facing historical `display_text` where present;
+- explicit amount and currency columns;
+- collection-scoped custom characteristics as readable columns;
+- no internal UUID columns and no photos.
+
+The portable ZIP remains the complete backup/data-portability output and continues to include original accepted photos. The readable workbook is not described as a backup and does not replace it. Both outputs retain formula/URL auto-conversion protection, private object storage, signed download grants, expiry, durable background execution and audit events.
 
 ## Queue, Tenancy, and Audit
 

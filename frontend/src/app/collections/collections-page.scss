@@ -306,7 +306,61 @@ app-collections-page {
   .settings-panel {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(2, 1fr);
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+  .collection-details {
+    max-width: 42rem;
+  }
+  .advanced-settings {
+    border-top: 1px solid var(--smc-border);
+    padding-top: 1rem;
+  }
+  .advanced-settings > summary {
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .advanced-settings-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 1rem;
+  }
+  .danger-zone {
+    border-top: 1px solid #e3c4c0;
+    max-width: 42rem;
+    padding-top: 1rem;
+  }
+  .danger-zone h2 {
+    color: #7f2f29;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .colour-value {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.42rem;
+    min-width: 0;
+  }
+  .colour-swatch {
+    border: 1px solid rgba(26, 37, 52, 0.24);
+    border-radius: 50%;
+    flex: 0 0 auto;
+    height: 0.9rem;
+    width: 0.9rem;
+  }
+  .card-identity {
+    color: var(--smc-muted);
+    margin-bottom: 0.45rem;
+  }
+  .card-metadata {
+    align-items: center;
+    color: var(--smc-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    gap: 0.45rem 0.8rem;
+    min-height: 1.5rem;
   }
   .stack-form {
     display: grid;
@@ -396,6 +450,9 @@ app-collections-page {
       flex: 1;
     }
     .settings-panel {
+      padding: 1rem;
+    }
+    .advanced-settings-grid {
       grid-template-columns: 1fr;
     }
     .view-switch {

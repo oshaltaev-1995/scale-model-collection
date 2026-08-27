@@ -632,6 +632,44 @@ async def set_default_collection(
     return _collection_response(row)
 
 
+@router.delete("/collections/{collection_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_collection(
+    collection_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> None:
+    """Delete only an owned, empty, non-default collection."""
+
+    async with session.begin():
+        owner = (
+            await session.execute(select(User).where(User.id == auth.user.id).with_for_update())
+        ).scalar_one()
+        row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        if row.is_default or owner.default_collection_id == row.id:
+            raise auth_error("COLLECTION_DEFAULT_DELETE_FORBIDDEN", status.HTTP_409_CONFLICT)
+        item_count = await session.scalar(
+            select(func.count())
+            .select_from(CollectionItem)
+            .where(
+                CollectionItem.owner_user_id == auth.user.id,
+                CollectionItem.collection_id == row.id,
+            )
+        )
+        if item_count:
+            raise auth_error("COLLECTION_NOT_EMPTY", status.HTTP_409_CONFLICT)
+        audit(
+            session,
+            action="collection.deleted",
+            target_user_id=auth.user.id,
+            resource_type="collection",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+        await session.delete(row)
+
+
 @router.get("/collections/{collection_id}/categories", response_model=list[CategoryResponse])
 async def list_categories(
     collection_id: UUID, auth: CurrentAuth, session: DBSession
@@ -881,7 +919,7 @@ async def list_items(
     scale: Annotated[str | None, Query(max_length=32)] = None,
     vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
     category_id: UUID | None = None,
-    sort_by: Literal["name", "created_at", "manufacturer", "scale"] = "created_at",
+    sort_by: Literal["name", "created_at", "manufacturer", "production_date"] = "created_at",
     sort_direction: Literal["asc", "desc"] = "desc",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
@@ -967,7 +1005,7 @@ async def list_items(
         "name": CollectionItem.name,
         "created_at": CollectionItem.created_at,
         "manufacturer": CollectionItem.model_manufacturer,
-        "scale": CollectionItem.scale,
+        "production_date": CollectionItem.production_start,
     }
     order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
     statement = (

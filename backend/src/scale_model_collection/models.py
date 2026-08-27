@@ -896,6 +896,11 @@ class ExportJob(TimestampMixin, Base):
         ),
         CheckConstraint("scope IN ('all', 'collection')", name="ck_export_jobs_scope"),
         CheckConstraint(
+            "output_kind IN ('portable_backup', 'readable_xlsx')",
+            name="ck_export_jobs_output_kind",
+        ),
+        CheckConstraint("locale IN ('en', 'ru')", name="ck_export_jobs_locale"),
+        CheckConstraint(
             "(scope = 'all' AND collection_id IS NULL) OR "
             "(scope = 'collection' AND collection_id IS NOT NULL)",
             name="ck_export_jobs_scope_collection",
@@ -914,6 +919,8 @@ class ExportJob(TimestampMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
     scope: Mapped[str] = mapped_column(String(16), nullable=False)
+    output_kind: Mapped[str] = mapped_column(String(24), default="portable_backup", nullable=False)
+    locale: Mapped[str] = mapped_column(String(2), default="en", nullable=False)
     collection_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     status: Mapped[str] = mapped_column(String(16), default=ExportStatus.QUEUED, nullable=False)
     snapshot_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

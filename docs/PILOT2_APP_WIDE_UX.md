@@ -1,5 +1,7 @@
 # Pilot 2 — App-wide UX system and visual consistency
 
+> Historical implementation note: `PRODUCT_UX_SIMPLIFICATION.md` replaces the compact per-tab Item Detail navigation with one unified collector-facing record. The shared shell, tokens, mobile navigation and component principles in this document remain current.
+
 ## Outcome
 
 Pilot 2 applies the successful Pilot 1 collector-facing direction across the authenticated application without changing approved domain rules. The application now shares a restrained navy-and-light visual system, clearer action hierarchy, progressive disclosure, and mobile layouts designed independently from desktop layouts.

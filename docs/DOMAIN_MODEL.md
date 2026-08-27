@@ -106,7 +106,7 @@ Rules:
 - each active user has exactly one default collection;
 - onboarding persists the default as `My Collection` for EN or `Моя коллекция` for RU, based on the selected registration locale;
 - setting another collection as default is atomic;
-- a collection containing items cannot be deleted without an explicit move/delete workflow;
+- only an empty, non-default collection may be deleted; any current, duplicate, former, archived, or recoverable soft-deleted item blocks deletion, and no item cascade is allowed;
 - Quick Add, import, and wishlist conversion use the default unless another target is explicit.
 
 The exactly-one invariant uses `User.default_collection_id`, a deferrable composite foreign key to a collection owned by that same user, plus a partial unique index on `Collection.owner_user_id WHERE is_default`. Registration supplies both IDs atomically. Default switching locks the owner row and updates the pointer and flags in one transaction; it never relies on UI behaviour.

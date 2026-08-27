@@ -427,7 +427,7 @@
       <trans-unit id="transferPrivacy" datatype="html"><source> Workbooks and generated archives stay private. Similar rows are never deduplicated. </source><target state="final"> Таблицы и созданные архивы остаются приватными. Похожие строки никогда не объединяются автоматически. </target></trans-unit>
       <trans-unit id="transferTabs" datatype="html"><source>Import and export</source><target state="final">Импорт и экспорт</target></trans-unit>
       <trans-unit id="importTab" datatype="html"><source> Import XLSX </source><target state="final"> Импорт XLSX </target></trans-unit>
-      <trans-unit id="exportTab" datatype="html"><source> Portable export </source><target state="final"> Переносимый экспорт </target></trans-unit>
+      <trans-unit id="exportTab" datatype="html"><source> Export data </source><target state="final"> Экспорт данных </target></trans-unit>
       <trans-unit id="uploadWorkbook" datatype="html"><source>Upload workbook</source><target state="final">Загрузить таблицу</target></trans-unit>
       <trans-unit id="uploadWorkbookHelp" datatype="html"><source> Excel .xlsx only, up to 20 MiB. The file is quarantined and parsed by a background worker. </source><target state="final"> Только Excel .xlsx размером до 20 МиБ. Файл помещается в карантин и разбирается фоновым обработчиком. </target></trans-unit>
       <trans-unit id="xlsxWorkbook" datatype="html"><source>XLSX workbook</source><target state="final">Таблица XLSX</target></trans-unit>
@@ -527,8 +527,8 @@
       <trans-unit id="categoriesCreated" datatype="html"><source>Categories created</source><target state="final">Создано категорий</target></trans-unit>
       <trans-unit id="characteristicsCreated" datatype="html"><source>Custom characteristics created</source><target state="final">Создано пользовательских характеристик</target></trans-unit>
       <trans-unit id="columnsIgnored" datatype="html"><source>Columns ignored</source><target state="final">Пропущено столбцов</target></trans-unit>
-      <trans-unit id="createPortableExport" datatype="html"><source>Create portable export</source><target state="final">Создать переносимый экспорт</target></trans-unit>
-      <trans-unit id="createPortableExportHelp" datatype="html"><source> A private ZIP contains a versioned manifest, structured XLSX, and original accepted photos. Generated files expire after 24 hours. </source><target state="final"> Приватный ZIP содержит версионированный манифест, структурированный XLSX и оригиналы принятых фотографий. Файл удаляется через 24 часа. </target></trans-unit>
+      <trans-unit id="createPortableExport" datatype="html"><source>Export your collection</source><target state="final">Экспорт коллекции</target></trans-unit>
+      <trans-unit id="createPortableExportHelp" datatype="html"><source> Choose a readable spreadsheet for everyday use or a complete portable backup with original photos. Generated files expire after 24 hours. </source><target state="final"> Выберите читаемую таблицу для повседневной работы или полную переносимую резервную копию с оригиналами фотографий. Созданные файлы удаляются через 24 часа. </target></trans-unit>
       <trans-unit id="exportScope" datatype="html"><source>Export scope</source><target state="final">Объём экспорта</target></trans-unit>
       <trans-unit id="allCollectionsWishlist" datatype="html"><source>All collections and Wishlist</source><target state="final">Все коллекции и список желаний</target></trans-unit>
       <trans-unit id="oneCollection" datatype="html"><source>One collection (Wishlist excluded)</source><target state="final">Одна коллекция (без списка желаний)</target></trans-unit>
@@ -539,7 +539,7 @@
       <trans-unit id="noExports" datatype="html"><source>No export jobs yet.</source><target state="final">Заданий экспорта пока нет.</target></trans-unit>
       <trans-unit id="allDataExport" datatype="html"><source>All data</source><target state="final">Все данные</target></trans-unit>
       <trans-unit id="expiresAt" datatype="html"><source>Expires <x id="INTERPOLATION" equiv-text="{{ job.expires_at }}"/></source><target state="final">Доступен до <x id="INTERPOLATION" equiv-text="{{ job.expires_at }}"/></target></trans-unit>
-      <trans-unit id="downloadZip" datatype="html"><source> Download ZIP </source><target state="final"> Скачать ZIP </target></trans-unit>
+      <trans-unit id="downloadZip" datatype="html"><source> Download backup ZIP </source><target state="final"> Скачать резервную копию ZIP </target></trans-unit>
       <trans-unit id="statusRunning" datatype="html"><source>Preparing</source><target state="final">Подготовка</target></trans-unit>
       <trans-unit id="transferCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
       <trans-unit id="xlsxOnlyError" datatype="html"><source>Choose an Excel .xlsx workbook.</source><target state="final">Выберите таблицу Excel в формате .xlsx.</target></trans-unit>
@@ -553,7 +553,7 @@
       <trans-unit id="mappingSaveError" datatype="html"><source>Could not save this mapping.</source><target state="final">Не удалось сохранить сопоставление.</target></trans-unit>
       <trans-unit id="importApplying" datatype="html"><source>Approved snapshot is applying atomically.</source><target state="final">Подтверждённый снимок применяется атомарно.</target></trans-unit>
       <trans-unit id="applyImportError" datatype="html"><source>This preview could not be approved or applied.</source><target state="final">Не удалось подтвердить или применить этот предпросмотр.</target></trans-unit>
-      <trans-unit id="exportQueued" datatype="html"><source>Portable export queued in the background.</source><target state="final">Переносимый экспорт поставлен в фоновую очередь.</target></trans-unit>
+      <trans-unit id="exportQueued" datatype="html"><source>Export queued in the background.</source><target state="final">Экспорт поставлен в фоновую очередь.</target></trans-unit>
       <trans-unit id="exportCreateError" datatype="html"><source>Could not start the export.</source><target state="final">Не удалось запустить экспорт.</target></trans-unit>
       <trans-unit id="exportDownloadError" datatype="html"><source>Export download is not available.</source><target state="final">Скачивание экспорта недоступно.</target></trans-unit>
       <trans-unit id="statusAwaitingUpload" datatype="html"><source>Awaiting upload</source><target state="final">Ожидает загрузки</target></trans-unit>
@@ -714,6 +714,31 @@
       <trans-unit id="unknownStatus" datatype="html"><source>Unknown status</source><target state="final">Неизвестный статус</target></trans-unit>
       <trans-unit id="unknownImportIssue" datatype="html"><source>Unrecognised import issue</source><target state="final">Неизвестная проблема импорта</target></trans-unit>
       <trans-unit id="unknownTransferError" datatype="html"><source>Import or export could not be completed.</source><target state="final">Не удалось выполнить импорт или экспорт.</target></trans-unit>
+      <trans-unit id="advancedCollectionSettings" datatype="html"><source>Advanced</source><target state="final">Дополнительно</target></trans-unit>
+      <trans-unit id="collectionDangerZone" datatype="html"><source>Delete collection</source><target state="final">Удаление коллекции</target></trans-unit>
+      <trans-unit id="defaultCollectionDeleteHelp" datatype="html"><source>The default collection cannot be deleted. Choose another collection as the default first.</source><target state="final">Основную коллекцию удалить нельзя. Сначала назначьте другую коллекцию основной.</target></trans-unit>
+      <trans-unit id="collectionDeleteHelp" datatype="html"><source>Only an entirely empty collection can be deleted. Items are never cascade-deleted.</source><target state="final">Удалить можно только полностью пустую коллекцию. Модели никогда не удаляются каскадно.</target></trans-unit>
+      <trans-unit id="deleteCollection" datatype="html"><source>Delete collection</source><target state="final">Удалить коллекцию</target></trans-unit>
+      <trans-unit id="sortRecentlyAdded" datatype="html"><source>Recently added</source><target state="final">Недавно добавленные</target></trans-unit>
+      <trans-unit id="sortProductionDate" datatype="html"><source>Production date</source><target state="final">Дата производства</target></trans-unit>
+      <trans-unit id="collectorRecordEyebrow" datatype="html"><source>Collection record</source><target state="final">Карточка коллекции</target></trans-unit>
+      <trans-unit id="collectorRecordTitle" datatype="html"><source>Details about this model</source><target state="final">Сведения об этой модели</target></trans-unit>
+      <trans-unit id="dispositionTitle" datatype="html"><source>Disposition</source><target state="final">Выбытие</target></trans-unit>
+      <trans-unit id="modelFacts" datatype="html"><source>Model facts</source><target state="final">Сведения о модели</target></trans-unit>
+      <trans-unit id="collectorDetails" datatype="html"><source>Collector details</source><target state="final">Коллекционные сведения</target></trans-unit>
+      <trans-unit id="additionalInformation" datatype="html"><source>Additional information</source><target state="final">Дополнительная информация</target></trans-unit>
+      <trans-unit id="collectorHistoryHelp" datatype="html"><source>Restoration, repairs, provenance notes and valuation history appear here when recorded.</source><target state="final">Здесь показываются сведения о реставрации, ремонте, происхождении и история оценок, если они записаны.</target></trans-unit>
+      <trans-unit id="edit" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
+      <trans-unit id="exportFormat" datatype="html"><source>Export format</source><target state="final">Формат экспорта</target></trans-unit>
+      <trans-unit id="readableSpreadsheet" datatype="html"><source>Human-readable XLSX</source><target state="final">Читаемая таблица XLSX</target></trans-unit>
+      <trans-unit id="readableSpreadsheetHelp" datatype="html"><source>One item per row, formatted for reading and editing. Photos are not included.</source><target state="final">Одна физическая модель в строке, удобное чтение и редактирование. Фотографии не включаются.</target></trans-unit>
+      <trans-unit id="portableBackup" datatype="html"><source>Full backup / portable backup ZIP</source><target state="final">Полная / переносимая резервная копия ZIP</target></trans-unit>
+      <trans-unit id="portableBackupHelp" datatype="html"><source>Versioned data, manifest and original accepted photos for complete portability.</source><target state="final">Версионированные данные, манифест и оригиналы принятых фотографий для полной переносимости.</target></trans-unit>
+      <trans-unit id="downloadXlsx" datatype="html"><source>Download XLSX</source><target state="final">Скачать XLSX</target></trans-unit>
+      <trans-unit id="deleteCollectionConfirm" datatype="html"><source>Delete this empty collection? Collection settings will also be removed. This cannot be undone.</source><target state="final">Удалить эту пустую коллекцию? Её настройки также будут удалены. Это действие нельзя отменить.</target></trans-unit>
+      <trans-unit id="defaultCollectionDeleteError" datatype="html"><source>The default collection cannot be deleted. Choose another default first.</source><target state="final">Основную коллекцию удалить нельзя. Сначала назначьте другую основной.</target></trans-unit>
+      <trans-unit id="nonEmptyCollectionDeleteError" datatype="html"><source>This collection still contains items, including former, archived or recently deleted items. Remove those items first.</source><target state="final">В коллекции ещё есть модели, в том числе бывшие, архивные или недавно удалённые. Сначала удалите их.</target></trans-unit>
+      <trans-unit id="collectionDeleteError" datatype="html"><source>Could not delete the collection.</source><target state="final">Не удалось удалить коллекцию.</target></trans-unit>
     </body>
   </file>
 </xliff>

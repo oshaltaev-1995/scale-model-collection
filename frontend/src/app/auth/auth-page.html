@@ -60,15 +60,6 @@
         </p>
       }
     }
-    @if (mode === 'register') {
-      <label for="locale" i18n="@@languageLabel">Language</label>
-      <select id="locale" [formControl]="form.controls.locale">
-        <option value="en" lang="en">English</option>
-        <option value="ru" lang="ru">Русский</option>
-      </select>
-      <label for="currency" i18n="@@currencyLabel">Preferred currency</label>
-      <input id="currency" maxlength="3" [formControl]="form.controls.currency" />
-    }
     @if (mode === 'verify' || mode === 'reset') {
       <label for="token" i18n="@@tokenLabel">Secure token</label>
       <input id="token" autocomplete="off" [formControl]="form.controls.token" required />

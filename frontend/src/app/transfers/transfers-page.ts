@@ -65,6 +65,7 @@ export class TransfersPage implements OnInit {
   protected readonly categoryChoices: Record<string, string> = {};
   protected readonly categoryNewNames: Record<string, string> = {};
   protected exportScope: 'all' | 'collection' = 'all';
+  protected exportKind: 'portable_backup' | 'readable_xlsx' = 'readable_xlsx';
   protected exportCollectionId = '';
 
   ngOnInit(): void {
@@ -276,12 +277,17 @@ export class TransfersPage implements OnInit {
     this.busy.set(true);
     this.error.set('');
     this.transfers
-      .createExport(this.exportScope, collectionId)
+      .createExport(
+        this.exportScope,
+        collectionId,
+        this.exportKind,
+        this.auth.user()?.preferred_locale ?? 'en',
+      )
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: (job) => {
           this.exports.update((rows) => [job, ...rows]);
-          this.notice.set($localize`:@@exportQueued:Portable export queued in the background.`);
+          this.notice.set($localize`:@@exportQueued:Export queued in the background.`);
           this.watchExport(job.id);
         },
         error: () => this.error.set($localize`:@@exportCreateError:Could not start the export.`),

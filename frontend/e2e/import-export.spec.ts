@@ -55,6 +55,8 @@ function exportJob(status: 'queued' | 'running' | 'ready' | 'failed' | 'expired'
   return {
     id,
     scope: 'all',
+    output_kind: 'readable_xlsx',
+    locale: 'en',
     collection_id: null,
     status,
     snapshot_at: status === 'ready' ? '2026-08-23T12:00:00Z' : null,
@@ -375,11 +377,16 @@ test('phone portable export supports all-data scope and a fresh private download
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByRole('button', { name: 'Portable export' }).click();
+  await page.getByRole('button', { name: 'Export data' }).click();
   await page.getByRole('button', { name: 'Start background export' }).click();
-  await expect(page.getByRole('button', { name: 'Download ZIP' })).toBeVisible();
-  expect(exportPayload).toEqual({ scope: 'all', collection_id: null });
-  await page.getByRole('button', { name: 'Download ZIP' }).click();
+  await expect(page.getByRole('button', { name: 'Download XLSX' })).toBeVisible();
+  expect(exportPayload).toEqual({
+    scope: 'all',
+    collection_id: null,
+    output_kind: 'readable_xlsx',
+    locale: 'en',
+  });
+  await page.getByRole('button', { name: 'Download XLSX' }).click();
   await expect.poll(() => grantRequests).toBe(1);
 });
 
@@ -421,7 +428,7 @@ test('phone portable export supports a selected collection and safe failed/expir
   });
 
   await page.goto(`${origin}/transfers`);
-  await page.getByRole('button', { name: 'Portable export' }).click();
+  await page.getByRole('button', { name: 'Export data' }).click();
   await expect(page.getByText('Failed').first()).toBeVisible();
   await expect(page.getByText('Expired')).toBeVisible();
   await page.getByLabel('One collection (Wishlist excluded)').check();
@@ -431,6 +438,8 @@ test('phone portable export supports a selected collection and safe failed/expir
     .toEqual({
       scope: 'collection',
       collection_id: collectionId,
+      output_kind: 'readable_xlsx',
+      locale: 'en',
     });
 });
 
@@ -452,6 +461,10 @@ test('Russian phone transfer workspace localizes import and export states', asyn
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Импорт XLSX' })).toBeVisible();
   await expect(page.getByText('Нужно сопоставление')).toBeVisible();
-  await page.getByRole('button', { name: 'Переносимый экспорт' }).click();
-  await expect(page.getByRole('heading', { name: 'Создать переносимый экспорт' })).toBeVisible();
+  await page.getByRole('button', { name: 'Экспорт данных' }).click();
+  await expect(page.getByRole('heading', { name: 'Экспорт коллекции' })).toBeVisible();
+  await expect(page.getByText('Читаемая таблица XLSX', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText('Полная / переносимая резервная копия ZIP', { exact: true }),
+  ).toBeVisible();
 });

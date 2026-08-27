@@ -163,7 +163,7 @@ Analytics derive from canonical records. No manually maintained aggregate tables
 
 Accounts, collections, financial data, seller/source data, notes, and photos are private by default. Private media uses protected storage and expiring access grants. The original accepted photo is retained until explicit deletion or a future approved policy, and portable exports include originals.
 
-The product supports account/data export and controlled deletion. Backups expire under the backup-retention policy rather than being rewritten immediately for each deletion.
+The product supports account/data export and controlled deletion. A full portable backup includes canonical data and original accepted photos; a separate readable XLSX presents one physical item per row without photos or internal identifiers. Backups expire under the backup-retention policy rather than being rewritten immediately for each deletion.
 
 ## 8. Languages and Mobile
 

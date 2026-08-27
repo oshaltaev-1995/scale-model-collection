@@ -9,12 +9,7 @@
       <p class="flash error" role="alert">{{ error() }}</p>
     }
 
-    <section
-      class="item-hero"
-      [class.compact]="editing() || activeTab() !== 'overview'"
-      [class.editing]="editing()"
-      aria-labelledby="item-title"
-    >
+    <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
       <div class="hero-gallery">
         <div class="media-hero">
           @if (derivative(selectedMedia(), 'detail'); as hero) {
@@ -23,9 +18,14 @@
               [alt]="current.name + ' — ' + photoTypeLabel(selectedMedia()!.photo_type)"
             />
           } @else {
-            <div class="media-placeholder">
-              <span aria-hidden="true">◇</span
-              ><strong i18n="@@mediaNoPhoto">No private photo yet</strong>
+            <div
+              class="media-placeholder"
+              role="img"
+              aria-label="No photo"
+              i18n-aria-label="@@noPhoto"
+            >
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@noPhoto">No photo</strong>
             </div>
           }
         </div>
@@ -56,6 +56,16 @@
             }
           </div>
         }
+        @if (!current.deleted_at && !editing()) {
+          <button
+            class="hero-manage"
+            type="button"
+            (click)="openPhotoManagement($event.currentTarget)"
+            i18n="@@managePhotos"
+          >
+            Manage photos
+          </button>
+        }
       </div>
 
       <div class="item-summary">
@@ -70,18 +80,43 @@
               <span>{{ current.model_number }}</span>
             }
             @if (current.colour) {
-              <span>{{ current.colour }}</span>
+              <span class="colour-value">
+                <span
+                  class="colour-swatch"
+                  [style.background-color]="colourStyle(current.colour)"
+                  aria-hidden="true"
+                ></span>
+                {{ current.colour }}
+              </span>
             }
           </p>
         }
-        <div class="state" aria-label="Item state" i18n-aria-label="@@itemStateLabel">
-          <span>{{ lifecycleLabel(current.lifecycle_status) }}</span
-          ><span>{{ holdingRoleLabel(current.holding_role) }}</span>
-          @if (current.archived_at) {
-            <span i18n="@@archivedBadge">Archive</span>
-          }
-        </div>
+        @if (hasExceptionalState(current)) {
+          <div class="state" aria-label="Item state" i18n-aria-label="@@itemStateLabel">
+            @if (current.lifecycle_status !== 'owned') {
+              <span>{{ lifecycleLabel(current.lifecycle_status) }}</span>
+            }
+            @if (current.holding_role === 'duplicate') {
+              <span>{{ holdingRoleLabel(current.holding_role) }}</span>
+            }
+            @if (current.archived_at) {
+              <span i18n="@@archivedBadge">Archive</span>
+            }
+          </div>
+        }
         <dl class="identity-grid">
+          @if (current.model_number) {
+            <div>
+              <dt i18n="@@modelNumber">Model number</dt>
+              <dd>{{ current.model_number }}</dd>
+            </div>
+          }
+          @if (current.production_date) {
+            <div>
+              <dt i18n="@@productionDate">Production date</dt>
+              <dd>{{ dateLabel(current.production_date) }}</dd>
+            </div>
+          }
           @if (current.scale) {
             <div>
               <dt i18n="@@itemScale">Scale</dt>
@@ -112,13 +147,6 @@
             <button class="primary" type="button" (click)="startEdit()" i18n="@@editItemAction">
               Edit
             </button>
-            <button
-              type="button"
-              (click)="openDialog('event', $event.currentTarget)"
-              i18n="@@addEventAction"
-            >
-              Add event
-            </button>
             <div class="action-menu">
               <button
                 type="button"
@@ -133,6 +161,14 @@
               </button>
               @if (actionMenuOpen()) {
                 <div class="menu" role="menu">
+                  <button
+                    role="menuitem"
+                    type="button"
+                    (click)="openDialog('event', $event.currentTarget)"
+                    i18n="@@addEventAction"
+                  >
+                    Add event
+                  </button>
                   @if (current.lifecycle_status === 'owned') {
                     <button role="menuitem" type="button" (click)="move()">
                       {{ moveLabel() }}
@@ -677,200 +713,182 @@
         </section>
       }
     } @else {
-      <div class="tabs" role="tablist" aria-label="Item sections" i18n-aria-label="@@itemSections">
-        @for (tab of ['overview', 'characteristics', 'history', 'photos']; track tab) {
-          <button
-            [id]="'tab-' + tab"
-            role="tab"
-            type="button"
-            [attr.aria-selected]="activeTab() === tab"
-            [attr.aria-controls]="'panel-' + tab"
-            [attr.tabindex]="activeTab() === tab ? 0 : -1"
-            (click)="selectTab($any(tab))"
-            (keydown)="tabKeydown($event, $any(tab))"
-          >
-            @switch (tab) {
-              @case ('overview') {
-                <span i18n="@@overviewTitle">Overview</span>
-              }
-              @case ('characteristics') {
-                <span i18n="@@itemCharacteristicsTitle">Characteristics</span>
-              }
-              @case ('history') {
-                <span i18n="@@historyTitle">History</span>
-              }
-              @default {
-                <span i18n="@@photosTab">Photos</span>
-              }
-            }
-          </button>
-        }
+      <div class="collector-record-heading">
+        <div>
+          <p class="eyebrow" i18n="@@collectorRecordEyebrow">Collection record</p>
+          <h2 i18n="@@collectorRecordTitle">Details about this model</h2>
+        </div>
       </div>
-      @if (activeTab() === 'overview') {
-        <section
-          id="panel-overview"
-          class="tab-panel"
-          role="tabpanel"
-          aria-labelledby="tab-overview"
-        >
-          <div class="info-grid">
-            @if (current.production_date) {
-              <article class="info-card">
-                <span i18n="@@productionDate">Production date</span
-                ><strong>{{ dateLabel(current.production_date) }}</strong>
-              </article>
-            }
-            @if (acquisition(); as acquired) {
-              <article class="info-card">
-                <span i18n="@@acquisitionTitle">Acquisition</span
-                ><strong>{{ dateLabel(acquired.date) }}</strong>
-                @if (acquired.seller_name) {
-                  <small><span i18n="@@seller">Seller</span>: {{ acquired.seller_name }}</small>
-                }
-                @if (acquired.source) {
-                  <small><span i18n="@@source">Source</span>: {{ acquired.source }}</small>
-                }
-                @if (acquired.price && acquired.currency) {
-                  <small>{{ money(acquired.price, acquired.currency) }}</small>
-                }
-              </article>
-            }
-            @for (valuation of currentValuations(); track valuation.currency) {
-              <article class="info-card">
-                <span i18n="@@currentValuation">Current valuation</span
-                ><strong>{{ money(valuation.amount, valuation.currency) }}</strong
-                ><small>{{ dateLabel(valuation.date) }}</small>
-              </article>
-            }
-            @if (categoryName()) {
-              <article class="info-card">
-                <span i18n="@@category">Category</span><strong>{{ categoryName() }}</strong>
-              </article>
-            }
-            @if (current.article_number) {
-              <article class="info-card">
-                <span i18n="@@articleNumber">Article number</span
-                ><strong>{{ current.article_number }}</strong>
-              </article>
-            }
-            @if (packaging(); as box) {
-              <article class="info-card">
-                <span i18n="@@packagingTitle">Packaging</span
-                ><strong>{{ eventTypeLabel(box.status) }}</strong>
-                @if (box.description) {
-                  <small>{{ box.description }}</small>
-                }
-                @if (box.acquired_date) {
-                  <small>{{ dateLabel(box.acquired_date) }}</small>
-                }
-              </article>
-            }
-          </div>
-          @if (current.description) {
-            <article class="text-card">
-              <h2 i18n="@@description">Description</h2>
-              <p>{{ current.description }}</p>
+      <section
+        class="collector-record"
+        aria-label="Item details"
+        i18n-aria-label="@@collectorRecordTitle"
+      >
+        <div class="info-grid">
+          @if (current.production_date) {
+            <article class="info-card">
+              <span i18n="@@productionDate">Production date</span
+              ><strong>{{ dateLabel(current.production_date) }}</strong>
             </article>
           }
-          @if (current.private_notes) {
-            <article class="text-card private-note">
-              <h2 i18n="@@privateNotes">Private notes</h2>
-              <p>{{ current.private_notes }}</p>
+          @if (acquisition(); as acquired) {
+            <article class="info-card">
+              <span i18n="@@acquisitionTitle">Acquisition</span
+              ><strong>{{ dateLabel(acquired.date) }}</strong>
+              @if (acquired.seller_name) {
+                <small><span i18n="@@seller">Seller</span>: {{ acquired.seller_name }}</small>
+              }
+              @if (acquired.source) {
+                <small><span i18n="@@source">Source</span>: {{ acquired.source }}</small>
+              }
+              @if (acquired.price && acquired.currency) {
+                <small>{{ money(acquired.price, acquired.currency) }}</small>
+              }
             </article>
           }
-          @if (
-            !current.production_date &&
-            !acquisition() &&
-            !currentValuations().length &&
-            !categoryName() &&
-            !current.article_number &&
-            !packaging() &&
-            !current.description &&
-            !current.private_notes
-          ) {
-            <p class="empty-state" i18n="@@emptyOverview">
-              No additional information has been recorded yet.
-            </p>
+          @for (valuation of currentValuations(); track valuation.currency) {
+            <article class="info-card">
+              <span i18n="@@currentValuation">Current valuation</span
+              ><strong>{{ money(valuation.amount, valuation.currency) }}</strong
+              ><small>{{ dateLabel(valuation.date) }}</small>
+            </article>
           }
-        </section>
-      }
-      @if (activeTab() === 'characteristics') {
-        <section
-          id="panel-characteristics"
-          class="tab-panel"
-          role="tabpanel"
-          aria-labelledby="tab-characteristics"
-        >
-          @if (hasAdvancedFields(current)) {
-            <section class="read-section">
-              <h2 i18n="@@additionalFields">Additional fields</h2>
-              <dl class="read-list">
-                @if (current.prototype_brand) {
-                  <div>
-                    <dt i18n="@@prototypeBrand">Prototype brand</dt>
-                    <dd>{{ current.prototype_brand }}</dd>
-                  </div>
-                }
-                @if (current.prototype_model) {
-                  <div>
-                    <dt i18n="@@prototypeModel">Prototype model</dt>
-                    <dd>{{ current.prototype_model }}</dd>
-                  </div>
-                }
-                @if (current.series) {
-                  <div>
-                    <dt i18n="@@series">Series</dt>
-                    <dd>{{ current.series }}</dd>
-                  </div>
-                }
-                @if (current.vehicle_type) {
-                  <div>
-                    <dt i18n="@@vehicleType">Vehicle type</dt>
-                    <dd>{{ current.vehicle_type }}</dd>
-                  </div>
-                }
-              </dl>
-            </section>
+          @if (categoryName()) {
+            <article class="info-card">
+              <span i18n="@@category">Category</span><strong>{{ categoryName() }}</strong>
+            </article>
           }
+          @if (current.article_number) {
+            <article class="info-card">
+              <span i18n="@@articleNumber">Article number</span
+              ><strong>{{ current.article_number }}</strong>
+            </article>
+          }
+          @if (packaging(); as box) {
+            <article class="info-card">
+              <span i18n="@@packagingTitle">Packaging</span
+              ><strong>{{ eventTypeLabel(box.status) }}</strong>
+              @if (box.description) {
+                <small>{{ box.description }}</small>
+              }
+              @if (box.acquired_date) {
+                <small>{{ dateLabel(box.acquired_date) }}</small>
+              }
+            </article>
+          }
+          @if (activeDisposition(); as disposition) {
+            <article class="info-card disposition-card">
+              <span i18n="@@dispositionTitle">Disposition</span>
+              <strong>{{ dispositionLabel(disposition.kind) }}</strong>
+              <small>{{ dateLabel(disposition.date) }}</small>
+              @if (disposition.amount && disposition.currency) {
+                <small>{{ money(disposition.amount, disposition.currency) }}</small>
+              }
+              @if (disposition.counterparty) {
+                <small>{{ disposition.counterparty }}</small>
+              }
+            </article>
+          }
+        </div>
+        @if (current.description) {
+          <article class="text-card">
+            <h2 i18n="@@description">Description</h2>
+            <p>{{ current.description }}</p>
+          </article>
+        }
+        @if (current.private_notes) {
+          <article class="text-card private-note">
+            <h2 i18n="@@privateNotes">Private notes</h2>
+            <p>{{ current.private_notes }}</p>
+          </article>
+        }
+        @if (
+          !current.production_date &&
+          !acquisition() &&
+          !currentValuations().length &&
+          !categoryName() &&
+          !current.article_number &&
+          !packaging() &&
+          !current.description &&
+          !current.private_notes
+        ) {
+          <p class="empty-state" i18n="@@emptyOverview">
+            No additional information has been recorded yet.
+          </p>
+        }
+      </section>
+      <section class="collector-section collector-facts" aria-labelledby="collector-facts-title">
+        @if (hasAdvancedFields(current)) {
           <section class="read-section">
-            <div class="section-heading">
-              <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
-              <button type="button" (click)="startEdit()" i18n="@@editCharacteristics">
-                Edit characteristics
-              </button>
-            </div>
+            <h2 id="collector-facts-title" i18n="@@modelFacts">Model facts</h2>
             <dl class="read-list">
-              @for (definition of definitions(); track definition.id) {
-                @if (characteristicValue(definition)) {
-                  <div>
-                    <dt>{{ definition.name }}</dt>
-                    <dd>{{ characteristicValue(definition) }}</dd>
-                  </div>
-                }
-              } @empty {
-                <div class="empty-row" i18n="@@noCharacteristics">
-                  No custom characteristics are defined for this collection.
+              @if (current.prototype_brand) {
+                <div>
+                  <dt i18n="@@prototypeBrand">Prototype brand</dt>
+                  <dd>{{ current.prototype_brand }}</dd>
+                </div>
+              }
+              @if (current.prototype_model) {
+                <div>
+                  <dt i18n="@@prototypeModel">Prototype model</dt>
+                  <dd>{{ current.prototype_model }}</dd>
+                </div>
+              }
+              @if (current.series) {
+                <div>
+                  <dt i18n="@@series">Series</dt>
+                  <dd>{{ current.series }}</dd>
+                </div>
+              }
+              @if (current.vehicle_type) {
+                <div>
+                  <dt i18n="@@vehicleType">Vehicle type</dt>
+                  <dd>{{ current.vehicle_type }}</dd>
                 </div>
               }
             </dl>
           </section>
-          @if (!hasAdvancedFields(current) && !definitions().length) {
-            <p class="empty-state" i18n="@@emptyCharacteristics">
-              No characteristics have been recorded yet.
-            </p>
-          }
-        </section>
-      }
-      @if (activeTab() === 'history') {
-        <section id="panel-history" class="tab-panel" role="tabpanel" aria-labelledby="tab-history">
+        }
+        <section class="read-section">
           <div class="section-heading">
-            <div>
-              <h2 i18n="@@historyTitle">History</h2>
-              <p i18n="@@timelineAuthorityHelp">
-                This timeline is assembled from authoritative acquisition, packaging, valuation,
-                disposition, and collector-event records.
-              </p>
-            </div>
+            <h2 i18n="@@collectorDetails">Collector details</h2>
+            @if (!current.deleted_at) {
+              <button type="button" (click)="startEdit()" i18n="@@editCharacteristics">
+                Edit characteristics
+              </button>
+            }
+          </div>
+          <dl class="read-list">
+            @for (definition of definitions(); track definition.id) {
+              @if (characteristicValue(definition)) {
+                <div>
+                  <dt>{{ definition.name }}</dt>
+                  <dd>{{ characteristicValue(definition) }}</dd>
+                </div>
+              }
+            } @empty {
+              <div class="empty-row" i18n="@@noCharacteristics">
+                No custom characteristics are defined for this collection.
+              </div>
+            }
+          </dl>
+        </section>
+      </section>
+      <section
+        class="collector-section additional-information"
+        aria-labelledby="additional-information-title"
+      >
+        <div class="section-heading">
+          <div>
+            <h2 id="additional-information-title" i18n="@@additionalInformation">
+              Additional information
+            </h2>
+            <p i18n="@@collectorHistoryHelp">
+              Restoration, repairs, provenance notes and valuation history appear here when
+              recorded.
+            </p>
+          </div>
+          @if (!current.deleted_at) {
             <button
               type="button"
               (click)="openDialog('event', $event.currentTarget)"
@@ -878,200 +896,164 @@
             >
               Add event
             </button>
-          </div>
-          <ol class="timeline">
-            @for (entry of timeline(); track entry.kind + entry.source_id) {
+          }
+        </div>
+        @if (customEvents().length) {
+          <ol class="timeline collector-events">
+            @for (entry of customEvents(); track entry.id) {
               <li>
                 <div class="timeline-heading">
-                  <strong>{{ timelineKindLabel(entry.kind) }}</strong
+                  <strong>{{ entry.title || eventTypeLabel(entry.event_type) }}</strong
                   ><time>{{ dateLabel(entry.date) }}</time>
-                  @if (entry.status !== 'active') {
-                    <span class="badge muted">{{ statusLabel(entry.status) }}</span>
-                  }
                 </div>
-                <p>{{ eventTypeLabel(entry.event_type) }}</p>
-                @if (entry.title) {
-                  <p>{{ entry.title }}</p>
-                }
                 @if (entry.notes) {
                   <p>{{ entry.notes }}</p>
                 }
-                @if (entry.amount && entry.currency) {
-                  <p>{{ money(entry.amount, entry.currency) }}</p>
-                }
+                <div class="record-actions">
+                  <button type="button" (click)="editCustomEvent(entry)" i18n="@@edit">Edit</button>
+                  <button type="button" (click)="deleteCustomEvent(entry)" i18n="@@delete">
+                    Delete
+                  </button>
+                </div>
               </li>
-            } @empty {
-              <li i18n="@@emptyTimeline">No history has been recorded yet.</li>
             }
           </ol>
-          @if (valuations().length) {
-            <section class="history-records">
-              <h3 i18n="@@valuationsTitle">Valuations</h3>
-              @for (valuation of valuations(); track valuation.id) {
-                <article>
-                  <div>
-                    <strong>{{ money(valuation.amount, valuation.currency) }}</strong
-                    ><span>{{ dateLabel(valuation.date) }}</span>
-                    @if (valuation.is_current) {
-                      <span class="badge" i18n="@@currentValuationBadge">Current</span>
-                    }
-                    @if (valuation.voided_at) {
-                      <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
-                    }
+        }
+        @if (valuations().length) {
+          <section class="history-records">
+            <h3 i18n="@@valuationsTitle">Valuations</h3>
+            @for (valuation of valuations(); track valuation.id) {
+              <article>
+                <div>
+                  <strong>{{ money(valuation.amount, valuation.currency) }}</strong
+                  ><span>{{ dateLabel(valuation.date) }}</span>
+                  @if (valuation.is_current) {
+                    <span class="badge" i18n="@@currentValuationBadge">Current</span>
+                  }
+                  @if (valuation.voided_at) {
+                    <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
+                  }
+                </div>
+                @if (!valuation.voided_at) {
+                  <div class="record-actions">
+                    <button
+                      type="button"
+                      (click)="startValuationCorrection(valuation)"
+                      i18n="@@correct"
+                    >
+                      Correct</button
+                    ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
+                      Void
+                    </button>
                   </div>
-                  @if (!valuation.voided_at) {
-                    <div class="record-actions">
-                      <button
-                        type="button"
-                        (click)="startValuationCorrection(valuation)"
-                        i18n="@@correct"
-                      >
-                        Correct</button
-                      ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
-                        Void
+                }
+              </article>
+            }
+          </section>
+        }
+      </section>
+      @if (photoManagement()) {
+        <div class="photo-management-backdrop">
+          <section
+            appDialogFocus
+            class="photo-management"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="photo-management-title"
+          >
+            <div class="dialog-heading">
+              <h2 id="photo-management-title" i18n="@@managePhotos">Manage photos</h2>
+              <button type="button" (click)="closePhotoManagement()" i18n="@@doneManagingPhotos">
+                Done managing
+              </button>
+            </div>
+            <label class="upload-button" [class.disabled]="uploading() || activeMediaCount() >= 10"
+              ><span>
+                @if (uploading()) {
+                  <span i18n="@@mediaUploading">Uploading…</span>
+                } @else {
+                  <span i18n="@@mediaAddPhotos">Add photos</span>
+                }</span
+              ><input
+                type="file"
+                multiple
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+                [disabled]="uploading() || activeMediaCount() >= 10"
+                (change)="uploadFiles($event)" /></label
+            ><small i18n="@@mediaLimits"
+              >JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</small
+            >
+            <div class="manage-grid">
+              @for (photo of media(); track photo.id) {
+                <article class="manage-card">
+                  @if (derivative(photo, 'thumbnail'); as thumbnail) {
+                    <img
+                      [src]="thumbnail.url"
+                      [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
+                    />
+                  } @else {
+                    <div class="manage-placeholder">{{ mediaStatusLabel(photo) }}</div>
+                  }
+                  <select
+                    [ngModel]="photo.photo_type"
+                    (ngModelChange)="changePhotoType(photo, $event)"
+                    [name]="'photo-type-' + photo.id"
+                    aria-label="Photo type"
+                    i18n-aria-label="@@mediaPhotoType"
+                  >
+                    <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
+                    <option value="general" i18n="@@photoGeneral">General</option>
+                    <option value="front" i18n="@@photoFront">Front</option>
+                    <option value="rear" i18n="@@photoRear">Rear</option>
+                    <option value="side" i18n="@@photoSide">Side</option>
+                    <option value="bottom" i18n="@@photoBottom">Bottom</option>
+                    <option value="interior" i18n="@@photoInterior">Interior</option>
+                    <option value="packaging" i18n="@@photoPackaging">Packaging</option>
+                    <option value="marking" i18n="@@photoMarking">Marking</option>
+                    <option value="defect" i18n="@@photoDefect">Defect</option>
+                    <option value="other" i18n="@@photoOther">Other</option>
+                  </select>
+                  <div class="media-actions">
+                    <button
+                      type="button"
+                      (click)="movePhoto(photo, -1)"
+                      [disabled]="!canMovePhoto(photo, -1)"
+                      aria-label="Move photo left"
+                      i18n-aria-label="@@mediaMoveLeft"
+                    >
+                      ←</button
+                    ><button
+                      type="button"
+                      (click)="movePhoto(photo, 1)"
+                      [disabled]="!canMovePhoto(photo, 1)"
+                      aria-label="Move photo right"
+                      i18n-aria-label="@@mediaMoveRight"
+                    >
+                      →
+                    </button>
+                    @if (photo.processing_status === 'ready' && !photo.is_primary) {
+                      <button type="button" (click)="setPrimary(photo)" i18n="@@mediaMakePrimary">
+                        Primary
                       </button>
-                    </div>
+                    }
+                    <button
+                      class="danger"
+                      type="button"
+                      (click)="removePhoto(photo)"
+                      aria-label="Delete photo"
+                      i18n-aria-label="@@mediaDeletePhoto"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  @if (photo.is_primary) {
+                    <small class="badge" i18n="@@mediaPrimaryBadge">Primary</small>
                   }
                 </article>
               }
-            </section>
-          }
-        </section>
-      }
-      @if (activeTab() === 'photos') {
-        <section id="panel-photos" class="tab-panel" role="tabpanel" aria-labelledby="tab-photos">
-          <div class="section-heading">
-            <div>
-              <h2 i18n="@@mediaPhotosTitle">Item photos</h2>
-              <p i18n="@@mediaPrivateHelp">
-                Originals stay private and are retained for portable export. Optimised copies are
-                used in the gallery.
-              </p>
             </div>
-            <button type="button" (click)="photoManagement.set(!photoManagement())">
-              @if (photoManagement()) {
-                <span i18n="@@doneManagingPhotos">Done managing</span>
-              } @else {
-                <span i18n="@@managePhotos">Manage photos</span>
-              }
-            </button>
-          </div>
-          @if (photoManagement()) {
-            <div class="photo-management">
-              <label
-                class="upload-button"
-                [class.disabled]="uploading() || activeMediaCount() >= 10"
-                ><span>
-                  @if (uploading()) {
-                    <span i18n="@@mediaUploading">Uploading…</span>
-                  } @else {
-                    <span i18n="@@mediaAddPhotos">Add photos</span>
-                  }</span
-                ><input
-                  type="file"
-                  multiple
-                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
-                  [disabled]="uploading() || activeMediaCount() >= 10"
-                  (change)="uploadFiles($event)" /></label
-              ><small i18n="@@mediaLimits"
-                >JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</small
-              >
-              <div class="manage-grid">
-                @for (photo of media(); track photo.id) {
-                  <article class="manage-card">
-                    @if (derivative(photo, 'thumbnail'); as thumbnail) {
-                      <img
-                        [src]="thumbnail.url"
-                        [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
-                      />
-                    } @else {
-                      <div class="manage-placeholder">{{ mediaStatusLabel(photo) }}</div>
-                    }
-                    <select
-                      [ngModel]="photo.photo_type"
-                      (ngModelChange)="changePhotoType(photo, $event)"
-                      [name]="'photo-type-' + photo.id"
-                      aria-label="Photo type"
-                      i18n-aria-label="@@mediaPhotoType"
-                    >
-                      <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
-                      <option value="general" i18n="@@photoGeneral">General</option>
-                      <option value="front" i18n="@@photoFront">Front</option>
-                      <option value="rear" i18n="@@photoRear">Rear</option>
-                      <option value="side" i18n="@@photoSide">Side</option>
-                      <option value="bottom" i18n="@@photoBottom">Bottom</option>
-                      <option value="interior" i18n="@@photoInterior">Interior</option>
-                      <option value="packaging" i18n="@@photoPackaging">Packaging</option>
-                      <option value="marking" i18n="@@photoMarking">Marking</option>
-                      <option value="defect" i18n="@@photoDefect">Defect</option>
-                      <option value="other" i18n="@@photoOther">Other</option>
-                    </select>
-                    <div class="media-actions">
-                      <button
-                        type="button"
-                        (click)="movePhoto(photo, -1)"
-                        [disabled]="!canMovePhoto(photo, -1)"
-                        aria-label="Move photo left"
-                        i18n-aria-label="@@mediaMoveLeft"
-                      >
-                        ←</button
-                      ><button
-                        type="button"
-                        (click)="movePhoto(photo, 1)"
-                        [disabled]="!canMovePhoto(photo, 1)"
-                        aria-label="Move photo right"
-                        i18n-aria-label="@@mediaMoveRight"
-                      >
-                        →
-                      </button>
-                      @if (photo.processing_status === 'ready' && !photo.is_primary) {
-                        <button type="button" (click)="setPrimary(photo)" i18n="@@mediaMakePrimary">
-                          Primary
-                        </button>
-                      }
-                      <button
-                        class="danger"
-                        type="button"
-                        (click)="removePhoto(photo)"
-                        aria-label="Delete photo"
-                        i18n-aria-label="@@mediaDeletePhoto"
-                      >
-                        ×
-                      </button>
-                    </div>
-                    @if (photo.is_primary) {
-                      <small class="badge" i18n="@@mediaPrimaryBadge">Primary</small>
-                    }
-                  </article>
-                }
-              </div>
-            </div>
-          } @else {
-            <div class="photo-grid">
-              @for (photo of media(); track photo.id) {
-                @if (derivative(photo, 'gallery'); as gallery) {
-                  <button
-                    type="button"
-                    class="gallery-photo"
-                    [class.selected]="selectedMedia()?.id === photo.id"
-                    (click)="selectPhoto(photo)"
-                    [attr.aria-label]="photoTypeLabel(photo.photo_type)"
-                  >
-                    <img
-                      [src]="gallery.url"
-                      [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
-                    />
-                    @if (photo.photo_type) {
-                      <span>{{ photoTypeLabel(photo.photo_type) }}</span>
-                    }
-                  </button>
-                }
-              } @empty {
-                <p class="empty-state" i18n="@@mediaNoPhoto">No private photo yet</p>
-              }
-            </div>
-          }
-        </section>
+          </section>
+        </div>
       }
     }
 

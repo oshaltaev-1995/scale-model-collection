@@ -15,6 +15,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
     Acquisition,
+    AuditEvent,
     BackgroundJob,
     Collection,
     CollectionItem,
@@ -154,6 +155,47 @@ async def test_locale_default_multiple_collections_and_concurrent_default_switch
             .where(Collection.owner_user_id == user_id, Collection.is_default.is_(True))
         )
     assert count == 1
+
+
+@pytest.mark.integration
+async def test_collection_deletion_requires_owned_empty_non_default_collection(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="owner@example.com")
+    default_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    rejected_default = await client.delete(f"/api/v1/collections/{default_id}", headers=headers)
+    assert rejected_default.status_code == 409
+    assert rejected_default.json()["detail"]["code"] == "COLLECTION_DEFAULT_DELETE_FORBIDDEN"
+
+    empty = await client.post("/api/v1/collections", headers=headers, json={"name": "Empty"})
+    empty_id = empty.json()["id"]
+    deleted = await client.delete(f"/api/v1/collections/{empty_id}", headers=headers)
+    assert deleted.status_code == 204
+    assert (await client.get(f"/api/v1/collections/{empty_id}")).status_code == 404
+
+    non_empty = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Has an item"}
+    )
+    non_empty_id = non_empty.json()["id"]
+    item = await client.post(
+        f"/api/v1/collections/{non_empty_id}/items",
+        headers=headers,
+        json={"name": "Preserved physical item"},
+    )
+    assert item.status_code == 201
+    rejected_non_empty = await client.delete(f"/api/v1/collections/{non_empty_id}", headers=headers)
+    assert rejected_non_empty.status_code == 409
+    assert rejected_non_empty.json()["detail"]["code"] == "COLLECTION_NOT_EMPTY"
+    assert (await client.get(f"/api/v1/items/{item.json()['id']}")).status_code == 200
+
+    async with database.sessions() as session:
+        audit_event = await session.scalar(
+            select(AuditEvent).where(
+                AuditEvent.action == "collection.deleted", AuditEvent.resource_id == empty_id
+            )
+        )
+        assert audit_event is not None
 
 
 @pytest.mark.integration
@@ -411,6 +453,9 @@ async def test_tenant_boundaries_apply_to_every_phase2_resource(
             other, database, settings, email="other@example.com"
         )
         assert (await other.get(f"/api/v1/collections/{collection_id}")).status_code == 404
+        assert (
+            await other.delete(f"/api/v1/collections/{collection_id}", headers=other_headers)
+        ).status_code == 404
         assert (await other.get(f"/api/v1/items/{item.json()['id']}")).status_code == 404
         response = await other.patch(
             f"/api/v1/collections/{collection_id}/categories/{category.json()['id']}",

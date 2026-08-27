@@ -31,7 +31,7 @@
       (click)="tab.set('export')"
       i18n="@@exportTab"
     >
-      Portable export
+      Export data
     </button>
   </nav>
 
@@ -600,12 +600,40 @@
       <form class="panel" (ngSubmit)="createExport()">
         <div class="step-number">1</div>
         <div>
-          <h2 i18n="@@createPortableExport">Create portable export</h2>
+          <h2 i18n="@@createPortableExport">Export your collection</h2>
           <p i18n="@@createPortableExportHelp">
-            A private ZIP contains a versioned manifest, structured XLSX, and original accepted
-            photos. Generated files expire after 24 hours.
+            Choose a readable spreadsheet for everyday use or a complete portable backup with
+            original photos. Generated files expire after 24 hours.
           </p>
         </div>
+        <fieldset>
+          <legend i18n="@@exportFormat">Export format</legend>
+          <label class="check">
+            <input type="radio" name="outputKind" value="readable_xlsx" [(ngModel)]="exportKind" />
+            <span>
+              <strong i18n="@@readableSpreadsheet">Human-readable XLSX</strong><br />
+              <small i18n="@@readableSpreadsheetHelp"
+                >One item per row, formatted for reading and editing. Photos are not
+                included.</small
+              >
+            </span>
+          </label>
+          <label class="check">
+            <input
+              type="radio"
+              name="outputKind"
+              value="portable_backup"
+              [(ngModel)]="exportKind"
+            />
+            <span>
+              <strong i18n="@@portableBackup">Full backup / portable backup ZIP</strong><br />
+              <small i18n="@@portableBackupHelp"
+                >Versioned data, manifest and original accepted photos for complete
+                portability.</small
+              >
+            </span>
+          </label>
+        </fieldset>
         <fieldset>
           <legend i18n="@@exportScope">Export scope</legend>
           <label class="check">
@@ -654,6 +682,13 @@
                     {{ collectionName(job.collection_id) }}
                   }
                 </strong>
+                <small>
+                  @if (job.output_kind === 'readable_xlsx') {
+                    <span i18n="@@readableSpreadsheet">Human-readable XLSX</span>
+                  } @else {
+                    <span i18n="@@portableBackup">Full backup / portable backup ZIP</span>
+                  }
+                </small>
                 <small>{{ formatBytes(job.byte_size) }} · {{ statusLabel(job.status) }}</small>
                 <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
                 @if (job.error_code) {
@@ -664,8 +699,12 @@
                 }
               </div>
               @if (job.status === 'ready') {
-                <button class="primary" type="button" (click)="download(job)" i18n="@@downloadZip">
-                  Download ZIP
+                <button class="primary" type="button" (click)="download(job)">
+                  @if (job.output_kind === 'readable_xlsx') {
+                    <span i18n="@@downloadXlsx">Download XLSX</span>
+                  } @else {
+                    <span i18n="@@downloadZip">Download backup ZIP</span>
+                  }
                 </button>
               } @else if (job.status === 'queued' || job.status === 'running') {
                 <span

@@ -70,6 +70,8 @@ export interface ImportPreviewPage {
 export interface ExportJob {
   id: string;
   scope: 'all' | 'collection';
+  output_kind: 'portable_backup' | 'readable_xlsx';
+  locale: 'en' | 'ru';
   collection_id: string | null;
   status: 'queued' | 'running' | 'ready' | 'failed' | 'expired';
   snapshot_at: string | null;
@@ -140,10 +142,17 @@ export class TransferService {
     return this.http.get<ExportJob[]>(`${this.apiBase}/exports`);
   }
 
-  createExport(scope: 'all' | 'collection', collectionId: string | null): Observable<ExportJob> {
+  createExport(
+    scope: 'all' | 'collection',
+    collectionId: string | null,
+    outputKind: 'portable_backup' | 'readable_xlsx',
+    locale: 'en' | 'ru',
+  ): Observable<ExportJob> {
     return this.http.post<ExportJob>(`${this.apiBase}/exports`, {
       scope,
       collection_id: collectionId,
+      output_kind: outputKind,
+      locale,
     });
   }
 

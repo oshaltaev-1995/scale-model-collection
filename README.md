@@ -6,7 +6,7 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, portable ZIP export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
+Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, a full portable ZIP backup, a separate human-readable XLSX export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
 
 See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
 forward-looking product roadmap. Phase records remain the historical implementation record.
@@ -130,6 +130,10 @@ adapter; no broker or public object URL is introduced. See
 Phase 7 migration `20260823_0007` adds only owner/date/state indexes justified by canonical
 analytics query review. It adds no aggregate tables or cached analytics persistence. See
 [`docs/PHASE7_ANALYTICS_HARDENING.md`](docs/PHASE7_ANALYTICS_HARDENING.md).
+The collector-facing UX package migration `20260827_0008` adds only export output-kind and locale
+metadata so the existing durable export job can produce either the complete portable backup or a
+readable EN/RU workbook. See
+[`docs/PRODUCT_UX_SIMPLIFICATION.md`](docs/PRODUCT_UX_SIMPLIFICATION.md).
 
 ## Repository map
 
@@ -160,6 +164,7 @@ Start documentation review with:
 - [`docs/PHASE4_PRIVATE_MEDIA.md`](docs/PHASE4_PRIVATE_MEDIA.md)
 - [`docs/PHASE5_DAILY_USE_WISHLIST.md`](docs/PHASE5_DAILY_USE_WISHLIST.md)
 - [`docs/PHASE6_IMPORT_EXPORT.md`](docs/PHASE6_IMPORT_EXPORT.md)
+- [`docs/PRODUCT_UX_SIMPLIFICATION.md`](docs/PRODUCT_UX_SIMPLIFICATION.md)
 - [`docs/LOCAL_DEV_ISOLATION_MAIL.md`](docs/LOCAL_DEV_ISOLATION_MAIL.md)
 - [`AGENTS.md`](AGENTS.md)
 

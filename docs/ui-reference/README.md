@@ -1,72 +1,40 @@
 # UI References
 
-These images are visual references for the Scale Model Collection UI.
+These images are visual references, not final designs. Product and domain documentation remain authoritative, and decorative fields or controls visible in a reference do not become requirements.
 
-They are **not final designs** and must not be copied literally.
+## Current structural reference
 
-## Approved ideas
+`reference-item-hero-layout.png` — the Volga item-detail composition — is the primary structural direction for the current collector-facing item page:
 
-- persistent left-side desktop navigation;
-- restrained, clean application layout;
-- large primary item photo;
-- several photo thumbnails near the primary image;
-- compact item identity/summary block next to the gallery;
-- information presented in small meaningful cards rather than one long form;
-- clear separation between overview, characteristics, history, photos and notes;
-- responsive adaptation for mobile.
+- a large model photograph/gallery on the left;
+- compact identity and actions on the right;
+- acquisition, packaging, model facts, collector details, valuation and notes arranged below as one coherent record;
+- photo management available on demand rather than mixed into normal viewing.
 
-## Elements to combine
+The reference does **not** approve its blue colour treatment, navigation chrome, permanent tabs, fictional fields or decorative actions. The implemented page uses the project-owned shell, tokens, private-data rules and real domain operations.
 
-The preferred future item-detail direction combines:
+## Future visual references
 
-1. the left application navigation shown in the sidebar-oriented references;
-2. the large photo gallery and right-side summary layout shown in the hero/gallery reference;
-3. compact information cards below the hero area.
+The owner-supplied references under `collector-cabinet/` are preserved unchanged for later reviewed work.
 
-No single reference image represents the final approved page.
+### `auth-layout-reference.jpeg`
 
-## Not approved
+This is the primary composition reference for a future authentication-shell package: a split desktop layout, an emotional collector display scene on the left, a restrained form on the right, a compact locale control and one strong primary action. It does not authorise that auth redesign in the current package, and no temporary stock or generated hero should substitute for it.
 
-Do not infer product requirements from decorative fields visible in generated references.
+### `collector-cabinet-mood.jpeg`
 
-In particular, do not add fields merely because they appear in an image, such as:
+This is the primary atmosphere, material and lighting reference for a future Collector Cabinet visual system: bottle green, dark wood, warm museum lighting, restrained brass and a private display-case mood. It does not authorise recolouring the current application.
 
-- physical length;
-- physical width;
-- physical weight;
-- arbitrary cabinet-position widgets;
-- decorative statistics without domain support.
+### `brand-direction-reference.jpeg`
 
-The domain documentation remains authoritative.
+This is brand-direction exploration only. It is not a final logo, approval to rename Scale Model Collection to Collector, or permission to replace current branding.
 
-## Functional rule
+Together these images are deferred visual direction only. They do not authorise a product rename, logo rollout, commercial palette, authentication redesign, public cabinet feature or application-wide brand migration in this package.
 
-Every visible action in the implemented application must map to real domain behaviour.
+## Existing supporting references
 
-Do not create decorative buttons or controls with no implemented workflow.
+Sidebar-oriented images continue to support the persistent desktop navigation direction. No single image is the final approved page, and mobile layouts must be designed responsively rather than shrinking a desktop composition.
 
-Examples:
+## Functional and privacy rules
 
-- Add valuation -> creates a Valuation.
-- Sell -> runs the Disposition workflow.
-- Archive -> performs the explicit archive operation.
-- Add photo -> must use the real private-media workflow once implemented.
-
-## Privacy
-
-Financial information, seller/provenance information, private notes and private photos remain private by default.
-
-## Responsive behaviour
-
-Desktop references establish visual direction only.
-
-Mobile layouts must be designed responsively rather than shrinking the desktop page.
-
-The mobile application must prioritise:
-
-- viewing an item;
-- searching;
-- Quick Add;
-- taking/uploading photos;
-- editing important fields;
-- recording collection activity.
+Every visible action must map to implemented domain behaviour. Financial information, seller/provenance information, private notes and private photos remain private by default. Generated examples must never introduce unsupported fields or expose the private reference workbook.

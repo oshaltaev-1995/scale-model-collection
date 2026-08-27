@@ -10,7 +10,7 @@ forward sequencing and schedules production hardening at Platform Phase 7.
 
 ## 2. Boundaries and Style
 
-MVP includes private accounts, multiple collections, physical items, acquisition/packaging, photos, valuations/history, disposition, holding roles, archive/deletion, wishlist, search/views, XLSX import, portable export, expanded analytics, RU/EN, responsive web, and production operations.
+MVP includes private accounts, multiple collections, physical items, acquisition/packaging, photos, valuations/history, disposition, holding roles, archive/deletion, wishlist, search/views, XLSX import, full portable backup plus human-readable XLSX export, expanded analytics, RU/EN, responsive web, and production operations.
 
 MVP excludes AI, billing, global catalogue implementation, marketplace, community/social/chat, native apps, automatic FX, and premature distributed infrastructure.
 

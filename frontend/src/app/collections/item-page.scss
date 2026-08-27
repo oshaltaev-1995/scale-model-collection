@@ -27,7 +27,8 @@ app-item-page {
   }
 
   .item-hero,
-  .tab-panel,
+  .collector-record,
+  .collector-section,
   .edit-workspace {
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid #d9e0e9;
@@ -129,7 +130,38 @@ app-item-page {
   }
 
   .media-placeholder span {
-    font-size: 4rem;
+    font-size: inherit;
+  }
+
+  .no-photo-icon {
+    border: 1.5px solid currentColor;
+    border-radius: 0.3rem;
+    height: 2rem;
+    position: relative;
+    width: 2.5rem;
+  }
+
+  .no-photo-icon::before {
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    content: '';
+    height: 0.4rem;
+    position: absolute;
+    right: 0.35rem;
+    top: 0.35rem;
+    width: 0.4rem;
+  }
+
+  .no-photo-icon::after {
+    border-left: 1.5px solid currentColor;
+    border-top: 1.5px solid currentColor;
+    bottom: 0.25rem;
+    content: '';
+    height: 0.75rem;
+    left: 0.45rem;
+    position: absolute;
+    transform: rotate(45deg);
+    width: 1.05rem;
   }
 
   .hero-thumbnails {
@@ -151,22 +183,38 @@ app-item-page {
     scroll-snap-align: start;
   }
 
-  .hero-thumbnail.selected,
-  .gallery-photo.selected {
+  .hero-thumbnail.selected {
     box-shadow: 0 0 0 3px #315b91;
   }
 
   .hero-thumbnail img,
-  .manage-card img,
-  .gallery-photo img {
+  .manage-card img {
     height: 100%;
     object-fit: cover;
     width: 100%;
   }
 
+  .hero-manage {
+    justify-self: end;
+  }
+
   .item-summary {
     align-content: center;
     padding: clamp(0.25rem, 2vw, 1rem) 0;
+  }
+
+  .colour-value {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.42rem;
+  }
+
+  .colour-swatch {
+    border: 1px solid rgba(26, 37, 52, 0.24);
+    border-radius: 50%;
+    flex: 0 0 auto;
+    height: 0.95rem;
+    width: 0.95rem;
   }
 
   h1 {
@@ -301,11 +349,36 @@ app-item-page {
     color: #193b70;
   }
 
-  .tab-panel,
+  .collector-record,
+  .collector-section,
   .edit-workspace {
     display: grid;
     gap: 1.25rem;
     padding: clamp(1rem, 3vw, 1.6rem);
+  }
+
+  .collector-record-heading {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .collector-record-heading h2 {
+    margin: 0;
+  }
+
+  .collector-record {
+    display: grid;
+    gap: 1.15rem;
+    padding: clamp(1rem, 3vw, 1.6rem);
+  }
+
+  .collector-section {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.4rem);
   }
 
   .info-grid {
@@ -491,35 +564,41 @@ app-item-page {
     gap: 0.25rem;
   }
 
-  .photo-grid,
   .manage-grid {
     display: grid;
     gap: 0.8rem;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   }
 
-  .gallery-photo,
+  .photo-management-backdrop {
+    align-items: center;
+    background: rgba(12, 28, 50, 0.62);
+    display: grid;
+    inset: 0;
+    justify-items: center;
+    overflow-y: auto;
+    padding: 1rem;
+    position: fixed;
+    z-index: 30;
+  }
+
+  .photo-management {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 4rem rgba(10, 23, 42, 0.35);
+    max-height: calc(100vh - 2rem);
+    max-width: 68rem;
+    overflow-y: auto;
+    padding: 1.25rem;
+    width: min(100%, 68rem);
+  }
+
   .manage-card {
     background: #eef2f7;
     border: 1px solid #d5dde8;
     border-radius: 0.75rem;
     min-width: 0;
     overflow: hidden;
-  }
-
-  .gallery-photo {
-    aspect-ratio: 4 / 3;
-    padding: 0;
-    position: relative;
-  }
-
-  .gallery-photo span {
-    background: rgba(15, 35, 62, 0.78);
-    bottom: 0.4rem;
-    color: #fff;
-    left: 0.4rem;
-    padding: 0.25rem 0.45rem;
-    position: absolute;
   }
 
   .manage-card {
@@ -615,7 +694,7 @@ app-item-page {
   }
 
   @media (max-width: 45rem) {
-    .item-hero:not(.compact),
+    .item-hero,
     .fields,
     .edit-sections,
     .info-grid {
@@ -636,52 +715,39 @@ app-item-page {
     .item-actions > button {
       flex: 1;
     }
-    .tabs {
-      flex-wrap: nowrap;
-      margin-inline: -0.25rem;
-      overflow-x: auto;
-      padding-inline: 0.25rem;
-      scroll-snap-type: x proximity;
-    }
-    .tabs button {
-      flex: 0 0 auto;
-      min-width: 7.5rem;
-      scroll-snap-align: start;
-    }
-
-    .item-hero.compact {
-      grid-template-columns: 4.5rem minmax(0, 1fr);
-    }
-
-    .item-hero.compact .media-placeholder {
-      min-height: 4.5rem;
-    }
-
-    .item-hero.compact .item-summary {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .item-hero.compact .item-actions > button:not(.primary) {
-      display: none;
-    }
-    .tab-panel,
+    .collector-record,
+    .collector-section,
     .edit-workspace {
       border-radius: 0.8rem;
+    }
+    .collector-record-heading {
+      align-items: stretch;
+      flex-direction: column;
     }
     .section-heading {
       align-items: stretch;
       flex-direction: column;
     }
-    .photo-grid,
     .manage-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-manage {
+      justify-self: stretch;
+    }
+    .photo-management-backdrop {
+      align-items: end;
+      padding: 0;
+    }
+    .photo-management {
+      border-radius: 1rem 1rem 0 0;
+      max-height: 92vh;
+      padding: 1rem;
     }
   }
 
   @media (max-width: 25rem) {
     .identity-grid,
     .money,
-    .photo-grid,
     .manage-grid {
       grid-template-columns: 1fr;
     }

@@ -1,5 +1,7 @@
 # Pilot 1 Item Detail Redesign
 
+> Historical implementation note: `PRODUCT_UX_SIMPLIFICATION.md` supersedes the permanent item tabs described below. Pilot 1's photo-first View/Edit, contextual-action, validation and media-management principles remain in force.
+
 ## Purpose
 
 This focused pilot package makes Item Detail a collector-facing reading experience, fixes two reported pilot defects, and preserves the approved collection, lifecycle, history, and private-media semantics. It does not start Phase 8 or add domain scope.

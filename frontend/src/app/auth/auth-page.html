@@ -1,126 +1,137 @@
-<section class="auth-card">
-  @switch (mode) {
-    @case ('register') {
-      <p class="eyebrow" i18n="@@registerEyebrow">Create account</p>
-      <h1 i18n="@@registerTitle">Start your private collection</h1>
-      <p i18n="@@registerIntro">
-        Only an email and a strong password are needed. We create your default collection
-        automatically.
-      </p>
-    }
-    @case ('verify') {
-      <p class="eyebrow" i18n="@@verifyEyebrow">Email verification</p>
-      <h1 i18n="@@verifyTitle">Confirm your email</h1>
-      <p i18n="@@verifyIntro">Use the secure token from your latest verification email.</p>
-    }
-    @case ('forgot') {
-      <p class="eyebrow" i18n="@@forgotEyebrow">Account recovery</p>
-      <h1 i18n="@@forgotTitle">Reset your password</h1>
-      <p i18n="@@forgotIntro">We will send instructions if the account is eligible.</p>
-    }
-    @case ('reset') {
-      <p class="eyebrow" i18n="@@newPasswordEyebrow">Account recovery</p>
-      <h1 i18n="@@newPasswordTitle">Choose a new password</h1>
-      <p i18n="@@newPasswordIntro">
-        Use 15 to 128 characters. Your existing sessions will be revoked.
-      </p>
-    }
-    @default {
-      <p class="eyebrow" i18n="@@loginEyebrow">Welcome back</p>
-      <h1 i18n="@@loginTitle">Sign in to your collection</h1>
-      <p i18n="@@loginIntro">Your collection and account data stay private by default.</p>
-    }
-  }
-
-  <form [formGroup]="form" (ngSubmit)="submit()">
-    @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
-      <label for="email" i18n="@@emailLabel">Email</label>
-      <input
-        id="email"
-        type="email"
-        autocomplete="email"
-        [formControl]="form.controls.email"
-        required
-      />
-    }
-    @if (mode === 'login' || mode === 'register' || mode === 'reset') {
-      <label for="password" i18n="@@passwordLabel">Password</label>
-      <input
-        id="password"
-        type="password"
-        [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
-        [formControl]="form.controls.password"
-        required
-        minlength="15"
-        maxlength="128"
-      />
-      @if (mode !== 'login') {
-        <p class="hint" i18n="@@passwordHint">
-          15–128 characters; no forced symbol or uppercase rules.
+<section class="auth-shell">
+  <div class="auth-hero" aria-hidden="true">
+    <img src="images/collector-cabinet-hero.jpeg" alt="" />
+    <div class="auth-hero-caption">
+      <span class="cabinet-mark"></span>
+      <strong i18n="@@authCabinetBrand">Scale Model Collection</strong>
+    </div>
+  </div>
+  <section class="auth-card">
+    @switch (mode) {
+      @case ('register') {
+        <p class="eyebrow" i18n="@@registerEyebrow">Create account</p>
+        <h1 i18n="@@registerTitle">Start your private collection</h1>
+        <p i18n="@@registerIntro">
+          Only an email and a strong password are needed. We create your default collection
+          automatically.
         </p>
       }
-    }
-    @if (mode === 'verify' || mode === 'reset') {
-      <label for="token" i18n="@@tokenLabel">Secure token</label>
-      <input id="token" autocomplete="off" [formControl]="form.controls.token" required />
+      @case ('verify') {
+        <p class="eyebrow" i18n="@@verifyEyebrow">Email verification</p>
+        <h1 i18n="@@verifyTitle">Confirm your email</h1>
+        <p i18n="@@verifyIntro">Use the secure token from your latest verification email.</p>
+      }
+      @case ('forgot') {
+        <p class="eyebrow" i18n="@@forgotEyebrow">Account recovery</p>
+        <h1 i18n="@@forgotTitle">Reset your password</h1>
+        <p i18n="@@forgotIntro">We will send instructions if the account is eligible.</p>
+      }
+      @case ('reset') {
+        <p class="eyebrow" i18n="@@newPasswordEyebrow">Account recovery</p>
+        <h1 i18n="@@newPasswordTitle">Choose a new password</h1>
+        <p i18n="@@newPasswordIntro">
+          Use 15 to 128 characters. Your existing sessions will be revoked.
+        </p>
+      }
+      @default {
+        <p class="eyebrow" i18n="@@loginEyebrow">Welcome back</p>
+        <h1 i18n="@@loginTitle">Sign in to your collection</h1>
+        <p i18n="@@loginIntro">Your collection and account data stay private by default.</p>
+      }
     }
 
-    @if (error()) {
-      <p class="message error" role="alert">{{ error() }}</p>
-    }
-    @if (success()) {
-      <p class="message success" role="status">{{ success() }}</p>
-    }
-
-    <button type="submit" [disabled]="busy() || !canSubmit()">
-      @switch (mode) {
-        @case ('register') {
-          <span i18n="@@registerAction">Create account</span>
-        }
-        @case ('verify') {
-          <span i18n="@@verifyAction">Verify email</span>
-        }
-        @case ('forgot') {
-          <span i18n="@@forgotAction">Send reset instructions</span>
-        }
-        @case ('reset') {
-          <span i18n="@@resetAction">Update password</span>
-        }
-        @default {
-          <span i18n="@@loginAction">Sign in</span>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      @if (mode === 'login' || mode === 'register' || mode === 'forgot') {
+        <label for="email" i18n="@@emailLabel">Email</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          [formControl]="form.controls.email"
+          required
+        />
+      }
+      @if (mode === 'login' || mode === 'register' || mode === 'reset') {
+        <label for="password" i18n="@@passwordLabel">Password</label>
+        <input
+          id="password"
+          type="password"
+          [autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+          [formControl]="form.controls.password"
+          required
+          minlength="15"
+          maxlength="128"
+        />
+        @if (mode !== 'login') {
+          <p class="hint" i18n="@@passwordHint">
+            15–128 characters; no forced symbol or uppercase rules.
+          </p>
         }
       }
-    </button>
-  </form>
+      @if (mode === 'verify' || mode === 'reset') {
+        <label for="token" i18n="@@tokenLabel">Secure token</label>
+        <input id="token" autocomplete="off" [formControl]="form.controls.token" required />
+      }
 
-  @if (mode === 'verify') {
-    <div class="secondary">
-      <label for="resend-email" i18n="@@resendEmailLabel">Need a new link? Enter your email</label>
-      <input
-        id="resend-email"
-        type="email"
-        autocomplete="email"
-        [formControl]="form.controls.email"
-      />
-      <button
-        type="button"
-        class="secondary-action"
-        (click)="resend()"
-        [disabled]="busy()"
-        i18n="@@resendAction"
-      >
-        Resend verification
+      @if (error()) {
+        <p class="message error" role="alert">{{ error() }}</p>
+      }
+      @if (success()) {
+        <p class="message success" role="status">{{ success() }}</p>
+      }
+
+      <button type="submit" [disabled]="busy() || !canSubmit()">
+        @switch (mode) {
+          @case ('register') {
+            <span i18n="@@registerAction">Create account</span>
+          }
+          @case ('verify') {
+            <span i18n="@@verifyAction">Verify email</span>
+          }
+          @case ('forgot') {
+            <span i18n="@@forgotAction">Send reset instructions</span>
+          }
+          @case ('reset') {
+            <span i18n="@@resetAction">Update password</span>
+          }
+          @default {
+            <span i18n="@@loginAction">Sign in</span>
+          }
+        }
       </button>
-    </div>
-  }
+    </form>
 
-  <nav aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
-    @if (mode !== 'login') {
-      <a routerLink="/login" i18n="@@haveAccount">Already registered? Sign in</a>
+    @if (mode === 'verify') {
+      <div class="secondary">
+        <label for="resend-email" i18n="@@resendEmailLabel"
+          >Need a new link? Enter your email</label
+        >
+        <input
+          id="resend-email"
+          type="email"
+          autocomplete="email"
+          [formControl]="form.controls.email"
+        />
+        <button
+          type="button"
+          class="secondary-action"
+          (click)="resend()"
+          [disabled]="busy()"
+          i18n="@@resendAction"
+        >
+          Resend verification
+        </button>
+      </div>
     }
-    @if (mode === 'login') {
-      <a routerLink="/register" i18n="@@needAccount">Create an account</a>
-      <a routerLink="/forgot-password" i18n="@@forgotLink">Forgot password?</a>
-    }
-  </nav>
+
+    <nav aria-label="Account links" i18n-aria-label="@@accountLinksLabel">
+      @if (mode !== 'login') {
+        <a routerLink="/login" i18n="@@haveAccount">Already registered? Sign in</a>
+      }
+      @if (mode === 'login') {
+        <a routerLink="/register" i18n="@@needAccount">Create an account</a>
+        <a routerLink="/forgot-password" i18n="@@forgotLink">Forgot password?</a>
+      }
+    </nav>
+  </section>
 </section>

@@ -13,23 +13,23 @@ These images are visual references, not final designs. Product and domain docume
 
 The reference does **not** approve its blue colour treatment, navigation chrome, permanent tabs, fictional fields or decorative actions. The implemented page uses the project-owned shell, tokens, private-data rules and real domain operations.
 
-## Future visual references
+## Collector Cabinet implementation references
 
-The owner-supplied references under `collector-cabinet/` are preserved unchanged for later reviewed work.
+The owner-supplied references under collector-cabinet/ are preserved unchanged. The Collector Cabinet package uses them under the limits below.
 
 ### `auth-layout-reference.jpeg`
 
-This is the primary composition reference for a future authentication-shell package: a split desktop layout, an emotional collector display scene on the left, a restrained form on the right, a compact locale control and one strong primary action. It does not authorise that auth redesign in the current package, and no temporary stock or generated hero should substitute for it.
+This is the primary authentication composition reference: split desktop layout, an emotional collector display scene on the left, a restrained form on the right, compact locale navigation and one strong primary action. The implemented mobile shell uses a short scene banner rather than forcing the desktop split.
 
 ### `collector-cabinet-mood.jpeg`
 
-This is the primary atmosphere, material and lighting reference for a future Collector Cabinet visual system: bottle green, dark wood, warm museum lighting, restrained brass and a private display-case mood. It does not authorise recolouring the current application.
+This is the primary atmosphere, material and lighting reference: bottle green, warm museum lighting, restrained brass, secondary walnut and a private display-case mood. An unchanged copy is used as the auth hero scene. Ordinary cards and inputs remain warm paper rather than literal wood.
 
 ### `brand-direction-reference.jpeg`
 
 This is brand-direction exploration only. It is not a final logo, approval to rename Scale Model Collection to Collector, or permission to replace current branding.
 
-Together these images are deferred visual direction only. They do not authorise a product rename, logo rollout, commercial palette, authentication redesign, public cabinet feature or application-wide brand migration in this package.
+Together the images direct the implemented visual system without authorising a product rename, candidate-logo rollout, public cabinet feature or unrelated roadmap work. See COLLECTOR_CABINET_VISUAL_SYSTEM.md.
 
 ## Existing supporting references
 

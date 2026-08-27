@@ -8,7 +8,7 @@
   width: 100%;
 }
 .eyebrow {
-  color: #56729d;
+  color: var(--smc-muted);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -21,6 +21,10 @@ h3,
 p {
   margin-top: 0;
 }
+h1 {
+  font-family: var(--smc-font-display);
+  font-weight: 600;
+}
 .quick-actions,
 .collection-summary,
 .collection-summary nav,
@@ -31,21 +35,22 @@ p {
 .quick-actions a,
 .collection-summary nav a {
   align-content: center;
-  border: 1px solid #bdc9d9;
+  border: 1px solid var(--smc-border);
   border-radius: 0.55rem;
-  color: #234c85;
+  color: var(--smc-green-800);
   font-weight: 750;
   min-height: 2.75rem;
   padding: 0 0.9rem;
   text-decoration: none;
 }
 .quick-actions .primary {
-  background: #163f76;
-  color: white;
+  background: var(--smc-green-950);
+  color: var(--smc-ivory);
 }
 .collection-summary {
   align-items: center;
-  background: #fff;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
   border-radius: 0.8rem;
   justify-content: space-between;
   padding: 1rem;
@@ -61,7 +66,7 @@ p {
 }
 input,
 button {
-  border: 1px solid #b9c5d5;
+  border: 1px solid var(--smc-border);
   font: inherit;
   min-height: 2.9rem;
   padding: 0.6rem 0.8rem;
@@ -70,9 +75,9 @@ input {
   border-radius: 0.5rem 0 0 0.5rem;
 }
 button {
-  background: #163f76;
+  background: var(--smc-green-950);
   border-radius: 0 0.5rem 0.5rem 0;
-  color: white;
+  color: var(--smc-ivory);
 }
 .result-grid {
   display: grid;
@@ -81,7 +86,7 @@ button {
 }
 .result {
   align-items: center;
-  border: 1px solid #d4dce8;
+  border: 1px solid var(--smc-border);
   border-radius: 0.7rem;
   color: inherit;
   display: grid;
@@ -90,12 +95,12 @@ button {
   min-height: 5.5rem;
   padding: 0.65rem;
   text-decoration: none;
-  background: #fff;
-  box-shadow: 0 0.45rem 1.2rem rgb(23 49 88 / 5%);
+  background: var(--smc-surface);
+  box-shadow: 0 0.45rem 1.2rem rgb(36 35 33 / 5%);
 }
 .result img,
 .placeholder {
-  background: #e9eef5;
+  background: var(--smc-surface-subtle);
   border-radius: 0.45rem;
   height: 4.5rem;
   object-fit: cover;
@@ -112,7 +117,7 @@ button {
 }
 .result p,
 .result small {
-  color: #61718a;
+  color: var(--smc-muted);
   margin-bottom: 0;
 }
 .alert {
@@ -121,7 +126,7 @@ button {
   padding: 0.75rem;
 }
 .empty {
-  border: 1px dashed #aebed4;
+  border: 1px dashed var(--smc-border);
   border-radius: 0.7rem;
   padding: 1.5rem;
   text-align: center;

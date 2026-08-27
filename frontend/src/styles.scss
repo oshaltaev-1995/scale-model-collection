@@ -1,25 +1,45 @@
+@use 'app/app-shell.global';
+
 :root {
-  --smc-navy-950: #0f2b55;
-  --smc-navy-800: #173f75;
-  --smc-blue-700: #245b9e;
-  --smc-blue-100: #e5eefb;
-  --smc-canvas: #edf2f8;
-  --smc-surface: #ffffff;
-  --smc-surface-subtle: #f6f8fb;
-  --smc-text: #172238;
-  --smc-muted: #60708a;
-  --smc-border: #d5deea;
-  --smc-danger: #982c36;
-  --smc-danger-surface: #fff0f1;
-  --smc-private-surface: #fff7dc;
-  --smc-private-border: #ead58f;
-  --smc-focus: #f0a726;
-  --smc-radius-sm: 0.6rem;
-  --smc-radius-md: 0.85rem;
-  --smc-radius-lg: 1.1rem;
-  --smc-shadow: 0 0.75rem 2rem rgb(23 49 88 / 8%);
+  --smc-green-950: #102b26;
+  --smc-green-900: #17211e;
+  --smc-green-800: #214038;
+  --smc-green-700: #31594d;
+  --smc-walnut: #65452f;
+  --smc-brass: #b58a45;
+  --smc-brass-hover: #d4aa5a;
+  --smc-brass-soft: #eee3ce;
+  --smc-ivory: #f3efe5;
+  --smc-paper: #faf8f2;
+  --smc-paper-raised: #fffdf8;
+  --smc-graphite: #242321;
+  --smc-ink: #302e2a;
+  --smc-navy-950: var(--smc-green-950);
+  --smc-navy-800: var(--smc-green-800);
+  --smc-blue-700: var(--smc-green-700);
+  --smc-blue-100: var(--smc-brass-soft);
+  --smc-canvas: var(--smc-ivory);
+  --smc-surface: var(--smc-paper);
+  --smc-surface-subtle: #f6f1e8;
+  --smc-text: var(--smc-ink);
+  --smc-muted: #706b62;
+  --smc-border: #d9d0c0;
+  --smc-border-strong: #bfb29d;
+  --smc-danger: #8b3532;
+  --smc-danger-surface: #f8e9e5;
+  --smc-private-surface: #f4ead2;
+  --smc-private-border: #dbc18d;
+  --smc-focus: var(--smc-brass-hover);
+  --smc-radius-sm: 0.45rem;
+  --smc-radius-md: 0.7rem;
+  --smc-radius-lg: 0.95rem;
+  --smc-shadow: 0 0.8rem 2.4rem rgb(36 35 33 / 8%);
+  --smc-shadow-raised: 0 1.1rem 3rem rgb(30 34 31 / 13%);
   --smc-control-height: 2.75rem;
   --smc-content-width: 78rem;
+  --smc-font-ui:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --smc-font-display: Georgia, 'Times New Roman', ui-serif, serif;
   --smc-space-1: 0.25rem;
   --smc-space-2: 0.5rem;
   --smc-space-3: 0.75rem;
@@ -34,20 +54,19 @@
 
 html {
   color-scheme: light;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+  font-family: var(--smc-font-ui);
 }
 
 body {
-  background: var(--smc-canvas);
+  background:
+    radial-gradient(circle at 85% 5%, rgb(181 138 69 / 7%), transparent 24rem), var(--smc-canvas);
   color: var(--smc-text);
   margin: 0;
+}
+
+::selection {
+  background: var(--smc-brass-soft);
+  color: var(--smc-green-950);
 }
 
 button,
@@ -64,7 +83,7 @@ a {
 }
 
 .ui-eyebrow {
-  color: var(--smc-blue-700);
+  color: var(--smc-walnut);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.11em;
@@ -80,8 +99,10 @@ a {
 }
 
 .ui-page-header h1 {
+  font-family: var(--smc-font-display);
   font-size: clamp(2rem, 5vw, 3.25rem);
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.05;
   margin: 0;
 }
@@ -101,8 +122,8 @@ a {
 }
 
 .ui-empty-state {
-  background: rgb(255 255 255 / 72%);
-  border: 1px dashed #aebed4;
+  background: rgb(250 248 242 / 82%);
+  border: 1px dashed var(--smc-border-strong);
   border-radius: var(--smc-radius-md);
   padding: var(--smc-space-6);
   text-align: center;
@@ -122,9 +143,9 @@ a {
 .ui-tabs button[aria-current='true'],
 .ui-tabs button[aria-selected='true'],
 .ui-tabs button[aria-pressed='true'] {
-  background: var(--smc-blue-100);
-  border-color: #5c82ba;
-  color: var(--smc-navy-800);
+  background: var(--smc-brass-soft);
+  border-color: var(--smc-brass);
+  color: var(--smc-green-950);
 }
 
 button:focus-visible,
@@ -135,6 +156,130 @@ textarea:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--smc-focus);
   outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--smc-font-ui);
+}
+
+a {
+  color: var(--smc-green-700);
+  text-decoration-color: rgb(101 69 47 / 55%);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--smc-walnut);
+  text-decoration-color: currentColor;
+}
+
+/* Collector Cabinet presentation layer: shared across lazy routes while their
+   layout and behaviour remain component-owned. */
+app-home-page h1,
+app-collections-page h1,
+app-item-page h1,
+app-wishlist-page h1,
+app-analytics-page h1,
+app-transfers-page h1,
+app-account-page h1 {
+  color: var(--smc-graphite);
+  font-family: var(--smc-font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+app-home-page .eyebrow,
+app-collections-page .eyebrow,
+app-item-page .eyebrow,
+app-wishlist-page .eyebrow,
+app-analytics-page .eyebrow,
+app-transfers-page .eyebrow {
+  color: var(--smc-walnut);
+}
+
+app-home-page .collection-summary,
+app-home-page .result,
+app-collections-page .collection-bar,
+app-collections-page .toolbar,
+app-collections-page .settings-panel,
+app-collections-page .item-card,
+app-item-page .item-hero,
+app-item-page .collector-record,
+app-item-page .collector-section,
+app-item-page .edit-workspace,
+app-wishlist-page .filters,
+app-wishlist-page .wishlist-card,
+app-analytics-page .analytics-filters,
+app-analytics-page .panel,
+app-transfers-page .panel,
+app-transfers-page .wizard,
+app-account-page .account-card {
+  background: var(--smc-surface);
+  border-color: var(--smc-border);
+}
+
+app-collections-page .item-card,
+app-home-page .result,
+app-wishlist-page .wishlist-card {
+  box-shadow: 0 0.55rem 1.7rem rgb(36 35 33 / 6%);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+app-collections-page .item-card:hover,
+app-home-page .result:hover,
+app-wishlist-page .wishlist-card:hover {
+  border-color: var(--smc-brass);
+  box-shadow: 0 0.9rem 2rem rgb(36 35 33 / 10%);
+  transform: translateY(-2px);
+}
+
+app-item-page input,
+app-item-page select,
+app-item-page textarea,
+app-transfers-page input,
+app-transfers-page select,
+app-transfers-page textarea,
+app-collections-page input,
+app-collections-page select,
+app-collections-page textarea,
+app-wishlist-page input,
+app-wishlist-page select,
+app-wishlist-page textarea,
+app-analytics-page select {
+  background: var(--smc-paper-raised);
+  border-color: var(--smc-border-strong);
+  color: var(--smc-text);
+}
+
+app-item-page .primary,
+app-transfers-page .primary,
+app-collections-page .primary,
+app-wishlist-page .primary,
+app-home-page .primary {
+  background: var(--smc-green-950);
+  border-color: var(--smc-green-950);
+  color: var(--smc-ivory);
+}
+
+app-item-page .modal-backdrop,
+app-wishlist-page .modal-backdrop,
+app-collections-page .modal-backdrop {
+  background: rgb(16 26 23 / 72%);
+}
+
+app-item-page .dialog,
+app-wishlist-page .dialog,
+app-collections-page .dialog,
+app-item-page .photo-dialog {
+  background: var(--smc-paper-raised);
+  border: 1px solid var(--smc-border);
+  box-shadow: var(--smc-shadow-raised);
 }
 
 @media (max-width: 46rem) {
@@ -149,7 +294,8 @@ summary:focus-visible {
 app-item-page .panel,
 app-transfers-page .panel,
 app-transfers-page .wizard {
-  border: 1px solid #d8dfeb;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
   border-radius: 1rem;
   display: grid;
   gap: 1rem;
@@ -179,16 +325,16 @@ app-transfers-page button {
 }
 
 app-transfers-page button {
-  background: #fff;
-  color: var(--smc-navy-800);
+  background: var(--smc-paper-raised);
+  color: var(--smc-green-800);
   cursor: pointer;
   font-weight: 750;
   width: auto;
 }
 
 app-item-page button {
-  background: #fff;
-  color: #193b70;
+  background: var(--smc-paper-raised);
+  color: var(--smc-green-800);
   cursor: pointer;
   font-weight: 750;
   width: auto;
@@ -196,13 +342,13 @@ app-item-page button {
 
 app-item-page .primary,
 app-transfers-page .primary {
-  background: #193b70;
-  color: #fff;
+  background: var(--smc-green-950);
+  color: var(--smc-ivory);
 }
 
 app-item-page .media-panel {
-  background: #fff;
-  border: 1px solid #d8dfeb;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
   border-radius: 1rem;
   display: grid;
   gap: 1.25rem;
@@ -213,7 +359,7 @@ app-item-page .media-panel {
 
 app-item-page .media-hero {
   aspect-ratio: 4 / 3;
-  background: #eef2f7;
+  background: var(--smc-surface-subtle);
   border-radius: 0.8rem;
   min-height: 18rem;
   overflow: hidden;
@@ -227,8 +373,8 @@ app-item-page .media-hero img {
 
 app-item-page .load-failure,
 app-item-page .loading-state {
-  background: #fff;
-  border: 1px solid #d8dfeb;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
   border-radius: 0.8rem;
   display: grid;
   gap: 0.8rem;
@@ -280,7 +426,7 @@ app-transfers-page .custom-options {
 app-transfers-page .options-grid,
 app-transfers-page .category-mapping,
 app-transfers-page .approval-box {
-  background: #f5f7fa;
+  background: var(--smc-surface-subtle);
   border-radius: 0.7rem;
   padding: 1rem;
 }
@@ -303,7 +449,7 @@ app-transfers-page .stepper {
 }
 
 app-transfers-page .stepper li {
-  background: #eef1f5;
+  background: var(--smc-surface-subtle);
   border-radius: 0.5rem;
   color: #6e7886;
   font-size: 0.8rem;
@@ -335,7 +481,7 @@ app-transfers-page .summary-grid {
 }
 
 app-transfers-page .summary-grid div {
-  background: #edf3fb;
+  background: var(--smc-brass-soft);
   border-radius: 0.55rem;
   padding: 0.7rem;
 }
@@ -403,7 +549,7 @@ app-transfers-page td {
 }
 
 app-transfers-page th {
-  background: #f5f7fa;
+  background: var(--smc-surface-subtle);
   color: #65748a;
   left: 0;
   position: sticky;
@@ -411,7 +557,7 @@ app-transfers-page th {
 
 app-transfers-page .selected-header th,
 app-transfers-page .selected-header td {
-  background: #e2edfc;
+  background: var(--smc-brass-soft);
   font-weight: 700;
 }
 

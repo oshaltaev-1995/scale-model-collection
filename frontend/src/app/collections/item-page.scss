@@ -13,16 +13,16 @@ app-item-page {
   }
 
   .back {
-    color: #315b91;
+    color: var(--smc-muted);
     font-weight: 750;
-    text-decoration-color: #7895bb;
+    text-decoration-color: var(--smc-muted);
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.15em;
     width: fit-content;
   }
 
   .back:hover {
-    color: #173f75;
+    color: var(--smc-green-800);
     text-decoration-color: currentColor;
   }
 
@@ -30,8 +30,8 @@ app-item-page {
   .collector-record,
   .collector-section,
   .edit-workspace {
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid #d9e0e9;
+    background: var(--smc-surface);
+    border: 1px solid var(--smc-border);
     border-radius: 1rem;
   }
 
@@ -40,6 +40,7 @@ app-item-page {
     gap: clamp(1.25rem, 2.5vw, 2.15rem);
     grid-template-columns: minmax(0, 1.28fr) minmax(19rem, 0.92fr);
     padding: clamp(0.75rem, 2vw, 1.25rem);
+    box-shadow: var(--smc-shadow);
   }
 
   .item-hero.compact {
@@ -108,7 +109,7 @@ app-item-page {
 
   .media-hero {
     aspect-ratio: 4 / 3;
-    background: #edf1f6;
+    background: #eee9df;
     border-radius: 0.85rem;
     min-height: 0;
     overflow: hidden;
@@ -122,7 +123,7 @@ app-item-page {
 
   .media-placeholder {
     align-content: center;
-    color: #60728e;
+    color: var(--smc-muted);
     display: grid;
     height: 100%;
     justify-items: center;
@@ -174,8 +175,8 @@ app-item-page {
 
   .hero-thumbnail {
     aspect-ratio: 4 / 3;
-    background: #eef2f7;
-    border: 1px solid #d5dde8;
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
     border-radius: 0.65rem;
     flex: 0 0 6.5rem;
     overflow: hidden;
@@ -184,7 +185,8 @@ app-item-page {
   }
 
   .hero-thumbnail.selected {
-    box-shadow: 0 0 0 3px #315b91;
+    border-color: var(--smc-brass);
+    box-shadow: 0 0 0 2px var(--smc-brass);
   }
 
   .hero-thumbnail img,
@@ -218,7 +220,9 @@ app-item-page {
   }
 
   h1 {
+    font-family: var(--smc-font-display);
     font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 600;
     line-height: 1.05;
     margin: 0;
     overflow-wrap: anywhere;
@@ -231,7 +235,7 @@ app-item-page {
   }
 
   .eyebrow {
-    color: #59708e;
+    color: var(--smc-muted);
     font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.11em;
@@ -250,7 +254,7 @@ app-item-page {
   }
 
   .identity-line {
-    color: #53647b;
+    color: var(--smc-muted);
   }
 
   .identity-line span:not(:last-child)::after {
@@ -259,9 +263,9 @@ app-item-page {
 
   .state span,
   .badge {
-    background: #e3edf9;
+    background: var(--smc-brass-soft);
     border-radius: 2rem;
-    color: #244a7b;
+    color: var(--smc-green-800);
     font-size: 0.78rem;
     font-weight: 750;
     padding: 0.3rem 0.65rem;
@@ -287,7 +291,7 @@ app-item-page {
 
   dt,
   .info-card > span {
-    color: #68778b;
+    color: var(--smc-muted);
     font-size: 0.76rem;
   }
 
@@ -306,10 +310,10 @@ app-item-page {
   }
 
   .menu {
-    background: #fff;
-    border: 1px solid #cfd8e5;
+    background: var(--smc-surface);
+    border: 1px solid var(--smc-border);
     border-radius: 0.75rem;
-    box-shadow: 0 0.8rem 2rem rgba(20, 39, 70, 0.18);
+    box-shadow: var(--smc-shadow-raised);
     display: grid;
     min-width: 13rem;
     padding: 0.4rem;
@@ -327,7 +331,7 @@ app-item-page {
   }
 
   .tabs {
-    border-bottom: 1px solid #cfd8e4;
+    border-bottom: 1px solid var(--smc-border);
     display: flex;
     gap: 0.25rem;
     max-width: 100%;
@@ -340,13 +344,13 @@ app-item-page {
     border: 0;
     border-bottom: 3px solid transparent;
     border-radius: 0;
-    color: #59697f;
+    color: var(--smc-muted);
     white-space: nowrap;
   }
 
   .tabs button[aria-selected='true'] {
-    border-color: #315b91;
-    color: #193b70;
+    border-color: var(--smc-muted);
+    color: var(--smc-green-800);
   }
 
   .collector-record,
@@ -382,17 +386,18 @@ app-item-page {
   }
 
   .info-grid {
+    border-bottom: 1px solid var(--smc-border);
+    border-top: 1px solid var(--smc-border);
     display: grid;
-    gap: 0.8rem;
+    gap: 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .info-card,
   .text-card,
   .read-section,
   .history-records {
-    background: #f8fafc;
-    border: 1px solid #e0e6ee;
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
     border-radius: 0.8rem;
     min-width: 0;
     padding: 1rem;
@@ -401,6 +406,16 @@ app-item-page {
   .info-card {
     display: grid;
     gap: 0.3rem;
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .info-card:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--smc-border);
+  }
+
+  .info-card:nth-child(n + 4) {
+    border-top: 1px solid var(--smc-border);
   }
 
   .info-card strong,
@@ -411,8 +426,8 @@ app-item-page {
   }
 
   .private-note {
-    background: #fff8df;
-    border-color: #eadba0;
+    background: var(--smc-private-surface);
+    border-color: var(--smc-private-border);
   }
 
   .text-card h2 {
@@ -434,7 +449,7 @@ app-item-page {
 
   .empty-state,
   .empty-row {
-    color: #69778a;
+    color: var(--smc-muted);
     padding: 1rem;
   }
 
@@ -455,14 +470,14 @@ app-item-page {
   }
 
   fieldset {
-    border: 1px solid #d8dfeb;
+    border: 1px solid var(--smc-border);
     border-radius: 0.75rem;
   }
 
   .additional-fields,
   .edit-disclosure {
-    background: #f5f7fa;
-    border: 1px solid #d8dfeb;
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
     border-radius: 0.75rem;
     padding: 0.9rem;
   }
@@ -485,23 +500,23 @@ app-item-page {
   }
 
   .edit-disclosure > summary small {
-    color: #66768a;
+    color: var(--smc-muted);
     font-weight: 600;
   }
 
   .edit-disclosure .panel {
-    background: #fff;
+    background: var(--smc-surface);
     border-radius: 0.65rem;
   }
 
   .hint,
   .section-boundary {
-    color: #66768a;
+    color: var(--smc-muted);
     font-size: 0.82rem;
   }
 
   .private-field {
-    background: #fff8df;
+    background: var(--smc-private-surface);
     border-radius: 0.7rem;
     padding: 0.8rem;
   }
@@ -529,7 +544,7 @@ app-item-page {
   }
 
   .timeline li {
-    border-left: 0.2rem solid #b8c9e2;
+    border-left: 0.2rem solid var(--smc-border);
     margin-left: 0.35rem;
     padding: 0.25rem 0 1.25rem 1rem;
   }
@@ -554,7 +569,7 @@ app-item-page {
   }
 
   .history-records article {
-    border-top: 1px solid #dfe5ed;
+    border-top: 1px solid var(--smc-border);
     justify-content: space-between;
     padding-top: 0.75rem;
   }
@@ -583,7 +598,7 @@ app-item-page {
   }
 
   .photo-management {
-    background: #fff;
+    background: var(--smc-surface);
     border-radius: 1rem;
     box-shadow: 0 1.5rem 4rem rgba(10, 23, 42, 0.35);
     max-height: calc(100vh - 2rem);
@@ -594,8 +609,8 @@ app-item-page {
   }
 
   .manage-card {
-    background: #eef2f7;
-    border: 1px solid #d5dde8;
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
     border-radius: 0.75rem;
     min-width: 0;
     overflow: hidden;
@@ -619,9 +634,9 @@ app-item-page {
   }
 
   .upload-button {
-    background: #193b70;
+    background: var(--smc-green-800);
     border-radius: 0.65rem;
-    color: #fff;
+    color: var(--smc-surface);
     cursor: pointer;
     font-weight: 800;
     padding: 0.8rem 1rem;
@@ -653,7 +668,7 @@ app-item-page {
   }
 
   .dialog {
-    background: #fff;
+    background: var(--smc-surface);
     border-radius: 1rem;
     box-shadow: 0 1.5rem 4rem rgba(9, 24, 47, 0.3);
     display: grid;
@@ -691,6 +706,16 @@ app-item-page {
     .info-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .info-card {
+      border-left: 0 !important;
+      border-top: 1px solid var(--smc-border);
+    }
+    .info-card:nth-child(-n + 2) {
+      border-top: 0;
+    }
+    .info-card:nth-child(even) {
+      border-left: 1px solid var(--smc-border) !important;
+    }
   }
 
   @media (max-width: 45rem) {
@@ -699,6 +724,13 @@ app-item-page {
     .edit-sections,
     .info-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .info-card {
+      border-left: 0 !important;
+      border-top: 1px solid var(--smc-border);
+    }
+    .info-card:first-child {
+      border-top: 0;
     }
     .item-summary {
       padding: 0.25rem;

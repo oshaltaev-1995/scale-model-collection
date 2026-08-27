@@ -10,9 +10,12 @@ const extraCollectionId = '20000000-0000-4000-8000-000000000002';
 const itemId = '30000000-0000-4000-8000-000000000001';
 const noPhotoItemId = '30000000-0000-4000-8000-000000000002';
 const soldItemId = '30000000-0000-4000-8000-000000000003';
+const cabinetCapture = process.env['SMC_CAPTURE_COLLECTOR_CABINET'] === '1';
 const screenshotDirectory = path.resolve(
   process.cwd(),
-  '../artifacts/ui-review/product-ux-simplification',
+  cabinetCapture
+    ? '../artifacts/ui-review/collector-cabinet'
+    : '../artifacts/ui-review/product-ux-simplification',
 );
 
 const historicalDate = (displayText: string) => ({
@@ -90,6 +93,87 @@ function media(localeOrigin = englishOrigin) {
   }));
 }
 
+function analyticsReport() {
+  const emptyDistribution = { values: [], unknown_count: 0, other_count: 0 };
+  return {
+    scope: { kind: 'all', collection_id: null, collection_name: null },
+    filters: { period: 'year', valuation_scope: 'curated' },
+    overview: {
+      state: { curated: 12, duplicates: 2, sold: 3, exchanged: 1, gifted: 1, lost: 0, archived: 2 },
+      wishlist: { scope: 'user', active: 4, high_priority: 1, fulfilled: 2, dismissed: 1 },
+    },
+    acquisitions: {
+      recorded_count: 15,
+      by_type: [
+        { key: 'purchase', count: 10 },
+        { key: 'gift', count: 5 },
+      ],
+      by_period: [
+        { period: '2025', count: 4 },
+        { period: '2026', count: 8 },
+      ],
+      insufficient_date_count: 3,
+      purchase_spending: [
+        { currency: 'EUR', amount: '310.00' },
+        { currency: 'RUB', amount: '2400.00' },
+      ],
+      purchase_spending_by_period: [],
+      undated_purchase_spending: [],
+      purchases_without_recorded_price: 2,
+      sellers: emptyDistribution,
+      sources: emptyDistribution,
+    },
+    dispositions: {
+      recorded_count: 5,
+      by_type: [{ key: 'sale', count: 3 }],
+      by_period: [],
+      insufficient_date_count: 1,
+      sale_proceeds: [{ currency: 'EUR', amount: '90.00' }],
+      sale_proceeds_by_period: [],
+      undated_sale_proceeds: [],
+      sales_without_recorded_proceeds: 1,
+    },
+    composition: {
+      manufacturers: {
+        values: [{ key: 'Synthetic Miniatures', count: 7 }],
+        unknown_count: 2,
+        other_count: 0,
+      },
+      scales: { values: [{ key: '1:43', count: 8 }], unknown_count: 1, other_count: 0 },
+      vehicle_types: emptyDistribution,
+      conditions: emptyDistribution,
+      holding_roles: emptyDistribution,
+      lifecycles: emptyDistribution,
+      collections: [{ key: 'My Collection', count: 17 }],
+      categories: [
+        {
+          collection_id: collectionId,
+          collection_name: 'My Collection',
+          category_id: 'category-a',
+          category_name: 'Reference series',
+          count: 4,
+        },
+      ],
+    },
+    valuations: {
+      scope: 'curated',
+      current: {
+        totals: [
+          { currency: 'EUR', amount: '850.00' },
+          { currency: 'RUB', amount: '9200.00' },
+        ],
+        valued_item_count: 9,
+        valued_items_by_currency: [],
+        insufficient_date_current: [],
+        insufficient_date_item_count: 1,
+      },
+      trend: [{ period: '2026', currency: 'EUR', amount: '850.00' }],
+      trend_item_counts: [{ period: '2026', currency: 'EUR', count: 9 }],
+    },
+    history: { custom_events_by_type: [] },
+  };
+}
+
 async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrigin): Promise<void> {
   const isRussian = localeOrigin === russianOrigin;
   await page
@@ -120,6 +204,75 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
         default_collection_id: collectionId,
         default_collection_name: isRussian ? 'Моя коллекция' : 'My Collection',
       }),
+    }),
+  );
+  await page.route('**/api/v1/search/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            id: itemId,
+            collection_id: collectionId,
+            collection_name: isRussian ? 'Моя коллекция' : 'My Collection',
+            name: 'Synthetic collector model A14',
+            model_manufacturer: 'Synthetic Miniatures',
+            model_number: 'A14',
+            article_number: 'ART-014',
+            scale: '1:43',
+            holding_role: 'collection',
+            lifecycle_status: 'owned',
+            archived_at: null,
+            primary_thumbnail_url: photoUrl(1, localeOrigin),
+            primary_thumbnail_expires_at: '2099-01-01T00:00:00Z',
+          },
+        ],
+        page: 1,
+        page_size: 12,
+        total: 1,
+      }),
+    }),
+  );
+  await page.route('**/api/v1/wishlist**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            id: 'c0000000-0000-4000-8000-000000000001',
+            name: 'Wanted synthetic touring model',
+            manufacturer: 'Synthetic Miniatures',
+            model_number: 'T-21',
+            article_number: null,
+            scale: '1:43',
+            desired_variant: 'Deep green',
+            desired_condition: 'excellent',
+            maximum_price: '150.00',
+            currency: 'EUR',
+            priority: 'high',
+            notes: 'Look for an intact presentation box.',
+            target_collection_id: collectionId,
+            state: 'active',
+            fulfilled_at: null,
+            fulfilled_collection_item_id: null,
+            dismissed_at: null,
+            created_at: '2026-01-01T00:00:00Z',
+            updated_at: '2026-01-01T00:00:00Z',
+          },
+        ],
+        page: 1,
+        page_size: 24,
+        total: 1,
+      }),
+    }),
+  );
+  await page.route('**/api/v1/analytics/summary**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(analyticsReport()),
     }),
   );
   await page.route('**/api/v1/collections**', async (route) => {
@@ -347,7 +500,7 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
 }
 
 async function capture(page: Page, filename: string): Promise<void> {
-  if (process.env['SMC_CAPTURE_PRODUCT_UX'] !== '1') return;
+  if (process.env['SMC_CAPTURE_PRODUCT_UX'] !== '1' && !cabinetCapture) return;
   await mkdir(screenshotDirectory, { recursive: true });
   await page.screenshot({ path: path.join(screenshotDirectory, filename), fullPage: true });
 }
@@ -411,6 +564,10 @@ test('collection gallery prioritises identity and settings progressively disclos
   await expect(page.getByLabel('More item actions')).toHaveCount(2);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-1440.png');
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await capture(page, 'collections-gallery-1920.png');
+  await page.setViewportSize({ width: 1440, height: 1000 });
 
   await page.getByLabel('Collection').selectOption(extraCollectionId);
   await page.getByRole('button', { name: 'Settings' }).click();
@@ -481,4 +638,88 @@ test('unified collector flows remain compact on Pixel 7', async ({ page }) => {
   await page.goto(`${russianOrigin}/register`);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'register-ru-mobile.png');
+});
+
+test('Collector Cabinet auth shell keeps the complete anonymous flow at desktop and mobile', async ({
+  page,
+}) => {
+  await page.route('**/api/v1/auth/csrf', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
+  );
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: '{"detail":{"code":"AUTH_SESSION_EXPIRED"}}',
+    }),
+  );
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${englishOrigin}/login`);
+  await expect(page.locator('.auth-hero img')).toBeVisible();
+  await expect(page.getByLabel('Email')).toBeVisible();
+  await expect(page.getByLabel('Password')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Create an account' })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'login-en-1440.png');
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await capture(page, 'login-en-1920.png');
+
+  await page.setViewportSize({ width: 412, height: 915 });
+  await expectNoHorizontalOverflow(page);
+  await capture(page, 'login-en-mobile.png');
+});
+
+test('Collector Cabinet major routes remain coherent across desktop and mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockAuthenticatedWorkspace(page);
+
+  await page.goto(`${englishOrigin}/home`);
+  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
+  await capture(page, 'home-1440.png');
+
+  await page.goto(`${englishOrigin}/collections`);
+  await page.getByRole('button', { name: 'Table' }).click();
+  await expect(page.locator('table')).toBeVisible();
+  await capture(page, 'collections-table-1440.png');
+
+  await page.goto(`${englishOrigin}/wishlist`);
+  await expect(page.getByRole('heading', { name: 'Wanted synthetic touring model' })).toBeVisible();
+  await capture(page, 'wishlist-1440.png');
+
+  await page.goto(`${englishOrigin}/analytics`);
+  await expect(page.getByRole('heading', { name: 'Analytics' })).toBeVisible();
+  await capture(page, 'analytics-1440.png');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await capture(page, 'analytics-1920.png');
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${englishOrigin}/account`);
+  await expect(page.getByRole('heading', { name: 'Account' })).toBeVisible();
+  await capture(page, 'account-1440.png');
+
+  await page.goto(`${englishOrigin}/transfers`);
+  await expect(page.getByRole('heading', { name: 'Import & export' })).toBeVisible();
+  await capture(page, 'import-export-1440.png');
+
+  await page.setViewportSize({ width: 412, height: 915 });
+  for (const [route, filename] of [
+    ['home', 'home-mobile.png'],
+    ['collections', 'collections-gallery-mobile.png'],
+    ['wishlist', 'wishlist-mobile.png'],
+    ['analytics', 'analytics-mobile.png'],
+    ['account', 'account-mobile.png'],
+  ] as const) {
+    await page.goto(`${englishOrigin}/${route}`);
+    await expectNoHorizontalOverflow(page);
+    await capture(page, filename);
+  }
+
+  await page.goto(`${englishOrigin}/home`);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
+  await capture(page, 'mobile-navigation-open.png');
 });

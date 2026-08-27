@@ -59,6 +59,11 @@ describe('AuthPage mode-specific submission', () => {
 
   it('requires a valid email and password for registration', async () => {
     const fixture = await render('register');
+    expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
+      'images/collector-cabinet-hero.jpeg',
+    );
+    expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();
     expect(fixture.nativeElement.querySelector('#currency')).toBeNull();
     expect(submitButton(fixture).disabled).toBe(true);

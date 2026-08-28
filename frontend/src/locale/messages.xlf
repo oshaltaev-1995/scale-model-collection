@@ -5868,7 +5868,7 @@
       <trans-unit id="portableBackup" datatype="html"><source>Full backup / portable backup ZIP</source></trans-unit>
       <trans-unit id="portableBackupHelp" datatype="html"><source>Versioned data, manifest and original accepted photos for complete portability.</source></trans-unit>
       <trans-unit id="downloadXlsx" datatype="html"><source>Download XLSX</source></trans-unit>
-      <trans-unit id="deleteCollectionConfirm" datatype="html"><source>Delete this empty collection? Collection settings will also be removed. This cannot be undone.</source></trans-unit>
+      <trans-unit id="deleteCollectionConfirm" datatype="html"><source>Permanently delete this collection? Deletion succeeds only if no items or transfer history reference it. This cannot be undone.</source></trans-unit>
       <trans-unit id="defaultCollectionDeleteError" datatype="html"><source>The default collection cannot be deleted. Choose another default first.</source></trans-unit>
       <trans-unit id="nonEmptyCollectionDeleteError" datatype="html"><source>This collection still contains items, including former, archived or recently deleted items. Remove those items first.</source></trans-unit>
       <trans-unit id="collectionDeleteError" datatype="html"><source>Could not delete the collection.</source></trans-unit>
@@ -5885,6 +5885,24 @@
       <trans-unit id="archiveCollectionError" datatype="html"><source>Could not archive the collection.</source></trans-unit>
       <trans-unit id="restoreCollectionError" datatype="html"><source>Could not restore the collection.</source></trans-unit>
       <trans-unit id="collectionTransferHistoryDeleteError" datatype="html"><source>This collection is referenced by import or export history and cannot be permanently deleted.</source></trans-unit>
+      <trans-unit id="loadingCollections" datatype="html"><source>Loading collections…</source></trans-unit>
+      <trans-unit id="creatingCollectionStatus" datatype="html"><source>Creating collection…</source></trans-unit>
+      <trans-unit id="updatingCollectionStatus" datatype="html"><source>Saving collection details…</source></trans-unit>
+      <trans-unit id="changingDefaultCollectionStatus" datatype="html"><source>Changing default collection…</source></trans-unit>
+      <trans-unit id="archivingCollectionStatus" datatype="html"><source>Archiving collection…</source></trans-unit>
+      <trans-unit id="restoringCollectionStatus" datatype="html"><source>Restoring collection…</source></trans-unit>
+      <trans-unit id="deletingCollectionStatus" datatype="html"><source>Deleting collection…</source></trans-unit>
+      <trans-unit id="collectionCreatedStatus" datatype="html"><source>Collection created.</source></trans-unit>
+      <trans-unit id="collectionUpdatedStatus" datatype="html"><source>Collection details saved.</source></trans-unit>
+      <trans-unit id="collectionDefaultChangedStatus" datatype="html"><source>Default collection changed.</source></trans-unit>
+      <trans-unit id="collectionArchivedStatus" datatype="html"><source>Collection archived.</source></trans-unit>
+      <trans-unit id="collectionRestoredStatus" datatype="html"><source>Collection restored.</source></trans-unit>
+      <trans-unit id="collectionDeletedStatus" datatype="html"><source>Collection deleted.</source></trans-unit>
+      <trans-unit id="collectionUpdateError" datatype="html"><source>Could not save collection details.</source></trans-unit>
+      <trans-unit id="collectionDefaultError" datatype="html"><source>Could not change the default collection.</source></trans-unit>
+      <trans-unit id="archivedCollectionDefaultError" datatype="html"><source>An archived collection cannot be the default. Restore it first.</source></trans-unit>
+      <trans-unit id="defaultCollectionArchiveError" datatype="html"><source>The default collection cannot be archived. Choose another active default first.</source></trans-unit>
+      <trans-unit id="wishlistArchivedTargetReset" datatype="html"><source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Wishlist record is unchanged until you save. </source></trans-unit>
     </body>
   </file>
 </xliff>

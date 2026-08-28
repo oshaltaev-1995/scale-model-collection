@@ -55,6 +55,31 @@ describe('CollectionService', () => {
     request.flush({ items: [], page: 2, page_size: 24, total: 0 });
   });
 
+  it('sends collection descriptions through create and update and uses the default command', () => {
+    service.createCollection('Railway models', 'Electric and steam models').subscribe();
+    const create = http.expectOne('/api/v1/collections');
+    expect(create.request.method).toBe('POST');
+    expect(create.request.body).toEqual({
+      name: 'Railway models',
+      description: 'Electric and steam models',
+    });
+    create.flush({});
+
+    service
+      .updateCollection('collection-a', { name: 'Rail transport', description: null })
+      .subscribe();
+    const update = http.expectOne('/api/v1/collections/collection-a');
+    expect(update.request.method).toBe('PATCH');
+    expect(update.request.body).toEqual({ name: 'Rail transport', description: null });
+    update.flush({});
+
+    service.setDefault('collection-a').subscribe();
+    const makeDefault = http.expectOne('/api/v1/collections/collection-a/default');
+    expect(makeDefault.request.method).toBe('POST');
+    expect(makeDefault.request.body).toEqual({});
+    makeDefault.flush({});
+  });
+
   it('uses the dedicated collection deletion endpoint without an item cascade payload', () => {
     service.deleteCollection('collection-a').subscribe();
     const request = http.expectOne('/api/v1/collections/collection-a');

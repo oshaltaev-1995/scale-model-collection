@@ -21,14 +21,37 @@
   @if (error()) {
     <p class="alert" role="alert">{{ error() }}</p>
   }
+  @if (defaultInvariantViolation()) {
+    <p class="alert" role="alert" i18n="@@defaultCollectionInvariantError">
+      No valid default collection is configured. Collection targets are unavailable until this is
+      corrected.
+    </p>
+  }
+  @if (status()) {
+    <p class="operation-status" role="status" aria-live="polite">{{ status() }}</p>
+  }
+  @if (collectionMutation()) {
+    <p class="operation-status" role="status" aria-live="polite">
+      {{ collectionMutationLabel() }}
+    </p>
+  }
+  @if (collectionsLoading() && collections().length === 0) {
+    <p class="operation-status" role="status" i18n="@@loadingCollections">Loading collections…</p>
+  }
 
   <div class="collection-bar ui-surface">
     <label class="collection-selector" for="collection">
       <span i18n="@@collectionSelector">Collection</span>
-      <select id="collection" [ngModel]="selectedId()" (ngModelChange)="selectCollection($event)">
+      <select
+        id="collection"
+        [ngModel]="selectedId()"
+        [disabled]="collectionsLoading() || !!collectionMutation()"
+        (ngModelChange)="selectCollection($event)"
+      >
         @for (collection of collections(); track collection.id) {
           <option [value]="collection.id">
-            {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+            {{ collection.name }}
+            {{ collection.is_default ? ' — ' + defaultCollectionLabel() : '' }}
             {{ collection.archived_at ? ' — ' + archivedCollectionLabel() : '' }}
           </option>
         }
@@ -37,38 +60,90 @@
     <div class="collection-actions">
       <button
         type="button"
-        (click)="showCollectionForm.set(!showCollectionForm())"
+        [attr.aria-expanded]="showCollectionForm()"
+        aria-controls="new-collection-form"
+        [disabled]="!!collectionMutation()"
+        (click)="toggleCollectionForm()"
         i18n="@@newCollection"
       >
         New collection
       </button>
       @if (selected() && !selected()?.is_default && !selected()?.archived_at) {
-        <button type="button" (click)="setDefault()" i18n="@@setDefault">Set as default</button>
+        <button
+          type="button"
+          [disabled]="!!collectionMutation()"
+          (click)="setDefault()"
+          i18n="@@setDefault"
+        >
+          Set as default
+        </button>
       }
-      <button type="button" (click)="showSettings.set(!showSettings())" i18n="@@collectionSettings">
+      <button
+        type="button"
+        [attr.aria-expanded]="showSettings()"
+        aria-controls="collection-settings-panel"
+        [disabled]="!selected() || !!collectionMutation()"
+        (click)="toggleSettings()"
+        i18n="@@collectionSettings"
+      >
         Settings
       </button>
     </div>
   </div>
 
   @if (showCollectionForm()) {
-    <form class="inline-form" (ngSubmit)="createCollection()">
+    <form
+      id="new-collection-form"
+      class="inline-form collection-form"
+      (ngSubmit)="createCollection()"
+    >
       <label for="new-collection" i18n="@@collectionName">Collection name</label>
       <input
+        #newCollectionNameInput
         id="new-collection"
         name="newCollection"
         [(ngModel)]="newCollectionName"
         maxlength="200"
+        [disabled]="collectionMutation() === 'create'"
         required
       />
-      <button class="primary" type="submit" i18n="@@createCollection">Create collection</button>
+      <label for="new-collection-description" i18n="@@collectionDescription">Description</label>
+      <textarea
+        id="new-collection-description"
+        name="newCollectionDescription"
+        [(ngModel)]="newCollectionDescription"
+        maxlength="10000"
+        rows="3"
+        [disabled]="collectionMutation() === 'create'"
+      ></textarea>
+      <div class="form-actions">
+        <button
+          class="primary"
+          type="submit"
+          [disabled]="!newCollectionName.trim() || collectionMutation() === 'create'"
+          i18n="@@createCollection"
+        >
+          Create collection
+        </button>
+        <button
+          type="button"
+          [disabled]="collectionMutation() === 'create'"
+          (click)="cancelNewCollection()"
+          i18n="@@cancelAction"
+        >
+          Cancel
+        </button>
+      </div>
     </form>
   }
 
-  @if (showSettings()) {
-    <section class="settings-panel ui-surface">
+  @if (showSettings() && selected()) {
+    <section id="collection-settings-panel" class="settings-panel ui-surface">
       <div class="collection-details">
         <h2 i18n="@@editCollectionTitle">Collection details</h2>
+        @if (selected()?.is_default) {
+          <p class="collection-state" i18n="@@defaultCollection">Default collection</p>
+        }
         <form class="stack-form" (ngSubmit)="saveCollection()">
           <label for="edit-collection-name" i18n="@@collectionName">Collection name</label>
           <input
@@ -77,6 +152,7 @@
             [(ngModel)]="collectionEditName"
             required
             maxlength="200"
+            [disabled]="collectionMutation() === 'update'"
           />
           <label for="edit-collection-description" i18n="@@collectionDescription"
             >Description</label
@@ -85,9 +161,27 @@
             id="edit-collection-description"
             name="editCollectionDescription"
             [(ngModel)]="collectionEditDescription"
+            maxlength="10000"
             rows="3"
+            [disabled]="collectionMutation() === 'update'"
           ></textarea>
-          <button type="submit" i18n="@@saveCollection">Save collection</button>
+          <div class="form-actions">
+            <button
+              type="submit"
+              [disabled]="!collectionEditName.trim() || collectionMutation() === 'update'"
+              i18n="@@saveCollection"
+            >
+              Save collection
+            </button>
+            <button
+              type="button"
+              [disabled]="collectionMutation() === 'update'"
+              (click)="cancelCollectionEdit()"
+              i18n="@@cancelAction"
+            >
+              Cancel
+            </button>
+          </div>
         </form>
       </div>
       <details class="advanced-settings">
@@ -193,7 +287,12 @@
             Items and history remain available. Restore this collection before adding new items,
             importing, or converting Wishlist entries into it.
           </p>
-          <button type="button" (click)="restoreCollection()" i18n="@@restoreCollection">
+          <button
+            type="button"
+            [disabled]="!!collectionMutation()"
+            (click)="restoreCollection()"
+            i18n="@@restoreCollection"
+          >
             Restore collection
           </button>
         } @else if (selected()?.is_default) {
@@ -205,7 +304,12 @@
             Archiving preserves every item and historical record but removes this collection from
             active target choices.
           </p>
-          <button type="button" (click)="archiveCollection()" i18n="@@archiveCollection">
+          <button
+            type="button"
+            [disabled]="!!collectionMutation()"
+            (click)="archiveCollection()"
+            i18n="@@archiveCollection"
+          >
             Archive collection
           </button>
         }
@@ -224,6 +328,7 @@
           <button
             class="danger"
             type="button"
+            [disabled]="!!collectionMutation()"
             (click)="deleteCollection()"
             i18n="@@deleteCollection"
           >

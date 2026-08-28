@@ -198,6 +198,9 @@ boundaries. `CollectionItem` and historical-entity redesign remain outside this 
 Complete only remaining collection-management interaction gaps using the frozen Collector Cabinet
 visual baseline. Do not reopen completed product-UX or visual-design decisions.
 
+Status: complete. The reconciled frontend behavior and verification boundary are recorded in
+`PLATFORM_P2_2_COLLECTION_MANAGEMENT_UI.md`.
+
 ## P2.3 — CollectionItem domain completion
 
 Reconcile the physical-item aggregate, including genuine historical-model limitations. Preserve

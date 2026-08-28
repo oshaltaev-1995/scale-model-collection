@@ -33,6 +33,7 @@ export class WishlistPage implements OnInit {
   protected readonly total = signal(0);
   protected readonly showForm = signal(false);
   protected readonly editingId = signal<string | null>(null);
+  protected readonly unavailableTargetReset = signal(false);
   protected readonly converting = signal<WishlistItem | null>(null);
   protected readonly filtersOpen = signal(!this.mobileViewport());
   protected search = '';
@@ -133,6 +134,7 @@ export class WishlistPage implements OnInit {
 
   protected closeForm(): void {
     this.showForm.set(false);
+    this.unavailableTargetReset.set(false);
   }
 
   protected closeConversion(): void {
@@ -158,7 +160,10 @@ export class WishlistPage implements OnInit {
     this.currency = item.currency ?? '';
     this.priority = item.priority;
     this.notes = item.notes ?? '';
-    this.targetCollectionId = item.target_collection_id ?? '';
+    const target = this.collections().find((row) => row.id === item.target_collection_id);
+    const unavailableTarget = Boolean(item.target_collection_id && (!target || target.archived_at));
+    this.targetCollectionId = unavailableTarget ? '' : (item.target_collection_id ?? '');
+    this.unavailableTargetReset.set(unavailableTarget);
     this.showForm.set(true);
   }
 
@@ -335,6 +340,7 @@ export class WishlistPage implements OnInit {
     this.priority = 'normal';
     this.notes = '';
     this.targetCollectionId = '';
+    this.unavailableTargetReset.set(false);
   }
 
   private mobileViewport(): boolean {

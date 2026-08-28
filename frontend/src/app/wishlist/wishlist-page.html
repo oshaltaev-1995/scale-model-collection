@@ -295,8 +295,14 @@
                   {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
                 </option>
               }
-            </select></label
-          >
+            </select>
+            @if (unavailableTargetReset()) {
+              <small class="notice" role="status" i18n="@@wishlistArchivedTargetReset">
+                The previous target is archived or unavailable. Choose an active collection or leave
+                this undecided; the Wishlist record is unchanged until you save.
+              </small>
+            }
+          </label>
           <label class="wide"
             ><span i18n="@@notesLabel">Notes</span
             ><textarea name="wishlistNotes" rows="4" [(ngModel)]="notes"></textarea>

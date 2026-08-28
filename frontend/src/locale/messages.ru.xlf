@@ -737,7 +737,7 @@
       <trans-unit id="portableBackup" datatype="html"><source>Full backup / portable backup ZIP</source><target state="final">Полная / переносимая резервная копия ZIP</target></trans-unit>
       <trans-unit id="portableBackupHelp" datatype="html"><source>Versioned data, manifest and original accepted photos for complete portability.</source><target state="final">Версионированные данные, манифест и оригиналы принятых фотографий для полной переносимости.</target></trans-unit>
       <trans-unit id="downloadXlsx" datatype="html"><source>Download XLSX</source><target state="final">Скачать XLSX</target></trans-unit>
-      <trans-unit id="deleteCollectionConfirm" datatype="html"><source>Delete this empty collection? Collection settings will also be removed. This cannot be undone.</source><target state="final">Удалить эту пустую коллекцию? Её настройки также будут удалены. Это действие нельзя отменить.</target></trans-unit>
+      <trans-unit id="deleteCollectionConfirm" datatype="html"><source>Permanently delete this collection? Deletion succeeds only if no items or transfer history reference it. This cannot be undone.</source><target state="final">Безвозвратно удалить эту коллекцию? Удаление возможно, только если на неё не ссылаются модели или история переноса данных. Это действие нельзя отменить.</target></trans-unit>
       <trans-unit id="defaultCollectionDeleteError" datatype="html"><source>The default collection cannot be deleted. Choose another default first.</source><target state="final">Основную коллекцию удалить нельзя. Сначала назначьте другую основной.</target></trans-unit>
       <trans-unit id="nonEmptyCollectionDeleteError" datatype="html"><source>This collection still contains items, including former, archived or recently deleted items. Remove those items first.</source><target state="final">В коллекции ещё есть модели, в том числе бывшие, архивные или недавно удалённые. Сначала удалите их.</target></trans-unit>
       <trans-unit id="collectionDeleteError" datatype="html"><source>Could not delete the collection.</source><target state="final">Не удалось удалить коллекцию.</target></trans-unit>
@@ -754,6 +754,24 @@
       <trans-unit id="archiveCollectionError" datatype="html"><source>Could not archive the collection.</source><target state="final">Не удалось архивировать коллекцию.</target></trans-unit>
       <trans-unit id="restoreCollectionError" datatype="html"><source>Could not restore the collection.</source><target state="final">Не удалось восстановить коллекцию.</target></trans-unit>
       <trans-unit id="collectionTransferHistoryDeleteError" datatype="html"><source>This collection is referenced by import or export history and cannot be permanently deleted.</source><target state="final">На эту коллекцию ссылается история импорта или экспорта, поэтому удалить её безвозвратно нельзя.</target></trans-unit>
+      <trans-unit id="loadingCollections" datatype="html"><source>Loading collections…</source><target state="final">Загружаем коллекции…</target></trans-unit>
+      <trans-unit id="creatingCollectionStatus" datatype="html"><source>Creating collection…</source><target state="final">Создаём коллекцию…</target></trans-unit>
+      <trans-unit id="updatingCollectionStatus" datatype="html"><source>Saving collection details…</source><target state="final">Сохраняем сведения о коллекции…</target></trans-unit>
+      <trans-unit id="changingDefaultCollectionStatus" datatype="html"><source>Changing default collection…</source><target state="final">Меняем основную коллекцию…</target></trans-unit>
+      <trans-unit id="archivingCollectionStatus" datatype="html"><source>Archiving collection…</source><target state="final">Архивируем коллекцию…</target></trans-unit>
+      <trans-unit id="restoringCollectionStatus" datatype="html"><source>Restoring collection…</source><target state="final">Восстанавливаем коллекцию…</target></trans-unit>
+      <trans-unit id="deletingCollectionStatus" datatype="html"><source>Deleting collection…</source><target state="final">Удаляем коллекцию…</target></trans-unit>
+      <trans-unit id="collectionCreatedStatus" datatype="html"><source>Collection created.</source><target state="final">Коллекция создана.</target></trans-unit>
+      <trans-unit id="collectionUpdatedStatus" datatype="html"><source>Collection details saved.</source><target state="final">Сведения о коллекции сохранены.</target></trans-unit>
+      <trans-unit id="collectionDefaultChangedStatus" datatype="html"><source>Default collection changed.</source><target state="final">Основная коллекция изменена.</target></trans-unit>
+      <trans-unit id="collectionArchivedStatus" datatype="html"><source>Collection archived.</source><target state="final">Коллекция архивирована.</target></trans-unit>
+      <trans-unit id="collectionRestoredStatus" datatype="html"><source>Collection restored.</source><target state="final">Коллекция восстановлена.</target></trans-unit>
+      <trans-unit id="collectionDeletedStatus" datatype="html"><source>Collection deleted.</source><target state="final">Коллекция удалена.</target></trans-unit>
+      <trans-unit id="collectionUpdateError" datatype="html"><source>Could not save collection details.</source><target state="final">Не удалось сохранить сведения о коллекции.</target></trans-unit>
+      <trans-unit id="collectionDefaultError" datatype="html"><source>Could not change the default collection.</source><target state="final">Не удалось изменить основную коллекцию.</target></trans-unit>
+      <trans-unit id="archivedCollectionDefaultError" datatype="html"><source>An archived collection cannot be the default. Restore it first.</source><target state="final">Архивная коллекция не может быть основной. Сначала восстановите её.</target></trans-unit>
+      <trans-unit id="defaultCollectionArchiveError" datatype="html"><source>The default collection cannot be archived. Choose another active default first.</source><target state="final">Основную коллекцию нельзя архивировать. Сначала назначьте другую активную коллекцию основной.</target></trans-unit>
+      <trans-unit id="wishlistArchivedTargetReset" datatype="html"><source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Wishlist record is unchanged until you save. </source><target state="final"> Предыдущая целевая коллекция архивирована или недоступна. Выберите активную коллекцию или оставьте выбор неопределённым; запись списка желаний не изменится до сохранения. </target></trans-unit>
     </body>
   </file>
 </xliff>

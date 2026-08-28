@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -22,6 +22,9 @@ import { colourSwatch } from '../ui/colour-swatch';
   templateUrl: './collections-page.html',
 })
 export class CollectionsPage implements OnInit {
+  @ViewChild('newCollectionNameInput')
+  private newCollectionNameInput?: ElementRef<HTMLInputElement>;
+
   private readonly itemSections = [
     'collection',
     'duplicate',
@@ -43,14 +46,21 @@ export class CollectionsPage implements OnInit {
   >('collection');
   protected readonly view = signal<'table' | 'gallery'>('gallery');
   protected readonly loading = signal(false);
+  protected readonly collectionsLoading = signal(true);
+  protected readonly collectionMutation = signal<
+    'create' | 'update' | 'default' | 'archive' | 'restore' | 'delete' | null
+  >(null);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly error = signal('');
+  protected readonly status = signal('');
+  protected readonly defaultInvariantViolation = signal(false);
   protected readonly showQuickAdd = signal(false);
   protected readonly showCollectionForm = signal(false);
   protected readonly showSettings = signal(false);
   protected newItemName = '';
   protected newCollectionName = '';
+  protected newCollectionDescription = '';
   protected collectionEditName = '';
   protected collectionEditDescription = '';
   protected search = '';
@@ -90,28 +100,44 @@ export class CollectionsPage implements OnInit {
     return $localize`:@@archivedCollectionLabel:Archived`;
   }
 
+  protected defaultCollectionLabel(): string {
+    return $localize`:@@defaultCollection:Default collection`;
+  }
+
+  protected collectionMutationLabel(): string {
+    const labels = {
+      create: $localize`:@@creatingCollectionStatus:Creating collection…`,
+      update: $localize`:@@updatingCollectionStatus:Saving collection details…`,
+      default: $localize`:@@changingDefaultCollectionStatus:Changing default collection…`,
+      archive: $localize`:@@archivingCollectionStatus:Archiving collection…`,
+      restore: $localize`:@@restoringCollectionStatus:Restoring collection…`,
+      delete: $localize`:@@deletingCollectionStatus:Deleting collection…`,
+    };
+    return this.collectionMutation() ? labels[this.collectionMutation()!] : '';
+  }
+
   protected workspaceTitle(): string {
     return this.selected()?.name ?? $localize`:@@collectionsTitle:Collections`;
   }
 
   protected loadCollections(preferredId?: string): void {
-    this.loading.set(true);
+    this.collectionsLoading.set(true);
     this.api
       .listCollections()
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(finalize(() => this.collectionsLoading.set(false)))
       .subscribe({
         next: (collections) => {
           this.collections.set(collections);
+          const actualDefault = actualDefaultCollection(collections);
+          this.defaultInvariantViolation.set(!actualDefault);
           const selected =
-            collections.find((collection) => collection.id === preferredId) ??
-            actualDefaultCollection(collections);
+            collections.find((collection) => collection.id === preferredId) ?? actualDefault;
           if (selected) {
             this.selectCollection(selected.id);
           } else {
             this.selectedId.set('');
-            this.error.set(
-              $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
-            );
+            this.showSettings.set(false);
+            this.resetCollectionDraft();
           }
         },
         error: () => this.error.set($localize`:@@collectionsLoadError:Could not load collections.`),
@@ -119,11 +145,11 @@ export class CollectionsPage implements OnInit {
   }
 
   protected selectCollection(id: string): void {
+    const selected = this.collections().find((collection) => collection.id === id);
+    if (!selected) return;
     this.selectedId.set(id);
     this.page.set(1);
-    const selected = this.collections().find((collection) => collection.id === id);
-    this.collectionEditName = selected?.name ?? '';
-    this.collectionEditDescription = selected?.description ?? '';
+    this.resetCollectionDraft(selected);
     this.loadItems();
     this.api.listCategories(id).subscribe((rows) => this.categories.set(rows));
     this.api.listDefinitions(id).subscribe((rows) => this.definitions.set(rows));
@@ -210,20 +236,44 @@ export class CollectionsPage implements OnInit {
 
   protected createCollection(): void {
     const name = this.newCollectionName.trim();
-    if (!name) return;
-    this.api.createCollection(name).subscribe({
-      next: (collection) => {
-        this.newCollectionName = '';
-        this.showCollectionForm.set(false);
-        this.loadCollections(collection.id);
-      },
-      error: () => this.error.set($localize`:@@collectionCreateError:Could not create collection.`),
-    });
+    if (!name || !this.beginCollectionMutation('create')) return;
+    const description = this.newCollectionDescription.trim();
+    this.api
+      .createCollection(name, description || undefined)
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: (collection) => {
+          this.resetNewCollectionForm();
+          this.showCollectionForm.set(false);
+          this.status.set($localize`:@@collectionCreatedStatus:Collection created.`);
+          this.loadCollections(collection.id);
+        },
+        error: () =>
+          this.error.set($localize`:@@collectionCreateError:Could not create collection.`),
+      });
   }
 
   protected setDefault(): void {
-    if (!this.selectedId() || this.selected()?.archived_at) return;
-    this.api.setDefault(this.selectedId()).subscribe(() => this.loadCollections(this.selectedId()));
+    const selected = this.selected();
+    if (!selected || selected.archived_at || !this.beginCollectionMutation('default')) return;
+    this.api
+      .setDefault(selected.id)
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: () => {
+          this.status.set($localize`:@@collectionDefaultChangedStatus:Default collection changed.`);
+          this.loadCollections(selected.id);
+        },
+        error: (reason: unknown) => {
+          const messages: Record<string, string> = {
+            COLLECTION_ARCHIVED_DEFAULT_FORBIDDEN: $localize`:@@archivedCollectionDefaultError:An archived collection cannot be the default. Restore it first.`,
+          };
+          this.error.set(
+            messages[this.collectionErrorCode(reason) ?? ''] ??
+              $localize`:@@collectionDefaultError:Could not change the default collection.`,
+          );
+        },
+      });
   }
 
   protected archiveCollection(): void {
@@ -235,57 +285,151 @@ export class CollectionsPage implements OnInit {
       )
     )
       return;
-    this.api.archiveCollection(selected.id).subscribe({
-      next: () => this.loadCollections(selected.id),
-      error: () =>
-        this.error.set($localize`:@@archiveCollectionError:Could not archive the collection.`),
-    });
+    if (!this.beginCollectionMutation('archive')) return;
+    this.api
+      .archiveCollection(selected.id)
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: () => {
+          this.status.set($localize`:@@collectionArchivedStatus:Collection archived.`);
+          this.loadCollections(selected.id);
+        },
+        error: (reason: unknown) => {
+          const messages: Record<string, string> = {
+            COLLECTION_DEFAULT_ARCHIVE_FORBIDDEN: $localize`:@@defaultCollectionArchiveError:The default collection cannot be archived. Choose another active default first.`,
+          };
+          this.error.set(
+            messages[this.collectionErrorCode(reason) ?? ''] ??
+              $localize`:@@archiveCollectionError:Could not archive the collection.`,
+          );
+        },
+      });
   }
 
   protected restoreCollection(): void {
     const selected = this.selected();
-    if (!selected?.archived_at) return;
-    this.api.restoreCollection(selected.id).subscribe({
-      next: () => this.loadCollections(selected.id),
-      error: () =>
-        this.error.set($localize`:@@restoreCollectionError:Could not restore the collection.`),
-    });
+    if (!selected?.archived_at || !this.beginCollectionMutation('restore')) return;
+    this.api
+      .restoreCollection(selected.id)
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: () => {
+          this.status.set($localize`:@@collectionRestoredStatus:Collection restored.`);
+          this.loadCollections(selected.id);
+        },
+        error: () =>
+          this.error.set($localize`:@@restoreCollectionError:Could not restore the collection.`),
+      });
   }
 
   protected saveCollection(): void {
     const name = this.collectionEditName.trim();
-    if (!name || !this.selectedId()) return;
+    const selectedId = this.selectedId();
+    if (!name || !selectedId || !this.beginCollectionMutation('update')) return;
     this.api
-      .updateCollection(this.selectedId(), {
+      .updateCollection(selectedId, {
         name,
         description: this.collectionEditDescription.trim() || null,
       })
-      .subscribe(() => this.loadCollections(this.selectedId()));
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: () => {
+          this.status.set($localize`:@@collectionUpdatedStatus:Collection details saved.`);
+          this.loadCollections(selectedId);
+        },
+        error: () =>
+          this.error.set($localize`:@@collectionUpdateError:Could not save collection details.`),
+      });
   }
 
   protected deleteCollection(): void {
     const selected = this.selected();
     if (!selected || selected.is_default) return;
-    const message = $localize`:@@deleteCollectionConfirm:Delete this empty collection? Collection settings will also be removed. This cannot be undone.`;
+    const message = $localize`:@@deleteCollectionConfirm:Permanently delete this collection? Deletion succeeds only if no items or transfer history reference it. This cannot be undone.`;
     if (!globalThis.confirm(message)) return;
+    if (!this.beginCollectionMutation('delete')) return;
+    this.api
+      .deleteCollection(selected.id)
+      .pipe(finalize(() => this.collectionMutation.set(null)))
+      .subscribe({
+        next: () => {
+          this.showSettings.set(false);
+          this.status.set($localize`:@@collectionDeletedStatus:Collection deleted.`);
+          this.loadCollections();
+        },
+        error: (reason: unknown) => {
+          const messages: Record<string, string> = {
+            COLLECTION_DEFAULT_DELETE_FORBIDDEN: $localize`:@@defaultCollectionDeleteError:The default collection cannot be deleted. Choose another default first.`,
+            COLLECTION_NOT_EMPTY: $localize`:@@nonEmptyCollectionDeleteError:This collection still contains items, including former, archived or recently deleted items. Remove those items first.`,
+            COLLECTION_TRANSFER_HISTORY_EXISTS: $localize`:@@collectionTransferHistoryDeleteError:This collection is referenced by import or export history and cannot be permanently deleted.`,
+          };
+          this.error.set(
+            messages[this.collectionErrorCode(reason) ?? ''] ??
+              $localize`:@@collectionDeleteError:Could not delete the collection.`,
+          );
+        },
+      });
+  }
+
+  protected toggleCollectionForm(): void {
+    if (this.collectionMutation()) return;
+    this.clearCollectionFeedback();
+    if (this.showCollectionForm()) {
+      this.cancelNewCollection();
+      return;
+    }
+    this.resetNewCollectionForm();
+    this.showCollectionForm.set(true);
+    setTimeout(() => this.newCollectionNameInput?.nativeElement.focus());
+  }
+
+  protected cancelNewCollection(): void {
+    this.showCollectionForm.set(false);
+    this.resetNewCollectionForm();
+  }
+
+  protected toggleSettings(): void {
+    if (!this.selected() || this.collectionMutation()) return;
+    this.clearCollectionFeedback();
+    if (this.showSettings()) {
+      this.cancelCollectionEdit();
+      return;
+    }
+    this.resetCollectionDraft(this.selected());
+    this.showSettings.set(true);
+  }
+
+  protected cancelCollectionEdit(): void {
+    this.resetCollectionDraft(this.selected());
+    this.showSettings.set(false);
+  }
+
+  private beginCollectionMutation(
+    mutation: 'create' | 'update' | 'default' | 'archive' | 'restore' | 'delete',
+  ): boolean {
+    if (this.collectionMutation()) return false;
+    this.clearCollectionFeedback();
+    this.collectionMutation.set(mutation);
+    return true;
+  }
+
+  private clearCollectionFeedback(): void {
     this.error.set('');
-    this.api.deleteCollection(selected.id).subscribe({
-      next: () => {
-        this.showSettings.set(false);
-        this.loadCollections();
-      },
-      error: (reason: unknown) => {
-        const code = reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
-        const messages: Record<string, string> = {
-          COLLECTION_DEFAULT_DELETE_FORBIDDEN: $localize`:@@defaultCollectionDeleteError:The default collection cannot be deleted. Choose another default first.`,
-          COLLECTION_NOT_EMPTY: $localize`:@@nonEmptyCollectionDeleteError:This collection still contains items, including former, archived or recently deleted items. Remove those items first.`,
-          COLLECTION_TRANSFER_HISTORY_EXISTS: $localize`:@@collectionTransferHistoryDeleteError:This collection is referenced by import or export history and cannot be permanently deleted.`,
-        };
-        this.error.set(
-          messages[code] ?? $localize`:@@collectionDeleteError:Could not delete the collection.`,
-        );
-      },
-    });
+    this.status.set('');
+  }
+
+  private resetNewCollectionForm(): void {
+    this.newCollectionName = '';
+    this.newCollectionDescription = '';
+  }
+
+  private resetCollectionDraft(collection?: CollectionSummary): void {
+    this.collectionEditName = collection?.name ?? '';
+    this.collectionEditDescription = collection?.description ?? '';
+  }
+
+  private collectionErrorCode(reason: unknown): string | undefined {
+    return reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
   }
 
   protected move(item: CollectionItem): void {

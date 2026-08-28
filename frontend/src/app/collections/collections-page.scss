@@ -86,6 +86,28 @@ app-collections-page {
     flex-wrap: wrap;
     gap: 0.6rem;
   }
+  .collection-form {
+    align-items: stretch;
+    display: grid;
+    max-width: 42rem;
+  }
+  .collection-form textarea {
+    min-width: 0;
+    width: 100%;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .operation-status {
+    color: var(--smc-muted);
+    margin: 0;
+  }
+  .collection-state {
+    color: var(--smc-green-700);
+    font-weight: 800;
+  }
   .collection-bar select {
     min-width: 14rem;
   }

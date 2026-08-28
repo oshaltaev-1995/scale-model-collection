@@ -26,11 +26,11 @@ State is derived rather than persisted as a redundant enum:
 
 ```text
 active      fulfilled_at NULL and dismissed_at NULL
-fulfilled   fulfilled_at and fulfilled_collection_item_id both present
+fulfilled   fulfilled_at present; item link present until that physical item is finally purged
 dismissed   fulfilled_at NULL and dismissed_at present
 ```
 
-Database constraints require fulfilment timestamp/link together, forbid simultaneous fulfilment/dismissal, and allow each resulting `CollectionItem` to fulfil at most one Wishlist entry. Dismissal means “no longer wanted” and can be reactivated. Fulfilled entries remain as private provenance and cannot be edited, reactivated, or manually removed through the Phase 5 API.
+Database constraints require a fulfilment timestamp whenever a direct item link exists, forbid simultaneous fulfilment/dismissal, and allow each resulting `CollectionItem` to fulfil at most one Wishlist entry. Dismissal means “no longer wanted” and can be reactivated. Fulfilled entries remain as private provenance and cannot be edited, reactivated, or manually removed through the Phase 5 API. After final physical-item purge, PostgreSQL clears the direct link but retains `fulfilled_at`, so the entry remains fulfilled.
 
 An incorrect fulfilment is not undone by silently deleting or orphaning its `CollectionItem`. The user must first resolve/archive/delete that owned record through existing item rules; a future reviewed correction command may then reopen the Wishlist entry. Phase 5 returns a conflict rather than inventing an unsafe shortcut.
 
@@ -56,7 +56,7 @@ lock owner-scoped active WishlistItem
 
 Any failure rolls back the new item, acquisition, fulfilment link, and audit record. A forced acquisition-insert failure is covered by a real PostgreSQL rollback test.
 
-The Wishlist row lock serialises concurrent conversions. A repeated/double-click/network-retry request returns the existing linked item with `already_fulfilled = true`; it never creates another physical item. The one-result constraint provides an additional persistence safeguard.
+The Wishlist row lock serialises concurrent conversions. A repeated/double-click/network-retry request returns the existing linked item with `already_fulfilled = true`; it never creates another physical item. If that linked item was later permanently purged, conversion returns a conflict and still does not reopen the entry or create a second item. The one-result constraint provides an additional persistence safeguard.
 
 The user chooses `holding_role = collection | duplicate` at conversion; `collection` is the default. Both create an owned item directly, without a later role-change workaround.
 

@@ -22,8 +22,8 @@ from scale_model_collection.database import Database
 from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
-from scale_model_collection.models import BackgroundJob, Media
-from scale_model_collection.security import decrypt_job_payload
+from scale_model_collection.models import BackgroundJob, CollectionItem, Media, WishlistItem
+from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import (
     ObjectMetadata,
     ReadGrant,
@@ -492,13 +492,130 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
         "precision": "exact_day",
         "display_text": "23 August 2026",
     }
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    category = await client.post(
+        f"/api/v1/collections/{collection_id}/categories",
+        headers=headers,
+        json={"name": "Purge category", "sort_order": 0},
+    )
+    definition = await client.post(
+        f"/api/v1/collections/{collection_id}/characteristics",
+        headers=headers,
+        json={"name": "Purge characteristic", "value_type": "text", "sort_order": 0},
+    )
+    assert category.status_code == definition.status_code == 201
+    assert (
+        await client.patch(
+            f"/api/v1/items/{item_id}",
+            headers=headers,
+            json={"category_id": category.json()["id"]},
+        )
+    ).status_code == 200
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/characteristics",
+            headers=headers,
+            json={
+                "values": [
+                    {"definition_id": definition.json()["id"], "value": "Unicode — значение"}
+                ]
+            },
+        )
+    ).status_code == 200
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/acquisition",
+            headers=headers,
+            json={
+                "acquisition_type": "purchase",
+                "date": historical_date,
+                "price": "12.3400",
+                "currency": "EUR",
+                "notes": "Private acquisition — preserve until purge",
+            },
+        )
+    ).status_code == 200
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/packaging",
+            headers=headers,
+            json={
+                "status": "present",
+                "acquired_date": historical_date,
+                "acquisition_price": "1.0000",
+                "currency": "USD",
+                "notes": "Packaging history",
+            },
+        )
+    ).status_code == 200
+    valuation = await client.post(
+        f"/api/v1/items/{item_id}/valuations",
+        headers=headers,
+        json={"date": historical_date, "amount": "100.0000", "currency": "EUR"},
+    )
+    assert valuation.status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/valuations/{valuation.json()['id']}/correct",
+            headers=headers,
+            json={
+                "date": historical_date,
+                "amount": "110.0000",
+                "currency": "EUR",
+                "reason": "Corrected estimate",
+            },
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/custom-events",
+            headers=headers,
+            json={
+                "event_type": "note",
+                "date": historical_date,
+                "title": "Full aggregate purge",
+                "notes": "Private event",
+            },
+        )
+    ).status_code == 201
+    first_disposition = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={"kind": "gift", "date": historical_date, "confirmed": True},
+    )
+    assert first_disposition.status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/dispositions/{first_disposition.json()['id']}/void",
+            headers=headers,
+            json={"reason": "Corrected disposition", "confirmed": True},
+        )
+    ).status_code == 200
     assert (
         await client.post(
             f"/api/v1/items/{item_id}/disposition",
             headers=headers,
-            json={"kind": "gift", "date": historical_date, "confirmed": True},
+            json={
+                "kind": "gift",
+                "date": historical_date,
+                "correction_of_id": first_disposition.json()["id"],
+                "confirmed": True,
+            },
         )
     ).status_code == 201
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, UUID(item_id))
+        assert item is not None
+        wishlist = WishlistItem(
+            user_id=item.owner_user_id,
+            name="Fulfilled full aggregate",
+            priority="normal",
+            fulfilled_at=utcnow(),
+            fulfilled_collection_item_id=item.id,
+        )
+        session.add(wishlist)
+        await session.flush()
+        wishlist_id = wishlist.id
     assert (
         await client.post(
             f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
@@ -573,6 +690,30 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
     assert await worker.run_once() is True
     async with database.sessions() as session:
         assert await session.get(Media, UUID(media_id)) is None
+        assert await session.get(CollectionItem, UUID(item_id)) is None
+        wishlist = await session.get(WishlistItem, wishlist_id)
+        assert wishlist is not None
+        assert wishlist.fulfilled_at is not None
+        assert wishlist.fulfilled_collection_item_id is None
+        for table in (
+            "acquisitions",
+            "packaging_records",
+            "valuations",
+            "dispositions",
+            "custom_events",
+            "item_characteristic_values",
+            "media",
+        ):
+            assert (
+                await session.scalar(
+                    text(  # table names are fixed fixtures
+                        f"SELECT count(*) FROM {table} WHERE collection_item_id = :item_id"  # noqa: S608
+                    ),
+                    {"item_id": item_id},
+                )
+                == 0
+            )
+        assert await session.scalar(text("SELECT count(*) FROM media_derivatives")) == 0
     assert not failing_storage.objects
 
 

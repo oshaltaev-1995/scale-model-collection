@@ -47,6 +47,12 @@ Normal delete is available only for an archived terminal item. It sets `deleted_
 
 The worker decrypts the minimal owner/item/deletion-generation payload, locks that exact owner-scoped item, and purges only when the generation still matches and the deadline has arrived. Restored, replaced, early, or already-purged work is retry-safe. Existing queue claim, renewable lease, fencing, retry/backoff, and terminal-dead semantics remain authoritative.
 
+Platform P2.3a verified the final purge against the complete item aggregate, including history,
+characteristics, private media/derivatives, and Wishlist fulfilment. The aggregate is removed after
+durable media cleanup; a fulfilled Wishlist row survives with its timestamp intact and its direct
+item link set to `NULL`. The same package database-enforced the existing historical-date shapes for
+valuations, dispositions, and custom events without changing their semantics.
+
 ## Timeline and Custom Events
 
 `CustomEvent` supports restoration, repair, discovered defect, replaced part, provenance, collector note, and other collector-specific history. It has the shared historical date plus optional title/notes. Edit updates that source; remove retains a void marker rather than creating a second business authority.

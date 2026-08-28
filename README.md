@@ -138,6 +138,10 @@ The collector-facing UX package migration `20260827_0008` adds only export outpu
 metadata so the existing durable export job can produce either the complete portable backup or a
 readable EN/RU workbook. See
 [`docs/PRODUCT_UX_SIMPLIFICATION.md`](docs/PRODUCT_UX_SIMPLIFICATION.md).
+Platform P2.1 migration `20260828_0009` completes the reconciled Collection-domain constraints.
+Platform P2.3a migration `20260828_0010` preserves fulfilled Wishlist provenance through final item
+purge and database-enforces the existing historical-date and Acquisition/Packaging currency
+shapes. See [`docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md`](docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md).
 
 ## Repository map
 

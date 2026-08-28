@@ -205,8 +205,17 @@ Status: complete. The reconciled frontend behavior and verification boundary are
 
 Reconcile the physical-item aggregate, including genuine historical-model limitations. Preserve
 stable physical-item identity, `holding_role`, lifecycle/archive separation, and optional future
-catalogue linkage. Cross-collection movement remains blocked until taxonomy-transfer semantics are
-approved.
+catalogue linkage.
+
+P2.3a — lifecycle and persistence integrity — is complete. It preserves fulfilled Wishlist state
+after final physical-item purge, enforces the existing historical-date and Acquisition/Packaging
+currency shapes in PostgreSQL, and records the safe boundary for a future same-owner collection
+move. That move remains unimplemented: no name-based taxonomy mapping or silent metadata clearing
+is allowed, and incompatible collection-scoped metadata must produce an explicit conflict.
+
+P2.3b — historical semantic reconciliation — remains outstanding. Packaging history/cardinality
+and any additional disposition semantics belong there and were not changed by P2.3a. See
+`PLATFORM_P2_3A_ITEM_PERSISTENCE.md`.
 
 ## P2.4 — Item create/edit UX
 

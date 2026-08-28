@@ -4,6 +4,7 @@ import asyncio
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from urllib.parse import parse_qs, urlparse
+from uuid import UUID
 
 import pytest
 from fastapi import FastAPI
@@ -14,11 +15,21 @@ from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
+from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
+from scale_model_collection.jobs import Worker
 from scale_model_collection.models import Acquisition, BackgroundJob, CollectionItem, WishlistItem
 from scale_model_collection.security import decrypt_job_payload, utcnow
 
 ORIGIN = "http://testserver"
+
+
+class NoEmail:
+    async def send_verification_email(self, _command: EmailCommand) -> str:
+        return "verification-not-used"
+
+    async def send_password_reset_email(self, _command: EmailCommand) -> str:
+        return "reset-not-used"
 
 
 def _database_url() -> str:
@@ -425,6 +436,83 @@ async def test_conversion_mapping_targets_roles_acquisition_idempotency_and_conc
     )
     assert explicitly_converted.status_code == 200
     assert explicitly_converted.json()["collection_item"]["collection_id"] == second_id
+
+
+@pytest.mark.integration
+async def test_fulfilled_wishlist_survives_permanent_collection_item_purge(
+    phase5_context: tuple[AsyncClient, Database, Settings, FastAPI],
+) -> None:
+    client, database, settings, _app = phase5_context
+    headers = await _register_verify_login(
+        client, database, settings, email="wishlist-purge@example.com"
+    )
+    wanted = await client.post(
+        "/api/v1/wishlist", headers=headers, json={"name": "Fulfilled then purged"}
+    )
+    wishlist_id = wanted.json()["id"]
+    converted = await client.post(
+        f"/api/v1/wishlist/{wishlist_id}/convert", headers=headers, json={}
+    )
+    assert converted.status_code == 200
+    item_id = converted.json()["collection_item"]["id"]
+    fulfilled_at = converted.json()["wishlist"]["fulfilled_at"]
+    historical_date = {
+        "start": "2026-08-28",
+        "end": None,
+        "precision": "exact_day",
+        "display_text": "28 August 2026",
+    }
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "gift", "date": historical_date, "confirmed": True},
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/archive", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/soft-delete", headers=headers, json={"confirmed": True}
+        )
+    ).status_code == 200
+
+    async with database.sessions.begin() as session:
+        await session.execute(
+            text(
+                "UPDATE collection_items SET purge_after = clock_timestamp() - interval '1 second' "
+                "WHERE id = :item_id"
+            ),
+            {"item_id": item_id},
+        )
+        await session.execute(
+            text(
+                "UPDATE background_jobs SET run_after = clock_timestamp() "
+                "WHERE kind = 'purge_collection_item'"
+            )
+        )
+
+    worker = Worker(database.sessions, settings, NoEmail())
+    for _ in range(10):
+        await worker.run_once()
+        async with database.sessions() as session:
+            if await session.get(CollectionItem, UUID(item_id)) is None:
+                break
+    else:
+        raise AssertionError("CollectionItem purge did not complete")
+
+    fulfilled_view = await client.get("/api/v1/wishlist", params={"state": "fulfilled"})
+    assert fulfilled_view.status_code == 200
+    survivor = next(row for row in fulfilled_view.json()["items"] if row["id"] == wishlist_id)
+    assert survivor["state"] == "fulfilled"
+    assert survivor["fulfilled_at"] == fulfilled_at
+    assert survivor["fulfilled_collection_item_id"] is None
+    assert (
+        await client.post(f"/api/v1/wishlist/{wishlist_id}/convert", headers=headers, json={})
+    ).status_code == 409
 
 
 @pytest.mark.integration

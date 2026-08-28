@@ -130,6 +130,38 @@ class ExportStatus(StrEnum):
     EXPIRED = "expired"
 
 
+def _historical_date_shape(prefix: str, *, optional: bool) -> str:
+    """Return the PostgreSQL shape invariant used by every historical date."""
+
+    start = f"{prefix}_start"
+    end = f"{prefix}_end"
+    precision = f"{prefix}_precision"
+    display = f"{prefix}_display_text"
+    shapes = (
+        f"({precision} = 'unknown' AND {start} IS NULL AND {end} IS NULL) OR "
+        f"({precision} = 'exact_day' AND {start} IS NOT NULL "
+        f"AND ({end} IS NULL OR {end} = {start})) OR "
+        f"({precision} = 'month' AND {start} IS NOT NULL "
+        f"AND EXTRACT(DAY FROM {start}) = 1 AND {end} IS NOT NULL AND {end} >= {start} "
+        f"AND {end} = (date_trunc('month', {end}) + INTERVAL '1 month' "
+        f"- INTERVAL '1 day')::date) OR "
+        f"({precision} = 'year' AND {start} IS NOT NULL "
+        f"AND EXTRACT(MONTH FROM {start}) = 1 AND EXTRACT(DAY FROM {start}) = 1 "
+        f"AND {end} = ({start} + INTERVAL '1 year' - INTERVAL '1 day')::date) OR "
+        f"({precision} = 'range' AND {start} IS NOT NULL "
+        f"AND {end} IS NOT NULL AND {end} >= {start}) OR "
+        f"({precision} = 'approximate' AND {start} IS NOT NULL "
+        f"AND ({end} IS NULL OR {end} >= {start}) "
+        f"AND {display} IS NOT NULL AND btrim({display}) <> '')"
+    )
+    if not optional:
+        return shapes
+    return (
+        f"({start} IS NULL AND {end} IS NULL AND {precision} IS NULL "
+        f"AND {display} IS NULL) OR ({precision} IS NOT NULL AND ({shapes}))"
+    )
+
+
 class TimestampMixin:
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP")
@@ -287,6 +319,10 @@ class CollectionItem(TimestampMixin, Base):
             name="ck_collection_items_production_bounds",
         ),
         CheckConstraint(
+            _historical_date_shape("production", optional=True),
+            name="ck_collection_items_production_shape",
+        ),
+        CheckConstraint(
             "archived_at IS NULL OR lifecycle_status <> 'owned'",
             name="ck_collection_items_archive_terminal",
         ),
@@ -352,7 +388,8 @@ class WishlistItem(TimestampMixin, Base):
         ForeignKeyConstraint(
             ["fulfilled_collection_item_id", "user_id"],
             ["collection_items.id", "collection_items.owner_user_id"],
-            ondelete="RESTRICT",
+            name="fk_wishlist_fulfilled_collection_item_owner",
+            ondelete="SET NULL (fulfilled_collection_item_id)",
         ),
         CheckConstraint("priority IN ('low', 'normal', 'high')", name="ck_wishlist_priority"),
         CheckConstraint("maximum_price IS NULL OR maximum_price >= 0", name="ck_wishlist_price"),
@@ -361,7 +398,7 @@ class WishlistItem(TimestampMixin, Base):
         ),
         CheckConstraint("currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_wishlist_currency"),
         CheckConstraint(
-            "(fulfilled_at IS NULL) = (fulfilled_collection_item_id IS NULL)",
+            "fulfilled_collection_item_id IS NULL OR fulfilled_at IS NOT NULL",
             name="ck_wishlist_fulfilled_link",
         ),
         CheckConstraint(
@@ -421,8 +458,15 @@ class Acquisition(TimestampMixin, Base):
             "date_end IS NULL OR date_start IS NULL OR date_end >= date_start",
             name="ck_acquisitions_date_bounds",
         ),
+        CheckConstraint(
+            _historical_date_shape("date", optional=True),
+            name="ck_acquisitions_date_shape",
+        ),
         CheckConstraint("price IS NULL OR price >= 0", name="ck_acquisitions_price"),
         CheckConstraint("(price IS NULL) = (currency IS NULL)", name="ck_acquisitions_money_pair"),
+        CheckConstraint(
+            "currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_acquisitions_currency"
+        ),
         Index(
             "ix_acquisitions_owner_date",
             "owner_user_id",
@@ -467,10 +511,17 @@ class PackagingRecord(TimestampMixin, Base):
             name="ck_packaging_date_bounds",
         ),
         CheckConstraint(
+            _historical_date_shape("acquired", optional=True),
+            name="ck_packaging_acquired_shape",
+        ),
+        CheckConstraint(
             "acquisition_price IS NULL OR acquisition_price >= 0", name="ck_packaging_price"
         ),
         CheckConstraint(
             "(acquisition_price IS NULL) = (currency IS NULL)", name="ck_packaging_money_pair"
+        ),
+        CheckConstraint(
+            "currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_packaging_currency"
         ),
     )
 
@@ -549,6 +600,10 @@ class Valuation(Base):
             name="ck_valuations_date_bounds",
         ),
         CheckConstraint(
+            _historical_date_shape("valued", optional=False),
+            name="ck_valuations_valued_shape",
+        ),
+        CheckConstraint(
             "(voided_at IS NULL AND void_reason IS NULL) OR "
             "(voided_at IS NOT NULL AND void_reason IS NOT NULL)",
             name="ck_valuations_void_state",
@@ -621,6 +676,10 @@ class Disposition(TimestampMixin, Base):
             "occurred_end IS NULL OR occurred_start IS NULL OR occurred_end >= occurred_start",
             name="ck_dispositions_date_bounds",
         ),
+        CheckConstraint(
+            _historical_date_shape("occurred", optional=False),
+            name="ck_dispositions_occurred_shape",
+        ),
         CheckConstraint("amount IS NULL OR amount >= 0", name="ck_dispositions_amount"),
         CheckConstraint("(amount IS NULL) = (currency IS NULL)", name="ck_dispositions_money_pair"),
         CheckConstraint(
@@ -689,6 +748,10 @@ class CustomEvent(TimestampMixin, Base):
         CheckConstraint(
             "occurred_end IS NULL OR occurred_start IS NULL OR occurred_end >= occurred_start",
             name="ck_custom_events_date_bounds",
+        ),
+        CheckConstraint(
+            _historical_date_shape("occurred", optional=False),
+            name="ck_custom_events_occurred_shape",
         ),
         Index("ix_custom_events_item_date", "collection_item_id", "occurred_start", "created_at"),
     )

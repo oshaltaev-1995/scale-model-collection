@@ -51,6 +51,10 @@ Rules:
 - `unknown` may have no boundary.
 - import preserves source display text and must not manufacture precision.
 
+PostgreSQL enforces the same structural shapes as the API. Optional historical dates are either a
+wholly absent four-field tuple or one complete valid shape; direct SQL cannot leave orphaned bounds,
+precision, or display text. P2.3a added this protection without rewriting existing values.
+
 Applicable concepts include production, acquisition, separately acquired packaging, disposition, valuation date when imprecise input is allowed, and custom events.
 
 ### Money
@@ -174,6 +178,11 @@ Defaults:
 Prototype identity, model manufacturer/number, series, arbitrary scale text, vehicle type, colour, article number, production date, condition, and category are optional. `description` and `private_notes` are separate and private in MVP. `private_notes` can never be included in future publication by default.
 
 `owner_user_id` is retained as an explicit tenant key even though ownership can also be reached through collection. Composite foreign keys require it to agree with the collection owner.
+
+A future move may keep this stable item ID only between collections owned by the same user. It may
+proceed only when collection-scoped category and characteristic assignments are already compatible;
+there is no automatic name-based mapping and no silent clearing. Incompatible metadata is an
+explicit conflict. No move command exists yet.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
@@ -470,7 +479,12 @@ WishlistItem
 
 Only `name` is required; all other entry fields are optional and priority defaults to `normal`. Wishlist is user scoped rather than permanently collection scoped. `target_collection_id` means preferred collection if acquired. It may be absent and must reference an owned collection when supplied; deletion of that collection clears the preference rather than corrupting Wishlist history.
 
-State is derived: active has neither fulfilment nor dismissal timestamp; fulfilled has both `fulfilled_at` and one same-owner `fulfilled_collection_item_id`; dismissed has only `dismissed_at`. Fulfilled and dismissed are mutually exclusive. Dismissed entries can reactivate. Fulfilled provenance remains and cannot be reopened or removed until its owned item is separately resolved through existing correction/archive/delete rules.
+State is derived from timestamps: active has neither fulfilment nor dismissal timestamp; fulfilled
+has `fulfilled_at`; dismissed has only `dismissed_at`. Fulfilled and dismissed are mutually
+exclusive. While the resulting physical item exists, `fulfilled_collection_item_id` is a unique
+same-owner link. Final item purge sets only that link to `NULL`; the Wishlist row and `fulfilled_at`
+remain, so the entry stays fulfilled and cannot be reopened, reconverted, or removed through the
+normal Wishlist API. Dismissed entries can reactivate.
 
 `maximum_price` is a private desired ceiling, uses exact decimal plus required currency, and is never an acquisition price. Wishlist has no media or catalogue persistence in MVP.
 
@@ -659,7 +673,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
 22. Current valuation excludes voided and superseded rows and is selected per currency.
 23. Wishlist is separate from ownership; its only required field is name and it has no lifecycle/catalogue/media dependency.
 24. Wishlist maximum price always has currency and never becomes actual acquisition price automatically.
-25. Wishlist fulfilment has exactly one same-owner linked item, is mutually exclusive with dismissal, and conversion creates at most one item under retry/concurrency.
+25. Wishlist fulfilment is mutually exclusive with dismissal and conversion creates at most one
+    same-owner linked item under retry/concurrency; final item purge may clear the link but never the
+    fulfilment timestamp or state.
 
 ## 24. Remaining Domain Decisions
 

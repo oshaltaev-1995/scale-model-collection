@@ -51,6 +51,11 @@ Production, acquisition, and separately acquired packaging dates share `start`, 
 
 Money uses exact PostgreSQL decimal values and an accompanying uppercase three-character currency. Price and currency must either both be present or both absent. Phase 2 performs no FX conversion or aggregation.
 
+Platform P2.3a later aligned PostgreSQL with the already-authoritative API shapes: all production,
+acquisition, and packaging historical-date tuples are structurally constrained, and Acquisition /
+Packaging currency is nullable or exactly three uppercase ASCII letters. Its migration preflight
+aborts on unexpected stored data and never rewrites imported values.
+
 ## Acquisition and Packaging
 
 An item has zero or one `Acquisition`, edited through an idempotent upsert. Its type is `purchase`, `gift`, `exchange`, `inheritance`, or `other`; date, seller name, source, price/currency, and notes are optional.

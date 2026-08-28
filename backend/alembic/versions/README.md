@@ -41,3 +41,7 @@ Platform P2.1 adds `20260828_0009_p2_1_collection_domain.py`. It preserves every
 collection/item identifier while backfilling persistent owner-scoped Unicode slugs, adding
 collection archive timestamps and supporting indexes, and changing import/export collection
 references from destructive cascades to restrictive history-preserving foreign keys.
+
+Platform P2.3a adds `20260828_0010_p2_3a_item_persistence.py`. It preserves every existing
+item/history identifier, allows fulfilled Wishlist provenance to survive final item purge, and
+database-enforces the canonical historical-date and Acquisition/Packaging currency shapes.

@@ -98,7 +98,11 @@ deletion:     active | soft-deleted/recoverable | purged
 
 Historical dates use `start`, `end`, `precision`, and `display_text` where appropriate. Precision codes are `exact_day`, `month`, `year`, `range`, `approximate`, and `unknown`. Imports preserve source meaning and never invent precision.
 
-Money is decimal plus currency. Queries and analytics group currencies separately; MVP has no automatic FX conversion.
+The API and PostgreSQL enforce the same canonical shape for exact-day, month, year, range,
+approximate, unknown, and wholly absent optional dates. Migration preflight rejects unexpected
+stored shapes instead of normalising imported history.
+
+Money is decimal plus currency. Queries and analytics group currencies separately; MVP has no automatic FX conversion. Acquisition and Packaging currency values are database-constrained to nullable or three uppercase ASCII letters, matching their API contract.
 
 `description` describes the item; `private_notes` contains private working history/provenance. Both are private in MVP and remain distinct in import/export.
 
@@ -124,7 +128,7 @@ Post-MVP, an item may optionally reference one `CatalogRelease`. The link is nul
 
 ### Wishlist and daily read models
 
-`WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a same-owner one-result fulfilment link. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item.
+`WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.
 
 The daily home uses existing collection counts and bounded owner-scoped PostgreSQL item search ordered from canonical timestamps. Search returns explicit collection/state context and joins the Phase 4 primary thumbnail in the same query. No recent-item table, global event log, analytics aggregate, external index, Wishlist media, or catalogue dependency is introduced. See `PHASE5_DAILY_USE_WISHLIST.md`.
 

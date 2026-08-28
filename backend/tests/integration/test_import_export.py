@@ -35,9 +35,10 @@ from scale_model_collection.models import (
     ItemCharacteristicValue,
     Media,
     PackagingRecord,
+    WishlistItem,
 )
-from scale_model_collection.portable_export import generate_export
-from scale_model_collection.security import decrypt_job_payload
+from scale_model_collection.portable_export import _snapshot, generate_export
+from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectMetadata, ReadGrant, StorageNotFound, UploadGrant
 from scale_model_collection.xlsx_import import WorkbookRejected
 
@@ -423,10 +424,31 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
                 upload_expires_at=datetime.now(UTC) + timedelta(hours=1),
             )
         )
+        fulfilled_without_item = WishlistItem(
+            user_id=owner_item.owner_user_id,
+            name="Fulfilled item already purged",
+            priority="normal",
+            fulfilled_at=utcnow(),
+            fulfilled_collection_item_id=None,
+            notes="Fulfilment provenance survives without the physical item link",
+        )
+        session.add(fulfilled_without_item)
+        await session.flush()
+        fulfilled_without_item_id = fulfilled_without_item.id
 
     export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
     assert export.status_code == 201
     export_id = export.json()["id"]
+    tables, *_snapshot_metadata = await _snapshot(
+        database.sessions,
+        export_id=UUID(export_id),
+        owner_user_id=owner_item.owner_user_id,
+    )
+    exported_wishlist = next(
+        row for row in tables["Wishlist"] if row["id"] == str(fulfilled_without_item_id)
+    )
+    assert exported_wishlist["fulfilled_at"] is not None
+    assert exported_wishlist["fulfilled_collection_item_id"] is None
     assert (
         await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
         == "ready"

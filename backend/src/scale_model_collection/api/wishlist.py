@@ -421,6 +421,8 @@ async def convert_wishlist_item(
         row = await _owned_wishlist(
             session, owner_user_id=auth.user.id, wishlist_id=wishlist_id, lock=True
         )
+        if row.fulfilled_at is not None and row.fulfilled_collection_item_id is None:
+            raise auth_error("WISHLIST_FULFILLED_ITEM_PURGED", status.HTTP_409_CONFLICT)
         if row.fulfilled_at is not None and row.fulfilled_collection_item_id is not None:
             item = (
                 await session.execute(

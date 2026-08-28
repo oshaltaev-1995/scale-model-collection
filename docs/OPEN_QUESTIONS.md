@@ -56,24 +56,21 @@ This does not block an invite-only private beta. It blocks public/commercial lau
 
 ## OQ-DOM1 — How should an existing item move between collections?
 
-### Decisions still required
+### Decision recorded for future implementation
 
 Collection categories and custom-characteristic definitions are scoped independently to each collection. Moving an existing physical item therefore needs an explicit policy for a source category and characteristic values that have no identical target definition.
 
-Options include:
-
-1. require the user to map or clear incompatible category/characteristic values before the move;
-2. preserve unmatched values as a reviewed transfer snapshot until the user maps them;
-3. allow only items without collection-scoped assignments to move initially.
+Movement is same-owner only and keeps the existing physical-item identity. Initial safe behavior has
+no automatic name-based mapping and no silent clearing. A move can proceed only when scoped
+category/characteristic assignments are already compatible; incompatible metadata produces an
+explicit conflict.
 
 ### Why it matters
 
 Silently dropping, relabelling, or assigning values across unrelated collection taxonomies would corrupt collector data. Creating a new `CollectionItem` would also misrepresent the same physical ownership episode.
 
-### Recommendation, not a decision
-
-Prefer an explicit preview that maps compatible definitions and requires confirmation for every unmatched value. Keep the same item and ownership episode. Do not infer compatibility from matching display labels alone.
-
 ### Gate
 
-This does not block Phase 8 or existing collection/Wishlist/import workflows. It blocks a future cross-collection move feature and remains outside the implemented MVP flows until approved.
+The product decision is complete, but the move API/service/UI remain deferred. This does not block
+current collection/Wishlist/import workflows or P2.3a closure. A later implementation must enforce
+the conflict boundary server-side and must not infer compatibility from matching display labels.

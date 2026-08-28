@@ -39,6 +39,7 @@ from scale_model_collection.models import (
 from scale_model_collection.portable_export import generate_export
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectMetadata, ReadGrant, StorageNotFound, UploadGrant
+from scale_model_collection.xlsx_import import WorkbookRejected
 
 ORIGIN = "http://testserver"
 
@@ -217,6 +218,76 @@ async def _run_until(
         if current in states:
             return str(current)
     raise AssertionError("background transfer did not settle")
+
+
+@pytest.mark.integration
+async def test_archived_collection_rejects_import_but_remains_exportable(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = phase6_context
+    headers = await _register_login(client, database, settings, "archived-transfer@example.com")
+    collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Archived records"}
+    )
+    collection_id = collection.json()["id"]
+    pending_import = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "before-archive.xlsx"},
+    )
+    assert pending_import.status_code == 201
+    assert (
+        await client.post(f"/api/v1/collections/{collection_id}/archive", headers=headers, json={})
+    ).status_code == 200
+
+    rejected_import = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "archived.xlsx"},
+    )
+    assert rejected_import.status_code == 409
+    assert rejected_import.json()["detail"]["code"] == "COLLECTION_ARCHIVED_TARGET_FORBIDDEN"
+
+    snapshot = b"archived-target-snapshot"
+    async with database.sessions() as session:
+        row = await session.get(ImportJob, UUID(pending_import.json()["job"]["id"]))
+        assert row is not None
+        row.status = "applying"
+        row.approved_at = datetime.now(UTC)
+        row.approved_snapshot_hash = snapshot
+        row.result_summary_json = {"preview_hash": snapshot.hex()}
+        await session.commit()
+        owner_id = row.owner_user_id
+        import_id = row.id
+    with pytest.raises(WorkbookRejected, match="IMPORT_TARGET_COLLECTION_INVALID"):
+        async with database.sessions.begin() as session:
+            await apply_import_snapshot(
+                session,
+                import_id=import_id,
+                owner_user_id=owner_id,
+                expected_snapshot_hash=snapshot,
+            )
+
+    export = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "collection", "collection_id": collection_id},
+    )
+    assert export.status_code == 201
+
+    racing = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Import/delete race"}
+    )
+    racing_id = racing.json()["id"]
+    created, deleted = await asyncio.gather(
+        client.post(
+            "/api/v1/imports",
+            headers=headers,
+            json={"target_collection_id": racing_id, "filename": "race.xlsx"},
+        ),
+        client.delete(f"/api/v1/collections/{racing_id}", headers=headers),
+    )
+    assert (created.status_code, deleted.status_code) in {(201, 409), (404, 204)}
 
 
 @pytest.mark.integration

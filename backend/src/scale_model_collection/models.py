@@ -174,11 +174,18 @@ class Collection(TimestampMixin, Base):
     __tablename__ = "collections"
     __table_args__ = (
         UniqueConstraint("id", "owner_user_id", name="uq_collections_id_owner"),
+        UniqueConstraint("owner_user_id", "slug", name="uq_collections_owner_slug"),
         Index(
             "uq_collections_one_default_per_owner",
             "owner_user_id",
             unique=True,
             postgresql_where=text("is_default"),
+        ),
+        Index(
+            "ix_collections_owner_archived_created",
+            "owner_user_id",
+            "archived_at",
+            "created_at",
         ),
     )
 
@@ -187,8 +194,10 @@ class Collection(TimestampMixin, Base):
         PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
+    slug: Mapped[str] = mapped_column(String(160), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
     is_default: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class CollectionCategory(TimestampMixin, Base):
@@ -805,7 +814,8 @@ class ImportJob(TimestampMixin, Base):
         ForeignKeyConstraint(
             ["target_collection_id", "owner_user_id"],
             ["collections.id", "collections.owner_user_id"],
-            ondelete="CASCADE",
+            name="fk_import_jobs_collection_owner",
+            ondelete="RESTRICT",
         ),
         CheckConstraint(
             "status IN ('awaiting_upload', 'uploaded', 'parsing', 'mapping_required', "
@@ -816,6 +826,7 @@ class ImportJob(TimestampMixin, Base):
         CheckConstraint("header_row IS NULL OR header_row > 0", name="ck_import_header_row"),
         CheckConstraint("mapping_revision >= 0", name="ck_import_mapping_revision"),
         Index("ix_import_jobs_owner_created", "owner_user_id", "created_at"),
+        Index("ix_import_jobs_target_collection", "target_collection_id"),
         Index("ix_import_jobs_expiry", "source_expires_at", "status"),
     )
 
@@ -892,7 +903,8 @@ class ExportJob(TimestampMixin, Base):
         ForeignKeyConstraint(
             ["collection_id", "owner_user_id"],
             ["collections.id", "collections.owner_user_id"],
-            ondelete="CASCADE",
+            name="fk_export_jobs_collection_owner",
+            ondelete="RESTRICT",
         ),
         CheckConstraint("scope IN ('all', 'collection')", name="ck_export_jobs_scope"),
         CheckConstraint(
@@ -911,6 +923,7 @@ class ExportJob(TimestampMixin, Base):
         ),
         CheckConstraint("byte_size IS NULL OR byte_size > 0", name="ck_export_jobs_size"),
         Index("ix_export_jobs_owner_created", "owner_user_id", "created_at"),
+        Index("ix_export_jobs_collection", "collection_id"),
         Index("ix_export_jobs_expiry", "expires_at", "status"),
     )
 

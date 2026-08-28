@@ -145,6 +145,28 @@ async def test_wishlist_crud_states_money_filters_search_and_tenant_isolation(
     assert rich.json()["currency"] == "EUR"
     assert rich.json()["maximum_price"] == "125.50"
 
+    disposable_collection = await owner.post(
+        "/api/v1/collections", headers=headers, json={"name": "Temporary Wishlist target"}
+    )
+    disposable_wishlist = await owner.post(
+        "/api/v1/wishlist",
+        headers=headers,
+        json={
+            "name": "Target can disappear",
+            "target_collection_id": disposable_collection.json()["id"],
+        },
+    )
+    assert (
+        await owner.delete(
+            f"/api/v1/collections/{disposable_collection.json()['id']}", headers=headers
+        )
+    ).status_code == 204
+    cleared = await owner.get(f"/api/v1/wishlist/{disposable_wishlist.json()['id']}")
+    assert cleared.json()["target_collection_id"] is None
+    assert (
+        await owner.delete(f"/api/v1/wishlist/{disposable_wishlist.json()['id']}", headers=headers)
+    ).status_code == 204
+
     invalid_money = await owner.patch(
         f"/api/v1/wishlist/{rich_id}", headers=headers, json={"maximum_price": "90"}
     )
@@ -358,6 +380,40 @@ async def test_conversion_mapping_targets_roles_acquisition_idempotency_and_conc
                 .where(Acquisition.collection_item_id == converted.json()["collection_item"]["id"])
             )
         ) == 0
+
+    archived_target = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Archived target"}
+    )
+    archived_target_id = archived_target.json()["id"]
+    archive_preference = await client.post(
+        "/api/v1/wishlist",
+        headers=headers,
+        json={"name": "Falls back safely", "target_collection_id": archived_target_id},
+    )
+    assert (
+        await client.post(
+            f"/api/v1/collections/{archived_target_id}/archive", headers=headers, json={}
+        )
+    ).status_code == 200
+    rejected_create = await client.post(
+        "/api/v1/wishlist",
+        headers=headers,
+        json={"name": "Rejected preference", "target_collection_id": archived_target_id},
+    )
+    assert rejected_create.status_code == 409
+    rejected_explicit = await client.post(
+        f"/api/v1/wishlist/{archive_preference.json()['id']}/convert",
+        headers=headers,
+        json={"target_collection_id": archived_target_id},
+    )
+    assert rejected_explicit.status_code == 409
+    fallback_conversion = await client.post(
+        f"/api/v1/wishlist/{archive_preference.json()['id']}/convert",
+        headers=headers,
+        json={},
+    )
+    assert fallback_conversion.status_code == 200
+    assert fallback_conversion.json()["collection_item"]["collection_id"] == default_id
 
     explicit_target = await client.post(
         "/api/v1/wishlist", headers=headers, json={"name": "Explicit target"}

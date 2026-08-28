@@ -8,6 +8,8 @@ import {
   CharacteristicDefinition,
   CollectionService,
   CollectionSummary,
+  activeCollectionChoices,
+  actualDefaultCollection,
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
 import {
@@ -73,14 +75,23 @@ export class TransfersPage implements OnInit {
     this.collectionsApi.listCollections().subscribe({
       next: (rows) => {
         this.collections.set(rows);
-        const preferred = rows.find((row) => row.is_default) ?? rows[0];
+        const preferred = actualDefaultCollection(rows);
         this.targetCollectionId ||= preferred?.id ?? '';
         this.exportCollectionId ||= preferred?.id ?? '';
+        if (!preferred) {
+          this.error.set(
+            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+          );
+        }
       },
       error: () =>
         this.error.set($localize`:@@transferCollectionsError:Could not load collections.`),
     });
     this.reloadJobs();
+  }
+
+  protected activeCollections(): CollectionSummary[] {
+    return activeCollectionChoices(this.collections());
   }
 
   protected reloadJobs(): void {

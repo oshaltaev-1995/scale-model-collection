@@ -180,206 +180,89 @@ Turn the current collection application into a stable collection-core module tha
 
 This phase starts with an audit.
 
-## P2.1 — Collection domain reconciliation audit
+## Canonical Phase 2 package taxonomy
 
-Create a formal matrix comparing the Master Roadmap requirements with the existing repository.
+This is the execution taxonomy for Platform Phase 2. It supersedes the earlier package breakdown
+that grouped mature implementation areas differently. Reconciliation remains mandatory before each
+package so already-correct functionality is preserved.
 
-For every requirement classify:
+## P2.1 — Collection domain audit and completion
 
-- `COMPLETE`
-- `PARTIAL`
-- `MISSING`
-- `CONFLICT`
-- `DEFERRED BY DESIGN`
+Reconcile the mature `Collection` implementation, then close only genuine gaps in collection
+identity, ownership, default behavior, stable owner-scoped slugs, archive/restore, safe permanent
+deletion, active inbound targets, authorization, migrations, tests, and private/public projection
+boundaries. `CollectionItem` and historical-entity redesign remain outside this package.
 
-Audit at minimum:
+## P2.2 — Collection management UI
 
-- User
-- Collection
-- CollectionItem
-- holding role
-- lifecycle
-- archive/delete
-- acquisition
-- packaging
-- valuation
-- disposition
-- custom events
-- custom categories
-- characteristics
-- photos
-- wishlist
-- import/export
-- analytics
-- ownership/privacy assumptions
+Complete only remaining collection-management interaction gaps using the frozen Collector Cabinet
+visual baseline. Do not reopen completed product-UX or visual-design decisions.
 
-Deliverable:
+## P2.3 — CollectionItem domain completion
 
-`docs/PLATFORM_P2_RECONCILIATION.md`
+Reconcile the physical-item aggregate, including genuine historical-model limitations. Preserve
+stable physical-item identity, `holding_role`, lifecycle/archive separation, and optional future
+catalogue linkage. Cross-collection movement remains blocked until taxonomy-transfer semantics are
+approved.
 
-No implementation until this audit is reviewed.
+## P2.4 — Item create/edit UX
 
-## P2.2 — Stable physical-item identity model
+Reconcile existing Quick Add and detailed edit workflows; close only demonstrated usability or
+contract gaps while keeping common collector input restrained.
 
-Confirm that `CollectionItem` remains the authoritative representation of one physical collectible / ownership episode.
+## P2.5 — Item detail/history timeline
 
-Requirements:
+Reconcile the existing detail view and authoritative assembled timeline across acquisition,
+packaging, valuation, disposition, and custom events without duplicating domain authority.
 
-- physical item must not be replaced by future catalogue records;
-- catalogue linkage must remain optional;
-- one catalogue model may correspond to many users' physical items;
-- user-specific facts stay on `CollectionItem`;
-- acquisition/disposition/history remain ownership-specific.
+## P2.6 — Photo storage abstraction
 
-Clarify any missing identifiers or invariants only if reconciliation shows a real gap.
+Confirm that logical storage keys and provider-neutral private-object interfaces remain suitable for
+future platform media without exposing environment-specific paths.
 
-## P2.3 — Collection organization completion
+## P2.7 — Photo gallery/upload
 
-Reconcile and complete:
+Reconcile existing private upload, validation, derivatives, ordering, primary-photo, gallery, and
+deletion behavior. Private ownership photos must remain distinct from future shared catalogue media.
 
-- multiple collections;
-- default collection;
-- normal holdings;
-- duplicates/reserve/exchange stock;
-- former items;
-- archive;
-- recently deleted/recovery;
-- collection-scoped categories;
-- collection browsing;
-- table/gallery modes;
-- search/filter/sort.
+## P2.8 — Search/filter/sort
 
-Do not implement cross-collection movement until category/custom-characteristic transfer semantics are explicitly resolved.
+Reconcile current tenant-scoped search, filter, sort, table, and gallery behavior across collection,
+role, lifecycle, archive, and supported collector fields.
 
-## P2.4 — Item information model completion
+## P2.9 — Tags
 
-Audit common and advanced fields.
+Add tags only after their relationship to collection-scoped categories and custom characteristics is
+explicit. Do not introduce a duplicate organization concept without that reconciliation.
 
-Normal collector-facing information should remain restrained.
+## P2.10 — CSV/XLSX import
 
-Typical common fields:
+Extend the existing safe XLSX workflow only where reconciled requirements show a real gap, including
+CSV support if approved. Preserve preview, immutable approval, exactly-once application, and physical
+item identity.
 
-- item name;
-- model manufacturer;
-- model number;
-- scale;
-- colour;
-- production period;
-- article;
-- condition;
-- collector category;
-- description;
-- private notes.
+## P2.11 — Export + portable backup
 
-Advanced fields may include:
+Reconcile the existing readable XLSX and portable ZIP backup implementations. Preserve multiple
+collections, original accepted photos, versioned manifests, private data, and source history.
 
-- prototype brand;
-- prototype model;
-- series;
-- vehicle type;
-- custom characteristics.
+## P2.12 — Personal dashboard/analytics
 
-Do not add fields solely because they are common in generic catalogues.
+Reconcile private canonical analytics and daily-use summaries. Never silently combine currencies or
+turn personal metrics into public rankings.
 
-## P2.5 — Ownership/history completion
+## P2.13 — Mobile/responsive/accessibility pass
 
-Ensure the existing authoritative timeline remains coherent across:
+Validate existing responsive and accessible behavior at representative phone, tablet, and desktop
+sizes without introducing a new design system.
 
-- acquisition;
-- packaging;
-- valuation;
-- disposition;
-- custom collector events.
+## P2.14 — Collection Core regression/security/docs
 
-Do not introduce a duplicated generic event table that copies authoritative domain data.
+Run the final collection-core regression and tenant-isolation pass, reconcile documentation with
+actual behavior, and verify that future catalogue/public layers can remain optional and privacy-safe.
 
-Review:
-
-- correction/void behaviour;
-- restoration of ownership after voided disposition;
-- approximate dates;
-- source display;
-- currency display;
-- history ordering.
-
-## P2.6 — Media completion
-
-Reconcile current media implementation against future platform needs.
-
-Keep:
-
-- private-by-default media;
-- originals;
-- derivatives;
-- primary photo;
-- ordering;
-- photo types;
-- per-item limits;
-- safe validation.
-
-Prepare interfaces so future catalogue/public-profile media can be added without conflating private ownership photos with shared catalogue media.
-
-Do not make current item photos public merely because social features are coming later.
-
-## P2.7 — Wishlist completion
-
-Confirm Wishlist remains separate from ownership.
-
-Reconcile:
-
-- active;
-- fulfilled;
-- dismissed;
-- target collection;
-- priority;
-- desired price;
-- desired condition/variant where supported;
-- transactional conversion to `CollectionItem`.
-
-Future catalogue linkage may be added later, but must not be required for Wishlist usage.
-
-## P2.8 — Import/export portability completion
-
-Confirm that collection data remains portable.
-
-Import/export must remain able to represent the physical-item model even after catalogue/social features exist.
-
-Do not make a global catalogue mandatory for importing legacy personal data.
-
-## P2.9 — Collection analytics baseline
-
-Keep analytics private and collection-oriented.
-
-Confirm canonical calculations for:
-
-- current items;
-- duplicates;
-- former items;
-- archive;
-- acquisitions;
-- spending;
-- dispositions;
-- sale proceeds;
-- composition;
-- valuations;
-- wishlist counts.
-
-Currencies must not be silently combined.
-
-This phase should not turn Analytics into a public social-ranking system.
-
-## P2.10 — Collection Core exit criteria
-
-Phase 2 is complete when:
-
-1. reconciliation is documented;
-2. all already-complete functionality is preserved;
-3. remaining genuine collection-core gaps are closed;
-4. physical-item identity is stable;
-5. catalogue linkage can later be optional;
-6. privacy boundaries are explicit;
-7. tests and docs match actual behaviour;
-8. no unnecessary reimplementation occurred.
+Platform Phase 2 is complete only when all genuine deltas found by these packages are closed, all
+already-correct behavior is preserved, and tests and documentation match the implementation.
 
 ---
 

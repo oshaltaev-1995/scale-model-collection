@@ -6,6 +6,7 @@ import {
   CollectionService,
   CollectionSummary,
   PersonalSearchResult,
+  actualDefaultCollection,
 } from '../core/collection.service';
 
 @Component({
@@ -23,7 +24,14 @@ export class HomePage implements OnInit {
 
   ngOnInit(): void {
     this.api.listCollections().subscribe({
-      next: (rows) => this.collections.set(rows),
+      next: (rows) => {
+        this.collections.set(rows);
+        if (!actualDefaultCollection(rows)) {
+          this.error.set(
+            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+          );
+        }
+      },
       error: () => this.error.set($localize`:@@dailyCollectionsError:Could not load collections.`),
     });
     this.search();
@@ -37,7 +45,7 @@ export class HomePage implements OnInit {
   }
 
   protected defaultCollection(): CollectionSummary | undefined {
-    return this.collections().find((row) => row.is_default) ?? this.collections()[0];
+    return actualDefaultCollection(this.collections());
   }
 
   protected context(result: PersonalSearchResult): string {

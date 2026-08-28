@@ -7,7 +7,13 @@
         <p>{{ selected()?.description }}</p>
       }
     </div>
-    <button class="primary" type="button" (click)="showQuickAdd.set(true)" i18n="@@quickAdd">
+    <button
+      class="primary"
+      type="button"
+      [disabled]="!selected() || !!selected()?.archived_at"
+      (click)="showQuickAdd.set(true)"
+      i18n="@@quickAdd"
+    >
       Quick Add
     </button>
   </header>
@@ -23,6 +29,7 @@
         @for (collection of collections(); track collection.id) {
           <option [value]="collection.id">
             {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+            {{ collection.archived_at ? ' — ' + archivedCollectionLabel() : '' }}
           </option>
         }
       </select>
@@ -35,7 +42,7 @@
       >
         New collection
       </button>
-      @if (selected() && !selected()?.is_default) {
+      @if (selected() && !selected()?.is_default && !selected()?.archived_at) {
         <button type="button" (click)="setDefault()" i18n="@@setDefault">Set as default</button>
       }
       <button type="button" (click)="showSettings.set(!showSettings())" i18n="@@collectionSettings">
@@ -179,6 +186,30 @@
           </div>
         </div>
       </details>
+      <section aria-labelledby="collection-archive-title">
+        <h2 id="collection-archive-title" i18n="@@collectionArchiveTitle">Collection archive</h2>
+        @if (selected()?.archived_at) {
+          <p i18n="@@archivedCollectionHelp">
+            Items and history remain available. Restore this collection before adding new items,
+            importing, or converting Wishlist entries into it.
+          </p>
+          <button type="button" (click)="restoreCollection()" i18n="@@restoreCollection">
+            Restore collection
+          </button>
+        } @else if (selected()?.is_default) {
+          <p i18n="@@defaultCollectionArchiveHelp">
+            The default collection cannot be archived. Choose another active default first.
+          </p>
+        } @else {
+          <p i18n="@@archiveCollectionHelp">
+            Archiving preserves every item and historical record but removes this collection from
+            active target choices.
+          </p>
+          <button type="button" (click)="archiveCollection()" i18n="@@archiveCollection">
+            Archive collection
+          </button>
+        }
+      </section>
       <section class="danger-zone" aria-labelledby="collection-danger-title">
         <h2 id="collection-danger-title" i18n="@@collectionDangerZone">Delete collection</h2>
         @if (selected()?.is_default) {
@@ -657,7 +688,7 @@
         [ngModel]="selectedId()"
         (ngModelChange)="selectCollection($event)"
       >
-        @for (collection of collections(); track collection.id) {
+        @for (collection of activeCollections(); track collection.id) {
           <option [value]="collection.id">{{ collection.name }}</option>
         }
       </select>
@@ -666,7 +697,7 @@
       <button
         class="primary"
         type="submit"
-        [disabled]="!newItemName.trim() || loading()"
+        [disabled]="!newItemName.trim() || loading() || !!selected()?.archived_at"
         i18n="@@saveAndContinue"
       >
         Save and add details

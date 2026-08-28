@@ -130,7 +130,12 @@ async def _seed_canonical_analytics(database: Database, owner_email: str) -> tup
         )
         assert first is not None
         first.name = "Road models"
-        second = Collection(owner_user_id=owner.id, name="Rail models", is_default=False)
+        second = Collection(
+            owner_user_id=owner.id,
+            name="Rail models",
+            slug="rail-models",
+            is_default=False,
+        )
         session.add(second)
         await session.flush()
         rare_first = CollectionCategory(

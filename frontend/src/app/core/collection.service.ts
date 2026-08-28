@@ -9,8 +9,20 @@ export interface CollectionSummary {
   name: string;
   description: string | null;
   is_default: boolean;
+  slug: string;
+  created_at: string;
+  updated_at: string;
+  archived_at: string | null;
   item_count: number;
   duplicate_count: number;
+}
+
+export function activeCollectionChoices(rows: CollectionSummary[]): CollectionSummary[] {
+  return rows.filter((row) => !row.archived_at);
+}
+
+export function actualDefaultCollection(rows: CollectionSummary[]): CollectionSummary | undefined {
+  return rows.find((row) => row.is_default && !row.archived_at);
 }
 
 export interface HistoricalDate {
@@ -315,6 +327,14 @@ export class CollectionService {
 
   setDefault(id: string): Observable<CollectionSummary> {
     return this.http.post<CollectionSummary>(`${this.apiBase}/collections/${id}/default`, {});
+  }
+
+  archiveCollection(id: string): Observable<CollectionSummary> {
+    return this.http.post<CollectionSummary>(`${this.apiBase}/collections/${id}/archive`, {});
+  }
+
+  restoreCollection(id: string): Observable<CollectionSummary> {
+    return this.http.post<CollectionSummary>(`${this.apiBase}/collections/${id}/restore`, {});
   }
 
   deleteCollection(id: string): Observable<void> {

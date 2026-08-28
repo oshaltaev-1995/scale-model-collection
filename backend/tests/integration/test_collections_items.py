@@ -2,7 +2,9 @@
 
 import asyncio
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, urlparse
+from uuid import UUID
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -19,6 +21,8 @@ from scale_model_collection.models import (
     BackgroundJob,
     Collection,
     CollectionItem,
+    ExportJob,
+    ImportJob,
     ItemCharacteristicValue,
     PackagingRecord,
     User,
@@ -131,6 +135,9 @@ async def test_locale_default_multiple_collections_and_concurrent_default_switch
     collections = (await client.get("/api/v1/collections")).json()
     assert len(collections) == 1
     assert collections[0]["name"] == "Моя коллекция"
+    assert collections[0]["slug"] == "моя-коллекция"
+    assert collections[0]["archived_at"] is None
+    assert collections[0]["created_at"] and collections[0]["updated_at"]
 
     first = await client.post(
         "/api/v1/collections",
@@ -154,7 +161,178 @@ async def test_locale_default_multiple_collections_and_concurrent_default_switch
             .select_from(Collection)
             .where(Collection.owner_user_id == user_id, Collection.is_default.is_(True))
         )
+        user = await session.scalar(select(User).where(User.id == user_id))
+        default_id = await session.scalar(
+            select(Collection.id).where(
+                Collection.owner_user_id == user_id, Collection.is_default.is_(True)
+            )
+        )
     assert count == 1
+    assert user is not None and user.default_collection_id == default_id
+
+
+@pytest.mark.integration
+async def test_collection_slugs_are_stable_unicode_safe_and_owner_scoped(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase2_context
+    headers = await _register_verify_login(owner, database, settings, email="slug@example.com")
+    first = await owner.post(
+        "/api/v1/collections", headers=headers, json={"name": "Модели СССР!!!"}
+    )
+    collision = await owner.post(
+        "/api/v1/collections", headers=headers, json={"name": "Модели---СССР"}
+    )
+    fallback = await owner.post("/api/v1/collections", headers=headers, json={"name": "🚗🚙"})
+    maximum = await owner.post("/api/v1/collections", headers=headers, json={"name": "А" * 200})
+    assert first.json()["slug"] == "модели-ссср"
+    assert collision.json()["slug"] == "модели-ссср-2"
+    assert fallback.json()["slug"] == "collection"
+    assert len(maximum.json()["slug"]) == 160
+    renamed = await owner.patch(
+        f"/api/v1/collections/{first.json()['id']}",
+        headers=headers,
+        json={"name": "Entirely new name"},
+    )
+    assert renamed.status_code == 200
+    assert renamed.json()["slug"] == "модели-ссср"
+
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    ) as other:
+        other_headers = await _register_verify_login(
+            other, database, settings, email="slug-other@example.com"
+        )
+        same = await other.post(
+            "/api/v1/collections", headers=other_headers, json={"name": "Модели СССР"}
+        )
+        assert same.json()["slug"] == "модели-ссср"
+
+
+@pytest.mark.integration
+async def test_collection_archive_restore_active_targets_and_history_readability(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="archive@example.com")
+    default_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Historical shelf"}
+    )
+    collection_id = collection.json()["id"]
+    item = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={"name": "Preserved item"},
+    )
+    assert item.status_code == 201
+
+    rejected_default = await client.post(
+        f"/api/v1/collections/{default_id}/archive", headers=headers, json={}
+    )
+    assert rejected_default.status_code == 409
+    assert rejected_default.json()["detail"]["code"] == "COLLECTION_DEFAULT_ARCHIVE_FORBIDDEN"
+
+    archived = await client.post(
+        f"/api/v1/collections/{collection_id}/archive", headers=headers, json={}
+    )
+    assert archived.status_code == 200 and archived.json()["archived_at"] is not None
+    archived_at = archived.json()["archived_at"]
+    repeated = await client.post(
+        f"/api/v1/collections/{collection_id}/archive", headers=headers, json={}
+    )
+    assert repeated.status_code == 200 and repeated.json()["archived_at"] == archived_at
+    assert (await client.get(f"/api/v1/collections/{collection_id}")).status_code == 200
+    assert (await client.get(f"/api/v1/items/{item.json()['id']}")).status_code == 200
+
+    create_rejected = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={"name": "Must not be added"},
+    )
+    assert create_rejected.status_code == 409
+    assert create_rejected.json()["detail"]["code"] == "COLLECTION_ARCHIVED_TARGET_FORBIDDEN"
+    default_rejected = await client.post(
+        f"/api/v1/collections/{collection_id}/default", headers=headers, json={}
+    )
+    assert default_rejected.status_code == 409
+    assert default_rejected.json()["detail"]["code"] == "COLLECTION_ARCHIVED_DEFAULT_FORBIDDEN"
+
+    renamed = await client.patch(
+        f"/api/v1/collections/{collection_id}",
+        headers=headers,
+        json={"name": "Corrected historical shelf"},
+    )
+    assert renamed.status_code == 200 and renamed.json()["slug"] == "historical-shelf"
+    restored = await client.post(
+        f"/api/v1/collections/{collection_id}/restore", headers=headers, json={}
+    )
+    assert restored.status_code == 200 and restored.json()["archived_at"] is None
+    repeated_restore = await client.post(
+        f"/api/v1/collections/{collection_id}/restore", headers=headers, json={}
+    )
+    assert repeated_restore.status_code == 200 and repeated_restore.json()["archived_at"] is None
+
+
+@pytest.mark.integration
+async def test_collection_delete_preserves_import_and_export_history(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="jobs@example.com")
+    import_collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Imported shelf"}
+    )
+    export_collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Exported shelf"}
+    )
+    async with database.sessions() as session:
+        owner_id = await session.scalar(select(User.id).where(User.email == "jobs@example.com"))
+        assert owner_id is not None
+        import_job = ImportJob(
+            owner_user_id=owner_id,
+            target_collection_id=UUID(import_collection.json()["id"]),
+            original_filename="history.xlsx",
+            source_storage_key="imports/history/source.xlsx",
+            source_expires_at=datetime.now(UTC) + timedelta(days=1),
+        )
+        export_job = ExportJob(
+            owner_user_id=owner_id,
+            scope="collection",
+            collection_id=UUID(export_collection.json()["id"]),
+        )
+        session.add_all([import_job, export_job])
+        await session.commit()
+        import_job_id, export_job_id = import_job.id, export_job.id
+
+    for collection_id in (import_collection.json()["id"], export_collection.json()["id"]):
+        rejected = await client.delete(f"/api/v1/collections/{collection_id}", headers=headers)
+        assert rejected.status_code == 409
+        assert rejected.json()["detail"]["code"] == "COLLECTION_TRANSFER_HISTORY_EXISTS"
+    async with database.sessions() as session:
+        assert await session.get(ImportJob, import_job_id) is not None
+        assert await session.get(ExportJob, export_job_id) is not None
+
+
+@pytest.mark.integration
+async def test_concurrent_item_create_and_collection_delete_settle_without_server_error(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(client, database, settings, email="race@example.com")
+    collection = await client.post(
+        "/api/v1/collections", headers=headers, json={"name": "Concurrent target"}
+    )
+    collection_id = collection.json()["id"]
+    created, deleted = await asyncio.gather(
+        client.post(
+            f"/api/v1/collections/{collection_id}/items",
+            headers=headers,
+            json={"name": "Racing item"},
+        ),
+        client.delete(f"/api/v1/collections/{collection_id}", headers=headers),
+    )
+    assert (created.status_code, deleted.status_code) in {(201, 409), (404, 204)}
 
 
 @pytest.mark.integration
@@ -453,6 +631,35 @@ async def test_tenant_boundaries_apply_to_every_phase2_resource(
             other, database, settings, email="other@example.com"
         )
         assert (await other.get(f"/api/v1/collections/{collection_id}")).status_code == 404
+        assert (
+            await other.patch(
+                f"/api/v1/collections/{collection_id}",
+                headers=other_headers,
+                json={"name": "stolen"},
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/collections/{collection_id}/default", headers=other_headers, json={}
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/collections/{collection_id}/archive", headers=other_headers, json={}
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/collections/{collection_id}/restore", headers=other_headers, json={}
+            )
+        ).status_code == 404
+        assert (
+            await other.post(
+                f"/api/v1/collections/{collection_id}/items",
+                headers=other_headers,
+                json={"name": "stolen"},
+            )
+        ).status_code == 404
         assert (
             await other.delete(f"/api/v1/collections/{collection_id}", headers=other_headers)
         ).status_code == 404

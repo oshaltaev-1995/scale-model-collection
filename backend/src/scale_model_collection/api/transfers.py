@@ -328,7 +328,13 @@ async def create_import(
     except StorageError as exc:
         raise auth_error("IMPORT_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
     async with session.begin():
-        await _owned_collection(session, auth.user.id, payload.target_collection_id)
+        await _owned_collection(
+            session,
+            auth.user.id,
+            payload.target_collection_id,
+            lock=True,
+            active_required=True,
+        )
         row = ImportJob(
             id=import_id,
             owner_user_id=auth.user.id,
@@ -706,6 +712,13 @@ async def apply_import(
     settings = _settings(request)
     async with session.begin():
         row = await _owned_import(session, auth.user.id, import_id, lock=True)
+        await _owned_collection(
+            session,
+            auth.user.id,
+            row.target_collection_id,
+            lock=True,
+            active_required=True,
+        )
         expected = bytes.fromhex(payload.preview_hash)
         if row.applied_at is not None:
             return _import_response(row)
@@ -751,7 +764,7 @@ async def create_export(
     export_id = uuid4()
     async with session.begin():
         if payload.collection_id is not None:
-            await _owned_collection(session, auth.user.id, payload.collection_id)
+            await _owned_collection(session, auth.user.id, payload.collection_id, lock=True)
         row = ExportJob(
             id=export_id,
             owner_user_id=auth.user.id,

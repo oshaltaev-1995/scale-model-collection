@@ -50,6 +50,7 @@ async def seed_synthetic_collection(
                 "id": collection_id,
                 "owner_user_id": owner_user_id,
                 "name": f"Synthetic collection {index + 1}",
+                "slug": f"synthetic-collection-{index + 1}",
                 "description": "Generated scale-test collection",
                 "is_default": index == 0,
             }

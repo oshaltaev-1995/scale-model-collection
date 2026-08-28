@@ -24,6 +24,7 @@ from scale_model_collection.auth import (
     set_csrf_cookie,
     set_session_cookies,
 )
+from scale_model_collection.collection_domain import collection_slug_base
 from scale_model_collection.models import (
     Collection,
     EmailVerificationToken,
@@ -175,6 +176,9 @@ async def register(
                     id=collection_id,
                     owner_user_id=user.id,
                     name="Моя коллекция" if payload.preferred_locale == "ru" else "My Collection",
+                    slug=collection_slug_base(
+                        "Моя коллекция" if payload.preferred_locale == "ru" else "My Collection"
+                    ),
                     is_default=True,
                 )
                 session.add(collection)
@@ -285,7 +289,8 @@ async def login(
         collection = (
             await session.execute(
                 select(Collection).where(
-                    Collection.owner_user_id == user.id, Collection.is_default.is_(True)
+                    Collection.id == user.default_collection_id,
+                    Collection.owner_user_id == user.id,
                 )
             )
         ).scalar_one()
@@ -365,7 +370,8 @@ async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
     collection = (
         await session.execute(
             select(Collection).where(
-                Collection.owner_user_id == auth.user.id, Collection.is_default.is_(True)
+                Collection.id == auth.user.default_collection_id,
+                Collection.owner_user_id == auth.user.id,
             )
         )
     ).scalar_one()

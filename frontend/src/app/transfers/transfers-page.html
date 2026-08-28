@@ -49,7 +49,7 @@
         <label>
           <span i18n="@@targetCollection">Target collection</span>
           <select name="importCollection" [(ngModel)]="targetCollectionId" required>
-            @for (collection of collections(); track collection.id) {
+            @for (collection of activeCollections(); track collection.id) {
               <option [value]="collection.id">
                 {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
               </option>

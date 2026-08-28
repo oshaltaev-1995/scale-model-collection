@@ -9,6 +9,8 @@ import {
   WishlistItem,
   WishlistPriority,
   WishlistState,
+  activeCollectionChoices,
+  actualDefaultCollection,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
@@ -64,7 +66,14 @@ export class WishlistPage implements OnInit {
 
   ngOnInit(): void {
     this.api.listCollections().subscribe({
-      next: (rows) => this.collections.set(rows),
+      next: (rows) => {
+        this.collections.set(rows);
+        if (!actualDefaultCollection(rows)) {
+          this.error.set(
+            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+          );
+        }
+      },
       error: () =>
         this.error.set($localize`:@@wishlistCollectionsError:Could not load collections.`),
     });
@@ -203,10 +212,16 @@ export class WishlistPage implements OnInit {
   }
 
   protected startConversion(item: WishlistItem): void {
-    const defaultCollection = this.collections().find((row) => row.is_default);
-    const preferred = this.collections().find((row) => row.id === item.target_collection_id);
-    this.conversionCollectionId =
-      preferred?.id ?? defaultCollection?.id ?? this.collections()[0]?.id ?? '';
+    const choices = activeCollectionChoices(this.collections());
+    const defaultCollection = actualDefaultCollection(choices);
+    const preferred = choices.find((row) => row.id === item.target_collection_id);
+    this.conversionCollectionId = preferred?.id ?? defaultCollection?.id ?? '';
+    if (!this.conversionCollectionId) {
+      this.error.set(
+        $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+      );
+      return;
+    }
     this.conversionRole = 'collection';
     this.actualCondition = '';
     this.recordAcquisition = false;
@@ -220,6 +235,10 @@ export class WishlistPage implements OnInit {
     this.actualCurrency = '';
     this.acquisitionNotes = '';
     this.converting.set(item);
+  }
+
+  protected activeCollections(): CollectionSummary[] {
+    return activeCollectionChoices(this.collections());
   }
 
   protected convert(): void {

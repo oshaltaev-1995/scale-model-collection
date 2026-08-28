@@ -381,7 +381,14 @@ async def test_database_default_constraint_and_competing_job_claims(
     await _register(client)
     async with database.sessions() as session:
         user_id = (await session.execute(select(User.id))).scalar_one()
-        session.add(Collection(owner_user_id=user_id, name="Second default", is_default=True))
+        session.add(
+            Collection(
+                owner_user_id=user_id,
+                name="Second default",
+                slug="second-default",
+                is_default=True,
+            )
+        )
         with pytest.raises(IntegrityError):
             await session.commit()
         await session.rollback()

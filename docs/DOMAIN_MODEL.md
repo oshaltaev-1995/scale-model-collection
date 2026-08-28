@@ -94,8 +94,10 @@ Collection
   id
   owner_user_id
   name
+  slug
   is_default
   description
+  archived_at
   created_at
   updated_at
 ```
@@ -104,12 +106,26 @@ Rules:
 
 - a user may have multiple collections;
 - each active user has exactly one default collection;
+- `slug` is generated once, Unicode-normalized and case-normalized, unique per owner, and stable
+  across collection renames; it is not user-editable in the current private API;
 - onboarding persists the default as `My Collection` for EN or `Моя коллекция` for RU, based on the selected registration locale;
 - setting another collection as default is atomic;
-- only an empty, non-default collection may be deleted; any current, duplicate, former, archived, or recoverable soft-deleted item blocks deletion, and no item cascade is allowed;
-- Quick Add, import, and wishlist conversion use the default unless another target is explicit.
+- a non-default collection may be archived without changing or hiding its items/history from its
+  owner; restore clears `archived_at`;
+- the default collection cannot be archived, and an archived collection cannot become default;
+- archived collections cannot receive new items, imports, Wishlist conversions, or future inbound
+  moves, but owner reads, exports, and historical corrections remain available;
+- only an empty, non-default collection may be permanently deleted; any current, duplicate, former,
+  archived, or recoverable soft-deleted item blocks deletion, and no item cascade is allowed;
+- import/export operation history also blocks permanent deletion and is never cascade-deleted with a
+  collection; Wishlist target preferences are cleared on deletion;
+- Quick Add, import, and wishlist conversion use the active default unless another active target is explicit.
 
-The exactly-one invariant uses `User.default_collection_id`, a deferrable composite foreign key to a collection owned by that same user, plus a partial unique index on `Collection.owner_user_id WHERE is_default`. Registration supplies both IDs atomically. Default switching locks the owner row and updates the pointer and flags in one transaction; it never relies on UI behaviour.
+The exactly-one invariant uses authoritative `User.default_collection_id`, a deferrable composite
+foreign key to a collection owned by that same user, plus a partial unique index on
+`Collection.owner_user_id WHERE is_default`. Registration supplies both IDs atomically. Default
+switching locks the owner row and updates the pointer and compatibility flag in one transaction; it
+never relies on UI fallback behaviour.
 
 ## 6. CollectionItem
 

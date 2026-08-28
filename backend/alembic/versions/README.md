@@ -36,3 +36,8 @@ workbooks, generated ZIP files, and original photos remain in private object sto
 Phase 7 adds `20260823_0007_phase7_analytics_indexes.py`. It adds only measured owner/date/state
 indexes for canonical analytics queries. It adds no analytics table, cache, event store, catalogue,
 AI, billing, marketplace, or community persistence.
+
+Platform P2.1 adds `20260828_0009_p2_1_collection_domain.py`. It preserves every existing
+collection/item identifier while backfilling persistent owner-scoped Unicode slugs, adding
+collection archive timestamps and supporting indexes, and changing import/export collection
+references from destructive cascades to restrictive history-preserving foreign keys.

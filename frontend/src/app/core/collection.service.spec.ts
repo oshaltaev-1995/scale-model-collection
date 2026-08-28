@@ -3,7 +3,12 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { API_BASE_URL } from './api-base-url';
-import { CollectionService } from './collection.service';
+import {
+  CollectionService,
+  CollectionSummary,
+  activeCollectionChoices,
+  actualDefaultCollection,
+} from './collection.service';
 
 describe('CollectionService', () => {
   let service: CollectionService;
@@ -56,6 +61,38 @@ describe('CollectionService', () => {
     expect(request.request.method).toBe('DELETE');
     expect(request.request.body).toBeNull();
     request.flush(null);
+  });
+
+  it('uses explicit collection archive and restore commands', () => {
+    service.archiveCollection('collection-a').subscribe();
+    const archive = http.expectOne('/api/v1/collections/collection-a/archive');
+    expect(archive.request.method).toBe('POST');
+    expect(archive.request.body).toEqual({});
+    archive.flush({});
+
+    service.restoreCollection('collection-a').subscribe();
+    const restore = http.expectOne('/api/v1/collections/collection-a/restore');
+    expect(restore.request.method).toBe('POST');
+    expect(restore.request.body).toEqual({});
+    restore.flush({});
+  });
+
+  it('filters archived targets and never invents a default from the first row', () => {
+    const base = {
+      description: null,
+      slug: 'collection',
+      created_at: '2026-08-28T00:00:00Z',
+      updated_at: '2026-08-28T00:00:00Z',
+      item_count: 0,
+      duplicate_count: 0,
+    };
+    const rows: CollectionSummary[] = [
+      { ...base, id: 'archived', name: 'Archived', is_default: false, archived_at: '2026-08-28' },
+      { ...base, id: 'active', name: 'Active', is_default: false, archived_at: null },
+    ];
+    expect(activeCollectionChoices(rows).map((row) => row.id)).toEqual(['active']);
+    expect(actualDefaultCollection(rows)).toBeUndefined();
+    expect(actualDefaultCollection([{ ...rows[1], is_default: true }])?.id).toBe('active');
   });
 
   it('never sends lifecycle or holding role through the overview update endpoint', () => {

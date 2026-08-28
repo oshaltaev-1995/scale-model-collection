@@ -77,7 +77,7 @@ Representative phone, tablet, and desktop widths are acceptance targets. Quick A
 
 ### Collections and items
 
-A user may have multiple collections and exactly one default. Onboarding persists `My Collection` for EN registration or `Моя коллекция` for RU registration. The name is ordinary editable data thereafter. Changing default is serialized by a locked owner row and protected by a partial unique database index. Quick Add, import, and wishlist conversion use an explicit target or resolve the default.
+A user may have multiple collections and exactly one active default. Onboarding persists `My Collection` for EN registration or `Моя коллекция` for RU registration. The name is ordinary editable data thereafter. Each collection also has a persistent owner-scoped Unicode-safe slug generated at creation and unchanged by rename. Changing default is serialized by a locked owner row and protected by a partial unique database index; `User.default_collection_id` is authoritative and the compatibility flag is updated in the same transaction. Collection archive is non-destructive and owner-readable, cannot include the default, and removes the collection from Quick Add, import, Wishlist conversion, and other inbound-target choices until restore.
 
 One `CollectionItem` represents one physical item/ownership episode. Creation explicitly requires only collection and name, defaults lifecycle to `owned` and holding role to `collection`, and never requires catalogue data. Similar items remain distinct.
 
@@ -148,7 +148,7 @@ External network work does not run inside long business transactions. Insert an 
 
 ## 8. Persistence and Query Design
 
-Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, tenant consistency, stable enum codes, coherent historical dates, zero-or-one acquisition/packaging, one active disposition, immutable import application, media count, and stable job idempotency.
+Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, owner-scoped collection slugs, tenant consistency, stable enum codes, coherent historical dates, zero-or-one acquisition/packaging, one active disposition, immutable import application, media count, and stable job idempotency. Import/export references restrict collection deletion so operation history is not cascade-deleted.
 
 All private queries include owner context, including nested IDs, lists/counts, analytics, jobs, exports, imports, and media grants. UUIDs are not authorisation. Foreign-resource failures do not disclose existence.
 

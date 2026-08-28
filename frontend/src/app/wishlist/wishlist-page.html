@@ -290,7 +290,7 @@
             ><span i18n="@@targetCollectionOptional">Target collection (optional)</span
             ><select name="wishlistTarget" [(ngModel)]="targetCollectionId">
               <option value="" i18n="@@notDecided">Not decided</option>
-              @for (collection of collections(); track collection.id) {
+              @for (collection of activeCollections(); track collection.id) {
                 <option [value]="collection.id">
                   {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
                 </option>
@@ -341,7 +341,7 @@
           <label class="wide"
             ><span i18n="@@targetCollection">Target collection</span
             ><select name="conversionCollection" [(ngModel)]="conversionCollectionId" required>
-              @for (collection of collections(); track collection.id) {
+              @for (collection of activeCollections(); track collection.id) {
                 <option [value]="collection.id">
                   {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
                 </option>

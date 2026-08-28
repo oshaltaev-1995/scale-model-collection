@@ -8,6 +8,10 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, a full portable ZIP backup, a separate human-readable XLSX export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
 
+Platform P2.1 completes the Collection aggregate with stable owner-scoped Unicode slugs,
+non-destructive collection archive/restore, active-target enforcement, and transfer-history-safe
+permanent deletion while preserving the existing physical-item and history model.
+
 See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
 forward-looking product roadmap. Phase records remain the historical implementation record.
 

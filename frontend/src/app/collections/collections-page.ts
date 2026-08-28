@@ -10,6 +10,8 @@ import {
   CollectionItem,
   CollectionService,
   CollectionSummary,
+  activeCollectionChoices,
+  actualDefaultCollection,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { colourSwatch } from '../ui/colour-swatch';
@@ -80,6 +82,14 @@ export class CollectionsPage implements OnInit {
     return this.collections().find((collection) => collection.id === this.selectedId());
   }
 
+  protected activeCollections(): CollectionSummary[] {
+    return activeCollectionChoices(this.collections());
+  }
+
+  protected archivedCollectionLabel(): string {
+    return $localize`:@@archivedCollectionLabel:Archived`;
+  }
+
   protected workspaceTitle(): string {
     return this.selected()?.name ?? $localize`:@@collectionsTitle:Collections`;
   }
@@ -94,9 +104,15 @@ export class CollectionsPage implements OnInit {
           this.collections.set(collections);
           const selected =
             collections.find((collection) => collection.id === preferredId) ??
-            collections.find((collection) => collection.is_default) ??
-            collections[0];
-          if (selected) this.selectCollection(selected.id);
+            actualDefaultCollection(collections);
+          if (selected) {
+            this.selectCollection(selected.id);
+          } else {
+            this.selectedId.set('');
+            this.error.set(
+              $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+            );
+          }
         },
         error: () => this.error.set($localize`:@@collectionsLoadError:Could not load collections.`),
       });
@@ -171,6 +187,12 @@ export class CollectionsPage implements OnInit {
   protected createItem(): void {
     const name = this.newItemName.trim();
     if (!name || !this.selectedId()) return;
+    if (this.selected()?.archived_at) {
+      this.error.set(
+        $localize`:@@archivedCollectionTargetError:Archived collections cannot receive new items. Restore the collection first.`,
+      );
+      return;
+    }
     this.loading.set(true);
     this.api
       .createItem(this.selectedId(), name)
@@ -200,8 +222,34 @@ export class CollectionsPage implements OnInit {
   }
 
   protected setDefault(): void {
-    if (!this.selectedId()) return;
+    if (!this.selectedId() || this.selected()?.archived_at) return;
     this.api.setDefault(this.selectedId()).subscribe(() => this.loadCollections(this.selectedId()));
+  }
+
+  protected archiveCollection(): void {
+    const selected = this.selected();
+    if (!selected || selected.is_default || selected.archived_at) return;
+    if (
+      !globalThis.confirm(
+        $localize`:@@archiveCollectionConfirm:Archive this collection? Its items and history will remain available, but it cannot receive new items.`,
+      )
+    )
+      return;
+    this.api.archiveCollection(selected.id).subscribe({
+      next: () => this.loadCollections(selected.id),
+      error: () =>
+        this.error.set($localize`:@@archiveCollectionError:Could not archive the collection.`),
+    });
+  }
+
+  protected restoreCollection(): void {
+    const selected = this.selected();
+    if (!selected?.archived_at) return;
+    this.api.restoreCollection(selected.id).subscribe({
+      next: () => this.loadCollections(selected.id),
+      error: () =>
+        this.error.set($localize`:@@restoreCollectionError:Could not restore the collection.`),
+    });
   }
 
   protected saveCollection(): void {
@@ -231,6 +279,7 @@ export class CollectionsPage implements OnInit {
         const messages: Record<string, string> = {
           COLLECTION_DEFAULT_DELETE_FORBIDDEN: $localize`:@@defaultCollectionDeleteError:The default collection cannot be deleted. Choose another default first.`,
           COLLECTION_NOT_EMPTY: $localize`:@@nonEmptyCollectionDeleteError:This collection still contains items, including former, archived or recently deleted items. Remove those items first.`,
+          COLLECTION_TRANSFER_HISTORY_EXISTS: $localize`:@@collectionTransferHistoryDeleteError:This collection is referenced by import or export history and cannot be permanently deleted.`,
         };
         this.error.set(
           messages[code] ?? $localize`:@@collectionDeleteError:Could not delete the collection.`,

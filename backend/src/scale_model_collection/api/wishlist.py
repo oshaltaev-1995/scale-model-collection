@@ -243,7 +243,9 @@ async def _validate_target(
     session: AsyncSession, owner_user_id: UUID, collection_id: UUID | None
 ) -> None:
     if collection_id is not None:
-        await _owned_collection(session, owner_user_id, collection_id)
+        await _owned_collection(
+            session, owner_user_id, collection_id, lock=True, active_required=True
+        )
 
 
 def _request_id(request: Request) -> str | None:
@@ -435,7 +437,11 @@ async def convert_wishlist_item(
             target: Collection
             if payload.target_collection_id is not None:
                 target = await _owned_collection(
-                    session, auth.user.id, payload.target_collection_id, lock=True
+                    session,
+                    auth.user.id,
+                    payload.target_collection_id,
+                    lock=True,
+                    active_required=True,
                 )
             elif row.target_collection_id is not None:
                 preferred_target = (
@@ -444,19 +450,28 @@ async def convert_wishlist_item(
                         .where(
                             Collection.id == row.target_collection_id,
                             Collection.owner_user_id == auth.user.id,
+                            Collection.archived_at.is_(None),
                         )
                         .with_for_update()
                     )
                 ).scalar_one_or_none()
                 if preferred_target is None:
                     target = await _owned_collection(
-                        session, auth.user.id, auth.user.default_collection_id, lock=True
+                        session,
+                        auth.user.id,
+                        auth.user.default_collection_id,
+                        lock=True,
+                        active_required=True,
                     )
                 else:
                     target = preferred_target
             else:
                 target = await _owned_collection(
-                    session, auth.user.id, auth.user.default_collection_id, lock=True
+                    session,
+                    auth.user.id,
+                    auth.user.default_collection_id,
+                    lock=True,
+                    active_required=True,
                 )
             item = CollectionItem(
                 owner_user_id=auth.user.id,

@@ -5872,6 +5872,19 @@
       <trans-unit id="defaultCollectionDeleteError" datatype="html"><source>The default collection cannot be deleted. Choose another default first.</source></trans-unit>
       <trans-unit id="nonEmptyCollectionDeleteError" datatype="html"><source>This collection still contains items, including former, archived or recently deleted items. Remove those items first.</source></trans-unit>
       <trans-unit id="collectionDeleteError" datatype="html"><source>Could not delete the collection.</source></trans-unit>
+      <trans-unit id="defaultCollectionInvariantError" datatype="html"><source>No valid default collection is configured. Collection targets are unavailable until this is corrected.</source></trans-unit>
+      <trans-unit id="collectionArchiveTitle" datatype="html"><source>Collection archive</source></trans-unit>
+      <trans-unit id="archivedCollectionHelp" datatype="html"><source>Items and history remain available. Restore this collection before adding new items, importing, or converting Wishlist entries into it.</source></trans-unit>
+      <trans-unit id="restoreCollection" datatype="html"><source>Restore collection</source></trans-unit>
+      <trans-unit id="defaultCollectionArchiveHelp" datatype="html"><source>The default collection cannot be archived. Choose another active default first.</source></trans-unit>
+      <trans-unit id="archiveCollectionHelp" datatype="html"><source>Archiving preserves every item and historical record but removes this collection from active target choices.</source></trans-unit>
+      <trans-unit id="archiveCollection" datatype="html"><source>Archive collection</source></trans-unit>
+      <trans-unit id="archivedCollectionLabel" datatype="html"><source>Archived</source></trans-unit>
+      <trans-unit id="archivedCollectionTargetError" datatype="html"><source>Archived collections cannot receive new items. Restore the collection first.</source></trans-unit>
+      <trans-unit id="archiveCollectionConfirm" datatype="html"><source>Archive this collection? Its items and history will remain available, but it cannot receive new items.</source></trans-unit>
+      <trans-unit id="archiveCollectionError" datatype="html"><source>Could not archive the collection.</source></trans-unit>
+      <trans-unit id="restoreCollectionError" datatype="html"><source>Could not restore the collection.</source></trans-unit>
+      <trans-unit id="collectionTransferHistoryDeleteError" datatype="html"><source>This collection is referenced by import or export history and cannot be permanently deleted.</source></trans-unit>
     </body>
   </file>
 </xliff>

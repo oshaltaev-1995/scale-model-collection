@@ -404,10 +404,13 @@ async def apply_import_snapshot(
     ):
         raise WorkbookRejected("IMPORT_APPROVED_SNAPSHOT_MISMATCH")
     collection_exists = await session.scalar(
-        select(Collection.id).where(
+        select(Collection.id)
+        .where(
             Collection.id == row.target_collection_id,
             Collection.owner_user_id == owner_user_id,
+            Collection.archived_at.is_(None),
         )
+        .with_for_update()
     )
     if collection_exists is None:
         raise WorkbookRejected("IMPORT_TARGET_COLLECTION_INVALID")

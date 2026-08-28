@@ -67,6 +67,10 @@ There are no state-changing `GET` endpoints. Missing/mismatched CSRF tokens or o
 
 Phase 2 denormalizes `owner_user_id` onto collection-scoped personal-item records and uses composite foreign keys to require agreement with the owning collection. Phase 3 applies the same composite owner/item boundary to valuations, dispositions, and custom events; every history, archive, delete, restore, and timeline query also carries the authenticated owner predicate. Phase 5 keeps Wishlist user scoped, validates every target collection against the current owner, requires a same-owner fulfilment link, and locks conversion so retries/tabs cannot create a second item. Personal search always carries the owner predicate and excludes soft-deleted records. Default switching and lifecycle corrections lock their authoritative rows, and tenant tests cover direct and nested foreign identifiers.
 
+Collection slugs are routing identifiers, not authorization. Private collection reads and mutations
+remain owner-scoped by UUID/owner predicates. Archived collections remain private and owner-readable,
+while all existing inbound ownership-data paths require an active owned target.
+
 Phase 7 analytics resolve collection scope through the authenticated owner, reject ambiguous filters, and apply the owner boundary to every canonical aggregate query. Soft-deleted records are excluded. Foreign collection identifiers return the normal non-disclosing not-found response. Analytics responses, seller/source distributions, and monetary totals remain private application data and must not be emitted to logs or telemetry.
 - PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
@@ -142,6 +146,13 @@ The final S3 and backup providers/geography remain open.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
 - A stale worker cannot acknowledge/fail work after losing its lease.
 - Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
+- Import and export job foreign keys restrict collection deletion. Application-level conflict checks
+  provide a stable response, while the database prevents races from erasing operation history.
+
+Current item, acquisition, packaging, valuation, disposition, event, import/export, and timeline DTOs
+are private-owner representations. Future public collection/profile APIs must define separate explicit
+public projections; they must not reuse these DTOs or automatically serialize acquisition prices,
+seller/source details, private notes, valuations, private events, or other ownership metadata.
 
 ## 12. Transactional Email
 

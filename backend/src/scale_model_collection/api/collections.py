@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.collection_domain import next_collection_slug
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
@@ -21,7 +22,9 @@ from scale_model_collection.models import (
     CollectionCategory,
     CollectionItem,
     Disposition,
+    ExportJob,
     HoldingRole,
+    ImportJob,
     ItemCharacteristicValue,
     LifecycleStatus,
     Media,
@@ -30,6 +33,7 @@ from scale_model_collection.models import (
     User,
     Valuation,
 )
+from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
@@ -127,6 +131,10 @@ class CollectionResponse(BaseModel):
     name: str
     description: str | None
     is_default: bool
+    slug: str
+    created_at: datetime
+    updated_at: datetime
+    archived_at: datetime | None
     item_count: int = 0
     duplicate_count: int = 0
 
@@ -417,6 +425,10 @@ def _collection_response(row: Collection, counts: tuple[int, int] = (0, 0)) -> C
         name=row.name,
         description=row.description,
         is_default=row.is_default,
+        slug=row.slug,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        archived_at=row.archived_at,
         item_count=counts[0],
         duplicate_count=counts[1],
     )
@@ -459,7 +471,12 @@ def _item_response(
 
 
 async def _owned_collection(
-    session: AsyncSession, owner_user_id: UUID, collection_id: UUID, *, lock: bool = False
+    session: AsyncSession,
+    owner_user_id: UUID,
+    collection_id: UUID,
+    *,
+    lock: bool = False,
+    active_required: bool = False,
 ) -> Collection:
     statement = select(Collection).where(
         Collection.id == collection_id, Collection.owner_user_id == owner_user_id
@@ -469,6 +486,8 @@ async def _owned_collection(
     value = (await session.execute(statement)).scalar_one_or_none()
     if value is None:
         raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    if active_required and value.archived_at is not None:
+        raise auth_error("COLLECTION_ARCHIVED_TARGET_FORBIDDEN", status.HTTP_409_CONFLICT)
     return value
 
 
@@ -563,6 +582,7 @@ async def create_collection(
         row = Collection(
             owner_user_id=auth.user.id,
             name=payload.name,
+            slug=await next_collection_slug(session, auth.user.id, payload.name),
             description=payload.description,
             is_default=False,
         )
@@ -601,6 +621,61 @@ async def update_collection(
     return _collection_response(row)
 
 
+@router.post("/collections/{collection_id}/archive", response_model=CollectionResponse)
+async def archive_collection(
+    collection_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CollectionResponse:
+    """Archive a non-default collection without changing its items or history."""
+
+    async with session.begin():
+        owner = (
+            await session.execute(select(User).where(User.id == auth.user.id).with_for_update())
+        ).scalar_one()
+        row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        if row.is_default or owner.default_collection_id == row.id:
+            raise auth_error("COLLECTION_DEFAULT_ARCHIVE_FORBIDDEN", status.HTTP_409_CONFLICT)
+        if row.archived_at is None:
+            row.archived_at = utcnow()
+            audit(
+                session,
+                action="collection.archived",
+                target_user_id=auth.user.id,
+                resource_type="collection",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+    return _collection_response(row)
+
+
+@router.post("/collections/{collection_id}/restore", response_model=CollectionResponse)
+async def restore_collection(
+    collection_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> CollectionResponse:
+    """Restore an archived collection; repeated restoration is idempotent."""
+
+    async with session.begin():
+        row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        if row.archived_at is not None:
+            row.archived_at = None
+            audit(
+                session,
+                action="collection.restored",
+                target_user_id=auth.user.id,
+                resource_type="collection",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+    return _collection_response(row)
+
+
 @router.post("/collections/{collection_id}/default", response_model=CollectionResponse)
 async def set_default_collection(
     collection_id: UUID,
@@ -613,6 +688,8 @@ async def set_default_collection(
             await session.execute(select(User).where(User.id == auth.user.id).with_for_update())
         ).scalar_one()
         row = await _owned_collection(session, auth.user.id, collection_id, lock=True)
+        if row.archived_at is not None:
+            raise auth_error("COLLECTION_ARCHIVED_DEFAULT_FORBIDDEN", status.HTTP_409_CONFLICT)
         await session.execute(
             update(Collection)
             .where(Collection.owner_user_id == auth.user.id, Collection.id != row.id)
@@ -658,6 +735,24 @@ async def delete_collection(
         )
         if item_count:
             raise auth_error("COLLECTION_NOT_EMPTY", status.HTTP_409_CONFLICT)
+        transfer_count = await session.scalar(
+            select(func.count()).select_from(
+                select(ImportJob.id)
+                .where(
+                    ImportJob.owner_user_id == auth.user.id,
+                    ImportJob.target_collection_id == row.id,
+                )
+                .union_all(
+                    select(ExportJob.id).where(
+                        ExportJob.owner_user_id == auth.user.id,
+                        ExportJob.collection_id == row.id,
+                    )
+                )
+                .subquery()
+            )
+        )
+        if transfer_count:
+            raise auth_error("COLLECTION_TRANSFER_HISTORY_EXISTS", status.HTTP_409_CONFLICT)
         audit(
             session,
             action="collection.deleted",
@@ -879,7 +974,9 @@ async def create_item(
     session: DBSession,
 ) -> ItemResponse:
     async with session.begin():
-        await _owned_collection(session, auth.user.id, collection_id)
+        await _owned_collection(
+            session, auth.user.id, collection_id, lock=True, active_required=True
+        )
         item = CollectionItem(
             owner_user_id=auth.user.id,
             collection_id=collection_id,

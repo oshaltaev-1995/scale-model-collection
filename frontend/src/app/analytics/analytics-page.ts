@@ -11,7 +11,11 @@ import {
   NamedCount,
   ValuationScope,
 } from '../core/analytics.service';
-import { CollectionService, CollectionSummary } from '../core/collection.service';
+import {
+  CollectionService,
+  CollectionSummary,
+  actualDefaultCollection,
+} from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 
 @Component({
@@ -39,8 +43,12 @@ export class AnalyticsPage implements OnInit {
     this.collectionApi.listCollections().subscribe({
       next: (collections) => {
         this.collections.set(collections);
-        this.collectionId =
-          collections.find((row) => row.is_default)?.id ?? collections[0]?.id ?? '';
+        this.collectionId = actualDefaultCollection(collections)?.id ?? '';
+        if (!this.collectionId) {
+          this.error.set(
+            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+          );
+        }
       },
       error: () => {
         this.error.set($localize`:@@analyticsCollectionsError:Could not load collection choices.`);

@@ -385,7 +385,6 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
     `**/api/v1/items/${itemId}/valuations`,
     `**/api/v1/items/${itemId}/dispositions`,
     `**/api/v1/items/${itemId}/custom-events`,
-    `**/api/v1/items/${itemId}/timeline`,
     '**/api/v1/collections/*/categories',
     '**/api/v1/collections/*/characteristics',
   ]) {
@@ -393,14 +392,52 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
   }
-  for (const path of [
-    `**/api/v1/items/${itemId}/acquisition`,
-    `**/api/v1/items/${itemId}/packaging`,
-  ]) {
-    await page.route(path, async (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
-    );
-  }
+  await page.route(`**/api/v1/items/${itemId}/acquisition`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/packaging`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/timeline`, async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          kind: 'custom_event',
+          source_id: 'voided-event-ru',
+          event_type: 'other',
+          date: { start: null, end: null, precision: 'unknown', display_text: null },
+          status: 'voided',
+          title: 'Архивная заметка',
+          notes: null,
+          amount: null,
+          currency: null,
+          created_at: '2026-08-28T10:00:00Z',
+        },
+      ]),
+    }),
+  );
+  await page.route('**/api/v1/collections', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: collectionId,
+          name: 'Моя коллекция',
+          description: null,
+          is_default: true,
+          slug: 'moya-kollektsiya',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          archived_at: null,
+          item_count: 1,
+          duplicate_count: 0,
+        },
+      ]),
+    }),
+  );
   await page.route(`**/api/v1/items/${itemId}/media`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
@@ -444,7 +481,12 @@ test('Russian Phase 3 disposition and history labels are localized', async ({ pa
   await expect(page.getByRole('menuitem', { name: 'Отметить потерянной' })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: 'Добавить событие' })).toBeVisible();
   await page.getByRole('button', { name: 'Дополнительные действия с моделью' }).click();
-  await expect(page.getByRole('heading', { name: 'Дополнительная информация' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Моя коллекция' })).toBeVisible();
+  const additional = page.locator('details.item-additional');
+  await additional.locator('summary').click();
+  await expect(additional.getByRole('heading', { name: 'Хронологическая история' })).toBeVisible();
+  await expect(additional.getByText('Событие коллекционера')).toBeVisible();
+  await expect(additional.getByText('Аннулировано')).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
@@ -526,14 +568,12 @@ test('locale switching preserves an item deep link, query state and user-entered
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
   }
-  for (const path of [
-    `**/api/v1/items/${itemId}/acquisition`,
-    `**/api/v1/items/${itemId}/packaging`,
-  ]) {
-    await page.route(path, async (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
-    );
-  }
+  await page.route(`**/api/v1/items/${itemId}/acquisition`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/packaging`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
 
   await page.goto(`${russianOrigin}/items/${itemId}`);
   await expect(page).toHaveURL(new RegExp(`/ru/items/${itemId}$`));
@@ -596,9 +636,14 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   const valuations: Record<string, unknown>[] = [];
   const customEvents: Record<string, unknown>[] = [];
   const dispositions: Record<string, unknown>[] = [];
+  const browserErrors: string[] = [];
 
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
   page.on('dialog', (dialog) => void dialog.accept());
+  page.on('console', (message) => {
+    if (message.type() === 'error') browserErrors.push(message.text());
+  });
+  page.on('pageerror', (error) => browserErrors.push(error.message));
   await page.route('**/api/v1/auth/csrf', async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
   );
@@ -674,14 +719,12 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.route(`**/api/v1/items/${itemId}/characteristics`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
-  for (const path of [
-    `**/api/v1/items/${itemId}/acquisition`,
-    `**/api/v1/items/${itemId}/packaging`,
-  ]) {
-    await page.route(path, async (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
-    );
-  }
+  await page.route(`**/api/v1/items/${itemId}/acquisition`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/packaging`, async (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
   await page.route(`**/api/v1/items/${itemId}/media`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
@@ -845,8 +888,8 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   }
   const additional = page.locator('details.item-additional');
   await additional.locator('summary').click();
-  await expect(additional.locator('strong').filter({ hasText: '125 EUR' })).toBeVisible();
-  const newestValuation = additional.locator('article').filter({ hasText: '150 EUR' });
+  await expect(additional.getByText('125 EUR', { exact: true })).toBeVisible();
+  const newestValuation = additional.locator('.owner-timeline li').filter({ hasText: '150 EUR' });
   await expect(newestValuation.getByText('Current')).toBeVisible();
 
   await page.getByRole('button', { name: 'More item actions' }).click();
@@ -902,6 +945,7 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.getByRole('tab', { name: 'Archive' }).click();
   await expect(page.getByRole('link', { name: item.name })).toBeVisible();
   await expectNoHorizontalOverflow(page);
+  expect(browserErrors).toEqual([]);
 });
 
 test('private photo upload processes into a responsive item gallery', async ({ page }) => {

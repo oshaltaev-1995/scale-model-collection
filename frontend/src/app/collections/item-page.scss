@@ -583,10 +583,84 @@ app-item-page {
     gap: 0.65rem;
   }
 
+  .timeline-heading > div,
+  .timeline-statuses,
+  .timeline-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+  }
+
+  .timeline-heading {
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .timeline-heading > div {
+    align-items: baseline;
+  }
+
+  .timeline-source {
+    color: var(--smc-muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .timeline-heading time,
+  .history-definition {
+    color: var(--smc-muted);
+  }
+
+  .timeline-statuses {
+    margin-top: 0.4rem;
+  }
+
+  .timeline-facts {
+    margin: 0.65rem 0 0;
+  }
+
+  .timeline-facts div {
+    min-width: min(100%, 10rem);
+  }
+
+  .timeline-facts dt {
+    margin-bottom: 0.12rem;
+  }
+
+  .timeline-value,
+  .timeline-title {
+    font-weight: 750;
+  }
+
+  .voided-entry {
+    border-left-color: var(--smc-muted) !important;
+  }
+
+  .inline-error {
+    align-items: center;
+    background: #ffe4e1;
+    border-radius: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: space-between;
+    padding: 0.75rem;
+  }
+
+  .history-state .empty-state {
+    padding: 0;
+  }
+
   .timeline p {
     margin-top: 0.35rem;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+  }
+
+  .timeline .record-actions {
+    margin-top: 0.65rem;
   }
 
   .history-records {
@@ -713,6 +787,10 @@ app-item-page {
     z-index: 10;
   }
 
+  .dialog-error {
+    position: static;
+  }
+
   .success {
     background: #dff5e8;
   }
@@ -783,6 +861,10 @@ app-item-page {
       flex-direction: column;
     }
     .section-heading {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .timeline-heading {
       align-items: stretch;
       flex-direction: column;
     }

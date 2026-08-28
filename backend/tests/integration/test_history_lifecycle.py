@@ -2,7 +2,7 @@
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -17,12 +17,14 @@ from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
+    Acquisition,
     BackgroundJob,
     CollectionItem,
     CustomEvent,
     Disposition,
     JobStatus,
     PackagingRecord,
+    Valuation,
 )
 from scale_model_collection.security import decrypt_job_payload, utcnow
 
@@ -775,11 +777,83 @@ async def test_custom_events_and_authoritative_timeline_ordering(
         )
     ).status_code == 204
     assert (await client.get(f"/api/v1/items/{item_id}/custom-events")).json() == []
+    timeline = (await client.get(f"/api/v1/items/{item_id}/timeline")).json()
+    voided_event = next(row for row in timeline if row["source_id"] == event.json()["id"])
+    assert voided_event["kind"] == "custom_event"
+    assert voided_event["status"] == "voided"
     async with database.sessions() as session:
         stored = await session.get(CustomEvent, event.json()["id"])
         assert stored is not None and stored.voided_at is not None
         table_exists = await session.scalar(text("SELECT to_regclass('public.item_events')"))
         assert table_exists is None
+
+
+@pytest.mark.integration
+async def test_timeline_uses_source_kind_when_dates_and_creation_times_tie(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="timeline-tie-owner@example.com"
+    )
+    _, item_id = await _create_item(client, headers, name="Timeline tie")
+    event_date = _exact("2026-01-01")
+    assert (
+        await client.put(
+            f"/api/v1/items/{item_id}/acquisition",
+            headers=headers,
+            json={"acquisition_type": "purchase", "date": event_date},
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/packaging",
+            headers=headers,
+            json={
+                "presence": "present",
+                "kind": "original",
+                "condition": "normal",
+                "acquired_date": event_date,
+            },
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/valuations",
+            headers=headers,
+            json={"date": event_date, "amount": "10.0000", "currency": "EUR"},
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/custom-events",
+            headers=headers,
+            json={"event_type": "note", "date": event_date},
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "sale", "date": event_date, "confirmed": True},
+        )
+    ).status_code == 201
+
+    tied_at = datetime(2026, 1, 2, tzinfo=UTC)
+    async with database.sessions.begin() as session:
+        for model in (Acquisition, PackagingRecord, Valuation, CustomEvent, Disposition):
+            await session.execute(
+                update(model).where(model.collection_item_id == item_id).values(created_at=tied_at)
+            )
+
+    timeline = (await client.get(f"/api/v1/items/{item_id}/timeline")).json()
+    assert [row["kind"] for row in timeline] == [
+        "acquisition",
+        "packaging",
+        "valuation",
+        "custom_event",
+        "disposition",
+    ]
 
 
 @pytest.mark.integration

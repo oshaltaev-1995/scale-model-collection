@@ -802,6 +802,30 @@
       <trans-unit id="packagingDimensionsValidation" datatype="html"><source>Choose a valid packaging presence, kind and condition combination.</source><target state="final">Выберите допустимое сочетание наличия, типа и состояния упаковки.</target></trans-unit>
       <trans-unit id="conditionValidation" datatype="html"><source>Choose a valid condition.</source><target state="final">Выберите допустимое состояние.</target></trans-unit>
       <trans-unit id="boundedTextValidation" datatype="html"><source>One or more fields exceed the supported length.</source><target state="final">Одно или несколько полей превышают допустимую длину.</target></trans-unit>
+      <trans-unit id="collectionContext" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="collectionContextLoading" datatype="html"><source>Loading Collection context…</source><target state="final">Загрузка сведений о коллекции…</target></trans-unit>
+      <trans-unit id="collectionContextError" datatype="html"><source>Collection context is unavailable.</source><target state="final">Сведения о коллекции недоступны.</target></trans-unit>
+      <trans-unit id="historyLoading" datatype="html"><source>Loading chronological history…</source><target state="final">Загрузка хронологической истории…</target></trans-unit>
+      <trans-unit id="historyLoadError" datatype="html"><source>Chronological history could not be loaded.</source><target state="final">Не удалось загрузить хронологическую историю.</target></trans-unit>
+      <trans-unit id="historyEmpty" datatype="html"><source>No history has been recorded for this item yet.</source><target state="final">История этой модели пока не записана.</target></trans-unit>
+      <trans-unit id="chronologicalHistory" datatype="html"><source>Chronological history</source><target state="final">Хронологическая история</target></trans-unit>
+      <trans-unit id="currentVsHistoryHelp" datatype="html"><source> Current facts appear above. This history shows what happened over time. </source><target state="final"> Текущие сведения показаны выше. Здесь отражено, что происходило с моделью с течением времени. </target></trans-unit>
+      <trans-unit id="historyDetailsUnavailable" datatype="html"><source>Some event details are temporarily unavailable.</source><target state="final">Часть сведений о событиях временно недоступна.</target></trans-unit>
+      <trans-unit id="currentHistoryState" datatype="html"><source>Current</source><target state="final">Текущее</target></trans-unit>
+      <trans-unit id="correctionStatus" datatype="html"><source>Correction</source><target state="final">Исправление</target></trans-unit>
+      <trans-unit id="voidEvent" datatype="html"><source>Void event</source><target state="final">Аннулировать событие</target></trans-unit>
+      <trans-unit id="correctValuationHeading" datatype="html"><source>Correct valuation</source><target state="final">Исправить оценку</target></trans-unit>
+      <trans-unit id="editEventHeading" datatype="html"><source>Edit event</source><target state="final">Изменить событие</target></trans-unit>
+      <trans-unit id="itemRestoreError" datatype="html"><source>Could not restore the item.</source><target state="final">Не удалось восстановить модель.</target></trans-unit>
+      <trans-unit id="itemArchiveError" datatype="html"><source>Could not archive the item.</source><target state="final">Не удалось архивировать модель.</target></trans-unit>
+      <trans-unit id="itemUnarchiveError" datatype="html"><source>Could not unarchive the item.</source><target state="final">Не удалось вернуть модель из архива.</target></trans-unit>
+      <trans-unit id="itemDeleteError" datatype="html"><source>Could not delete the item.</source><target state="final">Не удалось удалить модель.</target></trans-unit>
+      <trans-unit id="voidHistoryConfirm" datatype="html"><source>Void this custom history event?</source><target state="final">Аннулировать это событие истории?</target></trans-unit>
+      <trans-unit id="customEventVoidError" datatype="html"><source>Could not void history event.</source><target state="final">Не удалось аннулировать событие истории.</target></trans-unit>
+      <trans-unit id="correctsEarlierValuation" datatype="html"><source>Corrects an earlier valuation</source><target state="final">Исправляет более раннюю оценку</target></trans-unit>
+      <trans-unit id="correctedByLaterValuation" datatype="html"><source>Corrected by a later valuation</source><target state="final">Исправлено более поздней оценкой</target></trans-unit>
+      <trans-unit id="correctsEarlierDisposition" datatype="html"><source>Corrects an earlier disposition</source><target state="final">Исправляет более раннюю запись о выбытии</target></trans-unit>
+      <trans-unit id="correctedByLaterDisposition" datatype="html"><source>Corrected by a later disposition</source><target state="final">Исправлено более поздней записью о выбытии</target></trans-unit>
     </body>
   </file>
 </xliff>

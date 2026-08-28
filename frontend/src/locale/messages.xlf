@@ -5933,6 +5933,30 @@
       <trans-unit id="packagingDimensionsValidation" datatype="html"><source>Choose a valid packaging presence, kind and condition combination.</source></trans-unit>
       <trans-unit id="conditionValidation" datatype="html"><source>Choose a valid condition.</source></trans-unit>
       <trans-unit id="boundedTextValidation" datatype="html"><source>One or more fields exceed the supported length.</source></trans-unit>
+      <trans-unit id="collectionContext" datatype="html"><source>Collection</source></trans-unit>
+      <trans-unit id="collectionContextLoading" datatype="html"><source>Loading Collection context…</source></trans-unit>
+      <trans-unit id="collectionContextError" datatype="html"><source>Collection context is unavailable.</source></trans-unit>
+      <trans-unit id="historyLoading" datatype="html"><source>Loading chronological history…</source></trans-unit>
+      <trans-unit id="historyLoadError" datatype="html"><source>Chronological history could not be loaded.</source></trans-unit>
+      <trans-unit id="historyEmpty" datatype="html"><source>No history has been recorded for this item yet.</source></trans-unit>
+      <trans-unit id="chronologicalHistory" datatype="html"><source>Chronological history</source></trans-unit>
+      <trans-unit id="currentVsHistoryHelp" datatype="html"><source> Current facts appear above. This history shows what happened over time. </source></trans-unit>
+      <trans-unit id="historyDetailsUnavailable" datatype="html"><source>Some event details are temporarily unavailable.</source></trans-unit>
+      <trans-unit id="currentHistoryState" datatype="html"><source>Current</source></trans-unit>
+      <trans-unit id="correctionStatus" datatype="html"><source>Correction</source></trans-unit>
+      <trans-unit id="voidEvent" datatype="html"><source>Void event</source></trans-unit>
+      <trans-unit id="correctValuationHeading" datatype="html"><source>Correct valuation</source></trans-unit>
+      <trans-unit id="editEventHeading" datatype="html"><source>Edit event</source></trans-unit>
+      <trans-unit id="itemRestoreError" datatype="html"><source>Could not restore the item.</source></trans-unit>
+      <trans-unit id="itemArchiveError" datatype="html"><source>Could not archive the item.</source></trans-unit>
+      <trans-unit id="itemUnarchiveError" datatype="html"><source>Could not unarchive the item.</source></trans-unit>
+      <trans-unit id="itemDeleteError" datatype="html"><source>Could not delete the item.</source></trans-unit>
+      <trans-unit id="voidHistoryConfirm" datatype="html"><source>Void this custom history event?</source></trans-unit>
+      <trans-unit id="customEventVoidError" datatype="html"><source>Could not void history event.</source></trans-unit>
+      <trans-unit id="correctsEarlierValuation" datatype="html"><source>Corrects an earlier valuation</source></trans-unit>
+      <trans-unit id="correctedByLaterValuation" datatype="html"><source>Corrected by a later valuation</source></trans-unit>
+      <trans-unit id="correctsEarlierDisposition" datatype="html"><source>Corrects an earlier disposition</source></trans-unit>
+      <trans-unit id="correctedByLaterDisposition" datatype="html"><source>Corrected by a later disposition</source></trans-unit>
     </body>
   </file>
 </xliff>

@@ -954,7 +954,6 @@ async def item_timeline(
                 select(CustomEvent).where(
                     CustomEvent.collection_item_id == item_id,
                     CustomEvent.owner_user_id == auth.user.id,
-                    CustomEvent.voided_at.is_(None),
                 )
             )
         )
@@ -1036,7 +1035,7 @@ async def item_timeline(
                 source_id=custom_event.id,
                 event_type=custom_event.event_type,
                 date=_date_from_columns(custom_event, "occurred"),
-                status="active",
+                status="voided" if custom_event.voided_at else "active",
                 title=custom_event.title,
                 notes=custom_event.notes,
                 created_at=custom_event.created_at,

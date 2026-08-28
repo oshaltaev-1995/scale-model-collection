@@ -11,6 +11,9 @@
     @if (holdingRoleError()) {
       <p class="flash error" role="alert">{{ holdingRoleError() }}</p>
     }
+    @if (historyActionError() && !dialog()) {
+      <p class="flash error" role="alert">{{ historyActionError() }}</p>
+    }
     @if (editorDataLoading()) {
       <p class="operation-status" role="status" i18n="@@loadingItemEditorData">
         Loading item editor data…
@@ -153,7 +156,32 @@
               <dd>{{ categoryName() }}</dd>
             </div>
           }
+          @if (itemCollection(); as collection) {
+            <div>
+              <dt i18n="@@collectionContext">Collection</dt>
+              <dd>
+                <a
+                  routerLink="/collections"
+                  [queryParams]="{
+                    collectionId: collection.id,
+                    section: collectionSection(current),
+                  }"
+                  >{{ collection.name }}</a
+                >
+              </dd>
+            </div>
+          }
         </dl>
+        @if (collectionContextLoading()) {
+          <p class="operation-status" role="status" i18n="@@collectionContextLoading">
+            Loading Collection context…
+          </p>
+        } @else if (collectionContextError()) {
+          <div class="inline-error" role="alert">
+            <span i18n="@@collectionContextError">Collection context is unavailable.</span>
+            <button type="button" (click)="retryCollectionContext()" i18n="@@retry">Retry</button>
+          </div>
+        }
         <div class="item-actions">
           @if (!current.deleted_at) {
             <button
@@ -182,7 +210,8 @@
                   <button
                     role="menuitem"
                     type="button"
-                    (click)="openDialog('event', $event.currentTarget)"
+                    (click)="openCustomEvent($event.currentTarget)"
+                    [disabled]="historyActionPending()"
                     i18n="@@addEventAction"
                   >
                     Add event
@@ -200,7 +229,8 @@
                     <button
                       role="menuitem"
                       type="button"
-                      (click)="openDialog('valuation', $event.currentTarget)"
+                      (click)="openValuation($event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@addValuation"
                     >
                       Add valuation
@@ -209,6 +239,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('sale', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@sellAction"
                     >
                       Sell
@@ -217,6 +248,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('exchange', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@exchangeAction"
                     >
                       Exchange
@@ -225,6 +257,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('gift', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@giftAction"
                     >
                       Gift
@@ -233,6 +266,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('lost', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@markLostAction"
                     >
                       Mark lost
@@ -241,6 +275,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('disposed', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@disposeAction"
                     >
                       Dispose
@@ -249,6 +284,7 @@
                       role="menuitem"
                       type="button"
                       (click)="openDisposition('other', $event.currentTarget)"
+                      [disabled]="historyActionPending()"
                       i18n="@@otherDispositionAction"
                     >
                       Other disposition
@@ -258,6 +294,7 @@
                       role="menuitem"
                       type="button"
                       (click)="unarchive()"
+                      [disabled]="historyActionPending()"
                       i18n="@@unarchiveAction"
                     >
                       Unarchive
@@ -267,6 +304,7 @@
                       class="danger"
                       type="button"
                       (click)="softDelete()"
+                      [disabled]="historyActionPending()"
                       i18n="@@delete"
                     >
                       Delete
@@ -275,7 +313,8 @@
                       <button
                         role="menuitem"
                         type="button"
-                        (click)="openDialog('void-disposition', $event.currentTarget)"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
                         i18n="@@voidDispositionShort"
                       >
                         Void disposition
@@ -286,6 +325,7 @@
                       role="menuitem"
                       type="button"
                       (click)="archive()"
+                      [disabled]="historyActionPending()"
                       i18n="@@archiveAction"
                     >
                       Archive
@@ -294,7 +334,8 @@
                       <button
                         role="menuitem"
                         type="button"
-                        (click)="openDialog('void-disposition', $event.currentTarget)"
+                        (click)="openVoidDisposition($event.currentTarget)"
+                        [disabled]="historyActionPending()"
                         i18n="@@voidDispositionShort"
                       >
                         Void disposition
@@ -305,7 +346,14 @@
               }
             </div>
           } @else {
-            <button class="primary" type="button" (click)="restore()" i18n="@@restoreAction">
+            <button
+              class="primary"
+              type="button"
+              (click)="restore()"
+              [disabled]="historyActionPending()"
+              [attr.aria-busy]="historyActionPending()"
+              i18n="@@restoreAction"
+            >
               Restore
             </button>
           }
@@ -898,7 +946,8 @@
           @if (acquisition(); as acquired) {
             <article class="info-card">
               <span i18n="@@acquisitionTitle">Acquisition</span
-              ><strong>{{ dateLabel(acquired.date) }}</strong>
+              ><strong>{{ acquisitionTypeLabel(acquired.acquisition_type) }}</strong>
+              <small>{{ dateLabel(acquired.date) }}</small>
               @if (acquired.seller_name) {
                 <small><span i18n="@@seller">Seller</span>: {{ acquired.seller_name }}</small>
               }
@@ -907,6 +956,9 @@
               }
               @if (acquired.price && acquired.currency) {
                 <small>{{ money(acquired.price, acquired.currency) }}</small>
+              }
+              @if (acquired.notes) {
+                <small>{{ acquired.notes }}</small>
               }
             </article>
           }
@@ -957,6 +1009,12 @@
               @if (disposition.counterparty) {
                 <small>{{ disposition.counterparty }}</small>
               }
+              @if (disposition.channel) {
+                <small><span i18n="@@channel">Channel</span>: {{ disposition.channel }}</small>
+              }
+              @if (disposition.notes) {
+                <small>{{ disposition.notes }}</small>
+              }
             </article>
           }
         </div>
@@ -988,6 +1046,24 @@
           </p>
         }
       </section>
+      @if (timelineLoading()) {
+        <section class="collector-section history-state" aria-busy="true">
+          <p role="status" i18n="@@historyLoading">Loading chronological history…</p>
+        </section>
+      } @else if (timelineError()) {
+        <section class="collector-section history-state">
+          <div class="inline-error" role="alert">
+            <span i18n="@@historyLoadError">Chronological history could not be loaded.</span>
+            <button type="button" (click)="retryHistory()" i18n="@@retry">Retry</button>
+          </div>
+        </section>
+      } @else if (!timeline().length) {
+        <section class="collector-section history-state">
+          <p class="empty-state" i18n="@@historyEmpty">
+            No history has been recorded for this item yet.
+          </p>
+        </section>
+      }
       @if (hasSecondaryInformation(current)) {
         <details class="collector-section collector-facts additional-details item-additional">
           <summary i18n="@@additionalInformation">Additional</summary>
@@ -1044,100 +1120,279 @@
                 </dl>
               </section>
             }
-            @if (customEvents().length) {
-              <section class="read-section custom-history">
-                <h2 i18n="@@historyTitle">History</h2>
-                <ol class="timeline collector-events">
-                  @for (entry of customEvents(); track entry.id) {
-                    <li>
+            @if (timeline().length) {
+              <section
+                class="read-section unified-history"
+                [attr.aria-busy]="timelineLoading() || historyActionPending()"
+                aria-labelledby="unified-history-title"
+              >
+                <h2 id="unified-history-title" i18n="@@chronologicalHistory">
+                  Chronological history
+                </h2>
+                <p class="history-definition" i18n="@@currentVsHistoryHelp">
+                  Current facts appear above. This history shows what happened over time.
+                </p>
+                @if (historyDetailsUnavailable()) {
+                  <div class="inline-error" role="alert">
+                    <span i18n="@@historyDetailsUnavailable"
+                      >Some event details are temporarily unavailable.</span
+                    >
+                    <button type="button" (click)="retryHistory()" i18n="@@retry">Retry</button>
+                  </div>
+                }
+                <ol class="timeline owner-timeline">
+                  @for (entry of timeline(); track entry.kind + entry.source_id) {
+                    <li [class.voided-entry]="entry.status === 'voided'">
                       <div class="timeline-heading">
-                        <strong>{{ entry.title || eventTypeLabel(entry.event_type) }}</strong
-                        ><time>{{ dateLabel(entry.date) }}</time>
+                        <div>
+                          <span class="timeline-source">{{ timelineKindLabel(entry.kind) }}</span>
+                          <strong>{{ timelineEventLabel(entry) }}</strong>
+                        </div>
+                        <time>{{ dateLabel(entry.date) }}</time>
                       </div>
-                      @if (entry.notes) {
-                        <p>{{ entry.notes }}</p>
+                      <div class="timeline-statuses">
+                        @if (timelineEntryIsCurrent(entry)) {
+                          <span class="badge" i18n="@@currentHistoryState">Current</span>
+                        }
+                        @if (entry.status !== 'active') {
+                          <span class="badge muted">{{ statusLabel(entry.status) }}</span>
+                        }
+                      </div>
+
+                      @switch (entry.kind) {
+                        @case ('acquisition') {
+                          @if (acquisitionFor(entry); as record) {
+                            <dl class="timeline-facts">
+                              @if (record.seller_name) {
+                                <div>
+                                  <dt i18n="@@seller">Seller</dt>
+                                  <dd>{{ record.seller_name }}</dd>
+                                </div>
+                              }
+                              @if (record.source) {
+                                <div>
+                                  <dt i18n="@@source">Source</dt>
+                                  <dd>{{ record.source }}</dd>
+                                </div>
+                              }
+                              @if (record.price && record.currency) {
+                                <div>
+                                  <dt i18n="@@amountColumn">Amount</dt>
+                                  <dd>{{ money(record.price, record.currency) }}</dd>
+                                </div>
+                              }
+                            </dl>
+                            @if (record.notes) {
+                              <p>{{ record.notes }}</p>
+                            }
+                          }
+                        }
+                        @case ('packaging') {
+                          @if (packagingFor(entry); as record) {
+                            @if (record.description) {
+                              <p>{{ record.description }}</p>
+                            }
+                            <dl class="timeline-facts">
+                              @if (record.presence === 'present') {
+                                <div>
+                                  <dt i18n="@@packagingKind">Kind</dt>
+                                  <dd>{{ packagingKindLabel(record.kind) }}</dd>
+                                </div>
+                                <div>
+                                  <dt i18n="@@packagingCondition">Packaging condition</dt>
+                                  <dd>{{ packagingConditionLabel(record.condition) }}</dd>
+                                </div>
+                              }
+                              @if (record.seller_name) {
+                                <div>
+                                  <dt i18n="@@seller">Seller</dt>
+                                  <dd>{{ record.seller_name }}</dd>
+                                </div>
+                              }
+                              @if (record.source) {
+                                <div>
+                                  <dt i18n="@@source">Source</dt>
+                                  <dd>{{ record.source }}</dd>
+                                </div>
+                              }
+                              @if (record.acquisition_price && record.currency) {
+                                <div>
+                                  <dt i18n="@@amountColumn">Amount</dt>
+                                  <dd>{{ money(record.acquisition_price, record.currency) }}</dd>
+                                </div>
+                              }
+                              @if (record.void_reason) {
+                                <div>
+                                  <dt i18n="@@voidReason">Reason for correction</dt>
+                                  <dd>{{ record.void_reason }}</dd>
+                                </div>
+                              }
+                            </dl>
+                            @if (record.notes) {
+                              <p>{{ record.notes }}</p>
+                            }
+                            @if (!record.voided_at) {
+                              <div class="record-actions">
+                                <button
+                                  type="button"
+                                  (click)="startPackagingCorrection(record)"
+                                  [disabled]="historyActionPending()"
+                                  i18n="@@correct"
+                                >
+                                  Correct
+                                </button>
+                                <button
+                                  type="button"
+                                  (click)="voidPackaging(record)"
+                                  [disabled]="historyActionPending()"
+                                  i18n="@@void"
+                                >
+                                  Void
+                                </button>
+                              </div>
+                            }
+                          }
+                        }
+                        @case ('valuation') {
+                          @if (valuationFor(entry); as record) {
+                            <p class="timeline-value">
+                              {{ money(record.amount, record.currency) }}
+                            </p>
+                            <dl class="timeline-facts">
+                              @if (record.source) {
+                                <div>
+                                  <dt i18n="@@valuationSource">Valuation source</dt>
+                                  <dd>{{ record.source }}</dd>
+                                </div>
+                              }
+                              @if (valuationCorrectionLabel(record)) {
+                                <div>
+                                  <dt i18n="@@correctionStatus">Correction</dt>
+                                  <dd>{{ valuationCorrectionLabel(record) }}</dd>
+                                </div>
+                              }
+                              @if (record.void_reason) {
+                                <div>
+                                  <dt i18n="@@voidReason">Reason for correction</dt>
+                                  <dd>{{ record.void_reason }}</dd>
+                                </div>
+                              }
+                            </dl>
+                            @if (record.notes) {
+                              <p>{{ record.notes }}</p>
+                            }
+                            @if (!record.voided_at) {
+                              <div class="record-actions">
+                                <button
+                                  type="button"
+                                  (click)="startValuationCorrection(record)"
+                                  [disabled]="historyActionPending()"
+                                  i18n="@@correct"
+                                >
+                                  Correct
+                                </button>
+                                <button
+                                  type="button"
+                                  (click)="voidValuation(record)"
+                                  [disabled]="historyActionPending()"
+                                  i18n="@@void"
+                                >
+                                  Void
+                                </button>
+                              </div>
+                            }
+                          }
+                        }
+                        @case ('disposition') {
+                          @if (dispositionFor(entry); as record) {
+                            <dl class="timeline-facts">
+                              @if (record.amount && record.currency) {
+                                <div>
+                                  <dt i18n="@@amountColumn">Amount</dt>
+                                  <dd>{{ money(record.amount, record.currency) }}</dd>
+                                </div>
+                              }
+                              @if (record.counterparty) {
+                                <div>
+                                  <dt i18n="@@counterparty">Counterparty</dt>
+                                  <dd>{{ record.counterparty }}</dd>
+                                </div>
+                              }
+                              @if (record.channel) {
+                                <div>
+                                  <dt i18n="@@channel">Channel</dt>
+                                  <dd>{{ record.channel }}</dd>
+                                </div>
+                              }
+                              @if (dispositionCorrectionLabel(record)) {
+                                <div>
+                                  <dt i18n="@@correctionStatus">Correction</dt>
+                                  <dd>{{ dispositionCorrectionLabel(record) }}</dd>
+                                </div>
+                              }
+                              @if (record.void_reason) {
+                                <div>
+                                  <dt i18n="@@voidReason">Reason for correction</dt>
+                                  <dd>{{ record.void_reason }}</dd>
+                                </div>
+                              }
+                            </dl>
+                            @if (record.notes) {
+                              <p>{{ record.notes }}</p>
+                            }
+                          }
+                        }
+                        @case ('custom_event') {
+                          @if (entry.title) {
+                            <p class="timeline-title">{{ entry.title }}</p>
+                          }
+                          @if (entry.notes) {
+                            <p>{{ entry.notes }}</p>
+                          }
+                          @if (customEventFor(entry); as record) {
+                            <div class="record-actions">
+                              <button
+                                type="button"
+                                (click)="editCustomEvent(record)"
+                                [disabled]="historyActionPending()"
+                                i18n="@@edit"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                (click)="deleteCustomEvent(record)"
+                                [disabled]="historyActionPending()"
+                                i18n="@@voidEvent"
+                              >
+                                Void event
+                              </button>
+                            </div>
+                          }
+                        }
                       }
-                      <div class="record-actions">
-                        <button type="button" (click)="editCustomEvent(entry)" i18n="@@edit">
-                          Edit
-                        </button>
-                        <button type="button" (click)="deleteCustomEvent(entry)" i18n="@@delete">
-                          Delete
-                        </button>
-                      </div>
+
+                      @if (
+                        entry.kind !== 'custom_event' &&
+                        !acquisitionFor(entry) &&
+                        !packagingFor(entry) &&
+                        !valuationFor(entry) &&
+                        !dispositionFor(entry) &&
+                        !customEventFor(entry)
+                      ) {
+                        @if (entry.title) {
+                          <p class="timeline-title">{{ entry.title }}</p>
+                        }
+                        @if (entry.amount && entry.currency) {
+                          <p class="timeline-value">{{ money(entry.amount, entry.currency) }}</p>
+                        }
+                        @if (entry.notes) {
+                          <p>{{ entry.notes }}</p>
+                        }
+                      }
                     </li>
                   }
                 </ol>
-              </section>
-            }
-            @if (valuations().length) {
-              <section class="read-section history-records valuation-history">
-                <h2 i18n="@@valuationsTitle">Valuations</h2>
-                @for (valuation of valuations(); track valuation.id) {
-                  <article>
-                    <div>
-                      <strong>{{ money(valuation.amount, valuation.currency) }}</strong
-                      ><span>{{ dateLabel(valuation.date) }}</span>
-                      @if (valuation.is_current) {
-                        <span class="badge" i18n="@@currentValuationBadge">Current</span>
-                      }
-                      @if (valuation.voided_at) {
-                        <span class="badge muted">{{ valuationStatusLabel(valuation) }}</span>
-                      }
-                    </div>
-                    @if (!valuation.voided_at) {
-                      <div class="record-actions">
-                        <button
-                          type="button"
-                          (click)="startValuationCorrection(valuation)"
-                          i18n="@@correct"
-                        >
-                          Correct</button
-                        ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
-                          Void
-                        </button>
-                      </div>
-                    }
-                  </article>
-                }
-              </section>
-            }
-            @if (packagingRecords().length) {
-              <section class="read-section history-records packaging-history">
-                <h2 i18n="@@packagingHistory">Packaging history</h2>
-                @for (record of packagingRecords(); track record.id) {
-                  <article>
-                    <div>
-                      <strong>{{ eventTypeLabel(record.presence) }}</strong>
-                      @if (record.presence === 'present') {
-                        <span
-                          >{{ packagingKindLabel(record.kind) }} ·
-                          {{ packagingConditionLabel(record.condition) }}</span
-                        >
-                      }
-                      <span>{{ dateLabel(record.acquired_date) }}</span>
-                      @if (record.is_current) {
-                        <span class="badge" i18n="@@currentPackagingBadge">Current</span>
-                      }
-                      @if (record.voided_at) {
-                        <span class="badge muted" i18n="@@voided">Voided</span>
-                      }
-                    </div>
-                    @if (!record.voided_at) {
-                      <div class="record-actions">
-                        <button
-                          type="button"
-                          (click)="startPackagingCorrection(record)"
-                          i18n="@@correct"
-                        >
-                          Correct</button
-                        ><button type="button" (click)="voidPackaging(record)" i18n="@@void">
-                          Void
-                        </button>
-                      </div>
-                    }
-                  </article>
-                }
               </section>
             }
           </div>
@@ -1261,10 +1516,18 @@
             <h2 id="dialog-title">
               @switch (dialog()) {
                 @case ('valuation') {
-                  <span i18n="@@addValuation">Add valuation</span>
+                  @if (valuationCorrectionId) {
+                    <span i18n="@@correctValuationHeading">Correct valuation</span>
+                  } @else {
+                    <span i18n="@@addValuation">Add valuation</span>
+                  }
                 }
                 @case ('event') {
-                  <span i18n="@@addEventAction">Add event</span>
+                  @if (customEventEditId) {
+                    <span i18n="@@editEventHeading">Edit event</span>
+                  } @else {
+                    <span i18n="@@addEventAction">Add event</span>
+                  }
                 }
                 @case ('void-disposition') {
                   <span i18n="@@voidDispositionShort">Void disposition</span>
@@ -1277,14 +1540,22 @@
             <button
               type="button"
               (click)="closeDialog()"
+              [disabled]="historyActionPending()"
               aria-label="Close"
               i18n-aria-label="@@close"
             >
               ×
             </button>
           </div>
+          @if (historyActionError()) {
+            <p class="flash error dialog-error" role="alert">{{ historyActionError() }}</p>
+          }
           @if (dialog() === 'valuation') {
-            <form class="stack-form" (ngSubmit)="saveValuation()">
+            <form
+              class="stack-form"
+              (ngSubmit)="saveValuation()"
+              [attr.aria-busy]="historyActionPending()"
+            >
               <div class="money">
                 <label
                   ><span i18n="@@valuationAmount">Amount</span
@@ -1356,7 +1627,7 @@
                     required
                 /></label>
               }
-              <button class="primary" type="submit" [disabled]="saving()">
+              <button class="primary" type="submit" [disabled]="historyActionPending()">
                 @if (valuationCorrectionId) {
                   <span i18n="@@saveCorrection">Save correction</span>
                 } @else {
@@ -1366,7 +1637,11 @@
             </form>
           }
           @if (dialog() === 'disposition') {
-            <form class="stack-form" (ngSubmit)="dispose()">
+            <form
+              class="stack-form"
+              (ngSubmit)="dispose()"
+              [attr.aria-busy]="historyActionPending()"
+            >
               <p i18n="@@dispositionSeparateHelp">
                 This ends active ownership but does not archive the item. It will remain in Former
                 Items.
@@ -1441,7 +1716,7 @@
               ><button
                 class="primary"
                 type="submit"
-                [disabled]="saving()"
+                [disabled]="historyActionPending()"
                 i18n="@@confirmDisposition"
               >
                 Review and confirm disposition
@@ -1449,7 +1724,11 @@
             </form>
           }
           @if (dialog() === 'event') {
-            <form class="stack-form" (ngSubmit)="saveCustomEvent()">
+            <form
+              class="stack-form"
+              (ngSubmit)="saveCustomEvent()"
+              [attr.aria-busy]="historyActionPending()"
+            >
               <label
                 ><span i18n="@@eventType">Event type</span
                 ><select name="customEventType" [(ngModel)]="customEventType">
@@ -1506,7 +1785,7 @@
               ><label
                 ><span i18n="@@notes">Notes</span
                 ><textarea name="customEventNotes" [(ngModel)]="customEventNotes"></textarea></label
-              ><button class="primary" type="submit" [disabled]="saving()">
+              ><button class="primary" type="submit" [disabled]="historyActionPending()">
                 @if (customEventEditId) {
                   <span i18n="@@saveEventChanges">Save event changes</span>
                 } @else {
@@ -1517,7 +1796,11 @@
           }
           @if (dialog() === 'void-disposition') {
             @if (activeDisposition(); as disposition) {
-              <form class="stack-form" (ngSubmit)="voidActiveDisposition(disposition)">
+              <form
+                class="stack-form"
+                (ngSubmit)="voidActiveDisposition(disposition)"
+                [attr.aria-busy]="historyActionPending()"
+              >
                 <p i18n="@@voidDispositionHelp">
                   Voiding restores ownership and the prior holding role. Enter a correction reason.
                 </p>
@@ -1530,7 +1813,7 @@
                 ><button
                   class="primary"
                   type="submit"
-                  [disabled]="saving()"
+                  [disabled]="historyActionPending()"
                   i18n="@@voidDisposition"
                 >
                   Void disposition and restore ownership

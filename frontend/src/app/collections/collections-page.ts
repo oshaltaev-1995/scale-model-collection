@@ -96,7 +96,7 @@ export class CollectionsPage implements OnInit {
       );
     }
     this.showQuickAdd.set(this.route.snapshot.queryParamMap.get('quickAdd') === '1');
-    this.loadCollections();
+    this.loadCollections(this.route.snapshot.queryParamMap.get('collectionId') ?? undefined);
   }
 
   protected selected(): CollectionSummary | undefined {

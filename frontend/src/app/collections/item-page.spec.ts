@@ -7,9 +7,14 @@ import {
   AcquisitionRecord,
   CharacteristicValue,
   CollectionItem,
+  CollectionSummary,
   CollectionService,
+  CustomEvent,
+  Disposition,
   ItemMedia,
   PackagingRecord,
+  TimelineEntry,
+  Valuation,
 } from '../core/collection.service';
 import { ItemPage } from './item-page';
 
@@ -71,6 +76,19 @@ const packagingRecord: PackagingRecord = {
   created_at: '2026-08-28T12:00:00Z',
   updated_at: '2026-08-28T12:00:00Z',
   is_current: true,
+};
+
+const collectionSummary: CollectionSummary = {
+  id: 'collection-a',
+  name: 'Main display cabinet',
+  description: null,
+  is_default: false,
+  slug: 'main-display-cabinet',
+  created_at: '2026-08-28T10:00:00Z',
+  updated_at: '2026-08-28T10:00:00Z',
+  archived_at: null,
+  item_count: 1,
+  duplicate_count: 0,
 };
 
 const media: ItemMedia[] = [
@@ -175,6 +193,7 @@ function makeApi(
 ) {
   return {
     getItem: vi.fn(() => of(item)),
+    listCollections: vi.fn(() => of([collectionSummary])),
     listCategories: vi.fn(() =>
       of([
         {
@@ -257,7 +276,65 @@ function makeApi(
           : [],
       ),
     ),
-    getTimeline: vi.fn(() => of([])),
+    getTimeline: vi.fn(() =>
+      of<TimelineEntry[]>(
+        withHistory
+          ? [
+              {
+                kind: 'custom_event',
+                source_id: 'event-a',
+                event_type: 'restoration',
+                date: {
+                  start: '2025-01-01',
+                  end: '2025-12-31',
+                  precision: 'year',
+                  display_text: '2025',
+                },
+                status: 'active',
+                title: 'Restoration complete',
+                notes: 'Synthetic repair note.',
+                amount: null,
+                currency: null,
+                created_at: '2025-01-02T00:00:00Z',
+              },
+              {
+                kind: 'packaging',
+                source_id: 'packaging-new',
+                event_type: 'present',
+                date: {
+                  start: '2026-01-01',
+                  end: null,
+                  precision: 'exact_day',
+                  display_text: '2026-01-01',
+                },
+                status: 'active',
+                title: 'Replacement box',
+                notes: null,
+                amount: null,
+                currency: null,
+                created_at: '2026-01-02T00:00:00Z',
+              },
+              {
+                kind: 'valuation',
+                source_id: 'valuation-a',
+                event_type: 'valuation',
+                date: {
+                  start: '2026-01-01',
+                  end: '2026-12-31',
+                  precision: 'year',
+                  display_text: '2026',
+                },
+                status: 'active',
+                title: 'Synthetic appraisal',
+                notes: null,
+                amount: '125.00',
+                currency: 'EUR',
+                created_at: '2026-01-02T00:00:00Z',
+              },
+            ]
+          : [],
+      ),
+    ),
     getAcquisition: vi.fn(() => of(acquisition)),
     listPackaging: vi.fn(() =>
       of(
@@ -317,6 +394,17 @@ function makeApi(
     createPackaging: vi.fn(() => of(packagingRecord)),
     correctPackaging: vi.fn(() => of(packagingRecord)),
     voidPackaging: vi.fn(() => of(packagingRecord)),
+    addValuation: vi.fn(() => of(undefined)),
+    correctValuation: vi.fn(() => of(undefined)),
+    voidValuation: vi.fn(() => of(undefined)),
+    disposeItem: vi.fn(() => of(undefined)),
+    voidDisposition: vi.fn(() => of(undefined)),
+    archiveItem: vi.fn(() => of(item)),
+    unarchiveItem: vi.fn(() => of(item)),
+    softDeleteItem: vi.fn(() => of(item)),
+    createCustomEvent: vi.fn(() => of(undefined)),
+    updateCustomEvent: vi.fn(() => of(undefined)),
+    deleteCustomEvent: vi.fn(() => of(undefined)),
     setHoldingRole: vi.fn(() => of({ ...item, holding_role: 'duplicate' })),
     getMediaReadGrant: vi.fn(() =>
       of({
@@ -414,8 +502,27 @@ interface EditorHarness {
   move(): void;
 }
 
+interface HistoryHarness {
+  valuationAmount: string;
+  valuationCorrectionId: string;
+  customEventEditId: string;
+  customEventTitle: string;
+  customEventStart: string;
+  dispositionAmount: string;
+  dispositionStart: string;
+  timeline: () => TimelineEntry[];
+  timelineError: () => boolean;
+  historyActionError: () => string;
+  closeDialog(): void;
+  saveCustomEvent(): void;
+}
+
 function editor(fixture: ComponentFixture<ItemPage>): EditorHarness {
   return fixture.componentInstance as unknown as EditorHarness;
+}
+
+function history(fixture: ComponentFixture<ItemPage>): HistoryHarness {
+  return fixture.componentInstance as unknown as HistoryHarness;
 }
 
 describe('ItemPage collector view and edit modes', () => {
@@ -694,22 +801,28 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(additional.textContent).toContain('Metal');
     expect(additional.textContent).toContain('Restoration complete');
     expect(additional.textContent).toContain('125 EUR');
-    expect(additional.textContent).toContain('Packaging history');
+    expect(additional.textContent).toContain('Chronological history');
     expect(additional.textContent).toContain('Replacement');
   });
 
   it('exposes packaging correction and void actions without destructive deletion', async () => {
     const { fixture, api } = await render(baseItem, true, true, true);
-    const history = fixture.nativeElement.querySelector('.packaging-history') as HTMLElement;
+    const history = fixture.nativeElement.querySelector('.owner-timeline') as HTMLElement;
     vi.spyOn(globalThis, 'prompt').mockReturnValue('Wrong event');
-    const voidButton = [...history.querySelectorAll('button')].find(
+    const packagingEntry = [...history.querySelectorAll('li')].find((entry) =>
+      entry.textContent?.includes('Replacement box'),
+    ) as HTMLElement;
+    const voidButton = [...packagingEntry.querySelectorAll('button')].find(
       (button) => button.textContent?.trim() === 'Void',
     ) as HTMLButtonElement;
     voidButton.click();
     fixture.detectChanges();
     expect(api.voidPackaging).toHaveBeenCalledWith('item-a', 'packaging-new', 'Wrong event');
-    const updatedHistory = fixture.nativeElement.querySelector('.packaging-history') as HTMLElement;
-    const correct = [...updatedHistory.querySelectorAll('button')].find(
+    const updatedHistory = fixture.nativeElement.querySelector('.owner-timeline') as HTMLElement;
+    const updatedPackagingEntry = [...updatedHistory.querySelectorAll('li')].find((entry) =>
+      entry.textContent?.includes('Replacement box'),
+    ) as HTMLElement;
+    const correct = [...updatedPackagingEntry.querySelectorAll('button')].find(
       (button) => button.textContent?.trim() === 'Correct',
     ) as HTMLButtonElement;
     correct.click();
@@ -731,6 +844,9 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       false,
     );
     expect(fixture.nativeElement.querySelector('details.item-additional')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain(
+      'No history has been recorded for this item yet.',
+    );
   });
 
   it('keeps the gallery clean until Manage photos is explicitly selected', async () => {
@@ -761,14 +877,20 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(rendered.fixture.nativeElement.textContent).toContain('Other disposition');
     TestBed.resetTestingModule();
 
-    rendered = await render({
-      ...baseItem,
-      lifecycle_status: 'sold',
-      archived_at: '2026-08-25T00:00:00Z',
-    });
+    rendered = await render(
+      {
+        ...baseItem,
+        lifecycle_status: 'sold',
+        archived_at: '2026-08-25T00:00:00Z',
+      },
+      true,
+      true,
+      true,
+    );
     click(rendered.fixture, '•••');
     expect(rendered.fixture.nativeElement.textContent).toContain('Unarchive');
     expect(rendered.fixture.nativeElement.textContent).not.toContain('Mark lost');
+    expect(rendered.fixture.nativeElement.querySelectorAll('.owner-timeline li')).toHaveLength(3);
     TestBed.resetTestingModule();
 
     rendered = await render({
@@ -779,5 +901,480 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     });
     expect(rendered.fixture.nativeElement.textContent).toContain('Restore');
     expect(rendered.fixture.nativeElement.textContent).not.toContain('Edit');
+  });
+
+  it('loads the authoritative timeline and links to the item owning collection', async () => {
+    const { fixture, api } = await render();
+
+    expect(api.getTimeline).toHaveBeenCalledWith('item-a');
+    expect(api.listCollections).toHaveBeenCalledTimes(1);
+    const collectionLink = [...fixture.nativeElement.querySelectorAll('a')].find(
+      (link: HTMLAnchorElement) => link.textContent?.trim() === 'Main display cabinet',
+    ) as HTMLAnchorElement;
+    expect(collectionLink).not.toBeUndefined();
+    expect(collectionLink.getAttribute('href')).toContain('collectionId=collection-a');
+    expect(collectionLink.getAttribute('href')).toContain('section=collection');
+  });
+
+  it('renders all five authoritative source kinds in the exact returned order with rich details', async () => {
+    const date = {
+      start: '2026-01-01',
+      end: null,
+      precision: 'exact_day' as const,
+      display_text: '1 January 2026',
+    };
+    const richAcquisition: AcquisitionRecord = {
+      ...acquisitionRecord,
+      date,
+      notes: 'Private acquisition note',
+    };
+    const richPackaging: PackagingRecord = {
+      ...packagingRecord,
+      seller_name: 'Box seller',
+      source: 'Collector fair',
+      acquisition_price: '15.00',
+      currency: 'EUR',
+      notes: 'Packaging note',
+      acquired_date: date,
+    };
+    const valuation: Valuation = {
+      id: 'valuation-rich',
+      collection_item_id: 'item-a',
+      date,
+      amount: '200.00',
+      currency: 'USD',
+      source: 'Specialist guide',
+      notes: 'Valuation note',
+      supersedes_valuation_id: 'valuation-old',
+      voided_at: null,
+      void_reason: null,
+      created_at: '2026-01-02T00:00:00Z',
+      is_current: true,
+    };
+    const disposition: Disposition = {
+      id: 'disposition-rich',
+      collection_item_id: 'item-a',
+      kind: 'other',
+      date,
+      amount: null,
+      currency: null,
+      counterparty: 'Museum archive',
+      channel: 'Private transfer',
+      notes: 'Disposition note',
+      prior_holding_role: 'collection',
+      correction_of_id: 'disposition-old',
+      voided_at: null,
+      void_reason: null,
+      created_at: '2026-01-02T00:00:00Z',
+    };
+    const customEvent: CustomEvent = {
+      id: 'event-rich',
+      collection_item_id: 'item-a',
+      event_type: 'other',
+      date,
+      title: 'Collector-specific event',
+      notes: 'Custom event note',
+      created_at: '2026-01-02T00:00:00Z',
+      updated_at: '2026-01-02T00:00:00Z',
+    };
+    const entries: TimelineEntry[] = [
+      {
+        kind: 'custom_event',
+        source_id: customEvent.id,
+        event_type: 'other',
+        date,
+        status: 'active',
+        title: customEvent.title,
+        notes: customEvent.notes,
+        amount: null,
+        currency: null,
+        created_at: customEvent.created_at,
+      },
+      {
+        kind: 'disposition',
+        source_id: disposition.id,
+        event_type: 'other',
+        date,
+        status: 'active',
+        title: disposition.counterparty,
+        notes: disposition.notes,
+        amount: null,
+        currency: null,
+        created_at: disposition.created_at,
+      },
+      {
+        kind: 'acquisition',
+        source_id: richAcquisition.id,
+        event_type: 'purchase',
+        date,
+        status: 'active',
+        title: null,
+        notes: richAcquisition.notes,
+        amount: richAcquisition.price,
+        currency: richAcquisition.currency,
+        created_at: '2026-01-02T00:00:00Z',
+      },
+      {
+        kind: 'valuation',
+        source_id: valuation.id,
+        event_type: 'valuation',
+        date,
+        status: 'active',
+        title: valuation.source,
+        notes: valuation.notes,
+        amount: valuation.amount,
+        currency: valuation.currency,
+        created_at: valuation.created_at,
+      },
+      {
+        kind: 'packaging',
+        source_id: richPackaging.id,
+        event_type: 'present',
+        date,
+        status: 'active',
+        title: richPackaging.description,
+        notes: richPackaging.notes,
+        amount: richPackaging.acquisition_price,
+        currency: richPackaging.currency,
+        created_at: richPackaging.created_at,
+      },
+    ];
+    const { fixture } = await render(baseItem, false, false, false, richAcquisition, {
+      getTimeline: vi.fn(() => of(entries)),
+      listPackaging: vi.fn(() => of([richPackaging])),
+      listValuations: vi.fn(() => of([valuation])),
+      listDispositions: vi.fn(() => of([disposition])),
+      listCustomEvents: vi.fn(() => of([customEvent])),
+    });
+
+    const renderedKinds = [...fixture.nativeElement.querySelectorAll('.timeline-source')].map(
+      (node: HTMLElement) => node.textContent?.trim(),
+    );
+    expect(renderedKinds).toEqual([
+      'Collector event',
+      'Disposition',
+      'Acquisition',
+      'Valuation',
+      'Packaging',
+    ]);
+    const text = fixture.nativeElement.querySelector('.owner-timeline').textContent;
+    expect(text).toContain('Other disposition');
+    expect(text).toContain('Collector-specific event');
+    expect(text).toContain('Private acquisition note');
+    expect(text).toContain('Box seller');
+    expect(text).toContain('15 EUR');
+    expect(text).toContain('Specialist guide');
+    expect(text).toContain('Corrects an earlier valuation');
+    expect(text).toContain('Private transfer');
+    expect(text).toContain('Corrects an earlier disposition');
+  });
+
+  it('keeps voided custom events read-only and distinguishes disposition other from event other', async () => {
+    const date = {
+      start: null,
+      end: null,
+      precision: 'unknown' as const,
+      display_text: null,
+    };
+    const entries: TimelineEntry[] = [
+      {
+        kind: 'disposition',
+        source_id: 'voided-disposition',
+        event_type: 'other',
+        date,
+        status: 'voided',
+        title: null,
+        notes: null,
+        amount: null,
+        currency: null,
+        created_at: '2026-01-01T00:00:00Z',
+      },
+      {
+        kind: 'custom_event',
+        source_id: 'voided-event',
+        event_type: 'other',
+        date,
+        status: 'voided',
+        title: 'Voided collector note',
+        notes: 'Retained history',
+        amount: null,
+        currency: null,
+        created_at: '2026-01-02T00:00:00Z',
+      },
+    ];
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      getTimeline: vi.fn(() => of(entries)),
+    });
+
+    const rows = [...fixture.nativeElement.querySelectorAll('.owner-timeline li')] as HTMLElement[];
+    expect(rows[0].textContent).toContain('Other disposition');
+    expect(rows[1].textContent).toContain('Other');
+    expect(rows[1].textContent).toContain('Voided collector note');
+    expect(rows[1].textContent?.match(/Voided collector note/g)).toHaveLength(1);
+    expect(rows[1].textContent).toContain('Voided');
+    expect(rows[1].querySelectorAll('button')).toHaveLength(0);
+  });
+
+  it('renders all six disposition kinds while keeping other distinct from disposed lifecycle', async () => {
+    const date = {
+      start: '2026-01-01',
+      end: null,
+      precision: 'exact_day' as const,
+      display_text: null,
+    };
+    const kinds = ['sale', 'exchange', 'gift', 'lost', 'disposed', 'other'] as const;
+    const entries: TimelineEntry[] = kinds.map((kind, index) => ({
+      kind: 'disposition',
+      source_id: `disposition-${kind}`,
+      event_type: kind,
+      date,
+      status: index === kinds.length - 1 ? 'active' : 'voided',
+      title: null,
+      notes: null,
+      amount: null,
+      currency: null,
+      created_at: `2026-01-0${index + 1}T00:00:00Z`,
+    }));
+    const { fixture } = await render(
+      { ...baseItem, lifecycle_status: 'disposed' },
+      false,
+      false,
+      false,
+      null,
+      { getTimeline: vi.fn(() => of(entries)) },
+    );
+
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Sale');
+    expect(text).toContain('Exchange');
+    expect(text).toContain('Gift');
+    expect(text).toContain('Loss');
+    expect(text).toContain('Disposed');
+    expect(text).toContain('Other disposition');
+    expect(fixture.nativeElement.querySelector('.state').textContent).toContain('Disposed');
+  });
+
+  it('keeps currencies separate and shows the previous current Packaging after a void', async () => {
+    const oldPackaging: PackagingRecord = {
+      ...packagingRecord,
+      id: 'packaging-old-current',
+      description: 'Previous original box',
+      is_current: true,
+    };
+    const voidedPackaging: PackagingRecord = {
+      ...packagingRecord,
+      id: 'packaging-voided',
+      description: 'Incorrect replacement box',
+      voided_at: '2026-08-28T13:00:00Z',
+      void_reason: 'Entered for another item',
+      is_current: false,
+    };
+    const valuations: Valuation[] = [
+      {
+        id: 'valuation-eur',
+        collection_item_id: 'item-a',
+        date: {
+          start: '2026-01-01',
+          end: null,
+          precision: 'exact_day',
+          display_text: null,
+        },
+        amount: '100.00',
+        currency: 'EUR',
+        source: null,
+        notes: null,
+        supersedes_valuation_id: null,
+        voided_at: null,
+        void_reason: null,
+        created_at: '2026-01-01T00:00:00Z',
+        is_current: true,
+      },
+      {
+        id: 'valuation-usd',
+        collection_item_id: 'item-a',
+        date: {
+          start: '2026-01-01',
+          end: null,
+          precision: 'exact_day',
+          display_text: null,
+        },
+        amount: '120.00',
+        currency: 'USD',
+        source: null,
+        notes: null,
+        supersedes_valuation_id: null,
+        voided_at: null,
+        void_reason: null,
+        created_at: '2026-01-01T00:00:00Z',
+        is_current: true,
+      },
+    ];
+    const entries: TimelineEntry[] = [
+      ...[oldPackaging, voidedPackaging].map((record) => ({
+        kind: 'packaging' as const,
+        source_id: record.id,
+        event_type: record.presence,
+        date: record.acquired_date,
+        status: record.voided_at ? ('voided' as const) : ('active' as const),
+        title: record.description,
+        notes: record.notes,
+        amount: record.acquisition_price,
+        currency: record.currency,
+        created_at: record.created_at,
+      })),
+      ...valuations.map((record) => ({
+        kind: 'valuation' as const,
+        source_id: record.id,
+        event_type: 'valuation',
+        date: record.date,
+        status: 'active' as const,
+        title: record.source,
+        notes: record.notes,
+        amount: record.amount,
+        currency: record.currency,
+        created_at: record.created_at,
+      })),
+    ];
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      listPackaging: vi.fn(() => of([voidedPackaging, oldPackaging])),
+      listValuations: vi.fn(() => of(valuations)),
+      getTimeline: vi.fn(() => of(entries)),
+    });
+
+    const currentPackagingCard = [...fixture.nativeElement.querySelectorAll('.info-card')].find(
+      (card) => card.textContent?.includes('Packaging'),
+    ) as HTMLElement;
+    expect(currentPackagingCard.textContent).toContain('Previous original box');
+    expect(fixture.nativeElement.textContent).toContain('Entered for another item');
+    expect(fixture.nativeElement.textContent).toContain('100 EUR');
+    expect(fixture.nativeElement.textContent).toContain('120 USD');
+  });
+
+  it('resets cancelled valuation correction, CustomEvent edit, and Disposition drafts', async () => {
+    const { fixture } = await render(baseItem, true, true, true);
+    const additional = fixture.nativeElement.querySelector(
+      'details.item-additional',
+    ) as HTMLDetailsElement;
+    additional.open = true;
+    fixture.detectChanges();
+
+    const valuationEntry = [...additional.querySelectorAll('.owner-timeline li')].find((entry) =>
+      entry.textContent?.includes('Valuation'),
+    ) as HTMLElement;
+    const valuationCorrect = [...valuationEntry.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Correct',
+    ) as HTMLButtonElement;
+    valuationCorrect.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain(
+      'Correct valuation',
+    );
+    expect(history(fixture).valuationCorrectionId).toBe('valuation-a');
+    history(fixture).closeDialog();
+    fixture.detectChanges();
+
+    click(fixture, '•••');
+    click(fixture, 'Add valuation');
+    expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain(
+      'Add valuation',
+    );
+    expect(history(fixture).valuationCorrectionId).toBe('');
+    expect(history(fixture).valuationAmount).toBe('');
+    history(fixture).closeDialog();
+    fixture.detectChanges();
+
+    const eventEdit = [...additional.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Edit',
+    ) as HTMLButtonElement;
+    eventEdit.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain(
+      'Edit event',
+    );
+    expect(history(fixture).customEventEditId).toBe('event-a');
+    history(fixture).closeDialog();
+    fixture.detectChanges();
+
+    click(fixture, '•••');
+    click(fixture, 'Add event');
+    expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain('Add event');
+    expect(history(fixture).customEventEditId).toBe('');
+    expect(history(fixture).customEventTitle).toBe('');
+    history(fixture).closeDialog();
+    fixture.detectChanges();
+
+    click(fixture, '•••');
+    click(fixture, 'Sell');
+    history(fixture).dispositionAmount = '75.00';
+    history(fixture).dispositionStart = '2026-08-28';
+    history(fixture).closeDialog();
+    fixture.detectChanges();
+
+    click(fixture, '•••');
+    click(fixture, 'Exchange');
+    expect(fixture.nativeElement.querySelector('#dialog-title').textContent).toContain('Exchange');
+    expect(history(fixture).dispositionAmount).toBe('');
+    expect(history(fixture).dispositionStart).toBe('');
+  });
+
+  it('keeps the item readable when timeline loading fails and retries authoritatively', async () => {
+    const getTimeline = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('synthetic timeline failure')))
+      .mockReturnValueOnce(of([]));
+    const { fixture } = await render(baseItem, false, false, false, null, { getTimeline });
+
+    expect(fixture.nativeElement.querySelector('.item-hero')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain(
+      'Chronological history could not be loaded.',
+    );
+    click(fixture, 'Retry');
+    expect(getTimeline).toHaveBeenCalledTimes(2);
+    expect(history(fixture).timelineError()).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('No history has been recorded');
+  });
+
+  it('keeps authoritative events visible when one source-detail request fails', async () => {
+    const { fixture } = await render(baseItem, false, false, true, null, {
+      listValuations: vi.fn(() => throwError(() => new Error('valuation detail failure'))),
+    });
+
+    expect(fixture.nativeElement.querySelectorAll('.owner-timeline li')).toHaveLength(3);
+    expect(fixture.nativeElement.textContent).toContain(
+      'Some event details are temporarily unavailable.',
+    );
+    expect(fixture.nativeElement.textContent).toContain('125 EUR');
+  });
+
+  it('refreshes the authoritative timeline after a successful CustomEvent mutation', async () => {
+    const created: CustomEvent = {
+      id: 'event-created',
+      collection_item_id: 'item-a',
+      event_type: 'note',
+      date: {
+        start: '2026-08-28',
+        end: null,
+        precision: 'exact_day',
+        display_text: null,
+      },
+      title: 'New note',
+      notes: null,
+      created_at: '2026-08-28T12:00:00Z',
+      updated_at: '2026-08-28T12:00:00Z',
+    };
+    const getTimeline = vi.fn(() => of([]));
+    const createCustomEvent = vi.fn(() => of(created));
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      getTimeline,
+      createCustomEvent,
+    });
+    const page = history(fixture);
+    page.customEventStart = '2026-08-28';
+    page.customEventTitle = 'New note';
+    page.saveCustomEvent();
+
+    expect(createCustomEvent).toHaveBeenCalledTimes(1);
+    expect(getTimeline).toHaveBeenCalledTimes(2);
+    expect(page.historyActionError()).toBe('');
   });
 });

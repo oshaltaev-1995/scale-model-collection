@@ -15,7 +15,14 @@ The permanent Overview / Characteristics / History / Photos navigation has been 
 5. disposition facts for former items;
 6. optional collector events and valuation history.
 
-Ordinary `owned + collection` items do not display redundant internal-state badges. Duplicate, disposed, archived and deleted states remain explicit. Packaging is shown as an item attribute rather than a normal collector-history event. Acquisition remains an authoritative record and is directly visible. `CustomEvent` remains available for restoration, repair, defect, provenance and similar collector history, but Add event is a secondary contextual action.
+Ordinary `owned + collection` items do not display redundant internal-state badges. Duplicate,
+disposed, archived and deleted states remain explicit. Current Acquisition, Packaging, Valuation,
+and Disposition facts remain directly visible. The collapsed Additional area also presents one
+chronological owner timeline, in authoritative backend order, across Acquisition, PackagingRecord,
+Valuation, Disposition, and CustomEvent. Current cards answer what is true now; the timeline explains
+what happened over time without becoming a second source of truth. `CustomEvent` remains available
+for restoration, repair, defect, provenance and similar collector history, but Add event is a
+secondary contextual action.
 
 Photo upload, reorder, primary selection, type and deletion are unchanged. They now open in a focus-managed management dialog (a bottom-sheet-like surface on phones) instead of replacing normal gallery viewing.
 

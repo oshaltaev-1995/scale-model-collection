@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, firstValueFrom, forkJoin } from 'rxjs';
+import { finalize, firstValueFrom, forkJoin, Observable } from 'rxjs';
 
 import {
   Category,
@@ -19,6 +19,7 @@ import {
   CharacteristicDefinition,
   CharacteristicValue,
   CollectionItem,
+  CollectionSummary,
   CollectionService,
   CustomEvent,
   Disposition,
@@ -29,6 +30,7 @@ import {
   PackagingRecord,
   PackagingInput,
   PhotoType,
+  TimelineEntry,
   Valuation,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
@@ -37,6 +39,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
+type HistoryDetailSource = 'valuations' | 'dispositions' | 'customEvents';
 
 @Component({
   imports: [DialogFocusDirective, FormsModule, RouterLink],
@@ -82,6 +85,22 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly packagingError = signal('');
   protected readonly characteristicsError = signal('');
   protected readonly holdingRoleError = signal('');
+  protected readonly itemCollection = signal<CollectionSummary | null>(null);
+  protected readonly collectionContextLoading = signal(true);
+  protected readonly collectionContextError = signal(false);
+  protected readonly timeline = signal<TimelineEntry[]>([]);
+  protected readonly timelineLoading = signal(true);
+  protected readonly timelineError = signal(false);
+  private readonly historyDetailErrors = signal<Record<HistoryDetailSource, boolean>>({
+    valuations: false,
+    dispositions: false,
+    customEvents: false,
+  });
+  protected readonly historyDetailsUnavailable = computed(() =>
+    Object.values(this.historyDetailErrors()).some(Boolean),
+  );
+  protected readonly historyActionPending = signal(false);
+  protected readonly historyActionError = signal('');
   protected readonly valuations = signal<Valuation[]>([]);
   protected readonly dispositions = signal<Disposition[]>([]);
   protected readonly customEvents = signal<CustomEvent[]>([]);
@@ -186,6 +205,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.productionStart = item.production_date?.start ?? '';
           this.productionEnd = item.production_date?.end ?? '';
           this.productionDisplay = item.production_date?.display_text ?? '';
+          this.loadCollectionContext(item);
           this.loadCollectionData(item);
           this.loadHistory(item.id);
           this.loadSupportingRecords(item.id);
@@ -437,15 +457,83 @@ export class ItemPage implements OnInit, OnDestroy {
     this.api.getItem(item.id).subscribe((updated) => {
       this.item.set(updated);
       this.draft.set(structuredClone(updated));
+      this.loadCollectionContext(updated);
       this.loadHistory(updated.id);
       this.loadSupportingRecords(updated.id, !this.editing());
     });
   }
 
   private loadHistory(itemId: string): void {
-    this.api.listValuations(itemId).subscribe((rows) => this.valuations.set(rows));
-    this.api.listDispositions(itemId).subscribe((rows) => this.dispositions.set(rows));
-    this.api.listCustomEvents(itemId).subscribe((rows) => this.customEvents.set(rows));
+    this.loadTimeline(itemId);
+    this.loadHistoryDetails(itemId);
+  }
+
+  private loadTimeline(itemId: string): void {
+    this.timelineLoading.set(true);
+    this.timelineError.set(false);
+    this.api
+      .getTimeline(itemId)
+      .pipe(finalize(() => this.timelineLoading.set(false)))
+      .subscribe({
+        next: (rows) => this.timeline.set(rows),
+        error: () => this.timelineError.set(true),
+      });
+  }
+
+  private loadHistoryDetails(itemId: string): void {
+    this.loadHistoryDetail('valuations', this.api.listValuations(itemId), (rows) =>
+      this.valuations.set(rows),
+    );
+    this.loadHistoryDetail('dispositions', this.api.listDispositions(itemId), (rows) =>
+      this.dispositions.set(rows),
+    );
+    this.loadHistoryDetail('customEvents', this.api.listCustomEvents(itemId), (rows) =>
+      this.customEvents.set(rows),
+    );
+  }
+
+  private loadHistoryDetail<T>(
+    source: HistoryDetailSource,
+    request: Observable<T>,
+    apply: (value: T) => void,
+  ): void {
+    this.setHistoryDetailError(source, false);
+    request.subscribe({
+      next: apply,
+      error: () => this.setHistoryDetailError(source, true),
+    });
+  }
+
+  private setHistoryDetailError(source: HistoryDetailSource, failed: boolean): void {
+    this.historyDetailErrors.update((state) => ({ ...state, [source]: failed }));
+  }
+
+  protected retryHistory(): void {
+    const item = this.item();
+    if (!item || this.timelineLoading()) return;
+    this.loadHistory(item.id);
+  }
+
+  private loadCollectionContext(item: CollectionItem): void {
+    this.collectionContextLoading.set(true);
+    this.collectionContextError.set(false);
+    this.api
+      .listCollections()
+      .pipe(finalize(() => this.collectionContextLoading.set(false)))
+      .subscribe({
+        next: (rows) => {
+          const collection = rows.find((row) => row.id === item.collection_id) ?? null;
+          this.itemCollection.set(collection);
+          this.collectionContextError.set(!collection);
+        },
+        error: () => this.collectionContextError.set(true),
+      });
+  }
+
+  protected retryCollectionContext(): void {
+    const item = this.item();
+    if (!item || this.collectionContextLoading()) return;
+    this.loadCollectionContext(item);
   }
 
   private loadSupportingRecords(itemId: string, replaceAcquisitionDraft = true): void {
@@ -589,7 +677,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.loadSupportingRecords(item.id, !this.editing());
   }
 
-  protected openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
+  private openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
     this.dialogReturnFocus =
       trigger instanceof HTMLElement
         ? trigger
@@ -601,13 +689,39 @@ export class ItemPage implements OnInit, OnDestroy {
     setTimeout(() => document.querySelector<HTMLElement>('.dialog button')?.focus());
   }
 
+  protected openValuation(trigger?: EventTarget | null): void {
+    this.resetValuationForm();
+    this.historyActionError.set('');
+    this.openDialog('valuation', trigger);
+  }
+
+  protected openCustomEvent(trigger?: EventTarget | null): void {
+    this.resetCustomEventForm();
+    this.historyActionError.set('');
+    this.openDialog('event', trigger);
+  }
+
   protected openDisposition(kind: Disposition['kind'], trigger?: EventTarget | null): void {
+    this.resetDispositionForm();
     this.dispositionKind = kind;
+    this.historyActionError.set('');
     this.openDialog('disposition', trigger);
   }
 
+  protected openVoidDisposition(trigger?: EventTarget | null): void {
+    this.dispositionVoidReason = '';
+    this.historyActionError.set('');
+    this.openDialog('void-disposition', trigger);
+  }
+
   protected closeDialog(): void {
+    const closing = this.dialog();
     this.dialog.set(null);
+    if (closing === 'valuation') this.resetValuationForm();
+    if (closing === 'event') this.resetCustomEventForm();
+    if (closing === 'disposition') this.resetDispositionForm();
+    if (closing === 'void-disposition') this.dispositionVoidReason = '';
+    this.historyActionError.set('');
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
     setTimeout(() => target?.focus());
@@ -632,7 +746,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   @HostListener('document:keydown.escape')
   protected closeTransientUi(): void {
-    if (this.dialog()) this.closeDialog();
+    if (this.dialog() && !this.historyActionPending()) this.closeDialog();
     if (this.photoManagement()) this.closePhotoManagement();
     if (this.actionMenuOpen()) {
       this.actionMenuOpen.set(false);
@@ -648,8 +762,21 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected restore(): void {
     const item = this.item();
-    if (!item) return;
-    this.api.restoreItem(item.id).subscribe((updated) => this.item.set(updated));
+    if (!item || this.historyActionPending()) return;
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .restoreItem(item.id)
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.loadHistory(updated.id);
+        },
+        error: () =>
+          this.historyActionError.set($localize`:@@itemRestoreError:Could not restore the item.`),
+      });
   }
 
   private loadCollectionData(item: CollectionItem): void {
@@ -826,6 +953,7 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (row) => {
           this.acquisition.set(row);
           this.applyAcquisitionDraft(row);
+          this.loadTimeline(item.id);
           this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
         },
         error: (reason: unknown) =>
@@ -890,6 +1018,7 @@ export class ItemPage implements OnInit, OnDestroy {
         ]);
         this.resetPackagingForm();
         this.refreshPackaging(item.id);
+        this.loadTimeline(item.id);
         this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
       },
       error: (reason: unknown) =>
@@ -904,20 +1033,23 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected voidPackaging(row: PackagingRecord): void {
     const item = this.item();
-    if (!item || row.voided_at || this.packagingPending()) return;
+    if (!item || row.voided_at || this.historyActionPending()) return;
     const reason = globalThis.prompt(
       $localize`:@@voidPackagingReason:Why should this packaging record be voided?`,
     );
     if (!reason?.trim()) return;
-    this.packagingError.set('');
-    this.packagingPending.set(true);
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
     this.api
       .voidPackaging(item.id, row.id, reason.trim())
-      .pipe(finalize(() => this.packagingPending.set(false)))
+      .pipe(finalize(() => this.historyActionPending.set(false)))
       .subscribe({
-        next: () => this.refreshPackaging(item.id),
+        next: () => {
+          this.refreshPackaging(item.id);
+          this.loadTimeline(item.id);
+        },
         error: () =>
-          this.packagingError.set(
+          this.historyActionError.set(
             $localize`:@@voidPackagingError:Could not void packaging record.`,
           ),
       });
@@ -962,7 +1094,7 @@ export class ItemPage implements OnInit, OnDestroy {
     );
     if (
       !item ||
-      this.saving() ||
+      this.historyActionPending() ||
       !valuationDate ||
       !this.valuationAmount ||
       !this.valuationCurrency.trim()
@@ -981,19 +1113,23 @@ export class ItemPage implements OnInit, OnDestroy {
           reason: this.valuationCorrectionReason,
         })
       : this.api.addValuation(item.id, input);
-    this.saving.set(true);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    request.pipe(finalize(() => this.historyActionPending.set(false))).subscribe({
       next: () => {
         this.resetValuationForm();
         this.loadHistory(item.id);
         this.closeDialog();
         this.showSaved($localize`:@@valuationSaved:Valuation saved.`);
       },
-      error: () => this.error.set($localize`:@@valuationSaveError:Could not save valuation.`),
+      error: () =>
+        this.historyActionError.set($localize`:@@valuationSaveError:Could not save valuation.`),
     });
   }
 
   protected startValuationCorrection(valuation: Valuation): void {
+    this.resetValuationForm();
+    this.historyActionError.set('');
     this.valuationCorrectionId = valuation.id;
     this.valuationAmount = valuation.amount;
     this.valuationCurrency = valuation.currency;
@@ -1011,11 +1147,17 @@ export class ItemPage implements OnInit, OnDestroy {
     const reason = globalThis.prompt(
       $localize`:@@valuationVoidReason:Why is this valuation incorrect?`,
     );
-    if (!item || !reason?.trim()) return;
-    this.api.voidValuation(item.id, valuation.id, reason.trim()).subscribe({
-      next: () => this.loadHistory(item.id),
-      error: () => this.error.set($localize`:@@valuationVoidError:Could not void valuation.`),
-    });
+    if (!item || !reason?.trim() || this.historyActionPending()) return;
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .voidValuation(item.id, valuation.id, reason.trim())
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: () => this.loadHistory(item.id),
+        error: () =>
+          this.historyActionError.set($localize`:@@valuationVoidError:Could not void valuation.`),
+      });
   }
 
   private resetValuationForm(): void {
@@ -1039,10 +1181,11 @@ export class ItemPage implements OnInit, OnDestroy {
       this.dispositionEnd,
       this.dispositionDisplay,
     );
-    if (!item || this.saving() || !occurred) return;
+    if (!item || this.historyActionPending() || !occurred) return;
     const action = this.dispositionLabel(this.dispositionKind);
     if (!globalThis.confirm($localize`:@@dispositionConfirm:Confirm ${action}:action:?`)) return;
-    this.saving.set(true);
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
     this.api
       .disposeItem(item.id, {
         kind: this.dispositionKind,
@@ -1057,7 +1200,7 @@ export class ItemPage implements OnInit, OnDestroy {
         channel: this.dispositionChannel.trim() || null,
         notes: this.dispositionNotes.trim() || null,
       })
-      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(finalize(() => this.historyActionPending.set(false)))
       .subscribe({
         next: () => {
           this.reloadItem();
@@ -1066,48 +1209,100 @@ export class ItemPage implements OnInit, OnDestroy {
             $localize`:@@dispositionSaved:Disposition recorded. The item remains in Former Items until you archive it.`,
           );
         },
-        error: () => this.error.set($localize`:@@dispositionError:Could not record disposition.`),
+        error: () =>
+          this.historyActionError.set($localize`:@@dispositionError:Could not record disposition.`),
       });
   }
 
   protected voidActiveDisposition(disposition: Disposition): void {
     const item = this.item();
-    if (!item || !this.dispositionVoidReason.trim()) return;
+    if (!item || !this.dispositionVoidReason.trim() || this.historyActionPending()) return;
     if (
       !globalThis.confirm(
         $localize`:@@voidDispositionConfirm:Void this disposition and restore ownership?`,
       )
     )
       return;
-    this.api.voidDisposition(item.id, disposition.id, this.dispositionVoidReason.trim()).subscribe({
-      next: () => {
-        this.dispositionVoidReason = '';
-        this.reloadItem();
-        this.closeDialog();
-      },
-      error: () => this.error.set($localize`:@@voidDispositionError:Could not void disposition.`),
-    });
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .voidDisposition(item.id, disposition.id, this.dispositionVoidReason.trim())
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: () => {
+          this.dispositionVoidReason = '';
+          this.reloadItem();
+          this.closeDialog();
+        },
+        error: () =>
+          this.historyActionError.set(
+            $localize`:@@voidDispositionError:Could not void disposition.`,
+          ),
+      });
   }
 
   protected archive(): void {
     const item = this.item();
-    if (!item || !globalThis.confirm($localize`:@@archiveConfirm:Archive this former item?`))
+    if (
+      !item ||
+      this.historyActionPending() ||
+      !globalThis.confirm($localize`:@@archiveConfirm:Archive this former item?`)
+    )
       return;
-    this.api.archiveItem(item.id).subscribe((updated) => this.item.set(updated));
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .archiveItem(item.id)
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.actionMenuOpen.set(false);
+          this.loadHistory(updated.id);
+        },
+        error: () =>
+          this.historyActionError.set($localize`:@@itemArchiveError:Could not archive the item.`),
+      });
   }
 
   protected unarchive(): void {
     const item = this.item();
-    if (!item) return;
-    this.api.unarchiveItem(item.id).subscribe((updated) => this.item.set(updated));
+    if (!item || this.historyActionPending()) return;
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .unarchiveItem(item.id)
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.actionMenuOpen.set(false);
+          this.loadHistory(updated.id);
+        },
+        error: () =>
+          this.historyActionError.set(
+            $localize`:@@itemUnarchiveError:Could not unarchive the item.`,
+          ),
+      });
   }
 
   protected softDelete(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.historyActionPending()) return;
     const message = $localize`:@@deleteRecoveryConfirm:Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.`;
     if (!globalThis.confirm(message)) return;
-    this.api.softDeleteItem(item.id).subscribe(() => void this.router.navigate(['/collections']));
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .softDeleteItem(item.id)
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: () => void this.router.navigate(['/collections']),
+        error: () =>
+          this.historyActionError.set($localize`:@@itemDeleteError:Could not delete the item.`),
+      });
   }
 
   protected saveCustomEvent(): void {
@@ -1118,7 +1313,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.customEventEnd,
       this.customEventDisplay,
     );
-    if (!item || this.saving() || !occurred) return;
+    if (!item || this.historyActionPending() || !occurred) return;
     const input = {
       event_type: this.customEventType,
       date: occurred,
@@ -1128,19 +1323,23 @@ export class ItemPage implements OnInit, OnDestroy {
     const request = this.customEventEditId
       ? this.api.updateCustomEvent(item.id, this.customEventEditId, input)
       : this.api.createCustomEvent(item.id, input);
-    this.saving.set(true);
-    request.pipe(finalize(() => this.saving.set(false))).subscribe({
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    request.pipe(finalize(() => this.historyActionPending.set(false))).subscribe({
       next: () => {
         this.resetCustomEventForm();
         this.loadHistory(item.id);
         this.closeDialog();
         this.showSaved($localize`:@@customEventSaved:History event saved.`);
       },
-      error: () => this.error.set($localize`:@@customEventError:Could not save history event.`),
+      error: () =>
+        this.historyActionError.set($localize`:@@customEventError:Could not save history event.`),
     });
   }
 
   protected editCustomEvent(event: CustomEvent): void {
+    this.resetCustomEventForm();
+    this.historyActionError.set('');
     this.customEventEditId = event.id;
     this.customEventType = event.event_type;
     this.customEventPrecision = event.date.precision;
@@ -1156,10 +1355,22 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     if (
       !item ||
-      !globalThis.confirm($localize`:@@removeHistoryConfirm:Remove this custom history event?`)
+      this.historyActionPending() ||
+      !globalThis.confirm($localize`:@@voidHistoryConfirm:Void this custom history event?`)
     )
       return;
-    this.api.deleteCustomEvent(item.id, event.id).subscribe(() => this.loadHistory(item.id));
+    this.historyActionError.set('');
+    this.historyActionPending.set(true);
+    this.api
+      .deleteCustomEvent(item.id, event.id)
+      .pipe(finalize(() => this.historyActionPending.set(false)))
+      .subscribe({
+        next: () => this.loadHistory(item.id),
+        error: () =>
+          this.historyActionError.set(
+            $localize`:@@customEventVoidError:Could not void history event.`,
+          ),
+      });
   }
 
   private resetCustomEventForm(): void {
@@ -1171,6 +1382,18 @@ export class ItemPage implements OnInit, OnDestroy {
     this.customEventDisplay = '';
     this.customEventTitle = '';
     this.customEventNotes = '';
+  }
+
+  private resetDispositionForm(): void {
+    this.dispositionPrecision = 'exact_day';
+    this.dispositionStart = '';
+    this.dispositionEnd = '';
+    this.dispositionDisplay = '';
+    this.dispositionAmount = '';
+    this.dispositionCurrency = '';
+    this.dispositionCounterparty = '';
+    this.dispositionChannel = '';
+    this.dispositionNotes = '';
   }
 
   protected dispositionLabel(kind: string): string {
@@ -1273,12 +1496,115 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected hasSecondaryInformation(item: CollectionItem): boolean {
     return Boolean(
-      this.hasAdvancedFields(item) ||
-      this.hasRecordedCharacteristics() ||
-      this.customEvents().length ||
-      this.valuations().length ||
-      this.packagingRecords().length,
+      this.hasAdvancedFields(item) || this.hasRecordedCharacteristics() || this.timeline().length,
     );
+  }
+
+  protected collectionSection(item: CollectionItem): string {
+    if (item.deleted_at) return 'deleted';
+    if (item.archived_at) return 'archive';
+    if (item.lifecycle_status !== 'owned') return 'former';
+    return item.holding_role === 'duplicate' ? 'duplicate' : 'collection';
+  }
+
+  protected acquisitionFor(entry: TimelineEntry): AcquisitionRecord | null {
+    const row = this.acquisition();
+    return row?.id === entry.source_id ? row : null;
+  }
+
+  protected packagingFor(entry: TimelineEntry): PackagingRecord | undefined {
+    return this.packagingRecords().find((row) => row.id === entry.source_id);
+  }
+
+  protected valuationFor(entry: TimelineEntry): Valuation | undefined {
+    return this.valuations().find((row) => row.id === entry.source_id);
+  }
+
+  protected dispositionFor(entry: TimelineEntry): Disposition | undefined {
+    return this.dispositions().find((row) => row.id === entry.source_id);
+  }
+
+  protected customEventFor(entry: TimelineEntry): CustomEvent | undefined {
+    return this.customEvents().find((row) => row.id === entry.source_id);
+  }
+
+  protected timelineKindLabel(kind: TimelineEntry['kind']): string {
+    const labels: Record<TimelineEntry['kind'], string> = {
+      acquisition: $localize`:@@timelineAcquisition:Acquisition`,
+      packaging: $localize`:@@timelinePackaging:Packaging`,
+      valuation: $localize`:@@timelineValuation:Valuation`,
+      disposition: $localize`:@@timelineDisposition:Disposition`,
+      custom_event: $localize`:@@timelineCustomEvent:Collector event`,
+    };
+    return labels[kind];
+  }
+
+  protected timelineEventLabel(entry: TimelineEntry): string {
+    if (entry.kind === 'disposition') return this.dispositionLabel(entry.event_type);
+    if (entry.kind === 'custom_event') return this.customEventTypeLabel(entry.event_type);
+    if (entry.kind === 'acquisition') return this.acquisitionTypeLabel(entry.event_type);
+    if (entry.kind === 'packaging') return this.packagingPresenceLabel(entry.event_type);
+    return $localize`:@@timelineValuation:Valuation`;
+  }
+
+  protected acquisitionTypeLabel(value: string): string {
+    const labels: Record<string, string> = {
+      purchase: $localize`:@@acquisitionPurchase:Purchase`,
+      gift: $localize`:@@acquisitionGift:Gift`,
+      exchange: $localize`:@@acquisitionExchange:Exchange`,
+      inheritance: $localize`:@@acquisitionInheritance:Inheritance`,
+      other: $localize`:@@acquisitionOther:Other`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  private packagingPresenceLabel(value: string): string {
+    const labels: Record<string, string> = {
+      present: $localize`:@@packagingPresent:Present`,
+      none: $localize`:@@packagingNone:None`,
+      unknown: $localize`:@@conditionUnknown:Unknown`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  private customEventTypeLabel(value: string): string {
+    const labels: Record<string, string> = {
+      restoration: $localize`:@@eventRestoration:Restoration`,
+      repair: $localize`:@@eventRepair:Repair`,
+      defect: $localize`:@@eventDefect:Defect discovered`,
+      replaced_part: $localize`:@@eventReplacedPart:Part replaced`,
+      provenance: $localize`:@@eventProvenance:Provenance note`,
+      note: $localize`:@@eventNote:Collector note`,
+      other: $localize`:@@eventOther:Other`,
+    };
+    return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
+  }
+
+  protected timelineEntryIsCurrent(entry: TimelineEntry): boolean {
+    if (entry.kind === 'packaging') return Boolean(this.packagingFor(entry)?.is_current);
+    if (entry.kind === 'valuation') return Boolean(this.valuationFor(entry)?.is_current);
+    if (entry.kind === 'disposition') return this.activeDisposition()?.id === entry.source_id;
+    return false;
+  }
+
+  protected valuationCorrectionLabel(valuation: Valuation): string {
+    if (valuation.supersedes_valuation_id) {
+      return $localize`:@@correctsEarlierValuation:Corrects an earlier valuation`;
+    }
+    if (this.valuations().some((row) => row.supersedes_valuation_id === valuation.id)) {
+      return $localize`:@@correctedByLaterValuation:Corrected by a later valuation`;
+    }
+    return '';
+  }
+
+  protected dispositionCorrectionLabel(disposition: Disposition): string {
+    if (disposition.correction_of_id) {
+      return $localize`:@@correctsEarlierDisposition:Corrects an earlier disposition`;
+    }
+    if (this.dispositions().some((row) => row.correction_of_id === disposition.id)) {
+      return $localize`:@@correctedByLaterDisposition:Corrected by a later disposition`;
+    }
+    return '';
   }
 
   protected eventTypeLabel(value: string): string {

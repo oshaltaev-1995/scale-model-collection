@@ -106,7 +106,10 @@ Money is decimal plus currency. Queries and analytics group currencies separatel
 
 `description` describes the item; `private_notes` contains private working history/provenance. Both are private in MVP and remain distinct in import/export.
 
-Packaging is zero-or-one record per item: no row means unrecorded, `none` explicitly absent, and `unknown` unknown. It can have its own description, acquisition date, seller/source, money, and notes. General item components are deferred.
+Packaging is multi-row, append-oriented history: no row means unrecorded, `none` explicitly absent,
+and `unknown` unknown. Each event can have its own presence/kind/condition, description,
+acquisition date, seller/source, money, and notes. Real state changes append, corrections edit the
+same event, and wrong events are voided rather than deleted. General item components are deferred.
 
 ### Timeline authority and corrections
 
@@ -121,6 +124,11 @@ CustomEvent[] ---+
 Specialised records are authoritative. `CustomEvent` is only for restoration, repair, defect, replaced-part, provenance, or other history without a specialised entity. No authoritative derived `ItemEvent` table exists, and lifecycle operations never insert duplicate history rows.
 
 Valuation errors are voided/superseded. Current valuation is selected per currency from the latest non-void, non-superseded row by valuation date then deterministic creation order. Packaging likewise has multiple authoritative events: a state change appends, a correction edits the same event, and void replaces hard delete. Current packaging is the latest non-void row by historical end/start boundary, then creation time and ID, so unknown dates do not outrank known dates. Disposition and lifecycle change atomically; correction is an explicit history-preserving operation, not arbitrary lifecycle editing. `disposed` and `other` dispositions both map to lifecycle `disposed`, while preserving exact kind.
+
+The private Item detail page consumes that assembled timeline in backend order. Current fact cards
+answer what is true now, while the timeline explains what happened over time. Voided CustomEvents
+remain absent from the active editable list but visible as read-only `voided` entries in owner
+history. Future public Item views require a separate projection and cannot reuse this private DTO.
 
 ### Future catalogue
 

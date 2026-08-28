@@ -381,7 +381,7 @@ CustomEvent
 
 `CustomEvent` exists only for history without a specialised authoritative entity. It must not duplicate acquisition, packaging, valuation, or disposition facts.
 
-The timeline is a query/read model assembled from `Acquisition`, `PackagingRecord`, `Valuation`, `Disposition`, and `CustomEvent`. It retains visible void/supersession status so corrections remain explainable. It may label source type and correction status, but it is never independently mutable business truth. There is no authoritative derived `ItemEvent` table in MVP.
+The timeline is a query/read model assembled from `Acquisition`, `PackagingRecord`, `Valuation`, `Disposition`, and `CustomEvent`. It retains visible void/supersession status so corrections remain explainable, including voided CustomEvents that are omitted from the active editable event list. It may label source type and correction status, but it is never independently mutable business truth. There is no authoritative derived `ItemEvent` table in MVP.
 
 ## 14. Media
 

@@ -236,6 +236,11 @@ completion and verification boundary are recorded in `PLATFORM_P2_4_ITEM_CREATE_
 Reconcile the existing detail view and authoritative assembled timeline across acquisition,
 packaging, valuation, disposition, and custom events without duplicating domain authority.
 
+Status: complete. The private Item page consumes the dynamically assembled five-source timeline in
+backend order, keeps current facts distinct from chronology, retains voided CustomEvents as read-only
+owner history, restores Collection context, and uses reset-safe locally recoverable history actions.
+See `PLATFORM_P2_5_ITEM_HISTORY_TIMELINE.md`.
+
 ## P2.6 — Photo storage abstraction
 
 Confirm that logical storage keys and provider-neutral private-object interfaces remain suitable for

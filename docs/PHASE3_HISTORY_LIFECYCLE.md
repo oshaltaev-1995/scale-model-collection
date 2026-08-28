@@ -75,6 +75,11 @@ The timeline is an owner-scoped read model assembled at query time from exactly 
 
 It displays correction status and uses deterministic date/creation/source ordering, with unknown dates last. Packaging contributes every historical event rather than a singleton; voided packaging remains persisted. No `ItemEvent` table or duplicated derived business-history row is persisted.
 
+Platform P2.5 completed the owner-facing consumption of this read model. The Item page renders all
+five sources in the exact order returned by the API, while preserving separate current-fact cards.
+Voided CustomEvents remain excluded from the active editable event list but now appear read-only in
+the authoritative timeline with `status = voided`.
+
 ## API and Responsive UI
 
 Owner-scoped endpoints provide valuation list/add/correct/void, disposition list/create/void, archive/unarchive, soft-delete/restore, custom-event CRUD, and the assembled timeline. Default item reads hide soft-deleted records; collection queries expose explicit `current`, `former`, `archive`, and `deleted` views plus lifecycle, disposition-type, and valuation-presence filters.

@@ -958,6 +958,14 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   let mediaPolls = 0;
   let uploadedExactKey = false;
   let photoType: string | null = null;
+  let primarySet = false;
+  const runtimeErrors: string[] = [];
+
+  page.on('pageerror', (error) => runtimeErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') runtimeErrors.push(message.text());
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
 
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
   page.on('dialog', (dialog) => void dialog.accept());
@@ -992,12 +1000,33 @@ test('private photo upload processes into a responsive item gallery', async ({ p
       route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
     );
   }
-  for (const path of [
-    `**/api/v1/items/${itemId}/acquisition`,
-    `**/api/v1/items/${itemId}/packaging`,
-  ]) {
+  await page.route(`**/api/v1/items/${itemId}/acquisition`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/packaging`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  const collectionBody = [
+    {
+      id: collectionId,
+      name: 'My Collection',
+      description: null,
+      is_default: true,
+      slug: 'my-collection',
+      created_at: '2026-08-23T10:00:00Z',
+      updated_at: '2026-08-23T10:00:00Z',
+      archived_at: null,
+      item_count: 1,
+      duplicate_count: 0,
+    },
+  ];
+  for (const path of ['**/api/v1/collections', '**/api/v1/collections?**']) {
     await page.route(path, (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(collectionBody),
+      }),
     );
   }
   await page.route(`**/api/v1/items/${itemId}`, (route) =>
@@ -1047,7 +1076,7 @@ test('private photo upload processes into a responsive item gallery', async ({ p
     error_code: null,
     photo_type: photoType,
     sort_order: 0,
-    is_primary: finalized && mediaPolls > 1,
+    is_primary: finalized && mediaPolls > 1 && primarySet,
     upload_expires_at: '2026-08-24T00:00:00Z',
     derivatives:
       finalized && mediaPolls > 1
@@ -1124,6 +1153,14 @@ test('private photo upload processes into a responsive item gallery', async ({ p
       body: JSON.stringify(mediaBody()),
     });
   });
+  await page.route(`**/api/v1/media/${mediaId}/primary`, async (route) => {
+    primarySet = true;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(mediaBody()),
+    });
+  });
   await page.route(`**/api/v1/media/${mediaId}`, async (route) => {
     uploaded = false;
     await route.fulfill({ status: 204, body: '' });
@@ -1151,10 +1188,29 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   ).toBeVisible();
   await expect(page.locator('.media-hero img')).toBeVisible();
   expect(uploadedExactKey).toBe(true);
+  await expect(page.locator('.hero-thumbnail')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Make primary' }).click();
+  await expect(page.getByText('Primary', { exact: true })).toBeVisible();
   await page.getByLabel('Photo type').selectOption('front');
   await expect(page.getByLabel('Photo type')).toHaveValue('front');
+  for (const action of await page.locator('.media-actions button').all()) {
+    const box = await action.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 412, height: 839 });
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole('button', { name: 'Delete photo' }).click();
   await page.getByRole('button', { name: 'Done managing' }).click();
   await expect(page.getByRole('img', { name: 'No photo' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+  await page.getByRole('button', { name: 'Управлять фотографиями' }).click();
+  await expect(page.getByText('Добавить фотографии', { exact: true })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  expect(runtimeErrors).toEqual([]);
 });

@@ -340,7 +340,7 @@
       <trans-unit id="mediaPhotoType" datatype="html"><source>Photo type</source><target state="final">Тип фотографии</target></trans-unit>
       <trans-unit id="mediaMoveLeft" datatype="html"><source>Move photo left</source><target state="final">Переместить фотографию влево</target></trans-unit>
       <trans-unit id="mediaMoveRight" datatype="html"><source>Move photo right</source><target state="final">Переместить фотографию вправо</target></trans-unit>
-      <trans-unit id="mediaMakePrimary" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
+      <trans-unit id="mediaMakePrimary" datatype="html"><source> Make primary </source><target state="final"> Сделать основной </target></trans-unit>
       <trans-unit id="mediaDeletePhoto" datatype="html"><source>Delete photo</source><target state="final">Удалить фотографию</target></trans-unit>
       <trans-unit id="mediaPrimaryBadge" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
       <trans-unit id="navHome" datatype="html"><source>Home</source><target state="final">Главная</target></trans-unit>
@@ -826,6 +826,15 @@
       <trans-unit id="correctedByLaterValuation" datatype="html"><source>Corrected by a later valuation</source><target state="final">Исправлено более поздней оценкой</target></trans-unit>
       <trans-unit id="correctsEarlierDisposition" datatype="html"><source>Corrects an earlier disposition</source><target state="final">Исправляет более раннюю запись о выбытии</target></trans-unit>
       <trans-unit id="correctedByLaterDisposition" datatype="html"><source>Corrected by a later disposition</source><target state="final">Исправлено более поздней записью о выбытии</target></trans-unit>
+      <trans-unit id="mediaLoading" datatype="html"><source>Loading photos…</source><target state="final">Загрузка фотографий…</target></trans-unit>
+      <trans-unit id="mediaPhotoUnavailable" datatype="html"><source>Photo unavailable</source><target state="final">Фотография недоступна</target></trans-unit>
+      <trans-unit id="mediaStillProcessing" datatype="html"><source>Some photos are still processing. Refresh their status when you are ready.</source><target state="final">Некоторые фотографии всё ещё обрабатываются. Обновите их статус, когда будете готовы.</target></trans-unit>
+      <trans-unit id="mediaRefreshStatus" datatype="html"><source> Refresh status </source><target state="final"> Обновить статус </target></trans-unit>
+      <trans-unit id="mediaRetryFinalization" datatype="html"><source> Retry finalization </source><target state="final"> Повторить завершение </target></trans-unit>
+      <trans-unit id="mediaUploadNotFound" datatype="html"><source>The uploaded file is not available yet.</source><target state="final">Загруженный файл пока недоступен.</target></trans-unit>
+      <trans-unit id="mediaFinalizeRetried" datatype="html"><source>Finalization resumed. Private derivatives are processing.</source><target state="final">Завершение возобновлено. Закрытые производные изображения обрабатываются.</target></trans-unit>
+      <trans-unit id="mediaBatchFinalizeRetry" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. The file reached private storage, but finalization was interrupted. Use Retry finalization; do not upload it again.</source><target state="final">Загрузка остановлена на файле <x id="filename" equiv-text="failure.filename"/>. Завершено: <x id="completed" equiv-text="completed"/>; не загружено: <x id="skipped" equiv-text="skipped"/>. Файл поступил в закрытое хранилище, но завершение было прервано. Используйте «Повторить завершение»; не загружайте файл заново.</target></trans-unit>
+      <trans-unit id="mediaBatchFailure" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. <x id="detail" equiv-text="detail"/></source><target state="final">Загрузка остановлена на файле <x id="filename" equiv-text="failure.filename"/>. Завершено: <x id="completed" equiv-text="completed"/>; не загружено: <x id="skipped" equiv-text="skipped"/>. <x id="detail" equiv-text="detail"/></target></trans-unit>
     </body>
   </file>
 </xliff>

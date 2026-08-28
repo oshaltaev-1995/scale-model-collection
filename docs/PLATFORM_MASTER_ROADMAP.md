@@ -257,6 +257,13 @@ processing, ready, failed, and deleted media without disturbing valid retained a
 Reconcile existing private upload, validation, derivatives, ordering, primary-photo, gallery, and
 deletion behavior. Private ownership photos must remain distinct from future shared catalogue media.
 
+Status: complete. The Item gallery now distinguishes loading, empty, failed, processing, and ready
+states; keeps upload and mutation feedback inside photo management; bounds processing polling with
+manual recovery; retries idempotent finalisation without re-uploading; protects primary, order,
+type, and delete commands; and refreshes an expired private derivative grant once before showing a
+neutral fallback. The frontend-only boundary and intentional caption/deduplication deferrals are
+recorded in `PLATFORM_P2_7_PHOTO_GALLERY_UPLOAD.md`.
+
 ## P2.8 — Search/filter/sort
 
 Reconcile current tenant-scoped search, filter, sort, table, and gallery behavior across collection,

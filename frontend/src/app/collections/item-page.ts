@@ -40,6 +40,18 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 type EditorItem = CollectionItem & { production_date: HistoricalDate | null };
 type ItemDialog = 'valuation' | 'event' | 'disposition' | 'void-disposition' | null;
 type HistoryDetailSource = 'valuations' | 'dispositions' | 'customEvents';
+type MediaOperation = 'delete' | 'finalize' | 'type';
+type MediaFailurePhase = 'finalize' | 'upload' | 'validation';
+
+class MediaFileFailure {
+  constructor(
+    readonly reason: unknown,
+    readonly filename: string,
+    readonly phase: MediaFailurePhase,
+  ) {}
+}
+
+const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 
 @Component({
   imports: [DialogFocusDirective, FormsModule, RouterLink],
@@ -111,6 +123,27 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly selectedMediaId = signal('');
   protected readonly uploading = signal(false);
   protected readonly mediaMessage = signal('');
+  protected readonly mediaActionError = signal('');
+  protected readonly mediaLoading = signal(true);
+  protected readonly mediaLoadError = signal(false);
+  protected readonly mediaStillProcessing = signal(false);
+  protected readonly mediaPrimaryPending = signal(false);
+  protected readonly mediaReorderPending = signal(false);
+  private readonly mediaPendingOperations = signal<Record<string, MediaOperation>>({});
+  private readonly failedMediaImages = signal<Record<string, boolean>>({});
+  protected readonly mediaAnyRowPending = computed(
+    () => Object.keys(this.mediaPendingOperations()).length > 0,
+  );
+  protected readonly mediaDialogBusy = computed(
+    () =>
+      this.uploading() ||
+      this.mediaPrimaryPending() ||
+      this.mediaReorderPending() ||
+      this.mediaAnyRowPending(),
+  );
+  protected readonly hasProcessingMedia = computed(() =>
+    this.media().some((row) => this.mediaIsProcessing(row)),
+  );
   protected readonly activeMediaCount = computed(
     () => this.media().filter((row) => row.processing_status !== 'failed').length,
   );
@@ -131,6 +164,10 @@ export class ItemPage implements OnInit, OnDestroy {
     () => this.categories().find((row) => row.id === this.item()?.category_id)?.name ?? '',
   );
   private mediaPoll: ReturnType<typeof setTimeout> | undefined;
+  private mediaLoadGeneration = 0;
+  private mediaPollAttempt = 0;
+  private readonly mediaImageRecoveryAttempts = new Set<string>();
+  private mediaFocusAfterRefresh: string | null = null;
   protected productionPrecision = '';
   protected productionStart = '';
   protected productionEnd = '';
@@ -209,20 +246,36 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadCollectionData(item);
           this.loadHistory(item.id);
           this.loadSupportingRecords(item.id);
-          this.loadMedia(item.id);
+          this.refreshMedia(item.id, true);
         },
         error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
       });
   }
 
   ngOnDestroy(): void {
+    this.mediaLoadGeneration += 1;
     if (this.mediaPoll) clearTimeout(this.mediaPoll);
     if (this.messageTimer) clearTimeout(this.messageTimer);
   }
 
-  private loadMedia(itemId: string, poll = true): void {
+  private refreshMedia(itemId: string, initial = false): void {
+    this.mediaLoadGeneration += 1;
+    this.mediaPollAttempt = 0;
+    this.mediaStillProcessing.set(false);
+    this.mediaLoadError.set(false);
+    this.mediaImageRecoveryAttempts.clear();
+    this.failedMediaImages.set({});
+    if (this.mediaPoll) clearTimeout(this.mediaPoll);
+    if (initial) this.mediaLoading.set(true);
+    this.requestMedia(itemId, this.mediaLoadGeneration);
+  }
+
+  private requestMedia(itemId: string, generation: number): void {
     this.api.listMedia(itemId).subscribe({
       next: (rows) => {
+        if (generation !== this.mediaLoadGeneration) return;
+        this.mediaLoading.set(false);
+        this.mediaLoadError.set(false);
         this.media.set(rows);
         const current = this.selectedMediaId();
         if (!rows.some((row) => row.id === current && row.processing_status === 'ready')) {
@@ -232,30 +285,87 @@ export class ItemPage implements OnInit, OnDestroy {
               '',
           );
         }
-        if (
-          poll &&
-          rows.some((row) =>
-            ['awaiting_upload', 'quarantined', 'processing'].includes(row.processing_status),
-          )
-        ) {
-          if (this.mediaPoll) clearTimeout(this.mediaPoll);
-          this.mediaPoll = setTimeout(() => this.loadMedia(itemId), 1500);
+        this.restoreMediaFocus();
+        const unsettled = rows.some((row) => this.mediaIsProcessing(row));
+        if (!unsettled) {
+          this.mediaStillProcessing.set(false);
+          return;
         }
+        const delay = MEDIA_POLL_DELAYS_MS[this.mediaPollAttempt];
+        if (delay === undefined) {
+          this.mediaStillProcessing.set(true);
+          return;
+        }
+        this.mediaPollAttempt += 1;
+        if (this.mediaPoll) clearTimeout(this.mediaPoll);
+        this.mediaPoll = setTimeout(() => this.requestMedia(itemId, generation), delay);
       },
-      error: () => this.error.set($localize`:@@mediaLoadError:Could not load private photos.`),
+      error: () => {
+        if (generation !== this.mediaLoadGeneration) return;
+        this.mediaLoading.set(false);
+        this.mediaLoadError.set(true);
+      },
     });
+  }
+
+  protected retryMediaLoad(): void {
+    const item = this.item();
+    if (item) {
+      this.clearMediaFeedback();
+      this.refreshMedia(item.id, this.media().length === 0);
+    }
+  }
+
+  protected mediaIsProcessing(row: ItemMedia): boolean {
+    return ['awaiting_upload', 'quarantined', 'processing'].includes(row.processing_status);
   }
 
   protected derivative(
     row: ItemMedia | null,
     kind: MediaDerivative['kind'],
   ): MediaDerivative | null {
+    if (row && this.failedMediaImages()[this.mediaImageKey(row.id, kind)]) return null;
     return row?.derivatives.find((candidate) => candidate.kind === kind) ?? null;
+  }
+
+  protected recoverMediaImage(row: ItemMedia, kind: MediaDerivative['kind']): void {
+    const key = this.mediaImageKey(row.id, kind);
+    if (this.mediaImageRecoveryAttempts.has(key)) {
+      this.failedMediaImages.update((failures) => ({ ...failures, [key]: true }));
+      return;
+    }
+    this.mediaImageRecoveryAttempts.add(key);
+    this.api.getMediaReadGrant(row.id, kind).subscribe({
+      next: (grant) =>
+        this.media.update((rows) =>
+          rows.map((candidate) =>
+            candidate.id === row.id
+              ? {
+                  ...candidate,
+                  derivatives: candidate.derivatives.map((value) =>
+                    value.kind === kind
+                      ? { ...value, url: grant.url, url_expires_at: grant.expires_at }
+                      : value,
+                  ),
+                }
+              : candidate,
+          ),
+        ),
+      error: () => this.failedMediaImages.update((failures) => ({ ...failures, [key]: true })),
+    });
+  }
+
+  private mediaImageKey(mediaId: string, kind: MediaDerivative['kind']): string {
+    return `${mediaId}:${kind}`;
   }
 
   protected async selectPhoto(row: ItemMedia): Promise<void> {
     if (row.processing_status !== 'ready') return;
     this.selectedMediaId.set(row.id);
+    this.mediaActionError.set('');
+    const key = this.mediaImageKey(row.id, 'detail');
+    this.mediaImageRecoveryAttempts.delete(key);
+    this.failedMediaImages.update((failures) => ({ ...failures, [key]: false }));
     try {
       const grant = await firstValueFrom(this.api.getMediaReadGrant(row.id, 'detail'));
       this.media.update((rows) =>
@@ -273,7 +383,7 @@ export class ItemPage implements OnInit, OnDestroy {
         ),
       );
     } catch {
-      this.error.set($localize`:@@mediaReadError:Could not open this private photo.`);
+      this.mediaActionError.set($localize`:@@mediaReadError:Could not open this private photo.`);
     }
   }
 
@@ -283,16 +393,30 @@ export class ItemPage implements OnInit, OnDestroy {
     const item = this.item();
     if (!item || files.length === 0 || this.uploading()) return;
     this.uploading.set(true);
-    this.error.set('');
+    this.clearMediaFeedback();
+    let completed = 0;
     try {
-      for (const file of files) await this.uploadFile(item.id, file);
+      for (let index = 0; index < files.length; index += 1) {
+        const file = files[index];
+        try {
+          await this.uploadFile(item.id, file);
+          completed += 1;
+        } catch (reason) {
+          const failure =
+            reason instanceof MediaFileFailure
+              ? reason
+              : new MediaFileFailure(reason, file.name, 'upload');
+          this.mediaActionError.set(
+            this.mediaBatchFailure(failure, completed, files.length - index - 1),
+          );
+          this.refreshMedia(item.id);
+          return;
+        }
+      }
       this.mediaMessage.set(
         $localize`:@@mediaProcessingMessage:Upload complete. Private derivatives are processing.`,
       );
-      this.loadMedia(item.id);
-    } catch (reason) {
-      this.error.set(this.mediaError(reason));
-      this.loadMedia(item.id);
+      this.refreshMedia(item.id);
     } finally {
       this.uploading.set(false);
       input.value = '';
@@ -300,9 +424,20 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private async uploadFile(itemId: string, file: File): Promise<void> {
-    if (file.size > 20 * 1024 * 1024) throw new Error('MEDIA_FILE_TOO_LARGE');
-    const mediaType = this.uploadMediaType(file);
-    const intent = await firstValueFrom(this.api.createUploadIntent(itemId, file.name, mediaType));
+    if (file.size > 20 * 1024 * 1024) {
+      throw new MediaFileFailure(new Error('MEDIA_FILE_TOO_LARGE'), file.name, 'validation');
+    }
+    let mediaType: string;
+    try {
+      mediaType = this.uploadMediaType(file);
+    } catch (reason) {
+      throw new MediaFileFailure(reason, file.name, 'validation');
+    }
+    const intent = await firstValueFrom(
+      this.api.createUploadIntent(itemId, file.name, mediaType),
+    ).catch((reason: unknown) => {
+      throw new MediaFileFailure(reason, file.name, 'validation');
+    });
     const body = new FormData();
     for (const [key, value] of Object.entries(intent.upload.fields)) body.append(key, value);
     body.append('file', file, file.name);
@@ -311,13 +446,17 @@ export class ItemPage implements OnInit, OnDestroy {
       response = await fetch(intent.upload.url, { method: 'POST', body, credentials: 'omit' });
     } catch (reason) {
       await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);
-      throw reason;
+      throw new MediaFileFailure(reason, file.name, 'upload');
     }
     if (!response.ok) {
       await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);
-      throw new Error('MEDIA_DIRECT_UPLOAD_FAILED');
+      throw new MediaFileFailure(new Error('MEDIA_DIRECT_UPLOAD_FAILED'), file.name, 'upload');
     }
-    await firstValueFrom(this.api.finalizeUpload(intent.media.id));
+    try {
+      await firstValueFrom(this.api.finalizeUpload(intent.media.id));
+    } catch (reason) {
+      throw new MediaFileFailure(reason, file.name, 'finalize');
+    }
   }
 
   private uploadMediaType(file: File): string {
@@ -339,7 +478,7 @@ export class ItemPage implements OnInit, OnDestroy {
     return inferred;
   }
 
-  private mediaError(reason: unknown): string {
+  private mediaErrorText(reason: unknown): string {
     const responseCode =
       typeof reason === 'object' && reason !== null && 'error' in reason
         ? ((reason as { error?: { code?: string; detail?: { code?: string } } }).error?.detail
@@ -352,20 +491,64 @@ export class ItemPage implements OnInit, OnDestroy {
       MEDIA_HEIF_DISABLED: $localize`:@@mediaHeifDisabled:HEIC/HEIF is temporarily unavailable. Convert the photo to JPEG, PNG or WebP.`,
       MEDIA_TYPE_UNSUPPORTED: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
       MEDIA_DIRECT_UPLOAD_FAILED: $localize`:@@mediaUploadFailed:The private upload failed. Please try again.`,
+      MEDIA_UPLOAD_EXPIRED: $localize`:@@mediaExpired:Upload expired`,
+      MEDIA_UPLOAD_NOT_FOUND: $localize`:@@mediaUploadNotFound:The uploaded file is not available yet.`,
+      MEDIA_DIMENSION_TOO_LARGE: $localize`:@@mediaDimensionTooLarge:Image width or height is too large.`,
+      MEDIA_IMAGE_TOO_LARGE: $localize`:@@mediaPixelsTooLarge:Decoded image resolution is too large.`,
+      MEDIA_CORRUPT: $localize`:@@mediaCorrupt:The photo file is corrupt.`,
+      MEDIA_ANIMATED_NOT_SUPPORTED: $localize`:@@mediaAnimated:Animated or multi-frame photos are not supported.`,
+      MEDIA_UNSUPPORTED_FORMAT: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
+      MEDIA_TYPE_MISMATCH: $localize`:@@mediaUnsupported:Use JPEG, PNG, WebP, HEIC or HEIF.`,
+      MEDIA_PROCESSING_FAILED: $localize`:@@mediaProcessingFailed:Photo processing failed. You can remove it and try again.`,
     };
     return (
       messages[code] ?? $localize`:@@mediaUploadFailed:The private upload failed. Please try again.`
     );
   }
 
+  private mediaBatchFailure(failure: MediaFileFailure, completed: number, skipped: number): string {
+    const detail = this.mediaErrorText(failure.reason);
+    if (failure.phase === 'finalize' && this.isTransientMediaFailure(failure.reason)) {
+      return $localize`:@@mediaBatchFinalizeRetry:Upload stopped at ${failure.filename}:filename:. ${completed}:completed: completed; ${skipped}:skipped: not uploaded. The file reached private storage, but finalization was interrupted. Use Retry finalization; do not upload it again.`;
+    }
+    return $localize`:@@mediaBatchFailure:Upload stopped at ${failure.filename}:filename:. ${completed}:completed: completed; ${skipped}:skipped: not uploaded. ${detail}:detail:`;
+  }
+
+  private isTransientMediaFailure(reason: unknown): boolean {
+    return !(reason instanceof HttpErrorResponse) || reason.status === 0 || reason.status >= 500;
+  }
+
+  private clearMediaFeedback(): void {
+    this.mediaActionError.set('');
+    this.mediaMessage.set('');
+  }
+
   protected setPrimary(row: ItemMedia): void {
-    this.api.setPrimaryMedia(row.id).subscribe({
-      next: () => {
-        this.selectedMediaId.set(row.id);
-        this.loadMedia(row.collection_item_id, false);
-      },
-      error: () => this.error.set($localize`:@@mediaPrimaryError:Could not set the primary photo.`),
-    });
+    if (this.mediaPrimaryPending() || this.mediaReorderPending() || this.mediaRowPending(row.id))
+      return;
+    this.clearMediaFeedback();
+    this.mediaPrimaryPending.set(true);
+    this.api
+      .setPrimaryMedia(row.id)
+      .pipe(finalize(() => this.mediaPrimaryPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.media.update((rows) =>
+            rows.map((candidate) => ({
+              ...candidate,
+              is_primary: candidate.id === updated.id,
+            })),
+          );
+          this.selectedMediaId.set(row.id);
+          this.refreshMedia(row.collection_item_id);
+        },
+        error: () => {
+          this.mediaActionError.set(
+            $localize`:@@mediaPrimaryError:Could not set the primary photo.`,
+          );
+          this.refreshMedia(row.collection_item_id);
+        },
+      });
   }
 
   protected movePhoto(row: ItemMedia, offset: -1 | 1): void {
@@ -373,7 +556,17 @@ export class ItemPage implements OnInit, OnDestroy {
     const rows = this.media().filter((candidate) => candidate.processing_status !== 'failed');
     const index = rows.findIndex((candidate) => candidate.id === row.id);
     const target = index + offset;
-    if (!item || index < 0 || target < 0 || target >= rows.length) return;
+    if (
+      !item ||
+      this.mediaReorderPending() ||
+      this.mediaAnyRowPending() ||
+      index < 0 ||
+      target < 0 ||
+      target >= rows.length
+    )
+      return;
+    this.clearMediaFeedback();
+    this.mediaReorderPending.set(true);
     const reordered = [...rows];
     [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
     this.api
@@ -381,13 +574,17 @@ export class ItemPage implements OnInit, OnDestroy {
         item.id,
         reordered.map((candidate) => candidate.id),
       )
+      .pipe(finalize(() => this.mediaReorderPending.set(false)))
       .subscribe({
         next: (result) =>
           this.media.set([
             ...result,
             ...this.media().filter((candidate) => candidate.processing_status === 'failed'),
           ]),
-        error: () => this.error.set($localize`:@@mediaOrderError:Could not reorder photos.`),
+        error: () => {
+          this.mediaActionError.set($localize`:@@mediaOrderError:Could not reorder photos.`);
+          this.refreshMedia(item.id);
+        },
       });
   }
 
@@ -398,20 +595,90 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected changePhotoType(row: ItemMedia, photoType: PhotoType | null): void {
-    this.api.updateMediaType(row.id, photoType).subscribe({
-      next: (updated) =>
-        this.media.update((rows) =>
-          rows.map((candidate) => (candidate.id === updated.id ? updated : candidate)),
-        ),
-      error: () => this.error.set($localize`:@@mediaTypeError:Could not update the photo type.`),
-    });
+    if (!this.startMediaOperation(row.id, 'type')) return;
+    this.clearMediaFeedback();
+    this.api
+      .updateMediaType(row.id, photoType)
+      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .subscribe({
+        next: (updated) =>
+          this.media.update((rows) =>
+            rows.map((candidate) => (candidate.id === updated.id ? updated : candidate)),
+          ),
+        error: () => {
+          this.mediaActionError.set($localize`:@@mediaTypeError:Could not update the photo type.`);
+          this.refreshMedia(row.collection_item_id);
+        },
+      });
+  }
+
+  protected retryFinalization(row: ItemMedia): void {
+    if (!this.startMediaOperation(row.id, 'finalize')) return;
+    this.clearMediaFeedback();
+    this.api
+      .finalizeUpload(row.id)
+      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .subscribe({
+        next: () => {
+          this.mediaMessage.set(
+            $localize`:@@mediaFinalizeRetried:Finalization resumed. Private derivatives are processing.`,
+          );
+          this.refreshMedia(row.collection_item_id);
+        },
+        error: (reason: unknown) => {
+          this.mediaActionError.set(this.mediaErrorText(reason));
+          this.refreshMedia(row.collection_item_id);
+        },
+      });
   }
 
   protected removePhoto(row: ItemMedia): void {
     if (!globalThis.confirm($localize`:@@mediaDeleteConfirm:Delete this private photo?`)) return;
-    this.api.deleteMedia(row.id).subscribe({
-      next: () => this.loadMedia(row.collection_item_id, false),
-      error: () => this.error.set($localize`:@@mediaDeleteError:Could not delete the photo.`),
+    if (!this.startMediaOperation(row.id, 'delete')) return;
+    this.clearMediaFeedback();
+    const rows = this.media();
+    const index = rows.findIndex((candidate) => candidate.id === row.id);
+    this.mediaFocusAfterRefresh = rows[index + 1]?.id ?? rows[index - 1]?.id ?? '';
+    this.api
+      .deleteMedia(row.id)
+      .pipe(finalize(() => this.finishMediaOperation(row.id)))
+      .subscribe({
+        next: () => this.refreshMedia(row.collection_item_id),
+        error: () => {
+          this.mediaFocusAfterRefresh = null;
+          this.mediaActionError.set($localize`:@@mediaDeleteError:Could not delete the photo.`);
+        },
+      });
+  }
+
+  protected mediaRowPending(mediaId: string): boolean {
+    return Boolean(this.mediaPendingOperations()[mediaId]);
+  }
+
+  private startMediaOperation(mediaId: string, operation: MediaOperation): boolean {
+    if (this.mediaReorderPending() || this.mediaPendingOperations()[mediaId]) return false;
+    this.mediaPendingOperations.update((pending) => ({ ...pending, [mediaId]: operation }));
+    return true;
+  }
+
+  private finishMediaOperation(mediaId: string): void {
+    this.mediaPendingOperations.update((pending) => {
+      const next = { ...pending };
+      delete next[mediaId];
+      return next;
+    });
+  }
+
+  private restoreMediaFocus(): void {
+    if (this.mediaFocusAfterRefresh === null) return;
+    const mediaId = this.mediaFocusAfterRefresh;
+    this.mediaFocusAfterRefresh = null;
+    setTimeout(() => {
+      const card = mediaId
+        ? document.querySelector<HTMLElement>(`[data-media-id="${mediaId}"]`)
+        : null;
+      const control = card?.querySelector<HTMLElement>('select, button:not(:disabled)');
+      (control ?? document.querySelector<HTMLElement>('[data-media-dialog-focus]'))?.focus();
     });
   }
 
@@ -738,7 +1005,9 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected closePhotoManagement(): void {
+    if (this.mediaDialogBusy()) return;
     this.photoManagement.set(false);
+    this.clearMediaFeedback();
     const target = this.dialogReturnFocus;
     this.dialogReturnFocus = null;
     setTimeout(() => target?.focus());
@@ -747,7 +1016,7 @@ export class ItemPage implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   protected closeTransientUi(): void {
     if (this.dialog() && !this.historyActionPending()) this.closeDialog();
-    if (this.photoManagement()) this.closePhotoManagement();
+    if (this.photoManagement() && !this.mediaDialogBusy()) this.closePhotoManagement();
     if (this.actionMenuOpen()) {
       this.actionMenuOpen.set(false);
       setTimeout(() => document.querySelector<HTMLElement>('.icon-action')?.focus());

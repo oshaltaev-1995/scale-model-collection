@@ -28,11 +28,37 @@
     <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
       <div class="hero-gallery">
         <div class="media-hero">
-          @if (derivative(selectedMedia(), 'detail'); as hero) {
+          @if (mediaLoading()) {
+            <div class="media-placeholder" role="status">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@mediaLoading">Loading photos…</strong>
+            </div>
+          } @else if (mediaLoadError()) {
+            <div class="media-placeholder media-load-fallback" role="alert">
+              <strong i18n="@@mediaLoadError">Could not load private photos.</strong>
+              <button type="button" (click)="retryMediaLoad()" i18n="@@retry">Retry</button>
+            </div>
+          } @else if (derivative(selectedMedia(), 'detail'); as hero) {
             <img
               [src]="hero.url"
               [alt]="current.name + ' — ' + photoTypeLabel(selectedMedia()!.photo_type)"
+              (error)="recoverMediaImage(selectedMedia()!, 'detail')"
             />
+          } @else if (selectedMedia()) {
+            <div
+              class="media-placeholder"
+              role="img"
+              aria-label="Photo unavailable"
+              i18n-aria-label="@@mediaPhotoUnavailable"
+            >
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@mediaPhotoUnavailable">Photo unavailable</strong>
+            </div>
+          } @else if (hasProcessingMedia()) {
+            <div class="media-placeholder" role="status">
+              <span class="no-photo-icon" aria-hidden="true"></span>
+              <strong i18n="@@mediaProcessing">Processing</strong>
+            </div>
           } @else {
             <div
               class="media-placeholder"
@@ -57,6 +83,7 @@
                 type="button"
                 [class.selected]="selectedMedia()?.id === photo.id"
                 [disabled]="photo.processing_status !== 'ready'"
+                [attr.aria-pressed]="selectedMedia()?.id === photo.id"
                 (click)="selectPhoto(photo)"
                 [attr.aria-label]="photoTypeLabel(photo.photo_type)"
               >
@@ -64,9 +91,16 @@
                   <img
                     [src]="thumbnail.url"
                     [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
+                    (error)="recoverMediaImage(photo, 'thumbnail')"
                   />
                 } @else {
-                  <span>{{ mediaStatusLabel(photo) }}</span>
+                  <span>
+                    @if (photo.processing_status === 'ready') {
+                      <span i18n="@@mediaPhotoUnavailable">Photo unavailable</span>
+                    } @else {
+                      {{ mediaStatusLabel(photo) }}
+                    }
+                  </span>
                 }
               </button>
             }
@@ -1406,13 +1440,41 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="photo-management-title"
+            [attr.aria-busy]="mediaDialogBusy() || mediaLoading()"
           >
             <div class="dialog-heading">
               <h2 id="photo-management-title" i18n="@@managePhotos">Manage photos</h2>
-              <button type="button" (click)="closePhotoManagement()" i18n="@@doneManagingPhotos">
+              <button
+                type="button"
+                data-media-dialog-focus
+                [disabled]="mediaDialogBusy()"
+                (click)="closePhotoManagement()"
+                i18n="@@doneManagingPhotos"
+              >
                 Done managing
               </button>
             </div>
+            @if (mediaActionError()) {
+              <p class="operation-error media-feedback" role="alert">{{ mediaActionError() }}</p>
+            }
+            @if (mediaMessage()) {
+              <p class="operation-status media-feedback" role="status">{{ mediaMessage() }}</p>
+            }
+            @if (mediaLoadError()) {
+              <div class="operation-error media-feedback" role="alert">
+                <span i18n="@@mediaLoadError">Could not load private photos.</span>
+                <button type="button" (click)="retryMediaLoad()" i18n="@@retry">Retry</button>
+              </div>
+            } @else if (mediaStillProcessing()) {
+              <div class="operation-status media-feedback" role="status">
+                <span i18n="@@mediaStillProcessing"
+                  >Some photos are still processing. Refresh their status when you are ready.</span
+                >
+                <button type="button" (click)="retryMediaLoad()" i18n="@@mediaRefreshStatus">
+                  Refresh status
+                </button>
+              </div>
+            }
             <label class="upload-button" [class.disabled]="uploading() || activeMediaCount() >= 10"
               ><span>
                 @if (uploading()) {
@@ -1429,16 +1491,32 @@
             ><small i18n="@@mediaLimits"
               >JPEG, PNG, WebP, HEIC or HEIF · up to 20 MiB · 10 photos</small
             >
+            @if (activeMediaCount() >= 10) {
+              <p class="operation-status media-feedback" role="status" i18n="@@mediaLimitReached">
+                An item can have at most 10 active photos.
+              </p>
+            }
             <div class="manage-grid">
               @for (photo of media(); track photo.id) {
-                <article class="manage-card">
+                <article
+                  class="manage-card"
+                  [attr.data-media-id]="photo.id"
+                  [attr.aria-busy]="mediaRowPending(photo.id)"
+                >
                   @if (derivative(photo, 'thumbnail'); as thumbnail) {
                     <img
                       [src]="thumbnail.url"
                       [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
+                      (error)="recoverMediaImage(photo, 'thumbnail')"
                     />
                   } @else {
-                    <div class="manage-placeholder">{{ mediaStatusLabel(photo) }}</div>
+                    <div class="manage-placeholder">
+                      @if (photo.processing_status === 'ready') {
+                        <span i18n="@@mediaPhotoUnavailable">Photo unavailable</span>
+                      } @else {
+                        {{ mediaStatusLabel(photo) }}
+                      }
+                    </div>
                   }
                   <select
                     [ngModel]="photo.photo_type"
@@ -1446,6 +1524,7 @@
                     [name]="'photo-type-' + photo.id"
                     aria-label="Photo type"
                     i18n-aria-label="@@mediaPhotoType"
+                    [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
                   >
                     <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
                     <option value="general" i18n="@@photoGeneral">General</option>
@@ -1463,7 +1542,9 @@
                     <button
                       type="button"
                       (click)="movePhoto(photo, -1)"
-                      [disabled]="!canMovePhoto(photo, -1)"
+                      [disabled]="
+                        mediaReorderPending() || mediaAnyRowPending() || !canMovePhoto(photo, -1)
+                      "
                       aria-label="Move photo left"
                       i18n-aria-label="@@mediaMoveLeft"
                     >
@@ -1471,20 +1552,42 @@
                     ><button
                       type="button"
                       (click)="movePhoto(photo, 1)"
-                      [disabled]="!canMovePhoto(photo, 1)"
+                      [disabled]="
+                        mediaReorderPending() || mediaAnyRowPending() || !canMovePhoto(photo, 1)
+                      "
                       aria-label="Move photo right"
                       i18n-aria-label="@@mediaMoveRight"
                     >
                       →
                     </button>
                     @if (photo.processing_status === 'ready' && !photo.is_primary) {
-                      <button type="button" (click)="setPrimary(photo)" i18n="@@mediaMakePrimary">
-                        Primary
+                      <button
+                        type="button"
+                        [disabled]="
+                          mediaPrimaryPending() ||
+                          mediaReorderPending() ||
+                          mediaRowPending(photo.id)
+                        "
+                        (click)="setPrimary(photo)"
+                        i18n="@@mediaMakePrimary"
+                      >
+                        Make primary
+                      </button>
+                    }
+                    @if (photo.processing_status === 'awaiting_upload') {
+                      <button
+                        type="button"
+                        [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
+                        (click)="retryFinalization(photo)"
+                        i18n="@@mediaRetryFinalization"
+                      >
+                        Retry finalization
                       </button>
                     }
                     <button
                       class="danger"
                       type="button"
+                      [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
                       (click)="removePhoto(photo)"
                       aria-label="Delete photo"
                       i18n-aria-label="@@mediaDeletePhoto"

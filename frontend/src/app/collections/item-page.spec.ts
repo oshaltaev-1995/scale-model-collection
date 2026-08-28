@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
@@ -388,6 +389,26 @@ function makeApi(
       ),
     ),
     listMedia: vi.fn(() => of(withMedia ? media : [])),
+    createUploadIntent: vi.fn((_itemId: string, filename: string, mediaType: string) =>
+      of({
+        media: {
+          ...media[0],
+          id: `upload-${filename}`,
+          original_filename: filename,
+          declared_media_type: mediaType,
+          detected_media_type: null,
+          processing_status: 'awaiting_upload' as const,
+          derivatives: [],
+        },
+        upload: {
+          url: '/private-upload',
+          fields: { key: filename },
+          expires_at: '2026-08-28T13:00:00Z',
+          maximum_bytes: 20 * 1024 * 1024,
+        },
+      }),
+    ),
+    finalizeUpload: vi.fn(() => of({ ...media[0], processing_status: 'quarantined' as const })),
     updateItem: vi.fn((_id: string, input: Partial<CollectionItem>) => of({ ...item, ...input })),
     putValues: vi.fn(() => of([] as CharacteristicValue[])),
     putAcquisition: vi.fn(() => of(acquisitionRecord)),
@@ -500,6 +521,15 @@ interface EditorHarness {
   cancelEdit(): void;
   retryEditorData(): void;
   move(): void;
+}
+
+interface MediaHarness {
+  media: () => ItemMedia[];
+  mediaActionError: () => string;
+  changePhotoType: (row: ItemMedia, photoType: ItemMedia['photo_type']) => void;
+  movePhoto: (row: ItemMedia, offset: -1 | 1) => void;
+  removePhoto: (row: ItemMedia) => void;
+  uploadFiles: (event: Event) => Promise<void>;
 }
 
 interface HistoryHarness {
@@ -771,7 +801,11 @@ describe('ItemPage collector view and edit modes', () => {
 });
 
 describe('ItemPage unified view, photos, and contextual actions', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
 
   it('presents facts, collector information and photos in one unified record without tabs', async () => {
     const { fixture } = await render();
@@ -856,7 +890,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     click(fixture, 'Manage photos');
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelectorAll('.manage-card select')).toHaveLength(2);
-    click(fixture, 'Primary');
+    click(fixture, 'Make primary');
     expect(api.setPrimaryMedia).toHaveBeenCalledWith('media-b');
     vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
     (
@@ -866,6 +900,386 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(api.deleteMedia).toHaveBeenCalledWith('media-a');
     click(fixture, 'Done managing');
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
+  });
+
+  it('marks the selected thumbnail and recovers an expired detail grant only once', async () => {
+    const { fixture, api } = await render();
+    const selected = fixture.nativeElement.querySelector(
+      '.hero-thumbnail.selected',
+    ) as HTMLButtonElement;
+    expect(selected.getAttribute('aria-pressed')).toBe('true');
+
+    let hero = fixture.nativeElement.querySelector('.media-hero img') as HTMLImageElement;
+    hero.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(api.getMediaReadGrant).toHaveBeenCalledWith('media-a', 'detail');
+
+    hero = fixture.nativeElement.querySelector('.media-hero img') as HTMLImageElement;
+    hero.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(api.getMediaReadGrant).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain(
+      'Photo unavailable',
+    );
+  });
+
+  it('keeps media load failure scoped to the gallery and provides an authoritative retry', async () => {
+    const mediaRequest = new Subject<ItemMedia[]>();
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => mediaRequest),
+    });
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain(
+      'Loading photos',
+    );
+
+    mediaRequest.error(new Error('synthetic media outage'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain(
+      'Could not load private photos',
+    );
+    expect(fixture.nativeElement.querySelector('.item-summary h1').textContent).toContain(
+      baseItem.name,
+    );
+
+    api.listMedia.mockReturnValueOnce(of(media));
+    const retry = fixture.nativeElement.querySelector(
+      '.media-load-fallback button',
+    ) as HTMLButtonElement;
+    retry.click();
+    fixture.detectChanges();
+    expect(api.listMedia).toHaveBeenCalledTimes(2);
+    expect(fixture.nativeElement.querySelector('.media-hero img')).not.toBeNull();
+  });
+
+  it('shows the definitive no-photo state only after a successful empty response', async () => {
+    const mediaRequest = new Subject<ItemMedia[]>();
+    const { fixture } = await render(baseItem, false, true, false, null, {
+      listMedia: vi.fn(() => mediaRequest),
+    });
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).not.toContain(
+      'No photo',
+    );
+    mediaRequest.next([]);
+    mediaRequest.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain('No photo');
+  });
+
+  it('bounds processing polling and leaves a manual status refresh', async () => {
+    vi.useFakeTimers();
+    const processing = [
+      {
+        ...media[0],
+        processing_status: 'processing' as const,
+        derivatives: [],
+      },
+    ];
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => of(processing)),
+    });
+
+    await vi.advanceTimersByTimeAsync(32_000);
+    fixture.detectChanges();
+    expect(api.listMedia).toHaveBeenCalledTimes(7);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(api.listMedia).toHaveBeenCalledTimes(7);
+
+    click(fixture, 'Manage photos');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
+      'Some photos are still processing',
+    );
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
+      'Refresh status',
+    );
+  });
+
+  it('polls to backend-authoritative ready state and recovers a polling failure manually', async () => {
+    vi.useFakeTimers();
+    const processing = [{ ...media[0], processing_status: 'processing' as const, derivatives: [] }];
+    const ready = [{ ...media[0] }];
+    const listMedia = vi
+      .fn()
+      .mockReturnValueOnce(of(processing))
+      .mockReturnValueOnce(throwError(() => new Error('poll unavailable')))
+      .mockReturnValueOnce(of(ready));
+    const { fixture } = await render(baseItem, true, true, false, null, { listMedia });
+
+    await vi.advanceTimersByTimeAsync(1500);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain(
+      'Could not load private photos',
+    );
+    const retry = fixture.nativeElement.querySelector(
+      '.media-load-fallback button',
+    ) as HTMLButtonElement;
+    retry.click();
+    fixture.detectChanges();
+    expect(listMedia).toHaveBeenCalledTimes(3);
+    expect(fixture.nativeElement.querySelector('.media-hero img')).not.toBeNull();
+  });
+
+  it('guards a pending primary mutation and reports failure inside photo management', async () => {
+    const pending = new Subject<ItemMedia>();
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      setPrimaryMedia: vi.fn(() => pending),
+    });
+    click(fixture, 'Manage photos');
+    const primary = [...fixture.nativeElement.querySelectorAll('.manage-card button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Make primary',
+    ) as HTMLButtonElement;
+    primary.click();
+    primary.click();
+    fixture.detectChanges();
+    expect(api.setPrimaryMedia).toHaveBeenCalledTimes(1);
+    expect(primary.disabled).toBe(true);
+
+    pending.error(new Error('synthetic mutation failure'));
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('.media-feedback[role="alert"]').textContent,
+    ).toContain('Could not set the primary photo');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
+  });
+
+  it('adopts the authoritative primary response and refreshed gallery state', async () => {
+    const authoritative = [
+      { ...media[0], is_primary: false },
+      { ...media[1], is_primary: true },
+    ];
+    const listMedia = vi.fn().mockReturnValueOnce(of(media)).mockReturnValue(of(authoritative));
+    const { fixture } = await render(baseItem, true, true, false, null, { listMedia });
+    click(fixture, 'Manage photos');
+    click(fixture, 'Make primary');
+    expect(
+      (fixture.nativeElement.querySelector('.media-hero img') as HTMLImageElement).getAttribute(
+        'src',
+      ),
+    ).toBe('/detail-b');
+    expect(
+      fixture.nativeElement.querySelector('.manage-card:nth-child(2) .badge').textContent,
+    ).toContain('Primary');
+  });
+
+  it('supports retrying finalization without re-uploading the file', async () => {
+    const awaiting: ItemMedia = {
+      ...media[0],
+      id: 'media-awaiting',
+      original_filename: 'waiting.jpg',
+      processing_status: 'awaiting_upload',
+      is_primary: false,
+      derivatives: [],
+    };
+    const pending = new Subject<ItemMedia>();
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => of([awaiting])),
+      finalizeUpload: vi.fn(() => pending),
+    });
+    click(fixture, 'Manage photos');
+    const retry = [...fixture.nativeElement.querySelectorAll('.manage-card button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Retry finalization',
+    ) as HTMLButtonElement;
+    retry.click();
+    retry.click();
+    fixture.detectChanges();
+    expect(api.finalizeUpload).toHaveBeenCalledTimes(1);
+    expect(api.createUploadIntent).not.toHaveBeenCalled();
+    expect(retry.disabled).toBe(true);
+
+    pending.next({ ...awaiting, processing_status: 'quarantined' });
+    pending.complete();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
+      'Finalization resumed',
+    );
+  });
+
+  it('represents terminal processing failure and keeps remove/re-upload recovery available', async () => {
+    const failed: ItemMedia = {
+      ...media[0],
+      id: 'media-failed',
+      processing_status: 'failed',
+      error_code: 'MEDIA_CORRUPT',
+      is_primary: false,
+      derivatives: [],
+    };
+    const { fixture } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => of([failed])),
+    });
+    click(fixture, 'Manage photos');
+    expect(fixture.nativeElement.querySelector('.manage-placeholder').textContent).toContain(
+      'corrupt',
+    );
+    expect(fixture.nativeElement.querySelector('input[type="file"]').disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('button[aria-label="Delete photo"]')).not.toBeNull();
+  });
+
+  it('renders successful upload status and resets the native input for same-file reuse', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const { fixture, api } = await render(baseItem, false);
+    click(fixture, 'Manage photos');
+    const input = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['one'], 'same.jpg', { type: 'image/jpeg' })],
+    });
+    await (fixture.componentInstance as unknown as MediaHarness).uploadFiles({
+      target: input,
+    } as unknown as Event);
+    fixture.detectChanges();
+    expect(api.createUploadIntent).toHaveBeenCalledTimes(1);
+    expect(input.value).toBe('');
+    expect(
+      fixture.nativeElement.querySelector('.media-feedback[role="status"]').textContent,
+    ).toContain('Upload complete');
+  });
+
+  it('shows a safe terminal finalization error without starting automatic retry', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    const terminal = new HttpErrorResponse({
+      status: 409,
+      error: { detail: { code: 'MEDIA_CORRUPT' } },
+    });
+    const { fixture, api } = await render(baseItem, false, true, false, null, {
+      finalizeUpload: vi.fn(() => throwError(() => terminal)),
+    });
+    click(fixture, 'Manage photos');
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['bad'], 'terminal.jpg', { type: 'image/jpeg' })],
+    });
+    await (fixture.componentInstance as unknown as MediaHarness).uploadFiles({
+      target: input,
+    } as unknown as Event);
+    fixture.detectChanges();
+    expect(api.createUploadIntent).toHaveBeenCalledTimes(1);
+    expect(api.finalizeUpload).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain('corrupt');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).not.toContain(
+      'do not upload it again',
+    );
+  });
+
+  it('reports partial multi-file progress and cleans up a failed direct upload', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+    const { fixture, api } = await render(baseItem, false);
+    click(fixture, 'Manage photos');
+    const files = [
+      new File(['one'], 'one.jpg', { type: 'image/jpeg' }),
+      new File(['two'], 'two.jpg', { type: 'image/jpeg' }),
+      new File(['three'], 'three.jpg', { type: 'image/jpeg' }),
+    ];
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: files });
+
+    await (fixture.componentInstance as unknown as MediaHarness).uploadFiles({
+      target: input,
+    } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(api.createUploadIntent).toHaveBeenCalledTimes(2);
+    expect(api.finalizeUpload).toHaveBeenCalledTimes(1);
+    expect(api.deleteMedia).toHaveBeenCalledWith('upload-two.jpg');
+    expect(fixture.nativeElement.textContent).toContain('two.jpg');
+    expect(fixture.nativeElement.textContent).toContain('1 completed; 1 not uploaded');
+  });
+
+  it('guards reorder overlap and reloads authoritative order after failure', async () => {
+    const pending = new Subject<ItemMedia[]>();
+    const listMedia = vi.fn(() => of(media));
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia,
+      reorderMedia: vi.fn(() => pending),
+    });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    page.movePhoto(media[0], 1);
+    page.movePhoto(media[0], 1);
+    expect(api.reorderMedia).toHaveBeenCalledTimes(1);
+    pending.error(new Error('synthetic reorder conflict'));
+    fixture.detectChanges();
+    expect(listMedia).toHaveBeenCalledTimes(2);
+    expect(page.media().map((row) => row.id)).toEqual(['media-a', 'media-b']);
+    expect(page.mediaActionError()).toContain('Could not reorder photos');
+  });
+
+  it('adopts the authoritative reorder response', async () => {
+    const reordered = [
+      { ...media[1], sort_order: 0 },
+      { ...media[0], sort_order: 1 },
+    ];
+    const { fixture } = await render(baseItem, true, true, false, null, {
+      reorderMedia: vi.fn(() => of(reordered)),
+    });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    page.movePhoto(media[0], 1);
+    expect(page.media().map((row) => row.id)).toEqual(['media-b', 'media-a']);
+  });
+
+  it('guards photo-type overlap and reloads the authoritative value after failure', async () => {
+    const pending = new Subject<ItemMedia>();
+    const listMedia = vi.fn(() => of(media));
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia,
+      updateMediaType: vi.fn(() => pending),
+    });
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    page.changePhotoType(media[1], 'front');
+    page.changePhotoType(media[1], 'side');
+    expect(api.updateMediaType).toHaveBeenCalledTimes(1);
+    pending.error(new Error('synthetic type conflict'));
+    fixture.detectChanges();
+    expect(listMedia).toHaveBeenCalledTimes(2);
+    expect(page.media().find((row) => row.id === 'media-b')?.photo_type).toBe('rear');
+    expect(page.mediaActionError()).toContain('Could not update the photo type');
+  });
+
+  it('guards delete, adopts primary fallback, and focuses the next card action', async () => {
+    const remaining = [{ ...media[1], is_primary: true, sort_order: 0 }];
+    const listMedia = vi.fn().mockReturnValueOnce(of(media)).mockReturnValue(of(remaining));
+    const pending = new Subject<void>();
+    const { fixture, api } = await render(baseItem, true, true, false, null, {
+      listMedia,
+      deleteMedia: vi.fn(() => pending),
+    });
+    click(fixture, 'Manage photos');
+    vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    const page = fixture.componentInstance as unknown as MediaHarness;
+    page.removePhoto(media[0]);
+    page.removePhoto(media[0]);
+    expect(api.deleteMedia).toHaveBeenCalledTimes(1);
+    pending.next();
+    pending.complete();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    expect(page.media()).toEqual(remaining);
+    expect(page.media()[0].is_primary).toBe(true);
+    expect(
+      (document.activeElement?.closest('[data-media-id]') as HTMLElement)?.dataset['mediaId'],
+    ).toBe('media-b');
+  });
+
+  it('blocks upload at the authoritative active-photo quota and announces the limit', async () => {
+    const full = Array.from({ length: 10 }, (_, index) => ({
+      ...media[0],
+      id: `media-${index}`,
+      sort_order: index,
+      is_primary: index === 0,
+    }));
+    const { fixture } = await render(baseItem, true, true, false, null, {
+      listMedia: vi.fn(() => of(full)),
+    });
+    click(fixture, 'Manage photos');
+    expect(
+      (fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement).disabled,
+    ).toBe(true);
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
+      'at most 10 active photos',
+    );
   });
 
   it('shows state-valid actions for owned, former archived, and deleted items', async () => {

@@ -3155,7 +3155,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="mediaMakePrimary" datatype="html">
-        <source> Primary </source>
+        <source> Make primary </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">981,982</context>
@@ -5957,6 +5957,15 @@
       <trans-unit id="correctedByLaterValuation" datatype="html"><source>Corrected by a later valuation</source></trans-unit>
       <trans-unit id="correctsEarlierDisposition" datatype="html"><source>Corrects an earlier disposition</source></trans-unit>
       <trans-unit id="correctedByLaterDisposition" datatype="html"><source>Corrected by a later disposition</source></trans-unit>
+      <trans-unit id="mediaLoading" datatype="html"><source>Loading photos…</source></trans-unit>
+      <trans-unit id="mediaPhotoUnavailable" datatype="html"><source>Photo unavailable</source></trans-unit>
+      <trans-unit id="mediaStillProcessing" datatype="html"><source>Some photos are still processing. Refresh their status when you are ready.</source></trans-unit>
+      <trans-unit id="mediaRefreshStatus" datatype="html"><source> Refresh status </source></trans-unit>
+      <trans-unit id="mediaRetryFinalization" datatype="html"><source> Retry finalization </source></trans-unit>
+      <trans-unit id="mediaUploadNotFound" datatype="html"><source>The uploaded file is not available yet.</source></trans-unit>
+      <trans-unit id="mediaFinalizeRetried" datatype="html"><source>Finalization resumed. Private derivatives are processing.</source></trans-unit>
+      <trans-unit id="mediaBatchFinalizeRetry" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. The file reached private storage, but finalization was interrupted. Use Retry finalization; do not upload it again.</source></trans-unit>
+      <trans-unit id="mediaBatchFailure" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. <x id="detail" equiv-text="detail"/></source></trans-unit>
     </body>
   </file>
 </xliff>

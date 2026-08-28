@@ -125,6 +125,20 @@ The item page now uses the approved visual direction: restrained desktop navigat
 
 At phone width the hero and summary stack, thumbnails scroll horizontally, the native multi-file input accepts phone library/camera formats, processing state is polled, and accessible left/right buttons provide reordering without drag-and-drop. Primary/type/delete controls are keyboard controls with visible focus inherited from the shell. Alt text combines the user-entered item name with the selected stable photo type; no AI description is implied.
 
+Platform P2.7 completes this frontend contract without changing storage or APIs. Initial loading no
+longer appears as an empty gallery, media feedback remains inside the management dialog, and serial
+multi-file failures identify the stopped file plus completed/skipped counts. Processing polling uses
+bounded backoff and then offers manual status refresh. An `awaiting_upload` row can retry idempotent
+finalisation by media ID without another upload intent or object upload. Primary, reorder, type, and
+delete actions have overlap guards and reconcile with authoritative responses; delete restores focus
+to the next, previous, or stable dialog control. Thumbnail and detail failures request one fresh
+short-lived grant per derivative before using a neutral unavailable-photo fallback.
+
+Selected thumbnails expose `aria-pressed`, scoped progress and errors use live status/alert roles,
+and photo action targets retain an effective 44 by 44 pixel minimum at narrow phone widths. This is
+photo-specific completion only; P2.13 continues to own broader application accessibility and
+responsive reconciliation.
+
 Every system label and safe failure state has EN/RU text, including unsupported/corrupt/animated, bytes/pixels/dimensions, processing, type, primary, ordering, and deletion. Filenames and user content remain untranslated. No public, sharing, financial, provenance, or seller fields were added to media presentation.
 
 The generated UI references were used only for composition cues: left desktop navigation, large hero, thumbnails, restrained summary, and responsive stacking. No unsupported dimensions, shelf widgets, actions, or fields were copied.
@@ -133,4 +147,4 @@ The generated UI references were used only for composition cues: left desktop na
 
 Backend integration tests exercise the complete API → signed Garage POST → durable worker → private signed read → cleanup flow with real PostgreSQL and Garage. Memory storage supplements this with deterministic tenant, concurrency, partial-write, failure, recovery, and purge tests. Playwright exercises the phone UI/direct-upload contract with controlled API responses; HEIF decoder behavior remains a backend/container integration concern because Chromium does not provide a representative iPhone HEIC chooser/decoder boundary.
 
-Deferred to later approved phases are portable export execution (the original/key model is ready), wishlist, imports, analytics, AI/OCR/classification, public/shared media, content-hash deduplication, videos/live photos, arbitrary components/accessories, and production provider selection.
+Deferred to later approved phases are portable export execution (the original/key model is ready), wishlist, imports, analytics, AI/OCR/classification, public/shared media, videos/live photos, arbitrary components/accessories, and production provider selection. Arbitrary per-photo captions and content-hash/checksum duplicate detection are intentionally absent: current alpha workflows use stable photo type, order, primary state, and private original filename, while either addition would require unproven schema/API/export scope. P7 owns production storage operations.

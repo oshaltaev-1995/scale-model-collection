@@ -62,7 +62,12 @@ function createdItem(id = 'item-created'): CollectionItem {
 }
 
 interface PageHarness {
+  items: () => CollectionItem[];
   selectedId: () => string;
+  loading: () => boolean;
+  itemsError: () => string;
+  total: () => number;
+  page: { (): number; set(value: number): void };
   collectionMutation: () => string | null;
   defaultInvariantViolation: () => boolean;
   status: () => string;
@@ -77,9 +82,29 @@ interface PageHarness {
   newCollectionDescription: string;
   collectionEditName: string;
   collectionEditDescription: string;
+  search: string;
+  appliedSearch: string;
+  filterManufacturer: string;
+  filterBrand: string;
+  filterSeries: string;
+  filterScale: string;
+  filterVehicleType: string;
+  filterCategoryId: string;
+  appliedFilterCategoryId: string;
+  filterLifecycle: string;
+  sortBy: string;
+  sortDirection: string;
   activeCollections(): CollectionSummary[];
   loadCollections(preferredId?: string): void;
   selectCollection(id: string): void;
+  chooseSection(section: 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'): void;
+  applySearch(): void;
+  clearSearch(): void;
+  applyFilters(): void;
+  resetFilters(): void;
+  changeSortKey(value: 'name' | 'created_at' | 'manufacturer' | 'production_date'): void;
+  changeSortDirection(value: 'asc' | 'desc'): void;
+  loadItems(): void;
   createCollection(): void;
   createItem(): void;
   openQuickAdd(): void;
@@ -437,5 +462,160 @@ describe('CollectionsPage collection management', () => {
     pending.complete();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Loading collections…');
+  });
+
+  it('applies search and filter drafts on page one with typed brand, series, and lifecycle state', () => {
+    api.listItems.mockClear();
+    page.page.set(4);
+    page.search = '  private model  ';
+    page.applySearch();
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ q: 'private model', page: 1 }),
+    );
+
+    page.page.set(3);
+    page.filterManufacturer = ' Example Works ';
+    page.filterBrand = ' Volga ';
+    page.filterSeries = ' Classic ';
+    page.filterScale = ' H0 ';
+    page.filterVehicleType = ' Railway ';
+    page.applyFilters();
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({
+        manufacturer: 'Example Works',
+        brand: 'Volga',
+        series: 'Classic',
+        scale: 'H0',
+        vehicle_type: 'Railway',
+        page: 1,
+      }),
+    );
+
+    page.chooseSection('former');
+    page.page.set(2);
+    page.filterLifecycle = 'disposed';
+    page.applyFilters();
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ view: 'former', lifecycle: 'disposed', page: 1 }),
+    );
+  });
+
+  it('uses sensible sort defaults, honors direction, and resets filter state', () => {
+    api.listItems.mockClear();
+    page.page.set(3);
+    page.changeSortKey('name');
+    expect(page.sortDirection).toBe('asc');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ sort_by: 'name', sort_direction: 'asc', page: 1 }),
+    );
+
+    page.page.set(2);
+    page.changeSortDirection('desc');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ sort_by: 'name', sort_direction: 'desc', page: 1 }),
+    );
+
+    page.filterBrand = 'Brand';
+    page.applyFilters();
+    page.resetFilters();
+    expect(page.filterBrand).toBe('');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ brand: '', series: '', page: 1 }),
+    );
+  });
+
+  it('distinguishes filtered-zero from a genuinely empty collection and clears search', () => {
+    page.search = 'missing';
+    page.applySearch();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('No matching items');
+    expect(fixture.nativeElement.textContent).not.toContain('Quick Add needs only a name');
+
+    page.clearSearch();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('No items here yet');
+    expect(fixture.nativeElement.textContent).toContain('Quick Add needs only a name');
+  });
+
+  it('publishes only the latest collection request and keeps its loading generation authoritative', () => {
+    const oldRequest = new Subject<{
+      items: CollectionItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    const newRequest = new Subject<{
+      items: CollectionItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listItems
+      .mockReturnValueOnce(oldRequest.asObservable())
+      .mockReturnValueOnce(newRequest.asObservable());
+
+    page.filterCategoryId = 'default-category';
+    page.appliedFilterCategoryId = 'default-category';
+    page.selectCollection('second');
+    expect(page.loading()).toBe(true);
+    expect(page.filterCategoryId).toBe('');
+    expect(page.appliedFilterCategoryId).toBe('');
+    page.selectCollection('default');
+    newRequest.next({
+      items: [{ ...createdItem('newer'), name: 'Current result' }],
+      page: 1,
+      page_size: 24,
+      total: 1,
+    });
+    newRequest.complete();
+    oldRequest.next({
+      items: [{ ...createdItem('older'), name: 'Stale result' }],
+      page: 1,
+      page_size: 24,
+      total: 1,
+    });
+    oldRequest.error(new Error('stale failure'));
+
+    expect(page.loading()).toBe(false);
+    expect(page.items().map((item) => item.name)).toEqual(['Current result']);
+    expect(page.itemsError()).toBe('');
+    expect(page.selectedId()).toBe('default');
+  });
+
+  it('shows a scoped loading/error state and recovers through retry', () => {
+    const pending = new Subject<{
+      items: CollectionItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listItems.mockReturnValueOnce(pending.asObservable());
+    page.selectCollection('second');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Loading items…');
+
+    pending.error(new Error('synthetic list failure'));
+    fixture.detectChanges();
+    expect(page.itemsError()).toBe('Could not load items.');
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('Retry');
+
+    api.listItems.mockReturnValueOnce(
+      of({
+        items: [{ ...createdItem('retry'), name: 'Recovered' }],
+        page: 1,
+        page_size: 24,
+        total: 1,
+      }),
+    );
+    page.loadItems();
+    fixture.detectChanges();
+    expect(page.itemsError()).toBe('');
+    expect(fixture.nativeElement.textContent).toContain('Recovered');
   });
 });

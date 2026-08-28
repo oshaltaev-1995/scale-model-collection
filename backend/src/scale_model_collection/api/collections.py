@@ -64,6 +64,36 @@ def _clean_optional(value: str | None) -> str | None:
     return cleaned or None
 
 
+def _personal_item_text_predicate(value: str | None) -> ColumnElement[bool] | None:
+    """Build the shared owner-private item text predicate."""
+
+    if not value or not (term := value.strip()):
+        return None
+    escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    pattern = f"%{escaped}%"
+    return or_(
+        CollectionItem.name.ilike(pattern, escape="\\"),
+        CollectionItem.prototype_brand.ilike(pattern, escape="\\"),
+        CollectionItem.prototype_model.ilike(pattern, escape="\\"),
+        CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
+        CollectionItem.model_number.ilike(pattern, escape="\\"),
+        CollectionItem.article_number.ilike(pattern, escape="\\"),
+        CollectionItem.series.ilike(pattern, escape="\\"),
+        CollectionItem.scale.ilike(pattern, escape="\\"),
+        CollectionItem.vehicle_type.ilike(pattern, escape="\\"),
+        CollectionItem.description.ilike(pattern, escape="\\"),
+        CollectionItem.private_notes.ilike(pattern, escape="\\"),
+    )
+
+
+def _normalized_text_filter(column: Any, value: str | None) -> ColumnElement[bool] | None:
+    """Compare user-entered scalar metadata as trimmed, case-insensitive exact text."""
+
+    if not value or not (cleaned := value.strip()):
+        return None
+    return func.lower(func.btrim(column)) == cleaned.lower()
+
+
 class HistoricalDate(StrictRequest):
     start: date | None = None
     end: date | None = None
@@ -1039,6 +1069,8 @@ async def list_items(
     q: Annotated[str | None, Query(max_length=200)] = None,
     condition: ConditionValue | None = None,
     manufacturer: Annotated[str | None, Query(max_length=160)] = None,
+    brand: Annotated[str | None, Query(max_length=160)] = None,
+    series: Annotated[str | None, Query(max_length=160)] = None,
     scale: Annotated[str | None, Query(max_length=32)] = None,
     vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
     category_id: UUID | None = None,
@@ -1102,26 +1134,19 @@ async def list_items(
         predicates.append(valuation_exists if has_valuation else ~valuation_exists)
     if condition:
         predicates.append(CollectionItem.condition == condition)
-    if manufacturer:
-        predicates.append(CollectionItem.model_manufacturer == manufacturer)
-    if scale:
-        predicates.append(CollectionItem.scale == scale)
-    if vehicle_type:
-        predicates.append(CollectionItem.vehicle_type == vehicle_type)
+    for column, value in (
+        (CollectionItem.model_manufacturer, manufacturer),
+        (CollectionItem.prototype_brand, brand),
+        (CollectionItem.series, series),
+        (CollectionItem.scale, scale),
+        (CollectionItem.vehicle_type, vehicle_type),
+    ):
+        if (predicate := _normalized_text_filter(column, value)) is not None:
+            predicates.append(predicate)
     if category_id:
         predicates.append(CollectionItem.category_id == category_id)
-    if q and (term := q.strip()):
-        escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        pattern = f"%{escaped}%"
-        predicates.append(
-            or_(
-                CollectionItem.name.ilike(pattern, escape="\\"),
-                CollectionItem.prototype_brand.ilike(pattern, escape="\\"),
-                CollectionItem.prototype_model.ilike(pattern, escape="\\"),
-                CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
-                CollectionItem.article_number.ilike(pattern, escape="\\"),
-            )
-        )
+    if (text_predicate := _personal_item_text_predicate(q)) is not None:
+        predicates.append(text_predicate)
     count_statement = select(func.count()).select_from(CollectionItem).where(*predicates)
     total = int((await session.scalar(count_statement)) or 0)
     columns = {

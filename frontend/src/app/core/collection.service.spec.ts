@@ -37,6 +37,10 @@ describe('CollectionService', () => {
         disposition_type: 'sale',
         has_valuation: true,
         q: 'roadster',
+        brand: 'Prototype brand',
+        series: 'Collector series',
+        sort_by: 'name',
+        sort_direction: 'asc',
         page: 2,
       })
       .subscribe();
@@ -49,6 +53,10 @@ describe('CollectionService', () => {
         candidate.params.get('disposition_type') === 'sale' &&
         candidate.params.get('has_valuation') === 'true' &&
         candidate.params.get('q') === 'roadster' &&
+        candidate.params.get('brand') === 'Prototype brand' &&
+        candidate.params.get('series') === 'Collector series' &&
+        candidate.params.get('sort_by') === 'name' &&
+        candidate.params.get('sort_direction') === 'asc' &&
         candidate.params.get('page') === '2',
     );
     expect(request.request.method).toBe('GET');

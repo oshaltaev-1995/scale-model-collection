@@ -34,6 +34,12 @@ export interface HistoricalDate {
 
 export type LifecycleStatus = 'owned' | 'sold' | 'exchanged' | 'gifted' | 'lost' | 'disposed';
 export type HoldingRole = 'collection' | 'duplicate';
+export type ItemView = 'current' | 'former' | 'archive' | 'deleted';
+export type PersonalSearchView = 'all' | 'current' | 'former' | 'archive';
+export type FormerLifecycle = Exclude<LifecycleStatus, 'owned'>;
+export type DispositionType = 'sale' | 'exchange' | 'gift' | 'lost' | 'disposed' | 'other';
+export type ItemSortKey = 'name' | 'created_at' | 'manufacturer' | 'production_date';
+export type SortDirection = 'asc' | 'desc';
 export type ConditionValue =
   'mint' | 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'unknown' | 'other';
 
@@ -326,7 +332,7 @@ export interface PersonalSearchResult {
   article_number: string | null;
   scale: string | null;
   holding_role: 'collection' | 'duplicate';
-  lifecycle_status: string;
+  lifecycle_status: LifecycleStatus;
   archived_at: string | null;
   primary_thumbnail_url: string | null;
   primary_thumbnail_expires_at: string | null;
@@ -381,16 +387,18 @@ export class CollectionService {
   listItems(
     collectionId: string,
     input: {
-      role?: 'collection' | 'duplicate';
-      view?: 'current' | 'former' | 'archive' | 'deleted';
-      lifecycle?: string;
-      disposition_type?: string;
+      role?: HoldingRole;
+      view?: ItemView;
+      lifecycle?: LifecycleStatus;
+      disposition_type?: DispositionType;
       has_valuation?: boolean;
       q?: string;
-      sort_by?: string;
-      sort_direction?: string;
+      sort_by?: ItemSortKey;
+      sort_direction?: SortDirection;
       condition?: string;
       manufacturer?: string;
+      brand?: string;
+      series?: string;
       scale?: string;
       vehicle_type?: string;
       category_id?: string;
@@ -736,8 +744,8 @@ export class CollectionService {
 
   personalSearch(input: {
     q?: string;
-    view?: 'all' | 'current' | 'former' | 'archive';
-    role?: 'collection' | 'duplicate';
+    view?: PersonalSearchView;
+    role?: HoldingRole;
     page?: number;
     page_size?: number;
   }): Observable<PersonalSearchPage> {

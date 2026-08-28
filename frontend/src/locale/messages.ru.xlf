@@ -835,6 +835,21 @@
       <trans-unit id="mediaFinalizeRetried" datatype="html"><source>Finalization resumed. Private derivatives are processing.</source><target state="final">Завершение возобновлено. Закрытые производные изображения обрабатываются.</target></trans-unit>
       <trans-unit id="mediaBatchFinalizeRetry" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. The file reached private storage, but finalization was interrupted. Use Retry finalization; do not upload it again.</source><target state="final">Загрузка остановлена на файле <x id="filename" equiv-text="failure.filename"/>. Завершено: <x id="completed" equiv-text="completed"/>; не загружено: <x id="skipped" equiv-text="skipped"/>. Файл поступил в закрытое хранилище, но завершение было прервано. Используйте «Повторить завершение»; не загружайте файл заново.</target></trans-unit>
       <trans-unit id="mediaBatchFailure" datatype="html"><source>Upload stopped at <x id="filename" equiv-text="failure.filename"/>. <x id="completed" equiv-text="completed"/> completed; <x id="skipped" equiv-text="skipped"/> not uploaded. <x id="detail" equiv-text="detail"/></source><target state="final">Загрузка остановлена на файле <x id="filename" equiv-text="failure.filename"/>. Завершено: <x id="completed" equiv-text="completed"/>; не загружено: <x id="skipped" equiv-text="skipped"/>. <x id="detail" equiv-text="detail"/></target></trans-unit>
+      <trans-unit id="clearSearch" datatype="html"><source>Clear search</source><target state="final">Очистить поиск</target></trans-unit>
+      <trans-unit id="sortDirection" datatype="html"><source>Direction</source><target state="final">Направление</target></trans-unit>
+      <trans-unit id="sortAscending" datatype="html"><source>Ascending</source><target state="final">По возрастанию</target></trans-unit>
+      <trans-unit id="sortDescending" datatype="html"><source>Descending</source><target state="final">По убыванию</target></trans-unit>
+      <trans-unit id="lifecycleFilter" datatype="html"><source>Lifecycle</source><target state="final">Статус владения</target></trans-unit>
+      <trans-unit id="allFormerItems" datatype="html"><source>All former items</source><target state="final">Все бывшие предметы</target></trans-unit>
+      <trans-unit id="seriesLabel" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="loadingItems" datatype="html"><source>Loading items…</source><target state="final">Загрузка моделей…</target></trans-unit>
+      <trans-unit id="retryAction" datatype="html"><source>Retry</source><target state="final">Повторить</target></trans-unit>
+      <trans-unit id="noMatchingItems" datatype="html"><source>No matching items</source><target state="final">Подходящие модели не найдены</target></trans-unit>
+      <trans-unit id="noMatchingItemsHelp" datatype="html"><source> Items may be hidden by the current search or filters. </source><target state="final"> Модели могут быть скрыты текущим поиском или фильтрами. </target></trans-unit>
+      <trans-unit id="itemResultCount" datatype="html"><source>Results: <x id="RESULT_COUNT" equiv-text="this.total()"/></source><target state="final">Результатов: <x id="RESULT_COUNT" equiv-text="this.total()"/></target></trans-unit>
+      <trans-unit id="searchingItems" datatype="html"><source>Searching items…</source><target state="final">Поиск моделей…</target></trans-unit>
+      <trans-unit id="personalResultCount" datatype="html"><source>Results: <x id="RESULT_COUNT" equiv-text="this.total()"/></source><target state="final">Результатов: <x id="RESULT_COUNT" equiv-text="this.total()"/></target></trans-unit>
+      <trans-unit id="searchPagination" datatype="html"><source>Search result pages</source><target state="final">Страницы результатов поиска</target></trans-unit>
     </body>
   </file>
 </xliff>

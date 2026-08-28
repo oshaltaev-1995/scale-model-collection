@@ -83,11 +83,20 @@ Each collection can define ordered, active characteristics of type `text`, `numb
 The item query is owner- and collection-scoped and provides:
 
 - separate `collection`/`duplicate` views;
-- escaped case-insensitive search over practical identity fields;
-- filters for condition, manufacturer, scale, vehicle type, and category;
+- escaped case-insensitive search over name, prototype brand/model, model manufacturer/number,
+  article number, series, scale, vehicle type, description, and private notes;
+- composable filters for condition, case-insensitive normalized manufacturer/brand/series/scale/
+  vehicle type, category, holding role, lifecycle, disposition kind, valuation presence, and the
+  existing current/former/archive/deleted views;
 - allowlisted sort keys/directions;
 - bounded pagination;
 - table and gallery foundations.
+
+Platform P2.8 preserved this PostgreSQL query architecture and added explicit brand and series
+parameters plus deterministic `NULLS LAST` ordering with item ID as the secondary key. The Angular
+Collection browser applies search and filters deliberately, resets stale pages on every query
+change, protects newer requests from late responses, and distinguishes a genuinely empty state from
+items hidden by filters. See `PLATFORM_P2_8_SEARCH_FILTER_SORT.md`.
 
 Angular provides a responsive collection selector, default indication/change, progressive collection settings, table/gallery switch, and phone-width Quick Add. Quick Add needs only target collection and name and proceeds to the item editor. Normal item viewing is a unified photo-first collector record; editing keeps typed characteristics plus acquisition and packaging save boundaries. EN/RU labels use Angular localization and no credentials are stored in browser storage.
 
@@ -95,7 +104,7 @@ Angular provides a responsive collection selector, default indication/change, pr
 
 All unsafe calls reuse the Phase 1 same-origin session, CSRF header, and exact Origin/Referer path. Queries include `owner_user_id`; foreign tenant IDs return `RESOURCE_NOT_FOUND`. Database constraints independently prevent owner/category/characteristic relationship mismatches. Audit events contain IDs and action codes, not private notes or prices.
 
-Integration coverage includes localized registration, concurrent default changes, minimal/rich items, role transitions, exact money, approximate dates, acquisition, packaging, characteristics, search/filtering, lifecycle-field rejection, and cross-tenant access. Frontend unit/E2E coverage exercises request shaping, mobile Quick Add, role views, table/gallery foundations, and responsive overflow.
+Integration coverage includes localized registration, concurrent default changes, minimal/rich items, role transitions, exact money, approximate dates, acquisition, packaging, characteristics, composable search/filtering, deterministic sorting/pagination, lifecycle-field rejection, and cross-tenant access. Frontend unit/E2E coverage exercises typed request shaping, query reset, stale-response protection, loading/error/filtered-empty states, mobile Quick Add, role views, table/gallery foundations, RU/EN controls, and responsive overflow.
 
 ## Deliberately Deferred
 

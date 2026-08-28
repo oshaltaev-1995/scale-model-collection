@@ -17,6 +17,7 @@ from scale_model_collection.api.collections import (
     _date_values,
     _item_response,
     _owned_collection,
+    _personal_item_text_predicate,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.config import Settings
@@ -547,18 +548,8 @@ async def search_personal_items(
         predicates.append(CollectionItem.archived_at.is_not(None))
     if role:
         predicates.append(CollectionItem.holding_role == role)
-    if q and (term := q.strip()):
-        escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-        pattern = f"%{escaped}%"
-        predicates.append(
-            or_(
-                CollectionItem.name.ilike(pattern, escape="\\"),
-                CollectionItem.model_manufacturer.ilike(pattern, escape="\\"),
-                CollectionItem.model_number.ilike(pattern, escape="\\"),
-                CollectionItem.article_number.ilike(pattern, escape="\\"),
-                CollectionItem.private_notes.ilike(pattern, escape="\\"),
-            )
-        )
+    if (text_predicate := _personal_item_text_predicate(q)) is not None:
+        predicates.append(text_predicate)
     total = int(
         (await session.scalar(select(func.count()).select_from(CollectionItem).where(*predicates)))
         or 0

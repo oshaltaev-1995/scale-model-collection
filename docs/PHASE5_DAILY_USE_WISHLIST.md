@@ -86,13 +86,19 @@ Owner-scoped endpoints provide:
 - locked idempotent conversion;
 - bounded `/search/items` across the user's collections, returning explicit collection, lifecycle, holding-role, archive, and ready primary-thumbnail context.
 
-Wishlist search covers name, manufacturer, model number, article number, and private notes. Personal item search covers the corresponding item identity/private-note fields, always includes a tenant predicate, excludes soft-deleted items, paginates, and joins primary thumbnails in the same database query. It uses PostgreSQL only; no external index is introduced.
+Wishlist search covers name, manufacturer, model number, article number, and private notes. Platform
+P2.8 aligned personal item search with the Collection browser's broader private predicate: name,
+prototype brand/model, model manufacturer/number, article number, series, scale, vehicle type,
+description, and private notes. Literal `%`, `_`, and backslash input remains escaped. The query always
+includes a tenant predicate, excludes soft-deleted items, paginates deterministically by updated time
+then item ID, and joins primary thumbnails in the same database query. It uses PostgreSQL only; no
+external index is introduced.
 
 ## Daily Navigation, Media, RU/EN, and Mobile
 
 The authenticated shell now links Home, Collections, Wishlist, and Account. Home exposes the default collection, direct Current Collection/Duplicates/Former Items/Archive/Recently Deleted links, Quick Add, Wishlist, and recent/personal search. Counts are existing operational collection counts, not analytics persistence. Recent items derive from canonical `updated_at`; no recent/event/aggregate table was added.
 
-The Collections page accepts section and Quick Add query context, preserving the existing single filtered screen rather than duplicating state pages. Personal-search cards always show their Collection and state context. Existing Phase 4 ready primary thumbnails are reused; Wishlist has no photo upload.
+The Collections page accepts section and Quick Add query context, preserving the existing single filtered screen rather than duplicating state pages. Personal-search cards always show their Collection and state context. Platform P2.8 adds an explicit total and bounded Previous/Next navigation to the daily personal results, resets to page one on search/clear, protects current results from late requests, and reports search failures separately from Collection-summary failures. Existing Phase 4 ready primary thumbnails are reused; Wishlist has no photo upload.
 
 All system Wishlist/home/search labels and validation messages are translated in EN/RU. Phone layouts stack forms/cards, keep state tabs horizontally usable, show the target and holding role during conversion, and use native touch controls. Playwright covers the full phone add/high-priority/target/acquired/duplicate/actual-acquisition flow and cross-collection daily search.
 

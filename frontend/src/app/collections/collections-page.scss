@@ -133,10 +133,12 @@ app-collections-page {
   .search {
     display: flex;
     flex: 1;
+    flex-wrap: wrap;
     min-width: min(100%, 20rem);
   }
   .search input {
     flex: 1;
+    min-width: 12rem;
   }
   .view-switch {
     display: flex;
@@ -154,6 +156,15 @@ app-collections-page {
     cursor: pointer;
     font-weight: 750;
   }
+  .filter-count {
+    background: var(--smc-brass-soft);
+    border-radius: 999px;
+    display: inline-block;
+    margin-left: 0.35rem;
+    min-width: 1.5rem;
+    padding: 0.1rem 0.4rem;
+    text-align: center;
+  }
   .filter-grid {
     display: grid;
     gap: 0.75rem;
@@ -169,6 +180,14 @@ app-collections-page {
   .filter-grid select {
     min-width: 0;
     width: 100%;
+  }
+  .active-filter-state,
+  .result-count {
+    color: var(--smc-muted);
+    margin: 0;
+  }
+  .active-filter-state {
+    flex-basis: 100%;
   }
   .table-wrap {
     overflow-x: auto;
@@ -352,6 +371,12 @@ app-collections-page {
     padding: 3rem 1rem;
     text-align: center;
   }
+  .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+  }
   .settings-panel {
     display: grid;
     gap: 1.5rem;
@@ -486,6 +511,13 @@ app-collections-page {
     }
     .toolbar {
       flex-wrap: nowrap;
+    }
+    .search input {
+      flex-basis: 100%;
+      min-width: 0;
+    }
+    .search button {
+      flex: 1;
     }
     .collection-bar select {
       min-width: 0;

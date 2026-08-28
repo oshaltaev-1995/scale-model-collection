@@ -4,13 +4,14 @@ import {
   ElementRef,
   HostListener,
   inject,
+  OnDestroy,
   OnInit,
   signal,
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 import {
   Category,
@@ -18,6 +19,9 @@ import {
   CollectionItem,
   CollectionService,
   CollectionSummary,
+  FormerLifecycle,
+  ItemSortKey,
+  SortDirection,
   activeCollectionChoices,
   actualDefaultCollection,
 } from '../core/collection.service';
@@ -30,7 +34,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
   selector: 'app-collections-page',
   templateUrl: './collections-page.html',
 })
-export class CollectionsPage implements OnInit {
+export class CollectionsPage implements OnInit, OnDestroy {
   @ViewChild('newCollectionNameInput')
   private newCollectionNameInput?: ElementRef<HTMLInputElement>;
 
@@ -45,6 +49,8 @@ export class CollectionsPage implements OnInit {
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private itemRequest?: Subscription;
+  private itemRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<CollectionItem[]>([]);
   protected readonly categories = signal<Category[]>([]);
@@ -62,6 +68,7 @@ export class CollectionsPage implements OnInit {
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly error = signal('');
+  protected readonly itemsError = signal('');
   protected readonly status = signal('');
   protected readonly defaultInvariantViolation = signal(false);
   protected readonly showQuickAdd = signal(false);
@@ -75,12 +82,25 @@ export class CollectionsPage implements OnInit {
   protected collectionEditName = '';
   protected collectionEditDescription = '';
   protected search = '';
-  protected sortBy = 'created_at';
+  protected appliedSearch = '';
+  protected sortBy: ItemSortKey = 'created_at';
+  protected sortDirection: SortDirection = 'desc';
   protected filterCondition = '';
   protected filterManufacturer = '';
+  protected filterBrand = '';
+  protected filterSeries = '';
   protected filterScale = '';
   protected filterVehicleType = '';
   protected filterCategoryId = '';
+  protected filterLifecycle: FormerLifecycle | '' = '';
+  protected appliedFilterCondition = '';
+  protected appliedFilterManufacturer = '';
+  protected appliedFilterBrand = '';
+  protected appliedFilterSeries = '';
+  protected appliedFilterScale = '';
+  protected appliedFilterVehicleType = '';
+  protected appliedFilterCategoryId = '';
+  protected appliedLifecycle: FormerLifecycle | '' = '';
   protected newCategoryName = '';
   protected newCharacteristicName = '';
   protected newCharacteristicType: CharacteristicDefinition['value_type'] = 'text';
@@ -97,6 +117,11 @@ export class CollectionsPage implements OnInit {
     }
     this.showQuickAdd.set(this.route.snapshot.queryParamMap.get('quickAdd') === '1');
     this.loadCollections(this.route.snapshot.queryParamMap.get('collectionId') ?? undefined);
+  }
+
+  ngOnDestroy(): void {
+    this.itemRequestGeneration += 1;
+    this.itemRequest?.unsubscribe();
   }
 
   protected selected(): CollectionSummary | undefined {
@@ -174,18 +199,30 @@ export class CollectionsPage implements OnInit {
   protected selectCollection(id: string): void {
     const selected = this.collections().find((collection) => collection.id === id);
     if (!selected) return;
+    if (this.selectedId() && this.selectedId() !== id) {
+      this.filterCategoryId = '';
+      this.appliedFilterCategoryId = '';
+      this.categories.set([]);
+      this.definitions.set([]);
+    }
     this.selectedId.set(id);
     this.page.set(1);
     this.resetCollectionDraft(selected);
     this.loadItems();
-    this.api.listCategories(id).subscribe((rows) => this.categories.set(rows));
-    this.api.listDefinitions(id).subscribe((rows) => this.definitions.set(rows));
+    this.api.listCategories(id).subscribe((rows) => {
+      if (this.selectedId() === id) this.categories.set(rows);
+    });
+    this.api.listDefinitions(id).subscribe((rows) => {
+      if (this.selectedId() === id) this.definitions.set(rows);
+    });
   }
 
   protected chooseSection(
     section: 'collection' | 'duplicate' | 'former' | 'archive' | 'deleted',
   ): void {
     this.section.set(section);
+    this.filterLifecycle = '';
+    this.appliedLifecycle = '';
     this.page.set(1);
     this.loadItems();
   }
@@ -210,31 +247,132 @@ export class CollectionsPage implements OnInit {
 
   protected loadItems(): void {
     if (!this.selectedId()) return;
+    const requestGeneration = ++this.itemRequestGeneration;
+    this.itemRequest?.unsubscribe();
     const section = this.section();
     const isCurrent = section === 'collection' || section === 'duplicate';
+    this.items.set([]);
+    this.total.set(0);
+    this.itemsError.set('');
     this.loading.set(true);
-    this.api
+    this.itemRequest = this.api
       .listItems(this.selectedId(), {
         view: isCurrent ? 'current' : section,
         role: isCurrent ? section : undefined,
-        q: this.search,
+        lifecycle: section === 'former' ? this.appliedLifecycle || undefined : undefined,
+        q: this.appliedSearch,
         sort_by: this.sortBy,
-        condition: this.filterCondition,
-        manufacturer: this.filterManufacturer,
-        scale: this.filterScale,
-        vehicle_type: this.filterVehicleType,
-        category_id: this.filterCategoryId,
+        sort_direction: this.sortDirection,
+        condition: this.appliedFilterCondition,
+        manufacturer: this.appliedFilterManufacturer,
+        brand: this.appliedFilterBrand,
+        series: this.appliedFilterSeries,
+        scale: this.appliedFilterScale,
+        vehicle_type: this.appliedFilterVehicleType,
+        category_id: this.appliedFilterCategoryId,
         page: this.page(),
         page_size: 24,
       })
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (requestGeneration === this.itemRequestGeneration) this.loading.set(false);
+        }),
+      )
       .subscribe({
         next: (result) => {
+          if (requestGeneration !== this.itemRequestGeneration) return;
           this.items.set(result.items);
           this.total.set(result.total);
+          this.page.set(result.page);
+          this.itemsError.set('');
         },
-        error: () => this.error.set($localize`:@@itemsLoadError:Could not load items.`),
+        error: () => {
+          if (requestGeneration !== this.itemRequestGeneration) return;
+          this.total.set(0);
+          this.itemsError.set($localize`:@@itemsLoadError:Could not load items.`);
+        },
       });
+  }
+
+  protected applySearch(): void {
+    this.appliedSearch = this.search.trim();
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected clearSearch(): void {
+    this.search = '';
+    this.appliedSearch = '';
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected applyFilters(): void {
+    this.appliedFilterCondition = this.filterCondition;
+    this.appliedFilterManufacturer = this.filterManufacturer.trim();
+    this.appliedFilterBrand = this.filterBrand.trim();
+    this.appliedFilterSeries = this.filterSeries.trim();
+    this.appliedFilterScale = this.filterScale.trim();
+    this.appliedFilterVehicleType = this.filterVehicleType.trim();
+    this.appliedFilterCategoryId = this.filterCategoryId;
+    this.appliedLifecycle = this.section() === 'former' ? this.filterLifecycle : '';
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected resetFilters(): void {
+    this.filterCondition = '';
+    this.filterManufacturer = '';
+    this.filterBrand = '';
+    this.filterSeries = '';
+    this.filterScale = '';
+    this.filterVehicleType = '';
+    this.filterCategoryId = '';
+    this.filterLifecycle = '';
+    this.appliedFilterCondition = '';
+    this.appliedFilterManufacturer = '';
+    this.appliedFilterBrand = '';
+    this.appliedFilterSeries = '';
+    this.appliedFilterScale = '';
+    this.appliedFilterVehicleType = '';
+    this.appliedFilterCategoryId = '';
+    this.appliedLifecycle = '';
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected changeSortKey(value: ItemSortKey): void {
+    this.sortBy = value;
+    this.sortDirection = value === 'name' || value === 'manufacturer' ? 'asc' : 'desc';
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected changeSortDirection(value: SortDirection): void {
+    this.sortDirection = value;
+    this.page.set(1);
+    this.loadItems();
+  }
+
+  protected activeFilterCount(): number {
+    return [
+      this.appliedFilterCondition,
+      this.appliedFilterManufacturer,
+      this.appliedFilterBrand,
+      this.appliedFilterSeries,
+      this.appliedFilterScale,
+      this.appliedFilterVehicleType,
+      this.appliedFilterCategoryId,
+      this.appliedLifecycle,
+    ].filter(Boolean).length;
+  }
+
+  protected hasAppliedQuery(): boolean {
+    return Boolean(this.appliedSearch || this.activeFilterCount());
+  }
+
+  protected resultCountLabel(): string {
+    return $localize`:@@itemResultCount:Results: ${this.total()}:RESULT_COUNT:`;
   }
 
   protected createItem(): void {

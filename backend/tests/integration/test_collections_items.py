@@ -674,3 +674,223 @@ async def test_tenant_boundaries_apply_to_every_phase2_resource(
         assert response.status_code == 404
     finally:
         await other.aclose()
+
+
+@pytest.mark.integration
+async def test_p2_8_text_search_parity_normalized_filters_and_composition(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    headers = await _register_verify_login(
+        client, database, settings, email="search-owner@example.com"
+    )
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    created = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": "Parity flagship",
+            "prototype_brand": "Volga Brand",
+            "prototype_model": "Prototype Meteor",
+            "model_manufacturer": "Example Works",
+            "model_number": "MODEL-778",
+            "article_number": "ARTICLE-991",
+            "series": "Classic Series",
+            "scale": "H0",
+            "vehicle_type": "Railway",
+            "description": "Documented exhibition history",
+            "private_notes": "Private provenance СЕКРЕТНАЯ",
+            "condition": "excellent",
+        },
+    )
+    assert created.status_code == 201, created.text
+    expected_id = created.json()["id"]
+
+    terms = [
+        "flagship",
+        "volga brand",
+        "prototype meteor",
+        "example works",
+        "model-778",
+        "article-991",
+        "classic series",
+        "h0",
+        "railway",
+        "exhibition history",
+        "private provenance",
+        "секретная",
+    ]
+    for term in terms:
+        scoped = await client.get(f"/api/v1/collections/{collection_id}/items", params={"q": term})
+        personal = await client.get("/api/v1/search/items", params={"q": term})
+        assert scoped.status_code == personal.status_code == 200
+        assert [row["id"] for row in scoped.json()["items"]] == [expected_id]
+        assert [row["id"] for row in personal.json()["items"]] == [expected_id]
+
+    special_names = {
+        "%": "Literal 100% model",
+        "_": "Literal under_score",
+        "\\": "Literal back\\slash",
+    }
+    for value in special_names.values():
+        response = await client.post(
+            f"/api/v1/collections/{collection_id}/items", headers=headers, json={"name": value}
+        )
+        assert response.status_code == 201
+    for query, expected_name in special_names.items():
+        scoped = await client.get(f"/api/v1/collections/{collection_id}/items", params={"q": query})
+        personal = await client.get("/api/v1/search/items", params={"q": query})
+        assert [row["name"] for row in scoped.json()["items"]] == [expected_name]
+        assert [row["name"] for row in personal.json()["items"]] == [expected_name]
+
+    all_scoped = await client.get(f"/api/v1/collections/{collection_id}/items", params={"q": "   "})
+    all_personal = await client.get("/api/v1/search/items", params={"q": "   "})
+    assert all_scoped.json()["total"] == all_personal.json()["total"] == 4
+
+    composed = await client.get(
+        f"/api/v1/collections/{collection_id}/items",
+        params={
+            "q": "parity",
+            "manufacturer": "  example works  ",
+            "brand": "  VOLGA BRAND ",
+            "series": " classic SERIES ",
+            "scale": " h0 ",
+            "vehicle_type": " RAILWAY ",
+            "condition": "excellent",
+            "role": "collection",
+            "lifecycle": "owned",
+        },
+    )
+    assert composed.status_code == 200
+    assert [row["id"] for row in composed.json()["items"]] == [expected_id]
+
+    narrowed = await client.get(
+        f"/api/v1/collections/{collection_id}/items",
+        params={"brand": "Volga Brand", "series": "Different series"},
+    )
+    assert narrowed.json()["total"] == 0
+
+
+@pytest.mark.integration
+async def test_p2_8_sorting_is_allowlisted_nulls_last_and_page_stable(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    await _register_verify_login(client, database, settings, email="sort-owner@example.com")
+    collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    async with database.sessions() as session:
+        collection = await session.get(Collection, collection_id)
+        assert collection is not None
+        session.add_all(
+            [
+                CollectionItem(
+                    id=UUID("00000000-0000-4000-8000-000000000005"),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name="Alpha",
+                    model_manufacturer="Zulu Maker",
+                ),
+                CollectionItem(
+                    id=UUID("00000000-0000-4000-8000-000000000002"),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name="Same",
+                    model_manufacturer="Alpha Maker",
+                ),
+                CollectionItem(
+                    id=UUID("00000000-0000-4000-8000-000000000003"),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name="Same",
+                    model_manufacturer="Alpha Maker",
+                ),
+                CollectionItem(
+                    id=UUID("00000000-0000-4000-8000-000000000004"),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name="Omega",
+                    model_manufacturer="Middle Maker",
+                ),
+                CollectionItem(
+                    id=UUID("00000000-0000-4000-8000-000000000001"),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name="Null maker",
+                ),
+            ]
+        )
+        await session.commit()
+
+    endpoint = f"/api/v1/collections/{collection_id}/items"
+    ascending = await client.get(
+        endpoint, params={"sort_by": "name", "sort_direction": "asc", "page_size": 100}
+    )
+    descending = await client.get(
+        endpoint, params={"sort_by": "name", "sort_direction": "desc", "page_size": 100}
+    )
+    assert [row["name"] for row in ascending.json()["items"]] == [
+        "Alpha",
+        "Null maker",
+        "Omega",
+        "Same",
+        "Same",
+    ]
+    assert [row["name"] for row in descending.json()["items"]] == [
+        "Same",
+        "Same",
+        "Omega",
+        "Null maker",
+        "Alpha",
+    ]
+    same_ids = [row["id"] for row in descending.json()["items"] if row["name"] == "Same"]
+    assert same_ids == sorted(same_ids)
+
+    manufacturers = await client.get(
+        endpoint,
+        params={"sort_by": "manufacturer", "sort_direction": "asc", "page_size": 100},
+    )
+    assert manufacturers.json()["items"][-1]["model_manufacturer"] is None
+
+    pages: list[str] = []
+    for page in (1, 2, 3):
+        response = await client.get(
+            endpoint,
+            params={
+                "sort_by": "name",
+                "sort_direction": "asc",
+                "page": page,
+                "page_size": 2,
+            },
+        )
+        pages.extend(row["id"] for row in response.json()["items"])
+    assert pages == [row["id"] for row in ascending.json()["items"]]
+    assert len(pages) == len(set(pages)) == 5
+
+
+@pytest.mark.integration
+async def test_p2_8_rejects_invalid_queries_and_foreign_collection_scope(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase2_context
+    await _register_verify_login(owner, database, settings, email="query-owner@example.com")
+    collection_id = (await owner.get("/api/v1/collections")).json()[0]["id"]
+    endpoint = f"/api/v1/collections/{collection_id}/items"
+    for params in (
+        {"sort_by": "raw sql"},
+        {"sort_direction": "sideways"},
+        {"lifecycle": "other"},
+        {"condition": "restored"},
+    ):
+        assert (await owner.get(endpoint, params=params)).status_code == 422
+
+    other = AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    )
+    try:
+        await _register_verify_login(other, database, settings, email="query-other@example.com")
+        foreign_collection_id = (await other.get("/api/v1/collections")).json()[0]["id"]
+        foreign = await owner.get(f"/api/v1/collections/{foreign_collection_id}/items")
+        assert foreign.status_code == 404
+        assert foreign.json()["detail"]["code"] == "RESOURCE_NOT_FOUND"
+    finally:
+        await other.aclose()

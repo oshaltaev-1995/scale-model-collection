@@ -1,0 +1,171 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { Subject, of } from 'rxjs';
+import { vi } from 'vitest';
+
+import {
+  CollectionService,
+  CollectionSummary,
+  PersonalSearchPage,
+  PersonalSearchResult,
+} from '../core/collection.service';
+import { HomePage } from './home-page';
+
+const defaultCollection: CollectionSummary = {
+  id: 'collection-a',
+  name: 'My Collection',
+  description: null,
+  is_default: true,
+  slug: 'my-collection',
+  archived_at: null,
+  item_count: 13,
+  duplicate_count: 0,
+  created_at: '2026-08-28T10:00:00Z',
+  updated_at: '2026-08-28T10:00:00Z',
+};
+
+function searchResult(id: string, name: string): PersonalSearchResult {
+  return {
+    id,
+    collection_id: defaultCollection.id,
+    collection_name: defaultCollection.name,
+    name,
+    model_manufacturer: 'Example Works',
+    model_number: null,
+    article_number: null,
+    scale: '1:43',
+    holding_role: 'collection',
+    lifecycle_status: 'owned',
+    archived_at: null,
+    primary_thumbnail_url: null,
+    primary_thumbnail_expires_at: null,
+  };
+}
+
+function searchPage(
+  items: PersonalSearchResult[],
+  page = 1,
+  total = items.length,
+): PersonalSearchPage {
+  return { items, page, page_size: 12, total };
+}
+
+interface HomeHarness {
+  results: () => PersonalSearchResult[];
+  searchLoading: () => boolean;
+  searchError: () => string;
+  total: () => number;
+  page: () => number;
+  query: string;
+  appliedQuery: string;
+  applySearch(): void;
+  clearSearch(): void;
+  loadSearch(): void;
+  previousSearchPage(): void;
+  nextSearchPage(): void;
+}
+
+describe('HomePage personal search', () => {
+  let fixture: ComponentFixture<HomePage>;
+  let page: HomeHarness;
+  let api: {
+    listCollections: ReturnType<typeof vi.fn>;
+    personalSearch: ReturnType<typeof vi.fn>;
+  };
+
+  beforeEach(async () => {
+    api = {
+      listCollections: vi.fn(() => of([defaultCollection])),
+      personalSearch: vi.fn(() => of(searchPage([searchResult('item-1', 'First result')], 1, 13))),
+    };
+    await TestBed.configureTestingModule({
+      imports: [HomePage],
+      providers: [provideRouter([]), { provide: CollectionService, useValue: api }],
+    }).compileComponents();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('reaches results after the first twelve and preserves collection context', () => {
+    api.personalSearch.mockReturnValueOnce(
+      of(searchPage([searchResult('item-13', 'Thirteenth result')], 2, 13)),
+    );
+    page.nextSearchPage();
+    fixture.detectChanges();
+
+    expect(api.personalSearch).toHaveBeenLastCalledWith({ q: '', page: 2, page_size: 12 });
+    expect(page.page()).toBe(2);
+    expect(page.total()).toBe(13);
+    expect(fixture.nativeElement.textContent).toContain('Thirteenth result');
+    expect(fixture.nativeElement.textContent).toContain('My Collection');
+
+    api.personalSearch.mockReturnValueOnce(
+      of(searchPage([searchResult('item-1', 'First result')], 1, 13)),
+    );
+    page.previousSearchPage();
+    expect(page.page()).toBe(1);
+  });
+
+  it('resets a new query to page one and supports clear search', () => {
+    api.personalSearch.mockClear();
+    page.query = '  locomotive  ';
+    page.applySearch();
+    expect(api.personalSearch).toHaveBeenLastCalledWith({
+      q: 'locomotive',
+      page: 1,
+      page_size: 12,
+    });
+    expect(page.appliedQuery).toBe('locomotive');
+
+    page.clearSearch();
+    expect(page.query).toBe('');
+    expect(page.appliedQuery).toBe('');
+    expect(api.personalSearch).toHaveBeenLastCalledWith({ q: '', page: 1, page_size: 12 });
+  });
+
+  it('allows only the latest search response, failure, and finalize to publish', () => {
+    const oldRequest = new Subject<PersonalSearchPage>();
+    const newRequest = new Subject<PersonalSearchPage>();
+    api.personalSearch
+      .mockReturnValueOnce(oldRequest.asObservable())
+      .mockReturnValueOnce(newRequest.asObservable());
+
+    page.query = 'old';
+    page.applySearch();
+    page.query = 'new';
+    page.applySearch();
+    expect(page.searchLoading()).toBe(true);
+
+    newRequest.next(searchPage([searchResult('new', 'Newest result')], 1, 1));
+    newRequest.complete();
+    oldRequest.next(searchPage([searchResult('old', 'Stale result')], 1, 1));
+    oldRequest.error(new Error('stale failure'));
+
+    expect(page.searchLoading()).toBe(false);
+    expect(page.searchError()).toBe('');
+    expect(page.results().map((item) => item.name)).toEqual(['Newest result']);
+  });
+
+  it('renders loading, recoverable error, empty, and result-count states', () => {
+    const pending = new Subject<PersonalSearchPage>();
+    api.personalSearch.mockReturnValueOnce(pending.asObservable());
+    page.query = 'failure';
+    page.applySearch();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Searching items…');
+
+    pending.error(new Error('synthetic failure'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('Retry');
+
+    api.personalSearch.mockReturnValueOnce(of(searchPage([], 1, 0)));
+    page.loadSearch();
+    fixture.detectChanges();
+    expect(page.searchError()).toBe('');
+    expect(fixture.nativeElement.textContent).toContain('No matching items in your collections.');
+    expect(fixture.nativeElement.textContent).toContain('Results: 0');
+  });
+});

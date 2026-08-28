@@ -402,7 +402,7 @@
   </div>
 
   <div class="toolbar ui-surface">
-    <form class="search" (ngSubmit)="loadItems()">
+    <form class="search" (ngSubmit)="applySearch()">
       <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
       <input
         id="search"
@@ -412,13 +412,25 @@
         i18n-placeholder="@@searchPlaceholder"
       />
       <button type="submit" i18n="@@searchAction">Search</button>
+      @if (search || appliedSearch) {
+        <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
+      }
     </form>
     <label for="sort" i18n="@@sortItems">Sort</label>
-    <select id="sort" [(ngModel)]="sortBy" (ngModelChange)="loadItems()">
+    <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
       <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
       <option value="name" i18n="@@sortName">Name</option>
       <option value="production_date" i18n="@@sortProductionDate">Production date</option>
       <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
+    </select>
+    <label for="sort-direction" i18n="@@sortDirection">Direction</label>
+    <select
+      id="sort-direction"
+      [ngModel]="sortDirection"
+      (ngModelChange)="changeSortDirection($event)"
+    >
+      <option value="asc" i18n="@@sortAscending">Ascending</option>
+      <option value="desc" i18n="@@sortDescending">Descending</option>
     </select>
     <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
       <button
@@ -439,8 +451,26 @@
       </button>
     </div>
     <details class="filters">
-      <summary i18n="@@filters">Filters</summary>
+      <summary>
+        <span i18n="@@filters">Filters</span>
+        @if (activeFilterCount()) {
+          <span class="filter-count">{{ activeFilterCount() }}</span>
+        }
+      </summary>
       <div class="filter-grid">
+        @if (section() === 'former') {
+          <label
+            ><span i18n="@@lifecycleFilter">Lifecycle</span
+            ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
+              <option value="" i18n="@@allFormerItems">All former items</option>
+              <option value="sold" i18n="@@lifecycleSold">Sold</option>
+              <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
+              <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
+              <option value="lost" i18n="@@lifecycleLost">Lost</option>
+              <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
+            </select></label
+          >
+        }
         <label
           ><span i18n="@@conditionColumn">Condition</span
           ><select name="filterCondition" [(ngModel)]="filterCondition">
@@ -460,6 +490,14 @@
           ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
         /></label>
         <label
+          ><span i18n="@@prototypeBrand">Brand</span
+          ><input name="filterBrand" [(ngModel)]="filterBrand"
+        /></label>
+        <label
+          ><span i18n="@@seriesLabel">Series</span
+          ><input name="filterSeries" [(ngModel)]="filterSeries"
+        /></label>
+        <label
           ><span i18n="@@scaleColumn">Scale</span
           ><input name="filterScale" [(ngModel)]="filterScale"
         /></label>
@@ -476,15 +514,51 @@
             }
           </select></label
         >
-        <button type="button" (click)="loadItems()" i18n="@@applyFilters">Apply filters</button>
+        <button type="button" (click)="applyFilters()" i18n="@@applyFilters">Apply filters</button>
+        <button type="button" (click)="resetFilters()" i18n="@@clearFilters">Clear filters</button>
       </div>
     </details>
+    @if (activeFilterCount()) {
+      <p class="active-filter-state" role="status" aria-live="polite">
+        <span i18n="@@activeFilters">Active filters</span>: {{ activeFilterCount() }}
+      </p>
+    }
   </div>
 
-  @if (!loading() && items().length === 0) {
+  @if (loading()) {
+    <p class="operation-status" role="status" aria-live="polite" i18n="@@loadingItems">
+      Loading items…
+    </p>
+  }
+  @if (itemsError()) {
+    <div class="alert" role="alert">
+      <p>{{ itemsError() }}</p>
+      <button type="button" (click)="loadItems()" i18n="@@retryAction">Retry</button>
+    </div>
+  }
+  @if (!loading() && !itemsError()) {
+    <p class="result-count" role="status" aria-live="polite">{{ resultCountLabel() }}</p>
+  }
+
+  @if (!loading() && !itemsError() && items().length === 0) {
     <div class="empty ui-empty-state">
-      <h2>{{ emptyTitle() }}</h2>
-      @if (section() === 'collection' || section() === 'duplicate') {
+      @if (hasAppliedQuery()) {
+        <h2 i18n="@@noMatchingItems">No matching items</h2>
+        <p i18n="@@noMatchingItemsHelp">Items may be hidden by the current search or filters.</p>
+        <div class="empty-actions">
+          @if (appliedSearch) {
+            <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
+          }
+          @if (activeFilterCount()) {
+            <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
+              Clear filters
+            </button>
+          }
+        </div>
+      } @else {
+        <h2>{{ emptyTitle() }}</h2>
+      }
+      @if (!hasAppliedQuery() && (section() === 'collection' || section() === 'duplicate')) {
         <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
         <button
           class="primary"
@@ -496,7 +570,7 @@
         </button>
       }
     </div>
-  } @else if (view() === 'table') {
+  } @else if (!loading() && !itemsError() && view() === 'table') {
     <div class="table-wrap desktop-item-table">
       <table>
         <thead>
@@ -670,7 +744,7 @@
         </article>
       }
     </div>
-  } @else {
+  } @else if (!loading() && !itemsError()) {
     <div class="gallery-grid">
       @for (item of items(); track item.id) {
         <article class="item-card">

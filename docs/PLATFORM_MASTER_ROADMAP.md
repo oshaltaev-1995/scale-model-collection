@@ -269,6 +269,15 @@ recorded in `PLATFORM_P2_7_PHOTO_GALLERY_UPLOAD.md`.
 Reconcile current tenant-scoped search, filter, sort, table, and gallery behavior across collection,
 role, lifecycle, archive, and supported collector fields.
 
+Status: complete. Collection browsing now composes owner- and Collection-scoped text, condition,
+manufacturer, brand, series, scale, vehicle type, category, role, lifecycle, archive/deletion, and
+allowlisted sort inputs with stable pagination. The daily personal search uses the same private text
+predicate, exposes result counts and pagination beyond the first 12 items, and retains Collection and
+state context. Angular guards stale responses and distinguishes loading, request failure, true empty,
+and filtered-zero states. No migration, external index, Catalogue search, Tags, packaging/acquisition
+filter, or cross-currency valuation sort was introduced. See
+`PLATFORM_P2_8_SEARCH_FILTER_SORT.md`.
+
 ## P2.9 — Tags
 
 Add tags only after their relationship to collection-scoped categories and custom characteristics is

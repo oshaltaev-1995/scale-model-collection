@@ -56,7 +56,7 @@
         <p i18n="@@recentItemsHelp">With no search term, recently updated items appear first.</p>
       </div>
     </div>
-    <form class="search" (ngSubmit)="search()">
+    <form class="search" (ngSubmit)="applySearch()">
       <label class="sr-only" for="personal-search" i18n="@@personalSearchTitle"
         >Search all your collections</label
       >
@@ -68,10 +68,28 @@
         i18n-placeholder="@@personalSearchPlaceholder"
       />
       <button type="submit" i18n="@@searchAction">Search</button>
+      @if (query || appliedQuery) {
+        <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
+      }
     </form>
-    @if (results().length === 0) {
+    @if (searchLoading()) {
+      <p class="operation-status" role="status" aria-live="polite" i18n="@@searchingItems">
+        Searching items…
+      </p>
+    } @else if (searchError()) {
+      <div class="alert" role="alert">
+        <p>{{ searchError() }}</p>
+        <button type="button" (click)="loadSearch()" i18n="@@retryAction">Retry</button>
+      </div>
+    } @else {
+      <p class="result-count" role="status" aria-live="polite">{{ resultCountLabel() }}</p>
+    }
+    @if (!searchLoading() && !searchError() && results().length === 0) {
       <div class="empty ui-empty-state">
         <p i18n="@@personalSearchEmpty">No matching items in your collections.</p>
+        @if (appliedQuery) {
+          <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
+        }
       </div>
     }
     <div class="result-grid">
@@ -95,5 +113,26 @@
         </a>
       }
     </div>
+    @if (!searchLoading() && !searchError() && total() > pageSize) {
+      <nav class="pagination" aria-label="Search result pages" i18n-aria-label="@@searchPagination">
+        <button
+          type="button"
+          (click)="previousSearchPage()"
+          [disabled]="page() === 1"
+          i18n="@@previous"
+        >
+          Previous
+        </button>
+        <span>{{ page() }}</span>
+        <button
+          type="button"
+          (click)="nextSearchPage()"
+          [disabled]="page() * pageSize >= total()"
+          i18n="@@next"
+        >
+          Next
+        </button>
+      </nav>
+    }
   </section>
 </section>

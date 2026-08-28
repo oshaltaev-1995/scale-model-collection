@@ -29,6 +29,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    Disposition,
     ExportJob,
     ImportJob,
     ImportRow,
@@ -424,6 +425,40 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
                 upload_expires_at=datetime.now(UTC) + timedelta(hours=1),
             )
         )
+        session.add_all(
+            [
+                PackagingRecord(
+                    owner_user_id=owner_item.owner_user_id,
+                    collection_item_id=owner_item.id,
+                    presence="present",
+                    kind="original",
+                    condition="damaged",
+                    acquired_start=datetime(2024, 1, 1, tzinfo=UTC).date(),
+                    acquired_precision="exact_day",
+                    description="Original packaging — damaged",
+                ),
+                PackagingRecord(
+                    owner_user_id=owner_item.owner_user_id,
+                    collection_item_id=owner_item.id,
+                    presence="present",
+                    kind="replacement",
+                    condition="normal",
+                    acquired_start=datetime(2025, 1, 1, tzinfo=UTC).date(),
+                    acquired_precision="exact_day",
+                    description="Replacement packaging",
+                ),
+            ]
+        )
+        disposition = Disposition(
+            owner_user_id=owner_item.owner_user_id,
+            collection_item_id=owner_item.id,
+            kind="other",
+            occurred_start=datetime(2026, 1, 1, tzinfo=UTC).date(),
+            occurred_precision="exact_day",
+            prior_holding_role=owner_item.holding_role,
+        )
+        owner_item.lifecycle_status = "disposed"
+        session.add(disposition)
         fulfilled_without_item = WishlistItem(
             user_id=owner_item.owner_user_id,
             name="Fulfilled item already purged",
@@ -449,6 +484,16 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     )
     assert exported_wishlist["fulfilled_at"] is not None
     assert exported_wishlist["fulfilled_collection_item_id"] is None
+    exported_packaging = [
+        row for row in tables["Packaging"] if row["collection_item_id"] == str(owner_item.id)
+    ]
+    assert len(exported_packaging) == 2
+    assert {(row["presence"], row["kind"], row["condition"]) for row in exported_packaging} == {
+        ("present", "original", "damaged"),
+        ("present", "replacement", "normal"),
+    }
+    assert all(row["status"] == row["presence"] for row in exported_packaging)
+    assert any(row["kind"] == "other" for row in tables["Dispositions"])
     assert (
         await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
         == "ready"
@@ -712,6 +757,12 @@ async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempoten
                 expected_snapshot_hash=snapshot,
             )
         ) == 2
+        imported_packaging = list((await session.execute(select(PackagingRecord))).scalars())
+        assert len(imported_packaging) == 2
+        assert all(
+            row.presence == "present" and row.kind == "unknown" and row.condition == "unknown"
+            for row in imported_packaging
+        )
     async with database.sessions.begin() as session:
         assert (
             await apply_import_snapshot(

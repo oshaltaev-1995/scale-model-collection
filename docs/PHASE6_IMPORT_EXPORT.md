@@ -55,7 +55,8 @@ After parsing, the user chooses a sheet and any header row within the displayed 
 
 - standard personal-item identity, description, private notes, holding role, category, and production date;
 - optional acquisition type/date/seller/source/price/currency/notes;
-- zero-or-one packaging status/description/date/seller/source/price/currency/notes;
+- one legacy packaging representation per imported row, mapped to a new historical record with
+  conservative `present | none | unknown` presence and unknown kind/condition;
 - an existing collection-scoped custom characteristic, or an explicitly named and typed new characteristic; select types also require an explicit option list;
 - explicit source category values to existing or explicitly approved new categories.
 
@@ -111,7 +112,7 @@ collection-export.zip
 └── photos/{collection_id}/{collection_item_id}/{media_id}.{original_extension}
 ```
 
-Manifest format `1.0` records the snapshot time, scope/selected collection, workbook sheet row counts, and each photo's archive path, byte size, and SHA-256. The workbook contains structured sheets for Collections, CollectionItems, Categories, CharacteristicDefinitions, CharacteristicValues, Acquisitions, Packaging, Valuations, Dispositions, CustomEvents, Media, and—only for all-data scope—Wishlist. Empty sheets remain explicit. Internal object-storage keys are excluded.
+Manifest format `1.0` records the snapshot time, scope/selected collection, workbook sheet row counts, and each photo's archive path, byte size, and SHA-256. The workbook contains structured sheets for Collections, CollectionItems, Categories, CharacteristicDefinitions, CharacteristicValues, Acquisitions, Packaging, Valuations, Dispositions, CustomEvents, Media, and—only for all-data scope—Wishlist. Packaging was already a row-oriented sheet, so P2.3b keeps version `1.0`, exports every historical row plus presence/kind/condition/void state, and retains a legacy `status` alias equal to `presence`. Disposition rows accept the additive `disposed` and `other` kinds. Empty sheets remain explicit. Internal object-storage keys are excluded.
 
 Every ready, non-deleted original photo selected by the snapshot is copied byte-for-byte; optimized thumbnails/gallery/detail derivatives never substitute for it. Generation streams objects through bounded temporary files, checks expected size, computes a digest, and enforces an initial 5 GiB total-original input ceiling. If any expected original is missing or changed, the job fails with `EXPORT_ORIGINAL_MISSING` and publishes no partial ZIP.
 

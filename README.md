@@ -142,6 +142,10 @@ Platform P2.1 migration `20260828_0009` completes the reconciled Collection-doma
 Platform P2.3a migration `20260828_0010` preserves fulfilled Wishlist provenance through final item
 purge and database-enforces the existing historical-date and Acquisition/Packaging currency
 shapes. See [`docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md`](docs/PLATFORM_P2_3A_ITEM_PERSISTENCE.md).
+Platform P2.3b migration `20260828_0011` converts packaging to multi-row, voidable historical
+events with orthogonal presence/kind/condition and adds the `disposed`/`other` disposition
+taxonomy. See
+[`docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`](docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md).
 
 ## Repository map
 

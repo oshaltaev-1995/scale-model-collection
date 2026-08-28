@@ -530,6 +530,7 @@ export class CollectionsPage implements OnInit {
       exchanged: $localize`:@@lifecycleExchanged:Exchanged`,
       gifted: $localize`:@@lifecycleGifted:Gifted`,
       lost: $localize`:@@lifecycleLost:Lost`,
+      disposed: $localize`:@@lifecycleDisposed:Disposed`,
     };
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }

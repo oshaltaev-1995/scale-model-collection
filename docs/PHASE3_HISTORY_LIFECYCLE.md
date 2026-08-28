@@ -33,6 +33,8 @@ sale     -> sold
 exchange -> exchanged
 gift     -> gifted
 lost     -> lost
+disposed -> disposed
+other    -> disposed
 ```
 
 The transaction locks the item, stores its prior `holding_role`, appends the disposition, changes lifecycle, and writes an audit record. Requests require explicit confirmation. Sale-only amount/currency fields are not applied to other disposition types.
@@ -41,7 +43,8 @@ Disposition never auto-archives. A terminal item remains visible in Former Items
 
 ## Archive, Delete, Recovery, and Purge
 
-Archive is accepted only for `sold`, `exchanged`, `gifted`, or `lost` items. It changes only `archived_at`; unarchive clears only that field. Owned items cannot be archived.
+Archive is accepted only for terminal items: `sold`, `exchanged`, `gifted`, `lost`, or `disposed`.
+It changes only `archived_at`; unarchive clears only that field. Owned items cannot be archived.
 
 Normal delete is available only for an archived terminal item. It sets `deleted_at` and `purge_after` 30 days later and inserts a PostgreSQL durable job in the same transaction. Until the deadline, the item appears in Recently Deleted and can be restored. Restore clears deletion/purge state, leaves the item archived, and makes the matching queued purge intent harmless.
 
@@ -57,6 +60,11 @@ valuations, dispositions, and custom events without changing their semantics.
 
 `CustomEvent` supports restoration, repair, discovered defect, replaced part, provenance, collector note, and other collector-specific history. It has the shared historical date plus optional title/notes. Edit updates that source; remove retains a void marker rather than creating a second business authority.
 
+Platform P2.3b extends the original Phase 3 taxonomy without renaming stored values: `exchange`
+remains canonical, while `disposed` and `other` both use the broad `disposed` lifecycle. Existing
+void/correction, one-active-record, locking, prior-role restoration, and archive separation apply
+unchanged to all six kinds.
+
 The timeline is an owner-scoped read model assembled at query time from exactly five authoritative source types:
 
 1. `Acquisition`;
@@ -65,7 +73,7 @@ The timeline is an owner-scoped read model assembled at query time from exactly 
 4. `Disposition`;
 5. `CustomEvent`.
 
-It displays correction status and uses deterministic date/creation/source ordering, with unknown dates last. No `ItemEvent` table or duplicated derived business-history row is persisted.
+It displays correction status and uses deterministic date/creation/source ordering, with unknown dates last. Packaging contributes every historical event rather than a singleton; voided packaging remains persisted. No `ItemEvent` table or duplicated derived business-history row is persisted.
 
 ## API and Responsive UI
 
@@ -80,7 +88,8 @@ Every private history/state endpoint includes authenticated `owner_user_id`; com
 Integration coverage includes:
 
 - multi-currency current valuation, same-date tie-breaking, unknown dates, correction races, and voids;
-- all four disposition mappings, one-active concurrency, audit rollback, archive restrictions, and role restoration;
+- all six disposition kinds and their lifecycle mappings, one-active concurrency, audit rollback,
+  archive restrictions, and role restoration;
 - archive-first deletion, restore-within-window, stale purge cancellation, and worker purge;
 - custom-event CRUD, approximate dates, five-source deterministic timeline, and absence of `ItemEvent`;
 - two-user isolation for valuations, dispositions, corrections, archive, deletion/recovery, custom events, and timeline;

@@ -25,10 +25,10 @@ The state overview reports:
 
 - `curated`: active, owned items with `holding_role=collection`;
 - `duplicates`: active, owned items with `holding_role=duplicate`;
-- `sold`, `exchanged`, `gifted`, and `lost`: the corresponding lifecycle state;
+- `sold`, `exchanged`, `gifted`, `lost`, and `disposed`: the corresponding lifecycle state;
 - `archived`: every non-deleted item with `archived_at`, independently of lifecycle.
 
-An archived sold item therefore contributes to both `sold` and `archived`. Soft-deleted items contribute to neither. Archive remains orthogonal to lifecycle and holding role.
+An archived terminal item therefore contributes to both its lifecycle and `archived`. Soft-deleted items contribute to neither. Archive remains orthogonal to lifecycle and holding role. P2.3b adds the `disposed` bucket; both `disposed` and `other` disposition kinds contribute through lifecycle `disposed`, while disposition-type analytics retain their exact kind.
 
 Wishlist analytics are operational counts only: active, high priority, fulfilled, and dismissed. All-collection scope includes the user's Wishlist. Selected-collection scope includes only rows explicitly targeting that collection and identifies that narrower meaning in the API. Maximum desired prices are never counted as spending.
 

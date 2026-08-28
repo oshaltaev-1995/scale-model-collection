@@ -536,18 +536,20 @@ async def test_item_recovery_preserves_media_and_final_purge_retries_storage_cle
         )
     ).status_code == 200
     assert (
-        await client.put(
+        await client.post(
             f"/api/v1/items/{item_id}/packaging",
             headers=headers,
             json={
-                "status": "present",
+                "presence": "present",
+                "kind": "original",
+                "condition": "normal",
                 "acquired_date": historical_date,
                 "acquisition_price": "1.0000",
                 "currency": "USD",
                 "notes": "Packaging history",
             },
         )
-    ).status_code == 200
+    ).status_code == 201
     valuation = await client.post(
         f"/api/v1/items/{item_id}/valuations",
         headers=headers,

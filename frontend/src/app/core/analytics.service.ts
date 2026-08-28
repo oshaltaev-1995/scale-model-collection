@@ -43,6 +43,7 @@ export interface AnalyticsResponse {
       exchanged: number;
       gifted: number;
       lost: number;
+      disposed: number;
       archived: number;
     };
     wishlist: {

@@ -11,9 +11,9 @@ User
 ├── Collection[] (exactly one default)
 │   └── CollectionItem[]
 │       ├── Acquisition?          authoritative history source
-│       ├── PackagingRecord?      authoritative history source
+│       ├── PackagingRecord[]     authoritative history source
 │       ├── Valuation[]           authoritative history source
-│       ├── Disposition?          authoritative history source
+│       ├── Disposition[]         one active maximum
 │       ├── CustomEvent[]         authoritative history source
 │       ├── Media[]
 │       └── ItemCharacteristicValue[]
@@ -139,7 +139,7 @@ CollectionItem
   owner_user_id
   collection_id
   name
-  lifecycle_status       owned | sold | exchanged | gifted | lost
+  lifecycle_status       owned | sold | exchanged | gifted | lost | disposed
   holding_role           collection | duplicate
   vehicle_type
   prototype_brand
@@ -190,7 +190,7 @@ These are independent dimensions:
 
 | Dimension | Meaning | Values/state |
 |---|---|---|
-| lifecycle | ownership outcome | `owned`, `sold`, `exchanged`, `gifted`, `lost` |
+| lifecycle | ownership outcome | `owned`, `sold`, `exchanged`, `gifted`, `lost`, `disposed` |
 | holding role | whether an owned item counts in the curated collection | `collection`, `duplicate` |
 | archive | normal visibility | active or `archived_at` set |
 | deletion | recovery/purge state | active, soft-deleted, purged |
@@ -266,8 +266,11 @@ An item may have zero or one acquisition record in MVP. Missing acquisition data
 ```text
 PackagingRecord
   id
-  collection_item_id     unique
-  status                 present | none | unknown
+  owner_user_id
+  collection_item_id
+  presence               present | none | unknown
+  kind                   original | replacement | unknown
+  condition              normal | damaged | unknown
   description
   acquired_start
   acquired_end
@@ -278,6 +281,8 @@ PackagingRecord
   acquisition_price
   currency
   notes
+  voided_at
+  void_reason
   created_at
   updated_at
 ```
@@ -285,11 +290,15 @@ PackagingRecord
 Semantics:
 
 - no record: packaging has not been recorded;
-- `none`: explicitly absent;
-- `unknown`: the user does not know;
-- `present`: packaging is present or documented.
+- `presence = none`: explicitly absent, with `kind = condition = unknown`;
+- `presence = unknown`: the collector does not know, with `kind = condition = unknown`;
+- `presence = present`: packaging is present or documented; kind and condition are independent.
 
-There is zero or one record per item in MVP. A general `ItemComponent` model is deferred.
+Packaging is append-oriented history. A real state change creates another row; correction or
+enrichment edits the same row. Wrong records are voided, never hard-deleted. Current packaging is
+the non-void row with the greatest historical end/start boundary, then `created_at`, then ID.
+Consequently, an unknown date cannot outrank a known date. A general `ItemComponent` model is
+deferred.
 
 ## 11. Valuation
 
@@ -326,7 +335,7 @@ Rules:
 Disposition
   id
   collection_item_id     one active disposition maximum
-  kind                   sale | exchange | gift | lost
+  kind                   sale | exchange | gift | lost | disposed | other
   occurred_start
   occurred_end
   occurred_precision
@@ -343,7 +352,12 @@ Disposition
   created_at
 ```
 
-A successful disposition atomically creates the authoritative record and changes lifecycle to the corresponding value. It stores the prior holding role and does not archive the item. A wrong disposition uses an explicit void/correction operation that restores `owned`, restores that prior role, clears archive, and preserves the voided record; direct lifecycle editing cannot bypass it. At most one non-void disposition may exist for an ownership episode.
+A successful disposition atomically creates the authoritative record and changes lifecycle. `sale`,
+`exchange`, `gift`, and `lost` map to `sold`, `exchanged`, `gifted`, and `lost`; both `disposed` and
+`other` map to the broad `disposed` lifecycle while retaining their exact kind. `exchange` remains
+the canonical stored trade value. The record stores the prior holding role and does not archive the
+item. A wrong disposition uses explicit void/correction, restores `owned` plus the prior role,
+clears archive, and preserves the voided record. At most one non-void disposition may exist.
 
 One `CollectionItem` represents one ownership episode. Reacquisition may create a new item/episode in MVP; episode-linking is deferred.
 
@@ -653,10 +667,10 @@ Lock the immutable approved operation, verify it is not already applied, create 
 2. Every active user has exactly one default collection.
 3. A collection item belongs to one collection owned by the same user.
 4. Item creation explicitly requires only collection and name.
-5. Lifecycle is only `owned`, `sold`, `exchanged`, `gifted`, or `lost`.
+5. Lifecycle is only `owned`, `sold`, `exchanged`, `gifted`, `lost`, or `disposed`.
 6. Holding role is only `collection` or `duplicate` and is meaningful for owned items.
 7. Archive is orthogonal; `archived` is never lifecycle.
-8. There is at most one acquisition and zero-or-one packaging record per item in MVP.
+8. There is at most one acquisition; packaging is multi-row, history-preserving, and has no hard delete.
 9. An item has at most one active disposition per ownership episode.
 10. Valuation and disposition corrections preserve history.
 11. Timeline rows are assembled; no duplicate derived business-event table is authoritative.

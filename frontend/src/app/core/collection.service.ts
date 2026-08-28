@@ -155,7 +155,9 @@ export interface AcquisitionRecord {
 export interface PackagingRecord {
   id: string;
   collection_item_id: string;
-  status: 'present' | 'none' | 'unknown';
+  presence: 'present' | 'none' | 'unknown';
+  kind: 'original' | 'replacement' | 'unknown';
+  condition: 'normal' | 'damaged' | 'unknown';
   description: string | null;
   acquired_date: HistoricalDate | null;
   seller_name: string | null;
@@ -163,6 +165,11 @@ export interface PackagingRecord {
   acquisition_price: string | null;
   currency: string | null;
   notes: string | null;
+  voided_at: string | null;
+  void_reason: string | null;
+  created_at: string;
+  updated_at: string;
+  is_current: boolean;
 }
 
 export type ItemUpdateInput = Pick<
@@ -202,7 +209,7 @@ export interface Valuation {
 export interface Disposition {
   id: string;
   collection_item_id: string;
-  kind: 'sale' | 'exchange' | 'gift' | 'lost';
+  kind: 'sale' | 'exchange' | 'gift' | 'lost' | 'disposed' | 'other';
   date: HistoricalDate;
   amount: string | null;
   currency: string | null;
@@ -484,12 +491,36 @@ export class CollectionService {
     return this.http.get<AcquisitionRecord | null>(`${this.apiBase}/items/${itemId}/acquisition`);
   }
 
-  putPackaging(itemId: string, input: Record<string, unknown>): Observable<unknown> {
-    return this.http.put(`${this.apiBase}/items/${itemId}/packaging`, input);
+  createPackaging(itemId: string, input: Record<string, unknown>): Observable<PackagingRecord> {
+    return this.http.post<PackagingRecord>(`${this.apiBase}/items/${itemId}/packaging`, input);
   }
 
-  getPackaging(itemId: string): Observable<PackagingRecord | null> {
-    return this.http.get<PackagingRecord | null>(`${this.apiBase}/items/${itemId}/packaging`);
+  listPackaging(itemId: string): Observable<PackagingRecord[]> {
+    return this.http.get<PackagingRecord[]>(`${this.apiBase}/items/${itemId}/packaging`);
+  }
+
+  getCurrentPackaging(itemId: string): Observable<PackagingRecord | null> {
+    return this.http.get<PackagingRecord | null>(
+      `${this.apiBase}/items/${itemId}/packaging/current`,
+    );
+  }
+
+  correctPackaging(
+    itemId: string,
+    packagingId: string,
+    input: Record<string, unknown>,
+  ): Observable<PackagingRecord> {
+    return this.http.patch<PackagingRecord>(
+      `${this.apiBase}/items/${itemId}/packaging/${packagingId}`,
+      input,
+    );
+  }
+
+  voidPackaging(itemId: string, packagingId: string, reason: string): Observable<PackagingRecord> {
+    return this.http.post<PackagingRecord>(
+      `${this.apiBase}/items/${itemId}/packaging/${packagingId}/void`,
+      { reason, confirmed: true },
+    );
   }
 
   listValuations(itemId: string): Observable<Valuation[]> {

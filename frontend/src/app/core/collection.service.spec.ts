@@ -158,6 +158,28 @@ describe('CollectionService', () => {
     voided.flush({});
   });
 
+  it('uses append, in-place correction, and history-preserving void endpoints for packaging', () => {
+    service.createPackaging('item-a', { presence: 'present' }).subscribe();
+    const add = http.expectOne('/api/v1/items/item-a/packaging');
+    expect(add.request.method).toBe('POST');
+    add.flush({});
+
+    service.listPackaging('item-a').subscribe();
+    const list = http.expectOne('/api/v1/items/item-a/packaging');
+    expect(list.request.method).toBe('GET');
+    list.flush([]);
+
+    service.correctPackaging('item-a', 'packaging-a', { presence: 'none' }).subscribe();
+    const correction = http.expectOne('/api/v1/items/item-a/packaging/packaging-a');
+    expect(correction.request.method).toBe('PATCH');
+    correction.flush({});
+
+    service.voidPackaging('item-a', 'packaging-a', 'Entered in error').subscribe();
+    const voided = http.expectOne('/api/v1/items/item-a/packaging/packaging-a/void');
+    expect(voided.request.body).toEqual({ reason: 'Entered in error', confirmed: true });
+    voided.flush({});
+  });
+
   it('keeps disposition, archive, and delete as separate explicit operations', () => {
     service.disposeItem('item-a', { kind: 'sale' }).subscribe();
     const disposition = http.expectOne('/api/v1/items/item-a/disposition');

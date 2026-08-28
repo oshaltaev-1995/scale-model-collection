@@ -41,6 +41,9 @@ router = APIRouter(prefix="/api/v1", tags=["collections"])
 DatePrecisionValue = Literal["exact_day", "month", "year", "range", "approximate", "unknown"]
 ConditionValue = Literal["mint", "excellent", "good", "fair", "poor", "damaged", "unknown", "other"]
 CharacteristicType = Literal["text", "number", "boolean", "date", "select", "multi_select"]
+PackagingPresenceValue = Literal["present", "none", "unknown"]
+PackagingKindValue = Literal["original", "replacement", "unknown"]
+PackagingConditionValue = Literal["normal", "damaged", "unknown"]
 
 
 class StrictRequest(BaseModel):
@@ -352,7 +355,9 @@ class AcquisitionResponse(AcquisitionWrite):
 
 
 class PackagingWrite(StrictRequest):
-    status: Literal["present", "none", "unknown"]
+    presence: PackagingPresenceValue
+    kind: PackagingKindValue
+    condition: PackagingConditionValue
     description: str | None = Field(default=None, max_length=50_000)
     acquired_date: HistoricalDate | None = None
     seller_name: str | None = Field(default=None, max_length=200)
@@ -372,12 +377,32 @@ class PackagingWrite(StrictRequest):
             raise ValueError("price and currency must be supplied together")
         if self.currency:
             self.currency = self.currency.upper()
+        if self.presence != "present" and (self.kind != "unknown" or self.condition != "unknown"):
+            raise ValueError("kind and condition must be unknown unless packaging is present")
         return self
 
 
 class PackagingResponse(PackagingWrite):
     id: UUID
     collection_item_id: UUID
+    voided_at: datetime | None
+    void_reason: str | None
+    created_at: datetime
+    updated_at: datetime
+    is_current: bool
+
+
+class PackagingVoidCommand(StrictRequest):
+    reason: str = Field(min_length=1, max_length=500)
+    confirmed: Literal[True]
+
+    @field_validator("reason")
+    @classmethod
+    def clean_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("reason must not be blank")
+        return cleaned
 
 
 class CharacteristicValueWrite(StrictRequest):
@@ -1007,8 +1032,9 @@ async def list_items(
     session: DBSession,
     role: Literal["collection", "duplicate"] | None = None,
     view: Literal["current", "former", "archive", "deleted"] = "current",
-    lifecycle: Literal["owned", "sold", "exchanged", "gifted", "lost"] | None = None,
-    disposition_type: Literal["sale", "exchange", "gift", "lost"] | None = None,
+    lifecycle: Literal["owned", "sold", "exchanged", "gifted", "lost", "disposed"] | None = None,
+    disposition_type: Literal["sale", "exchange", "gift", "lost", "disposed", "other"]
+    | None = None,
     has_valuation: bool | None = None,
     q: Annotated[str | None, Query(max_length=200)] = None,
     condition: ConditionValue | None = None,
@@ -1267,11 +1293,40 @@ async def put_acquisition(
     return _acquisition_response(row)
 
 
-def _packaging_response(row: PackagingRecord) -> PackagingResponse:
+def _packaging_current_key(row: PackagingRecord) -> tuple[date, datetime, str]:
+    return row.acquired_end or row.acquired_start or date.min, row.created_at, str(row.id)
+
+
+def _current_packaging_id(rows: list[PackagingRecord]) -> UUID | None:
+    candidates = [row for row in rows if row.voided_at is None]
+    return max(candidates, key=_packaging_current_key).id if candidates else None
+
+
+async def _packaging_rows(
+    session: AsyncSession, owner_user_id: UUID, item_id: UUID
+) -> list[PackagingRecord]:
+    rows = list(
+        (
+            await session.execute(
+                select(PackagingRecord).where(
+                    PackagingRecord.collection_item_id == item_id,
+                    PackagingRecord.owner_user_id == owner_user_id,
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return sorted(rows, key=_packaging_current_key, reverse=True)
+
+
+def _packaging_response(row: PackagingRecord, current_id: UUID | None) -> PackagingResponse:
     return PackagingResponse(
         id=row.id,
         collection_item_id=row.collection_item_id,
-        status=cast(Literal["present", "none", "unknown"], row.status),
+        presence=cast(PackagingPresenceValue, row.presence),
+        kind=cast(PackagingKindValue, row.kind),
+        condition=cast(PackagingConditionValue, row.condition),
         description=row.description,
         acquired_date=_date_from_columns(row, "acquired"),
         seller_name=row.seller_name,
@@ -1279,71 +1334,162 @@ def _packaging_response(row: PackagingRecord) -> PackagingResponse:
         acquisition_price=row.acquisition_price,
         currency=row.currency,
         notes=row.notes,
+        voided_at=row.voided_at,
+        void_reason=row.void_reason,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+        is_current=row.id == current_id,
     )
 
 
-@router.get("/items/{item_id}/packaging", response_model=PackagingResponse | None)
-async def get_packaging(
+async def _owned_packaging(
+    session: AsyncSession,
+    owner_user_id: UUID,
+    item_id: UUID,
+    packaging_id: UUID,
+    *,
+    lock: bool = False,
+) -> PackagingRecord:
+    statement = select(PackagingRecord).where(
+        PackagingRecord.id == packaging_id,
+        PackagingRecord.collection_item_id == item_id,
+        PackagingRecord.owner_user_id == owner_user_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    row = (await session.execute(statement)).scalar_one_or_none()
+    if row is None:
+        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return row
+
+
+def _packaging_values(payload: PackagingWrite) -> dict[str, object | None]:
+    return {
+        "presence": payload.presence,
+        "kind": payload.kind,
+        "condition": payload.condition,
+        "description": payload.description,
+        "seller_name": payload.seller_name,
+        "source": payload.source,
+        "acquisition_price": payload.acquisition_price,
+        "currency": payload.currency,
+        "notes": payload.notes,
+        **_date_values(payload.acquired_date, "acquired"),
+    }
+
+
+@router.get("/items/{item_id}/packaging", response_model=list[PackagingResponse])
+async def list_packaging(
+    item_id: UUID, auth: CurrentAuth, session: DBSession
+) -> list[PackagingResponse]:
+    await _owned_item(session, auth.user.id, item_id)
+    rows = await _packaging_rows(session, auth.user.id, item_id)
+    current_id = _current_packaging_id(rows)
+    return [_packaging_response(row, current_id) for row in rows]
+
+
+@router.get("/items/{item_id}/packaging/current", response_model=PackagingResponse | None)
+async def get_current_packaging(
     item_id: UUID, auth: CurrentAuth, session: DBSession
 ) -> PackagingResponse | None:
     await _owned_item(session, auth.user.id, item_id)
-    row = (
-        await session.execute(
-            select(PackagingRecord).where(
-                PackagingRecord.collection_item_id == item_id,
-                PackagingRecord.owner_user_id == auth.user.id,
-            )
-        )
-    ).scalar_one_or_none()
-    return _packaging_response(row) if row else None
+    rows = await _packaging_rows(session, auth.user.id, item_id)
+    current_id = _current_packaging_id(rows)
+    if current_id is None:
+        return None
+    return _packaging_response(next(row for row in rows if row.id == current_id), current_id)
 
 
-@router.put("/items/{item_id}/packaging", response_model=PackagingResponse)
-async def put_packaging(
-    item_id: UUID, payload: PackagingWrite, auth: UnsafeAuth, session: DBSession
+@router.post(
+    "/items/{item_id}/packaging",
+    response_model=PackagingResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_packaging(
+    item_id: UUID,
+    payload: PackagingWrite,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
 ) -> PackagingResponse:
     async with session.begin():
         await _owned_item(session, auth.user.id, item_id, lock=True)
-        row = (
-            await session.execute(
-                select(PackagingRecord)
-                .where(
-                    PackagingRecord.collection_item_id == item_id,
-                    PackagingRecord.owner_user_id == auth.user.id,
-                )
-                .with_for_update()
-            )
-        ).scalar_one_or_none()
-        values: dict[str, object | None] = {
-            "status": payload.status,
-            "description": payload.description,
-            "seller_name": payload.seller_name,
-            "source": payload.source,
-            "acquisition_price": payload.acquisition_price,
-            "currency": payload.currency,
-            "notes": payload.notes,
-            **_date_values(payload.acquired_date, "acquired"),
-        }
-        if row is None:
-            row = PackagingRecord(collection_item_id=item_id, owner_user_id=auth.user.id, **values)
-            session.add(row)
-        else:
-            for key, value in values.items():
-                setattr(row, key, value)
+        row = PackagingRecord(
+            collection_item_id=item_id,
+            owner_user_id=auth.user.id,
+            **_packaging_values(payload),
+        )
+        session.add(row)
         await session.flush()
-    return _packaging_response(row)
+        audit(
+            session,
+            action="packaging.created",
+            target_user_id=auth.user.id,
+            resource_type="packaging_record",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    rows = await _packaging_rows(session, auth.user.id, item_id)
+    return _packaging_response(row, _current_packaging_id(rows))
 
 
-@router.delete("/items/{item_id}/packaging", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_packaging(item_id: UUID, auth: UnsafeAuth, session: DBSession) -> None:
+@router.patch("/items/{item_id}/packaging/{packaging_id}", response_model=PackagingResponse)
+async def correct_packaging(
+    item_id: UUID,
+    packaging_id: UUID,
+    payload: PackagingWrite,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> PackagingResponse:
     async with session.begin():
         await _owned_item(session, auth.user.id, item_id, lock=True)
-        await session.execute(
-            delete(PackagingRecord).where(
-                PackagingRecord.collection_item_id == item_id,
-                PackagingRecord.owner_user_id == auth.user.id,
-            )
+        row = await _owned_packaging(session, auth.user.id, item_id, packaging_id, lock=True)
+        if row.voided_at is not None:
+            raise auth_error("PACKAGING_RECORD_VOIDED", status.HTTP_409_CONFLICT)
+        for key, value in _packaging_values(payload).items():
+            setattr(row, key, value)
+        await session.flush()
+        audit(
+            session,
+            action="packaging.corrected",
+            target_user_id=auth.user.id,
+            resource_type="packaging_record",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
         )
+    rows = await _packaging_rows(session, auth.user.id, item_id)
+    return _packaging_response(row, _current_packaging_id(rows))
+
+
+@router.post("/items/{item_id}/packaging/{packaging_id}/void", response_model=PackagingResponse)
+async def void_packaging(
+    item_id: UUID,
+    packaging_id: UUID,
+    payload: PackagingVoidCommand,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> PackagingResponse:
+    async with session.begin():
+        await _owned_item(session, auth.user.id, item_id, lock=True)
+        row = await _owned_packaging(session, auth.user.id, item_id, packaging_id, lock=True)
+        if row.voided_at is None:
+            row.voided_at = utcnow()
+            row.void_reason = payload.reason
+            audit(
+                session,
+                action="packaging.voided",
+                target_user_id=auth.user.id,
+                resource_type="packaging_record",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+    rows = await _packaging_rows(session, auth.user.id, item_id)
+    return _packaging_response(row, _current_packaging_id(rows))
 
 
 def _validated_characteristic_value(definition: CharacteristicDefinition, raw: Any) -> object:

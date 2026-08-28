@@ -212,6 +212,22 @@
                     >
                       Mark lost
                     </button>
+                    <button
+                      role="menuitem"
+                      type="button"
+                      (click)="openDisposition('disposed', $event.currentTarget)"
+                      i18n="@@disposeAction"
+                    >
+                      Dispose
+                    </button>
+                    <button
+                      role="menuitem"
+                      type="button"
+                      (click)="openDisposition('other', $event.currentTarget)"
+                      i18n="@@otherDispositionAction"
+                    >
+                      Other disposition
+                    </button>
                   } @else if (current.archived_at) {
                     <button
                       role="menuitem"
@@ -527,7 +543,7 @@
                 </button>
               </form>
             </details>
-            <details class="edit-disclosure">
+            <details class="edit-disclosure" [open]="packagingEditId !== ''">
               <summary>
                 <span i18n="@@packagingTitle">Packaging</span>
                 <small i18n="@@savedSeparately">Saved separately</small>
@@ -535,16 +551,42 @@
               <form class="panel stack-form" (ngSubmit)="savePackaging()">
                 <h3 class="sr-only" i18n="@@packagingTitle">Packaging</h3>
                 <p class="section-boundary" i18n="@@packagingSaveBoundary">
-                  Packaging is saved separately from item information.
+                  Record a real packaging-state change as a new event. Use Correct only to repair
+                  the selected event.
                 </p>
+                @if (packagingEditId) {
+                  <p class="badge" i18n="@@correctingPackaging">Correcting packaging event</p>
+                }
                 <label
-                  ><span i18n="@@packagingStatus">Status</span
-                  ><select name="packagingStatus" [(ngModel)]="packagingStatus">
+                  ><span i18n="@@packagingPresence">Presence</span
+                  ><select name="packagingPresence" [(ngModel)]="packagingPresence">
                     <option value="present" i18n="@@packagingPresent">Present</option>
                     <option value="none" i18n="@@packagingNone">None</option>
                     <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
                   </select></label
-                ><label
+                >
+                @if (packagingPresence === 'present') {
+                  <div class="fields">
+                    <label
+                      ><span i18n="@@packagingKind">Kind</span
+                      ><select name="packagingKind" [(ngModel)]="packagingKind">
+                        <option value="original" i18n="@@packagingKindOriginal">Original</option>
+                        <option value="replacement" i18n="@@packagingKindReplacement">
+                          Replacement
+                        </option>
+                        <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+                      </select></label
+                    ><label
+                      ><span i18n="@@packagingCondition">Packaging condition</span
+                      ><select name="packagingCondition" [(ngModel)]="packagingCondition">
+                        <option value="normal" i18n="@@packagingConditionNormal">Normal</option>
+                        <option value="damaged" i18n="@@packagingConditionDamaged">Damaged</option>
+                        <option value="unknown" i18n="@@packagingUnknown">Unknown</option>
+                      </select></label
+                    >
+                  </div>
+                }
+                <label
                   ><span i18n="@@description">Description</span
                   ><textarea
                     name="packagingDescription"
@@ -608,10 +650,23 @@
                 </div>
                 <label
                   ><span i18n="@@notes">Notes</span
-                  ><textarea name="packagingNotes" [(ngModel)]="packagingNotes"></textarea></label
-                ><button class="primary" type="submit" [disabled]="saving()" i18n="@@savePackaging">
-                  Save packaging
-                </button>
+                  ><textarea name="packagingNotes" [(ngModel)]="packagingNotes"></textarea>
+                </label>
+                <div class="record-actions">
+                  <button
+                    class="primary"
+                    type="submit"
+                    [disabled]="saving()"
+                    i18n="@@savePackaging"
+                  >
+                    Save packaging event
+                  </button>
+                  @if (packagingEditId) {
+                    <button type="button" (click)="cancelPackagingCorrection()" i18n="@@cancel">
+                      Cancel
+                    </button>
+                  }
+                </div>
               </form>
             </details>
           </div>
@@ -760,7 +815,13 @@
           @if (packaging(); as box) {
             <article class="info-card">
               <span i18n="@@packagingTitle">Packaging</span
-              ><strong>{{ eventTypeLabel(box.status) }}</strong>
+              ><strong>{{ eventTypeLabel(box.presence) }}</strong>
+              @if (box.presence === 'present') {
+                <small
+                  >{{ packagingKindLabel(box.kind) }} ·
+                  {{ packagingConditionLabel(box.condition) }}</small
+                >
+              }
               @if (box.description) {
                 <small>{{ box.description }}</small>
               }
@@ -917,6 +978,44 @@
                         >
                           Correct</button
                         ><button type="button" (click)="voidValuation(valuation)" i18n="@@void">
+                          Void
+                        </button>
+                      </div>
+                    }
+                  </article>
+                }
+              </section>
+            }
+            @if (packagingRecords().length) {
+              <section class="read-section history-records packaging-history">
+                <h2 i18n="@@packagingHistory">Packaging history</h2>
+                @for (record of packagingRecords(); track record.id) {
+                  <article>
+                    <div>
+                      <strong>{{ eventTypeLabel(record.presence) }}</strong>
+                      @if (record.presence === 'present') {
+                        <span
+                          >{{ packagingKindLabel(record.kind) }} ·
+                          {{ packagingConditionLabel(record.condition) }}</span
+                        >
+                      }
+                      <span>{{ dateLabel(record.acquired_date) }}</span>
+                      @if (record.is_current) {
+                        <span class="badge" i18n="@@currentPackagingBadge">Current</span>
+                      }
+                      @if (record.voided_at) {
+                        <span class="badge muted" i18n="@@voided">Voided</span>
+                      }
+                    </div>
+                    @if (!record.voided_at) {
+                      <div class="record-actions">
+                        <button
+                          type="button"
+                          (click)="startPackagingCorrection(record)"
+                          i18n="@@correct"
+                        >
+                          Correct</button
+                        ><button type="button" (click)="voidPackaging(record)" i18n="@@void">
                           Void
                         </button>
                       </div>

@@ -56,7 +56,16 @@ function report(scope: 'all' | 'collection') {
     },
     filters: { period: 'year', valuation_scope: 'curated' },
     overview: {
-      state: { curated: 12, duplicates: 2, sold: 3, exchanged: 1, gifted: 1, lost: 0, archived: 2 },
+      state: {
+        curated: 12,
+        duplicates: 2,
+        sold: 3,
+        exchanged: 1,
+        gifted: 1,
+        lost: 0,
+        disposed: 0,
+        archived: 2,
+      },
       wishlist: { scope: 'user', active: 4, high_priority: 1, fulfilled: 2, dismissed: 1 },
     },
     acquisitions: {
@@ -153,7 +162,7 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByText('310 EUR')).toBeVisible();
   await expect(page.getByText('2,400 RUB')).toBeVisible();
   await expect(page.getByText('My Collection · Buses')).toBeVisible();
-  await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(7);
+  await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(8);
   const acquisitions = page.locator('details').filter({ hasText: 'Acquisitions' }).first();
   const disclosure = acquisitions.locator('summary');
   expect((await disclosure.boundingBox())!.height).toBeGreaterThanOrEqual(44);

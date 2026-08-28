@@ -58,6 +58,10 @@ aborts on unexpected stored data and never rewrites imported values.
 
 ## Acquisition and Packaging
 
+> Historical note: this section records the original Phase 2 singleton implementation. Platform
+> P2.3b supersedes its runtime packaging cardinality/removal semantics with multi-row historical
+> records and void. See `PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`; Acquisition remains unchanged.
+
 An item has zero or one `Acquisition`, edited through an idempotent upsert. Its type is `purchase`, `gift`, `exchange`, `inheritance`, or `other`; date, seller name, source, price/currency, and notes are optional.
 
 An item has zero or one `PackagingRecord`:
@@ -67,7 +71,8 @@ An item has zero or one `PackagingRecord`:
 - `unknown` means the collector does not know;
 - `present` means packaging is present/documented.
 
-Packaging has its own description, acquisition date, seller/source, price/currency, and notes. Removing this record returns to “not recorded”; it does not delete the item.
+Packaging has its own description, acquisition date, seller/source, price/currency, and notes. The
+original Phase 2 removal behavior is no longer active; P2.3b preserves rows through void.
 
 ## Custom Characteristics
 

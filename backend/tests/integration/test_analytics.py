@@ -446,6 +446,7 @@ async def test_canonical_analytics_scope_money_dates_categories_and_tenant_isola
             "exchanged": 1,
             "gifted": 1,
             "lost": 1,
+            "disposed": 0,
             "archived": 1,
         }
         assert data["overview"]["wishlist"]["active"] == 1
@@ -520,6 +521,7 @@ async def test_canonical_analytics_scope_money_dates_categories_and_tenant_isola
             "exchanged": 0,
             "gifted": 0,
             "lost": 0,
+            "disposed": 0,
             "archived": 0,
         }
 

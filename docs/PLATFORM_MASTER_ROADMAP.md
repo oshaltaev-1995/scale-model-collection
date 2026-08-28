@@ -213,9 +213,13 @@ currency shapes in PostgreSQL, and records the safe boundary for a future same-o
 move. That move remains unimplemented: no name-based taxonomy mapping or silent metadata clearing
 is allowed, and incompatible collection-scoped metadata must produce an explicit conflict.
 
-P2.3b — historical semantic reconciliation — remains outstanding. Packaging history/cardinality
-and any additional disposition semantics belong there and were not changed by P2.3a. See
-`PLATFORM_P2_3A_ITEM_PERSISTENCE.md`.
+P2.3b — historical semantic reconciliation — is complete. Packaging is now multi-row,
+history-preserving, orthogonally classifies presence/kind/condition, derives current state
+deterministically, and uses void rather than destructive delete. Disposition adds `disposed` and
+`other`, both mapped to lifecycle `disposed`. See `PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`.
+
+Platform P2.3 is complete. Collection movement, physical cloning, first-class variants, and
+Catalogue linkage remain deferred and were not pulled into either package.
 
 ## P2.4 — Item create/edit UX
 

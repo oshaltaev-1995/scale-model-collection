@@ -123,7 +123,16 @@ function analyticsReport() {
     scope: { kind: 'all', collection_id: null, collection_name: null },
     filters: { period: 'year', valuation_scope: 'curated' },
     overview: {
-      state: { curated: 12, duplicates: 2, sold: 3, exchanged: 1, gifted: 1, lost: 0, archived: 2 },
+      state: {
+        curated: 12,
+        duplicates: 2,
+        sold: 3,
+        exchanged: 1,
+        gifted: 1,
+        lost: 0,
+        disposed: 0,
+        archived: 2,
+      },
       wishlist: { scope: 'user', active: 4, high_priority: 1, fulfilled: 2, dismissed: 1 },
     },
     acquisitions: {
@@ -506,18 +515,27 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({
-          id: 'b0000000-0000-4000-8000-000000000001',
-          collection_item_id: id,
-          status: 'present',
-          description: 'Original box with insert and dated stamp',
-          acquired_date: null,
-          seller_name: null,
-          source: null,
-          acquisition_price: null,
-          currency: null,
-          notes: null,
-        }),
+        body: JSON.stringify([
+          {
+            id: 'b0000000-0000-4000-8000-000000000001',
+            collection_item_id: id,
+            presence: 'present',
+            kind: 'original',
+            condition: 'normal',
+            description: 'Original box with insert and dated stamp',
+            acquired_date: null,
+            seller_name: null,
+            source: null,
+            acquisition_price: null,
+            currency: null,
+            notes: null,
+            voided_at: null,
+            void_reason: null,
+            created_at: '2026-01-01T00:00:00Z',
+            updated_at: '2026-01-01T00:00:00Z',
+            is_current: true,
+          },
+        ]),
       });
       return;
     }

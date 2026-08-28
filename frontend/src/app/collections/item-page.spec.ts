@@ -219,12 +219,64 @@ function makeApi(
     ),
     getTimeline: vi.fn(() => of([])),
     getAcquisition: vi.fn(() => of(null)),
-    getPackaging: vi.fn(() => of(null)),
+    listPackaging: vi.fn(() =>
+      of(
+        withHistory
+          ? [
+              {
+                id: 'packaging-new',
+                collection_item_id: item.id,
+                presence: 'present',
+                kind: 'replacement',
+                condition: 'normal',
+                description: 'Replacement box',
+                acquired_date: {
+                  start: '2026-01-01',
+                  end: null,
+                  precision: 'exact_day',
+                  display_text: '2026-01-01',
+                },
+                seller_name: null,
+                source: null,
+                acquisition_price: null,
+                currency: null,
+                notes: null,
+                voided_at: null,
+                void_reason: null,
+                created_at: '2026-01-02T00:00:00Z',
+                updated_at: '2026-01-02T00:00:00Z',
+                is_current: true,
+              },
+              {
+                id: 'packaging-old',
+                collection_item_id: item.id,
+                presence: 'present',
+                kind: 'original',
+                condition: 'damaged',
+                description: 'Original box',
+                acquired_date: null,
+                seller_name: null,
+                source: null,
+                acquisition_price: null,
+                currency: null,
+                notes: null,
+                voided_at: null,
+                void_reason: null,
+                created_at: '2025-01-02T00:00:00Z',
+                updated_at: '2025-01-02T00:00:00Z',
+                is_current: false,
+              },
+            ]
+          : [],
+      ),
+    ),
     listMedia: vi.fn(() => of(withMedia ? media : [])),
     updateItem: vi.fn((_id: string, input: Partial<CollectionItem>) => of({ ...item, ...input })),
     putValues: vi.fn(() => of([])),
     putAcquisition: vi.fn(() => of({})),
-    putPackaging: vi.fn(() => of({})),
+    createPackaging: vi.fn(() => of({})),
+    correctPackaging: vi.fn(() => of({})),
+    voidPackaging: vi.fn(() => of({})),
     setHoldingRole: vi.fn(() => of({ ...item, holding_role: 'duplicate' })),
     getMediaReadGrant: vi.fn(() =>
       of({
@@ -375,6 +427,27 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(additional.textContent).toContain('Metal');
     expect(additional.textContent).toContain('Restoration complete');
     expect(additional.textContent).toContain('125 EUR');
+    expect(additional.textContent).toContain('Packaging history');
+    expect(additional.textContent).toContain('Replacement');
+  });
+
+  it('exposes packaging correction and void actions without destructive deletion', async () => {
+    const { fixture, api } = await render(baseItem, true, true, true);
+    const history = fixture.nativeElement.querySelector('.packaging-history') as HTMLElement;
+    vi.spyOn(globalThis, 'prompt').mockReturnValue('Wrong event');
+    const voidButton = [...history.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Void',
+    ) as HTMLButtonElement;
+    voidButton.click();
+    fixture.detectChanges();
+    expect(api.voidPackaging).toHaveBeenCalledWith('item-a', 'packaging-new', 'Wrong event');
+    const updatedHistory = fixture.nativeElement.querySelector('.packaging-history') as HTMLElement;
+    const correct = [...updatedHistory.querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === 'Correct',
+    ) as HTMLButtonElement;
+    correct.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('select[name="packagingKind"]')).not.toBeNull();
   });
 
   it('does not render an Additional disclosure without secondary information', async () => {
@@ -417,6 +490,8 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     click(rendered.fixture, '•••');
     expect(rendered.fixture.nativeElement.textContent).toContain('Move to duplicates');
     expect(rendered.fixture.nativeElement.textContent).toContain('Sell');
+    expect(rendered.fixture.nativeElement.textContent).toContain('Dispose');
+    expect(rendered.fixture.nativeElement.textContent).toContain('Other disposition');
     TestBed.resetTestingModule();
 
     rendered = await render({

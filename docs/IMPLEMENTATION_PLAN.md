@@ -192,7 +192,7 @@ Phase 1 complete; condition/category policy approved.
 - owned-item `holding_role` transitions between `collection` and `duplicate` without changing lifecycle or acquisition;
 - optional identity fields, `description`, and `private_notes`;
 - shared historical-date representation and money value handling;
-- acquisition, zero-or-one packaging semantics, and custom characteristics;
+- acquisition, historical packaging semantics (superseding the original singleton delivery), and custom characteristics;
 - stable optional condition codes and collection-scoped user-defined categories;
 - practical search, filters, pagination, sorting, and table/gallery foundations;
 - Quick Add optimised for mobile and default target behaviour;
@@ -228,7 +228,7 @@ Phase 2 complete; disposition/archive UX approved before final workflow.
 ### Work
 
 - valuation append, void, supersede, and deterministic current query;
-- disposition sale/exchange/gift/lost and explicit void/correction;
+- disposition sale/exchange/gift/lost/disposed/other and explicit void/correction;
 - archive/restore independent of lifecycle/role;
 - archive-first soft delete, 30-day recovery, and idempotent purge job;
 - `CustomEvent` for non-specialised history;

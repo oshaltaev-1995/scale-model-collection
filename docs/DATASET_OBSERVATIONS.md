@@ -76,7 +76,10 @@ The dataset distinguishes model and packaging information. It shows:
 - different packaging acquisition dates and seller/source details;
 - separate packaging acquisition price and currency.
 
-This supports zero-or-one `PackagingRecord` per `CollectionItem` in MVP. No record means packaging has not been recorded; `none` means explicitly absent; `unknown` means the collector does not know. It does not justify a general component system yet.
+This originally supported zero-or-one `PackagingRecord` per `CollectionItem`. Platform P2.3b
+supersedes that implementation conclusion with approved history-preserving rows while retaining the
+observed `present | none | unknown` meanings. The dataset still does not justify a general component
+system, and no free text was used to infer original/replacement/damaged classifications.
 
 ## 7. Provenance Patterns
 

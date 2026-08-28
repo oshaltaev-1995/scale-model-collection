@@ -98,6 +98,7 @@ class StateCounts(BaseModel):
     exchanged: int
     gifted: int
     lost: int
+    disposed: int
     archived: int
 
 
@@ -242,6 +243,7 @@ async def _overview(
                 func.count().filter(CollectionItem.lifecycle_status == LifecycleStatus.EXCHANGED),
                 func.count().filter(CollectionItem.lifecycle_status == LifecycleStatus.GIFTED),
                 func.count().filter(CollectionItem.lifecycle_status == LifecycleStatus.LOST),
+                func.count().filter(CollectionItem.lifecycle_status == LifecycleStatus.DISPOSED),
                 func.count().filter(CollectionItem.archived_at.is_not(None)),
             )
             .select_from(CollectionItem)
@@ -284,7 +286,8 @@ async def _overview(
             exchanged=row[3],
             gifted=row[4],
             lost=row[5],
-            archived=row[6],
+            disposed=row[6],
+            archived=row[7],
         ),
         wishlist=WishlistCounts(
             scope=wishlist_scope,

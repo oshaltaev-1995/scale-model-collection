@@ -102,6 +102,8 @@ export class AnalyticsPage implements OnInit {
       exchange: $localize`:@@dispositionExchange:Exchange`,
       gift: $localize`:@@dispositionGift:Gift`,
       lost: $localize`:@@dispositionLost:Loss`,
+      disposed: $localize`:@@dispositionDisposed:Disposed`,
+      other: $localize`:@@dispositionOther:Other disposition`,
     };
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }

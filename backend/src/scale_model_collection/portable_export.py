@@ -260,6 +260,14 @@ async def _snapshot(
                     }
                 )
 
+            packaging_rows: list[dict[str, object]] = []
+            for value in packaging:
+                exported = _row(value)
+                # Portable 1.0 already models Packaging as rows. Retain the legacy field as an
+                # additive alias while exposing the reconciled orthogonal dimensions.
+                exported["status"] = value.presence
+                packaging_rows.append(exported)
+
             tables = {
                 "Collections": [_row(value) for value in collections],
                 "CollectionItems": [_row(value) for value in items],
@@ -267,7 +275,7 @@ async def _snapshot(
                 "CharacteristicDefinitions": [_row(value) for value in definitions],
                 "CharacteristicValues": [_row(value) for value in characteristic_values],
                 "Acquisitions": [_row(value) for value in acquisitions],
-                "Packaging": [_row(value) for value in packaging],
+                "Packaging": packaging_rows,
                 "Valuations": [_row(value) for value in valuations],
                 "Dispositions": [_row(value) for value in dispositions],
                 "CustomEvents": [_row(value) for value in custom_events],
@@ -360,12 +368,23 @@ def _human_code(locale: str, group: str, value: object) -> str:
             "none": ("None", "Нет"),
             "unknown": ("Unknown", "Неизвестно"),
         },
+        "packaging_kind": {
+            "original": ("Original", "Оригинальная"),
+            "replacement": ("Replacement", "Заменяющая"),
+            "unknown": ("Unknown", "Неизвестно"),
+        },
+        "packaging_condition": {
+            "normal": ("Normal", "Обычное"),
+            "damaged": ("Damaged", "Повреждённое"),
+            "unknown": ("Unknown", "Неизвестно"),
+        },
         "lifecycle": {
             "owned": ("Owned", "В собственности"),
             "sold": ("Sold", "Продано"),
             "exchanged": ("Exchanged", "Обменяно"),
             "gifted": ("Gifted", "Подарено"),
             "lost": ("Lost", "Утеряно"),
+            "disposed": ("Disposed", "Выбыло"),
         },
         "holding": {
             "collection": ("Collection", "Коллекция"),
@@ -376,6 +395,8 @@ def _human_code(locale: str, group: str, value: object) -> str:
             "exchange": ("Exchange", "Обмен"),
             "gift": ("Gift", "Дарение"),
             "lost": ("Lost", "Утеря"),
+            "disposed": ("Disposed", "Утилизация"),
+            "other": ("Other disposition", "Другое выбытие"),
         },
         "wishlist": {
             "active": ("Active", "Активно"),
@@ -404,7 +425,28 @@ def _human_tables(
     collections = {str(row["id"]): str(row["name"]) for row in tables["Collections"]}
     categories = {str(row["id"]): str(row["name"]) for row in tables["Categories"]}
     acquisitions = {str(row["collection_item_id"]): row for row in tables["Acquisitions"]}
-    packaging = {str(row["collection_item_id"]): row for row in tables["Packaging"]}
+    packaging: dict[str, dict[str, object]] = {}
+    for row in tables["Packaging"]:
+        if row.get("voided_at"):
+            continue
+        item_id = str(row["collection_item_id"])
+        candidate_key = (
+            str(row.get("acquired_end") or row.get("acquired_start") or ""),
+            str(row.get("created_at") or ""),
+            str(row.get("id") or ""),
+        )
+        existing = packaging.get(item_id)
+        existing_key = (
+            (
+                str(existing.get("acquired_end") or existing.get("acquired_start") or ""),
+                str(existing.get("created_at") or ""),
+                str(existing.get("id") or ""),
+            )
+            if existing
+            else None
+        )
+        if existing_key is None or candidate_key > existing_key:
+            packaging[item_id] = row
     dispositions = {
         str(row["collection_item_id"]): row
         for row in tables["Dispositions"]
@@ -442,6 +484,8 @@ def _human_tables(
         "Acquisition price": "Цена приобретения" if ru else "Acquisition price",
         "Acquisition currency": "Валюта приобретения" if ru else "Acquisition currency",
         "Packaging": "Упаковка" if ru else "Packaging",
+        "Packaging kind": "Тип упаковки" if ru else "Packaging kind",
+        "Packaging condition": "Состояние упаковки" if ru else "Packaging condition",
         "Packaging description": "Описание упаковки" if ru else "Packaging description",
         "Packaging acquired": "Приобретение упаковки" if ru else "Packaging acquired",
         "Packaging price": "Цена упаковки" if ru else "Packaging price",
@@ -489,7 +533,15 @@ def _human_tables(
             if acquired
             else None,
             standard_headers["Packaging"]: (
-                _human_code(locale, "packaging", box.get("status")) if box else None
+                _human_code(locale, "packaging", box.get("presence") or box.get("status"))
+                if box
+                else None
+            ),
+            standard_headers["Packaging kind"]: (
+                _human_code(locale, "packaging_kind", box.get("kind")) if box else None
+            ),
+            standard_headers["Packaging condition"]: (
+                _human_code(locale, "packaging_condition", box.get("condition")) if box else None
             ),
             standard_headers["Packaging description"]: box.get("description") if box else None,
             standard_headers["Packaging acquired"]: _display_date(box, "acquired"),

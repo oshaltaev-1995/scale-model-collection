@@ -200,7 +200,7 @@ async def test_p2_3a_upgrade_preserves_representative_imported_data() -> None:
     async with _migration_database() as database_url:
         assert (await _alembic(database_url, "upgrade", "20260828_0009")).returncode == 0
         ids = await _seed_pre_migration_data(database_url)
-        upgraded = await _alembic(database_url, "upgrade", "head")
+        upgraded = await _alembic(database_url, "upgrade", "20260828_0010")
         assert upgraded.returncode == 0, upgraded.stderr
 
         database = Database(database_url)
@@ -260,7 +260,7 @@ async def test_p2_3a_preflight_rejects_invalid_rows_without_repair(
                 )
         await database.dispose()
 
-        rejected = await _alembic(database_url, "upgrade", "head")
+        rejected = await _alembic(database_url, "upgrade", "20260828_0010")
         assert rejected.returncode != 0
         assert expected_constraint in rejected.stderr
 

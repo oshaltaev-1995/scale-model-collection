@@ -22,6 +22,7 @@ from scale_model_collection.models import (
     CustomEvent,
     Disposition,
     JobStatus,
+    PackagingRecord,
 )
 from scale_model_collection.security import decrypt_job_payload, utcnow
 
@@ -310,6 +311,250 @@ async def test_dispositions_views_archive_and_void_restore_prior_role(
 
 
 @pytest.mark.integration
+async def test_packaging_history_current_correction_void_and_owner_isolation(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="packaging-owner@example.com"
+    )
+    _, item_id = await _create_item(client, headers, name="Packaging history")
+
+    def packaging(
+        presence: str,
+        kind: str,
+        condition: str,
+        day: str | None,
+        description: str,
+    ) -> dict[str, object]:
+        return {
+            "presence": presence,
+            "kind": kind,
+            "condition": condition,
+            "description": description,
+            "acquired_date": _exact(day) if day else None,
+            "seller_name": "Коробочный продавец",
+            "source": "collector fair",
+            "acquisition_price": "4.2500",
+            "currency": "EUR",
+            "notes": "Private packaging notes — preserved",
+        }
+
+    unknown = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json=packaging("unknown", "unknown", "unknown", None, "Initial uncertainty"),
+    )
+    original = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json=packaging("present", "original", "damaged", "2022-01-01", "Original box"),
+    )
+    replacement = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json=packaging("present", "replacement", "normal", "2024-01-01", "Replacement box"),
+    )
+    assert all(row.status_code == 201 for row in (unknown, original, replacement))
+    assert (await client.get(f"/api/v1/items/{item_id}/packaging/current")).json()[
+        "id"
+    ] == replacement.json()["id"]
+
+    corrected_payload = packaging(
+        "present", "original", "damaged", "2022-01-01", "Corrected original-box text"
+    )
+    corrected = await client.patch(
+        f"/api/v1/items/{item_id}/packaging/{original.json()['id']}",
+        headers=headers,
+        json=corrected_payload,
+    )
+    assert corrected.status_code == 200
+    assert corrected.json()["id"] == original.json()["id"]
+    assert corrected.json()["description"] == "Corrected original-box text"
+
+    absent = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json=packaging("none", "unknown", "unknown", "2025-01-01", "Packaging lost"),
+    )
+    assert absent.status_code == 201
+    assert absent.json()["is_current"] is True
+    contradictory = await client.post(
+        f"/api/v1/items/{item_id}/packaging",
+        headers=headers,
+        json=packaging("none", "original", "normal", "2026-01-01", "Invalid"),
+    )
+    assert contradictory.status_code == 422
+
+    voided = await client.post(
+        f"/api/v1/items/{item_id}/packaging/{absent.json()['id']}/void",
+        headers=headers,
+        json={"reason": "Entered against the wrong item", "confirmed": True},
+    )
+    assert voided.status_code == 200
+    assert voided.json()["voided_at"] is not None
+    assert (await client.get(f"/api/v1/items/{item_id}/packaging/current")).json()[
+        "id"
+    ] == replacement.json()["id"]
+    history = (await client.get(f"/api/v1/items/{item_id}/packaging")).json()
+    assert len(history) == 4
+    assert {row["id"] for row in history} == {
+        unknown.json()["id"],
+        original.json()["id"],
+        replacement.json()["id"],
+        absent.json()["id"],
+    }
+    timeline = (await client.get(f"/api/v1/items/{item_id}/timeline")).json()
+    packaging_events = [row for row in timeline if row["kind"] == "packaging"]
+    assert len(packaging_events) == 4
+    assert (
+        next(row for row in packaging_events if row["source_id"] == absent.json()["id"])["status"]
+        == "voided"
+    )
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(PackagingRecord)
+                .where(PackagingRecord.collection_item_id == item_id)
+            )
+            == 4
+        )
+
+    client.cookies.clear()
+    intruder_headers = await _register_verify_login(
+        client, database, settings, email="packaging-intruder@example.com"
+    )
+    assert (
+        await client.get(f"/api/v1/items/{item_id}/packaging", headers=intruder_headers)
+    ).status_code == 404
+    assert (
+        await client.patch(
+            f"/api/v1/items/{item_id}/packaging/{original.json()['id']}",
+            headers=intruder_headers,
+            json=corrected_payload,
+        )
+    ).status_code == 404
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/packaging/{original.json()['id']}/void",
+            headers=intruder_headers,
+            json={"reason": "Forbidden", "confirmed": True},
+        )
+    ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_new_disposition_kinds_corrections_filters_and_owner_isolation(
+    phase3_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase3_context
+    headers = await _register_verify_login(
+        client, database, settings, email="new-disposition-owner@example.com"
+    )
+    collection_id, item_id = await _create_item(client, headers, name="Corrected outcome")
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/holding-role",
+            headers=headers,
+            json={"holding_role": "duplicate"},
+        )
+    ).status_code == 200
+    sale = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={"kind": "sale", "date": _exact("2025-01-01"), "confirmed": True},
+    )
+    assert sale.status_code == 201
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/dispositions/{sale.json()['id']}/void",
+            headers=headers,
+            json={"reason": "Outcome was entered incorrectly", "confirmed": True},
+        )
+    ).status_code == 200
+    disposed = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={
+            "kind": "disposed",
+            "date": _exact("2025-01-01"),
+            "correction_of_id": sale.json()["id"],
+            "confirmed": True,
+        },
+    )
+    assert disposed.status_code == 201
+    assert (await client.get(f"/api/v1/items/{item_id}")).json()["lifecycle_status"] == "disposed"
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/disposition",
+            headers=headers,
+            json={"kind": "other", "date": _exact("2025-02-01"), "confirmed": True},
+        )
+    ).status_code == 409
+    assert (
+        await client.post(
+            f"/api/v1/items/{item_id}/dispositions/{disposed.json()['id']}/void",
+            headers=headers,
+            json={"reason": "Actually exchanged", "confirmed": True},
+        )
+    ).status_code == 200
+    restored = (await client.get(f"/api/v1/items/{item_id}")).json()
+    assert restored["lifecycle_status"] == "owned" and restored["holding_role"] == "duplicate"
+    exchange = await client.post(
+        f"/api/v1/items/{item_id}/disposition",
+        headers=headers,
+        json={
+            "kind": "exchange",
+            "date": _exact("2025-01-01"),
+            "correction_of_id": disposed.json()["id"],
+            "confirmed": True,
+        },
+    )
+    assert exchange.status_code == 201
+    assert exchange.json()["correction_of_id"] == disposed.json()["id"]
+    assert (await client.get(f"/api/v1/items/{item_id}")).json()["lifecycle_status"] == "exchanged"
+
+    _, other_id = await _create_item(client, headers, name="Other terminal outcome")
+    other = await client.post(
+        f"/api/v1/items/{other_id}/disposition",
+        headers=headers,
+        json={"kind": "other", "date": _exact("2026-01-01"), "confirmed": True},
+    )
+    assert other.status_code == 201
+    assert (await client.get(f"/api/v1/items/{other_id}")).json()["lifecycle_status"] == "disposed"
+    filtered = await client.get(
+        f"/api/v1/collections/{collection_id}/items",
+        params={"view": "former", "lifecycle": "disposed", "disposition_type": "other"},
+    )
+    assert filtered.status_code == 200
+    assert [row["id"] for row in filtered.json()["items"]] == [other_id]
+    timeline = (await client.get(f"/api/v1/items/{other_id}/timeline")).json()
+    assert any(row["kind"] == "disposition" and row["event_type"] == "other" for row in timeline)
+    analytics = (await client.get("/api/v1/analytics/summary")).json()
+    assert analytics["overview"]["state"]["disposed"] == 1
+    assert {row["key"] for row in analytics["dispositions"]["by_type"]} >= {
+        "exchange",
+        "other",
+    }
+
+    client.cookies.clear()
+    intruder_headers = await _register_verify_login(
+        client, database, settings, email="new-disposition-intruder@example.com"
+    )
+    assert (
+        await client.get(f"/api/v1/items/{other_id}/dispositions", headers=intruder_headers)
+    ).status_code == 404
+    assert (
+        await client.post(
+            f"/api/v1/items/{other_id}/dispositions/{other.json()['id']}/void",
+            headers=intruder_headers,
+            json={"reason": "Forbidden", "confirmed": True},
+        )
+    ).status_code == 404
+
+
+@pytest.mark.integration
 async def test_concurrent_disposition_and_transaction_rollback(
     phase3_context: tuple[AsyncClient, Database, Settings], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -468,12 +713,17 @@ async def test_custom_events_and_authoritative_timeline_ordering(
         )
     ).status_code == 200
     assert (
-        await client.put(
+        await client.post(
             f"/api/v1/items/{item_id}/packaging",
             headers=headers,
-            json={"status": "present", "acquired_date": _exact("2021-01-01")},
+            json={
+                "presence": "present",
+                "kind": "original",
+                "condition": "normal",
+                "acquired_date": _exact("2021-01-01"),
+            },
         )
-    ).status_code == 200
+    ).status_code == 201
     valuation = await client.post(
         f"/api/v1/items/{item_id}/valuations",
         headers=headers,

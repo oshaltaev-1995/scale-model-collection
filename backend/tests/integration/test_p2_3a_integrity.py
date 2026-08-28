@@ -80,10 +80,10 @@ async def integrity_rows() -> AsyncIterator[tuple[Database, dict[str, UUID]]]:
         await connection.execute(
             text(
                 "INSERT INTO packaging_records "
-                "(id, collection_item_id, owner_user_id, status, acquired_start, acquired_end, "
-                "acquired_precision, acquisition_price, currency) "
-                "VALUES (:packaging, :item, :owner, 'present', DATE '2024-01-01', "
-                "DATE '2024-12-31', 'year', 1, 'EUR')"
+                "(id, collection_item_id, owner_user_id, presence, kind, condition, "
+                "acquired_start, acquired_end, acquired_precision, acquisition_price, currency) "
+                "VALUES (:packaging, :item, :owner, 'present', 'unknown', 'unknown', "
+                "DATE '2024-01-01', DATE '2024-12-31', 'year', 1, 'EUR')"
             ),
             ids,
         )

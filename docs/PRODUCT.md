@@ -37,7 +37,10 @@ An owned item can move between these roles without a sale, new acquisition, or n
 
 ### Ownership lifecycle
 
-The stable lifecycle values are `owned`, `sold`, `exchanged`, `gifted`, and `lost`. `archived` is never a lifecycle value. A disposition records the transition from owned to an outcome; erroneous dispositions use an explicit void/correction operation rather than arbitrary lifecycle editing.
+The stable lifecycle values are `owned`, `sold`, `exchanged`, `gifted`, `lost`, and `disposed`.
+`archived` is never a lifecycle value. Disposition kinds are `sale`, `exchange`, `gift`, `lost`,
+`disposed`, and `other`; the last two both map to lifecycle `disposed`. Erroneous dispositions use
+explicit void/correction rather than arbitrary lifecycle editing.
 
 Reacquisition of the same physical object may create a new ownership episode in MVP.
 
@@ -45,7 +48,7 @@ Reacquisition of the same physical object may create a new ownership episode in 
 
 Archive is orthogonal to lifecycle and holding role. `archived_at` hides an item from normal active views without destroying its acquisition, packaging, valuations, disposition, custom history, photos, or relevant analytics.
 
-Disposition never auto-archives. A terminal item remains visible in Former Items until the user explicitly archives it. Only terminal items (`sold`, `exchanged`, `gifted`, or `lost`) can be archived. Unarchive changes only visibility. Voiding the active disposition restores `owned`, restores the holding role recorded before disposition, and clears archive.
+Disposition never auto-archives. A terminal item remains visible in Former Items until the user explicitly archives it. Only terminal items (`sold`, `exchanged`, `gifted`, `lost`, or `disposed`) can be archived. Unarchive changes only visibility. Voiding the active disposition restores `owned`, restores the holding role recorded before disposition, and clears archive.
 
 Normal user-facing permanent deletion of a `CollectionItem` is archive-first. Deletion is provisionally soft delete, a 30-day recovery window, then asynchronous purge. Nothing is automatically deleted.
 
@@ -66,9 +69,13 @@ Structured boundaries support sorting and analytics; display text preserves coll
 
 ### PackagingRecord
 
-MVP allows zero or one packaging record per item. No record means packaging information has not been recorded. `status = none` means explicitly absent; `status = unknown` means the user does not know.
+Packaging is history-preserving: an item may have multiple records. Presence is
+`present | none | unknown`; only present packaging may additionally be classified as
+`original | replacement | unknown` and `normal | damaged | unknown`.
 
-A packaging record may include description, separate acquisition date, seller/source, price, currency, and notes. A general multi-component system is deferred.
+A real packaging-state change appends a record; correction edits that event, and removal voids it.
+Current packaging uses the latest non-void historical boundary with deterministic creation/ID ties.
+Unknown-date events cannot outrank dated events. A general multi-component system is deferred.
 
 ### Valuation
 
@@ -122,7 +129,7 @@ The user changes an owned item's holding role between curated collection and dup
 
 ### Dispose, retain history, and archive
 
-The user records sale, exchange, gift, or loss. The operation records disposition and lifecycle atomically and keeps the item in Former Items. Archive is a separate explicit action after disposition; deletion is explicit and recoverable before purge. Voiding a disposition restores ownership and the pre-disposition holding role without deleting history.
+The user records sale, exchange, gift, loss, disposal, or another terminal outcome. The operation records disposition and lifecycle atomically and keeps the item in Former Items. Archive is a separate explicit action after disposition; deletion is explicit and recoverable before purge. Voiding a disposition restores ownership and the pre-disposition holding role without deleting history.
 
 ### Export portable data
 
@@ -150,7 +157,7 @@ Search, filter, table, and gallery must support multiple collections and the inc
 
 MVP analytics include:
 
-- curated, duplicate, sold, exchanged, gifted, lost, and archived counts;
+- curated, duplicate, sold, exchanged, gifted, lost, disposed, and archived counts;
 - acquisitions and spending by period, separated by currency;
 - seller/source distribution and item counts;
 - sales, exchanges, gifts where useful, and sale proceeds by period and currency;

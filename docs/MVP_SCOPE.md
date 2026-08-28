@@ -48,7 +48,7 @@ MVP quality means:
 
 - `holding_role = collection | duplicate` for owned items;
 - move owned items between curated and duplicate without new ownership/acquisition;
-- lifecycle `owned | sold | exchanged | gifted | lost`;
+- lifecycle `owned | sold | exchanged | gifted | lost | disposed`;
 - explicit void/correction for erroneous disposition;
 - `archived_at` independent of lifecycle and holding role;
 - archive/restore views and archive-first item deletion;
@@ -61,8 +61,8 @@ MVP quality means:
 ### Acquisition and packaging
 
 - optional acquisition date with precision/display text, seller/source, amount, currency, and notes;
-- zero-or-one `PackagingRecord`;
-- explicit packaging states `present`, `none`, and `unknown`;
+- multi-row, voidable historical `PackagingRecord` events;
+- orthogonal packaging presence, kind, and condition with constrained non-present dimensions;
 - separate packaging description, acquisition date, seller/source, amount, currency, and notes;
 - no general component model.
 
@@ -128,7 +128,7 @@ MVP quality means:
 ### Analytics
 
 - current curated count and duplicate count;
-- sold, exchanged, gifted, lost, and archived counts;
+- sold, exchanged, gifted, lost, disposed, and archived counts;
 - acquisitions and spending by month/year and seller/source distribution/counts;
 - sales, exchanges, gifts where useful, and recorded sale proceeds by period;
 - composition by manufacturer, scale, vehicle type, value/rarity category, lifecycle, holding role, and collection;

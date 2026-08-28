@@ -63,6 +63,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly customEvents = signal<CustomEvent[]>([]);
   protected readonly acquisition = signal<AcquisitionRecord | null>(null);
   protected readonly packaging = signal<PackagingRecord | null>(null);
+  protected readonly packagingRecords = signal<PackagingRecord[]>([]);
   protected readonly media = signal<ItemMedia[]>([]);
   protected readonly selectedMediaId = signal('');
   protected readonly uploading = signal(false);
@@ -101,7 +102,9 @@ export class ItemPage implements OnInit, OnDestroy {
   protected acquisitionPrice = '';
   protected acquisitionCurrency = '';
   protected acquisitionNotes = '';
-  protected packagingStatus = 'unknown';
+  protected packagingPresence: PackagingRecord['presence'] = 'unknown';
+  protected packagingKind: PackagingRecord['kind'] = 'unknown';
+  protected packagingCondition: PackagingRecord['condition'] = 'unknown';
   protected packagingDescription = '';
   protected packagingPrecision: HistoricalDate['precision'] = 'exact_day';
   protected packagingStart = '';
@@ -112,6 +115,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected packagingPrice = '';
   protected packagingCurrency = '';
   protected packagingNotes = '';
+  protected packagingEditId = '';
   protected valuationAmount = '';
   protected valuationCurrency = '';
   protected valuationSource = '';
@@ -434,20 +438,49 @@ export class ItemPage implements OnInit, OnDestroy {
       this.acquisitionCurrency = row?.currency ?? '';
       this.acquisitionNotes = row?.notes ?? '';
     });
-    this.api.getPackaging(itemId).subscribe((row) => {
-      this.packaging.set(row);
-      this.packagingStatus = row?.status ?? 'unknown';
-      this.packagingDescription = row?.description ?? '';
-      this.packagingPrecision = row?.acquired_date?.precision ?? 'exact_day';
-      this.packagingStart = row?.acquired_date?.start ?? '';
-      this.packagingEnd = row?.acquired_date?.end ?? '';
-      this.packagingDisplay = row?.acquired_date?.display_text ?? '';
-      this.packagingSeller = row?.seller_name ?? '';
-      this.packagingSource = row?.source ?? '';
-      this.packagingPrice = row?.acquisition_price ?? '';
-      this.packagingCurrency = row?.currency ?? '';
-      this.packagingNotes = row?.notes ?? '';
+    this.api.listPackaging(itemId).subscribe((rows) => {
+      this.packagingRecords.set(rows);
+      this.packaging.set(rows.find((row) => row.is_current && !row.voided_at) ?? null);
     });
+  }
+
+  protected startPackagingCorrection(row: PackagingRecord): void {
+    this.packagingEditId = row.id;
+    this.packagingPresence = row.presence;
+    this.packagingKind = row.kind;
+    this.packagingCondition = row.condition;
+    this.packagingDescription = row.description ?? '';
+    this.packagingPrecision = row.acquired_date?.precision ?? 'exact_day';
+    this.packagingStart = row.acquired_date?.start ?? '';
+    this.packagingEnd = row.acquired_date?.end ?? '';
+    this.packagingDisplay = row.acquired_date?.display_text ?? '';
+    this.packagingSeller = row.seller_name ?? '';
+    this.packagingSource = row.source ?? '';
+    this.packagingPrice = row.acquisition_price ?? '';
+    this.packagingCurrency = row.currency ?? '';
+    this.packagingNotes = row.notes ?? '';
+    this.editing.set(true);
+  }
+
+  protected cancelPackagingCorrection(): void {
+    this.resetPackagingForm();
+  }
+
+  private resetPackagingForm(): void {
+    this.packagingEditId = '';
+    this.packagingPresence = 'unknown';
+    this.packagingKind = 'unknown';
+    this.packagingCondition = 'unknown';
+    this.packagingDescription = '';
+    this.packagingPrecision = 'exact_day';
+    this.packagingStart = '';
+    this.packagingEnd = '';
+    this.packagingDisplay = '';
+    this.packagingSeller = '';
+    this.packagingSource = '';
+    this.packagingPrice = '';
+    this.packagingCurrency = '';
+    this.packagingNotes = '';
   }
 
   protected startEdit(): void {
@@ -715,31 +748,49 @@ export class ItemPage implements OnInit, OnDestroy {
     }
     this.clearMessages();
     this.saving.set(true);
-    this.api
-      .putPackaging(item.id, {
-        status: this.packagingStatus,
-        description: this.packagingDescription || null,
-        acquired_date: acquiredDate,
-        seller_name: this.packagingSeller || null,
-        source: this.packagingSource || null,
-        acquisition_price: this.packagingPrice || null,
-        currency: this.packagingPrice ? this.packagingCurrency : null,
-        notes: this.packagingNotes || null,
-      })
-      .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({
-        next: () => {
-          this.loadSupportingRecords(item.id);
-          this.showSaved($localize`:@@packagingSaved:Packaging saved.`);
-        },
-        error: (reason: unknown) =>
-          this.error.set(
-            this.validationMessage(
-              reason,
-              $localize`:@@packagingSaveError:Could not save packaging.`,
-            ),
+    const input = {
+      presence: this.packagingPresence,
+      kind: this.packagingPresence === 'present' ? this.packagingKind : 'unknown',
+      condition: this.packagingPresence === 'present' ? this.packagingCondition : 'unknown',
+      description: this.packagingDescription || null,
+      acquired_date: acquiredDate,
+      seller_name: this.packagingSeller || null,
+      source: this.packagingSource || null,
+      acquisition_price: this.packagingPrice || null,
+      currency: this.packagingPrice ? this.packagingCurrency : null,
+      notes: this.packagingNotes || null,
+    };
+    const operation = this.packagingEditId
+      ? this.api.correctPackaging(item.id, this.packagingEditId, input)
+      : this.api.createPackaging(item.id, input);
+    operation.pipe(finalize(() => this.saving.set(false))).subscribe({
+      next: () => {
+        this.resetPackagingForm();
+        this.loadSupportingRecords(item.id);
+        this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
+      },
+      error: (reason: unknown) =>
+        this.error.set(
+          this.validationMessage(
+            reason,
+            $localize`:@@packagingSaveError:Could not save packaging.`,
           ),
-      });
+        ),
+    });
+  }
+
+  protected voidPackaging(row: PackagingRecord): void {
+    const item = this.item();
+    if (!item || row.voided_at) return;
+    const reason = globalThis.prompt(
+      $localize`:@@voidPackagingReason:Why should this packaging record be voided?`,
+    );
+    if (!reason?.trim()) return;
+    this.api.voidPackaging(item.id, row.id, reason.trim()).subscribe({
+      next: () => this.loadSupportingRecords(item.id),
+      error: () =>
+        this.error.set($localize`:@@voidPackagingError:Could not void packaging record.`),
+    });
   }
 
   protected move(): void {
@@ -982,6 +1033,8 @@ export class ItemPage implements OnInit, OnDestroy {
       exchange: $localize`:@@dispositionExchange:Exchange`,
       gift: $localize`:@@dispositionGift:Gift`,
       lost: $localize`:@@dispositionLost:Loss`,
+      disposed: $localize`:@@dispositionDisposed:Disposed`,
+      other: $localize`:@@dispositionOther:Other disposition`,
     };
     return labels[kind] ?? $localize`:@@unknownValue:Unknown value`;
   }
@@ -993,6 +1046,7 @@ export class ItemPage implements OnInit, OnDestroy {
       exchanged: $localize`:@@lifecycleExchanged:Exchanged`,
       gifted: $localize`:@@lifecycleGifted:Gifted`,
       lost: $localize`:@@lifecycleLost:Lost`,
+      disposed: $localize`:@@lifecycleDisposed:Disposed`,
     };
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
@@ -1036,6 +1090,24 @@ export class ItemPage implements OnInit, OnDestroy {
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
+  protected packagingKindLabel(value: PackagingRecord['kind']): string {
+    const labels: Record<PackagingRecord['kind'], string> = {
+      original: $localize`:@@packagingKindOriginal:Original`,
+      replacement: $localize`:@@packagingKindReplacement:Replacement`,
+      unknown: $localize`:@@conditionUnknown:Unknown`,
+    };
+    return labels[value];
+  }
+
+  protected packagingConditionLabel(value: PackagingRecord['condition']): string {
+    const labels: Record<PackagingRecord['condition'], string> = {
+      normal: $localize`:@@packagingConditionNormal:Normal`,
+      damaged: $localize`:@@packagingConditionDamaged:Damaged`,
+      unknown: $localize`:@@conditionUnknown:Unknown`,
+    };
+    return labels[value];
+  }
+
   protected characteristicValue(definition: CharacteristicDefinition): string {
     const value = this.values()[definition.id];
     if (value === true) return $localize`:@@yes:Yes`;
@@ -1058,7 +1130,8 @@ export class ItemPage implements OnInit, OnDestroy {
       this.hasAdvancedFields(item) ||
       this.hasRecordedCharacteristics() ||
       this.customEvents().length ||
-      this.valuations().length,
+      this.valuations().length ||
+      this.packagingRecords().length,
     );
   }
 
@@ -1074,6 +1147,7 @@ export class ItemPage implements OnInit, OnDestroy {
       exchange: $localize`:@@dispositionExchange:Exchange`,
       gift: $localize`:@@dispositionGift:Gift`,
       lost: $localize`:@@dispositionLost:Loss`,
+      disposed: $localize`:@@dispositionDisposed:Disposed`,
       restoration: $localize`:@@eventRestoration:Restoration`,
       repair: $localize`:@@eventRepair:Repair`,
       defect: $localize`:@@eventDefect:Defect discovered`,

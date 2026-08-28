@@ -39,7 +39,7 @@ from scale_model_collection.security import encrypt_job_payload, utcnow
 
 router = APIRouter(prefix="/api/v1", tags=["history"])
 
-DispositionKindValue = Literal["sale", "exchange", "gift", "lost"]
+DispositionKindValue = Literal["sale", "exchange", "gift", "lost", "disposed", "other"]
 CustomEventTypeValue = Literal[
     "restoration", "repair", "defect", "replaced_part", "provenance", "note", "other"
 ]
@@ -49,6 +49,8 @@ LIFECYCLE_FOR_DISPOSITION: dict[str, str] = {
     DispositionKind.EXCHANGE: LifecycleStatus.EXCHANGED,
     DispositionKind.GIFT: LifecycleStatus.GIFTED,
     DispositionKind.LOST: LifecycleStatus.LOST,
+    DispositionKind.DISPOSED: LifecycleStatus.DISPOSED,
+    DispositionKind.OTHER: LifecycleStatus.DISPOSED,
 }
 
 
@@ -921,11 +923,17 @@ async def item_timeline(
             Acquisition.owner_user_id == auth.user.id,
         )
     )
-    packaging = await session.scalar(
-        select(PackagingRecord).where(
-            PackagingRecord.collection_item_id == item_id,
-            PackagingRecord.owner_user_id == auth.user.id,
+    packaging = list(
+        (
+            await session.execute(
+                select(PackagingRecord).where(
+                    PackagingRecord.collection_item_id == item_id,
+                    PackagingRecord.owner_user_id == auth.user.id,
+                )
+            )
         )
+        .scalars()
+        .all()
     )
     valuations = await _valuation_rows(session, auth.user.id, item_id)
     dispositions = list(
@@ -968,19 +976,19 @@ async def item_timeline(
                 created_at=acquisition.created_at,
             )
         )
-    if packaging:
+    for packaging_record in packaging:
         entries.append(
             TimelineEntry(
                 kind="packaging",
-                source_id=packaging.id,
-                event_type=packaging.status,
-                date=_date_from_columns(packaging, "acquired"),
-                status="active",
-                title=packaging.description,
-                notes=packaging.notes,
-                amount=packaging.acquisition_price,
-                currency=packaging.currency,
-                created_at=packaging.created_at,
+                source_id=packaging_record.id,
+                event_type=packaging_record.presence,
+                date=_date_from_columns(packaging_record, "acquired"),
+                status="voided" if packaging_record.voided_at else "active",
+                title=packaging_record.description,
+                notes=packaging_record.notes,
+                amount=packaging_record.acquisition_price,
+                currency=packaging_record.currency,
+                created_at=packaging_record.created_at,
             )
         )
     superseded = {

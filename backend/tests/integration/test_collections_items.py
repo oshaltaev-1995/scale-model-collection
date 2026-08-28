@@ -464,11 +464,13 @@ async def test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filte
     )
     assert acquisition.status_code == 200, acquisition.text
     assert acquisition.json()["price"] == "12.3400"
-    packaging = await client.put(
+    packaging = await client.post(
         f"/api/v1/items/{item_id}/packaging",
         headers=headers,
         json={
-            "status": "present",
+            "presence": "present",
+            "kind": "original",
+            "condition": "normal",
             "description": "Original box",
             "acquired_date": {
                 "start": "2021-01-01",
@@ -481,7 +483,7 @@ async def test_minimal_and_rich_items_role_dates_packaging_acquisition_and_filte
             "currency": "EUR",
         },
     )
-    assert packaging.status_code == 200, packaging.text
+    assert packaging.status_code == 201, packaging.text
     characteristics = await client.put(
         f"/api/v1/items/{item_id}/characteristics",
         headers=headers,

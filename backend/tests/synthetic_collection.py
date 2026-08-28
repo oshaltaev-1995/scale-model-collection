@@ -199,7 +199,9 @@ async def seed_synthetic_collection(
                     "id": uuid4(),
                     "collection_item_id": item_id,
                     "owner_user_id": owner_user_id,
-                    "status": ("present", "none", "unknown")[index % 3],
+                    "presence": ("present", "none", "unknown")[index % 3],
+                    "kind": "unknown",
+                    "condition": "unknown",
                     "description": "Synthetic packaging description",
                 }
             )

@@ -480,7 +480,9 @@ async def apply_import_snapshot(
                 PackagingRecord(
                     collection_item_id=item.id,
                     owner_user_id=owner_user_id,
-                    status=str(packaging["status"]),
+                    presence=str(packaging["status"]),
+                    kind="unknown",
+                    condition="unknown",
                     description=packaging.get("description"),
                     seller_name=packaging.get("seller_name"),
                     source=packaging.get("source"),

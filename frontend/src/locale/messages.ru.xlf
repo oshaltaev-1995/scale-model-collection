@@ -81,7 +81,7 @@
       <trans-unit id="characteristicsSaveError" datatype="html"><source>Could not save characteristics.</source><target state="final">Не удалось сохранить характеристики.</target></trans-unit>
       <trans-unit id="acquisitionSaved" datatype="html"><source>Acquisition saved.</source><target state="final">Приобретение сохранено.</target></trans-unit>
       <trans-unit id="acquisitionSaveError" datatype="html"><source>Could not save acquisition.</source><target state="final">Не удалось сохранить приобретение.</target></trans-unit>
-      <trans-unit id="packagingSaved" datatype="html"><source>Packaging saved.</source><target state="final">Упаковка сохранена.</target></trans-unit>
+      <trans-unit id="packagingSaved" datatype="html"><source>Packaging history saved.</source><target state="final">История упаковки сохранена.</target></trans-unit>
       <trans-unit id="packagingSaveError" datatype="html"><source>Could not save packaging.</source><target state="final">Не удалось сохранить упаковку.</target></trans-unit>
       <trans-unit id="deactivateCategory" datatype="html"><source>Deactivate</source><target state="final">Деактивировать</target></trans-unit>
       <trans-unit id="activateCategory" datatype="html"><source>Activate</source><target state="final">Активировать</target></trans-unit>
@@ -163,7 +163,7 @@
       <trans-unit id="acquisitionTitle" datatype="html"><source>Acquisition</source><target state="final">Приобретение</target></trans-unit>
       <trans-unit id="saveAcquisition" datatype="html"><source>Save acquisition</source><target state="final">Сохранить приобретение</target></trans-unit>
       <trans-unit id="packagingTitle" datatype="html"><source>Packaging</source><target state="final">Упаковка</target></trans-unit>
-      <trans-unit id="savePackaging" datatype="html"><source>Save packaging</source><target state="final">Сохранить упаковку</target></trans-unit>
+      <trans-unit id="savePackaging" datatype="html"><source> Save packaging event </source><target state="final"> Сохранить событие упаковки </target></trans-unit>
       <trans-unit id="loadingItem" datatype="html"><source>Loading item…</source><target state="final">Загружаем модель…</target></trans-unit>
       <trans-unit id="collectionsTitle" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
       <trans-unit id="characteristicText" datatype="html"><source>Text</source><target state="final">Текст</target></trans-unit>
@@ -686,7 +686,7 @@
       <trans-unit id="moneyCurrencyValidation" datatype="html"><source>Enter a three-letter currency for the amount.</source><target state="final">Укажите трёхбуквенный код валюты для суммы.</target></trans-unit>
       <trans-unit id="moreItemActions" datatype="html"><source>More item actions</source><target state="final">Дополнительные действия с моделью</target></trans-unit>
       <trans-unit id="packagingDateValidation" datatype="html"><source>Complete the packaging acquisition date.</source><target state="final">Заполните дату приобретения упаковки.</target></trans-unit>
-      <trans-unit id="packagingSaveBoundary" datatype="html"><source>Packaging is saved separately from item information.</source><target state="final">Сведения об упаковке сохраняются отдельно от данных модели.</target></trans-unit>
+      <trans-unit id="packagingSaveBoundary" datatype="html"><source> Record a real packaging-state change as a new event. Use Correct only to repair the selected event. </source><target state="final"> Реальное изменение состояния упаковки записывайте как новое событие. Используйте «Исправить» только для исправления выбранного события. </target></trans-unit>
       <trans-unit id="photosTab" datatype="html"><source>Photos</source><target state="final">Фотографии</target></trans-unit>
       <trans-unit id="productionDateValidation" datatype="html"><source>Complete the production date for the selected precision.</source><target state="final">Заполните дату производства для выбранной точности.</target></trans-unit>
       <trans-unit id="restoreAction" datatype="html"><source>Restore</source><target state="final">Восстановить</target></trans-unit>
@@ -772,6 +772,23 @@
       <trans-unit id="archivedCollectionDefaultError" datatype="html"><source>An archived collection cannot be the default. Restore it first.</source><target state="final">Архивная коллекция не может быть основной. Сначала восстановите её.</target></trans-unit>
       <trans-unit id="defaultCollectionArchiveError" datatype="html"><source>The default collection cannot be archived. Choose another active default first.</source><target state="final">Основную коллекцию нельзя архивировать. Сначала назначьте другую активную коллекцию основной.</target></trans-unit>
       <trans-unit id="wishlistArchivedTargetReset" datatype="html"><source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Wishlist record is unchanged until you save. </source><target state="final"> Предыдущая целевая коллекция архивирована или недоступна. Выберите активную коллекцию или оставьте выбор неопределённым; запись списка желаний не изменится до сохранения. </target></trans-unit>
+      <trans-unit id="correctingPackaging" datatype="html"><source>Correcting packaging event</source><target state="final">Исправление события упаковки</target></trans-unit>
+      <trans-unit id="currentPackagingBadge" datatype="html"><source>Current</source><target state="final">Текущая</target></trans-unit>
+      <trans-unit id="disposeAction" datatype="html"><source> Dispose </source><target state="final"> Утилизировать </target></trans-unit>
+      <trans-unit id="dispositionDisposed" datatype="html"><source>Disposed</source><target state="final">Утилизация</target></trans-unit>
+      <trans-unit id="dispositionOther" datatype="html"><source>Other disposition</source><target state="final">Другое выбытие</target></trans-unit>
+      <trans-unit id="lifecycleDisposed" datatype="html"><source>Disposed</source><target state="final">Утилизировано</target></trans-unit>
+      <trans-unit id="otherDispositionAction" datatype="html"><source> Other disposition </source><target state="final"> Другое выбытие </target></trans-unit>
+      <trans-unit id="packagingCondition" datatype="html"><source>Packaging condition</source><target state="final">Состояние упаковки</target></trans-unit>
+      <trans-unit id="packagingConditionDamaged" datatype="html"><source>Damaged</source><target state="final">Повреждённая</target></trans-unit>
+      <trans-unit id="packagingConditionNormal" datatype="html"><source>Normal</source><target state="final">Нормальное</target></trans-unit>
+      <trans-unit id="packagingHistory" datatype="html"><source>Packaging history</source><target state="final">История упаковки</target></trans-unit>
+      <trans-unit id="packagingKind" datatype="html"><source>Kind</source><target state="final">Тип</target></trans-unit>
+      <trans-unit id="packagingKindOriginal" datatype="html"><source>Original</source><target state="final">Оригинальная</target></trans-unit>
+      <trans-unit id="packagingKindReplacement" datatype="html"><source>Replacement</source><target state="final">Сменная</target></trans-unit>
+      <trans-unit id="packagingPresence" datatype="html"><source>Presence</source><target state="final">Наличие</target></trans-unit>
+      <trans-unit id="voidPackagingError" datatype="html"><source>Could not void packaging record.</source><target state="final">Не удалось аннулировать запись об упаковке.</target></trans-unit>
+      <trans-unit id="voidPackagingReason" datatype="html"><source>Why should this packaging record be voided?</source><target state="final">Почему эту запись об упаковке следует аннулировать?</target></trans-unit>
     </body>
   </file>
 </xliff>

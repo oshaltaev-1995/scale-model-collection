@@ -86,7 +86,7 @@ Phase 2 uses an optional stable condition code (`mint`, `excellent`, `good`, `fa
 ### Independent item state
 
 ```text
-lifecycle:    owned | sold | exchanged | gifted | lost
+lifecycle:    owned | sold | exchanged | gifted | lost | disposed
 holding_role: collection | duplicate
 visibility:   active | archived_at set
 deletion:     active | soft-deleted/recoverable | purged
@@ -120,7 +120,7 @@ CustomEvent[] ---+
 
 Specialised records are authoritative. `CustomEvent` is only for restoration, repair, defect, replaced-part, provenance, or other history without a specialised entity. No authoritative derived `ItemEvent` table exists, and lifecycle operations never insert duplicate history rows.
 
-Valuation errors are voided/superseded. Current valuation is selected per currency from the latest non-void, non-superseded row by valuation date then deterministic creation order. Disposition and lifecycle change atomically; correction is an explicit history-preserving operation, not arbitrary lifecycle editing.
+Valuation errors are voided/superseded. Current valuation is selected per currency from the latest non-void, non-superseded row by valuation date then deterministic creation order. Packaging likewise has multiple authoritative events: a state change appends, a correction edits the same event, and void replaces hard delete. Current packaging is the latest non-void row by historical end/start boundary, then creation time and ID, so unknown dates do not outrank known dates. Disposition and lifecycle change atomically; correction is an explicit history-preserving operation, not arbitrary lifecycle editing. `disposed` and `other` dispositions both map to lifecycle `disposed`, while preserving exact kind.
 
 ### Future catalogue
 
@@ -152,7 +152,7 @@ External network work does not run inside long business transactions. Insert an 
 
 ## 8. Persistence and Query Design
 
-Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, owner-scoped collection slugs, tenant consistency, stable enum codes, coherent historical dates, zero-or-one acquisition/packaging, one active disposition, immutable import application, media count, and stable job idempotency. Import/export references restrict collection deletion so operation history is not cascade-deleted.
+Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, owner-scoped collection slugs, tenant consistency, stable enum codes, coherent historical dates, zero-or-one acquisition, coherent multi-row packaging dimensions/void state, one active disposition, immutable import application, media count, and stable job idempotency. Import/export references restrict collection deletion so operation history is not cascade-deleted.
 
 All private queries include owner context, including nested IDs, lists/counts, analytics, jobs, exports, imports, and media grants. UUIDs are not authorisation. Foreign-resource failures do not disclose existence.
 
@@ -199,7 +199,7 @@ Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased backgr
 
 ## 12. Analytics
 
-Derive analytics from canonical records for curated/duplicate current items; sold/exchanged/gifted/lost/archived counts; acquisitions/spending/source distribution; dispositions/proceeds; composition by manufacturer/scale/type/value category/lifecycle/holding role/collection; and current/trending valuations.
+Derive analytics from canonical records for curated/duplicate current items; sold/exchanged/gifted/lost/disposed/archived counts; acquisitions/spending/source distribution; dispositions/proceeds; composition by manufacturer/scale/type/value category/lifecycle/holding role/collection; and current/trending valuations.
 
 Disposed and archived dimensions remain explicit. Soft-deleted items are excluded; archived former items remain in both their lifecycle and archive counts. Monetary totals are separated by currency. Purchase spending includes only purchase acquisitions with amount/currency, sale proceeds include only active sale dispositions with amount/currency, and Wishlist desired prices are not spending.
 

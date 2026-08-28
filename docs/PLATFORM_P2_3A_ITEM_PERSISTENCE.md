@@ -6,6 +6,9 @@ Complete on 2026-08-28. This package closes only P2.3a. P2.3b historical semanti
 remains separate; Packaging cardinality/taxonomy, additional Disposition semantics, item variants,
 catalogue linkage, and collection movement were not implemented.
 
+P2.3b was subsequently completed in `PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`. This historical
+closure record and P2.3a migration behavior remain unchanged.
+
 ## Persistence changes
 
 Alembic revision `20260828_0010` follows `20260828_0009` and has one focused boundary:

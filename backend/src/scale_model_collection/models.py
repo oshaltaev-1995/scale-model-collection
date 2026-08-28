@@ -49,6 +49,7 @@ class LifecycleStatus(StrEnum):
     EXCHANGED = "exchanged"
     GIFTED = "gifted"
     LOST = "lost"
+    DISPOSED = "disposed"
 
 
 class HoldingRole(StrEnum):
@@ -67,6 +68,8 @@ class DispositionKind(StrEnum):
     EXCHANGE = "exchange"
     GIFT = "gift"
     LOST = "lost"
+    DISPOSED = "disposed"
+    OTHER = "other"
 
 
 class CustomEventType(StrEnum):
@@ -296,7 +299,7 @@ class CollectionItem(TimestampMixin, Base):
             ondelete="RESTRICT",
         ),
         CheckConstraint(
-            "lifecycle_status IN ('owned', 'sold', 'exchanged', 'gifted', 'lost')",
+            "lifecycle_status IN ('owned', 'sold', 'exchanged', 'gifted', 'lost', 'disposed')",
             name="ck_collection_items_lifecycle",
         ),
         CheckConstraint(
@@ -500,7 +503,15 @@ class PackagingRecord(TimestampMixin, Base):
             ["collection_items.id", "collection_items.owner_user_id"],
             ondelete="CASCADE",
         ),
-        CheckConstraint("status IN ('present', 'none', 'unknown')", name="ck_packaging_status"),
+        CheckConstraint("presence IN ('present', 'none', 'unknown')", name="ck_packaging_presence"),
+        CheckConstraint("kind IN ('original', 'replacement', 'unknown')", name="ck_packaging_kind"),
+        CheckConstraint(
+            "condition IN ('normal', 'damaged', 'unknown')", name="ck_packaging_condition"
+        ),
+        CheckConstraint(
+            "presence = 'present' OR (kind = 'unknown' AND condition = 'unknown')",
+            name="ck_packaging_dimensions",
+        ),
         CheckConstraint(
             "acquired_precision IS NULL OR acquired_precision IN "
             "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
@@ -523,14 +534,33 @@ class PackagingRecord(TimestampMixin, Base):
         CheckConstraint(
             "currency IS NULL OR currency ~ '^[A-Z]{3}$'", name="ck_packaging_currency"
         ),
+        CheckConstraint(
+            "(voided_at IS NULL AND void_reason IS NULL) OR "
+            "(voided_at IS NOT NULL AND void_reason IS NOT NULL)",
+            name="ck_packaging_void_state",
+        ),
+        Index(
+            "ix_packaging_item_current",
+            "collection_item_id",
+            "acquired_end",
+            "acquired_start",
+            "created_at",
+            postgresql_where=text("voided_at IS NULL"),
+        ),
+        Index(
+            "ix_packaging_owner_item_history",
+            "owner_user_id",
+            "collection_item_id",
+            "created_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
-    collection_item_id: Mapped[UUID] = mapped_column(
-        PGUUID(as_uuid=True), unique=True, nullable=False
-    )
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
-    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    presence: Mapped[str] = mapped_column(String(20), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    condition: Mapped[str] = mapped_column(String(20), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
     acquired_start: Mapped[date | None] = mapped_column(Date)
     acquired_end: Mapped[date | None] = mapped_column(Date)
@@ -541,6 +571,8 @@ class PackagingRecord(TimestampMixin, Base):
     acquisition_price: Mapped[Decimal | None] = mapped_column(Numeric(20, 4))
     currency: Mapped[str | None] = mapped_column(String(3))
     notes: Mapped[str | None] = mapped_column(Text)
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    void_reason: Mapped[str | None] = mapped_column(String(500))
 
 
 class ItemCharacteristicValue(TimestampMixin, Base):
@@ -661,7 +693,8 @@ class Disposition(TimestampMixin, Base):
             ondelete="RESTRICT",
         ),
         CheckConstraint(
-            "kind IN ('sale', 'exchange', 'gift', 'lost')", name="ck_dispositions_kind"
+            "kind IN ('sale', 'exchange', 'gift', 'lost', 'disposed', 'other')",
+            name="ck_dispositions_kind",
         ),
         CheckConstraint(
             "prior_holding_role IN ('collection', 'duplicate')",

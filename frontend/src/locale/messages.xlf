@@ -2761,7 +2761,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="packagingSaveBoundary" datatype="html">
-        <source> Packaging is saved separately from item information. </source>
+        <source> Record a real packaging-state change as a new event. Use Correct only to repair the selected event. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">468,470</context>
@@ -2819,7 +2819,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="savePackaging" datatype="html">
-        <source> Save packaging </source>
+        <source> Save packaging event </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">543,544</context>
@@ -3677,7 +3677,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="packagingSaved" datatype="html">
-        <source>Packaging saved.</source>
+        <source>Packaging history saved.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.ts</context>
           <context context-type="linenumber">735</context>
@@ -5903,6 +5903,23 @@
       <trans-unit id="archivedCollectionDefaultError" datatype="html"><source>An archived collection cannot be the default. Restore it first.</source></trans-unit>
       <trans-unit id="defaultCollectionArchiveError" datatype="html"><source>The default collection cannot be archived. Choose another active default first.</source></trans-unit>
       <trans-unit id="wishlistArchivedTargetReset" datatype="html"><source> The previous target is archived or unavailable. Choose an active collection or leave this undecided; the Wishlist record is unchanged until you save. </source></trans-unit>
+      <trans-unit id="correctingPackaging" datatype="html"><source>Correcting packaging event</source></trans-unit>
+      <trans-unit id="currentPackagingBadge" datatype="html"><source>Current</source></trans-unit>
+      <trans-unit id="disposeAction" datatype="html"><source> Dispose </source></trans-unit>
+      <trans-unit id="dispositionDisposed" datatype="html"><source>Disposed</source></trans-unit>
+      <trans-unit id="dispositionOther" datatype="html"><source>Other disposition</source></trans-unit>
+      <trans-unit id="lifecycleDisposed" datatype="html"><source>Disposed</source></trans-unit>
+      <trans-unit id="otherDispositionAction" datatype="html"><source> Other disposition </source></trans-unit>
+      <trans-unit id="packagingCondition" datatype="html"><source>Packaging condition</source></trans-unit>
+      <trans-unit id="packagingConditionDamaged" datatype="html"><source>Damaged</source></trans-unit>
+      <trans-unit id="packagingConditionNormal" datatype="html"><source>Normal</source></trans-unit>
+      <trans-unit id="packagingHistory" datatype="html"><source>Packaging history</source></trans-unit>
+      <trans-unit id="packagingKind" datatype="html"><source>Kind</source></trans-unit>
+      <trans-unit id="packagingKindOriginal" datatype="html"><source>Original</source></trans-unit>
+      <trans-unit id="packagingKindReplacement" datatype="html"><source>Replacement</source></trans-unit>
+      <trans-unit id="packagingPresence" datatype="html"><source>Presence</source></trans-unit>
+      <trans-unit id="voidPackagingError" datatype="html"><source>Could not void packaging record.</source></trans-unit>
+      <trans-unit id="voidPackagingReason" datatype="html"><source>Why should this packaging record be voided?</source></trans-unit>
     </body>
   </file>
 </xliff>

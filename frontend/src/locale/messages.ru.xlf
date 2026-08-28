@@ -789,6 +789,19 @@
       <trans-unit id="packagingPresence" datatype="html"><source>Presence</source><target state="final">Наличие</target></trans-unit>
       <trans-unit id="voidPackagingError" datatype="html"><source>Could not void packaging record.</source><target state="final">Не удалось аннулировать запись об упаковке.</target></trans-unit>
       <trans-unit id="voidPackagingReason" datatype="html"><source>Why should this packaging record be voided?</source><target state="final">Почему эту запись об упаковке следует аннулировать?</target></trans-unit>
+      <trans-unit id="savingItemStatus" datatype="html"><source>Saving item…</source><target state="final">Сохранение модели…</target></trans-unit>
+      <trans-unit id="quickAddTargetError" datatype="html"><source>Choose an active collection before saving the item.</source><target state="final">Перед сохранением модели выберите активную коллекцию.</target></trans-unit>
+      <trans-unit id="loadingItemEditorData" datatype="html"><source>Loading item editor data…</source><target state="final">Загрузка данных редактора модели…</target></trans-unit>
+      <trans-unit id="itemEditorDataLoadError" datatype="html"><source>Some item details could not be loaded.</source><target state="final">Не удалось загрузить часть сведений о модели.</target></trans-unit>
+      <trans-unit id="retry" datatype="html"><source>Retry</source><target state="final">Повторить</target></trans-unit>
+      <trans-unit id="holdingRoleSaved" datatype="html"><source>Holding role updated.</source><target state="final">Роль хранения изменена.</target></trans-unit>
+      <trans-unit id="holdingRoleSaveError" datatype="html"><source>Could not change the holding role. The item may no longer be owned.</source><target state="final">Не удалось изменить роль хранения. Возможно, модель больше не принадлежит вам.</target></trans-unit>
+      <trans-unit id="moneyAmountValidation" datatype="html"><source>Enter a non-negative amount with no more than four decimal places.</source><target state="final">Введите неотрицательную сумму не более чем с четырьмя знаками после запятой.</target></trans-unit>
+      <trans-unit id="sellerValidation" datatype="html"><source>Check the seller name and its length.</source><target state="final">Проверьте имя продавца и его длину.</target></trans-unit>
+      <trans-unit id="sourceValidation" datatype="html"><source>Check the source and its length.</source><target state="final">Проверьте источник и длину текста.</target></trans-unit>
+      <trans-unit id="packagingDimensionsValidation" datatype="html"><source>Choose a valid packaging presence, kind and condition combination.</source><target state="final">Выберите допустимое сочетание наличия, типа и состояния упаковки.</target></trans-unit>
+      <trans-unit id="conditionValidation" datatype="html"><source>Choose a valid condition.</source><target state="final">Выберите допустимое состояние.</target></trans-unit>
+      <trans-unit id="boundedTextValidation" datatype="html"><source>One or more fields exceed the supported length.</source><target state="final">Одно или несколько полей превышают допустимую длину.</target></trans-unit>
     </body>
   </file>
 </xliff>

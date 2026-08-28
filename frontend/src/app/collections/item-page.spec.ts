@@ -1,9 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CollectionItem, CollectionService, ItemMedia } from '../core/collection.service';
+import {
+  AcquisitionRecord,
+  CharacteristicValue,
+  CollectionItem,
+  CollectionService,
+  ItemMedia,
+  PackagingRecord,
+} from '../core/collection.service';
 import { ItemPage } from './item-page';
 
 const baseItem: CollectionItem = {
@@ -32,6 +39,38 @@ const baseItem: CollectionItem = {
   primary_media_id: 'media-a',
   primary_thumbnail_url: null,
   primary_thumbnail_expires_at: null,
+};
+
+const acquisitionRecord: AcquisitionRecord = {
+  id: 'acquisition-a',
+  collection_item_id: 'item-a',
+  acquisition_type: 'purchase',
+  date: null,
+  seller_name: 'Persisted seller',
+  source: 'Persisted source',
+  price: '12.3400',
+  currency: 'EUR',
+  notes: 'Persisted acquisition notes',
+};
+
+const packagingRecord: PackagingRecord = {
+  id: 'packaging-created',
+  collection_item_id: 'item-a',
+  presence: 'present',
+  kind: 'original',
+  condition: 'normal',
+  description: 'Canonical packaging',
+  acquired_date: null,
+  seller_name: null,
+  source: null,
+  acquisition_price: null,
+  currency: null,
+  notes: null,
+  voided_at: null,
+  void_reason: null,
+  created_at: '2026-08-28T12:00:00Z',
+  updated_at: '2026-08-28T12:00:00Z',
+  is_current: true,
 };
 
 const media: ItemMedia[] = [
@@ -132,6 +171,7 @@ function makeApi(
   withMedia = true,
   withCharacteristics = true,
   withHistory = false,
+  acquisition: AcquisitionRecord | null = null,
 ) {
   return {
     getItem: vi.fn(() => of(item)),
@@ -218,7 +258,7 @@ function makeApi(
       ),
     ),
     getTimeline: vi.fn(() => of([])),
-    getAcquisition: vi.fn(() => of(null)),
+    getAcquisition: vi.fn(() => of(acquisition)),
     listPackaging: vi.fn(() =>
       of(
         withHistory
@@ -272,11 +312,11 @@ function makeApi(
     ),
     listMedia: vi.fn(() => of(withMedia ? media : [])),
     updateItem: vi.fn((_id: string, input: Partial<CollectionItem>) => of({ ...item, ...input })),
-    putValues: vi.fn(() => of([])),
-    putAcquisition: vi.fn(() => of({})),
-    createPackaging: vi.fn(() => of({})),
-    correctPackaging: vi.fn(() => of({})),
-    voidPackaging: vi.fn(() => of({})),
+    putValues: vi.fn(() => of([] as CharacteristicValue[])),
+    putAcquisition: vi.fn(() => of(acquisitionRecord)),
+    createPackaging: vi.fn(() => of(packagingRecord)),
+    correctPackaging: vi.fn(() => of(packagingRecord)),
+    voidPackaging: vi.fn(() => of(packagingRecord)),
     setHoldingRole: vi.fn(() => of({ ...item, holding_role: 'duplicate' })),
     getMediaReadGrant: vi.fn(() =>
       of({
@@ -301,8 +341,11 @@ async function render(
   withMedia = true,
   withCharacteristics = true,
   withHistory = false,
+  acquisition: AcquisitionRecord | null = null,
+  overrides: Record<string, ReturnType<typeof vi.fn>> = {},
 ) {
-  const api = makeApi(item, withMedia, withCharacteristics, withHistory);
+  const api = makeApi(item, withMedia, withCharacteristics, withHistory, acquisition);
+  Object.assign(api, overrides);
   await TestBed.configureTestingModule({
     imports: [ItemPage],
     providers: [
@@ -330,6 +373,49 @@ function click(fixture: ComponentFixture<ItemPage>, text: string): void {
   ) as HTMLButtonElement;
   button.click();
   fixture.detectChanges();
+}
+
+interface EditorHarness {
+  editing: () => boolean;
+  draft: () => CollectionItem | null;
+  acquisitionSeller: string;
+  acquisitionSource: string;
+  acquisitionPrice: string;
+  acquisitionCurrency: string;
+  acquisitionNotes: string;
+  packagingPresence: PackagingRecord['presence'];
+  packagingKind: PackagingRecord['kind'];
+  packagingCondition: PackagingRecord['condition'];
+  packagingDescription: string;
+  packagingNotes: string;
+  packagingEditId: string;
+  acquisitionPending: () => boolean;
+  packagingPending: () => boolean;
+  characteristicsPending: () => boolean;
+  holdingRolePending: () => boolean;
+  acquisitionError: () => string;
+  packagingError: () => string;
+  characteristicsError: () => string;
+  holdingRoleError: () => string;
+  editorDataError: () => boolean;
+  values: () => Record<string, unknown>;
+  item: () => CollectionItem | null;
+  setValue(id: string, value: unknown): void;
+  saveAcquisition(): void;
+  savePackaging(): void;
+  saveCharacteristics(): void;
+  saveOverview(): void;
+  cancelAcquisitionEdit(): void;
+  cancelPackagingEdit(): void;
+  cancelCharacteristicsEdit(): void;
+  startEdit(): void;
+  cancelEdit(): void;
+  retryEditorData(): void;
+  move(): void;
+}
+
+function editor(fixture: ComponentFixture<ItemPage>): EditorHarness {
+  return fixture.componentInstance as unknown as EditorHarness;
 }
 
 describe('ItemPage collector view and edit modes', () => {
@@ -374,7 +460,7 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(baseItem.name);
   });
 
-  it('serializes a valid year intent to canonical API boundaries and returns to View mode', async () => {
+  it('serializes a valid year intent to canonical API boundaries and keeps editing', async () => {
     const { fixture, api } = await render();
     click(fixture, 'Edit');
     (fixture.componentInstance as unknown as { productionPrecision: string }).productionPrecision =
@@ -392,7 +478,188 @@ describe('ItemPage collector view and edit modes', () => {
       precision: 'year',
       display_text: '1978',
     });
-    expect(fixture.nativeElement.querySelector('input[name="name"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('input[name="name"]')).not.toBeNull();
+  });
+
+  it('keeps supporting drafts isolated and adopts authoritative section responses', async () => {
+    const normalizedValues = [{ definition_id: 'definition-a', value: 'Die-cast metal' }];
+    const authoritativeAcquisition = {
+      ...acquisitionRecord,
+      seller_name: 'Canonical seller',
+      currency: 'EUR',
+    };
+    const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
+    api.putValues.mockReturnValueOnce(of(normalizedValues));
+    api.putAcquisition.mockReturnValueOnce(of(authoritativeAcquisition));
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+
+    page.acquisitionSeller = 'Unsaved acquisition seller';
+    page.packagingPresence = 'present';
+    page.packagingKind = 'original';
+    page.packagingCondition = 'normal';
+    page.packagingDescription = 'New packaging draft';
+    page.savePackaging();
+    expect(page.acquisitionSeller).toBe('Unsaved acquisition seller');
+    expect(api.getAcquisition).toHaveBeenCalledTimes(1);
+
+    page.packagingNotes = 'Unsaved packaging notes';
+    page.acquisitionSeller = 'Submitted seller';
+    page.saveAcquisition();
+    expect(page.acquisitionSeller).toBe('Canonical seller');
+    expect(page.packagingNotes).toBe('Unsaved packaging notes');
+
+    page.acquisitionNotes = 'Another unsaved acquisition change';
+    page.packagingNotes = 'Another unsaved packaging change';
+    page.setValue('definition-a', 'Submitted material');
+    page.saveCharacteristics();
+    expect(page.values()['definition-a']).toBe('Die-cast metal');
+    expect(page.acquisitionNotes).toBe('Another unsaved acquisition change');
+    expect(page.packagingNotes).toBe('Another unsaved packaging change');
+  });
+
+  it('keeps the editor and supporting drafts open after an Overview save', async () => {
+    const { fixture, api } = await render(baseItem, true, true, false, acquisitionRecord);
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+    page.acquisitionSeller = 'Unsaved acquisition seller';
+    page.packagingNotes = 'Unsaved packaging notes';
+    page.setValue('definition-a', 'Unsaved characteristic');
+    page.draft()!.name = 'Updated overview name';
+
+    page.saveOverview();
+
+    expect(api.updateItem).toHaveBeenCalledTimes(1);
+    expect(page.editing()).toBe(true);
+    expect(page.draft()?.name).toBe('Updated overview name');
+    expect(page.acquisitionSeller).toBe('Unsaved acquisition seller');
+    expect(page.packagingNotes).toBe('Unsaved packaging notes');
+    expect(page.values()['definition-a']).toBe('Unsaved characteristic');
+  });
+
+  it('cancels each supporting draft back to authoritative state and does not revive it', async () => {
+    const { fixture } = await render(baseItem, true, true, false, acquisitionRecord);
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+
+    page.acquisitionSeller = 'Discard acquisition';
+    page.cancelAcquisitionEdit();
+    expect(page.acquisitionSeller).toBe('Persisted seller');
+
+    page.packagingPresence = 'present';
+    page.packagingKind = 'replacement';
+    page.packagingDescription = 'Discard packaging';
+    page.cancelPackagingEdit();
+    expect(page.packagingPresence).toBe('unknown');
+    expect(page.packagingKind).toBe('unknown');
+    expect(page.packagingDescription).toBe('');
+
+    page.setValue('definition-a', 'Discard characteristic');
+    page.cancelCharacteristicsEdit();
+    expect(page.values()['definition-a']).toBe('Metal');
+
+    page.acquisitionSeller = 'Discard on close';
+    page.packagingNotes = 'Discard on close';
+    page.setValue('definition-a', 'Discard on close');
+    page.cancelEdit();
+    page.startEdit();
+    expect(page.acquisitionSeller).toBe('Persisted seller');
+    expect(page.packagingNotes).toBe('');
+    expect(page.values()['definition-a']).toBe('Metal');
+  });
+
+  it('prevents duplicate supporting saves and preserves failed drafts for retry', async () => {
+    const acquisitionPending = new Subject<AcquisitionRecord>();
+    const packagingPending = new Subject<PackagingRecord>();
+    const { fixture, api } = await render();
+    api.putAcquisition.mockReturnValueOnce(acquisitionPending.asObservable());
+    api.createPackaging.mockReturnValueOnce(packagingPending.asObservable());
+    click(fixture, 'Edit');
+    const page = editor(fixture);
+
+    page.acquisitionSeller = 'Retry seller';
+    page.saveAcquisition();
+    page.saveAcquisition();
+    expect(api.putAcquisition).toHaveBeenCalledTimes(1);
+    expect(page.acquisitionPending()).toBe(true);
+    acquisitionPending.error(new Error('synthetic acquisition failure'));
+    expect(page.acquisitionPending()).toBe(false);
+    expect(page.acquisitionSeller).toBe('Retry seller');
+    expect(page.acquisitionError()).toBe('Could not save acquisition.');
+
+    page.packagingPresence = 'present';
+    page.packagingKind = 'replacement';
+    page.packagingCondition = 'damaged';
+    page.packagingNotes = 'Retry packaging';
+    page.savePackaging();
+    page.savePackaging();
+    expect(api.createPackaging).toHaveBeenCalledTimes(1);
+    expect(page.packagingPending()).toBe(true);
+    packagingPending.error(new Error('synthetic packaging failure'));
+    expect(page.packagingPending()).toBe(false);
+    expect(page.packagingNotes).toBe('Retry packaging');
+    expect(page.packagingError()).toBe('Could not save packaging.');
+  });
+
+  it('shows failed editor-data loading and recovers without inventing values', async () => {
+    const getValues = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('synthetic metadata failure')))
+      .mockReturnValueOnce(of([{ definition_id: 'definition-a', value: 'Recovered' }]));
+    const { fixture } = await render(baseItem, true, true, false, null, { getValues });
+    const page = editor(fixture);
+    fixture.detectChanges();
+    expect(page.editorDataError()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Some item details could not be loaded.');
+
+    page.retryEditorData();
+    fixture.detectChanges();
+    expect(page.editorDataError()).toBe(false);
+    expect(page.values()['definition-a']).toBe('Recovered');
+  });
+
+  it('uses local pending and error state for the stable-id holding-role command', async () => {
+    const pending = new Subject<CollectionItem>();
+    const { fixture, api } = await render();
+    api.setHoldingRole.mockReturnValueOnce(pending.asObservable());
+    const page = editor(fixture);
+
+    page.move();
+    page.move();
+    expect(api.setHoldingRole).toHaveBeenCalledTimes(1);
+    expect(page.holdingRolePending()).toBe(true);
+    pending.next({ ...baseItem, holding_role: 'duplicate' });
+    pending.complete();
+    expect(page.holdingRolePending()).toBe(false);
+    expect(page.item()?.id).toBe('item-a');
+    expect(page.item()?.holding_role).toBe('duplicate');
+
+    api.setHoldingRole.mockReturnValueOnce(
+      throwError(() => new Error('synthetic lifecycle conflict')),
+    );
+    page.move();
+    expect(page.holdingRoleError()).toContain('Could not change the holding role.');
+    expect(page.item()?.holding_role).toBe('duplicate');
+  });
+
+  it('aligns practical bounded inputs with the current item API contract', async () => {
+    const { fixture } = await render();
+    click(fixture, 'Edit');
+    expect(
+      (fixture.nativeElement.querySelector('input[name="manufacturer"]') as HTMLInputElement)
+        .maxLength,
+    ).toBe(160);
+    expect(
+      (fixture.nativeElement.querySelector('input[name="scale"]') as HTMLInputElement).maxLength,
+    ).toBe(32);
+    expect(
+      (fixture.nativeElement.querySelector('textarea[name="privateNotes"]') as HTMLTextAreaElement)
+        .maxLength,
+    ).toBe(100000);
+    expect(
+      (fixture.nativeElement.querySelector('input[name="acquisitionCurrency"]') as HTMLInputElement)
+        .pattern,
+    ).toBe('[A-Za-z]{3}');
   });
 });
 

@@ -226,6 +226,11 @@ Catalogue linkage remain deferred and were not pulled into either package.
 Reconcile existing Quick Add and detailed edit workflows; close only demonstrated usability or
 contract gaps while keeping common collector input restrained.
 
+Status: complete. Quick Add remains a Collection-and-name-only capture flow, while the detailed
+editor now isolates Overview, Acquisition, Packaging, and characteristic drafts and adopts each
+mutation's authoritative response without refreshing unrelated unsaved input. The frontend-only
+completion and verification boundary are recorded in `PLATFORM_P2_4_ITEM_CREATE_EDIT_UX.md`.
+
 ## P2.5 — Item detail/history timeline
 
 Reconcile the existing detail view and authoritative assembled timeline across acquisition,

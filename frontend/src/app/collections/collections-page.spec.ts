@@ -1,10 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CollectionService, CollectionSummary } from '../core/collection.service';
+import { CollectionItem, CollectionService, CollectionSummary } from '../core/collection.service';
 import { CollectionsPage } from './collections-page';
 
 const timestamps = {
@@ -31,15 +31,49 @@ function collection(
   };
 }
 
+function createdItem(id = 'item-created'): CollectionItem {
+  return {
+    id,
+    collection_id: 'default',
+    name: 'New model',
+    lifecycle_status: 'owned',
+    holding_role: 'collection',
+    vehicle_type: null,
+    prototype_brand: null,
+    prototype_model: null,
+    model_manufacturer: null,
+    model_number: null,
+    article_number: null,
+    series: null,
+    scale: null,
+    colour: null,
+    production_date: null,
+    condition: null,
+    category_id: null,
+    description: null,
+    private_notes: null,
+    archived_at: null,
+    deleted_at: null,
+    purge_after: null,
+    primary_media_id: null,
+    primary_thumbnail_url: null,
+    primary_thumbnail_expires_at: null,
+  };
+}
+
 interface PageHarness {
   selectedId: () => string;
   collectionMutation: () => string | null;
   defaultInvariantViolation: () => boolean;
   status: () => string;
   error: () => string;
+  quickAddError: () => string;
+  quickAddPending: () => boolean;
+  showQuickAdd: () => boolean;
   showCollectionForm: () => boolean;
   showSettings: () => boolean;
   newCollectionName: string;
+  newItemName: string;
   newCollectionDescription: string;
   collectionEditName: string;
   collectionEditDescription: string;
@@ -47,6 +81,9 @@ interface PageHarness {
   loadCollections(preferredId?: string): void;
   selectCollection(id: string): void;
   createCollection(): void;
+  createItem(): void;
+  openQuickAdd(): void;
+  closeQuickAdd(): void;
   saveCollection(): void;
   setDefault(): void;
   archiveCollection(): void;
@@ -66,6 +103,7 @@ describe('CollectionsPage collection management', () => {
     listCategories: ReturnType<typeof vi.fn>;
     listDefinitions: ReturnType<typeof vi.fn>;
     createCollection: ReturnType<typeof vi.fn>;
+    createItem: ReturnType<typeof vi.fn>;
     updateCollection: ReturnType<typeof vi.fn>;
     setDefault: ReturnType<typeof vi.fn>;
     archiveCollection: ReturnType<typeof vi.fn>;
@@ -85,6 +123,7 @@ describe('CollectionsPage collection management', () => {
       listCategories: vi.fn(() => of([])),
       listDefinitions: vi.fn(() => of([])),
       createCollection: vi.fn(() => of(rows[1])),
+      createItem: vi.fn(() => of(createdItem())),
       updateCollection: vi.fn(() => of(rows[1])),
       setDefault: vi.fn(() => of(rows[1])),
       archiveCollection: vi.fn(() => of(rows[1])),
@@ -288,6 +327,97 @@ describe('CollectionsPage collection management', () => {
     const targetOptions = fixture.nativeElement.querySelectorAll('#quick-collection option');
     expect(managementOptions.length).toBe(3);
     expect(targetOptions.length).toBe(2);
+  });
+
+  it('submits Quick Add once, keeps its local pending state, and navigates with the returned item id', () => {
+    const pending = new Subject<CollectionItem>();
+    api.createItem.mockReturnValueOnce(pending.asObservable());
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    page.openQuickAdd();
+    page.newItemName = '  New model  ';
+
+    page.createItem();
+    page.createItem();
+
+    expect(api.createItem).toHaveBeenCalledTimes(1);
+    expect(api.createItem).toHaveBeenCalledWith('default', 'New model');
+    expect(page.quickAddPending()).toBe(true);
+    expect(page.showQuickAdd()).toBe(true);
+
+    pending.next(createdItem('authoritative-id'));
+    pending.complete();
+
+    expect(page.quickAddPending()).toBe(false);
+    expect(page.newItemName).toBe('');
+    expect(page.showQuickAdd()).toBe(false);
+    expect(navigate).toHaveBeenCalledWith(['/items', 'authoritative-id']);
+  });
+
+  it('keeps a failed Quick Add draft and visible dialog error, then clears it for a successful retry', () => {
+    api.createItem
+      .mockReturnValueOnce(throwError(() => new Error('synthetic create failure')))
+      .mockReturnValueOnce(of(createdItem('retry-id')));
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    page.openQuickAdd();
+    page.newItemName = 'Retry model';
+
+    page.createItem();
+    fixture.detectChanges();
+
+    expect(page.newItemName).toBe('Retry model');
+    expect(page.showQuickAdd()).toBe(true);
+    expect(page.quickAddError()).toBe('Could not save the item.');
+    expect(fixture.nativeElement.querySelector('.quick-add [role="alert"]').textContent).toContain(
+      'Could not save the item.',
+    );
+
+    page.createItem();
+    expect(page.quickAddError()).toBe('');
+    expect(page.showQuickAdd()).toBe(false);
+  });
+
+  it('focuses and contains Quick Add, closes on Escape, and returns focus to its trigger', async () => {
+    const trigger = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Quick Add',
+    ) as HTMLButtonElement;
+    page.newItemName = 'Focus model';
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const dialog = fixture.nativeElement.querySelector('.quick-add') as HTMLElement;
+    const close = dialog.querySelector('.close') as HTMLButtonElement;
+    const name = dialog.querySelector('#quick-name') as HTMLInputElement;
+    const submit = dialog.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(document.activeElement).toBe(name);
+
+    close.focus();
+    dialog.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(submit);
+    submit.focus();
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(close);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(page.showQuickAdd()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('does not invent a Quick Add target when the default invariant is malformed', () => {
+    rows = rows.map((row) => ({ ...row, is_default: false }));
+    page.loadCollections();
+    page.openQuickAdd();
+    page.newItemName = 'No target';
+
+    page.createItem();
+
+    expect(api.createItem).not.toHaveBeenCalled();
+    expect(page.quickAddError()).toBe('Choose an active collection before saving the item.');
   });
 
   it('announces initial loading and keeps settings unavailable without a selected collection', async () => {

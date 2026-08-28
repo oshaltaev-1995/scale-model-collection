@@ -8,6 +8,19 @@
     @if (error()) {
       <p class="flash error" role="alert">{{ error() }}</p>
     }
+    @if (holdingRoleError()) {
+      <p class="flash error" role="alert">{{ holdingRoleError() }}</p>
+    }
+    @if (editorDataLoading()) {
+      <p class="operation-status" role="status" i18n="@@loadingItemEditorData">
+        Loading item editor data…
+      </p>
+    } @else if (editorDataError()) {
+      <div class="flash error" role="alert">
+        <span i18n="@@itemEditorDataLoadError">Some item details could not be loaded.</span>
+        <button type="button" (click)="retryEditorData()" i18n="@@retry">Retry</button>
+      </div>
+    }
 
     <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
       <div class="hero-gallery">
@@ -143,7 +156,13 @@
         </dl>
         <div class="item-actions">
           @if (!current.deleted_at) {
-            <button class="primary" type="button" (click)="startEdit()" i18n="@@editItemAction">
+            <button
+              class="primary"
+              type="button"
+              (click)="startEdit()"
+              [disabled]="editorDataLoading() || editorDataError()"
+              i18n="@@editItemAction"
+            >
               Edit
             </button>
             <div class="action-menu">
@@ -169,7 +188,13 @@
                     Add event
                   </button>
                   @if (current.lifecycle_status === 'owned') {
-                    <button role="menuitem" type="button" (click)="move()">
+                    <button
+                      role="menuitem"
+                      type="button"
+                      (click)="move()"
+                      [disabled]="holdingRolePending()"
+                      [attr.aria-busy]="holdingRolePending()"
+                    >
                       {{ moveLabel() }}
                     </button>
                     <button
@@ -298,7 +323,7 @@
             </div>
             <button type="button" (click)="cancelEdit()" i18n="@@cancel">Cancel</button>
           </div>
-          <form class="panel stack-form" (ngSubmit)="saveOverview()">
+          <form class="panel stack-form" (ngSubmit)="saveOverview()" [attr.aria-busy]="saving()">
             <h3 i18n="@@basicInformation">Basic information</h3>
             <div class="fields">
               <label
@@ -307,23 +332,30 @@
               /></label>
               <label
                 ><span i18n="@@modelManufacturer">Model manufacturer</span
-                ><input name="manufacturer" [(ngModel)]="editable.model_manufacturer"
+                ><input
+                  name="manufacturer"
+                  [(ngModel)]="editable.model_manufacturer"
+                  maxlength="160"
               /></label>
               <label
                 ><span i18n="@@modelNumber">Model number</span
-                ><input name="modelNumber" [(ngModel)]="editable.model_number"
+                ><input name="modelNumber" [(ngModel)]="editable.model_number" maxlength="100"
               /></label>
               <label
                 ><span i18n="@@itemScale">Scale</span
-                ><input name="scale" [(ngModel)]="editable.scale" placeholder="1:43, H0, N…"
+                ><input
+                  name="scale"
+                  [(ngModel)]="editable.scale"
+                  maxlength="32"
+                  placeholder="1:43, H0, N…"
               /></label>
               <label
                 ><span i18n="@@colour">Colour</span
-                ><input name="colour" [(ngModel)]="editable.colour"
+                ><input name="colour" [(ngModel)]="editable.colour" maxlength="100"
               /></label>
               <label
                 ><span i18n="@@articleNumber">Article number</span
-                ><input name="articleNumber" [(ngModel)]="editable.article_number"
+                ><input name="articleNumber" [(ngModel)]="editable.article_number" maxlength="100"
               /></label>
               <label
                 ><span i18n="@@itemCondition">Condition</span
@@ -381,7 +413,10 @@
                 @if (productionPrecision === 'approximate' || productionPrecision === 'range') {
                   <label
                     ><span i18n="@@displayText">Display text</span
-                    ><input name="productionDisplay" [(ngModel)]="productionDisplay"
+                    ><input
+                      name="productionDisplay"
+                      [(ngModel)]="productionDisplay"
+                      maxlength="160"
                   /></label>
                 }
               </div>
@@ -400,6 +435,7 @@
                   ><textarea
                     name="description"
                     [(ngModel)]="editable.description"
+                    maxlength="50000"
                     rows="4"
                   ></textarea>
                 </label>
@@ -408,6 +444,7 @@
                   ><textarea
                     name="privateNotes"
                     [(ngModel)]="editable.private_notes"
+                    maxlength="100000"
                     rows="5"
                   ></textarea>
                 </label>
@@ -421,16 +458,22 @@
               <div class="fields">
                 <label
                   ><span i18n="@@prototypeBrand">Prototype brand</span
-                  ><input name="prototypeBrand" [(ngModel)]="editable.prototype_brand" /></label
+                  ><input
+                    name="prototypeBrand"
+                    [(ngModel)]="editable.prototype_brand"
+                    maxlength="160" /></label
                 ><label
                   ><span i18n="@@prototypeModel">Prototype model</span
-                  ><input name="prototypeModel" [(ngModel)]="editable.prototype_model" /></label
+                  ><input
+                    name="prototypeModel"
+                    [(ngModel)]="editable.prototype_model"
+                    maxlength="200" /></label
                 ><label
                   ><span i18n="@@series">Series</span
-                  ><input name="series" [(ngModel)]="editable.series" /></label
+                  ><input name="series" [(ngModel)]="editable.series" maxlength="160" /></label
                 ><label
                   ><span i18n="@@vehicleType">Vehicle type</span
-                  ><input name="vehicleType" [(ngModel)]="editable.vehicle_type"
+                  ><input name="vehicleType" [(ngModel)]="editable.vehicle_type" maxlength="100"
                 /></label>
               </div>
             </details>
@@ -452,11 +495,18 @@
                 <span i18n="@@acquisitionTitle">Acquisition</span>
                 <small i18n="@@savedSeparately">Saved separately</small>
               </summary>
-              <form class="panel stack-form" (ngSubmit)="saveAcquisition()">
+              <form
+                class="panel stack-form"
+                (ngSubmit)="saveAcquisition()"
+                [attr.aria-busy]="acquisitionPending()"
+              >
                 <h3 class="sr-only" i18n="@@acquisitionTitle">Acquisition</h3>
                 <p class="section-boundary" i18n="@@acquisitionSaveBoundary">
                   Acquisition is saved separately from item information.
                 </p>
+                @if (acquisitionError()) {
+                  <p class="flash error" role="alert">{{ acquisitionError() }}</p>
+                }
                 <label
                   ><span i18n="@@acquisitionType">Type</span
                   ><select name="acquisitionType" [(ngModel)]="acquisitionType">
@@ -498,7 +548,10 @@
                     ) {
                       <label
                         ><span i18n="@@displayText">Display text</span
-                        ><input name="acquisitionDisplay" [(ngModel)]="acquisitionDisplay"
+                        ><input
+                          name="acquisitionDisplay"
+                          [(ngModel)]="acquisitionDisplay"
+                          maxlength="160"
                       /></label>
                     }
                   </div>
@@ -506,10 +559,16 @@
                 <div class="fields">
                   <label
                     ><span i18n="@@seller">Seller</span
-                    ><input name="acquisitionSeller" [(ngModel)]="acquisitionSeller" /></label
+                    ><input
+                      name="acquisitionSeller"
+                      [(ngModel)]="acquisitionSeller"
+                      maxlength="200" /></label
                   ><label
                     ><span i18n="@@source">Source</span
-                    ><input name="acquisitionSource" [(ngModel)]="acquisitionSource"
+                    ><input
+                      name="acquisitionSource"
+                      [(ngModel)]="acquisitionSource"
+                      maxlength="300"
                   /></label>
                 </div>
                 <div class="money">
@@ -523,7 +582,9 @@
                     ><span i18n="@@currency">Currency</span
                     ><input
                       name="acquisitionCurrency"
+                      minlength="3"
                       maxlength="3"
+                      pattern="[A-Za-z]{3}"
                       [(ngModel)]="acquisitionCurrency"
                   /></label>
                 </div>
@@ -531,16 +592,28 @@
                   ><span i18n="@@notes">Notes</span
                   ><textarea
                     name="acquisitionNotes"
+                    maxlength="50000"
                     [(ngModel)]="acquisitionNotes"
-                  ></textarea></label
-                ><button
-                  class="primary"
-                  type="submit"
-                  [disabled]="saving()"
-                  i18n="@@saveAcquisition"
-                >
-                  Save acquisition
-                </button>
+                  ></textarea>
+                </label>
+                <div class="record-actions">
+                  <button
+                    class="primary"
+                    type="submit"
+                    [disabled]="acquisitionPending()"
+                    i18n="@@saveAcquisition"
+                  >
+                    Save acquisition
+                  </button>
+                  <button
+                    type="button"
+                    (click)="cancelAcquisitionEdit()"
+                    [disabled]="acquisitionPending()"
+                    i18n="@@cancel"
+                  >
+                    Cancel
+                  </button>
+                </div>
               </form>
             </details>
             <details class="edit-disclosure" [open]="packagingEditId !== ''">
@@ -548,7 +621,11 @@
                 <span i18n="@@packagingTitle">Packaging</span>
                 <small i18n="@@savedSeparately">Saved separately</small>
               </summary>
-              <form class="panel stack-form" (ngSubmit)="savePackaging()">
+              <form
+                class="panel stack-form"
+                (ngSubmit)="savePackaging()"
+                [attr.aria-busy]="packagingPending()"
+              >
                 <h3 class="sr-only" i18n="@@packagingTitle">Packaging</h3>
                 <p class="section-boundary" i18n="@@packagingSaveBoundary">
                   Record a real packaging-state change as a new event. Use Correct only to repair
@@ -556,6 +633,9 @@
                 </p>
                 @if (packagingEditId) {
                   <p class="badge" i18n="@@correctingPackaging">Correcting packaging event</p>
+                }
+                @if (packagingError()) {
+                  <p class="flash error" role="alert">{{ packagingError() }}</p>
                 }
                 <label
                   ><span i18n="@@packagingPresence">Presence</span
@@ -590,6 +670,7 @@
                   ><span i18n="@@description">Description</span
                   ><textarea
                     name="packagingDescription"
+                    maxlength="50000"
                     [(ngModel)]="packagingDescription"
                   ></textarea>
                 </label>
@@ -622,7 +703,10 @@
                     @if (packagingPrecision === 'range' || packagingPrecision === 'approximate') {
                       <label
                         ><span i18n="@@displayText">Display text</span
-                        ><input name="packagingDisplay" [(ngModel)]="packagingDisplay"
+                        ><input
+                          name="packagingDisplay"
+                          [(ngModel)]="packagingDisplay"
+                          maxlength="160"
                       /></label>
                     }
                   </div>
@@ -630,10 +714,13 @@
                 <div class="fields">
                   <label
                     ><span i18n="@@seller">Seller</span
-                    ><input name="packagingSeller" [(ngModel)]="packagingSeller" /></label
+                    ><input
+                      name="packagingSeller"
+                      [(ngModel)]="packagingSeller"
+                      maxlength="200" /></label
                   ><label
                     ><span i18n="@@source">Source</span
-                    ><input name="packagingSource" [(ngModel)]="packagingSource"
+                    ><input name="packagingSource" [(ngModel)]="packagingSource" maxlength="300"
                   /></label>
                 </div>
                 <div class="money">
@@ -645,27 +732,39 @@
                       [(ngModel)]="packagingPrice" /></label
                   ><label
                     ><span i18n="@@currency">Currency</span
-                    ><input name="packagingCurrency" maxlength="3" [(ngModel)]="packagingCurrency"
+                    ><input
+                      name="packagingCurrency"
+                      minlength="3"
+                      maxlength="3"
+                      pattern="[A-Za-z]{3}"
+                      [(ngModel)]="packagingCurrency"
                   /></label>
                 </div>
                 <label
                   ><span i18n="@@notes">Notes</span
-                  ><textarea name="packagingNotes" [(ngModel)]="packagingNotes"></textarea>
+                  ><textarea
+                    name="packagingNotes"
+                    maxlength="50000"
+                    [(ngModel)]="packagingNotes"
+                  ></textarea>
                 </label>
                 <div class="record-actions">
                   <button
                     class="primary"
                     type="submit"
-                    [disabled]="saving()"
+                    [disabled]="packagingPending()"
                     i18n="@@savePackaging"
                   >
                     Save packaging event
                   </button>
-                  @if (packagingEditId) {
-                    <button type="button" (click)="cancelPackagingCorrection()" i18n="@@cancel">
-                      Cancel
-                    </button>
-                  }
+                  <button
+                    type="button"
+                    (click)="cancelPackagingEdit()"
+                    [disabled]="packagingPending()"
+                    i18n="@@cancel"
+                  >
+                    Cancel
+                  </button>
                 </div>
               </form>
             </details>
@@ -676,8 +775,15 @@
                 <span i18n="@@itemCharacteristicsTitle">Characteristics</span>
                 <small i18n="@@optionalSection">Optional section</small>
               </summary>
-              <form class="panel stack-form" (ngSubmit)="saveCharacteristics()">
+              <form
+                class="panel stack-form"
+                (ngSubmit)="saveCharacteristics()"
+                [attr.aria-busy]="characteristicsPending()"
+              >
                 <h3 class="sr-only" i18n="@@itemCharacteristicsTitle">Characteristics</h3>
+                @if (characteristicsError()) {
+                  <p class="flash error" role="alert">{{ characteristicsError() }}</p>
+                }
                 <div class="fields">
                   @for (definition of definitions(); track definition.id) {
                     @if (definition.is_active) {
@@ -753,14 +859,24 @@
                     }
                   }
                 </div>
-                <button
-                  class="primary"
-                  type="submit"
-                  [disabled]="saving()"
-                  i18n="@@saveCharacteristics"
-                >
-                  Save characteristics
-                </button>
+                <div class="record-actions">
+                  <button
+                    class="primary"
+                    type="submit"
+                    [disabled]="characteristicsPending()"
+                    i18n="@@saveCharacteristics"
+                  >
+                    Save characteristics
+                  </button>
+                  <button
+                    type="button"
+                    (click)="cancelCharacteristicsEdit()"
+                    [disabled]="characteristicsPending()"
+                    i18n="@@cancel"
+                  >
+                    Cancel
+                  </button>
+                </div>
               </form>
             </details>
           }

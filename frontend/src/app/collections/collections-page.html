@@ -11,7 +11,7 @@
       class="primary"
       type="button"
       [disabled]="!selected() || !!selected()?.archived_at"
-      (click)="showQuickAdd.set(true)"
+      (click)="openQuickAdd()"
       i18n="@@quickAdd"
     >
       Quick Add
@@ -768,15 +768,23 @@
   <button
     class="scrim"
     type="button"
-    (click)="showQuickAdd.set(false)"
+    (click)="closeQuickAdd()"
     aria-label="Close"
     i18n-aria-label="@@close"
   ></button>
-  <aside class="quick-add" role="dialog" aria-modal="true" aria-labelledby="quick-title">
+  <aside
+    appDialogFocus
+    class="quick-add"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quick-title"
+    [attr.aria-busy]="quickAddPending()"
+  >
     <button
       class="close"
       type="button"
-      (click)="showQuickAdd.set(false)"
+      (click)="closeQuickAdd()"
+      [disabled]="quickAddPending()"
       aria-label="Close"
       i18n-aria-label="@@close"
     >
@@ -785,6 +793,9 @@
     <p class="eyebrow" i18n="@@quickEyebrow">Fast mobile capture</p>
     <h2 id="quick-title" i18n="@@quickTitle">Add an item</h2>
     <p i18n="@@quickHelp">Only the collection and item name are required.</p>
+    @if (quickAddError()) {
+      <p class="alert" role="alert">{{ quickAddError() }}</p>
+    }
     <form class="stack-form" (ngSubmit)="createItem()">
       <label for="quick-collection" i18n="@@targetCollection">Target collection</label>
       <select
@@ -792,20 +803,39 @@
         name="quickCollection"
         [ngModel]="selectedId()"
         (ngModelChange)="selectCollection($event)"
+        [disabled]="quickAddPending() || collectionsLoading()"
       >
         @for (collection of activeCollections(); track collection.id) {
           <option [value]="collection.id">{{ collection.name }}</option>
         }
       </select>
       <label for="quick-name" i18n="@@quickItemName">Item name</label>
-      <input id="quick-name" name="quickName" [(ngModel)]="newItemName" maxlength="240" required />
+      <input
+        data-dialog-initial-focus
+        id="quick-name"
+        name="quickName"
+        [(ngModel)]="newItemName"
+        maxlength="240"
+        required
+        [disabled]="quickAddPending()"
+        [attr.aria-invalid]="quickAddError() ? 'true' : null"
+      />
       <button
         class="primary"
         type="submit"
-        [disabled]="!newItemName.trim() || loading() || !!selected()?.archived_at"
-        i18n="@@saveAndContinue"
+        [disabled]="
+          !newItemName.trim() ||
+          quickAddPending() ||
+          collectionsLoading() ||
+          !activeCollections().length ||
+          !!selected()?.archived_at
+        "
       >
-        Save and add details
+        @if (quickAddPending()) {
+          <span i18n="@@savingItemStatus">Saving item…</span>
+        } @else {
+          <span i18n="@@saveAndContinue">Save and add details</span>
+        }
       </button>
     </form>
   </aside>

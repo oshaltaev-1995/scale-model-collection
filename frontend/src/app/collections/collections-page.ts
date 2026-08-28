@@ -1,5 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -15,9 +23,10 @@ import {
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { colourSwatch } from '../ui/colour-swatch';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [DialogFocusDirective, FormsModule, RouterLink],
   selector: 'app-collections-page',
   templateUrl: './collections-page.html',
 })
@@ -56,6 +65,8 @@ export class CollectionsPage implements OnInit {
   protected readonly status = signal('');
   protected readonly defaultInvariantViolation = signal(false);
   protected readonly showQuickAdd = signal(false);
+  protected readonly quickAddPending = signal(false);
+  protected readonly quickAddError = signal('');
   protected readonly showCollectionForm = signal(false);
   protected readonly showSettings = signal(false);
   protected newItemName = '';
@@ -94,6 +105,22 @@ export class CollectionsPage implements OnInit {
 
   protected activeCollections(): CollectionSummary[] {
     return activeCollectionChoices(this.collections());
+  }
+
+  protected openQuickAdd(): void {
+    this.quickAddError.set('');
+    this.showQuickAdd.set(true);
+  }
+
+  protected closeQuickAdd(): void {
+    if (this.quickAddPending()) return;
+    this.quickAddError.set('');
+    this.showQuickAdd.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeQuickAddFromKeyboard(): void {
+    if (this.showQuickAdd()) this.closeQuickAdd();
   }
 
   protected archivedCollectionLabel(): string {
@@ -212,25 +239,30 @@ export class CollectionsPage implements OnInit {
 
   protected createItem(): void {
     const name = this.newItemName.trim();
-    if (!name || !this.selectedId()) return;
-    if (this.selected()?.archived_at) {
-      this.error.set(
-        $localize`:@@archivedCollectionTargetError:Archived collections cannot receive new items. Restore the collection first.`,
+    if (!name || this.quickAddPending()) return;
+    const target = this.activeCollections().find(
+      (collection) => collection.id === this.selectedId(),
+    );
+    if (!target) {
+      this.quickAddError.set(
+        $localize`:@@quickAddTargetError:Choose an active collection before saving the item.`,
       );
       return;
     }
-    this.loading.set(true);
+    this.quickAddError.set('');
+    this.quickAddPending.set(true);
     this.api
-      .createItem(this.selectedId(), name)
-      .pipe(finalize(() => this.loading.set(false)))
+      .createItem(target.id, name)
+      .pipe(finalize(() => this.quickAddPending.set(false)))
       .subscribe({
         next: (item) => {
           this.newItemName = '';
+          this.quickAddError.set('');
           this.showQuickAdd.set(false);
-          this.loadCollections(this.selectedId());
+          this.loadCollections(target.id);
           void this.router.navigate(['/items', item.id]);
         },
-        error: () => this.error.set($localize`:@@itemCreateError:Could not save the item.`),
+        error: () => this.quickAddError.set($localize`:@@itemCreateError:Could not save the item.`),
       });
   }
 

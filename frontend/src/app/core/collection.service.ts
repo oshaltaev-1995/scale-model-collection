@@ -32,12 +32,17 @@ export interface HistoricalDate {
   display_text: string | null;
 }
 
+export type LifecycleStatus = 'owned' | 'sold' | 'exchanged' | 'gifted' | 'lost' | 'disposed';
+export type HoldingRole = 'collection' | 'duplicate';
+export type ConditionValue =
+  'mint' | 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'unknown' | 'other';
+
 export interface CollectionItem {
   id: string;
   collection_id: string;
   name: string;
-  lifecycle_status: string;
-  holding_role: 'collection' | 'duplicate';
+  lifecycle_status: LifecycleStatus;
+  holding_role: HoldingRole;
   vehicle_type: string | null;
   prototype_brand: string | null;
   prototype_model: string | null;
@@ -48,7 +53,7 @@ export interface CollectionItem {
   scale: string | null;
   colour: string | null;
   production_date: HistoricalDate | null;
-  condition: string | null;
+  condition: ConditionValue | null;
   category_id: string | null;
   description: string | null;
   private_notes: string | null;
@@ -152,6 +157,18 @@ export interface AcquisitionRecord {
   notes: string | null;
 }
 
+export type AcquisitionType = AcquisitionRecord['acquisition_type'];
+
+export interface AcquisitionInput {
+  acquisition_type: AcquisitionType;
+  date: HistoricalDate | null;
+  seller_name: string | null;
+  source: string | null;
+  price: string | null;
+  currency: string | null;
+  notes: string | null;
+}
+
 export interface PackagingRecord {
   id: string;
   collection_item_id: string;
@@ -170,6 +187,19 @@ export interface PackagingRecord {
   created_at: string;
   updated_at: string;
   is_current: boolean;
+}
+
+export interface PackagingInput {
+  presence: PackagingRecord['presence'];
+  kind: PackagingRecord['kind'];
+  condition: PackagingRecord['condition'];
+  description: string | null;
+  acquired_date: HistoricalDate | null;
+  seller_name: string | null;
+  source: string | null;
+  acquisition_price: string | null;
+  currency: string | null;
+  notes: string | null;
 }
 
 export type ItemUpdateInput = Pick<
@@ -483,15 +513,15 @@ export class CollectionService {
     });
   }
 
-  putAcquisition(itemId: string, input: Record<string, unknown>): Observable<unknown> {
-    return this.http.put(`${this.apiBase}/items/${itemId}/acquisition`, input);
+  putAcquisition(itemId: string, input: AcquisitionInput): Observable<AcquisitionRecord> {
+    return this.http.put<AcquisitionRecord>(`${this.apiBase}/items/${itemId}/acquisition`, input);
   }
 
   getAcquisition(itemId: string): Observable<AcquisitionRecord | null> {
     return this.http.get<AcquisitionRecord | null>(`${this.apiBase}/items/${itemId}/acquisition`);
   }
 
-  createPackaging(itemId: string, input: Record<string, unknown>): Observable<PackagingRecord> {
+  createPackaging(itemId: string, input: PackagingInput): Observable<PackagingRecord> {
     return this.http.post<PackagingRecord>(`${this.apiBase}/items/${itemId}/packaging`, input);
   }
 
@@ -508,7 +538,7 @@ export class CollectionService {
   correctPackaging(
     itemId: string,
     packagingId: string,
-    input: Record<string, unknown>,
+    input: PackagingInput,
   ): Observable<PackagingRecord> {
     return this.http.patch<PackagingRecord>(
       `${this.apiBase}/items/${itemId}/packaging/${packagingId}`,

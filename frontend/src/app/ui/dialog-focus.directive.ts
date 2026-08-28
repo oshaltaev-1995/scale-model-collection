@@ -16,7 +16,8 @@ export class DialogFocusDirective implements AfterViewInit, OnDestroy {
     document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
   ngAfterViewInit(): void {
-    this.focusable()[0]?.focus();
+    const preferred = this.host.querySelector<HTMLElement>('[data-dialog-initial-focus]');
+    (preferred ?? this.focusable()[0])?.focus();
   }
 
   ngOnDestroy(): void {

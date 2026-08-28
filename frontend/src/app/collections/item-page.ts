@@ -10,10 +10,12 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, firstValueFrom } from 'rxjs';
+import { finalize, firstValueFrom, forkJoin } from 'rxjs';
 
 import {
   Category,
+  AcquisitionInput,
+  AcquisitionType,
   CharacteristicDefinition,
   CharacteristicValue,
   CollectionItem,
@@ -25,6 +27,7 @@ import {
   ItemMedia,
   MediaDerivative,
   PackagingRecord,
+  PackagingInput,
   PhotoType,
   Valuation,
 } from '../core/collection.service';
@@ -56,8 +59,29 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly values = signal<Record<string, unknown>>({});
+  private readonly persistedValues = signal<Record<string, unknown>>({});
   protected readonly saved = signal('');
   protected readonly error = signal('');
+  protected readonly editorDataLoading = computed(
+    () => this.collectionDataLoading() || this.acquisitionLoading() || this.packagingLoading(),
+  );
+  protected readonly editorDataError = computed(
+    () => this.collectionDataError() || this.acquisitionLoadError() || this.packagingLoadError(),
+  );
+  private readonly collectionDataLoading = signal(true);
+  private readonly acquisitionLoading = signal(true);
+  private readonly packagingLoading = signal(true);
+  private readonly collectionDataError = signal(false);
+  private readonly acquisitionLoadError = signal(false);
+  private readonly packagingLoadError = signal(false);
+  protected readonly acquisitionPending = signal(false);
+  protected readonly packagingPending = signal(false);
+  protected readonly characteristicsPending = signal(false);
+  protected readonly holdingRolePending = signal(false);
+  protected readonly acquisitionError = signal('');
+  protected readonly packagingError = signal('');
+  protected readonly characteristicsError = signal('');
+  protected readonly holdingRoleError = signal('');
   protected readonly valuations = signal<Valuation[]>([]);
   protected readonly dispositions = signal<Disposition[]>([]);
   protected readonly customEvents = signal<CustomEvent[]>([]);
@@ -92,7 +116,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected productionStart = '';
   protected productionEnd = '';
   protected productionDisplay = '';
-  protected acquisitionType = 'purchase';
+  protected acquisitionType: AcquisitionType = 'purchase';
   protected acquisitionPrecision: HistoricalDate['precision'] = 'exact_day';
   protected acquisitionStart = '';
   protected acquisitionEnd = '';
@@ -414,7 +438,7 @@ export class ItemPage implements OnInit, OnDestroy {
       this.item.set(updated);
       this.draft.set(structuredClone(updated));
       this.loadHistory(updated.id);
-      this.loadSupportingRecords(updated.id);
+      this.loadSupportingRecords(updated.id, !this.editing());
     });
   }
 
@@ -424,27 +448,64 @@ export class ItemPage implements OnInit, OnDestroy {
     this.api.listCustomEvents(itemId).subscribe((rows) => this.customEvents.set(rows));
   }
 
-  private loadSupportingRecords(itemId: string): void {
-    this.api.getAcquisition(itemId).subscribe((row) => {
-      this.acquisition.set(row);
-      this.acquisitionType = row?.acquisition_type ?? 'purchase';
-      this.acquisitionPrecision = row?.date?.precision ?? 'exact_day';
-      this.acquisitionStart = row?.date?.start ?? '';
-      this.acquisitionEnd = row?.date?.end ?? '';
-      this.acquisitionDisplay = row?.date?.display_text ?? '';
-      this.acquisitionSeller = row?.seller_name ?? '';
-      this.acquisitionSource = row?.source ?? '';
-      this.acquisitionPrice = row?.price ?? '';
-      this.acquisitionCurrency = row?.currency ?? '';
-      this.acquisitionNotes = row?.notes ?? '';
-    });
-    this.api.listPackaging(itemId).subscribe((rows) => {
-      this.packagingRecords.set(rows);
-      this.packaging.set(rows.find((row) => row.is_current && !row.voided_at) ?? null);
-    });
+  private loadSupportingRecords(itemId: string, replaceAcquisitionDraft = true): void {
+    this.refreshAcquisition(itemId, replaceAcquisitionDraft);
+    this.refreshPackaging(itemId);
+  }
+
+  private refreshAcquisition(itemId: string, replaceDraft: boolean): void {
+    this.acquisitionLoading.set(true);
+    this.acquisitionLoadError.set(false);
+    this.api
+      .getAcquisition(itemId)
+      .pipe(finalize(() => this.acquisitionLoading.set(false)))
+      .subscribe({
+        next: (row) => {
+          this.acquisition.set(row);
+          if (replaceDraft) this.applyAcquisitionDraft(row);
+        },
+        error: () => this.acquisitionLoadError.set(true),
+      });
+  }
+
+  private refreshPackaging(itemId: string): void {
+    this.packagingLoading.set(true);
+    this.packagingLoadError.set(false);
+    this.api
+      .listPackaging(itemId)
+      .pipe(finalize(() => this.packagingLoading.set(false)))
+      .subscribe({
+        next: (rows) => this.applyPackagingRecords(rows),
+        error: () => this.packagingLoadError.set(true),
+      });
+  }
+
+  private applyAcquisitionDraft(row: AcquisitionRecord | null): void {
+    this.acquisitionType = row?.acquisition_type ?? 'purchase';
+    this.acquisitionPrecision = row?.date?.precision ?? 'exact_day';
+    this.acquisitionStart = row?.date?.start ?? '';
+    this.acquisitionEnd = row?.date?.end ?? '';
+    this.acquisitionDisplay = row?.date?.display_text ?? '';
+    this.acquisitionSeller = row?.seller_name ?? '';
+    this.acquisitionSource = row?.source ?? '';
+    this.acquisitionPrice = row?.price ?? '';
+    this.acquisitionCurrency = row?.currency ?? '';
+    this.acquisitionNotes = row?.notes ?? '';
+  }
+
+  private applyPackagingRecords(rows: PackagingRecord[]): void {
+    this.packagingRecords.set(rows);
+    this.packaging.set(rows.find((row) => row.is_current && !row.voided_at) ?? null);
+  }
+
+  private applyCharacteristicValues(rows: CharacteristicValue[]): void {
+    const authoritative = Object.fromEntries(rows.map((row) => [row.definition_id, row.value]));
+    this.persistedValues.set(structuredClone(authoritative));
+    this.values.set(structuredClone(authoritative));
   }
 
   protected startPackagingCorrection(row: PackagingRecord): void {
+    this.packagingError.set('');
     this.packagingEditId = row.id;
     this.packagingPresence = row.presence;
     this.packagingKind = row.kind;
@@ -462,7 +523,8 @@ export class ItemPage implements OnInit, OnDestroy {
     this.editing.set(true);
   }
 
-  protected cancelPackagingCorrection(): void {
+  protected cancelPackagingEdit(): void {
+    this.packagingError.set('');
     this.resetPackagingForm();
   }
 
@@ -485,12 +547,16 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected startEdit(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.editorDataLoading() || this.editorDataError()) return;
     this.draft.set(structuredClone(item));
     this.productionPrecision = item.production_date?.precision ?? '';
     this.productionStart = item.production_date?.start ?? '';
     this.productionEnd = item.production_date?.end ?? '';
     this.productionDisplay = item.production_date?.display_text ?? '';
+    this.applyAcquisitionDraft(this.acquisition());
+    this.resetPackagingForm();
+    this.values.set(structuredClone(this.persistedValues()));
+    this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(true);
   }
@@ -498,8 +564,29 @@ export class ItemPage implements OnInit, OnDestroy {
   protected cancelEdit(): void {
     const item = this.item();
     if (item) this.draft.set(structuredClone(item));
+    this.applyAcquisitionDraft(this.acquisition());
+    this.resetPackagingForm();
+    this.values.set(structuredClone(this.persistedValues()));
+    this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(false);
+  }
+
+  protected cancelAcquisitionEdit(): void {
+    this.applyAcquisitionDraft(this.acquisition());
+    this.acquisitionError.set('');
+  }
+
+  protected cancelCharacteristicsEdit(): void {
+    this.values.set(structuredClone(this.persistedValues()));
+    this.characteristicsError.set('');
+  }
+
+  protected retryEditorData(): void {
+    const item = this.item();
+    if (!item || this.editorDataLoading()) return;
+    this.loadCollectionData(item);
+    this.loadSupportingRecords(item.id, !this.editing());
   }
 
   protected openDialog(kind: Exclude<ItemDialog, null>, trigger?: EventTarget | null): void {
@@ -566,11 +653,22 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   private loadCollectionData(item: CollectionItem): void {
-    this.api.listCategories(item.collection_id).subscribe((rows) => this.categories.set(rows));
-    this.api.listDefinitions(item.collection_id).subscribe((rows) => this.definitions.set(rows));
-    this.api.getValues(item.id).subscribe((rows) => {
-      this.values.set(Object.fromEntries(rows.map((row) => [row.definition_id, row.value])));
-    });
+    this.collectionDataLoading.set(true);
+    this.collectionDataError.set(false);
+    forkJoin({
+      categories: this.api.listCategories(item.collection_id),
+      definitions: this.api.listDefinitions(item.collection_id),
+      values: this.api.getValues(item.id),
+    })
+      .pipe(finalize(() => this.collectionDataLoading.set(false)))
+      .subscribe({
+        next: ({ categories, definitions, values }) => {
+          this.categories.set(categories);
+          this.definitions.set(definitions);
+          this.applyCharacteristicValues(values);
+        },
+        error: () => this.collectionDataError.set(true),
+      });
   }
 
   protected setValue(definitionId: string, value: unknown): void {
@@ -638,7 +736,6 @@ export class ItemPage implements OnInit, OnDestroy {
         next: (updated) => {
           this.item.set(updated);
           this.draft.set(structuredClone(updated));
-          this.editing.set(false);
           this.showSaved($localize`:@@overviewSaved:Overview saved.`);
         },
         error: (reason: unknown) =>
@@ -653,7 +750,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected saveCharacteristics(): void {
     const item = this.item();
-    if (!item || this.saving()) return;
+    if (!item || this.characteristicsPending()) return;
     const values: CharacteristicValue[] = this.definitions()
       .filter((definition) => definition.is_active)
       .filter((definition) => {
@@ -667,20 +764,26 @@ export class ItemPage implements OnInit, OnDestroy {
             ? this.historicalDate('exact_day', String(this.values()[definition.id]), '', '')
             : this.values()[definition.id],
       }));
-    this.saving.set(true);
+    this.characteristicsError.set('');
+    this.characteristicsPending.set(true);
     this.api
       .putValues(item.id, values)
-      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(finalize(() => this.characteristicsPending.set(false)))
       .subscribe({
-        next: () => this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`),
+        next: (rows) => {
+          this.applyCharacteristicValues(rows);
+          this.showSaved($localize`:@@characteristicsSaved:Characteristics saved.`);
+        },
         error: () =>
-          this.error.set($localize`:@@characteristicsSaveError:Could not save characteristics.`),
+          this.characteristicsError.set(
+            $localize`:@@characteristicsSaveError:Could not save characteristics.`,
+          ),
       });
   }
 
   protected saveAcquisition(): void {
     const item = this.item();
-    if (!item || this.saving()) return;
+    if (!item || this.acquisitionPending()) return;
     const date = this.historicalDate(
       this.acquisitionPrecision,
       this.acquisitionStart,
@@ -688,35 +791,45 @@ export class ItemPage implements OnInit, OnDestroy {
       this.acquisitionDisplay,
     );
     if ((this.acquisitionStart || this.acquisitionDisplay) && !date) {
-      this.error.set($localize`:@@acquisitionDateValidation:Complete the acquisition date.`);
+      this.acquisitionError.set(
+        $localize`:@@acquisitionDateValidation:Complete the acquisition date.`,
+      );
       return;
     }
-    if (this.acquisitionPrice && !this.acquisitionCurrency.trim()) {
-      this.error.set(
+    if (Boolean(this.acquisitionPrice) !== Boolean(this.acquisitionCurrency.trim())) {
+      this.acquisitionError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
       return;
     }
-    this.clearMessages();
-    this.saving.set(true);
+    if (this.acquisitionCurrency && !/^[A-Za-z]{3}$/.test(this.acquisitionCurrency.trim())) {
+      this.acquisitionError.set(
+        $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
+      );
+      return;
+    }
+    this.acquisitionError.set('');
+    const input: AcquisitionInput = {
+      acquisition_type: this.acquisitionType,
+      date,
+      seller_name: this.acquisitionSeller || null,
+      source: this.acquisitionSource || null,
+      price: this.acquisitionPrice || null,
+      currency: this.acquisitionPrice ? this.acquisitionCurrency : null,
+      notes: this.acquisitionNotes || null,
+    };
+    this.acquisitionPending.set(true);
     this.api
-      .putAcquisition(item.id, {
-        acquisition_type: this.acquisitionType,
-        date,
-        seller_name: this.acquisitionSeller || null,
-        source: this.acquisitionSource || null,
-        price: this.acquisitionPrice || null,
-        currency: this.acquisitionPrice ? this.acquisitionCurrency : null,
-        notes: this.acquisitionNotes || null,
-      })
-      .pipe(finalize(() => this.saving.set(false)))
+      .putAcquisition(item.id, input)
+      .pipe(finalize(() => this.acquisitionPending.set(false)))
       .subscribe({
-        next: () => {
-          this.loadSupportingRecords(item.id);
+        next: (row) => {
+          this.acquisition.set(row);
+          this.applyAcquisitionDraft(row);
           this.showSaved($localize`:@@acquisitionSaved:Acquisition saved.`);
         },
         error: (reason: unknown) =>
-          this.error.set(
+          this.acquisitionError.set(
             this.validationMessage(
               reason,
               $localize`:@@acquisitionSaveError:Could not save acquisition.`,
@@ -727,7 +840,7 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected savePackaging(): void {
     const item = this.item();
-    if (!item || this.saving()) return;
+    if (!item || this.packagingPending()) return;
     const acquiredDate = this.historicalDate(
       this.packagingPrecision,
       this.packagingStart,
@@ -735,20 +848,26 @@ export class ItemPage implements OnInit, OnDestroy {
       this.packagingDisplay,
     );
     if ((this.packagingStart || this.packagingDisplay) && !acquiredDate) {
-      this.error.set(
+      this.packagingError.set(
         $localize`:@@packagingDateValidation:Complete the packaging acquisition date.`,
       );
       return;
     }
-    if (this.packagingPrice && !this.packagingCurrency.trim()) {
-      this.error.set(
+    if (Boolean(this.packagingPrice) !== Boolean(this.packagingCurrency.trim())) {
+      this.packagingError.set(
         $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       );
       return;
     }
-    this.clearMessages();
-    this.saving.set(true);
-    const input = {
+    if (this.packagingCurrency && !/^[A-Za-z]{3}$/.test(this.packagingCurrency.trim())) {
+      this.packagingError.set(
+        $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
+      );
+      return;
+    }
+    this.packagingError.set('');
+    this.packagingPending.set(true);
+    const input: PackagingInput = {
       presence: this.packagingPresence,
       kind: this.packagingPresence === 'present' ? this.packagingKind : 'unknown',
       condition: this.packagingPresence === 'present' ? this.packagingCondition : 'unknown',
@@ -763,14 +882,18 @@ export class ItemPage implements OnInit, OnDestroy {
     const operation = this.packagingEditId
       ? this.api.correctPackaging(item.id, this.packagingEditId, input)
       : this.api.createPackaging(item.id, input);
-    operation.pipe(finalize(() => this.saving.set(false))).subscribe({
-      next: () => {
+    operation.pipe(finalize(() => this.packagingPending.set(false))).subscribe({
+      next: (row) => {
+        this.applyPackagingRecords([
+          row,
+          ...this.packagingRecords().filter((candidate) => candidate.id !== row.id),
+        ]);
         this.resetPackagingForm();
-        this.loadSupportingRecords(item.id);
+        this.refreshPackaging(item.id);
         this.showSaved($localize`:@@packagingSaved:Packaging history saved.`);
       },
       error: (reason: unknown) =>
-        this.error.set(
+        this.packagingError.set(
           this.validationMessage(
             reason,
             $localize`:@@packagingSaveError:Could not save packaging.`,
@@ -781,23 +904,46 @@ export class ItemPage implements OnInit, OnDestroy {
 
   protected voidPackaging(row: PackagingRecord): void {
     const item = this.item();
-    if (!item || row.voided_at) return;
+    if (!item || row.voided_at || this.packagingPending()) return;
     const reason = globalThis.prompt(
       $localize`:@@voidPackagingReason:Why should this packaging record be voided?`,
     );
     if (!reason?.trim()) return;
-    this.api.voidPackaging(item.id, row.id, reason.trim()).subscribe({
-      next: () => this.loadSupportingRecords(item.id),
-      error: () =>
-        this.error.set($localize`:@@voidPackagingError:Could not void packaging record.`),
-    });
+    this.packagingError.set('');
+    this.packagingPending.set(true);
+    this.api
+      .voidPackaging(item.id, row.id, reason.trim())
+      .pipe(finalize(() => this.packagingPending.set(false)))
+      .subscribe({
+        next: () => this.refreshPackaging(item.id),
+        error: () =>
+          this.packagingError.set(
+            $localize`:@@voidPackagingError:Could not void packaging record.`,
+          ),
+      });
   }
 
   protected move(): void {
     const item = this.item();
-    if (!item) return;
+    if (!item || this.holdingRolePending()) return;
     const role = item.holding_role === 'collection' ? 'duplicate' : 'collection';
-    this.api.setHoldingRole(item.id, role).subscribe((updated) => this.item.set(updated));
+    this.holdingRoleError.set('');
+    this.holdingRolePending.set(true);
+    this.api
+      .setHoldingRole(item.id, role)
+      .pipe(finalize(() => this.holdingRolePending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.actionMenuOpen.set(false);
+          this.showSaved($localize`:@@holdingRoleSaved:Holding role updated.`);
+        },
+        error: () =>
+          this.holdingRoleError.set(
+            $localize`:@@holdingRoleSaveError:Could not change the holding role. The item may no longer be owned.`,
+          ),
+      });
   }
 
   protected moveLabel(): string {
@@ -1230,6 +1376,13 @@ export class ItemPage implements OnInit, OnDestroy {
     if (this.messageTimer) clearTimeout(this.messageTimer);
   }
 
+  private clearSectionMessages(): void {
+    this.acquisitionError.set('');
+    this.packagingError.set('');
+    this.characteristicsError.set('');
+    this.holdingRoleError.set('');
+  }
+
   private showSaved(message: string): void {
     this.clearMessages();
     this.saved.set(message);
@@ -1246,6 +1399,25 @@ export class ItemPage implements OnInit, OnDestroy {
       date: $localize`:@@dateSectionValidation:Complete the date for the selected precision.`,
       currency: $localize`:@@moneyCurrencyValidation:Enter a three-letter currency for the amount.`,
       category_id: $localize`:@@categoryValidation:Choose a valid category from this collection.`,
+      price: $localize`:@@moneyAmountValidation:Enter a non-negative amount with no more than four decimal places.`,
+      acquisition_price: $localize`:@@moneyAmountValidation:Enter a non-negative amount with no more than four decimal places.`,
+      seller_name: $localize`:@@sellerValidation:Check the seller name and its length.`,
+      source: $localize`:@@sourceValidation:Check the source and its length.`,
+      presence: $localize`:@@packagingDimensionsValidation:Choose a valid packaging presence, kind and condition combination.`,
+      kind: $localize`:@@packagingDimensionsValidation:Choose a valid packaging presence, kind and condition combination.`,
+      condition: $localize`:@@conditionValidation:Choose a valid condition.`,
+      vehicle_type: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      prototype_brand: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      prototype_model: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      model_manufacturer: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      model_number: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      article_number: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      series: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      scale: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      colour: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      description: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      private_notes: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      notes: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
     };
     return typeof field === 'string' && fields[field] ? fields[field] : fallback;
   }

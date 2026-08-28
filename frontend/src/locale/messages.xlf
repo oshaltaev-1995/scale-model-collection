@@ -5920,6 +5920,19 @@
       <trans-unit id="packagingPresence" datatype="html"><source>Presence</source></trans-unit>
       <trans-unit id="voidPackagingError" datatype="html"><source>Could not void packaging record.</source></trans-unit>
       <trans-unit id="voidPackagingReason" datatype="html"><source>Why should this packaging record be voided?</source></trans-unit>
+      <trans-unit id="savingItemStatus" datatype="html"><source>Saving item…</source></trans-unit>
+      <trans-unit id="quickAddTargetError" datatype="html"><source>Choose an active collection before saving the item.</source></trans-unit>
+      <trans-unit id="loadingItemEditorData" datatype="html"><source>Loading item editor data…</source></trans-unit>
+      <trans-unit id="itemEditorDataLoadError" datatype="html"><source>Some item details could not be loaded.</source></trans-unit>
+      <trans-unit id="retry" datatype="html"><source>Retry</source></trans-unit>
+      <trans-unit id="holdingRoleSaved" datatype="html"><source>Holding role updated.</source></trans-unit>
+      <trans-unit id="holdingRoleSaveError" datatype="html"><source>Could not change the holding role. The item may no longer be owned.</source></trans-unit>
+      <trans-unit id="moneyAmountValidation" datatype="html"><source>Enter a non-negative amount with no more than four decimal places.</source></trans-unit>
+      <trans-unit id="sellerValidation" datatype="html"><source>Check the seller name and its length.</source></trans-unit>
+      <trans-unit id="sourceValidation" datatype="html"><source>Check the source and its length.</source></trans-unit>
+      <trans-unit id="packagingDimensionsValidation" datatype="html"><source>Choose a valid packaging presence, kind and condition combination.</source></trans-unit>
+      <trans-unit id="conditionValidation" datatype="html"><source>Choose a valid condition.</source></trans-unit>
+      <trans-unit id="boundedTextValidation" datatype="html"><source>One or more fields exceed the supported length.</source></trans-unit>
     </body>
   </file>
 </xliff>

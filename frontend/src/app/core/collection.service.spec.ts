@@ -159,7 +159,19 @@ describe('CollectionService', () => {
   });
 
   it('uses append, in-place correction, and history-preserving void endpoints for packaging', () => {
-    service.createPackaging('item-a', { presence: 'present' }).subscribe();
+    const packaging = {
+      presence: 'present' as const,
+      kind: 'original' as const,
+      condition: 'normal' as const,
+      description: null,
+      acquired_date: null,
+      seller_name: null,
+      source: null,
+      acquisition_price: null,
+      currency: null,
+      notes: null,
+    };
+    service.createPackaging('item-a', packaging).subscribe();
     const add = http.expectOne('/api/v1/items/item-a/packaging');
     expect(add.request.method).toBe('POST');
     add.flush({});
@@ -169,7 +181,14 @@ describe('CollectionService', () => {
     expect(list.request.method).toBe('GET');
     list.flush([]);
 
-    service.correctPackaging('item-a', 'packaging-a', { presence: 'none' }).subscribe();
+    service
+      .correctPackaging('item-a', 'packaging-a', {
+        ...packaging,
+        presence: 'none',
+        kind: 'unknown',
+        condition: 'unknown',
+      })
+      .subscribe();
     const correction = http.expectOne('/api/v1/items/item-a/packaging/packaging-a');
     expect(correction.request.method).toBe('PATCH');
     correction.flush({});
@@ -178,6 +197,32 @@ describe('CollectionService', () => {
     const voided = http.expectOne('/api/v1/items/item-a/packaging/packaging-a/void');
     expect(voided.request.body).toEqual({ reason: 'Entered in error', confirmed: true });
     voided.flush({});
+  });
+
+  it('uses the typed acquisition mutation contract without changing the API shape', () => {
+    service
+      .putAcquisition('item-a', {
+        acquisition_type: 'purchase',
+        date: null,
+        seller_name: 'Collector fair',
+        source: 'Stand 12',
+        price: '12.3400',
+        currency: 'EUR',
+        notes: null,
+      })
+      .subscribe();
+    const request = http.expectOne('/api/v1/items/item-a/acquisition');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({
+      acquisition_type: 'purchase',
+      date: null,
+      seller_name: 'Collector fair',
+      source: 'Stand 12',
+      price: '12.3400',
+      currency: 'EUR',
+      notes: null,
+    });
+    request.flush({});
   });
 
   it('keeps disposition, archive, and delete as separate explicit operations', () => {

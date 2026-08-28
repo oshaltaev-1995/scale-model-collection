@@ -197,6 +197,12 @@ authorised upload intent
 
 Failed processing never activates media and cleanup is idempotent. Derivatives never replace the only original. Originals persist until explicit deletion/future approved policy and are used in portable export.
 
+The worker retains the exact byte buffer that passed decode and validation: it uploads those bytes
+to the deterministic original key rather than provider-copying the mutable quarantine object after
+validation. The 24-hour upload-expiry handler always removes the quarantine key after its grant can
+no longer be used, including for ready, failed, or logically deleted media. Ready originals and
+derivatives remain untouched by that settled-state sweep.
+
 The implemented adapter uses internal keys and 5-minute exact-key signed POST grants plus 60-second authorised read grants. Uploads expire after 24 hours. Active quota states are awaiting, quarantined, processing, and ready; failed/expired/deleted records do not count. Processing produces non-upscaled WebP boxes at 320, 960, and 1600 pixels. Local/CI uses Garage 2.3 as a real private S3-compatible contract target only; production provider choice remains open. See `PHASE4_PRIVATE_MEDIA.md`.
 
 ## 11. Import and Export

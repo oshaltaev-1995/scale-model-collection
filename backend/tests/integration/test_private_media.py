@@ -22,7 +22,14 @@ from scale_model_collection.database import Database
 from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
 from scale_model_collection.jobs import Worker
-from scale_model_collection.models import BackgroundJob, CollectionItem, Media, WishlistItem
+from scale_model_collection.media_processing import process_image
+from scale_model_collection.models import (
+    BackgroundJob,
+    CollectionItem,
+    Media,
+    MediaDerivative,
+    WishlistItem,
+)
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import (
     ObjectMetadata,
@@ -112,6 +119,20 @@ class FailDerivativeOnceStorage(MemoryStorage):
             self.failed = True
             raise StorageError("simulated partial derivative write")
         await super().put(key=key, body=body, content_type=content_type)
+
+
+class MutatingQuarantineStorage(MemoryStorage):
+    def __init__(self, replacement: bytes) -> None:
+        super().__init__()
+        self.replacement = replacement
+        self.mutated = False
+
+    async def get(self, *, key: str) -> bytes:
+        body = await super().get(key=key)
+        if key.startswith("quarantine/"):
+            self.objects[key] = self.replacement
+            self.mutated = True
+        return body
 
 
 class NullEmail:
@@ -214,8 +235,8 @@ async def _create_item(
     return str(response.json()["id"])
 
 
-def _jpeg() -> bytes:
-    image = Image.new("RGB", (120, 80), "orange")
+def _jpeg(colour: str = "orange") -> bytes:
+    image = Image.new("RGB", (120, 80), colour)
     exif = Image.Exif()
     exif[270] = "private original metadata"
     output = BytesIO()
@@ -260,6 +281,15 @@ async def _upload_ready(
     ).status_code == 200
     await _run_until_media_ready(database, settings, storage, media_id)
     return media_id
+
+
+async def _expire_media_row(database: Database, media_id: str) -> tuple[UUID, datetime, str]:
+    expired_at = datetime.now(UTC) - timedelta(seconds=1)
+    async with database.sessions.begin() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        row.upload_expires_at = expired_at
+        return row.owner_user_id, expired_at, row.quarantine_storage_key
 
 
 @pytest.mark.integration
@@ -407,6 +437,227 @@ async def test_private_upload_processing_gallery_tenant_and_delete(
     assert not any(
         f"/{media_id}/" in key or f"/{second_media_id}/" in key for key in storage.objects
     )
+
+
+@pytest.mark.integration
+async def test_retained_original_uses_exact_validated_bytes_when_quarantine_changes(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "mutable-media@example.com")
+    item_id = await _create_item(client, headers, "Mutable quarantine item")
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "validated.jpg", "media_type": "image/jpeg"},
+    )
+    assert intent.status_code == 201
+    media_id = str(intent.json()["media"]["id"])
+    quarantine_key = str(intent.json()["upload"]["fields"]["key"])
+    validated_bytes = _jpeg("orange")
+    replacement_bytes = _jpeg("blue")
+    storage.objects[quarantine_key] = validated_bytes
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    ).status_code == 200
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        owner_user_id = row.owner_user_id
+
+    mutating_storage = MutatingQuarantineStorage(replacement_bytes)
+    mutating_storage.objects = storage.objects
+    worker = Worker(database.sessions, settings, NullEmail(), mutating_storage)
+    result = await worker._process_media(  # noqa: SLF001 - adversarial handler contract test
+        {"media_id": media_id, "owner_user_id": str(owner_user_id)}
+    )
+    assert result == "media-ready"
+    assert mutating_storage.mutated is True
+    original_key = f"originals/{owner_user_id}/{media_id}/original"
+    assert mutating_storage.objects[original_key] == validated_bytes
+    assert mutating_storage.objects[original_key] != replacement_bytes
+    expected = process_image(validated_bytes, "image/jpeg", settings)
+    for derivative in expected.derivatives:
+        key = f"derivatives/{owner_user_id}/{media_id}/v1/{derivative.kind}.webp"
+        assert mutating_storage.objects[key] == derivative.body
+    assert quarantine_key not in mutating_storage.objects
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None and row.processing_status == "ready"
+        derivatives = list(
+            (
+                await session.execute(
+                    select(MediaDerivative).where(MediaDerivative.media_id == UUID(media_id))
+                )
+            )
+            .scalars()
+            .all()
+        )
+        assert {derivative.kind for derivative in derivatives} == {
+            "thumbnail",
+            "gallery",
+            "detail",
+        }
+
+
+@pytest.mark.integration
+async def test_expiry_removes_late_quarantine_but_preserves_ready_media(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "ready-expiry@example.com")
+    item_id = await _create_item(client, headers, "Ready late-upload item")
+    media_id = await _upload_ready(
+        client, database, settings, storage, headers, item_id, "ready.jpg"
+    )
+    owner_user_id, expired_at, quarantine_key = await _expire_media_row(database, media_id)
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None and row.original_storage_key is not None
+        original_key = row.original_storage_key
+        state_before = (row.processing_status, row.is_primary, row.sort_order, row.photo_type)
+        derivative_keys = list(
+            (
+                await session.execute(
+                    select(MediaDerivative.storage_key).where(
+                        MediaDerivative.media_id == UUID(media_id)
+                    )
+                )
+            ).scalars()
+        )
+    retained_before = {key: storage.objects[key] for key in (original_key, *derivative_keys)}
+    storage.objects[quarantine_key] = b"late ready upload"
+    payload = {
+        "media_id": media_id,
+        "owner_user_id": str(owner_user_id),
+        "upload_expires_at": expired_at.isoformat(),
+    }
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    assert await worker._expire_media_upload(payload) == "media-upload-settled"  # noqa: SLF001
+    assert await worker._expire_media_upload(payload) == "media-upload-settled"  # noqa: SLF001
+    assert quarantine_key not in storage.objects
+    assert {key: storage.objects[key] for key in retained_before} == retained_before
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        assert (
+            row.processing_status,
+            row.is_primary,
+            row.sort_order,
+            row.photo_type,
+        ) == state_before
+
+
+@pytest.mark.integration
+async def test_expiry_removes_late_quarantine_without_reprocessing_failed_media(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "failed-expiry@example.com")
+    item_id = await _create_item(client, headers, "Failed late-upload item")
+    intent = await client.post(
+        f"/api/v1/items/{item_id}/media/upload-intent",
+        headers=headers,
+        json={"filename": "broken.jpg", "media_type": "image/jpeg"},
+    )
+    assert intent.status_code == 201
+    media_id = str(intent.json()["media"]["id"])
+    quarantine_key = str(intent.json()["upload"]["fields"]["key"])
+    storage.objects[quarantine_key] = b"not a jpeg"
+    assert (
+        await client.post(f"/api/v1/media/{media_id}/finalize", headers=headers)
+    ).status_code == 200
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        owner_user_id = row.owner_user_id
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    assert (
+        await worker._process_media(  # noqa: SLF001 - handler contract test
+            {"media_id": media_id, "owner_user_id": str(owner_user_id)}
+        )
+        == "rejected:MEDIA_CORRUPT"
+    )
+    owner_user_id, expired_at, quarantine_key = await _expire_media_row(database, media_id)
+    storage.objects[quarantine_key] = b"late failed upload"
+    payload = {
+        "media_id": media_id,
+        "owner_user_id": str(owner_user_id),
+        "upload_expires_at": expired_at.isoformat(),
+    }
+    async with database.sessions() as session:
+        process_job_count = await session.scalar(
+            select(func.count())
+            .select_from(BackgroundJob)
+            .where(BackgroundJob.idempotency_key == f"media-process:{media_id}")
+        )
+    assert await worker._expire_media_upload(payload) == "media-upload-settled"  # noqa: SLF001
+    assert await worker._expire_media_upload(payload) == "media-upload-settled"  # noqa: SLF001
+    assert quarantine_key not in storage.objects
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None
+        assert row.processing_status == "failed"
+        assert row.error_code == "MEDIA_CORRUPT"
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(BackgroundJob.idempotency_key == f"media-process:{media_id}")
+            )
+            == process_job_count
+        )
+
+
+@pytest.mark.integration
+async def test_expiry_removes_late_quarantine_before_deleted_media_cleanup(
+    media_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = media_context
+    headers = await _register_login(client, database, settings, "deleted-expiry@example.com")
+    item_id = await _create_item(client, headers, "Deleted late-upload item")
+    media_id = await _upload_ready(
+        client, database, settings, storage, headers, item_id, "deleted.jpg"
+    )
+    assert (await client.delete(f"/api/v1/media/{media_id}", headers=headers)).status_code == 204
+    owner_user_id, expired_at, quarantine_key = await _expire_media_row(database, media_id)
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None and row.deleted_at is not None
+        deleted_at = row.deleted_at
+        retained_keys = await session.execute(
+            select(MediaDerivative.storage_key).where(MediaDerivative.media_id == UUID(media_id))
+        )
+        artifact_keys = [
+            *([row.original_storage_key] if row.original_storage_key is not None else []),
+            *retained_keys.scalars(),
+        ]
+    storage.objects[quarantine_key] = b"late deleted upload"
+    payload = {
+        "media_id": media_id,
+        "owner_user_id": str(owner_user_id),
+        "upload_expires_at": expired_at.isoformat(),
+    }
+    worker = Worker(database.sessions, settings, NullEmail(), storage)
+    assert await worker._expire_media_upload(payload) == "media-already-deleted"  # noqa: SLF001
+    assert await worker._expire_media_upload(payload) == "media-already-deleted"  # noqa: SLF001
+    assert quarantine_key not in storage.objects
+    assert all(key in storage.objects for key in artifact_keys)
+    assert (
+        await worker._delete_media_objects(  # noqa: SLF001 - durable handler contract test
+            {
+                "media_id": media_id,
+                "owner_user_id": str(owner_user_id),
+                "deleted_at": deleted_at.isoformat(),
+            }
+        )
+        == "media-objects-deleted"
+    )
+    assert not any(key in storage.objects for key in artifact_keys)
+    async with database.sessions() as session:
+        row = await session.get(Media, UUID(media_id))
+        assert row is not None and row.deleted_at == deleted_at
+        assert row.objects_deleted_at is not None
 
 
 @pytest.mark.integration

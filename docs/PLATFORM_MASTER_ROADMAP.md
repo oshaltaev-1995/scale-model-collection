@@ -246,6 +246,12 @@ See `PLATFORM_P2_5_ITEM_HISTORY_TIMELINE.md`.
 Confirm that logical storage keys and provider-neutral private-object interfaces remain suitable for
 future platform media without exposing environment-specific paths.
 
+Status: complete. The existing `ObjectStorage` boundary remains authoritative and provider-neutral.
+Media processing now persists the retained original from the exact byte buffer that passed decode
+and validation, and upload-expiry cleanup removes a late-recreated quarantine object for pending,
+processing, ready, failed, and deleted media without disturbing valid retained artifacts. See
+`PLATFORM_P2_6_PHOTO_STORAGE_ABSTRACTION.md`.
+
 ## P2.7 — Photo gallery/upload
 
 Reconcile existing private upload, validation, derivatives, ordering, primary-photo, gallery, and

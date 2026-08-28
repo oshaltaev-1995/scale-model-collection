@@ -116,11 +116,17 @@ Pipeline:
 3. Validate actual bytes/signature and size; do not trust extension or client MIME.
 4. Decode with resource/time limits and reject malformed/polyglot/decompression-bomb inputs.
 5. Apply EXIF orientation to pixels, strip metadata from derivatives, and re-encode thumbnail/gallery/detail outputs.
-6. Mark media active only after successful processing; clean quarantine failures idempotently.
+6. Persist the retained original from the exact byte buffer that passed validation, not from a later copy of mutable quarantine state.
+7. Mark media active only after successful processing; clean quarantine failures idempotently.
 
 The accepted original remains private and retained until explicit deletion or a future approved retention policy. Derivatives never replace the only original. User-controlled filenames are metadata only, not storage paths.
 
 Implemented Phase 4 defaults are a 300-second exact-key signed POST, 60-second authorised derivative GET, and 24-hour unfinished-upload expiry. JPEG/PNG/WebP and gated HEIC/HEIF are fully decoded; animated/multi-frame input is rejected. WebP derivatives are orientation-normalised and metadata stripped. Only ready media is trusted display content. Photo deletion and final item purge use durable idempotent object cleanup; item soft delete preserves originals/derivatives through recovery. Garage 2.3 validates this contract in local/CI and is not a production-provider decision.
+
+Because a signed POST can remain reusable until its short expiry, the later upload-intent expiry job
+removes the quarantine key even if media has already become ready, failed, or logically deleted.
+That settled-state sweep never removes a ready original or derivative and does not change media
+state.
 
 ## 10. Private Object Storage
 

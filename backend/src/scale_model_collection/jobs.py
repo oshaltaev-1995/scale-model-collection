@@ -525,7 +525,11 @@ class Worker:
             derivative.kind: (f"derivatives/{owner_user_id}/{media_id}/v1/{derivative.kind}.webp")
             for derivative in processed.derivatives
         }
-        await self.storage.copy(source_key=quarantine_key, destination_key=original_key)
+        await self.storage.put(
+            key=original_key,
+            body=data,
+            content_type=processed.detected_media_type,
+        )
         for derivative in processed.derivatives:
             await self.storage.put(
                 key=derivative_keys[derivative.kind],
@@ -618,6 +622,8 @@ class Worker:
             raise PermanentEmailError("invalid media expiry payload") from exc
         if expected_expiry.tzinfo is None:
             raise PermanentEmailError("invalid media expiry timestamp")
+        settled_result: str | None = None
+        expired_status: str | None = None
         async with self.sessions.begin() as session:
             row = (
                 await session.execute(
@@ -628,14 +634,15 @@ class Worker:
             ).scalar_one_or_none()
             if row is None or row.upload_expires_at != expected_expiry:
                 return "stale-media-expiry"
-            if row.deleted_at is not None:
-                return "media-already-deleted"
-            if row.processing_status in {MediaStatus.READY, MediaStatus.FAILED}:
-                return "media-upload-settled"
             now = await database_now(session)
             if row.upload_expires_at > now:
                 raise TransientEmailError("media upload expiry is not due")
-            if row.processing_status in {MediaStatus.QUARANTINED, MediaStatus.PROCESSING}:
+            quarantine_key = row.quarantine_storage_key
+            if row.deleted_at is not None:
+                settled_result = "media-already-deleted"
+            elif row.processing_status in {MediaStatus.READY, MediaStatus.FAILED}:
+                settled_result = "media-upload-settled"
+            elif row.processing_status in {MediaStatus.QUARANTINED, MediaStatus.PROCESSING}:
                 process_status = await session.scalar(
                     select(BackgroundJob.status).where(
                         BackgroundJob.idempotency_key == f"media-process:{media_id}"
@@ -643,15 +650,24 @@ class Worker:
                 )
                 if process_status != JobStatus.DEAD:
                     raise TransientEmailError("media processing is still recoverable")
-            expired_status = row.processing_status
-            quarantine_key = row.quarantine_storage_key
-            original_key = f"originals/{owner_user_id}/{media_id}/original"
-            derivative_keys = [
-                f"derivatives/{owner_user_id}/{media_id}/v1/{kind}.webp"
-                for kind in ("thumbnail", "gallery", "detail")
-            ]
-        for key in (quarantine_key, original_key, *derivative_keys):
+            if settled_result is None:
+                expired_status = row.processing_status
+        await self.storage.delete(key=quarantine_key)
+        if settled_result is not None:
+            LOGGER.info(
+                "settled media quarantine cleaned",
+                extra={"media_id": str(media_id)},
+            )
+            return settled_result
+        original_key = f"originals/{owner_user_id}/{media_id}/original"
+        derivative_keys = [
+            f"derivatives/{owner_user_id}/{media_id}/v1/{kind}.webp"
+            for kind in ("thumbnail", "gallery", "detail")
+        ]
+        for key in (original_key, *derivative_keys):
             await self.storage.delete(key=key)
+        if expired_status is None:
+            raise PermanentEmailError("media expiry state was not captured")
         async with self.sessions.begin() as session:
             row = (
                 await session.execute(

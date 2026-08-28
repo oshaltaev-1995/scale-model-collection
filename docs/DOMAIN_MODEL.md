@@ -429,6 +429,8 @@ Rules:
 - maximum input is 20 MiB, decoded image 50 megapixels, single dimension 12,000 px, and active photos per item 10;
 - limits are enforced consistently at proxy, API, and worker boundaries where applicable;
 - processing is quarantined; bytes are decoded and re-encoded rather than trusted by extension;
+- the retained original is written from the exact in-memory byte buffer that passed decode and
+  validation, never from a later provider-side read/copy of mutable quarantine state;
 - EXIF orientation is normalised into pixels; derivatives strip metadata by default;
 - accepted originals remain private and retained until explicit deletion or a future approved policy;
 - portable export uses original accepted photos;
@@ -438,6 +440,8 @@ Rules:
 - photo type is optional; `general` is a real stable type rather than a substitute for unclassified;
 - at most one active primary exists per item; deleting it promotes the first remaining ready photo by deterministic order;
 - photo deletion is immediately inactive with durable object cleanup and no separate recovery bin;
+- after upload-intent expiry, the quarantine key is removed for pending, processing, ready, failed,
+  and deleted media; cleanup of settled ready media preserves its original and derivatives;
 - item soft delete preserves media for its 30-day recovery period; permanent item purge deletes all required objects before the database aggregate;
 - local/CI Garage validates the provider-neutral S3 contract but does not decide the production provider.
 

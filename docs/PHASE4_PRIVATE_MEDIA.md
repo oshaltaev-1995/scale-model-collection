@@ -38,12 +38,13 @@ owner-scoped upload intent
   -> owner-scoped idempotent finalisation HEADs the exact key
   -> reject an object over 20 MiB or enqueue process_media
   -> quarantined -> processing
-  -> decode/validate/orient/re-encode in worker
-  -> retain original bytes and write deterministic derivatives
+  -> fetch once and decode/validate/orient/re-encode in worker
+  -> write the exact validated byte buffer to the retained original key
+  -> write deterministic derivatives
   -> ready
 ```
 
-The server generates `quarantine/{owner_id}/{media_id}/upload`; user filenames never form paths. Signed POST policy binds the exact key and a 1-byte to 20-MiB range. The worker still treats MIME, filename, object metadata, and bytes as untrusted. Upload grants default to 300 seconds and are configurable.
+The server generates `quarantine/{owner_id}/{media_id}/upload`; user filenames never form paths. Signed POST policy binds the exact key and a 1-byte to 20-MiB range. The worker still treats MIME, filename, object metadata, and bytes as untrusted. Upload grants default to 300 seconds and are configurable. After fetching quarantine once, the worker retains that exact validated byte buffer as the original; provider-side copy of a potentially mutable quarantine object is not the authoritative promotion step.
 
 Finalisation is safe to retry: it creates one idempotent `process_media` job and returns the current state after the first transition. Image work never runs in the API request or FastAPI background tasks.
 
@@ -64,7 +65,7 @@ Only `ready` media receives normal display grants or appears as trusted gallery 
 Phase 4 extends the PostgreSQL queue with:
 
 - `process_media` — renewable fenced lease, deterministic keys, bounded retries, and overwrite-safe/idempotent output;
-- `expire_media_upload` — scheduled at the 24-hour upload deadline; removes abandoned quarantine objects and releases quota; a quarantined/processing record is cleaned only after its processing job is terminal;
+- `expire_media_upload` — scheduled at the 24-hour upload deadline; always removes the quarantine key, including a late object recreated after media became ready, failed, or deleted. Pending or terminally failed processing also removes deterministic partial outputs and releases quota; recoverable quarantined/processing work is not raced;
 - `delete_media_objects` — idempotently removes all objects after immediate logical photo deletion.
 
 The existing queue continues to use `FOR UPDATE SKIP LOCKED`, database-clock leases, ownership tokens/fencing, bounded retry/backoff, and `dead` status. A processing retry after partial derivative writes converges on one deterministic original and three deterministic derivatives. Safe logs identify media IDs and stable outcomes only; they never include image bytes, signed URLs, keys, credentials, EXIF, or provider authorisation.
@@ -88,7 +89,7 @@ The HEIC/HEIF gate passed for this phase. `pillow-heif` 1.5.0 and its maintained
 
 Pillow applies EXIF orientation before rendering. HEIF container/orientation transforms are normalised by the registered decoder. Derivatives are physically rendered after orientation, converted to sRGB where a usable ICC profile is available, and written without EXIF, GPS, camera/device, ICC, or other source metadata.
 
-The accepted original is copied byte-for-byte to `originals/{owner_id}/{media_id}/original` and remains private until explicit photo deletion or final item purge. It is not served to the normal gallery and is reserved for future portable export/reprocessing. It is not replaced by an optimised derivative.
+The accepted original is uploaded from the exact validated in-memory bytes to `originals/{owner_id}/{media_id}/original` and remains private until explicit photo deletion or final item purge. A still-valid client grant can therefore no longer change the bytes promoted after validation. The original is not served to the normal gallery and is reserved for future portable export/reprocessing. It is not replaced by an optimised derivative.
 
 All derivatives are WebP, quality 82, encoder method 6, aspect-ratio preserving, and never upscaled:
 
@@ -109,6 +110,12 @@ Tenant-scoped endpoints support list, upload intent, finalise, read grant, set p
 An item-media response is bounded to 50 rows and orders all quota-counting rows before retained failure messages, so all possible active photos remain visible while an unbounded failure history cannot expand one response. Reordering covers only the at-most-10 active rows; failed rows can be removed/retried independently.
 
 Photo deletion has no invented recovery bin. It hides the media immediately, promotes primary if necessary, and enqueues remote cleanup; retrying the delete is a successful no-op for the owner. Remote cleanup is retryable/idempotent.
+
+Upload-intent expiry owns the final quarantine sweep even after the media row has settled. For ready
+media it deletes only quarantine and preserves the original, derivatives, primary, order, and type.
+For failed media it does not reprocess or change the failure. For logically deleted media it removes
+late quarantine while `delete_media_objects` continues to own retained-artifact cleanup. Repeated
+sweeps are harmless.
 
 Item soft delete remains different: its photos and database rows survive the Phase 3 30-day recovery window, and restore recovers access. At final item purge, the existing deletion-generation job refuses to race unsettled awaiting/quarantined/processing media, inventories and deletes every quarantine/original/derivative object, then re-locks and purges the item. Any storage failure retries the job; the item is not considered fully purged first. A fenced processing retry also deletes deterministic outputs if its media/item was deleted during an earlier partial write, closing the purge/delete race without cross-user content addressing.
 

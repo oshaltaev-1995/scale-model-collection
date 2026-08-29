@@ -160,11 +160,11 @@ External network work does not run inside long business transactions. Insert an 
 
 ## 8. Persistence and Query Design
 
-Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, owner-scoped collection slugs, tenant consistency, stable enum codes, coherent historical dates, zero-or-one acquisition, coherent multi-row packaging dimensions/void state, one active disposition, immutable import application, media count, and stable job idempotency. Import/export references restrict collection deletion so operation history is not cascade-deleted.
+Use PostgreSQL, SQLAlchemy, and Alembic. Database/application constraints enforce canonical email, exactly one default collection, owner-scoped collection slugs, tenant consistency, private user-Tag normalized uniqueness and composite owner-safe Item assignments, stable enum codes, coherent historical dates, zero-or-one acquisition, coherent multi-row packaging dimensions/void state, one active disposition, immutable import application, media count, and stable job idempotency. Import/export references restrict collection deletion so operation history is not cascade-deleted.
 
 All private queries include owner context, including nested IDs, lists/counts, analytics, jobs, exports, imports, and media grants. UUIDs are not authorisation. Foreign-resource failures do not disclose existence.
 
-Initial indexes should cover owner with collection/lifecycle/holding/archive/stable sort, common item filters, timeline dates, valuation selection, job eligibility/lease, and import/export status. Add full-text/trigram, read caches, or aggregate tables only after measurement.
+Initial indexes should cover owner with collection/lifecycle/holding/archive/stable sort, common item filters, private Tag assignment lookup, timeline dates, valuation selection, job eligibility/lease, and import/export status. Tag filters use correlated owner-qualified `EXISTS` predicates for AND semantics without duplicating item rows or totals. Add full-text/trigram, read caches, or aggregate tables only after measurement.
 
 ## 9. Sessions, CSRF, Passwords, and Tokens
 
@@ -209,7 +209,7 @@ The implemented adapter uses internal keys and 5-minute exact-key signed POST gr
 
 Import authorises an exact-key private quarantine upload, validates the object size, parses in a leased background job, identifies sheets and header context, requires explicit column/value mapping, and builds a source-to-normalized frozen preview. Approval binds to a SHA-256 snapshot over the source digest, sheet/header, mapping, and normalized rows. Application locks that approved operation and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. Formula results are displayed as untrusted formula cells and are not imported, embedded workbook media is ignored, and similar rows remain separate. The 10,000-row-per-sheet MVP limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.
 
-Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. It streams a formula-injection-safe structured workbook and byte-for-byte original accepted photos into a private ZIP, adds a versioned JSON manifest with per-photo path/size/SHA-256, and publishes only after every expected original is present. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md`.
+Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. Portable format `1.1` adds private Tag definitions and ItemTag assignments while retaining every `1.0` sheet and its meaning. It streams a formula-injection-safe structured workbook and byte-for-byte original accepted photos into a private ZIP, adds a versioned JSON manifest with per-photo path/size/SHA-256, and publishes only after every expected original is present. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md`.
 
 ## 12. Analytics
 

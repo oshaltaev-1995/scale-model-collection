@@ -5981,6 +5981,37 @@
       <trans-unit id="searchingItems" datatype="html"><source>Searching items…</source></trans-unit>
       <trans-unit id="personalResultCount" datatype="html"><source>Results: <x id="RESULT_COUNT" equiv-text="this.total()"/></source></trans-unit>
       <trans-unit id="searchPagination" datatype="html"><source>Search result pages</source></trans-unit>
+      <trans-unit id="tagsLoadError" datatype="html"><source>Could not load Tags.</source></trans-unit>
+      <trans-unit id="removeNamedTag" datatype="html"><source>Remove <x id="TAG_NAME" equiv-text="tag.name"/></source></trans-unit>
+      <trans-unit id="tagsSaved" datatype="html"><source>Tags saved.</source></trans-unit>
+      <trans-unit id="tagsSaveError" datatype="html"><source>Could not save Tags.</source></trans-unit>
+      <trans-unit id="tagCreatedSelected" datatype="html"><source>Tag created and selected.</source></trans-unit>
+      <trans-unit id="tagRenamed" datatype="html"><source>Tag renamed.</source></trans-unit>
+      <trans-unit id="tagDeleteUsedConfirm" datatype="html"><source>Delete “<x id="TAG_NAME" equiv-text="tag.name"/>” and remove its assignments? Items will not be deleted.</source></trans-unit>
+      <trans-unit id="tagDeleted" datatype="html"><source>Tag deleted. Items were not deleted.</source></trans-unit>
+      <trans-unit id="tagDeleteError" datatype="html"><source>Could not delete Tag.</source></trans-unit>
+      <trans-unit id="tagUsageCountOne" datatype="html"><source>Used on 1 item</source></trans-unit>
+      <trans-unit id="tagUsageCountMany" datatype="html"><source>Used on <x id="USAGE_COUNT" equiv-text="count"/> items</source></trans-unit>
+      <trans-unit id="tagNameConflict" datatype="html"><source>A Tag with this name already exists.</source></trans-unit>
+      <trans-unit id="tagNameValidation" datatype="html"><source>Enter a Tag name of up to 100 characters without control characters.</source></trans-unit>
+      <trans-unit id="tagMutationError" datatype="html"><source>Could not update Tag.</source></trans-unit>
+      <trans-unit id="assignedTags" datatype="html"><source>Assigned Tags</source></trans-unit>
+      <trans-unit id="tagsTitle" datatype="html"><source>Tags</source></trans-unit>
+      <trans-unit id="loadingTags" datatype="html"><source>Loading Tags…</source></trans-unit>
+      <trans-unit id="noAssignedTags" datatype="html"><source>No Tags assigned.</source></trans-unit>
+      <trans-unit id="selectedTags" datatype="html"><source>Selected Tags</source></trans-unit>
+      <trans-unit id="tagsPrivateHelp" datatype="html"><source> Private personal labels. They are separate from Category and shared model facts. </source></trans-unit>
+      <trans-unit id="tagName" datatype="html"><source>Tag name</source></trans-unit>
+      <trans-unit id="createTag" datatype="html"><source> Create Tag </source></trans-unit>
+      <trans-unit id="saveTags" datatype="html"><source> Save Tags </source></trans-unit>
+      <trans-unit id="manageTags" datatype="html"><source>Manage Tags</source></trans-unit>
+      <trans-unit id="selectTags" datatype="html"><source>Select Tags</source></trans-unit>
+      <trans-unit id="noTagsYet" datatype="html"><source>No Tags yet.</source></trans-unit>
+      <trans-unit id="renameTag" datatype="html"><source> Rename </source></trans-unit>
+      <trans-unit id="deleteTag" datatype="html"><source> Delete Tag </source></trans-unit>
+      <trans-unit id="filterByTag" datatype="html"><source>Filter by Tag</source></trans-unit>
+      <trans-unit id="tagFilterAndHelp" datatype="html"><source>Items must have every selected Tag.</source></trans-unit>
+      <trans-unit id="clearTagFilters" datatype="html"><source> Clear Tag filters </source></trans-unit>
     </body>
   </file>
 </xliff>

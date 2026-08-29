@@ -35,6 +35,7 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError
+from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
 
 router = APIRouter(prefix="/api/v1", tags=["collections"])
 
@@ -1074,6 +1075,7 @@ async def list_items(
     scale: Annotated[str | None, Query(max_length=32)] = None,
     vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
     category_id: UUID | None = None,
+    tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
     sort_by: Literal["name", "created_at", "manufacturer", "production_date"] = "created_at",
     sort_direction: Literal["asc", "desc"] = "desc",
     page: Annotated[int, Query(ge=1)] = 1,
@@ -1145,6 +1147,7 @@ async def list_items(
             predicates.append(predicate)
     if category_id:
         predicates.append(CollectionItem.category_id == category_id)
+    predicates.extend(item_tag_filter_predicates(CollectionItem.id, auth.user.id, tag_ids or ()))
     if (text_predicate := _personal_item_text_predicate(q)) is not None:
         predicates.append(text_predicate)
     count_statement = select(func.count()).select_from(CollectionItem).where(*predicates)

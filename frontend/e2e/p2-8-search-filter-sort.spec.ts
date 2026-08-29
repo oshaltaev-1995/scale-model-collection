@@ -100,6 +100,28 @@ async function mockIdentityAndCollections(page: Page, origin: string): Promise<v
   await page.route('**/api/v1/collections/*/characteristics', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
+  await page.route('**/api/v1/tags', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: 'tag-favourite',
+          name: 'Favourite',
+          created_at: '2026-08-29T08:00:00Z',
+          updated_at: '2026-08-29T08:00:00Z',
+          usage_count: 2,
+        },
+        {
+          id: 'tag-ussr',
+          name: 'СССР',
+          created_at: '2026-08-29T08:00:00Z',
+          updated_at: '2026-08-29T08:00:00Z',
+          usage_count: 1,
+        },
+      ]),
+    }),
+  );
 }
 
 function fulfillCollectionItems(
@@ -282,5 +304,53 @@ test('Russian search and filter controls remain usable at 360 px without page ov
   await page.setViewportSize({ width: 820, height: 1180 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
+  );
+});
+
+test('P2.9 Collection and Home send repeated Tag IDs with AND state and remain phone-safe', async ({
+  page,
+}) => {
+  await mockIdentityAndCollections(page, englishOrigin);
+  const collectionRequests: URL[] = [];
+  const homeRequests: URL[] = [];
+  await page.route('**/api/v1/collections/*/items**', (route) => {
+    collectionRequests.push(new URL(route.request().url()));
+    return fulfillCollectionItems(route, []);
+  });
+  await page.route('**/api/v1/search/items**', (route) => {
+    homeRequests.push(new URL(route.request().url()));
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":12,"total":0}',
+    });
+  });
+
+  await page.goto(`${englishOrigin}/collections`);
+  await page.locator('details.filters summary').click();
+  await page.getByLabel('Favourite').check();
+  await page.getByLabel('СССР').check();
+  await page.getByRole('button', { name: 'Apply filters' }).click();
+  expect(collectionRequests.at(-1)?.searchParams.getAll('tag_ids')).toEqual([
+    'tag-favourite',
+    'tag-ussr',
+  ]);
+  await page.locator('#collection').selectOption(secondCollectionId);
+  expect(collectionRequests.at(-1)?.searchParams.getAll('tag_ids')).toEqual([
+    'tag-favourite',
+    'tag-ussr',
+  ]);
+
+  await page.goto(`${englishOrigin}/home`);
+  await page.locator('details.tag-filter summary').click();
+  await page.getByLabel('Favourite').check();
+  await page.getByLabel('СССР').check();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  expect(homeRequests.at(-1)?.searchParams.getAll('tag_ids')).toEqual([
+    'tag-favourite',
+    'tag-ussr',
+  ]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
   );
 });

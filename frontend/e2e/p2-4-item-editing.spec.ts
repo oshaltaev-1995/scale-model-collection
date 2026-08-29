@@ -48,6 +48,23 @@ const item = {
 
 async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() => number> {
   let createAttempts = 0;
+  const tags = [
+    {
+      id: 'tag-favourite',
+      name: 'Favourite',
+      created_at: '2026-08-29T08:00:00Z',
+      updated_at: '2026-08-29T08:00:00Z',
+      usage_count: 1,
+    },
+    {
+      id: 'tag-ussr',
+      name: 'СССР',
+      created_at: '2026-08-29T08:00:00Z',
+      updated_at: '2026-08-29T08:00:00Z',
+      usage_count: 0,
+    },
+  ];
+  let assigned = [{ id: tags[0].id, name: tags[0].name }];
   await page
     .context()
     .addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: englishOrigin }]);
@@ -118,6 +135,44 @@ async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() =>
   await page.route(`**/api/v1/items/${itemId}/acquisition`, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
   );
+  await page.route(`**/api/v1/items/${itemId}/tags`, async (route) => {
+    if (route.request().method() === 'PUT') {
+      const input = route.request().postDataJSON() as { tag_ids: string[] };
+      assigned = input.tag_ids.map((id) => {
+        const tag = tags.find((candidate) => candidate.id === id)!;
+        return { id: tag.id, name: tag.name };
+      });
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(assigned),
+    });
+  });
+  await page.route('**/api/v1/tags**', async (route) => {
+    if (route.request().method() === 'POST') {
+      const input = route.request().postDataJSON() as { name: string };
+      const created = {
+        id: 'tag-created',
+        name: input.name,
+        created_at: '2026-08-29T08:01:00Z',
+        updated_at: '2026-08-29T08:01:00Z',
+        usage_count: 0,
+      };
+      tags.push(created);
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify(created),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(tags),
+    });
+  });
   await page.route(`**/api/v1/items/${itemId}`, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
   );
@@ -173,4 +228,23 @@ test('P2.4 Quick Add keeps phone focus contained and returns it after Escape', a
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+test('P2.9 Item Tags load, create explicitly, assign authoritatively, and wrap on phone', async ({
+  page,
+}) => {
+  await mockWorkspace(page);
+  await page.goto(`${englishOrigin}/items/${itemId}`);
+  await expect(page.getByLabel('Assigned Tags')).toContainText('Favourite');
+  await page.getByRole('button', { name: 'Edit' }).click();
+  const tagsEditor = page.locator('details.edit-disclosure').filter({ hasText: 'Tags' }).first();
+  await tagsEditor.locator('summary').first().click();
+  await tagsEditor.getByLabel('СССР').check();
+  await tagsEditor.getByLabel('Tag name').first().fill('Реставрация — длинная метка');
+  await tagsEditor.getByRole('button', { name: 'Create Tag' }).click();
+  await expect(tagsEditor.getByRole('status')).toContainText('created and selected');
+  await tagsEditor.getByRole('button', { name: 'Save Tags' }).click();
+  await expect(tagsEditor.getByRole('status')).toContainText('Tags saved');
+  await expect(tagsEditor.getByLabel('Selected Tags')).toContainText('Реставрация — длинная метка');
+  await expectNoHorizontalOverflow(page);
 });

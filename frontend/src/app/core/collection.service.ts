@@ -128,6 +128,21 @@ export interface ItemPage {
   total: number;
 }
 
+export interface TagSummary {
+  id: string;
+  name: string;
+}
+
+export interface TagResponse extends TagSummary {
+  created_at: string;
+  updated_at: string;
+  usage_count: number;
+}
+
+export interface ItemTagSetWrite {
+  tag_ids: string[];
+}
+
 export interface Category {
   id: string;
   collection_id: string;
@@ -402,12 +417,17 @@ export class CollectionService {
       scale?: string;
       vehicle_type?: string;
       category_id?: string;
+      tag_ids?: string[];
       page?: number;
       page_size?: number;
     },
   ): Observable<ItemPage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {
+      if (key === 'tag_ids' && Array.isArray(value)) {
+        for (const tagId of value) params = params.append('tag_ids', tagId);
+        continue;
+      }
       if (value !== undefined && value !== '') {
         params = params.set(key, String(value));
       }
@@ -425,6 +445,30 @@ export class CollectionService {
 
   getItem(id: string): Observable<CollectionItem> {
     return this.http.get<CollectionItem>(`${this.apiBase}/items/${id}`);
+  }
+
+  listTags(): Observable<TagResponse[]> {
+    return this.http.get<TagResponse[]>(`${this.apiBase}/tags`);
+  }
+
+  createTag(name: string): Observable<TagResponse> {
+    return this.http.post<TagResponse>(`${this.apiBase}/tags`, { name });
+  }
+
+  renameTag(id: string, name: string): Observable<TagResponse> {
+    return this.http.patch<TagResponse>(`${this.apiBase}/tags/${id}`, { name });
+  }
+
+  deleteTag(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/tags/${id}`);
+  }
+
+  listItemTags(itemId: string): Observable<TagSummary[]> {
+    return this.http.get<TagSummary[]>(`${this.apiBase}/items/${itemId}/tags`);
+  }
+
+  replaceItemTags(itemId: string, input: ItemTagSetWrite): Observable<TagSummary[]> {
+    return this.http.put<TagSummary[]>(`${this.apiBase}/items/${itemId}/tags`, input);
   }
 
   updateItem(id: string, input: Partial<CollectionItem>): Observable<CollectionItem> {
@@ -746,11 +790,16 @@ export class CollectionService {
     q?: string;
     view?: PersonalSearchView;
     role?: HoldingRole;
+    tag_ids?: string[];
     page?: number;
     page_size?: number;
   }): Observable<PersonalSearchPage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {
+      if (key === 'tag_ids' && Array.isArray(value)) {
+        for (const tagId of value) params = params.append('tag_ids', tagId);
+        continue;
+      }
       if (value !== undefined && value !== '') params = params.set(key, String(value));
     }
     return this.http.get<PersonalSearchPage>(`${this.apiBase}/search/items`, { params });

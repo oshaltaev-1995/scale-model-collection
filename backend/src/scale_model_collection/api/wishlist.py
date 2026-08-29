@@ -33,6 +33,7 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError
+from scale_model_collection.tag_domain import TAG_FILTER_MAX_COUNT, item_tag_filter_predicates
 
 router = APIRouter(prefix="/api/v1", tags=["wishlist", "daily-use"])
 
@@ -523,6 +524,7 @@ async def search_personal_items(
     q: Annotated[str | None, Query(max_length=200)] = None,
     view: Literal["all", "current", "former", "archive"] = "all",
     role: HoldingRoleValue | None = None,
+    tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 24,
 ) -> PersonalSearchPage:
@@ -548,6 +550,7 @@ async def search_personal_items(
         predicates.append(CollectionItem.archived_at.is_not(None))
     if role:
         predicates.append(CollectionItem.holding_role == role)
+    predicates.extend(item_tag_filter_predicates(CollectionItem.id, auth.user.id, tag_ids or ()))
     if (text_predicate := _personal_item_text_predicate(q)) is not None:
         predicates.append(text_predicate)
     total = int(

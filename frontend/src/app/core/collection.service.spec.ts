@@ -39,6 +39,7 @@ describe('CollectionService', () => {
         q: 'roadster',
         brand: 'Prototype brand',
         series: 'Collector series',
+        tag_ids: ['tag-a', 'tag-b'],
         sort_by: 'name',
         sort_direction: 'asc',
         page: 2,
@@ -55,6 +56,7 @@ describe('CollectionService', () => {
         candidate.params.get('q') === 'roadster' &&
         candidate.params.get('brand') === 'Prototype brand' &&
         candidate.params.get('series') === 'Collector series' &&
+        candidate.params.getAll('tag_ids')?.join(',') === 'tag-a,tag-b' &&
         candidate.params.get('sort_by') === 'name' &&
         candidate.params.get('sort_direction') === 'asc' &&
         candidate.params.get('page') === '2',
@@ -347,15 +349,41 @@ describe('CollectionService', () => {
   });
 
   it('uses bounded tenant personal search with collection context', () => {
-    service.personalSearch({ q: 'bus', view: 'current', page_size: 12 }).subscribe();
+    service
+      .personalSearch({ q: 'bus', view: 'current', tag_ids: ['tag-a', 'tag-b'], page_size: 12 })
+      .subscribe();
     const search = http.expectOne(
       (candidate) =>
         candidate.url === '/api/v1/search/items' &&
         candidate.params.get('q') === 'bus' &&
         candidate.params.get('view') === 'current' &&
+        candidate.params.getAll('tag_ids')?.join(',') === 'tag-a,tag-b' &&
         candidate.params.get('page_size') === '12',
     );
     expect(search.request.method).toBe('GET');
     search.flush({ items: [], page: 1, page_size: 12, total: 0 });
+  });
+
+  it('uses typed private Tag CRUD and authoritative Item replacement contracts', () => {
+    service.listTags().subscribe();
+    http.expectOne('/api/v1/tags').flush([]);
+
+    service.createTag('Favourite').subscribe();
+    const create = http.expectOne('/api/v1/tags');
+    expect(create.request.method).toBe('POST');
+    expect(create.request.body).toEqual({ name: 'Favourite' });
+    create.flush({});
+
+    service.renameTag('tag-a', 'Favorite').subscribe();
+    const rename = http.expectOne('/api/v1/tags/tag-a');
+    expect(rename.request.method).toBe('PATCH');
+    expect(rename.request.body).toEqual({ name: 'Favorite' });
+    rename.flush({});
+
+    service.replaceItemTags('item-a', { tag_ids: ['tag-a', 'tag-b'] }).subscribe();
+    const replace = http.expectOne('/api/v1/items/item-a/tags');
+    expect(replace.request.method).toBe('PUT');
+    expect(replace.request.body).toEqual({ tag_ids: ['tag-a', 'tag-b'] });
+    replace.flush([]);
   });
 });

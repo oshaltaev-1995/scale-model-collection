@@ -67,7 +67,10 @@ defaults, page reset, stale responses, scoped errors/retry, genuine versus filte
 daily pagination. Mocked Playwright covers composed request parameters, filtered-zero recovery,
 late Collection responses, result 13 navigation, Collection context, and RU controls at 360 pixels.
 
-P2.9 owns Tags. Acquisition-period filtering is deferred because approximate/range semantics require
+P2.9 subsequently added explicit repeatable `tag_ids` with AND semantics to both private item
+queries. Correlated owner-qualified assignment predicates preserve P2.8 totals and deterministic
+pagination, while Tag names deliberately remain outside `q`. Acquisition-period filtering is
+deferred because approximate/range semantics require
 a separately approved user contract. Historical Packaging filtering is deferred rather than
 matching obsolete events or reintroducing singleton assumptions. Valuation sorting is deferred
 because values in different currencies are not comparable without an approved currency scope or FX

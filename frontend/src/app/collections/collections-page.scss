@@ -181,6 +181,29 @@ app-collections-page {
     min-width: 0;
     width: 100%;
   }
+  .tag-filter {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .tag-choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag-choice-list label {
+    align-items: center;
+    border: 1px solid var(--smc-border);
+    border-radius: 0.6rem;
+    display: inline-flex;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+    padding: 0.45rem 0.65rem;
+  }
+  .tag-choice-list input {
+    flex: 0 0 auto;
+    width: auto;
+  }
   .active-filter-state,
   .result-count {
     color: var(--smc-muted);

@@ -283,6 +283,14 @@ filter, or cross-currency valuation sort was introduced. See
 Add tags only after their relationship to collection-scoped categories and custom characteristics is
 explicit. Do not introduce a duplicate organization concept without that reconciliation.
 
+Status: complete. Private user-owned Tags are a distinct reusable many-to-many organization layer
+with deterministic Unicode normalization, database-enforced tenant agreement, owner-safe CRUD and
+atomic Item assignment replacement. Collection and Home filtering uses explicit multi-Tag AND
+semantics without changing free-text search or result-card density. ItemPage provides compact local
+assignment, creation, rename, delete, usage, Save/Cancel, EN/RU and responsive/accessible controls.
+Portable export is version `1.1` with structured Tags/ItemTags and a readable localized Tags column;
+Tag import remains deferred to P2.10. See `PLATFORM_P2_9_PRIVATE_USER_TAGS.md`.
+
 ## P2.10 — CSV/XLSX import
 
 Extend the existing safe XLSX workflow only where reconciled requirements show a real gap, including

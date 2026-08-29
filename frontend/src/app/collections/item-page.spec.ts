@@ -337,6 +337,52 @@ function makeApi(
       ),
     ),
     getAcquisition: vi.fn(() => of(acquisition)),
+    listTags: vi.fn(() =>
+      of([
+        {
+          id: 'tag-a',
+          name: 'Favourite',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          usage_count: 1,
+        },
+        {
+          id: 'tag-b',
+          name: 'СССР',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          usage_count: 0,
+        },
+      ]),
+    ),
+    listItemTags: vi.fn(() => of([{ id: 'tag-a', name: 'Favourite' }])),
+    replaceItemTags: vi.fn((_itemId: string, input: { tag_ids: string[] }) =>
+      of(
+        input.tag_ids.map((id) => ({
+          id,
+          name: id === 'tag-a' ? 'Favourite' : 'СССР',
+        })),
+      ),
+    ),
+    createTag: vi.fn(() =>
+      of({
+        id: 'tag-created',
+        name: 'Restoration',
+        created_at: '2026-08-28T10:00:00Z',
+        updated_at: '2026-08-28T10:00:00Z',
+        usage_count: 0,
+      }),
+    ),
+    renameTag: vi.fn((_id: string, name: string) =>
+      of({
+        id: 'tag-a',
+        name,
+        created_at: '2026-08-28T10:00:00Z',
+        updated_at: '2026-08-28T10:00:00Z',
+        usage_count: 1,
+      }),
+    ),
+    deleteTag: vi.fn(() => of(undefined)),
     listPackaging: vi.fn(() =>
       of(
         withHistory
@@ -520,6 +566,14 @@ interface EditorHarness {
   startEdit(): void;
   cancelEdit(): void;
   retryEditorData(): void;
+  assignedTags: () => { id: string; name: string }[];
+  tagDraftIds: () => string[];
+  tagsStatus: () => string;
+  newTagName: string;
+  setTagChecked(id: string, checked: boolean): void;
+  saveTags(): void;
+  cancelTagEdit(): void;
+  createTag(): void;
   move(): void;
 }
 
@@ -590,11 +644,33 @@ describe('ItemPage collector view and edit modes', () => {
     const editSections = [
       ...fixture.nativeElement.querySelectorAll('details.edit-disclosure'),
     ] as HTMLDetailsElement[];
-    expect(editSections).toHaveLength(3);
+    expect(editSections).toHaveLength(4);
     expect(editSections.every((section) => !section.open)).toBe(true);
     click(fixture, 'Cancel');
     expect(api.updateItem).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(baseItem.name);
+  });
+
+  it('loads, assigns, cancels, saves, and creates private Tags without changing the overview draft', async () => {
+    const { fixture, api } = await render();
+    const state = editor(fixture);
+    expect(state.assignedTags()).toEqual([{ id: 'tag-a', name: 'Favourite' }]);
+    state.startEdit();
+    const originalDraft = structuredClone(state.draft());
+    state.setTagChecked('tag-b', true);
+    state.cancelTagEdit();
+    expect(state.tagDraftIds()).toEqual(['tag-a']);
+    state.setTagChecked('tag-b', true);
+    state.saveTags();
+    expect(api.replaceItemTags).toHaveBeenCalledWith('item-a', {
+      tag_ids: ['tag-a', 'tag-b'],
+    });
+    expect(state.assignedTags().map((tag) => tag.id)).toEqual(['tag-a', 'tag-b']);
+    state.newTagName = 'Restoration';
+    state.createTag();
+    expect(api.createTag).toHaveBeenCalledWith('Restoration');
+    expect(state.tagDraftIds()).toContain('tag-created');
+    expect(state.draft()).toEqual(originalDraft);
   });
 
   it('serializes a valid year intent to canonical API boundaries and keeps editing', async () => {

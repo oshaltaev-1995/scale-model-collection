@@ -22,6 +22,7 @@ import {
   FormerLifecycle,
   ItemSortKey,
   SortDirection,
+  TagResponse,
   activeCollectionChoices,
   actualDefaultCollection,
 } from '../core/collection.service';
@@ -55,6 +56,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly items = signal<CollectionItem[]>([]);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
+  protected readonly tags = signal<TagResponse[]>([]);
+  protected readonly tagsLoading = signal(true);
+  protected readonly tagsError = signal('');
   protected readonly selectedId = signal('');
   protected readonly section = signal<
     'collection' | 'duplicate' | 'former' | 'archive' | 'deleted'
@@ -101,6 +105,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected appliedFilterVehicleType = '';
   protected appliedFilterCategoryId = '';
   protected appliedLifecycle: FormerLifecycle | '' = '';
+  protected filterTagIds: string[] = [];
+  protected appliedFilterTagIds: string[] = [];
   protected newCategoryName = '';
   protected newCharacteristicName = '';
   protected newCharacteristicType: CharacteristicDefinition['value_type'] = 'text';
@@ -116,7 +122,20 @@ export class CollectionsPage implements OnInit, OnDestroy {
       );
     }
     this.showQuickAdd.set(this.route.snapshot.queryParamMap.get('quickAdd') === '1');
+    this.loadTags();
     this.loadCollections(this.route.snapshot.queryParamMap.get('collectionId') ?? undefined);
+  }
+
+  protected loadTags(): void {
+    this.tagsLoading.set(true);
+    this.tagsError.set('');
+    this.api
+      .listTags()
+      .pipe(finalize(() => this.tagsLoading.set(false)))
+      .subscribe({
+        next: (rows) => this.tags.set(rows),
+        error: () => this.tagsError.set($localize`:@@tagsLoadError:Could not load Tags.`),
+      });
   }
 
   ngOnDestroy(): void {
@@ -270,6 +289,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
         scale: this.appliedFilterScale,
         vehicle_type: this.appliedFilterVehicleType,
         category_id: this.appliedFilterCategoryId,
+        ...(this.appliedFilterTagIds.length ? { tag_ids: this.appliedFilterTagIds } : {}),
         page: this.page(),
         page_size: 24,
       })
@@ -316,6 +336,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.appliedFilterVehicleType = this.filterVehicleType.trim();
     this.appliedFilterCategoryId = this.filterCategoryId;
     this.appliedLifecycle = this.section() === 'former' ? this.filterLifecycle : '';
+    this.appliedFilterTagIds = [...this.filterTagIds];
     this.page.set(1);
     this.loadItems();
   }
@@ -337,6 +358,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.appliedFilterVehicleType = '';
     this.appliedFilterCategoryId = '';
     this.appliedLifecycle = '';
+    this.filterTagIds = [];
+    this.appliedFilterTagIds = [];
     this.page.set(1);
     this.loadItems();
   }
@@ -355,16 +378,28 @@ export class CollectionsPage implements OnInit, OnDestroy {
   }
 
   protected activeFilterCount(): number {
-    return [
-      this.appliedFilterCondition,
-      this.appliedFilterManufacturer,
-      this.appliedFilterBrand,
-      this.appliedFilterSeries,
-      this.appliedFilterScale,
-      this.appliedFilterVehicleType,
-      this.appliedFilterCategoryId,
-      this.appliedLifecycle,
-    ].filter(Boolean).length;
+    return (
+      [
+        this.appliedFilterCondition,
+        this.appliedFilterManufacturer,
+        this.appliedFilterBrand,
+        this.appliedFilterSeries,
+        this.appliedFilterScale,
+        this.appliedFilterVehicleType,
+        this.appliedFilterCategoryId,
+        this.appliedLifecycle,
+      ].filter(Boolean).length + (this.appliedFilterTagIds.length ? 1 : 0)
+    );
+  }
+
+  protected tagFilterChecked(tagId: string): boolean {
+    return this.filterTagIds.includes(tagId);
+  }
+
+  protected setTagFilter(tagId: string, checked: boolean): void {
+    this.filterTagIds = checked
+      ? [...this.filterTagIds, tagId]
+      : this.filterTagIds.filter((id) => id !== tagId);
   }
 
   protected hasAppliedQuery(): boolean {

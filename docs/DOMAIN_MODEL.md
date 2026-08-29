@@ -8,6 +8,7 @@ This document is authoritative for MVP domain names, relationships, invariants, 
 
 ```text
 User
+├── Tag[]
 ├── Collection[] (exactly one default)
 │   └── CollectionItem[]
 │       ├── Acquisition?          authoritative history source
@@ -16,6 +17,7 @@ User
 │       ├── Disposition[]         one active maximum
 │       ├── CustomEvent[]         authoritative history source
 │       ├── Media[]
+│       ├── CollectionItemTag[]
 │       └── ItemCharacteristicValue[]
 │   ├── CollectionCategory[]
 │   └── CharacteristicDefinition[]
@@ -468,6 +470,38 @@ ItemCharacteristicValue
 ```
 
 Definitions belong to one collection and values must join an item and definition from that same collection. Composite foreign keys enforce the boundary and application validation enforces the declared type/options. Number values are canonical decimal strings in JSON rather than binary floating point. Custom characteristics preserve specialist variation without turning every spreadsheet column into a universal schema. Import/export later preserves definitions and values.
+
+### Private personal Tags
+
+```text
+Tag
+  id
+  owner_user_id
+  name                     cleaned display name, max 100 characters
+  normalized_name          NFKC + casefold identity
+  created_at
+  updated_at
+
+CollectionItemTag
+  owner_user_id
+  collection_item_id
+  tag_id
+  created_at
+```
+
+Tags are private, reusable, user-scoped organization metadata. They are not Collection-scoped
+categories, typed characteristics, factual Catalogue taxonomy, or public hashtags. A Tag may be
+assigned to physical Items in any Collection owned by the same user. Composite owner foreign keys
+make a cross-owner assignment invalid in PostgreSQL; the pair `(collection_item_id, tag_id)` is
+unique.
+
+Display normalization trims Unicode whitespace, uses NFC, collapses whitespace runs, preserves
+case/punctuation/Cyrillic, rejects control characters, and enforces 100 characters. Identity starts
+from that display value and uses NFKC plus `casefold`; `(owner_user_id, normalized_name)` is unique.
+Rename preserves UUID and assignments. Definition deletion is hard delete and cascades only
+assignments, never Items. Assignments survive holding-role, lifecycle, archive, soft-delete and
+restore changes; final Item purge removes them. Assignment changes do not create timeline or audit
+events. Multi-Tag filtering has explicit AND semantics and Tag names are not part of free-text `q`.
 
 ## 16. WishlistItem
 

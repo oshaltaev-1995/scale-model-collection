@@ -92,6 +92,8 @@ interface PageHarness {
   filterCategoryId: string;
   appliedFilterCategoryId: string;
   filterLifecycle: string;
+  filterTagIds: string[];
+  appliedFilterTagIds: string[];
   sortBy: string;
   sortDirection: string;
   activeCollections(): CollectionSummary[];
@@ -102,6 +104,7 @@ interface PageHarness {
   clearSearch(): void;
   applyFilters(): void;
   resetFilters(): void;
+  setTagFilter(id: string, checked: boolean): void;
   changeSortKey(value: 'name' | 'created_at' | 'manufacturer' | 'production_date'): void;
   changeSortDirection(value: 'asc' | 'desc'): void;
   loadItems(): void;
@@ -127,6 +130,7 @@ describe('CollectionsPage collection management', () => {
     listItems: ReturnType<typeof vi.fn>;
     listCategories: ReturnType<typeof vi.fn>;
     listDefinitions: ReturnType<typeof vi.fn>;
+    listTags: ReturnType<typeof vi.fn>;
     createCollection: ReturnType<typeof vi.fn>;
     createItem: ReturnType<typeof vi.fn>;
     updateCollection: ReturnType<typeof vi.fn>;
@@ -147,6 +151,12 @@ describe('CollectionsPage collection management', () => {
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 24, total: 0 })),
       listCategories: vi.fn(() => of([])),
       listDefinitions: vi.fn(() => of([])),
+      listTags: vi.fn(() =>
+        of([
+          { id: 'tag-a', name: 'Favourite', ...timestamps, usage_count: 2 },
+          { id: 'tag-b', name: 'СССР', ...timestamps, usage_count: 1 },
+        ]),
+      ),
       createCollection: vi.fn(() => of(rows[1])),
       createItem: vi.fn(() => of(createdItem())),
       updateCollection: vi.fn(() => of(rows[1])),
@@ -227,6 +237,27 @@ describe('CollectionsPage collection management', () => {
     page.createCollection();
     expect(page.collectionMutation()).toBeNull();
     expect(page.error()).toBe('Could not create collection.');
+  });
+
+  it('applies multiple user Tags, resets the page, preserves them across Collections, and clears them', () => {
+    page.page.set(4);
+    page.setTagFilter('tag-a', true);
+    page.setTagFilter('tag-b', true);
+    page.applyFilters();
+
+    expect(page.appliedFilterTagIds).toEqual(['tag-a', 'tag-b']);
+    expect(page.page()).toBe(1);
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ tag_ids: ['tag-a', 'tag-b'], page: 1 }),
+    );
+
+    page.selectCollection('second');
+    expect(page.filterTagIds).toEqual(['tag-a', 'tag-b']);
+    expect(page.appliedFilterTagIds).toEqual(['tag-a', 'tag-b']);
+    page.resetFilters();
+    expect(page.filterTagIds).toEqual([]);
+    expect(page.appliedFilterTagIds).toEqual([]);
   });
 
   it('saves authoritative edit drafts, maps empty descriptions to null, and cancels stale edits', () => {

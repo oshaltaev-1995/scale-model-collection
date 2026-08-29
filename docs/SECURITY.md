@@ -160,6 +160,13 @@ are private-owner representations. Future public collection/profile APIs must de
 public projections; they must not reuse these DTOs or automatically serialize acquisition prices,
 seller/source details, private notes, valuations, private events, or other ownership metadata.
 
+Personal Tags have authenticated private endpoints separate from Item/public projections. Tag lists,
+usage counts, CRUD, Item assignments, and filters are always owner-scoped. Composite database foreign
+keys require Tag and CollectionItem owners to agree even for direct SQL, while UUID lookup failures
+remain non-disclosing. Normal Tag create/rename/delete and assignment changes are not copied into the
+security audit log, and Tag names are not placed in telemetry. Portable export is the only approved
+bulk disclosure path and remains owner-authorised and private.
+
 ## 12. Transactional Email
 
 Brevo is preferred but final provider/sending domain remain open. Email is sent by the worker through an application-owned adapter. The application job/idempotency record is authoritative; provider idempotency TTL alone is insufficient. Do not place secrets or unnecessary private data in provider metadata. Webhooks, if used, require signature/authenticity verification and replay-safe processing.

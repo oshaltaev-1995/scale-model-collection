@@ -58,9 +58,13 @@ interface HomeHarness {
   page: () => number;
   query: string;
   appliedQuery: string;
+  selectedTagIds: string[];
+  appliedTagIds: string[];
   applySearch(): void;
   clearSearch(): void;
   loadSearch(): void;
+  setTagFilter(id: string, checked: boolean): void;
+  clearTagFilters(): void;
   previousSearchPage(): void;
   nextSearchPage(): void;
 }
@@ -71,12 +75,24 @@ describe('HomePage personal search', () => {
   let api: {
     listCollections: ReturnType<typeof vi.fn>;
     personalSearch: ReturnType<typeof vi.fn>;
+    listTags: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
     api = {
       listCollections: vi.fn(() => of([defaultCollection])),
       personalSearch: vi.fn(() => of(searchPage([searchResult('item-1', 'First result')], 1, 13))),
+      listTags: vi.fn(() =>
+        of([
+          {
+            id: 'tag-a',
+            name: 'Favourite',
+            created_at: '2026-08-28T10:00:00Z',
+            updated_at: '2026-08-28T10:00:00Z',
+            usage_count: 2,
+          },
+        ]),
+      ),
     };
     await TestBed.configureTestingModule({
       imports: [HomePage],
@@ -123,6 +139,22 @@ describe('HomePage personal search', () => {
     page.clearSearch();
     expect(page.query).toBe('');
     expect(page.appliedQuery).toBe('');
+    expect(api.personalSearch).toHaveBeenLastCalledWith({ q: '', page: 1, page_size: 12 });
+  });
+
+  it('shapes owner-wide multi-Tag filtering and clears it independently', () => {
+    page.setTagFilter('tag-a', true);
+    page.setTagFilter('tag-b', true);
+    page.applySearch();
+    expect(api.personalSearch).toHaveBeenLastCalledWith({
+      q: '',
+      tag_ids: ['tag-a', 'tag-b'],
+      page: 1,
+      page_size: 12,
+    });
+    page.clearTagFilters();
+    expect(page.selectedTagIds).toEqual([]);
+    expect(page.appliedTagIds).toEqual([]);
     expect(api.personalSearch).toHaveBeenLastCalledWith({ q: '', page: 1, page_size: 12 });
   });
 

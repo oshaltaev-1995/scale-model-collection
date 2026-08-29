@@ -847,6 +847,64 @@ app-item-page {
     color: #8b211b;
   }
 
+  .item-tags {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .item-tags h2 {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .tag-chips,
+  .tag-choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .tag-chip {
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: 999px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 0.3rem 0.65rem;
+  }
+  .tag-chip.removable {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+  .tag-chip button {
+    border-radius: 999px;
+    min-height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0;
+  }
+  .tag-choice-list label {
+    align-items: center;
+    border: 1px solid var(--smc-border);
+    border-radius: 0.6rem;
+    display: inline-flex;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+    padding: 0.45rem 0.65rem;
+  }
+  .tag-choice-list input {
+    flex: 0 0 auto;
+  }
+  .tag-management .compact-list li {
+    align-items: center;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: minmax(10rem, 1fr) auto auto auto;
+  }
+  .tag-management input {
+    min-width: 0;
+    width: 100%;
+  }
+
   @media (max-width: 64rem) {
     .item-hero {
       grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
@@ -926,6 +984,10 @@ app-item-page {
       border-radius: 1rem 1rem 0 0;
       max-height: 92vh;
       padding: 1rem;
+    }
+    .tag-management .compact-list li {
+      align-items: stretch;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

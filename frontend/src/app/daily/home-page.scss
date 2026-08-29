@@ -64,6 +64,39 @@ h1 {
   grid-template-columns: minmax(0, 1fr) auto auto;
   margin-bottom: 1rem;
 }
+.tag-filter {
+  border: 1px solid var(--smc-border);
+  border-radius: 0.6rem;
+  grid-column: 1 / -1;
+  padding: 0.65rem;
+}
+.tag-filter summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+.tag-filter fieldset {
+  border: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.tag-choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tag-choice-list label {
+  align-items: center;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.6rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  padding: 0.45rem 0.65rem;
+}
+.tag-choice-list input {
+  min-height: auto;
+}
 input,
 button {
   border: 1px solid var(--smc-border);

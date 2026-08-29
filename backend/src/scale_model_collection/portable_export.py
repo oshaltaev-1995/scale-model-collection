@@ -26,6 +26,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    CollectionItemTag,
     CustomEvent,
     Disposition,
     ExportJob,
@@ -35,13 +36,14 @@ from scale_model_collection.models import (
     Media,
     MediaStatus,
     PackagingRecord,
+    Tag,
     Valuation,
     WishlistItem,
 )
 from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageNotFound
 
-EXPORT_FORMAT_VERSION = "1.0"
+EXPORT_FORMAT_VERSION = "1.1"
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -127,6 +129,43 @@ async def _snapshot(
                 .all()
             )
             item_ids = [item.id for item in items]
+            item_tags = (
+                list(
+                    (
+                        await session.execute(
+                            select(CollectionItemTag)
+                            .where(
+                                CollectionItemTag.owner_user_id == owner_user_id,
+                                CollectionItemTag.collection_item_id.in_(item_ids),
+                            )
+                            .order_by(
+                                CollectionItemTag.collection_item_id,
+                                CollectionItemTag.tag_id,
+                            )
+                        )
+                    )
+                    .scalars()
+                    .all()
+                )
+                if item_ids
+                else []
+            )
+            if job.scope == "all":
+                tag_predicate = Tag.owner_user_id == owner_user_id
+            else:
+                referenced_tag_ids = [assignment.tag_id for assignment in item_tags]
+                tag_predicate = (Tag.owner_user_id == owner_user_id) & Tag.id.in_(
+                    referenced_tag_ids
+                )
+            tags = list(
+                (
+                    await session.execute(
+                        select(Tag).where(tag_predicate).order_by(Tag.normalized_name, Tag.id)
+                    )
+                )
+                .scalars()
+                .all()
+            )
             categories = list(
                 (
                     await session.execute(
@@ -271,6 +310,8 @@ async def _snapshot(
             tables = {
                 "Collections": [_row(value) for value in collections],
                 "CollectionItems": [_row(value) for value in items],
+                "Tags": [_row(value) for value in tags],
+                "ItemTags": [_row(value) for value in item_tags],
                 "Categories": [_row(value) for value in categories],
                 "CharacteristicDefinitions": [_row(value) for value in definitions],
                 "CharacteristicValues": [_row(value) for value in characteristic_values],
@@ -423,6 +464,14 @@ def _human_tables(
         "wishlist": "Желаемые модели" if ru else "Wishlist",
     }
     collections = {str(row["id"]): str(row["name"]) for row in tables["Collections"]}
+    tag_names = {str(row["id"]): str(row["name"]) for row in tables["Tags"]}
+    item_tags: dict[str, list[str]] = {}
+    for assignment in tables["ItemTags"]:
+        name = tag_names.get(str(assignment["tag_id"]))
+        if name:
+            item_tags.setdefault(str(assignment["collection_item_id"]), []).append(name)
+    for names in item_tags.values():
+        names.sort(key=str.casefold)
     categories = {str(row["id"]): str(row["name"]) for row in tables["Categories"]}
     acquisitions = {str(row["collection_item_id"]): row for row in tables["Acquisitions"]}
     packaging: dict[str, dict[str, object]] = {}
@@ -478,6 +527,7 @@ def _human_tables(
         "Scale": "Масштаб" if ru else "Scale",
         "Condition": "Состояние" if ru else "Condition",
         "Category": "Категория" if ru else "Collector category",
+        "Tags": "Теги" if ru else "Tags",
         "Acquisition date": "Дата приобретения" if ru else "Acquisition date",
         "Seller": "Продавец" if ru else "Seller",
         "Source": "Источник" if ru else "Source",
@@ -525,6 +575,7 @@ def _human_tables(
             standard_headers["Scale"]: item.get("scale"),
             standard_headers["Condition"]: _human_code(locale, "condition", item.get("condition")),
             standard_headers["Category"]: categories.get(str(item.get("category_id")), ""),
+            standard_headers["Tags"]: "; ".join(item_tags.get(item_id, [])),
             standard_headers["Acquisition date"]: _display_date(acquired, "date"),
             standard_headers["Seller"]: acquired.get("seller_name") if acquired else None,
             standard_headers["Source"]: acquired.get("source") if acquired else None,

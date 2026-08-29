@@ -30,6 +30,8 @@ import {
   PackagingRecord,
   PackagingInput,
   PhotoType,
+  TagResponse,
+  TagSummary,
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
@@ -73,6 +75,17 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly dialog = signal<ItemDialog>(null);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
+  protected readonly tags = signal<TagResponse[]>([]);
+  protected readonly assignedTags = signal<TagSummary[]>([]);
+  private readonly persistedTagIds = signal<string[]>([]);
+  protected readonly tagDraftIds = signal<string[]>([]);
+  protected readonly tagsLoading = signal(true);
+  protected readonly tagsError = signal('');
+  protected readonly tagsStatus = signal('');
+  protected readonly tagsPending = signal(false);
+  protected readonly tagCreatePending = signal(false);
+  protected readonly tagManagementPendingId = signal('');
+  protected readonly tagRenameDrafts = signal<Record<string, string>>({});
   protected readonly values = signal<Record<string, unknown>>({});
   private readonly persistedValues = signal<Record<string, unknown>>({});
   protected readonly saved = signal('');
@@ -196,6 +209,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected packagingCurrency = '';
   protected packagingNotes = '';
   protected packagingEditId = '';
+  protected newTagName = '';
   protected valuationAmount = '';
   protected valuationCurrency = '';
   protected valuationSource = '';
@@ -246,6 +260,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.loadCollectionData(item);
           this.loadHistory(item.id);
           this.loadSupportingRecords(item.id);
+          this.loadTags(item.id);
           this.refreshMedia(item.id, true);
         },
         error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
@@ -808,6 +823,27 @@ export class ItemPage implements OnInit, OnDestroy {
     this.refreshPackaging(itemId);
   }
 
+  protected loadTags(itemId = this.item()?.id): void {
+    if (!itemId) return;
+    this.tagsLoading.set(true);
+    this.tagsError.set('');
+    forkJoin({ definitions: this.api.listTags(), assigned: this.api.listItemTags(itemId) })
+      .pipe(finalize(() => this.tagsLoading.set(false)))
+      .subscribe({
+        next: ({ definitions, assigned }) => {
+          this.tags.set(definitions);
+          this.assignedTags.set(assigned);
+          const ids = assigned.map((tag) => tag.id);
+          this.persistedTagIds.set(ids);
+          this.tagDraftIds.set([...ids]);
+          this.tagRenameDrafts.set(
+            Object.fromEntries(definitions.map((tag) => [tag.id, tag.name])),
+          );
+        },
+        error: () => this.tagsError.set($localize`:@@tagsLoadError:Could not load Tags.`),
+      });
+  }
+
   private refreshAcquisition(itemId: string, replaceDraft: boolean): void {
     this.acquisitionLoading.set(true);
     this.acquisitionLoadError.set(false);
@@ -911,6 +947,7 @@ export class ItemPage implements OnInit, OnDestroy {
     this.applyAcquisitionDraft(this.acquisition());
     this.resetPackagingForm();
     this.values.set(structuredClone(this.persistedValues()));
+    this.tagDraftIds.set([...this.persistedTagIds()]);
     this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(true);
@@ -922,6 +959,9 @@ export class ItemPage implements OnInit, OnDestroy {
     this.applyAcquisitionDraft(this.acquisition());
     this.resetPackagingForm();
     this.values.set(structuredClone(this.persistedValues()));
+    this.tagDraftIds.set([...this.persistedTagIds()]);
+    this.tagsError.set('');
+    this.tagsStatus.set('');
     this.clearSectionMessages();
     this.clearMessages();
     this.editing.set(false);
@@ -935,6 +975,157 @@ export class ItemPage implements OnInit, OnDestroy {
   protected cancelCharacteristicsEdit(): void {
     this.values.set(structuredClone(this.persistedValues()));
     this.characteristicsError.set('');
+  }
+
+  protected tagChecked(tagId: string): boolean {
+    return this.tagDraftIds().includes(tagId);
+  }
+
+  protected setTagChecked(tagId: string, checked: boolean): void {
+    this.tagDraftIds.update((ids) =>
+      checked ? [...ids.filter((id) => id !== tagId), tagId] : ids.filter((id) => id !== tagId),
+    );
+    this.tagsStatus.set('');
+  }
+
+  protected removeTagLabel(tag: TagSummary): string {
+    return $localize`:@@removeNamedTag:Remove ${tag.name}:TAG_NAME:`;
+  }
+
+  protected cancelTagEdit(): void {
+    this.tagDraftIds.set([...this.persistedTagIds()]);
+    this.tagsError.set('');
+    this.tagsStatus.set('');
+  }
+
+  protected saveTags(): void {
+    const item = this.item();
+    if (!item || this.tagsPending()) return;
+    this.tagsPending.set(true);
+    this.tagsError.set('');
+    this.tagsStatus.set('');
+    this.api
+      .replaceItemTags(item.id, { tag_ids: this.tagDraftIds() })
+      .pipe(finalize(() => this.tagsPending.set(false)))
+      .subscribe({
+        next: (assigned) => {
+          this.assignedTags.set(assigned);
+          const ids = assigned.map((tag) => tag.id);
+          this.persistedTagIds.set(ids);
+          this.tagDraftIds.set([...ids]);
+          this.tagsStatus.set($localize`:@@tagsSaved:Tags saved.`);
+          this.refreshTagDefinitions();
+        },
+        error: () => this.tagsError.set($localize`:@@tagsSaveError:Could not save Tags.`),
+      });
+  }
+
+  protected createTag(): void {
+    const name = this.newTagName;
+    if (!name.trim() || this.tagCreatePending()) return;
+    this.tagCreatePending.set(true);
+    this.tagsError.set('');
+    this.tagsStatus.set('');
+    this.api
+      .createTag(name)
+      .pipe(finalize(() => this.tagCreatePending.set(false)))
+      .subscribe({
+        next: (tag) => {
+          this.tags.update((rows) =>
+            [...rows, tag].sort((left, right) => left.name.localeCompare(right.name)),
+          );
+          this.tagRenameDrafts.update((drafts) => ({ ...drafts, [tag.id]: tag.name }));
+          this.setTagChecked(tag.id, true);
+          this.newTagName = '';
+          this.tagsStatus.set($localize`:@@tagCreatedSelected:Tag created and selected.`);
+        },
+        error: (reason: unknown) => this.tagsError.set(this.tagMutationError(reason)),
+      });
+  }
+
+  protected setTagRenameDraft(tagId: string, name: string): void {
+    this.tagRenameDrafts.update((drafts) => ({ ...drafts, [tagId]: name }));
+  }
+
+  protected renameTag(tag: TagResponse): void {
+    const name = this.tagRenameDrafts()[tag.id] ?? tag.name;
+    if (!name.trim() || this.tagManagementPendingId()) return;
+    this.tagManagementPendingId.set(tag.id);
+    this.tagsError.set('');
+    this.api
+      .renameTag(tag.id, name)
+      .pipe(finalize(() => this.tagManagementPendingId.set('')))
+      .subscribe({
+        next: (updated) => {
+          this.tags.update((rows) =>
+            rows
+              .map((row) => (row.id === updated.id ? updated : row))
+              .sort((left, right) => left.name.localeCompare(right.name)),
+          );
+          this.assignedTags.update((rows) =>
+            rows.map((row) =>
+              row.id === updated.id ? { id: updated.id, name: updated.name } : row,
+            ),
+          );
+          this.tagRenameDrafts.update((drafts) => ({ ...drafts, [tag.id]: updated.name }));
+          this.tagsStatus.set($localize`:@@tagRenamed:Tag renamed.`);
+        },
+        error: (reason: unknown) => this.tagsError.set(this.tagMutationError(reason)),
+      });
+  }
+
+  protected deleteTag(tag: TagResponse): void {
+    if (this.tagManagementPendingId()) return;
+    if (
+      tag.usage_count > 0 &&
+      !globalThis.confirm(
+        $localize`:@@tagDeleteUsedConfirm:Delete “${tag.name}:TAG_NAME:” and remove its assignments? Items will not be deleted.`,
+      )
+    ) {
+      return;
+    }
+    this.tagManagementPendingId.set(tag.id);
+    this.tagsError.set('');
+    this.api
+      .deleteTag(tag.id)
+      .pipe(finalize(() => this.tagManagementPendingId.set('')))
+      .subscribe({
+        next: () => {
+          this.tags.update((rows) => rows.filter((row) => row.id !== tag.id));
+          this.assignedTags.update((rows) => rows.filter((row) => row.id !== tag.id));
+          this.persistedTagIds.update((ids) => ids.filter((id) => id !== tag.id));
+          this.tagDraftIds.update((ids) => ids.filter((id) => id !== tag.id));
+          this.tagsStatus.set($localize`:@@tagDeleted:Tag deleted. Items were not deleted.`);
+        },
+        error: () => this.tagsError.set($localize`:@@tagDeleteError:Could not delete Tag.`),
+      });
+  }
+
+  protected tagUsageLabel(count: number): string {
+    return count === 1
+      ? $localize`:@@tagUsageCountOne:Used on 1 item`
+      : $localize`:@@tagUsageCountMany:Used on ${count}:USAGE_COUNT: items`;
+  }
+
+  private refreshTagDefinitions(): void {
+    this.api.listTags().subscribe({
+      next: (rows) => {
+        this.tags.set(rows);
+        this.tagRenameDrafts.set(Object.fromEntries(rows.map((tag) => [tag.id, tag.name])));
+      },
+      error: () => undefined,
+    });
+  }
+
+  private tagMutationError(reason: unknown): string {
+    const code = reason instanceof HttpErrorResponse ? reason.error?.detail?.code : undefined;
+    if (code === 'TAG_NAME_CONFLICT') {
+      return $localize`:@@tagNameConflict:A Tag with this name already exists.`;
+    }
+    if (reason instanceof HttpErrorResponse && reason.status === 422) {
+      return $localize`:@@tagNameValidation:Enter a Tag name of up to 100 characters without control characters.`;
+    }
+    return $localize`:@@tagMutationError:Could not update Tag.`;
   }
 
   protected retryEditorData(): void {

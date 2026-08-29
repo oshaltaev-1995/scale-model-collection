@@ -98,6 +98,10 @@ Collection browser applies search and filters deliberately, resets stale pages o
 change, protects newer requests from late responses, and distinguishes a genuinely empty state from
 items hidden by filters. See `PLATFORM_P2_8_SEARCH_FILTER_SORT.md`.
 
+Platform P2.9 adds private user-scoped Tag filtering to the same endpoints. Repeated `tag_ids`
+compose with existing predicates using AND semantics through correlated owner-qualified `EXISTS`
+checks; Tag names do not enter the free-text predicate.
+
 Angular provides a responsive collection selector, default indication/change, progressive collection settings, table/gallery switch, and phone-width Quick Add. Quick Add needs only target collection and name and proceeds to the item editor. Normal item viewing is a unified photo-first collector record; editing keeps typed characteristics plus acquisition and packaging save boundaries. EN/RU labels use Angular localization and no credentials are stored in browser storage.
 
 ## Security and Tests

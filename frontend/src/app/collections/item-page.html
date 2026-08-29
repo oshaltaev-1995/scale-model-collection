@@ -206,6 +206,29 @@
             </div>
           }
         </dl>
+        <section
+          class="item-tags"
+          aria-labelledby="item-tags-title"
+          [attr.aria-busy]="tagsLoading()"
+        >
+          <h2 id="item-tags-title" i18n="@@tagsTitle">Tags</h2>
+          @if (tagsLoading()) {
+            <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
+          } @else if (tagsError() && assignedTags().length === 0) {
+            <div class="inline-error" role="alert">
+              <span>{{ tagsError() }}</span>
+              <button type="button" (click)="loadTags()" i18n="@@retry">Retry</button>
+            </div>
+          } @else if (assignedTags().length) {
+            <div class="tag-chips" aria-label="Assigned Tags" i18n-aria-label="@@assignedTags">
+              @for (tag of assignedTags(); track tag.id) {
+                <span class="tag-chip">{{ tag.name }}</span>
+              }
+            </div>
+          } @else {
+            <p class="hint" i18n="@@noAssignedTags">No Tags assigned.</p>
+          }
+        </section>
         @if (collectionContextLoading()) {
           <p class="operation-status" role="status" i18n="@@collectionContextLoading">
             Loading Collection context…
@@ -572,6 +595,152 @@
           </form>
 
           <div class="edit-sections">
+            <details class="edit-disclosure">
+              <summary>
+                <span i18n="@@tagsTitle">Tags</span>
+                <small i18n="@@savedSeparately">Saved separately</small>
+              </summary>
+              <section class="panel stack-form tag-editor" [attr.aria-busy]="tagsPending()">
+                <h3 class="sr-only" i18n="@@tagsTitle">Tags</h3>
+                <p class="section-boundary" i18n="@@tagsPrivateHelp">
+                  Private personal labels. They are separate from Category and shared model facts.
+                </p>
+                @if (tagsError()) {
+                  <div class="flash error" role="alert">
+                    <span>{{ tagsError() }}</span>
+                    @if (tags().length === 0) {
+                      <button type="button" (click)="loadTags()" i18n="@@retry">Retry</button>
+                    }
+                  </div>
+                }
+                @if (tagsStatus()) {
+                  <p class="operation-status" role="status" aria-live="polite">
+                    {{ tagsStatus() }}
+                  </p>
+                }
+                @if (tagDraftIds().length) {
+                  <div
+                    class="tag-chips"
+                    aria-label="Selected Tags"
+                    i18n-aria-label="@@selectedTags"
+                  >
+                    @for (tag of tags(); track tag.id) {
+                      @if (tagChecked(tag.id)) {
+                        <span class="tag-chip removable">
+                          {{ tag.name }}
+                          <button
+                            type="button"
+                            [attr.aria-label]="removeTagLabel(tag)"
+                            [disabled]="tagsPending()"
+                            (click)="setTagChecked(tag.id, false)"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      }
+                    }
+                  </div>
+                }
+                @if (tags().length) {
+                  <fieldset class="tag-selection">
+                    <legend i18n="@@selectTags">Select Tags</legend>
+                    <div class="tag-choice-list">
+                      @for (tag of tags(); track tag.id) {
+                        <label>
+                          <input
+                            type="checkbox"
+                            [checked]="tagChecked(tag.id)"
+                            [disabled]="tagsPending()"
+                            (change)="setTagChecked(tag.id, $any($event.target).checked)"
+                          />
+                          <span>{{ tag.name }}</span>
+                        </label>
+                      }
+                    </div>
+                  </fieldset>
+                } @else if (!tagsLoading() && !tagsError()) {
+                  <p class="hint" i18n="@@noTagsYet">No Tags yet.</p>
+                }
+                <form
+                  class="inline-form"
+                  (ngSubmit)="createTag()"
+                  [attr.aria-busy]="tagCreatePending()"
+                >
+                  <label for="new-tag-name" i18n="@@tagName">Tag name</label>
+                  <input
+                    id="new-tag-name"
+                    name="newTagName"
+                    [(ngModel)]="newTagName"
+                    maxlength="100"
+                    [disabled]="tagCreatePending()"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    [disabled]="tagCreatePending() || !newTagName.trim()"
+                    i18n="@@createTag"
+                  >
+                    Create Tag
+                  </button>
+                </form>
+                <div class="record-actions">
+                  <button
+                    class="primary"
+                    type="button"
+                    [disabled]="tagsPending()"
+                    (click)="saveTags()"
+                    i18n="@@saveTags"
+                  >
+                    Save Tags
+                  </button>
+                  <button
+                    type="button"
+                    [disabled]="tagsPending()"
+                    (click)="cancelTagEdit()"
+                    i18n="@@cancel"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                <details class="tag-management">
+                  <summary i18n="@@manageTags">Manage Tags</summary>
+                  <ul class="compact-list">
+                    @for (tag of tags(); track tag.id) {
+                      <li>
+                        <label>
+                          <span class="sr-only" i18n="@@tagName">Tag name</span>
+                          <input
+                            [name]="'rename-tag-' + tag.id"
+                            [ngModel]="tagRenameDrafts()[tag.id]"
+                            (ngModelChange)="setTagRenameDraft(tag.id, $event)"
+                            maxlength="100"
+                            [disabled]="tagManagementPendingId() === tag.id"
+                          />
+                        </label>
+                        <small>{{ tagUsageLabel(tag.usage_count) }}</small>
+                        <button
+                          type="button"
+                          [disabled]="tagManagementPendingId() === tag.id"
+                          (click)="renameTag(tag)"
+                          i18n="@@renameTag"
+                        >
+                          Rename
+                        </button>
+                        <button
+                          type="button"
+                          class="danger"
+                          [disabled]="tagManagementPendingId() === tag.id"
+                          (click)="deleteTag(tag)"
+                          i18n="@@deleteTag"
+                        >
+                          Delete Tag
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                </details>
+              </section>
+            </details>
             <details class="edit-disclosure">
               <summary>
                 <span i18n="@@acquisitionTitle">Acquisition</span>

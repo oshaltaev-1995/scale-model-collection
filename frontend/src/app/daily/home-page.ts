@@ -7,6 +7,7 @@ import {
   CollectionService,
   CollectionSummary,
   PersonalSearchResult,
+  TagResponse,
   actualDefaultCollection,
 } from '../core/collection.service';
 
@@ -22,6 +23,9 @@ export class HomePage implements OnInit, OnDestroy {
   private searchRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly results = signal<PersonalSearchResult[]>([]);
+  protected readonly tags = signal<TagResponse[]>([]);
+  protected readonly tagsLoading = signal(true);
+  protected readonly tagsError = signal('');
   protected readonly error = signal('');
   protected readonly searchError = signal('');
   protected readonly searchLoading = signal(false);
@@ -30,6 +34,8 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly pageSize = 12;
   protected query = '';
   protected appliedQuery = '';
+  protected selectedTagIds: string[] = [];
+  protected appliedTagIds: string[] = [];
 
   ngOnInit(): void {
     this.api.listCollections().subscribe({
@@ -43,6 +49,7 @@ export class HomePage implements OnInit, OnDestroy {
       },
       error: () => this.error.set($localize`:@@dailyCollectionsError:Could not load collections.`),
     });
+    this.loadTags();
     this.loadSearch();
   }
 
@@ -53,6 +60,36 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected applySearch(): void {
     this.appliedQuery = this.query.trim();
+    this.appliedTagIds = [...this.selectedTagIds];
+    this.page.set(1);
+    this.loadSearch();
+  }
+
+  protected loadTags(): void {
+    this.tagsLoading.set(true);
+    this.tagsError.set('');
+    this.api
+      .listTags()
+      .pipe(finalize(() => this.tagsLoading.set(false)))
+      .subscribe({
+        next: (rows) => this.tags.set(rows),
+        error: () => this.tagsError.set($localize`:@@tagsLoadError:Could not load Tags.`),
+      });
+  }
+
+  protected tagFilterChecked(tagId: string): boolean {
+    return this.selectedTagIds.includes(tagId);
+  }
+
+  protected setTagFilter(tagId: string, checked: boolean): void {
+    this.selectedTagIds = checked
+      ? [...this.selectedTagIds, tagId]
+      : this.selectedTagIds.filter((id) => id !== tagId);
+  }
+
+  protected clearTagFilters(): void {
+    this.selectedTagIds = [];
+    this.appliedTagIds = [];
     this.page.set(1);
     this.loadSearch();
   }
@@ -74,6 +111,7 @@ export class HomePage implements OnInit, OnDestroy {
     this.searchRequest = this.api
       .personalSearch({
         q: this.appliedQuery,
+        ...(this.appliedTagIds.length ? { tag_ids: this.appliedTagIds } : {}),
         page: this.page(),
         page_size: this.pageSize,
       })

@@ -29,6 +29,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    CollectionItemTag,
     Disposition,
     ExportJob,
     ImportJob,
@@ -36,6 +37,7 @@ from scale_model_collection.models import (
     ItemCharacteristicValue,
     Media,
     PackagingRecord,
+    Tag,
     WishlistItem,
 )
 from scale_model_collection.portable_export import _snapshot, generate_export
@@ -468,8 +470,41 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             notes="Fulfilment provenance survives without the physical item link",
         )
         session.add(fulfilled_without_item)
+        exported_tag = Tag(
+            owner_user_id=owner_item.owner_user_id,
+            name="Избранное",
+            normalized_name="избранное",
+        )
+        formula_tag = Tag(
+            owner_user_id=owner_item.owner_user_id,
+            name="=SUM(1,1)",
+            normalized_name="=sum(1,1)",
+        )
+        unused_tag = Tag(
+            owner_user_id=owner_item.owner_user_id,
+            name="Unused private Tag",
+            normalized_name="unused private tag",
+        )
+        session.add_all([exported_tag, formula_tag, unused_tag])
+        await session.flush()
+        session.add_all(
+            [
+                CollectionItemTag(
+                    owner_user_id=owner_item.owner_user_id,
+                    collection_item_id=owner_item.id,
+                    tag_id=exported_tag.id,
+                ),
+                CollectionItemTag(
+                    owner_user_id=owner_item.owner_user_id,
+                    collection_item_id=owner_item.id,
+                    tag_id=formula_tag.id,
+                ),
+            ]
+        )
         await session.flush()
         fulfilled_without_item_id = fulfilled_without_item.id
+        exported_tag_ids = {str(exported_tag.id), str(formula_tag.id)}
+        unused_tag_id = str(unused_tag.id)
 
     export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
     assert export.status_code == 201
@@ -494,6 +529,9 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     }
     assert all(row["status"] == row["presence"] for row in exported_packaging)
     assert any(row["kind"] == "other" for row in tables["Dispositions"])
+    assert {str(row["id"]) for row in tables["Tags"]} == exported_tag_ids | {unused_tag_id}
+    assert {str(row["tag_id"]) for row in tables["ItemTags"]} == exported_tag_ids
+    assert all(row["created_at"] for row in tables["ItemTags"])
     assert (
         await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
         == "ready"
@@ -531,7 +569,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             assert b"password_hash" not in portable_metadata
             assert b"session" not in portable_metadata.lower()
             assert b"storage_key" not in portable_metadata
-    assert exported["manifest"]["version"] == "1.0"
+    assert exported["manifest"]["version"] == "1.1"
     grant = await client.post(f"/api/v1/exports/{export_id}/download-grant", headers=headers)
     assert grant.status_code == 200 and "signed=1" in grant.json()["url"]
 
@@ -542,6 +580,13 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     )
     assert selected_export.status_code == 201
     selected_export_id = selected_export.json()["id"]
+    selected_tables, *_ = await _snapshot(
+        database.sessions,
+        export_id=UUID(selected_export_id),
+        owner_user_id=owner_item.owner_user_id,
+    )
+    assert {str(row["id"]) for row in selected_tables["Tags"]} == exported_tag_ids
+    assert {str(row["tag_id"]) for row in selected_tables["ItemTags"]} == exported_tag_ids
     assert (
         await _run_until(
             database,
@@ -592,6 +637,9 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert b"owner_user_id" not in document_xml
         assert str(owner_item.id).encode() not in document_xml
         assert "В собственности".encode() in document_xml
+        assert "Теги".encode() in document_xml
+        assert "Избранное".encode() in document_xml
+        assert b"<f>" not in document_xml
     readable_grant = await client.post(
         f"/api/v1/exports/{readable_export_id}/download-grant", headers=headers
     )

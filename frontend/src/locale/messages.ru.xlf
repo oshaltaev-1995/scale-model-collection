@@ -850,6 +850,37 @@
       <trans-unit id="searchingItems" datatype="html"><source>Searching items…</source><target state="final">Поиск моделей…</target></trans-unit>
       <trans-unit id="personalResultCount" datatype="html"><source>Results: <x id="RESULT_COUNT" equiv-text="this.total()"/></source><target state="final">Результатов: <x id="RESULT_COUNT" equiv-text="this.total()"/></target></trans-unit>
       <trans-unit id="searchPagination" datatype="html"><source>Search result pages</source><target state="final">Страницы результатов поиска</target></trans-unit>
+      <trans-unit id="tagsLoadError" datatype="html"><source>Could not load Tags.</source><target state="final">Не удалось загрузить теги.</target></trans-unit>
+      <trans-unit id="removeNamedTag" datatype="html"><source>Remove <x id="TAG_NAME" equiv-text="tag.name"/></source><target state="final">Удалить метку <x id="TAG_NAME" equiv-text="tag.name"/></target></trans-unit>
+      <trans-unit id="tagsSaved" datatype="html"><source>Tags saved.</source><target state="final">Теги сохранены.</target></trans-unit>
+      <trans-unit id="tagsSaveError" datatype="html"><source>Could not save Tags.</source><target state="final">Не удалось сохранить теги.</target></trans-unit>
+      <trans-unit id="tagCreatedSelected" datatype="html"><source>Tag created and selected.</source><target state="final">Тег создан и выбран.</target></trans-unit>
+      <trans-unit id="tagRenamed" datatype="html"><source>Tag renamed.</source><target state="final">Тег переименован.</target></trans-unit>
+      <trans-unit id="tagDeleteUsedConfirm" datatype="html"><source>Delete “<x id="TAG_NAME" equiv-text="tag.name"/>” and remove its assignments? Items will not be deleted.</source><target state="final">Удалить тег «<x id="TAG_NAME" equiv-text="tag.name"/>» и снять его со всех моделей? Сами модели удалены не будут.</target></trans-unit>
+      <trans-unit id="tagDeleted" datatype="html"><source>Tag deleted. Items were not deleted.</source><target state="final">Тег удалён. Модели не удалялись.</target></trans-unit>
+      <trans-unit id="tagDeleteError" datatype="html"><source>Could not delete Tag.</source><target state="final">Не удалось удалить тег.</target></trans-unit>
+      <trans-unit id="tagUsageCountOne" datatype="html"><source>Used on 1 item</source><target state="final">Используется для 1 модели</target></trans-unit>
+      <trans-unit id="tagUsageCountMany" datatype="html"><source>Used on <x id="USAGE_COUNT" equiv-text="count"/> items</source><target state="final">Используется для моделей: <x id="USAGE_COUNT" equiv-text="count"/></target></trans-unit>
+      <trans-unit id="tagNameConflict" datatype="html"><source>A Tag with this name already exists.</source><target state="final">Тег с таким именем уже существует.</target></trans-unit>
+      <trans-unit id="tagNameValidation" datatype="html"><source>Enter a Tag name of up to 100 characters without control characters.</source><target state="final">Введите имя тега длиной до 100 знаков без управляющих символов.</target></trans-unit>
+      <trans-unit id="tagMutationError" datatype="html"><source>Could not update Tag.</source><target state="final">Не удалось изменить тег.</target></trans-unit>
+      <trans-unit id="assignedTags" datatype="html"><source>Assigned Tags</source><target state="final">Назначенные теги</target></trans-unit>
+      <trans-unit id="tagsTitle" datatype="html"><source>Tags</source><target state="final">Теги</target></trans-unit>
+      <trans-unit id="loadingTags" datatype="html"><source>Loading Tags…</source><target state="final">Загрузка тегов…</target></trans-unit>
+      <trans-unit id="noAssignedTags" datatype="html"><source>No Tags assigned.</source><target state="final">Теги не назначены.</target></trans-unit>
+      <trans-unit id="selectedTags" datatype="html"><source>Selected Tags</source><target state="final">Выбранные теги</target></trans-unit>
+      <trans-unit id="tagsPrivateHelp" datatype="html"><source> Private personal labels. They are separate from Category and shared model facts. </source><target state="final"> Личные закрытые метки. Они не относятся к категории и общим фактам о модели. </target></trans-unit>
+      <trans-unit id="tagName" datatype="html"><source>Tag name</source><target state="final">Имя тега</target></trans-unit>
+      <trans-unit id="createTag" datatype="html"><source> Create Tag </source><target state="final"> Создать тег </target></trans-unit>
+      <trans-unit id="saveTags" datatype="html"><source> Save Tags </source><target state="final"> Сохранить теги </target></trans-unit>
+      <trans-unit id="manageTags" datatype="html"><source>Manage Tags</source><target state="final">Управление тегами</target></trans-unit>
+      <trans-unit id="selectTags" datatype="html"><source>Select Tags</source><target state="final">Выберите теги</target></trans-unit>
+      <trans-unit id="noTagsYet" datatype="html"><source>No Tags yet.</source><target state="final">Тегов пока нет.</target></trans-unit>
+      <trans-unit id="renameTag" datatype="html"><source> Rename </source><target state="final"> Переименовать </target></trans-unit>
+      <trans-unit id="deleteTag" datatype="html"><source> Delete Tag </source><target state="final"> Удалить тег </target></trans-unit>
+      <trans-unit id="filterByTag" datatype="html"><source>Filter by Tag</source><target state="final">Фильтр по тегам</target></trans-unit>
+      <trans-unit id="tagFilterAndHelp" datatype="html"><source>Items must have every selected Tag.</source><target state="final">Модели должны иметь все выбранные теги.</target></trans-unit>
+      <trans-unit id="clearTagFilters" datatype="html"><source> Clear Tag filters </source><target state="final"> Очистить фильтры по тегам </target></trans-unit>
     </body>
   </file>
 </xliff>

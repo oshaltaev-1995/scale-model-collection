@@ -385,6 +385,56 @@ class CollectionItem(TimestampMixin, Base):
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class Tag(TimestampMixin, Base):
+    __tablename__ = "tags"
+    __table_args__ = (
+        UniqueConstraint("id", "owner_user_id", name="uq_tags_id_owner"),
+        UniqueConstraint("owner_user_id", "normalized_name", name="uq_tags_owner_normalized_name"),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_tags_name_nonblank"),
+        CheckConstraint(
+            "char_length(btrim(normalized_name)) > 0", name="ck_tags_normalized_name_nonblank"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(400), nullable=False)
+
+
+class CollectionItemTag(Base):
+    __tablename__ = "collection_item_tags"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            name="fk_collection_item_tags_item_owner",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["tag_id", "owner_user_id"],
+            ["tags.id", "tags.owner_user_id"],
+            name="fk_collection_item_tags_tag_owner",
+            ondelete="CASCADE",
+        ),
+        Index(
+            "ix_collection_item_tags_owner_tag_item",
+            "owner_user_id",
+            "tag_id",
+            "collection_item_id",
+        ),
+    )
+
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    tag_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class WishlistItem(TimestampMixin, Base):
     __tablename__ = "wishlist_items"
     __table_args__ = (

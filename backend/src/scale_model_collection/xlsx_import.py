@@ -1,18 +1,21 @@
-"""Defensive XLSX inspection, explicit mapping, and immutable preview normalization."""
+"""Defensive tabular inspection, explicit mapping, and immutable preview normalization."""
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import math
 import re
 import zipfile
+from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, cast
 
 from defusedxml import ElementTree  # type: ignore[import-untyped]
 from python_calamine import CalamineError, CalamineWorkbook
@@ -135,6 +138,8 @@ _APPROXIMATE_YEAR = re.compile(
     re.I,
 )
 _CURRENCY = re.compile(r"^[A-Z]{3}$")
+_CSV_DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t"}
+_CSV_SHEET_NAME = "CSV"
 _ALLOWED_CONDITIONS = {
     "mint",
     "excellent",
@@ -214,6 +219,7 @@ class WorkbookRejected(Exception):
 class InspectedWorkbook:
     source_sha256: bytes
     byte_size: int
+    source_format: str
     sheets: list[dict[str, object]]
     formula_cells: dict[str, set[tuple[int, int]]]
     embedded_media_count: int
@@ -435,6 +441,7 @@ def inspect_workbook(path: Path, settings: Settings) -> InspectedWorkbook:
                     )
                 sheets.append(
                     {
+                        "source_format": "xlsx",
                         "name": metadata.name,
                         "visibility": str(metadata.visible).rsplit(".", 1)[-1].lower(),
                         "type": str(metadata.typ).rsplit(".", 1)[-1].lower(),
@@ -456,10 +463,144 @@ def inspect_workbook(path: Path, settings: Settings) -> InspectedWorkbook:
     return InspectedWorkbook(
         source_sha256=digest.digest(),
         byte_size=byte_size,
+        source_format="xlsx",
         sheets=sheets,
         formula_cells=formula_cells,
         embedded_media_count=embedded_media_count,
     )
+
+
+def _decode_csv(path: Path, settings: Settings) -> tuple[str, int, bytes, str]:
+    byte_size = path.stat().st_size
+    if byte_size <= 0 or byte_size > settings.import_max_input_bytes:
+        raise WorkbookRejected("IMPORT_FILE_SIZE")
+    payload = path.read_bytes()
+    digest = hashlib.sha256(payload).digest()
+    encoding = "utf-8-bom" if payload.startswith(b"\xef\xbb\xbf") else "utf-8"
+    try:
+        return payload.decode("utf-8-sig"), byte_size, digest, encoding
+    except UnicodeDecodeError as exc:
+        raise WorkbookRejected("IMPORT_CSV_ENCODING") from exc
+
+
+def _csv_sample_score(text: str, delimiter: str, context_rows: int) -> tuple[int, int, int] | None:
+    try:
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True)
+        rows: list[list[str]] = []
+        for row in reader:
+            if any(value.strip() for value in row):
+                rows.append(row)
+            if len(rows) >= context_rows:
+                break
+    except csv.Error:
+        return None
+    widths = [len(row) for row in rows]
+    multi_column = [width for width in widths if width > 1]
+    if not multi_column:
+        return None
+    width, count = Counter(multi_column).most_common(1)[0]
+    if count < 2 and len(widths) > 1:
+        return None
+    if len(widths) > 2 and count * 2 <= len(widths):
+        return None
+    noise = sum(abs(candidate - width) for candidate in widths)
+    return count, width, -noise
+
+
+def _choose_csv_delimiter(text: str, mode: str, settings: Settings) -> tuple[str, str]:
+    if mode in _CSV_DELIMITERS:
+        return mode, _CSV_DELIMITERS[mode]
+    if mode != "auto":
+        raise WorkbookRejected("IMPORT_CSV_DELIMITER_INVALID")
+    scored = {
+        name: score
+        for name, delimiter in _CSV_DELIMITERS.items()
+        if (score := _csv_sample_score(text, delimiter, settings.import_context_rows)) is not None
+    }
+    if not scored:
+        raise WorkbookRejected("IMPORT_CSV_DELIMITER_AMBIGUOUS")
+    best = max(scored.values())
+    winners = [name for name, score in scored.items() if score == best]
+    if len(winners) != 1:
+        raise WorkbookRejected("IMPORT_CSV_DELIMITER_AMBIGUOUS")
+    name = winners[0]
+    return name, _CSV_DELIMITERS[name]
+
+
+def _read_csv_rows(text: str, delimiter: str, settings: Settings) -> list[list[str]]:
+    rows: list[list[str]] = []
+    cells = 0
+    try:
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True)
+        for row in reader:
+            if len(rows) >= settings.import_max_rows_per_sheet:
+                raise WorkbookRejected("IMPORT_ROW_LIMIT")
+            if len(row) > settings.import_max_columns:
+                raise WorkbookRejected("IMPORT_COLUMN_LIMIT")
+            cells += len(row)
+            if cells > settings.import_max_cells:
+                raise WorkbookRejected("IMPORT_CELL_LIMIT")
+            if any(len(value) > settings.import_max_cell_text_chars for value in row):
+                raise WorkbookRejected("IMPORT_CELL_TEXT_LIMIT")
+            rows.append(row)
+    except WorkbookRejected:
+        raise
+    except csv.Error as exc:
+        raise WorkbookRejected("IMPORT_CSV_MALFORMED") from exc
+    return rows
+
+
+def inspect_csv(
+    path: Path, settings: Settings, *, delimiter_mode: str = "auto"
+) -> InspectedWorkbook:
+    text, byte_size, digest, encoding = _decode_csv(path, settings)
+    if not text.strip():
+        raise WorkbookRejected("IMPORT_CSV_EMPTY")
+    delimiter_name, delimiter = _choose_csv_delimiter(text, delimiter_mode, settings)
+    rows = _read_csv_rows(text, delimiter, settings)
+    if not rows:
+        raise WorkbookRejected("IMPORT_CSV_EMPTY")
+    columns = max((len(row) for row in rows), default=0)
+    context = [
+        [{"value": _serialise_cell(value, max_chars=200), "formula": False} for value in row]
+        for row in rows[: settings.import_context_rows]
+    ]
+    sheet = {
+        "source_format": "csv",
+        "encoding": encoding,
+        "delimiter_mode": delimiter_mode,
+        "delimiter": delimiter_name,
+        "name": _CSV_SHEET_NAME,
+        "visibility": "visible",
+        "type": "csv",
+        "rows": len(rows),
+        "columns": columns,
+        "formula_cells": 0,
+        "suggested_header_row": _suggest_header_row(rows, settings.import_context_rows),
+        "context": context,
+    }
+    return InspectedWorkbook(
+        source_sha256=digest,
+        byte_size=byte_size,
+        source_format="csv",
+        sheets=[sheet],
+        formula_cells={_CSV_SHEET_NAME: set()},
+        embedded_media_count=0,
+    )
+
+
+def inspect_tabular_source(
+    path: Path,
+    settings: Settings,
+    *,
+    source_format: str,
+    delimiter_mode: str = "auto",
+) -> InspectedWorkbook:
+    if source_format == "xlsx":
+        return inspect_workbook(path, settings)
+    if source_format == "csv":
+        return inspect_csv(path, settings, delimiter_mode=delimiter_mode)
+    raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
 
 
 def _issue(code: str, *, field: str | None = None, blocking: bool = False) -> dict[str, object]:
@@ -484,9 +625,12 @@ def _text(value: object, limit: int, field: str, issues: list[dict[str, object]]
 def _decimal(value: object, field: str, issues: list[dict[str, object]]) -> str | None:
     if value is None or str(value).strip() == "":
         return None
-    cleaned = str(value).strip().replace("\u00a0", "").replace(" ", "")
+    source = str(value).strip()
+    cleaned = source.replace("\u00a0", "").replace(" ", "")
+    normalized_format = cleaned != source
     if cleaned.count(",") == 1 and "." not in cleaned:
         cleaned = cleaned.replace(",", ".")
+        normalized_format = True
     try:
         number = Decimal(cleaned)
     except InvalidOperation:
@@ -495,6 +639,8 @@ def _decimal(value: object, field: str, issues: list[dict[str, object]]) -> str 
     if not number.is_finite() or number < 0 or len(number.as_tuple().digits) > 20:
         issues.append(_issue("MONEY_INVALID", field=field, blocking=True))
         return None
+    if normalized_format:
+        issues.append(_issue("MONEY_FORMAT_NORMALIZED", field=field))
     return format(number, "f")
 
 
@@ -732,7 +878,11 @@ def _validate_mapping(mapping: dict[str, object], max_columns: int) -> list[dict
             raise WorkbookRejected("IMPORT_MAPPING_INVALID")
         if not isinstance(target, str):
             raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+        if column in seen_columns:
+            raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+        seen_columns.add(column)
         if target == "ignore":
+            cleaned.append({"column": column, "target": target})
             continue
         allowed = (
             target in _DIRECT_ITEM_TARGETS
@@ -743,14 +893,15 @@ def _validate_mapping(mapping: dict[str, object], max_columns: int) -> list[dict
             or target.startswith("custom:")
             or target.startswith("custom-new:")
         )
-        if not allowed or column in seen_columns or target in seen_targets:
+        if not allowed or target in seen_targets:
             raise WorkbookRejected("IMPORT_MAPPING_INVALID")
-        seen_columns.add(column)
         seen_targets.add(target)
         cleaned.append({"column": column, "target": target})
+    if seen_columns != set(range(1, max_columns + 1)):
+        raise WorkbookRejected("IMPORT_MAPPING_INCOMPLETE")
     if "item.name" not in seen_targets:
         raise WorkbookRejected("IMPORT_NAME_MAPPING_REQUIRED")
-    return cleaned
+    return sorted(cleaned, key=lambda value: int(str(value["column"])))
 
 
 def _category_value(
@@ -784,8 +935,9 @@ def _normalise_row(
     mapping: dict[str, object],
     columns: list[dict[str, object]],
     headers: list[str],
+    extra_issues: Sequence[dict[str, object]] = (),
 ) -> PreviewRow:
-    issues: list[dict[str, object]] = []
+    issues: list[dict[str, object]] = list(extra_issues)
     source_cells: list[dict[str, object]] = []
     normalized: dict[str, Any] = {"item": {}, "custom": {}}
     for entry in columns:
@@ -802,6 +954,8 @@ def _normalise_row(
                 "target": target,
             }
         )
+        if target == "ignore":
+            continue
         if is_formula:
             issues.append(_issue("FORMULA_CELL_NOT_IMPORTED", field=target, blocking=True))
             continue
@@ -904,6 +1058,47 @@ def _normalise_row(
     )
 
 
+def _mark_normalized_duplicates(rows: list[PreviewRow]) -> tuple[list[PreviewRow], int, int]:
+    groups: dict[str, list[int]] = {}
+    for index, row in enumerate(rows):
+        if row.status not in {"ready", "warning"} or not row.normalized:
+            continue
+        key = json.dumps(row.normalized, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        groups.setdefault(key, []).append(index)
+    duplicate_groups = [indices for indices in groups.values() if len(indices) > 1]
+    flagged = 0
+    for indices in duplicate_groups:
+        source_rows = [rows[index].source_row_number for index in indices]
+        for index in indices:
+            row = rows[index]
+            issue = _issue("DUPLICATE_NORMALIZED_ROW")
+            issue["source_rows"] = source_rows
+            rows[index] = replace(
+                row,
+                status="warning",
+                issues=[*row.issues, issue],
+            )
+            flagged += 1
+    return rows, len(duplicate_groups), flagged
+
+
+def _category_values(rows: Sequence[PreviewRow]) -> list[str]:
+    values: set[str] = set()
+    for row in rows:
+        cells = row.source.get("cells")
+        if not isinstance(cells, list):
+            continue
+        for cell in cells:
+            if (
+                isinstance(cell, dict)
+                and cell.get("target") == "category"
+                and cell.get("value") is not None
+                and str(cell["value"]).strip()
+            ):
+                values.add(str(cell["value"]).strip())
+    return sorted(values, key=lambda value: (value.casefold(), value))
+
+
 def build_preview(
     path: Path,
     *,
@@ -918,19 +1113,45 @@ def build_preview(
     )
     if sheet_metadata is None or not 1 <= header_row <= int(str(sheet_metadata["rows"])):
         raise WorkbookRejected("IMPORT_SHEET_SELECTION_INVALID")
+    if mapping.get("source_format") not in {None, inspected.source_format}:
+        raise WorkbookRejected("IMPORT_SOURCE_CHANGED")
+    if inspected.source_format == "csv" and mapping.get("csv_delimiter") != sheet_metadata.get(
+        "delimiter"
+    ):
+        raise WorkbookRejected("IMPORT_SOURCE_CHANGED")
     columns = _validate_mapping(mapping, int(str(sheet_metadata["columns"])))
-    try:
-        workbook = CalamineWorkbook.from_path(path)
+    values: list[list[object]]
+    if inspected.source_format == "xlsx":
         try:
-            sheet = workbook.get_sheet_by_name(sheet_name)
-            values = sheet.to_python(skip_empty_area=False)
-        finally:
-            workbook.close()
-    except (CalamineError, OSError, RuntimeError, ValueError) as exc:
-        raise WorkbookRejected("IMPORT_MALFORMED_XLSX") from exc
+            workbook = CalamineWorkbook.from_path(path)
+            try:
+                sheet = workbook.get_sheet_by_name(sheet_name)
+                values = cast(list[list[object]], sheet.to_python(skip_empty_area=False))
+            finally:
+                workbook.close()
+        except (CalamineError, OSError, RuntimeError, ValueError) as exc:
+            raise WorkbookRejected("IMPORT_MALFORMED_XLSX") from exc
+    elif inspected.source_format == "csv":
+        text, _, _, _ = _decode_csv(path, settings)
+        delimiter_name = sheet_metadata.get("delimiter")
+        if delimiter_name not in _CSV_DELIMITERS:
+            raise WorkbookRejected("IMPORT_CSV_DELIMITER_INVALID")
+        values = [
+            list(row)
+            for row in _read_csv_rows(text, _CSV_DELIMITERS[str(delimiter_name)], settings)
+        ]
+    else:
+        raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
     if header_row > len(values):
         raise WorkbookRejected("IMPORT_SHEET_SELECTION_INVALID")
     headers = [str(value).strip() if value is not None else "" for value in values[header_row - 1]]
+    headers.extend([""] * (int(str(sheet_metadata["columns"])) - len(headers)))
+    csv_header_width = len(headers)
+    if inspected.source_format == "csv":
+        csv_header_width = max(
+            (index for index, value in enumerate(headers, start=1) if value),
+            default=0,
+        )
     rows: list[PreviewRow] = []
     formulas = inspected.formula_cells.get(sheet_name, set())
     for row_number, row in enumerate(values[header_row:], start=header_row + 1):
@@ -945,7 +1166,23 @@ def build_preview(
                 )
             )
             continue
-        rows.append(_normalise_row(row, formulas, row_number, mapping, columns, headers))
+        extra_issues: list[dict[str, object]] = []
+        if inspected.source_format == "csv" and any(
+            str(value).strip() for value in row[csv_header_width:]
+        ):
+            extra_issues.append(_issue("CSV_EXTRA_COLUMNS", blocking=True))
+        rows.append(
+            _normalise_row(
+                row,
+                formulas,
+                row_number,
+                mapping,
+                columns,
+                headers,
+                extra_issues,
+            )
+        )
+    rows, duplicate_groups, duplicate_rows = _mark_normalized_duplicates(rows)
     counts = {
         state: sum(row.status == state for row in rows)
         for state in ("ready", "warning", "error", "skipped")
@@ -954,6 +1191,9 @@ def build_preview(
         "source_rows": len(rows),
         **counts,
         "embedded_media_ignored": inspected.embedded_media_count,
+        "category_values": _category_values(rows),
+        "duplicate_groups": duplicate_groups,
+        "duplicate_rows": duplicate_rows,
     }
     canonical = {
         "source_sha256": inspected.source_sha256.hex(),

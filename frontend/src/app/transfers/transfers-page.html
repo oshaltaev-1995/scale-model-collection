@@ -4,7 +4,7 @@
       <p class="eyebrow ui-eyebrow" i18n="@@transferEyebrow">Private data portability</p>
       <h1 i18n="@@transferTitle">Import & export</h1>
       <p i18n="@@transferPrivacy">
-        Workbooks and generated archives stay private. Similar rows are never deduplicated.
+        Import sources and generated archives stay private. Similar rows are never deduplicated.
       </p>
     </div>
   </header>
@@ -23,7 +23,7 @@
       (click)="tab.set('import')"
       i18n="@@importTab"
     >
-      Import XLSX
+      Import XLSX / CSV
     </button>
     <button
       type="button"
@@ -40,9 +40,9 @@
       <form class="panel start-panel" (ngSubmit)="startImport()">
         <div class="step-number">1</div>
         <div>
-          <h2 i18n="@@uploadWorkbook">Upload workbook</h2>
-          <p i18n="@@uploadWorkbookHelp">
-            Excel .xlsx only, up to 20 MiB. The file is quarantined and parsed by a background
+          <h2 i18n="@@uploadTabularSource">Upload tabular source</h2>
+          <p i18n="@@uploadTabularSourceHelp">
+            Excel .xlsx or UTF-8 .csv, up to 20 MiB. The private source is inspected by a background
             worker.
           </p>
         </div>
@@ -57,19 +57,34 @@
           </select>
         </label>
         <label>
-          <span i18n="@@xlsxWorkbook">XLSX workbook</span>
+          <span i18n="@@tabularSourceFile">XLSX or CSV source</span>
           <input
-            name="workbook"
+            name="sourceFile"
             type="file"
-            accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+            (input)="chooseFile($event)"
             (change)="chooseFile($event)"
             required
           />
         </label>
+        @if (isCsvFile()) {
+          <label>
+            <span i18n="@@csvDelimiter">CSV delimiter</span>
+            <select name="csvDelimiter" [(ngModel)]="delimiterMode">
+              <option value="auto" i18n="@@csvDelimiterAuto">Auto</option>
+              <option value="comma" i18n="@@csvDelimiterComma">Comma</option>
+              <option value="semicolon" i18n="@@csvDelimiterSemicolon">Semicolon</option>
+              <option value="tab" i18n="@@csvDelimiterTab">Tab</option>
+            </select>
+            <small i18n="@@csvDelimiterHelp">
+              Auto fails safely when more than one delimiter is plausible.
+            </small>
+          </label>
+        }
         <button
           class="primary"
           type="submit"
-          [disabled]="busy() || !workbookFile"
+          [disabled]="busy() || !sourceFile()"
           i18n="@@uploadParse"
         >
           Upload and parse safely
@@ -92,6 +107,7 @@
             <button class="job-card" type="button" (click)="openImport(job)">
               <span>
                 <strong>{{ job.filename }}</strong>
+                <small>{{ formatLabel(job) }}</small>
                 <small>{{ collectionName(job.target_collection_id) }}</small>
                 <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
               </span>
@@ -110,7 +126,17 @@
           <div>
             <p class="eyebrow" i18n="@@importWizardEyebrow">Import wizard</p>
             <h2 id="import-wizard-title">{{ job.filename }}</h2>
-            <p>{{ collectionName(job.target_collection_id) }} · {{ statusLabel(job.status) }}</p>
+            <p>
+              {{ collectionName(job.target_collection_id) }} · {{ formatLabel(job) }} ·
+              {{ statusLabel(job.status) }}
+            </p>
+            @if (job.source_format === 'csv') {
+              <p class="format-meta">
+                <span i18n="@@csvEncoding">Encoding</span>: {{ job.encoding || 'UTF-8' }} ·
+                <span i18n="@@csvDetectedDelimiter">Delimiter</span>:
+                {{ delimiterLabel(job.delimiter || job.delimiter_mode || 'auto') }}
+              </p>
+            }
           </div>
           <button type="button" (click)="closeImport()" i18n="@@closeAction">Close</button>
         </header>
@@ -218,7 +244,7 @@
               </div>
               <div class="mapping-list">
                 @for (mapping of columnMappings(); track mapping.column) {
-                  <div class="mapping-row">
+                  <div class="mapping-row" [class.unresolved]="mapping.target === 'unresolved'">
                     <div>
                       <span class="column-index">{{ mapping.column }}</span>
                       <strong>{{ mapping.header || '—' }}</strong>
@@ -231,11 +257,20 @@
                         [(ngModel)]="mapping.target"
                         (change)="mappingChanged(mapping)"
                       >
+                        <option value="unresolved" disabled i18n="@@chooseImportTarget">
+                          Choose target…
+                        </option>
                         <option value="ignore" i18n="@@ignoreColumn">Ignore</option>
                         <optgroup label="Item" i18n-label="@@itemFields">
                           <option value="item.name" i18n="@@itemName">Item name</option>
                           <option value="item.model_manufacturer" i18n="@@importManufacturer">
                             Model manufacturer
+                          </option>
+                          <option value="item.prototype_brand" i18n="@@prototypeBrandLabel">
+                            Prototype brand
+                          </option>
+                          <option value="item.prototype_model" i18n="@@prototypeModelLabel">
+                            Prototype model
                           </option>
                           <option value="item.model_number" i18n="@@importModelNumber">
                             Model number
@@ -243,6 +278,7 @@
                           <option value="item.article_number" i18n="@@importArticleNumber">
                             Article number
                           </option>
+                          <option value="item.series" i18n="@@seriesLabel">Series</option>
                           <option value="item.scale" i18n="@@scaleLabel">Scale</option>
                           <option value="item.colour" i18n="@@colourLabel">Colour</option>
                           <option value="item.vehicle_type" i18n="@@vehicleTypeLabel">
@@ -260,9 +296,13 @@
                           <option value="item.holding_role" i18n="@@importHoldingRole">
                             Holding role
                           </option>
+                          <option value="item.condition" i18n="@@conditionLabel">Condition</option>
                           <option value="category" i18n="@@categoryLabel">Category</option>
                         </optgroup>
                         <optgroup label="Acquisition" i18n-label="@@acquisitionSection">
+                          <option value="acquisition.type" i18n="@@acquisitionType">
+                            Acquisition type
+                          </option>
                           <option value="acquisition.date" i18n="@@importAcquisitionDate">
                             Acquisition date
                           </option>
@@ -484,6 +524,18 @@
                   Embedded workbook images were detected and intentionally ignored as item media.
                 </p>
               }
+              @if (job.summary['same_source_duplicate']) {
+                <p class="alert" role="status" i18n="@@sameSourceDuplicateWarning">
+                  This exact source was already applied to this Collection. Applying again creates
+                  new physical Items; nothing will be merged.
+                </p>
+              }
+              @if (job.summary['duplicate_rows']) {
+                <p class="alert" role="status" i18n="@@normalizedDuplicateWarning">
+                  Exact normalized duplicate rows are marked below. They remain separate physical
+                  Items if approved.
+                </p>
+              }
               <div class="preview-list">
                 @for (row of previewRows(); track row.source_row_number) {
                   <article
@@ -519,13 +571,45 @@
                     @if (row.issues.length) {
                       <ul class="issues">
                         @for (issue of row.issues; track $index) {
-                          <li [class.blocking]="issue.blocking">{{ issueLabel(issue.code) }}</li>
+                          <li [class.blocking]="issue.blocking">
+                            @if (issue.field) {
+                              <strong>{{ issueFieldLabel(issue.field) }}:</strong>
+                            }
+                            {{ issueLabel(issue.code) }}
+                          </li>
                         }
                       </ul>
                     }
                   </article>
                 }
               </div>
+              @if (previewTotal() > previewPageSize) {
+                <nav
+                  class="preview-pagination"
+                  aria-label="Preview pages"
+                  i18n-aria-label="@@previewPagination"
+                >
+                  <button
+                    type="button"
+                    (click)="loadPreviewPage(previewPage() - 1)"
+                    [disabled]="previewPage() <= 1"
+                    i18n="@@previousPage"
+                  >
+                    Previous
+                  </button>
+                  <span i18n="@@previewPageState">
+                    Page {{ previewPage() }} of {{ previewPageCount() }} · {{ previewTotal() }} rows
+                  </span>
+                  <button
+                    type="button"
+                    (click)="loadPreviewPage(previewPage() + 1)"
+                    [disabled]="previewPage() >= previewPageCount()"
+                    i18n="@@nextPage"
+                  >
+                    Next
+                  </button>
+                </nav>
+              }
 
               @if (job.status === 'ready_to_apply') {
                 <div class="approval-box">

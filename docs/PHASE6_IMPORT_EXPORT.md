@@ -1,14 +1,14 @@
-# Phase 6 — Secure XLSX Import and Portable Export
+# Phase 6 — Secure Tabular Import and Portable Export
 
 ## Status and Scope
 
-Phase 6 was implemented on 2026-08-23. It adds private quarantined XLSX ingestion, explicit mapping and immutable preview approval, exactly-once atomic application, and a background portable ZIP export. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, XLSX/ZIP round-trip re-import, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, export/backup round-trip restore, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
 
 The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
 
 ## Parser and Writer Decision
 
-Import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust Calamine reader with current Python wheels. Export uses XlsxWriter 3.2.9 in constant-memory mode. This selection was checked against the current [python-calamine package](https://pypi.org/project/python-calamine/), [python-calamine source](https://github.com/dimastbk/python-calamine), and [XlsxWriter package](https://pypi.org/project/xlsxwriter/) documentation on 2026-08-23.
+XLSX import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust Calamine reader with current Python wheels. CSV uses Python's strict standards-compliant `csv` parser after bounded UTF-8 decoding. Export uses XlsxWriter 3.2.9 in constant-memory mode. This selection was checked against the current [python-calamine package](https://pypi.org/project/python-calamine/), [python-calamine source](https://github.com/dimastbk/python-calamine), and [XlsxWriter package](https://pypi.org/project/xlsxwriter/) documentation on 2026-08-23.
 
 `openpyxl` was not selected as the untrusted import boundary: its package guidance warns that it does not guard against XML quadratic/billion-laughs attacks without `defusedxml`, and its release cadence/runtime support was less suitable for this pinned Python baseline. Calamine is still not treated as a security sandbox. An application-owned ZIP/OOXML preflight runs before it, following the resource-exhaustion concerns in the [Python `zipfile` security notes](https://docs.python.org/3/library/zipfile.html) and the private-storage, validation, renaming, size-limit, and CSRF controls in the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
 
@@ -17,7 +17,7 @@ Import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust C
 The API issues a five-minute exact-key signed POST grant for:
 
 ```text
-imports/{owner_user_id}/{import_job_id}/source.xlsx
+imports/{owner_user_id}/{import_job_id}/source.{xlsx|csv}
 ```
 
 The bucket remains private. Finalization confirms that the object exists and is within the input limit before queuing parsing. Worker download uses a bounded temporary file; workbook bytes and cell values are not logged.
@@ -49,6 +49,14 @@ The signed upload grant, API finalization, worker preflight, and application set
 
 Formula cells are located from worksheet XML. Their cached display values may appear in source context so the user can understand the workbook, but formulas are never executed and neither the formula nor cached result is imported. Macros/external links fail the whole workbook. Embedded workbook images are counted and reported, but intentionally ignored as item media; only the separate private-media pipeline can create photos.
 
+CSV accepts UTF-8 and UTF-8 with BOM only; legacy encodings and charset guessing are rejected. It
+supports comma, semicolon, and tab. Auto detection examines bounded logical records and proceeds only
+when one candidate is structurally coherent; otherwise the user must choose explicitly. Quoted
+delimiters, doubled quotes, embedded newlines, Unicode/Cyrillic, shorter trailing records, and a
+non-first header are supported. Malformed quoting and populated fields beyond the selected header
+width fail closed. XLSX archive limits remain format-specific; common byte, logical-record, column,
+cell, field-length, and context limits apply to CSV.
+
 ## Mapping and Normalization
 
 After parsing, the user chooses a sheet and any header row within the displayed context. A deterministic, non-authoritative suggestion scores rows containing multiple recognizable EN/RU field labels; the user must confirm or override it. Every column must map explicitly to Ignore or one supported target. `item.name` is the only required mapped field; the target collection was selected before upload. The user may map:
@@ -62,7 +70,12 @@ After parsing, the user chooses a sheet and any header row within the displayed 
 
 Blank cells remain absent rather than invented. Scale shorthand such as `43` or `1/43` can normalize to `1:43`. Exact day, numeric or EN/RU named month/year, year (including Russian `г.`/`год` suffixes and integral numeric Excel cells), unambiguous month/year or year ranges, and recognized approximate period text normalize to `start`, `end`, `precision`, and preserved `display_text`. Beginning/middle/end-of-year expressions retain `approximate` precision and use January–April, May–August, and September–December boundaries respectively; beginning/middle/end-of-decade expressions use years 0–2, 3–6, and 7–9. These deterministic boundaries support ordering and filtering but never replace the preserved collector-facing text. Parsing is anchored and fail-closed: malformed, reversed, or genuinely ambiguous free text blocks the row rather than being guessed. Money uses exact decimal text and requires an uppercase three-letter currency, supplied by a mapped value or explicit default. Currency conversion is never performed.
 
-The preview shows source cells beside normalized records and stable warning/error codes. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category creation and new characteristic creation happen only during the approved apply transaction, never during preview.
+The preview shows source cells beside normalized records and stable warning/error codes. It is paged rather than truncated, while complete distinct Category source values are summarized from every persisted preview row. Exact canonical-equivalent normalized rows and a previously applied identical source hash are advisory warnings only: neither blocks apply, merges rows, nor changes holding role. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category creation and new characteristic creation happen only during the approved apply transaction, never during preview.
+
+Money normalization is shared by XLSX and CSV: a decimal point or one comma without a dot is
+accepted; spaces/NBSP and decimal commas produce a visible normalization warning; mixed punctuation
+such as `1,234.56` is rejected rather than locale-guessed. Historical-date parsing is likewise shared.
+CSV text beginning with `=`, `+`, `-`, or `@` remains literal source text.
 
 ## Immutable Approval and Exactly-Once Apply
 
@@ -142,12 +155,17 @@ The export job can alternatively produce `collection-readable.xlsx`. It uses the
 
 The portable ZIP remains the complete backup/data-portability output and continues to include original accepted photos. The readable workbook is not described as a backup and does not replace it. Both outputs retain formula/URL auto-conversion protection, private object storage, signed download grants, expiry, durable background execution and audit events.
 
-Tag import is deliberately absent in P2.9. P2.10 owns any explicit Tag import grammar; import never
-infers Tags from Category, Characteristics, notes, or arbitrary columns.
+These contracts remain deliberately distinct. Tabular XLSX/CSV import creates one new physical Item
+per accepted source row and is not a merge engine. The human-readable XLSX is presentation-oriented
+and is not promised as a lossless import template. The versioned portable ZIP is the relational
+reconstruction package, but direct portable-restore execution remains outside P2.10a.
+
+Tag import is deliberately absent from P2.10a. P2.10b owns an explicit Tag import grammar; import
+never infers Tags from Category, Characteristics, notes, or arbitrary columns.
 
 ## Queue, Tenancy, and Audit
 
-Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
+Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Exhausted import parsing, preview, and apply synchronize the matching ImportJob stage/revision/hash to a sanitized failed code so polling terminates; a stale worker cannot fail newer reviewed work. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
 
 Every API lookup, collection/category/characteristic selection, preview row, apply lock, export snapshot, and signed grant includes owner context. Foreign identifiers return the standard non-disclosing not-found response. Narrow audit events record import intent/finalization/mapping/approval/application request/completion and export request/completion/download-grant issuance without workbook rows, notes, money, signed URLs, or storage keys.
 

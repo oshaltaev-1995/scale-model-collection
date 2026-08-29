@@ -33,7 +33,7 @@ from scale_model_collection.xlsx_import import (
     PreviewResult,
     WorkbookRejected,
     build_preview,
-    inspect_workbook,
+    inspect_tabular_source,
 )
 
 
@@ -82,6 +82,66 @@ async def _mark_failed(
             row.error_code = code
 
 
+def _source_format(storage_key: str) -> str:
+    if storage_key.endswith(".xlsx"):
+        return "xlsx"
+    if storage_key.endswith(".csv"):
+        return "csv"
+    raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
+
+
+def _metadata_value(sheets: object, key: str, default: str | None = None) -> str | None:
+    if not isinstance(sheets, list) or not sheets or not isinstance(sheets[0], dict):
+        return default
+    value = sheets[0].get(key)
+    return str(value) if isinstance(value, str) else default
+
+
+async def mark_import_terminal_failure(
+    session: AsyncSession,
+    *,
+    import_id: UUID,
+    owner_user_id: UUID,
+    job_kind: str,
+    mapping_revision: int | None = None,
+    preview_hash: str | None = None,
+) -> None:
+    """Set a sanitized terminal state when durable import work exhausts retries."""
+
+    codes = {
+        "parse_import": "IMPORT_PARSE_WORKER_FAILED",
+        "preview_import": "IMPORT_PREVIEW_WORKER_FAILED",
+        "apply_import": "IMPORT_APPLY_WORKER_FAILED",
+    }
+    code = codes.get(job_kind)
+    if code is None:
+        return
+    row = (
+        await session.execute(
+            select(ImportJob)
+            .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    stage_matches = row is not None and {
+        "parse_import": row.status == ImportStatus.PARSING,
+        "preview_import": (
+            row.status == ImportStatus.PREVIEWING
+            and mapping_revision is not None
+            and row.mapping_revision == mapping_revision
+        ),
+        "apply_import": (
+            row.status == ImportStatus.APPLYING
+            and preview_hash is not None
+            and row.approved_snapshot_hash is not None
+            and row.approved_snapshot_hash.hex() == preview_hash
+        ),
+    }.get(job_kind, False)
+    if row is not None and row.applied_at is None and stage_matches:
+        row.status = ImportStatus.FAILED
+        row.error_code = code
+
+
 async def parse_import(
     sessions: async_sessionmaker[AsyncSession],
     storage: ObjectStorage,
@@ -112,11 +172,19 @@ async def parse_import(
             return "import-settled"
         row.status = ImportStatus.PARSING
         storage_key = row.source_storage_key
+        source_format = _source_format(storage_key)
+        delimiter_mode = _metadata_value(row.sheet_metadata_json, "delimiter_mode", "auto")
     try:
         with TemporaryDirectory(prefix="smc-import-") as directory:
-            path = Path(directory) / "source.xlsx"
+            path = Path(directory) / f"source.{source_format}"
             await storage.download_to_path(key=storage_key, path=path)
-            inspected = await asyncio.to_thread(inspect_workbook, path, settings)
+            inspected = await asyncio.to_thread(
+                inspect_tabular_source,
+                path,
+                settings,
+                source_format=source_format,
+                delimiter_mode=delimiter_mode or "auto",
+            )
     except WorkbookRejected as exc:
         await _mark_failed(sessions, import_id, owner_user_id, exc.code)
         return f"rejected:{exc.code}"
@@ -137,8 +205,21 @@ async def parse_import(
         row.source_sha256 = inspected.source_sha256
         row.source_byte_size = inspected.byte_size
         row.sheet_metadata_json = inspected.sheets
+        prior_same_source = bool(
+            await session.scalar(
+                select(ImportJob.id).where(
+                    ImportJob.id != import_id,
+                    ImportJob.owner_user_id == owner_user_id,
+                    ImportJob.target_collection_id == row.target_collection_id,
+                    ImportJob.source_sha256 == inspected.source_sha256,
+                    ImportJob.applied_at.is_not(None),
+                    ImportJob.status == ImportStatus.COMPLETED,
+                )
+            )
+        )
         row.result_summary_json = {
             "embedded_media_ignored": inspected.embedded_media_count,
+            "same_source_duplicate": prior_same_source,
             "source_retained": True,
         }
         row.error_code = None
@@ -183,11 +264,19 @@ async def preview_import(
         header_row = row.header_row
         expected_hash = row.source_sha256
         storage_key = row.source_storage_key
+        source_format = _source_format(storage_key)
+        delimiter_mode = str(mapping.get("csv_delimiter") or "auto")
     try:
         with TemporaryDirectory(prefix="smc-import-") as directory:
-            path = Path(directory) / "source.xlsx"
+            path = Path(directory) / f"source.{source_format}"
             await storage.download_to_path(key=storage_key, path=path)
-            inspected = await asyncio.to_thread(inspect_workbook, path, settings)
+            inspected = await asyncio.to_thread(
+                inspect_tabular_source,
+                path,
+                settings,
+                source_format=source_format,
+                delimiter_mode=delimiter_mode,
+            )
             if expected_hash is None or inspected.source_sha256 != expected_hash:
                 raise WorkbookRejected("IMPORT_SOURCE_CHANGED")
             preview: PreviewResult = await asyncio.to_thread(
@@ -233,7 +322,12 @@ async def preview_import(
                 for preview_row in preview.rows
             ]
         )
-        row.result_summary_json = {**preview.summary, "source_retained": True}
+        same_source_duplicate = bool(row.result_summary_json.get("same_source_duplicate"))
+        row.result_summary_json = {
+            **preview.summary,
+            "same_source_duplicate": same_source_duplicate,
+            "source_retained": True,
+        }
         row.approved_snapshot_hash = None
         row.approved_at = None
         row.error_code = None

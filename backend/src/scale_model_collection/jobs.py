@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from typing import Any, cast
 from uuid import UUID, uuid4
 
+from cryptography.exceptions import InvalidTag
 from sqlalchemy import CursorResult, and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.sql.elements import ColumnElement
@@ -23,6 +24,7 @@ from scale_model_collection.email import (
 from scale_model_collection.import_service import (
     apply_import,
     expire_import,
+    mark_import_terminal_failure,
     parse_import,
     preview_import,
 )
@@ -830,8 +832,30 @@ class Worker:
         permanent: bool,
         retry_after_seconds: int | None = None,
     ) -> None:
+        terminal = permanent or job.attempts >= self.settings.worker_max_attempts
+        import_identity: tuple[UUID, UUID] | None = None
+        import_mapping_revision: int | None = None
+        import_preview_hash: str | None = None
+        if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                import_identity = (
+                    UUID(str(payload["import_id"])),
+                    UUID(str(payload["owner_user_id"])),
+                )
+                if job.kind == "preview_import":
+                    import_mapping_revision = int(payload["mapping_revision"])
+                elif job.kind == "apply_import":
+                    candidate_hash = str(payload["preview_hash"])
+                    if len(bytes.fromhex(candidate_hash)) != 32:
+                        raise ValueError("invalid preview hash")
+                    import_preview_hash = candidate_hash
+            except InvalidTag, KeyError, TypeError, ValueError:
+                import_identity = None
         async with self.sessions.begin() as session:
-            await fail_job(
+            updated = await fail_job(
                 session,
                 job=job,
                 worker_id=self.settings.worker_id,
@@ -840,6 +864,15 @@ class Worker:
                 max_attempts=self.settings.worker_max_attempts,
                 retry_after_seconds=retry_after_seconds,
             )
+            if updated and terminal and import_identity is not None:
+                await mark_import_terminal_failure(
+                    session,
+                    import_id=import_identity[0],
+                    owner_user_id=import_identity[1],
+                    job_kind=job.kind,
+                    mapping_revision=import_mapping_revision,
+                    preview_hash=import_preview_hash,
+                )
 
     async def run_forever(self) -> None:
         LOGGER.info("worker started", extra={"worker_id": self.settings.worker_id})

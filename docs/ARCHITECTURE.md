@@ -10,7 +10,7 @@ forward sequencing and schedules production hardening at Platform Phase 7.
 
 ## 2. Boundaries and Style
 
-MVP includes private accounts, multiple collections, physical items, acquisition/packaging, photos, valuations/history, disposition, holding roles, archive/deletion, wishlist, search/views, XLSX import, full portable backup plus human-readable XLSX export, expanded analytics, RU/EN, responsive web, and production operations.
+MVP includes private accounts, multiple collections, physical items, acquisition/packaging, photos, valuations/history, disposition, holding roles, archive/deletion, wishlist, search/views, XLSX/CSV tabular import, full portable backup plus human-readable XLSX export, expanded analytics, RU/EN, responsive web, and production operations.
 
 MVP excludes AI, billing, global catalogue implementation, marketplace, community/social/chat, native apps, automatic FX, and premature distributed infrastructure.
 
@@ -207,7 +207,12 @@ The implemented adapter uses internal keys and 5-minute exact-key signed POST gr
 
 ## 11. Import and Export
 
-Import authorises an exact-key private quarantine upload, validates the object size, parses in a leased background job, identifies sheets and header context, requires explicit column/value mapping, and builds a source-to-normalized frozen preview. Approval binds to a SHA-256 snapshot over the source digest, sheet/header, mapping, and normalized rows. Application locks that approved operation and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. Formula results are displayed as untrusted formula cells and are not imported, embedded workbook media is ignored, and similar rows remain separate. The 10,000-row-per-sheet MVP limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.
+Import authorises an exact-key private quarantine upload, validates the object size, and parses XLSX or UTF-8 CSV in a leased background job. XLSX sheets and CSV's synthetic sheet retain bounded header context. CSV uses strict record parsing and a frozen comma/semicolon/tab decision; Auto proceeds only with one coherent winner. Both formats require every source column to be mapped or explicitly ignored and feed the same normalization and persisted `ImportRow` preview. Approval binds to a SHA-256 snapshot over the source digest, format/sheet/header, mapping, and normalized rows. Application reads only that persisted snapshot, locks the operation, and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. XLSX formulas are displayed as untrusted cells and are not imported; formula-like CSV text stays literal. Advisory exact-row/source-hash warnings never merge physical items. The 10,000-record limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.
+
+Preview rows are paged while complete bounded decision summaries, including distinct Category source
+values, live on the owner-scoped import summary. Exhausted parse/preview/apply background work moves
+the matching import stage/revision/hash to a sanitized failed state; stale workers cannot fail a newer
+mapping or approval.
 
 Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. Portable format `1.1` adds private Tag definitions and ItemTag assignments while retaining every `1.0` sheet and its meaning. It streams a formula-injection-safe structured workbook and byte-for-byte original accepted photos into a private ZIP, adds a versioned JSON manifest with per-photo path/size/SHA-256, and publishes only after every expected original is present. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md`.
 

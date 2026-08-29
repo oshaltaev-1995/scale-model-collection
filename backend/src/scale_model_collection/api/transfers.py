@@ -1,4 +1,4 @@
-"""Tenant-safe XLSX import and portable export job API."""
+"""Tenant-safe tabular import and portable export job API."""
 
 from __future__ import annotations
 
@@ -38,14 +38,25 @@ class StrictRequest(BaseModel):
 class ImportIntentRequest(StrictRequest):
     target_collection_id: UUID
     filename: str = Field(min_length=1, max_length=255)
+    delimiter_mode: Literal["auto", "comma", "semicolon", "tab"] = "auto"
 
     @field_validator("filename")
     @classmethod
     def clean_filename(cls, value: str) -> str:
         cleaned = value.replace("\\", "/").split("/")[-1].strip()
-        if not cleaned.lower().endswith(".xlsx") or not cleaned[:-5].strip():
-            raise ValueError("only .xlsx files are accepted")
+        lowered = cleaned.lower()
+        suffix = (
+            ".xlsx" if lowered.endswith(".xlsx") else ".csv" if lowered.endswith(".csv") else ""
+        )
+        if not suffix or not cleaned[: -len(suffix)].strip():
+            raise ValueError("only .xlsx and .csv files are accepted")
         return cleaned
+
+    @model_validator(mode="after")
+    def delimiter_matches_format(self) -> ImportIntentRequest:
+        if self.filename.lower().endswith(".xlsx") and self.delimiter_mode != "auto":
+            raise ValueError("delimiter selection is only available for CSV")
+        return self
 
 
 class MappingColumn(StrictRequest):
@@ -141,6 +152,10 @@ class ImportResponse(BaseModel):
     filename: str
     status: str
     source_byte_size: int | None
+    source_format: Literal["xlsx", "csv"]
+    encoding: str | None
+    delimiter_mode: Literal["auto", "comma", "semicolon", "tab"] | None
+    delimiter: Literal["comma", "semicolon", "tab"] | None
     sheets: list[dict[str, object]]
     selected_sheet: str | None
     header_row: int | None
@@ -238,12 +253,28 @@ def _enqueue_job(
 
 
 def _import_response(row: ImportJob) -> ImportResponse:
+    source_format: Literal["xlsx", "csv"] = (
+        "csv" if row.source_storage_key.endswith(".csv") else "xlsx"
+    )
+    metadata = (
+        row.sheet_metadata_json[0]
+        if row.sheet_metadata_json and isinstance(row.sheet_metadata_json[0], dict)
+        else {}
+    )
+    delimiter_mode = metadata.get("delimiter_mode")
+    delimiter = metadata.get("delimiter")
     return ImportResponse(
         id=row.id,
         target_collection_id=row.target_collection_id,
         filename=row.original_filename,
         status=row.status,
         source_byte_size=row.source_byte_size,
+        source_format=source_format,
+        encoding=str(metadata["encoding"]) if isinstance(metadata.get("encoding"), str) else None,
+        delimiter_mode=(
+            delimiter_mode if delimiter_mode in {"auto", "comma", "semicolon", "tab"} else None
+        ),
+        delimiter=delimiter if delimiter in {"comma", "semicolon", "tab"} else None,
         sheets=row.sheet_metadata_json,
         selected_sheet=row.selected_sheet,
         header_row=row.header_row,
@@ -318,7 +349,8 @@ async def create_import(
     now = utcnow()
     import_id = uuid4()
     expiry = now + timedelta(days=settings.import_retention_days)
-    storage_key = f"imports/{auth.user.id}/{import_id}/source.xlsx"
+    source_format = "csv" if payload.filename.lower().endswith(".csv") else "xlsx"
+    storage_key = f"imports/{auth.user.id}/{import_id}/source.{source_format}"
     try:
         grant = await storage.create_upload_grant(
             key=storage_key,
@@ -341,6 +373,9 @@ async def create_import(
             target_collection_id=payload.target_collection_id,
             original_filename=payload.filename,
             source_storage_key=storage_key,
+            sheet_metadata_json=[
+                {"source_format": source_format, "delimiter_mode": payload.delimiter_mode}
+            ],
             status=ImportStatus.AWAITING_UPLOAD,
             source_expires_at=expiry,
         )
@@ -470,10 +505,14 @@ async def map_import(
             )
         targets = [column.target for column in payload.columns if column.target != "ignore"]
         mapped_columns = [column.column for column in payload.columns]
+        expected_columns = set(range(1, int(str(sheet["columns"])) + 1))
+        if set(mapped_columns) != expected_columns:
+            raise auth_error("IMPORT_MAPPING_INCOMPLETE", status.HTTP_422_UNPROCESSABLE_CONTENT)
         if (
             len(mapped_columns) != len(set(mapped_columns))
             or len(targets) != len(set(targets))
             or "item.name" not in targets
+            or any(target == "unresolved" for target in targets)
         ):
             raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
         existing_ids: list[UUID] = []
@@ -573,6 +612,11 @@ async def map_import(
         row.selected_sheet = payload.sheet_name
         row.header_row = payload.header_row
         mapping_json = payload.model_dump(mode="json", exclude={"sheet_name", "header_row"})
+        mapping_json["source_format"] = sheet.get("source_format", "xlsx")
+        if sheet.get("source_format") == "csv":
+            mapping_json["csv_encoding"] = sheet.get("encoding")
+            mapping_json["csv_delimiter_mode"] = sheet.get("delimiter_mode")
+            mapping_json["csv_delimiter"] = sheet.get("delimiter")
         mapping_json["custom_types"] = {
             f"custom:{definition.id}": {
                 "value_type": definition.value_type,
@@ -593,7 +637,10 @@ async def map_import(
         row.approved_snapshot_hash = None
         row.approved_at = None
         row.error_code = None
-        row.result_summary_json = {"source_retained": True}
+        row.result_summary_json = {
+            "same_source_duplicate": bool(row.result_summary_json.get("same_source_duplicate")),
+            "source_retained": True,
+        }
         row.status = ImportStatus.PREVIEWING
         await session.execute(
             delete(ImportRow).where(

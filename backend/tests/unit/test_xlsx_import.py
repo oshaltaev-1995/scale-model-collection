@@ -12,6 +12,7 @@ from scale_model_collection.xlsx_import import (
     WorkbookRejected,
     _historical_date,
     build_preview,
+    inspect_csv,
     inspect_workbook,
 )
 
@@ -71,6 +72,7 @@ def test_header_selection_dates_duplicates_and_formula_are_explicit(
     path = tmp_path / "input.xlsx"
     _workbook(path)
     inspected = inspect_workbook(path, settings)
+    assert inspected.source_format == "xlsx"
     assert [sheet["name"] for sheet in inspected.sheets] == ["Guide", "Inventory"]
     inventory = next(sheet for sheet in inspected.sheets if sheet["name"] == "Inventory")
     assert inventory["suggested_header_row"] == 3
@@ -270,3 +272,215 @@ def test_generated_xlsx_writes_user_strings_not_formulas(tmp_path: Path) -> None
         worksheet = archive.read("xl/worksheets/sheet1.xml")
     assert b"<f" not in worksheet
     assert b"HYPERLINK" in worksheet
+
+
+@pytest.mark.parametrize(
+    ("delimiter_mode", "delimiter", "separator"),
+    [("auto", "comma", ","), ("auto", "semicolon", ";"), ("tab", "tab", "\t")],
+)
+def test_csv_inspection_supports_bounded_delimiters_and_unicode(
+    tmp_path: Path,
+    settings: Settings,
+    delimiter_mode: str,
+    delimiter: str,
+    separator: str,
+) -> None:
+    path = tmp_path / "inventory.csv"
+    path.write_text(
+        f"Вводная строка{separator}\nНазвание{separator}Масштаб\n"
+        f'"Модель {separator} А"{separator}"1:43"\n',
+        encoding="utf-8-sig",
+    )
+
+    inspected = inspect_csv(path, settings, delimiter_mode=delimiter_mode)
+
+    assert inspected.source_format == "csv"
+    assert inspected.sheets[0]["encoding"] == "utf-8-bom"
+    assert inspected.sheets[0]["delimiter"] == delimiter
+    assert inspected.sheets[0]["suggested_header_row"] == 2
+
+
+def test_csv_preview_reuses_normalization_and_preserves_literal_formula_text(
+    tmp_path: Path, settings: Settings
+) -> None:
+    path = tmp_path / "inventory.csv"
+    path.write_text(
+        "Name;Brand;Price;Currency;Production;Notes\n"
+        '"=literal";"Марка";"1 234,50";EUR;"середина 1990-х гг.";"line 1\nline 2"\n'
+        '"=literal";"Марка";"1 234,50";EUR;"середина 1990-х гг.";"line 1\nline 2"\n',
+        encoding="utf-8",
+    )
+    inspected = inspect_csv(path, settings, delimiter_mode="semicolon")
+    mapping: dict[str, object] = {
+        "source_format": "csv",
+        "csv_delimiter": "semicolon",
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "item.prototype_brand"},
+            {"column": 3, "target": "acquisition.price"},
+            {"column": 4, "target": "acquisition.currency"},
+            {"column": 5, "target": "item.production_date"},
+            {"column": 6, "target": "item.private_notes"},
+        ],
+    }
+
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping=mapping,
+        inspected=inspected,
+        settings=settings,
+    )
+
+    assert preview.rows[0].normalized["item"]["name"] == "=literal"  # type: ignore[index]
+    assert preview.rows[0].normalized["acquisition"]["price"] == "1234.50"  # type: ignore[index]
+    assert preview.rows[0].normalized["item"]["private_notes"] == "line 1\nline 2"  # type: ignore[index]
+    assert {issue["code"] for issue in preview.rows[0].issues} >= {
+        "MONEY_FORMAT_NORMALIZED",
+        "APPROXIMATE_DATE_PRESERVED",
+        "DUPLICATE_NORMALIZED_ROW",
+    }
+    assert preview.summary["duplicate_groups"] == 1
+    assert preview.summary["duplicate_rows"] == 2
+
+
+def test_csv_rejects_ambiguous_delimiter_invalid_encoding_and_malformed_quotes(
+    tmp_path: Path, settings: Settings
+) -> None:
+    ambiguous = tmp_path / "ambiguous.csv"
+    ambiguous.write_text("Name,Scale;Series\nA,1:43;One\n", encoding="utf-8")
+    with pytest.raises(WorkbookRejected, match="IMPORT_CSV_DELIMITER_AMBIGUOUS"):
+        inspect_csv(ambiguous, settings)
+
+    incoherent = tmp_path / "incoherent.csv"
+    incoherent.write_text("A,B,C\n1,2,3\n4,5\n6,7,8,9\n", encoding="utf-8")
+    with pytest.raises(WorkbookRejected, match="IMPORT_CSV_DELIMITER_AMBIGUOUS"):
+        inspect_csv(incoherent, settings)
+
+    invalid = tmp_path / "invalid.csv"
+    invalid.write_bytes("Название;Масштаб".encode("cp1251"))
+    with pytest.raises(WorkbookRejected, match="IMPORT_CSV_ENCODING"):
+        inspect_csv(invalid, settings, delimiter_mode="semicolon")
+
+    malformed = tmp_path / "malformed.csv"
+    malformed.write_text('Name,Notes\nA,"unterminated\n', encoding="utf-8")
+    with pytest.raises(WorkbookRejected, match="IMPORT_CSV_MALFORMED"):
+        inspect_csv(malformed, settings, delimiter_mode="comma")
+
+    empty = tmp_path / "empty.csv"
+    empty.write_bytes(b"\xef\xbb\xbf\n")
+    with pytest.raises(WorkbookRejected, match="IMPORT_CSV_EMPTY"):
+        inspect_csv(empty, settings)
+
+
+def test_csv_shape_and_explicit_mapping_fail_closed(tmp_path: Path, settings: Settings) -> None:
+    path = tmp_path / "shape.csv"
+    path.write_text("Name,Scale\nShort\nExtra,1:43,populated\n", encoding="utf-8")
+    inspected = inspect_csv(path, settings, delimiter_mode="comma")
+    incomplete: dict[str, object] = {
+        "source_format": "csv",
+        "csv_delimiter": "comma",
+        "columns": [{"column": 1, "target": "item.name"}],
+    }
+    with pytest.raises(WorkbookRejected, match="IMPORT_MAPPING_INCOMPLETE"):
+        build_preview(
+            path,
+            sheet_name="CSV",
+            header_row=1,
+            mapping=incomplete,
+            inspected=inspected,
+            settings=settings,
+        )
+
+    complete: dict[str, object] = {
+        **incomplete,
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "item.scale"},
+            {"column": 3, "target": "ignore"},
+        ],
+    }
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping=complete,
+        inspected=inspected,
+        settings=settings,
+    )
+    assert preview.rows[0].status == "ready"
+    assert preview.rows[1].status == "error"
+    assert any(issue["code"] == "CSV_EXTRA_COLUMNS" for issue in preview.rows[1].issues)
+
+
+@pytest.mark.parametrize(
+    ("setting", "limit", "source", "code"),
+    [
+        ("import_max_input_bytes", 8, "Name,Scale\nA,1:43\n", "IMPORT_FILE_SIZE"),
+        ("import_max_rows_per_sheet", 2, "Name,Scale\nA,1:43\nB,1:87\n", "IMPORT_ROW_LIMIT"),
+        ("import_max_columns", 2, "Name,Scale,Series\nA,1:43,One\n", "IMPORT_COLUMN_LIMIT"),
+        ("import_max_cells", 3, "Name,Scale\nA,1:43\n", "IMPORT_CELL_LIMIT"),
+        ("import_max_cell_text_chars", 4, "Name,Scale\nLonger,1:43\n", "IMPORT_CELL_TEXT_LIMIT"),
+    ],
+)
+def test_csv_resource_limits_fail_closed(
+    tmp_path: Path,
+    settings: Settings,
+    setting: str,
+    limit: int,
+    source: str,
+    code: str,
+) -> None:
+    path = tmp_path / "limited.csv"
+    path.write_text(source, encoding="utf-8")
+    constrained = settings.model_copy(update={setting: limit})
+
+    with pytest.raises(WorkbookRejected, match=code):
+        inspect_csv(path, constrained, delimiter_mode="comma")
+
+
+def test_csv_strict_quoting_and_date_normalization_match_xlsx(
+    tmp_path: Path, settings: Settings
+) -> None:
+    path = tmp_path / "dates.csv"
+    path.write_text(
+        "Name,Notes,Production\n"
+        'Exact,"quoted, delimiter and ""quote""",2026-08-29\n'
+        'Month,"embedded\nnewline",08/2026\n'
+        "Year,literal,2026\n"
+        "Range,literal,2020-2022\n"
+        "Approx,literal,approx. 2020\n"
+        "Unknown,literal,unknown\n",
+        encoding="utf-8",
+    )
+    inspected = inspect_csv(path, settings, delimiter_mode="comma")
+    mapping: dict[str, object] = {
+        "source_format": "csv",
+        "csv_delimiter": "comma",
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "item.description"},
+            {"column": 3, "target": "item.production_date"},
+        ],
+    }
+
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping=mapping,
+        inspected=inspected,
+        settings=settings,
+    )
+
+    assert preview.rows[0].normalized["item"]["description"] == 'quoted, delimiter and "quote"'  # type: ignore[index]
+    assert preview.rows[1].normalized["item"]["description"] == "embedded\nnewline"  # type: ignore[index]
+    assert [row.normalized["item"]["production_date"]["precision"] for row in preview.rows] == [  # type: ignore[index]
+        "exact_day",
+        "month",
+        "year",
+        "range",
+        "approximate",
+        "unknown",
+    ]

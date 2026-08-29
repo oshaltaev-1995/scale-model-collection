@@ -20,7 +20,10 @@ from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.email import EmailCommand
 from scale_model_collection.factory import create_app
-from scale_model_collection.import_service import apply_import_snapshot
+from scale_model_collection.import_service import (
+    apply_import_snapshot,
+    mark_import_terminal_failure,
+)
 from scale_model_collection.jobs import Worker
 from scale_model_collection.models import (
     Acquisition,
@@ -42,7 +45,13 @@ from scale_model_collection.models import (
 )
 from scale_model_collection.portable_export import _snapshot, generate_export
 from scale_model_collection.security import decrypt_job_payload, utcnow
-from scale_model_collection.storage import ObjectMetadata, ReadGrant, StorageNotFound, UploadGrant
+from scale_model_collection.storage import (
+    ObjectMetadata,
+    ReadGrant,
+    StorageError,
+    StorageNotFound,
+    UploadGrant,
+)
 from scale_model_collection.xlsx_import import WorkbookRejected
 
 ORIGIN = "http://testserver"
@@ -97,6 +106,11 @@ class MemoryStorage:
 
     async def delete(self, *, key: str) -> None:
         self.objects.pop(key, None)
+
+
+class FailingDownloadStorage(MemoryStorage):
+    async def download_to_path(self, *, key: str, path: Path) -> None:
+        raise StorageError("synthetic private storage failure")
 
 
 class NullEmail:
@@ -204,6 +218,15 @@ def _xlsx() -> bytes:
     return output.getvalue()
 
 
+def _csv(rows: int = 2) -> bytes:
+    body = ["Name;Brand;Condition;Type;Price;Currency;Category"]
+    for index in range(1, rows + 1):
+        category = "Late category" if index == rows else "Common"
+        name = "Same CSV item" if index <= 2 else f"CSV item {index}"
+        body.append(f'{name};Марка;excellent;purchase;"1 234,50";EUR;{category}')
+    return ("\ufeff" + "\n".join(body) + "\n").encode()
+
+
 async def _run_until(
     database: Database,
     settings: Settings,
@@ -222,6 +245,355 @@ async def _run_until(
         if current in states:
             return str(current)
     raise AssertionError("background transfer did not settle")
+
+
+@pytest.mark.integration
+async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_apply(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "csv-owner@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    source = _csv(205)
+
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={
+            "target_collection_id": collection_id,
+            "filename": "collection.csv",
+            "delimiter_mode": "auto",
+        },
+    )
+    assert intent.status_code == 201, intent.text
+    assert intent.json()["job"]["source_format"] == "csv"
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = source
+    assert (
+        await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    parsed = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert parsed["encoding"] == "utf-8-bom"
+    assert parsed["delimiter_mode"] == "auto"
+    assert parsed["delimiter"] == "semicolon"
+
+    incomplete = await client.put(
+        f"/api/v1/imports/{import_id}/mapping",
+        headers=headers,
+        json={
+            "sheet_name": "CSV",
+            "header_row": 1,
+            "columns": [{"column": 1, "target": "item.name"}],
+        },
+    )
+    assert incomplete.status_code == 422
+    assert incomplete.json()["detail"]["code"] == "IMPORT_MAPPING_INCOMPLETE"
+
+    mapping = {
+        "sheet_name": "CSV",
+        "header_row": 1,
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "item.prototype_brand"},
+            {"column": 3, "target": "item.condition"},
+            {"column": 4, "target": "acquisition.type"},
+            {"column": 5, "target": "acquisition.price"},
+            {"column": 6, "target": "acquisition.currency"},
+            {"column": 7, "target": "category"},
+        ],
+        "category_values": {
+            "Common": {"new_name": "Imported common"},
+            "Late category": {"new_name": "Imported late"},
+        },
+    }
+    mapped = await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
+    assert mapped.status_code == 200, mapped.text
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert ready["summary"]["category_values"] == ["Common", "Late category"]
+    assert ready["summary"]["duplicate_groups"] == 1
+    assert ready["summary"]["duplicate_rows"] == 2
+    second_page = await client.get(
+        f"/api/v1/imports/{import_id}/preview", params={"page": 2, "page_size": 200}
+    )
+    assert second_page.status_code == 200
+    assert second_page.json()["page"] == 2
+    assert second_page.json()["total"] == 205
+    assert second_page.json()["rows"][4]["source_row_number"] == 206
+
+    preview_hash = ready["summary"]["preview_hash"]
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/approve",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/apply",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await _run_until(database, settings, storage, ImportJob, import_id, {"completed", "failed"})
+        == "completed"
+    )
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count(CollectionItem.id))) == 205
+
+    repeated = await client.post(
+        f"/api/v1/imports/{import_id}/apply",
+        headers=headers,
+        json={"preview_hash": preview_hash},
+    )
+    assert repeated.status_code == 200
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count(CollectionItem.id))) == 205
+
+    duplicate_intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={
+            "target_collection_id": collection_id,
+            "filename": "again.csv",
+            "delimiter_mode": "semicolon",
+        },
+    )
+    duplicate_id = duplicate_intent.json()["job"]["id"]
+    storage.objects[duplicate_intent.json()["upload"]["fields"]["key"]] = source
+    await client.post(f"/api/v1/imports/{duplicate_id}/finalize", headers=headers)
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, duplicate_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    assert (await client.get(f"/api/v1/imports/{duplicate_id}")).json()["summary"][
+        "same_source_duplicate"
+    ] is True
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("job_kind", "expected_code"),
+    [
+        ("parse_import", "IMPORT_PARSE_WORKER_FAILED"),
+        ("preview_import", "IMPORT_PREVIEW_WORKER_FAILED"),
+        ("apply_import", "IMPORT_APPLY_WORKER_FAILED"),
+    ],
+)
+async def test_terminal_import_job_failure_uses_sanitized_stage_code(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    job_kind: str,
+    expected_code: str,
+) -> None:
+    client, database, settings, _storage = phase6_context
+    headers = await _register_login(
+        client, database, settings, f"{job_kind.replace('_', '-')}@example.com"
+    )
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "failure.csv"},
+    )
+    import_id = UUID(intent.json()["job"]["id"])
+    async with database.sessions.begin() as session:
+        row = await session.get(ImportJob, import_id)
+        assert row is not None
+        row.status = {
+            "parse_import": "parsing",
+            "preview_import": "previewing",
+            "apply_import": "applying",
+        }[job_kind]
+        if job_kind == "apply_import":
+            row.approved_snapshot_hash = bytes.fromhex("ab" * 32)
+        await mark_import_terminal_failure(
+            session,
+            import_id=import_id,
+            owner_user_id=row.owner_user_id,
+            job_kind=job_kind,
+            mapping_revision=row.mapping_revision if job_kind == "preview_import" else None,
+            preview_hash=(
+                row.approved_snapshot_hash.hex()
+                if job_kind == "apply_import" and row.approved_snapshot_hash is not None
+                else None
+            ),
+        )
+    result = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert result["status"] == "failed"
+    assert result["error_code"] == expected_code
+
+
+@pytest.mark.integration
+async def test_stale_terminal_preview_failure_cannot_fail_newer_mapping(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = phase6_context
+    headers = await _register_login(client, database, settings, "stale-preview@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "failure.csv"},
+    )
+    import_id = UUID(intent.json()["job"]["id"])
+    async with database.sessions.begin() as session:
+        row = await session.get(ImportJob, import_id)
+        assert row is not None
+        row.status = "previewing"
+        row.mapping_revision = 2
+        await mark_import_terminal_failure(
+            session,
+            import_id=import_id,
+            owner_user_id=row.owner_user_id,
+            job_kind="preview_import",
+            mapping_revision=1,
+        )
+    result = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert result["status"] == "previewing"
+    assert result["error_code"] is None
+
+
+@pytest.mark.integration
+async def test_exhausted_worker_failure_synchronizes_import_job(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "dead-import-worker@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "worker.csv"},
+    )
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _csv()
+    assert (
+        await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    ).status_code == 200
+    failing = FailingDownloadStorage()
+    failing.objects.update(storage.objects)
+    terminal_settings = settings.model_copy(
+        update={"worker_id": "terminal-import-worker", "worker_max_attempts": 1}
+    )
+    worker = Worker(database.sessions, terminal_settings, NullEmail(), failing)
+    for _ in range(5):
+        await worker.run_once()
+        result = (await client.get(f"/api/v1/imports/{import_id}")).json()
+        if result["status"] == "failed":
+            break
+    assert result["status"] == "failed"
+    assert result["error_code"] == "IMPORT_PARSE_WORKER_FAILED"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("stage", "expected_code"),
+    [
+        ("preview", "IMPORT_PREVIEW_WORKER_FAILED"),
+        ("apply", "IMPORT_APPLY_WORKER_FAILED"),
+    ],
+)
+async def test_exhausted_preview_and_apply_workers_synchronize_import_job(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+    stage: str,
+    expected_code: str,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, f"dead-{stage}@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": f"{stage}.csv"},
+    )
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _csv()
+    await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    mapping = {
+        "sheet_name": "CSV",
+        "header_row": 1,
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "item.prototype_brand"},
+            {"column": 3, "target": "item.condition"},
+            {"column": 4, "target": "acquisition.type"},
+            {"column": 5, "target": "acquisition.price"},
+            {"column": 6, "target": "acquisition.currency"},
+            {"column": 7, "target": "category"},
+        ],
+        "category_values": {
+            "Common": {"new_name": "Common"},
+            "Late category": {"new_name": "Late"},
+        },
+    }
+    assert (
+        await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
+    ).status_code == 200
+
+    async def fail_stage(*args: object, **kwargs: object) -> str:
+        if stage == "preview":
+            raise RuntimeError("synthetic unexpected worker failure with private detail")
+        raise OSError("synthetic worker-stage failure with private detail")
+
+    if stage == "apply":
+        assert (
+            await _run_until(
+                database,
+                settings,
+                storage,
+                ImportJob,
+                import_id,
+                {"ready_to_apply", "failed"},
+            )
+            == "ready_to_apply"
+        )
+        ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+        preview_hash = ready["summary"]["preview_hash"]
+        await client.post(
+            f"/api/v1/imports/{import_id}/approve",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+        await client.post(
+            f"/api/v1/imports/{import_id}/apply",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+        monkeypatch.setattr("scale_model_collection.jobs.apply_import", fail_stage)
+    else:
+        monkeypatch.setattr("scale_model_collection.jobs.preview_import", fail_stage)
+
+    terminal_settings = settings.model_copy(
+        update={"worker_id": f"terminal-{stage}-worker", "worker_max_attempts": 1}
+    )
+    worker = Worker(database.sessions, terminal_settings, NullEmail(), storage)
+    assert await worker.run_once()
+    result = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert result["status"] == "failed"
+    assert result["error_code"] == expected_code
+    assert "private detail" not in result["error_code"]
 
 
 @pytest.mark.integration

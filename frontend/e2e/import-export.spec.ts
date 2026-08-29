@@ -15,8 +15,13 @@ function importJob(status: string, summary: Record<string, unknown> = {}) {
     filename: 'collection.xlsx',
     status,
     source_byte_size: 2048,
+    source_format: 'xlsx',
+    encoding: null,
+    delimiter_mode: null,
+    delimiter: null,
     sheets: [
       {
+        source_format: 'xlsx',
         name: 'Models',
         visibility: 'visible',
         type: 'worksheet',
@@ -48,6 +53,45 @@ function importJob(status: string, summary: Record<string, unknown> = {}) {
     source_expires_at: '2026-08-30T12:00:00Z',
     created_at: '2026-08-23T12:00:00Z',
     updated_at: '2026-08-23T12:00:00Z',
+  };
+}
+
+function csvImportJob(
+  status: string,
+  summary: Record<string, unknown> = {},
+  errorCode: string | null = null,
+) {
+  return {
+    ...importJob(status, summary),
+    filename: 'collection.csv',
+    source_format: 'csv',
+    encoding: 'utf-8-bom',
+    delimiter_mode: 'auto',
+    delimiter: 'semicolon',
+    error_code: errorCode,
+    sheets: [
+      {
+        source_format: 'csv',
+        encoding: 'utf-8-bom',
+        delimiter_mode: 'auto',
+        delimiter: 'semicolon',
+        name: 'CSV',
+        visibility: 'visible',
+        type: 'csv',
+        rows: 121,
+        columns: 2,
+        formula_cells: 0,
+        suggested_header_row: 1,
+        context: [
+          [
+            { value: 'Name', formula: false },
+            { value: 'Unknown long source heading that must be decided', formula: false },
+          ],
+        ],
+      },
+    ],
+    selected_sheet: status === 'mapping_required' ? null : 'CSV',
+    header_row: status === 'mapping_required' ? null : 1,
   };
 }
 
@@ -281,7 +325,7 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByLabel('XLSX workbook').setInputFiles({
+  await page.getByLabel('XLSX or CSV source').setInputFiles({
     name: 'collection.xlsx',
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer: Buffer.from('mocked xlsx upload'),
@@ -291,6 +335,10 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   await page.getByLabel('Header row').fill('2');
   await page.getByLabel('Header row').press('Tab');
   await expect(page.getByText('Name', { exact: true }).first()).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 780 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true);
   await page.getByLabel('Target field').nth(2).selectOption('custom-new:column-3');
   await page.getByLabel('Characteristic name').fill('Collector note code');
   await page.getByLabel('Characteristic type').selectOption('text');
@@ -324,6 +372,145 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   });
   expect(approvedHash).toBe(previewHash);
   expect(appliedHash).toBe(previewHash);
+});
+
+test('CSV selection freezes delimiter metadata and renders a localized terminal error', async ({
+  page,
+}) => {
+  await mockSession(page);
+  let intentPayload: Record<string, unknown> | null = null;
+  const failed = csvImportJob('failed', {}, 'IMPORT_CSV_ENCODING');
+  await page.route('https://storage.test/private-csv-upload', (route) =>
+    route.fulfill({ status: 204, body: '' }),
+  );
+  await page.route('**/api/v1/imports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === 'POST' && url.pathname === '/api/v1/imports') {
+      intentPayload = request.postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          job: csvImportJob('awaiting_upload'),
+          upload: {
+            url: 'https://storage.test/private-csv-upload',
+            fields: { key: 'private-csv' },
+            expires_at: '2026-08-23T12:10:00Z',
+            maximum_bytes: 20 * 1024 * 1024,
+          },
+        }),
+      });
+      return;
+    }
+    if (url.pathname.endsWith('/finalize') || url.pathname.endsWith(`/${importId}`)) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(failed),
+      });
+      return;
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+  });
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByLabel('XLSX or CSV source').setInputFiles({
+    name: 'collection.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('Name;Scale\nМодель;1:43\n'),
+  });
+  await page.getByLabel('CSV delimiter').selectOption('semicolon');
+  await page.getByRole('button', { name: 'Upload and parse safely' }).click();
+
+  await expect(page.getByText('CSV must use UTF-8 or UTF-8 with BOM.')).toBeVisible();
+  await expect(page.getByText(/Encoding: utf-8-bom/)).toBeVisible();
+  expect(intentPayload).toEqual({
+    target_collection_id: collectionId,
+    filename: 'collection.csv',
+    delimiter_mode: 'semicolon',
+  });
+});
+
+test('CSV history exposes explicit unresolved decisions and preview pagination', async ({
+  page,
+}) => {
+  await mockSession(page);
+  const ready = csvImportJob('ready_to_apply', {
+    source_rows: 120,
+    ready: 118,
+    warning: 2,
+    error: 0,
+    skipped: 0,
+    duplicate_rows: 2,
+    preview_hash: previewHash,
+  });
+  await page.route('**/api/v1/imports**', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/preview')) {
+      const requestedPage = Number(url.searchParams.get('page') ?? '1');
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          rows: [
+            {
+              source_row_number: requestedPage === 1 ? 2 : 52,
+              status: requestedPage === 1 ? 'warning' : 'ready',
+              source: { cells: [] },
+              normalized: { item: { name: `Page ${requestedPage}` } },
+              issues:
+                requestedPage === 1
+                  ? [{ code: 'DUPLICATE_NORMALIZED_ROW', blocking: false, source_rows: [2, 3] }]
+                  : [],
+            },
+          ],
+          page: requestedPage,
+          page_size: 50,
+          total: 120,
+        }),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(url.pathname.endsWith(`/${importId}`) ? ready : [ready]),
+    });
+  });
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: /collection\.csv/ }).click();
+  const unresolved = page.getByLabel('Target field').nth(1);
+  await expect(unresolved).toHaveValue('unresolved');
+  const targetValues = await unresolved
+    .locator('option')
+    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
+  expect(targetValues).toEqual(
+    expect.arrayContaining([
+      'item.prototype_brand',
+      'item.prototype_model',
+      'item.series',
+      'item.condition',
+      'acquisition.type',
+    ]),
+  );
+  await page.getByRole('button', { name: 'Build a new preview' }).click();
+  await expect(
+    page.getByText('Choose a target or explicitly Ignore every source column.'),
+  ).toBeVisible();
+  await unresolved.selectOption('ignore');
+  await expect(unresolved).toHaveValue('ignore');
+  await expect(page.getByText('Exact normalized duplicate rows are marked below.')).toBeVisible();
+  await expect(page.getByText('Page 1 of 3 · 120 rows')).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByText('Page 2 of 3 · 120 rows')).toBeVisible();
 });
 
 test('phone portable export supports all-data scope and a fresh private download grant', async ({
@@ -463,7 +650,7 @@ test('Russian phone transfer workspace localizes import and export states', asyn
 
   await page.goto(`${ruOrigin}/transfers`);
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Импорт XLSX' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV' })).toBeVisible();
   await expect(page.getByText('Нужно сопоставление')).toBeVisible();
   await page.getByRole('button', { name: 'Экспорт данных' }).click();
   await expect(page.getByRole('heading', { name: 'Экспорт коллекции' })).toBeVisible();

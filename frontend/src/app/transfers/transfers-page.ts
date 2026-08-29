@@ -1,7 +1,8 @@
 import { JsonPipe } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { finalize, switchMap, takeWhile, timer } from 'rxjs';
+import { finalize, Subscription, switchMap, takeWhile, timer } from 'rxjs';
 
 import {
   Category,
@@ -13,8 +14,10 @@ import {
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
 import {
+  CsvDelimiterMode,
   ExportJob,
   ImportJob,
+  ImportMappingRequest,
   ImportPreviewRow,
   ImportSheet,
   TransferService,
@@ -31,7 +34,7 @@ interface ColumnMapping {
   selector: 'app-transfers-page',
   templateUrl: './transfers-page.html',
 })
-export class TransfersPage implements OnInit {
+export class TransfersPage implements OnInit, OnDestroy {
   private readonly transfers = inject(TransferService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly auth = inject(AuthService);
@@ -42,6 +45,12 @@ export class TransfersPage implements OnInit {
   protected readonly exports = signal<ExportJob[]>([]);
   protected readonly activeImport = signal<ImportJob | null>(null);
   protected readonly previewRows = signal<ImportPreviewRow[]>([]);
+  protected readonly previewPage = signal(1);
+  protected readonly previewPageSize = 50;
+  protected readonly previewTotal = signal(0);
+  protected readonly previewPageCount = computed(() =>
+    Math.max(1, Math.ceil(this.previewTotal() / this.previewPageSize)),
+  );
   protected readonly columnMappings = signal<ColumnMapping[]>([]);
   protected readonly categoryValues = signal<string[]>([]);
   protected readonly busy = signal(false);
@@ -53,12 +62,13 @@ export class TransfersPage implements OnInit {
     return job?.sheets.find((sheet) => sheet.name === this.sheetName) ?? null;
   });
   protected targetCollectionId = '';
-  protected workbookFile: File | null = null;
+  protected readonly sourceFile = signal<File | null>(null);
+  protected delimiterMode: CsvDelimiterMode = 'auto';
   protected sheetName = '';
   protected headerRow = 1;
   protected defaultCurrency = '';
-  protected defaultAcquisitionType = 'purchase';
-  protected defaultPackagingStatus = '';
+  protected defaultAcquisitionType: ImportMappingRequest['default_acquisition_type'] = 'purchase';
+  protected defaultPackagingStatus: '' | 'present' | 'none' | 'unknown' = '';
   protected skipInvalidRows = false;
   protected reviewed = false;
   protected readonly customNames: Record<string, string> = {};
@@ -69,6 +79,10 @@ export class TransfersPage implements OnInit {
   protected exportScope: 'all' | 'collection' = 'all';
   protected exportKind: 'portable_backup' | 'readable_xlsx' = 'readable_xlsx';
   protected exportCollectionId = '';
+  private importGeneration = 0;
+  private importPoll: Subscription | null = null;
+  private previewGeneration = 0;
+  private previewLoad: Subscription | null = null;
 
   ngOnInit(): void {
     this.defaultCurrency = this.auth.user()?.preferred_currency ?? '';
@@ -90,6 +104,10 @@ export class TransfersPage implements OnInit {
     this.reloadJobs();
   }
 
+  ngOnDestroy(): void {
+    this.invalidateImportWork();
+  }
+
   protected activeCollections(): CollectionSummary[] {
     return activeCollectionChoices(this.collections());
   }
@@ -101,52 +119,78 @@ export class TransfersPage implements OnInit {
 
   protected chooseFile(event: Event): void {
     const input = event.target as HTMLInputElement;
-    this.workbookFile = input.files?.[0] ?? null;
+    this.sourceFile.set(input.files?.[0] ?? null);
+    if (!this.isCsvFile()) this.delimiterMode = 'auto';
+    this.error.set('');
+  }
+
+  protected isCsvFile(): boolean {
+    return this.sourceFile()?.name.toLocaleLowerCase().endsWith('.csv') ?? false;
   }
 
   protected startImport(): void {
-    const file = this.workbookFile;
+    const file = this.sourceFile();
     if (!file || !this.targetCollectionId) return;
-    if (!file.name.toLowerCase().endsWith('.xlsx')) {
-      this.error.set($localize`:@@xlsxOnlyError:Choose an Excel .xlsx workbook.`);
+    const lowered = file.name.toLocaleLowerCase();
+    if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv')) {
+      this.error.set($localize`:@@tabularFileOnlyError:Choose an .xlsx or UTF-8 .csv file.`);
       return;
     }
+    const generation = this.beginImportWork();
     this.busy.set(true);
     this.error.set('');
-    this.notice.set($localize`:@@importUploading:Uploading workbook to private quarantine…`);
+    this.notice.set($localize`:@@importUploading:Uploading source to private quarantine…`);
     this.transfers
-      .createImport(this.targetCollectionId, file.name)
+      .createImport(this.targetCollectionId, file.name, this.delimiterMode)
       .pipe(
         switchMap((intent) =>
           this.transfers
             .uploadWorkbook(intent, file)
             .pipe(switchMap(() => this.transfers.finalizeImport(intent.job.id))),
         ),
-        finalize(() => this.busy.set(false)),
+        finalize(() => {
+          if (generation === this.importGeneration) this.busy.set(false);
+        }),
       )
       .subscribe({
         next: (job) => {
+          if (generation !== this.importGeneration) return;
           this.activeImport.set(job);
-          this.notice.set($localize`:@@importQueued:Workbook queued for safe background parsing.`);
-          this.watchImport(job.id);
+          this.notice.set($localize`:@@importQueued:Source queued for safe background parsing.`);
+          this.watchImport(job.id, generation);
         },
-        error: () =>
-          this.error.set($localize`:@@importUploadError:Workbook upload could not be completed.`),
+        error: (reason: unknown) => {
+          if (generation === this.importGeneration) {
+            this.error.set(
+              this.importErrorMessage(
+                reason,
+                $localize`:@@importUploadError:Source upload could not be completed.`,
+              ),
+            );
+          }
+        },
       });
   }
 
   protected openImport(job: ImportJob): void {
+    const generation = this.beginImportWork();
+    this.busy.set(false);
+    this.error.set('');
     this.activeImport.set(job);
     this.reviewed = false;
     this.previewRows.set([]);
     this.prepareMapping(job);
-    if (job.summary['source_rows']) this.loadPreview(job.id);
-    if (this.processingImport(job.status)) this.watchImport(job.id);
+    if (job.summary['source_rows']) this.loadPreview(job.id, 1, generation);
+    if (this.processingImport(job.status)) this.watchImport(job.id, generation);
   }
 
   protected closeImport(): void {
+    this.invalidateImportWork();
+    this.busy.set(false);
     this.activeImport.set(null);
     this.previewRows.set([]);
+    this.previewPage.set(1);
+    this.previewTotal.set(0);
     this.columnMappings.set([]);
     this.reloadJobs();
   }
@@ -164,8 +208,8 @@ export class TransfersPage implements OnInit {
     }
     const row = sheet.context[this.headerRow - 1] ?? [];
     this.columnMappings.set(
-      row.map((cell, index) => {
-        const header = String(cell.value ?? '').trim();
+      Array.from({ length: sheet.columns }, (_, index) => {
+        const header = String(row[index]?.value ?? '').trim();
         return { column: index + 1, header, target: this.suggestTarget(header) };
       }),
     );
@@ -187,6 +231,12 @@ export class TransfersPage implements OnInit {
       !this.columnMappings().some((row) => row.target === 'item.name')
     ) {
       this.error.set($localize`:@@nameMappingRequired:Map one column to Item name.`);
+      return;
+    }
+    if (this.columnMappings().some((row) => row.target === 'unresolved')) {
+      this.error.set(
+        $localize`:@@columnDecisionRequired:Choose a target or explicitly Ignore every source column.`,
+      );
       return;
     }
     const invalidCustom = this.columnMappings().some((row) => {
@@ -215,12 +265,13 @@ export class TransfersPage implements OnInit {
         categoryValues[source] = { new_name: this.categoryNewNames[source] || source };
       }
     }
-    const newCharacteristics = this.columnMappings()
+    const newCharacteristics: ImportMappingRequest['new_characteristics'] = this.columnMappings()
       .filter((row) => row.target.startsWith('custom-new:'))
       .map((row) => ({
         key: row.target.split(':', 2)[1],
         name: this.customNames[row.target] || row.header,
-        value_type: this.customTypes[row.target] || 'text',
+        value_type: (this.customTypes[row.target] ||
+          'text') as ImportMappingRequest['new_characteristics'][number]['value_type'],
         options: ['select', 'multi_select'].includes(this.customTypes[row.target])
           ? (this.customOptions[row.target] ?? '')
               .split(/[;\n]/u)
@@ -228,32 +279,48 @@ export class TransfersPage implements OnInit {
               .filter(Boolean)
           : null,
       }));
+    const generation = this.beginImportWork();
     this.busy.set(true);
     this.error.set('');
     this.previewRows.set([]);
     this.reviewed = false;
+    const request: ImportMappingRequest = {
+      sheet_name: this.sheetName,
+      header_row: this.headerRow,
+      columns: this.columnMappings().map(({ column, target }) => ({ column, target })),
+      category_values: categoryValues,
+      new_characteristics: newCharacteristics,
+      default_currency: this.defaultCurrency || null,
+      default_acquisition_type: this.defaultAcquisitionType,
+      default_packaging_status: this.defaultPackagingStatus || null,
+      skip_invalid_rows: this.skipInvalidRows,
+    };
     this.transfers
-      .mapImport(job.id, {
-        sheet_name: this.sheetName,
-        header_row: this.headerRow,
-        columns: this.columnMappings().map(({ column, target }) => ({ column, target })),
-        category_values: categoryValues,
-        new_characteristics: newCharacteristics,
-        default_currency: this.defaultCurrency || null,
-        default_acquisition_type: this.defaultAcquisitionType,
-        default_packaging_status: this.defaultPackagingStatus || null,
-        skip_invalid_rows: this.skipInvalidRows,
-      })
-      .pipe(finalize(() => this.busy.set(false)))
+      .mapImport(job.id, request)
+      .pipe(
+        finalize(() => {
+          if (generation === this.importGeneration) this.busy.set(false);
+        }),
+      )
       .subscribe({
         next: (updated) => {
+          if (generation !== this.importGeneration) return;
           this.activeImport.set(updated);
           this.notice.set(
             $localize`:@@previewQueued:Preview queued. No items have been created yet.`,
           );
-          this.watchImport(updated.id);
+          this.watchImport(updated.id, generation);
         },
-        error: () => this.error.set($localize`:@@mappingSaveError:Could not save this mapping.`),
+        error: (reason: unknown) => {
+          if (generation === this.importGeneration) {
+            this.error.set(
+              this.importErrorMessage(
+                reason,
+                $localize`:@@mappingSaveError:Could not save this mapping.`,
+              ),
+            );
+          }
+        },
       });
   }
 
@@ -261,24 +328,34 @@ export class TransfersPage implements OnInit {
     const job = this.activeImport();
     const previewHash = job?.summary['preview_hash'];
     if (!job || !this.reviewed || typeof previewHash !== 'string') return;
+    const generation = this.beginImportWork();
     this.busy.set(true);
     this.error.set('');
     this.transfers
       .approveImport(job.id, previewHash)
       .pipe(
         switchMap(() => this.transfers.applyImport(job.id, previewHash)),
-        finalize(() => this.busy.set(false)),
+        finalize(() => {
+          if (generation === this.importGeneration) this.busy.set(false);
+        }),
       )
       .subscribe({
         next: (updated) => {
+          if (generation !== this.importGeneration) return;
           this.activeImport.set(updated);
           this.notice.set($localize`:@@importApplying:Approved snapshot is applying atomically.`);
-          this.watchImport(updated.id);
+          this.watchImport(updated.id, generation);
         },
-        error: () =>
-          this.error.set(
-            $localize`:@@applyImportError:This preview could not be approved or applied.`,
-          ),
+        error: (reason: unknown) => {
+          if (generation === this.importGeneration) {
+            this.error.set(
+              this.importErrorMessage(
+                reason,
+                $localize`:@@applyImportError:This preview could not be approved or applied.`,
+              ),
+            );
+          }
+        },
       });
   }
 
@@ -343,6 +420,23 @@ export class TransfersPage implements OnInit {
       DEFAULT_CURRENCY_APPLIED: $localize`:@@issueDefaultCurrency:Default currency was applied.`,
       DEFAULT_PACKAGING_STATUS_APPLIED: $localize`:@@issuePackagingDefault:Default packaging status was applied.`,
       APPROXIMATE_DATE_PRESERVED: $localize`:@@issueApproximateDate:Approximate date text was preserved.`,
+      VALUE_TOO_LONG: $localize`:@@issueValueTooLong:The source value exceeds this field's length limit.`,
+      MONEY_INVALID: $localize`:@@issueMoneyInvalid:Enter a non-negative decimal amount without mixed separators.`,
+      MONEY_FORMAT_NORMALIZED: $localize`:@@issueMoneyNormalized:Money formatting was normalized; review the canonical amount.`,
+      CONDITION_INVALID: $localize`:@@issueConditionInvalid:The condition value is not supported.`,
+      HOLDING_ROLE_INVALID: $localize`:@@issueHoldingRoleInvalid:The holding role must be Collection or Duplicate.`,
+      CURRENCY_INVALID: $localize`:@@issueCurrencyInvalid:Currency must be a three-letter code.`,
+      ACQUISITION_TYPE_INVALID: $localize`:@@issueAcquisitionTypeInvalid:The acquisition type is not supported.`,
+      PACKAGING_STATUS_REQUIRED: $localize`:@@issuePackagingRequired:Packaging data requires present, absent, or unknown status.`,
+      PACKAGING_STATUS_INVALID: $localize`:@@issuePackagingInvalid:The packaging status is not supported.`,
+      CUSTOM_DEFINITION_UNRESOLVED: $localize`:@@issueCustomUnresolved:The characteristic definition is unavailable.`,
+      CUSTOM_NUMBER_INVALID: $localize`:@@issueCustomNumber:The characteristic needs a valid decimal number.`,
+      CUSTOM_BOOLEAN_INVALID: $localize`:@@issueCustomBoolean:The characteristic needs a supported yes/no value.`,
+      CUSTOM_OPTIONS_INVALID: $localize`:@@issueCustomOptions:The characteristic options are invalid.`,
+      CUSTOM_OPTION_UNMAPPED: $localize`:@@issueCustomOptionUnmapped:The source value is not one of the approved characteristic options.`,
+      CUSTOM_TYPE_UNSUPPORTED: $localize`:@@issueCustomType:The characteristic type is not supported.`,
+      DUPLICATE_NORMALIZED_ROW: $localize`:@@issueDuplicateRow:Another source row has the same normalized payload; both physical Items will still be created.`,
+      CSV_EXTRA_COLUMNS: $localize`:@@issueCsvExtraColumns:This CSV record contains populated fields beyond the selected header width.`,
     };
     return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
   }
@@ -360,19 +454,45 @@ export class TransfersPage implements OnInit {
     if (!code) return '';
     const labels: Record<string, string> = {
       IMPORT_NOT_XLSX: $localize`:@@errorNotXlsx:The file is not a valid .xlsx workbook.`,
+      IMPORT_CSV_ENCODING: $localize`:@@errorCsvEncoding:CSV must use UTF-8 or UTF-8 with BOM. Export it as UTF-8 and upload again.`,
+      IMPORT_CSV_DELIMITER_AMBIGUOUS: $localize`:@@errorCsvDelimiterAmbiguous:CSV delimiter could not be selected safely. Choose Comma, Semicolon, or Tab and upload again.`,
+      IMPORT_CSV_DELIMITER_INVALID: $localize`:@@errorCsvDelimiterInvalid:The selected CSV delimiter is not supported.`,
+      IMPORT_CSV_MALFORMED: $localize`:@@errorCsvMalformed:The CSV quoting or record structure is malformed.`,
+      IMPORT_CSV_EMPTY: $localize`:@@errorCsvEmpty:The CSV file contains no records.`,
+      IMPORT_SOURCE_FORMAT_INVALID: $localize`:@@errorSourceFormat:The import source format is not supported.`,
       IMPORT_ACTIVE_OR_EXTERNAL_CONTENT: $localize`:@@errorActiveContent:Macros or external workbook links are not accepted.`,
-      IMPORT_FILE_SIZE: $localize`:@@errorImportSize:The workbook exceeds the upload limit.`,
-      IMPORT_ROW_LIMIT: $localize`:@@errorImportRows:The workbook has too many rows.`,
-      IMPORT_COLUMN_LIMIT: $localize`:@@errorImportColumns:The workbook has too many columns.`,
+      IMPORT_FILE_SIZE: $localize`:@@errorImportSize:The tabular source exceeds the upload limit.`,
+      IMPORT_ROW_LIMIT: $localize`:@@errorImportRows:The tabular source has too many logical records.`,
+      IMPORT_COLUMN_LIMIT: $localize`:@@errorImportColumns:The tabular source has too many columns.`,
       IMPORT_UNSAFE_COMPRESSION_RATIO: $localize`:@@errorImportCompression:The workbook archive has an unsafe compression ratio.`,
       IMPORT_UNCOMPRESSED_LIMIT: $localize`:@@errorImportExpanded:The workbook expands beyond the safe processing limit.`,
       IMPORT_EXPANDED_TEXT_LIMIT: $localize`:@@errorImportExpandedText:The workbook repeats too much expanded cell text.`,
       IMPORT_ARCHIVE_MEMBER_LIMIT: $localize`:@@errorImportMembers:The workbook contains too many internal files.`,
       IMPORT_SHEET_LIMIT: $localize`:@@errorImportSheets:The workbook contains too many worksheets.`,
-      IMPORT_CELL_LIMIT: $localize`:@@errorImportCells:The workbook contains too many cells.`,
-      IMPORT_CELL_TEXT_LIMIT: $localize`:@@errorImportCellText:A workbook cell exceeds the safe text limit.`,
+      IMPORT_CELL_LIMIT: $localize`:@@errorImportCells:The tabular source contains too many cells.`,
+      IMPORT_CELL_TEXT_LIMIT: $localize`:@@errorImportCellText:A source field exceeds the safe text limit.`,
       IMPORT_MALFORMED_XLSX: $localize`:@@errorImportMalformed:The workbook is malformed or unsupported.`,
       IMPORT_UNSAFE_ARCHIVE: $localize`:@@errorImportUnsafeArchive:The workbook archive structure is unsafe.`,
+      IMPORT_UNSUPPORTED_COMPRESSION: $localize`:@@errorImportUnsupportedCompression:The workbook uses an unsupported internal compression method.`,
+      IMPORT_SHEET_SELECTION_INVALID: $localize`:@@errorImportSheetSelection:The selected sheet or header row is no longer valid. Choose them again.`,
+      IMPORT_MAPPING_INVALID: $localize`:@@errorImportMapping:The column mapping is invalid. Review every source column.`,
+      IMPORT_MAPPING_INCOMPLETE: $localize`:@@errorImportMappingIncomplete:Every source column must be mapped or explicitly ignored.`,
+      IMPORT_NAME_MAPPING_REQUIRED: $localize`:@@errorNameMappingRequired:One source column must map to Item name.`,
+      IMPORT_SOURCE_CHANGED: $localize`:@@errorImportSourceChanged:The uploaded source no longer matches the reviewed import. Start a new import.`,
+      IMPORT_APPROVED_SNAPSHOT_MISMATCH: $localize`:@@errorApprovedSnapshotMismatch:The persisted preview no longer matches the approved snapshot. Build and review it again.`,
+      IMPORT_PREVIEW_MISMATCH: $localize`:@@errorPreviewMismatch:The preview has changed or is not ready. Review the latest preview before applying.`,
+      IMPORT_BLOCKING_ROWS: $localize`:@@errorBlockingRows:Blocking rows remain. Correct the mapping or enable the existing skip-invalid option and rebuild the preview.`,
+      IMPORT_CATEGORY_INVALID: $localize`:@@errorCategoryInvalid:A Category decision is invalid or no longer available. Review Category choices.`,
+      IMPORT_CUSTOM_DEFINITION_INVALID: $localize`:@@errorCustomDefinitionInvalid:A characteristic decision is invalid or no longer available. Review characteristic choices.`,
+      IMPORT_SNAPSHOT_INVALID: $localize`:@@errorSnapshotInvalid:The persisted preview snapshot is incomplete or invalid. Build and review it again.`,
+      IMPORT_TARGET_COLLECTION_INVALID: $localize`:@@errorTargetCollectionInvalid:The target Collection is unavailable. Choose an active Collection that you own.`,
+      IMPORT_UPLOAD_MISSING: $localize`:@@errorImportUploadMissing:The private upload is missing. Upload the source again.`,
+      IMPORT_STORAGE_UNAVAILABLE: $localize`:@@errorImportStorageUnavailable:Private import storage is temporarily unavailable. Try again later.`,
+      IMPORT_STATE_CONFLICT: $localize`:@@errorImportStateConflict:The import changed in another request. Refresh and use the latest state.`,
+      IMPORT_NOT_FOUND: $localize`:@@errorImportNotFound:This import is unavailable or has expired.`,
+      IMPORT_PARSE_WORKER_FAILED: $localize`:@@errorImportParseWorker:Source inspection could not finish after safe retries. Upload the source again.`,
+      IMPORT_PREVIEW_WORKER_FAILED: $localize`:@@errorImportPreviewWorker:Preview creation could not finish after safe retries. Review the mapping and build it again.`,
+      IMPORT_APPLY_WORKER_FAILED: $localize`:@@errorImportApplyWorker:Atomic apply could not finish after safe retries. No partial import was committed; build and approve a new preview.`,
       EXPORT_ORIGINAL_MISSING: $localize`:@@errorOriginalMissing:An expected original photo is missing; no incomplete export was published.`,
     };
     return (
@@ -390,6 +510,46 @@ export class TransfersPage implements OnInit {
     return this.collections().find((row) => row.id === id)?.name ?? '—';
   }
 
+  protected formatLabel(job: ImportJob): string {
+    return job.source_format === 'csv' ? 'CSV' : 'XLSX';
+  }
+
+  protected delimiterLabel(value: ImportJob['delimiter'] | CsvDelimiterMode): string {
+    const labels: Record<CsvDelimiterMode, string> = {
+      auto: $localize`:@@csvDelimiterAuto:Auto`,
+      comma: $localize`:@@csvDelimiterComma:Comma`,
+      semicolon: $localize`:@@csvDelimiterSemicolon:Semicolon`,
+      tab: $localize`:@@csvDelimiterTab:Tab`,
+    };
+    return labels[value ?? 'auto'];
+  }
+
+  protected issueFieldLabel(field: string | undefined): string {
+    if (!field) return '';
+    const sourceHeader = this.columnMappings().find((mapping) => mapping.target === field)?.header;
+    if (sourceHeader) return sourceHeader;
+    const labels: Record<string, string> = {
+      'item.name': $localize`:@@issueFieldItemName:Item name`,
+      'item.condition': $localize`:@@issueFieldCondition:Condition`,
+      'item.holding_role': $localize`:@@issueFieldHoldingRole:Holding role`,
+      'item.production_date': $localize`:@@issueFieldProductionDate:Production / release date`,
+      'acquisition.type': $localize`:@@issueFieldAcquisitionType:Acquisition type`,
+      'acquisition.price': $localize`:@@issueFieldAcquisitionPrice:Acquisition price`,
+      'acquisition.currency': $localize`:@@issueFieldAcquisitionCurrency:Acquisition currency`,
+      'acquisition.date': $localize`:@@issueFieldAcquisitionDate:Acquisition date`,
+      'packaging.status': $localize`:@@issueFieldPackagingStatus:Packaging status`,
+      'packaging.price': $localize`:@@issueFieldPackagingPrice:Packaging price`,
+      'packaging.currency': $localize`:@@issueFieldPackagingCurrency:Packaging currency`,
+      'packaging.date': $localize`:@@issueFieldPackagingDate:Packaging date`,
+      category: $localize`:@@issueFieldCategory:Category`,
+    };
+    if (labels[field]) return labels[field];
+    if (field.startsWith('custom')) {
+      return $localize`:@@issueFieldCharacteristic:Characteristic value`;
+    }
+    return $localize`:@@issueFieldSource:Source value`;
+  }
+
   protected sourceCells(
     row: ImportPreviewRow,
   ): { header: string; value: unknown; formula: boolean }[] {
@@ -402,6 +562,17 @@ export class TransfersPage implements OnInit {
     this.headerRow = job.header_row ?? sheet?.suggested_header_row ?? 1;
     this.prepareColumns();
     this.loadCollectionMetadata(job.target_collection_id);
+    this.prepareDecisionSummary(job);
+  }
+
+  private prepareDecisionSummary(job: ImportJob): void {
+    this.categoryValues.set([]);
+    const categoryValues = job.summary['category_values'];
+    if (Array.isArray(categoryValues)) {
+      this.categoryValues.set(
+        categoryValues.filter((value): value is string => typeof value === 'string'),
+      );
+    }
   }
 
   private loadCollectionMetadata(collectionId: string): void {
@@ -413,39 +584,69 @@ export class TransfersPage implements OnInit {
       .subscribe({ next: (rows) => this.definitions.set(rows) });
   }
 
-  private watchImport(id: string): void {
-    timer(0, 750)
+  private watchImport(id: string, generation: number): void {
+    this.importPoll?.unsubscribe();
+    this.importPoll = timer(0, 750)
       .pipe(
         switchMap(() => this.transfers.getImport(id)),
         takeWhile((job) => this.processingImport(job.status), true),
       )
       .subscribe({
         next: (job) => {
+          if (generation !== this.importGeneration || this.activeImport()?.id !== id) {
+            return;
+          }
+          const previous = this.activeImport();
           this.activeImport.set(job);
           if (!this.processingImport(job.status)) {
-            this.prepareMapping(job);
-            if (job.summary['source_rows']) this.loadPreview(job.id);
+            const preservesCurrentMapping =
+              previous?.id === job.id &&
+              previous.mapping_revision === job.mapping_revision &&
+              this.columnMappings().length > 0;
+            if (preservesCurrentMapping) {
+              this.prepareDecisionSummary(job);
+            } else {
+              this.prepareMapping(job);
+            }
+            if (job.summary['source_rows']) this.loadPreview(job.id, 1, generation);
             this.reloadJobs();
           }
         },
-        error: () =>
-          this.error.set($localize`:@@importStatusError:Could not refresh import status.`),
+        error: () => {
+          if (generation === this.importGeneration && this.activeImport()?.id === id) {
+            this.error.set($localize`:@@importStatusError:Could not refresh import status.`);
+          }
+        },
       });
   }
 
-  private loadPreview(id: string): void {
-    this.transfers.previewImport(id).subscribe({
-      next: (page) => {
-        this.previewRows.set(page.rows);
-        const values = new Set<string>();
-        for (const row of page.rows) {
-          for (const cell of row.source.cells ?? []) {
-            if (cell.target === 'category' && cell.value !== null && String(cell.value).trim()) {
-              values.add(String(cell.value).trim());
-            }
-          }
+  protected loadPreviewPage(page: number): void {
+    const job = this.activeImport();
+    if (!job || page < 1 || page > this.previewPageCount()) return;
+    this.loadPreview(job.id, page, this.importGeneration);
+  }
+
+  private loadPreview(id: string, page: number, generation: number): void {
+    this.previewGeneration += 1;
+    const previewGeneration = this.previewGeneration;
+    this.previewLoad?.unsubscribe();
+    this.previewLoad = this.transfers.previewImport(id, page, this.previewPageSize).subscribe({
+      next: (result) => {
+        if (
+          generation !== this.importGeneration ||
+          previewGeneration !== this.previewGeneration ||
+          this.activeImport()?.id !== id
+        ) {
+          return;
         }
-        this.categoryValues.set([...values].sort());
+        this.previewRows.set(result.rows);
+        this.previewPage.set(result.page);
+        this.previewTotal.set(result.total);
+      },
+      error: () => {
+        if (generation === this.importGeneration && this.activeImport()?.id === id) {
+          this.error.set($localize`:@@previewLoadError:Could not load this preview page.`);
+        }
       },
     });
   }
@@ -484,6 +685,33 @@ export class TransfersPage implements OnInit {
       [/(notes|особые отметки|заметки)/u, 'item.private_notes'],
       [/(box|packaging|коробка)$/u, 'packaging.description'],
     ];
-    return suggestions.find(([pattern]) => pattern.test(value))?.[1] ?? 'ignore';
+    return suggestions.find(([pattern]) => pattern.test(value))?.[1] ?? 'unresolved';
+  }
+
+  private beginImportWork(): number {
+    this.importGeneration += 1;
+    this.importPoll?.unsubscribe();
+    this.importPoll = null;
+    this.previewGeneration += 1;
+    this.previewLoad?.unsubscribe();
+    this.previewLoad = null;
+    return this.importGeneration;
+  }
+
+  private invalidateImportWork(): void {
+    this.importGeneration += 1;
+    this.importPoll?.unsubscribe();
+    this.importPoll = null;
+    this.previewGeneration += 1;
+    this.previewLoad?.unsubscribe();
+    this.previewLoad = null;
+  }
+
+  private importErrorMessage(reason: unknown, fallback: string): string {
+    const code =
+      reason instanceof HttpErrorResponse && typeof reason.error?.detail?.code === 'string'
+        ? reason.error.detail.code
+        : null;
+    return code ? this.errorLabel(code) : fallback;
   }
 }

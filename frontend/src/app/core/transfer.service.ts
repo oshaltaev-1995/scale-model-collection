@@ -4,7 +4,44 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
+export type ImportSourceFormat = 'xlsx' | 'csv';
+export type CsvDelimiterMode = 'auto' | 'comma' | 'semicolon' | 'tab';
+export type CsvDelimiter = Exclude<CsvDelimiterMode, 'auto'>;
+
+export interface ImportMappingColumn {
+  column: number;
+  target: string;
+}
+
+export interface ImportCategoryChoice {
+  category_id?: string;
+  new_name?: string;
+}
+
+export interface ImportNewCharacteristic {
+  key: string;
+  name: string;
+  value_type: 'text' | 'number' | 'boolean' | 'date' | 'select' | 'multi_select';
+  options: string[] | null;
+}
+
+export interface ImportMappingRequest {
+  sheet_name: string;
+  header_row: number;
+  columns: ImportMappingColumn[];
+  category_values: Record<string, ImportCategoryChoice>;
+  new_characteristics: ImportNewCharacteristic[];
+  default_currency: string | null;
+  default_acquisition_type: 'purchase' | 'gift' | 'exchange' | 'inheritance' | 'other';
+  default_packaging_status: 'present' | 'none' | 'unknown' | null;
+  skip_invalid_rows: boolean;
+}
+
 export interface ImportSheet {
+  source_format: ImportSourceFormat;
+  encoding?: string;
+  delimiter_mode?: CsvDelimiterMode;
+  delimiter?: CsvDelimiter;
   name: string;
   visibility: string;
   type: string;
@@ -21,6 +58,10 @@ export interface ImportJob {
   filename: string;
   status: string;
   source_byte_size: number | null;
+  source_format: ImportSourceFormat;
+  encoding: string | null;
+  delimiter_mode: CsvDelimiterMode | null;
+  delimiter: CsvDelimiter | null;
   sheets: ImportSheet[];
   selected_sheet: string | null;
   header_row: number | null;
@@ -49,7 +90,14 @@ export interface ImportPreviewRow {
   status: 'ready' | 'warning' | 'error' | 'skipped';
   source: { cells?: ImportSourceCell[] };
   normalized: Record<string, unknown>;
-  issues: { code: string; field?: string; blocking: boolean }[];
+  issues: ImportRowIssue[];
+}
+
+export interface ImportRowIssue {
+  code: string;
+  field?: string;
+  blocking: boolean;
+  source_rows?: number[];
 }
 
 export interface ImportSourceCell {
@@ -98,10 +146,15 @@ export class TransferService {
     return this.http.get<ImportJob>(`${this.apiBase}/imports/${id}`);
   }
 
-  createImport(collectionId: string, filename: string): Observable<ImportIntent> {
+  createImport(
+    collectionId: string,
+    filename: string,
+    delimiterMode: CsvDelimiterMode = 'auto',
+  ): Observable<ImportIntent> {
     return this.http.post<ImportIntent>(`${this.apiBase}/imports`, {
       target_collection_id: collectionId,
       filename,
+      delimiter_mode: delimiterMode,
     });
   }
 
@@ -116,13 +169,13 @@ export class TransferService {
     return this.http.post<ImportJob>(`${this.apiBase}/imports/${id}/finalize`, {});
   }
 
-  mapImport(id: string, input: Record<string, unknown>): Observable<ImportJob> {
+  mapImport(id: string, input: ImportMappingRequest): Observable<ImportJob> {
     return this.http.put<ImportJob>(`${this.apiBase}/imports/${id}/mapping`, input);
   }
 
-  previewImport(id: string): Observable<ImportPreviewPage> {
+  previewImport(id: string, page = 1, pageSize = 50): Observable<ImportPreviewPage> {
     return this.http.get<ImportPreviewPage>(`${this.apiBase}/imports/${id}/preview`, {
-      params: { page_size: 200 },
+      params: { page, page_size: pageSize },
     });
   }
 

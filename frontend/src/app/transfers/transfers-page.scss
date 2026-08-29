@@ -228,6 +228,16 @@ app-transfers-page {
     place-items: center;
   }
 
+  .mapping-row {
+    border-bottom: 1px solid var(--smc-border);
+    padding-bottom: 0.9rem;
+  }
+
+  .mapping-row.unresolved {
+    border-inline-start: 0.25rem solid #a02935;
+    padding-inline-start: 0.75rem;
+  }
+
   .check {
     align-items: center;
     display: flex;
@@ -272,6 +282,19 @@ app-transfers-page {
   .approval-box {
     display: grid;
     gap: 0.8rem;
+  }
+
+  .preview-pagination {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .format-meta {
+    color: var(--smc-muted);
+    margin: 0.25rem 0 0;
   }
 
   .completion-card {
@@ -349,14 +372,30 @@ app-transfers-page {
     }
 
     .form-grid,
-    .mapping-row,
     .category-row,
     .summary-grid,
     .preview-columns {
       grid-template-columns: 1fr;
     }
 
+    .mapping-row {
+      align-items: stretch;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .mapping-row > div,
+    .mapping-row > label,
+    .mapping-row select,
+    .mapping-row input,
+    .mapping-row textarea {
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
+    }
+
     .mapping-row > span[aria-hidden='true'] {
+      align-self: center;
       transform: rotate(90deg);
     }
 

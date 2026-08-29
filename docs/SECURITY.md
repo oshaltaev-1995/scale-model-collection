@@ -142,7 +142,8 @@ The final S3 and backup providers/geography remain open.
 
 ## 11. Imports, Exports, and Jobs
 
-- XLSX input uses an exact-key private quarantine upload. ZIP/OOXML preflight rejects encryption, path traversal, macros, external links/relationships, dangerous XML declarations, unsupported compression, and excessive archive/resource expansion before the maintained parser reads cells.
+- XLSX and CSV input use server-generated exact-key private quarantine uploads. XLSX ZIP/OOXML preflight rejects encryption, path traversal, macros, external links/relationships, dangerous XML declarations, unsupported compression, and excessive archive/resource expansion before the maintained parser reads cells.
+- CSV accepts only UTF-8/UTF-8 BOM and strict comma, semicolon, or tab records. Auto delimiter selection is bounded and fails on ambiguity. The common 20 MiB, 10,000-record, 200-column, 250,000-cell, and 32,767-character limits apply before preview; formula-like CSV text is inert literal data.
 - Formula cells are detected from worksheet XML, never executed, and never imported as facts. Embedded workbook media is reported and ignored. Parser/API/worker limits are the same configured policy.
 - Preview is non-mutating and shows source values, normalized values, warnings, and blocking errors. Approval binds to the source digest, selected sheet/header, complete mapping, and normalized row snapshot; a mapping change invalidates it.
 - The approved operation applies exactly once under an owner-scoped row lock and one transaction. Similar-looking rows always create separate physical items; no descriptive deduplication is attempted.
@@ -151,6 +152,7 @@ The final S3 and backup providers/geography remain open.
 - Export text is written as literal strings with formula/URL auto-conversion disabled. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
 - A stale worker cannot acknowledge/fail work after losing its lease.
+- Terminal parse, preview, or apply exhaustion synchronizes only the matching import stage and reviewed generation to a sanitized failed code, preventing endless polling without exposing storage/OS exception detail.
 - Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
 - Import and export job foreign keys restrict collection deletion. Application-level conflict checks
   provide a stable response, while the database prevents races from erasing operation history.

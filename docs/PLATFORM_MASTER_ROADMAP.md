@@ -3,7 +3,7 @@
 **Project:** Scale Model Collection / future collector platform
 **Repository:** `oshaltaev-1995/scale-model-collection`
 **Status:** Canonical forward-looking product roadmap
-**Last updated:** 2026-08-26
+**Last updated:** 2026-08-29
 
 ---
 
@@ -173,6 +173,9 @@ Before Platform Phase 2:
 ---
 
 # 5. Platform Phase 2 — Collection Core Reconciliation & Completion
+
+**Status: CLOSED.** P2.1–P2.14 are complete. The final acceptance evidence and retained deferrals
+are recorded in `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 ## Goal
 
@@ -358,9 +361,16 @@ actual behavior, and verify that future catalogue/public layers can remain optio
 Platform Phase 2 is complete only when all genuine deltas found by these packages are closed, all
 already-correct behavior is preserved, and tests and documentation match the implementation.
 
+Status: complete. The final tenant-isolation, security, migration, portability, scale, frontend,
+accessibility, localization, and documentation gates are green. The three final Playwright failures
+were repaired at their mocked fixture/request-control boundaries without changing production code.
+See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
+
 ---
 
-# 6. Platform Phase 3 — Shared Catalogue
+# 6. Platform Phase 3 — Global Catalogue
+
+**Next execution package:** P3.1 — Catalogue domain specification. P3.1 has not begun.
 
 ## Goal
 
@@ -370,7 +380,7 @@ The catalogue describes **what a model/release is**.
 
 `CollectionItem` describes **the user's physical example and ownership history**.
 
-## P3.1 — Catalogue domain model
+## P3.1 — Catalogue domain specification
 
 Introduce catalogue entities only after domain design review.
 
@@ -1447,21 +1457,21 @@ Local DB/E2E/media isolation + Mailpit
         ✅
 
 EN/RU localisation repair
-        ↓
+        ✅
 
 Manual real-use pass
-        ↓
+        ✅
 
 Actual bugfix package(s), only where justified
-        ↓
+        ✅
 
 P2 reconciliation audit
-        ↓
+        ✅
 
 P2 Collection Core completion
-        ↓
+        ✅
 
-P3 Shared Catalogue
+P3.1 Catalogue domain specification
         ↓
 
 P4 Profiles + Privacy

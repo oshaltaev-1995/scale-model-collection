@@ -6,11 +6,12 @@ A responsive RU/EN web application for collectors of scale transport models. The
 
 ## Status
 
-Phases 0–7 are implemented. The application includes identity, tenant-safe collections/items, historical lifecycle and corrections, archive-first recoverable deletion, provider-neutral private photos, a separate Wishlist, safe XLSX import, a full portable ZIP backup, a separate human-readable XLSX export, and canonical tenant-scoped analytics. Phase 7 adds collection/state, acquisition, disposition, composition, Wishlist, and current/trending valuation views with strict historical-date semantics and currency-separated money. It also hardens responsive navigation/item states and validates bounded queries at 10,000 synthetic items. The final production S3 provider remains open.
-
-Platform P2.1 completes the Collection aggregate with stable owner-scoped Unicode slugs,
-non-destructive collection archive/restore, active-target enforcement, and transfer-history-safe
-permanent deletion while preserving the existing physical-item and history model.
+The legacy MVP foundation (Phases 0–7) and Platform Phase 2 Collection Core (P2.1–P2.14) are
+complete. The private application now includes tenant-safe multi-Collection management,
+history-preserving physical Item records, private media, personal Tags, XLSX and CSV import,
+portable export `1.2`, personal Analytics, synchronized RU/EN localization, and a verified
+responsive/accessibility baseline. Future Catalogue, public/social, and production-infrastructure
+work remains outside the completed Collection Core.
 
 See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
 forward-looking product roadmap. Phase records remain the historical implementation record.
@@ -149,6 +150,9 @@ Platform P2.3b migration `20260828_0011` converts packaging to multi-row, voidab
 events with orthogonal presence/kind/condition and adds the `disposed`/`other` disposition
 taxonomy. See
 [`docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md`](docs/PLATFORM_P2_3B_HISTORICAL_SEMANTICS.md).
+Platform P2.9 migration `20260829_0012` adds private user-owned Tags and owner-safe many-to-many
+Item assignments. See
+[`docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md`](docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md).
 
 ## Repository map
 

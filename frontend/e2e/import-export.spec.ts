@@ -827,8 +827,25 @@ test('phone export history distinguishes load failure and resumes an active job'
   page,
 }) => {
   await mockSession(page);
-  let listRequests = 0;
   let detailRequests = 0;
+  type ExportListResponse = { status: number; body: string };
+  const controlledResponse = () => {
+    let markRequested!: () => void;
+    let respond!: (value: ExportListResponse) => void;
+    return {
+      requested: new Promise<void>((resolve) => {
+        markRequested = resolve;
+      }),
+      response: new Promise<ExportListResponse>((resolve) => {
+        respond = resolve;
+      }),
+      markRequested,
+      respond,
+    };
+  };
+  const initialHistory = controlledResponse();
+  const retryHistory = controlledResponse();
+  let activeHistory = initialHistory;
   await page.route('**/api/v1/imports**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
@@ -845,27 +862,31 @@ test('phone export history distinguishes load failure and resumes an active job'
       return;
     }
     if (request.method() === 'GET' && url.pathname.endsWith('/exports')) {
-      listRequests += 1;
-      if (listRequests === 1) {
-        await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
-      } else {
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify([exportJob('running')]),
-        });
-      }
+      const history = activeHistory;
+      history.markRequested();
+      const response = await history.response;
+      await route.fulfill({
+        ...response,
+        contentType: 'application/json',
+      });
       return;
     }
     await route.fallback();
   });
 
   await page.goto(`${origin}/transfers`);
+  await initialHistory.requested;
   await page.getByRole('button', { name: 'Export data' }).click();
+  await expect(page.getByText('Loading export history…')).toBeVisible();
+  initialHistory.respond({ status: 503, body: '{}' });
   await expect(page.getByText('Export history could not be loaded.')).toBeVisible();
   await expect(page.getByText('No export jobs yet.')).toHaveCount(0);
+  activeHistory = retryHistory;
   await page.getByRole('button', { name: 'Retry' }).click();
+  await retryHistory.requested;
+  retryHistory.respond({ status: 200, body: JSON.stringify([exportJob('running')]) });
   await expect(page.getByRole('button', { name: 'Download XLSX' })).toBeVisible();
+  await expect(page.getByText('Export history could not be loaded.')).toHaveCount(0);
   await expect.poll(() => detailRequests).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,

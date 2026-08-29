@@ -43,6 +43,33 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
       }),
     }),
   );
+  await page.route('**/api/v1/collections', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: 'collection-root-locale',
+          name: 'Моя коллекция',
+          description: null,
+          is_default: true,
+          slug: 'moya-kollektsiya',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          archived_at: null,
+          item_count: 0,
+          duplicate_count: 0,
+        },
+      ]),
+    }),
+  );
+  await page.route('**/api/v1/search/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":12,"total":0}',
+    }),
+  );
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/home`);
@@ -558,7 +585,28 @@ test('locale switching preserves an item deep link, query state and user-entered
   await page.route(`**/api/v1/items/${itemId}`, async (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
   );
+  await page.route('**/api/v1/collections', async (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        {
+          id: collectionId,
+          name: 'Моя коллекция',
+          description: null,
+          is_default: true,
+          slug: 'moya-kollektsiya',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          archived_at: null,
+          item_count: 1,
+          duplicate_count: 0,
+        },
+      ]),
+    }),
+  );
   for (const path of [
+    `**/api/v1/items/${itemId}/tags`,
     `**/api/v1/items/${itemId}/characteristics`,
     `**/api/v1/items/${itemId}/valuations`,
     `**/api/v1/items/${itemId}/dispositions`,

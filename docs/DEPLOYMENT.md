@@ -91,6 +91,12 @@ Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim tran
 - Never rely on concurrent application replicas to race migrations.
 - Important item/import/disposition/default-collection workflows are transactional.
 
+Forward Alembic migration is the normal production schema path. Some historical downgrades remove
+feature tables or columns and are inherently data-destructive, so application rollback must not
+assume that an arbitrary schema downgrade is safe. Any recovery across a destructive schema change
+requires an explicitly validated backup/restore plan. Platform Phase 7 owns production backup
+retention, off-host storage, and restore drills.
+
 ## 8. Private Object Storage
 
 Use a private S3-compatible provider through an application-owned adapter:

@@ -102,21 +102,39 @@ MVP quality means:
 - explicit inclusion/exclusion of duplicates, disposed items, and archived items;
 - responsive table and gallery with collection switching.
 
-### XLSX import
+### Tabular import (XLSX and CSV)
 
-- upload, table/sheet selection, column mapping, conservative parsing, preview, warnings, and approval;
-- preservation of long text, special characters, and source date display text;
-- separate description/private notes and model/packaging data;
-- immutable import-operation identifier;
-- exactly-once application, atomic in one transaction where practical;
-- no global physical-item deduplication from descriptive similarity.
+- XLSX plus UTF-8 and UTF-8 BOM CSV with comma, semicolon, or tab delimiter handling;
+- explicit map-or-ignore decisions, conservative normalization, frozen paginated preview,
+  validation/warnings, and hash-bound approval;
+- preservation of long text, Unicode/special characters, and source date display text;
+- explicit mappings for physical Item identity, Tags, Category/Characteristics, Acquisition, and
+  Packaging without inference between those concepts;
+- immutable import-operation identifier, same-job idempotency, and atomic application;
+- import creates new physical Items and does not heuristically merge or update existing Items;
+- portable restore is a separate capability and is not implemented.
 
 ### Portable export
 
 - asynchronous export job supporting all or selected collections;
-- `collection-export.zip` containing `collection.xlsx`, a versioned manifest, and original accepted photos under `photos/`;
+- portable format `1.2` with this archive structure:
+
+  ```text
+  collection-export.zip
+  ├── manifest.json
+  ├── data.json
+  ├── collection.xlsx
+  └── photos/...
+  ```
+
+- canonical lossless structured `data.json`, including Tags and ItemTag assignments;
+- convenience/tabular `collection.xlsx` generated from the same frozen snapshot;
+- original ready photos under `photos/` and manifest integrity metadata for archived artifacts;
+- long text remains lossless in canonical JSON even when spreadsheet display limits require a
+  bounded convenience preview;
 - generated package expiry after a configurable period;
-- no expiry or deletion of source records/photos caused by export cleanup.
+- no expiry or deletion of source records/photos caused by export cleanup;
+- portable restore is not implemented; CSV export remains deferred.
 
 ### Human-readable XLSX export
 

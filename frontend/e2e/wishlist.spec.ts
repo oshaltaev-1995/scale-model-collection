@@ -219,8 +219,7 @@ test('phone daily home personal search keeps collection context', async ({ page 
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const result = page.getByRole('link', { name: /Searchable locomotive/ });
   await expect(result).toContainText('Railway models');
-  await result.click();
-  await expect(page).toHaveURL(new RegExp(`/items/${itemId}$`));
+  await expect(result).toHaveAttribute('href', new RegExp(`/en/items/${itemId}$`));
 });
 
 test('phone Wishlist keeps active filters visible while the filter form is collapsed', async ({

@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. Platform P2.10b adds explicit private Tag planning and assignment to that same pipeline. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, export/backup round-trip restore, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. Platform P2.10b adds explicit private Tag planning and assignment to that same pipeline. Platform P2.11 completes the portable contract at version `1.2`, fixes the collector-facing readable XLSX projection, and settles exhausted export workers without adding restore, CSV export, analytics, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
 
 The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
 
@@ -124,15 +124,18 @@ Generation uses one PostgreSQL `REPEATABLE READ READ ONLY` snapshot. It includes
 ```text
 collection-export.zip
 ├── manifest.json
+├── data.json
 ├── collection.xlsx
 └── photos/{collection_id}/{collection_item_id}/{media_id}.{original_extension}
 ```
 
-Manifest format `1.1` records the snapshot time, scope/selected collection, workbook sheet row counts, and each photo's archive path, byte size, and SHA-256. It preserves every `1.0` sheet and meaning, so existing `1.0` exports remain interpretable. The workbook contains structured sheets for Collections, CollectionItems, Tags, ItemTags, Categories, CharacteristicDefinitions, CharacteristicValues, Acquisitions, Packaging, Valuations, Dispositions, CustomEvents, Media, and—only for all-data scope—Wishlist. An all-data export includes every owner Tag, including unused definitions, plus assignments for exported Items. A selected-Collection export includes only assignments for its Items and the Tag definitions those assignments reference. Packaging remains row-oriented with every historical row plus presence/kind/condition/void state and the legacy `status` alias equal to `presence`. Disposition rows accept `disposed` and `other`. Empty sheets remain explicit. Internal object-storage keys are excluded.
+Portable `1.2` makes `data.json` the canonical lossless structured representation. It contains format/version/generated timestamp/scope plus the complete frozen relational tables: Collections, CollectionItems, Tags, ItemTags, Categories, CharacteristicDefinitions, CharacteristicValues, Acquisitions, Packaging, Valuations, Dispositions, CustomEvents, Media, and—only for all-data scope—Wishlist. UUIDs, dates and aware datetimes use stable ISO strings; Decimal values use exact decimal strings; booleans, integers and null retain JSON types; Unicode text and structured characteristic values are preserved without locale formatting or truncation. The convenience `collection.xlsx` is generated from the same snapshot and retains every structured sheet, but values beyond Excel's 32,767-character cell limit are visibly marked as having their full value in `data.json` rather than silently truncated.
 
-Every ready, non-deleted original photo selected by the snapshot is copied byte-for-byte; optimized thumbnails/gallery/detail derivatives never substitute for it. Generation streams objects through bounded temporary files, checks expected size, computes a digest, and enforces an initial 5 GiB total-original input ceiling. If any expected original is missing or changed, the job fails with `EXPORT_ORIGINAL_MISSING` and publishes no partial ZIP.
+Manifest `1.2` identifies `data.json` as canonical and `collection.xlsx` as the convenience workbook, records snapshot/scope and table/sheet counts, and records exact archived byte size plus SHA-256 for both files and every original photo. Formats `1.0` (original structured workbook) and `1.1` (Tags/ItemTags added) remain historical and interpretable; they are not rewritten or described as containing `data.json`. An all-data export includes every owner Tag, including unused definitions, plus assignments for exported Items. A selected-Collection export includes only assignments for its Items and the Tag definitions those assignments reference. Packaging remains row-oriented with every historical row plus presence/kind/condition/void state and the legacy `status` alias equal to `presence`. Disposition rows accept `disposed` and `other`. Empty sheets remain explicit. Internal object-storage keys are excluded.
 
-XlsxWriter runs in constant-memory mode with formula and URL auto-conversion disabled. Every user string is written explicitly as a string, so values beginning with `=`, `+`, `-`, or `@` do not become spreadsheet formulas or DDE payloads.
+Every ready, non-deleted original photo selected by the snapshot is copied byte-for-byte; optimized thumbnails/gallery/detail derivatives never substitute for it. Generation streams objects through bounded temporary files, checks expected size, computes a digest, and enforces an initial 5 GiB total-original input ceiling. A missing original fails with `EXPORT_ORIGINAL_MISSING`; a size change fails with `EXPORT_ORIGINAL_INTEGRITY`; the ceiling fails with `EXPORT_ORIGINAL_SIZE_LIMIT`. None publishes a partial ZIP.
+
+XlsxWriter runs in constant-memory mode with formula and URL auto-conversion disabled. Every user string is written explicitly as a string, so values beginning with `=`, `+`, `-`, or `@` do not become spreadsheet formulas or DDE payloads. Every cell-write result is checked. Portable workbook overflow is explicit while the complete value remains in `data.json`; readable XLSX uses an equivalent localized marker directing the user to the portable backup.
 
 The finished archive is written to:
 
@@ -154,9 +157,12 @@ The export job can alternatively produce `collection-readable.xlsx`. It uses the
 - explicit amount and currency columns;
 - collection-scoped custom characteristics as readable columns;
 - assigned private Tag display names in a localized Tags column; this joined text is not an import grammar;
+- useful first-class vehicle/prototype/series fields plus current Acquisition and Packaging details;
+- deterministic namespaced custom headings (`Characteristic — <name>` / `Характеристика — <имя>`) so user definitions cannot overwrite standard columns;
+- current valuations selected per currency from non-void, non-superseded rows by the canonical historical boundary/creation/ID rule;
 - no internal UUID columns and no photos.
 
-The portable ZIP remains the complete backup/data-portability output and continues to include original accepted photos. The readable workbook is not described as a backup and does not replace it. Both outputs retain formula/URL auto-conversion protection, private object storage, signed download grants, expiry, durable background execution and audit events.
+The portable ZIP remains the complete backup/data-portability output and continues to include original accepted photos. The readable workbook is presentation-oriented, explicitly marks any long-text truncation, is not described as a backup, and does not replace it. Both outputs retain formula/URL auto-conversion protection, private object storage, signed download grants, expiry, durable background execution and audit events.
 
 These contracts remain deliberately distinct. Tabular XLSX/CSV import creates one new physical Item
 per accepted source row and is not a merge engine. The human-readable XLSX is presentation-oriented
@@ -173,7 +179,7 @@ reused, and assignment rows created.
 
 ## Queue, Tenancy, and Audit
 
-Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Exhausted import parsing, preview, and apply synchronize the matching ImportJob stage/revision/hash to a sanitized failed code so polling terminates; a stale worker cannot fail newer reviewed work. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
+Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Exhausted import parsing, preview, and apply synchronize the matching ImportJob stage/revision/hash to a sanitized failed code so polling terminates; a stale worker cannot fail newer reviewed work. Exhausted export generation likewise moves only a still-queued/running owner ExportJob to `FAILED` with `EXPORT_GENERATION_FAILED` and best-effort removes an unpublished deterministic artifact; READY/other terminal jobs are never overwritten. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
 
 Every API lookup, collection/category/characteristic/Tag selection, preview row, apply lock, export snapshot, and signed grant includes owner context. Foreign identifiers return the standard non-disclosing not-found response. Narrow audit events record import intent/finalization/mapping/approval/application request/completion and export request/completion/download-grant issuance without workbook rows, Tag names, notes, money, signed URLs, or storage keys.
 
@@ -191,4 +197,4 @@ The ignored private reference workbook was read structurally only. Its worksheet
 
 ## Deferred Work
 
-Phase 7 owns analytics and experience hardening. ZIP/XLSX round-trip import, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Redis, RabbitMQ, microservices, Kubernetes, catalogue persistence, AI, billing, marketplace, and community features remain outside this phase and MVP boundaries.
+Phase 7 owns analytics and experience hardening. Portable restore, CSV export, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Portable `1.2` is deliberately structured for a future restore implementation, but P2.11 adds no ZIP upload, ID remapping, conflict resolver, or restore API. Redis, RabbitMQ, microservices, Kubernetes, catalogue persistence, AI, billing, marketplace, and community features remain outside this phase and MVP boundaries.

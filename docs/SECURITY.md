@@ -153,11 +153,11 @@ The final S3 and backup providers/geography remain open.
   names remain absent from security audit metadata.
 - The approved operation applies exactly once under an owner-scoped row lock and one transaction. Similar-looking rows always create separate physical items; no descriptive deduplication is attempted.
 - Do not deduplicate physical items from similar descriptive fields.
-- Export authorisation and manifest/photo selection are owner-scoped at execution and download. Internal storage keys are absent from the workbook and public API, exports never contain derivatives in place of originals, and a missing expected original fails the job before publication.
-- Export text is written as literal strings with formula/URL auto-conversion disabled. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
+- Export authorisation and manifest/photo selection are owner-scoped at execution and download. Portable `data.json`, the convenience workbook, and every original photo remain inside the same private granted archive. Internal storage keys are absent from both structured outputs and the public API, exports never contain derivatives in place of originals, and a missing or changed expected original fails the job before publication.
+- Export text is written as literal strings with formula/URL auto-conversion disabled. Portable `data.json` preserves complete valid text while XLSX overflow is explicitly marked; no cell-writer truncation is accepted silently. The manifest hashes exact archived bytes for JSON, workbook, and photos. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
 - A stale worker cannot acknowledge/fail work after losing its lease.
-- Terminal parse, preview, or apply exhaustion synchronizes only the matching import stage and reviewed generation to a sanitized failed code, preventing endless polling without exposing storage/OS exception detail.
+- Terminal parse, preview, or apply exhaustion synchronizes only the matching import stage and reviewed generation to a sanitized failed code. Terminal export-generation exhaustion likewise settles only the matching queued/running owner ExportJob and never overwrites READY. These transitions prevent endless polling without exposing storage/OS exception detail.
 - Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
 - Import and export job foreign keys restrict collection deletion. Application-level conflict checks
   provide a stable response, while the database prevents races from erasing operation history.

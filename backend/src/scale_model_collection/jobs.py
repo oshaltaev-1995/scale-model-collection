@@ -37,7 +37,11 @@ from scale_model_collection.models import (
     MediaDerivative,
     MediaStatus,
 )
-from scale_model_collection.portable_export import expire_export, generate_export
+from scale_model_collection.portable_export import (
+    expire_export,
+    generate_export,
+    mark_export_terminal_failure,
+)
 from scale_model_collection.security import decrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageError, UnavailableStorage
 
@@ -836,6 +840,7 @@ class Worker:
         import_identity: tuple[UUID, UUID] | None = None
         import_mapping_revision: int | None = None
         import_preview_hash: str | None = None
+        export_identity: tuple[UUID, UUID] | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
                 payload = decrypt_job_payload(
@@ -854,6 +859,18 @@ class Worker:
                     import_preview_hash = candidate_hash
             except InvalidTag, KeyError, TypeError, ValueError:
                 import_identity = None
+        if terminal and job.kind == "generate_export":
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                export_identity = (
+                    UUID(str(payload["export_id"])),
+                    UUID(str(payload["owner_user_id"])),
+                )
+            except InvalidTag, KeyError, TypeError, ValueError:
+                export_identity = None
+        artifact_to_delete: str | None = None
         async with self.sessions.begin() as session:
             updated = await fail_job(
                 session,
@@ -872,6 +889,20 @@ class Worker:
                     job_kind=job.kind,
                     mapping_revision=import_mapping_revision,
                     preview_hash=import_preview_hash,
+                )
+            if updated and terminal and export_identity is not None:
+                artifact_to_delete = await mark_export_terminal_failure(
+                    session,
+                    export_id=export_identity[0],
+                    owner_user_id=export_identity[1],
+                )
+        if artifact_to_delete is not None:
+            try:
+                await self.storage.delete(key=artifact_to_delete)
+            except Exception:
+                LOGGER.exception(
+                    "terminal export artifact cleanup failed",
+                    extra={"export_id": str(export_identity[0]) if export_identity else None},
                 )
 
     async def run_forever(self) -> None:

@@ -13,6 +13,7 @@ import {
   actualDefaultCollection,
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
+import { DisplayFormatService } from '../core/display-format.service';
 import {
   CsvDelimiterMode,
   ExportJob,
@@ -40,11 +41,15 @@ export class TransfersPage implements OnInit, OnDestroy {
   private readonly transfers = inject(TransferService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly auth = inject(AuthService);
+  private readonly display = inject(DisplayFormatService);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly imports = signal<ImportJob[]>([]);
   protected readonly exports = signal<ExportJob[]>([]);
+  protected readonly exportsLoading = signal(true);
+  protected readonly exportsLoadError = signal(false);
+  protected readonly exportStatusAnnouncement = signal('');
   protected readonly activeImport = signal<ImportJob | null>(null);
   protected readonly previewRows = signal<ImportPreviewRow[]>([]);
   protected readonly previewPage = signal(1);
@@ -88,6 +93,8 @@ export class TransfersPage implements OnInit, OnDestroy {
   private importPoll: Subscription | null = null;
   private previewGeneration = 0;
   private previewLoad: Subscription | null = null;
+  private exportListGeneration = 0;
+  private readonly exportPolls = new Map<string, Subscription>();
 
   ngOnInit(): void {
     this.defaultCurrency = this.auth.user()?.preferred_currency ?? '';
@@ -111,6 +118,9 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.invalidateImportWork();
+    this.exportListGeneration += 1;
+    for (const poll of this.exportPolls.values()) poll.unsubscribe();
+    this.exportPolls.clear();
   }
 
   protected activeCollections(): CollectionSummary[] {
@@ -119,7 +129,33 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   protected reloadJobs(): void {
     this.transfers.listImports().subscribe({ next: (rows) => this.imports.set(rows) });
-    this.transfers.listExports().subscribe({ next: (rows) => this.exports.set(rows) });
+    this.reloadExports();
+  }
+
+  protected reloadExports(): void {
+    const generation = ++this.exportListGeneration;
+    this.exportsLoading.set(true);
+    this.exportsLoadError.set(false);
+    this.transfers
+      .listExports()
+      .pipe(
+        finalize(() => {
+          if (generation === this.exportListGeneration) this.exportsLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (rows) => {
+          if (generation !== this.exportListGeneration) return;
+          this.mergeExports(rows);
+          for (const job of rows) {
+            const current = this.exports().find((candidate) => candidate.id === job.id);
+            if (current && this.processingExport(current.status)) this.watchExport(job.id);
+          }
+        },
+        error: () => {
+          if (generation === this.exportListGeneration) this.exportsLoadError.set(true);
+        },
+      });
   }
 
   protected chooseFile(event: Event): void {
@@ -379,7 +415,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: (job) => {
-          this.exports.update((rows) => [job, ...rows]);
+          this.mergeExports([job]);
           this.notice.set($localize`:@@exportQueued:Export queued in the background.`);
           this.watchExport(job.id);
         },
@@ -505,6 +541,9 @@ export class TransfersPage implements OnInit, OnDestroy {
       IMPORT_TAG_CONFLICT: $localize`:@@errorImportTagConflict:Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.`,
       IMPORT_TAG_DISTINCT_LIMIT: $localize`:@@errorImportTagDistinctLimit:This import contains more than 10,000 distinct Tags. Reduce the Tag set and upload again.`,
       EXPORT_ORIGINAL_MISSING: $localize`:@@errorOriginalMissing:An expected original photo is missing; no incomplete export was published.`,
+      EXPORT_ORIGINAL_INTEGRITY: $localize`:@@errorOriginalIntegrity:An original photo changed while the backup was being prepared. No incomplete export was published; try again.`,
+      EXPORT_ORIGINAL_SIZE_LIMIT: $localize`:@@errorOriginalSizeLimit:This backup exceeds the current 5 GiB original-photo limit for one archive. Try exporting one smaller Collection.`,
+      EXPORT_GENERATION_FAILED: $localize`:@@errorExportGenerationFailed:Export generation could not finish after safe retries. Start a new export.`,
     };
     return (
       labels[code] ?? $localize`:@@unknownTransferError:Import or export could not be completed.`
@@ -515,6 +554,10 @@ export class TransfersPage implements OnInit, OnDestroy {
     if (value === null) return '—';
     if (value < 1024 * 1024) return `${Math.ceil(value / 1024)} KiB`;
     return `${(value / (1024 * 1024)).toFixed(1)} MiB`;
+  }
+
+  protected formatDateTime(value: string | null): string {
+    return this.display.dateTime(value);
   }
 
   protected collectionName(id: string | null): string {
@@ -684,18 +727,57 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   private watchExport(id: string): void {
-    timer(0, 750)
+    this.exportPolls.get(id)?.unsubscribe();
+    const poll = timer(0, 750)
       .pipe(
         switchMap(() => this.transfers.getExport(id)),
-        takeWhile((job) => ['queued', 'running'].includes(job.status), true),
+        takeWhile((job) => this.processingExport(job.status), true),
       )
       .subscribe({
         next: (job) => {
-          this.exports.update((rows) => [job, ...rows.filter((row) => row.id !== job.id)]);
+          this.mergeExports([job]);
+          if (!this.processingExport(job.status)) {
+            this.exportStatusAnnouncement.set(
+              $localize`:@@exportSettledAnnouncement:Export status: ${this.statusLabel(job.status)}`,
+            );
+          }
         },
-        error: () =>
-          this.error.set($localize`:@@exportStatusError:Could not refresh export status.`),
+        error: () => {
+          this.error.set($localize`:@@exportStatusError:Could not refresh export status.`);
+        },
       });
+    this.exportPolls.set(id, poll);
+    poll.add(() => {
+      if (this.exportPolls.get(id) === poll) this.exportPolls.delete(id);
+    });
+  }
+
+  private mergeExports(incoming: ExportJob[]): void {
+    this.exports.update((current) => {
+      const merged = new Map(current.map((job) => [job.id, job]));
+      for (const job of incoming) {
+        const existing = merged.get(job.id);
+        const wouldRegressTerminal =
+          existing !== undefined &&
+          !this.processingExport(existing.status) &&
+          this.processingExport(job.status);
+        if (
+          !existing ||
+          (!wouldRegressTerminal && Date.parse(job.updated_at) >= Date.parse(existing.updated_at))
+        ) {
+          merged.set(job.id, job);
+        }
+      }
+      return [...merged.values()].sort(
+        (left, right) =>
+          Date.parse(right.created_at) - Date.parse(left.created_at) ||
+          right.id.localeCompare(left.id),
+      );
+    });
+  }
+
+  private processingExport(status: ExportJob['status']): boolean {
+    return status === 'queued' || status === 'running';
   }
 
   private processingImport(status: string): boolean {

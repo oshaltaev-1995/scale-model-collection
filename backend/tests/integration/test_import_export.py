@@ -1,6 +1,8 @@
 """Real-PostgreSQL Phase 6 import/export isolation, atomicity, and portability tests."""
 
 import asyncio
+import hashlib
+import json
 import zipfile
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
@@ -43,7 +45,12 @@ from scale_model_collection.models import (
     Tag,
     WishlistItem,
 )
-from scale_model_collection.portable_export import _snapshot, generate_export
+from scale_model_collection.portable_export import (
+    _snapshot,
+    expire_export,
+    generate_export,
+    mark_export_terminal_failure,
+)
 from scale_model_collection.security import decrypt_job_payload, utcnow
 from scale_model_collection.storage import (
     ObjectMetadata,
@@ -743,6 +750,149 @@ async def test_exhausted_worker_failure_synchronizes_import_job(
 
 
 @pytest.mark.integration
+async def test_exhausted_export_worker_failure_settles_job_and_cleans_partial_artifact(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "dead-export-worker@example.com")
+    created = await client.post(
+        "/api/v1/exports",
+        headers=headers,
+        json={"scope": "all", "output_kind": "portable_backup", "locale": "en"},
+    )
+    assert created.status_code == 201
+    export_id = created.json()["id"]
+    async with database.sessions() as session:
+        owner_user_id = await session.scalar(
+            select(ExportJob.owner_user_id).where(ExportJob.id == UUID(export_id))
+        )
+    assert owner_user_id is not None
+    artifact_key = f"exports/{owner_user_id}/{export_id}/collection-export.zip"
+    storage.objects[artifact_key] = b"unpublished partial archive"
+
+    async def fail_export(*args: object, **kwargs: object) -> str:
+        raise OSError("synthetic exporter runtime detail")
+
+    monkeypatch.setattr("scale_model_collection.jobs.generate_export", fail_export)
+    terminal_settings = settings.model_copy(
+        update={"worker_id": "terminal-export-worker", "worker_max_attempts": 1}
+    )
+    worker = Worker(database.sessions, terminal_settings, NullEmail(), storage)
+    for _ in range(5):
+        await worker.run_once()
+        result = (await client.get(f"/api/v1/exports/{export_id}")).json()
+        if result["status"] == "failed":
+            break
+
+    assert result["status"] == "failed"
+    assert result["error_code"] == "EXPORT_GENERATION_FAILED"
+    assert artifact_key not in storage.objects
+
+
+@pytest.mark.integration
+async def test_retryable_export_failure_retries_before_settling_export_job(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "retry-export-worker@example.com")
+    created = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    export_id = created.json()["id"]
+
+    async def fail_export(*args: object, **kwargs: object) -> str:
+        raise OSError("synthetic retryable exporter failure")
+
+    monkeypatch.setattr("scale_model_collection.jobs.generate_export", fail_export)
+    retry_settings = settings.model_copy(
+        update={"worker_id": "retry-export-worker", "worker_max_attempts": 2}
+    )
+    worker = Worker(database.sessions, retry_settings, NullEmail(), storage)
+    queued_job: BackgroundJob | None = None
+    for _ in range(5):
+        assert await worker.run_once() is True
+        async with database.sessions() as session:
+            queued_job = (
+                await session.execute(
+                    select(BackgroundJob).where(
+                        BackgroundJob.idempotency_key == f"export-generate:{export_id}"
+                    )
+                )
+            ).scalar_one()
+        if queued_job.attempts == 1:
+            break
+
+    export = (await client.get(f"/api/v1/exports/{export_id}")).json()
+    assert export["status"] == "queued"
+    assert export["error_code"] is None
+    assert queued_job is not None
+    assert queued_job.status == "retry_wait"
+    assert queued_job.attempts == 1
+
+
+@pytest.mark.integration
+async def test_terminal_export_failure_never_overwrites_ready_job(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = phase6_context
+    headers = await _register_login(client, database, settings, "ready-export-worker@example.com")
+    created = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    export_id = UUID(created.json()["id"])
+    async with database.sessions.begin() as session:
+        row = await session.get(ExportJob, export_id)
+        assert row is not None
+        row.status = "ready"
+        row.error_code = None
+        cleanup_key = await mark_export_terminal_failure(
+            session,
+            export_id=export_id,
+            owner_user_id=row.owner_user_id,
+        )
+    assert cleanup_key is None
+    settled = (await client.get(f"/api/v1/exports/{export_id}")).json()
+    assert settled["status"] == "ready"
+    assert settled["error_code"] is None
+
+
+@pytest.mark.integration
+async def test_export_expiry_removes_only_artifact_and_denies_new_grant(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "expired-export@example.com")
+    created = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    export_id = created.json()["id"]
+    assert (
+        await _run_until(database, settings, storage, ExportJob, export_id, {"ready", "failed"})
+        == "ready"
+    )
+    expected_expiry = datetime.now(UTC) - timedelta(minutes=1)
+    async with database.sessions.begin() as session:
+        row = await session.get(ExportJob, UUID(export_id))
+        assert row is not None and row.storage_key is not None
+        owner_user_id = row.owner_user_id
+        storage_key = row.storage_key
+        row.expires_at = expected_expiry
+
+    assert (
+        await expire_export(
+            database.sessions,
+            storage,
+            export_id=UUID(export_id),
+            owner_user_id=owner_user_id,
+            expected_expiry=expected_expiry,
+        )
+        == "export-expired"
+    )
+    assert storage_key not in storage.objects
+    expired = (await client.get(f"/api/v1/exports/{export_id}")).json()
+    assert expired["status"] == "expired"
+    assert (
+        await client.post(f"/api/v1/exports/{export_id}/download-grant", headers=headers)
+    ).status_code == 409
+
+
+@pytest.mark.integration
 @pytest.mark.parametrize(
     ("stage", "expected_code"),
     [
@@ -1021,6 +1171,8 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             .first()
         )
         assert owner_item is not None
+        long_private_notes = "Длинные личные заметки ж" * 4_000
+        owner_item.private_notes = long_private_notes
         photo_id = uuid4()
         original_key = f"originals/{owner_item.owner_user_id}/{photo_id}/original"
         storage.objects[original_key] = original
@@ -1168,7 +1320,17 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     )
     with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
         names = set(archive.namelist())
-        assert {"manifest.json", "collection.xlsx"} <= names
+        assert {"manifest.json", "data.json", "collection.xlsx"} <= names
+        portable_data = json.loads(archive.read("data.json").decode("utf-8"))
+        assert portable_data["format"] == "scale-model-collection-portable-data"
+        assert portable_data["version"] == "1.2"
+        exported_item = next(
+            row
+            for row in portable_data["tables"]["CollectionItems"]
+            if row["id"] == str(owner_item.id)
+        )
+        assert exported_item["private_notes"] == long_private_notes
+        assert portable_data["tables"] == tables
         photo_name = next(name for name in names if name.startswith("photos/"))
         assert archive.read(photo_name) == original
         assert not any(name.startswith(("/", "../")) or "/../" in name for name in names)
@@ -1183,7 +1345,17 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             assert b"password_hash" not in portable_metadata
             assert b"session" not in portable_metadata.lower()
             assert b"storage_key" not in portable_metadata
-    assert exported["manifest"]["version"] == "1.1"
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["version"] == "1.2"
+        assert manifest["canonical_data"] == "data.json"
+        assert manifest["convenience_workbook"] == "collection.xlsx"
+        for path in ("data.json", "collection.xlsx", photo_name):
+            body = archive.read(path)
+            assert manifest["file_integrity"][path] == {
+                "byte_size": len(body),
+                "sha256": hashlib.sha256(body).hexdigest(),
+            }
+    assert exported["manifest"]["version"] == "1.2"
     grant = await client.post(f"/api/v1/exports/{export_id}/download-grant", headers=headers)
     assert grant.status_code == 200 and "signed=1" in grant.json()["url"]
 
@@ -1216,6 +1388,11 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         f"exports/{owner_item.owner_user_id}/{selected_export_id}/collection-export.zip"
     ]
     with zipfile.ZipFile(BytesIO(selected_archive)) as archive:
+        selected_data = json.loads(archive.read("data.json").decode("utf-8"))
+        assert selected_data["scope"] == "collection"
+        assert selected_data["collection_id"] == collection_id
+        assert "Wishlist" not in selected_data["tables"]
+        assert {row["id"] for row in selected_data["tables"]["Tags"]} == exported_tag_ids
         with zipfile.ZipFile(BytesIO(archive.read("collection.xlsx"))) as workbook_archive:
             assert b"Wishlist" not in workbook_archive.read("xl/workbook.xml")
 
@@ -1262,6 +1439,44 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     readable_status = (await client.get(f"/api/v1/exports/{readable_export_id}")).json()
     assert readable_status["output_kind"] == "readable_xlsx"
     assert readable_status["manifest"]["photos_included"] is False
+
+    storage.objects[original_key] = original + b"changed"
+    changed_original_export = await client.post(
+        "/api/v1/exports", headers=headers, json={"scope": "all"}
+    )
+    changed_export_id = changed_original_export.json()["id"]
+    assert (
+        await _run_until(
+            database,
+            settings,
+            storage,
+            ExportJob,
+            changed_export_id,
+            {"ready", "failed"},
+        )
+        == "failed"
+    )
+    assert (await client.get(f"/api/v1/exports/{changed_export_id}")).json()[
+        "error_code"
+    ] == "EXPORT_ORIGINAL_INTEGRITY"
+    storage.objects[original_key] = original
+
+    size_limit_export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    size_limit_export_id = size_limit_export.json()["id"]
+    limited_settings = settings.model_copy(update={"export_max_original_bytes": len(original) - 1})
+    assert (
+        await generate_export(
+            database.sessions,
+            storage,
+            limited_settings,
+            export_id=UUID(size_limit_export_id),
+            owner_user_id=owner_item.owner_user_id,
+        )
+        == "rejected:EXPORT_ORIGINAL_SIZE_LIMIT"
+    )
+    assert (await client.get(f"/api/v1/exports/{size_limit_export_id}")).json()[
+        "error_code"
+    ] == "EXPORT_ORIGINAL_SIZE_LIMIT"
 
     del storage.objects[original_key]
     missing_original_export = await client.post(

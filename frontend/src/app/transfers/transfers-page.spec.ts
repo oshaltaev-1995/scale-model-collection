@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of, Subject } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
-import { ImportJob, TransferService } from '../core/transfer.service';
+import { ExportJob, ImportJob, TransferService } from '../core/transfer.service';
 import { TransfersPage } from './transfers-page';
 
 function importJob(id: string, status: string): ImportJob {
@@ -47,6 +47,26 @@ function importJob(id: string, status: string): ImportJob {
   };
 }
 
+function exportJob(id: string, status: ExportJob['status']): ExportJob {
+  return {
+    id,
+    scope: 'all',
+    output_kind: 'portable_backup',
+    locale: 'en',
+    collection_id: null,
+    status,
+    snapshot_at: status === 'ready' ? '2026-08-29T12:00:00Z' : null,
+    byte_size: status === 'ready' ? 4096 : null,
+    sha256: status === 'ready' ? 'a'.repeat(64) : null,
+    manifest: {},
+    warnings: [],
+    error_code: status === 'failed' ? 'EXPORT_GENERATION_FAILED' : null,
+    expires_at: status === 'ready' ? '2026-08-30T12:00:00Z' : null,
+    created_at: '2026-08-29T10:00:00Z',
+    updated_at: status === 'running' ? '2026-08-29T10:01:00Z' : '2026-08-29T10:02:00Z',
+  };
+}
+
 interface TransfersHarness {
   activeImport: () => ImportJob | null;
   error: () => string;
@@ -55,10 +75,16 @@ interface TransfersHarness {
     set(value: { column: number; header: string; target: string }[]): void;
   };
   categoryValues: () => string[];
+  exports: () => ExportJob[];
+  exportsLoading: () => boolean;
+  exportsLoadError: () => boolean;
+  tab: { set(value: 'import' | 'export'): void };
   openImport(job: ImportJob): void;
   closeImport(): void;
+  reloadExports(): void;
   issueLabel(code: string): string;
   errorLabel(code: string): string;
+  formatDateTime(value: string | null): string;
 }
 
 describe('TransfersPage import state', () => {
@@ -70,6 +96,7 @@ describe('TransfersPage import state', () => {
     listExports: ReturnType<typeof vi.fn>;
     getImport: ReturnType<typeof vi.fn>;
     previewImport: ReturnType<typeof vi.fn>;
+    getExport: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -80,6 +107,7 @@ describe('TransfersPage import state', () => {
       listExports: vi.fn(() => of([])),
       getImport: vi.fn(() => oldPoll),
       previewImport: vi.fn(() => of({ rows: [], page: 1, page_size: 50, total: 0 })),
+      getExport: vi.fn(() => of(exportJob('export-default', 'ready'))),
     };
     await TestBed.configureTestingModule({
       imports: [TransfersPage],
@@ -134,6 +162,9 @@ describe('TransfersPage import state', () => {
     expect(page.issueLabel('TAG_NORMALIZED_DUPLICATE')).toContain('equivalent Tag');
     expect(page.issueLabel('TAG_LIMIT_EXCEEDED')).toContain('at most 50');
     expect(page.errorLabel('IMPORT_TAG_PREVIEW_STALE')).toContain('reviewed existing Tag');
+    expect(page.errorLabel('EXPORT_ORIGINAL_SIZE_LIMIT')).toContain('5 GiB');
+    expect(page.errorLabel('EXPORT_ORIGINAL_INTEGRITY')).toContain('changed');
+    expect(page.errorLabel('EXPORT_GENERATION_FAILED')).toContain('safe retries');
     expect(page.errorLabel('FUTURE_UNKNOWN_CODE')).toBe('Import or export could not be completed.');
   });
 
@@ -231,5 +262,52 @@ describe('TransfersPage import state', () => {
 
     expect(page.columnMappings()[1].target).toBe('category');
     expect(page.categoryValues()).toEqual(['Late category']);
+  });
+
+  it('distinguishes an export-list failure from an empty history and supports retry', () => {
+    transfers.listExports
+      .mockReturnValueOnce(throwError(() => new Error('offline')))
+      .mockReturnValueOnce(of([]));
+
+    fixture.detectChanges();
+    page.tab.set('export');
+    fixture.detectChanges();
+    expect(page.exportsLoadError()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Export history could not be loaded.');
+    expect(fixture.nativeElement.textContent).not.toContain('No export jobs yet.');
+
+    page.reloadExports();
+    expect(page.exportsLoadError()).toBe(false);
+    expect(page.exportsLoading()).toBe(false);
+    expect(transfers.listExports).toHaveBeenCalledTimes(2);
+  });
+
+  it('resumes polling for a reopened active export and settles authoritatively', async () => {
+    const exportPoll = new Subject<ExportJob>();
+    transfers.listExports.mockReturnValue(of([exportJob('active-export', 'running')]));
+    transfers.getExport.mockReturnValue(exportPoll);
+
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(transfers.getExport).toHaveBeenCalledWith('active-export');
+
+    exportPoll.next(exportJob('active-export', 'ready'));
+    expect(page.exports()[0].status).toBe('ready');
+    expect(page.formatDateTime(page.exports()[0].created_at)).not.toBe(
+      page.exports()[0].created_at,
+    );
+  });
+
+  it('does not let a stale active-list response regress a terminal export', () => {
+    const ready = exportJob('settled-export', 'ready');
+    const staleRunning = exportJob('settled-export', 'running');
+    staleRunning.updated_at = '2026-08-29T10:03:00Z';
+    transfers.listExports.mockReturnValueOnce(of([ready])).mockReturnValueOnce(of([staleRunning]));
+
+    fixture.detectChanges();
+    expect(page.exports()[0].status).toBe('ready');
+    page.reloadExports();
+
+    expect(page.exports()[0].status).toBe('ready');
   });
 });

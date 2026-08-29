@@ -984,6 +984,12 @@
       <trans-unit id="tagDecisionExisting" datatype="html"><source>Existing Tag — will reuse</source><target state="final">Существующий тег — будет использован повторно</target></trans-unit>
       <trans-unit id="tagDecisionPlanned" datatype="html"><source>New Tag — will create</source><target state="final">Новый тег — будет создан</target></trans-unit>
       <trans-unit id="previewLoadError" datatype="html"><source>Could not load this preview page.</source><target state="final">Не удалось загрузить эту страницу предпросмотра.</target></trans-unit>
+      <trans-unit id="exportsLoading" datatype="html"><source>Loading export history…</source><target state="final">Загрузка истории экспорта…</target></trans-unit>
+      <trans-unit id="exportsLoadError" datatype="html"><source>Export history could not be loaded.</source><target state="final">Не удалось загрузить историю экспорта.</target></trans-unit>
+      <trans-unit id="errorOriginalIntegrity" datatype="html"><source>An original photo changed while the backup was being prepared. No incomplete export was published; try again.</source><target state="final">Оригинал фотографии изменился во время подготовки копии. Неполный экспорт не опубликован; повторите попытку.</target></trans-unit>
+      <trans-unit id="errorOriginalSizeLimit" datatype="html"><source>This backup exceeds the current 5 GiB original-photo limit for one archive. Try exporting one smaller Collection.</source><target state="final">Резервная копия превышает текущий лимит 5 ГиБ оригиналов фотографий на один архив. Попробуйте экспортировать одну коллекцию меньшего размера.</target></trans-unit>
+      <trans-unit id="errorExportGenerationFailed" datatype="html"><source>Export generation could not finish after safe retries. Start a new export.</source><target state="final">Не удалось завершить экспорт после безопасных повторных попыток. Запустите новый экспорт.</target></trans-unit>
+      <trans-unit id="exportSettledAnnouncement" datatype="html"><source>Export status: <x id="PH" equiv-text="this.statusLabel(job.status)"/></source><target state="final">Статус экспорта: <x id="PH" equiv-text="this.statusLabel(job.status)"/></target></trans-unit>
     </body>
   </file>
 </xliff>

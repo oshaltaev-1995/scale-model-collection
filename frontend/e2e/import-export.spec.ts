@@ -820,6 +820,63 @@ test('phone portable export supports a selected collection and safe failed/expir
     });
 });
 
+test('phone export history distinguishes load failure and resumes an active job', async ({
+  page,
+}) => {
+  await mockSession(page);
+  let listRequests = 0;
+  let detailRequests = 0;
+  await page.route('**/api/v1/imports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route('**/api/v1/exports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === 'GET' && url.pathname === `/api/v1/exports/${exportId}`) {
+      detailRequests += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(exportJob('ready')),
+      });
+      return;
+    }
+    if (request.method() === 'GET' && url.pathname.endsWith('/exports')) {
+      listRequests += 1;
+      if (listRequests === 1) {
+        await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+      } else {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify([exportJob('running')]),
+        });
+      }
+      return;
+    }
+    await route.fallback();
+  });
+
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: 'Export data' }).click();
+  await expect(page.getByText('Export history could not be loaded.')).toBeVisible();
+  await expect(page.getByText('No export jobs yet.')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(page.getByRole('button', { name: 'Download XLSX' })).toBeVisible();
+  await expect.poll(() => detailRequests).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await page.setViewportSize({ width: 1280, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+
 test('Russian phone transfer workspace localizes import and export states', async ({ page }) => {
   const ruOrigin = russianOrigin;
   await mockSession(page, ruOrigin, 'ru');

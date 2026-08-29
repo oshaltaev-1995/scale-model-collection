@@ -313,6 +313,14 @@ closed. See `PLATFORM_P2_10A_UNIFIED_TABULAR_IMPORT.md` and
 Reconcile the existing readable XLSX and portable ZIP backup implementations. Preserve multiple
 collections, original accepted photos, versioned manifests, private data, and source history.
 
+Status: complete. Portable `1.2` adds canonical lossless deterministic `data.json`, retains the
+structured workbook as a visibly bounded convenience view, and hashes exact JSON/workbook/photo
+bytes in the manifest. Readable XLSX now uses canonical current valuations, collision-proof custom
+headings, useful current fields, and localized overflow markers. Exhausted export workers settle the
+owner ExportJob safely, while the Transfer workspace distinguishes list failure, resumes active
+polling, localizes timestamps, and announces terminal state. CSV export and portable restore remain
+deliberately deferred. See `PLATFORM_P2_11_PORTABLE_BACKUP.md`.
+
 ## P2.12 — Personal dashboard/analytics
 
 Reconcile private canonical analytics and daily-use summaries. Never silently combine currencies or

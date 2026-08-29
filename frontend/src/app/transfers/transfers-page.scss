@@ -154,6 +154,8 @@ app-transfers-page {
   .export-card > div {
     display: grid;
     gap: 0.2rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .status,
@@ -372,6 +374,16 @@ app-transfers-page {
     border-radius: 0.4rem;
     margin: 0.4rem 0 0;
     padding: 0.45rem;
+  }
+
+  .export-list-error {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .export-list-error p {
+    margin: 0;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 54rem) {

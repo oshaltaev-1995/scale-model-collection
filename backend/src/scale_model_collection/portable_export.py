@@ -43,7 +43,17 @@ from scale_model_collection.models import (
 from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageNotFound
 
-EXPORT_FORMAT_VERSION = "1.1"
+EXPORT_FORMAT_VERSION = "1.2"
+XLSX_MAX_CELL_CHARACTERS = 32_767
+PORTABLE_XLSX_OVERFLOW_MARKER = " … [full value in data.json]"
+READABLE_XLSX_OVERFLOW_MARKERS = {
+    "en": " … [truncated; full value available in portable backup]",
+    "ru": " … [сокращено; полное значение доступно в переносимой резервной копии]",
+}
+
+
+class ExportOriginalIntegrityError(RuntimeError):
+    """An authoritative original no longer matches its frozen database metadata."""
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -56,7 +66,11 @@ async def _database_now(session: AsyncSession) -> datetime:
 def _json_value(value: object) -> object:
     if value is None or isinstance(value, (str, bool, int, float)):
         return value
-    if isinstance(value, (UUID, date, datetime, Decimal)):
+    if isinstance(value, datetime):
+        return value.isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, (UUID, Decimal)):
         return str(value)
     if isinstance(value, bytes):
         return value.hex()
@@ -73,8 +87,9 @@ def _row(model: object, *, exclude: set[str] | None = None) -> dict[str, object]
 
 
 async def _models(session: AsyncSession, model: Any, predicate: Any, *, order_by: Any) -> list[Any]:
+    ordering = order_by if isinstance(order_by, tuple) else (order_by,)
     return list(
-        (await session.execute(select(model).where(predicate).order_by(order_by))).scalars().all()
+        (await session.execute(select(model).where(predicate).order_by(*ordering))).scalars().all()
     )
 
 
@@ -109,7 +124,10 @@ async def _snapshot(
             if job.scope == "collection":
                 collection_predicate = collection_predicate & (Collection.id == job.collection_id)
             collections = await _models(
-                session, Collection, collection_predicate, order_by=Collection.created_at
+                session,
+                Collection,
+                collection_predicate,
+                order_by=(Collection.created_at, Collection.id),
             )
             if job.scope == "collection" and not collections:
                 raise ValueError("export collection missing")
@@ -174,7 +192,11 @@ async def _snapshot(
                             CollectionCategory.owner_user_id == owner_user_id,
                             CollectionCategory.collection_id.in_(collection_ids),
                         )
-                        .order_by(CollectionCategory.collection_id, CollectionCategory.sort_order)
+                        .order_by(
+                            CollectionCategory.collection_id,
+                            CollectionCategory.sort_order,
+                            CollectionCategory.id,
+                        )
                     )
                 )
                 .scalars()
@@ -191,6 +213,7 @@ async def _snapshot(
                         .order_by(
                             CharacteristicDefinition.collection_id,
                             CharacteristicDefinition.sort_order,
+                            CharacteristicDefinition.id,
                         )
                     )
                 )
@@ -247,7 +270,12 @@ async def _snapshot(
                                 Media.deleted_at.is_(None),
                                 Media.original_storage_key.is_not(None),
                             )
-                            .order_by(Media.collection_item_id, Media.sort_order, Media.created_at)
+                            .order_by(
+                                Media.collection_item_id,
+                                Media.sort_order,
+                                Media.created_at,
+                                Media.id,
+                            )
                         )
                     )
                     .scalars()
@@ -335,6 +363,61 @@ async def _snapshot(
             )
 
 
+def _portable_data_bytes(
+    tables: dict[str, list[dict[str, object]]],
+    *,
+    snapshot_at: datetime,
+    scope: str,
+    collection_id: UUID | None,
+) -> bytes:
+    """Serialize the frozen relational snapshot as canonical portable UTF-8 JSON."""
+
+    payload = {
+        "format": "scale-model-collection-portable-data",
+        "version": EXPORT_FORMAT_VERSION,
+        "generated_at": snapshot_at.isoformat(),
+        "scope": scope,
+        "collection_id": str(collection_id) if collection_id else None,
+        "tables": tables,
+    }
+    return (
+        json.dumps(
+            payload,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        + "\n"
+    ).encode("utf-8")
+
+
+def _xlsx_text(value: str, overflow_marker: str) -> str:
+    if len(value) <= XLSX_MAX_CELL_CHARACTERS:
+        return value
+    if len(overflow_marker) >= XLSX_MAX_CELL_CHARACTERS:
+        raise ValueError("XLSX overflow marker is too long")
+    return value[: XLSX_MAX_CELL_CHARACTERS - len(overflow_marker)] + overflow_marker
+
+
+def _check_xlsx_write(result: int, *, operation: str) -> None:
+    if result != 0:
+        raise RuntimeError(f"XLSX {operation} failed with code {result}")
+
+
+def _write_xlsx_string(
+    worksheet: Any,
+    row: int,
+    column: int,
+    value: str,
+    *,
+    overflow_marker: str,
+    cell_format: Any = None,
+) -> None:
+    rendered = _xlsx_text(value, overflow_marker)
+    result = worksheet.write_string(row, column, rendered, cell_format)
+    _check_xlsx_write(result, operation="string write")
+
+
 def _write_workbook(path: Path, tables: dict[str, list[dict[str, object]]]) -> None:
     workbook = xlsxwriter.Workbook(
         path,
@@ -352,26 +435,50 @@ def _write_workbook(path: Path, tables: dict[str, list[dict[str, object]]]) -> N
             worksheet = workbook.add_worksheet(sheet_name[:31])
             headers = list(rows[0]) if rows else ["no_records"]
             for column, header in enumerate(headers):
-                worksheet.write_string(0, column, header, header_format)
+                _write_xlsx_string(
+                    worksheet,
+                    0,
+                    column,
+                    header,
+                    overflow_marker=PORTABLE_XLSX_OVERFLOW_MARKER,
+                    cell_format=header_format,
+                )
             for row_number, row in enumerate(rows, start=1):
                 for column, header in enumerate(headers):
                     value = row.get(header)
                     if value is None:
-                        worksheet.write_blank(row_number, column, None)
+                        _check_xlsx_write(
+                            worksheet.write_blank(row_number, column, None),
+                            operation="blank write",
+                        )
                     elif isinstance(value, bool):
-                        worksheet.write_boolean(row_number, column, value)
+                        _check_xlsx_write(
+                            worksheet.write_boolean(row_number, column, value),
+                            operation="boolean write",
+                        )
                     elif isinstance(value, (int, float)) and not isinstance(value, bool):
-                        worksheet.write_number(row_number, column, value)
+                        _check_xlsx_write(
+                            worksheet.write_number(row_number, column, value),
+                            operation="number write",
+                        )
                     elif isinstance(value, (dict, list)):
-                        worksheet.write_string(
+                        _write_xlsx_string(
+                            worksheet,
                             row_number,
                             column,
                             json.dumps(value, ensure_ascii=False, sort_keys=True),
+                            overflow_marker=PORTABLE_XLSX_OVERFLOW_MARKER,
                         )
                     else:
                         # Explicit write_string plus disabled auto-conversion prevents formula/DDE
                         # injection even when private user text starts with =, +, -, or @.
-                        worksheet.write_string(row_number, column, str(value))
+                        _write_xlsx_string(
+                            worksheet,
+                            row_number,
+                            column,
+                            str(value),
+                            overflow_marker=PORTABLE_XLSX_OVERFLOW_MARKER,
+                        )
             worksheet.freeze_panes(1, 0)
             worksheet.autofilter(0, 0, max(len(rows), 1), len(headers) - 1)
             worksheet.set_column(0, len(headers) - 1, 20)
@@ -430,6 +537,13 @@ def _human_code(locale: str, group: str, value: object) -> str:
         "holding": {
             "collection": ("Collection", "Коллекция"),
             "duplicate": ("Duplicate", "Дубликат"),
+        },
+        "acquisition": {
+            "purchase": ("Purchase", "Покупка"),
+            "gift": ("Gift", "Подарок"),
+            "exchange": ("Exchange", "Обмен"),
+            "inheritance": ("Inheritance", "Наследство"),
+            "other": ("Other", "Другое"),
         },
         "disposition": {
             "sale": ("Sale", "Продажа"),
@@ -501,9 +615,12 @@ def _human_tables(
         for row in tables["Dispositions"]
         if not row.get("voided_at")
     }
+    characteristic_prefix = "Характеристика — " if ru else "Characteristic — "
     definition_names = {
-        str(row["id"]): str(row["name"]) for row in tables["CharacteristicDefinitions"]
+        str(row["id"]): f"{characteristic_prefix}{row['name']}"
+        for row in tables["CharacteristicDefinitions"]
     }
+    characteristic_headers = list(dict.fromkeys(definition_names.values()))
     characteristic_values: dict[str, dict[str, object]] = {}
     for row in tables["CharacteristicValues"]:
         name = definition_names.get(str(row["definition_id"]))
@@ -511,17 +628,26 @@ def _human_tables(
             characteristic_values.setdefault(str(row["collection_item_id"]), {})[name] = row[
                 "value_json"
             ]
+    superseded_valuation_ids = {
+        str(row["supersedes_valuation_id"])
+        for row in tables["Valuations"]
+        if row.get("supersedes_valuation_id")
+    }
     valuations: dict[str, list[dict[str, object]]] = {}
     for row in tables["Valuations"]:
-        if not row.get("voided_at"):
+        if not row.get("voided_at") and str(row["id"]) not in superseded_valuation_ids:
             valuations.setdefault(str(row["collection_item_id"]), []).append(row)
 
     standard_headers = {
         "Collection": "Коллекция" if ru else "Collection",
         "Name": "Название" if ru else "Name",
         "Manufacturer": "Производитель модели" if ru else "Model manufacturer",
+        "Vehicle type": "Тип транспорта" if ru else "Vehicle type",
+        "Prototype brand": "Марка прототипа" if ru else "Prototype brand",
+        "Prototype model": "Модель прототипа" if ru else "Prototype model",
         "Model number": "Номер модели" if ru else "Model number",
         "Article number": "Артикул" if ru else "Article number",
+        "Series": "Серия" if ru else "Series",
         "Colour": "Цвет" if ru else "Colour",
         "Production date": "Период производства" if ru else "Production date / period",
         "Scale": "Масштаб" if ru else "Scale",
@@ -529,10 +655,12 @@ def _human_tables(
         "Category": "Категория" if ru else "Collector category",
         "Tags": "Теги" if ru else "Tags",
         "Acquisition date": "Дата приобретения" if ru else "Acquisition date",
+        "Acquisition type": "Тип приобретения" if ru else "Acquisition type",
         "Seller": "Продавец" if ru else "Seller",
         "Source": "Источник" if ru else "Source",
         "Acquisition price": "Цена приобретения" if ru else "Acquisition price",
         "Acquisition currency": "Валюта приобретения" if ru else "Acquisition currency",
+        "Acquisition notes": "Заметки о приобретении" if ru else "Acquisition notes",
         "Packaging": "Упаковка" if ru else "Packaging",
         "Packaging kind": "Тип упаковки" if ru else "Packaging kind",
         "Packaging condition": "Состояние упаковки" if ru else "Packaging condition",
@@ -540,6 +668,9 @@ def _human_tables(
         "Packaging acquired": "Приобретение упаковки" if ru else "Packaging acquired",
         "Packaging price": "Цена упаковки" if ru else "Packaging price",
         "Packaging currency": "Валюта упаковки" if ru else "Packaging currency",
+        "Packaging seller": "Продавец упаковки" if ru else "Packaging seller",
+        "Packaging source": "Источник упаковки" if ru else "Packaging source",
+        "Packaging notes": "Заметки об упаковке" if ru else "Packaging notes",
         "Current valuations": "Текущие оценки" if ru else "Current valuations",
         "Description": "Описание" if ru else "Description",
         "Private notes": "Личные заметки" if ru else "Private notes",
@@ -561,15 +692,23 @@ def _human_tables(
         latest_by_currency: dict[str, dict[str, object]] = {}
         for valuation in sorted(
             valuations.get(item_id, []),
-            key=lambda row: (str(row.get("valued_start") or ""), str(row.get("created_at") or "")),
+            key=lambda row: (
+                str(row.get("valued_end") or row.get("valued_start") or ""),
+                str(row.get("created_at") or ""),
+                str(row.get("id") or ""),
+            ),
         ):
             latest_by_currency[str(valuation["currency"])] = valuation
         export_row: dict[str, object] = {
             standard_headers["Collection"]: collections.get(str(item["collection_id"]), ""),
             standard_headers["Name"]: item.get("name"),
             standard_headers["Manufacturer"]: item.get("model_manufacturer"),
+            standard_headers["Vehicle type"]: item.get("vehicle_type"),
+            standard_headers["Prototype brand"]: item.get("prototype_brand"),
+            standard_headers["Prototype model"]: item.get("prototype_model"),
             standard_headers["Model number"]: item.get("model_number"),
             standard_headers["Article number"]: item.get("article_number"),
+            standard_headers["Series"]: item.get("series"),
             standard_headers["Colour"]: item.get("colour"),
             standard_headers["Production date"]: _display_date(item, "production"),
             standard_headers["Scale"]: item.get("scale"),
@@ -577,12 +716,18 @@ def _human_tables(
             standard_headers["Category"]: categories.get(str(item.get("category_id")), ""),
             standard_headers["Tags"]: "; ".join(item_tags.get(item_id, [])),
             standard_headers["Acquisition date"]: _display_date(acquired, "date"),
+            standard_headers["Acquisition type"]: (
+                _human_code(locale, "acquisition", acquired.get("acquisition_type"))
+                if acquired
+                else None
+            ),
             standard_headers["Seller"]: acquired.get("seller_name") if acquired else None,
             standard_headers["Source"]: acquired.get("source") if acquired else None,
             standard_headers["Acquisition price"]: acquired.get("price") if acquired else None,
             standard_headers["Acquisition currency"]: acquired.get("currency")
             if acquired
             else None,
+            standard_headers["Acquisition notes"]: acquired.get("notes") if acquired else None,
             standard_headers["Packaging"]: (
                 _human_code(locale, "packaging", box.get("presence") or box.get("status"))
                 if box
@@ -598,6 +743,9 @@ def _human_tables(
             standard_headers["Packaging acquired"]: _display_date(box, "acquired"),
             standard_headers["Packaging price"]: box.get("acquisition_price") if box else None,
             standard_headers["Packaging currency"]: box.get("currency") if box else None,
+            standard_headers["Packaging seller"]: box.get("seller_name") if box else None,
+            standard_headers["Packaging source"]: box.get("source") if box else None,
+            standard_headers["Packaging notes"]: box.get("notes") if box else None,
             standard_headers["Current valuations"]: "; ".join(
                 f"{currency} {value['amount']}"
                 for currency, value in sorted(latest_by_currency.items())
@@ -616,6 +764,7 @@ def _human_tables(
             standard_headers["Disposition date"]: _display_date(disposition, "occurred"),
             standard_headers["Archived"]: bool(item.get("archived_at")),
             standard_headers["Recently deleted"]: bool(item.get("deleted_at")),
+            **{header: None for header in characteristic_headers},
             **characteristic_values.get(item_id, {}),
         }
         (current_rows if item.get("lifecycle_status") == "owned" else former_rows).append(
@@ -672,34 +821,70 @@ def _write_human_workbook(
         }
     )
     wrap_format = workbook.add_format({"text_wrap": True, "valign": "top"})
+    overflow_marker = READABLE_XLSX_OVERFLOW_MARKERS[locale]
     try:
         for sheet_name, rows in tables.items():
             worksheet = workbook.add_worksheet(sheet_name[:31])
             headers = list(rows[0]) if rows else ["Нет записей" if locale == "ru" else "No records"]
             if len(headers) == 1:
-                worksheet.write_string(0, 0, sheet_name, title_format)
+                _write_xlsx_string(
+                    worksheet,
+                    0,
+                    0,
+                    sheet_name,
+                    overflow_marker=overflow_marker,
+                    cell_format=title_format,
+                )
             else:
-                worksheet.merge_range(0, 0, 0, len(headers) - 1, sheet_name, title_format)
+                _check_xlsx_write(
+                    worksheet.merge_range(0, 0, 0, len(headers) - 1, sheet_name, title_format),
+                    operation="title merge",
+                )
             for column, header in enumerate(headers):
-                worksheet.write_string(2, column, header, header_format)
+                _write_xlsx_string(
+                    worksheet,
+                    2,
+                    column,
+                    header,
+                    overflow_marker=overflow_marker,
+                    cell_format=header_format,
+                )
             for row_number, row in enumerate(rows, start=3):
                 for column, header in enumerate(headers):
                     value = row.get(header)
                     if value is None:
-                        worksheet.write_blank(row_number, column, None, wrap_format)
+                        _check_xlsx_write(
+                            worksheet.write_blank(row_number, column, None, wrap_format),
+                            operation="blank write",
+                        )
                     elif isinstance(value, bool):
-                        worksheet.write_boolean(row_number, column, value, wrap_format)
+                        _check_xlsx_write(
+                            worksheet.write_boolean(row_number, column, value, wrap_format),
+                            operation="boolean write",
+                        )
                     elif isinstance(value, (int, float)) and not isinstance(value, bool):
-                        worksheet.write_number(row_number, column, value, wrap_format)
+                        _check_xlsx_write(
+                            worksheet.write_number(row_number, column, value, wrap_format),
+                            operation="number write",
+                        )
                     elif isinstance(value, (dict, list)):
-                        worksheet.write_string(
+                        _write_xlsx_string(
+                            worksheet,
                             row_number,
                             column,
                             json.dumps(value, ensure_ascii=False, sort_keys=True),
-                            wrap_format,
+                            overflow_marker=overflow_marker,
+                            cell_format=wrap_format,
                         )
                     else:
-                        worksheet.write_string(row_number, column, str(value), wrap_format)
+                        _write_xlsx_string(
+                            worksheet,
+                            row_number,
+                            column,
+                            str(value),
+                            overflow_marker=overflow_marker,
+                            cell_format=wrap_format,
+                        )
             worksheet.freeze_panes(3, 0)
             worksheet.autofilter(2, 0, max(len(rows) + 2, 3), len(headers) - 1)
             for column, header in enumerate(headers):
@@ -735,9 +920,36 @@ async def _mark_export_failed(
                 .with_for_update()
             )
         ).scalar_one_or_none()
-        if row is not None and row.status != ExportStatus.READY:
+        if row is not None and row.status in {ExportStatus.QUEUED, ExportStatus.RUNNING}:
             row.status = ExportStatus.FAILED
             row.error_code = code
+
+
+async def mark_export_terminal_failure(
+    session: AsyncSession,
+    *,
+    export_id: UUID,
+    owner_user_id: UUID,
+) -> str | None:
+    """Settle an exhausted export generation job and return its deterministic artifact key."""
+
+    row = (
+        await session.execute(
+            select(ExportJob)
+            .where(ExportJob.id == export_id, ExportJob.owner_user_id == owner_user_id)
+            .with_for_update()
+        )
+    ).scalar_one_or_none()
+    if row is None or row.status not in {ExportStatus.QUEUED, ExportStatus.RUNNING}:
+        return None
+    row.status = ExportStatus.FAILED
+    row.error_code = "EXPORT_GENERATION_FAILED"
+    filename = (
+        "collection-readable.xlsx"
+        if row.output_kind == "readable_xlsx"
+        else "collection-export.zip"
+    )
+    return f"exports/{owner_user_id}/{export_id}/{filename}"
 
 
 def _export_lock_key(export_id: UUID) -> int:
@@ -916,7 +1128,7 @@ async def _generate_export_once(
             metadata = await storage.head(key=str(photo["object_key"]))
             expected = photo.get("expected_bytes")
             if expected is not None and metadata.byte_size != int(str(expected)):
-                raise StorageNotFound("original photo size changed")
+                raise ExportOriginalIntegrityError("original photo size changed")
             total_original_bytes += metadata.byte_size
             if total_original_bytes > settings.export_max_original_bytes:
                 await _mark_export_failed(
@@ -925,9 +1137,25 @@ async def _generate_export_once(
                 return "rejected:EXPORT_ORIGINAL_SIZE_LIMIT"
         with TemporaryDirectory(prefix="smc-export-") as directory:
             root = Path(directory)
+            data_path = root / "data.json"
             workbook_path = root / "collection.xlsx"
             zip_path = root / "collection-export.zip"
+            data_bytes = _portable_data_bytes(
+                tables,
+                snapshot_at=snapshot_at,
+                scope=scope,
+                collection_id=collection_id,
+            )
+            await asyncio.to_thread(data_path.write_bytes, data_bytes)
             await asyncio.to_thread(_write_workbook, workbook_path, tables)
+            data_integrity = {
+                "byte_size": data_path.stat().st_size,
+                "sha256": _sha256(data_path).hex(),
+            }
+            workbook_integrity = {
+                "byte_size": workbook_path.stat().st_size,
+                "sha256": _sha256(workbook_path).hex(),
+            }
             manifest: dict[str, object] = {
                 "format": "scale-model-collection-portable-export",
                 "version": EXPORT_FORMAT_VERSION,
@@ -935,33 +1163,52 @@ async def _generate_export_once(
                 "scope": scope,
                 "collection_id": str(collection_id) if collection_id else None,
                 "snapshot_at": snapshot_at.isoformat(),
+                "generated_at": snapshot_at.isoformat(),
+                "canonical_data": "data.json",
+                "convenience_workbook": "collection.xlsx",
                 "files": [
                     "manifest.json",
+                    "data.json",
                     "collection.xlsx",
                     *[str(photo["archive_path"]) for photo in photos],
                 ],
+                "file_integrity": {
+                    "data.json": data_integrity,
+                    "collection.xlsx": workbook_integrity,
+                },
                 "sheets": {name: len(rows) for name, rows in tables.items()},
+                "tables": {name: len(rows) for name, rows in tables.items()},
                 "photos": [],
             }
             with zipfile.ZipFile(
                 zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True
             ) as archive:
+                archive.write(data_path, "data.json")
                 archive.write(workbook_path, "collection.xlsx")
                 photo_entries: list[dict[str, object]] = []
+                file_integrity = manifest["file_integrity"]
+                if not isinstance(file_integrity, dict):
+                    raise RuntimeError("portable manifest integrity map is invalid")
                 for index, photo in enumerate(photos):
                     photo_path = root / f"photo-{index}"
                     await storage.download_to_path(key=str(photo["object_key"]), path=photo_path)
                     if photo_path.stat().st_size != int(str(photo["expected_bytes"])):
-                        raise StorageNotFound("original photo changed during export")
+                        raise ExportOriginalIntegrityError("original photo changed during export")
+                    photo_size = photo_path.stat().st_size
+                    photo_sha256 = _sha256(photo_path).hex()
                     archive.write(photo_path, str(photo["archive_path"]))
                     photo_entries.append(
                         {
                             "media_id": photo["media_id"],
                             "archive_path": photo["archive_path"],
-                            "byte_size": photo["expected_bytes"],
-                            "sha256": _sha256(photo_path).hex(),
+                            "byte_size": photo_size,
+                            "sha256": photo_sha256,
                         }
                     )
+                    file_integrity[str(photo["archive_path"])] = {
+                        "byte_size": photo_size,
+                        "sha256": photo_sha256,
+                    }
                     photo_path.unlink()
                 manifest["photos"] = photo_entries
                 archive.writestr(
@@ -976,6 +1223,9 @@ async def _generate_export_once(
                 content_type="application/zip",
             )
             byte_size = zip_path.stat().st_size
+    except ExportOriginalIntegrityError:
+        await _mark_export_failed(sessions, export_id, owner_user_id, "EXPORT_ORIGINAL_INTEGRITY")
+        return "rejected:EXPORT_ORIGINAL_INTEGRITY"
     except StorageNotFound:
         await _mark_export_failed(sessions, export_id, owner_user_id, "EXPORT_ORIGINAL_MISSING")
         return "rejected:EXPORT_ORIGINAL_MISSING"

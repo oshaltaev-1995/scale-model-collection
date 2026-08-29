@@ -15,6 +15,9 @@
   @if (notice()) {
     <p class="alert" role="status">{{ notice() }}</p>
   }
+  @if (exportStatusAnnouncement()) {
+    <p class="sr-only" role="status" aria-live="polite">{{ exportStatusAnnouncement() }}</p>
+  }
 
   <nav class="tabs ui-tabs" aria-label="Import and export" i18n-aria-label="@@transferTabs">
     <button
@@ -881,9 +884,23 @@
             <p class="eyebrow" i18n="@@exportJobsEyebrow">Private archives</p>
             <h2 i18n="@@recentExports">Recent exports</h2>
           </div>
-          <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
+          <button
+            type="button"
+            (click)="reloadExports()"
+            [disabled]="exportsLoading()"
+            i18n="@@refreshAction"
+          >
+            Refresh
+          </button>
         </header>
-        @if (exports().length === 0) {
+        @if (exportsLoading() && exports().length === 0) {
+          <p class="empty" role="status" i18n="@@exportsLoading">Loading export history…</p>
+        } @else if (exportsLoadError()) {
+          <div class="alert error export-list-error" role="alert">
+            <p i18n="@@exportsLoadError">Export history could not be loaded.</p>
+            <button type="button" (click)="reloadExports()" i18n="@@retryAction">Retry</button>
+          </div>
+        } @else if (exports().length === 0) {
           <p class="empty" i18n="@@noExports">No export jobs yet.</p>
         }
         <div class="job-list">
@@ -905,12 +922,12 @@
                   }
                 </small>
                 <small>{{ formatBytes(job.byte_size) }} · {{ statusLabel(job.status) }}</small>
-                <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
+                <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
                 @if (job.error_code) {
-                  <p class="error-text">{{ errorLabel(job.error_code) }}</p>
+                  <p class="error-text" role="alert">{{ errorLabel(job.error_code) }}</p>
                 }
                 @if (job.expires_at && job.status === 'ready') {
-                  <p i18n="@@expiresAt">Expires {{ job.expires_at }}</p>
+                  <p i18n="@@expiresAt">Expires {{ formatDateTime(job.expires_at) }}</p>
                 }
               </div>
               @if (job.status === 'ready') {

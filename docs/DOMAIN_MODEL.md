@@ -588,7 +588,7 @@ ExportJob
   completed_at
 ```
 
-The result is a background-generated ZIP containing `collection.xlsx`, a versioned manifest, and original accepted photos under `photos/`. Scope supports multiple collections. Expiry removes the generated package, not source data.
+Portable result `1.2` is a background-generated ZIP containing canonical lossless `data.json`, a convenience structured `collection.xlsx`, a versioned integrity manifest, and original accepted photos under `photos/`. Both structured files come from one frozen owner-scoped snapshot; the manifest hashes their exact archived bytes and every photo. Scope supports all Collections plus Wishlist or one selected Collection without Wishlist. Expiry removes only the generated package, not source data. Exhausted generation retries move only a queued/running ExportJob to a sanitized failed state; they never overwrite READY or another terminal state.
 
 ## 19. Session and Account Tokens
 

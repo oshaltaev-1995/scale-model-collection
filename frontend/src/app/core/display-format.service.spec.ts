@@ -38,4 +38,15 @@ describe('DisplayFormatService', () => {
       }),
     ).toBe('ок. 1985');
   });
+
+  it('formats job timestamps with the active locale instead of exposing raw ISO text', () => {
+    const iso = '2026-08-29T12:34:00Z';
+    const en = service('en').dateTime(iso);
+    const ru = service('ru').dateTime(iso);
+
+    expect(en).toContain('2026');
+    expect(ru).toContain('2026');
+    expect(en).not.toBe(iso);
+    expect(ru).not.toBe(iso);
+  });
 });

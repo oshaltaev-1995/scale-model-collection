@@ -1,5 +1,5 @@
-import { signal } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { Component, signal } from '@angular/core';
+import { provideRouter, Router } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
@@ -7,6 +7,12 @@ import { vi } from 'vitest';
 import { App } from './app';
 import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
+
+@Component({ template: '<h1>Home test page</h1>' })
+class HomeTestPage {}
+
+@Component({ template: '<h1>Collections test page</h1>' })
+class CollectionsTestPage {}
 
 describe('App', () => {
   const user = signal<AuthUser | null>(null);
@@ -21,7 +27,10 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
-        provideRouter([]),
+        provideRouter([
+          { path: 'home', component: HomeTestPage },
+          { path: 'collections', component: CollectionsTestPage },
+        ]),
         { provide: AuthService, useValue: auth },
         {
           provide: LocaleService,
@@ -43,6 +52,25 @@ describe('App', () => {
       'Collection',
     );
     expect(fixture.nativeElement.textContent).toContain('Log in');
+    expect(fixture.nativeElement.querySelector('.skip-link')?.textContent).toContain(
+      'Skip to main content',
+    );
+  });
+
+  it('moves skip-link and meaningful route navigation focus to the main target', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+
+    const skip = fixture.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
+    skip.click();
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
+
+    await router.navigateByUrl('/home');
+    await router.navigateByUrl('/collections');
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#main-content'));
   });
 
   it('provides a deliberate short product label for the authenticated mobile header', () => {
@@ -61,5 +89,31 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('.mobile-brand-short')?.textContent).toContain(
       'Collection',
     );
+  });
+
+  it('exposes the current page in authenticated mobile navigation', async () => {
+    user.set({
+      id: 'owner-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+    });
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    fixture.detectChanges();
+    await router.navigateByUrl('/collections');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    (fixture.nativeElement.querySelector('.mobile-menu-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const current = fixture.nativeElement.querySelector(
+      '.mobile-drawer a[aria-current="page"]',
+    ) as HTMLAnchorElement;
+    expect(current?.textContent).toContain('Collections');
   });
 });

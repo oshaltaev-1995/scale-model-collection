@@ -101,7 +101,14 @@
     </form>
   }
 
-  @if (!loading() && items().length === 0) {
+  @if (loading()) {
+    <p class="operation-status" role="status" i18n="@@wishlistLoading">Loading Wishlist…</p>
+  } @else if (listError()) {
+    <div class="alert" role="alert">
+      <span>{{ listError() }}</span>
+      <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (items().length === 0) {
     <div class="empty-state ui-empty-state">
       <h2 i18n="@@wishlistEmpty">No Wishlist items in this view</h2>
       @if (state() === 'active') {
@@ -168,20 +175,41 @@
               class="primary"
               type="button"
               (click)="startConversion(item)"
+              [disabled]="isRowPending(item.id)"
+              [attr.aria-label]="convertWishlistLabel(item.name)"
               i18n="@@convertToCollection"
             >
               Acquired — convert
             </button>
             <details class="card-action-menu">
-              <summary aria-label="More Wishlist actions" i18n-aria-label="@@moreWishlistActions">
-                •••
-              </summary>
+              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">•••</summary>
               <div>
-                <button type="button" (click)="edit(item)" i18n="@@editAction">Edit</button>
-                <button type="button" (click)="dismiss(item)" i18n="@@noLongerWanted">
+                <button
+                  type="button"
+                  (click)="edit(item)"
+                  [disabled]="isRowPending(item.id)"
+                  [attr.aria-label]="editWishlistLabel(item.name)"
+                  i18n="@@editAction"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  (click)="dismiss(item)"
+                  [disabled]="isRowPending(item.id)"
+                  [attr.aria-label]="dismissWishlistLabel(item.name)"
+                  i18n="@@noLongerWanted"
+                >
                   No longer wanted
                 </button>
-                <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="remove(item)"
+                  [disabled]="isRowPending(item.id)"
+                  [attr.aria-label]="removeWishlistLabel(item.name)"
+                  i18n="@@removeAction"
+                >
                   Remove
                 </button>
               </div>
@@ -191,16 +219,23 @@
               class="primary"
               type="button"
               (click)="reactivate(item)"
+              [disabled]="isRowPending(item.id)"
+              [attr.aria-label]="reactivateWishlistLabel(item.name)"
               i18n="@@reactivateWishlist"
             >
               Reactivate
             </button>
             <details class="card-action-menu">
-              <summary aria-label="More Wishlist actions" i18n-aria-label="@@moreWishlistActions">
-                •••
-              </summary>
+              <summary [attr.aria-label]="moreWishlistActionsLabel(item.name)">•••</summary>
               <div>
-                <button class="danger" type="button" (click)="remove(item)" i18n="@@removeAction">
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="remove(item)"
+                  [disabled]="isRowPending(item.id)"
+                  [attr.aria-label]="removeWishlistLabel(item.name)"
+                  i18n="@@removeAction"
+                >
                   Remove
                 </button>
               </div>
@@ -224,20 +259,27 @@
         class="dialog ui-surface"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="wishlist-form-title"
+        [attr.aria-busy]="dialogPending()"
         (ngSubmit)="save()"
       >
         <header>
-          <h2>{{ formTitle() }}</h2>
+          <h2 id="wishlist-form-title">{{ formTitle() }}</h2>
           <button
             type="button"
             (click)="closeForm()"
+            [disabled]="dialogPending()"
             aria-label="Close"
             i18n-aria-label="@@closeDialog"
           >
             ×
           </button>
         </header>
-        <div class="form-grid">
+        @if (dialogError()) {
+          <p class="dialog-error" role="alert">{{ dialogError() }}</p>
+        }
+        <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
+          <legend class="sr-only">{{ formTitle() }}</legend>
           <label class="wide"
             ><span i18n="@@itemName">Item name</span
             ><input name="wishlistName" [(ngModel)]="name" required maxlength="240"
@@ -307,10 +349,22 @@
             ><span i18n="@@notesLabel">Notes</span
             ><textarea name="wishlistNotes" rows="4" [(ngModel)]="notes"></textarea>
           </label>
-        </div>
+        </fieldset>
         <footer>
-          <button type="button" (click)="closeForm()" i18n="@@cancelAction">Cancel</button
-          ><button class="primary" type="submit" i18n="@@saveAction">Save</button>
+          <button
+            type="button"
+            (click)="closeForm()"
+            [disabled]="dialogPending()"
+            i18n="@@cancelAction"
+          >
+            Cancel</button
+          ><button class="primary" type="submit" [disabled]="dialogPending() || !name.trim()">
+            @if (dialogPending()) {
+              <span i18n="@@savingAction">Saving…</span>
+            } @else {
+              <span i18n="@@saveAction">Save</span>
+            }
+          </button>
         </footer>
       </form>
     </div>
@@ -323,27 +377,37 @@
         class="dialog ui-surface"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="wishlist-conversion-title"
+        [attr.aria-busy]="dialogPending()"
         (ngSubmit)="convert()"
       >
         <header>
           <div>
             <p class="eyebrow" i18n="@@convertWishlistEyebrow">Wishlist → owned item</p>
-            <h2>{{ wanted.name }}</h2>
+            <h2 id="wishlist-conversion-title">
+              <span i18n="@@convertToOwnedItemTitle">Convert to owned item</span>:
+              {{ wanted.name }}
+            </h2>
           </div>
           <button
             type="button"
             (click)="closeConversion()"
+            [disabled]="dialogPending()"
             aria-label="Close"
             i18n-aria-label="@@closeDialog"
           >
             ×
           </button>
         </header>
+        @if (dialogError()) {
+          <p class="dialog-error" role="alert">{{ dialogError() }}</p>
+        }
         <p class="notice" i18n="@@conversionMappingNotice">
           Maximum price, desired condition and desired variant are not copied as actual acquisition
           facts.
         </p>
-        <div class="form-grid">
+        <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
+          <legend class="sr-only">{{ wanted.name }}</legend>
           <label class="wide"
             ><span i18n="@@targetCollection">Target collection</span
             ><select name="conversionCollection" [(ngModel)]="conversionCollectionId" required>
@@ -375,15 +439,17 @@
               <option value="other" i18n="@@conditionOther">Other</option>
             </select></label
           >
-        </div>
+        </fieldset>
         <label class="check"
-          ><input type="checkbox" name="recordAcquisition" [(ngModel)]="recordAcquisition" /><span
-            i18n="@@recordActualAcquisition"
-            >Record actual acquisition details</span
-          ></label
+          ><input
+            type="checkbox"
+            name="recordAcquisition"
+            [(ngModel)]="recordAcquisition"
+            [disabled]="dialogPending()"
+          /><span i18n="@@recordActualAcquisition">Record actual acquisition details</span></label
         >
         @if (recordAcquisition) {
-          <fieldset class="form-grid">
+          <fieldset class="form-grid" [disabled]="dialogPending()">
             <legend i18n="@@actualAcquisition">Actual acquisition</legend>
             <label
               ><span i18n="@@acquisitionType">Type</span
@@ -437,9 +503,23 @@
           </fieldset>
         }
         <footer>
-          <button type="button" (click)="closeConversion()" i18n="@@cancelAction">Cancel</button
-          ><button class="primary" type="submit" i18n="@@confirmConversion">
-            Create owned item
+          <button
+            type="button"
+            (click)="closeConversion()"
+            [disabled]="dialogPending()"
+            i18n="@@cancelAction"
+          >
+            Cancel</button
+          ><button
+            class="primary"
+            type="submit"
+            [disabled]="dialogPending() || !conversionCollectionId"
+          >
+            @if (dialogPending()) {
+              <span i18n="@@creatingOwnedItem">Creating owned item…</span>
+            } @else {
+              <span i18n="@@confirmConversion">Create owned item</span>
+            }
           </button>
         </footer>
       </form>

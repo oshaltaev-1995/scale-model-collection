@@ -138,6 +138,13 @@ app-transfers-page {
     color: #8d2731;
   }
 
+  .import-list-error {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
   .job-card {
     align-items: center;
     background: white;
@@ -446,6 +453,11 @@ app-transfers-page {
 
     .stepper {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .step-state {
+      font-size: 0.75rem;
+      font-weight: 600;
     }
 
     .completion-summary {

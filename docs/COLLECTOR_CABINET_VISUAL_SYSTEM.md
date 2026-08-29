@@ -54,15 +54,16 @@ Wishlist, Analytics, Import & Export, Account and Collection Settings use the sa
 
 ## Shared controls and interaction
 
-Shared tokens cover surface, border, radius, shadow, spacing, typography, control height and focus. Primary controls are near-black; secondary controls are warm paper with a restrained border; danger remains muted red. Inputs have warm light surfaces and a brass focus ring. Menus and dialogs use raised warm paper with the established focus directive.
+Shared tokens cover surface, border, radius, shadow, spacing, typography, control height and focus. Primary controls are near-black; secondary controls are warm paper with a restrained border; danger remains muted red. Inputs have warm light surfaces. Keyboard focus uses the warm brass ring with a darker walnut outer edge so it remains distinct on both paper and bottle-green surfaces. Menus and dialogs use raised warm paper with the established focus directive.
 
 Hover lift is limited to browse cards and remains subtle. States retain text labels and are never communicated by colour alone.
 
 ## Accessibility and responsive behaviour
 
 - Near-black green, ivory, graphite and brass combinations are used with readable text contrast.
-- Visible focus remains a strong warm-gold outline.
+- Visible focus uses a strong warm-gold outline plus a dark walnut outer edge; the edge supplies at least 3:1 contrast on dominant light surfaces.
 - Existing semantic navigation, buttons/links, touch targets, dialog/drawer focus management and Escape behaviour are preserved.
+- Touch-oriented compact/icon actions use an approximately 44×44 CSS px hit area. Reduced-motion preference removes nonessential lifts, zooms and continuous spinner animation while retaining textual loading state.
 - Mobile auth uses a compact banner; collection cards, the unified item record, Wishlist, Analytics, transfers and account settings stack without document-level horizontal overflow.
 - EN and RU use the same layout and complete Angular message catalogues; user-entered data remains unchanged.
 

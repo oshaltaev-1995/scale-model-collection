@@ -256,16 +256,15 @@
                 class="icon-action"
                 aria-label="More item actions"
                 i18n-aria-label="@@moreItemActions"
-                aria-haspopup="menu"
+                aria-controls="item-action-disclosure"
                 [attr.aria-expanded]="actionMenuOpen()"
                 (click)="toggleActionMenu()"
               >
                 •••
               </button>
               @if (actionMenuOpen()) {
-                <div class="menu" role="menu">
+                <div id="item-action-disclosure" class="menu">
                   <button
-                    role="menuitem"
                     type="button"
                     (click)="openCustomEvent($event.currentTarget)"
                     [disabled]="historyActionPending()"
@@ -275,7 +274,6 @@
                   </button>
                   @if (current.lifecycle_status === 'owned') {
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="move()"
                       [disabled]="holdingRolePending()"
@@ -284,7 +282,6 @@
                       {{ moveLabel() }}
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openValuation($event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -293,7 +290,6 @@
                       Add valuation
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('sale', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -302,7 +298,6 @@
                       Sell
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('exchange', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -311,7 +306,6 @@
                       Exchange
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('gift', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -320,7 +314,6 @@
                       Gift
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('lost', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -329,7 +322,6 @@
                       Mark lost
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('disposed', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -338,7 +330,6 @@
                       Dispose
                     </button>
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="openDisposition('other', $event.currentTarget)"
                       [disabled]="historyActionPending()"
@@ -348,7 +339,6 @@
                     </button>
                   } @else if (current.archived_at) {
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="unarchive()"
                       [disabled]="historyActionPending()"
@@ -357,7 +347,6 @@
                       Unarchive
                     </button>
                     <button
-                      role="menuitem"
                       class="danger"
                       type="button"
                       (click)="softDelete()"
@@ -368,7 +357,6 @@
                     </button>
                     @if (dispositions().length) {
                       <button
-                        role="menuitem"
                         type="button"
                         (click)="openVoidDisposition($event.currentTarget)"
                         [disabled]="historyActionPending()"
@@ -379,7 +367,6 @@
                     }
                   } @else {
                     <button
-                      role="menuitem"
                       type="button"
                       (click)="archive()"
                       [disabled]="historyActionPending()"
@@ -389,7 +376,6 @@
                     </button>
                     @if (dispositions().length) {
                       <button
-                        role="menuitem"
                         type="button"
                         (click)="openVoidDisposition($event.currentTarget)"
                         [disabled]="historyActionPending()"
@@ -1691,8 +1677,7 @@
                     [ngModel]="photo.photo_type"
                     (ngModelChange)="changePhotoType(photo, $event)"
                     [name]="'photo-type-' + photo.id"
-                    aria-label="Photo type"
-                    i18n-aria-label="@@mediaPhotoType"
+                    [attr.aria-label]="photoTypeControlLabel(photo)"
                     [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
                   >
                     <option [ngValue]="null" i18n="@@photoTypeUnspecified">Not specified</option>
@@ -1714,8 +1699,7 @@
                       [disabled]="
                         mediaReorderPending() || mediaAnyRowPending() || !canMovePhoto(photo, -1)
                       "
-                      aria-label="Move photo left"
-                      i18n-aria-label="@@mediaMoveLeft"
+                      [attr.aria-label]="movePhotoLeftLabel(photo)"
                     >
                       ←</button
                     ><button
@@ -1724,8 +1708,7 @@
                       [disabled]="
                         mediaReorderPending() || mediaAnyRowPending() || !canMovePhoto(photo, 1)
                       "
-                      aria-label="Move photo right"
-                      i18n-aria-label="@@mediaMoveRight"
+                      [attr.aria-label]="movePhotoRightLabel(photo)"
                     >
                       →
                     </button>
@@ -1738,6 +1721,7 @@
                           mediaRowPending(photo.id)
                         "
                         (click)="setPrimary(photo)"
+                        [attr.aria-label]="makePhotoPrimaryLabel(photo)"
                         i18n="@@mediaMakePrimary"
                       >
                         Make primary
@@ -1748,6 +1732,7 @@
                         type="button"
                         [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
                         (click)="retryFinalization(photo)"
+                        [attr.aria-label]="retryPhotoFinalizationLabel(photo)"
                         i18n="@@mediaRetryFinalization"
                       >
                         Retry finalization
@@ -1758,8 +1743,7 @@
                       type="button"
                       [disabled]="mediaRowPending(photo.id) || mediaReorderPending()"
                       (click)="removePhoto(photo)"
-                      aria-label="Delete photo"
-                      i18n-aria-label="@@mediaDeletePhoto"
+                      [attr.aria-label]="deletePhotoLabel(photo)"
                     >
                       ×
                     </button>

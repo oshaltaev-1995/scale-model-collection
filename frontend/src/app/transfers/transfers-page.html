@@ -102,24 +102,32 @@
           </div>
           <button type="button" (click)="reloadJobs()" i18n="@@refreshAction">Refresh</button>
         </header>
-        @if (imports().length === 0) {
+        @if (importsLoading()) {
+          <p class="empty" role="status" i18n="@@importsLoading">Loading import history…</p>
+        } @else if (importsLoadError()) {
+          <div class="alert error import-list-error" role="alert">
+            <span i18n="@@importsLoadError">Could not load import history.</span>
+            <button type="button" (click)="reloadImports()" i18n="@@retryAction">Retry</button>
+          </div>
+        } @else if (imports().length === 0) {
           <p class="empty" i18n="@@noImports">No import jobs yet.</p>
+        } @else {
+          <div class="job-list">
+            @for (job of imports(); track job.id) {
+              <button class="job-card" type="button" (click)="openImport(job)">
+                <span>
+                  <strong>{{ job.filename }}</strong>
+                  <small>{{ formatLabel(job) }}</small>
+                  <small>{{ collectionName(job.target_collection_id) }}</small>
+                  <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
+                </span>
+                <span class="status" [class.failed]="job.status === 'failed'">{{
+                  statusLabel(job.status)
+                }}</span>
+              </button>
+            }
+          </div>
         }
-        <div class="job-list">
-          @for (job of imports(); track job.id) {
-            <button class="job-card" type="button" (click)="openImport(job)">
-              <span>
-                <strong>{{ job.filename }}</strong>
-                <small>{{ formatLabel(job) }}</small>
-                <small>{{ collectionName(job.target_collection_id) }}</small>
-                <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
-              </span>
-              <span class="status" [class.failed]="job.status === 'failed'">{{
-                statusLabel(job.status)
-              }}</span>
-            </button>
-          }
-        </div>
       </section>
     </div>
 
@@ -166,10 +174,38 @@
           job.status === 'completed'
         ) {
           <ol class="stepper" aria-label="Import steps" i18n-aria-label="@@importSteps">
-            <li class="done" i18n="@@stepUploaded">Uploaded</li>
-            <li [class.done]="job.mapping_revision > 0" i18n="@@stepMapped">Mapped</li>
-            <li [class.done]="!!job.summary['preview_hash']" i18n="@@stepPreviewed">Previewed</li>
-            <li [class.done]="job.status === 'completed'" i18n="@@stepApplied">Applied</li>
+            <li
+              [class.done]="importStepState(job, 'uploaded') === 'completed'"
+              [attr.data-state]="importStepState(job, 'uploaded')"
+              [attr.aria-current]="importStepState(job, 'uploaded') === 'current' ? 'step' : null"
+            >
+              <span i18n="@@stepUploaded">Uploaded</span>
+              <span class="step-state"> — {{ importStepStateLabel(job, 'uploaded') }}</span>
+            </li>
+            <li
+              [class.done]="importStepState(job, 'mapped') === 'completed'"
+              [attr.data-state]="importStepState(job, 'mapped')"
+              [attr.aria-current]="importStepState(job, 'mapped') === 'current' ? 'step' : null"
+            >
+              <span i18n="@@stepMapped">Mapped</span>
+              <span class="step-state"> — {{ importStepStateLabel(job, 'mapped') }}</span>
+            </li>
+            <li
+              [class.done]="importStepState(job, 'previewed') === 'completed'"
+              [attr.data-state]="importStepState(job, 'previewed')"
+              [attr.aria-current]="importStepState(job, 'previewed') === 'current' ? 'step' : null"
+            >
+              <span i18n="@@stepPreviewed">Previewed</span>
+              <span class="step-state"> — {{ importStepStateLabel(job, 'previewed') }}</span>
+            </li>
+            <li
+              [class.done]="importStepState(job, 'applied') === 'completed'"
+              [attr.data-state]="importStepState(job, 'applied')"
+              [attr.aria-current]="importStepState(job, 'applied') === 'current' ? 'step' : null"
+            >
+              <span i18n="@@stepApplied">Applied</span>
+              <span class="step-state"> — {{ importStepStateLabel(job, 'applied') }}</span>
+            </li>
           </ol>
 
           @if (job.status !== 'completed') {

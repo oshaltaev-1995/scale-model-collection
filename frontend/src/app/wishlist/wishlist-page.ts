@@ -1,7 +1,7 @@
-import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, Observable, Subscription } from 'rxjs';
 
 import {
   CollectionService,
@@ -21,15 +21,21 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
   styleUrl: './wishlist-page.scss',
   templateUrl: './wishlist-page.html',
 })
-export class WishlistPage implements OnInit {
+export class WishlistPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly display = inject(DisplayFormatService);
   private readonly router = inject(Router);
+  private wishlistRequest?: Subscription;
+  private wishlistRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<WishlistItem[]>([]);
   protected readonly state = signal<WishlistState>('active');
   protected readonly loading = signal(false);
   protected readonly error = signal('');
+  protected readonly listError = signal('');
+  protected readonly dialogError = signal('');
+  protected readonly dialogPending = signal(false);
+  private readonly pendingRowIds = signal<ReadonlySet<string>>(new Set());
   protected readonly total = signal(0);
   protected readonly showForm = signal(false);
   protected readonly editingId = signal<string | null>(null);
@@ -81,28 +87,45 @@ export class WishlistPage implements OnInit {
     this.load();
   }
 
+  ngOnDestroy(): void {
+    this.wishlistRequestGeneration += 1;
+    this.wishlistRequest?.unsubscribe();
+  }
+
   protected chooseState(state: WishlistState): void {
     this.state.set(state);
     this.load();
   }
 
   protected load(): void {
+    const requestGeneration = ++this.wishlistRequestGeneration;
+    this.wishlistRequest?.unsubscribe();
+    this.items.set([]);
+    this.total.set(0);
     this.loading.set(true);
-    this.error.set('');
-    this.api
+    this.listError.set('');
+    this.wishlistRequest = this.api
       .listWishlist({
         state: this.state(),
         q: this.search,
         priority: this.priorityFilter || undefined,
         target_collection_id: this.targetFilter || undefined,
       })
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(
+        finalize(() => {
+          if (requestGeneration === this.wishlistRequestGeneration) this.loading.set(false);
+        }),
+      )
       .subscribe({
         next: (result) => {
+          if (requestGeneration !== this.wishlistRequestGeneration) return;
           this.items.set(result.items);
           this.total.set(result.total);
         },
-        error: () => this.error.set($localize`:@@wishlistLoadError:Could not load Wishlist.`),
+        error: () => {
+          if (requestGeneration !== this.wishlistRequestGeneration) return;
+          this.listError.set($localize`:@@wishlistLoadError:Could not load Wishlist.`);
+        },
       });
   }
 
@@ -129,25 +152,32 @@ export class WishlistPage implements OnInit {
 
   protected newItem(): void {
     this.resetForm();
+    this.dialogError.set('');
     this.showForm.set(true);
   }
 
   protected closeForm(): void {
+    if (this.dialogPending()) return;
     this.showForm.set(false);
+    this.dialogError.set('');
     this.unavailableTargetReset.set(false);
   }
 
   protected closeConversion(): void {
+    if (this.dialogPending()) return;
     this.converting.set(null);
+    this.dialogError.set('');
   }
 
   @HostListener('document:keydown.escape')
   protected closeDialog(): void {
+    if (this.dialogPending()) return;
     if (this.showForm()) this.closeForm();
     else if (this.converting()) this.closeConversion();
   }
 
   protected edit(item: WishlistItem): void {
+    this.dialogError.set('');
     this.editingId.set(item.id);
     this.name = item.name;
     this.manufacturer = item.manufacturer ?? '';
@@ -168,9 +198,9 @@ export class WishlistPage implements OnInit {
   }
 
   protected save(): void {
-    if (!this.name.trim()) return;
+    if (this.dialogPending() || !this.name.trim()) return;
     if ((this.maximumPrice === null) !== !this.currency.trim()) {
-      this.error.set(
+      this.dialogError.set(
         $localize`:@@wishlistMoneyPairError:Maximum price and currency must be entered together.`,
       );
       return;
@@ -192,31 +222,47 @@ export class WishlistPage implements OnInit {
     const request = this.editingId()
       ? this.api.updateWishlist(this.editingId()!, input)
       : this.api.createWishlist(input);
-    this.loading.set(true);
-    request.pipe(finalize(() => this.loading.set(false))).subscribe({
+    this.dialogError.set('');
+    this.dialogPending.set(true);
+    request.pipe(finalize(() => this.dialogPending.set(false))).subscribe({
       next: () => {
         this.showForm.set(false);
         this.resetForm();
         this.load();
       },
-      error: () => this.error.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
+      error: () =>
+        this.dialogError.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
     });
   }
 
   protected dismiss(item: WishlistItem): void {
-    this.api.dismissWishlist(item.id).subscribe(() => this.load());
+    this.mutateRow(
+      item,
+      this.api.dismissWishlist(item.id),
+      $localize`:@@wishlistDismissError:Could not dismiss this Wishlist item.`,
+    );
   }
 
   protected reactivate(item: WishlistItem): void {
-    this.api.reactivateWishlist(item.id).subscribe(() => this.load());
+    this.mutateRow(
+      item,
+      this.api.reactivateWishlist(item.id),
+      $localize`:@@wishlistReactivateError:Could not reactivate this Wishlist item.`,
+    );
   }
 
   protected remove(item: WishlistItem): void {
+    if (this.isRowPending(item.id)) return;
     if (!globalThis.confirm($localize`:@@wishlistDeleteConfirm:Remove this Wishlist item?`)) return;
-    this.api.deleteWishlist(item.id).subscribe(() => this.load());
+    this.mutateRow(
+      item,
+      this.api.deleteWishlist(item.id),
+      $localize`:@@wishlistRemoveError:Could not remove this Wishlist item.`,
+    );
   }
 
   protected startConversion(item: WishlistItem): void {
+    this.dialogError.set('');
     const choices = activeCollectionChoices(this.collections());
     const defaultCollection = actualDefaultCollection(choices);
     const preferred = choices.find((row) => row.id === item.target_collection_id);
@@ -248,9 +294,9 @@ export class WishlistPage implements OnInit {
 
   protected convert(): void {
     const item = this.converting();
-    if (!item || !this.conversionCollectionId) return;
+    if (this.dialogPending() || !item || !this.conversionCollectionId) return;
     if (this.recordAcquisition && (this.actualPrice === null) !== !this.actualCurrency.trim()) {
-      this.error.set(
+      this.dialogError.set(
         $localize`:@@actualMoneyPairError:Actual price and currency must be entered together.`,
       );
       return;
@@ -261,7 +307,7 @@ export class WishlistPage implements OnInit {
       this.acquisitionPrecision === 'approximate' &&
       !this.acquisitionDisplay.trim()
     ) {
-      this.error.set(
+      this.dialogError.set(
         $localize`:@@approximateDisplayRequired:Approximate dates need collector-friendly display text.`,
       );
       return;
@@ -290,18 +336,47 @@ export class WishlistPage implements OnInit {
         notes: this.acquisitionNotes || null,
       };
     }
-    this.loading.set(true);
+    this.dialogError.set('');
+    this.dialogPending.set(true);
     this.api
       .convertWishlist(item.id, input)
-      .pipe(finalize(() => this.loading.set(false)))
+      .pipe(finalize(() => this.dialogPending.set(false)))
       .subscribe({
         next: (result) => {
           this.converting.set(null);
           void this.router.navigate(['/items', result.collection_item.id]);
         },
         error: () =>
-          this.error.set($localize`:@@wishlistConvertError:Could not convert this item.`),
+          this.dialogError.set($localize`:@@wishlistConvertError:Could not convert this item.`),
       });
+  }
+
+  protected moreWishlistActionsLabel(itemName: string): string {
+    return $localize`:@@moreWishlistActionsContext:More Wishlist actions for ${itemName}:ITEM_NAME:`;
+  }
+
+  protected convertWishlistLabel(itemName: string): string {
+    return $localize`:@@convertWishlistContext:Convert Wishlist item ${itemName}:ITEM_NAME: to an owned item`;
+  }
+
+  protected editWishlistLabel(itemName: string): string {
+    return $localize`:@@editWishlistContext:Edit Wishlist item ${itemName}:ITEM_NAME:`;
+  }
+
+  protected dismissWishlistLabel(itemName: string): string {
+    return $localize`:@@dismissWishlistContext:Dismiss Wishlist item ${itemName}:ITEM_NAME:`;
+  }
+
+  protected removeWishlistLabel(itemName: string): string {
+    return $localize`:@@removeWishlistContext:Remove Wishlist item ${itemName}:ITEM_NAME:`;
+  }
+
+  protected reactivateWishlistLabel(itemName: string): string {
+    return $localize`:@@reactivateWishlistContext:Reactivate Wishlist item ${itemName}:ITEM_NAME:`;
+  }
+
+  protected isRowPending(itemId: string): boolean {
+    return this.pendingRowIds().has(itemId);
   }
 
   protected priorityLabel(value: WishlistPriority): string {
@@ -341,6 +416,30 @@ export class WishlistPage implements OnInit {
     this.notes = '';
     this.targetCollectionId = '';
     this.unavailableTargetReset.set(false);
+  }
+
+  private mutateRow(
+    item: WishlistItem,
+    request: Observable<unknown>,
+    failureMessage: string,
+  ): void {
+    if (this.isRowPending(item.id)) return;
+    this.pendingRowIds.update((ids) => new Set(ids).add(item.id));
+    this.error.set('');
+    request
+      .pipe(
+        finalize(() =>
+          this.pendingRowIds.update((ids) => {
+            const remaining = new Set(ids);
+            remaining.delete(item.id);
+            return remaining;
+          }),
+        ),
+      )
+      .subscribe({
+        next: () => this.load(),
+        error: () => this.error.set(failureMessage),
+      });
   }
 
   private mobileViewport(): boolean {

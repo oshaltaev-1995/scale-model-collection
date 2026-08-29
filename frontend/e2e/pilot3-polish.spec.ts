@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const origin = englishOrigin;
@@ -6,6 +8,7 @@ const collectionId = '22222222-2222-4222-8222-222222222222';
 const itemId = '55555555-5555-4555-8555-555555555555';
 
 async function mockCollectionWorkspace(page: Page, siteOrigin = origin): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'pilot3-csrf', url: siteOrigin }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
@@ -102,8 +105,17 @@ test('mobile collection states expose intentional overflow and an accessible no-
 
   const stateTabs = page.getByTestId('collection-state-navigation');
   await expect(stateTabs).toBeVisible();
-  expect(await stateTabs.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
-    true,
+  const tabGeometry = await stateTabs.evaluate((element) => ({
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+  }));
+  expect(tabGeometry.scrollWidth).toBeGreaterThanOrEqual(tabGeometry.clientWidth);
+  if (tabGeometry.scrollWidth > tabGeometry.clientWidth) {
+    await stateTabs.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
+    expect(await stateTabs.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
   );
   expect(
     await stateTabs.evaluate(

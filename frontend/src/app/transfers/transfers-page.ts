@@ -46,6 +46,8 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly categories = signal<Category[]>([]);
   protected readonly definitions = signal<CharacteristicDefinition[]>([]);
   protected readonly imports = signal<ImportJob[]>([]);
+  protected readonly importsLoading = signal(true);
+  protected readonly importsLoadError = signal(false);
   protected readonly exports = signal<ExportJob[]>([]);
   protected readonly exportsLoading = signal(true);
   protected readonly exportsLoadError = signal(false);
@@ -90,6 +92,8 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected exportKind: 'portable_backup' | 'readable_xlsx' = 'readable_xlsx';
   protected exportCollectionId = '';
   private importGeneration = 0;
+  private importListGeneration = 0;
+  private importListRequest: Subscription | null = null;
   private importPoll: Subscription | null = null;
   private previewGeneration = 0;
   private previewLoad: Subscription | null = null;
@@ -118,6 +122,8 @@ export class TransfersPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.invalidateImportWork();
+    this.importListGeneration += 1;
+    this.importListRequest?.unsubscribe();
     this.exportListGeneration += 1;
     for (const poll of this.exportPolls.values()) poll.unsubscribe();
     this.exportPolls.clear();
@@ -128,8 +134,56 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected reloadJobs(): void {
-    this.transfers.listImports().subscribe({ next: (rows) => this.imports.set(rows) });
+    this.reloadImports();
     this.reloadExports();
+  }
+
+  protected reloadImports(): void {
+    const generation = ++this.importListGeneration;
+    this.importListRequest?.unsubscribe();
+    this.importsLoading.set(true);
+    this.importsLoadError.set(false);
+    this.importListRequest = this.transfers
+      .listImports()
+      .pipe(
+        finalize(() => {
+          if (generation === this.importListGeneration) this.importsLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (rows) => {
+          if (generation === this.importListGeneration) this.imports.set(rows);
+        },
+        error: () => {
+          if (generation === this.importListGeneration) this.importsLoadError.set(true);
+        },
+      });
+  }
+
+  protected importStepState(
+    job: ImportJob,
+    step: 'uploaded' | 'mapped' | 'previewed' | 'applied',
+  ): 'completed' | 'current' | 'pending' {
+    if (step === 'uploaded') return 'completed';
+    if (step === 'mapped') return job.mapping_revision > 0 ? 'completed' : 'current';
+    if (step === 'previewed') {
+      if (job.summary['preview_hash']) return 'completed';
+      return job.mapping_revision > 0 ? 'current' : 'pending';
+    }
+    if (job.status === 'completed') return 'completed';
+    return job.summary['preview_hash'] ? 'current' : 'pending';
+  }
+
+  protected importStepStateLabel(
+    job: ImportJob,
+    step: 'uploaded' | 'mapped' | 'previewed' | 'applied',
+  ): string {
+    const state = this.importStepState(job, step);
+    return {
+      completed: $localize`:@@stepCompleted:completed`,
+      current: $localize`:@@stepCurrent:current step`,
+      pending: $localize`:@@stepPending:pending`,
+    }[state];
   }
 
   protected reloadExports(): void {

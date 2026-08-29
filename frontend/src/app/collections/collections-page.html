@@ -193,7 +193,11 @@
               Categories belong only to this collection. Inactive categories stay on existing items.
             </p>
             <form class="inline-form" (ngSubmit)="createCategory()">
+              <label class="sr-only" for="new-category-name" i18n="@@newCategoryName"
+                >New category name</label
+              >
               <input
+                id="new-category-name"
                 name="categoryName"
                 [(ngModel)]="newCategoryName"
                 placeholder="New category"
@@ -207,6 +211,7 @@
                   <input
                     [(ngModel)]="category.name"
                     [name]="'category-' + category.id"
+                    [attr.aria-label]="categoryNameLabel(category.name)"
                     (change)="saveCategory(category)"
                   />
                   <input
@@ -216,10 +221,13 @@
                     [(ngModel)]="category.sort_order"
                     [name]="'category-order-' + category.id"
                     (change)="saveCategory(category)"
-                    aria-label="Sort order"
-                    i18n-aria-label="@@sortOrder"
+                    [attr.aria-label]="categorySortOrderLabel(category.name)"
                   />
-                  <button type="button" (click)="toggleCategory(category)">
+                  <button
+                    type="button"
+                    (click)="toggleCategory(category)"
+                    [attr.aria-label]="categoryActionLabel(category)"
+                  >
                     {{ categoryAction(category) }}
                   </button>
                 </li>
@@ -229,13 +237,24 @@
           <div>
             <h2 i18n="@@characteristicsTitle">Custom characteristics</h2>
             <form class="stack-form" (ngSubmit)="createCharacteristic()">
+              <label class="sr-only" for="new-characteristic-name" i18n="@@characteristicName"
+                >Characteristic name</label
+              >
               <input
+                id="new-characteristic-name"
                 name="characteristicName"
                 [(ngModel)]="newCharacteristicName"
                 placeholder="Characteristic name"
                 i18n-placeholder="@@characteristicNamePlaceholder"
               />
-              <select name="characteristicType" [(ngModel)]="newCharacteristicType">
+              <label class="sr-only" for="new-characteristic-type" i18n="@@characteristicType"
+                >Characteristic type</label
+              >
+              <select
+                id="new-characteristic-type"
+                name="characteristicType"
+                [(ngModel)]="newCharacteristicType"
+              >
                 <option value="text" i18n="@@characteristicText">Text</option>
                 <option value="number" i18n="@@characteristicNumber">Number</option>
                 <option value="boolean" i18n="@@characteristicBoolean">Yes / no</option>
@@ -246,7 +265,14 @@
                 </option>
               </select>
               @if (newCharacteristicType === 'select' || newCharacteristicType === 'multi_select') {
+                <label
+                  class="sr-only"
+                  for="new-characteristic-options"
+                  i18n="@@characteristicOptions"
+                  >Characteristic options</label
+                >
                 <input
+                  id="new-characteristic-options"
                   name="characteristicOptions"
                   [(ngModel)]="newCharacteristicOptions"
                   placeholder="Options, separated by commas"
@@ -261,6 +287,7 @@
                   <input
                     [(ngModel)]="definition.name"
                     [name]="'definition-' + definition.id"
+                    [attr.aria-label]="characteristicNameLabel(definition.name)"
                     (change)="saveDefinition(definition)"
                   />
                   <input
@@ -270,8 +297,7 @@
                     [(ngModel)]="definition.sort_order"
                     [name]="'definition-order-' + definition.id"
                     (change)="saveDefinition(definition)"
-                    aria-label="Sort order"
-                    i18n-aria-label="@@sortOrder"
+                    [attr.aria-label]="characteristicSortOrderLabel(definition.name)"
                   />
                   <small>{{ definition.value_type }}</small>
                 </li>
@@ -354,45 +380,60 @@
       data-testid="collection-state-navigation"
     >
       <button
+        id="state-tab-collection"
         type="button"
         role="tab"
         [attr.aria-selected]="section() === 'collection'"
+        [attr.tabindex]="section() === 'collection' ? 0 : -1"
+        aria-controls="collection-state-panel"
         (click)="chooseSection('collection')"
       >
         <span i18n="@@currentCollection">Collection</span>
         <strong>{{ selected()?.item_count || 0 }}</strong>
       </button>
       <button
+        id="state-tab-duplicate"
         type="button"
         role="tab"
         [attr.aria-selected]="section() === 'duplicate'"
+        [attr.tabindex]="section() === 'duplicate' ? 0 : -1"
+        aria-controls="collection-state-panel"
         (click)="chooseSection('duplicate')"
       >
         <span i18n="@@duplicates">Duplicates</span>
         <strong>{{ selected()?.duplicate_count || 0 }}</strong>
       </button>
       <button
+        id="state-tab-former"
         type="button"
         role="tab"
         [attr.aria-selected]="section() === 'former'"
+        [attr.tabindex]="section() === 'former' ? 0 : -1"
+        aria-controls="collection-state-panel"
         (click)="chooseSection('former')"
         i18n="@@formerItems"
       >
         Former Items
       </button>
       <button
+        id="state-tab-archive"
         type="button"
         role="tab"
         [attr.aria-selected]="section() === 'archive'"
+        [attr.tabindex]="section() === 'archive' ? 0 : -1"
+        aria-controls="collection-state-panel"
         (click)="chooseSection('archive')"
         i18n="@@archiveTab"
       >
         Archive
       </button>
       <button
+        id="state-tab-deleted"
         type="button"
         role="tab"
         [attr.aria-selected]="section() === 'deleted'"
+        [attr.tabindex]="section() === 'deleted' ? 0 : -1"
+        aria-controls="collection-state-panel"
         (click)="chooseSection('deleted')"
         i18n="@@recentlyDeleted"
       >
@@ -401,229 +442,335 @@
     </div>
   </div>
 
-  <div class="toolbar ui-surface">
-    <form class="search" (ngSubmit)="applySearch()">
-      <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
-      <input
-        id="search"
-        name="search"
-        [(ngModel)]="search"
-        placeholder="Search name, maker, model or article"
-        i18n-placeholder="@@searchPlaceholder"
-      />
-      <button type="submit" i18n="@@searchAction">Search</button>
-      @if (search || appliedSearch) {
-        <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
-      }
-    </form>
-    <label for="sort" i18n="@@sortItems">Sort</label>
-    <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
-      <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
-      <option value="name" i18n="@@sortName">Name</option>
-      <option value="production_date" i18n="@@sortProductionDate">Production date</option>
-      <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
-    </select>
-    <label for="sort-direction" i18n="@@sortDirection">Direction</label>
-    <select
-      id="sort-direction"
-      [ngModel]="sortDirection"
-      (ngModelChange)="changeSortDirection($event)"
-    >
-      <option value="asc" i18n="@@sortAscending">Ascending</option>
-      <option value="desc" i18n="@@sortDescending">Descending</option>
-    </select>
-    <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
-      <button
-        type="button"
-        [attr.aria-pressed]="view() === 'table'"
-        (click)="view.set('table')"
-        i18n="@@tableView"
-      >
-        Table
-      </button>
-      <button
-        type="button"
-        [attr.aria-pressed]="view() === 'gallery'"
-        (click)="view.set('gallery')"
-        i18n="@@galleryView"
-      >
-        Gallery
-      </button>
-    </div>
-    <details class="filters">
-      <summary>
-        <span i18n="@@filters">Filters</span>
-        @if (activeFilterCount()) {
-          <span class="filter-count">{{ activeFilterCount() }}</span>
+  <section
+    id="collection-state-panel"
+    class="state-panel"
+    role="tabpanel"
+    [attr.aria-labelledby]="activeStateTabId()"
+    tabindex="0"
+  >
+    <div class="toolbar ui-surface">
+      <form class="search" (ngSubmit)="applySearch()">
+        <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
+        <input
+          id="search"
+          name="search"
+          [(ngModel)]="search"
+          placeholder="Search name, maker, model or article"
+          i18n-placeholder="@@searchPlaceholder"
+        />
+        <button type="submit" i18n="@@searchAction">Search</button>
+        @if (search || appliedSearch) {
+          <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
         }
-      </summary>
-      <div class="filter-grid">
-        @if (section() === 'former') {
+      </form>
+      <label for="sort" i18n="@@sortItems">Sort</label>
+      <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
+        <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
+        <option value="name" i18n="@@sortName">Name</option>
+        <option value="production_date" i18n="@@sortProductionDate">Production date</option>
+        <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
+      </select>
+      <label for="sort-direction" i18n="@@sortDirection">Direction</label>
+      <select
+        id="sort-direction"
+        [ngModel]="sortDirection"
+        (ngModelChange)="changeSortDirection($event)"
+      >
+        <option value="asc" i18n="@@sortAscending">Ascending</option>
+        <option value="desc" i18n="@@sortDescending">Descending</option>
+      </select>
+      <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
+        <button
+          type="button"
+          [attr.aria-pressed]="view() === 'table'"
+          (click)="view.set('table')"
+          i18n="@@tableView"
+        >
+          Table
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="view() === 'gallery'"
+          (click)="view.set('gallery')"
+          i18n="@@galleryView"
+        >
+          Gallery
+        </button>
+      </div>
+      <details class="filters">
+        <summary>
+          <span i18n="@@filters">Filters</span>
+          @if (activeFilterCount()) {
+            <span class="filter-count">{{ activeFilterCount() }}</span>
+          }
+        </summary>
+        <div class="filter-grid">
+          @if (section() === 'former') {
+            <label
+              ><span i18n="@@lifecycleFilter">Lifecycle</span
+              ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
+                <option value="" i18n="@@allFormerItems">All former items</option>
+                <option value="sold" i18n="@@lifecycleSold">Sold</option>
+                <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
+                <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
+                <option value="lost" i18n="@@lifecycleLost">Lost</option>
+                <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
+              </select></label
+            >
+          }
           <label
-            ><span i18n="@@lifecycleFilter">Lifecycle</span
-            ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
-              <option value="" i18n="@@allFormerItems">All former items</option>
-              <option value="sold" i18n="@@lifecycleSold">Sold</option>
-              <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
-              <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
-              <option value="lost" i18n="@@lifecycleLost">Lost</option>
-              <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
+            ><span i18n="@@conditionColumn">Condition</span
+            ><select name="filterCondition" [(ngModel)]="filterCondition">
+              <option value="" i18n="@@allValues">All</option>
+              <option value="mint" i18n="@@conditionMint">Mint</option>
+              <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
+              <option value="good" i18n="@@conditionGood">Good</option>
+              <option value="fair" i18n="@@conditionFair">Fair</option>
+              <option value="poor" i18n="@@conditionPoor">Poor</option>
+              <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
+              <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
+              <option value="other" i18n="@@conditionOther">Other</option>
             </select></label
           >
-        }
-        <label
-          ><span i18n="@@conditionColumn">Condition</span
-          ><select name="filterCondition" [(ngModel)]="filterCondition">
-            <option value="" i18n="@@allValues">All</option>
-            <option value="mint" i18n="@@conditionMint">Mint</option>
-            <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
-            <option value="good" i18n="@@conditionGood">Good</option>
-            <option value="fair" i18n="@@conditionFair">Fair</option>
-            <option value="poor" i18n="@@conditionPoor">Poor</option>
-            <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
-            <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
-            <option value="other" i18n="@@conditionOther">Other</option>
-          </select></label
-        >
-        <label
-          ><span i18n="@@manufacturerColumn">Manufacturer</span
-          ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
-        /></label>
-        <label
-          ><span i18n="@@prototypeBrand">Brand</span
-          ><input name="filterBrand" [(ngModel)]="filterBrand"
-        /></label>
-        <label
-          ><span i18n="@@seriesLabel">Series</span
-          ><input name="filterSeries" [(ngModel)]="filterSeries"
-        /></label>
-        <label
-          ><span i18n="@@scaleColumn">Scale</span
-          ><input name="filterScale" [(ngModel)]="filterScale"
-        /></label>
-        <label
-          ><span i18n="@@vehicleType">Vehicle type</span
-          ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
-        /></label>
-        <label
-          ><span i18n="@@category">Category</span
-          ><select name="filterCategory" [(ngModel)]="filterCategoryId">
-            <option value="" i18n="@@allValues">All</option>
-            @for (category of categories(); track category.id) {
-              <option [value]="category.id">{{ category.name }}</option>
-            }
-          </select></label
-        >
-        <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
-          <legend i18n="@@filterByTag">Filter by Tag</legend>
-          @if (tagsLoading()) {
-            <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
-          } @else if (tagsError()) {
-            <div class="inline-error" role="alert">
-              <span>{{ tagsError() }}</span>
-              <button type="button" (click)="loadTags()" i18n="@@retryAction">Retry</button>
-            </div>
-          } @else if (tags().length === 0) {
-            <p class="hint" i18n="@@noTagsYet">No Tags yet.</p>
-          } @else {
-            <div class="tag-choice-list">
-              @for (tag of tags(); track tag.id) {
-                <label>
-                  <input
-                    type="checkbox"
-                    [checked]="tagFilterChecked(tag.id)"
-                    (change)="setTagFilter(tag.id, $any($event.target).checked)"
-                  />
-                  <span>{{ tag.name }}</span>
-                </label>
+          <label
+            ><span i18n="@@manufacturerColumn">Manufacturer</span
+            ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
+          /></label>
+          <label
+            ><span i18n="@@prototypeBrand">Brand</span
+            ><input name="filterBrand" [(ngModel)]="filterBrand"
+          /></label>
+          <label
+            ><span i18n="@@seriesLabel">Series</span
+            ><input name="filterSeries" [(ngModel)]="filterSeries"
+          /></label>
+          <label
+            ><span i18n="@@scaleColumn">Scale</span
+            ><input name="filterScale" [(ngModel)]="filterScale"
+          /></label>
+          <label
+            ><span i18n="@@vehicleType">Vehicle type</span
+            ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
+          /></label>
+          <label
+            ><span i18n="@@category">Category</span
+            ><select name="filterCategory" [(ngModel)]="filterCategoryId">
+              <option value="" i18n="@@allValues">All</option>
+              @for (category of categories(); track category.id) {
+                <option [value]="category.id">{{ category.name }}</option>
               }
-            </div>
-            <p class="hint" i18n="@@tagFilterAndHelp">Items must have every selected Tag.</p>
-          }
-        </fieldset>
-        <button type="button" (click)="applyFilters()" i18n="@@applyFilters">Apply filters</button>
-        <button type="button" (click)="resetFilters()" i18n="@@clearFilters">Clear filters</button>
-      </div>
-    </details>
-    @if (activeFilterCount()) {
-      <p class="active-filter-state" role="status" aria-live="polite">
-        <span i18n="@@activeFilters">Active filters</span>: {{ activeFilterCount() }}
+            </select></label
+          >
+          <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
+            <legend i18n="@@filterByTag">Filter by Tag</legend>
+            @if (tagsLoading()) {
+              <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
+            } @else if (tagsError()) {
+              <div class="inline-error" role="alert">
+                <span>{{ tagsError() }}</span>
+                <button type="button" (click)="loadTags()" i18n="@@retryAction">Retry</button>
+              </div>
+            } @else if (tags().length === 0) {
+              <p class="hint" i18n="@@noTagsYet">No Tags yet.</p>
+            } @else {
+              <div class="tag-choice-list">
+                @for (tag of tags(); track tag.id) {
+                  <label>
+                    <input
+                      type="checkbox"
+                      [checked]="tagFilterChecked(tag.id)"
+                      (change)="setTagFilter(tag.id, $any($event.target).checked)"
+                    />
+                    <span>{{ tag.name }}</span>
+                  </label>
+                }
+              </div>
+              <p class="hint" i18n="@@tagFilterAndHelp">Items must have every selected Tag.</p>
+            }
+          </fieldset>
+          <button type="button" (click)="applyFilters()" i18n="@@applyFilters">
+            Apply filters
+          </button>
+          <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
+            Clear filters
+          </button>
+        </div>
+      </details>
+      @if (activeFilterCount()) {
+        <p class="active-filter-state" role="status" aria-live="polite">
+          <span i18n="@@activeFilters">Active filters</span>: {{ activeFilterCount() }}
+        </p>
+      }
+    </div>
+
+    @if (loading()) {
+      <p class="operation-status" role="status" aria-live="polite" i18n="@@loadingItems">
+        Loading items…
       </p>
     }
-  </div>
+    @if (itemsError()) {
+      <div class="alert" role="alert">
+        <p>{{ itemsError() }}</p>
+        <button type="button" (click)="loadItems()" i18n="@@retryAction">Retry</button>
+      </div>
+    }
+    @if (!loading() && !itemsError()) {
+      <p class="result-count" role="status" aria-live="polite">{{ resultCountLabel() }}</p>
+    }
 
-  @if (loading()) {
-    <p class="operation-status" role="status" aria-live="polite" i18n="@@loadingItems">
-      Loading items…
-    </p>
-  }
-  @if (itemsError()) {
-    <div class="alert" role="alert">
-      <p>{{ itemsError() }}</p>
-      <button type="button" (click)="loadItems()" i18n="@@retryAction">Retry</button>
-    </div>
-  }
-  @if (!loading() && !itemsError()) {
-    <p class="result-count" role="status" aria-live="polite">{{ resultCountLabel() }}</p>
-  }
-
-  @if (!loading() && !itemsError() && items().length === 0) {
-    <div class="empty ui-empty-state">
-      @if (hasAppliedQuery()) {
-        <h2 i18n="@@noMatchingItems">No matching items</h2>
-        <p i18n="@@noMatchingItemsHelp">Items may be hidden by the current search or filters.</p>
-        <div class="empty-actions">
-          @if (appliedSearch) {
-            <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
-          }
-          @if (activeFilterCount()) {
-            <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
-              Clear filters
-            </button>
-          }
-        </div>
-      } @else {
-        <h2>{{ emptyTitle() }}</h2>
-      }
-      @if (!hasAppliedQuery() && (section() === 'collection' || section() === 'duplicate')) {
-        <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
-        <button
-          class="primary"
-          type="button"
-          (click)="showQuickAdd.set(true)"
-          i18n="@@addFirstItem"
-        >
-          Add an item
-        </button>
-      }
-    </div>
-  } @else if (!loading() && !itemsError() && view() === 'table') {
-    <div class="table-wrap desktop-item-table">
-      <table>
-        <thead>
-          <tr>
-            <th i18n="@@itemNameColumn">Name</th>
-            <th i18n="@@colourLabel">Colour</th>
-            <th i18n="@@productionDate">Production date</th>
-            <th i18n="@@manufacturerColumn">Manufacturer</th>
-            <th i18n="@@modelNumber">Model number</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of items(); track item.id) {
+    @if (!loading() && !itemsError() && items().length === 0) {
+      <div class="empty ui-empty-state">
+        @if (hasAppliedQuery()) {
+          <h2 i18n="@@noMatchingItems">No matching items</h2>
+          <p i18n="@@noMatchingItemsHelp">Items may be hidden by the current search or filters.</p>
+          <div class="empty-actions">
+            @if (appliedSearch) {
+              <button type="button" (click)="clearSearch()" i18n="@@clearSearch">
+                Clear search
+              </button>
+            }
+            @if (activeFilterCount()) {
+              <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
+                Clear filters
+              </button>
+            }
+          </div>
+        } @else {
+          <h2>{{ emptyTitle() }}</h2>
+        }
+        @if (!hasAppliedQuery() && (section() === 'collection' || section() === 'duplicate')) {
+          <p i18n="@@emptyItemsBody">Quick Add needs only a name. Details can be added later.</p>
+          <button
+            class="primary"
+            type="button"
+            (click)="showQuickAdd.set(true)"
+            i18n="@@addFirstItem"
+          >
+            Add an item
+          </button>
+        }
+      </div>
+    } @else if (!loading() && !itemsError() && view() === 'table') {
+      <div class="table-wrap desktop-item-table">
+        <table>
+          <thead>
             <tr>
-              <td>
-                @if (section() === 'deleted') {
-                  <strong>{{ item.name }}</strong>
-                } @else {
-                  <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
-                }
-                @if (section() === 'former' || section() === 'archive') {
-                  <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
-                }
-              </td>
-              <td>
+              <th scope="col" i18n="@@itemNameColumn">Name</th>
+              <th scope="col" i18n="@@colourLabel">Colour</th>
+              <th scope="col" i18n="@@productionDate">Production date</th>
+              <th scope="col" i18n="@@manufacturerColumn">Manufacturer</th>
+              <th scope="col" i18n="@@modelNumber">Model number</th>
+              <th scope="col"><span class="sr-only" i18n="@@actionsColumn">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items(); track item.id) {
+              <tr>
+                <td>
+                  @if (section() === 'deleted') {
+                    <strong>{{ item.name }}</strong>
+                  } @else {
+                    <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                  }
+                  @if (section() === 'former' || section() === 'archive') {
+                    <small class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</small>
+                  }
+                </td>
+                <td>
+                  @if (item.colour) {
+                    <span class="colour-value">
+                      <span
+                        class="colour-swatch"
+                        [style.background-color]="colourStyle(item.colour)"
+                        aria-hidden="true"
+                      ></span>
+                      {{ item.colour }}
+                    </span>
+                  } @else {
+                    —
+                  }
+                </td>
+                <td>{{ productionLabel(item) }}</td>
+                <td>{{ item.model_manufacturer || '—' }}</td>
+                <td>{{ item.model_number || item.article_number || '—' }}</td>
+                <td>
+                  <details class="row-actions">
+                    <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
+                    <div>
+                      @switch (section()) {
+                        @case ('collection') {
+                          <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                        }
+                        @case ('duplicate') {
+                          <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                        }
+                        @case ('former') {
+                          <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                            Archive
+                          </button>
+                        }
+                        @case ('archive') {
+                          <button
+                            type="button"
+                            (click)="unarchive(item)"
+                            i18n="@@unarchiveListAction"
+                          >
+                            Unarchive
+                          </button>
+                          <button
+                            class="danger"
+                            type="button"
+                            (click)="softDelete(item)"
+                            i18n="@@delete"
+                          >
+                            Delete
+                          </button>
+                        }
+                        @case ('deleted') {
+                          <button type="button" (click)="restore(item)" i18n="@@restore">
+                            Restore
+                          </button>
+                        }
+                      }
+                    </div>
+                  </details>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="mobile-item-list">
+        @for (item of items(); track item.id) {
+          <article class="mobile-item-row ui-surface">
+            @if (item.primary_thumbnail_url) {
+              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+            } @else {
+              <div
+                class="mobile-photo-placeholder no-photo-placeholder"
+                role="img"
+                aria-label="No photo"
+                i18n-aria-label="@@noPhoto"
+              >
+                <span class="no-photo-icon" aria-hidden="true"></span>
+                <small i18n="@@noPhoto">No photo</small>
+              </div>
+            }
+            <div class="mobile-item-copy">
+              @if (section() === 'deleted') {
+                <strong>{{ item.name }}</strong>
+              } @else {
+                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+              }
+              @if (item.model_manufacturer || item.model_number) {
+                <small>
+                  {{ item.model_manufacturer
+                  }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+                  }}{{ item.model_number }}
+                </small>
+              }
+              <div class="mobile-item-meta">
                 @if (item.colour) {
                   <span class="colour-value">
                     <span
@@ -633,92 +780,76 @@
                     ></span>
                     {{ item.colour }}
                   </span>
-                } @else {
-                  —
                 }
-              </td>
-              <td>{{ productionLabel(item) }}</td>
-              <td>{{ item.model_manufacturer || '—' }}</td>
-              <td>{{ item.model_number || item.article_number || '—' }}</td>
-              <td>
-                <details class="row-actions">
-                  <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
-                    •••
-                  </summary>
-                  <div>
-                    @switch (section()) {
-                      @case ('collection') {
-                        <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                      }
-                      @case ('duplicate') {
-                        <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                      }
-                      @case ('former') {
-                        <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
-                          Archive
-                        </button>
-                      }
-                      @case ('archive') {
-                        <button
-                          type="button"
-                          (click)="unarchive(item)"
-                          i18n="@@unarchiveListAction"
-                        >
-                          Unarchive
-                        </button>
-                        <button
-                          class="danger"
-                          type="button"
-                          (click)="softDelete(item)"
-                          i18n="@@delete"
-                        >
-                          Delete
-                        </button>
-                      }
-                      @case ('deleted') {
-                        <button type="button" (click)="restore(item)" i18n="@@restore">
-                          Restore
-                        </button>
-                      }
-                    }
-                  </div>
-                </details>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-    <div class="mobile-item-list">
-      @for (item of items(); track item.id) {
-        <article class="mobile-item-row ui-surface">
-          @if (item.primary_thumbnail_url) {
-            <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
-          } @else {
-            <div
-              class="mobile-photo-placeholder no-photo-placeholder"
-              role="img"
-              aria-label="No photo"
-              i18n-aria-label="@@noPhoto"
-            >
-              <span class="no-photo-icon" aria-hidden="true"></span>
-              <small i18n="@@noPhoto">No photo</small>
+                @if (item.production_date) {
+                  <span>{{ productionLabel(item) }}</span>
+                }
+                @if (section() === 'former' || section() === 'archive') {
+                  <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>
+                }
+              </div>
             </div>
-          }
-          <div class="mobile-item-copy">
-            @if (section() === 'deleted') {
-              <strong>{{ item.name }}</strong>
+            <details class="row-actions">
+              <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
+              <div>
+                @switch (section()) {
+                  @case ('collection') {
+                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                  }
+                  @case ('duplicate') {
+                    <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                  }
+                  @case ('former') {
+                    <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                      Archive
+                    </button>
+                  }
+                  @case ('archive') {
+                    <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+                      Unarchive
+                    </button>
+                    <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
+                      Delete
+                    </button>
+                  }
+                  @case ('deleted') {
+                    <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+                  }
+                }
+              </div>
+            </details>
+          </article>
+        }
+      </div>
+    } @else if (!loading() && !itemsError()) {
+      <div class="gallery-grid">
+        @for (item of items(); track item.id) {
+          <article class="item-card">
+            @if (item.primary_thumbnail_url) {
+              <a [routerLink]="['/items', item.id]" class="card-photo">
+                <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+              </a>
             } @else {
-              <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+              <div
+                class="photo-placeholder no-photo-placeholder"
+                role="img"
+                aria-label="No photo"
+                i18n-aria-label="@@noPhoto"
+              >
+                <span class="no-photo-icon" aria-hidden="true"></span>
+                <span i18n="@@noPhoto">No photo</span>
+              </div>
             }
-            @if (item.model_manufacturer || item.model_number) {
-              <small>
-                {{ item.model_manufacturer
-                }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
-                }}{{ item.model_number }}
-              </small>
-            }
-            <div class="mobile-item-meta">
+            <h2>
+              @if (section() === 'deleted') {
+                <span class="card-title" [title]="item.name">{{ item.name }}</span>
+              } @else {
+                <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
+                  item.name
+                }}</a>
+              }
+            </h2>
+            <div class="card-metadata">
               @if (item.colour) {
                 <span class="colour-value">
                   <span
@@ -733,136 +864,54 @@
                 <span>{{ productionLabel(item) }}</span>
               }
               @if (section() === 'former' || section() === 'archive') {
-                <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>
+                <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
               }
             </div>
-          </div>
-          <details class="row-actions">
-            <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
-              •••
-            </summary>
-            <div>
-              @switch (section()) {
-                @case ('collection') {
+            @if (item.model_manufacturer || item.model_number) {
+              <p class="card-identity">
+                {{ item.model_manufacturer
+                }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+                }}{{ item.model_number }}
+              </p>
+            }
+            <details class="card-actions row-actions">
+              <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
+              <div>
+                @if (section() === 'collection' || section() === 'duplicate') {
                   <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                }
-                @case ('duplicate') {
-                  <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                }
-                @case ('former') {
-                  <button type="button" (click)="archive(item)" i18n="@@archiveTableAction">
+                } @else if (section() === 'former') {
+                  <button type="button" (click)="archive(item)" i18n="@@archiveAction">
                     Archive
                   </button>
-                }
-                @case ('archive') {
+                } @else if (section() === 'archive') {
                   <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
                     Unarchive
                   </button>
                   <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
                     Delete
                   </button>
-                }
-                @case ('deleted') {
+                } @else {
                   <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
                 }
-              }
-            </div>
-          </details>
-        </article>
-      }
-    </div>
-  } @else if (!loading() && !itemsError()) {
-    <div class="gallery-grid">
-      @for (item of items(); track item.id) {
-        <article class="item-card">
-          @if (item.primary_thumbnail_url) {
-            <a [routerLink]="['/items', item.id]" class="card-photo">
-              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
-            </a>
-          } @else {
-            <div
-              class="photo-placeholder no-photo-placeholder"
-              role="img"
-              aria-label="No photo"
-              i18n-aria-label="@@noPhoto"
-            >
-              <span class="no-photo-icon" aria-hidden="true"></span>
-              <span i18n="@@noPhoto">No photo</span>
-            </div>
-          }
-          <h2>
-            @if (section() === 'deleted') {
-              <span class="card-title" [title]="item.name">{{ item.name }}</span>
-            } @else {
-              <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
-                item.name
-              }}</a>
-            }
-          </h2>
-          <div class="card-metadata">
-            @if (item.colour) {
-              <span class="colour-value">
-                <span
-                  class="colour-swatch"
-                  [style.background-color]="colourStyle(item.colour)"
-                  aria-hidden="true"
-                ></span>
-                {{ item.colour }}
-              </span>
-            }
-            @if (item.production_date) {
-              <span>{{ productionLabel(item) }}</span>
-            }
-            @if (section() === 'former' || section() === 'archive') {
-              <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
-            }
-          </div>
-          @if (item.model_manufacturer || item.model_number) {
-            <p class="card-identity">
-              {{ item.model_manufacturer
-              }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
-              }}{{ item.model_number }}
-            </p>
-          }
-          <details class="card-actions row-actions">
-            <summary aria-label="More item actions" i18n-aria-label="@@moreItemActions">
-              •••
-            </summary>
-            <div>
-              @if (section() === 'collection' || section() === 'duplicate') {
-                <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-              } @else if (section() === 'former') {
-                <button type="button" (click)="archive(item)" i18n="@@archiveAction">
-                  Archive
-                </button>
-              } @else if (section() === 'archive') {
-                <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
-                  Unarchive
-                </button>
-                <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
-                  Delete
-                </button>
-              } @else {
-                <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
-              }
-            </div>
-          </details>
-        </article>
-      }
-    </div>
-  }
+              </div>
+            </details>
+          </article>
+        }
+      </div>
+    }
 
-  @if (total() > 24) {
-    <nav class="pagination" aria-label="Pagination" i18n-aria-label="@@pagination">
-      <button type="button" (click)="previous()" [disabled]="page() === 1" i18n="@@previous">
-        Previous
-      </button>
-      <span>{{ page() }}</span>
-      <button type="button" (click)="next()" [disabled]="page() * 24 >= total()" i18n="@@next">
-        Next
-      </button>
-    </nav>
-  }
+    @if (total() > 24) {
+      <nav class="pagination" aria-label="Pagination" i18n-aria-label="@@pagination">
+        <button type="button" (click)="previous()" [disabled]="page() === 1" i18n="@@previous">
+          Previous
+        </button>
+        <span>{{ page() }}</span>
+        <button type="button" (click)="next()" [disabled]="page() * 24 >= total()" i18n="@@next">
+          Next
+        </button>
+      </nav>
+    }
+  </section>
 </section>
 
 @if (showQuickAdd()) {

@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const origin = englishOrigin;
@@ -171,6 +173,7 @@ function exportJob(status: 'queued' | 'running' | 'ready' | 'failed' | 'expired'
 }
 
 async function mockSession(page: Page, base = origin, locale = 'en'): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase6-csrf', url: base }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),

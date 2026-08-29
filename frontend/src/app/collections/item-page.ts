@@ -714,6 +714,40 @@ export class ItemPage implements OnInit, OnDestroy {
     return labels[value];
   }
 
+  protected photoTypeControlLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@photoTypeContext:Photo ${index}:PHOTO_INDEX: type`;
+  }
+
+  protected movePhotoLeftLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@movePhotoLeftContext:Move photo ${index}:PHOTO_INDEX: left`;
+  }
+
+  protected movePhotoRightLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@movePhotoRightContext:Move photo ${index}:PHOTO_INDEX: right`;
+  }
+
+  protected makePhotoPrimaryLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@makePhotoPrimaryContext:Make photo ${index}:PHOTO_INDEX: primary`;
+  }
+
+  protected retryPhotoFinalizationLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@retryPhotoContext:Retry finalization for photo ${index}:PHOTO_INDEX:`;
+  }
+
+  protected deletePhotoLabel(row: ItemMedia): string {
+    const index = this.photoIndex(row);
+    return $localize`:@@deletePhotoContext:Delete photo ${index}:PHOTO_INDEX:`;
+  }
+
+  private photoIndex(row: ItemMedia): number {
+    return Math.max(1, this.media().findIndex((candidate) => candidate.id === row.id) + 1);
+  }
+
   protected mediaStatusLabel(row: ItemMedia): string {
     if (row.processing_status === 'failed') {
       const failures: Record<string, string> = {
@@ -989,7 +1023,7 @@ export class ItemPage implements OnInit, OnDestroy {
   }
 
   protected removeTagLabel(tag: TagSummary): string {
-    return $localize`:@@removeNamedTag:Remove ${tag.name}:TAG_NAME:`;
+    return $localize`:@@removeNamedTag:Remove tag ${tag.name}:TAG_NAME:`;
   }
 
   protected cancelTagEdit(): void {

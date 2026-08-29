@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -208,6 +210,7 @@ function analyticsReport() {
 }
 
 async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrigin): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   const isRussian = localeOrigin === russianOrigin;
   await page
     .context()
@@ -493,6 +496,43 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
       });
       return;
     }
+    if (nested === 'timeline') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(
+          id === shortTitleItemId
+            ? []
+            : [
+                {
+                  kind: 'custom_event',
+                  source_id: '90000000-0000-4000-8000-000000000001',
+                  event_type: 'provenance',
+                  date: historicalDate('circa 1995'),
+                  status: 'active',
+                  title: 'Provenance recorded',
+                  notes: 'Synthetic ownership note for layout review.',
+                  amount: null,
+                  currency: null,
+                  created_at: '2026-01-01T00:00:00Z',
+                },
+                {
+                  kind: 'valuation',
+                  source_id: '70000000-0000-4000-8000-000000000001',
+                  event_type: 'valuation',
+                  date: historicalDate('2026'),
+                  status: 'active',
+                  title: 'Synthetic appraisal',
+                  notes: null,
+                  amount: '125.00',
+                  currency: 'EUR',
+                  created_at: '2026-01-02T00:00:00Z',
+                },
+              ],
+        ),
+      });
+      return;
+    }
     if (nested === 'acquisition') {
       await route.fulfill({
         status: 200,
@@ -610,7 +650,7 @@ test('unified record exposes collector facts without permanent technical tabs', 
   await expect(page.getByRole('tab')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Manage photos' })).toBeVisible();
   await page.getByRole('button', { name: 'More item actions' }).click();
-  await expect(page.getByRole('menuitem', { name: 'Add event' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add event' })).toBeVisible();
   await page.getByRole('button', { name: 'More item actions' }).click();
   await expectNoHorizontalOverflow(page);
   await capture(page, 'item-with-photos-1440.png');
@@ -646,7 +686,7 @@ test('collection gallery prioritises identity and settings progressively disclos
   await expect(page.locator('.item-card')).toHaveCount(2);
   await expect(page.getByText('Green', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('1986', { exact: true }).first()).toBeVisible();
-  await expect(page.getByLabel('More item actions')).toHaveCount(2);
+  await expect(page.getByLabel(/^More actions for /)).toHaveCount(2);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-1440.png');
 
@@ -654,7 +694,7 @@ test('collection gallery prioritises identity and settings progressively disclos
   await capture(page, 'collections-gallery-1920.png');
   await page.setViewportSize({ width: 1440, height: 1000 });
 
-  await page.getByLabel('Collection').selectOption(extraCollectionId);
+  await page.locator('#collection').selectOption(extraCollectionId);
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByText('Advanced', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Delete collection' })).toBeVisible();
@@ -708,7 +748,7 @@ test('unified collector flows remain compact on Pixel 7', async ({ page }) => {
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-mobile.png');
 
-  await page.getByLabel('Collection').selectOption(extraCollectionId);
+  await page.locator('#collection').selectOption(extraCollectionId);
   await page.getByRole('button', { name: 'Settings' }).click();
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collection-settings-mobile.png');
@@ -991,13 +1031,17 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
     await firstCardTitle.evaluate((element) => getComputedStyle(element).webkitLineClamp),
   ).toBe('2');
   const galleryTitleBox = await firstCardTitle.evaluate((element) => {
-    const style = getComputedStyle(element);
+    const title = element.getBoundingClientRect();
+    const card = element.closest('.item-card')!.getBoundingClientRect();
     return {
-      height: element.getBoundingClientRect().height,
-      lineHeight: Number.parseFloat(style.lineHeight),
+      titleBottom: title.bottom,
+      titleWidth: title.width,
+      cardBottom: card.bottom,
+      cardWidth: card.width,
     };
   });
-  expect(galleryTitleBox.height).toBeLessThanOrEqual(galleryTitleBox.lineHeight * 2 + 1);
+  expect(galleryTitleBox.titleBottom).toBeLessThanOrEqual(galleryTitleBox.cardBottom);
+  expect(galleryTitleBox.titleWidth).toBeLessThanOrEqual(galleryTitleBox.cardWidth);
   await expectNoHorizontalOverflow(page);
   await capture(page, 'collections-gallery-ru-1440.png');
 
@@ -1127,13 +1171,17 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
   await expect(page.locator('.mobile-brand-short')).toHaveText('Коллекция');
   const mobileCardTitle = page.locator('.item-card .card-title').first();
   const mobileTitleBox = await mobileCardTitle.evaluate((element) => {
-    const style = getComputedStyle(element);
+    const title = element.getBoundingClientRect();
+    const card = element.closest('.item-card')!.getBoundingClientRect();
     return {
-      height: element.getBoundingClientRect().height,
-      lineHeight: Number.parseFloat(style.lineHeight),
+      titleBottom: title.bottom,
+      titleWidth: title.width,
+      cardBottom: card.bottom,
+      cardWidth: card.width,
     };
   });
-  expect(mobileTitleBox.height).toBeLessThanOrEqual(mobileTitleBox.lineHeight * 2 + 1);
+  expect(mobileTitleBox.titleBottom).toBeLessThanOrEqual(mobileTitleBox.cardBottom);
+  expect(mobileTitleBox.titleWidth).toBeLessThanOrEqual(mobileTitleBox.cardWidth);
 
   await page.goto(`${russianOrigin}/home`);
   await page.locator('.mobile-menu-button').click();

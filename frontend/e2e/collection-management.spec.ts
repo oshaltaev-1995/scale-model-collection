@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const defaultId = '22222222-2222-4222-8222-222222222222';
@@ -41,6 +43,7 @@ function collection(
 }
 
 async function mockCollectionManagement(page: Page, origin: string): Promise<MockCollection[]> {
+  await mockSharedAuthenticatedApis(page);
   const russian = origin === russianOrigin;
   const rows = [
     collection(
@@ -197,7 +200,9 @@ test('desktop Collection management completes create, edit, default, archive, re
   await page.getByLabel('Collection name').fill('Electric tram models');
   await page.getByLabel('Description').fill('');
   await page.getByRole('button', { name: 'Save collection' }).click();
-  await expect(page.getByRole('status')).toContainText('Collection details saved.');
+  await expect(page.locator('.workspace > [role="status"]')).toContainText(
+    'Collection details saved.',
+  );
   expect(rows.find((row) => row.id === createdId)).toMatchObject({
     name: 'Electric tram models',
     description: null,

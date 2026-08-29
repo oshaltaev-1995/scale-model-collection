@@ -55,6 +55,7 @@
   --smc-private-surface: #f4ead2;
   --smc-private-border: #dbc18d;
   --smc-focus: var(--smc-brass-hover);
+  --smc-focus-edge: var(--smc-walnut);
   --smc-radius-sm: 0.45rem;
   --smc-radius-md: 0.7rem;
   --smc-radius-lg: 0.95rem;
@@ -105,6 +106,24 @@ a {
   overflow: hidden;
   position: absolute;
   width: 1px;
+}
+
+.skip-link {
+  background: var(--smc-paper-raised);
+  border: 2px solid var(--smc-focus-edge);
+  border-radius: var(--smc-radius-sm);
+  color: var(--smc-graphite);
+  font-weight: 800;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  position: fixed;
+  top: 0.75rem;
+  transform: translateY(-200%);
+  z-index: 100;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 .ui-eyebrow {
@@ -178,9 +197,11 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--smc-focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--smc-focus-edge);
 }
 
 button,
@@ -268,6 +289,58 @@ app-wishlist-page .wishlist-card:hover {
   border-color: var(--smc-brass);
   box-shadow: 0 0.9rem 2rem rgb(36 35 33 / 10%);
   transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  app-collections-page .item-card:hover,
+  app-home-page .result:hover,
+  app-wishlist-page .wishlist-card:hover,
+  app-collections-page .card-photo:hover img,
+  app-auth-page button:hover:not(:disabled) {
+    transform: none !important;
+  }
+
+  app-transfers-page .spinner {
+    animation: none !important;
+  }
+}
+
+.wishlist-workspace {
+  .alert {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .operation-status {
+    color: var(--smc-muted);
+    margin: 0;
+  }
+
+  .dialog-error {
+    background: #fff3d8;
+    border: 1px solid #e6aaa5;
+    border-radius: 0.5rem;
+    color: #7b211b;
+    margin: 0.75rem 0;
+    padding: 0.75rem;
+  }
+
+  .dialog-fields {
+    border: 0;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
 }
 
 app-item-page input,

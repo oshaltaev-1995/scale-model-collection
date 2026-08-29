@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionService, CollectionSummary, WishlistItem } from '../core/collection.service';
@@ -56,10 +56,20 @@ const wishlistItem: WishlistItem = {
 };
 
 interface WishlistHarness {
+  name: string;
   targetCollectionId: string;
+  dialogError: () => string;
+  dialogPending: () => boolean;
+  items: () => WishlistItem[];
+  listError: () => string;
+  loading: () => boolean;
+  showForm: () => boolean;
   unavailableTargetReset: () => boolean;
   edit(item: WishlistItem): void;
+  load(): void;
+  newItem(): void;
   save(): void;
+  startConversion(item: WishlistItem): void;
 }
 
 describe('WishlistPage collection targets', () => {
@@ -105,5 +115,75 @@ describe('WishlistPage collection targets', () => {
       'wish-a',
       expect.objectContaining({ target_collection_id: null }),
     );
+  });
+
+  it('names the editor dialog and keeps failed drafts visible inside it', () => {
+    const save = new Subject<WishlistItem>();
+    api.createWishlist.mockReturnValue(save);
+    page.newItem();
+    page.name = 'Draft trolleybus';
+    fixture.detectChanges();
+
+    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    const titleId = dialog.getAttribute('aria-labelledby');
+    expect(titleId).toBe('wishlist-form-title');
+    expect(fixture.nativeElement.querySelector(`#${titleId}`)?.textContent).toContain(
+      'Add to Wishlist',
+    );
+
+    page.save();
+    page.save();
+    expect(api.createWishlist).toHaveBeenCalledTimes(1);
+    expect(page.dialogPending()).toBe(true);
+    save.error(new Error('offline'));
+    fixture.detectChanges();
+
+    expect(page.showForm()).toBe(true);
+    expect(page.name).toBe('Draft trolleybus');
+    expect(page.dialogError()).toContain('Could not save');
+    expect(dialog.querySelector('[role="alert"]')?.textContent).toContain('Could not save');
+  });
+
+  it('gives the conversion dialog a mode-correct accessible name', () => {
+    page.startConversion({ ...wishlistItem, target_collection_id: 'default' });
+    fixture.detectChanges();
+
+    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog.getAttribute('aria-labelledby')).toBe('wishlist-conversion-title');
+    expect(fixture.nativeElement.querySelector('#wishlist-conversion-title').textContent).toContain(
+      'Convert to owned item: Wanted tram',
+    );
+  });
+
+  it('cancels stale Wishlist requests and separates loading, failure, and empty states', () => {
+    const stale = new Subject<{
+      items: WishlistItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    const current = new Subject<{
+      items: WishlistItem[];
+      page: number;
+      page_size: number;
+      total: number;
+    }>();
+    api.listWishlist.mockReturnValueOnce(stale).mockReturnValueOnce(current);
+
+    page.load();
+    page.load();
+    fixture.detectChanges();
+    expect(page.loading()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Loading Wishlist');
+
+    stale.next({ items: [wishlistItem], page: 1, page_size: 24, total: 1 });
+    expect(page.items()).toEqual([]);
+    current.error(new Error('offline'));
+    fixture.detectChanges();
+
+    expect(page.loading()).toBe(false);
+    expect(page.listError()).toContain('Could not load Wishlist');
+    expect(fixture.nativeElement.textContent).not.toContain('No Wishlist items in this view');
+    expect(fixture.nativeElement.textContent).toContain('Retry');
   });
 });

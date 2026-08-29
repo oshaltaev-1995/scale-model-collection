@@ -1,0 +1,92 @@
+import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { vi } from 'vitest';
+
+import { API_BASE_URL } from './api-base-url';
+import { authSessionInterceptor } from './auth-session.interceptor';
+import { AuthService, AuthUser } from './auth.service';
+
+const user: AuthUser = {
+  id: 'owner-a',
+  email: 'collector@example.test',
+  preferred_locale: 'en',
+  preferred_currency: 'EUR',
+  status: 'active',
+  default_collection_id: 'collection-a',
+  default_collection_name: 'My Collection',
+};
+
+describe('authSessionInterceptor', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('expires an authenticated private request but leaves login failures local', () => {
+    const expireSession = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([authSessionInterceptor])),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { expireSession } },
+      ],
+    });
+    const http = TestBed.inject(HttpClient);
+    const controller = TestBed.inject(HttpTestingController);
+
+    http.get('/api/v1/collections').subscribe({ error: () => undefined });
+    controller
+      .expectOne('/api/v1/collections')
+      .flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(expireSession).toHaveBeenCalledTimes(1);
+
+    http.post('/api/v1/auth/login', {}).subscribe({ error: () => undefined });
+    controller
+      .expectOne('/api/v1/auth/login')
+      .flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(expireSession).toHaveBeenCalledTimes(1);
+    controller.verify();
+  });
+});
+
+describe('AuthService session expiry', () => {
+  it('clears the shell and coalesces simultaneous expiry navigation', async () => {
+    const navigate = vi.fn(() => Promise.resolve(true));
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Router, useValue: { navigate, url: '/collections' } },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    const auth = TestBed.inject(AuthService);
+    auth.user.set(user);
+
+    auth.expireSession();
+    auth.expireSession();
+    await Promise.resolve();
+
+    expect(auth.user()).toBeNull();
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith(['/login']);
+  });
+
+  it('redirects an expired hard-loaded private route even before a user is published', async () => {
+    const navigate = vi.fn(() => Promise.resolve(true));
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Router, useValue: { navigate, url: '/items/item-a' } },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    const auth = TestBed.inject(AuthService);
+
+    auth.expireSession();
+    await Promise.resolve();
+
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith(['/login']);
+  });
+});

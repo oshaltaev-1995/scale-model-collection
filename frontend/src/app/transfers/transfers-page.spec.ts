@@ -70,6 +70,8 @@ function exportJob(id: string, status: ExportJob['status']): ExportJob {
 interface TransfersHarness {
   activeImport: () => ImportJob | null;
   error: () => string;
+  importsLoading: () => boolean;
+  importsLoadError: () => boolean;
   columnMappings: {
     (): { column: number; header: string; target: string }[];
     set(value: { column: number; header: string; target: string }[]): void;
@@ -82,6 +84,15 @@ interface TransfersHarness {
   openImport(job: ImportJob): void;
   closeImport(): void;
   reloadExports(): void;
+  reloadImports(): void;
+  importStepState(
+    job: ImportJob,
+    step: 'uploaded' | 'mapped' | 'previewed' | 'applied',
+  ): 'completed' | 'current' | 'pending';
+  importStepStateLabel(
+    job: ImportJob,
+    step: 'uploaded' | 'mapped' | 'previewed' | 'applied',
+  ): string;
   issueLabel(code: string): string;
   errorLabel(code: string): string;
   formatDateTime(value: string | null): string;
@@ -280,6 +291,38 @@ describe('TransfersPage import state', () => {
     expect(page.exportsLoadError()).toBe(false);
     expect(page.exportsLoading()).toBe(false);
     expect(transfers.listExports).toHaveBeenCalledTimes(2);
+  });
+
+  it('distinguishes import loading, failure, retry, and genuine empty history', () => {
+    const pending = new Subject<ImportJob[]>();
+    transfers.listImports.mockReturnValueOnce(pending.asObservable()).mockReturnValueOnce(of([]));
+
+    fixture.detectChanges();
+    expect(page.importsLoading()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Loading import history…');
+    expect(fixture.nativeElement.textContent).not.toContain('No import jobs yet.');
+
+    pending.error(new Error('offline'));
+    fixture.detectChanges();
+    expect(page.importsLoadError()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Could not load import history.');
+
+    page.reloadImports();
+    fixture.detectChanges();
+    expect(page.importsLoading()).toBe(false);
+    expect(page.importsLoadError()).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('No import jobs yet.');
+  });
+
+  it('exposes explicit completed, current, and pending import step states', () => {
+    const job = importJob('mapped-job', 'mapping_required');
+    job.mapping_revision = 1;
+
+    expect(page.importStepState(job, 'uploaded')).toBe('completed');
+    expect(page.importStepState(job, 'mapped')).toBe('completed');
+    expect(page.importStepState(job, 'previewed')).toBe('current');
+    expect(page.importStepState(job, 'applied')).toBe('pending');
+    expect(page.importStepStateLabel(job, 'previewed')).toBe('current step');
   });
 
   it('resumes polling for a reopened active export and settles authoritatively', async () => {

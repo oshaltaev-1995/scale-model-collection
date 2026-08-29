@@ -264,6 +264,35 @@ export class CollectionsPage implements OnInit, OnDestroy {
     });
   }
 
+  protected activeStateTabId(): string {
+    return `state-tab-${this.section()}`;
+  }
+
+  protected categoryNameLabel(name: string): string {
+    return $localize`:@@categoryNameContext:Category name: ${name}:CATEGORY_NAME:`;
+  }
+
+  protected characteristicNameLabel(name: string): string {
+    return $localize`:@@characteristicNameContext:Characteristic name: ${name}:CHARACTERISTIC_NAME:`;
+  }
+
+  protected categorySortOrderLabel(name: string): string {
+    return $localize`:@@categorySortOrderContext:Sort order for category ${name}:CATEGORY_NAME:`;
+  }
+
+  protected characteristicSortOrderLabel(name: string): string {
+    return $localize`:@@characteristicSortOrderContext:Sort order for characteristic ${name}:CHARACTERISTIC_NAME:`;
+  }
+
+  protected categoryActionLabel(category: Category): string {
+    const action = this.categoryAction(category);
+    return $localize`:@@categoryActionContext:${action}:ACTION: category ${category.name}:CATEGORY_NAME:`;
+  }
+
+  protected moreItemActionsLabel(itemName: string): string {
+    return $localize`:@@moreItemActionsContext:More actions for ${itemName}:ITEM_NAME:`;
+  }
+
   protected loadItems(): void {
     if (!this.selectedId()) return;
     const requestGeneration = ++this.itemRequestGeneration;

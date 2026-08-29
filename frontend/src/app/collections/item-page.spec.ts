@@ -574,6 +574,7 @@ interface EditorHarness {
   saveTags(): void;
   cancelTagEdit(): void;
   createTag(): void;
+  removeTagLabel(tag: { id: string; name: string }): string;
   move(): void;
 }
 
@@ -628,6 +629,33 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.querySelector('.collector-record')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('[role="tablist"]')).toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('Article number');
+  });
+
+  it('uses truthful disclosure semantics and contextual Tag and photo action names', async () => {
+    const { fixture } = await render();
+    const more = fixture.nativeElement.querySelector(
+      'button[aria-controls="item-action-disclosure"]',
+    ) as HTMLButtonElement;
+    more.click();
+    fixture.detectChanges();
+    expect(more.getAttribute('aria-expanded')).toBe('true');
+    expect(fixture.nativeElement.querySelector('[role="menu"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="menuitem"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#item-action-disclosure button')).not.toBeNull();
+
+    click(fixture, 'Edit');
+    expect(editor(fixture).removeTagLabel({ id: 'tag-a', name: 'Favourite' })).toBe(
+      'Remove tag Favourite',
+    );
+
+    click(fixture, 'Cancel');
+    click(fixture, 'Manage photos');
+    expect(
+      fixture.nativeElement.querySelector('button[aria-label="Delete photo 1"]'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('button[aria-label="Move photo 2 left"]'),
+    ).not.toBeNull();
   });
 
   it('opens explicit Edit mode, keeps advanced fields collapsed, and cancels without persistence', async () => {
@@ -970,7 +998,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(api.setPrimaryMedia).toHaveBeenCalledWith('media-b');
     vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
     (
-      fixture.nativeElement.querySelector('button[aria-label="Delete photo"]') as HTMLButtonElement
+      fixture.nativeElement.querySelector('button[aria-label^="Delete photo"]') as HTMLButtonElement
     ).click();
     fixture.detectChanges();
     expect(api.deleteMedia).toHaveBeenCalledWith('media-a');
@@ -1186,7 +1214,9 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       'corrupt',
     );
     expect(fixture.nativeElement.querySelector('input[type="file"]').disabled).toBe(false);
-    expect(fixture.nativeElement.querySelector('button[aria-label="Delete photo"]')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('button[aria-label^="Delete photo"]'),
+    ).not.toBeNull();
   });
 
   it('renders successful upload status and resets the native input for same-file reuse', async () => {

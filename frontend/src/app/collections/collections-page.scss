@@ -6,6 +6,11 @@ app-collections-page {
     gap: 1.25rem;
     width: 100%;
   }
+  .state-panel {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
   .workspace-header,
   .toolbar,
   .role-tabs,

@@ -51,6 +51,8 @@ function searchPage(
 }
 
 interface HomeHarness {
+  collectionsLoading: () => boolean;
+  collectionsError: () => string;
   results: () => PersonalSearchResult[];
   searchLoading: () => boolean;
   searchError: () => string;
@@ -67,6 +69,7 @@ interface HomeHarness {
   clearTagFilters(): void;
   previousSearchPage(): void;
   nextSearchPage(): void;
+  loadCollections(): void;
 }
 
 describe('HomePage personal search', () => {
@@ -199,5 +202,30 @@ describe('HomePage personal search', () => {
     expect(page.searchError()).toBe('');
     expect(fixture.nativeElement.textContent).toContain('No matching items in your collections.');
     expect(fixture.nativeElement.textContent).toContain('Results: 0');
+  });
+
+  it('does not present the default Collection count before loading settles and offers Retry', () => {
+    const pending = new Subject<CollectionSummary[]>();
+    api.listCollections.mockReturnValueOnce(pending.asObservable());
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    page = fixture.componentInstance as unknown as HomeHarness;
+    fixture.detectChanges();
+
+    expect(page.collectionsLoading()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Loading default collection…');
+    expect(fixture.nativeElement.textContent).not.toContain('Collection: 13');
+
+    api.listCollections.mockReturnValueOnce(of([defaultCollection]));
+    pending.error(new Error('offline'));
+    fixture.detectChanges();
+    expect(page.collectionsError()).toBe('Could not load collections.');
+    expect(
+      fixture.nativeElement.querySelector('.collection-summary [role="alert"]'),
+    ).not.toBeNull();
+
+    page.loadCollections();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Collection: 13');
   });
 });

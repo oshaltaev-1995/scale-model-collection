@@ -27,6 +27,7 @@ export class AuthService {
   readonly user = signal<AuthUser | null>(null);
   readonly initialized = signal(false);
   private initialization: Observable<AuthUser | null> | null = null;
+  private sessionExpiryPending = false;
 
   initialize(): void {
     this.ensureInitialized().subscribe();
@@ -115,6 +116,23 @@ export class AuthService {
         void this.router.navigate(['/login']);
       }),
     );
+  }
+
+  expireSession(): void {
+    if (this.sessionExpiryPending) return;
+    const routePath = this.router.url.split(/[?#]/u, 1)[0];
+    if (
+      !this.user() &&
+      ['/', '/login', '/register', '/verify-email', '/forgot-password', '/reset-password'].includes(
+        routePath,
+      )
+    )
+      return;
+    this.sessionExpiryPending = true;
+    this.user.set(null);
+    void this.router.navigate(['/login']).finally(() => {
+      this.sessionExpiryPending = false;
+    });
   }
 
   handleError(error: unknown): string {

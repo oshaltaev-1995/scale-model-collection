@@ -237,9 +237,9 @@ test('a late response from a previous Collection cannot replace the selected Col
 
   await page.goto(`${englishOrigin}/collections`);
   await expect(page.getByText('Current main item')).toBeVisible();
-  await page.getByLabel('Collection').selectOption(secondCollectionId);
+  await page.locator('#collection').selectOption(secondCollectionId);
   await secondStarted;
-  await page.getByLabel('Collection').selectOption(defaultCollectionId);
+  await page.locator('#collection').selectOption(defaultCollectionId);
   await expect(page.getByText('Current main item')).toBeVisible();
   releaseSecond();
   await expect(page.getByText('Late second item')).toBeHidden();

@@ -119,6 +119,8 @@ interface PageHarness {
   deleteCollection(): void;
   toggleSettings(): void;
   cancelCollectionEdit(): void;
+  categoryNameLabel(name: string): string;
+  characteristicNameLabel(name: string): string;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -493,6 +495,62 @@ describe('CollectionsPage collection management', () => {
     pending.complete();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Loading collections…');
+  });
+
+  it('labels advanced Collection controls and exposes a complete roving tab pattern', () => {
+    api.listCategories.mockReturnValue(
+      of([
+        {
+          id: 'category-a',
+          collection_id: 'default',
+          name: 'Rail vehicles',
+          sort_order: 0,
+          is_active: true,
+        },
+      ]),
+    );
+    api.listDefinitions.mockReturnValue(
+      of([
+        {
+          id: 'definition-a',
+          collection_id: 'default',
+          name: 'Depot',
+          value_type: 'text',
+          options: null,
+          sort_order: 0,
+          is_active: true,
+        },
+      ]),
+    );
+    fixture.destroy();
+    fixture = TestBed.createComponent(CollectionsPage);
+    page = fixture.componentInstance as unknown as PageHarness;
+    fixture.detectChanges();
+    page.toggleSettings();
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('#new-category-name').labels[0].textContent,
+    ).toContain('New category name');
+    expect(
+      fixture.nativeElement.querySelector('#new-characteristic-name').labels[0].textContent,
+    ).toContain('Characteristic name');
+    expect(
+      fixture.nativeElement.querySelector('#new-characteristic-type').labels[0].textContent,
+    ).toContain('Characteristic type');
+    expect(page.categoryNameLabel('Rail vehicles')).toContain('Rail vehicles');
+    expect(page.characteristicNameLabel('Depot')).toContain('Depot');
+
+    const tabs = [...fixture.nativeElement.querySelectorAll('[role="tab"]')] as HTMLElement[];
+    expect(tabs.filter((tab) => tab.getAttribute('tabindex') === '0')).toHaveLength(1);
+    expect(tabs.filter((tab) => tab.getAttribute('aria-selected') === 'true')).toHaveLength(1);
+    const panel = fixture.nativeElement.querySelector('[role="tabpanel"]') as HTMLElement;
+    expect(panel.getAttribute('aria-labelledby')).toBe(tabs[0].id);
+
+    page.chooseSection('duplicate');
+    fixture.detectChanges();
+    expect(panel.getAttribute('aria-labelledby')).toBe('state-tab-duplicate');
+    expect(tabs[1].getAttribute('tabindex')).toBe('0');
   });
 
   it('applies search and filter drafts on page one with typed brand, series, and lifecycle state', () => {

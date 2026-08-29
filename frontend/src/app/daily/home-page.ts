@@ -22,6 +22,8 @@ export class HomePage implements OnInit, OnDestroy {
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
+  protected readonly collectionsLoading = signal(true);
+  protected readonly collectionsError = signal('');
   protected readonly results = signal<PersonalSearchResult[]>([]);
   protected readonly tags = signal<TagResponse[]>([]);
   protected readonly tagsLoading = signal(true);
@@ -38,19 +40,32 @@ export class HomePage implements OnInit, OnDestroy {
   protected appliedTagIds: string[] = [];
 
   ngOnInit(): void {
-    this.api.listCollections().subscribe({
-      next: (rows) => {
-        this.collections.set(rows);
-        if (!actualDefaultCollection(rows)) {
-          this.error.set(
-            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
-          );
-        }
-      },
-      error: () => this.error.set($localize`:@@dailyCollectionsError:Could not load collections.`),
-    });
+    this.loadCollections();
     this.loadTags();
     this.loadSearch();
+  }
+
+  protected loadCollections(): void {
+    this.collectionsLoading.set(true);
+    this.collectionsError.set('');
+    this.error.set('');
+    this.api
+      .listCollections()
+      .pipe(finalize(() => this.collectionsLoading.set(false)))
+      .subscribe({
+        next: (rows) => {
+          this.collections.set(rows);
+          if (!actualDefaultCollection(rows)) {
+            this.error.set(
+              $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+            );
+          }
+        },
+        error: () =>
+          this.collectionsError.set(
+            $localize`:@@dailyCollectionsError:Could not load collections.`,
+          ),
+      });
   }
 
   ngOnDestroy(): void {

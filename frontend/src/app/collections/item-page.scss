@@ -134,6 +134,10 @@ app-item-page {
     font-size: inherit;
   }
 
+  .media-placeholder strong {
+    color: var(--smc-ink);
+  }
+
   .media-load-fallback {
     gap: 0.75rem;
     padding: 1rem;
@@ -877,8 +881,8 @@ app-item-page {
   }
   .tag-chip button {
     border-radius: 999px;
-    min-height: 2.25rem;
-    min-width: 2.25rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
     padding: 0;
   }
   .tag-choice-list label {

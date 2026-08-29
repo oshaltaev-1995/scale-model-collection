@@ -1,3 +1,10 @@
+<a
+  class="skip-link"
+  href="#main-content"
+  (click)="focusMainContent($event)"
+  i18n="@@skipToMainContent"
+  >Skip to main content</a
+>
 @if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
@@ -123,6 +130,7 @@
           <a
             routerLink="/home"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navHome"
             >Home</a
@@ -130,6 +138,7 @@
           <a
             routerLink="/collections"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navCollections"
             >Collections</a
@@ -137,6 +146,7 @@
           <a
             routerLink="/wishlist"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navWishlist"
             >Wishlist</a
@@ -144,6 +154,7 @@
           <a
             routerLink="/analytics"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navAnalytics"
             >Analytics</a
@@ -151,6 +162,7 @@
           <a
             routerLink="/transfers"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navTransfers"
             >Import & export</a
@@ -158,6 +170,7 @@
           <a
             routerLink="/account"
             routerLinkActive="active"
+            ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
             i18n="@@navAccount"
             >Account</a
@@ -189,7 +202,7 @@
         </div>
       </aside>
     }
-    <main><router-outlet /></main>
+    <main id="main-content" tabindex="-1"><router-outlet /></main>
   </div>
 } @else {
   <header class="site-header">
@@ -223,5 +236,5 @@
       >
     </nav>
   </header>
-  <main><router-outlet /></main>
+  <main id="main-content" tabindex="-1"><router-outlet /></main>
 }

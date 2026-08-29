@@ -88,6 +88,9 @@ name. The locale chooser at `/` prefers an authenticated account preference, the
 `smc-locale` cookie, then the browser language, with EN as the final fallback. Playwright uses the same
 locale paths on its dedicated loopback origin `http://127.0.0.1:14300`, never reuses the manual
 app on `4200`, and points unmocked API requests at the isolated automation backend on `18100`.
+The normal Playwright gate also includes a bounded `@axe-core/playwright` smoke for serious and
+critical findings on the principal Collection Core surfaces; it supplements, rather than replaces,
+keyboard, responsive, and manual accessibility review.
 
 Isolation-focused commands:
 

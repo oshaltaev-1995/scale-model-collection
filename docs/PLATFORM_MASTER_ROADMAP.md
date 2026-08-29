@@ -340,6 +340,16 @@ the frozen Cabinet visual system remain unchanged. See `PLATFORM_P2_12_PERSONAL_
 Validate existing responsive and accessible behavior at representative phone, tablet, and desktop
 sizes without introducing a new design system.
 
+Status: complete. Session expiry now clears authenticated state and moves coherently to the existing
+auth entry, while skip/main targets and meaningful SPA route focus provide deterministic keyboard
+and assistive-technology navigation. The frozen Cabinet now completes mobile current-page state,
+Collection tab/table semantics, truthful Item disclosures, contextual action names, named and
+failure-safe Wishlist dialogs, owner-workspace loading/error boundaries, high-contrast dual focus,
+touch targets, and reduced-motion behavior. The repaired 50-case Playwright baseline plus bounded
+320 px, 200%-zoom-equivalent, keyboard, EN/RU, and serious/critical axe smoke coverage form the
+frontend regression gate. No backend, API, domain, or schema change was made. See
+`PLATFORM_P2_13_MOBILE_ACCESSIBILITY.md`.
+
 ## P2.14 — Collection Core regression/security/docs
 
 Run the final collection-core regression and tenant-isolation pass, reconcile documentation with

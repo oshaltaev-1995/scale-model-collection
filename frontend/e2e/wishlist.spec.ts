@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const origin = englishOrigin;
@@ -9,6 +11,7 @@ const wishlistId = '44444444-4444-4444-8444-444444444444';
 const itemId = '55555555-5555-4555-8555-555555555555';
 
 async function mockSession(page: Page): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase5-csrf', url: origin }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
@@ -160,7 +163,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await secondaryActions.click();
   await expect(page.getByRole('button', { name: 'Edit' })).toBeVisible();
   await secondaryActions.click();
-  await page.getByRole('button', { name: 'Acquired — convert' }).click();
+  await page.getByRole('button', { name: /Convert Wishlist item .* to an owned item/ }).click();
   await expect(
     page.getByText('Maximum price, desired condition and desired variant'),
   ).toBeVisible();
@@ -213,7 +216,7 @@ test('phone daily home personal search keeps collection context', async ({ page 
   await page.goto(`${origin}/home`);
   await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
   await page.getByLabel('Search all your collections').fill('locomotive');
-  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   const result = page.getByRole('link', { name: /Searchable locomotive/ });
   await expect(result).toContainText('Railway models');
   await result.click();

@@ -20,7 +20,16 @@
   <section class="collection-summary ui-surface">
     <div>
       <h2 i18n="@@defaultCollection">Default collection</h2>
-      @if (defaultCollection(); as collection) {
+      @if (collectionsLoading()) {
+        <p class="operation-status" role="status" i18n="@@loadingDefaultCollection">
+          Loading default collection…
+        </p>
+      } @else if (collectionsError()) {
+        <div class="inline-error" role="alert">
+          <span>{{ collectionsError() }}</span>
+          <button type="button" (click)="loadCollections()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else if (defaultCollection(); as collection) {
         <a routerLink="/collections">{{ collection.name }} ★</a>
         <p>
           <span i18n="@@defaultCuratedCount">Collection</span>: {{ collection.item_count }} ·

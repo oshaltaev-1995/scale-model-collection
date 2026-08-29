@@ -1,4 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const origin = englishOrigin;
@@ -6,6 +8,7 @@ const collectionId = '22222222-2222-4222-8222-222222222222';
 const archivedCollectionId = '33333333-3333-4333-8333-333333333333';
 
 async function mockSession(page: Page, siteOrigin = origin): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase7-csrf', url: siteOrigin }]);
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),

@@ -326,6 +326,15 @@ deliberately deferred. See `PLATFORM_P2_11_PORTABLE_BACKUP.md`.
 Reconcile private canonical analytics and daily-use summaries. Never silently combine currencies or
 turn personal metrics into public rankings.
 
+Status: complete. The existing private canonical summary now adds a bounded recent-additions view
+based on `CollectionItem.created_at`, personal raw-value prototype-brand and series distributions,
+and transparent current-item counts for missing manufacturer, scale, Acquisition, and usable photo.
+The Analytics workspace prevents stale request publication, separates Collection-choice and report
+failure/retry state, renders only response-applied filters, explains top-N and selected-Collection
+Wishlist semantics, and marks archived Collection choices. Home remains the operational recently
+updated workspace. Currency, lifecycle, historical-date, Category identity, tenant isolation, and
+the frozen Cabinet visual system remain unchanged. See `PLATFORM_P2_12_PERSONAL_ANALYTICS.md`.
+
 ## P2.13 — Mobile/responsive/accessibility pass
 
 Validate existing responsive and accessible behavior at representative phone, tablet, and desktop

@@ -8,6 +8,13 @@ export type AnalyticsPeriod = 'month' | 'year';
 export type AnalyticsScope = 'all' | 'collection';
 export type ValuationScope = 'curated' | 'duplicates' | 'owned';
 
+export interface AnalyticsRequest {
+  scope: AnalyticsScope;
+  collectionId?: string;
+  period: AnalyticsPeriod;
+  valuationScope: ValuationScope;
+}
+
 export interface NamedCount {
   key: string;
   count: number;
@@ -26,6 +33,15 @@ export interface MoneyTotal {
 
 export interface PeriodMoney extends MoneyTotal {
   period: string;
+}
+
+export interface RecentAddition {
+  id: string;
+  collection_id: string;
+  collection_name: string;
+  name: string;
+  holding_role: 'collection' | 'duplicate';
+  created_at: string;
 }
 
 export interface AnalyticsResponse {
@@ -54,6 +70,14 @@ export interface AnalyticsResponse {
       dismissed: number;
     };
   };
+  recent_additions: RecentAddition[];
+  missing_metadata: {
+    population_count: number;
+    missing_manufacturer: number;
+    missing_scale: number;
+    no_acquisition: number;
+    no_usable_photo: number;
+  };
   acquisitions: {
     recorded_count: number;
     by_type: NamedCount[];
@@ -78,6 +102,8 @@ export interface AnalyticsResponse {
   };
   composition: {
     manufacturers: Distribution;
+    prototype_brands: Distribution;
+    series: Distribution;
     scales: Distribution;
     vehicle_types: Distribution;
     conditions: Distribution;
@@ -112,12 +138,7 @@ export class AnalyticsService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
-  summary(input: {
-    scope: AnalyticsScope;
-    collectionId?: string;
-    period: AnalyticsPeriod;
-    valuationScope: ValuationScope;
-  }): Observable<AnalyticsResponse> {
+  summary(input: AnalyticsRequest): Observable<AnalyticsResponse> {
     let params = new HttpParams()
       .set('scope', input.scope)
       .set('period', input.period)

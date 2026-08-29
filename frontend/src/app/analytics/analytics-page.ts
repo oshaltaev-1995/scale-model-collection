@@ -1,10 +1,13 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { RouterLink } from '@angular/router';
+import { finalize, Subscription } from 'rxjs';
 
 import {
   AnalyticsPeriod,
+  AnalyticsRequest,
   AnalyticsResponse,
+  AnalyticsScope,
   AnalyticsService,
   Distribution,
   MoneyTotal,
@@ -19,19 +22,27 @@ import {
 import { DisplayFormatService } from '../core/display-format.service';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   selector: 'app-analytics-page',
   templateUrl: './analytics-page.html',
 })
-export class AnalyticsPage implements OnInit {
+export class AnalyticsPage implements OnInit, OnDestroy {
   private readonly analyticsApi = inject(AnalyticsService);
   private readonly collectionApi = inject(CollectionService);
   private readonly display = inject(DisplayFormatService);
+  private reportRequest?: Subscription;
+  private collectionsRequest?: Subscription;
+  private reportRequestGeneration = 0;
+  private collectionsRequestGeneration = 0;
+  private lastReportRequest: AnalyticsRequest | null = null;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly report = signal<AnalyticsResponse | null>(null);
-  protected readonly loading = signal(true);
-  protected readonly error = signal('');
-  protected scope = 'all';
+  protected readonly reportLoading = signal(false);
+  protected readonly reportError = signal('');
+  protected readonly collectionsLoading = signal(true);
+  protected readonly collectionsError = signal('');
+  protected readonly busy = computed(() => this.reportLoading() || this.collectionsLoading());
+  protected scope: AnalyticsScope = 'all';
   protected collectionId = '';
   protected period: AnalyticsPeriod = 'year';
   protected valuationScope: ValuationScope = 'curated';
@@ -40,45 +51,97 @@ export class AnalyticsPage implements OnInit {
   );
 
   ngOnInit(): void {
-    this.collectionApi.listCollections().subscribe({
-      next: (collections) => {
-        this.collections.set(collections);
-        this.collectionId = actualDefaultCollection(collections)?.id ?? '';
-        if (!this.collectionId) {
-          this.error.set(
-            $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
-          );
-        }
-      },
-      error: () => {
-        this.error.set($localize`:@@analyticsCollectionsError:Could not load collection choices.`);
-      },
-    });
+    this.loadCollections();
     this.load();
   }
 
-  protected load(): void {
-    if (this.scope === 'collection' && !this.collectionId) return;
-    this.loading.set(true);
-    this.error.set('');
-    this.analyticsApi
-      .summary({
-        scope: this.scope === 'collection' ? 'collection' : 'all',
-        collectionId: this.collectionId,
-        period: this.period,
-        valuationScope: this.valuationScope,
-      })
-      .pipe(finalize(() => this.loading.set(false)))
+  ngOnDestroy(): void {
+    this.reportRequestGeneration += 1;
+    this.collectionsRequestGeneration += 1;
+    this.reportRequest?.unsubscribe();
+    this.collectionsRequest?.unsubscribe();
+  }
+
+  protected loadCollections(): void {
+    const requestGeneration = ++this.collectionsRequestGeneration;
+    this.collectionsRequest?.unsubscribe();
+    this.collectionsLoading.set(true);
+    this.collectionsError.set('');
+    this.collectionsRequest = this.collectionApi
+      .listCollections()
+      .pipe(
+        finalize(() => {
+          if (requestGeneration === this.collectionsRequestGeneration) {
+            this.collectionsLoading.set(false);
+          }
+        }),
+      )
       .subscribe({
-        next: (report) => this.report.set(report),
+        next: (collections) => {
+          if (requestGeneration !== this.collectionsRequestGeneration) return;
+          this.collections.set(collections);
+          if (!collections.some((collection) => collection.id === this.collectionId)) {
+            this.collectionId = actualDefaultCollection(collections)?.id ?? '';
+          }
+          if (!actualDefaultCollection(collections)) {
+            this.collectionsError.set(
+              $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
+            );
+          }
+        },
         error: () => {
-          this.error.set($localize`:@@analyticsLoadError:Could not load analytics. Try again.`);
+          if (requestGeneration !== this.collectionsRequestGeneration) return;
+          this.collectionsError.set(
+            $localize`:@@analyticsCollectionsError:Could not load collection choices.`,
+          );
         },
       });
   }
 
+  protected load(input: AnalyticsRequest = this.draftRequest()): void {
+    if (input.scope === 'collection' && !input.collectionId) {
+      this.report.set(null);
+      return;
+    }
+    const requestGeneration = ++this.reportRequestGeneration;
+    this.reportRequest?.unsubscribe();
+    this.lastReportRequest = { ...input };
+    this.report.set(null);
+    this.reportLoading.set(true);
+    this.reportError.set('');
+    this.reportRequest = this.analyticsApi
+      .summary(input)
+      .pipe(
+        finalize(() => {
+          if (requestGeneration === this.reportRequestGeneration) {
+            this.reportLoading.set(false);
+          }
+        }),
+      )
+      .subscribe({
+        next: (report) => {
+          if (requestGeneration !== this.reportRequestGeneration) return;
+          this.report.set(report);
+        },
+        error: () => {
+          if (requestGeneration !== this.reportRequestGeneration) return;
+          this.reportError.set(
+            $localize`:@@analyticsLoadError:Could not load analytics. Try again.`,
+          );
+        },
+      });
+  }
+
+  protected retryReport(): void {
+    this.load(this.lastReportRequest ?? this.draftRequest());
+  }
+
   protected scopeChanged(): void {
     this.load();
+  }
+
+  protected retryCollections(): void {
+    this.loadCollections();
   }
 
   protected amount(row: MoneyTotal): string {
@@ -116,17 +179,42 @@ export class AnalyticsPage implements OnInit {
     return this.display.period(value);
   }
 
+  protected createdAt(value: string): string {
+    return this.display.dateTime(value);
+  }
+
   protected top(distribution: Distribution, limit = 8): NamedCount[] {
     return distribution.values.slice(0, limit);
   }
 
-  protected periodLabel(): string {
-    return this.period === 'month'
+  protected remainingCount(distribution: Distribution, limit = 8): number {
+    return (
+      distribution.values.slice(limit).reduce((total, row) => total + row.count, 0) +
+      distribution.other_count
+    );
+  }
+
+  protected periodLabel(report: AnalyticsResponse): string {
+    return report.filters.period === 'month'
       ? $localize`:@@analyticsMonthly:Monthly`
       : $localize`:@@analyticsYearly:Yearly`;
   }
 
   protected scopeLabel(report: AnalyticsResponse): string {
     return report.scope.collection_name ?? $localize`:@@allCollections:All collections`;
+  }
+
+  protected collectionLabel(collection: CollectionSummary): string {
+    if (!collection.archived_at) return collection.name;
+    return `${collection.name} — ${$localize`:@@archivedCollectionLabel:Archived`}`;
+  }
+
+  private draftRequest(): AnalyticsRequest {
+    return {
+      scope: this.scope,
+      ...(this.scope === 'collection' ? { collectionId: this.collectionId } : {}),
+      period: this.period,
+      valuationScope: this.valuationScope,
+    };
   }
 }

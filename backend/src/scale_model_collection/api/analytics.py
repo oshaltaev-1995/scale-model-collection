@@ -1,13 +1,13 @@
 """Tenant-scoped analytics derived from canonical collection records."""
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, status
 from pydantic import BaseModel
-from sqlalchemy import Select, and_, desc, exists, func, literal, select, union_all
+from sqlalchemy import Select, and_, desc, exists, func, literal, or_, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
@@ -22,6 +22,8 @@ from scale_model_collection.models import (
     CustomEvent,
     Disposition,
     LifecycleStatus,
+    Media,
+    MediaStatus,
     Valuation,
     WishlistItem,
 )
@@ -115,6 +117,23 @@ class OverviewAnalytics(BaseModel):
     wishlist: WishlistCounts
 
 
+class RecentAddition(BaseModel):
+    id: UUID
+    collection_id: UUID
+    collection_name: str
+    name: str
+    holding_role: Literal["collection", "duplicate"]
+    created_at: datetime
+
+
+class MissingMetadataAnalytics(BaseModel):
+    population_count: int
+    missing_manufacturer: int
+    missing_scale: int
+    no_acquisition: int
+    no_usable_photo: int
+
+
 class AcquisitionAnalytics(BaseModel):
     recorded_count: int
     by_type: list[NamedCount]
@@ -141,6 +160,8 @@ class DispositionAnalytics(BaseModel):
 
 class CompositionAnalytics(BaseModel):
     manufacturers: Distribution
+    prototype_brands: Distribution
+    series: Distribution
     scales: Distribution
     vehicle_types: Distribution
     conditions: Distribution
@@ -173,6 +194,8 @@ class AnalyticsResponse(BaseModel):
     scope: ScopeResponse
     filters: AnalyticsFilters
     overview: OverviewAnalytics
+    recent_additions: list[RecentAddition]
+    missing_metadata: MissingMetadataAnalytics
     acquisitions: AcquisitionAnalytics
     dispositions: DispositionAnalytics
     composition: CompositionAnalytics
@@ -213,6 +236,15 @@ def _item_predicates(owner_user_id: UUID, scope: ScopeResponse) -> list[ColumnEl
     if scope.collection_id is not None:
         predicates.append(CollectionItem.collection_id == scope.collection_id)
     return predicates
+
+
+def _current_item_predicates(
+    owner_user_id: UUID, scope: ScopeResponse
+) -> list[ColumnElement[bool]]:
+    return [
+        *_item_predicates(owner_user_id, scope),
+        CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+    ]
 
 
 def _strict_precisions(period: PeriodKind) -> tuple[str, ...]:
@@ -299,6 +331,93 @@ async def _overview(
     )
 
 
+async def _recent_additions(
+    session: AsyncSession, owner_user_id: UUID, scope: ScopeResponse
+) -> list[RecentAddition]:
+    rows = (
+        await session.execute(
+            select(
+                CollectionItem.id,
+                CollectionItem.collection_id,
+                Collection.name,
+                CollectionItem.name,
+                CollectionItem.holding_role,
+                CollectionItem.created_at,
+            )
+            .select_from(CollectionItem)
+            .join(
+                Collection,
+                and_(
+                    Collection.id == CollectionItem.collection_id,
+                    Collection.owner_user_id == owner_user_id,
+                ),
+            )
+            .where(*_current_item_predicates(owner_user_id, scope))
+            .order_by(CollectionItem.created_at.desc(), CollectionItem.id.desc())
+            .limit(8)
+        )
+    ).all()
+    return [
+        RecentAddition(
+            id=item_id,
+            collection_id=collection_id,
+            collection_name=collection_name,
+            name=name,
+            holding_role=cast(Literal["collection", "duplicate"], holding_role),
+            created_at=created_at,
+        )
+        for item_id, collection_id, collection_name, name, holding_role, created_at in rows
+    ]
+
+
+async def _missing_metadata(
+    session: AsyncSession, owner_user_id: UUID, scope: ScopeResponse
+) -> MissingMetadataAnalytics:
+    predicates = _current_item_predicates(owner_user_id, scope)
+    missing_manufacturer = or_(
+        CollectionItem.model_manufacturer.is_(None),
+        func.btrim(CollectionItem.model_manufacturer) == "",
+    )
+    missing_scale = or_(
+        CollectionItem.scale.is_(None),
+        func.btrim(CollectionItem.scale) == "",
+    )
+    has_acquisition = exists(
+        select(Acquisition.id).where(
+            Acquisition.collection_item_id == CollectionItem.id,
+            Acquisition.owner_user_id == owner_user_id,
+        )
+    )
+    has_usable_photo = exists(
+        select(Media.id).where(
+            Media.collection_item_id == CollectionItem.id,
+            Media.owner_user_id == owner_user_id,
+            Media.processing_status == MediaStatus.READY,
+            Media.deleted_at.is_(None),
+        )
+    )
+    row = (
+        await session.execute(
+            select(
+                func.count(),
+                func.count().filter(missing_manufacturer),
+                func.count().filter(missing_scale),
+                func.count().filter(~has_acquisition),
+                func.count().filter(~has_usable_photo),
+            )
+            .select_from(CollectionItem)
+            .where(*predicates)
+        )
+    ).one()
+    return MissingMetadataAnalytics(
+        population_count=row[0],
+        missing_manufacturer=row[1],
+        missing_scale=row[2],
+        no_acquisition=row[3],
+        no_usable_photo=row[4],
+    )
+
+
 async def _named_counts(
     session: AsyncSession,
     statement: Select[tuple[str, int]],
@@ -316,7 +435,11 @@ async def _text_distribution(
     populated = and_(column.is_not(None), normalized != "")
     rows = (
         await session.execute(
-            select(normalized.label("key"), func.count().label("count"))
+            select(
+                normalized.label("key"),
+                func.count().label("count"),
+                func.sum(func.count()).over().label("populated_total"),
+            )
             .select_from(CollectionItem)
             .where(*predicates, populated)
             .group_by(normalized)
@@ -324,14 +447,7 @@ async def _text_distribution(
             .limit(50)
         )
     ).all()
-    populated_total = int(
-        (
-            await session.scalar(
-                select(func.count()).select_from(CollectionItem).where(*predicates, populated)
-            )
-        )
-        or 0
-    )
+    populated_total = int(rows[0].populated_total) if rows else 0
     unknown = int(
         (
             await session.scalar(
@@ -340,7 +456,7 @@ async def _text_distribution(
         )
         or 0
     )
-    values = [NamedCount(key=key, count=count) for key, count in rows]
+    values = [NamedCount(key=row.key, count=row.count) for row in rows]
     return Distribution(
         values=values,
         unknown_count=unknown,
@@ -691,6 +807,10 @@ async def _composition(
         manufacturers=await _text_distribution(
             session, CollectionItem.model_manufacturer, predicates
         ),
+        prototype_brands=await _text_distribution(
+            session, CollectionItem.prototype_brand, predicates
+        ),
+        series=await _text_distribution(session, CollectionItem.series, predicates),
         scales=await _text_distribution(session, CollectionItem.scale, predicates),
         vehicle_types=await _text_distribution(session, CollectionItem.vehicle_type, predicates),
         conditions=await _text_distribution(session, CollectionItem.condition, predicates),
@@ -929,6 +1049,8 @@ async def analytics_summary(
         scope=resolved_scope,
         filters=AnalyticsFilters(period=period, valuation_scope=valuation_scope),
         overview=await _overview(session, auth.user.id, resolved_scope),
+        recent_additions=await _recent_additions(session, auth.user.id, resolved_scope),
+        missing_metadata=await _missing_metadata(session, auth.user.id, resolved_scope),
         acquisitions=await _acquisitions(session, auth.user.id, resolved_scope, period),
         dispositions=await _dispositions(session, auth.user.id, resolved_scope, period),
         composition=await _composition(session, auth.user.id, resolved_scope),

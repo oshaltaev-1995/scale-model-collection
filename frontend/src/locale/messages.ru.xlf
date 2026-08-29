@@ -990,6 +990,19 @@
       <trans-unit id="errorOriginalSizeLimit" datatype="html"><source>This backup exceeds the current 5 GiB original-photo limit for one archive. Try exporting one smaller Collection.</source><target state="final">Резервная копия превышает текущий лимит 5 ГиБ оригиналов фотографий на один архив. Попробуйте экспортировать одну коллекцию меньшего размера.</target></trans-unit>
       <trans-unit id="errorExportGenerationFailed" datatype="html"><source>Export generation could not finish after safe retries. Start a new export.</source><target state="final">Не удалось завершить экспорт после безопасных повторных попыток. Запустите новый экспорт.</target></trans-unit>
       <trans-unit id="exportSettledAnnouncement" datatype="html"><source>Export status: <x id="PH" equiv-text="this.statusLabel(job.status)"/></source><target state="final">Статус экспорта: <x id="PH" equiv-text="this.statusLabel(job.status)"/></target></trans-unit>
+      <trans-unit id="analyticsRecentAdditions" datatype="html"><source>Recent additions</source><target state="final">Недавние добавления</target></trans-unit>
+      <trans-unit id="analyticsNoRecentAdditions" datatype="html"><source>No current items added yet</source><target state="final">Пока нет добавленных текущих моделей</target></trans-unit>
+      <trans-unit id="analyticsRecentAdditionsDefinition" datatype="html"><source> Based on when the current physical item was added to this application, not its acquisition date or latest update. </source><target state="final"> По времени добавления текущего физического предмета в приложение, а не по дате приобретения или последнего изменения. </target></trans-unit>
+      <trans-unit id="analyticsMissingMetadata" datatype="html"><source> Missing metadata </source><target state="final"> Не хватает данных </target></trans-unit>
+      <trans-unit id="analyticsMissingManufacturer" datatype="html"><source>Missing manufacturer</source><target state="final">Не указан производитель</target></trans-unit>
+      <trans-unit id="analyticsMissingScale" datatype="html"><source>Missing scale</source><target state="final">Не указан масштаб</target></trans-unit>
+      <trans-unit id="analyticsNoAcquisition" datatype="html"><source>No Acquisition</source><target state="final">Нет данных о приобретении</target></trans-unit>
+      <trans-unit id="analyticsNoUsablePhoto" datatype="html"><source>No usable photo</source><target state="final">Нет готовой фотографии</target></trans-unit>
+      <trans-unit id="analyticsMissingMetadataDefinition" datatype="html"><source> current owned items assessed, including duplicates. Counts are independent; Former and recently deleted items are excluded. A usable photo is ready and not deleted. </source><target state="final"> текущих предметов во владении проверено, включая дубликаты. Показатели независимы; бывшие и недавно удалённые предметы исключены. Доступной считается готовая и не удалённая фотография. </target></trans-unit>
+      <trans-unit id="analyticsTopEight" datatype="html"><source>Top 8</source><target state="final">Топ-8</target></trans-unit>
+      <trans-unit id="analyticsOtherRecordedValues" datatype="html"><source>items across other recorded values</source><target state="final">предметов с другими записанными значениями</target></trans-unit>
+      <trans-unit id="analyticsPrototypeBrands" datatype="html"><source>Prototype brands</source><target state="final">Марки прототипов</target></trans-unit>
+      <trans-unit id="analyticsWishlistTargetCollectionDefinition" datatype="html"><source> In selected-collection scope, these are Wishlist entries whose preferred target is this Collection. Wishlist entries do not belong to a Collection. </source><target state="final"> При выборе одной коллекции здесь учитываются записи списка желаний, для которых эта коллекция указана как предпочтительная. Записи списка желаний не принадлежат коллекции. </target></trans-unit>
     </body>
   </file>
 </xliff>

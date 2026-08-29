@@ -1,4 +1,4 @@
-<section class="analytics" [attr.aria-busy]="loading()">
+<section class="analytics" [attr.aria-busy]="busy()">
   <header class="analytics-header ui-page-header">
     <div>
       <p class="eyebrow ui-eyebrow" i18n="@@analyticsEyebrow">Private collection insights</p>
@@ -21,10 +21,11 @@
         id="analytics-collection"
         name="collectionId"
         [(ngModel)]="collectionId"
+        [disabled]="collectionsLoading()"
         (ngModelChange)="load()"
       >
         @for (collection of collections(); track collection.id) {
-          <option [value]="collection.id">{{ collection.name }}</option>
+          <option [value]="collection.id">{{ collectionLabel(collection) }}</option>
         }
       </select>
     }
@@ -39,25 +40,39 @@
       <option value="duplicates" i18n="@@duplicatesOnly">Duplicates only</option>
       <option value="owned" i18n="@@allOwned">All owned items</option>
     </select>
-    <button class="primary" type="submit" [disabled]="loading()" i18n="@@applyAnalytics">
+    <button
+      class="primary"
+      type="submit"
+      [disabled]="reportLoading() || (scope === 'collection' && !collectionId)"
+      i18n="@@applyAnalytics"
+    >
       Apply
     </button>
   </form>
 
-  @if (error()) {
+  @if (collectionsLoading()) {
+    <p class="operation-status" role="status" i18n="@@loadingCollections">Loading collections…</p>
+  }
+  @if (collectionsError()) {
     <div class="alert" role="alert">
-      <p>{{ error() }}</p>
-      <button type="button" (click)="load()" i18n="@@tryAgain">Try again</button>
+      <p>{{ collectionsError() }}</p>
+      <button type="button" (click)="retryCollections()" i18n="@@tryAgain">Try again</button>
+    </div>
+  }
+  @if (reportError()) {
+    <div class="alert" role="alert">
+      <p>{{ reportError() }}</p>
+      <button type="button" (click)="retryReport()" i18n="@@tryAgain">Try again</button>
     </div>
   }
 
-  @if (loading() && !report()) {
+  @if (reportLoading()) {
     <div class="analytics-loading" role="status" i18n="@@loadingAnalytics">Loading analytics…</div>
   } @else if (report(); as data) {
     <p class="scope-note">
       <strong i18n="@@showingScope">Showing:</strong>
       {{ scopeLabel(data) }} ·
-      {{ periodLabel() }}
+      {{ periodLabel(data) }}
     </p>
 
     <section class="state-summary" aria-labelledby="state-title">
@@ -100,6 +115,64 @@
         Archived items remain in their lifecycle totals. Recently deleted items are excluded.
       </p>
     </section>
+
+    <div class="section-grid">
+      <section class="panel ui-surface" aria-labelledby="recent-additions-title">
+        <header>
+          <h2 id="recent-additions-title" i18n="@@analyticsRecentAdditions">Recent additions</h2>
+        </header>
+        <ul class="ranked-list recent-additions">
+          @for (item of data.recent_additions; track item.id) {
+            <li>
+              <span>
+                <a [routerLink]="['/items', item.id]">{{ item.name }}</a>
+                <small>{{ item.collection_name }} · {{ createdAt(item.created_at) }}</small>
+              </span>
+              @if (item.holding_role === 'duplicate') {
+                <strong i18n="@@duplicates">Duplicates</strong>
+              }
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@analyticsNoRecentAdditions">No current items added yet</li>
+          }
+        </ul>
+        <p class="definition" i18n="@@analyticsRecentAdditionsDefinition">
+          Based on when the current physical item was added to this application, not its acquisition
+          date or latest update.
+        </p>
+      </section>
+
+      <section class="panel ui-surface" aria-labelledby="missing-metadata-title">
+        <header>
+          <h2 id="missing-metadata-title" i18n="@@analyticsMissingMetadata">Missing metadata</h2>
+        </header>
+        <div class="mini-stats">
+          <div>
+            <strong>{{ data.missing_metadata.missing_manufacturer }}</strong
+            ><span i18n="@@analyticsMissingManufacturer">Missing manufacturer</span>
+          </div>
+          <div>
+            <strong>{{ data.missing_metadata.missing_scale }}</strong
+            ><span i18n="@@analyticsMissingScale">Missing scale</span>
+          </div>
+          <div>
+            <strong>{{ data.missing_metadata.no_acquisition }}</strong
+            ><span i18n="@@analyticsNoAcquisition">No Acquisition</span>
+          </div>
+          <div>
+            <strong>{{ data.missing_metadata.no_usable_photo }}</strong
+            ><span i18n="@@analyticsNoUsablePhoto">No usable photo</span>
+          </div>
+        </div>
+        <p class="definition">
+          <strong>{{ data.missing_metadata.population_count }}</strong>
+          <span i18n="@@analyticsMissingMetadataDefinition">
+            current owned items assessed, including duplicates. Counts are independent; Former and
+            recently deleted items are excluded. A usable photo is ready and not deleted.
+          </span>
+        </p>
+      </section>
+    </div>
 
     <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="acquisition-title">
@@ -205,7 +278,10 @@
     <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="composition-title">
         <summary><h2 id="composition-title" i18n="@@compositionAnalytics">Composition</h2></summary>
-        <h3 i18n="@@manufacturerColumn">Manufacturer</h3>
+        <h3>
+          <span i18n="@@analyticsTopEight">Top 8</span> ·
+          <span i18n="@@manufacturerColumn">Manufacturer</span>
+        </h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.manufacturers); track row.key) {
             <li>
@@ -222,7 +298,68 @@
             <span i18n="@@unknownValues">unknown</span>
           </p>
         }
-        <h3 i18n="@@scaleColumn">Scale</h3>
+        @if (remainingCount(data.composition.manufacturers); as remaining) {
+          <p class="muted">
+            {{ remaining }}
+            <span i18n="@@analyticsOtherRecordedValues">items across other recorded values</span>
+          </p>
+        }
+        <h3>
+          <span i18n="@@analyticsTopEight">Top 8</span> ·
+          <span i18n="@@analyticsPrototypeBrands">Prototype brands</span>
+        </h3>
+        <ul class="ranked-list">
+          @for (row of top(data.composition.prototype_brands); track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+        @if (data.composition.prototype_brands.unknown_count) {
+          <p class="muted">
+            {{ data.composition.prototype_brands.unknown_count }}
+            <span i18n="@@unknownValues">unknown</span>
+          </p>
+        }
+        @if (remainingCount(data.composition.prototype_brands); as remaining) {
+          <p class="muted">
+            {{ remaining }}
+            <span i18n="@@analyticsOtherRecordedValues">items across other recorded values</span>
+          </p>
+        }
+        <h3>
+          <span i18n="@@analyticsTopEight">Top 8</span> ·
+          <span i18n="@@seriesLabel">Series</span>
+        </h3>
+        <ul class="ranked-list">
+          @for (row of top(data.composition.series); track row.key) {
+            <li>
+              <span>{{ row.key }}</span
+              ><strong>{{ row.count }}</strong>
+            </li>
+          } @empty {
+            <li class="muted" i18n="@@noRecordedData">No recorded data</li>
+          }
+        </ul>
+        @if (data.composition.series.unknown_count) {
+          <p class="muted">
+            {{ data.composition.series.unknown_count }}
+            <span i18n="@@unknownValues">unknown</span>
+          </p>
+        }
+        @if (remainingCount(data.composition.series); as remaining) {
+          <p class="muted">
+            {{ remaining }}
+            <span i18n="@@analyticsOtherRecordedValues">items across other recorded values</span>
+          </p>
+        }
+        <h3>
+          <span i18n="@@analyticsTopEight">Top 8</span> ·
+          <span i18n="@@scaleColumn">Scale</span>
+        </h3>
         <ul class="ranked-list">
           @for (row of top(data.composition.scales); track row.key) {
             <li>
@@ -233,6 +370,18 @@
             <li class="muted" i18n="@@noRecordedData">No recorded data</li>
           }
         </ul>
+        @if (data.composition.scales.unknown_count) {
+          <p class="muted">
+            {{ data.composition.scales.unknown_count }}
+            <span i18n="@@unknownValues">unknown</span>
+          </p>
+        }
+        @if (remainingCount(data.composition.scales); as remaining) {
+          <p class="muted">
+            {{ remaining }}
+            <span i18n="@@analyticsOtherRecordedValues">items across other recorded values</span>
+          </p>
+        }
       </details>
 
       <details class="panel ui-surface analytics-section" open aria-labelledby="valuation-title">
@@ -327,6 +476,12 @@
         <p class="definition" i18n="@@analyticsWishlistDefinition">
           Wishlist maximum prices are planning data, not spending.
         </p>
+        @if (data.overview.wishlist.scope === 'target_collection') {
+          <p class="definition" i18n="@@analyticsWishlistTargetCollectionDefinition">
+            In selected-collection scope, these are Wishlist entries whose preferred target is this
+            Collection. Wishlist entries do not belong to a Collection.
+          </p>
+        }
       </details>
     </div>
   }

@@ -6121,6 +6121,19 @@
       <trans-unit id="errorOriginalSizeLimit" datatype="html"><source>This backup exceeds the current 5 GiB original-photo limit for one archive. Try exporting one smaller Collection.</source></trans-unit>
       <trans-unit id="errorExportGenerationFailed" datatype="html"><source>Export generation could not finish after safe retries. Start a new export.</source></trans-unit>
       <trans-unit id="exportSettledAnnouncement" datatype="html"><source>Export status: <x id="PH" equiv-text="this.statusLabel(job.status)"/></source></trans-unit>
+      <trans-unit id="analyticsRecentAdditions" datatype="html"><source>Recent additions</source></trans-unit>
+      <trans-unit id="analyticsNoRecentAdditions" datatype="html"><source>No current items added yet</source></trans-unit>
+      <trans-unit id="analyticsRecentAdditionsDefinition" datatype="html"><source> Based on when the current physical item was added to this application, not its acquisition date or latest update. </source></trans-unit>
+      <trans-unit id="analyticsMissingMetadata" datatype="html"><source> Missing metadata </source></trans-unit>
+      <trans-unit id="analyticsMissingManufacturer" datatype="html"><source>Missing manufacturer</source></trans-unit>
+      <trans-unit id="analyticsMissingScale" datatype="html"><source>Missing scale</source></trans-unit>
+      <trans-unit id="analyticsNoAcquisition" datatype="html"><source>No Acquisition</source></trans-unit>
+      <trans-unit id="analyticsNoUsablePhoto" datatype="html"><source>No usable photo</source></trans-unit>
+      <trans-unit id="analyticsMissingMetadataDefinition" datatype="html"><source> current owned items assessed, including duplicates. Counts are independent; Former and recently deleted items are excluded. A usable photo is ready and not deleted. </source></trans-unit>
+      <trans-unit id="analyticsTopEight" datatype="html"><source>Top 8</source></trans-unit>
+      <trans-unit id="analyticsOtherRecordedValues" datatype="html"><source>items across other recorded values</source></trans-unit>
+      <trans-unit id="analyticsPrototypeBrands" datatype="html"><source>Prototype brands</source></trans-unit>
+      <trans-unit id="analyticsWishlistTargetCollectionDefinition" datatype="html"><source> In selected-collection scope, these are Wishlist entries whose preferred target is this Collection. Wishlist entries do not belong to a Collection. </source></trans-unit>
     </body>
   </file>
 </xliff>

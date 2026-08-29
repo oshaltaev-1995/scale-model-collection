@@ -3,6 +3,7 @@ import { englishOrigin, russianOrigin } from './environment';
 
 const origin = englishOrigin;
 const collectionId = '22222222-2222-4222-8222-222222222222';
+const archivedCollectionId = '33333333-3333-4333-8333-333333333333';
 
 async function mockSession(page: Page, siteOrigin = origin): Promise<void> {
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'phase7-csrf', url: siteOrigin }]);
@@ -41,18 +42,32 @@ async function mockSession(page: Page, siteOrigin = origin): Promise<void> {
           item_count: 12,
           duplicate_count: 2,
         },
+        {
+          id: archivedCollectionId,
+          name: 'Archived railway shelf',
+          description: null,
+          is_default: false,
+          slug: 'archived-railway-shelf',
+          created_at: '2026-08-28T10:00:00Z',
+          updated_at: '2026-08-28T10:00:00Z',
+          archived_at: '2026-08-29T10:00:00Z',
+          item_count: 3,
+          duplicate_count: 0,
+        },
       ]),
     }),
   );
 }
 
-function report(scope: 'all' | 'collection') {
+function report(scope: 'all' | 'collection', selectedCollectionId = collectionId) {
   const emptyDistribution = { values: [], unknown_count: 0, other_count: 0 };
+  const selectedCollectionName =
+    selectedCollectionId === archivedCollectionId ? 'Archived railway shelf' : 'My Collection';
   return {
     scope: {
       kind: scope,
-      collection_id: scope === 'collection' ? collectionId : null,
-      collection_name: scope === 'collection' ? 'My Collection' : null,
+      collection_id: scope === 'collection' ? selectedCollectionId : null,
+      collection_name: scope === 'collection' ? selectedCollectionName : null,
     },
     filters: { period: 'year', valuation_scope: 'curated' },
     overview: {
@@ -66,7 +81,30 @@ function report(scope: 'all' | 'collection') {
         disposed: 0,
         archived: 2,
       },
-      wishlist: { scope: 'user', active: 4, high_priority: 1, fulfilled: 2, dismissed: 1 },
+      wishlist: {
+        scope: scope === 'collection' ? 'target_collection' : 'user',
+        active: 4,
+        high_priority: 1,
+        fulfilled: 2,
+        dismissed: 1,
+      },
+    },
+    recent_additions: [
+      {
+        id: '44444444-4444-4444-8444-444444444444',
+        collection_id: collectionId,
+        collection_name: 'My Collection',
+        name: 'Recently added articulated collector model',
+        holding_role: 'collection',
+        created_at: '2026-08-29T12:00:00Z',
+      },
+    ],
+    missing_metadata: {
+      population_count: 14,
+      missing_manufacturer: 2,
+      missing_scale: 3,
+      no_acquisition: 4,
+      no_usable_photo: 5,
     },
     acquisitions: {
       recorded_count: 15,
@@ -101,8 +139,21 @@ function report(scope: 'all' | 'collection') {
     },
     composition: {
       manufacturers: {
-        values: [{ key: 'Example maker', count: 7 }],
+        values: Array.from({ length: 10 }, (_, index) => ({
+          key: `Example maker ${index + 1}`,
+          count: index === 0 ? 7 : 1,
+        })),
         unknown_count: 2,
+        other_count: 2,
+      },
+      prototype_brands: {
+        values: [{ key: 'Очень длинная пользовательская марка прототипа', count: 6 }],
+        unknown_count: 1,
+        other_count: 0,
+      },
+      series: {
+        values: [{ key: 'Серия специальных коллекционных выпусков', count: 5 }],
+        unknown_count: 1,
         other_count: 0,
       },
       scales: { values: [{ key: '1:43', count: 8 }], unknown_count: 1, other_count: 0 },
@@ -152,7 +203,10 @@ test('phone analytics keeps currencies separate and switches to one collection',
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify(
-        report(url.searchParams.get('scope') === 'collection' ? 'collection' : 'all'),
+        report(
+          url.searchParams.get('scope') === 'collection' ? 'collection' : 'all',
+          url.searchParams.get('collection_id') ?? collectionId,
+        ),
       ),
     });
   });
@@ -162,6 +216,12 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByText('310 EUR')).toBeVisible();
   await expect(page.getByText('2,400 RUB')).toBeVisible();
   await expect(page.getByText('My Collection · Buses')).toBeVisible();
+  await expect(page.getByText('Recently added articulated collector model')).toBeVisible();
+  await expect(page.getByText('No usable photo')).toBeVisible();
+  await expect(page.getByText('Очень длинная пользовательская марка прототипа')).toBeVisible();
+  await expect(page.getByText('items across other recorded values').locator('..')).toContainText(
+    '4 items across other recorded values',
+  );
   await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(8);
   const acquisitions = page.locator('details').filter({ hasText: 'Acquisitions' }).first();
   const disclosure = acquisitions.locator('summary');
@@ -173,7 +233,15 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(acquisitions).toHaveAttribute('open', '');
   await page.getByLabel('Scope').selectOption('collection');
   await expect(page.getByText(/Showing:\s*My Collection/)).toBeVisible();
+  await expect(
+    page.getByText(/Wishlist entries whose preferred target is this Collection/),
+  ).toBeVisible();
   expect(requests.at(-1)?.searchParams.get('collection_id')).toBe(collectionId);
+  await page.getByLabel('Collection', { exact: true }).selectOption(archivedCollectionId);
+  await expect(page.getByText(/Showing:\s*Archived railway shelf/)).toBeVisible();
+  await expect(
+    page.getByLabel('Collection', { exact: true }).locator('option:checked'),
+  ).toContainText('Archived');
   await expect(page.locator('.analytics-filters')).toHaveCSS('grid-template-columns', /.+/);
 });
 
@@ -193,4 +261,51 @@ test('Russian phone analytics explains private currency-separated totals', async
   await expect(page.getByText(/Денежные итоги всегда разделены по валютам/)).toBeVisible();
   await expect(page.getByText('310 EUR')).toBeVisible();
   await expect(page.getByText(/2.400 RUB/)).toBeVisible();
+});
+
+test('analytics report failure retries without stale content', async ({ page }) => {
+  await mockSession(page);
+  let shouldFail = true;
+  await page.route('**/api/v1/analytics/summary**', (route) => {
+    if (shouldFail) {
+      return route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(report('all')),
+    });
+  });
+
+  await page.goto(`${origin}/analytics`);
+  await expect(page.getByRole('alert')).toContainText('Could not load analytics');
+  await expect(page.getByText('Recently added articulated collector model')).toHaveCount(0);
+  shouldFail = false;
+  await page.getByRole('alert').getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByText('Recently added articulated collector model')).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('long Russian analytics values do not overflow phone, tablet, or desktop', async ({
+  page,
+}) => {
+  const ruOrigin = russianOrigin;
+  await mockSession(page, ruOrigin);
+  await page.route('**/api/v1/analytics/summary**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(report('all')),
+    }),
+  );
+
+  for (const width of [360, 820, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${ruOrigin}/analytics`);
+    await expect(page.getByRole('heading', { name: 'Аналитика' })).toBeVisible();
+    await expect(page.getByText('Серия специальных коллекционных выпусков')).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  }
 });

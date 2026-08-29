@@ -72,6 +72,10 @@ remain owner-scoped by UUID/owner predicates. Archived collections remain privat
 while all existing inbound ownership-data paths require an active owned target.
 
 Phase 7 analytics resolve collection scope through the authenticated owner, reject ambiguous filters, and apply the owner boundary to every canonical aggregate query. Soft-deleted records are excluded. Foreign collection identifiers return the normal non-disclosing not-found response. Analytics responses, seller/source distributions, and monetary totals remain private application data and must not be emitted to logs or telemetry.
+P2.12 keeps the same private endpoint and owner predicates for recent additions, personal brand/series
+values, and completeness counts. Photo completeness uses an owner-qualified correlated existence
+check for ready, non-deleted Media; it exposes only a count and never a storage key or grant.
+
 - PostgreSQL row-level security may be evaluated later but is not a substitute for application checks or tests.
 
 Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.

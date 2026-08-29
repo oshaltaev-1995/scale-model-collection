@@ -176,6 +176,23 @@ app-analytics-page {
   .ranked-list li span {
     overflow-wrap: anywhere;
   }
+  .recent-additions li > span {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .recent-additions a {
+    color: var(--smc-graphite);
+    font-weight: 750;
+  }
+  .recent-additions small {
+    color: var(--smc-muted);
+    overflow-wrap: anywhere;
+  }
+  .recent-additions li > strong {
+    color: var(--smc-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
   .money-list,
   .valuation-total {
     display: flex;

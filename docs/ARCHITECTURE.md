@@ -228,6 +228,17 @@ Disposed and archived dimensions remain explicit. Soft-deleted items are exclude
 
 The Phase 7 coarse tenant-scoped summary supports all collections or one owned collection. Strict month series accept exact-day/month precision; strict year series additionally accept year precision. Ranged, approximate, and unknown dates remain visible outside strict time buckets. Current valuation selects the latest active, non-superseded value per item/currency and defaults to currently owned curated items. Matching category labels from different collections never merge. No manually maintained aggregate table, analytics cache, or event-sourced duplicate authority exists. See `PHASE7_ANALYTICS_HARDENING.md`.
 
+P2.12 completes that read model additively. Recent additions are the eight newest non-deleted,
+currently owned physical Items by `CollectionItem.created_at` with ID as deterministic tie-break;
+they are not Acquisition chronology, update activity, or a second recent-item table. Missing-metadata
+counts use that same current-owned population, include curated and duplicate holding roles, and report
+independent omissions rather than a score. A usable photo is an owner-matching `Media` row whose
+status is `ready` and whose `deleted_at` is null, evaluated with `EXISTS` so multiple historical or
+processing Media rows cannot inflate Item counts. Prototype brand and series reuse the bounded raw
+personal-text distribution rules: trim outer whitespace, count blanks as unknown, and do not merge
+spelling variants before P3 Catalogue. The Angular report clears stale data on refresh and only the
+latest request generation may publish success, failure, or loading completion.
+
 ## 13. PostgreSQL Durable Queue
 
 MVP processing is at-least-once:

@@ -107,3 +107,26 @@ Phase validation includes:
 ## 10. Deferred Work
 
 Phase 8 owns private-beta operational readiness: queue/admin hardening, MFA enforcement for admin, backups/restore evidence, monitoring/runbooks, production capacity measurements, provider-specific deployment, and invite controls. Phase 7 does not select production infrastructure or providers and does not begin Phase 8 automatically.
+
+## 11. Platform P2.12 Completion Addendum
+
+Platform P2.12 reconciles and completes the mature Phase 7 surface without replacing its canonical
+queries. The summary additively includes eight recent current Items ordered by
+`CollectionItem.created_at` then ID, raw personal prototype-brand and series distributions, and
+independent missing-manufacturer, missing-scale, no-Acquisition, and no-usable-photo counts. Recent
+additions are distinct from Home's deliberately recently updated list and from Acquisition history.
+The completeness population is every non-deleted Item with lifecycle `owned` in the requested
+owner/Collection scope, across curated and duplicate holding roles. Former and recovery-bin Items do
+not contribute. Ready, non-deleted owner-matching Media is the only usable-photo state.
+
+The UI shows the first eight values of each bounded text distribution and explicitly reports unknown
+items and Item counts hidden across remaining values. Selected-Collection Wishlist counts continue
+to mean Wishlist rows whose target preference identifies that Collection. Archived Collections
+remain inspectable and are visibly marked. Report data and labels always come from the same applied
+response; generation guards and cancellation prevent an older success, failure, or finalizer from
+publishing over the latest request. Collection-choice and report loading/error/retry states are
+independent.
+
+No migration, index, cache, aggregate table, chart library, public projection, Tag analytics,
+Packaging analytics, FX conversion, or portfolio calculation was added. P2.14 retains realistic
+performance and consistent-snapshot review.

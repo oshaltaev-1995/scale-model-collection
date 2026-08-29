@@ -26,6 +26,7 @@ from scale_model_collection.models import (
     CollectionCategory,
     CollectionItem,
     Disposition,
+    Media,
     User,
     Valuation,
     WishlistItem,
@@ -404,6 +405,161 @@ async def _seed_canonical_analytics(database: Database, owner_email: str) -> tup
         return str(first.id), str(second.id)
 
 
+async def _seed_completion_metrics(
+    database: Database, owner_email: str, foreign_email: str
+) -> tuple[str, str]:
+    now = datetime.now(UTC)
+    async with database.sessions() as session, session.begin():
+        owner = await session.scalar(select(User).where(User.email == owner_email))
+        foreign = await session.scalar(select(User).where(User.email == foreign_email))
+        assert owner is not None and foreign is not None
+        first = await session.scalar(
+            select(Collection).where(
+                Collection.id == owner.default_collection_id,
+                Collection.owner_user_id == owner.id,
+            )
+        )
+        foreign_collection = await session.scalar(
+            select(Collection).where(
+                Collection.id == foreign.default_collection_id,
+                Collection.owner_user_id == foreign.id,
+            )
+        )
+        assert first is not None and foreign_collection is not None
+        second = Collection(
+            owner_user_id=owner.id,
+            name="Secondary shelf",
+            slug="secondary-shelf",
+            is_default=False,
+        )
+        session.add(second)
+        await session.flush()
+
+        items: list[CollectionItem] = []
+        for index in range(10):
+            item = CollectionItem(
+                id=UUID(int=10_000 + index),
+                owner_user_id=owner.id,
+                collection_id=first.id if index < 8 else second.id,
+                name=f"Created item {index}",
+                lifecycle_status="owned",
+                holding_role="duplicate" if index == 4 else "collection",
+                prototype_brand=(" " if index == 0 else "ЛАЗ" if index < 6 else "LIAZ"),
+                series=None if index == 0 else "Series 1",
+                model_manufacturer=None if index == 0 else "Maker",
+                scale=" " if index == 1 else "1:43",
+                created_at=now + timedelta(minutes=index),
+            )
+            items.append(item)
+        session.add_all(items)
+        await session.flush()
+
+        for index, item in enumerate(items):
+            if index != 2:
+                session.add(
+                    Acquisition(
+                        collection_item_id=item.id,
+                        owner_user_id=owner.id,
+                        acquisition_type="other",
+                    )
+                )
+            if index != 3:
+                session.add(
+                    Media(
+                        owner_user_id=owner.id,
+                        collection_item_id=item.id,
+                        quarantine_storage_key=f"analytics/quarantine/{item.id}",
+                        original_storage_key=f"analytics/original/{item.id}",
+                        original_filename=f"{item.id}.jpg",
+                        declared_media_type="image/jpeg",
+                        detected_media_type="image/jpeg",
+                        byte_size=100,
+                        width=10,
+                        height=10,
+                        processing_status="ready",
+                        upload_expires_at=now + timedelta(hours=1),
+                    )
+                )
+
+        missing_photo_item = items[3]
+        session.add_all(
+            [
+                Media(
+                    owner_user_id=owner.id,
+                    collection_item_id=missing_photo_item.id,
+                    quarantine_storage_key="analytics/quarantine/failed",
+                    original_filename="failed.jpg",
+                    declared_media_type="image/jpeg",
+                    processing_status="failed",
+                    upload_expires_at=now + timedelta(hours=1),
+                ),
+                Media(
+                    owner_user_id=owner.id,
+                    collection_item_id=missing_photo_item.id,
+                    quarantine_storage_key="analytics/quarantine/processing",
+                    original_filename="processing.jpg",
+                    declared_media_type="image/jpeg",
+                    processing_status="processing",
+                    upload_expires_at=now + timedelta(hours=1),
+                ),
+                Media(
+                    owner_user_id=owner.id,
+                    collection_item_id=missing_photo_item.id,
+                    quarantine_storage_key="analytics/quarantine/deleted",
+                    original_storage_key="analytics/original/deleted",
+                    original_filename="deleted.jpg",
+                    declared_media_type="image/jpeg",
+                    detected_media_type="image/jpeg",
+                    byte_size=100,
+                    width=10,
+                    height=10,
+                    processing_status="ready",
+                    upload_expires_at=now + timedelta(hours=1),
+                    deleted_at=now,
+                ),
+            ]
+        )
+        session.add_all(
+            [
+                CollectionItem(
+                    owner_user_id=owner.id,
+                    collection_id=first.id,
+                    name="Former item",
+                    lifecycle_status="sold",
+                    holding_role="collection",
+                    prototype_brand="Former brand",
+                    series="Former series",
+                    archived_at=now,
+                    created_at=now + timedelta(hours=1),
+                ),
+                CollectionItem(
+                    owner_user_id=owner.id,
+                    collection_id=first.id,
+                    name="Deleted item",
+                    lifecycle_status="sold",
+                    holding_role="collection",
+                    prototype_brand="Deleted brand",
+                    series="Deleted series",
+                    archived_at=now,
+                    deleted_at=now,
+                    purge_after=now + timedelta(days=30),
+                    created_at=now + timedelta(hours=2),
+                ),
+                CollectionItem(
+                    owner_user_id=foreign.id,
+                    collection_id=foreign_collection.id,
+                    name="Foreign item",
+                    lifecycle_status="owned",
+                    holding_role="collection",
+                    prototype_brand="Foreign brand",
+                    series="Foreign series",
+                    created_at=now + timedelta(hours=3),
+                ),
+            ]
+        )
+        return str(first.id), str(second.id)
+
+
 def _money(rows: list[dict[str, str]]) -> dict[str, Decimal]:
     return {row["currency"]: Decimal(str(row["amount"])) for row in rows}
 
@@ -542,6 +698,74 @@ async def test_analytics_scope_contract_rejects_ambiguous_collection_identifier(
             "/api/v1/analytics/summary", params={"scope": "collection"}
         )
         assert invalid_all.status_code == missing_collection.status_code == 422
+
+
+@pytest.mark.integration
+async def test_completion_metrics_are_bounded_current_owner_scoped_and_photo_safe(
+    analytics_context: tuple[FastAPI, Database, Settings],
+) -> None:
+    app, database, settings = analytics_context
+    async with (
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as owner_client,
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as foreign_client,
+    ):
+        await _register_verify_login(
+            owner_client, database, settings, email="completion-owner@example.com"
+        )
+        await _register_verify_login(
+            foreign_client, database, settings, email="completion-foreign@example.com"
+        )
+        first_id, second_id = await _seed_completion_metrics(
+            database, "completion-owner@example.com", "completion-foreign@example.com"
+        )
+
+        response = await owner_client.get("/api/v1/analytics/summary")
+        assert response.status_code == 200, response.text
+        data = response.json()
+        assert [row["name"] for row in data["recent_additions"]] == [
+            f"Created item {index}" for index in range(9, 1, -1)
+        ]
+        assert data["missing_metadata"] == {
+            "population_count": 10,
+            "missing_manufacturer": 1,
+            "missing_scale": 1,
+            "no_acquisition": 1,
+            "no_usable_photo": 1,
+        }
+        brands = {
+            row["key"]: row["count"] for row in data["composition"]["prototype_brands"]["values"]
+        }
+        assert brands == {"ЛАЗ": 5, "LIAZ": 4, "Former brand": 1}
+        assert data["composition"]["prototype_brands"]["unknown_count"] == 1
+        series = {row["key"]: row["count"] for row in data["composition"]["series"]["values"]}
+        assert series == {"Series 1": 9, "Former series": 1}
+        assert data["composition"]["series"]["unknown_count"] == 1
+        assert "Deleted brand" not in brands
+        assert "Foreign brand" not in brands
+
+        selected = await owner_client.get(
+            "/api/v1/analytics/summary",
+            params={"scope": "collection", "collection_id": second_id},
+        )
+        assert selected.status_code == 200, selected.text
+        selected_data = selected.json()
+        assert [row["name"] for row in selected_data["recent_additions"]] == [
+            "Created item 9",
+            "Created item 8",
+        ]
+        assert selected_data["missing_metadata"] == {
+            "population_count": 2,
+            "missing_manufacturer": 0,
+            "missing_scale": 0,
+            "no_acquisition": 0,
+            "no_usable_photo": 0,
+        }
+
+        foreign_scope = await foreign_client.get(
+            "/api/v1/analytics/summary",
+            params={"scope": "collection", "collection_id": first_id},
+        )
+        assert foreign_scope.status_code == 404
 
 
 @pytest.mark.integration

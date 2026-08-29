@@ -96,6 +96,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
             series: null,
             scale: '1:43',
             colour: null,
+            colour_hex: null,
             production_date: null,
             condition: 'good',
             category_id: null,

@@ -11,4 +11,9 @@ describe('colourSwatch', () => {
     expect(colourSwatch('')).toBe(NEUTRAL_COLOUR_SWATCH);
     expect(colourSwatch(null)).toBe(NEUTRAL_COLOUR_SWATCH);
   });
+
+  it('uses an explicit visual shade before the textual colour mapping', () => {
+    expect(colourSwatch('Green', '#A1B2C3')).toBe('#A1B2C3');
+    expect(colourSwatch('Collector-specific metallic shade', '#112233')).toBe('#112233');
+  });
 });

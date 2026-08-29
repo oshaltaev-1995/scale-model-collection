@@ -229,6 +229,37 @@ app-item-page {
     width: 0.95rem;
   }
 
+  .colour-editor-field {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .colour-shade-control {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .colour-shade-preview {
+    height: 1.35rem;
+    width: 1.35rem;
+  }
+
+  .colour-picker-label {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.5rem;
+  }
+
+  .colour-picker-label input[type='color'] {
+    cursor: pointer;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.2rem;
+  }
+
   h1 {
     font-family: var(--smc-font-ui);
     font-size: clamp(1.8rem, 3.2vw, 2.75rem);

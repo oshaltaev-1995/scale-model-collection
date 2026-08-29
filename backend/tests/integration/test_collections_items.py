@@ -868,6 +868,167 @@ async def test_p2_8_sorting_is_allowlisted_nulls_last_and_page_stable(
 
 
 @pytest.mark.integration
+async def test_post_p2_model_number_sort_is_natural_composable_and_page_stable(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = phase2_context
+    await _register_verify_login(client, database, settings, email="natural-sort@example.com")
+    collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    values = (
+        ("00000000-0000-4000-8000-000000000011", "Latin A1", "A1", "Latin"),
+        ("00000000-0000-4000-8000-000000000012", "Latin A2 first", "A2", "Latin"),
+        ("00000000-0000-4000-8000-000000000013", "Latin A10", "A10", "Latin"),
+        ("00000000-0000-4000-8000-000000000014", "Latin A10a", "A10a", "Latin"),
+        ("00000000-0000-4000-8000-000000000015", "Latin A10b", "A10b", "Latin"),
+        ("00000000-0000-4000-8000-000000000016", "Latin free text", "Special", "Latin"),
+        ("00000000-0000-4000-8000-000000000017", "Latin blank", "   ", "Latin"),
+        ("00000000-0000-4000-8000-000000000018", "Latin missing", None, "Latin"),
+        ("00000000-0000-4000-8000-000000000019", "Latin A2 second", "A2", "Latin"),
+        ("00000000-0000-4000-8000-000000000021", "Cyrillic A1", "А1", "Cyrillic"),
+        ("00000000-0000-4000-8000-000000000022", "Cyrillic A2", "А2", "Cyrillic"),
+        ("00000000-0000-4000-8000-000000000023", "Cyrillic A10", "А10", "Cyrillic"),
+        ("00000000-0000-4000-8000-000000000031", "Numeric 1", "1", "Numeric"),
+        ("00000000-0000-4000-8000-000000000032", "Numeric 2", "2", "Numeric"),
+        ("00000000-0000-4000-8000-000000000033", "Numeric 10", "10", "Numeric"),
+    )
+    async with database.sessions() as session:
+        collection = await session.get(Collection, collection_id)
+        assert collection is not None
+        session.add_all(
+            [
+                CollectionItem(
+                    id=UUID(item_id),
+                    owner_user_id=collection.owner_user_id,
+                    collection_id=collection_id,
+                    name=name,
+                    model_number=model_number,
+                    model_manufacturer=manufacturer,
+                )
+                for item_id, name, model_number, manufacturer in values
+            ]
+        )
+        await session.commit()
+
+    endpoint = f"/api/v1/collections/{collection_id}/items"
+
+    async def sorted_models(manufacturer: str, direction: str = "asc") -> list[str | None]:
+        response = await client.get(
+            endpoint,
+            params={
+                "manufacturer": manufacturer,
+                "q": manufacturer,
+                "sort_by": "model_number",
+                "sort_direction": direction,
+                "page_size": 100,
+            },
+        )
+        assert response.status_code == 200
+        return [row["model_number"] for row in response.json()["items"]]
+
+    assert await sorted_models("Latin") == [
+        "A1",
+        "A2",
+        "A2",
+        "A10",
+        "A10a",
+        "A10b",
+        "Special",
+        "   ",
+        None,
+    ]
+    assert await sorted_models("Latin", "desc") == [
+        "A10b",
+        "A10a",
+        "A10",
+        "A2",
+        "A2",
+        "A1",
+        "Special",
+        "   ",
+        None,
+    ]
+    assert await sorted_models("Cyrillic") == ["А1", "А2", "А10"]
+    assert await sorted_models("Numeric") == ["1", "2", "10"]
+
+    expected_ids: list[str] = []
+    for page in range(1, 6):
+        response = await client.get(
+            endpoint,
+            params={
+                "manufacturer": "Latin",
+                "sort_by": "model_number",
+                "sort_direction": "asc",
+                "page": page,
+                "page_size": 2,
+            },
+        )
+        expected_ids.extend(row["id"] for row in response.json()["items"])
+    assert len(expected_ids) == len(set(expected_ids)) == 9
+    duplicate_ids = [
+        item_id
+        for item_id in expected_ids
+        if item_id
+        in {
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000019",
+        }
+    ]
+    assert duplicate_ids == sorted(duplicate_ids)
+
+
+@pytest.mark.integration
+async def test_post_p2_item_visual_shade_is_optional_normalized_and_owner_safe(
+    phase2_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = phase2_context
+    headers = await _register_verify_login(
+        owner, database, settings, email="colour-owner@example.com"
+    )
+    collection_id = (await owner.get("/api/v1/collections")).json()[0]["id"]
+    created = await owner.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={"name": "Custom shade", "colour": "Deep green", "colour_hex": "#1a2b3c"},
+    )
+    assert created.status_code == 201
+    assert created.json()["colour"] == "Deep green"
+    assert created.json()["colour_hex"] == "#1A2B3C"
+    item_id = created.json()["id"]
+
+    for malformed in ("red", "#1234", "#GG0000", " #112233"):
+        rejected = await owner.patch(
+            f"/api/v1/items/{item_id}",
+            headers=headers,
+            json={"colour_hex": malformed},
+        )
+        assert rejected.status_code == 422
+
+    reset = await owner.patch(
+        f"/api/v1/items/{item_id}", headers=headers, json={"colour_hex": None}
+    )
+    assert reset.status_code == 200
+    assert reset.json()["colour"] == "Deep green"
+    assert reset.json()["colour_hex"] is None
+
+    other = AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    )
+    try:
+        other_headers = await _register_verify_login(
+            other, database, settings, email="colour-other@example.com"
+        )
+        foreign = await other.patch(
+            f"/api/v1/items/{item_id}",
+            headers=other_headers,
+            json={"colour_hex": "#ABCDEF"},
+        )
+        assert foreign.status_code == 404
+        assert foreign.json()["detail"]["code"] == "RESOURCE_NOT_FOUND"
+    finally:
+        await other.aclose()
+
+
+@pytest.mark.integration
 async def test_p2_8_rejects_invalid_queries_and_foreign_collection_scope(
     phase2_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

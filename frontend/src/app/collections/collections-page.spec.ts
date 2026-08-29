@@ -47,6 +47,7 @@ function createdItem(id = 'item-created'): CollectionItem {
     series: null,
     scale: null,
     colour: null,
+    colour_hex: null,
     production_date: null,
     condition: null,
     category_id: null,
@@ -105,7 +106,9 @@ interface PageHarness {
   applyFilters(): void;
   resetFilters(): void;
   setTagFilter(id: string, checked: boolean): void;
-  changeSortKey(value: 'name' | 'created_at' | 'manufacturer' | 'production_date'): void;
+  changeSortKey(
+    value: 'name' | 'created_at' | 'manufacturer' | 'model_number' | 'production_date',
+  ): void;
   changeSortDirection(value: 'asc' | 'desc'): void;
   loadItems(): void;
   createCollection(): void;
@@ -602,11 +605,18 @@ describe('CollectionsPage collection management', () => {
       expect.objectContaining({ sort_by: 'name', sort_direction: 'asc', page: 1 }),
     );
 
+    page.changeSortKey('model_number');
+    expect(page.sortDirection).toBe('asc');
+    expect(api.listItems).toHaveBeenLastCalledWith(
+      'default',
+      expect.objectContaining({ sort_by: 'model_number', sort_direction: 'asc', page: 1 }),
+    );
+
     page.page.set(2);
     page.changeSortDirection('desc');
     expect(api.listItems).toHaveBeenLastCalledWith(
       'default',
-      expect.objectContaining({ sort_by: 'name', sort_direction: 'desc', page: 1 }),
+      expect.objectContaining({ sort_by: 'model_number', sort_direction: 'desc', page: 1 }),
     );
 
     page.filterBrand = 'Brand';

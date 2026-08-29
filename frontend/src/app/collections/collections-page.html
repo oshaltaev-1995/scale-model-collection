@@ -470,6 +470,7 @@
         <option value="name" i18n="@@sortName">Name</option>
         <option value="production_date" i18n="@@sortProductionDate">Production date</option>
         <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
+        <option value="model_number" i18n="@@modelNumber">Model number</option>
       </select>
       <label for="sort-direction" i18n="@@sortDirection">Direction</label>
       <select
@@ -678,14 +679,18 @@
                   }
                 </td>
                 <td>
-                  @if (item.colour) {
+                  @if (item.colour || item.colour_hex) {
                     <span class="colour-value">
                       <span
                         class="colour-swatch"
-                        [style.background-color]="colourStyle(item.colour)"
+                        [style.background-color]="colourStyle(item.colour, item.colour_hex)"
                         aria-hidden="true"
                       ></span>
-                      {{ item.colour }}
+                      @if (item.colour) {
+                        {{ item.colour }}
+                      } @else {
+                        <span i18n="@@customColourShade">Custom shade</span>
+                      }
                     </span>
                   } @else {
                     —
@@ -771,14 +776,18 @@
                 </small>
               }
               <div class="mobile-item-meta">
-                @if (item.colour) {
+                @if (item.colour || item.colour_hex) {
                   <span class="colour-value">
                     <span
                       class="colour-swatch"
-                      [style.background-color]="colourStyle(item.colour)"
+                      [style.background-color]="colourStyle(item.colour, item.colour_hex)"
                       aria-hidden="true"
                     ></span>
-                    {{ item.colour }}
+                    @if (item.colour) {
+                      {{ item.colour }}
+                    } @else {
+                      <span i18n="@@customColourShade">Custom shade</span>
+                    }
                   </span>
                 }
                 @if (item.production_date) {
@@ -850,14 +859,18 @@
               }
             </h2>
             <div class="card-metadata">
-              @if (item.colour) {
+              @if (item.colour || item.colour_hex) {
                 <span class="colour-value">
                   <span
                     class="colour-swatch"
-                    [style.background-color]="colourStyle(item.colour)"
+                    [style.background-color]="colourStyle(item.colour, item.colour_hex)"
                     aria-hidden="true"
                   ></span>
-                  {{ item.colour }}
+                  @if (item.colour) {
+                    {{ item.colour }}
+                  } @else {
+                    <span i18n="@@customColourShade">Custom shade</span>
+                  }
                 </span>
               }
               @if (item.production_date) {

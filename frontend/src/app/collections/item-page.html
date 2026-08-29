@@ -120,7 +120,9 @@
 
       <div class="item-summary">
         <h1 id="item-title">{{ current.name }}</h1>
-        @if (current.model_manufacturer || current.model_number || current.colour) {
+        @if (
+          current.model_manufacturer || current.model_number || current.colour || current.colour_hex
+        ) {
           <p class="identity-line">
             @if (current.model_manufacturer) {
               <span>{{ current.model_manufacturer }}</span>
@@ -128,14 +130,18 @@
             @if (current.model_number) {
               <span>{{ current.model_number }}</span>
             }
-            @if (current.colour) {
+            @if (current.colour || current.colour_hex) {
               <span class="colour-value">
                 <span
                   class="colour-swatch"
-                  [style.background-color]="colourStyle(current.colour)"
+                  [style.background-color]="colourStyle(current.colour, current.colour_hex)"
                   aria-hidden="true"
                 ></span>
-                {{ current.colour }}
+                @if (current.colour) {
+                  {{ current.colour }}
+                } @else {
+                  <span i18n="@@customColourShade">Custom shade</span>
+                }
               </span>
             }
           </p>
@@ -440,10 +446,37 @@
                   maxlength="32"
                   placeholder="1:43, H0, N…"
               /></label>
-              <label
-                ><span i18n="@@colour">Colour</span
-                ><input name="colour" [(ngModel)]="editable.colour" maxlength="100"
-              /></label>
+              <div class="colour-editor-field">
+                <label
+                  ><span i18n="@@colour">Colour</span
+                  ><input name="colour" [(ngModel)]="editable.colour" maxlength="100"
+                /></label>
+                <div class="colour-shade-control">
+                  <span
+                    class="colour-swatch colour-shade-preview"
+                    [style.background-color]="colourStyle(editable.colour, editable.colour_hex)"
+                    aria-hidden="true"
+                  ></span>
+                  <label class="colour-picker-label" for="item-colour-shade">
+                    <span i18n="@@chooseColourShade">Choose shade</span>
+                    <input
+                      id="item-colour-shade"
+                      name="colourHex"
+                      type="color"
+                      [ngModel]="editable.colour_hex ?? colourStyle(editable.colour)"
+                      (ngModelChange)="setColourHex($event)"
+                    />
+                  </label>
+                  @if (editable.colour_hex) {
+                    <button type="button" (click)="resetColourHex()" i18n="@@resetColourShade">
+                      Reset shade
+                    </button>
+                    <small i18n="@@customColourShade">Custom shade</small>
+                  } @else {
+                    <small i18n="@@automaticColourShade">Automatic shade</small>
+                  }
+                </div>
+              </div>
               <label
                 ><span i18n="@@articleNumber">Article number</span
                 ><input name="articleNumber" [(ngModel)]="editable.article_number" maxlength="100"

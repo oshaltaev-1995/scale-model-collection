@@ -1346,6 +1346,7 @@ export class ItemPage implements OnInit, OnDestroy {
         series: draft.series,
         scale: draft.scale,
         colour: draft.colour,
+        colour_hex: draft.colour_hex,
         production_date,
         condition: draft.condition,
         category_id: draft.category_id,
@@ -1930,8 +1931,16 @@ export class ItemPage implements OnInit, OnDestroy {
     );
   }
 
-  protected colourStyle(value: string | null): string {
-    return colourSwatch(value);
+  protected colourStyle(value: string | null, explicitHex: string | null = null): string {
+    return colourSwatch(value, explicitHex);
+  }
+
+  protected setColourHex(value: string): void {
+    this.draft.update((draft) => (draft ? { ...draft, colour_hex: value.toUpperCase() } : draft));
+  }
+
+  protected resetColourHex(): void {
+    this.draft.update((draft) => (draft ? { ...draft, colour_hex: null } : draft));
   }
 
   protected hasRecordedCharacteristics(): boolean {
@@ -2235,6 +2244,7 @@ export class ItemPage implements OnInit, OnDestroy {
       series: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
       scale: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
       colour: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
+      colour_hex: $localize`:@@invalidColourShade:Choose a valid visual shade.`,
       description: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
       private_notes: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,
       notes: $localize`:@@boundedTextValidation:One or more fields exceed the supported length.`,

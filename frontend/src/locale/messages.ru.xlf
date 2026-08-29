@@ -1007,6 +1007,11 @@
       <trans-unit id="removeWishlistContext" datatype="html"><source>Remove Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source><target state="final">Удалить запись списка желаний <x id="ITEM_NAME" equiv-text="itemName"/></target></trans-unit>
       <trans-unit id="reactivateWishlistContext" datatype="html"><source>Reactivate Wishlist item <x id="ITEM_NAME" equiv-text="itemName"/></source><target state="final">Вернуть запись списка желаний <x id="ITEM_NAME" equiv-text="itemName"/> в активные</target></trans-unit>
       <trans-unit id="convertToOwnedItemTitle" datatype="html"><source>Convert to owned item</source><target state="final">Преобразование в предмет коллекции</target></trans-unit>
+      <trans-unit id="chooseColourShade" datatype="html"><source>Choose shade</source><target state="final">Выбрать оттенок</target></trans-unit>
+      <trans-unit id="resetColourShade" datatype="html"><source> Reset shade </source><target state="final"> Сбросить оттенок </target></trans-unit>
+      <trans-unit id="customColourShade" datatype="html"><source>Custom shade</source><target state="final">Пользовательский оттенок</target></trans-unit>
+      <trans-unit id="automaticColourShade" datatype="html"><source>Automatic shade</source><target state="final">Автоматический оттенок</target></trans-unit>
+      <trans-unit id="invalidColourShade" datatype="html"><source>Choose a valid visual shade.</source><target state="final">Выберите допустимый визуальный оттенок.</target></trans-unit>
     </body>
   </file>
 </xliff>

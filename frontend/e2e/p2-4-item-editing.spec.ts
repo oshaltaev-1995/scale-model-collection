@@ -33,6 +33,7 @@ const item = {
   series: null,
   scale: null,
   colour: null,
+  colour_hex: null,
   production_date: null,
   condition: null,
   category_id: null,
@@ -48,6 +49,7 @@ const item = {
 
 async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() => number> {
   let createAttempts = 0;
+  let currentItem = { ...item };
   const tags = [
     {
       id: 'tag-favourite',
@@ -106,7 +108,7 @@ async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() =>
         await route.fulfill({
           status: 201,
           contentType: 'application/json',
-          body: JSON.stringify(item),
+          body: JSON.stringify(currentItem),
         });
       }
       return;
@@ -114,7 +116,7 @@ async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() =>
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: '{"items":[],"page":1,"page_size":24,"total":0}',
+      body: JSON.stringify({ items: [currentItem], page: 1, page_size: 24, total: 1 }),
     });
   });
   for (const path of [
@@ -173,9 +175,19 @@ async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() =>
       body: JSON.stringify(tags),
     });
   });
-  await page.route(`**/api/v1/items/${itemId}`, (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(item) }),
-  );
+  await page.route(`**/api/v1/items/${itemId}`, (route) => {
+    if (route.request().method() === 'PATCH') {
+      currentItem = {
+        ...currentItem,
+        ...(route.request().postDataJSON() as Record<string, unknown>),
+      };
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(currentItem),
+    });
+  });
   return () => createAttempts;
 }
 
@@ -228,6 +240,48 @@ test('P2.4 Quick Add keeps phone focus contained and returns it after Escape', a
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+test('post-Phase-2 visual shade is optional, saved explicitly, and reset to automatic', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mockWorkspace(page);
+  await page.goto(`${englishOrigin}/items/${itemId}`);
+  await page.getByRole('button', { name: 'Edit' }).click();
+
+  await page.getByLabel('Colour', { exact: true }).fill('Green');
+  const picker = page.getByLabel('Choose shade');
+  await expect(picker).toHaveAttribute('type', 'color');
+  await picker.fill('#123abc');
+  await expect(page.getByText('Custom shade').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Save item information' }).click();
+  await expect(page.getByRole('status')).toContainText('Overview saved');
+  await expect(page.locator('.item-summary .colour-swatch')).toHaveCSS(
+    'background-color',
+    'rgb(18, 58, 188)',
+  );
+
+  await page.goto(`${englishOrigin}/collections`);
+  const card = page.locator('.item-card').filter({ hasText: 'Quick captured model' });
+  await expect(card.locator('.colour-value')).toContainText('Green');
+  await expect(card.locator('.colour-swatch')).toHaveCSS('background-color', 'rgb(18, 58, 188)');
+  await card.getByRole('link', { name: 'Quick captured model' }).click();
+  await page.getByRole('button', { name: 'Edit' }).click();
+
+  await page.getByRole('button', { name: 'Reset shade' }).click();
+  await expect(page.getByText('Automatic shade')).toBeVisible();
+  await page.getByRole('button', { name: 'Save item information' }).click();
+  await expect(page.getByRole('status')).toContainText('Overview saved');
+  await expect(page.locator('.item-summary .colour-swatch')).toHaveCSS(
+    'background-color',
+    'rgb(82, 118, 91)',
+  );
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expectNoHorizontalOverflow(page);
 });
 
 test('P2.9 Item Tags load, create explicitly, assign authoritatively, and wrap on phone', async ({

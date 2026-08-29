@@ -31,7 +31,8 @@ const KNOWN_COLOURS: Record<string, string> = {
 
 export const NEUTRAL_COLOUR_SWATCH = '#d4d7dc';
 
-export function colourSwatch(value: string | null): string {
+export function colourSwatch(value: string | null, explicitHex: string | null = null): string {
+  if (explicitHex) return explicitHex;
   const normalized = value?.trim().toLocaleLowerCase() ?? '';
   return KNOWN_COLOURS[normalized] ?? NEUTRAL_COLOUR_SWATCH;
 }

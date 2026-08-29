@@ -67,6 +67,7 @@ function syntheticItem(
     series: options.shortTitle ? null : 'Museum line',
     scale: '1:43',
     colour: options.sold ? 'Ivory with specialist trim' : 'Green',
+    colour_hex: null,
     production_date: historicalDate(options.sold ? 'late 1984' : '1986'),
     condition: 'excellent',
     category_id: '40000000-0000-4000-8000-000000000001',

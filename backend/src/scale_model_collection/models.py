@@ -312,6 +312,10 @@ class CollectionItem(TimestampMixin, Base):
             name="ck_collection_items_condition",
         ),
         CheckConstraint(
+            "colour_hex IS NULL OR colour_hex ~ '^#[0-9A-F]{6}$'",
+            name="ck_collection_items_colour_hex",
+        ),
+        CheckConstraint(
             "production_precision IS NULL OR production_precision IN "
             "('exact_day', 'month', 'year', 'range', 'approximate', 'unknown')",
             name="ck_collection_items_production_precision",
@@ -372,6 +376,7 @@ class CollectionItem(TimestampMixin, Base):
     series: Mapped[str | None] = mapped_column(String(160))
     scale: Mapped[str | None] = mapped_column(String(32))
     colour: Mapped[str | None] = mapped_column(String(100))
+    colour_hex: Mapped[str | None] = mapped_column(String(7))
     production_start: Mapped[date | None] = mapped_column(Date)
     production_end: Mapped[date | None] = mapped_column(Date)
     production_precision: Mapped[str | None] = mapped_column(String(20))

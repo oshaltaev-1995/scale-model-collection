@@ -152,6 +152,7 @@ CollectionItem
   series
   scale
   colour
+  colour_hex
   condition_code
   category_id
   description
@@ -177,7 +178,13 @@ Defaults:
 - `lifecycle_status = owned`;
 - `holding_role = collection`.
 
-Prototype identity, model manufacturer/number, series, arbitrary scale text, vehicle type, colour, article number, production date, condition, and category are optional. `description` and `private_notes` are separate and private in MVP. `private_notes` can never be included in future publication by default.
+Prototype identity, model manufacturer/number, series, arbitrary scale text, vehicle type, colour,
+article number, production date, condition, and category are optional. `colour` remains arbitrary
+collector text. The independent nullable `colour_hex` is only a visual rendering preference,
+canonicalized as uppercase `#RRGGBB`; it does not replace, parse, or classify `colour`. When no
+explicit shade exists, clients may use the conservative known-name map and then the neutral
+fallback. `description` and `private_notes` are separate and private in MVP. `private_notes` can
+never be included in future publication by default.
 
 `owner_user_id` is retained as an explicit tenant key even though ownership can also be reached through collection. Composite foreign keys require it to agree with the collection owner.
 

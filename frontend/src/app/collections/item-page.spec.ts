@@ -34,6 +34,7 @@ const baseItem: CollectionItem = {
   series: 'Magazine series',
   scale: '1:43',
   colour: 'Deep red',
+  colour_hex: null,
   production_date: null,
   condition: 'excellent',
   category_id: 'category-a',
@@ -560,6 +561,8 @@ interface EditorHarness {
   savePackaging(): void;
   saveCharacteristics(): void;
   saveOverview(): void;
+  setColourHex(value: string): void;
+  resetColourHex(): void;
   cancelAcquisitionEdit(): void;
   cancelPackagingEdit(): void;
   cancelCharacteristicsEdit(): void;
@@ -677,6 +680,38 @@ describe('ItemPage collector view and edit modes', () => {
     click(fixture, 'Cancel');
     expect(api.updateItem).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain(baseItem.name);
+  });
+
+  it('edits, saves, and resets an optional visual shade independently of Colour text', async () => {
+    const { fixture, api } = await render({ ...baseItem, colour: 'Green', colour_hex: null });
+    const state = editor(fixture);
+    state.startEdit();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const picker = fixture.nativeElement.querySelector(
+      'input[name="colourHex"]',
+    ) as HTMLInputElement;
+    expect(picker.type).toBe('color');
+    expect(picker.value).toBe('#52765b');
+    expect(fixture.nativeElement.textContent).toContain('Automatic shade');
+
+    state.setColourHex('#123abc');
+    fixture.detectChanges();
+    expect(state.draft()?.colour).toBe('Green');
+    expect(state.draft()?.colour_hex).toBe('#123ABC');
+    expect(fixture.nativeElement.textContent).toContain('Custom shade');
+    state.saveOverview();
+    expect(api.updateItem).toHaveBeenLastCalledWith(
+      'item-a',
+      expect.objectContaining({ colour: 'Green', colour_hex: '#123ABC' }),
+    );
+
+    state.resetColourHex();
+    fixture.detectChanges();
+    expect(state.draft()?.colour_hex).toBeNull();
+    expect(state.draft()?.colour).toBe('Green');
   });
 
   it('loads, assigns, cancels, saves, and creates private Tags without changing the overview draft', async () => {

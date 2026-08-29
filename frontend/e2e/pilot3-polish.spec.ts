@@ -75,6 +75,7 @@ async function mockCollectionWorkspace(page: Page, siteOrigin = origin): Promise
             series: null,
             scale: '1:43',
             colour: null,
+            colour_hex: null,
             production_date: null,
             condition: null,
             category_id: null,

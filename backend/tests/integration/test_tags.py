@@ -141,7 +141,12 @@ async def test_private_tag_crud_assignments_and_and_search(
     )
     composed = await owner.get(
         f"/api/v1/collections/{collection_id}/items",
-        params=[("tag_ids", rare_id), ("tag_ids", cyrillic_id), ("q", "trolley")],
+        params=[
+            ("tag_ids", rare_id),
+            ("tag_ids", cyrillic_id),
+            ("q", "trolley"),
+            ("sort_by", "model_number"),
+        ],
     )
     owner_wide = await owner.get(
         "/api/v1/search/items",

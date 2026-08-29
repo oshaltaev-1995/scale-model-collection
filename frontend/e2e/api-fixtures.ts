@@ -37,6 +37,7 @@ export async function mockP213Workspace(page: Page): Promise<void> {
     series: null,
     scale: '1:43',
     colour: 'Green',
+    colour_hex: null,
     production_date: null,
     condition: 'excellent',
     category_id: null,

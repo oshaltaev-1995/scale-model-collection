@@ -38,7 +38,8 @@ export type ItemView = 'current' | 'former' | 'archive' | 'deleted';
 export type PersonalSearchView = 'all' | 'current' | 'former' | 'archive';
 export type FormerLifecycle = Exclude<LifecycleStatus, 'owned'>;
 export type DispositionType = 'sale' | 'exchange' | 'gift' | 'lost' | 'disposed' | 'other';
-export type ItemSortKey = 'name' | 'created_at' | 'manufacturer' | 'production_date';
+export type ItemSortKey =
+  'name' | 'created_at' | 'manufacturer' | 'model_number' | 'production_date';
 export type SortDirection = 'asc' | 'desc';
 export type ConditionValue =
   'mint' | 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'unknown' | 'other';
@@ -58,6 +59,7 @@ export interface CollectionItem {
   series: string | null;
   scale: string | null;
   colour: string | null;
+  colour_hex: string | null;
   production_date: HistoricalDate | null;
   condition: ConditionValue | null;
   category_id: string | null;
@@ -235,6 +237,7 @@ export type ItemUpdateInput = Pick<
   | 'series'
   | 'scale'
   | 'colour'
+  | 'colour_hex'
   | 'production_date'
   | 'condition'
   | 'category_id'
@@ -483,6 +486,7 @@ export class CollectionService {
       'series',
       'scale',
       'colour',
+      'colour_hex',
       'production_date',
       'condition',
       'category_id',

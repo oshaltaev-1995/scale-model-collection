@@ -395,7 +395,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
 
   protected changeSortKey(value: ItemSortKey): void {
     this.sortBy = value;
-    this.sortDirection = value === 'name' || value === 'manufacturer' ? 'asc' : 'desc';
+    this.sortDirection =
+      value === 'name' || value === 'manufacturer' || value === 'model_number' ? 'asc' : 'desc';
     this.page.set(1);
     this.loadItems();
   }
@@ -784,8 +785,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
     return labels[value] ?? $localize`:@@unknownValue:Unknown value`;
   }
 
-  protected colourStyle(value: string | null): string {
-    return colourSwatch(value);
+  protected colourStyle(value: string | null, explicitHex: string | null = null): string {
+    return colourSwatch(value, explicitHex);
   }
 
   protected productionLabel(item: CollectionItem): string {

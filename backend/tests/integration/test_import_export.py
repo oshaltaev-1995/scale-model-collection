@@ -1173,6 +1173,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert owner_item is not None
         long_private_notes = "Длинные личные заметки ж" * 4_000
         owner_item.private_notes = long_private_notes
+        owner_item.colour_hex = "#1A2B3C"
         photo_id = uuid4()
         original_key = f"originals/{owner_item.owner_user_id}/{photo_id}/original"
         storage.objects[original_key] = original
@@ -1330,6 +1331,12 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             if row["id"] == str(owner_item.id)
         )
         assert exported_item["private_notes"] == long_private_notes
+        assert exported_item["colour_hex"] == "#1A2B3C"
+        assert any(
+            row["colour_hex"] is None
+            for row in portable_data["tables"]["CollectionItems"]
+            if row["id"] != str(owner_item.id)
+        )
         assert portable_data["tables"] == tables
         photo_name = next(name for name in names if name.startswith("photos/"))
         assert archive.read(photo_name) == original

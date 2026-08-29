@@ -10,6 +10,7 @@ function item(
   name: string,
   collectionId = defaultCollectionId,
   lifecycleStatus = 'owned',
+  modelNumber = '1001',
 ) {
   return {
     id,
@@ -21,11 +22,12 @@ function item(
     prototype_brand: 'Volvo',
     prototype_model: '240',
     model_manufacturer: 'Minichamps',
-    model_number: '1001',
+    model_number: modelNumber,
     article_number: 'A-1',
     series: 'Heritage',
     scale: '1:43',
     colour: 'Blue',
+    colour_hex: null,
     production_date: null,
     condition: 'excellent',
     category_id: null,
@@ -176,6 +178,9 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   await expect.poll(() => requests.at(-1)?.searchParams.get('page')).toBe('1');
   await page.getByLabel('Sort').selectOption('name');
   await expect.poll(() => requests.at(-1)?.searchParams.get('sort_direction')).toBe('asc');
+  await page.getByLabel('Sort').selectOption('model_number');
+  await expect.poll(() => requests.at(-1)?.searchParams.get('sort_by')).toBe('model_number');
+  await expect.poll(() => requests.at(-1)?.searchParams.get('sort_direction')).toBe('asc');
   await page.getByLabel('Direction').selectOption('desc');
   await page.getByText('Filters', { exact: true }).click();
   await page.getByLabel('Manufacturer').fill('Minichamps');
@@ -188,7 +193,7 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   expect(composed.searchParams.get('q')).toBe('private note');
   expect(composed.searchParams.get('manufacturer')).toBe('Minichamps');
   expect(composed.searchParams.get('series')).toBe('Heritage');
-  expect(composed.searchParams.get('sort_by')).toBe('name');
+  expect(composed.searchParams.get('sort_by')).toBe('model_number');
   expect(composed.searchParams.get('sort_direction')).toBe('desc');
   expect(composed.searchParams.get('page')).toBe('1');
   await expect(page.getByText('Active filters: 3')).toBeVisible();
@@ -246,6 +251,59 @@ test('a late response from a previous Collection cannot replace the selected Col
   await expect(page.getByText('Current main item')).toBeVisible();
 });
 
+test('model-number sorting renders global natural order in both directions with missing values last', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await mockIdentityAndCollections(page, englishOrigin);
+  const ascending = [
+    item('natural-a1', 'Model A1', defaultCollectionId, 'owned', 'A1'),
+    item('natural-a2', 'Model A2', defaultCollectionId, 'owned', 'A2'),
+    item('natural-a10', 'Model A10', defaultCollectionId, 'owned', 'A10'),
+    item('natural-a20', 'Model A20', defaultCollectionId, 'owned', 'A20'),
+    item('natural-special', 'Special item', defaultCollectionId, 'owned', 'Special'),
+    item('natural-blank', 'Blank number', defaultCollectionId, 'owned', ''),
+  ];
+  const descending = [
+    ascending[3],
+    ascending[2],
+    ascending[1],
+    ascending[0],
+    ascending[4],
+    ascending[5],
+  ];
+  await page.route('**/api/v1/collections/*/items**', (route) => {
+    const url = new URL(route.request().url());
+    const rows =
+      url.searchParams.get('sort_by') === 'model_number' &&
+      url.searchParams.get('sort_direction') === 'desc'
+        ? descending
+        : ascending;
+    return fulfillCollectionItems(route, rows);
+  });
+
+  await page.goto(`${englishOrigin}/collections`);
+  await page.getByLabel('Sort').selectOption('model_number');
+  await expect(page.locator('.item-card .card-title')).toHaveText([
+    'Model A1',
+    'Model A2',
+    'Model A10',
+    'Model A20',
+    'Special item',
+    'Blank number',
+  ]);
+
+  await page.getByLabel('Direction').selectOption('desc');
+  await expect(page.locator('.item-card .card-title')).toHaveText([
+    'Model A20',
+    'Model A10',
+    'Model A2',
+    'Model A1',
+    'Special item',
+    'Blank number',
+  ]);
+});
+
 test('personal search paginates beyond twelve results and keeps Collection context', async ({
   page,
 }) => {
@@ -295,6 +353,9 @@ test('Russian search and filter controls remain usable at 360 px without page ov
   await page.goto(`${russianOrigin}/collections`);
   await expect(page.getByLabel('Поиск моделей')).toBeVisible();
   await expect(page.getByLabel('Направление')).toBeVisible();
+  await expect(
+    page.getByLabel('Сортировка').getByRole('option', { name: 'Номер модели' }),
+  ).toHaveCount(1);
   await page.getByText('Фильтры', { exact: true }).click();
   await expect(page.getByLabel('Производитель')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Применить фильтры' })).toBeVisible();

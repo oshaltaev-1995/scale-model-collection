@@ -177,6 +177,10 @@ Before Platform Phase 2:
 **Status: CLOSED.** P2.1–P2.14 are complete. The final acceptance evidence and retained deferrals
 are recorded in `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
+A bounded post-Phase-2 Collection UX enhancement later added an optional per-item visual shade and
+server-side natural model-number sorting without reopening any Phase 2 package or beginning Phase 3.
+See `POST_P2_COLLECTION_COLOR_SORT.md`.
+
 ## Goal
 
 Turn the current collection application into a stable collection-core module that can support the future catalogue, profiles, social layers, and shared platform features without losing the current physical-item model.

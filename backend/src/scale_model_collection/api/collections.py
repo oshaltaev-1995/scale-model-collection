@@ -7,7 +7,19 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-from sqlalchemy import and_, asc, delete, desc, func, or_, select, update
+from sqlalchemy import (
+    Numeric,
+    and_,
+    asc,
+    case,
+    delete,
+    desc,
+    func,
+    or_,
+    select,
+    update,
+)
+from sqlalchemy import cast as sql_cast
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
@@ -276,6 +288,7 @@ class ItemWriteFields(StrictRequest):
     series: str | None = Field(default=None, max_length=160)
     scale: str | None = Field(default=None, max_length=32)
     colour: str | None = Field(default=None, max_length=100)
+    colour_hex: str | None = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
     production_date: HistoricalDate | None = None
     condition: ConditionValue | None = None
     category_id: UUID | None = None
@@ -299,6 +312,11 @@ class ItemWriteFields(StrictRequest):
     @classmethod
     def clean_strings(cls, value: str | None) -> str | None:
         return _clean_optional(value)
+
+    @field_validator("colour_hex")
+    @classmethod
+    def normalize_colour_hex(cls, value: str | None) -> str | None:
+        return value.upper() if value is not None else None
 
 
 class ItemCreate(ItemWriteFields):
@@ -333,6 +351,7 @@ class ItemResponse(BaseModel):
     series: str | None
     scale: str | None
     colour: str | None
+    colour_hex: str | None
     production_date: HistoricalDate | None
     condition: str | None
     category_id: UUID | None
@@ -512,6 +531,7 @@ def _item_response(
         series=item.series,
         scale=item.scale,
         colour=item.colour,
+        colour_hex=item.colour_hex,
         production_date=_date_from_columns(item, "production"),
         condition=item.condition,
         category_id=item.category_id,
@@ -1076,7 +1096,9 @@ async def list_items(
     vehicle_type: Annotated[str | None, Query(max_length=100)] = None,
     category_id: UUID | None = None,
     tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
-    sort_by: Literal["name", "created_at", "manufacturer", "production_date"] = "created_at",
+    sort_by: Literal[
+        "name", "created_at", "manufacturer", "model_number", "production_date"
+    ] = "created_at",
     sort_direction: Literal["asc", "desc"] = "desc",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
@@ -1158,7 +1180,46 @@ async def list_items(
         "manufacturer": CollectionItem.model_manufacturer,
         "production_date": CollectionItem.production_start,
     }
-    order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
+    order_by: tuple[ColumnElement[Any], ...]
+    if sort_by == "model_number":
+        trimmed_model_number = func.nullif(func.btrim(CollectionItem.model_number), "")
+        model_number_pattern = r"^([^0-9]*)([0-9]+)(.*)$"
+        model_number_is_parseable = trimmed_model_number.op("~")(model_number_pattern)
+        model_number_prefix = case(
+            (
+                model_number_is_parseable,
+                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\1"),
+            )
+        )
+        model_number_integer = case(
+            (
+                model_number_is_parseable,
+                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\2"),
+            )
+        )
+        model_number_suffix = case(
+            (
+                model_number_is_parseable,
+                func.regexp_replace(trimmed_model_number, model_number_pattern, r"\3"),
+            )
+        )
+        model_number_bucket = case(
+            (trimmed_model_number.is_(None), 2),
+            (model_number_is_parseable, 0),
+            else_=1,
+        )
+        model_number_direction = asc if sort_direction == "asc" else desc
+        order_by = (
+            asc(model_number_bucket),
+            model_number_direction(func.lower(model_number_prefix).collate("C")).nulls_last(),
+            model_number_direction(sql_cast(model_number_integer, Numeric(100, 0))).nulls_last(),
+            model_number_direction(func.lower(model_number_suffix).collate("C")).nulls_last(),
+            model_number_direction(func.lower(trimmed_model_number).collate("C")).nulls_last(),
+            asc(CollectionItem.id),
+        )
+    else:
+        order = asc(columns[sort_by]) if sort_direction == "asc" else desc(columns[sort_by])
+        order_by = (order.nulls_last(), asc(CollectionItem.id))
     statement = (
         select(CollectionItem, Media.id, MediaDerivative.storage_key)
         .outerjoin(
@@ -1179,7 +1240,7 @@ async def list_items(
             ),
         )
         .where(*predicates)
-        .order_by(order.nulls_last(), CollectionItem.id)
+        .order_by(*order_by)
         .offset((page - 1) * page_size)
         .limit(page_size)
     )

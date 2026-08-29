@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, export/backup round-trip restore, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. Platform P2.10b adds explicit private Tag planning and assignment to that same pipeline. The later collector-facing UX package adds a second human-readable XLSX output without changing the portable ZIP contract. It does not add analytics, export/backup round-trip restore, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
 
 The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
 
@@ -67,10 +67,13 @@ After parsing, the user chooses a sheet and any header row within the displayed 
   conservative `present | none | unknown` presence and unknown kind/condition;
 - an existing collection-scoped custom characteristic, or an explicitly named and typed new characteristic; select types also require an explicit option list;
 - explicit source category values to existing or explicitly approved new categories.
+- one explicitly mapped Tags column. Each nonblank line is one personal Tag display name; comma and
+  semicolon are ordinary content. The existing Tag domain performs NFC display cleanup and NFKC +
+  casefold identity normalization, and equivalent lines in one row collapse with an advisory issue.
 
 Blank cells remain absent rather than invented. Scale shorthand such as `43` or `1/43` can normalize to `1:43`. Exact day, numeric or EN/RU named month/year, year (including Russian `г.`/`год` suffixes and integral numeric Excel cells), unambiguous month/year or year ranges, and recognized approximate period text normalize to `start`, `end`, `precision`, and preserved `display_text`. Beginning/middle/end-of-year expressions retain `approximate` precision and use January–April, May–August, and September–December boundaries respectively; beginning/middle/end-of-decade expressions use years 0–2, 3–6, and 7–9. These deterministic boundaries support ordering and filtering but never replace the preserved collector-facing text. Parsing is anchored and fail-closed: malformed, reversed, or genuinely ambiguous free text blocks the row rather than being guessed. Money uses exact decimal text and requires an uppercase three-letter currency, supplied by a mapped value or explicit default. Currency conversion is never performed.
 
-The preview shows source cells beside normalized records and stable warning/error codes. It is paged rather than truncated, while complete distinct Category source values are summarized from every persisted preview row. Exact canonical-equivalent normalized rows and a previously applied identical source hash are advisory warnings only: neither blocks apply, merges rows, nor changes holding role. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category creation and new characteristic creation happen only during the approved apply transaction, never during preview.
+The preview shows source cells beside normalized records and stable warning/error codes. It is paged rather than truncated, while complete distinct Category source values and Tag decisions are summarized from every persisted preview row. Tag preview classifies owner Tags as reviewed existing IDs or planned definitions, reports invalid names, normalized duplicates, and the 50-Tag Item limit, and creates no definitions or assignments. Exact canonical-equivalent normalized rows and a previously applied identical source hash are advisory warnings only: neither blocks apply, merges rows, nor changes holding role. Blocking rows prevent approval unless the owner explicitly enables skip-invalid-rows; skipped rows remain visible in the frozen preview and completion summary. Category, characteristic, and Tag definition creation happens only during the approved apply transaction, never during preview.
 
 Money normalization is shared by XLSX and CSV: a decimal point or one comma without a dot is
 accepted; spaces/NBSP and decimal commas produce a visible normalization warning; mixed punctuation
@@ -88,8 +91,8 @@ source digest + selected sheet + header row + complete mapping + normalized rows
 Approval must echo this exact hash. Application requires the same approved hash, locks the owner-scoped import job, and uses the existing at-least-once worker with a stable idempotency key. The handler then:
 
 1. rechecks job state, approval hash, mapping revision, and all frozen rows;
-2. creates explicitly approved categories/characteristics;
-3. creates one owned `CollectionItem` per ready source row, plus optional Acquisition, PackagingRecord, and custom values;
+2. creates explicitly approved categories/characteristics and resolves the frozen owner-Tag plan;
+3. creates one owned `CollectionItem` per ready source row, plus optional Acquisition, PackagingRecord, custom values, and Tag assignments;
 4. sets `applied_at` and the completion summary;
 5. commits all rows together.
 
@@ -160,14 +163,19 @@ per accepted source row and is not a merge engine. The human-readable XLSX is pr
 and is not promised as a lossless import template. The versioned portable ZIP is the relational
 reconstruction package, but direct portable-restore execution remains outside P2.10a.
 
-Tag import is deliberately absent from P2.10a. P2.10b owns an explicit Tag import grammar; import
-never infers Tags from Category, Characteristics, notes, or arbitrary columns.
+Tag import is explicit and never inferred from Category, Characteristics, notes, or arbitrary
+columns. The frozen row stores existing Tag ID plus normalized identity, or planned display plus
+normalized identity. Apply locks and verifies reviewed existing Tags, permits display-only changes
+that preserve identity, rejects deletion/identity changes as stale preview, and safely reuses a
+planned Tag created concurrently. One transaction owns definitions, Items, assignments, and every
+other imported child record. Result counts distinguish definitions created, distinct definitions
+reused, and assignment rows created.
 
 ## Queue, Tenancy, and Audit
 
 Parsing, preview, apply, generation, and expiry use the existing PostgreSQL queue: deterministic `FOR UPDATE SKIP LOCKED` claim, renewable lease, fencing token, bounded retries/backoff, terminal dead state, and idempotent handlers. Long import/export handlers renew the lease. Exhausted import parsing, preview, and apply synchronize the matching ImportJob stage/revision/hash to a sanitized failed code so polling terminates; a stale worker cannot fail newer reviewed work. Import application is serialized by its locked operation row. Export generation additionally takes a transaction-scoped PostgreSQL advisory lock derived from its server-generated job UUID, preventing two recovered leases from publishing competing snapshots to the same key. Stale mapping revisions and stale expiry generations are no-ops.
 
-Every API lookup, collection/category/characteristic selection, preview row, apply lock, export snapshot, and signed grant includes owner context. Foreign identifiers return the standard non-disclosing not-found response. Narrow audit events record import intent/finalization/mapping/approval/application request/completion and export request/completion/download-grant issuance without workbook rows, notes, money, signed URLs, or storage keys.
+Every API lookup, collection/category/characteristic/Tag selection, preview row, apply lock, export snapshot, and signed grant includes owner context. Foreign identifiers return the standard non-disclosing not-found response. Narrow audit events record import intent/finalization/mapping/approval/application request/completion and export request/completion/download-grant issuance without workbook rows, Tag names, notes, money, signed URLs, or storage keys.
 
 ## API and Responsive UI
 

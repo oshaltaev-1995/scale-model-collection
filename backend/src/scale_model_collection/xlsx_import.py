@@ -21,6 +21,7 @@ from defusedxml import ElementTree  # type: ignore[import-untyped]
 from python_calamine import CalamineError, CalamineWorkbook
 
 from scale_model_collection.config import Settings
+from scale_model_collection.tag_domain import TAG_ASSIGNMENT_MAX_COUNT, normalize_tag_name
 
 _CELL_REFERENCE = re.compile(rb'<c\b[^>]*\br="([A-Z]{1,4})([1-9][0-9]*)"[^>]*>', re.I)
 _CELL_ELEMENT = re.compile(rb'<c\b[^>]*\br="([A-Z]{1,4})([1-9][0-9]*)"[^>]*>.*?</c>', re.I | re.S)
@@ -140,6 +141,7 @@ _APPROXIMATE_YEAR = re.compile(
 _CURRENCY = re.compile(r"^[A-Z]{3}$")
 _CSV_DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t"}
 _CSV_SHEET_NAME = "CSV"
+IMPORT_TAG_DISTINCT_MAX_COUNT = 10_000
 _ALLOWED_CONDITIONS = {
     "mint",
     "excellent",
@@ -201,8 +203,8 @@ _TEXT_TARGET_LIMITS = {
 
 _HEADER_TERMS = re.compile(
     r"(?:name|item|model|manufacturer|maker|scale|colour|color|article|production|"
-    r"purchase|acquisition|seller|category|notes|packaging|box|модель|название|"
-    r"производитель|масштаб|цвет|артикул|год|покупка|продавец|категория|заметки|коробка)",
+    r"purchase|acquisition|seller|category|tags?|notes|packaging|box|модель|название|"
+    r"производитель|масштаб|цвет|артикул|год|покупка|продавец|категория|теги|заметки|коробка)",
     re.I,
 )
 
@@ -862,6 +864,48 @@ def _normalise_custom(
     return None
 
 
+def _normalise_tags(
+    value: object,
+    tag_catalog: dict[str, dict[str, str]],
+    issues: list[dict[str, object]],
+) -> list[dict[str, str]]:
+    if value is None or not str(value).strip():
+        return []
+    decisions: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for line in str(value).splitlines():
+        if not line.strip():
+            continue
+        try:
+            display_name, normalized_name = normalize_tag_name(line)
+        except ValueError:
+            issue = _issue("TAG_INVALID", field="tags", blocking=True)
+            issue["display_name"] = line.strip()
+            issues.append(issue)
+            continue
+        if normalized_name in seen:
+            issue = _issue("TAG_NORMALIZED_DUPLICATE", field="tags")
+            issue["display_name"] = display_name
+            issue["normalized_name"] = normalized_name
+            issues.append(issue)
+            continue
+        seen.add(normalized_name)
+        existing = tag_catalog.get(normalized_name)
+        decisions.append(
+            {
+                "state": "existing" if existing is not None else "planned_new",
+                "display_name": (
+                    existing["display_name"] if existing is not None else display_name
+                ),
+                "normalized_name": normalized_name,
+                **({"tag_id": existing["tag_id"]} if existing is not None else {}),
+            }
+        )
+    if len(decisions) > TAG_ASSIGNMENT_MAX_COUNT:
+        issues.append(_issue("TAG_LIMIT_EXCEEDED", field="tags", blocking=True))
+    return decisions
+
+
 def _validate_mapping(mapping: dict[str, object], max_columns: int) -> list[dict[str, object]]:
     columns = mapping.get("columns")
     if not isinstance(columns, list) or not columns:
@@ -889,7 +933,7 @@ def _validate_mapping(mapping: dict[str, object], max_columns: int) -> list[dict
             or target in _DATE_TARGETS
             or target in _ACQUISITION_TARGETS
             or target in _PACKAGING_TARGETS
-            or target == "category"
+            or target in {"category", "tags"}
             or target.startswith("custom:")
             or target.startswith("custom-new:")
         )
@@ -935,6 +979,7 @@ def _normalise_row(
     mapping: dict[str, object],
     columns: list[dict[str, object]],
     headers: list[str],
+    tag_catalog: dict[str, dict[str, str]],
     extra_issues: Sequence[dict[str, object]] = (),
 ) -> PreviewRow:
     issues: list[dict[str, object]] = list(extra_issues)
@@ -994,6 +1039,10 @@ def _normalise_row(
             category_result = _category_value(value, mapping, issues)
             if category_result is not None:
                 normalized["category"] = category_result
+        elif target == "tags":
+            tag_result = _normalise_tags(value, tag_catalog, issues)
+            if tag_result:
+                normalized["tags"] = tag_result
         elif target.startswith(("custom:", "custom-new:")):
             custom_result = _normalise_custom(value, target, mapping, issues)
             if custom_result is not None:
@@ -1058,6 +1107,33 @@ def _normalise_row(
     )
 
 
+def _canonicalize_planned_tag_names(rows: list[PreviewRow]) -> list[PreviewRow]:
+    first_display_names: dict[str, str] = {}
+    canonical_rows: list[PreviewRow] = []
+    for row in rows:
+        tags = row.normalized.get("tags")
+        if not isinstance(tags, list):
+            canonical_rows.append(row)
+            continue
+        canonical_tags: list[dict[str, str]] = []
+        for decision in tags:
+            if not isinstance(decision, dict):
+                canonical_tags.append(decision)
+                continue
+            normalized_name = decision.get("normalized_name")
+            display_name = decision.get("display_name")
+            if (
+                decision.get("state") == "planned_new"
+                and isinstance(normalized_name, str)
+                and isinstance(display_name, str)
+            ):
+                display_name = first_display_names.setdefault(normalized_name, display_name)
+                decision = {**decision, "display_name": display_name}
+            canonical_tags.append(decision)
+        canonical_rows.append(replace(row, normalized={**row.normalized, "tags": canonical_tags}))
+    return canonical_rows
+
+
 def _mark_normalized_duplicates(rows: list[PreviewRow]) -> tuple[list[PreviewRow], int, int]:
     groups: dict[str, list[int]] = {}
     for index, row in enumerate(rows):
@@ -1099,6 +1175,64 @@ def _category_values(rows: Sequence[PreviewRow]) -> list[str]:
     return sorted(values, key=lambda value: (value.casefold(), value))
 
 
+def _tag_decisions(rows: Sequence[PreviewRow]) -> dict[str, object]:
+    existing: dict[str, dict[str, object]] = {}
+    planned_new: dict[str, dict[str, object]] = {}
+    invalid: list[dict[str, object]] = []
+    duplicates: list[dict[str, object]] = []
+    for row in rows:
+        tags = row.normalized.get("tags")
+        if isinstance(tags, list):
+            for decision in tags:
+                if not isinstance(decision, dict):
+                    continue
+                normalized_name = decision.get("normalized_name")
+                display_name = decision.get("display_name")
+                state = decision.get("state")
+                if not isinstance(normalized_name, str) or not isinstance(display_name, str):
+                    continue
+                target = existing if state == "existing" else planned_new
+                entry = target.setdefault(
+                    normalized_name,
+                    {
+                        "display_name": display_name,
+                        "normalized_name": normalized_name,
+                        "source_rows": [],
+                        **(
+                            {"tag_id": decision["tag_id"]}
+                            if state == "existing" and isinstance(decision.get("tag_id"), str)
+                            else {}
+                        ),
+                    },
+                )
+                source_rows = entry["source_rows"]
+                if isinstance(source_rows, list):
+                    source_rows.append(row.source_row_number)
+        for issue in row.issues:
+            if issue.get("code") not in {"TAG_INVALID", "TAG_NORMALIZED_DUPLICATE"}:
+                continue
+            entry = {
+                "display_name": str(issue.get("display_name", "")),
+                "source_rows": [row.source_row_number],
+            }
+            if isinstance(issue.get("normalized_name"), str):
+                entry["normalized_name"] = issue["normalized_name"]
+            (invalid if issue["code"] == "TAG_INVALID" else duplicates).append(entry)
+    distinct_count = len(existing) + len(planned_new)
+    if distinct_count > IMPORT_TAG_DISTINCT_MAX_COUNT:
+        raise WorkbookRejected("IMPORT_TAG_DISTINCT_LIMIT")
+    return {
+        "existing": list(existing.values()),
+        "planned_new": list(planned_new.values()),
+        "invalid": invalid,
+        "normalized_duplicates": duplicates,
+        "existing_count": len(existing),
+        "planned_new_count": len(planned_new),
+        "invalid_count": len(invalid),
+        "normalized_duplicate_count": len(duplicates),
+    }
+
+
 def build_preview(
     path: Path,
     *,
@@ -1107,6 +1241,7 @@ def build_preview(
     mapping: dict[str, object],
     inspected: InspectedWorkbook,
     settings: Settings,
+    tag_catalog: dict[str, dict[str, str]] | None = None,
 ) -> PreviewResult:
     sheet_metadata = next(
         (sheet for sheet in inspected.sheets if sheet["name"] == sheet_name), None
@@ -1153,6 +1288,7 @@ def build_preview(
             default=0,
         )
     rows: list[PreviewRow] = []
+    tag_catalog = tag_catalog or {}
     formulas = inspected.formula_cells.get(sheet_name, set())
     for row_number, row in enumerate(values[header_row:], start=header_row + 1):
         if all(value is None or str(value).strip() == "" for value in row):
@@ -1179,9 +1315,11 @@ def build_preview(
                 mapping,
                 columns,
                 headers,
+                tag_catalog,
                 extra_issues,
             )
         )
+    rows = _canonicalize_planned_tag_names(rows)
     rows, duplicate_groups, duplicate_rows = _mark_normalized_duplicates(rows)
     counts = {
         state: sum(row.status == state for row in rows)
@@ -1192,6 +1330,7 @@ def build_preview(
         **counts,
         "embedded_media_ignored": inspected.embedded_media_count,
         "category_values": _category_values(rows),
+        "tag_decisions": _tag_decisions(rows),
         "duplicate_groups": duplicate_groups,
         "duplicate_rows": duplicate_rows,
     }

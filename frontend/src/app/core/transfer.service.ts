@@ -52,6 +52,31 @@ export interface ImportSheet {
   context: { value: unknown; formula: boolean }[][];
 }
 
+export interface ImportTagDecision {
+  display_name: string;
+  normalized_name?: string;
+  tag_id?: string;
+  source_rows: number[];
+}
+
+export interface ImportTagDecisionSummary {
+  existing: ImportTagDecision[];
+  planned_new: ImportTagDecision[];
+  invalid: ImportTagDecision[];
+  normalized_duplicates: ImportTagDecision[];
+  existing_count: number;
+  planned_new_count: number;
+  invalid_count: number;
+  normalized_duplicate_count: number;
+}
+
+export interface ImportSummary extends Record<string, unknown> {
+  tag_decisions?: ImportTagDecisionSummary;
+  tags_created?: number;
+  tags_reused?: number;
+  tag_assignments_created?: number;
+}
+
 export interface ImportJob {
   id: string;
   target_collection_id: string;
@@ -68,7 +93,7 @@ export interface ImportJob {
   mapping_revision: number;
   approved_at: string | null;
   applied_at: string | null;
-  summary: Record<string, unknown>;
+  summary: ImportSummary;
   error_code: string | null;
   source_expires_at: string;
   created_at: string;
@@ -98,6 +123,15 @@ export interface ImportRowIssue {
   field?: string;
   blocking: boolean;
   source_rows?: number[];
+  display_name?: string;
+  normalized_name?: string;
+}
+
+export interface ImportRowTagDecision {
+  state: 'existing' | 'planned_new';
+  display_name: string;
+  normalized_name: string;
+  tag_id?: string;
 }
 
 export interface ImportSourceCell {

@@ -284,6 +284,28 @@ app-transfers-page {
     gap: 0.8rem;
   }
 
+  .tag-decision-summary,
+  .row-tag-decisions {
+    background: var(--smc-surface-subtle);
+    border-radius: 0.65rem;
+    display: grid;
+    gap: 0.65rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 0.8rem;
+  }
+
+  .tag-decision-summary ul,
+  .row-tag-decisions ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .preview-columns dd {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
   .preview-pagination {
     align-items: center;
     display: flex;

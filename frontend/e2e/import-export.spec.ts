@@ -95,6 +95,61 @@ function csvImportJob(
   };
 }
 
+function tagImportJob(sourceFormat: 'xlsx' | 'csv', status: string) {
+  const summary = {
+    source_rows: 1,
+    ready: 0,
+    warning: 1,
+    error: 0,
+    skipped: 0,
+    preview_hash: previewHash,
+    tag_decisions: {
+      existing: [
+        {
+          display_name: 'СССР',
+          normalized_name: 'ссср',
+          tag_id: '77777777-7777-4777-8777-777777777777',
+          source_rows: [2],
+        },
+      ],
+      planned_new: [
+        { display_name: 'Restoration', normalized_name: 'restoration', source_rows: [2] },
+      ],
+      invalid: [],
+      normalized_duplicates: [{ display_name: 'ссср', normalized_name: 'ссср', source_rows: [2] }],
+      existing_count: 1,
+      planned_new_count: 1,
+      invalid_count: 0,
+      normalized_duplicate_count: 1,
+    },
+    ...(status === 'completed'
+      ? { applied: 1, tags_created: 1, tags_reused: 1, tag_assignments_created: 2 }
+      : {}),
+  };
+  const job = sourceFormat === 'csv' ? csvImportJob(status, summary) : importJob(status, summary);
+  return {
+    ...job,
+    filename: `tag-import.${sourceFormat}`,
+    sheets: [
+      {
+        ...job.sheets[0],
+        name: sourceFormat === 'csv' ? 'CSV' : 'Tags',
+        rows: 2,
+        columns: 2,
+        suggested_header_row: 1,
+        context: [
+          [
+            { value: 'Name', formula: false },
+            { value: 'Tags', formula: false },
+          ],
+        ],
+      },
+    ],
+    selected_sheet: sourceFormat === 'csv' ? 'CSV' : 'Tags',
+    header_row: 1,
+  };
+}
+
 function exportJob(status: 'queued' | 'running' | 'ready' | 'failed' | 'expired', id = exportId) {
   return {
     id,
@@ -513,6 +568,137 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
   await expect(page.getByText('Page 2 of 3 · 120 rows')).toBeVisible();
 });
 
+for (const sourceFormat of ['xlsx', 'csv'] as const) {
+  test(`${sourceFormat.toUpperCase()} Tag import reviews frozen decisions and applies once on phone`, async ({
+    page,
+  }) => {
+    await mockSession(page);
+    let applying = false;
+    const ready = tagImportJob(sourceFormat, 'ready_to_apply');
+    const completed = tagImportJob(sourceFormat, 'completed');
+    await page.route('**/api/v1/imports**', async (route) => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.pathname.endsWith('/preview')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            rows: [
+              {
+                source_row_number: 2,
+                status: 'warning',
+                source: {
+                  cells: [
+                    {
+                      column: 1,
+                      header: 'Name',
+                      value: 'Tagged model',
+                      formula: false,
+                      target: 'item.name',
+                    },
+                    {
+                      column: 2,
+                      header: 'Tags',
+                      value: 'СССР\nRestoration\nссср',
+                      formula: false,
+                      target: 'tags',
+                    },
+                  ],
+                },
+                normalized: {
+                  item: { name: 'Tagged model' },
+                  tags: [
+                    {
+                      state: 'existing',
+                      display_name: 'СССР',
+                      normalized_name: 'ссср',
+                      tag_id: '77777777-7777-4777-8777-777777777777',
+                    },
+                    {
+                      state: 'planned_new',
+                      display_name: 'Restoration',
+                      normalized_name: 'restoration',
+                    },
+                  ],
+                },
+                issues: [
+                  {
+                    code: 'TAG_NORMALIZED_DUPLICATE',
+                    field: 'tags',
+                    blocking: false,
+                    display_name: 'ссср',
+                    normalized_name: 'ссср',
+                  },
+                ],
+              },
+            ],
+            page: 1,
+            page_size: 50,
+            total: 1,
+          }),
+        });
+        return;
+      }
+      if (url.pathname.endsWith('/approve')) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(ready),
+        });
+        return;
+      }
+      if (url.pathname.endsWith('/apply')) {
+        applying = true;
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ ...ready, status: 'applying' }),
+        });
+        return;
+      }
+      if (request.method() === 'GET' && url.pathname === `/api/v1/imports/${importId}`) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(applying ? completed : ready),
+        });
+        return;
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([ready]),
+      });
+    });
+    await page.route('**/api/v1/exports**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+    );
+
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`${origin}/transfers`);
+    await page.getByRole('button', { name: new RegExp(`tag-import\\.${sourceFormat}`) }).click();
+    await expect(page.getByLabel('Target field').nth(1)).toHaveValue('tags');
+    await expect(
+      page.getByRole('heading', { name: 'Tag decisions for this complete preview' }),
+    ).toBeVisible();
+    await expect(page.getByText('Existing Tag — will reuse')).toBeVisible();
+    await expect(page.getByText('New Tag — will create')).toBeVisible();
+    await expect(page.getByText('СССР\nRestoration\nссср')).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+      .toBe(true);
+    await page
+      .getByLabel('I reviewed this exact preview and want to create these physical items.')
+      .check();
+    await page.getByRole('button', { name: 'Approve and apply once' }).click();
+    await expect(page.getByRole('heading', { name: 'Import completed' })).toBeVisible();
+    await expect(page.getByText('Tag definitions created').locator('..')).toContainText('1');
+    await expect(page.getByText('Tag definitions reused').locator('..')).toContainText('1');
+    await expect(page.getByText('Tag assignments created').locator('..')).toContainText('2');
+  });
+}
+
 test('phone portable export supports all-data scope and a fresh private download grant', async ({
   page,
 }) => {
@@ -652,6 +838,8 @@ test('Russian phone transfer workspace localizes import and export states', asyn
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV' })).toBeVisible();
   await expect(page.getByText('Нужно сопоставление')).toBeVisible();
+  await page.getByRole('button', { name: /collection\.xlsx/ }).click();
+  await expect(page.locator('option[value="tags"]').first()).toHaveText('Теги');
   await page.getByRole('button', { name: 'Экспорт данных' }).click();
   await expect(page.getByRole('heading', { name: 'Экспорт коллекции' })).toBeVisible();
   await expect(page.getByText('Читаемая таблица XLSX', { exact: true })).toBeVisible();

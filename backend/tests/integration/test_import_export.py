@@ -227,6 +227,19 @@ def _csv(rows: int = 2) -> bytes:
     return ("\ufeff" + "\n".join(body) + "\n").encode()
 
 
+def _tag_source(source_format: str) -> bytes:
+    if source_format == "csv":
+        return b'Name,Tags\nTagged one,"Existing\nNew Tag\nnew tag"\nTagged two,"New Tag\nSecond"\n'
+    output = BytesIO()
+    workbook = xlsxwriter.Workbook(output, {"in_memory": True})
+    sheet = workbook.add_worksheet("Tags")
+    sheet.write_row(0, 0, ["Name", "Tags"])
+    sheet.write_row(1, 0, ["Tagged one", "Existing\nNew Tag\nnew tag"])
+    sheet.write_row(2, 0, ["Tagged two", "New Tag\nSecond"])
+    workbook.close()
+    return output.getvalue()
+
+
 async def _run_until(
     database: Database,
     settings: Settings,
@@ -384,6 +397,235 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     assert (await client.get(f"/api/v1/imports/{duplicate_id}")).json()["summary"][
         "same_source_duplicate"
     ] is True
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("source_format", ["xlsx", "csv"])
+async def test_tag_import_preview_is_dry_and_apply_is_atomic_searchable_and_exportable(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    source_format: str,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(
+        client, database, settings, f"tag-import-{source_format}@example.com"
+    )
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    existing = await client.post("/api/v1/tags", headers=headers, json={"name": "Existing"})
+    assert existing.status_code == 201
+    existing_id = existing.json()["id"]
+    filename = f"tag-import.{source_format}"
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": filename},
+    )
+    assert intent.status_code == 201
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = _tag_source(source_format)
+    await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    mapping = {
+        "sheet_name": "CSV" if source_format == "csv" else "Tags",
+        "header_row": 1,
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "tags"},
+        ],
+    }
+    assert (
+        await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(Tag)) == 1
+        assert await session.scalar(select(func.count()).select_from(CollectionItemTag)) == 0
+
+    ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    decisions = ready["summary"]["tag_decisions"]
+    assert decisions["existing_count"] == 1
+    assert decisions["planned_new_count"] == 2
+    assert decisions["normalized_duplicate_count"] == 1
+    assert {entry["display_name"] for entry in decisions["planned_new"]} == {
+        "New Tag",
+        "Second",
+    }
+    preview = (await client.get(f"/api/v1/imports/{import_id}/preview")).json()
+    assert preview["rows"][0]["normalized"]["tags"][0] == {
+        "state": "existing",
+        "display_name": "Existing",
+        "normalized_name": "existing",
+        "tag_id": existing_id,
+    }
+    assert any(
+        issue["code"] == "TAG_NORMALIZED_DUPLICATE" for issue in preview["rows"][0]["issues"]
+    )
+
+    # Rebuilding the same preview remains a dry run.
+    assert (
+        await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(Tag)) == 1
+
+    ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    preview_hash = ready["summary"]["preview_hash"]
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/approve",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    # Same identity display-only change is safe; a planned Tag created now is reused.
+    assert (
+        await client.patch(
+            f"/api/v1/tags/{existing_id}", headers=headers, json={"name": "EXISTING"}
+        )
+    ).status_code == 200
+    concurrent = await client.post("/api/v1/tags", headers=headers, json={"name": "Second"})
+    assert concurrent.status_code == 201
+    second_id = concurrent.json()["id"]
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/apply",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await _run_until(database, settings, storage, ImportJob, import_id, {"completed", "failed"})
+        == "completed"
+    )
+    completed = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert completed["summary"]["tags_created"] == 1
+    assert completed["summary"]["tags_reused"] == 2
+    assert completed["summary"]["tag_assignments_created"] == 4
+    tags = (await client.get("/api/v1/tags")).json()
+    by_name = {tag["name"]: tag for tag in tags}
+    assert by_name["EXISTING"]["usage_count"] == 1
+    assert by_name["New Tag"]["usage_count"] == 2
+    assert by_name["Second"]["usage_count"] == 1
+    new_id = by_name["New Tag"]["id"]
+    collection_search = await client.get(
+        f"/api/v1/collections/{collection_id}/items", params={"tag_ids": new_id}
+    )
+    owner_search = await client.get(
+        "/api/v1/search/items", params=[("tag_ids", new_id), ("tag_ids", second_id)]
+    )
+    assert collection_search.json()["total"] == 2
+    assert owner_search.json()["total"] == 1
+
+    export = await client.post("/api/v1/exports", headers=headers, json={"scope": "all"})
+    assert export.status_code == 201
+    async with database.sessions() as session:
+        owner_id = await session.scalar(select(Tag.owner_user_id).where(Tag.id == UUID(new_id)))
+    assert owner_id is not None
+    tables, *_ = await _snapshot(
+        database.sessions,
+        export_id=UUID(export.json()["id"]),
+        owner_user_id=owner_id,
+    )
+    assert {row["name"] for row in tables["Tags"]} >= {"EXISTING", "New Tag", "Second"}
+    assert len(tables["ItemTags"]) == 4
+
+    repeated = await client.post(
+        f"/api/v1/imports/{import_id}/apply",
+        headers=headers,
+        json={"preview_hash": preview_hash},
+    )
+    assert repeated.status_code == 200
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(Tag)) == 3
+        assert await session.scalar(select(func.count()).select_from(CollectionItemTag)) == 4
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("mutation", ["delete", "rename"])
+async def test_tag_import_changed_existing_definition_requires_new_preview_and_rolls_back(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    mutation: str,
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "tag-import-stale@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    existing = await client.post("/api/v1/tags", headers=headers, json={"name": "Existing"})
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "stale.csv"},
+    )
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = (
+        b'Name,Tags\nStale model,"Existing\nPlanned"\n'
+    )
+    await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    await _run_until(
+        database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+    )
+    mapping = {
+        "sheet_name": "CSV",
+        "header_row": 1,
+        "columns": [
+            {"column": 1, "target": "item.name"},
+            {"column": 2, "target": "tags"},
+        ],
+    }
+    await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
+    await _run_until(
+        database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+    )
+    ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    preview_hash = ready["summary"]["preview_hash"]
+    await client.post(
+        f"/api/v1/imports/{import_id}/approve",
+        headers=headers,
+        json={"preview_hash": preview_hash},
+    )
+    if mutation == "delete":
+        await client.delete(f"/api/v1/tags/{existing.json()['id']}", headers=headers)
+    else:
+        renamed = await client.patch(
+            f"/api/v1/tags/{existing.json()['id']}",
+            headers=headers,
+            json={"name": "Different identity"},
+        )
+        assert renamed.status_code == 200
+    await client.post(
+        f"/api/v1/imports/{import_id}/apply",
+        headers=headers,
+        json={"preview_hash": preview_hash},
+    )
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    stale = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert stale["error_code"] == "IMPORT_TAG_PREVIEW_STALE"
+    assert stale["approved_at"] is None
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(CollectionItem)) == 0
+        assert await session.scalar(select(func.count()).select_from(CollectionItemTag)) == 0
+        assert await session.scalar(select(func.count()).select_from(Tag)) == (
+            0 if mutation == "delete" else 1
+        )
 
 
 @pytest.mark.integration
@@ -1125,6 +1367,13 @@ async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempoten
                             "currency": "EUR",
                         },
                         "packaging": {"status": "present", "description": "Atomic box"},
+                        "tags": [
+                            {
+                                "state": "planned_new",
+                                "display_name": "Atomic Tag",
+                                "normalized_name": "atomic tag",
+                            }
+                        ],
                         "custom": {"custom-new:atomic-code": str(index)},
                     },
                     issues_json=[],
@@ -1168,6 +1417,8 @@ async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempoten
         assert await session.scalar(select(func.count()).select_from(Acquisition)) == 0
         assert await session.scalar(select(func.count()).select_from(PackagingRecord)) == 0
         assert await session.scalar(select(func.count()).select_from(ItemCharacteristicValue)) == 0
+        assert await session.scalar(select(func.count()).select_from(Tag)) == 0
+        assert await session.scalar(select(func.count()).select_from(CollectionItemTag)) == 0
     async with database.sessions.begin() as session:
         assert (
             await apply_import_snapshot(
@@ -1183,6 +1434,8 @@ async def test_import_apply_rolls_back_fully_and_retry_after_commit_is_idempoten
             row.presence == "present" and row.kind == "unknown" and row.condition == "unknown"
             for row in imported_packaging
         )
+        assert await session.scalar(select(func.count()).select_from(Tag)) == 1
+        assert await session.scalar(select(func.count()).select_from(CollectionItemTag)) == 2
     async with database.sessions.begin() as session:
         assert (
             await apply_import_snapshot(

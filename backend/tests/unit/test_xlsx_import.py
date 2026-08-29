@@ -484,3 +484,109 @@ def test_csv_strict_quoting_and_date_normalization_match_xlsx(
         "approximate",
         "unknown",
     ]
+
+
+@pytest.mark.parametrize("source_format", ["xlsx", "csv"])
+def test_tag_cells_share_newline_grammar_normalization_and_preview_plan(
+    tmp_path: Path, settings: Settings, source_format: str
+) -> None:
+    path = tmp_path / f"tags.{source_format}"
+    tag_text = " Rare! \nСССР\nrare!\ncomma, tag\nsemicolon; tag\n\n"
+    if source_format == "xlsx":
+        workbook = xlsxwriter.Workbook(path)
+        sheet = workbook.add_worksheet("Inventory")
+        sheet.write_row(0, 0, ["Name", "Tags"])
+        sheet.write_row(1, 0, ["Tagged model", tag_text])
+        workbook.close()
+        inspected = inspect_workbook(path, settings)
+        sheet_name = "Inventory"
+        mapping: dict[str, object] = {
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "tags"},
+            ]
+        }
+    else:
+        path.write_text(f'Name,Tags\nTagged model,"{tag_text}"\n', encoding="utf-8")
+        inspected = inspect_csv(path, settings, delimiter_mode="comma")
+        sheet_name = "CSV"
+        mapping = {
+            "source_format": "csv",
+            "csv_delimiter": "comma",
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "tags"},
+            ],
+        }
+
+    preview = build_preview(
+        path,
+        sheet_name=sheet_name,
+        header_row=1,
+        mapping=mapping,
+        inspected=inspected,
+        settings=settings,
+        tag_catalog={
+            "ссср": {
+                "tag_id": "00000000-0000-0000-0000-000000000001",
+                "display_name": "СССР",
+            }
+        },
+    )
+
+    assert preview.rows[0].normalized["tags"] == [
+        {
+            "state": "planned_new",
+            "display_name": "Rare!",
+            "normalized_name": "rare!",
+        },
+        {
+            "state": "existing",
+            "display_name": "СССР",
+            "normalized_name": "ссср",
+            "tag_id": "00000000-0000-0000-0000-000000000001",
+        },
+        {
+            "state": "planned_new",
+            "display_name": "comma, tag",
+            "normalized_name": "comma, tag",
+        },
+        {
+            "state": "planned_new",
+            "display_name": "semicolon; tag",
+            "normalized_name": "semicolon; tag",
+        },
+    ]
+    assert any(issue["code"] == "TAG_NORMALIZED_DUPLICATE" for issue in preview.rows[0].issues)
+    decisions = preview.summary["tag_decisions"]
+    assert isinstance(decisions, dict)
+    assert decisions["existing_count"] == 1
+    assert decisions["planned_new_count"] == 3
+    assert decisions["normalized_duplicate_count"] == 1
+
+
+def test_tag_invalid_and_assignment_limit_are_blocking(tmp_path: Path, settings: Settings) -> None:
+    path = tmp_path / "invalid-tags.csv"
+    too_many = "\n".join(f"tag {index}" for index in range(51))
+    path.write_text(f'Name,Tags\nInvalid,"bad\x01tag"\nToo many,"{too_many}"\n', encoding="utf-8")
+    inspected = inspect_csv(path, settings, delimiter_mode="comma")
+    preview = build_preview(
+        path,
+        sheet_name="CSV",
+        header_row=1,
+        mapping={
+            "source_format": "csv",
+            "csv_delimiter": "comma",
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "tags"},
+            ],
+        },
+        inspected=inspected,
+        settings=settings,
+    )
+
+    assert preview.rows[0].status == "error"
+    assert preview.rows[0].issues[0]["code"] == "TAG_INVALID"
+    assert preview.rows[1].status == "error"
+    assert any(issue["code"] == "TAG_LIMIT_EXCEEDED" for issue in preview.rows[1].issues)

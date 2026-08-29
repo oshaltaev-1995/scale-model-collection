@@ -563,6 +563,10 @@ ImportJob
 Rules:
 
 - preview and approval are explicit;
+- Tags enter import only through one explicit Tags mapping target with one display name per line;
+- preview freezes existing owner Tag ID/identity or a planned display/identity and creates no Tags;
+- apply verifies reviewed existing identity, resolves each planned identity once, and creates Item
+  assignments inside the same transaction as all other imported records;
 - an approved immutable operation may be applied exactly once;
 - MVP applies it atomically in one transaction where practical;
 - retries observe `applied_at`/operation identity and cannot create a second application;

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
 
 from sqlalchemy import delete, func, select
+from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from scale_model_collection.config import Settings
@@ -20,6 +21,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    CollectionItemTag,
     HoldingRole,
     ImportJob,
     ImportRow,
@@ -27,8 +29,10 @@ from scale_model_collection.models import (
     ItemCharacteristicValue,
     LifecycleStatus,
     PackagingRecord,
+    Tag,
 )
 from scale_model_collection.storage import ObjectStorage
+from scale_model_collection.tag_domain import TAG_ASSIGNMENT_MAX_COUNT, normalize_tag_name
 from scale_model_collection.xlsx_import import (
     PreviewResult,
     WorkbookRejected,
@@ -79,6 +83,24 @@ async def _mark_failed(
         ).scalar_one_or_none()
         if row is not None and row.applied_at is None:
             row.status = ImportStatus.FAILED
+            row.error_code = code
+
+
+async def _mark_preview_stale(
+    sessions: async_sessionmaker[AsyncSession], import_id: UUID, owner_user_id: UUID, code: str
+) -> None:
+    async with sessions.begin() as session:
+        row = (
+            await session.execute(
+                select(ImportJob)
+                .where(ImportJob.id == import_id, ImportJob.owner_user_id == owner_user_id)
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if row is not None and row.applied_at is None:
+            row.status = ImportStatus.MAPPING_REQUIRED
+            row.approved_snapshot_hash = None
+            row.approved_at = None
             row.error_code = code
 
 
@@ -266,6 +288,22 @@ async def preview_import(
         storage_key = row.source_storage_key
         source_format = _source_format(storage_key)
         delimiter_mode = str(mapping.get("csv_delimiter") or "auto")
+        columns = mapping.get("columns")
+        uses_tags = isinstance(columns, list) and any(
+            isinstance(column, dict) and column.get("target") == "tags" for column in columns
+        )
+        tag_catalog = (
+            {
+                tag.normalized_name: {"tag_id": str(tag.id), "display_name": tag.name}
+                for tag in (
+                    (await session.execute(select(Tag).where(Tag.owner_user_id == owner_user_id)))
+                    .scalars()
+                    .all()
+                )
+            }
+            if uses_tags
+            else {}
+        )
     try:
         with TemporaryDirectory(prefix="smc-import-") as directory:
             path = Path(directory) / f"source.{source_format}"
@@ -287,6 +325,7 @@ async def preview_import(
                 mapping=mapping,
                 inspected=inspected,
                 settings=settings,
+                tag_catalog=tag_catalog,
             )
     except WorkbookRejected as exc:
         await _mark_failed(sessions, import_id, owner_user_id, exc.code)
@@ -469,6 +508,138 @@ async def _resolve_characteristics(
     return resolved, created
 
 
+def _tag_plans(import_rows: list[ImportRow]) -> dict[str, dict[str, str]]:
+    plans: dict[str, dict[str, str]] = {}
+    for import_row in import_rows:
+        if import_row.status == "skipped":
+            continue
+        tags = import_row.normalized_json.get("tags")
+        if tags is None:
+            continue
+        if not isinstance(tags, list) or len(tags) > TAG_ASSIGNMENT_MAX_COUNT:
+            raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+        row_names: set[str] = set()
+        for decision in tags:
+            if not isinstance(decision, dict):
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            state = decision.get("state")
+            display_name = decision.get("display_name")
+            normalized_name = decision.get("normalized_name")
+            tag_id = decision.get("tag_id")
+            if (
+                state not in {"existing", "planned_new"}
+                or not isinstance(display_name, str)
+                or not isinstance(normalized_name, str)
+                or normalized_name in row_names
+            ):
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            try:
+                _, checked_identity = normalize_tag_name(display_name)
+            except ValueError as exc:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+            if checked_identity != normalized_name:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            if state == "existing":
+                try:
+                    UUID(str(tag_id))
+                except (TypeError, ValueError) as exc:
+                    raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+            elif tag_id is not None:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            row_names.add(normalized_name)
+            plan = {
+                "state": str(state),
+                "display_name": display_name,
+                "normalized_name": normalized_name,
+                **({"tag_id": str(tag_id)} if state == "existing" else {}),
+            }
+            previous = plans.setdefault(normalized_name, plan)
+            if previous != plan:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+    return plans
+
+
+async def _resolve_tags(
+    session: AsyncSession, row: ImportJob, import_rows: list[ImportRow]
+) -> tuple[dict[str, UUID], int, int]:
+    plans = _tag_plans(import_rows)
+    resolved: dict[str, UUID] = {}
+    created = 0
+    reused = 0
+    existing_plans = [plan for plan in plans.values() if plan["state"] == "existing"]
+    existing_ids = {UUID(plan["tag_id"]) for plan in existing_plans}
+    locked_existing = {
+        tag.id: tag
+        for tag in (
+            (
+                await session.execute(
+                    select(Tag)
+                    .where(Tag.owner_user_id == row.owner_user_id, Tag.id.in_(existing_ids))
+                    .with_for_update()
+                )
+            )
+            .scalars()
+            .all()
+        )
+    }
+    for plan in existing_plans:
+        tag_id = UUID(plan["tag_id"])
+        tag = locked_existing.get(tag_id)
+        if tag is None or tag.normalized_name != plan["normalized_name"]:
+            raise WorkbookRejected("IMPORT_TAG_PREVIEW_STALE")
+        resolved[plan["normalized_name"]] = tag.id
+        reused += 1
+
+    for normalized_name, plan in plans.items():
+        if plan["state"] == "existing":
+            continue
+        tag = (
+            await session.execute(
+                select(Tag)
+                .where(
+                    Tag.owner_user_id == row.owner_user_id,
+                    Tag.normalized_name == normalized_name,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if tag is not None:
+            resolved[normalized_name] = tag.id
+            reused += 1
+            continue
+        tag_id = uuid4()
+        inserted_id = await session.scalar(
+            postgresql_insert(Tag)
+            .values(
+                id=tag_id,
+                owner_user_id=row.owner_user_id,
+                name=plan["display_name"],
+                normalized_name=normalized_name,
+            )
+            .on_conflict_do_nothing(index_elements=[Tag.owner_user_id, Tag.normalized_name])
+            .returning(Tag.id)
+        )
+        if inserted_id is not None:
+            resolved[normalized_name] = inserted_id
+            created += 1
+            continue
+        concurrent = (
+            await session.execute(
+                select(Tag)
+                .where(
+                    Tag.owner_user_id == row.owner_user_id,
+                    Tag.normalized_name == normalized_name,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+        if concurrent is None:
+            raise WorkbookRejected("IMPORT_TAG_CONFLICT")
+        resolved[normalized_name] = concurrent.id
+        reused += 1
+    return resolved, created, reused
+
+
 async def apply_import_snapshot(
     session: AsyncSession,
     *,
@@ -527,7 +698,9 @@ async def apply_import_snapshot(
         raise WorkbookRejected("IMPORT_BLOCKING_ROWS")
     category_ids, categories_created = await _resolve_categories(session, row, import_rows)
     definitions, characteristics_created = await _resolve_characteristics(session, row, import_rows)
+    tag_ids, tags_created, tags_reused = await _resolve_tags(session, row, import_rows)
     applied = 0
+    tag_assignments_created = 0
     for import_row in import_rows:
         if import_row.status == "skipped":
             continue
@@ -599,6 +772,21 @@ async def apply_import_snapshot(
                         value_json=value,
                     )
                 )
+        tags = normalized.get("tags")
+        if isinstance(tags, list):
+            for decision in tags:
+                if not isinstance(decision, dict) or not isinstance(
+                    decision.get("normalized_name"), str
+                ):
+                    raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+                session.add(
+                    CollectionItemTag(
+                        collection_item_id=item.id,
+                        tag_id=tag_ids[decision["normalized_name"]],
+                        owner_user_id=owner_user_id,
+                    )
+                )
+                tag_assignments_created += 1
         applied += 1
         if fail_after_rows is not None and applied >= fail_after_rows:
             raise RuntimeError("forced import apply failure")
@@ -618,6 +806,9 @@ async def apply_import_snapshot(
         "applied": applied,
         "categories_created": categories_created,
         "characteristics_created": characteristics_created,
+        "tags_created": tags_created,
+        "tags_reused": tags_reused,
+        "tag_assignments_created": tag_assignments_created,
         "ignored_columns": ignored_columns,
     }
     session.add(
@@ -650,7 +841,10 @@ async def apply_import(
                 expected_snapshot_hash=expected_snapshot_hash,
             )
     except WorkbookRejected as exc:
-        await _mark_failed(sessions, import_id, owner_user_id, exc.code)
+        if exc.code == "IMPORT_TAG_PREVIEW_STALE":
+            await _mark_preview_stale(sessions, import_id, owner_user_id, exc.code)
+        else:
+            await _mark_failed(sessions, import_id, owner_user_id, exc.code)
         return f"rejected:{exc.code}"
     return f"import-applied:{applied}"
 

@@ -297,13 +297,16 @@ Extend the existing safe XLSX workflow only where reconciled requirements show a
 CSV support if approved. Preserve preview, immutable approval, exactly-once application, and physical
 item identity.
 
-Status: in progress. P2.10a is complete: XLSX and UTF-8 CSV now share one bounded inspection,
+Status: complete. P2.10a established the shared bounded XLSX/UTF-8 CSV inspection,
 mapping, normalization, persisted-preview, approval, and atomic-apply pipeline. CSV supports comma,
 semicolon, and tab delimiters with deterministic fail-closed Auto selection; every source column is
 explicitly mapped or ignored; preview pages and complete Category decision values remain reviewable;
 exact normalized duplicates and repeated source hashes are advisory only; terminal worker failures
-settle the owning import safely. Tag import remains the bounded P2.10b package, so full P2.10 is not
-yet closed. See `PLATFORM_P2_10A_UNIFIED_TABULAR_IMPORT.md`.
+settle the owning import safely. P2.10b adds one explicit Tags target with newline grammar, dry-run
+existing/planned decisions, frozen owner-safe identity, conflict-safe atomic definition reuse/create,
+Item assignments, EN/RU review/result UX, and unchanged portable export `1.1`. Platform P2.10 is
+closed. See `PLATFORM_P2_10A_UNIFIED_TABULAR_IMPORT.md` and
+`PLATFORM_P2_10B_TAG_IMPORT.md`.
 
 ## P2.11 — Export + portable backup
 

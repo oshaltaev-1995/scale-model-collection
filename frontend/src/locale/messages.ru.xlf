@@ -958,6 +958,31 @@
       <trans-unit id="issueFieldCategory" datatype="html"><source>Category</source><target state="final">Категория</target></trans-unit>
       <trans-unit id="issueFieldCharacteristic" datatype="html"><source>Characteristic value</source><target state="final">Значение характеристики</target></trans-unit>
       <trans-unit id="issueFieldSource" datatype="html"><source>Source value</source><target state="final">Исходное значение</target></trans-unit>
+      <trans-unit id="personalOrganization" datatype="html"><source>Personal organization</source><target state="final">Личная организация</target></trans-unit>
+      <trans-unit id="tagsLabel" datatype="html"><source>Tags</source><target state="final">Теги</target></trans-unit>
+      <trans-unit id="tagDecisionSummary" datatype="html"><source> Tag decisions for this complete preview </source><target state="final"> Решения по тегам для всего предпросмотра </target></trans-unit>
+      <trans-unit id="tagDecisionSummaryHelp" datatype="html"><source> Existing Tags are reused. New Tags are created only during successful atomic apply; preview does not change your Tags. </source><target state="final"> Существующие теги будут использованы повторно. Новые теги создаются только при успешном атомарном применении; предпросмотр не изменяет ваши теги. </target></trans-unit>
+      <trans-unit id="existingTagsReuse" datatype="html"><source>Existing Tags to reuse</source><target state="final">Существующие теги для повторного использования</target></trans-unit>
+      <trans-unit id="newTagsCreate" datatype="html"><source>New Tags to create</source><target state="final">Новые теги для создания</target></trans-unit>
+      <trans-unit id="invalidTagsCount" datatype="html"><source>Invalid Tag names</source><target state="final">Некорректные названия тегов</target></trans-unit>
+      <trans-unit id="collapsedTagsCount" datatype="html"><source>Equivalent entries collapsed</source><target state="final">Объединённые эквивалентные записи</target></trans-unit>
+      <trans-unit id="existingTagsList" datatype="html"><source>Will reuse</source><target state="final">Будут использованы повторно</target></trans-unit>
+      <trans-unit id="plannedTagsList" datatype="html"><source>Will create</source><target state="final">Будут созданы</target></trans-unit>
+      <trans-unit id="invalidTagsList" datatype="html"><source>Invalid — blocks apply</source><target state="final">Некорректные — блокируют применение</target></trans-unit>
+      <trans-unit id="duplicateTagsList" datatype="html"><source>Collapsed equivalent entries</source><target state="final">Объединённые эквивалентные записи</target></trans-unit>
+      <trans-unit id="sourceRowsLabel" datatype="html"><source>source rows <x id="INTERPOLATION" equiv-text="{{ decision.source_rows.join(&apos;, &apos;) }}"/></source><target state="final">исходные строки <x id="INTERPOLATION" equiv-text="{{ decision.source_rows.join(&apos;, &apos;) }}"/></target></trans-unit>
+      <trans-unit id="tagsCreated" datatype="html"><source>Tag definitions created</source><target state="final">Создано тегов</target></trans-unit>
+      <trans-unit id="tagsReused" datatype="html"><source>Tag definitions reused</source><target state="final">Повторно использовано тегов</target></trans-unit>
+      <trans-unit id="tagAssignmentsCreated" datatype="html"><source>Tag assignments created</source><target state="final">Создано назначений тегов</target></trans-unit>
+      <trans-unit id="issueTagInvalid" datatype="html"><source>This Tag name is invalid. Use the same naming rules as personal Tags.</source><target state="final">Название тега некорректно. Используйте те же правила, что и для личных тегов.</target></trans-unit>
+      <trans-unit id="issueTagLimit" datatype="html"><source>An Item may have at most 50 unique Tags.</source><target state="final">У предмета может быть не более 50 уникальных тегов.</target></trans-unit>
+      <trans-unit id="issueTagNormalizedDuplicate" datatype="html"><source>An equivalent Tag in this row was collapsed after Unicode and case normalization.</source><target state="final">Эквивалентный тег в этой строке был объединён после нормализации Unicode и регистра.</target></trans-unit>
+      <trans-unit id="errorImportTagPreviewStale" datatype="html"><source>A reviewed existing Tag changed or was deleted. No partial import was committed; build and review a new preview.</source><target state="final">Проверенный существующий тег изменён или удалён. Частичный импорт не сохранён; создайте и проверьте новый предпросмотр.</target></trans-unit>
+      <trans-unit id="errorImportTagConflict" datatype="html"><source>Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.</source><target state="final">Теги изменились во время применения, и конфликт нельзя было разрешить безопасно. Частичный импорт не сохранён; создайте новый предпросмотр.</target></trans-unit>
+      <trans-unit id="errorImportTagDistinctLimit" datatype="html"><source>This import contains more than 10,000 distinct Tags. Reduce the Tag set and upload again.</source><target state="final">Импорт содержит более 10 000 различных тегов. Уменьшите набор тегов и загрузите файл снова.</target></trans-unit>
+      <trans-unit id="issueFieldTags" datatype="html"><source>Tags</source><target state="final">Теги</target></trans-unit>
+      <trans-unit id="tagDecisionExisting" datatype="html"><source>Existing Tag — will reuse</source><target state="final">Существующий тег — будет использован повторно</target></trans-unit>
+      <trans-unit id="tagDecisionPlanned" datatype="html"><source>New Tag — will create</source><target state="final">Новый тег — будет создан</target></trans-unit>
       <trans-unit id="previewLoadError" datatype="html"><source>Could not load this preview page.</source><target state="final">Не удалось загрузить эту страницу предпросмотра.</target></trans-unit>
     </body>
   </file>

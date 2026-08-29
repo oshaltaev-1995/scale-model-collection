@@ -146,6 +146,11 @@ The final S3 and backup providers/geography remain open.
 - CSV accepts only UTF-8/UTF-8 BOM and strict comma, semicolon, or tab records. Auto delimiter selection is bounded and fails on ambiguity. The common 20 MiB, 10,000-record, 200-column, 250,000-cell, and 32,767-character limits apply before preview; formula-like CSV text is inert literal data.
 - Formula cells are detected from worksheet XML, never executed, and never imported as facts. Embedded workbook media is reported and ignored. Parser/API/worker limits are the same configured policy.
 - Preview is non-mutating and shows source values, normalized values, warnings, and blocking errors. Approval binds to the source digest, selected sheet/header, complete mapping, and normalized row snapshot; a mapping change invalidates it.
+- Private Tags are imported only from an explicit Tags column. Preview may classify only the
+  authenticated owner's definitions and freezes owner-safe IDs/normalized identities without
+  mutation. Apply revalidates reviewed existing Tags, resolves planned normalized identities under
+  the owner uniqueness constraint, and creates assignments in the atomic import transaction. Tag
+  names remain absent from security audit metadata.
 - The approved operation applies exactly once under an owner-scoped row lock and one transaction. Similar-looking rows always create separate physical items; no descriptive deduplication is attempted.
 - Do not deduplicate physical items from similar descriptive fields.
 - Export authorisation and manifest/photo selection are owner-scoped at execution and download. Internal storage keys are absent from the workbook and public API, exports never contain derivatives in place of originals, and a missing expected original fails the job before publication.

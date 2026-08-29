@@ -131,7 +131,85 @@ describe('TransfersPage import state', () => {
     expect(page.issueLabel('DUPLICATE_NORMALIZED_ROW')).toContain('same normalized payload');
     expect(page.errorLabel('IMPORT_CSV_ENCODING')).toContain('UTF-8');
     expect(page.errorLabel('IMPORT_APPLY_WORKER_FAILED')).toContain('No partial import');
+    expect(page.issueLabel('TAG_NORMALIZED_DUPLICATE')).toContain('equivalent Tag');
+    expect(page.issueLabel('TAG_LIMIT_EXCEEDED')).toContain('at most 50');
+    expect(page.errorLabel('IMPORT_TAG_PREVIEW_STALE')).toContain('reviewed existing Tag');
     expect(page.errorLabel('FUTURE_UNKNOWN_CODE')).toBe('Import or export could not be completed.');
+  });
+
+  it('offers the Tags target and renders complete existing/new Tag decisions', () => {
+    const ready = importJob('tag-job', 'ready_to_apply');
+    ready.sheets[0].columns = 2;
+    ready.sheets[0].context[0].push({ value: 'Tags', formula: false });
+    ready.summary = {
+      source_rows: 1,
+      ready: 1,
+      warning: 0,
+      error: 0,
+      skipped: 0,
+      preview_hash: 'ab'.repeat(32),
+      tag_decisions: {
+        existing: [
+          {
+            display_name: 'СССР',
+            normalized_name: 'ссср',
+            tag_id: 'tag-existing',
+            source_rows: [2],
+          },
+        ],
+        planned_new: [
+          { display_name: 'Restoration', normalized_name: 'restoration', source_rows: [2] },
+        ],
+        invalid: [{ display_name: 'bad control', source_rows: [3] }],
+        normalized_duplicates: [
+          { display_name: 'ссср', normalized_name: 'ссср', source_rows: [2] },
+        ],
+        existing_count: 1,
+        planned_new_count: 1,
+        invalid_count: 1,
+        normalized_duplicate_count: 1,
+      },
+    };
+    transfers.previewImport.mockReturnValue(
+      of({
+        rows: [
+          {
+            source_row_number: 2,
+            status: 'ready',
+            source: { cells: [] },
+            normalized: {
+              item: { name: 'Tagged model' },
+              tags: [
+                {
+                  state: 'existing',
+                  display_name: 'СССР',
+                  normalized_name: 'ссср',
+                  tag_id: 'tag-existing',
+                },
+              ],
+            },
+            issues: [],
+          },
+        ],
+        page: 1,
+        page_size: 50,
+        total: 1,
+      }),
+    );
+
+    page.openImport(ready);
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent as string;
+    const tagsTarget = fixture.nativeElement.querySelector('option[value="tags"]');
+    expect(tagsTarget?.textContent).toContain('Tags');
+    expect(text).toContain('Tag decisions for this complete preview');
+    expect(text).toContain('СССР');
+    expect(text).toContain('Restoration');
+    expect(text).toContain('Invalid — blocks apply');
+    expect(text).toContain('bad control');
+    expect(text).toContain('Collapsed equivalent entries');
+    expect(text).toContain('Existing Tag — will reuse');
   });
 
   it('preserves explicit local mapping when the matching preview generation settles', async () => {

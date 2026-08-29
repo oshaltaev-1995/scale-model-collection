@@ -299,6 +299,9 @@
                           <option value="item.condition" i18n="@@conditionLabel">Condition</option>
                           <option value="category" i18n="@@categoryLabel">Category</option>
                         </optgroup>
+                        <optgroup label="Personal organization" i18n-label="@@personalOrganization">
+                          <option value="tags" i18n="@@tagsLabel">Tags</option>
+                        </optgroup>
                         <optgroup label="Acquisition" i18n-label="@@acquisitionSection">
                           <option value="acquisition.type" i18n="@@acquisitionType">
                             Acquisition type
@@ -536,6 +539,105 @@
                   Items if approved.
                 </p>
               }
+              @if (tagDecisions(); as decisions) {
+                @if (
+                  decisions.existing_count ||
+                  decisions.planned_new_count ||
+                  decisions.invalid_count ||
+                  decisions.normalized_duplicate_count
+                ) {
+                  <section
+                    class="tag-decision-summary"
+                    aria-labelledby="tag-decision-summary-title"
+                  >
+                    <h4 id="tag-decision-summary-title" i18n="@@tagDecisionSummary">
+                      Tag decisions for this complete preview
+                    </h4>
+                    <p i18n="@@tagDecisionSummaryHelp">
+                      Existing Tags are reused. New Tags are created only during successful atomic
+                      apply; preview does not change your Tags.
+                    </p>
+                    <dl class="summary-grid">
+                      <div>
+                        <dt i18n="@@existingTagsReuse">Existing Tags to reuse</dt>
+                        <dd>{{ decisions.existing_count }}</dd>
+                      </div>
+                      <div>
+                        <dt i18n="@@newTagsCreate">New Tags to create</dt>
+                        <dd>{{ decisions.planned_new_count }}</dd>
+                      </div>
+                      <div>
+                        <dt i18n="@@invalidTagsCount">Invalid Tag names</dt>
+                        <dd>{{ decisions.invalid_count }}</dd>
+                      </div>
+                      <div>
+                        <dt i18n="@@collapsedTagsCount">Equivalent entries collapsed</dt>
+                        <dd>{{ decisions.normalized_duplicate_count }}</dd>
+                      </div>
+                    </dl>
+                    @if (decisions.existing.length) {
+                      <div>
+                        <strong i18n="@@existingTagsList">Will reuse</strong>
+                        <ul>
+                          @for (decision of decisions.existing; track decision.normalized_name) {
+                            <li>
+                              {{ decision.display_name }} ·
+                              <span i18n="@@sourceRowsLabel"
+                                >source rows {{ decision.source_rows.join(', ') }}</span
+                              >
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                    @if (decisions.planned_new.length) {
+                      <div>
+                        <strong i18n="@@plannedTagsList">Will create</strong>
+                        <ul>
+                          @for (decision of decisions.planned_new; track decision.normalized_name) {
+                            <li>
+                              {{ decision.display_name }} ·
+                              <span i18n="@@sourceRowsLabel"
+                                >source rows {{ decision.source_rows.join(', ') }}</span
+                              >
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                    @if (decisions.invalid.length) {
+                      <div>
+                        <strong i18n="@@invalidTagsList">Invalid — blocks apply</strong>
+                        <ul>
+                          @for (decision of decisions.invalid; track $index) {
+                            <li>
+                              {{ decision.display_name }} ·
+                              <span i18n="@@sourceRowsLabel"
+                                >source rows {{ decision.source_rows.join(', ') }}</span
+                              >
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                    @if (decisions.normalized_duplicates.length) {
+                      <div>
+                        <strong i18n="@@duplicateTagsList">Collapsed equivalent entries</strong>
+                        <ul>
+                          @for (decision of decisions.normalized_duplicates; track $index) {
+                            <li>
+                              {{ decision.display_name }} ·
+                              <span i18n="@@sourceRowsLabel"
+                                >source rows {{ decision.source_rows.join(', ') }}</span
+                              >
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                  </section>
+                }
+              }
               <div class="preview-list">
                 @for (row of previewRows(); track row.source_row_number) {
                   <article
@@ -566,6 +668,23 @@
                       <div>
                         <h4 i18n="@@normalizedValues">Normalized</h4>
                         <pre>{{ row.normalized | json }}</pre>
+                        @if (rowTagDecisions(row).length) {
+                          <div class="row-tag-decisions">
+                            <strong i18n="@@tagsLabel">Tags</strong>
+                            <ul>
+                              @for (
+                                decision of rowTagDecisions(row);
+                                track decision.normalized_name
+                              ) {
+                                <li>
+                                  <span>{{ tagDecisionLabel(decision.state) }}</span
+                                  >:
+                                  {{ decision.display_name }}
+                                </li>
+                              }
+                            </ul>
+                          </div>
+                        }
                       </div>
                     </div>
                     @if (row.issues.length) {
@@ -667,6 +786,18 @@
                   <div>
                     <dt i18n="@@characteristicsCreated">Custom characteristics created</dt>
                     <dd>{{ job.summary['characteristics_created'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@tagsCreated">Tag definitions created</dt>
+                    <dd>{{ job.summary['tags_created'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@tagsReused">Tag definitions reused</dt>
+                    <dd>{{ job.summary['tags_reused'] || 0 }}</dd>
+                  </div>
+                  <div>
+                    <dt i18n="@@tagAssignmentsCreated">Tag assignments created</dt>
+                    <dd>{{ job.summary['tag_assignments_created'] || 0 }}</dd>
                   </div>
                   <div>
                     <dt i18n="@@columnsIgnored">Columns ignored</dt>

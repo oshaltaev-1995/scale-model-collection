@@ -58,7 +58,7 @@ describe('TransferService', () => {
       header_row: 1,
       columns: [
         { column: 1, target: 'item.name' },
-        { column: 2, target: 'ignore' },
+        { column: 2, target: 'tags' },
       ],
       category_values: {},
       new_characteristics: [],

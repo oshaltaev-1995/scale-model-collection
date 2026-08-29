@@ -210,7 +210,11 @@ The implemented adapter uses internal keys and 5-minute exact-key signed POST gr
 Import authorises an exact-key private quarantine upload, validates the object size, and parses XLSX or UTF-8 CSV in a leased background job. XLSX sheets and CSV's synthetic sheet retain bounded header context. CSV uses strict record parsing and a frozen comma/semicolon/tab decision; Auto proceeds only with one coherent winner. Both formats require every source column to be mapped or explicitly ignored and feed the same normalization and persisted `ImportRow` preview. Approval binds to a SHA-256 snapshot over the source digest, format/sheet/header, mapping, and normalized rows. Application reads only that persisted snapshot, locks the operation, and creates all physical rows in one PostgreSQL transaction; a committed retry is a no-op and any failure rolls the operation back. XLSX formulas are displayed as untrusted cells and are not imported; formula-like CSV text stays literal. Advisory exact-row/source-hash warnings never merge physical items. The 10,000-record limit keeps atomic apply practical; future larger/resumable imports require an explicit row ledger before adoption.
 
 Preview rows are paged while complete bounded decision summaries, including distinct Category source
-values, live on the owner-scoped import summary. Exhausted parse/preview/apply background work moves
+values and explicit personal-Tag reuse/creation plans, live on the owner-scoped import summary. Tag
+cells use one display name per line and the authoritative Tag normalizer; preview freezes existing
+Tag ID plus identity or planned display plus identity without mutating definitions. Atomic apply
+locks and verifies reviewed existing Tags, creates each planned owner Tag at most once, safely reuses
+a concurrent normalized-identity winner, and assigns the resolved set to each new Item. Exhausted parse/preview/apply background work moves
 the matching import stage/revision/hash to a sanitized failed state; stale workers cannot fail a newer
 mapping or approval.
 

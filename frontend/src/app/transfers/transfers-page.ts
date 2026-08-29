@@ -19,7 +19,9 @@ import {
   ImportJob,
   ImportMappingRequest,
   ImportPreviewRow,
+  ImportRowTagDecision,
   ImportSheet,
+  ImportTagDecisionSummary,
   TransferService,
 } from '../core/transfer.service';
 
@@ -53,6 +55,9 @@ export class TransfersPage implements OnInit, OnDestroy {
   );
   protected readonly columnMappings = signal<ColumnMapping[]>([]);
   protected readonly categoryValues = signal<string[]>([]);
+  protected readonly tagDecisions = computed<ImportTagDecisionSummary | null>(
+    () => this.activeImport()?.summary.tag_decisions ?? null,
+  );
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
@@ -437,6 +442,9 @@ export class TransfersPage implements OnInit, OnDestroy {
       CUSTOM_TYPE_UNSUPPORTED: $localize`:@@issueCustomType:The characteristic type is not supported.`,
       DUPLICATE_NORMALIZED_ROW: $localize`:@@issueDuplicateRow:Another source row has the same normalized payload; both physical Items will still be created.`,
       CSV_EXTRA_COLUMNS: $localize`:@@issueCsvExtraColumns:This CSV record contains populated fields beyond the selected header width.`,
+      TAG_INVALID: $localize`:@@issueTagInvalid:This Tag name is invalid. Use the same naming rules as personal Tags.`,
+      TAG_LIMIT_EXCEEDED: $localize`:@@issueTagLimit:An Item may have at most 50 unique Tags.`,
+      TAG_NORMALIZED_DUPLICATE: $localize`:@@issueTagNormalizedDuplicate:An equivalent Tag in this row was collapsed after Unicode and case normalization.`,
     };
     return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
   }
@@ -493,6 +501,9 @@ export class TransfersPage implements OnInit, OnDestroy {
       IMPORT_PARSE_WORKER_FAILED: $localize`:@@errorImportParseWorker:Source inspection could not finish after safe retries. Upload the source again.`,
       IMPORT_PREVIEW_WORKER_FAILED: $localize`:@@errorImportPreviewWorker:Preview creation could not finish after safe retries. Review the mapping and build it again.`,
       IMPORT_APPLY_WORKER_FAILED: $localize`:@@errorImportApplyWorker:Atomic apply could not finish after safe retries. No partial import was committed; build and approve a new preview.`,
+      IMPORT_TAG_PREVIEW_STALE: $localize`:@@errorImportTagPreviewStale:A reviewed existing Tag changed or was deleted. No partial import was committed; build and review a new preview.`,
+      IMPORT_TAG_CONFLICT: $localize`:@@errorImportTagConflict:Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.`,
+      IMPORT_TAG_DISTINCT_LIMIT: $localize`:@@errorImportTagDistinctLimit:This import contains more than 10,000 distinct Tags. Reduce the Tag set and upload again.`,
       EXPORT_ORIGINAL_MISSING: $localize`:@@errorOriginalMissing:An expected original photo is missing; no incomplete export was published.`,
     };
     return (
@@ -542,6 +553,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       'packaging.currency': $localize`:@@issueFieldPackagingCurrency:Packaging currency`,
       'packaging.date': $localize`:@@issueFieldPackagingDate:Packaging date`,
       category: $localize`:@@issueFieldCategory:Category`,
+      tags: $localize`:@@issueFieldTags:Tags`,
     };
     if (labels[field]) return labels[field];
     if (field.startsWith('custom')) {
@@ -554,6 +566,26 @@ export class TransfersPage implements OnInit, OnDestroy {
     row: ImportPreviewRow,
   ): { header: string; value: unknown; formula: boolean }[] {
     return (row.source.cells ?? []).filter((cell) => cell.value !== null && cell.value !== '');
+  }
+
+  protected rowTagDecisions(row: ImportPreviewRow): ImportRowTagDecision[] {
+    const tags = row.normalized['tags'];
+    if (!Array.isArray(tags)) return [];
+    return tags.filter((value): value is ImportRowTagDecision => {
+      if (typeof value !== 'object' || value === null) return false;
+      const decision = value as Partial<ImportRowTagDecision>;
+      return (
+        ['existing', 'planned_new'].includes(decision.state ?? '') &&
+        typeof decision.display_name === 'string' &&
+        typeof decision.normalized_name === 'string'
+      );
+    });
+  }
+
+  protected tagDecisionLabel(state: ImportRowTagDecision['state']): string {
+    return state === 'existing'
+      ? $localize`:@@tagDecisionExisting:Existing Tag — will reuse`
+      : $localize`:@@tagDecisionPlanned:New Tag — will create`;
   }
 
   private prepareMapping(job: ImportJob): void {
@@ -682,6 +714,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       [/(purchase|acquisition|покупка модели)/u, 'acquisition.date'],
       [/(seller|продавец модели)/u, 'acquisition.seller_name'],
       [/(category|категория)/u, 'category'],
+      [/^(tags?|теги)$/u, 'tags'],
       [/(notes|особые отметки|заметки)/u, 'item.private_notes'],
       [/(box|packaging|коробка)$/u, 'packaging.description'],
     ];

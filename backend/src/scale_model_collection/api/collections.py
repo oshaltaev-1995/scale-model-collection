@@ -29,6 +29,7 @@ from scale_model_collection.collection_domain import next_collection_slug
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
+    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -339,6 +340,7 @@ class ItemUpdate(ItemWriteFields):
 class ItemResponse(BaseModel):
     id: UUID
     collection_id: UUID
+    catalogue_item_id: UUID | None
     name: str
     lifecycle_status: str
     holding_role: str
@@ -374,6 +376,10 @@ class ItemPage(BaseModel):
 
 class HoldingRoleWrite(StrictRequest):
     holding_role: Literal["collection", "duplicate"]
+
+
+class CatalogueLinkWrite(StrictRequest):
+    catalogue_item_id: UUID | None
 
 
 class AcquisitionWrite(StrictRequest):
@@ -519,6 +525,7 @@ def _item_response(
     return ItemResponse(
         id=item.id,
         collection_id=item.collection_id,
+        catalogue_item_id=item.catalogue_item_id,
         name=item.name,
         lifecycle_status=item.lifecycle_status,
         holding_role=item.holding_role,
@@ -1276,6 +1283,39 @@ async def list_items(
 @router.get("/items/{item_id}", response_model=ItemResponse)
 async def get_item(item_id: UUID, auth: CurrentAuth, session: DBSession) -> ItemResponse:
     return _item_response(await _owned_item(session, auth.user.id, item_id))
+
+
+@router.put("/items/{item_id}/catalogue-link", response_model=ItemResponse)
+async def set_item_catalogue_link(
+    item_id: UUID,
+    payload: CatalogueLinkWrite,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> ItemResponse:
+    """Explicitly link or unlink a private physical Item without copying Catalogue facts."""
+
+    async with session.begin():
+        item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        if payload.catalogue_item_id is not None:
+            exists = await session.scalar(
+                select(CatalogueItem.id).where(CatalogueItem.id == payload.catalogue_item_id)
+            )
+            if exists is None:
+                raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        item.catalogue_item_id = payload.catalogue_item_id
+        audit(
+            session,
+            action=(
+                "item.catalogue_linked" if payload.catalogue_item_id else "item.catalogue_unlinked"
+            ),
+            target_user_id=auth.user.id,
+            resource_type="collection_item",
+            resource_id=item.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    return _item_response(item)
 
 
 @router.patch("/items/{item_id}", response_model=ItemResponse)

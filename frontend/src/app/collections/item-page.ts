@@ -18,6 +18,7 @@ import {
   AcquisitionType,
   CharacteristicDefinition,
   CharacteristicValue,
+  CatalogueItemReference,
   CollectionItem,
   CollectionSummary,
   CollectionService,
@@ -66,6 +67,10 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
+  protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
+  protected readonly catalogueLoading = signal(false);
+  protected readonly catalogueError = signal('');
+  protected readonly cataloguePending = signal(false);
   protected readonly draft = signal<EditorItem | null>(null);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
@@ -256,6 +261,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.productionStart = item.production_date?.start ?? '';
           this.productionEnd = item.production_date?.end ?? '';
           this.productionDisplay = item.production_date?.display_text ?? '';
+          this.loadCatalogueReference(item);
           this.loadCollectionContext(item);
           this.loadCollectionData(item);
           this.loadHistory(item.id);
@@ -264,6 +270,58 @@ export class ItemPage implements OnInit, OnDestroy {
           this.refreshMedia(item.id, true);
         },
         error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
+      });
+  }
+
+  private loadCatalogueReference(item: CollectionItem): void {
+    this.catalogueReference.set(null);
+    this.catalogueError.set('');
+    if (!item.catalogue_item_id) {
+      this.catalogueLoading.set(false);
+      return;
+    }
+    this.catalogueLoading.set(true);
+    this.api
+      .getCatalogueItem(item.catalogue_item_id)
+      .pipe(finalize(() => this.catalogueLoading.set(false)))
+      .subscribe({
+        next: (reference) => this.catalogueReference.set(reference),
+        error: () =>
+          this.catalogueError.set(
+            $localize`:@@catalogueReferenceLoadError:Catalogue reference is unavailable.`,
+          ),
+      });
+  }
+
+  protected catalogueReferenceLabel(reference: CatalogueItemReference): string {
+    const identity = reference.series?.name ?? reference.manufacturer.name;
+    const number = reference.issue_number
+      ? ` #${reference.issue_number}`
+      : reference.article_number
+        ? ` ${reference.article_number}`
+        : '';
+    return `${identity}${number} — ${reference.name}`;
+  }
+
+  protected unlinkCatalogue(): void {
+    const current = this.item();
+    if (!current || this.cataloguePending()) return;
+    this.cataloguePending.set(true);
+    this.catalogueError.set('');
+    this.api
+      .setCatalogueLink(current.id, null)
+      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.catalogueReference.set(null);
+          this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
+        },
+        error: () =>
+          this.catalogueError.set(
+            $localize`:@@catalogueUnlinkError:Could not unlink the Catalogue reference.`,
+          ),
       });
   }
 

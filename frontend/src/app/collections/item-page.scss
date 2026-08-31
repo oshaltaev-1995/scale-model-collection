@@ -886,6 +886,15 @@ app-item-page {
     display: grid;
     gap: 0.5rem;
   }
+
+  .catalogue-reference {
+    margin-block: 1rem;
+  }
+
+  .catalogue-reference h2 {
+    margin-block: 0 0.4rem;
+    font-size: 1rem;
+  }
   .item-tags h2 {
     font-size: 0.85rem;
     margin: 0;

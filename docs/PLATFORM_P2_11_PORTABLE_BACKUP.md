@@ -66,6 +66,12 @@ short-lived download-grant boundary. It excludes sessions, credentials, internal
 provider storage keys, derivatives, and unrelated selected-scope Tags/Wishlist data. Cleanup removes
 only the generated artifact; source rows and original photos remain intact.
 
+Platform P3.1 later extended portable `1.2` additively: `CollectionItems` carries nullable
+`catalogue_item_id`, and `CatalogueReferences` contains a small display snapshot only for linked
+Catalogue records in that export. It does not export the shared Catalogue wholesale. The stable ID
+plus snapshot preserves understandable reconnection context without changing the historical `1.2`
+reconstruction envelope or implying that portable restore is implemented.
+
 ## Deliberate deferrals
 
 - CSV export is not part of P2.11. Readable XLSX serves human tabular use; portable `1.2` serves

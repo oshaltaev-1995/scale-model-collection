@@ -26,6 +26,7 @@ def _tables() -> dict[str, list[dict[str, object]]]:
     return {
         "Collections": [],
         "CollectionItems": [],
+        "CatalogueReferences": [],
         "Tags": [],
         "ItemTags": [],
         "Categories": [],

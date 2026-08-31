@@ -47,6 +47,7 @@ export type ConditionValue =
 export interface CollectionItem {
   id: string;
   collection_id: string;
+  catalogue_item_id: string | null;
   name: string;
   lifecycle_status: LifecycleStatus;
   holding_role: HoldingRole;
@@ -71,6 +72,35 @@ export interface CollectionItem {
   primary_media_id: string | null;
   primary_thumbnail_url: string | null;
   primary_thumbnail_expires_at: string | null;
+}
+
+export interface CatalogueItemReference {
+  id: string;
+  manufacturer: { id: string; name: string; created_at: string; updated_at: string };
+  brand: { id: string; name: string } | null;
+  series: {
+    id: string;
+    manufacturer_id: string;
+    name: string;
+    created_at: string;
+    updated_at: string;
+  } | null;
+  scale: {
+    id: string;
+    denominator: number;
+    display_name: string;
+    created_at: string;
+    updated_at: string;
+  } | null;
+  name: string;
+  article_number: string | null;
+  issue_number: string | null;
+  prototype_model: string | null;
+  colour_name: string | null;
+  release_date: string | null;
+  created_at: string;
+  updated_at: string;
+  aliases: string[];
 }
 
 export type PhotoType =
@@ -448,6 +478,16 @@ export class CollectionService {
 
   getItem(id: string): Observable<CollectionItem> {
     return this.http.get<CollectionItem>(`${this.apiBase}/items/${id}`);
+  }
+
+  getCatalogueItem(id: string): Observable<CatalogueItemReference> {
+    return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
+  }
+
+  setCatalogueLink(id: string, catalogueItemId: string | null): Observable<CollectionItem> {
+    return this.http.put<CollectionItem>(`${this.apiBase}/items/${id}/catalogue-link`, {
+      catalogue_item_id: catalogueItemId,
+    });
   }
 
   listTags(): Observable<TagResponse[]> {

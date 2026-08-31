@@ -130,9 +130,19 @@ answer what is true now, while the timeline explains what happened over time. Vo
 remain absent from the active editable list but visible as read-only `voided` entries in owner
 history. Future public Item views require a separate projection and cannot reuse this private DTO.
 
-### Future catalogue
+### Global Catalogue foundation
 
-Post-MVP, an item may optionally reference one `CatalogRelease`. The link is nullable, removable, and non-authoritative over personal data. MVP creates no catalogue table, foreign key, migration, API, job, or UI.
+Platform P3.1 adds shared `CatalogueManufacturer`, `CatalogueBrand`, `CatalogueSeries`,
+`CatalogueScale`, `CatalogueItem`, and `CatalogueAlias` tables to the modular monolith. They carry no
+owner key. `CollectionItem.catalogue_item_id` is nullable, indexed, removable, and uses safe
+`ON DELETE SET NULL`; personal fields remain authoritative. Authenticated bounded read endpoints are
+separate from owner-private Item DTOs and search. Global mutation is service-only until a reviewed
+ingestion/admin package exists; ordinary collectors have no Catalogue CRUD endpoint.
+
+Collection lists expose only the nullable ID and add no Catalogue join/N+1 behavior. Item detail may
+fetch its single linked reference. Portable `1.2` retains the ID plus only linked reference snapshots;
+tabular import and personal search remain Catalogue-independent. P3.1 adds no scraper, source schema,
+matching, suggestion engine, public browser, Prototype graph, shared media, or new infrastructure.
 
 ### Wishlist and daily read models
 

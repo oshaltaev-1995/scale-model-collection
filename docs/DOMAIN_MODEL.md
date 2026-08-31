@@ -26,6 +26,14 @@ User
 ├── ExportJob[]
 └── Session[]
 
+Global Catalogue (shared; no owner_id)
+├── CatalogueManufacturer[]
+├── CatalogueBrand[]
+├── CatalogueSeries[]
+├── CatalogueScale[]
+└── CatalogueItem[]
+    └── CatalogueAlias[]
+
 Timeline = Acquisition + PackagingRecord + Valuation[] + Disposition + CustomEvent[]
 ```
 
@@ -140,6 +148,7 @@ CollectionItem
   id
   owner_user_id
   collection_id
+  catalogue_item_id       nullable global reference
   name
   lifecycle_status       owned | sold | exchanged | gifted | lost | disposed
   holding_role           collection | duplicate
@@ -192,6 +201,28 @@ A future move may keep this stable item ID only between collections owned by the
 proceed only when collection-scoped category and characteristic assignments are already compatible;
 there is no automatic name-based mapping and no silent clearing. Incompatible metadata is an
 explicit conflict. No move command exists yet.
+
+`catalogue_item_id` is an optional, removable reference to one global `CatalogueItem`. `NULL` is a
+complete valid state and remains the default for manual creation, Quick Add, Wishlist conversion,
+and import. Linking never copies or replaces any personal field. Deleting the referenced Catalogue
+item sets this column to `NULL` and never deletes the physical Item.
+
+## 6.1 Global Catalogue (Platform P3.1)
+
+`CatalogueManufacturer`, `CatalogueBrand`, `CatalogueSeries`, `CatalogueScale`, `CatalogueItem`, and
+`CatalogueAlias` are shared reference entities without `owner_id`. A Catalogue item describes one
+globally identifiable collectible release/variant, not a user's physical object. It requires a
+manufacturer and display name; brand, Series, canonical scale, article, issue, prototype model,
+colour name, and release date are optional. Series belongs to one manufacturer and an Item/Series
+pair must agree on manufacturer. Publication issues and ordinary manufacturer/article catalogues
+are both valid. Catalogue Scale is canonical `1:N`; personal Item scale remains arbitrary text.
+
+Catalogue display names preserve Unicode spelling. Identity normalization uses Unicode whitespace
+cleanup, NFKC, and casefold without transliteration or fuzzy equivalence. Manufacturer and Brand
+identities are globally unique; Series identity is manufacturer-scoped; Catalogue Scale denominator
+is unique; Alias identity is unique per Catalogue item. Series issue is unique only when both values
+are present. Stable UUID remains the release identity, and P3.1 does not impose article or
+manufacturer/name uniqueness that could destroy legitimate variants.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
@@ -730,7 +761,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 16. Portable export can cover multiple collections and includes original accepted photos.
 17. Original media remains private and canonical storage uses internal keys.
 18. Normal item deletion is archive-first and nothing is automatically deleted.
-19. Future catalogue links are optional, removable, and non-authoritative; no catalogue persistence is MVP.
+19. Catalogue links are optional, removable, and non-authoritative; Catalogue never gates a physical
+    Item and Catalogue deletion sets the link to `NULL`.
 20. Disposition does not auto-archive; archive accepts only terminal lifecycle states.
 21. Voiding the active disposition restores `owned`, the prior holding role, and clears archive.
 22. Current valuation excludes voided and superseded rows and is selected per currency.
@@ -742,4 +774,7 @@ Lock the immutable approved operation, verify it is not already applied, create 
 
 ## 24. Remaining Domain Decisions
 
-There is no unresolved Phase 3 domain decision. Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md` and do not alter these invariants.
+P3.1 resolves the Catalogue foundation only. Ingestion provenance, matching/suggestions,
+contributions, public browsing, shared media, and merge policy remain later reviewed Phase 3
+packages. Provider/topology and public-launch legal/privacy decisions remain in
+`OPEN_QUESTIONS.md` and do not alter these invariants.

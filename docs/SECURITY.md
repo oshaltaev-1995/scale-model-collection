@@ -80,6 +80,13 @@ check for ready, non-deleted Media; it exposes only a count and never a storage 
 
 Required tests attempt cross-user list, read, create-under-foreign-parent, update, delete, archive, media grant, import, export, and job access. Responses must not leak whether a foreign private resource exists.
 
+Platform P3.1 Catalogue reference data is global but its initial read API remains authenticated.
+Catalogue DTOs expose no ownership aggregates or private Item data. Global mutation has no ordinary
+collector endpoint and is confined to an internal transaction-composable service pending reviewed
+ingestion/admin authorization. Link/unlink is an unsafe owner-scoped Item operation under the
+existing session-bound CSRF and Origin policy; foreign Item IDs remain non-disclosing. Catalogue
+deletion uses `ON DELETE SET NULL` so maintenance cannot cascade into private physical Items.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

@@ -1,0 +1,314 @@
+"""Authenticated global Catalogue read API."""
+
+from datetime import date, datetime
+from typing import Annotated, Any
+from uuid import UUID
+
+from fastapi import APIRouter, Query, status
+from pydantic import BaseModel, Field
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import aliased
+from sqlalchemy.sql.elements import ColumnElement
+
+from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.models import (
+    CatalogueAlias,
+    CatalogueBrand,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
+)
+
+router = APIRouter(prefix="/api/v1/catalogue", tags=["catalogue"])
+
+
+class CatalogueManufacturerResponse(BaseModel):
+    id: UUID
+    name: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class CatalogueBrandResponse(BaseModel):
+    id: UUID
+    name: str
+
+
+class CatalogueSeriesResponse(BaseModel):
+    id: UUID
+    manufacturer_id: UUID
+    name: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class CatalogueScaleResponse(BaseModel):
+    id: UUID
+    denominator: int
+    display_name: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class CatalogueItemResponse(BaseModel):
+    id: UUID
+    manufacturer: CatalogueManufacturerResponse
+    brand: CatalogueBrandResponse | None
+    series: CatalogueSeriesResponse | None
+    scale: CatalogueScaleResponse | None
+    name: str
+    article_number: str | None
+    issue_number: str | None
+    prototype_model: str | None
+    colour_name: str | None
+    release_date: date | None
+    created_at: datetime
+    updated_at: datetime
+    aliases: list[str] = Field(default_factory=list)
+
+
+class CatalogueItemPage(BaseModel):
+    items: list[CatalogueItemResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+class CatalogueManufacturerPage(BaseModel):
+    items: list[CatalogueManufacturerResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+class CatalogueSeriesPage(BaseModel):
+    items: list[CatalogueSeriesResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+class CatalogueScalePage(BaseModel):
+    items: list[CatalogueScaleResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+def _escaped_contains(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _item_response(
+    item: CatalogueItem,
+    manufacturer: CatalogueManufacturer,
+    brand: CatalogueBrand | None,
+    series: CatalogueSeries | None,
+    scale: CatalogueScale | None,
+    *,
+    aliases: list[str] | None = None,
+) -> CatalogueItemResponse:
+    return CatalogueItemResponse(
+        id=item.id,
+        manufacturer=CatalogueManufacturerResponse.model_validate(
+            manufacturer, from_attributes=True
+        ),
+        brand=(
+            CatalogueBrandResponse.model_validate(brand, from_attributes=True) if brand else None
+        ),
+        series=(
+            CatalogueSeriesResponse.model_validate(series, from_attributes=True) if series else None
+        ),
+        scale=(
+            CatalogueScaleResponse.model_validate(scale, from_attributes=True) if scale else None
+        ),
+        name=item.name,
+        article_number=item.article_number,
+        issue_number=item.issue_number,
+        prototype_model=item.prototype_model,
+        colour_name=item.colour_name,
+        release_date=item.release_date,
+        created_at=item.created_at,
+        updated_at=item.updated_at,
+        aliases=aliases or [],
+    )
+
+
+def _item_statement() -> tuple[Any, Any, Any, Any]:
+    brand = aliased(CatalogueBrand)
+    series = aliased(CatalogueSeries)
+    scale = aliased(CatalogueScale)
+    statement = (
+        select(CatalogueItem, CatalogueManufacturer, brand, series, scale)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .outerjoin(brand, brand.id == CatalogueItem.brand_id)
+        .outerjoin(series, series.id == CatalogueItem.series_id)
+        .outerjoin(scale, scale.id == CatalogueItem.scale_id)
+    )
+    return statement, brand, series, scale
+
+
+@router.get("/items", response_model=CatalogueItemPage)
+async def list_catalogue_items(
+    _auth: CurrentAuth,
+    session: DBSession,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    manufacturer_id: UUID | None = None,
+    series_id: UUID | None = None,
+    scale_id: UUID | None = None,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 24,
+) -> CatalogueItemPage:
+    predicates: list[ColumnElement[bool]] = []
+    if manufacturer_id:
+        predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+    if series_id:
+        predicates.append(CatalogueItem.series_id == series_id)
+    if scale_id:
+        predicates.append(CatalogueItem.scale_id == scale_id)
+    if q and (term := q.strip()):
+        pattern = _escaped_contains(term)
+        predicates.append(
+            or_(
+                CatalogueItem.name.ilike(pattern, escape="\\"),
+                CatalogueItem.article_number.ilike(pattern, escape="\\"),
+                CatalogueItem.prototype_model.ilike(pattern, escape="\\"),
+                select(CatalogueAlias.id)
+                .where(
+                    CatalogueAlias.catalogue_item_id == CatalogueItem.id,
+                    CatalogueAlias.value.ilike(pattern, escape="\\"),
+                )
+                .exists(),
+            )
+        )
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueItem).where(*predicates)))
+        or 0
+    )
+    statement, _brand, _series, _scale = _item_statement()
+    rows = (
+        await session.execute(
+            statement.where(*predicates)
+            .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    ).all()
+    return CatalogueItemPage(
+        items=[_item_response(*row) for row in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@router.get("/items/{catalogue_item_id}", response_model=CatalogueItemResponse)
+async def get_catalogue_item(
+    catalogue_item_id: UUID, _auth: CurrentAuth, session: DBSession
+) -> CatalogueItemResponse:
+    statement, _brand, _series, _scale = _item_statement()
+    row = (
+        await session.execute(statement.where(CatalogueItem.id == catalogue_item_id))
+    ).one_or_none()
+    if row is None:
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    aliases = list(
+        (
+            await session.execute(
+                select(CatalogueAlias.value)
+                .where(CatalogueAlias.catalogue_item_id == catalogue_item_id)
+                .order_by(CatalogueAlias.normalized_value, CatalogueAlias.id)
+            )
+        ).scalars()
+    )
+    return _item_response(*row, aliases=aliases)
+
+
+@router.get("/manufacturers", response_model=CatalogueManufacturerPage)
+async def list_catalogue_manufacturers(
+    _auth: CurrentAuth,
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> CatalogueManufacturerPage:
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueManufacturer))) or 0
+    )
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueManufacturer)
+                .order_by(CatalogueManufacturer.normalized_name, CatalogueManufacturer.id)
+                .offset((page - 1) * page_size)
+                .limit(page_size)
+            )
+        ).scalars()
+    )
+    return CatalogueManufacturerPage(
+        items=[
+            CatalogueManufacturerResponse.model_validate(row, from_attributes=True) for row in rows
+        ],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@router.get("/series", response_model=CatalogueSeriesPage)
+async def list_catalogue_series(
+    _auth: CurrentAuth,
+    session: DBSession,
+    manufacturer_id: UUID | None = None,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> CatalogueSeriesPage:
+    predicates = [CatalogueSeries.manufacturer_id == manufacturer_id] if manufacturer_id else []
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueSeries).where(*predicates)))
+        or 0
+    )
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueSeries)
+                .where(*predicates)
+                .order_by(CatalogueSeries.normalized_name, CatalogueSeries.id)
+                .offset((page - 1) * page_size)
+                .limit(page_size)
+            )
+        ).scalars()
+    )
+    return CatalogueSeriesPage(
+        items=[CatalogueSeriesResponse.model_validate(row, from_attributes=True) for row in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@router.get("/scales", response_model=CatalogueScalePage)
+async def list_catalogue_scales(
+    _auth: CurrentAuth,
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> CatalogueScalePage:
+    total = int((await session.scalar(select(func.count()).select_from(CatalogueScale))) or 0)
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueScale)
+                .order_by(CatalogueScale.denominator, CatalogueScale.id)
+                .offset((page - 1) * page_size)
+                .limit(page_size)
+            )
+        ).scalars()
+    )
+    return CatalogueScalePage(
+        items=[CatalogueScaleResponse.model_validate(row, from_attributes=True) for row in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )

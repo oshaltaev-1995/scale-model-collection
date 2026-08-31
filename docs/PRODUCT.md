@@ -101,9 +101,13 @@ A wishlist entry is a desired model, not an owned physical item or lifecycle sta
 
 Wishlist state is active, fulfilled, or dismissed. Fulfilment remains as provenance and links to exactly one created `CollectionItem`. Conversion is transactional and idempotent, uses a selected/still-valid preferred/default owned collection, and lets the user choose curated or duplicate holding role. Desired price, desired condition, and desired variant never become actual acquisition facts without separate confirmation.
 
-### Future catalogue relationship
+### Post-MVP catalogue relationship
 
-Post-MVP, a `CollectionItem` may optionally reference one `CatalogRelease`. The link is nullable, removable, and non-authoritative over personal item data. A catalogue must never silently overwrite a user's item fields. No catalogue tables, migrations, API, or UI belong in MVP.
+Platform P3.1 now allows a `CollectionItem` to optionally reference one global `CatalogueItem`. The
+link is nullable, removable, and non-authoritative over personal item data. Catalogue never gates
+physical-Item creation and never silently overwrites a user's fields. Catalogue tables, migration,
+authenticated reference reads, and the compact Item-detail link are post-MVP platform scope; they do
+not retroactively belong to the closed Collection MVP.
 
 ## 4. Primary User Journeys
 

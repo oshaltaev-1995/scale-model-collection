@@ -149,6 +149,24 @@ describe('CollectionService', () => {
     request.flush({});
   });
 
+  it('uses separate Catalogue reference read and explicit link endpoints', () => {
+    service.getCatalogueItem('catalogue-a').subscribe();
+    const reference = http.expectOne('/api/v1/catalogue/items/catalogue-a');
+    expect(reference.request.method).toBe('GET');
+    reference.flush({});
+
+    service.setCatalogueLink('item-a', 'catalogue-a').subscribe();
+    const linked = http.expectOne('/api/v1/items/item-a/catalogue-link');
+    expect(linked.request.method).toBe('PUT');
+    expect(linked.request.body).toEqual({ catalogue_item_id: 'catalogue-a' });
+    linked.flush({});
+
+    service.setCatalogueLink('item-a', null).subscribe();
+    const unlinked = http.expectOne('/api/v1/items/item-a/catalogue-link');
+    expect(unlinked.request.body).toEqual({ catalogue_item_id: null });
+    unlinked.flush({});
+  });
+
   it('uses append, correction, and explicit void endpoints for valuations', () => {
     service.addValuation('item-a', { amount: '100.00', currency: 'EUR' }).subscribe();
     const add = http.expectOne('/api/v1/items/item-a/valuations');

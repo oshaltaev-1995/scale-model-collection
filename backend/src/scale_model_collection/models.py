@@ -283,6 +283,169 @@ class CharacteristicDefinition(TimestampMixin, Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 
+class CatalogueManufacturer(TimestampMixin, Base):
+    __tablename__ = "catalogue_manufacturers"
+    __table_args__ = (
+        UniqueConstraint("normalized_name", name="uq_catalogue_manufacturers_normalized_name"),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_catalogue_manufacturers_name"),
+        CheckConstraint(
+            "char_length(btrim(normalized_name)) > 0",
+            name="ck_catalogue_manufacturers_normalized_name",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueBrand(TimestampMixin, Base):
+    __tablename__ = "catalogue_brands"
+    __table_args__ = (
+        UniqueConstraint("normalized_name", name="uq_catalogue_brands_normalized_name"),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_catalogue_brands_name"),
+        CheckConstraint(
+            "char_length(btrim(normalized_name)) > 0", name="ck_catalogue_brands_normalized_name"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueSeries(TimestampMixin, Base):
+    __tablename__ = "catalogue_series"
+    __table_args__ = (
+        UniqueConstraint("id", "manufacturer_id", name="uq_catalogue_series_id_manufacturer"),
+        UniqueConstraint(
+            "manufacturer_id", "normalized_name", name="uq_catalogue_series_manufacturer_name"
+        ),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_catalogue_series_name"),
+        CheckConstraint(
+            "char_length(btrim(normalized_name)) > 0", name="ck_catalogue_series_normalized_name"
+        ),
+        Index("ix_catalogue_series_manufacturer", "manufacturer_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    manufacturer_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_manufacturers.id",
+            name="fk_catalogue_series_manufacturer",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueScale(TimestampMixin, Base):
+    __tablename__ = "catalogue_scales"
+    __table_args__ = (
+        UniqueConstraint("denominator", name="uq_catalogue_scales_denominator"),
+        UniqueConstraint("display_name", name="uq_catalogue_scales_display_name"),
+        CheckConstraint("denominator > 0", name="ck_catalogue_scales_denominator"),
+        CheckConstraint(
+            "display_name = '1:' || denominator::text", name="ck_catalogue_scales_display_name"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    denominator: Mapped[int] = mapped_column(Integer, nullable=False)
+    display_name: Mapped[str] = mapped_column(String(32), nullable=False)
+
+
+class CatalogueItem(TimestampMixin, Base):
+    __tablename__ = "catalogue_items"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["series_id", "manufacturer_id"],
+            ["catalogue_series.id", "catalogue_series.manufacturer_id"],
+            name="fk_catalogue_items_series_manufacturer",
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_catalogue_items_name"),
+        CheckConstraint(
+            "char_length(btrim(normalized_name)) > 0", name="ck_catalogue_items_normalized_name"
+        ),
+        CheckConstraint(
+            "article_number IS NULL OR char_length(btrim(article_number)) > 0",
+            name="ck_catalogue_items_article_number",
+        ),
+        CheckConstraint(
+            "issue_number IS NULL OR char_length(btrim(issue_number)) > 0",
+            name="ck_catalogue_items_issue_number",
+        ),
+        Index("ix_catalogue_items_manufacturer", "manufacturer_id"),
+        Index("ix_catalogue_items_brand", "brand_id"),
+        Index("ix_catalogue_items_series", "series_id"),
+        Index("ix_catalogue_items_scale", "scale_id"),
+        Index(
+            "uq_catalogue_items_series_issue",
+            "series_id",
+            "issue_number",
+            unique=True,
+            postgresql_where=text("series_id IS NOT NULL AND issue_number IS NOT NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    manufacturer_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_manufacturers.id",
+            name="fk_catalogue_items_manufacturer",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    brand_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_brands.id", name="fk_catalogue_items_brand", ondelete="SET NULL"),
+    )
+    series_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    scale_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_scales.id", name="fk_catalogue_items_scale", ondelete="SET NULL"),
+    )
+    name: Mapped[str] = mapped_column(String(240), nullable=False)
+    normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+    article_number: Mapped[str | None] = mapped_column(String(100))
+    issue_number: Mapped[str | None] = mapped_column(String(64))
+    prototype_model: Mapped[str | None] = mapped_column(String(200))
+    colour_name: Mapped[str | None] = mapped_column(String(100))
+    release_date: Mapped[date | None] = mapped_column(Date)
+
+
+class CatalogueAlias(Base):
+    __tablename__ = "catalogue_aliases"
+    __table_args__ = (
+        UniqueConstraint(
+            "catalogue_item_id", "normalized_value", name="uq_catalogue_aliases_item_value"
+        ),
+        CheckConstraint("char_length(btrim(value)) > 0", name="ck_catalogue_aliases_value"),
+        CheckConstraint(
+            "char_length(btrim(normalized_value)) > 0", name="ck_catalogue_aliases_normalized_value"
+        ),
+        Index("ix_catalogue_aliases_normalized_value", "normalized_value"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", name="fk_catalogue_aliases_item", ondelete="CASCADE"),
+        nullable=False,
+    )
+    value: Mapped[str] = mapped_column(String(240), nullable=False)
+    normalized_value: Mapped[str] = mapped_column(String(500), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class CollectionItem(TimestampMixin, Base):
     __tablename__ = "collection_items"
     __table_args__ = (
@@ -339,6 +502,7 @@ class CollectionItem(TimestampMixin, Base):
             name="ck_collection_items_deletion_state",
         ),
         Index("ix_collection_items_owner_collection", "owner_user_id", "collection_id"),
+        Index("ix_collection_items_catalogue_item", "catalogue_item_id"),
         Index("ix_collection_items_collection_role", "collection_id", "holding_role"),
         Index(
             "ix_collection_items_collection_state",
@@ -360,6 +524,14 @@ class CollectionItem(TimestampMixin, Base):
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     collection_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_collection_items_catalogue_item",
+            ondelete="SET NULL",
+        ),
+    )
     name: Mapped[str] = mapped_column(String(240), nullable=False)
     lifecycle_status: Mapped[str] = mapped_column(
         String(20), default=LifecycleStatus.OWNED, nullable=False

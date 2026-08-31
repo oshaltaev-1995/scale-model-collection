@@ -3,7 +3,7 @@
 **Project:** Scale Model Collection / future collector platform
 **Repository:** `oshaltaev-1995/scale-model-collection`
 **Status:** Canonical forward-looking product roadmap
-**Last updated:** 2026-08-29
+**Last updated:** 2026-08-31
 
 ---
 
@@ -374,7 +374,8 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.1 — Catalogue domain specification. P3.1 has not begun.
+**Next execution package:** P3.2 — Catalogue ingestion and staging. P3.1 Catalogue Foundation is
+complete; see `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`.
 
 ## Goal
 
@@ -384,54 +385,45 @@ The catalogue describes **what a model/release is**.
 
 `CollectionItem` describes **the user's physical example and ownership history**.
 
-## P3.1 — Catalogue domain specification
+## P3.1 — Catalogue Foundation
 
-Introduce catalogue entities only after domain design review.
+Status: complete. This reviewed package supersedes the earlier specification-only placeholder and
+includes the minimal normalized shared domain, authenticated bounded read surface, safe optional
+physical-Item link, and compact Item-detail reference. It supports both publication/issue Series and
+ordinary manufacturer/article catalogues.
 
-Likely concepts may include:
+`CatalogueManufacturer`, `CatalogueBrand`, `CatalogueSeries`, `CatalogueScale`, `CatalogueItem`, and
+`CatalogueAlias` are global reference entities. `CollectionItem.catalogue_item_id` is nullable and
+uses `ON DELETE SET NULL`. Personal fields remain authoritative; creation, Quick Add, Wishlist
+conversion, XLSX/CSV import, search/filter, history, and export remain valid without Catalogue data.
+Ordinary collectors have no global Catalogue write endpoint.
 
-- CatalogueItem / ModelRelease;
-- manufacturer;
-- brand/series;
-- article/model number;
-- scale;
-- prototype vehicle identity;
-- release period;
-- variant;
-- colour/livery where appropriate;
-- catalogue media;
-- source/provenance metadata.
+P3.1 deliberately adds no scraper, source-specific schema, Prototype knowledge graph, automatic or
+fuzzy matching, suggestions, candidate workflow, public browser, shared Catalogue media, or social
+projection. Portable `1.2` additively retains the stable link and only the referenced display
+snapshots. See `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`.
 
-Avoid premature over-normalization.
+## P3.2 — Catalogue ingestion and staging
 
-Do not model every possible collector domain globally on day one.
+Introduce reviewed external-source ingestion without coupling canonical Catalogue tables to one
+scraper format:
 
-## P3.2 — Optional CollectionItem linkage
+```text
+external source -> raw source record -> normalized candidate -> validation/review -> Catalogue
+```
 
-Allow a physical `CollectionItem` to link to a catalogue record.
+This package owns provenance/source records, source-specific adapters, validation, review, replay,
+and controlled mutation authorization. The approved first wave is Автолегенды СССР, Автомобиль на
+службе, Автолегенды СССР. Грузовики, Автолегенды. Новая эпоха, Автолегенды СССР. Лучшее, and Наш
+Автопром. It must not auto-link private Items.
 
-Requirements:
+## P3.3 — Matching, suggestions, and discovery
 
-- linkage optional;
-- unlinking does not delete personal data;
-- personal fields may override or supplement catalogue facts where appropriate;
-- catalogue edits must never overwrite user-specific acquisition/history/notes;
-- imports may remain unlinked.
-
-## P3.3 — Catalogue search and discovery
-
-Implement catalogue search that helps users find existing shared records before creating new ones.
-
-Search may include:
-
-- manufacturer;
-- model name;
-- article/model number;
-- scale;
-- series;
-- prototype.
-
-Do not require perfect entity matching.
+Build explicit, reviewable Catalogue discovery and later link suggestions. Exact
+manufacturer/article/scale and exact Series/issue are likely high-confidence signals; aliases and
+text similarity are lower confidence. Approximate name similarity alone must never auto-link.
+Personal Collection search remains authoritative over personal fields. Public Catalogue browsing,
+if introduced here, uses a separate reference projection and never exposes private ownership data.
 
 ## P3.4 — Catalogue contribution workflow
 
@@ -1475,7 +1467,10 @@ P2 reconciliation audit
 P2 Collection Core completion
         ✅
 
-P3.1 Catalogue domain specification
+P3.1 Catalogue Foundation
+        ✅
+
+P3.2 Catalogue ingestion and staging
         ↓
 
 P4 Profiles + Privacy

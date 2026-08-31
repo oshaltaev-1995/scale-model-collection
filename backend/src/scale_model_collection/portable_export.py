@@ -22,6 +22,11 @@ from scale_model_collection.models import (
     Acquisition,
     AuditEvent,
     BackgroundJob,
+    CatalogueBrand,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -147,6 +152,49 @@ async def _snapshot(
                 .all()
             )
             item_ids = [item.id for item in items]
+            catalogue_item_ids = list(
+                dict.fromkeys(
+                    item.catalogue_item_id for item in items if item.catalogue_item_id is not None
+                )
+            )
+            catalogue_references: list[dict[str, object]] = []
+            if catalogue_item_ids:
+                catalogue_rows = (
+                    await session.execute(
+                        select(
+                            CatalogueItem,
+                            CatalogueManufacturer,
+                            CatalogueBrand,
+                            CatalogueSeries,
+                            CatalogueScale,
+                        )
+                        .join(
+                            CatalogueManufacturer,
+                            CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                        )
+                        .outerjoin(CatalogueBrand, CatalogueBrand.id == CatalogueItem.brand_id)
+                        .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+                        .outerjoin(CatalogueScale, CatalogueScale.id == CatalogueItem.scale_id)
+                        .where(CatalogueItem.id.in_(catalogue_item_ids))
+                        .order_by(CatalogueItem.id)
+                    )
+                ).all()
+                for catalogue_item, manufacturer, brand, series, scale in catalogue_rows:
+                    catalogue_references.append(
+                        {
+                            "id": str(catalogue_item.id),
+                            "manufacturer_name": manufacturer.name,
+                            "brand_name": brand.name if brand else None,
+                            "series_name": series.name if series else None,
+                            "scale": scale.display_name if scale else None,
+                            "name": catalogue_item.name,
+                            "article_number": catalogue_item.article_number,
+                            "issue_number": catalogue_item.issue_number,
+                            "prototype_model": catalogue_item.prototype_model,
+                            "colour_name": catalogue_item.colour_name,
+                            "release_date": _json_value(catalogue_item.release_date),
+                        }
+                    )
             item_tags = (
                 list(
                     (
@@ -338,6 +386,7 @@ async def _snapshot(
             tables = {
                 "Collections": [_row(value) for value in collections],
                 "CollectionItems": [_row(value) for value in items],
+                "CatalogueReferences": catalogue_references,
                 "Tags": [_row(value) for value in tags],
                 "ItemTags": [_row(value) for value in item_tags],
                 "Categories": [_row(value) for value in categories],

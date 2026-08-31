@@ -1,0 +1,366 @@
+"""PostgreSQL and API acceptance tests for Platform P3.1 Catalogue Foundation."""
+
+from collections.abc import AsyncIterator
+from uuid import UUID, uuid4
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import inspect, select, text
+from sqlalchemy.exc import IntegrityError
+from tests.destructive_safety import isolated_database_url
+from tests.integration.test_collections_items import _register_verify_login
+
+from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.factory import create_app
+from scale_model_collection.models import (
+    CatalogueAlias,
+    CatalogueBrand,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
+    CollectionItem,
+    ExportJob,
+    User,
+)
+from scale_model_collection.portable_export import _snapshot
+
+ORIGIN = "http://testserver"
+
+
+@pytest.fixture
+async def catalogue_context() -> AsyncIterator[tuple[AsyncClient, Database, Settings]]:
+    database_url = isolated_database_url()
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(database_url),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+    )
+    database = Database(database_url)
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE users, catalogue_manufacturers, catalogue_brands, "
+                "catalogue_scales RESTART IDENTITY CASCADE"
+            )
+        )
+    app = create_app(settings=settings, database=database)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings
+    await database.dispose()
+
+
+async def _seed_catalogue(database: Database) -> dict[str, UUID]:
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        deagostini = await service.create_manufacturer("DeAgostini")
+        nap = await service.create_manufacturer("Наш Автопром")
+        brand = await service.create_brand("Москвич")
+        series = await service.create_series(deagostini.id, "Автолегенды СССР")
+        trucks = await service.create_series(deagostini.id, "Автолегенды СССР. Грузовики")
+        scale = await service.create_scale(43)
+        issue = await service.create_item(
+            manufacturer_id=deagostini.id,
+            brand_id=brand.id,
+            series_id=series.id,
+            scale_id=scale.id,
+            name="Москвич-407",
+            issue_number="1",
+            prototype_model="407",
+            colour_name="Красный",
+        )
+        truck = await service.create_item(
+            manufacturer_id=deagostini.id,
+            series_id=trucks.id,
+            scale_id=scale.id,
+            name="ЗИЛ-130",
+            issue_number="1",
+        )
+        article = await service.create_item(
+            manufacturer_id=nap.id,
+            scale_id=scale.id,
+            name="ГАЗ-21 Волга",
+            article_number="NAP-GAZ21",
+            prototype_model="ГАЗ-21",
+        )
+        await service.add_alias(issue.id, "Moskvich 407")
+        return {
+            "deagostini": deagostini.id,
+            "nap": nap.id,
+            "brand": brand.id,
+            "series": series.id,
+            "trucks": trucks.id,
+            "scale": scale.id,
+            "issue": issue.id,
+            "truck": truck.id,
+            "article": article.id,
+        }
+
+
+@pytest.mark.integration
+async def test_catalogue_domain_constraints_support_publication_and_manufacturer_catalogues(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    _client, database, _settings = catalogue_context
+    ids = await _seed_catalogue(database)
+
+    async with database.sessions() as session:
+        issue = await session.get(CatalogueItem, ids["issue"])
+        article = await session.get(CatalogueItem, ids["article"])
+        truck = await session.get(CatalogueItem, ids["truck"])
+        assert issue is not None and issue.series_id == ids["series"] and issue.issue_number == "1"
+        assert article is not None and article.series_id is None and article.issue_number is None
+        assert article.article_number == "NAP-GAZ21"
+        assert truck is not None and truck.issue_number == issue.issue_number
+        for model in (
+            CatalogueManufacturer,
+            CatalogueBrand,
+            CatalogueSeries,
+            CatalogueScale,
+            CatalogueItem,
+            CatalogueAlias,
+        ):
+            assert "owner_user_id" not in inspect(model).columns
+
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).create_manufacturer("  deagostini ")
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).create_brand("МОСКВИЧ")
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).create_scale(43)
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).add_alias(ids["issue"], "  MOSKVICH 407 ")
+
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        other = await service.create_manufacturer("IST Models")
+        same_name_other_manufacturer = await service.create_series(other.id, "Автолегенды СССР")
+        name_only_item = await service.create_item(
+            manufacturer_id=other.id,
+            name="Release with no Series, issue, or article",
+        )
+        assert same_name_other_manufacturer.manufacturer_id == other.id
+        assert name_only_item.issue_number is None
+
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).create_item(
+                    manufacturer_id=ids["nap"],
+                    series_id=ids["series"],
+                    name="Wrong manufacturer Series",
+                    issue_number="2",
+                )
+
+    async with database.sessions() as session:
+        with pytest.raises(IntegrityError):
+            async with session.begin():
+                await CatalogueMutationService(session).create_item(
+                    manufacturer_id=ids["deagostini"],
+                    series_id=ids["series"],
+                    name="Duplicate issue variant",
+                    issue_number="1",
+                )
+
+
+@pytest.mark.integration
+async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_only(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    assert (await client.get("/api/v1/catalogue/items")).status_code == 401
+    await _register_verify_login(client, database, settings, email="catalogue-reader@example.com")
+
+    page = await client.get("/api/v1/catalogue/items", params={"page_size": 2})
+    assert page.status_code == 200
+    assert page.json()["total"] == 3
+    assert len(page.json()["items"]) == 2
+    repeated_page = await client.get("/api/v1/catalogue/items", params={"page_size": 2})
+    assert repeated_page.json()["items"] == page.json()["items"]
+    assert (
+        await client.get("/api/v1/catalogue/items", params={"page_size": 101})
+    ).status_code == 422
+
+    for query, expected_id in (
+        ("Москвич-407", ids["issue"]),
+        ("NAP-GAZ21", ids["article"]),
+        ("Moskvich 407", ids["issue"]),
+    ):
+        found = await client.get("/api/v1/catalogue/items", params={"q": query})
+        assert found.status_code == 200
+        assert [row["id"] for row in found.json()["items"]] == [str(expected_id)]
+
+    detail = await client.get(f"/api/v1/catalogue/items/{ids['issue']}")
+    assert detail.status_code == 200
+    payload = detail.json()
+    assert payload["manufacturer"]["name"] == "DeAgostini"
+    assert payload["series"]["name"] == "Автолегенды СССР"
+    assert payload["aliases"] == ["Moskvich 407"]
+    forbidden_keys = {
+        "owner_user_id",
+        "purchase_price",
+        "private_notes",
+        "tags",
+        "photos",
+        "acquisition",
+    }
+    assert forbidden_keys.isdisjoint(payload)
+    assert (await client.get("/api/v1/catalogue/manufacturers")).json()["total"] == 2
+    assert (await client.get("/api/v1/catalogue/series")).json()["total"] == 2
+    assert (await client.get("/api/v1/catalogue/scales")).json()["total"] == 1
+    assert (
+        await client.get("/api/v1/catalogue/items", params={"series_id": str(ids["series"])})
+    ).json()["total"] == 1
+    assert (
+        await client.get("/api/v1/catalogue/items", params={"scale_id": str(ids["scale"])})
+    ).json()["total"] == 3
+
+
+@pytest.mark.integration
+async def test_owner_link_unlink_preserves_personal_item_and_delete_sets_null(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    owner, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    headers = await _register_verify_login(
+        owner, database, settings, email="link-owner@example.com"
+    )
+    collection_id = (await owner.get("/api/v1/collections")).json()[0]["id"]
+    created = await owner.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": "My physical Moskvich",
+            "model_manufacturer": "My spelling",
+            "prototype_model": "Personal 407",
+            "series": "Personal series",
+            "scale": "1/43",
+            "colour": "Малиновый",
+        },
+    )
+    assert created.status_code == 201
+    item_id = created.json()["id"]
+    assert created.json()["catalogue_item_id"] is None
+
+    linked = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=headers,
+        json={"catalogue_item_id": str(ids["issue"])},
+    )
+    assert linked.status_code == 200
+    assert linked.json()["catalogue_item_id"] == str(ids["issue"])
+    for key, value in {
+        "name": "My physical Moskvich",
+        "model_manufacturer": "My spelling",
+        "prototype_model": "Personal 407",
+        "series": "Personal series",
+        "scale": "1/43",
+        "colour": "Малиновый",
+    }.items():
+        assert linked.json()[key] == value
+
+    edited = await owner.patch(
+        f"/api/v1/items/{item_id}", headers=headers, json={"description": "Physical notes"}
+    )
+    assert edited.status_code == 200
+    assert edited.json()["catalogue_item_id"] == str(ids["issue"])
+
+    async with database.sessions() as session, session.begin():
+        owner_id = await session.scalar(
+            select(User.id).where(User.email == "link-owner@example.com")
+        )
+        assert owner_id is not None
+        export = ExportJob(owner_user_id=owner_id, scope="all")
+        session.add(export)
+        await session.flush()
+        export_id = export.id
+    tables, *_ = await _snapshot(
+        database.sessions,
+        export_id=export_id,
+        owner_user_id=owner_id,
+    )
+    exported_item = next(row for row in tables["CollectionItems"] if row["id"] == item_id)
+    assert exported_item["catalogue_item_id"] == str(ids["issue"])
+    assert tables["CatalogueReferences"] == [
+        {
+            "id": str(ids["issue"]),
+            "manufacturer_name": "DeAgostini",
+            "brand_name": "Москвич",
+            "series_name": "Автолегенды СССР",
+            "scale": "1:43",
+            "name": "Москвич-407",
+            "article_number": None,
+            "issue_number": "1",
+            "prototype_model": "407",
+            "colour_name": "Красный",
+            "release_date": None,
+        }
+    ]
+
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app(settings, database)), base_url=ORIGIN
+    ) as foreign:
+        foreign_headers = await _register_verify_login(
+            foreign, database, settings, email="link-foreign@example.com"
+        )
+        denied = await foreign.put(
+            f"/api/v1/items/{item_id}/catalogue-link",
+            headers=foreign_headers,
+            json={"catalogue_item_id": str(ids["article"])},
+        )
+        assert denied.status_code == 404
+        assert (await foreign.get(f"/api/v1/items/{item_id}")).status_code == 404
+
+    missing = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=headers,
+        json={"catalogue_item_id": str(uuid4())},
+    )
+    assert missing.status_code == 422
+    assert missing.json()["detail"]["code"] == "CATALOGUE_ITEM_NOT_FOUND"
+    malformed = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=headers,
+        json={"catalogue_item_id": "not-a-uuid"},
+    )
+    assert malformed.status_code == 422
+    assert malformed.json()["detail"]["code"] == "REQUEST_INVALID"
+
+    unlinked = await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=headers,
+        json={"catalogue_item_id": None},
+    )
+    assert unlinked.status_code == 200 and unlinked.json()["catalogue_item_id"] is None
+    await owner.put(
+        f"/api/v1/items/{item_id}/catalogue-link",
+        headers=headers,
+        json={"catalogue_item_id": str(ids["issue"])},
+    )
+    async with database.sessions() as session, session.begin():
+        catalogue_item = await session.get(CatalogueItem, ids["issue"])
+        assert catalogue_item is not None
+        await session.delete(catalogue_item)
+    async with database.sessions() as session:
+        persisted = await session.get(CollectionItem, UUID(item_id))
+        assert persisted is not None and persisted.catalogue_item_id is None
+        owner_id = await session.scalar(
+            select(User.id).where(User.email == "link-owner@example.com")
+        )
+        assert persisted.owner_user_id == owner_id

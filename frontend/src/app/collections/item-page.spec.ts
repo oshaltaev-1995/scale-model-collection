@@ -6,6 +6,7 @@ import { vi } from 'vitest';
 
 import {
   AcquisitionRecord,
+  CatalogueItemReference,
   CharacteristicValue,
   CollectionItem,
   CollectionSummary,
@@ -22,6 +23,7 @@ import { ItemPage } from './item-page';
 const baseItem: CollectionItem = {
   id: 'item-a',
   collection_id: 'collection-a',
+  catalogue_item_id: null,
   name: 'Long collector model name',
   lifecycle_status: 'owned',
   holding_role: 'collection',
@@ -58,6 +60,40 @@ const acquisitionRecord: AcquisitionRecord = {
   price: '12.3400',
   currency: 'EUR',
   notes: 'Persisted acquisition notes',
+};
+
+const catalogueReference: CatalogueItemReference = {
+  id: 'catalogue-a',
+  manufacturer: {
+    id: 'manufacturer-a',
+    name: 'DeAgostini',
+    created_at: '2026-08-31T10:00:00Z',
+    updated_at: '2026-08-31T10:00:00Z',
+  },
+  brand: { id: 'brand-a', name: 'Москвич' },
+  series: {
+    id: 'series-a',
+    manufacturer_id: 'manufacturer-a',
+    name: 'Автолегенды СССР',
+    created_at: '2026-08-31T10:00:00Z',
+    updated_at: '2026-08-31T10:00:00Z',
+  },
+  scale: {
+    id: 'scale-a',
+    denominator: 43,
+    display_name: '1:43',
+    created_at: '2026-08-31T10:00:00Z',
+    updated_at: '2026-08-31T10:00:00Z',
+  },
+  name: 'Москвич-407',
+  article_number: null,
+  issue_number: '1',
+  prototype_model: '407',
+  colour_name: 'Красный',
+  release_date: null,
+  created_at: '2026-08-31T10:00:00Z',
+  updated_at: '2026-08-31T10:00:00Z',
+  aliases: ['Moskvich 407'],
 };
 
 const packagingRecord: PackagingRecord = {
@@ -195,6 +231,8 @@ function makeApi(
 ) {
   return {
     getItem: vi.fn(() => of(item)),
+    getCatalogueItem: vi.fn(() => of(catalogueReference)),
+    setCatalogueLink: vi.fn(() => of({ ...item, catalogue_item_id: null })),
     listCollections: vi.fn(() => of([collectionSummary])),
     listCategories: vi.fn(() =>
       of([
@@ -615,6 +653,44 @@ function history(fixture: ComponentFixture<ItemPage>): HistoryHarness {
 
 describe('ItemPage collector view and edit modes', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('shows the explicit unlinked Catalogue state without loading global data', async () => {
+    const { fixture, api } = await render(baseItem, false, false);
+
+    expect(fixture.nativeElement.textContent).toContain('Catalogue');
+    expect(fixture.nativeElement.textContent).toContain('Not linked');
+    expect(api.getCatalogueItem).not.toHaveBeenCalled();
+  });
+
+  it('shows and unlinks a compact Catalogue reference without changing personal metadata', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const setCatalogueLink = vi.fn(() => of({ ...linked, catalogue_item_id: null }));
+    const { fixture, api } = await render(linked, false, false, false, null, {
+      setCatalogueLink,
+    });
+
+    expect(api.getCatalogueItem).toHaveBeenCalledWith(catalogueReference.id);
+    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    click(fixture, 'Unlink');
+    expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, null);
+    expect(editor(fixture).item()?.catalogue_item_id).toBeNull();
+    expect(editor(fixture).item()?.colour).toBe('Deep red');
+    expect(editor(fixture).item()?.series).toBe('Magazine series');
+    expect(fixture.nativeElement.textContent).toContain('Not linked');
+  });
+
+  it('keeps the linked reference visible when unlink fails', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const { fixture } = await render(linked, false, false, false, null, {
+      setCatalogueLink: vi.fn(() => throwError(() => new Error('synthetic unlink failure'))),
+    });
+
+    click(fixture, 'Unlink');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Could not unlink the Catalogue reference.',
+    );
+    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+  });
 
   it('opens in read-only View mode and omits empty optional cards', async () => {
     const { fixture } = await render(

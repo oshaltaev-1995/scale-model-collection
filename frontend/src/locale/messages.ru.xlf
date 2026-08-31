@@ -1012,6 +1012,13 @@
       <trans-unit id="customColourShade" datatype="html"><source>Custom shade</source><target state="final">Пользовательский оттенок</target></trans-unit>
       <trans-unit id="automaticColourShade" datatype="html"><source>Automatic shade</source><target state="final">Автоматический оттенок</target></trans-unit>
       <trans-unit id="invalidColourShade" datatype="html"><source>Choose a valid visual shade.</source><target state="final">Выберите допустимый визуальный оттенок.</target></trans-unit>
+      <trans-unit id="catalogueReferenceTitle" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
+      <trans-unit id="catalogueReferenceLoading" datatype="html"><source> Loading Catalogue reference… </source><target state="final"> Загрузка ссылки на каталог… </target></trans-unit>
+      <trans-unit id="catalogueUnlinkAction" datatype="html"><source> Unlink </source><target state="final"> Отвязать </target></trans-unit>
+      <trans-unit id="catalogueNotLinked" datatype="html"><source>Not linked</source><target state="final">Не связан с каталогом</target></trans-unit>
+      <trans-unit id="catalogueReferenceLoadError" datatype="html"><source>Catalogue reference is unavailable.</source><target state="final">Ссылка на каталог недоступна.</target></trans-unit>
+      <trans-unit id="catalogueUnlinked" datatype="html"><source>Catalogue reference unlinked.</source><target state="final">Ссылка на каталог удалена.</target></trans-unit>
+      <trans-unit id="catalogueUnlinkError" datatype="html"><source>Could not unlink the Catalogue reference.</source><target state="final">Не удалось отвязать ссылку на каталог.</target></trans-unit>
     </body>
   </file>
 </xliff>

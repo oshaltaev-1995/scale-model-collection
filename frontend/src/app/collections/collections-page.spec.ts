@@ -35,6 +35,7 @@ function createdItem(id = 'item-created'): CollectionItem {
   return {
     id,
     collection_id: 'default',
+    catalogue_item_id: null,
     name: 'New model',
     lifecycle_status: 'owned',
     holding_role: 'collection',

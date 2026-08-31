@@ -212,6 +212,32 @@
             </div>
           }
         </dl>
+        <section class="catalogue-reference" aria-labelledby="catalogue-reference-title">
+          <h2 id="catalogue-reference-title" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+          @if (catalogueLoading()) {
+            <p class="operation-status" role="status" i18n="@@catalogueReferenceLoading">
+              Loading Catalogue reference…
+            </p>
+          } @else if (catalogueReference(); as reference) {
+            <p>{{ catalogueReferenceLabel(reference) }}</p>
+            @if (!current.deleted_at) {
+              <button
+                type="button"
+                (click)="unlinkCatalogue()"
+                [disabled]="cataloguePending()"
+                [attr.aria-busy]="cataloguePending()"
+                i18n="@@catalogueUnlinkAction"
+              >
+                Unlink
+              </button>
+            }
+          } @else if (!catalogueError()) {
+            <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
+          }
+          @if (catalogueError()) {
+            <p class="inline-error" role="alert">{{ catalogueError() }}</p>
+          }
+        </section>
         <section
           class="item-tags"
           aria-labelledby="item-tags-title"

@@ -8933,6 +8933,13 @@
           <context context-type="linenumber">401</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueReferenceTitle" datatype="html"><source>Catalogue</source></trans-unit>
+      <trans-unit id="catalogueReferenceLoading" datatype="html"><source> Loading Catalogue reference… </source></trans-unit>
+      <trans-unit id="catalogueUnlinkAction" datatype="html"><source> Unlink </source></trans-unit>
+      <trans-unit id="catalogueNotLinked" datatype="html"><source>Not linked</source></trans-unit>
+      <trans-unit id="catalogueReferenceLoadError" datatype="html"><source>Catalogue reference is unavailable.</source></trans-unit>
+      <trans-unit id="catalogueUnlinked" datatype="html"><source>Catalogue reference unlinked.</source></trans-unit>
+      <trans-unit id="catalogueUnlinkError" datatype="html"><source>Could not unlink the Catalogue reference.</source></trans-unit>
     </body>
   </file>
 </xliff>

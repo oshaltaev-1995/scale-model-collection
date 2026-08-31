@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
-import { englishOrigin } from './environment';
+import { englishOrigin, russianOrigin } from './environment';
 
 const collectionId = 'collection-p2-4';
 const itemId = 'item-p2-4-authoritative';
@@ -21,6 +21,7 @@ const collection = {
 const item = {
   id: itemId,
   collection_id: collectionId,
+  catalogue_item_id: null as string | null,
   name: 'Quick captured model',
   lifecycle_status: 'owned',
   holding_role: 'collection',
@@ -47,9 +48,16 @@ const item = {
   primary_thumbnail_expires_at: null,
 };
 
-async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() => number> {
+async function mockWorkspace(
+  page: Page,
+  failFirstCreate = false,
+  linkedCatalogue = false,
+): Promise<() => number> {
   let createAttempts = 0;
-  let currentItem = { ...item };
+  let currentItem = {
+    ...item,
+    catalogue_item_id: linkedCatalogue ? 'catalogue-p3-1' : null,
+  };
   const tags = [
     {
       id: 'tag-favourite',
@@ -137,6 +145,57 @@ async function mockWorkspace(page: Page, failFirstCreate = false): Promise<() =>
   await page.route(`**/api/v1/items/${itemId}/acquisition`, (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: 'null' }),
   );
+  await page.route('**/api/v1/catalogue/items/catalogue-p3-1', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'catalogue-p3-1',
+        manufacturer: {
+          id: 'manufacturer-p3-1',
+          name: 'DeAgostini',
+          created_at: '2026-08-31T10:00:00Z',
+          updated_at: '2026-08-31T10:00:00Z',
+        },
+        brand: { id: 'brand-p3-1', name: 'Москвич' },
+        series: {
+          id: 'series-p3-1',
+          manufacturer_id: 'manufacturer-p3-1',
+          name: 'Автолегенды СССР',
+          created_at: '2026-08-31T10:00:00Z',
+          updated_at: '2026-08-31T10:00:00Z',
+        },
+        scale: {
+          id: 'scale-p3-1',
+          denominator: 43,
+          display_name: '1:43',
+          created_at: '2026-08-31T10:00:00Z',
+          updated_at: '2026-08-31T10:00:00Z',
+        },
+        name: 'Москвич-407',
+        article_number: null,
+        issue_number: '1',
+        prototype_model: '407',
+        colour_name: 'Красный',
+        release_date: null,
+        created_at: '2026-08-31T10:00:00Z',
+        updated_at: '2026-08-31T10:00:00Z',
+        aliases: ['Moskvich 407'],
+      }),
+    }),
+  );
+  await page.route(`**/api/v1/items/${itemId}/catalogue-link`, async (route) => {
+    currentItem = {
+      ...currentItem,
+      catalogue_item_id: (route.request().postDataJSON() as { catalogue_item_id: string | null })
+        .catalogue_item_id,
+    };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(currentItem),
+    });
+  });
   await page.route(`**/api/v1/items/${itemId}/tags`, async (route) => {
     if (route.request().method() === 'PUT') {
       const input = route.request().postDataJSON() as { tag_ids: string[] };
@@ -281,6 +340,37 @@ test('post-Phase-2 visual shade is optional, saved explicitly, and reset to auto
   await page.setViewportSize({ width: 412, height: 915 });
   await expectNoHorizontalOverflow(page);
   await page.setViewportSize({ width: 1280, height: 900 });
+  await expectNoHorizontalOverflow(page);
+});
+
+test('P3.1 linked Catalogue reference unlinks by keyboard without changing the Item', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mockWorkspace(page, false, true);
+  await page.goto(`${englishOrigin}/items/${itemId}`);
+
+  await expect(page.getByRole('heading', { name: 'Catalogue' })).toBeVisible();
+  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  const unlink = page.getByRole('button', { name: 'Unlink' });
+  await unlink.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Not linked')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await expectNoHorizontalOverflow(page);
+});
+
+test('P3.1 Catalogue reference is localized in Russian while catalogue data stays unchanged', async ({
+  page,
+}) => {
+  await mockWorkspace(page, false, true);
+  await page.goto(`${russianOrigin}/items/${itemId}`);
+
+  await expect(page.getByRole('heading', { name: 'Каталог' })).toBeVisible();
+  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Отвязать' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 

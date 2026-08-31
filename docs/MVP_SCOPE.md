@@ -179,9 +179,15 @@ MVP quality means:
 
 ## 4. Explicitly Not MVP
 
+This section records the closed historical Collection MVP boundary. Platform P3.1 now adds the
+separately approved post-MVP Catalogue foundation and optional physical-item link without changing
+what belonged to MVP; ingestion, matching, contributions, public browsing, and shared Catalogue
+media remain later Phase 3 work.
+
 - AI or image recognition;
 - billing/subscriptions;
-- global catalogue tables, migrations, APIs, UI, or ingestion;
+- global catalogue implementation or ingestion (historical MVP exclusion; P3.1 foundation is now
+  post-MVP platform scope);
 - marketplace or trading platform;
 - community, social feed, following, chat, or public profiles;
 - native mobile applications;

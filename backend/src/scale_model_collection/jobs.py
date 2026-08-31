@@ -13,6 +13,12 @@ from sqlalchemy import CursorResult, and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.catalogue_ingestion import (
+    CatalogueIngestionError,
+    apply_catalogue_record,
+    mark_catalogue_job_terminal_failure,
+    process_ingestion_batch,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.email import (
     AmbiguousEmailError,
@@ -306,6 +312,33 @@ class Worker:
                     owner_user_id=owner_user_id,
                     expected_expiry=source_expires_at,
                 )
+            elif job.kind == "catalogue_ingest_batch":
+                try:
+                    batch_id = UUID(str(payload["batch_id"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid Catalogue ingestion payload") from exc
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    process_ingestion_batch(self.sessions, batch_id=batch_id),
+                )
+            elif job.kind == "catalogue_apply_record":
+                try:
+                    record_id = UUID(str(payload["record_id"]))
+                    candidate_hash = bytes.fromhex(str(payload["candidate_hash"]))
+                    operator_ref = str(payload["operator_ref"])
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid Catalogue apply payload") from exc
+                if len(candidate_hash) != 32:
+                    raise PermanentEmailError("invalid Catalogue apply payload")
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    apply_catalogue_record(
+                        self.sessions,
+                        record_id=record_id,
+                        expected_candidate_hash=candidate_hash,
+                        operator_ref=operator_ref,
+                    ),
+                )
             elif job.kind == "generate_export":
                 export_id, owner_user_id = self._transfer_payload(payload, "export_id")
                 provider_id = await self._with_lease_renewal(
@@ -347,6 +380,8 @@ class Worker:
                     provider_id = await self.email_service.send_password_reset_email(command)
                 else:
                     raise PermanentEmailError("unsupported job kind")
+        except CatalogueIngestionError as exc:
+            await self._fail(job, exc.code, permanent=True)
         except PermanentEmailError as exc:
             await self._fail(job, str(exc), permanent=True)
         except AmbiguousEmailError:
@@ -841,6 +876,7 @@ class Worker:
         import_mapping_revision: int | None = None
         import_preview_hash: str | None = None
         export_identity: tuple[UUID, UUID] | None = None
+        catalogue_identity: UUID | None = None
         if terminal and job.kind in {"parse_import", "preview_import", "apply_import"}:
             try:
                 payload = decrypt_job_payload(
@@ -870,6 +906,15 @@ class Worker:
                 )
             except InvalidTag, KeyError, TypeError, ValueError:
                 export_identity = None
+        if terminal and job.kind in {"catalogue_ingest_batch", "catalogue_apply_record"}:
+            try:
+                payload = decrypt_job_payload(
+                    job.payload_encrypted, job_id=str(job.id), settings=self.settings
+                )
+                resource_key = "batch_id" if job.kind == "catalogue_ingest_batch" else "record_id"
+                catalogue_identity = UUID(str(payload[resource_key]))
+            except InvalidTag, KeyError, TypeError, ValueError:
+                catalogue_identity = None
         artifact_to_delete: str | None = None
         async with self.sessions.begin() as session:
             updated = await fail_job(
@@ -895,6 +940,12 @@ class Worker:
                     session,
                     export_id=export_identity[0],
                     owner_user_id=export_identity[1],
+                )
+            if updated and terminal and catalogue_identity is not None:
+                await mark_catalogue_job_terminal_failure(
+                    session,
+                    job_kind=job.kind,
+                    resource_id=catalogue_identity,
                 )
         if artifact_to_delete is not None:
             try:

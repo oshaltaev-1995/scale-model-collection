@@ -105,6 +105,19 @@ async def _register_verify_login(
     assert (
         await client.post("/api/v1/auth/verify-email", headers=headers, json={"token": token})
     ).status_code == 200
+    # This helper consumes the token without running the email worker. Settle that simulated
+    # delivery so later worker tests do not race an unrelated, older queued intent.
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob)
+            .where(BackgroundJob.id == job.id)
+            .values(
+                status=JobStatus.SUCCEEDED,
+                provider_message_id="phase3-direct-verification",
+                completed_at=utcnow(),
+                payload_encrypted=None,
+            )
+        )
     assert (
         await client.post(
             "/api/v1/auth/login",

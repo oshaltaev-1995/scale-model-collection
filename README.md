@@ -10,8 +10,9 @@ The legacy MVP foundation (Phases 0–7) and Platform Phase 2 Collection Core (P
 complete. The private application now includes tenant-safe multi-Collection management,
 history-preserving physical Item records, private media, personal Tags, XLSX and CSV import,
 portable export `1.2`, personal Analytics, synchronized RU/EN localization, and a verified
-responsive/accessibility baseline. Future Catalogue, public/social, and production-infrastructure
-work remains outside the completed Collection Core.
+responsive/accessibility baseline. Platform P3.1 adds the global Catalogue foundation and P3.2a
+adds its internal ingestion/staging infrastructure; real source adapters/data, public/social, and
+production-infrastructure work remain later packages.
 
 See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
 forward-looking product roadmap. Phase records remain the historical implementation record.
@@ -46,6 +47,12 @@ make worker-once # process one due durable job for diagnostics
 make stop       # stop containers and preserve data
 make dev-reset CONFIRM=delete-local-dev-data # explicit destructive local reset
 ```
+
+P3.2a Catalogue ingestion/review is an internal host/process operation. Run
+`docker compose exec backend uv run smc-catalogue --help` for the JSON CLI, then use its source,
+ingestion, batch, record, approve/reject/ignore, and apply commands with an explicit `--operator`
+reference on every mutation. This is not a collector-facing admin API. See
+[`docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`](docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md).
 
 `dev-reset` is the only normal command that deletes manual-development PostgreSQL, Garage, and Mailpit volumes. It validates `.env` and requires the exact confirmation value. Normal startup, rebuilds, tests, E2E, and visual review do not reset manual data.
 
@@ -153,6 +160,9 @@ taxonomy. See
 Platform P2.9 migration `20260829_0012` adds private user-owned Tags and owner-safe many-to-many
 Item assignments. See
 [`docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md`](docs/PLATFORM_P2_9_PRIVATE_USER_TAGS.md).
+Platform P3.1 migration `20260831_0014` adds the normalized global Catalogue and optional personal
+Item reference. Platform P3.2a migration `20260831_0015` additively adds Source, Batch, SourceRecord,
+and item-level SourceLink provenance without importing real datasets or changing canonical fields.
 
 ## Repository map
 
@@ -166,6 +176,7 @@ Item assignments. See
 Start documentation review with:
 
 - [`docs/PLATFORM_MASTER_ROADMAP.md`](docs/PLATFORM_MASTER_ROADMAP.md) — canonical forward-looking product roadmap
+- [`docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`](docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md)
 - [`docs/PRODUCT.md`](docs/PRODUCT.md)
 - [`docs/DOMAIN_MODEL.md`](docs/DOMAIN_MODEL.md)
 - [`docs/MVP_SCOPE.md`](docs/MVP_SCOPE.md)

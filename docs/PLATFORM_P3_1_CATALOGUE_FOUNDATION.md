@@ -120,10 +120,11 @@ signals are exact manufacturer/article/scale and exact Series/issue at high conf
 aliases/name similarity requiring lower-confidence review. Approximate name similarity alone must
 never auto-link.
 
-P3.2 is the next reviewed package and owns external Catalogue ingestion/staging:
+P3.2a subsequently delivered the reviewed external Catalogue ingestion/staging foundation:
 
 ```text
 external source -> raw source record -> normalized candidate -> validation/review -> Catalogue
 ```
 
-Its source/provenance design must remain separate from canonical Catalogue item fields.
+Its source/provenance design remains separate from canonical Catalogue item fields. P3.2b is the
+next package and owns the real source adapters and initial factual data.

@@ -87,6 +87,15 @@ ingestion/admin authorization. Link/unlink is an unsafe owner-scoped Item operat
 existing session-bound CSRF and Origin policy; foreign Item IDs remain non-disclosing. Catalogue
 deletion uses `ON DELETE SET NULL` so maintenance cannot cascade into private physical Items.
 
+P3.2a Catalogue ingestion mutation is host/process-authorized through the internal CLI, not an
+ordinary collector endpoint and not a fabricated admin role. Every review mutation requires an
+operator reference for attribution, but that string is not authentication. A future HTTP admin
+surface still requires its own approved administrator/MFA design. External source material remains
+untrusted: adapters emit bounded factual JSON, sanitized stable errors, and no database UUIDs;
+ordinary Catalogue DTOs expose neither raw payloads nor provenance. Snapshot/page bodies, paths,
+credentials, and stack traces are excluded from audit and CLI failure output. Encrypted job payloads
+carry only resource IDs, candidate hash, and operator reference.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.
@@ -198,6 +207,9 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
 - Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
 - Wishlist maximum price and conversion acquisition data are private; conversion audits store identifiers/action only, never desired/actual prices, notes, seller, or source.
 - Audit important account disable, session revocation, admin, correction, deletion/recovery, import intent/finalization/mapping/approval/application request/completion, export request/completion/download grant, and job-retry actions.
+- Audit Catalogue batch request/completion/failure and candidate approve/reject/ignore/apply using
+  identifiers, stable error codes, and operator reference only; source payloads are provenance rows,
+  not audit metadata.
 - Audit records identify actor, target, action, resource, time, and request/correlation ID without becoming a copy of private content.
 
 ## 14. Admin and Support Security

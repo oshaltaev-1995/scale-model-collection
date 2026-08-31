@@ -31,8 +31,12 @@ Global Catalogue (shared; no owner_id)
 ├── CatalogueBrand[]
 ├── CatalogueSeries[]
 ├── CatalogueScale[]
-└── CatalogueItem[]
-    └── CatalogueAlias[]
+├── CatalogueItem[]
+│   ├── CatalogueAlias[]
+│   └── CatalogueItemSourceLink[]
+└── CatalogueSource[]
+    └── CatalogueIngestionBatch[]
+        └── CatalogueSourceRecord[]
 
 Timeline = Acquisition + PackagingRecord + Valuation[] + Disposition + CustomEvent[]
 ```
@@ -223,6 +227,22 @@ identities are globally unique; Series identity is manufacturer-scoped; Catalogu
 is unique; Alias identity is unique per Catalogue item. Series issue is unique only when both values
 are present. Stable UUID remains the release identity, and P3.1 does not impose article or
 manufacturer/name uniqueness that could destroy legitimate variants.
+
+## 6.2 Catalogue ingestion and staging (Platform P3.2a)
+
+`CatalogueSource` identifies one logical source by stable unique key; URL is mutable metadata and a
+disabled source remains historical. `CatalogueIngestionBatch` records an idempotent request,
+parser version, exact snapshot hash, deterministic record-set hash, completeness, counts, and
+sanitized outcome. `CatalogueSourceRecord` contains both the immutable bounded source observation
+and its typed normalized candidate. A composite foreign key prevents a record from claiming a
+Source different from its Batch.
+
+Source-record identity is source-scoped and is not CatalogueItem identity. `stable` identities may
+advance one `CatalogueItemSourceLink`; `snapshot_only` identities never inherit a prior mapping.
+One CatalogueItem may have links from many sources, while a `(source_id, source_record_key)` link
+cannot silently move to another item. Review binds the candidate hash and apply changes one record
+per transaction. Missing or null source fields never clear canonical facts. Absence from a complete
+snapshot is derived only; absence, partial ingestion, and failure never delete, unlink, or clear.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
@@ -774,7 +794,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 
 ## 24. Remaining Domain Decisions
 
-P3.1 resolves the Catalogue foundation only. Ingestion provenance, matching/suggestions,
-contributions, public browsing, shared media, and merge policy remain later reviewed Phase 3
-packages. Provider/topology and public-launch legal/privacy decisions remain in
+P3.2a resolves ingestion staging and item-level provenance. Real adapters/data,
+matching/suggestions, contributions, public browsing, shared media, field-level authority, and merge
+policy remain later reviewed Phase 3 packages. Provider/topology and public-launch legal/privacy
+decisions remain in
 `OPEN_QUESTIONS.md` and do not alter these invariants.

@@ -374,8 +374,10 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.2 — Catalogue ingestion and staging. P3.1 Catalogue Foundation is
-complete; see `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`.
+**Next execution package:** P3.2b — real Catalogue source adapters and initial factual data. P3.1
+Catalogue Foundation and P3.2a ingestion/staging foundation are complete; see
+`PLATFORM_P3_1_CATALOGUE_FOUNDATION.md` and
+`PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`. Full P3.2 remains open until P3.2b closes.
 
 ## Goal
 
@@ -405,6 +407,8 @@ snapshots. See `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`.
 
 ## P3.2 — Catalogue ingestion and staging
 
+Status: open. P3.2a is complete; P3.2b real adapters/data remain.
+
 Introduce reviewed external-source ingestion without coupling canonical Catalogue tables to one
 scraper format:
 
@@ -416,6 +420,11 @@ This package owns provenance/source records, source-specific adapters, validatio
 and controlled mutation authorization. The approved first wave is Автолегенды СССР, Автомобиль на
 службе, Автолегенды СССР. Грузовики, Автолегенды. Новая эпоха, Автолегенды СССР. Лучшее, and Наш
 Автопром. It must not auto-link private Items.
+
+P3.2a delivered the reusable `CatalogueSource` → Batch → SourceRecord → review → per-record apply
+flow, item-level SourceLinks, deterministic hashes, existing-worker job kinds, an internal operator
+CLI, and a local fixture adapter. P3.2b will implement the named real sources; P3.2a did not fetch or
+import them.
 
 ## P3.3 — Matching, suggestions, and discovery
 

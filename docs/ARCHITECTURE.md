@@ -144,6 +144,22 @@ fetch its single linked reference. Portable `1.2` retains the ID plus only linke
 tabular import and personal search remain Catalogue-independent. P3.1 adds no scraper, source schema,
 matching, suggestion engine, public browser, Prototype graph, shared media, or new infrastructure.
 
+### Catalogue ingestion and staging
+
+Platform P3.2a keeps external parsing behind a typed adapter: source configuration produces a
+bounded `SourceSnapshot`, then deterministic source-record inputs. Parsers never hold database IDs
+and never write canonical Catalogue tables. The service stores Source → Batch → SourceRecord,
+normalizes exact factual candidates, and exposes review/apply only through the internal
+`smc-catalogue` CLI. Candidate approval is hash-bound; each approved record applies in its own
+transaction through `CatalogueMutationService` and records a stable item-level SourceLink plus
+before/after change summary.
+
+The existing PostgreSQL queue adds `catalogue_ingest_batch` and `catalogue_apply_record`; encrypted
+job payloads contain IDs/hashes rather than snapshots. Existing lease renewal, fencing, retry, and
+dead-job behavior remains authoritative. The local deterministic adapter has no network dependency.
+Collector APIs retain their P3.1 read/link boundary and do not expose SourceRecord provenance or
+global mutation. P3.2b adds real adapters; P3.3—not ingestion—owns private-item matching.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

@@ -133,6 +133,33 @@ class ExportStatus(StrEnum):
     EXPIRED = "expired"
 
 
+class CatalogueBatchStatus(StrEnum):
+    QUEUED = "queued"
+    PROCESSING = "processing"
+    REVIEW_READY = "review_ready"
+    CLOSED = "closed"
+    FAILED = "failed"
+
+
+class CatalogueRecordStatus(StrEnum):
+    INVALID = "invalid"
+    UNCHANGED = "unchanged"
+    NEEDS_REVIEW = "needs_review"
+    APPROVED = "approved"
+    APPLIED = "applied"
+    REJECTED = "rejected"
+    IGNORED = "ignored"
+    SUPERSEDED = "superseded"
+
+
+class CatalogueProposedAction(StrEnum):
+    NONE = "none"
+    CREATE = "create"
+    LINK = "link"
+    UPDATE = "update"
+    CONFLICT = "conflict"
+
+
 def _historical_date_shape(prefix: str, *, optional: bool) -> str:
     """Return the PostgreSQL shape invariant used by every historical date."""
 
@@ -444,6 +471,286 @@ class CatalogueAlias(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+
+
+class CatalogueSource(TimestampMixin, Base):
+    __tablename__ = "catalogue_sources"
+    __table_args__ = (
+        UniqueConstraint("source_key", name="uq_catalogue_sources_source_key"),
+        CheckConstraint(
+            "source_key ~ '^[a-z0-9][a-z0-9._-]{0,119}$'",
+            name="ck_catalogue_sources_source_key",
+        ),
+        CheckConstraint("char_length(btrim(name)) > 0", name="ck_catalogue_sources_name"),
+        CheckConstraint(
+            "source_type IN ('publication_list', 'manufacturer_catalogue', 'structured_file')",
+            name="ck_catalogue_sources_type",
+        ),
+        CheckConstraint(
+            "char_length(btrim(adapter_key)) > 0", name="ck_catalogue_sources_adapter_key"
+        ),
+        Index("ix_catalogue_sources_manufacturer", "catalogue_manufacturer_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    source_key: Mapped[str] = mapped_column(String(120), nullable=False)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    source_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    adapter_key: Mapped[str] = mapped_column(String(120), nullable=False)
+    base_url: Mapped[str | None] = mapped_column(String(1000))
+    catalogue_manufacturer_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_manufacturers.id",
+            name="fk_catalogue_sources_manufacturer",
+            ondelete="RESTRICT",
+        ),
+    )
+    locale: Mapped[str | None] = mapped_column(String(35))
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+
+class CatalogueIngestionBatch(TimestampMixin, Base):
+    __tablename__ = "catalogue_ingestion_batches"
+    __table_args__ = (
+        UniqueConstraint("id", "source_id", name="uq_catalogue_batches_id_source"),
+        UniqueConstraint("request_key", name="uq_catalogue_batches_request_key"),
+        CheckConstraint(
+            "status IN ('queued', 'processing', 'review_ready', 'closed', 'failed')",
+            name="ck_catalogue_batches_status",
+        ),
+        CheckConstraint(
+            "snapshot_byte_size IS NULL OR snapshot_byte_size >= 0",
+            name="ck_catalogue_batches_snapshot_size",
+        ),
+        CheckConstraint(
+            "snapshot_sha256 IS NULL OR octet_length(snapshot_sha256) = 32",
+            name="ck_catalogue_batches_snapshot_hash",
+        ),
+        CheckConstraint(
+            "record_set_sha256 IS NULL OR octet_length(record_set_sha256) = 32",
+            name="ck_catalogue_batches_record_set_hash",
+        ),
+        CheckConstraint(
+            "discovered_count >= 0 AND invalid_count >= 0 AND unchanged_count >= 0 "
+            "AND review_count >= 0 AND approved_count >= 0 AND applied_count >= 0 "
+            "AND rejected_count >= 0 AND ignored_count >= 0 AND failed_count >= 0",
+            name="ck_catalogue_batches_counts",
+        ),
+        Index(
+            "uq_catalogue_batches_one_active_source",
+            "source_id",
+            unique=True,
+            postgresql_where=text("status IN ('queued', 'processing')"),
+        ),
+        Index("ix_catalogue_batches_source_created", "source_id", "created_at", "id"),
+        Index(
+            "ix_catalogue_batches_snapshot_parser",
+            "source_id",
+            "snapshot_sha256",
+            "parser_version",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_sources.id", name="fk_catalogue_batches_source", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    request_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), default=CatalogueBatchStatus.QUEUED, nullable=False
+    )
+    parser_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    snapshot_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    record_set_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    snapshot_storage_key: Mapped[str | None] = mapped_column(String(500))
+    snapshot_media_type: Mapped[str | None] = mapped_column(String(100))
+    snapshot_byte_size: Mapped[int | None] = mapped_column(BigInteger)
+    snapshot_complete: Mapped[bool | None] = mapped_column(Boolean)
+    duplicate_of_batch_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_ingestion_batches.id",
+            name="fk_catalogue_batches_duplicate",
+            ondelete="RESTRICT",
+        ),
+    )
+    discovered_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    invalid_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    unchanged_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    review_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    approved_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    applied_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    rejected_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    ignored_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    failed_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    warning_summary_json: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(100))
+
+
+class CatalogueSourceRecord(TimestampMixin, Base):
+    __tablename__ = "catalogue_source_records"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["batch_id", "source_id"],
+            ["catalogue_ingestion_batches.id", "catalogue_ingestion_batches.source_id"],
+            name="fk_catalogue_source_records_batch_source",
+            ondelete="RESTRICT",
+        ),
+        UniqueConstraint(
+            "batch_id", "source_record_key", name="uq_catalogue_source_records_batch_key"
+        ),
+        UniqueConstraint(
+            "id",
+            "source_id",
+            "source_record_key",
+            name="uq_catalogue_source_records_id_source_key",
+        ),
+        CheckConstraint(
+            "identity_kind IN ('series_issue', 'article', 'source_url', 'opaque')",
+            name="ck_catalogue_source_records_identity_kind",
+        ),
+        CheckConstraint(
+            "identity_stability IN ('stable', 'snapshot_only')",
+            name="ck_catalogue_source_records_identity_stability",
+        ),
+        CheckConstraint(
+            "status IN ('invalid', 'unchanged', 'needs_review', 'approved', 'applied', "
+            "'rejected', 'ignored', 'superseded')",
+            name="ck_catalogue_source_records_status",
+        ),
+        CheckConstraint(
+            "proposed_action IN ('none', 'create', 'link', 'update', 'conflict')",
+            name="ck_catalogue_source_records_action",
+        ),
+        CheckConstraint(
+            "octet_length(raw_record_sha256) = 32",
+            name="ck_catalogue_source_records_raw_hash",
+        ),
+        CheckConstraint(
+            "octet_length(candidate_sha256) = 32",
+            name="ck_catalogue_source_records_candidate_hash",
+        ),
+        CheckConstraint(
+            "reviewed_candidate_sha256 IS NULL OR octet_length(reviewed_candidate_sha256) = 32",
+            name="ck_catalogue_source_records_reviewed_hash",
+        ),
+        Index(
+            "ix_catalogue_source_records_source_key_created",
+            "source_id",
+            "source_record_key",
+            "created_at",
+            "id",
+        ),
+        Index("ix_catalogue_source_records_batch_status", "batch_id", "status"),
+        Index("ix_catalogue_source_records_target", "target_catalogue_item_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    batch_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    source_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    source_record_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    identity_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    identity_stability: Mapped[str] = mapped_column(String(20), nullable=False)
+    external_key: Mapped[str | None] = mapped_column(String(500))
+    source_url: Mapped[str | None] = mapped_column(String(1000))
+    raw_payload_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    raw_record_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    candidate_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    candidate_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    proposed_action: Mapped[str] = mapped_column(String(20), nullable=False)
+    target_catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_source_records_target_item",
+            ondelete="RESTRICT",
+        ),
+    )
+    issues_json: Mapped[list[dict[str, object]]] = mapped_column(
+        JSONB, default=list, nullable=False
+    )
+    reviewed_candidate_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    review_metadata_json: Mapped[dict[str, object]] = mapped_column(
+        JSONB, default=dict, nullable=False
+    )
+    applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    applied_change_json: Mapped[dict[str, object]] = mapped_column(
+        JSONB, default=dict, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(100))
+
+
+class CatalogueItemSourceLink(TimestampMixin, Base):
+    __tablename__ = "catalogue_item_source_links"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_id", "source_record_key", name="uq_catalogue_item_source_links_source_key"
+        ),
+        ForeignKeyConstraint(
+            ["first_seen_record_id", "source_id", "source_record_key"],
+            [
+                "catalogue_source_records.id",
+                "catalogue_source_records.source_id",
+                "catalogue_source_records.source_record_key",
+            ],
+            name="fk_catalogue_item_source_links_first_record",
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["latest_seen_record_id", "source_id", "source_record_key"],
+            [
+                "catalogue_source_records.id",
+                "catalogue_source_records.source_id",
+                "catalogue_source_records.source_record_key",
+            ],
+            name="fk_catalogue_item_source_links_latest_record",
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["last_applied_record_id", "source_id", "source_record_key"],
+            [
+                "catalogue_source_records.id",
+                "catalogue_source_records.source_id",
+                "catalogue_source_records.source_record_key",
+            ],
+            name="fk_catalogue_item_source_links_applied_record",
+            ondelete="RESTRICT",
+        ),
+        Index("ix_catalogue_item_source_links_item", "catalogue_item_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_sources.id",
+            name="fk_catalogue_item_source_links_source",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    source_record_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_item_source_links_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    first_seen_record_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    latest_seen_record_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    last_applied_record_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
 
 
 class CollectionItem(TimestampMixin, Base):

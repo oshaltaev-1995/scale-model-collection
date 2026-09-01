@@ -10,9 +10,9 @@ The legacy MVP foundation (Phases 0–7) and Platform Phase 2 Collection Core (P
 complete. The private application now includes tenant-safe multi-Collection management,
 history-preserving physical Item records, private media, personal Tags, XLSX and CSV import,
 portable export `1.2`, personal Analytics, synchronized RU/EN localization, and a verified
-responsive/accessibility baseline. Platform P3.1 adds the global Catalogue foundation and P3.2a
-adds its internal ingestion/staging infrastructure; real source adapters/data, public/social, and
-production-infrastructure work remain later packages.
+responsive/accessibility baseline. Platform P3.1 adds the global Catalogue foundation and P3.2
+adds reviewed ingestion, six initial factual source adapters, and repeatable operator population;
+matching/suggestions, public/social, and production-infrastructure work remain later packages.
 
 See the [Platform Master Roadmap](docs/PLATFORM_MASTER_ROADMAP.md) — the canonical
 forward-looking product roadmap. Phase records remain the historical implementation record.
@@ -48,11 +48,14 @@ make stop       # stop containers and preserve data
 make dev-reset CONFIRM=delete-local-dev-data # explicit destructive local reset
 ```
 
-P3.2a Catalogue ingestion/review is an internal host/process operation. Run
+P3.2 Catalogue ingestion/review is an internal host/process operation. Run
 `docker compose exec backend uv run smc-catalogue --help` for the JSON CLI, then use its source,
 ingestion, batch, record, approve/reject/ignore, and apply commands with an explicit `--operator`
-reference on every mutation. This is not a collector-facing admin API. See
-[`docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`](docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md).
+reference on every mutation. `source-bootstrap`, `batch-summary`, and
+`bulk-approve-clean-creates` provide the repeatable initial-source workflow; bulk approval requires
+an explicit `--yes`, and apply remains per record. This is not a collector-facing admin API. See
+[`docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`](docs/PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md)
+and [`docs/PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`](docs/PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md).
 
 `dev-reset` is the only normal command that deletes manual-development PostgreSQL, Garage, and Mailpit volumes. It validates `.env` and requires the exact confirmation value. Normal startup, rebuilds, tests, E2E, and visual review do not reset manual data.
 

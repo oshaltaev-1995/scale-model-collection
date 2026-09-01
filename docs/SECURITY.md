@@ -96,6 +96,16 @@ ordinary Catalogue DTOs expose neither raw payloads nor provenance. Snapshot/pag
 credentials, and stack traces are excluded from audit and CLI failure output. Encrypted job payloads
 carry only resource IDs, candidate hash, and operator reference.
 
+P3.2b live fetch is not a configurable crawler. Every adapter requires HTTPS and an exact built-in
+host/path allowlist; userinfo, non-default ports, query/fragment input, and redirect escape are
+rejected. HTML/XHTML media type, page/manifest byte size, page count, redirect count, and timeouts
+are bounded. Requests are sequential, anonymous, cookie-free, and retry-free; remote scripts and
+media are never executed or fetched. Discovered pagination/detail links are revalidated, and unsafe
+detail links fall back to the observed list page. Exact duplicate factual cards may be collapsed
+with a warning, while conflicting identities fail closed. Competitor collection-management
+catalogues are not ingestion authorities. Incomplete snapshots cannot enter bulk clean-create
+approval and never support absence derivation.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

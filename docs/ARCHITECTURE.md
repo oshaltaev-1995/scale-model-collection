@@ -156,9 +156,12 @@ before/after change summary.
 
 The existing PostgreSQL queue adds `catalogue_ingest_batch` and `catalogue_apply_record`; encrypted
 job payloads contain IDs/hashes rather than snapshots. Existing lease renewal, fencing, retry, and
-dead-job behavior remains authoritative. The local deterministic adapter has no network dependency.
-Collector APIs retain their P3.1 read/link boundary and do not expose SourceRecord provenance or
-global mutation. P3.2b adds real adapters; P3.3—not ingestion—owns private-item matching.
+dead-job behavior remains authoritative. P3.2b adds fixed-host/path live adapters, canonical
+multi-page manifests, idempotent Source bootstrap, data-quality summaries, and explicit bounded
+clean-create bulk review; per-record apply semantics do not change. Normal tests use minimal saved
+fixtures and never require live sites. Collector APIs retain their P3.1 read/link boundary and do
+not expose SourceRecord provenance or global mutation. P3.3—not ingestion—owns private-item
+matching. See `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
 
 ### Wishlist and daily read models
 

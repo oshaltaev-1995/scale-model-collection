@@ -368,7 +368,11 @@ class DeterministicFixtureAdapter:
 
 def build_adapter_registry() -> dict[str, CatalogueSourceAdapter]:
     fixture = DeterministicFixtureAdapter()
-    return {fixture.adapter_key: fixture}
+    from scale_model_collection.catalogue_source_adapters import build_live_adapter_registry
+
+    registry: dict[str, CatalogueSourceAdapter] = {fixture.adapter_key: fixture}
+    registry.update(build_live_adapter_registry())
+    return registry
 
 
 def normalize_source_record(
@@ -497,6 +501,59 @@ async def create_catalogue_source(
     session.add(row)
     await session.flush()
     return row
+
+
+async def bootstrap_initial_catalogue_sources(
+    session: AsyncSession, *, operator_ref: str
+) -> list[dict[str, object]]:
+    """Create or reconcile the six reviewed P3.2b source definitions."""
+
+    from scale_model_collection.catalogue_source_adapters import INITIAL_SOURCE_DEFINITIONS
+
+    operator = _operator_ref(operator_ref)
+    results: list[dict[str, object]] = []
+    for definition in INITIAL_SOURCE_DEFINITIONS:
+        row = await session.scalar(
+            select(CatalogueSource)
+            .where(CatalogueSource.source_key == definition.source_key)
+            .with_for_update()
+        )
+        if row is None:
+            row = await create_catalogue_source(
+                session,
+                source_key=definition.source_key,
+                name=definition.name,
+                source_type=definition.source_type,
+                adapter_key=definition.adapter_key,
+                base_url=definition.base_url,
+                locale=definition.locale,
+            )
+            state = "created"
+        else:
+            expected = {
+                "name": definition.name,
+                "source_type": definition.source_type,
+                "adapter_key": definition.adapter_key,
+                "base_url": definition.base_url,
+                "locale": definition.locale,
+                "enabled": True,
+            }
+            changed = any(getattr(row, field) != value for field, value in expected.items())
+            for field, value in expected.items():
+                setattr(row, field, value)
+            state = "updated" if changed else "unchanged"
+        if state != "unchanged":
+            _audit(
+                session,
+                action=f"catalogue.source_bootstrap_{state}",
+                resource_type="catalogue_source",
+                resource_id=row.id,
+                operator_ref=operator,
+                metadata={"source_key": row.source_key, "adapter_key": row.adapter_key},
+            )
+        results.append({"id": row.id, "source_key": row.source_key, "state": state})
+    await session.flush()
+    return results
 
 
 async def request_ingestion_batch(
@@ -1066,6 +1123,225 @@ async def approve_catalogue_record(
     )
     await _refresh_batch_counts(session, row.batch_id)
     return row
+
+
+def _clean_create_exclusion(
+    row: CatalogueSourceRecord,
+    *,
+    snapshot_complete: bool | None,
+    source_type: str,
+) -> str | None:
+    if snapshot_complete is not True:
+        return "snapshot_incomplete"
+    if row.status != CatalogueRecordStatus.NEEDS_REVIEW:
+        return "status_not_needs_review"
+    if row.proposed_action != CatalogueProposedAction.CREATE:
+        return "action_not_create"
+    if row.target_catalogue_item_id is not None:
+        return "target_present"
+    if row.issues_json:
+        return "normalization_issues"
+    try:
+        candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+    except ValidationError:
+        return "candidate_invalid"
+    if not candidate.manufacturer or not candidate.name or candidate.scale is None:
+        return "required_fields_missing"
+    if source_type == "publication_list" and (
+        candidate.series is None or candidate.issue_number is None
+    ):
+        return "publication_identity_missing"
+    if source_type == "manufacturer_catalogue" and candidate.article_number is None:
+        return "article_identity_missing"
+    return None
+
+
+async def clean_create_preview(session: AsyncSession, *, batch_id: UUID) -> dict[str, object]:
+    batch = await session.get(CatalogueIngestionBatch, batch_id)
+    if batch is None:
+        raise CatalogueIngestionError(CATALOGUE_RECORD_INVALID)
+    source = await session.get(CatalogueSource, batch.source_id)
+    if source is None:
+        raise CatalogueIngestionError(CATALOGUE_SOURCE_UNRECOGNIZED)
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueSourceRecord)
+                .where(CatalogueSourceRecord.batch_id == batch_id)
+                .order_by(CatalogueSourceRecord.created_at, CatalogueSourceRecord.id)
+            )
+        ).scalars()
+    )
+    eligible_ids: list[UUID] = []
+    exclusions: dict[str, int] = {}
+    for row in rows:
+        reason = _clean_create_exclusion(
+            row,
+            snapshot_complete=batch.snapshot_complete,
+            source_type=source.source_type,
+        )
+        if reason is None:
+            eligible_ids.append(row.id)
+        else:
+            exclusions[reason] = exclusions.get(reason, 0) + 1
+    return {
+        "batch_id": batch.id,
+        "source_key": source.source_key,
+        "snapshot_complete": batch.snapshot_complete,
+        "eligible_count": len(eligible_ids),
+        "eligible_record_ids": eligible_ids,
+        "excluded_count": len(rows) - len(eligible_ids),
+        "exclusions": dict(sorted(exclusions.items())),
+    }
+
+
+async def bulk_approve_clean_creates(
+    session: AsyncSession, *, batch_id: UUID, operator_ref: str
+) -> dict[str, object]:
+    operator = _operator_ref(operator_ref)
+    batch = await session.scalar(
+        select(CatalogueIngestionBatch)
+        .where(CatalogueIngestionBatch.id == batch_id)
+        .with_for_update()
+    )
+    if batch is None:
+        raise CatalogueIngestionError(CATALOGUE_RECORD_INVALID)
+    source = await session.get(CatalogueSource, batch.source_id)
+    if source is None:
+        raise CatalogueIngestionError(CATALOGUE_SOURCE_UNRECOGNIZED)
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueSourceRecord)
+                .where(CatalogueSourceRecord.batch_id == batch_id)
+                .order_by(CatalogueSourceRecord.created_at, CatalogueSourceRecord.id)
+                .with_for_update()
+            )
+        ).scalars()
+    )
+    approved_ids: list[UUID] = []
+    exclusions: dict[str, int] = {}
+    reviewed_at = await _database_now(session)
+    for row in rows:
+        reason = _clean_create_exclusion(
+            row,
+            snapshot_complete=batch.snapshot_complete,
+            source_type=source.source_type,
+        )
+        if reason is not None:
+            exclusions[reason] = exclusions.get(reason, 0) + 1
+            continue
+        row.target_catalogue_item_id = None
+        row.proposed_action = CatalogueProposedAction.CREATE
+        row.status = CatalogueRecordStatus.APPROVED
+        row.reviewed_candidate_sha256 = row.candidate_sha256
+        row.reviewed_at = reviewed_at
+        row.review_metadata_json = {
+            "operator_ref": operator,
+            "action": "create",
+            "bulk_policy": "clean-create-v1",
+        }
+        row.error_code = None
+        _audit(
+            session,
+            action="catalogue.candidate_create_approved",
+            resource_type="catalogue_source_record",
+            resource_id=row.id,
+            operator_ref=operator,
+            metadata={
+                "candidate_sha256": row.candidate_sha256.hex(),
+                "bulk_policy": "clean-create-v1",
+            },
+        )
+        approved_ids.append(row.id)
+    await _refresh_batch_counts(session, batch.id)
+    return {
+        "batch_id": batch.id,
+        "approved_count": len(approved_ids),
+        "approved_record_ids": approved_ids,
+        "excluded_count": len(rows) - len(approved_ids),
+        "exclusions": dict(sorted(exclusions.items())),
+    }
+
+
+async def catalogue_batch_summary(session: AsyncSession, *, batch_id: UUID) -> dict[str, object]:
+    batch = await session.get(CatalogueIngestionBatch, batch_id)
+    if batch is None:
+        raise CatalogueIngestionError(CATALOGUE_RECORD_INVALID)
+    source = await session.get(CatalogueSource, batch.source_id)
+    if source is None:
+        raise CatalogueIngestionError(CATALOGUE_SOURCE_UNRECOGNIZED)
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueSourceRecord).where(CatalogueSourceRecord.batch_id == batch_id)
+            )
+        ).scalars()
+    )
+    statuses: dict[str, int] = {status.value: 0 for status in CatalogueRecordStatus}
+    actions: dict[str, int] = {action.value: 0 for action in CatalogueProposedAction}
+    missing: dict[str, int] = {}
+    missing_factual: dict[str, int] = {}
+    numeric_issues: list[int] = []
+    external_counts: dict[str, int] = {}
+    for row in rows:
+        statuses[row.status] = statuses.get(row.status, 0) + 1
+        actions[row.proposed_action] = actions.get(row.proposed_action, 0) + 1
+        if row.external_key:
+            external_counts[row.external_key] = external_counts.get(row.external_key, 0) + 1
+        try:
+            candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+        except ValidationError:
+            missing["candidate_invalid"] = missing.get("candidate_invalid", 0) + 1
+            continue
+        required = ["manufacturer", "name", "scale"]
+        if source.source_type == "publication_list":
+            required.extend(["series", "issue_number"])
+        elif source.source_type == "manufacturer_catalogue":
+            required.append("article_number")
+        for field in required:
+            if getattr(candidate, field) is None:
+                missing[field] = missing.get(field, 0) + 1
+        factual_fields = ["name", "scale"]
+        if source.source_type == "publication_list":
+            factual_fields.extend(["series", "issue_number", "release_date"])
+        elif source.source_type == "manufacturer_catalogue":
+            factual_fields.append("article_number")
+        for field in factual_fields:
+            if getattr(candidate, field) is None:
+                missing_factual[field] = missing_factual.get(field, 0) + 1
+        if candidate.issue_number and candidate.issue_number.isdigit():
+            numeric_issues.append(int(candidate.issue_number))
+    unique_issues = sorted(set(numeric_issues))
+    gaps: list[int] = []
+    if unique_issues:
+        gaps = sorted(set(range(unique_issues[0], unique_issues[-1] + 1)) - set(unique_issues))
+    duplicates = sorted(key for key, count in external_counts.items() if count > 1)
+    clean = await clean_create_preview(session, batch_id=batch_id)
+    clean.pop("eligible_record_ids", None)
+    return {
+        "batch": {
+            "id": batch.id,
+            "source_key": source.source_key,
+            "status": batch.status,
+            "snapshot_complete": batch.snapshot_complete,
+            "warnings": batch.warning_summary_json,
+            "discovered_count": batch.discovered_count,
+            "valid_count": len(rows) - statuses[CatalogueRecordStatus.INVALID],
+        },
+        "status_counts": dict(sorted(statuses.items())),
+        "action_counts": dict(sorted(actions.items())),
+        "missing_required_fields": dict(sorted(missing.items())),
+        "missing_factual_fields": dict(sorted(missing_factual.items())),
+        "duplicate_external_keys": duplicates,
+        "issue_diagnostics": {
+            "numeric_count": len(numeric_issues),
+            "minimum": unique_issues[0] if unique_issues else None,
+            "maximum": unique_issues[-1] if unique_issues else None,
+            "gaps": gaps,
+        },
+        "clean_create_preview": clean,
+    }
 
 
 async def decide_catalogue_record(

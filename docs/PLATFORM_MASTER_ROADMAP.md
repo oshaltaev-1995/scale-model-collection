@@ -374,10 +374,11 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.2b — real Catalogue source adapters and initial factual data. P3.1
-Catalogue Foundation and P3.2a ingestion/staging foundation are complete; see
-`PLATFORM_P3_1_CATALOGUE_FOUNDATION.md` and
-`PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`. Full P3.2 remains open until P3.2b closes.
+**Next execution package:** P3.3 — matching, suggestions, and discovery. P3.1 Catalogue Foundation
+and the complete P3.2 ingestion/source-adapter layer are closed; see
+`PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
+`PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
+`PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
 
 ## Goal
 
@@ -407,7 +408,7 @@ snapshots. See `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`.
 
 ## P3.2 — Catalogue ingestion and staging
 
-Status: open. P3.2a is complete; P3.2b real adapters/data remain.
+Status: complete. P3.2a and P3.2b are closed.
 
 Introduce reviewed external-source ingestion without coupling canonical Catalogue tables to one
 scraper format:
@@ -423,8 +424,11 @@ and controlled mutation authorization. The approved first wave is Автолег
 
 P3.2a delivered the reusable `CatalogueSource` → Batch → SourceRecord → review → per-record apply
 flow, item-level SourceLinks, deterministic hashes, existing-worker job kinds, an internal operator
-CLI, and a local fixture adapter. P3.2b will implement the named real sources; P3.2a did not fetch or
-import them.
+CLI, and a local fixture adapter. P3.2b added six bounded factual adapters, idempotent Source
+bootstrap, summaries, safe clean-create bulk review, deterministic minimal fixtures, explicit live
+verification, and initial development data. Five complete Sources applied 990 records; the official
+Best schedule remains 90 staged rows because its current HTML omits 42 names. See
+`PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
 
 ## P3.3 — Matching, suggestions, and discovery
 
@@ -1480,6 +1484,9 @@ P3.1 Catalogue Foundation
         ✅
 
 P3.2 Catalogue ingestion and staging
+        ✅
+
+P3.3 Matching, suggestions, and discovery
         ↓
 
 P4 Profiles + Privacy

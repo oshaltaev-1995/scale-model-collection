@@ -18,7 +18,11 @@ from scale_model_collection.catalogue_ingestion import (
     CatalogueIngestionError,
     apply_catalogue_record,
     approve_catalogue_record,
+    bootstrap_initial_catalogue_sources,
     build_adapter_registry,
+    bulk_approve_clean_creates,
+    catalogue_batch_summary,
+    clean_create_preview,
     create_catalogue_source,
     decide_catalogue_record,
     request_ingestion_batch,
@@ -135,6 +139,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("source-list")
+    source_bootstrap = sub.add_parser("source-bootstrap")
+    source_bootstrap.add_argument("--operator", required=True)
     source_show = sub.add_parser("source-show")
     source_show.add_argument("source_id", type=_uuid)
     source_create = sub.add_parser("source-create")
@@ -168,6 +174,8 @@ def build_parser() -> argparse.ArgumentParser:
     batch_list.add_argument("--source-id", type=_uuid)
     batch_show = sub.add_parser("batch-show")
     batch_show.add_argument("batch_id", type=_uuid)
+    batch_summary = sub.add_parser("batch-summary")
+    batch_summary.add_argument("batch_id", type=_uuid)
 
     record_list = sub.add_parser("record-list")
     record_list.add_argument("--batch-id", type=_uuid)
@@ -193,6 +201,10 @@ def build_parser() -> argparse.ArgumentParser:
     apply_approved = sub.add_parser("apply-approved")
     apply_approved.add_argument("batch_id", type=_uuid)
     apply_approved.add_argument("--operator", required=True)
+    bulk_approve = sub.add_parser("bulk-approve-clean-creates")
+    bulk_approve.add_argument("batch_id", type=_uuid)
+    bulk_approve.add_argument("--operator", required=True)
+    bulk_approve.add_argument("--yes", action="store_true")
     return parser
 
 
@@ -213,7 +225,13 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
     resolved = settings or get_settings()
     database = Database(resolved.database_url.get_secret_value())
     try:
-        if args.command == "source-list":
+        if args.command == "source-bootstrap":
+            async with database.sessions.begin() as session:
+                bootstrap_results = await bootstrap_initial_catalogue_sources(
+                    session, operator_ref=args.operator
+                )
+            _emit(bootstrap_results)
+        elif args.command == "source-list":
             async with database.sessions() as session:
                 source_rows = list(
                     (
@@ -312,6 +330,10 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
                 if batch_row is None:
                     raise CatalogueIngestionError("CATALOGUE_RECORD_INVALID")
             _emit(_batch_json(batch_row))
+        elif args.command == "batch-summary":
+            async with database.sessions() as session:
+                summary = await catalogue_batch_summary(session, batch_id=args.batch_id)
+            _emit(summary)
         elif args.command == "record-list":
             async with database.sessions() as session:
                 record_statement = select(CatalogueSourceRecord)
@@ -397,7 +419,7 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
                         )
                     ).all()
                 )
-            results: list[dict[str, object]] = []
+            apply_results: list[dict[str, object]] = []
             for record_id, candidate_hash in approved_rows:
                 try:
                     result = await apply_catalogue_record(
@@ -406,10 +428,22 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
                         expected_candidate_hash=candidate_hash,
                         operator_ref=args.operator,
                     )
-                    results.append({"record_id": record_id, "result": result})
+                    apply_results.append({"record_id": record_id, "result": result})
                 except CatalogueIngestionError as exc:
-                    results.append({"record_id": record_id, "error_code": exc.code})
-            _emit(results)
+                    apply_results.append({"record_id": record_id, "error_code": exc.code})
+            _emit(apply_results)
+        elif args.command == "bulk-approve-clean-creates":
+            if args.yes:
+                async with database.sessions.begin() as session:
+                    bulk_result = await bulk_approve_clean_creates(
+                        session,
+                        batch_id=args.batch_id,
+                        operator_ref=args.operator,
+                    )
+            else:
+                async with database.sessions() as session:
+                    bulk_result = await clean_create_preview(session, batch_id=args.batch_id)
+            _emit(bulk_result)
         return 0
     finally:
         await database.dispose()

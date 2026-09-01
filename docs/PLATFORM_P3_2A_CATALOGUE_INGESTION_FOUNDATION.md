@@ -3,9 +3,9 @@
 ## Closure status
 
 P3.2a is closed as the reusable source, staging, review, provenance, and per-record apply
-foundation. P3.2 remains open: P3.2b will add the six approved real source adapters and their first
-factual datasets. No real dataset, live fetcher, CollectionItem matcher, admin web API, or Angular
-admin surface is part of this package.
+foundation. P3.2b subsequently closed the six approved real source adapters and initial factual
+datasets; see `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`. No real dataset, live fetcher,
+CollectionItem matcher, admin web API, or Angular admin surface was part of P3.2a itself.
 
 ## Durable flow and identity boundary
 
@@ -78,12 +78,13 @@ The existing PostgreSQL `BackgroundJob` worker handles `catalogue_ingest_batch` 
 reference only. Existing leases/fencing and bounded retries apply; terminal failure synchronizes an
 active batch to sanitized failure or returns an approved record to conflict review.
 
-`smc-catalogue` is the host/process-authorized JSON CLI. It supports source list/show/create/update/
-disable, ingestion request, batch list/show, record list/filter/show, approve create/link/update,
-reject, ignore, apply one, and apply all currently approved records in a batch. Review mutations
-require an explicit operator reference for audit metadata. This is operational attribution, not a
-fabricated administrator User. Ordinary collector APIs expose neither ingestion mutation nor raw
-source provenance.
+`smc-catalogue` is the host/process-authorized JSON CLI. P3.2a supplied source list/show/create/
+update/disable, ingestion request, batch list/show, record list/filter/show, approve create/link/
+update, reject, ignore, apply one, and apply all currently approved records in a batch. P3.2b added
+idempotent built-in Source bootstrap, batch data-quality summaries, and preview/explicit confirmation
+for bounded clean-create approval. Review mutations require an explicit operator reference for audit
+metadata. This is operational attribution, not a fabricated administrator User. Ordinary collector
+APIs expose neither ingestion mutation nor raw source provenance.
 
 ## Adapter fixture and boundaries
 
@@ -93,8 +94,8 @@ The deterministic local adapter exercises publication identities with two small 
 owns fetch/read, source-specific parsing, identity, completeness, and factual display values; it
 cannot approve, fuzzy-match, mutate Catalogue, delete, translate, or link CollectionItems.
 
-P3.2b is next and owns the real adapters and initial factual data for the approved six sources.
-P3.3 remains responsible for CollectionItem matching, suggestions, and discovery.
+P3.2b now owns the real adapters and initial factual data for the approved six sources. P3.3 remains
+responsible for CollectionItem matching, suggestions, and discovery.
 
 ## Migration and verification
 

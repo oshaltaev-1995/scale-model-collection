@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator, Sequence
 from datetime import UTC, datetime
+from pathlib import Path
 from uuid import UUID
 
 import pytest
@@ -25,7 +26,11 @@ from scale_model_collection.catalogue_ingestion import (
     SourceSnapshot,
     apply_catalogue_record,
     approve_catalogue_record,
+    bootstrap_initial_catalogue_sources,
+    bulk_approve_clean_creates,
     canonical_json_bytes,
+    catalogue_batch_summary,
+    clean_create_preview,
     create_catalogue_source,
     decide_catalogue_record,
     mark_catalogue_job_terminal_failure,
@@ -36,6 +41,16 @@ from scale_model_collection.catalogue_ingestion import (
 from scale_model_collection.catalogue_jobs import (
     enqueue_catalogue_apply,
     enqueue_catalogue_ingestion,
+)
+from scale_model_collection.catalogue_source_adapters import (
+    INITIAL_SOURCE_DEFINITIONS,
+    AutolegendsUssrAdapter,
+    DeagostiniBestScheduleAdapter,
+    ModelCarsHeritageAdapter,
+    NewEraAdapter,
+    RudiecastScheduleAdapter,
+    ServiceScheduleAdapter,
+    _manifest,
 )
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -175,6 +190,212 @@ class InvalidFixtureAdapter(DeterministicFixtureAdapter):
             media_type="application/json",
             complete=True,
         )
+
+
+class FixtureBackedAdapter:
+    def __init__(
+        self,
+        *,
+        adapter_key: str,
+        delegate: CatalogueSourceAdapter,
+        snapshot: SourceSnapshot,
+    ) -> None:
+        self.adapter_key = adapter_key
+        self.parser_version = f"{delegate.parser_version}-fixture"
+        self.delegate = delegate
+        self.snapshot = snapshot
+
+    async def fetch(self, _source: CatalogueSourceConfig) -> SourceSnapshot:
+        return self.snapshot
+
+    def parse(
+        self, source: CatalogueSourceConfig, snapshot: SourceSnapshot
+    ) -> Sequence[CatalogueSourceRecordInput]:
+        return self.delegate.parse(source, snapshot)
+
+
+def _source_fixture_snapshot(pages: Sequence[tuple[str, str]], *, complete: bool) -> SourceSnapshot:
+    root = Path(__file__).parents[1] / "fixtures" / "catalogue_sources"
+    return SourceSnapshot(
+        observed_at=datetime(2026, 9, 1, tzinfo=UTC),
+        payload=_manifest([(url, (root / filename).read_bytes()) for url, filename in pages]),
+        media_type="application/vnd.smc.catalogue-manifest+json",
+        complete=complete,
+        warnings=() if complete else ({"code": "fixture-incomplete"},),
+    )
+
+
+@pytest.mark.integration
+async def test_p3_2b_bootstrap_and_clean_create_bulk_policy_are_idempotent(
+    ingestion_context: tuple[Database, Settings], capsys: pytest.CaptureFixture[str]
+) -> None:
+    database, settings = ingestion_context
+
+    async with database.sessions.begin() as session:
+        first = await bootstrap_initial_catalogue_sources(session, operator_ref="tests/bootstrap")
+    async with database.sessions.begin() as session:
+        second = await bootstrap_initial_catalogue_sources(session, operator_ref="tests/bootstrap")
+    assert len(first) == 6
+    assert {row["state"] for row in first} == {"created"}
+    assert {row["state"] for row in second} == {"unchanged"}
+
+    source = await _source(database, key="bulk-clean")
+    batch = await _batch(database, source.id, "bulk-clean:first")
+    await process_ingestion_batch(database.sessions, batch_id=batch.id)
+
+    async with database.sessions() as session:
+        preview = await clean_create_preview(session, batch_id=batch.id)
+        summary = await catalogue_batch_summary(session, batch_id=batch.id)
+    assert preview["eligible_count"] == 2
+    assert summary["action_counts"]["create"] == 2
+    assert summary["issue_diagnostics"] == {
+        "numeric_count": 2,
+        "minimum": 1,
+        "maximum": 2,
+        "gaps": [],
+    }
+
+    assert (
+        await run_cli(
+            [
+                "bulk-approve-clean-creates",
+                str(batch.id),
+                "--operator",
+                "tests/cli-preview",
+            ],
+            settings=settings,
+        )
+        == 0
+    )
+    preview_output = capsys.readouterr().out
+    assert '"eligible_count": 2' in preview_output
+
+    async with database.sessions.begin() as session:
+        approved = await bulk_approve_clean_creates(
+            session, batch_id=batch.id, operator_ref="tests/bulk-approve"
+        )
+    assert approved["approved_count"] == 2
+    async with database.sessions() as session:
+        rows = list(
+            (
+                await session.execute(
+                    select(CatalogueSourceRecord).where(CatalogueSourceRecord.batch_id == batch.id)
+                )
+            ).scalars()
+        )
+    assert {row.status for row in rows} == {CatalogueRecordStatus.APPROVED}
+    assert all(row.reviewed_candidate_sha256 == row.candidate_sha256 for row in rows)
+    assert all(row.review_metadata_json["bulk_policy"] == "clean-create-v1" for row in rows)
+
+    assert await run_cli(["source-bootstrap", "--operator", "tests/cli"], settings=settings) == 0
+    bootstrap_output = capsys.readouterr().out
+    assert bootstrap_output.count('"state": "unchanged"') == 6
+
+
+@pytest.mark.integration
+async def test_each_initial_adapter_fixture_crosses_review_apply_and_provenance(
+    ingestion_context: tuple[Database, Settings],
+) -> None:
+    database, _settings = ingestion_context
+    cases: list[tuple[int, CatalogueSourceAdapter, Sequence[tuple[str, str]], bool]] = [
+        (
+            0,
+            AutolegendsUssrAdapter(),
+            [(INITIAL_SOURCE_DEFINITIONS[0].base_url, "autolegends_ussr.html")],
+            True,
+        ),
+        (
+            1,
+            ServiceScheduleAdapter(),
+            [(INITIAL_SOURCE_DEFINITIONS[1].base_url, "service.html")],
+            True,
+        ),
+        (
+            2,
+            RudiecastScheduleAdapter(),
+            [(INITIAL_SOURCE_DEFINITIONS[2].base_url, "trucks.html")],
+            True,
+        ),
+        (3, NewEraAdapter(), [(INITIAL_SOURCE_DEFINITIONS[3].base_url, "new_era.html")], True),
+        (
+            4,
+            DeagostiniBestScheduleAdapter(),
+            [(INITIAL_SOURCE_DEFINITIONS[4].base_url, "best_incomplete.html")],
+            False,
+        ),
+        (
+            5,
+            ModelCarsHeritageAdapter(),
+            [(INITIAL_SOURCE_DEFINITIONS[5].base_url, "nash_avtoprom.html")],
+            True,
+        ),
+    ]
+    applied_records = 0
+    for index, delegate, pages, complete in cases:
+        definition = INITIAL_SOURCE_DEFINITIONS[index]
+        adapter = FixtureBackedAdapter(
+            adapter_key=f"p3.2b-fixture-{index}",
+            delegate=delegate,
+            snapshot=_source_fixture_snapshot(pages, complete=complete),
+        )
+        async with database.sessions.begin() as session:
+            source = await create_catalogue_source(
+                session,
+                source_key=definition.source_key,
+                name=definition.name,
+                source_type=definition.source_type,
+                adapter_key=adapter.adapter_key,
+                base_url=definition.base_url,
+                locale=definition.locale,
+            )
+        batch = await _batch(
+            database,
+            source.id,
+            f"p3.2b-fixture:{definition.source_key}",
+            parser_version=adapter.parser_version,
+        )
+        assert (
+            await process_ingestion_batch(
+                database.sessions,
+                batch_id=batch.id,
+                adapters={adapter.adapter_key: adapter},
+            )
+            == "catalogue-batch-staged"
+        )
+        async with database.sessions() as session:
+            records = list(
+                (
+                    await session.execute(
+                        select(CatalogueSourceRecord)
+                        .where(CatalogueSourceRecord.batch_id == batch.id)
+                        .order_by(CatalogueSourceRecord.source_record_key)
+                    )
+                ).scalars()
+            )
+        assert records
+        assert {record.status for record in records} == {CatalogueRecordStatus.NEEDS_REVIEW}
+        for record in records:
+            async with database.sessions.begin() as session:
+                await approve_catalogue_record(
+                    session,
+                    record_id=record.id,
+                    action="create",
+                    operator_ref="tests/p3.2b-fixture",
+                )
+            apply_result = await apply_catalogue_record(
+                database.sessions,
+                record_id=record.id,
+                expected_candidate_hash=record.candidate_sha256,
+                operator_ref="tests/p3.2b-fixture",
+            )
+            assert apply_result.startswith("catalogue-record-applied:")
+            applied_records += 1
+
+    async with database.sessions() as session:
+        item_count = await session.scalar(select(func.count()).select_from(CatalogueItem))
+        link_count = await session.scalar(select(func.count()).select_from(CatalogueItemSourceLink))
+    assert item_count == applied_records
+    assert link_count == applied_records
 
 
 @pytest.mark.integration

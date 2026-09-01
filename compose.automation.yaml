@@ -86,8 +86,8 @@ services:
   backend:
     image: scale-model-collection-backend:automation
     build:
-      context: backend
-      dockerfile: ../infra/docker/backend.Dockerfile
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
     environment: *backend-environment
     command:
       - uv

@@ -8,10 +8,11 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml uv.lock ./
+COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --locked --no-install-project
 
-COPY . .
+COPY backend/ .
+COPY reference/catalogue/saratov-curated-v1.json /reference/catalogue/saratov-curated-v1.json
 RUN uv sync --locked
 
 EXPOSE 8000

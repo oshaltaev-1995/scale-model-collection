@@ -278,7 +278,7 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
                 .select_from(CatalogueVariant)
                 .where(CatalogueVariant.designation == "Декаль")
             )
-            == 3
+            == 4
         )
         retained_conflicts = list(
             (

@@ -60,8 +60,8 @@ services:
   backend:
     image: scale-model-collection-backend:local
     build:
-      context: backend
-      dockerfile: ../infra/docker/backend.Dockerfile
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
     environment:
       SMC_DATABASE_URL: ${SMC_DATABASE_URL:?Set SMC_DATABASE_URL in .env}
       SMC_DEBUG: ${SMC_DEBUG:-false}

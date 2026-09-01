@@ -2,15 +2,34 @@
 
 ## Closure status
 
-P3.2c implementation is complete as the focused Saratov domain and curated-data extension inserted
-between the closed P3.2 ingestion package and P3.3 matching. Closure remains pending until the
-isolated PostgreSQL migration/apply regression, full Playwright regression, and upstream push run in
-an environment that permits Docker, local listening sockets, and repository network access. It adds
-typed factory-execution, article, historical-price, and production evidence without changing the
-existing 990 Catalogue items or the optional Collection-to-Catalogue boundary. P3.3 matching has not
-started.
+P3.2c is **CLOSED** as the focused Saratov domain and curated-data extension inserted between the
+closed P3.2 ingestion package and P3.3 matching. It adds typed factory-execution, article,
+historical-price, and production evidence without changing the existing 990 Catalogue items or the
+optional Collection-to-Catalogue boundary. P3.3 matching has not started.
 
 Alembic `20260901_0016` is additive. No frontend or public Catalogue browser is included.
+
+## Closure verification — 2026-09-01
+
+- The manual development database upgraded normally from `20260831_0015` to `20260901_0016`.
+  Alembic reports one head and no pending autogenerate operations. Normalized data-only dumps taken
+  before and after the migration are identical for all 990 `CatalogueItem` rows, all 990
+  `CatalogueItemSourceLink` rows, and all 161 private `CollectionItem` rows.
+- Isolated migration tests pass fresh-base upgrade, `0015 → 0016`, and downgrade/re-upgrade coverage.
+  The isolated Saratov acceptance run stages 50 SourceRecords, permits explicit review/apply for 44
+  approved candidates, retains six conflicts in review, and verifies 44 Items, 15 Variants, 34
+  ArticleCodes, 52 ArticleAssignments, 52 PriceEvidence rows, and 29 ProductionAssignments.
+- Backend formatting and lint pass; strict MyPy reports no issues in 38 source files; pytest reports
+  249 passed and one intentionally opt-in Mailpit case skipped. That Mailpit case passes separately.
+- Frontend formatting and lint pass; 18 unit-test files / 138 tests pass; the localized production
+  build succeeds; i18n validation reports 1011 English messages and 1011 Russian translations.
+- The existing Playwright regression passes 66/66. P3.2c adds no production frontend behavior.
+- The private workbook remains ignored and untracked at its reviewed SHA-256. The backend image
+  contains the sanitized manifest and no private workbook. No copied HTML, forum text, or media is
+  committed.
+- Implementation commits `b9cb03d` and `5c5ed2a` were pushed to `origin/main`. Catalogue ingestion
+  was exercised only against isolated automation state; no Saratov rows were applied to the manual
+  development database.
 
 ## Evidence hierarchy and historical rule
 
@@ -69,7 +88,8 @@ signs, hyphens, spaces, suffixes, and leading zeroes remain significant in displ
 One code may serve many Items and one Item may have multiple historical assignments. Relative order
 uses nullable positive `sequence_ordinal`; exact dates are not invented. The curated applied set has
 34 unique article codes and 52 assignments. Three codes are reused across approved base Items:
-`С-СО-51Д` across 12, `С-СО-96Д` across six, and `С-СО-119Д` across two. A19 retains both
+`С-СО-51Д` across 12, `С-СО-96Д` in seven assignments across six Items, and `С-СО-119Д` across two.
+A19 retains both
 `С-СО-98Д` (earlier) and `С-СО-51Д` (later) by relative sequence without fabricated dates.
 
 `CataloguePriceEvidence` is an observation, not an Item price. It stores exact `NUMERIC(20,4)`,

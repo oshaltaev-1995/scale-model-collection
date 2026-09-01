@@ -374,10 +374,9 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** finish the P3.2c closure gates, then P3.3 — matching, suggestions, and
-discovery. P3.1 Catalogue Foundation and the complete P3.2 ingestion/source-adapter layer are closed.
-The intentional P3.2c Saratov historical-evidence implementation is complete but its isolated
-database/Playwright/upstream closure gates remain pending; see
+**Next execution package:** P3.3 — matching, suggestions, and discovery. P3.1 Catalogue Foundation,
+the complete P3.2 ingestion/source-adapter layer, and the intentional P3.2c Saratov
+historical-evidence extension are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
@@ -435,12 +434,19 @@ Best schedule remains 90 staged rows because its current HTML omits 42 names. Se
 
 ### P3.2c — Saratov Catalogue historical evidence extension
 
-Status: implementation complete; closure verification pending. The additive pre-matching extension introduces documented factory executions,
+Status: **CLOSED**. The additive pre-matching extension introduces documented factory executions,
 many-to-many historical article assignments, exact historical price observations, and relational
 production/manufacturer history. A sanitized, versioned curation manifest reconstructs 44 approved
 Saratov base Items and retains six conflicts without exposing the private workbook's acquisition,
 seller, valuation, condition, or personal-note data. Reserved A-numbers create no fake Items;
 article reuse never becomes Item identity. Catalogue remains optional for every physical Item.
+
+Closure verification completed on 2026-09-01: additive manual-database upgrade and exact 990/990/161
+row preservation; isolated fresh/`0015 → 0016`/downgrade-re-upgrade migration coverage; 44 applied
+Saratov Items with 15 Variants, 34 ArticleCodes, 52 ArticleAssignments, 52 PriceEvidence rows, 29
+ProductionAssignments, and six retained conflicts; 249 backend tests plus the opt-in Mailpit test;
+138 frontend tests; 1011/1011 localized messages; and 66 Playwright tests. No P3.3 matching was
+implemented.
 
 Future Catalogue UX must keep this complexity behind image-first cards, one clear Add action,
 Catalogue-versus-physical-copy language, visual shelves, reliable owned/total progress, progressive
@@ -1504,7 +1510,7 @@ P3.2 Catalogue ingestion and staging
         ✅
 
 P3.2c Saratov historical evidence extension
-        closure verification pending
+        ✅
 
 P3.3 Matching, suggestions, and discovery
         ↓

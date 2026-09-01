@@ -16,6 +16,7 @@ const user: AuthUser = {
   status: 'active',
   default_collection_id: 'collection-a',
   default_collection_name: 'My Collection',
+  is_catalogue_reviewer: false,
 };
 
 describe('authSessionInterceptor', () => {

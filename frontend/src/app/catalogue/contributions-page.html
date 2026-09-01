@@ -1,0 +1,248 @@
+<div class="contributions-page">
+  <header class="page-header">
+    <p class="eyebrow" i18n="@@catalogueContributionsEyebrow">Shared Catalogue</p>
+    <h1 i18n="@@catalogueContributionsTitle">Catalogue contributions</h1>
+    <p i18n="@@catalogueContributionsIntro">
+      Suggest a missing entry or correction. Your proposal never changes the shared Catalogue until
+      a reviewer approves it.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="message success" role="status">{{ notice() }}</p>
+  }
+
+  <section class="panel" aria-labelledby="proposal-title">
+    <h2 id="proposal-title">
+      @if (mode === 'correction') {
+        <span i18n="@@suggestCorrectionTitle">Suggest a correction</span>
+      } @else {
+        <span i18n="@@suggestMissingTitle">Suggest a missing entry</span>
+      }
+    </h2>
+    @if (target(); as item) {
+      <p class="target-summary">
+        <span i18n="@@contributionCurrentEntry">Current entry:</span>
+        <strong>{{ item.manufacturer.name }} · {{ item.name }}</strong>
+      </p>
+    }
+    <form (ngSubmit)="submit()">
+      <div class="field-grid">
+        <label>
+          <span i18n="@@contributionFieldManufacturer">Manufacturer</span>
+          <input name="manufacturerName" [(ngModel)]="manufacturerName" maxlength="200" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldName">Model name</span>
+          <input name="name" [(ngModel)]="name" maxlength="240" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldBrand">Brand</span>
+          <input name="brandName" [(ngModel)]="brandName" maxlength="160" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldSeries">Series</span>
+          <input name="seriesName" [(ngModel)]="seriesName" maxlength="200" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldScale">Scale denominator</span>
+          <input
+            name="scaleDenominator"
+            [(ngModel)]="scaleDenominator"
+            type="number"
+            min="1"
+            max="100000"
+          />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldArticle">Article</span>
+          <input name="articleNumber" [(ngModel)]="articleNumber" maxlength="100" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldIssue">Issue / catalogue number</span>
+          <input name="issueNumber" [(ngModel)]="issueNumber" maxlength="64" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldPrototype">Prototype model</span>
+          <input name="prototypeModel" [(ngModel)]="prototypeModel" maxlength="200" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldColour">Colour</span>
+          <input name="colourName" [(ngModel)]="colourName" maxlength="100" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldReleaseDate">Release date</span>
+          <input name="releaseDate" [(ngModel)]="releaseDate" type="date" />
+        </label>
+        <label>
+          <span i18n="@@contributionFieldAlias">Alias</span>
+          <input name="alias" [(ngModel)]="alias" maxlength="240" />
+        </label>
+      </div>
+      @if (mode === 'missing_item') {
+        <label>
+          <span i18n="@@contributionVariantDescription"
+            >Variant or execution detail, if needed</span
+          >
+          <input name="variantDescription" [(ngModel)]="variantDescription" maxlength="500" />
+        </label>
+      }
+      <label>
+        <span i18n="@@contributionExplanation">Why is this change needed?</span>
+        <textarea
+          name="explanation"
+          [(ngModel)]="explanation"
+          maxlength="10000"
+          required
+        ></textarea>
+      </label>
+      <div class="field-grid">
+        <label>
+          <span i18n="@@contributionEvidenceUrl">Evidence URL</span>
+          <input name="evidenceUrl" [(ngModel)]="evidenceUrl" type="url" maxlength="2048" />
+        </label>
+        <label>
+          <span i18n="@@contributionEvidenceReference"
+            >Publication, packaging, or source reference</span
+          >
+          <input name="evidenceReference" [(ngModel)]="evidenceReference" maxlength="10000" />
+        </label>
+      </div>
+      <p class="hint" i18n="@@contributionEvidenceHint">
+        Evidence may describe physical packaging, a book, or private archival material. URLs are
+        recorded as untrusted references and are not fetched automatically.
+      </p>
+      <button type="submit" [disabled]="submitting()" [attr.aria-busy]="submitting()">
+        <span i18n="@@submitContributionAction">Submit for review</span>
+      </button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="my-contributions-title">
+    <h2 id="my-contributions-title" i18n="@@myContributionsTitle">My contributions</h2>
+    @if (loading()) {
+      <p role="status" i18n="@@contributionsLoading">Loading contributions…</p>
+    } @else if (!contributions().length) {
+      <p class="hint" i18n="@@contributionsEmpty">You have not submitted a proposal yet.</p>
+    } @else {
+      <ul class="contribution-list">
+        @for (row of contributions(); track row.id) {
+          <li>
+            <div>
+              <strong>{{ subject(row) }}</strong>
+              <span>{{ typeLabel(row.contribution_type) }}</span>
+            </div>
+            <span class="status" [attr.data-status]="row.status">{{
+              statusLabel(row.status)
+            }}</span>
+            <time [attr.datetime]="row.created_at">{{ row.created_at | date: 'mediumDate' }}</time>
+            @if (row.review_note) {
+              <p>
+                <span i18n="@@contributionReviewOutcome">Review outcome:</span>
+                {{ row.review_note }}
+              </p>
+            }
+            @if (row.status === 'pending') {
+              <button
+                type="button"
+                class="secondary"
+                (click)="withdraw(row)"
+                [disabled]="actionPendingId() === row.id"
+                i18n="@@withdrawContributionAction"
+              >
+                Withdraw
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  @if (auth.user()?.is_catalogue_reviewer) {
+    <section class="panel review-queue" aria-labelledby="review-queue-title">
+      <h2 id="review-queue-title" i18n="@@contributionReviewQueueTitle">Review queue</h2>
+      @if (!reviewQueue().length) {
+        <p class="hint" i18n="@@contributionReviewQueueEmpty">
+          No proposals are waiting for review.
+        </p>
+      } @else {
+        @for (row of reviewQueue(); track row.id) {
+          <article>
+            <h3>{{ subject(row) }}</h3>
+            <p>{{ typeLabel(row.contribution_type) }} · {{ row.explanation }}</p>
+            @if (row.evidence_url) {
+              <p>
+                <span i18n="@@contributionEvidenceUrl">Evidence URL</span>: {{ row.evidence_url }}
+              </p>
+            }
+            @if (row.evidence_reference) {
+              <p>
+                <span i18n="@@contributionEvidenceReference"
+                  >Publication, packaging, or source reference</span
+                >:
+                {{ row.evidence_reference }}
+              </p>
+            }
+            <dl class="changes">
+              @for (field of fields(row); track field[0]) {
+                <div>
+                  <dt>{{ fieldLabel(field[0]) }}</dt>
+                  <dd>
+                    @if (row.contribution_type === 'correction') {
+                      <span>{{ currentValue(row, field[0]) }}</span>
+                      <span aria-hidden="true">→</span>
+                      <span class="sr-only" i18n="@@contributionChangesTo">changes to</span>
+                    }
+                    <strong>{{ field[1] }}</strong>
+                  </dd>
+                </div>
+              }
+            </dl>
+            @if (row.likely_matches.length) {
+              <aside class="duplicate-warning">
+                <strong i18n="@@contributionPossibleDuplicate">This item may already exist.</strong>
+                @for (match of row.likely_matches; track match.id) {
+                  <a [routerLink]="['/catalogue/contributions']"
+                    >{{ match.manufacturer }} · {{ match.name }}</a
+                  >
+                }
+              </aside>
+            }
+            <label>
+              <span i18n="@@contributionReviewNote">Review note or rejection reason</span>
+              <textarea
+                [name]="'reviewNote-' + row.id"
+                [ngModel]="reviewNotes()[row.id] || ''"
+                (ngModelChange)="setReviewNote(row.id, $event)"
+                maxlength="1000"
+              ></textarea>
+            </label>
+            <div class="review-actions">
+              <button
+                type="button"
+                (click)="approve(row)"
+                [disabled]="actionPendingId() === row.id"
+                i18n="@@approveContributionAction"
+              >
+                Approve
+              </button>
+              <button
+                type="button"
+                class="danger"
+                (click)="reject(row)"
+                [disabled]="actionPendingId() === row.id"
+                i18n="@@rejectContributionAction"
+              >
+                Reject
+              </button>
+            </div>
+          </article>
+        }
+      }
+    </section>
+  }
+</div>

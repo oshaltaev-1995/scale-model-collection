@@ -1047,6 +1047,63 @@
       <trans-unit id="catalogueNoSuggestions" datatype="html"><source>No reliable suggestions found.</source><target state="final">Надёжных предложений не найдено.</target></trans-unit>
       <trans-unit id="catalogueManualSearchLabel" datatype="html"><source>Search Catalogue manually</source><target state="final">Найти в каталоге вручную</target></trans-unit>
       <trans-unit id="catalogueManualSearchPlaceholder" datatype="html"><source>Model, article or alias</source><target state="final">Модель, артикул или вариант названия</target></trans-unit>
+      <trans-unit id="navCatalogueContributions" datatype="html"><source>Catalogue contributions</source><target state="final">Предложения в каталог</target></trans-unit>
+      <trans-unit id="catalogueContributionsEyebrow" datatype="html"><source>Shared Catalogue</source><target state="final">Общий каталог</target></trans-unit>
+      <trans-unit id="catalogueContributionsTitle" datatype="html"><source>Catalogue contributions</source><target state="final">Предложения в каталог</target></trans-unit>
+      <trans-unit id="catalogueContributionsIntro" datatype="html"><source> Suggest a missing entry or correction. Your proposal never changes the shared Catalogue until a reviewer approves it. </source><target state="final"> Предложите отсутствующую запись или исправление. Общий каталог изменится только после одобрения проверяющим. </target></trans-unit>
+      <trans-unit id="suggestCorrectionTitle" datatype="html"><source>Suggest a correction</source><target state="final">Предложить исправление</target></trans-unit>
+      <trans-unit id="suggestMissingTitle" datatype="html"><source>Suggest a missing entry</source><target state="final">Предложить отсутствующую запись</target></trans-unit>
+      <trans-unit id="contributionCurrentEntry" datatype="html"><source>Current entry:</source><target state="final">Текущая запись:</target></trans-unit>
+      <trans-unit id="contributionFieldManufacturer" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="contributionFieldName" datatype="html"><source>Model name</source><target state="final">Название модели</target></trans-unit>
+      <trans-unit id="contributionFieldBrand" datatype="html"><source>Brand</source><target state="final">Марка</target></trans-unit>
+      <trans-unit id="contributionFieldSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="contributionFieldScale" datatype="html"><source>Scale denominator</source><target state="final">Знаменатель масштаба</target></trans-unit>
+      <trans-unit id="contributionFieldArticle" datatype="html"><source>Article</source><target state="final">Артикул</target></trans-unit>
+      <trans-unit id="contributionFieldIssue" datatype="html"><source>Issue / catalogue number</source><target state="final">Номер выпуска / каталога</target></trans-unit>
+      <trans-unit id="contributionFieldPrototype" datatype="html"><source>Prototype model</source><target state="final">Модель прототипа</target></trans-unit>
+      <trans-unit id="contributionFieldColour" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
+      <trans-unit id="contributionFieldReleaseDate" datatype="html"><source>Release date</source><target state="final">Дата выпуска</target></trans-unit>
+      <trans-unit id="contributionFieldAlias" datatype="html"><source>Alias</source><target state="final">Вариант названия</target></trans-unit>
+      <trans-unit id="contributionVariantDescription" datatype="html"><source>Variant or execution detail, if needed</source><target state="final">Описание варианта или исполнения, если требуется</target></trans-unit>
+      <trans-unit id="contributionExplanation" datatype="html"><source>Why is this change needed?</source><target state="final">Почему требуется это изменение?</target></trans-unit>
+      <trans-unit id="contributionEvidenceUrl" datatype="html"><source>Evidence URL</source><target state="final">Ссылка на источник</target></trans-unit>
+      <trans-unit id="contributionEvidenceReference" datatype="html"><source>Publication, packaging, or source reference</source><target state="final">Ссылка на публикацию, упаковку или источник</target></trans-unit>
+      <trans-unit id="contributionEvidenceHint" datatype="html"><source> Evidence may describe physical packaging, a book, or private archival material. URLs are recorded as untrusted references and are not fetched automatically. </source><target state="final"> Можно описать физическую упаковку, книгу или частный архивный материал. Ссылки сохраняются как непроверенные сведения и не загружаются автоматически. </target></trans-unit>
+      <trans-unit id="submitContributionAction" datatype="html"><source>Submit for review</source><target state="final">Отправить на проверку</target></trans-unit>
+      <trans-unit id="myContributionsTitle" datatype="html"><source>My contributions</source><target state="final">Мои предложения</target></trans-unit>
+      <trans-unit id="contributionsLoading" datatype="html"><source>Loading contributions…</source><target state="final">Загрузка предложений…</target></trans-unit>
+      <trans-unit id="contributionsEmpty" datatype="html"><source>You have not submitted a proposal yet.</source><target state="final">Вы ещё не отправляли предложений.</target></trans-unit>
+      <trans-unit id="contributionReviewOutcome" datatype="html"><source>Review outcome:</source><target state="final">Результат проверки:</target></trans-unit>
+      <trans-unit id="withdrawContributionAction" datatype="html"><source> Withdraw </source><target state="final"> Отозвать </target></trans-unit>
+      <trans-unit id="contributionReviewQueueTitle" datatype="html"><source>Review queue</source><target state="final">Очередь проверки</target></trans-unit>
+      <trans-unit id="contributionReviewQueueEmpty" datatype="html"><source> No proposals are waiting for review. </source><target state="final"> Нет предложений, ожидающих проверки. </target></trans-unit>
+      <trans-unit id="contributionChangesTo" datatype="html"><source>changes to</source><target state="final">изменится на</target></trans-unit>
+      <trans-unit id="contributionPossibleDuplicate" datatype="html"><source>This item may already exist.</source><target state="final">Возможно, эта запись уже существует.</target></trans-unit>
+      <trans-unit id="contributionReviewNote" datatype="html"><source>Review note or rejection reason</source><target state="final">Комментарий проверяющего или причина отклонения</target></trans-unit>
+      <trans-unit id="approveContributionAction" datatype="html"><source> Approve </source><target state="final"> Одобрить </target></trans-unit>
+      <trans-unit id="rejectContributionAction" datatype="html"><source> Reject </source><target state="final"> Отклонить </target></trans-unit>
+      <trans-unit id="contributionExplanationRequired" datatype="html"><source>Explain why this Catalogue change is needed.</source><target state="final">Объясните, почему требуется изменить каталог.</target></trans-unit>
+      <trans-unit id="contributionSubmitted" datatype="html"><source>Your Catalogue proposal was submitted for review.</source><target state="final">Ваше предложение отправлено на проверку.</target></trans-unit>
+      <trans-unit id="contributionIdentityRequired" datatype="html"><source>Manufacturer and model name are required.</source><target state="final">Укажите производителя и название модели.</target></trans-unit>
+      <trans-unit id="contributionTargetRequired" datatype="html"><source>Choose an existing Catalogue entry to correct.</source><target state="final">Выберите существующую запись каталога для исправления.</target></trans-unit>
+      <trans-unit id="contributionChangeRequired" datatype="html"><source>Enter at least one proposed change.</source><target state="final">Укажите хотя бы одно предлагаемое изменение.</target></trans-unit>
+      <trans-unit id="contributionRejectionReasonRequired" datatype="html"><source>Enter a reason before rejecting this proposal.</source><target state="final">Перед отклонением укажите причину.</target></trans-unit>
+      <trans-unit id="contributionStatusPending" datatype="html"><source>Pending</source><target state="final">Ожидает проверки</target></trans-unit>
+      <trans-unit id="contributionStatusApproved" datatype="html"><source>Approved</source><target state="final">Одобрено</target></trans-unit>
+      <trans-unit id="contributionStatusRejected" datatype="html"><source>Rejected</source><target state="final">Отклонено</target></trans-unit>
+      <trans-unit id="contributionStatusWithdrawn" datatype="html"><source>Withdrawn</source><target state="final">Отозвано</target></trans-unit>
+      <trans-unit id="contributionTypeMissing" datatype="html"><source>Missing Catalogue entry</source><target state="final">Отсутствующая запись каталога</target></trans-unit>
+      <trans-unit id="contributionTypeCorrection" datatype="html"><source>Catalogue correction</source><target state="final">Исправление каталога</target></trans-unit>
+      <trans-unit id="suggestCatalogueCorrectionAction" datatype="html"><source>Suggest a correction</source><target state="final">Предложить исправление</target></trans-unit>
+      <trans-unit id="suggestMissingCatalogueAction" datatype="html"><source>Catalogue entry missing? Suggest one</source><target state="final">Нет записи в каталоге? Предложить</target></trans-unit>
+      <trans-unit id="contributionErrorStale" datatype="html"><source>The Catalogue entry changed after this proposal was submitted. Review it again before approval.</source><target state="final">Запись каталога изменилась после отправки предложения. Перед одобрением проверьте его заново.</target></trans-unit>
+      <trans-unit id="contributionErrorDuplicate" datatype="html"><source>An identical Catalogue entry already exists.</source><target state="final">Идентичная запись каталога уже существует.</target></trans-unit>
+      <trans-unit id="contributionErrorNotPending" datatype="html"><source>This proposal is no longer pending.</source><target state="final">Это предложение больше не ожидает проверки.</target></trans-unit>
+      <trans-unit id="contributionErrorSeriesRequired" datatype="html"><source>Choose a Series when changing the manufacturer of an entry that belongs to a Series.</source><target state="final">При смене производителя записи, относящейся к серии, укажите серию.</target></trans-unit>
+      <trans-unit id="contributionErrorForbidden" datatype="html"><source>You do not have permission to review Catalogue proposals.</source><target state="final">У вас нет прав на проверку предложений в каталог.</target></trans-unit>
+      <trans-unit id="contributionErrorInvalid" datatype="html"><source>Check the proposed fields and evidence, then try again.</source><target state="final">Проверьте предлагаемые поля и сведения об источнике, затем повторите попытку.</target></trans-unit>
+      <trans-unit id="contributionErrorUnavailable" datatype="html"><source>We could not complete the Catalogue proposal action. Try again.</source><target state="final">Не удалось выполнить действие с предложением в каталог. Повторите попытку.</target></trans-unit>
     </body>
   </file>
 </xliff>

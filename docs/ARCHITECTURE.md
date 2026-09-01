@@ -187,6 +187,26 @@ uses this API and the existing Catalogue search endpoint; no provenance/staging 
 ownership data cross the projection boundary. Import/export and personal search do not invoke the
 matcher. See `PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
 
+### Catalogue contribution review
+
+P3.4 adds one dedicated `CatalogueContribution` aggregate rather than coupling collector proposals
+to trusted bulk ingestion. Contributor endpoints are authenticated and owner-scoped. Reviewer
+endpoints require the server-side `User.is_catalogue_reviewer` capability; frontend visibility is
+never authorization, and a reviewer cannot approve their own proposal.
+
+Typed request schemas become bounded persisted JSON plus a correction snapshot. Approval opens one
+transaction, locks the proposal and target, revalidates the stored payload, checks an exact
+duplicate or the relevant submission snapshot, and invokes `CatalogueMutationService`. The same
+transaction records outcome, resulting CatalogueItem, and audit event. Repeated approval returns the
+same result, while stale correction state fails with an explicit conflict. Evidence URLs remain
+untrusted strings and are not fetched. No contribution action writes CollectionItem linkage or
+personal metadata.
+
+The Angular route provides missing/correction forms, private contribution history, and a compact
+review queue. It displays current-to-proposed values and likely Catalogue candidates without
+exposing ingestion batches or historical-evidence internals. There is no generic admin console,
+notification platform, or community subsystem.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

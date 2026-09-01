@@ -123,6 +123,21 @@ Suggestions expose only global Catalogue display facts, strength/ambiguity, and 
 codes—never private Item evidence, global provenance payloads, or the internal ordering weight.
 Dismissal audit records contain resource IDs but no personal matching fields.
 
+P3.4 contribution submissions are unsafe authenticated requests protected by the existing exact
+Origin and session-bound CSRF controls. Ordinary users can read and withdraw only their own pending
+proposals and cannot supply reviewer privilege through contribution payloads. The reviewer queue and
+decisions require the persisted `is_catalogue_reviewer` server capability; reviewers cannot act on
+their own proposals. This is a narrow Catalogue capability, not general RBAC or authorization based
+on frontend navigation.
+
+Persisted proposal payloads are type-specific and revalidated before application. Correction keys
+are allow-listed; arbitrary IDs, ownership/audit fields, historical-evidence structures, and unknown
+JSON keys are rejected. A locked submission snapshot prevents stale overwrite, and locked status
+plus the recorded result prevents retry duplication. Evidence URLs are untrusted bounded strings:
+the server does not fetch, scrape, redirect to, or mirror them. Contribution approval audits only
+identifiers; full evidence and proposed values remain in the contribution provenance row. Approval
+never changes CollectionItem fields or links.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

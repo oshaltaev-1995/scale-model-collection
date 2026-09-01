@@ -68,6 +68,11 @@ export const routes: Routes = [
       import('./analytics/analytics-page').then((module) => module.AnalyticsPage),
   },
   {
+    path: 'catalogue/contributions',
+    loadComponent: () =>
+      import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
+  },
+  {
     path: 'items/:itemId',
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
   },

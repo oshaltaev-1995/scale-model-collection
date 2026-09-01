@@ -82,6 +82,7 @@ describe('App', () => {
       status: 'active',
       default_collection_id: 'collection-a',
       default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
     });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -100,6 +101,7 @@ describe('App', () => {
       status: 'active',
       default_collection_id: 'collection-a',
       default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
     });
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

@@ -13,6 +13,7 @@ export interface AuthUser {
   status: string;
   default_collection_id: string;
   default_collection_name: string;
+  is_catalogue_reviewer: boolean;
 }
 
 interface StatusResponse {

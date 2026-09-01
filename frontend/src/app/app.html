@@ -48,6 +48,13 @@
           >Import & export</a
         >
         <a
+          routerLink="/catalogue/contributions"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@navCatalogueContributions"
+          >Catalogue contributions</a
+        >
+        <a
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
@@ -166,6 +173,14 @@
             (click)="closeMobileMenu(false)"
             i18n="@@navTransfers"
             >Import & export</a
+          >
+          <a
+            routerLink="/catalogue/contributions"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            i18n="@@navCatalogueContributions"
+            >Catalogue contributions</a
           >
           <a
             routerLink="/account"

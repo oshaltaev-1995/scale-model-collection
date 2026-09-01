@@ -160,6 +160,18 @@ class CatalogueProposedAction(StrEnum):
     CONFLICT = "conflict"
 
 
+class CatalogueContributionType(StrEnum):
+    MISSING_ITEM = "missing_item"
+    CORRECTION = "correction"
+
+
+class CatalogueContributionStatus(StrEnum):
+    PENDING = "pending"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    WITHDRAWN = "withdrawn"
+
+
 def _historical_date_shape(prefix: str, *, optional: bool) -> str:
     """Return the PostgreSQL shape invariant used by every historical date."""
 
@@ -229,6 +241,9 @@ class User(TimestampMixin, Base):
     preferred_locale: Mapped[str] = mapped_column(String(2), default="en", nullable=False)
     preferred_currency: Mapped[str] = mapped_column(String(3), default="EUR", nullable=False)
     status: Mapped[str] = mapped_column(String(32), default=UserStatus.PENDING_VERIFICATION)
+    is_catalogue_reviewer: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
@@ -1224,6 +1239,100 @@ class CatalogueMatchDismissal(TimestampMixin, Base):
         nullable=False,
     )
     candidate_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+
+
+class CatalogueContribution(TimestampMixin, Base):
+    __tablename__ = "catalogue_contributions"
+    __table_args__ = (
+        CheckConstraint(
+            "contribution_type IN ('missing_item', 'correction')",
+            name="ck_catalogue_contributions_type",
+        ),
+        CheckConstraint(
+            "status IN ('pending', 'approved', 'rejected', 'withdrawn')",
+            name="ck_catalogue_contributions_status",
+        ),
+        CheckConstraint(
+            "(contribution_type = 'missing_item' AND target_catalogue_item_id IS NULL "
+            "AND target_snapshot_json IS NULL) OR "
+            "(contribution_type = 'correction' AND target_catalogue_item_id IS NOT NULL "
+            "AND target_snapshot_json IS NOT NULL)",
+            name="ck_catalogue_contributions_target_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(explanation)) > 0",
+            name="ck_catalogue_contributions_explanation",
+        ),
+        CheckConstraint(
+            "evidence_url IS NULL OR char_length(btrim(evidence_url)) > 0",
+            name="ck_catalogue_contributions_evidence_url",
+        ),
+        CheckConstraint(
+            "evidence_reference IS NULL OR char_length(btrim(evidence_reference)) > 0",
+            name="ck_catalogue_contributions_evidence_reference",
+        ),
+        CheckConstraint(
+            "reviewer_user_id IS NULL OR reviewer_user_id <> contributor_user_id",
+            name="ck_catalogue_contributions_distinct_reviewer",
+        ),
+        CheckConstraint(
+            "(status = 'pending' AND reviewer_user_id IS NULL AND reviewed_at IS NULL "
+            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
+            "(status = 'withdrawn' AND reviewer_user_id IS NULL AND reviewed_at IS NULL "
+            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
+            "(status = 'approved' AND reviewer_user_id IS NOT NULL AND reviewed_at IS NOT NULL "
+            "AND resulting_catalogue_item_id IS NOT NULL) OR "
+            "(status = 'rejected' AND reviewer_user_id IS NOT NULL AND reviewed_at IS NOT NULL "
+            "AND review_note IS NOT NULL AND char_length(btrim(review_note)) > 0 "
+            "AND resulting_catalogue_item_id IS NULL)",
+            name="ck_catalogue_contributions_review_shape",
+        ),
+        Index(
+            "ix_catalogue_contributions_contributor_created",
+            "contributor_user_id",
+            "created_at",
+        ),
+        Index("ix_catalogue_contributions_status_created", "status", "created_at"),
+        Index("ix_catalogue_contributions_target", "target_catalogue_item_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    contributor_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_contributions_contributor", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    contribution_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    target_catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_contributions_target",
+            ondelete="RESTRICT",
+        ),
+    )
+    proposed_payload_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    target_snapshot_json: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_url: Mapped[str | None] = mapped_column(String(2048))
+    evidence_reference: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(
+        String(20), default=CatalogueContributionStatus.PENDING, nullable=False
+    )
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_contributions_reviewer", ondelete="RESTRICT"),
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    review_note: Mapped[str | None] = mapped_column(String(1000))
+    resulting_catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_contributions_result",
+            ondelete="RESTRICT",
+        ),
+    )
 
 
 class Tag(TimestampMixin, Base):

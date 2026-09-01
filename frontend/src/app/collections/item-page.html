@@ -230,6 +230,12 @@
               >
                 Unlink
               </button>
+              <a
+                [routerLink]="['/catalogue/contributions']"
+                [queryParams]="{ targetCatalogueItemId: reference.id }"
+                i18n="@@suggestCatalogueCorrectionAction"
+                >Suggest a correction</a
+              >
             }
           } @else if (!catalogueError()) {
             <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
@@ -330,6 +336,9 @@
                   }
                 </ul>
               }
+              <a routerLink="/catalogue/contributions" i18n="@@suggestMissingCatalogueAction"
+                >Catalogue entry missing? Suggest one</a
+              >
             }
           }
           @if (catalogueError()) {

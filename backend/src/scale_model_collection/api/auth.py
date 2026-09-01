@@ -88,6 +88,7 @@ class UserResponse(BaseModel):
     status: str
     default_collection_id: UUID
     default_collection_name: str
+    is_catalogue_reviewer: bool
 
 
 class CollectionResponse(BaseModel):
@@ -319,6 +320,7 @@ async def login(
         status=user.status,
         default_collection_id=collection.id,
         default_collection_name=collection.name,
+        is_catalogue_reviewer=user.is_catalogue_reviewer,
     )
 
 
@@ -383,6 +385,7 @@ async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
         status=auth.user.status,
         default_collection_id=collection.id,
         default_collection_name=collection.name,
+        is_catalogue_reviewer=auth.user.is_catalogue_reviewer,
     )
 
 

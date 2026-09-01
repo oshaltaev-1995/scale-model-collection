@@ -24,6 +24,7 @@ User
 ├── WishlistItem[]
 ├── ImportJob[]
 ├── ExportJob[]
+├── CatalogueContribution[]
 └── Session[]
 
 Global Catalogue (shared; no owner_id)
@@ -289,6 +290,32 @@ produce a candidate. Explicit link/unlink changes only the nullable Catalogue FK
 Its evidence fingerprint suppresses only the rejected evidence version; relevant evidence changes
 allow reconsideration. The composite Item/owner foreign key enforces tenant agreement. Dismissals
 are not exported and do not belong to global Catalogue provenance.
+
+## 6.5 Catalogue contributions (Platform P3.4)
+
+`CatalogueContribution` is an authenticated collector proposal, never a direct edit. It is either
+`missing_item`, with no target, or `correction`, with one required target CatalogueItem and a
+submission-time snapshot of every field proposed for change. States are `pending`, `approved`,
+`rejected`, and `withdrawn`. Only pending proposals can be withdrawn or reviewed; rejected and
+withdrawn proposals remain historical records.
+
+The proposed JSON is validated through type-specific schemas on submission and again on approval.
+Correction keys are allow-listed to basic Catalogue display metadata and optional alias creation;
+P3.4 does not clear fields or mutate Variant, ArticleAssignment, PriceEvidence,
+ProductionAssignment, source provenance, IDs, or audit fields. A correction snapshot is compared
+field by field under a locked transaction, so a newer canonical value produces an explicit stale
+conflict rather than being overwritten.
+
+Approval locks the contribution and is repeat-safe. Missing-item approval resolves ordinary
+Catalogue reference entities, checks exact duplicate identity without treating article as identity,
+creates through `CatalogueMutationService`, and records the resulting Item. Correction approval
+changes only proposed fields and records the target as its result. Submission/review audit events
+carry identifiers; the contribution itself retains evidence, before/proposed values, reviewer, time,
+and outcome. Approval never links or alters a `CollectionItem`.
+
+`User.is_catalogue_reviewer` is the narrow server-enforced P3.4 authorization primitive. It is not
+a general RBAC system and has no collector mutation endpoint. Reviewers cannot review their own
+proposals. Ordinary users can read only their own contribution history.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
@@ -837,11 +864,13 @@ Lock the immutable approved operation, verify it is not already applied, create 
 25. Wishlist fulfilment is mutually exclusive with dismissal and conversion creates at most one
     same-owner linked item under retry/concurrency; final item purge may clear the link but never the
     fulfilment timestamp or state.
+26. A Catalogue contribution is inert while pending; only a distinct authorized reviewer may apply
+    its typed, current-snapshot-valid proposal, and approval never changes personal Item linkage.
 
 ## 24. Remaining Domain Decisions
 
-P3.2a resolves ingestion staging and item-level provenance. Real adapters/data,
-matching/suggestions, contributions, public browsing, shared media, field-level authority, and merge
-policy remain later reviewed Phase 3 packages. Provider/topology and public-launch legal/privacy
-decisions remain in
+P3.2 and P3.3 resolve ingestion/provenance and matching; P3.4 resolves the first bounded collector
+proposal/review path. Public browsing, shared media, field-level authority beyond the allow-list,
+duplicate merge policy, and broader community moderation remain later reviewed Phase 3 packages.
+Provider/topology and public-launch legal/privacy decisions remain in
 `OPEN_QUESTIONS.md` and do not alter these invariants.

@@ -374,13 +374,14 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.4 — Catalogue contribution workflow. P3.1 Catalogue Foundation, the
-complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov historical-evidence
-extension, and P3.3 advisory matching are closed; see
+**Next execution package:** P3.5 — Catalogue duplicate detection and merge strategy. P3.1 Catalogue
+Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
+historical-evidence extension, P3.3 advisory matching, and P3.4 contributions are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
-`PLATFORM_P3_2C_SARATOV_CATALOGUE.md` and `PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
+`PLATFORM_P3_2C_SARATOV_CATALOGUE.md`, `PLATFORM_P3_3_CATALOGUE_MATCHING.md`, and
+`PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md`.
 
 ## Goal
 
@@ -469,19 +470,18 @@ Personal Collection search and all import/export independence remain unchanged. 
 
 ## P3.4 — Catalogue contribution workflow
 
-Users should be able to propose new catalogue entries or corrections.
+Status: **CLOSED**. Authenticated collectors can propose a missing CatalogueItem or a typed basic
+correction without receiving canonical write access. Pending proposals preserve evidence and, for
+corrections, submission-time current values. A distinct authorized reviewer approves or rejects;
+stale corrections conflict, approval is transactional/repeat-safe, and only allow-listed Catalogue
+fields pass through `CatalogueMutationService`. Rejection and withdrawal remain in user history.
 
-Initial workflow should favor safety over unrestricted mutation.
-
-Possible states:
-
-- draft;
-- submitted;
-- accepted;
-- rejected;
-- merged.
-
-Exact moderation flow should be coordinated with Phase 6.
+The narrow `is_catalogue_reviewer` capability is enforced server-side and does not create a general
+RBAC/admin platform. Likely duplicates warn without deciding identity; article alone remains unsafe.
+Approval never relinks a CollectionItem. The lightweight EN/RU contributor history and reviewer
+queue expose no ingestion or historical-evidence internals. Merge/delete, bulk edits, reputation,
+discussion, notifications, media, and broader community moderation remain deferred. See
+`PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md`.
 
 ## P3.5 — Duplicate detection and merge strategy
 

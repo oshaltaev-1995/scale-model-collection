@@ -374,13 +374,13 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.3 — matching, suggestions, and discovery. P3.1 Catalogue Foundation,
-the complete P3.2 ingestion/source-adapter layer, and the intentional P3.2c Saratov
-historical-evidence extension are closed; see
+**Next execution package:** P3.4 — Catalogue contribution workflow. P3.1 Catalogue Foundation, the
+complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov historical-evidence
+extension, and P3.3 advisory matching are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
-`PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
+`PLATFORM_P3_2C_SARATOV_CATALOGUE.md` and `PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
 
 ## Goal
 
@@ -455,11 +455,17 @@ disclosure, Report an Error, and rights-proven Catalogue media. See
 
 ## P3.3 — Matching, suggestions, and discovery
 
-Build explicit, reviewable Catalogue discovery and later link suggestions. Exact
-manufacturer/article/scale and exact Series/issue are likely high-confidence signals; aliases and
-text similarity are lower confidence. Approximate name similarity alone must never auto-link.
-Personal Collection search remains authoritative over personal fields. Public Catalogue browsing,
-if introduced here, uses a separate reference projection and never exposes private ownership data.
+Status: **CLOSED**. A dedicated deterministic service produces a bounded, explained `strong`,
+`possible`, or `weak` shortlist for an active unlinked physical Item. Exact Saratov A-number requires
+Saratov primary/production context; reused article codes remain ambiguous and article alone creates
+no candidate. No approximate or fuzzy matching is used and no suggestion mutates a link.
+
+Collectors explicitly confirm through the existing owner-scoped link operation, can unlink without
+changing personal facts, and can dismiss one Item/candidate pair durably. Dismissal fingerprints let
+materially changed evidence resurface without repeatedly nagging on unchanged evidence. The Item
+page adds a compact explanation-first review flow and a bounded manual Catalogue-search fallback.
+Personal Collection search and all import/export independence remain unchanged. See
+`PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
 
 ## P3.4 — Catalogue contribution workflow
 

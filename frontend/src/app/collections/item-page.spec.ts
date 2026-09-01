@@ -232,6 +232,11 @@ function makeApi(
   return {
     getItem: vi.fn(() => of(item)),
     getCatalogueItem: vi.fn(() => of(catalogueReference)),
+    getCatalogueSuggestions: vi.fn(() => of({ state: 'unlinked', suggestions: [] })),
+    dismissCatalogueSuggestion: vi.fn(() => of(undefined)),
+    searchCatalogueItems: vi.fn(() =>
+      of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 }),
+    ),
     setCatalogueLink: vi.fn(() => of({ ...item, catalogue_item_id: null })),
     listCollections: vi.fn(() => of([collectionSummary])),
     listCategories: vi.fn(() =>
@@ -660,6 +665,113 @@ describe('ItemPage collector view and edit modes', () => {
     expect(fixture.nativeElement.textContent).toContain('Catalogue');
     expect(fixture.nativeElement.textContent).toContain('Not linked');
     expect(api.getCatalogueItem).not.toHaveBeenCalled();
+    expect(api.getCatalogueSuggestions).toHaveBeenCalledWith(baseItem.id);
+  });
+
+  it('keeps matching advisory until the collector confirms and supports durable dismissal', async () => {
+    const suggestion = {
+      catalogue_item: {
+        id: catalogueReference.id,
+        manufacturer: 'DeAgostini',
+        brand: 'Москвич',
+        series: 'Автолегенды СССР',
+        scale: '1:43',
+        name: 'Москвич-407',
+        article_number: null,
+        issue_number: '1',
+        prototype_model: '407',
+        colour_name: 'Красный',
+        release_date: null,
+      },
+      strength: 'strong' as const,
+      ambiguous: false,
+      reasons: ['exact_series_issue' as const, 'scale_match' as const],
+    };
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const setCatalogueLink = vi.fn(() => of(linked));
+    const dismissCatalogueSuggestion = vi.fn(() => of(undefined));
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      getCatalogueSuggestions: vi.fn(() =>
+        of({ state: 'unlinked' as const, suggestions: [suggestion] }),
+      ),
+      setCatalogueLink,
+      dismissCatalogueSuggestion,
+    });
+
+    expect(fixture.nativeElement.textContent).toContain('Strong match');
+    expect(fixture.nativeElement.textContent).toContain('exact series and issue');
+    expect(editor(fixture).item()?.catalogue_item_id).toBeNull();
+    click(fixture, 'Not this model');
+    expect(dismissCatalogueSuggestion).toHaveBeenCalledWith(baseItem.id, catalogueReference.id);
+    expect(fixture.nativeElement.textContent).toContain('No reliable suggestions found.');
+
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    const { fixture: confirmFixture } = await render(baseItem, false, false, false, null, {
+      getCatalogueSuggestions: vi.fn(() =>
+        of({ state: 'unlinked' as const, suggestions: [suggestion] }),
+      ),
+      setCatalogueLink,
+    });
+    click(confirmFixture, 'Link reference');
+    expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, catalogueReference.id);
+    expect(editor(confirmFixture).item()?.catalogue_item_id).toBe(catalogueReference.id);
+    expect(editor(confirmFixture).item()?.colour).toBe('Deep red');
+  });
+
+  it('offers manual Catalogue search when deterministic evidence has no candidate', async () => {
+    const searchCatalogueItems = vi.fn(() =>
+      of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 }),
+    );
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      searchCatalogueItems,
+    });
+    const input = fixture.nativeElement.querySelector('#catalogue-search') as HTMLInputElement;
+    input.value = 'Москвич';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    click(fixture, 'Search');
+    expect(searchCatalogueItems).toHaveBeenCalledWith('Москвич');
+    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+  });
+
+  it('labels a possible ambiguous suggestion and keeps suggestion-load failure separate', async () => {
+    const possible = {
+      catalogue_item: {
+        id: catalogueReference.id,
+        manufacturer: 'DeAgostini',
+        brand: null,
+        series: null,
+        scale: '1:43',
+        name: 'Москвич-407',
+        article_number: 'С-СО-51Д',
+        issue_number: null,
+        prototype_model: '407',
+        colour_name: null,
+        release_date: null,
+      },
+      strength: 'possible' as const,
+      ambiguous: true,
+      reasons: ['article_match' as const, 'article_reused' as const],
+    };
+    const { fixture } = await render(baseItem, false, false, false, null, {
+      getCatalogueSuggestions: vi.fn(() =>
+        of({ state: 'unlinked' as const, suggestions: [possible] }),
+      ),
+    });
+    expect(fixture.nativeElement.textContent).toContain('Possible match');
+    expect(fixture.nativeElement.textContent).toContain('other candidates share this evidence');
+
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    const { fixture: errorFixture } = await render(baseItem, false, false, false, null, {
+      getCatalogueSuggestions: vi.fn(() =>
+        throwError(() => new Error('synthetic suggestions failure')),
+      ),
+    });
+    expect(errorFixture.nativeElement.textContent).toContain(
+      'Catalogue suggestions are unavailable.',
+    );
   });
 
   it('shows and unlinks a compact Catalogue reference without changing personal metadata', async () => {

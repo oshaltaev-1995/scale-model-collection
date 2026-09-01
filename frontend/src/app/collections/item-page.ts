@@ -19,6 +19,9 @@ import {
   CharacteristicDefinition,
   CharacteristicValue,
   CatalogueItemReference,
+  CatalogueMatchItem,
+  CatalogueMatchReason,
+  CatalogueMatchSuggestion,
   CollectionItem,
   CollectionSummary,
   CollectionService,
@@ -68,9 +71,13 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
   protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
+  protected readonly catalogueSuggestions = signal<CatalogueMatchSuggestion[]>([]);
+  protected readonly catalogueSearchResults = signal<CatalogueItemReference[]>([]);
   protected readonly catalogueLoading = signal(false);
+  protected readonly catalogueSearchLoading = signal(false);
   protected readonly catalogueError = signal('');
   protected readonly cataloguePending = signal(false);
+  protected catalogueSearchQuery = '';
   protected readonly draft = signal<EditorItem | null>(null);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
@@ -275,9 +282,25 @@ export class ItemPage implements OnInit, OnDestroy {
 
   private loadCatalogueReference(item: CollectionItem): void {
     this.catalogueReference.set(null);
+    this.catalogueSuggestions.set([]);
+    this.catalogueSearchResults.set([]);
     this.catalogueError.set('');
     if (!item.catalogue_item_id) {
-      this.catalogueLoading.set(false);
+      if (item.archived_at || item.deleted_at) {
+        this.catalogueLoading.set(false);
+        return;
+      }
+      this.catalogueLoading.set(true);
+      this.api
+        .getCatalogueSuggestions(item.id)
+        .pipe(finalize(() => this.catalogueLoading.set(false)))
+        .subscribe({
+          next: (response) => this.catalogueSuggestions.set(response.suggestions),
+          error: () =>
+            this.catalogueError.set(
+              $localize`:@@catalogueSuggestionsLoadError:Catalogue suggestions are unavailable.`,
+            ),
+        });
       return;
     }
     this.catalogueLoading.set(true);
@@ -303,6 +326,94 @@ export class ItemPage implements OnInit, OnDestroy {
     return `${identity}${number} — ${reference.name}`;
   }
 
+  protected catalogueMatchLabel(item: CatalogueMatchItem): string {
+    const identity = item.series ?? item.manufacturer;
+    const number = item.issue_number
+      ? ` #${item.issue_number}`
+      : item.article_number
+        ? ` ${item.article_number}`
+        : '';
+    return `${identity}${number} — ${item.name}`;
+  }
+
+  protected catalogueReasonLabel(reason: CatalogueMatchReason): string {
+    const labels: Record<CatalogueMatchReason, string> = {
+      exact_saratov_number: $localize`:@@catalogueReasonSaratovNumber:exact Saratov model number`,
+      manufacturer_match: $localize`:@@catalogueReasonManufacturer:manufacturer`,
+      manufacturer_history_match: $localize`:@@catalogueReasonManufacturerHistory:production history`,
+      exact_model_name: $localize`:@@catalogueReasonModelName:exact model name`,
+      prototype_model_match: $localize`:@@catalogueReasonPrototype:prototype model`,
+      alias_match: $localize`:@@catalogueReasonAlias:Catalogue alias`,
+      scale_match: $localize`:@@catalogueReasonScale:scale`,
+      series_match: $localize`:@@catalogueReasonSeries:series`,
+      brand_match: $localize`:@@catalogueReasonBrand:brand`,
+      issue_number_match: $localize`:@@catalogueReasonIssue:issue number`,
+      exact_series_issue: $localize`:@@catalogueReasonSeriesIssue:exact series and issue`,
+      article_match: $localize`:@@catalogueReasonArticle:article code`,
+      article_reused: $localize`:@@catalogueReasonArticleReused:reused article code`,
+    };
+    return labels[reason];
+  }
+
+  protected confirmCatalogue(catalogueItemId: string): void {
+    const current = this.item();
+    if (!current || this.cataloguePending()) return;
+    this.cataloguePending.set(true);
+    this.catalogueError.set('');
+    this.api
+      .setCatalogueLink(current.id, catalogueItemId)
+      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.item.set(updated);
+          this.draft.set(structuredClone(updated));
+          this.catalogueSuggestions.set([]);
+          this.catalogueSearchResults.set([]);
+          this.saved.set($localize`:@@catalogueLinked:Catalogue reference linked.`);
+          this.loadCatalogueReference(updated);
+        },
+        error: () =>
+          this.catalogueError.set(
+            $localize`:@@catalogueLinkError:Could not link the Catalogue reference.`,
+          ),
+      });
+  }
+
+  protected dismissCatalogueSuggestion(catalogueItemId: string): void {
+    const current = this.item();
+    if (!current || this.cataloguePending()) return;
+    this.cataloguePending.set(true);
+    this.catalogueError.set('');
+    this.api
+      .dismissCatalogueSuggestion(current.id, catalogueItemId)
+      .pipe(finalize(() => this.cataloguePending.set(false)))
+      .subscribe({
+        next: () =>
+          this.catalogueSuggestions.update((rows) =>
+            rows.filter((row) => row.catalogue_item.id !== catalogueItemId),
+          ),
+        error: () =>
+          this.catalogueError.set(
+            $localize`:@@catalogueDismissError:Could not dismiss this suggestion.`,
+          ),
+      });
+  }
+
+  protected searchCatalogue(): void {
+    const query = this.catalogueSearchQuery.trim();
+    if (!query || this.catalogueSearchLoading()) return;
+    this.catalogueSearchLoading.set(true);
+    this.catalogueError.set('');
+    this.api
+      .searchCatalogueItems(query)
+      .pipe(finalize(() => this.catalogueSearchLoading.set(false)))
+      .subscribe({
+        next: (response) => this.catalogueSearchResults.set(response.items),
+        error: () =>
+          this.catalogueError.set($localize`:@@catalogueSearchError:Catalogue search failed.`),
+      });
+  }
+
   protected unlinkCatalogue(): void {
     const current = this.item();
     if (!current || this.cataloguePending()) return;
@@ -317,6 +428,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.draft.set(structuredClone(updated));
           this.catalogueReference.set(null);
           this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
+          this.loadCatalogueReference(updated);
         },
         error: () =>
           this.catalogueError.set(

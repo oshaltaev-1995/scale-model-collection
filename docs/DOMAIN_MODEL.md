@@ -273,6 +273,23 @@ All evidence rows retain SourceRecord/fact provenance. Composite foreign keys en
 Variants and ArticleAssignments belong to the same Item. `CollectionItem.catalogue_item_id` remains
 nullable and independent of the entire evidence graph.
 
+## 6.4 Advisory Catalogue matching (Platform P3.3)
+
+P3.3 computes `CatalogueMatchCandidate` values on demand for an active, unlinked `CollectionItem`.
+Candidates are not persisted domain records and never mutate the Item. Their bounded strength
+vocabulary is `strong`, `possible`, and `weak`; reason codes state the exact structured evidence
+used. Equal-tier candidates remain explicitly ambiguous. There is no confidence probability,
+transliteration, approximate text distance, or automatic link.
+
+Exact Saratov A-number is strong only with compatible primary/production manufacturer context.
+Article is supporting evidence only: reused codes are marked as reused, and article alone cannot
+produce a candidate. Explicit link/unlink changes only the nullable Catalogue FK.
+
+`CatalogueMatchDismissal` is private owner state for exactly one CollectionItem/CatalogueItem pair.
+Its evidence fingerprint suppresses only the rejected evidence version; relevant evidence changes
+allow reconsideration. The composite Item/owner foreign key enforces tenant agreement. Dismissals
+are not exported and do not belong to global Catalogue provenance.
+
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
 These are independent dimensions:

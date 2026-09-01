@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from scale_model_collection.api.analytics import router as analytics_router
 from scale_model_collection.api.auth import router as auth_router
 from scale_model_collection.api.catalogue import router as catalogue_router
+from scale_model_collection.api.catalogue_matching import router as catalogue_matching_router
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
@@ -76,6 +77,7 @@ def create_app(
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(catalogue_router)
+    app.include_router(catalogue_matching_router)
     app.include_router(analytics_router)
     app.include_router(collections_router)
     app.include_router(history_router)

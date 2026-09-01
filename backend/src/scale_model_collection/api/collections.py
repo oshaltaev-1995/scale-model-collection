@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_matching import clear_catalogue_match_dismissal
 from scale_model_collection.collection_domain import next_collection_slug
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
@@ -1303,6 +1304,11 @@ async def set_item_catalogue_link(
             )
             if exists is None:
                 raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_422_UNPROCESSABLE_CONTENT)
+            await clear_catalogue_match_dismissal(
+                session,
+                item=item,
+                catalogue_item_id=payload.catalogue_item_id,
+            )
         item.catalogue_item_id = payload.catalogue_item_id
         audit(
             session,

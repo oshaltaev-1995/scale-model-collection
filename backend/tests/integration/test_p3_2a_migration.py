@@ -96,10 +96,10 @@ async def test_ingestion_foundation_migration_preserves_p3_1_and_round_trips() -
 
 
 @pytest.mark.integration
-async def test_fresh_base_upgrades_to_single_p3_2a_head() -> None:
+async def test_fresh_base_upgrades_to_single_current_head() -> None:
     async with _migration_database() as database_url:
         upgraded = await _alembic(database_url, "upgrade", "head")
         assert upgraded.returncode == 0, upgraded.stderr
         heads = await _alembic(database_url, "heads")
         assert heads.returncode == 0
-        assert "20260901_0016 (head)" in heads.stdout
+        assert "20260902_0017 (head)" in heads.stdout

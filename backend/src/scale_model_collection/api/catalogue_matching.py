@@ -1,0 +1,146 @@
+"""Owner-scoped advisory Catalogue matching API."""
+
+from datetime import date
+from typing import Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Request, Response, status
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+
+from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_matching import (
+    MatchReason,
+    MatchStrength,
+    catalogue_matches_for_item,
+    dismiss_catalogue_match,
+)
+from scale_model_collection.models import CollectionItem
+
+router = APIRouter(prefix="/api/v1/items", tags=["catalogue-matching"])
+
+
+class CatalogueMatchItemResponse(BaseModel):
+    id: UUID
+    manufacturer: str
+    brand: str | None
+    series: str | None
+    scale: str | None
+    name: str
+    article_number: str | None
+    issue_number: str | None
+    prototype_model: str | None
+    colour_name: str | None
+    release_date: date | None
+
+
+class CatalogueMatchSuggestionResponse(BaseModel):
+    catalogue_item: CatalogueMatchItemResponse
+    strength: MatchStrength
+    ambiguous: bool
+    reasons: list[MatchReason] = Field(default_factory=list)
+
+
+class CatalogueMatchResponse(BaseModel):
+    state: Literal["unlinked", "linked", "archived"]
+    suggestions: list[CatalogueMatchSuggestionResponse] = Field(default_factory=list)
+
+
+async def _owned_item(
+    session: DBSession,
+    *,
+    owner_user_id: UUID,
+    item_id: UUID,
+    lock: bool = False,
+) -> CollectionItem:
+    statement = select(CollectionItem).where(
+        CollectionItem.id == item_id,
+        CollectionItem.owner_user_id == owner_user_id,
+        CollectionItem.deleted_at.is_(None),
+    )
+    if lock:
+        statement = statement.with_for_update()
+    item = await session.scalar(statement)
+    if item is None:
+        raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return item
+
+
+@router.get("/{item_id}/catalogue-suggestions", response_model=CatalogueMatchResponse)
+async def get_catalogue_suggestions(
+    item_id: UUID,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueMatchResponse:
+    item = await _owned_item(session, owner_user_id=auth.user.id, item_id=item_id)
+    if item.catalogue_item_id is not None:
+        return CatalogueMatchResponse(state="linked")
+    if item.archived_at is not None:
+        return CatalogueMatchResponse(state="archived")
+    matches = await catalogue_matches_for_item(session, item=item)
+    return CatalogueMatchResponse(
+        state="unlinked",
+        suggestions=[
+            CatalogueMatchSuggestionResponse(
+                catalogue_item=CatalogueMatchItemResponse(
+                    id=match.catalogue_item.id,
+                    manufacturer=match.manufacturer.name,
+                    brand=match.brand.name if match.brand else None,
+                    series=match.series.name if match.series else None,
+                    scale=match.scale.display_name if match.scale else None,
+                    name=match.catalogue_item.name,
+                    article_number=match.catalogue_item.article_number,
+                    issue_number=match.catalogue_item.issue_number,
+                    prototype_model=match.catalogue_item.prototype_model,
+                    colour_name=match.catalogue_item.colour_name,
+                    release_date=match.catalogue_item.release_date,
+                ),
+                strength=match.strength,
+                ambiguous=match.ambiguous,
+                reasons=list(match.reasons),
+            )
+            for match in matches
+        ],
+    )
+
+
+@router.put(
+    "/{item_id}/catalogue-suggestions/{catalogue_item_id}/dismiss",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def dismiss_catalogue_suggestion(
+    item_id: UUID,
+    catalogue_item_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> Response:
+    async with session.begin():
+        item = await _owned_item(
+            session,
+            owner_user_id=auth.user.id,
+            item_id=item_id,
+            lock=True,
+        )
+        if item.catalogue_item_id is not None or item.archived_at is not None:
+            raise auth_error("CATALOGUE_MATCH_NOT_AVAILABLE", status.HTTP_409_CONFLICT)
+        try:
+            await dismiss_catalogue_match(
+                session,
+                item=item,
+                catalogue_item_id=catalogue_item_id,
+            )
+        except ValueError as exc:
+            raise auth_error(
+                "CATALOGUE_MATCH_NOT_AVAILABLE", status.HTTP_422_UNPROCESSABLE_CONTENT
+            ) from exc
+        audit(
+            session,
+            action="item.catalogue_suggestion_dismissed",
+            target_user_id=auth.user.id,
+            resource_type="collection_item",
+            resource_id=item.id,
+            request_id=getattr(request.state, "request_id", None),
+            actor_user_id=auth.user.id,
+        )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

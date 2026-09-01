@@ -1185,6 +1185,47 @@ class CollectionItem(TimestampMixin, Base):
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class CatalogueMatchDismissal(TimestampMixin, Base):
+    __tablename__ = "catalogue_match_dismissals"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            name="fk_catalogue_match_dismissals_item_owner",
+            ondelete="CASCADE",
+        ),
+        UniqueConstraint(
+            "collection_item_id",
+            "catalogue_item_id",
+            name="uq_catalogue_match_dismissals_item_candidate",
+        ),
+        CheckConstraint(
+            "octet_length(candidate_sha256) = 32",
+            name="ck_catalogue_match_dismissals_candidate_sha256",
+        ),
+        Index(
+            "ix_catalogue_match_dismissals_owner_item",
+            "owner_user_id",
+            "collection_item_id",
+        ),
+        Index("ix_catalogue_match_dismissals_candidate", "catalogue_item_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_match_dismissals_candidate",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    candidate_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+
+
 class Tag(TimestampMixin, Base):
     __tablename__ = "tags"
     __table_args__ = (

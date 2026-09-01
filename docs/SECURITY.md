@@ -115,6 +115,14 @@ runtime. Specialist references contribute bounded factual URLs/claims only; copi
 text, commercial descriptions, and media are not persisted. Conflict records cannot be approved as
 creates, and the source is permanently incomplete, so it cannot imply deletion.
 
+P3.3 suggestion reads resolve the physical Item with both Item ID and authenticated owner ID;
+foreign IDs receive the normal non-disclosing not-found response. Link, unlink, and dismissal are
+unsafe session-authenticated operations under the existing CSRF and exact-origin controls. The
+database repeats ownership enforcement for dismissals through the composite Item/owner foreign key.
+Suggestions expose only global Catalogue display facts, strength/ambiguity, and allowlisted reason
+codes—never private Item evidence, global provenance payloads, or the internal ordering weight.
+Dismissal audit records contain resource IDs but no personal matching fields.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

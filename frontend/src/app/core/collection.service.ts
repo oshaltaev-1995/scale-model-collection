@@ -103,6 +103,55 @@ export interface CatalogueItemReference {
   aliases: string[];
 }
 
+export type CatalogueMatchStrength = 'strong' | 'possible' | 'weak';
+export type CatalogueMatchReason =
+  | 'exact_saratov_number'
+  | 'manufacturer_match'
+  | 'manufacturer_history_match'
+  | 'exact_model_name'
+  | 'prototype_model_match'
+  | 'alias_match'
+  | 'scale_match'
+  | 'series_match'
+  | 'brand_match'
+  | 'issue_number_match'
+  | 'exact_series_issue'
+  | 'article_match'
+  | 'article_reused';
+
+export interface CatalogueMatchItem {
+  id: string;
+  manufacturer: string;
+  brand: string | null;
+  series: string | null;
+  scale: string | null;
+  name: string;
+  article_number: string | null;
+  issue_number: string | null;
+  prototype_model: string | null;
+  colour_name: string | null;
+  release_date: string | null;
+}
+
+export interface CatalogueMatchSuggestion {
+  catalogue_item: CatalogueMatchItem;
+  strength: CatalogueMatchStrength;
+  ambiguous: boolean;
+  reasons: CatalogueMatchReason[];
+}
+
+export interface CatalogueMatchResponse {
+  state: 'unlinked' | 'linked' | 'archived';
+  suggestions: CatalogueMatchSuggestion[];
+}
+
+export interface CatalogueItemPage {
+  items: CatalogueItemReference[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
 export type PhotoType =
   | 'general'
   | 'front'
@@ -487,6 +536,25 @@ export class CollectionService {
   setCatalogueLink(id: string, catalogueItemId: string | null): Observable<CollectionItem> {
     return this.http.put<CollectionItem>(`${this.apiBase}/items/${id}/catalogue-link`, {
       catalogue_item_id: catalogueItemId,
+    });
+  }
+
+  getCatalogueSuggestions(id: string): Observable<CatalogueMatchResponse> {
+    return this.http.get<CatalogueMatchResponse>(
+      `${this.apiBase}/items/${id}/catalogue-suggestions`,
+    );
+  }
+
+  dismissCatalogueSuggestion(id: string, catalogueItemId: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiBase}/items/${id}/catalogue-suggestions/${catalogueItemId}/dismiss`,
+      {},
+    );
+  }
+
+  searchCatalogueItems(query: string, pageSize = 8): Observable<CatalogueItemPage> {
+    return this.http.get<CatalogueItemPage>(`${this.apiBase}/catalogue/items`, {
+      params: new HttpParams().set('q', query).set('page_size', pageSize),
     });
   }
 

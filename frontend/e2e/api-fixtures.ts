@@ -18,6 +18,9 @@ export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   await page.route('**/api/v1/items/*/tags', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
+  await page.route('**/api/v1/items/*/catalogue-suggestions', (route) =>
+    route.fulfill(json({ state: 'unlinked', suggestions: [] })),
+  );
 }
 
 /** Small complete workspace used only by the bounded P2.13 viewport/keyboard/axe smoke. */
@@ -210,6 +213,9 @@ export async function mockP213Workspace(page: Page): Promise<void> {
   );
   await page.route(`**/api/v1/items/${p213ItemId}/acquisition`, (route) =>
     route.fulfill(json(null)),
+  );
+  await page.route(`**/api/v1/items/${p213ItemId}/catalogue-suggestions`, (route) =>
+    route.fulfill(json({ state: 'unlinked', suggestions: [] })),
   );
   await page.route(`**/api/v1/items/${p213ItemId}`, (route) => route.fulfill(json(item)));
 }

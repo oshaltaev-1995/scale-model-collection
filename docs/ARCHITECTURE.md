@@ -173,6 +173,20 @@ which excludes all Collection acquisition, seller, valuation, condition, restora
 notes. Incomplete-source semantics prohibit absence deletion. See
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
 
+### Advisory Catalogue matching
+
+P3.3 adds an owner-scoped read service over the existing relational Catalogue rather than a search
+index or background normalization subsystem. It loads the bounded current Catalogue graph, applies
+documented exact rules, emits structured reasons and a deterministic shortlist, and never writes a
+link. Routes only resolve ownership and serialize the domain result. The existing Catalogue link
+command remains the explicit, repeat-safe mutation and changes only the nullable FK.
+
+Only pair-specific dismissals are persisted. Their evidence digest makes unchanged rejections
+durable while allowing changed Item/Catalogue facts to be reconsidered. The item-detail frontend
+uses this API and the existing Catalogue search endpoint; no provenance/staging internals or private
+ownership data cross the projection boundary. Import/export and personal search do not invoke the
+matcher. See `PLATFORM_P3_3_CATALOGUE_MATCHING.md`.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

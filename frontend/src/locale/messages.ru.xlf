@@ -1019,6 +1019,34 @@
       <trans-unit id="catalogueReferenceLoadError" datatype="html"><source>Catalogue reference is unavailable.</source><target state="final">Ссылка на каталог недоступна.</target></trans-unit>
       <trans-unit id="catalogueUnlinked" datatype="html"><source>Catalogue reference unlinked.</source><target state="final">Ссылка на каталог удалена.</target></trans-unit>
       <trans-unit id="catalogueUnlinkError" datatype="html"><source>Could not unlink the Catalogue reference.</source><target state="final">Не удалось отвязать ссылку на каталог.</target></trans-unit>
+      <trans-unit id="catalogueSuggestionsLoadError" datatype="html"><source>Catalogue suggestions are unavailable.</source><target state="final">Предложения каталога недоступны.</target></trans-unit>
+      <trans-unit id="catalogueReasonSaratovNumber" datatype="html"><source>exact Saratov model number</source><target state="final">точный номер саратовской модели</target></trans-unit>
+      <trans-unit id="catalogueReasonManufacturer" datatype="html"><source>manufacturer</source><target state="final">производитель</target></trans-unit>
+      <trans-unit id="catalogueReasonManufacturerHistory" datatype="html"><source>production history</source><target state="final">история производства</target></trans-unit>
+      <trans-unit id="catalogueReasonModelName" datatype="html"><source>exact model name</source><target state="final">точное название модели</target></trans-unit>
+      <trans-unit id="catalogueReasonPrototype" datatype="html"><source>prototype model</source><target state="final">модель прототипа</target></trans-unit>
+      <trans-unit id="catalogueReasonAlias" datatype="html"><source>Catalogue alias</source><target state="final">вариант названия в каталоге</target></trans-unit>
+      <trans-unit id="catalogueReasonScale" datatype="html"><source>scale</source><target state="final">масштаб</target></trans-unit>
+      <trans-unit id="catalogueReasonSeries" datatype="html"><source>series</source><target state="final">серия</target></trans-unit>
+      <trans-unit id="catalogueReasonBrand" datatype="html"><source>brand</source><target state="final">марка</target></trans-unit>
+      <trans-unit id="catalogueReasonIssue" datatype="html"><source>issue number</source><target state="final">номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueReasonSeriesIssue" datatype="html"><source>exact series and issue</source><target state="final">точная серия и номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueReasonArticle" datatype="html"><source>article code</source><target state="final">артикул</target></trans-unit>
+      <trans-unit id="catalogueReasonArticleReused" datatype="html"><source>reused article code</source><target state="final">повторно используемый артикул</target></trans-unit>
+      <trans-unit id="catalogueLinked" datatype="html"><source>Catalogue reference linked.</source><target state="final">Ссылка на каталог добавлена.</target></trans-unit>
+      <trans-unit id="catalogueLinkError" datatype="html"><source>Could not link the Catalogue reference.</source><target state="final">Не удалось связать предмет с каталогом.</target></trans-unit>
+      <trans-unit id="catalogueDismissError" datatype="html"><source>Could not dismiss this suggestion.</source><target state="final">Не удалось отклонить это предложение.</target></trans-unit>
+      <trans-unit id="catalogueSearchError" datatype="html"><source>Catalogue search failed.</source><target state="final">Не удалось выполнить поиск по каталогу.</target></trans-unit>
+      <trans-unit id="catalogueSuggestionGuidance" datatype="html"><source> Review a possible global reference. Linking never replaces your personal details. </source><target state="final"> Проверьте возможную запись общего каталога. Связывание не заменяет ваши личные данные. </target></trans-unit>
+      <trans-unit id="catalogueStrengthStrong" datatype="html"><source>Strong match</source><target state="final">Сильное совпадение</target></trans-unit>
+      <trans-unit id="catalogueStrengthPossible" datatype="html"><source>Possible match</source><target state="final">Возможное совпадение</target></trans-unit>
+      <trans-unit id="catalogueStrengthWeak" datatype="html"><source>Weak match</source><target state="final">Слабое совпадение</target></trans-unit>
+      <trans-unit id="catalogueAmbiguous" datatype="html"><source>other candidates share this evidence</source><target state="final">есть другие кандидаты с теми же признаками</target></trans-unit>
+      <trans-unit id="catalogueConfirmAction" datatype="html"><source> Link reference </source><target state="final"> Связать с каталогом </target></trans-unit>
+      <trans-unit id="catalogueDismissAction" datatype="html"><source> Not this model </source><target state="final"> Это не та модель </target></trans-unit>
+      <trans-unit id="catalogueNoSuggestions" datatype="html"><source>No reliable suggestions found.</source><target state="final">Надёжных предложений не найдено.</target></trans-unit>
+      <trans-unit id="catalogueManualSearchLabel" datatype="html"><source>Search Catalogue manually</source><target state="final">Найти в каталоге вручную</target></trans-unit>
+      <trans-unit id="catalogueManualSearchPlaceholder" datatype="html"><source>Model, article or alias</source><target state="final">Модель, артикул или вариант названия</target></trans-unit>
     </body>
   </file>
 </xliff>

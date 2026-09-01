@@ -184,6 +184,37 @@ async function mockWorkspace(
       }),
     }),
   );
+  await page.route(`**/api/v1/items/${itemId}/catalogue-suggestions`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        state: currentItem.catalogue_item_id ? 'linked' : 'unlinked',
+        suggestions: currentItem.catalogue_item_id
+          ? []
+          : [
+              {
+                catalogue_item: {
+                  id: 'catalogue-p3-1',
+                  manufacturer: 'DeAgostini',
+                  brand: 'Москвич',
+                  series: 'Автолегенды СССР',
+                  scale: '1:43',
+                  name: 'Москвич-407',
+                  article_number: null,
+                  issue_number: '1',
+                  prototype_model: '407',
+                  colour_name: 'Красный',
+                  release_date: null,
+                },
+                strength: 'strong',
+                ambiguous: false,
+                reasons: ['exact_series_issue', 'scale_match'],
+              },
+            ],
+      }),
+    }),
+  );
   await page.route(`**/api/v1/items/${itemId}/catalogue-link`, async (route) => {
     currentItem = {
       ...currentItem,
@@ -360,6 +391,25 @@ test('P3.1 linked Catalogue reference unlinks by keyboard without changing the I
   await expectNoHorizontalOverflow(page);
   await page.setViewportSize({ width: 412, height: 915 });
   await expectNoHorizontalOverflow(page);
+});
+
+test('P3.3 suggestion requires confirmation and unlink preserves the physical Item', async ({
+  page,
+}) => {
+  await mockWorkspace(page);
+  await page.goto(`${englishOrigin}/items/${itemId}`);
+
+  await expect(page.getByText('Strong match')).toBeVisible();
+  await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
+  await page.getByRole('button', { name: 'Link reference' }).click();
+  await expect(page.getByRole('button', { name: 'Unlink' })).toBeVisible();
+  await expect(page.getByText('Catalogue reference linked.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Unlink' }).click();
+  await expect(page.getByText('Not linked')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quick captured model' })).toBeVisible();
+  await expect(page.getByText('Strong match')).toBeVisible();
 });
 
 test('P3.1 Catalogue reference is localized in Russian while catalogue data stays unchanged', async ({

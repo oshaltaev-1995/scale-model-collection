@@ -233,6 +233,104 @@
             }
           } @else if (!catalogueError()) {
             <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
+            @if (!current.archived_at && !current.deleted_at) {
+              @if (catalogueSuggestions().length) {
+                <p class="catalogue-guidance" i18n="@@catalogueSuggestionGuidance">
+                  Review a possible global reference. Linking never replaces your personal details.
+                </p>
+                <ul class="catalogue-candidates">
+                  @for (suggestion of catalogueSuggestions(); track suggestion.catalogue_item.id) {
+                    <li>
+                      <strong>{{ catalogueMatchLabel(suggestion.catalogue_item) }}</strong>
+                      <span class="catalogue-evidence">
+                        @if (suggestion.strength === 'strong') {
+                          <span i18n="@@catalogueStrengthStrong">Strong match</span>
+                        } @else if (suggestion.strength === 'possible') {
+                          <span i18n="@@catalogueStrengthPossible">Possible match</span>
+                        } @else {
+                          <span i18n="@@catalogueStrengthWeak">Weak match</span>
+                        }
+                        @if (suggestion.ambiguous) {
+                          ·
+                          <span i18n="@@catalogueAmbiguous"
+                            >other candidates share this evidence</span
+                          >
+                        }
+                      </span>
+                      <span class="catalogue-reasons">
+                        @for (reason of suggestion.reasons; track reason; let last = $last) {
+                          {{ catalogueReasonLabel(reason) }}
+                          @if (!last) {
+                            ,
+                          }
+                        }
+                      </span>
+                      <span class="catalogue-actions">
+                        <button
+                          type="button"
+                          (click)="confirmCatalogue(suggestion.catalogue_item.id)"
+                          [disabled]="cataloguePending()"
+                          i18n="@@catalogueConfirmAction"
+                        >
+                          Link reference
+                        </button>
+                        <button
+                          type="button"
+                          class="secondary"
+                          (click)="dismissCatalogueSuggestion(suggestion.catalogue_item.id)"
+                          [disabled]="cataloguePending()"
+                          i18n="@@catalogueDismissAction"
+                        >
+                          Not this model
+                        </button>
+                      </span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
+              }
+              <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
+                <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
+                  >Search Catalogue manually</label
+                >
+                <span class="catalogue-search-row">
+                  <input
+                    id="catalogue-search"
+                    name="catalogueSearch"
+                    [(ngModel)]="catalogueSearchQuery"
+                    type="search"
+                    maxlength="200"
+                    i18n-placeholder="@@catalogueManualSearchPlaceholder"
+                    placeholder="Model, article or alias"
+                  />
+                  <button
+                    type="submit"
+                    [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
+                    i18n="@@searchAction"
+                  >
+                    Search
+                  </button>
+                </span>
+              </form>
+              @if (catalogueSearchResults().length) {
+                <ul class="catalogue-candidates catalogue-search-results">
+                  @for (result of catalogueSearchResults(); track result.id) {
+                    <li>
+                      <strong>{{ catalogueReferenceLabel(result) }}</strong>
+                      <button
+                        type="button"
+                        (click)="confirmCatalogue(result.id)"
+                        [disabled]="cataloguePending()"
+                        i18n="@@catalogueConfirmAction"
+                      >
+                        Link reference
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            }
           }
           @if (catalogueError()) {
             <p class="inline-error" role="alert">{{ catalogueError() }}</p>

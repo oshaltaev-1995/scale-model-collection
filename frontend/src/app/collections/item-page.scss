@@ -888,12 +888,51 @@ app-item-page {
   }
 
   .catalogue-reference {
+    display: grid;
+    gap: 0.65rem;
     margin-block: 1rem;
   }
 
   .catalogue-reference h2 {
-    margin-block: 0 0.4rem;
+    margin: 0;
     font-size: 1rem;
+  }
+  .catalogue-guidance,
+  .catalogue-reference p {
+    margin: 0;
+  }
+  .catalogue-candidates {
+    display: grid;
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .catalogue-candidates li {
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: 0.65rem;
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.75rem;
+  }
+  .catalogue-evidence,
+  .catalogue-reasons {
+    color: var(--smc-muted);
+    font-size: 0.85rem;
+  }
+  .catalogue-actions,
+  .catalogue-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .catalogue-search {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .catalogue-search-row input {
+    flex: 1 1 14rem;
   }
   .item-tags h2 {
     font-size: 0.85rem;

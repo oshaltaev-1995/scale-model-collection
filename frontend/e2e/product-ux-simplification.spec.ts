@@ -401,6 +401,14 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
     const url = new URL(route.request().url());
     const id = url.pathname.split('/')[4];
     const nested = url.pathname.split('/')[5];
+    if (nested === 'catalogue-suggestions') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ state: 'unlinked', suggestions: [] }),
+      });
+      return;
+    }
     if (nested === 'characteristics') {
       await route.fulfill({
         status: 200,

@@ -165,6 +165,28 @@ describe('CollectionService', () => {
     const unlinked = http.expectOne('/api/v1/items/item-a/catalogue-link');
     expect(unlinked.request.body).toEqual({ catalogue_item_id: null });
     unlinked.flush({});
+
+    service.getCatalogueSuggestions('item-a').subscribe();
+    const suggestions = http.expectOne('/api/v1/items/item-a/catalogue-suggestions');
+    expect(suggestions.request.method).toBe('GET');
+    suggestions.flush({ state: 'unlinked', suggestions: [] });
+
+    service.dismissCatalogueSuggestion('item-a', 'catalogue-a').subscribe();
+    const dismissed = http.expectOne(
+      '/api/v1/items/item-a/catalogue-suggestions/catalogue-a/dismiss',
+    );
+    expect(dismissed.request.method).toBe('PUT');
+    dismissed.flush(null);
+
+    service.searchCatalogueItems('A11').subscribe();
+    const search = http.expectOne(
+      (request) =>
+        request.url === '/api/v1/catalogue/items' &&
+        request.params.get('q') === 'A11' &&
+        request.params.get('page_size') === '8',
+    );
+    expect(search.request.method).toBe('GET');
+    search.flush({ items: [], page: 1, page_size: 8, total: 0 });
   });
 
   it('uses append, correction, and explicit void endpoints for valuations', () => {

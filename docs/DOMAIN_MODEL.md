@@ -33,6 +33,10 @@ Global Catalogue (shared; no owner_id)
 ├── CatalogueScale[]
 ├── CatalogueItem[]
 │   ├── CatalogueAlias[]
+│   ├── CatalogueVariant[]
+│   ├── CatalogueArticleAssignment[] -> CatalogueArticleCode
+│   ├── CataloguePriceEvidence[]
+│   ├── CatalogueProductionAssignment[] -> CatalogueManufacturer
 │   └── CatalogueItemSourceLink[]
 └── CatalogueSource[]
     └── CatalogueIngestionBatch[]
@@ -243,6 +247,31 @@ One CatalogueItem may have links from many sources, while a `(source_id, source_
 cannot silently move to another item. Review binds the candidate hash and apply changes one record
 per transaction. Missing or null source fields never clear canonical facts. Absence from a complete
 snapshot is derived only; absence, partial ingestion, and failure never delete, unlink, or clear.
+
+## 6.3 Catalogue historical evidence (Platform P3.2c)
+
+`CatalogueVariant` is a documented factory execution of one CatalogueItem without its own base
+Catalogue identity. Its bounded execution type is general and does not make every decoration a
+Variant. A dedicated documented model number remains a base Item; shade, wear, repair, restoration,
+and specimen condition remain CollectionItem facts.
+
+`CatalogueArticleCode` is unique within a namespace after Unicode trim/NFKC/casefold normalization;
+display script and punctuation are preserved without transliteration. `CatalogueArticleAssignment`
+is many-to-many evidence between a code and Item/Item-local Variant. It permits relative sequence
+without exact dates. Article alone is never CatalogueItem identity.
+
+`CataloguePriceEvidence` stores a positive exact Decimal, three-letter currency including historical
+`SUR`, raw display text, optional Item-local Variant/ArticleAssignment, historical period, and
+source fact. It is not a canonical Item price and is never inferred from article.
+
+`CatalogueProductionAssignment` relates an Item/Item-local Variant to a real manufacturer using
+`designed_by`, `tooling_owner`, `produced_by`, `assembled_by`, or `other`, with optional order/period.
+The required `CatalogueItem.manufacturer_id` remains a primary/reference display manufacturer, not
+an exhaustive immutable history. Series remains manufacturer-scoped and is not a Saratov umbrella.
+
+All evidence rows retain SourceRecord/fact provenance. Composite foreign keys ensure referenced
+Variants and ArticleAssignments belong to the same Item. `CollectionItem.catalogue_item_id` remains
+nullable and independent of the entire evidence graph.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 

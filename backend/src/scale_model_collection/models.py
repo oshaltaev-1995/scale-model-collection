@@ -473,6 +473,322 @@ class CatalogueAlias(Base):
     )
 
 
+class CatalogueVariant(TimestampMixin, Base):
+    __tablename__ = "catalogue_variants"
+    __table_args__ = (
+        UniqueConstraint("id", "catalogue_item_id", name="uq_catalogue_variants_id_item"),
+        UniqueConstraint(
+            "source_record_id",
+            "source_fact_key",
+            name="uq_catalogue_variants_source_fact",
+        ),
+        CheckConstraint(
+            "execution_type IN ('decoration', 'packaging', 'material', 'bundle', "
+            "'transitional', 'other')",
+            name="ck_catalogue_variants_execution_type",
+        ),
+        CheckConstraint(
+            "(designation IS NULL AND normalized_designation IS NULL) OR "
+            "(designation IS NOT NULL AND char_length(btrim(designation)) > 0 AND "
+            "normalized_designation IS NOT NULL AND "
+            "char_length(btrim(normalized_designation)) > 0)",
+            name="ck_catalogue_variants_designation_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(source_fact_key)) > 0",
+            name="ck_catalogue_variants_source_fact_key",
+        ),
+        Index("ix_catalogue_variants_item", "catalogue_item_id"),
+        Index("ix_catalogue_variants_source_record", "source_record_id"),
+        Index(
+            "uq_catalogue_variants_item_designation_type",
+            "catalogue_item_id",
+            "normalized_designation",
+            "execution_type",
+            unique=True,
+            postgresql_where=text("normalized_designation IS NOT NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", name="fk_catalogue_variants_item", ondelete="CASCADE"),
+        nullable=False,
+    )
+    designation: Mapped[str | None] = mapped_column(String(240))
+    normalized_designation: Mapped[str | None] = mapped_column(String(500))
+    execution_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    source_record_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_source_records.id",
+            name="fk_catalogue_variants_source_record",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueArticleCode(TimestampMixin, Base):
+    __tablename__ = "catalogue_article_codes"
+    __table_args__ = (
+        UniqueConstraint(
+            "namespace_key", "normalized_code", name="uq_catalogue_article_codes_namespace_code"
+        ),
+        CheckConstraint(
+            "namespace_key ~ '^[a-z0-9][a-z0-9._-]{0,119}$'",
+            name="ck_catalogue_article_codes_namespace_key",
+        ),
+        CheckConstraint(
+            "char_length(btrim(display_code)) > 0",
+            name="ck_catalogue_article_codes_display_code",
+        ),
+        CheckConstraint(
+            "char_length(btrim(normalized_code)) > 0",
+            name="ck_catalogue_article_codes_normalized_code",
+        ),
+        Index("ix_catalogue_article_codes_normalized", "normalized_code"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    namespace_key: Mapped[str] = mapped_column(String(120), nullable=False)
+    display_code: Mapped[str] = mapped_column(String(100), nullable=False)
+    normalized_code: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueArticleAssignment(TimestampMixin, Base):
+    __tablename__ = "catalogue_article_assignments"
+    __table_args__ = (
+        UniqueConstraint(
+            "id", "catalogue_item_id", name="uq_catalogue_article_assignments_id_item"
+        ),
+        UniqueConstraint(
+            "source_record_id",
+            "source_fact_key",
+            name="uq_catalogue_article_assignments_source_fact",
+        ),
+        ForeignKeyConstraint(
+            ["catalogue_variant_id", "catalogue_item_id"],
+            ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
+            name="fk_catalogue_article_assignments_variant_item",
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "sequence_ordinal IS NULL OR sequence_ordinal > 0",
+            name="ck_catalogue_article_assignments_sequence",
+        ),
+        CheckConstraint(
+            "period_end IS NULL OR period_start IS NULL OR period_end >= period_start",
+            name="ck_catalogue_article_assignments_period_bounds",
+        ),
+        CheckConstraint(
+            _historical_date_shape("period", optional=True),
+            name="ck_catalogue_article_assignments_period_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(source_fact_key)) > 0",
+            name="ck_catalogue_article_assignments_source_fact_key",
+        ),
+        Index("ix_catalogue_article_assignments_item", "catalogue_item_id"),
+        Index("ix_catalogue_article_assignments_variant", "catalogue_variant_id"),
+        Index("ix_catalogue_article_assignments_code", "article_code_id"),
+        Index("ix_catalogue_article_assignments_source_record", "source_record_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    article_code_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_article_codes.id",
+            name="fk_catalogue_article_assignments_code",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_article_assignments_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    catalogue_variant_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    sequence_ordinal: Mapped[int | None] = mapped_column(Integer)
+    period_start: Mapped[date | None] = mapped_column(Date)
+    period_end: Mapped[date | None] = mapped_column(Date)
+    period_precision: Mapped[str | None] = mapped_column(String(20))
+    period_display_text: Mapped[str | None] = mapped_column(String(160))
+    source_record_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_source_records.id",
+            name="fk_catalogue_article_assignments_source_record",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CataloguePriceEvidence(TimestampMixin, Base):
+    __tablename__ = "catalogue_price_evidence"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_record_id",
+            "source_fact_key",
+            name="uq_catalogue_price_evidence_source_fact",
+        ),
+        ForeignKeyConstraint(
+            ["catalogue_variant_id", "catalogue_item_id"],
+            ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
+            name="fk_catalogue_price_evidence_variant_item",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["article_assignment_id", "catalogue_item_id"],
+            ["catalogue_article_assignments.id", "catalogue_article_assignments.catalogue_item_id"],
+            name="fk_catalogue_price_evidence_assignment_item",
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("amount > 0", name="ck_catalogue_price_evidence_amount"),
+        CheckConstraint(
+            "currency_code ~ '^[A-Z]{3}$'", name="ck_catalogue_price_evidence_currency"
+        ),
+        CheckConstraint(
+            "char_length(btrim(raw_price_text)) > 0",
+            name="ck_catalogue_price_evidence_raw_text",
+        ),
+        CheckConstraint(
+            "period_end IS NULL OR period_start IS NULL OR period_end >= period_start",
+            name="ck_catalogue_price_evidence_period_bounds",
+        ),
+        CheckConstraint(
+            _historical_date_shape("period", optional=True),
+            name="ck_catalogue_price_evidence_period_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(source_fact_key)) > 0",
+            name="ck_catalogue_price_evidence_source_fact_key",
+        ),
+        Index("ix_catalogue_price_evidence_item", "catalogue_item_id"),
+        Index("ix_catalogue_price_evidence_variant", "catalogue_variant_id"),
+        Index("ix_catalogue_price_evidence_assignment", "article_assignment_id"),
+        Index("ix_catalogue_price_evidence_source_record", "source_record_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_price_evidence_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    catalogue_variant_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    article_assignment_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    amount: Mapped[Decimal] = mapped_column(Numeric(20, 4), nullable=False)
+    currency_code: Mapped[str] = mapped_column(String(3), nullable=False)
+    raw_price_text: Mapped[str] = mapped_column(String(100), nullable=False)
+    period_start: Mapped[date | None] = mapped_column(Date)
+    period_end: Mapped[date | None] = mapped_column(Date)
+    period_precision: Mapped[str | None] = mapped_column(String(20))
+    period_display_text: Mapped[str | None] = mapped_column(String(160))
+    source_record_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_source_records.id",
+            name="fk_catalogue_price_evidence_source_record",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
+class CatalogueProductionAssignment(TimestampMixin, Base):
+    __tablename__ = "catalogue_production_assignments"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_record_id",
+            "source_fact_key",
+            name="uq_catalogue_production_assignments_source_fact",
+        ),
+        ForeignKeyConstraint(
+            ["catalogue_variant_id", "catalogue_item_id"],
+            ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
+            name="fk_catalogue_production_assignments_variant_item",
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "role IN ('designed_by', 'tooling_owner', 'produced_by', 'assembled_by', 'other')",
+            name="ck_catalogue_production_assignments_role",
+        ),
+        CheckConstraint(
+            "sequence_ordinal IS NULL OR sequence_ordinal > 0",
+            name="ck_catalogue_production_assignments_sequence",
+        ),
+        CheckConstraint(
+            "period_end IS NULL OR period_start IS NULL OR period_end >= period_start",
+            name="ck_catalogue_production_assignments_period_bounds",
+        ),
+        CheckConstraint(
+            _historical_date_shape("period", optional=True),
+            name="ck_catalogue_production_assignments_period_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(source_fact_key)) > 0",
+            name="ck_catalogue_production_assignments_source_fact_key",
+        ),
+        Index("ix_catalogue_production_assignments_item", "catalogue_item_id"),
+        Index("ix_catalogue_production_assignments_variant", "catalogue_variant_id"),
+        Index("ix_catalogue_production_assignments_manufacturer", "manufacturer_id"),
+        Index("ix_catalogue_production_assignments_source_record", "source_record_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_production_assignments_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    catalogue_variant_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    manufacturer_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_manufacturers.id",
+            name="fk_catalogue_production_assignments_manufacturer",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    role: Mapped[str] = mapped_column(String(24), nullable=False)
+    sequence_ordinal: Mapped[int | None] = mapped_column(Integer)
+    period_start: Mapped[date | None] = mapped_column(Date)
+    period_end: Mapped[date | None] = mapped_column(Date)
+    period_precision: Mapped[str | None] = mapped_column(String(20))
+    period_display_text: Mapped[str | None] = mapped_column(String(160))
+    source_record_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_source_records.id",
+            name="fk_catalogue_production_assignments_source_record",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    source_fact_key: Mapped[str] = mapped_column(String(500), nullable=False)
+
+
 class CatalogueSource(TimestampMixin, Base):
     __tablename__ = "catalogue_sources"
     __table_args__ = (

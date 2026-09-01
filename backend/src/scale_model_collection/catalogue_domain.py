@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from datetime import date
+from decimal import Decimal
 from uuid import UUID, uuid4
 
 from sqlalchemy import select
@@ -11,13 +12,18 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.models import (
     CatalogueAlias,
+    CatalogueArticleAssignment,
+    CatalogueArticleCode,
     CatalogueBrand,
     CatalogueItem,
     CatalogueItemSourceLink,
     CatalogueManufacturer,
+    CataloguePriceEvidence,
+    CatalogueProductionAssignment,
     CatalogueScale,
     CatalogueSeries,
     CatalogueSourceRecord,
+    CatalogueVariant,
 )
 
 CATALOGUE_NAME_MAX_LENGTH = 240
@@ -255,6 +261,216 @@ class CatalogueMutationService:
         row = await self._session.scalar(select(CatalogueAlias).where(*predicates))
         if row is None:
             raise RuntimeError("catalogue alias resolution failed")
+        return row
+
+    async def create_variant(
+        self,
+        *,
+        catalogue_item_id: UUID,
+        execution_type: str,
+        source_record_id: UUID,
+        source_fact_key: str,
+        designation: str | None = None,
+    ) -> CatalogueVariant:
+        if execution_type not in {
+            "decoration",
+            "packaging",
+            "material",
+            "bundle",
+            "transitional",
+            "other",
+        }:
+            raise ValueError("unsupported Catalogue variant execution type")
+        display: str | None = None
+        normalized: str | None = None
+        if designation is not None:
+            display, normalized = normalize_catalogue_name(designation)
+        fact_key, _ = normalize_catalogue_name(source_fact_key, maximum_length=500)
+        row = CatalogueVariant(
+            catalogue_item_id=catalogue_item_id,
+            designation=display,
+            normalized_designation=normalized,
+            execution_type=execution_type,
+            source_record_id=source_record_id,
+            source_fact_key=fact_key,
+        )
+        self._session.add(row)
+        await self._session.flush()
+        return row
+
+    async def resolve_or_create_article_code(
+        self, *, namespace_key: str, display_code: str
+    ) -> CatalogueArticleCode:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,119}", namespace_key):
+            raise ValueError("invalid Catalogue article namespace")
+        display, normalized = normalize_catalogue_name(display_code, maximum_length=100)
+        row_id = await self._session.scalar(
+            postgresql_insert(CatalogueArticleCode)
+            .values(
+                id=uuid4(),
+                namespace_key=namespace_key,
+                display_code=display,
+                normalized_code=normalized,
+            )
+            .on_conflict_do_nothing(
+                index_elements=[
+                    CatalogueArticleCode.namespace_key,
+                    CatalogueArticleCode.normalized_code,
+                ]
+            )
+            .returning(CatalogueArticleCode.id)
+        )
+        row = await self._session.scalar(
+            select(CatalogueArticleCode).where(
+                CatalogueArticleCode.id == row_id
+                if row_id is not None
+                else (CatalogueArticleCode.namespace_key == namespace_key)
+                & (CatalogueArticleCode.normalized_code == normalized)
+            )
+        )
+        if row is None:
+            raise RuntimeError("catalogue article code resolution failed")
+        return row
+
+    async def _validate_variant_target(
+        self, *, catalogue_item_id: UUID, catalogue_variant_id: UUID | None
+    ) -> None:
+        if catalogue_variant_id is None:
+            return
+        variant_item_id = await self._session.scalar(
+            select(CatalogueVariant.catalogue_item_id).where(
+                CatalogueVariant.id == catalogue_variant_id
+            )
+        )
+        if variant_item_id != catalogue_item_id:
+            raise ValueError("Catalogue variant does not belong to Catalogue item")
+
+    async def create_article_assignment(
+        self,
+        *,
+        article_code_id: UUID,
+        catalogue_item_id: UUID,
+        source_record_id: UUID,
+        source_fact_key: str,
+        catalogue_variant_id: UUID | None = None,
+        sequence_ordinal: int | None = None,
+        period_start: date | None = None,
+        period_end: date | None = None,
+        period_precision: str | None = None,
+        period_display_text: str | None = None,
+    ) -> CatalogueArticleAssignment:
+        await self._validate_variant_target(
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+        )
+        if sequence_ordinal is not None and sequence_ordinal <= 0:
+            raise ValueError("article assignment sequence must be positive")
+        fact_key, _ = normalize_catalogue_name(source_fact_key, maximum_length=500)
+        row = CatalogueArticleAssignment(
+            article_code_id=article_code_id,
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+            sequence_ordinal=sequence_ordinal,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+            source_record_id=source_record_id,
+            source_fact_key=fact_key,
+        )
+        self._session.add(row)
+        await self._session.flush()
+        return row
+
+    async def create_price_evidence(
+        self,
+        *,
+        catalogue_item_id: UUID,
+        amount: Decimal,
+        currency_code: str,
+        raw_price_text: str,
+        source_record_id: UUID,
+        source_fact_key: str,
+        catalogue_variant_id: UUID | None = None,
+        article_assignment_id: UUID | None = None,
+        period_start: date | None = None,
+        period_end: date | None = None,
+        period_precision: str | None = None,
+        period_display_text: str | None = None,
+    ) -> CataloguePriceEvidence:
+        await self._validate_variant_target(
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+        )
+        if amount <= 0 or not re.fullmatch(r"[A-Z]{3}", currency_code):
+            raise ValueError("invalid historical Catalogue price")
+        if article_assignment_id is not None:
+            assignment_item_id = await self._session.scalar(
+                select(CatalogueArticleAssignment.catalogue_item_id).where(
+                    CatalogueArticleAssignment.id == article_assignment_id
+                )
+            )
+            if assignment_item_id != catalogue_item_id:
+                raise ValueError("article assignment does not belong to Catalogue item")
+        raw_display, _ = normalize_catalogue_name(raw_price_text, maximum_length=100)
+        fact_key, _ = normalize_catalogue_name(source_fact_key, maximum_length=500)
+        row = CataloguePriceEvidence(
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+            article_assignment_id=article_assignment_id,
+            amount=amount,
+            currency_code=currency_code,
+            raw_price_text=raw_display,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+            source_record_id=source_record_id,
+            source_fact_key=fact_key,
+        )
+        self._session.add(row)
+        await self._session.flush()
+        return row
+
+    async def create_production_assignment(
+        self,
+        *,
+        catalogue_item_id: UUID,
+        manufacturer_id: UUID,
+        role: str,
+        source_record_id: UUID,
+        source_fact_key: str,
+        catalogue_variant_id: UUID | None = None,
+        sequence_ordinal: int | None = None,
+        period_start: date | None = None,
+        period_end: date | None = None,
+        period_precision: str | None = None,
+        period_display_text: str | None = None,
+    ) -> CatalogueProductionAssignment:
+        await self._validate_variant_target(
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+        )
+        if role not in {"designed_by", "tooling_owner", "produced_by", "assembled_by", "other"}:
+            raise ValueError("unsupported Catalogue production role")
+        if sequence_ordinal is not None and sequence_ordinal <= 0:
+            raise ValueError("production assignment sequence must be positive")
+        fact_key, _ = normalize_catalogue_name(source_fact_key, maximum_length=500)
+        row = CatalogueProductionAssignment(
+            catalogue_item_id=catalogue_item_id,
+            catalogue_variant_id=catalogue_variant_id,
+            manufacturer_id=manufacturer_id,
+            role=role,
+            sequence_ordinal=sequence_ordinal,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+            source_record_id=source_record_id,
+            source_fact_key=fact_key,
+        )
+        self._session.add(row)
+        await self._session.flush()
         return row
 
     async def update_item_allowlisted(

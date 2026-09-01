@@ -19,6 +19,7 @@ from scale_model_collection.catalogue_ingestion import (
     apply_catalogue_record,
     approve_catalogue_record,
     bootstrap_initial_catalogue_sources,
+    bootstrap_saratov_catalogue_source,
     build_adapter_registry,
     bulk_approve_clean_creates,
     catalogue_batch_summary,
@@ -141,6 +142,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("source-list")
     source_bootstrap = sub.add_parser("source-bootstrap")
     source_bootstrap.add_argument("--operator", required=True)
+    saratov_source_bootstrap = sub.add_parser("saratov-source-bootstrap")
+    saratov_source_bootstrap.add_argument("--operator", required=True)
     source_show = sub.add_parser("source-show")
     source_show.add_argument("source_id", type=_uuid)
     source_create = sub.add_parser("source-create")
@@ -231,6 +234,12 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
                     session, operator_ref=args.operator
                 )
             _emit(bootstrap_results)
+        elif args.command == "saratov-source-bootstrap":
+            async with database.sessions.begin() as session:
+                bootstrap_result = await bootstrap_saratov_catalogue_source(
+                    session, operator_ref=args.operator
+                )
+            _emit(bootstrap_result)
         elif args.command == "source-list":
             async with database.sessions() as session:
                 source_rows = list(

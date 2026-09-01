@@ -163,6 +163,16 @@ fixtures and never require live sites. Collector APIs retain their P3.1 read/lin
 not expose SourceRecord provenance or global mutation. P3.3—not ingestion—owns private-item
 matching. See `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
 
+P3.2c extends the same typed candidate and per-record transaction to nested Saratov facts. Apply
+orders Item, Variant, ArticleCode, ArticleAssignment, ProductionAssignment, and PriceEvidence before
+provenance/audit completion. Composite Item/Variant and Item/ArticleAssignment keys enforce graph
+consistency in PostgreSQL. `CatalogueItem.manufacturer_id` and `article_number` remain unchanged for
+the existing 990 simple catalogue records; relational history is additive. The private workbook is
+only a verified snapshot input. Deterministic staging is reconstructed from the sanitized manifest,
+which excludes all Collection acquisition, seller, valuation, condition, restoration, and private
+notes. Incomplete-source semantics prohibit absence deletion. See
+`PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

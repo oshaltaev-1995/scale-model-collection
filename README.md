@@ -166,6 +166,9 @@ Item assignments. See
 Platform P3.1 migration `20260831_0014` adds the normalized global Catalogue and optional personal
 Item reference. Platform P3.2a migration `20260831_0015` additively adds Source, Batch, SourceRecord,
 and item-level SourceLink provenance without importing real datasets or changing canonical fields.
+Platform P3.2c migration `20260901_0016` additively adds Saratov factory Variants, many-to-many
+article assignments, historical price evidence, and production/manufacturer history. See
+[`docs/PLATFORM_P3_2C_SARATOV_CATALOGUE.md`](docs/PLATFORM_P3_2C_SARATOV_CATALOGUE.md).
 
 ## Repository map
 

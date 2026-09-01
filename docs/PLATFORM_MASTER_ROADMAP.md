@@ -374,11 +374,14 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.3 — matching, suggestions, and discovery. P3.1 Catalogue Foundation
-and the complete P3.2 ingestion/source-adapter layer are closed; see
+**Next execution package:** finish the P3.2c closure gates, then P3.3 — matching, suggestions, and
+discovery. P3.1 Catalogue Foundation and the complete P3.2 ingestion/source-adapter layer are closed.
+The intentional P3.2c Saratov historical-evidence implementation is complete but its isolated
+database/Playwright/upstream closure gates remain pending; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
-`PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
+`PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
+`PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
 
 ## Goal
 
@@ -429,6 +432,20 @@ bootstrap, summaries, safe clean-create bulk review, deterministic minimal fixtu
 verification, and initial development data. Five complete Sources applied 990 records; the official
 Best schedule remains 90 staged rows because its current HTML omits 42 names. See
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`.
+
+### P3.2c — Saratov Catalogue historical evidence extension
+
+Status: implementation complete; closure verification pending. The additive pre-matching extension introduces documented factory executions,
+many-to-many historical article assignments, exact historical price observations, and relational
+production/manufacturer history. A sanitized, versioned curation manifest reconstructs 44 approved
+Saratov base Items and retains six conflicts without exposing the private workbook's acquisition,
+seller, valuation, condition, or personal-note data. Reserved A-numbers create no fake Items;
+article reuse never becomes Item identity. Catalogue remains optional for every physical Item.
+
+Future Catalogue UX must keep this complexity behind image-first cards, one clear Add action,
+Catalogue-versus-physical-copy language, visual shelves, reliable owned/total progress, progressive
+disclosure, Report an Error, and rights-proven Catalogue media. See
+`PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
 
 ## P3.3 — Matching, suggestions, and discovery
 
@@ -1485,6 +1502,9 @@ P3.1 Catalogue Foundation
 
 P3.2 Catalogue ingestion and staging
         ✅
+
+P3.2c Saratov historical evidence extension
+        closure verification pending
 
 P3.3 Matching, suggestions, and discovery
         ↓

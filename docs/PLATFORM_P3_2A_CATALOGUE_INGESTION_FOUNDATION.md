@@ -97,6 +97,11 @@ cannot approve, fuzzy-match, mutate Catalogue, delete, translate, or link Collec
 P3.2b now owns the real adapters and initial factual data for the approved six sources. P3.3 remains
 responsible for CollectionItem matching, suggestions, and discovery.
 
+P3.2c later extends the typed candidate/apply contract to Variant, ArticleCode/Assignment,
+PriceEvidence, and ProductionAssignment facts for the curated Saratov source. It preserves the same
+hash-bound review, per-record transaction, SourceLink, audit, and incomplete-snapshot semantics; it
+does not weaken or reopen P3.2a. See `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
+
 ## Migration and verification
 
 Alembic `20260831_0015` additively creates `catalogue_sources`,

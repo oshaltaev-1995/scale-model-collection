@@ -8,10 +8,11 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Literal, Protocol
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -114,6 +115,93 @@ class SourceReleaseDateInput(BaseModel):
     precision: Literal["exact_day", "month", "year", "approximate", "unknown"]
 
 
+class HistoricalPeriodInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start: date | None = None
+    end: date | None = None
+    precision: Literal["exact_day", "month", "year", "range", "approximate", "unknown"] | None = (
+        None
+    )
+    display_text: str | None = Field(default=None, max_length=160)
+
+    @model_validator(mode="after")
+    def valid_shape(self) -> HistoricalPeriodInput:
+        if self.precision is None:
+            if any(value is not None for value in (self.start, self.end, self.display_text)):
+                raise ValueError("period precision is required when period evidence exists")
+            return self
+        if self.precision == "unknown":
+            if self.start is not None or self.end is not None:
+                raise ValueError("unknown period cannot have bounds")
+            return self
+        if self.start is None:
+            raise ValueError("dated period requires a start")
+        if self.end is not None and self.end < self.start:
+            raise ValueError("period end precedes start")
+        if self.precision == "exact_day" and self.end not in {None, self.start}:
+            raise ValueError("exact period has one day")
+        if self.precision == "month":
+            if self.start.day != 1 or self.end is None:
+                raise ValueError("month requires first and last day boundaries")
+            next_month = date(self.end.year + (self.end.month == 12), (self.end.month % 12) + 1, 1)
+            if self.end != next_month.fromordinal(next_month.toordinal() - 1):
+                raise ValueError("month end is not canonical")
+        if self.precision == "year":
+            if self.end is None or self.start != date(self.start.year, 1, 1):
+                raise ValueError("year requires January 1 and December 31 boundaries")
+            if self.end != date(self.start.year, 12, 31):
+                raise ValueError("year boundaries must be in one calendar year")
+        if self.precision == "range" and self.end is None:
+            raise ValueError("range period requires an end")
+        if self.precision == "approximate" and not self.display_text:
+            raise ValueError("approximate period requires display text")
+        return self
+
+
+class SaratovVariantFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_fact_key: str = Field(min_length=1, max_length=500)
+    designation: str | None = Field(default=None, max_length=240)
+    execution_type: Literal[
+        "decoration", "packaging", "material", "bundle", "transitional", "other"
+    ]
+
+
+class SaratovArticleAssignmentFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_fact_key: str = Field(min_length=1, max_length=500)
+    article_code: str = Field(min_length=1, max_length=100)
+    variant_source_fact_key: str | None = Field(default=None, max_length=500)
+    sequence_ordinal: int | None = Field(default=None, ge=1)
+    period: HistoricalPeriodInput | None = None
+
+
+class SaratovPriceEvidenceFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_fact_key: str = Field(min_length=1, max_length=500)
+    amount: Decimal = Field(gt=0, max_digits=20, decimal_places=4)
+    currency_code: str = Field(pattern=r"^[A-Z]{3}$")
+    raw_price_text: str = Field(min_length=1, max_length=100)
+    variant_source_fact_key: str | None = Field(default=None, max_length=500)
+    article_assignment_source_fact_key: str | None = Field(default=None, max_length=500)
+    period: HistoricalPeriodInput | None = None
+
+
+class SaratovProductionAssignmentFact(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source_fact_key: str = Field(min_length=1, max_length=500)
+    manufacturer: str = Field(min_length=1, max_length=200)
+    role: Literal["designed_by", "tooling_owner", "produced_by", "assembled_by", "other"]
+    variant_source_fact_key: str | None = Field(default=None, max_length=500)
+    sequence_ordinal: int | None = Field(default=None, ge=1)
+    period: HistoricalPeriodInput | None = None
+
+
 class CatalogueSourceFacts(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -130,6 +218,21 @@ class CatalogueSourceFacts(BaseModel):
     aliases: list[str] = Field(default_factory=list, max_length=50)
 
 
+class SaratovCatalogueSourceFacts(CatalogueSourceFacts):
+    fact_type: Literal["saratov_item"]
+    catalogue_key: str = Field(min_length=1, max_length=200)
+    model_number: str | None = Field(default=None, max_length=32)
+    curation_status: Literal["approved", "conflict"] = "approved"
+    variants: list[SaratovVariantFact] = Field(default_factory=list, max_length=50)
+    article_assignments: list[SaratovArticleAssignmentFact] = Field(
+        default_factory=list, max_length=100
+    )
+    price_evidence: list[SaratovPriceEvidenceFact] = Field(default_factory=list, max_length=200)
+    production_assignments: list[SaratovProductionAssignmentFact] = Field(
+        default_factory=list, max_length=100
+    )
+
+
 class CatalogueSourceRecordInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -139,7 +242,7 @@ class CatalogueSourceRecordInput(BaseModel):
     external_key: str | None = Field(default=None, max_length=500)
     source_url: str | None = Field(default=None, max_length=1000)
     raw_payload: dict[str, object]
-    facts: CatalogueSourceFacts
+    facts: CatalogueSourceFacts | SaratovCatalogueSourceFacts
 
 
 class NormalizedCatalogueCandidate(BaseModel):
@@ -163,6 +266,20 @@ class NormalizedCatalogueCandidate(BaseModel):
     source_url: str | None
 
 
+class SaratovCatalogueCandidate(NormalizedCatalogueCandidate):
+    candidate_type: Literal["saratov_item"] = "saratov_item"
+    catalogue_key: str
+    model_number: str | None
+    curation_status: Literal["approved", "conflict"]
+    variants: list[SaratovVariantFact]
+    article_assignments: list[SaratovArticleAssignmentFact]
+    price_evidence: list[SaratovPriceEvidenceFact]
+    production_assignments: list[SaratovProductionAssignmentFact]
+
+
+CatalogueCandidate = NormalizedCatalogueCandidate | SaratovCatalogueCandidate
+
+
 @dataclass(frozen=True)
 class CatalogueSourceConfig:
     id: UUID
@@ -182,6 +299,7 @@ class SourceSnapshot:
     complete: bool
     warnings: tuple[dict[str, object], ...] = ()
     storage_key: str | None = None
+    parse_payload: bytes | None = None
 
     @property
     def sha256(self) -> bytes:
@@ -368,16 +486,19 @@ class DeterministicFixtureAdapter:
 
 def build_adapter_registry() -> dict[str, CatalogueSourceAdapter]:
     fixture = DeterministicFixtureAdapter()
+    from scale_model_collection.catalogue_saratov import SaratovCuratedWorkbookAdapter
     from scale_model_collection.catalogue_source_adapters import build_live_adapter_registry
 
     registry: dict[str, CatalogueSourceAdapter] = {fixture.adapter_key: fixture}
     registry.update(build_live_adapter_registry())
+    saratov = SaratovCuratedWorkbookAdapter()
+    registry[saratov.adapter_key] = saratov
     return registry
 
 
 def normalize_source_record(
     value: CatalogueSourceRecordInput,
-) -> tuple[NormalizedCatalogueCandidate | None, list[dict[str, object]]]:
+) -> tuple[CatalogueCandidate | None, list[dict[str, object]]]:
     """Normalize source display values without fuzzy equivalence or translation."""
 
     issues: list[dict[str, object]] = []
@@ -442,27 +563,173 @@ def normalize_source_record(
     except ValueError:
         issues.append({"code": "CATALOGUE_ALIAS_INVALID", "field": "aliases", "blocking": False})
 
+    common: dict[str, object] = {
+        "manufacturer": manufacturer,
+        "brand": brand,
+        "series": series,
+        "scale": canonical_scale,
+        "scale_denominator": scale_denominator,
+        "scale_raw": value.facts.scale,
+        "name": name,
+        "article_number": article,
+        "issue_number": issue,
+        "prototype_model": prototype,
+        "colour_name": colour,
+        "release_date": release_exact,
+        "release_date_raw": release_raw,
+        "release_date_precision": release_precision,
+        "aliases": aliases,
+        "source_url": value.source_url,
+    }
+    if not isinstance(value.facts, SaratovCatalogueSourceFacts):
+        return NormalizedCatalogueCandidate.model_validate(common), issues
+
+    try:
+        catalogue_key = normalize_catalogue_name(value.facts.catalogue_key, maximum_length=200)[0]
+        model_number = clean_optional_catalogue_text(value.facts.model_number, maximum_length=32)
+        variants = [
+            fact.model_copy(
+                update={
+                    "source_fact_key": normalize_catalogue_name(
+                        fact.source_fact_key, maximum_length=500
+                    )[0],
+                    "designation": (
+                        normalize_catalogue_name(fact.designation)[0]
+                        if fact.designation is not None
+                        else None
+                    ),
+                }
+            )
+            for fact in value.facts.variants
+        ]
+        article_assignments = [
+            fact.model_copy(
+                update={
+                    "source_fact_key": normalize_catalogue_name(
+                        fact.source_fact_key, maximum_length=500
+                    )[0],
+                    "article_code": normalize_catalogue_name(fact.article_code, maximum_length=100)[
+                        0
+                    ],
+                    "variant_source_fact_key": (
+                        normalize_catalogue_name(fact.variant_source_fact_key, maximum_length=500)[
+                            0
+                        ]
+                        if fact.variant_source_fact_key is not None
+                        else None
+                    ),
+                }
+            )
+            for fact in value.facts.article_assignments
+        ]
+        price_evidence = [
+            fact.model_copy(
+                update={
+                    "source_fact_key": normalize_catalogue_name(
+                        fact.source_fact_key, maximum_length=500
+                    )[0],
+                    "raw_price_text": normalize_catalogue_name(
+                        fact.raw_price_text, maximum_length=100
+                    )[0],
+                    "variant_source_fact_key": (
+                        normalize_catalogue_name(fact.variant_source_fact_key, maximum_length=500)[
+                            0
+                        ]
+                        if fact.variant_source_fact_key is not None
+                        else None
+                    ),
+                    "article_assignment_source_fact_key": (
+                        normalize_catalogue_name(
+                            fact.article_assignment_source_fact_key, maximum_length=500
+                        )[0]
+                        if fact.article_assignment_source_fact_key is not None
+                        else None
+                    ),
+                }
+            )
+            for fact in value.facts.price_evidence
+        ]
+        production_assignments = [
+            fact.model_copy(
+                update={
+                    "source_fact_key": normalize_catalogue_name(
+                        fact.source_fact_key, maximum_length=500
+                    )[0],
+                    "manufacturer": normalize_catalogue_name(fact.manufacturer, maximum_length=200)[
+                        0
+                    ],
+                    "variant_source_fact_key": (
+                        normalize_catalogue_name(fact.variant_source_fact_key, maximum_length=500)[
+                            0
+                        ]
+                        if fact.variant_source_fact_key is not None
+                        else None
+                    ),
+                }
+            )
+            for fact in value.facts.production_assignments
+        ]
+    except ValueError:
+        return None, [{"code": CATALOGUE_RECORD_INVALID, "blocking": True}]
+
+    variant_keys = {fact.source_fact_key for fact in variants}
+    article_keys = {fact.source_fact_key for fact in article_assignments}
+    if (
+        len(variant_keys) != len(variants)
+        or len(article_keys) != len(article_assignments)
+        or len({fact.source_fact_key for fact in price_evidence}) != len(price_evidence)
+        or len({fact.source_fact_key for fact in production_assignments})
+        != len(production_assignments)
+    ):
+        return None, [{"code": CATALOGUE_SOURCE_IDENTITY_DUPLICATE, "blocking": True}]
+    if (
+        any(
+            fact.variant_source_fact_key is not None
+            and fact.variant_source_fact_key not in variant_keys
+            for fact in article_assignments
+        )
+        or any(
+            fact.variant_source_fact_key is not None
+            and fact.variant_source_fact_key not in variant_keys
+            for fact in price_evidence
+        )
+        or any(
+            fact.variant_source_fact_key is not None
+            and fact.variant_source_fact_key not in variant_keys
+            for fact in production_assignments
+        )
+    ):
+        return None, [{"code": CATALOGUE_RECORD_INVALID, "blocking": True}]
+    if any(
+        fact.article_assignment_source_fact_key is not None
+        and fact.article_assignment_source_fact_key not in article_keys
+        for fact in price_evidence
+    ):
+        return None, [{"code": CATALOGUE_RECORD_INVALID, "blocking": True}]
+    if value.facts.curation_status == "conflict":
+        issues.append({"code": "SARATOV_CURATED_CONFLICT", "blocking": True})
+
     return (
-        NormalizedCatalogueCandidate(
-            manufacturer=manufacturer,
-            brand=brand,
-            series=series,
-            scale=canonical_scale,
-            scale_denominator=scale_denominator,
-            scale_raw=value.facts.scale,
-            name=name,
-            article_number=article,
-            issue_number=issue,
-            prototype_model=prototype,
-            colour_name=colour,
-            release_date=release_exact,
-            release_date_raw=release_raw,
-            release_date_precision=release_precision,
-            aliases=aliases,
-            source_url=value.source_url,
+        SaratovCatalogueCandidate.model_validate(
+            {
+                **common,
+                "catalogue_key": catalogue_key,
+                "model_number": model_number,
+                "curation_status": value.facts.curation_status,
+                "variants": variants,
+                "article_assignments": article_assignments,
+                "price_evidence": price_evidence,
+                "production_assignments": production_assignments,
+            }
         ),
         issues,
     )
+
+
+def _candidate_from_json(value: Mapping[str, object]) -> CatalogueCandidate:
+    if value.get("candidate_type") == "saratov_item":
+        return SaratovCatalogueCandidate.model_validate(value)
+    return NormalizedCatalogueCandidate.model_validate(value)
 
 
 async def create_catalogue_source(
@@ -554,6 +821,58 @@ async def bootstrap_initial_catalogue_sources(
         results.append({"id": row.id, "source_key": row.source_key, "state": state})
     await session.flush()
     return results
+
+
+async def bootstrap_saratov_catalogue_source(
+    session: AsyncSession, *, operator_ref: str
+) -> dict[str, object]:
+    """Create or reconcile the reviewed, Catalogue-incomplete Saratov source."""
+
+    from scale_model_collection.catalogue_saratov import (
+        SARATOV_ADAPTER_KEY,
+        SARATOV_SOURCE_KEY,
+    )
+
+    operator = _operator_ref(operator_ref)
+    row = await session.scalar(
+        select(CatalogueSource)
+        .where(CatalogueSource.source_key == SARATOV_SOURCE_KEY)
+        .with_for_update()
+    )
+    expected = {
+        "name": "Saratov curated project workbook",
+        "source_type": "structured_file",
+        "adapter_key": SARATOV_ADAPTER_KEY,
+        "base_url": None,
+        "locale": "ru",
+        "enabled": True,
+    }
+    if row is None:
+        row = await create_catalogue_source(
+            session,
+            source_key=SARATOV_SOURCE_KEY,
+            name=str(expected["name"]),
+            source_type=str(expected["source_type"]),
+            adapter_key=str(expected["adapter_key"]),
+            locale=str(expected["locale"]),
+        )
+        state = "created"
+    else:
+        changed = any(getattr(row, field) != value for field, value in expected.items())
+        for field, value in expected.items():
+            setattr(row, field, value)
+        state = "updated" if changed else "unchanged"
+    if state != "unchanged":
+        _audit(
+            session,
+            action=f"catalogue.saratov_source_bootstrap_{state}",
+            resource_type="catalogue_source",
+            resource_id=row.id,
+            operator_ref=operator,
+            metadata={"source_key": row.source_key, "adapter_key": row.adapter_key},
+        )
+    await session.flush()
+    return {"id": row.id, "source_key": row.source_key, "state": state}
 
 
 async def request_ingestion_batch(
@@ -675,7 +994,7 @@ async def _item_projection(session: AsyncSession, item: CatalogueItem) -> dict[s
     }
 
 
-def _candidate_projection(candidate: NormalizedCatalogueCandidate) -> dict[str, object]:
+def _candidate_projection(candidate: CatalogueCandidate) -> dict[str, object]:
     return {
         "manufacturer": candidate.manufacturer,
         "brand": candidate.brand,
@@ -714,7 +1033,7 @@ def _meaningful_differences(
 
 
 async def _exact_series_issue_target(
-    session: AsyncSession, candidate: NormalizedCatalogueCandidate
+    session: AsyncSession, candidate: CatalogueCandidate
 ) -> CatalogueItem | None:
     if candidate.series is None or candidate.issue_number is None:
         return None
@@ -747,7 +1066,7 @@ async def _classify_candidate(
     source_id: UUID,
     source_record_key: str,
     identity_stability: str,
-    candidate: NormalizedCatalogueCandidate,
+    candidate: CatalogueCandidate,
 ) -> tuple[CatalogueRecordStatus, CatalogueProposedAction, UUID | None]:
     link = None
     if identity_stability == "stable":
@@ -769,13 +1088,27 @@ async def _classify_candidate(
     current_candidate = _candidate_projection(candidate)
     differences = _meaningful_differences(current_candidate, canonical)
     if not differences:
+        if isinstance(candidate, SaratovCatalogueCandidate):
+            if link.last_applied_record_id is None:
+                return (
+                    CatalogueRecordStatus.NEEDS_REVIEW,
+                    CatalogueProposedAction.CONFLICT,
+                    item.id,
+                )
+            previous = await session.get(CatalogueSourceRecord, link.last_applied_record_id)
+            if previous is None or previous.candidate_json != candidate.model_dump(mode="json"):
+                return (
+                    CatalogueRecordStatus.NEEDS_REVIEW,
+                    CatalogueProposedAction.CONFLICT,
+                    item.id,
+                )
         return CatalogueRecordStatus.UNCHANGED, CatalogueProposedAction.NONE, item.id
     previous_candidate: dict[str, object] = {}
     if link.last_applied_record_id is not None:
         previous = await session.get(CatalogueSourceRecord, link.last_applied_record_id)
         if previous is not None:
             previous_candidate = _candidate_projection(
-                NormalizedCatalogueCandidate.model_validate(previous.candidate_json)
+                _candidate_from_json(previous.candidate_json)
             )
     safe_update = all(
         canonical.get(field) is None or canonical.get(field) == previous_candidate.get(field)
@@ -847,7 +1180,7 @@ async def process_ingestion_batch(
         tuple[
             CatalogueSourceRecordInput,
             bytes,
-            NormalizedCatalogueCandidate | None,
+            CatalogueCandidate | None,
             dict[str, object],
             bytes,
             list[dict[str, object]],
@@ -942,6 +1275,13 @@ async def process_ingestion_batch(
                     identity_stability=record_input.identity_stability,
                     candidate=candidate,
                 )
+                if (
+                    isinstance(candidate, SaratovCatalogueCandidate)
+                    and candidate.curation_status == "conflict"
+                ):
+                    record_status = CatalogueRecordStatus.NEEDS_REVIEW
+                    action = CatalogueProposedAction.CONFLICT
+                    target_id = None
             if record_input.identity_stability == "stable":
                 prior = await session.scalar(
                     select(CatalogueSourceRecord)
@@ -1060,7 +1400,11 @@ async def approve_catalogue_record(
 ) -> CatalogueSourceRecord:
     operator = _operator_ref(operator_ref)
     row = await _review_record(session, record_id)
-    candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+    candidate = _candidate_from_json(row.candidate_json)
+    if isinstance(candidate, SaratovCatalogueCandidate) and (
+        candidate.curation_status != "approved" or action == "update"
+    ):
+        raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
     metadata: dict[str, object] = {"operator_ref": operator, "action": action}
     if action == "create":
         if target_catalogue_item_id is not None:
@@ -1142,7 +1486,7 @@ def _clean_create_exclusion(
     if row.issues_json:
         return "normalization_issues"
     try:
-        candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+        candidate = _candidate_from_json(row.candidate_json)
     except ValidationError:
         return "candidate_invalid"
     if not candidate.manufacturer or not candidate.name or candidate.scale is None:
@@ -1290,7 +1634,7 @@ async def catalogue_batch_summary(session: AsyncSession, *, batch_id: UUID) -> d
         if row.external_key:
             external_counts[row.external_key] = external_counts.get(row.external_key, 0) + 1
         try:
-            candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+            candidate = _candidate_from_json(row.candidate_json)
         except ValidationError:
             missing["candidate_invalid"] = missing.get("candidate_invalid", 0) + 1
             continue
@@ -1371,7 +1715,7 @@ async def decide_catalogue_record(
 
 
 async def _resolve_candidate_entities(
-    mutation: CatalogueMutationService, candidate: NormalizedCatalogueCandidate
+    mutation: CatalogueMutationService, candidate: CatalogueCandidate
 ) -> tuple[
     CatalogueManufacturer, CatalogueBrand | None, CatalogueSeries | None, CatalogueScale | None
 ]:
@@ -1390,13 +1734,125 @@ async def _resolve_candidate_entities(
     return manufacturer, brand, series, scale
 
 
+def _period_values(
+    period: HistoricalPeriodInput | None,
+) -> tuple[date | None, date | None, str | None, str | None]:
+    if period is None:
+        return None, None, None, None
+    return period.start, period.end, period.precision, period.display_text
+
+
+async def _apply_saratov_evidence(
+    mutation: CatalogueMutationService,
+    *,
+    row: CatalogueSourceRecord,
+    item: CatalogueItem,
+    candidate: SaratovCatalogueCandidate,
+) -> dict[str, int]:
+    variants: dict[str, UUID] = {}
+    for variant_fact in candidate.variants:
+        variant = await mutation.create_variant(
+            catalogue_item_id=item.id,
+            designation=variant_fact.designation,
+            execution_type=variant_fact.execution_type,
+            source_record_id=row.id,
+            source_fact_key=variant_fact.source_fact_key,
+        )
+        variants[variant_fact.source_fact_key] = variant.id
+
+    assignments: dict[str, UUID] = {}
+    for article_fact in candidate.article_assignments:
+        period_start, period_end, period_precision, period_display_text = _period_values(
+            article_fact.period
+        )
+        code = await mutation.resolve_or_create_article_code(
+            namespace_key="saratov", display_code=article_fact.article_code
+        )
+        assignment = await mutation.create_article_assignment(
+            article_code_id=code.id,
+            catalogue_item_id=item.id,
+            catalogue_variant_id=(
+                variants[article_fact.variant_source_fact_key]
+                if article_fact.variant_source_fact_key is not None
+                else None
+            ),
+            sequence_ordinal=article_fact.sequence_ordinal,
+            source_record_id=row.id,
+            source_fact_key=article_fact.source_fact_key,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+        )
+        assignments[article_fact.source_fact_key] = assignment.id
+
+    for production_fact in candidate.production_assignments:
+        period_start, period_end, period_precision, period_display_text = _period_values(
+            production_fact.period
+        )
+        manufacturer = await mutation.resolve_or_create_manufacturer(production_fact.manufacturer)
+        await mutation.create_production_assignment(
+            catalogue_item_id=item.id,
+            catalogue_variant_id=(
+                variants[production_fact.variant_source_fact_key]
+                if production_fact.variant_source_fact_key is not None
+                else None
+            ),
+            manufacturer_id=manufacturer.id,
+            role=production_fact.role,
+            sequence_ordinal=production_fact.sequence_ordinal,
+            source_record_id=row.id,
+            source_fact_key=production_fact.source_fact_key,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+        )
+
+    for price_fact in candidate.price_evidence:
+        period_start, period_end, period_precision, period_display_text = _period_values(
+            price_fact.period
+        )
+        await mutation.create_price_evidence(
+            catalogue_item_id=item.id,
+            catalogue_variant_id=(
+                variants[price_fact.variant_source_fact_key]
+                if price_fact.variant_source_fact_key is not None
+                else None
+            ),
+            article_assignment_id=(
+                assignments[price_fact.article_assignment_source_fact_key]
+                if price_fact.article_assignment_source_fact_key is not None
+                else None
+            ),
+            amount=price_fact.amount,
+            currency_code=price_fact.currency_code,
+            raw_price_text=price_fact.raw_price_text,
+            source_record_id=row.id,
+            source_fact_key=price_fact.source_fact_key,
+            period_start=period_start,
+            period_end=period_end,
+            period_precision=period_precision,
+            period_display_text=period_display_text,
+        )
+
+    return {
+        "variants": len(candidate.variants),
+        "article_assignments": len(candidate.article_assignments),
+        "price_evidence": len(candidate.price_evidence),
+        "production_assignments": len(candidate.production_assignments),
+    }
+
+
 async def _create_from_candidate(
     session: AsyncSession,
     mutation: CatalogueMutationService,
     row: CatalogueSourceRecord,
-    candidate: NormalizedCatalogueCandidate,
+    candidate: CatalogueCandidate,
 ) -> tuple[CatalogueItem, dict[str, object]]:
-    if candidate.series is not None and candidate.issue_number is not None:
+    if isinstance(candidate, SaratovCatalogueCandidate):
+        create_identity = f"saratov:{candidate.catalogue_key}"
+    elif candidate.series is not None and candidate.issue_number is not None:
         create_identity = (
             f"series-issue:{normalize_catalogue_name(candidate.manufacturer, maximum_length=200)[1]}:"
             f"{normalize_catalogue_name(candidate.series, maximum_length=200)[1]}:"
@@ -1438,6 +1894,13 @@ async def _create_from_candidate(
                 CatalogueItem.normalized_name == normalize_catalogue_name(candidate.name)[1],
             )
         )
+    elif isinstance(candidate, SaratovCatalogueCandidate):
+        collision = await session.scalar(
+            select(CatalogueItem).where(
+                CatalogueItem.manufacturer_id == manufacturer.id,
+                CatalogueItem.normalized_name == normalize_catalogue_name(candidate.name)[1],
+            )
+        )
     if collision is not None:
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
     item = await mutation.create_item(
@@ -1454,11 +1917,16 @@ async def _create_from_candidate(
     )
     for alias in candidate.aliases:
         await mutation.resolve_or_create_alias(item.id, alias)
+    evidence_counts: dict[str, int] = {}
+    if isinstance(candidate, SaratovCatalogueCandidate):
+        evidence_counts = await _apply_saratov_evidence(
+            mutation, row=row, item=item, candidate=candidate
+        )
     await mutation.create_or_update_source_link(
         source_record=row, catalogue_item_id=item.id, mark_applied=True
     )
     after = _candidate_projection(candidate)
-    return item, {
+    changes: dict[str, object] = {
         "action": "create",
         "fields": {
             key: {"before": None, "after": value}
@@ -1466,12 +1934,16 @@ async def _create_from_candidate(
             if value not in (None, [])
         },
     }
+    if evidence_counts:
+        changes["evidence_counts"] = evidence_counts
+    return item, changes
 
 
 async def _link_candidate(
     session: AsyncSession,
     mutation: CatalogueMutationService,
     row: CatalogueSourceRecord,
+    candidate: CatalogueCandidate,
 ) -> tuple[CatalogueItem, dict[str, object]]:
     if row.target_catalogue_item_id is None:
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
@@ -1482,20 +1954,28 @@ async def _link_candidate(
     )
     if item is None:
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
+    evidence_counts: dict[str, int] = {}
+    if isinstance(candidate, SaratovCatalogueCandidate):
+        evidence_counts = await _apply_saratov_evidence(
+            mutation, row=row, item=item, candidate=candidate
+        )
     try:
         await mutation.create_or_update_source_link(
             source_record=row, catalogue_item_id=item.id, mark_applied=True
         )
     except ValueError as exc:
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT) from exc
-    return item, {"action": "link", "fields": {}}
+    changes: dict[str, object] = {"action": "link", "fields": {}}
+    if evidence_counts:
+        changes["evidence_counts"] = evidence_counts
+    return item, changes
 
 
 async def _update_from_candidate(
     session: AsyncSession,
     mutation: CatalogueMutationService,
     row: CatalogueSourceRecord,
-    candidate: NormalizedCatalogueCandidate,
+    candidate: CatalogueCandidate,
 ) -> tuple[CatalogueItem, dict[str, object]]:
     if row.target_catalogue_item_id is None:
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
@@ -1612,13 +2092,13 @@ async def _apply_record_transaction(
         or current_candidate_hash != expected_candidate_hash
     ):
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
-    candidate = NormalizedCatalogueCandidate.model_validate(row.candidate_json)
+    candidate = _candidate_from_json(row.candidate_json)
     mutation = CatalogueMutationService(session)
     if row.proposed_action == CatalogueProposedAction.CREATE:
         item, changes = await _create_from_candidate(session, mutation, row, candidate)
         audit_action = "catalogue.item_created_from_ingestion"
     elif row.proposed_action == CatalogueProposedAction.LINK:
-        item, changes = await _link_candidate(session, mutation, row)
+        item, changes = await _link_candidate(session, mutation, row, candidate)
         audit_action = "catalogue.source_record_linked"
     elif row.proposed_action == CatalogueProposedAction.UPDATE:
         item, changes = await _update_from_candidate(session, mutation, row, candidate)

@@ -106,6 +106,15 @@ with a warning, while conflicting identities fail closed. Competitor collection-
 catalogues are not ingestion authorities. Incomplete snapshots cannot enter bulk clean-create
 approval and never support absence derivation.
 
+P3.2c treats the curated Saratov workbook as private input. The adapter verifies its exact approved
+SHA-256 but emits only allowlisted factory/catalogue facts from the versioned sanitized manifest.
+Seller identities, acquisition/box amounts and dates, valuations, condition/restoration remarks,
+personal notes, and local filesystem paths never enter SourceRecord raw payloads, Catalogue rows,
+collector APIs, or audit metadata. The private workbook remains ignored and is not required at
+runtime. Specialist references contribute bounded factual URLs/claims only; copied pages, forum
+text, commercial descriptions, and media are not persisted. Conflict records cannot be approved as
+creates, and the source is permanently incomplete, so it cannot imply deletion.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

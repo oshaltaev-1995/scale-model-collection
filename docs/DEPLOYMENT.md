@@ -237,6 +237,8 @@ Before invite-only private beta:
 Before public/commercial launch:
 
 - qualified legal/privacy review is complete;
+- P3.6 user-submitted Catalogue-media terms, declaration wording, rights-evidence retention,
+  account-deletion/withdrawal policy, attribution display, and takedown workflow are approved;
 - providers, geography, topology, reverse proxy, brand/domain, and sending domain are approved;
 - retention/subprocessor/transfer disclosures are complete;
 - recovery targets and any public commitments are re-evaluated.

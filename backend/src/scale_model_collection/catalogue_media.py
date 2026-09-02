@@ -1,0 +1,533 @@
+"""Shared Catalogue-media lifecycle, projections, and processing helpers."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import datetime
+from uuid import UUID
+
+from sqlalchemy import delete, func, select, update
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from scale_model_collection.config import Settings
+from scale_model_collection.media_processing import ImageRejected, process_image
+from scale_model_collection.models import (
+    BackgroundJob,
+    CatalogueItem,
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
+    JobStatus,
+)
+from scale_model_collection.security import utcnow
+from scale_model_collection.storage import ObjectStorage
+
+RIGHTS_DECLARATION_VERSION = "catalogue-media-rights-v1"
+ACTIVE_SUBMISSION_STATUSES = (
+    CatalogueMediaStatus.AWAITING_UPLOAD,
+    CatalogueMediaStatus.QUARANTINED,
+    CatalogueMediaStatus.PROCESSING,
+    CatalogueMediaStatus.PENDING_REVIEW,
+)
+PUBLISHED_STATUS = CatalogueMediaStatus.APPROVED
+
+
+class CatalogueMediaError(RuntimeError):
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
+@dataclass(frozen=True)
+class RightsDeclaration:
+    rights_basis: str
+    confirmed: bool
+    source_url: str | None = None
+    licence_name: str | None = None
+    licence_url: str | None = None
+    permission_reference: str | None = None
+    evidence_note: str | None = None
+    attribution_required: bool = False
+    public_attribution: str | None = None
+    caption: str | None = None
+
+
+def clean_optional(value: str | None) -> str | None:
+    cleaned = value.strip() if value else ""
+    return cleaned or None
+
+
+def validate_rights(declaration: RightsDeclaration) -> RightsDeclaration:
+    values = RightsDeclaration(
+        rights_basis=declaration.rights_basis,
+        confirmed=declaration.confirmed,
+        source_url=clean_optional(declaration.source_url),
+        licence_name=clean_optional(declaration.licence_name),
+        licence_url=clean_optional(declaration.licence_url),
+        permission_reference=clean_optional(declaration.permission_reference),
+        evidence_note=clean_optional(declaration.evidence_note),
+        attribution_required=declaration.attribution_required,
+        public_attribution=clean_optional(declaration.public_attribution),
+        caption=clean_optional(declaration.caption),
+    )
+    if not values.confirmed:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_RIGHTS_CONFIRMATION_REQUIRED")
+    if values.rights_basis == "own_work":
+        pass
+    elif values.rights_basis == "licensed":
+        if not (values.source_url and values.licence_name and values.licence_url):
+            raise CatalogueMediaError("CATALOGUE_MEDIA_LICENCE_EVIDENCE_REQUIRED")
+    elif values.rights_basis == "rights_holder_permission":
+        if not values.permission_reference:
+            raise CatalogueMediaError("CATALOGUE_MEDIA_PERMISSION_EVIDENCE_REQUIRED")
+    elif values.rights_basis == "public_domain":
+        if not (values.source_url and values.evidence_note):
+            raise CatalogueMediaError("CATALOGUE_MEDIA_PUBLIC_DOMAIN_EVIDENCE_REQUIRED")
+    else:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_RIGHTS_BASIS_INVALID")
+    if values.attribution_required and not values.public_attribution:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED")
+    return values
+
+
+def declaration_payload(declaration: RightsDeclaration) -> dict[str, object]:
+    return {
+        "rights_basis": declaration.rights_basis,
+        "confirmed": declaration.confirmed,
+        "source_url": declaration.source_url,
+        "licence_name": declaration.licence_name,
+        "licence_url": declaration.licence_url,
+        "permission_reference": declaration.permission_reference,
+        "evidence_note": declaration.evidence_note,
+        "attribution_required": declaration.attribution_required,
+        "public_attribution": declaration.public_attribution,
+        "caption": declaration.caption,
+    }
+
+
+def stored_declaration_payload(row: CatalogueMedia) -> dict[str, object]:
+    return {
+        "rights_basis": row.rights_basis,
+        "confirmed": row.rights_confirmed,
+        "source_url": row.source_url,
+        "licence_name": row.licence_name,
+        "licence_url": row.licence_url,
+        "permission_reference": row.permission_reference,
+        "evidence_note": row.evidence_note,
+        "attribution_required": row.attribution_required,
+        "public_attribution": row.public_attribution,
+        "caption": row.caption,
+    }
+
+
+def review_fingerprint(row: CatalogueMedia) -> bytes:
+    if row.content_sha256 is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_READY")
+    payload = {
+        "id": str(row.id),
+        "catalogue_item_id": str(row.catalogue_item_id),
+        "content_sha256": row.content_sha256.hex(),
+        "declared_media_type": row.declared_media_type,
+        "detected_media_type": row.detected_media_type,
+        "byte_size": row.byte_size,
+        "width": row.width,
+        "height": row.height,
+        "media_type": row.media_type,
+        "declaration_version": row.rights_declaration_version,
+        "declaration": stored_declaration_payload(row),
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).digest()
+
+
+def catalogue_media_keys(
+    media_id: UUID, submitter_user_id: UUID
+) -> tuple[str, str, dict[str, str]]:
+    quarantine = f"catalogue-media/quarantine/{submitter_user_id}/{media_id}/upload"
+    original = f"catalogue-media/originals/{media_id}/original"
+    derivatives = {
+        kind: f"catalogue-media/derivatives/{media_id}/v1/{kind}.webp"
+        for kind in ("thumbnail", "gallery", "detail")
+    }
+    return quarantine, original, derivatives
+
+
+async def approved_primary_rows(
+    session: AsyncSession, item_ids: list[UUID]
+) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
+    if not item_ids:
+        return {}
+    rows = (
+        await session.execute(
+            select(CatalogueMedia, CatalogueMediaDerivative)
+            .join(
+                CatalogueMediaDerivative,
+                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
+                & (CatalogueMediaDerivative.kind == "thumbnail"),
+            )
+            .where(
+                CatalogueMedia.catalogue_item_id.in_(item_ids),
+                CatalogueMedia.processing_status == PUBLISHED_STATUS,
+                CatalogueMedia.is_primary.is_(True),
+            )
+        )
+    ).all()
+    return {media.catalogue_item_id: (media, derivative) for media, derivative in rows}
+
+
+async def _delete_keys(storage: ObjectStorage, keys: list[str]) -> None:
+    for key in dict.fromkeys(keys):
+        await storage.delete(key=key)
+
+
+async def process_catalogue_media(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    media_id: UUID,
+    submitter_user_id: UUID,
+) -> str:
+    cleanup_only = False
+    async with sessions.begin() as session:
+        row = await session.scalar(
+            select(CatalogueMedia)
+            .where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+            .with_for_update()
+        )
+        if row is None:
+            quarantine, original, derivatives = catalogue_media_keys(media_id, submitter_user_id)
+            await _delete_keys(storage, [quarantine, original, *derivatives.values()])
+            return "catalogue-media-missing"
+        if row.processing_status in {
+            CatalogueMediaStatus.PENDING_REVIEW,
+            CatalogueMediaStatus.APPROVED,
+            CatalogueMediaStatus.REJECTED,
+            CatalogueMediaStatus.HIDDEN,
+            CatalogueMediaStatus.DUPLICATE,
+            CatalogueMediaStatus.FAILED,
+        }:
+            return f"catalogue-media-{row.processing_status}"
+        if row.processing_status == CatalogueMediaStatus.WITHDRAWN:
+            cleanup_only = True
+        elif row.processing_status not in {
+            CatalogueMediaStatus.QUARANTINED,
+            CatalogueMediaStatus.PROCESSING,
+        }:
+            raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_FINALIZED")
+        else:
+            row.processing_status = CatalogueMediaStatus.PROCESSING
+            quarantine_key = row.quarantine_storage_key
+            declared_media_type = row.declared_media_type
+            target_id = row.catalogue_item_id
+    quarantine, original_key, derivative_keys = catalogue_media_keys(media_id, submitter_user_id)
+    if cleanup_only:
+        await _delete_keys(storage, [quarantine, original_key, *derivative_keys.values()])
+        return "catalogue-media-withdrawn"
+
+    data = await storage.get(key=quarantine_key)
+    try:
+        processed = await asyncio.to_thread(process_image, data, declared_media_type, settings)
+    except ImageRejected as exc:
+        await storage.delete(key=quarantine_key)
+        async with sessions.begin() as session:
+            row = await session.scalar(
+                select(CatalogueMedia)
+                .where(
+                    CatalogueMedia.id == media_id,
+                    CatalogueMedia.submitter_user_id == submitter_user_id,
+                )
+                .with_for_update()
+            )
+            if row is not None and row.processing_status != CatalogueMediaStatus.WITHDRAWN:
+                row.processing_status = CatalogueMediaStatus.FAILED
+                row.error_code = exc.code
+                row.is_primary = False
+        return f"rejected:{exc.code}"
+
+    checksum = hashlib.sha256(data).digest()
+    await storage.put(
+        key=original_key,
+        body=data,
+        content_type=processed.detected_media_type,
+    )
+    for derivative in processed.derivatives:
+        await storage.put(
+            key=derivative_keys[derivative.kind],
+            body=derivative.body,
+            content_type=derivative.media_type,
+        )
+    await storage.delete(key=quarantine_key)
+
+    remove_generated = False
+    completion = "catalogue-media-pending-review"
+    async with sessions.begin() as session:
+        item = await session.scalar(
+            select(CatalogueItem).where(CatalogueItem.id == target_id).with_for_update()
+        )
+        row = await session.scalar(
+            select(CatalogueMedia)
+            .where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+            .with_for_update()
+        )
+        if (
+            item is None
+            or item.merged_into_id is not None
+            or row is None
+            or row.processing_status == CatalogueMediaStatus.WITHDRAWN
+        ):
+            remove_generated = True
+            completion = "catalogue-media-target-changed"
+        else:
+            existing = {
+                derivative.kind: derivative
+                for derivative in await session.scalars(
+                    select(CatalogueMediaDerivative).where(
+                        CatalogueMediaDerivative.catalogue_media_id == media_id
+                    )
+                )
+            }
+            for generated in processed.derivatives:
+                stored = existing.get(generated.kind)
+                if stored is None:
+                    stored = CatalogueMediaDerivative(
+                        catalogue_media_id=media_id, kind=generated.kind
+                    )
+                    session.add(stored)
+                stored.storage_key = derivative_keys[generated.kind]
+                stored.media_type = generated.media_type
+                stored.byte_size = len(generated.body)
+                stored.width = generated.width
+                stored.height = generated.height
+            duplicate = await session.scalar(
+                select(CatalogueMedia)
+                .where(
+                    CatalogueMedia.catalogue_item_id == row.catalogue_item_id,
+                    CatalogueMedia.id != row.id,
+                    CatalogueMedia.content_sha256 == checksum,
+                    CatalogueMedia.processing_status.in_(
+                        [
+                            CatalogueMediaStatus.PENDING_REVIEW,
+                            CatalogueMediaStatus.APPROVED,
+                            CatalogueMediaStatus.HIDDEN,
+                        ]
+                    ),
+                )
+                .order_by(CatalogueMedia.created_at, CatalogueMedia.id)
+                .limit(1)
+            )
+            row.original_storage_key = original_key
+            row.detected_media_type = processed.detected_media_type
+            row.byte_size = processed.byte_size
+            row.width = processed.width
+            row.height = processed.height
+            row.content_sha256 = checksum
+            row.error_code = None
+            row.processing_status = (
+                CatalogueMediaStatus.DUPLICATE
+                if duplicate is not None
+                else CatalogueMediaStatus.PENDING_REVIEW
+            )
+            row.duplicate_of_id = duplicate.id if duplicate is not None else None
+            row.review_fingerprint = review_fingerprint(row)
+            if duplicate is not None:
+                completion = "catalogue-media-exact-duplicate"
+    if remove_generated:
+        await _delete_keys(storage, [original_key, *derivative_keys.values()])
+    return completion
+
+
+async def expire_catalogue_media_upload(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    media_id: UUID,
+    submitter_user_id: UUID,
+    expected_expiry: datetime,
+) -> str:
+    async with sessions.begin() as session:
+        row = await session.scalar(
+            select(CatalogueMedia)
+            .where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+            .with_for_update()
+        )
+        if row is None or row.upload_expires_at != expected_expiry:
+            return "stale-catalogue-media-expiry"
+        now = await session.scalar(select(func.clock_timestamp()))
+        if now is None or row.upload_expires_at > now:
+            raise CatalogueMediaError("CATALOGUE_MEDIA_EXPIRY_NOT_DUE")
+        quarantine_key = row.quarantine_storage_key
+        unsettled = row.processing_status in {
+            CatalogueMediaStatus.AWAITING_UPLOAD,
+            CatalogueMediaStatus.QUARANTINED,
+            CatalogueMediaStatus.PROCESSING,
+        }
+        if row.processing_status in {
+            CatalogueMediaStatus.QUARANTINED,
+            CatalogueMediaStatus.PROCESSING,
+        }:
+            process_status = await session.scalar(
+                select(BackgroundJob.status).where(
+                    BackgroundJob.idempotency_key == f"catalogue-media-process:{media_id}"
+                )
+            )
+            if process_status != JobStatus.DEAD:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_PROCESSING_RECOVERABLE")
+        prior_status = row.processing_status
+    await storage.delete(key=quarantine_key)
+    if not unsettled:
+        return "catalogue-media-upload-settled"
+    _quarantine, original, derivatives = catalogue_media_keys(media_id, submitter_user_id)
+    await _delete_keys(storage, [original, *derivatives.values()])
+    async with sessions.begin() as session:
+        row = await session.scalar(
+            select(CatalogueMedia)
+            .where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+            .with_for_update()
+        )
+        if row is not None and row.processing_status == prior_status:
+            row.processing_status = CatalogueMediaStatus.FAILED
+            row.error_code = (
+                "CATALOGUE_MEDIA_UPLOAD_EXPIRED"
+                if prior_status == CatalogueMediaStatus.AWAITING_UPLOAD
+                else "CATALOGUE_MEDIA_PROCESSING_FAILED"
+            )
+            row.is_primary = False
+    return "catalogue-media-upload-expired"
+
+
+async def delete_catalogue_media_objects(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    *,
+    media_id: UUID,
+    submitter_user_id: UUID,
+) -> str:
+    """Delete only one non-published row's deterministic Catalogue objects, idempotently."""
+
+    async with sessions() as session:
+        row = await session.scalar(
+            select(CatalogueMedia).where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+        )
+        if row is None:
+            quarantine, original, deterministic_derivative_keys = catalogue_media_keys(
+                media_id, submitter_user_id
+            )
+            keys = [quarantine, original, *deterministic_derivative_keys.values()]
+        elif row.processing_status not in {
+            CatalogueMediaStatus.REJECTED,
+            CatalogueMediaStatus.WITHDRAWN,
+            CatalogueMediaStatus.FAILED,
+        }:
+            return "catalogue-media-objects-retained"
+        elif row.objects_deleted_at is not None:
+            return "catalogue-media-objects-already-deleted"
+        else:
+            stored_derivative_keys = list(
+                await session.scalars(
+                    select(CatalogueMediaDerivative.storage_key).where(
+                        CatalogueMediaDerivative.catalogue_media_id == media_id
+                    )
+                )
+            )
+            keys = [
+                row.quarantine_storage_key,
+                *([row.original_storage_key] if row.original_storage_key else []),
+                *stored_derivative_keys,
+            ]
+    await _delete_keys(storage, keys)
+    async with sessions.begin() as session:
+        row = await session.scalar(
+            select(CatalogueMedia)
+            .where(
+                CatalogueMedia.id == media_id,
+                CatalogueMedia.submitter_user_id == submitter_user_id,
+            )
+            .with_for_update()
+        )
+        if row is None:
+            return "catalogue-media-objects-deleted-after-row-removal"
+        if row.processing_status not in {
+            CatalogueMediaStatus.REJECTED,
+            CatalogueMediaStatus.WITHDRAWN,
+            CatalogueMediaStatus.FAILED,
+        }:
+            return "catalogue-media-object-cleanup-state-changed"
+        await session.execute(
+            delete(CatalogueMediaDerivative).where(
+                CatalogueMediaDerivative.catalogue_media_id == media_id
+            )
+        )
+        row.objects_deleted_at = utcnow()
+    return "catalogue-media-objects-deleted"
+
+
+async def promote_primary_fallback(session: AsyncSession, catalogue_item_id: UUID) -> None:
+    replacement = await session.scalar(
+        select(CatalogueMedia)
+        .where(
+            CatalogueMedia.catalogue_item_id == catalogue_item_id,
+            CatalogueMedia.processing_status == CatalogueMediaStatus.APPROVED,
+            CatalogueMedia.is_primary.is_(False),
+        )
+        .order_by(CatalogueMedia.sort_order, CatalogueMedia.created_at, CatalogueMedia.id)
+        .with_for_update()
+        .limit(1)
+    )
+    if replacement is not None:
+        replacement.is_primary = True
+
+
+async def set_primary(session: AsyncSession, row: CatalogueMedia) -> None:
+    if row.processing_status != CatalogueMediaStatus.APPROVED:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_APPROVED")
+    await session.execute(
+        update(CatalogueMedia)
+        .where(CatalogueMedia.catalogue_item_id == row.catalogue_item_id)
+        .values(is_primary=False)
+    )
+    row.is_primary = True
+
+
+def apply_declaration(row: CatalogueMedia, declaration: RightsDeclaration, now: datetime) -> None:
+    row.rights_basis = declaration.rights_basis
+    row.rights_declaration_version = RIGHTS_DECLARATION_VERSION
+    row.rights_declared_at = now
+    row.rights_confirmed = declaration.confirmed
+    row.source_url = declaration.source_url
+    row.licence_name = declaration.licence_name
+    row.licence_url = declaration.licence_url
+    row.permission_reference = declaration.permission_reference
+    row.evidence_note = declaration.evidence_note
+    row.attribution_required = declaration.attribution_required
+    row.public_attribution = declaration.public_attribution
+    row.caption = declaration.caption
+
+
+def declarations_match(row: CatalogueMedia, declaration: RightsDeclaration) -> bool:
+    return stored_declaration_payload(row) == declaration_payload(declaration)
+
+
+def review_row(row: CatalogueMedia, *, reviewer_user_id: UUID, reason: str | None = None) -> None:
+    row.reviewer_user_id = reviewer_user_id
+    row.review_reason = clean_optional(reason)
+    row.reviewed_at = utcnow()

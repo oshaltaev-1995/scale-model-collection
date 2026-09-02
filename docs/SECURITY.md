@@ -151,6 +151,33 @@ personal metadata or child aggregates. Normal Catalogue DTOs expose tombstone re
 reviewer identity, reason, plan summary, contribution evidence, or ingestion payloads. Repeat-safe
 execution returns the existing decision and emits no second audit event.
 
+P3.6 shared Catalogue media is a separate authorization and storage domain from private Item media.
+Linking, importing, exporting, matching, or choosing a private primary never copies or publishes a
+private photo. Collector submission is an unsafe authenticated request protected by exact Origin
+and CSRF, resolves only an active canonical CatalogueItem, applies a bounded per-user/item active
+quota, and creates only server-chosen `catalogue-media/...` keys. Clients cannot submit object keys,
+review status, checksum, primary state, or reviewer identity.
+
+Finalization requires an explicit allow-listed rights basis and basis-specific evidence. Evidence
+URLs are bounded untrusted text and are never fetched. The worker validates actual decoded content,
+size, pixels, dimensions, animation, and type before creating metadata-free derivatives. The raw
+original is never a normal read. Short-lived signed derivative URLs are produced from trusted keys
+and are neither persisted nor logged.
+
+Normal users can read only their own submission history and approved public projections. The narrow
+Catalogue reviewer capability is rechecked server-side; self-approval and approval of incomplete,
+duplicate, unready, or stale-fingerprint submissions fail closed. Approval records an explicit
+reason. Only approved media can be primary, and a partial unique database index enforces one per
+Item. Public Catalogue DTOs omit storage keys, original filename, submitter/reviewer identity,
+internal evidence, and review notes. Audit metadata contains identifiers and bounded actions, not
+image bytes, signed URLs, credentials, or private Collection fields.
+
+Expiry, processing retries, hiding, withdrawal, and merge consolidation use deterministic per-row
+keys and never content-address across private/Catalogue boundaries. A recoverable processing job is
+not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservatively retain rights
+and moderation history; final account-deletion and later withdrawal policy requires legal/privacy
+approval, while immediate reviewer hide remains available.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

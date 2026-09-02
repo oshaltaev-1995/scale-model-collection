@@ -61,6 +61,9 @@ rewiring. Database failure rolls back the entire transaction.
   differences are not automatically converted into aliases.
 - Item-local Variants, ArticleAssignments, PriceEvidence, and ProductionAssignments move together.
   Their source facts, dates, periods, codes, prices, and manufacturers are not collapsed or inferred.
+- P3.6 Catalogue-media rows and derivatives move while immutable original targets and separate
+  rights records survive. Survivor primary wins; duplicate-only primary is adopted only when needed;
+  exact checksum collisions retain both evidence rows and publish only one image.
 - dismissals against the obsolete candidate are removed so they cannot incorrectly suppress a
   materially valid survivor. Existing survivor dismissals retain their evidence-fingerprint
   behavior.
@@ -98,6 +101,8 @@ candidate, or real merge was created.
 
 ## Deferred
 
-P3.5 does not add automated/fuzzy/AI merge, bulk cleanup, Variant merge, user duplicate-report type,
-general RBAC/admin, media handling, notifications, reputation/voting, public Catalogue UI, Saratov
-application, P3.6, or Phase 4.
+P3.5 did not originally add media handling. P3.6 subsequently extends its preview fingerprint,
+counts/actions, and atomic rewire to cover Catalogue media without changing the merge authority or
+identity decision. Automated/fuzzy/AI merge, bulk cleanup, Variant merge, user duplicate-report
+type, general RBAC/admin, notifications, reputation/voting, public Catalogue UI, Saratov application,
+and Phase 4 remain outside P3.5.

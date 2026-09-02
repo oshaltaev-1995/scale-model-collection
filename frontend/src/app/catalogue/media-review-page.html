@@ -1,0 +1,155 @@
+<section class="catalogue-media-review-page">
+  <header class="page-header">
+    <p class="eyebrow" i18n="@@catalogueMediaReviewerEyebrow">Catalogue reviewer</p>
+    <h1 i18n="@@catalogueMediaReviewerTitle">Catalogue image review</h1>
+    <p i18n="@@catalogueMediaReviewerIntro">
+      Review processed images and the submitted rights evidence. Approval records evidence and a
+      moderation decision; it does not prove copyright ownership.
+    </p>
+  </header>
+
+  <nav
+    class="view-tabs"
+    aria-label="Catalogue image review views"
+    i18n-aria-label="@@catalogueMediaReviewViews"
+  >
+    <label>
+      <span i18n="@@catalogueMediaReviewView">View</span>
+      <select name="view" [(ngModel)]="view" (ngModelChange)="changeView()">
+        <option value="review" i18n="@@catalogueMediaPendingReview">Pending review</option>
+        <option value="approved" i18n="@@catalogueMediaApprovedImages">Approved images</option>
+        <option value="hidden" i18n="@@catalogueMediaHiddenImages">Hidden images</option>
+      </select>
+    </label>
+  </nav>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="message success" role="status">{{ notice() }}</p>
+  }
+  @if (loading()) {
+    <p role="status" i18n="@@catalogueMediaReviewLoading">Loading Catalogue image review…</p>
+  } @else if (!rows().length) {
+    <section class="panel">
+      <p i18n="@@catalogueMediaReviewEmpty">No images are in this review view.</p>
+    </section>
+  } @else {
+    <div class="review-list">
+      @for (row of rows(); track row.id) {
+        <article class="panel">
+          <div class="image-column">
+            @if (derivative(row)) {
+              <img
+                [src]="derivative(row)"
+                [alt]="row.target.manufacturer + ' ' + row.target.name"
+              />
+            } @else {
+              <div class="no-image" i18n="@@catalogueMediaNoProcessedImage">No processed image</div>
+            }
+            <span>{{ technical(row) }}</span>
+          </div>
+          <div class="evidence-column">
+            <h2>{{ row.target.manufacturer }} · {{ row.target.name }}</h2>
+            @if (row.target.merged_from_id) {
+              <p class="merged" i18n="@@catalogueMediaMergedTarget">
+                Submitted through a merged Catalogue record; review now targets the canonical entry.
+              </p>
+            }
+            <dl>
+              <div>
+                <dt i18n="@@catalogueMediaSubmitter">Submitter</dt>
+                <dd>{{ row.submitter_email }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMediaRightsBasis">Rights basis</dt>
+                <dd>{{ rightsLabel(row) }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMediaSourceEvidence">Source / evidence</dt>
+                <dd>{{ row.source_url || row.evidence_note || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMediaLicencePermission">Licence / permission</dt>
+                <dd>{{ row.licence_name || row.permission_reference || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMediaAttributionPreview">Public attribution</dt>
+                <dd>{{ row.public_attribution || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMediaSubmittedAt">Submitted</dt>
+                <dd>{{ row.created_at | date: 'medium' }}</dd>
+              </div>
+            </dl>
+            @if (row.duplicate_of_id) {
+              <p class="duplicate" role="status" i18n="@@catalogueMediaExactDuplicateReview">
+                Exact checksum duplicate detected. This record and its rights evidence remain
+                retained, but it cannot be published as a second image.
+              </p>
+            }
+            @if (view === 'review') {
+              <label>
+                <span i18n="@@catalogueMediaReviewReason">Decision reason</span>
+                <textarea name="reason" [(ngModel)]="reason" maxlength="1000"></textarea>
+              </label>
+              <div class="actions">
+                <button
+                  type="button"
+                  (click)="approve(row)"
+                  [disabled]="pendingId() || !!row.duplicate_of_id || !reason.trim()"
+                  i18n="@@catalogueMediaApprove"
+                >
+                  Approve
+                </button>
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="reject(row)"
+                  [disabled]="pendingId() || !reason.trim()"
+                  i18n="@@catalogueMediaReject"
+                >
+                  Reject
+                </button>
+              </div>
+            } @else if (view === 'approved') {
+              <label>
+                <span i18n="@@catalogueMediaHideReason">Reason to hide / unpublish</span>
+                <textarea name="reason" [(ngModel)]="reason" maxlength="1000"></textarea>
+              </label>
+              <div class="actions">
+                <button
+                  type="button"
+                  (click)="primary(row)"
+                  [disabled]="pendingId() || row.is_primary"
+                  i18n="@@catalogueMediaSetPrimary"
+                >
+                  Set primary
+                </button>
+                <button
+                  class="danger"
+                  type="button"
+                  (click)="hide(row)"
+                  [disabled]="pendingId() || !reason.trim()"
+                  i18n="@@catalogueMediaHide"
+                >
+                  Hide / unpublish
+                </button>
+              </div>
+            } @else {
+              <button
+                type="button"
+                (click)="unhide(row)"
+                [disabled]="pendingId()"
+                i18n="@@catalogueMediaUnhide"
+              >
+                Restore as approved
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -40,6 +40,9 @@ This question does not block local Docker or the provider-neutral Phase 1 email 
 - processor/subprocessor and international-transfer disclosures;
 - cookie/session disclosure and any consent requirements;
 - user-rights and deletion procedures;
+- final shared Catalogue-media declaration/terms wording and intended reuse licence;
+- evidence/attribution/takedown handling and whether approved own-work media survives account
+  deletion or a later submitter withdrawal request;
 - whether provider geography changes the required safeguards.
 
 ### Why it matters

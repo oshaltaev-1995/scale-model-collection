@@ -223,6 +223,26 @@ ID resolves to its active survivor without turning ingestion into automatic dedu
 Angular review route is capability-gated for navigation but server authorization remains decisive.
 There is no background merge worker, search index, generic admin framework, or physical delete.
 
+### Catalogue media
+
+P3.6 adds a dedicated `CatalogueMedia` aggregate and API rather than making private `Media`
+polymorphic. Both domains reuse the low-level object-storage adapter, image decoder, derivative
+generator, durable background-job queue, and signed-grant primitives, but authorization, database
+rows, object namespaces, DTOs, lifecycle, cleanup, and export boundaries remain separate.
+
+Collectors create a bounded Catalogue upload intent and upload directly to a Catalogue quarantine
+key. Finalization captures a validated versioned rights declaration and queues processing. The
+worker promotes the exact validated bytes into a private Catalogue original, creates deterministic
+metadata-free derivatives, computes SHA-256, and leaves the result pending review or exact-duplicate.
+The narrow Catalogue reviewer API approves/rejects, hides/restores, and selects the primary using
+row locks, a review fingerprint, audit events, and database constraints.
+
+Normal Catalogue Item and P3.3 suggestion reads batch-load only approved primary thumbnails and
+issue short-lived read grants; the bounded gallery endpoint loads approved gallery derivatives.
+Originals, logical keys, uploader identity, and internal rights evidence never enter these DTOs.
+P3.5's dependency fingerprint and atomic rewire include the new aggregate. No remote fetcher,
+public gallery application, media CDN, search index, or new job platform is introduced.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

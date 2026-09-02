@@ -19,6 +19,12 @@ from scale_model_collection.catalogue_ingestion import (
     mark_catalogue_job_terminal_failure,
     process_ingestion_batch,
 )
+from scale_model_collection.catalogue_media import (
+    CatalogueMediaError,
+    delete_catalogue_media_objects,
+    expire_catalogue_media_upload,
+    process_catalogue_media,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.email import (
     AmbiguousEmailError,
@@ -253,6 +259,49 @@ class Worker:
                 provider_id = await self._expire_media_upload(payload)
             elif job.kind == "delete_media_objects":
                 provider_id = await self._delete_media_objects(payload)
+            elif job.kind == "process_catalogue_media":
+                media_id, submitter_user_id = self._catalogue_media_payload(payload)
+                provider_id = await self._with_lease_renewal(
+                    job,
+                    process_catalogue_media(
+                        self.sessions,
+                        self.storage,
+                        self.settings,
+                        media_id=media_id,
+                        submitter_user_id=submitter_user_id,
+                    ),
+                )
+            elif job.kind == "expire_catalogue_media_upload":
+                media_id, submitter_user_id = self._catalogue_media_payload(payload)
+                try:
+                    expected_expiry = datetime.fromisoformat(str(payload["upload_expires_at"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid Catalogue media expiry payload") from exc
+                if expected_expiry.tzinfo is None:
+                    raise PermanentEmailError("invalid Catalogue media expiry timestamp")
+                try:
+                    provider_id = await expire_catalogue_media_upload(
+                        self.sessions,
+                        self.storage,
+                        media_id=media_id,
+                        submitter_user_id=submitter_user_id,
+                        expected_expiry=expected_expiry,
+                    )
+                except CatalogueMediaError as exc:
+                    if exc.code in {
+                        "CATALOGUE_MEDIA_EXPIRY_NOT_DUE",
+                        "CATALOGUE_MEDIA_PROCESSING_RECOVERABLE",
+                    }:
+                        raise TransientEmailError(exc.code) from exc
+                    raise PermanentEmailError(exc.code) from exc
+            elif job.kind == "delete_catalogue_media_objects":
+                media_id, submitter_user_id = self._catalogue_media_payload(payload)
+                provider_id = await delete_catalogue_media_objects(
+                    self.sessions,
+                    self.storage,
+                    media_id=media_id,
+                    submitter_user_id=submitter_user_id,
+                )
             elif job.kind == "parse_import":
                 import_id, owner_user_id = self._transfer_payload(payload, "import_id")
                 provider_id = await self._with_lease_renewal(
@@ -382,6 +431,8 @@ class Worker:
                     raise PermanentEmailError("unsupported job kind")
         except CatalogueIngestionError as exc:
             await self._fail(job, exc.code, permanent=True)
+        except CatalogueMediaError as exc:
+            await self._fail(job, exc.code, permanent=True)
         except PermanentEmailError as exc:
             await self._fail(job, str(exc), permanent=True)
         except AmbiguousEmailError:
@@ -458,6 +509,16 @@ class Worker:
             return UUID(str(payload["media_id"])), UUID(str(payload["owner_user_id"]))
         except (KeyError, TypeError, ValueError) as exc:
             raise PermanentEmailError("invalid media job payload") from exc
+
+    @staticmethod
+    def _catalogue_media_payload(payload: dict[str, Any]) -> tuple[UUID, UUID]:
+        try:
+            return (
+                UUID(str(payload["catalogue_media_id"])),
+                UUID(str(payload["submitter_user_id"])),
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermanentEmailError("invalid Catalogue media job payload") from exc
 
     @staticmethod
     def _transfer_payload(payload: dict[str, Any], resource_key: str) -> tuple[UUID, UUID]:

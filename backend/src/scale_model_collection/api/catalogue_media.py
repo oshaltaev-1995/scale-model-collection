@@ -1,0 +1,1075 @@
+"""Rights-documented, moderated shared Catalogue media API."""
+
+from __future__ import annotations
+
+import asyncio
+from datetime import datetime, timedelta
+from typing import Annotated, Literal, cast
+from uuid import UUID, uuid4
+
+from fastapi import APIRouter, Depends, Query, Request, status
+from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy import case, func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from scale_model_collection.api.catalogue_review_auth import (
+    ReviewerAuth,
+    ReviewerUnsafeAuth,
+)
+from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_media import (
+    ACTIVE_SUBMISSION_STATUSES,
+    RIGHTS_DECLARATION_VERSION,
+    CatalogueMediaError,
+    RightsDeclaration,
+    apply_declaration,
+    catalogue_media_keys,
+    declarations_match,
+    promote_primary_fallback,
+    review_row,
+    set_primary,
+    validate_rights,
+)
+from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve_catalogue_item
+from scale_model_collection.config import Settings
+from scale_model_collection.models import (
+    BackgroundJob,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
+    JobStatus,
+    User,
+)
+from scale_model_collection.security import encrypt_job_payload, utcnow
+from scale_model_collection.storage import ObjectStorage, StorageError, StorageNotFound
+
+collector_router = APIRouter(prefix="/api/v1/catalogue/media", tags=["catalogue-media"])
+reviewer_router = APIRouter(
+    prefix="/api/v1/catalogue/review/media", tags=["catalogue-media-review"]
+)
+
+DerivativeKind = Literal["thumbnail", "gallery", "detail"]
+MediaType = Literal[
+    "general", "front", "rear", "side", "bottom", "interior", "packaging", "marking", "other"
+]
+RightsBasis = Literal["own_work", "licensed", "rights_holder_permission", "public_domain"]
+ALLOWED_UPLOAD_MEDIA_TYPES = {
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/heic",
+    "image/heif",
+}
+MAX_UPLOAD_INTENTS_PER_USER_24_HOURS = 50
+
+
+class StrictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class CatalogueMediaUploadIntentRequest(StrictRequest):
+    filename: str = Field(min_length=1, max_length=255)
+    media_type: str = Field(min_length=1, max_length=100)
+    view_type: MediaType | None = None
+
+    @field_validator("filename")
+    @classmethod
+    def clean_filename(cls, value: str) -> str:
+        cleaned = value.replace("\\", "/").split("/")[-1].strip()
+        cleaned = "".join(character for character in cleaned if character.isprintable())
+        if not cleaned:
+            raise ValueError("filename must not be blank")
+        return cleaned
+
+    @field_validator("media_type")
+    @classmethod
+    def normalize_media_type(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if cleaned not in ALLOWED_UPLOAD_MEDIA_TYPES:
+            raise ValueError("unsupported media type")
+        return cleaned
+
+
+class CatalogueMediaFinalizeRequest(StrictRequest):
+    rights_basis: RightsBasis
+    rights_confirmed: bool
+    source_url: AnyHttpUrl | None = None
+    licence_name: str | None = Field(default=None, max_length=200)
+    licence_url: AnyHttpUrl | None = None
+    permission_reference: str | None = Field(default=None, max_length=4000)
+    evidence_note: str | None = Field(default=None, max_length=4000)
+    attribution_required: bool = False
+    public_attribution: str | None = Field(default=None, max_length=1000)
+    caption: str | None = Field(default=None, max_length=500)
+
+    def declaration(self) -> RightsDeclaration:
+        return validate_rights(
+            RightsDeclaration(
+                rights_basis=self.rights_basis,
+                confirmed=self.rights_confirmed,
+                source_url=str(self.source_url) if self.source_url else None,
+                licence_name=self.licence_name,
+                licence_url=str(self.licence_url) if self.licence_url else None,
+                permission_reference=self.permission_reference,
+                evidence_note=self.evidence_note,
+                attribution_required=self.attribution_required,
+                public_attribution=self.public_attribution,
+                caption=self.caption,
+            )
+        )
+
+
+class ReviewFingerprintRequest(StrictRequest):
+    review_fingerprint: str = Field(min_length=64, max_length=64)
+
+
+class ReviewReasonRequest(ReviewFingerprintRequest):
+    reason: str = Field(min_length=1, max_length=1000)
+
+    @field_validator("reason")
+    @classmethod
+    def nonblank_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("reason must not be blank")
+        return cleaned
+
+
+class ModerationReasonRequest(StrictRequest):
+    reason: str = Field(min_length=1, max_length=1000)
+
+    @field_validator("reason")
+    @classmethod
+    def nonblank_reason(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("reason must not be blank")
+        return cleaned
+
+
+class UploadGrantResponse(BaseModel):
+    url: str
+    fields: dict[str, str]
+    expires_at: datetime
+    maximum_bytes: int
+
+
+class CatalogueMediaDerivativeResponse(BaseModel):
+    kind: str
+    media_type: str
+    byte_size: int
+    width: int
+    height: int
+    url: str
+    url_expires_at: datetime
+
+
+class CatalogueMediaTargetResponse(BaseModel):
+    id: UUID
+    manufacturer: str
+    name: str
+    merged_from_id: UUID | None = None
+
+
+class CatalogueMediaSubmissionResponse(BaseModel):
+    id: UUID
+    target: CatalogueMediaTargetResponse
+    original_target_catalogue_item_id: UUID
+    status: str
+    error_code: str | None
+    view_type: str | None
+    caption: str | None
+    detected_media_type: str | None
+    byte_size: int | None
+    width: int | None
+    height: int | None
+    checksum_sha256: str | None
+    rights_basis: str | None
+    rights_declaration_version: str | None
+    rights_declared_at: datetime | None
+    source_url: str | None
+    licence_name: str | None
+    licence_url: str | None
+    permission_reference: str | None
+    evidence_note: str | None
+    attribution_required: bool
+    public_attribution: str | None
+    review_fingerprint: str | None
+    review_reason: str | None
+    reviewed_at: datetime | None
+    duplicate_of_id: UUID | None
+    is_primary: bool
+    upload_expires_at: datetime
+    created_at: datetime
+    derivatives: list[CatalogueMediaDerivativeResponse]
+    submitter_email: str | None = None
+
+
+class CatalogueMediaUploadIntentResponse(BaseModel):
+    submission: CatalogueMediaSubmissionResponse
+    upload: UploadGrantResponse
+
+
+class CatalogueMediaSubmissionPage(BaseModel):
+    items: list[CatalogueMediaSubmissionResponse]
+    page: int
+    page_size: int
+    total: int
+
+
+class CatalogueMediaPublicResponse(BaseModel):
+    id: UUID
+    view_type: str | None
+    caption: str | None
+    attribution_required: bool
+    public_attribution: str | None
+    is_primary: bool
+    derivative: CatalogueMediaDerivativeResponse
+
+
+class CatalogueMediaGalleryResponse(BaseModel):
+    canonical_catalogue_item_id: UUID
+    merged_from_id: UUID | None
+    items: list[CatalogueMediaPublicResponse]
+
+
+def _settings(request: Request) -> Settings:
+    return cast(Settings, request.app.state.settings)
+
+
+def _storage(request: Request) -> ObjectStorage:
+    return cast(ObjectStorage, request.app.state.storage)
+
+
+Storage = Annotated[ObjectStorage, Depends(_storage)]
+
+
+def _request_id(request: Request) -> str | None:
+    return getattr(request.state, "request_id", None)
+
+
+def _media_error(error: CatalogueMediaError) -> Exception:
+    statuses = {
+        "CATALOGUE_MEDIA_NOT_FOUND": status.HTTP_404_NOT_FOUND,
+        "CATALOGUE_MEDIA_ITEM_NOT_FOUND": status.HTTP_404_NOT_FOUND,
+        "CATALOGUE_MEDIA_RIGHTS_CONFIRMATION_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_LICENCE_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_PERMISSION_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_PUBLIC_DOMAIN_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_RIGHTS_BASIS_INVALID": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_REVIEW_STALE": status.HTTP_409_CONFLICT,
+        "CATALOGUE_MEDIA_EXACT_DUPLICATE": status.HTTP_409_CONFLICT,
+        "CATALOGUE_MEDIA_NOT_APPROVED": status.HTTP_409_CONFLICT,
+    }
+    return auth_error(error.code, statuses.get(error.code, status.HTTP_409_CONFLICT))
+
+
+def _storage_error() -> Exception:
+    return auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE)
+
+
+async def _canonical_item(
+    session: AsyncSession, item_id: UUID, *, lock: bool = False
+) -> tuple[CatalogueItem, UUID | None]:
+    try:
+        resolved = await resolve_catalogue_item(session, item_id, lock=lock)
+    except CatalogueMergeError as exc:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND") from exc
+    if resolved is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND")
+    item, path = resolved
+    return item, item_id if len(path) > 1 else None
+
+
+def _enqueue_job(
+    session: AsyncSession,
+    *,
+    kind: str,
+    idempotency_key: str,
+    payload: dict[str, str],
+    run_after: datetime,
+    settings: Settings,
+) -> None:
+    job_id = uuid4()
+    session.add(
+        BackgroundJob(
+            id=job_id,
+            kind=kind,
+            payload_encrypted=encrypt_job_payload(payload, job_id=str(job_id), settings=settings),
+            idempotency_key=idempotency_key,
+            status=JobStatus.QUEUED,
+            attempts=0,
+            max_attempts=settings.worker_max_attempts,
+            run_after=run_after,
+        )
+    )
+
+
+async def _target(session: AsyncSession, item_id: UUID) -> CatalogueMediaTargetResponse:
+    row = (
+        await session.execute(
+            select(CatalogueItem, CatalogueManufacturer)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .where(CatalogueItem.id == item_id)
+        )
+    ).one_or_none()
+    if row is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_ITEM_NOT_FOUND")
+    item, manufacturer = row
+    return CatalogueMediaTargetResponse(
+        id=item.id,
+        manufacturer=manufacturer.name,
+        name=item.name,
+    )
+
+
+async def _submission_response(
+    row: CatalogueMedia,
+    session: AsyncSession,
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    include_submitter: bool = False,
+    merged_from_id: UUID | None = None,
+) -> CatalogueMediaSubmissionResponse:
+    derivatives = list(
+        await session.scalars(
+            select(CatalogueMediaDerivative)
+            .where(CatalogueMediaDerivative.catalogue_media_id == row.id)
+            .order_by(CatalogueMediaDerivative.kind)
+        )
+    )
+    try:
+        grants = await asyncio.gather(
+            *(
+                storage.create_read_grant(
+                    key=derivative.storage_key,
+                    expires_seconds=settings.s3_read_grant_seconds,
+                )
+                for derivative in derivatives
+            )
+        )
+    except StorageError as exc:
+        raise _storage_error() from exc
+    target = await _target(session, row.catalogue_item_id)
+    target.merged_from_id = merged_from_id
+    submitter_email = None
+    if include_submitter:
+        submitter_email = await session.scalar(
+            select(User.email).where(User.id == row.submitter_user_id)
+        )
+    return CatalogueMediaSubmissionResponse(
+        id=row.id,
+        target=target,
+        original_target_catalogue_item_id=row.original_target_catalogue_item_id,
+        status=row.processing_status,
+        error_code=row.error_code,
+        view_type=row.media_type,
+        caption=row.caption,
+        detected_media_type=row.detected_media_type,
+        byte_size=row.byte_size,
+        width=row.width,
+        height=row.height,
+        checksum_sha256=row.content_sha256.hex() if row.content_sha256 else None,
+        rights_basis=row.rights_basis,
+        rights_declaration_version=row.rights_declaration_version,
+        rights_declared_at=row.rights_declared_at,
+        source_url=row.source_url,
+        licence_name=row.licence_name,
+        licence_url=row.licence_url,
+        permission_reference=row.permission_reference,
+        evidence_note=row.evidence_note,
+        attribution_required=row.attribution_required,
+        public_attribution=row.public_attribution,
+        review_fingerprint=row.review_fingerprint.hex() if row.review_fingerprint else None,
+        review_reason=row.review_reason,
+        reviewed_at=row.reviewed_at,
+        duplicate_of_id=row.duplicate_of_id,
+        is_primary=row.is_primary,
+        upload_expires_at=row.upload_expires_at,
+        created_at=row.created_at,
+        derivatives=[
+            CatalogueMediaDerivativeResponse(
+                kind=derivative.kind,
+                media_type=derivative.media_type,
+                byte_size=derivative.byte_size,
+                width=derivative.width,
+                height=derivative.height,
+                url=grant.url,
+                url_expires_at=grant.expires_at,
+            )
+            for derivative, grant in zip(derivatives, grants, strict=True)
+        ],
+        submitter_email=submitter_email,
+    )
+
+
+async def _owned_submission(
+    session: AsyncSession, *, media_id: UUID, submitter_user_id: UUID, lock: bool = False
+) -> CatalogueMedia:
+    statement = select(CatalogueMedia).where(
+        CatalogueMedia.id == media_id,
+        CatalogueMedia.submitter_user_id == submitter_user_id,
+    )
+    if lock:
+        statement = statement.with_for_update()
+    row = await session.scalar(statement)
+    if row is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_FOUND")
+    return row
+
+
+async def _review_submission(
+    session: AsyncSession, *, media_id: UUID, lock: bool = False
+) -> CatalogueMedia:
+    statement = select(CatalogueMedia).where(CatalogueMedia.id == media_id)
+    if lock:
+        statement = statement.with_for_update()
+    row = await session.scalar(statement)
+    if row is None:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_FOUND")
+    return row
+
+
+def _expected_fingerprint(value: str) -> bytes:
+    try:
+        result = bytes.fromhex(value)
+    except ValueError as exc:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE") from exc
+    if len(result) != 32:
+        raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")
+    return result
+
+
+def _assert_review_current(row: CatalogueMedia, fingerprint: str) -> None:
+    if row.review_fingerprint != _expected_fingerprint(fingerprint):
+        raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_STALE")
+
+
+@collector_router.post(
+    "/items/{catalogue_item_id}/upload-intent",
+    response_model=CatalogueMediaUploadIntentResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_catalogue_media_upload_intent(
+    catalogue_item_id: UUID,
+    payload: CatalogueMediaUploadIntentRequest,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaUploadIntentResponse:
+    settings = _settings(request)
+    if payload.media_type in {"image/heic", "image/heif"} and not settings.media_heif_enabled:
+        raise auth_error("MEDIA_HEIF_DISABLED", status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
+    now = utcnow()
+    upload_expires_at = now + timedelta(hours=settings.media_upload_expiry_hours)
+    media_id = uuid4()
+    quarantine_key, _original_key, _derivatives = catalogue_media_keys(media_id, auth.user.id)
+    try:
+        async with session.begin():
+            item, merged_from_id = await _canonical_item(session, catalogue_item_id, lock=True)
+            recent_intents = int(
+                (
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(CatalogueMedia)
+                        .where(
+                            CatalogueMedia.submitter_user_id == auth.user.id,
+                            CatalogueMedia.created_at >= now - timedelta(hours=24),
+                        )
+                    )
+                )
+                or 0
+            )
+            if recent_intents >= MAX_UPLOAD_INTENTS_PER_USER_24_HOURS:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED")
+            active_count = int(
+                (
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(CatalogueMedia)
+                        .where(
+                            CatalogueMedia.catalogue_item_id == item.id,
+                            CatalogueMedia.submitter_user_id == auth.user.id,
+                            CatalogueMedia.processing_status.in_(ACTIVE_SUBMISSION_STATUSES),
+                        )
+                    )
+                )
+                or 0
+            )
+            if active_count >= settings.media_max_photos_per_item:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED")
+            max_sort = await session.scalar(
+                select(func.max(CatalogueMedia.sort_order)).where(
+                    CatalogueMedia.catalogue_item_id == item.id
+                )
+            )
+            row = CatalogueMedia(
+                id=media_id,
+                catalogue_item_id=item.id,
+                original_target_catalogue_item_id=catalogue_item_id,
+                submitter_user_id=auth.user.id,
+                quarantine_storage_key=quarantine_key,
+                original_filename=payload.filename,
+                declared_media_type=payload.media_type,
+                processing_status=CatalogueMediaStatus.AWAITING_UPLOAD,
+                media_type=payload.view_type,
+                sort_order=int(max_sort or -1) + 1,
+                is_primary=False,
+                upload_expires_at=upload_expires_at,
+            )
+            session.add(row)
+            _enqueue_job(
+                session,
+                kind="expire_catalogue_media_upload",
+                idempotency_key=f"catalogue-media-expire:{row.id}",
+                payload={
+                    "catalogue_media_id": str(row.id),
+                    "submitter_user_id": str(auth.user.id),
+                    "upload_expires_at": upload_expires_at.isoformat(),
+                },
+                run_after=upload_expires_at,
+                settings=settings,
+            )
+            await session.flush()
+            try:
+                grant = await storage.create_upload_grant(
+                    key=quarantine_key,
+                    max_bytes=settings.media_max_input_bytes,
+                    expires_seconds=settings.s3_upload_grant_seconds,
+                )
+            except StorageError as exc:
+                raise _storage_error() from exc
+            audit(
+                session,
+                action="catalogue_media.upload_intent_created",
+                target_user_id=auth.user.id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+                metadata={
+                    "catalogue_item_id": str(item.id),
+                    "canonicalized": merged_from_id is not None,
+                },
+            )
+        response = await _submission_response(
+            row,
+            session,
+            storage,
+            settings,
+            merged_from_id=merged_from_id,
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+    return CatalogueMediaUploadIntentResponse(
+        submission=response,
+        upload=UploadGrantResponse(
+            url=grant.url,
+            fields=grant.fields,
+            expires_at=grant.expires_at,
+            maximum_bytes=settings.media_max_input_bytes,
+        ),
+    )
+
+
+@collector_router.post("/{media_id}/finalize", response_model=CatalogueMediaSubmissionResponse)
+async def finalize_catalogue_media(
+    media_id: UUID,
+    payload: CatalogueMediaFinalizeRequest,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    settings = _settings(request)
+    try:
+        declaration = payload.declaration()
+        rejection: tuple[str, int] | None = None
+        async with session.begin():
+            row = await _owned_submission(
+                session, media_id=media_id, submitter_user_id=auth.user.id, lock=True
+            )
+            database_time = cast(datetime, await session.scalar(select(func.clock_timestamp())))
+            if row.processing_status != CatalogueMediaStatus.AWAITING_UPLOAD:
+                if row.rights_basis is not None and not declarations_match(row, declaration):
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_DECLARATION_IMMUTABLE")
+            elif row.upload_expires_at <= database_time:
+                row.processing_status = CatalogueMediaStatus.FAILED
+                row.error_code = "CATALOGUE_MEDIA_UPLOAD_EXPIRED"
+                rejection = ("CATALOGUE_MEDIA_UPLOAD_EXPIRED", status.HTTP_410_GONE)
+            else:
+                try:
+                    metadata = await storage.head(key=row.quarantine_storage_key)
+                except StorageNotFound as exc:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_UPLOAD_NOT_FOUND") from exc
+                except StorageError as exc:
+                    raise _storage_error() from exc
+                if metadata.byte_size > settings.media_max_input_bytes:
+                    row.processing_status = CatalogueMediaStatus.FAILED
+                    row.error_code = "MEDIA_FILE_TOO_LARGE"
+                    rejection = ("MEDIA_FILE_TOO_LARGE", status.HTTP_413_CONTENT_TOO_LARGE)
+                else:
+                    apply_declaration(row, declaration, database_time)
+                    row.byte_size = metadata.byte_size
+                    row.processing_status = CatalogueMediaStatus.QUARANTINED
+                    row.error_code = None
+                    _enqueue_job(
+                        session,
+                        kind="process_catalogue_media",
+                        idempotency_key=f"catalogue-media-process:{row.id}",
+                        payload={
+                            "catalogue_media_id": str(row.id),
+                            "submitter_user_id": str(auth.user.id),
+                        },
+                        run_after=utcnow(),
+                        settings=settings,
+                    )
+                    audit(
+                        session,
+                        action="catalogue_media.submitted",
+                        target_user_id=auth.user.id,
+                        resource_type="catalogue_media",
+                        resource_id=row.id,
+                        request_id=_request_id(request),
+                        actor_user_id=auth.user.id,
+                        metadata={
+                            "catalogue_item_id": str(row.catalogue_item_id),
+                            "rights_basis": row.rights_basis,
+                            "declaration_version": RIGHTS_DECLARATION_VERSION,
+                        },
+                    )
+        if rejection:
+            raise auth_error(*rejection)
+        return await _submission_response(row, session, storage, settings)
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@collector_router.get("/submissions", response_model=CatalogueMediaSubmissionPage)
+async def list_my_catalogue_media_submissions(
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> CatalogueMediaSubmissionPage:
+    predicate = CatalogueMedia.submitter_user_id == auth.user.id
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(predicate)))
+        or 0
+    )
+    rows = list(
+        await session.scalars(
+            select(CatalogueMedia)
+            .where(predicate)
+            .order_by(CatalogueMedia.created_at.desc(), CatalogueMedia.id.desc())
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    )
+    items = [await _submission_response(row, session, storage, _settings(request)) for row in rows]
+    return CatalogueMediaSubmissionPage(items=items, page=page, page_size=page_size, total=total)
+
+
+@collector_router.get("/submissions/{media_id}", response_model=CatalogueMediaSubmissionResponse)
+async def get_my_catalogue_media_submission(
+    media_id: UUID,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        row = await _owned_submission(session, media_id=media_id, submitter_user_id=auth.user.id)
+        return await _submission_response(row, session, storage, _settings(request))
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@collector_router.post(
+    "/submissions/{media_id}/withdraw", response_model=CatalogueMediaSubmissionResponse
+)
+async def withdraw_catalogue_media_submission(
+    media_id: UUID,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _owned_submission(
+                session, media_id=media_id, submitter_user_id=auth.user.id, lock=True
+            )
+            if row.processing_status == CatalogueMediaStatus.WITHDRAWN:
+                pass
+            elif row.processing_status not in ACTIVE_SUBMISSION_STATUSES:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_WITHDRAW_NOT_ALLOWED")
+            else:
+                row.processing_status = CatalogueMediaStatus.WITHDRAWN
+                row.withdrawn_at = utcnow()
+                row.is_primary = False
+                _enqueue_job(
+                    session,
+                    kind="delete_catalogue_media_objects",
+                    idempotency_key=f"catalogue-media-delete:{row.id}",
+                    payload={
+                        "catalogue_media_id": str(row.id),
+                        "submitter_user_id": str(row.submitter_user_id),
+                    },
+                    run_after=utcnow(),
+                    settings=_settings(request),
+                )
+                audit(
+                    session,
+                    action="catalogue_media.withdrawn",
+                    target_user_id=auth.user.id,
+                    resource_type="catalogue_media",
+                    resource_id=row.id,
+                    request_id=_request_id(request),
+                    actor_user_id=auth.user.id,
+                )
+        return await _submission_response(row, session, storage, _settings(request))
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@collector_router.get(
+    "/items/{catalogue_item_id}/gallery", response_model=CatalogueMediaGalleryResponse
+)
+async def catalogue_media_gallery(
+    catalogue_item_id: UUID,
+    request: Request,
+    _auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaGalleryResponse:
+    try:
+        item, merged_from_id = await _canonical_item(session, catalogue_item_id)
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+    rows = (
+        await session.execute(
+            select(CatalogueMedia, CatalogueMediaDerivative)
+            .join(
+                CatalogueMediaDerivative,
+                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
+                & (CatalogueMediaDerivative.kind == "gallery"),
+            )
+            .where(
+                CatalogueMedia.catalogue_item_id == item.id,
+                CatalogueMedia.processing_status == CatalogueMediaStatus.APPROVED,
+            )
+            .order_by(
+                case((CatalogueMedia.is_primary.is_(True), 0), else_=1),
+                CatalogueMedia.sort_order,
+                CatalogueMedia.created_at,
+                CatalogueMedia.id,
+            )
+            .limit(50)
+        )
+    ).all()
+    try:
+        grants = await asyncio.gather(
+            *(
+                storage.create_read_grant(
+                    key=derivative.storage_key,
+                    expires_seconds=_settings(request).s3_read_grant_seconds,
+                )
+                for _media, derivative in rows
+            )
+        )
+    except StorageError as exc:
+        raise _storage_error() from exc
+    return CatalogueMediaGalleryResponse(
+        canonical_catalogue_item_id=item.id,
+        merged_from_id=merged_from_id,
+        items=[
+            CatalogueMediaPublicResponse(
+                id=media.id,
+                view_type=media.media_type,
+                caption=media.caption,
+                attribution_required=media.attribution_required,
+                public_attribution=media.public_attribution,
+                is_primary=media.is_primary,
+                derivative=CatalogueMediaDerivativeResponse(
+                    kind=derivative.kind,
+                    media_type=derivative.media_type,
+                    byte_size=derivative.byte_size,
+                    width=derivative.width,
+                    height=derivative.height,
+                    url=grant.url,
+                    url_expires_at=grant.expires_at,
+                ),
+            )
+            for (media, derivative), grant in zip(rows, grants, strict=True)
+        ],
+    )
+
+
+@reviewer_router.get("/queue", response_model=CatalogueMediaSubmissionPage)
+async def list_catalogue_media_review_queue(
+    request: Request,
+    _auth: ReviewerAuth,
+    session: DBSession,
+    storage: Storage,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=50)] = 20,
+    view: Annotated[Literal["review", "approved", "hidden"], Query()] = "review",
+) -> CatalogueMediaSubmissionPage:
+    statuses = {
+        "review": [CatalogueMediaStatus.PENDING_REVIEW, CatalogueMediaStatus.DUPLICATE],
+        "approved": [CatalogueMediaStatus.APPROVED],
+        "hidden": [CatalogueMediaStatus.HIDDEN],
+    }[view]
+    predicate = CatalogueMedia.processing_status.in_(statuses)
+    total = int(
+        (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(predicate)))
+        or 0
+    )
+    rows = list(
+        await session.scalars(
+            select(CatalogueMedia)
+            .where(predicate)
+            .order_by(CatalogueMedia.created_at, CatalogueMedia.id)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    )
+    items = [
+        await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+        for row in rows
+    ]
+    return CatalogueMediaSubmissionPage(items=items, page=page, page_size=page_size, total=total)
+
+
+@reviewer_router.get("/{media_id}", response_model=CatalogueMediaSubmissionResponse)
+async def get_catalogue_media_for_review(
+    media_id: UUID,
+    request: Request,
+    _auth: ReviewerAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        row = await _review_submission(session, media_id=media_id)
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/approve", response_model=CatalogueMediaSubmissionResponse)
+async def approve_catalogue_media(
+    media_id: UUID,
+    payload: ReviewReasonRequest,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            if row.submitter_user_id == auth.user.id:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
+            if row.processing_status == CatalogueMediaStatus.APPROVED:
+                _assert_review_current(row, payload.review_fingerprint)
+            elif row.processing_status == CatalogueMediaStatus.DUPLICATE:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_EXACT_DUPLICATE")
+            elif row.processing_status != CatalogueMediaStatus.PENDING_REVIEW:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+            else:
+                _assert_review_current(row, payload.review_fingerprint)
+                derivative_kinds = set(
+                    await session.scalars(
+                        select(CatalogueMediaDerivative.kind).where(
+                            CatalogueMediaDerivative.catalogue_media_id == row.id
+                        )
+                    )
+                )
+                if derivative_kinds != {"thumbnail", "gallery", "detail"}:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_READY")
+                item, _merged_from = await _canonical_item(
+                    session, row.catalogue_item_id, lock=True
+                )
+                row.catalogue_item_id = item.id
+                row.processing_status = CatalogueMediaStatus.APPROVED
+                row.is_primary = False
+                review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+                audit(
+                    session,
+                    action="catalogue_media.approved",
+                    target_user_id=row.submitter_user_id,
+                    resource_type="catalogue_media",
+                    resource_id=row.id,
+                    request_id=_request_id(request),
+                    actor_user_id=auth.user.id,
+                    metadata={"catalogue_item_id": str(row.catalogue_item_id)},
+                )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/reject", response_model=CatalogueMediaSubmissionResponse)
+async def reject_catalogue_media(
+    media_id: UUID,
+    payload: ReviewReasonRequest,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            if row.submitter_user_id == auth.user.id:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
+            if row.processing_status not in {
+                CatalogueMediaStatus.PENDING_REVIEW,
+                CatalogueMediaStatus.DUPLICATE,
+            }:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+            _assert_review_current(row, payload.review_fingerprint)
+            row.processing_status = CatalogueMediaStatus.REJECTED
+            row.is_primary = False
+            review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+            _enqueue_job(
+                session,
+                kind="delete_catalogue_media_objects",
+                idempotency_key=f"catalogue-media-delete:{row.id}",
+                payload={
+                    "catalogue_media_id": str(row.id),
+                    "submitter_user_id": str(row.submitter_user_id),
+                },
+                run_after=utcnow(),
+                settings=_settings(request),
+            )
+            audit(
+                session,
+                action="catalogue_media.rejected",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/hide", response_model=CatalogueMediaSubmissionResponse)
+async def hide_catalogue_media(
+    media_id: UUID,
+    payload: ModerationReasonRequest,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            if row.processing_status != CatalogueMediaStatus.APPROVED:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_APPROVED")
+            await _canonical_item(session, row.catalogue_item_id, lock=True)
+            was_primary = row.is_primary
+            row.processing_status = CatalogueMediaStatus.HIDDEN
+            row.is_primary = False
+            row.hidden_at = utcnow()
+            review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+            if was_primary:
+                await promote_primary_fallback(session, row.catalogue_item_id)
+            audit(
+                session,
+                action="catalogue_media.hidden",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/unhide", response_model=CatalogueMediaSubmissionResponse)
+async def unhide_catalogue_media(
+    media_id: UUID,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            if row.processing_status != CatalogueMediaStatus.HIDDEN:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_NOT_HIDDEN")
+            await _canonical_item(session, row.catalogue_item_id, lock=True)
+            row.processing_status = CatalogueMediaStatus.APPROVED
+            row.hidden_at = None
+            row.is_primary = False
+            review_row(row, reviewer_user_id=auth.user.id)
+            audit(
+                session,
+                action="catalogue_media.unhidden",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/primary", response_model=CatalogueMediaSubmissionResponse)
+async def make_catalogue_media_primary(
+    media_id: UUID,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            await _canonical_item(session, row.catalogue_item_id, lock=True)
+            await set_primary(session, row)
+            audit(
+                session,
+                action="catalogue_media.primary_changed",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+                metadata={"catalogue_item_id": str(row.catalogue_item_id)},
+            )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc

@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueArticleAssignment,
@@ -23,6 +24,9 @@ from scale_model_collection.models import (
     CatalogueItemSourceLink,
     CatalogueManufacturer,
     CatalogueMatchDismissal,
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
     CatalogueMerge,
     CataloguePriceEvidence,
     CatalogueProductionAssignment,
@@ -472,6 +476,47 @@ async def _relation_rows(
                 )
             ).all()
         ),
+        "catalogue_media": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMedia.id,
+                        CatalogueMedia.catalogue_item_id,
+                        CatalogueMedia.original_target_catalogue_item_id,
+                        CatalogueMedia.processing_status,
+                        CatalogueMedia.is_primary,
+                        CatalogueMedia.content_sha256,
+                        CatalogueMedia.duplicate_of_id,
+                        CatalogueMedia.sort_order,
+                        CatalogueMedia.review_fingerprint,
+                        CatalogueMedia.updated_at,
+                    )
+                    .where(CatalogueMedia.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueMedia.id)
+                )
+            ).all()
+        ),
+        "catalogue_media_derivatives": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMediaDerivative.id,
+                        CatalogueMediaDerivative.catalogue_media_id,
+                        CatalogueMediaDerivative.kind,
+                        CatalogueMediaDerivative.byte_size,
+                        CatalogueMediaDerivative.width,
+                        CatalogueMediaDerivative.height,
+                        CatalogueMediaDerivative.updated_at,
+                    )
+                    .join(
+                        CatalogueMedia,
+                        CatalogueMedia.id == CatalogueMediaDerivative.catalogue_media_id,
+                    )
+                    .where(CatalogueMedia.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueMediaDerivative.id)
+                )
+            ).all()
+        ),
     }
 
 
@@ -563,6 +608,14 @@ async def build_merge_preview(
     alias_deduplicated = sum(
         alias.normalized_value in survivor_aliases for alias in duplicate_aliases
     )
+    media_rows = relation_rows["catalogue_media"]
+    survivor_checksums = {
+        row[5] for row in media_rows if row[1] == survivor_item_id and row[5] is not None
+    }
+    duplicate_checksums = {
+        row[5] for row in media_rows if row[1] == duplicate_item_id and row[5] is not None
+    }
+    media_checksum_collisions = len(survivor_checksums & duplicate_checksums)
     affected = {
         "collection_items": sum(
             row[1] == duplicate_item_id for row in relation_rows["collection_items"]
@@ -587,6 +640,38 @@ async def build_merge_preview(
         ),
         "source_records": len(relation_rows["source_records"]),
         "inbound_tombstones": len(relation_rows["inbound_tombstones"]),
+        "catalogue_media": sum(row[1] == duplicate_item_id for row in media_rows),
+        "catalogue_media_approved": sum(
+            row[1] == duplicate_item_id and row[3] == CatalogueMediaStatus.APPROVED
+            for row in media_rows
+        ),
+        "catalogue_media_pending": sum(
+            row[1] == duplicate_item_id
+            and row[3]
+            in {
+                CatalogueMediaStatus.AWAITING_UPLOAD,
+                CatalogueMediaStatus.QUARANTINED,
+                CatalogueMediaStatus.PROCESSING,
+                CatalogueMediaStatus.PENDING_REVIEW,
+            }
+            for row in media_rows
+        ),
+        "catalogue_media_historical": sum(
+            row[1] == duplicate_item_id
+            and row[3]
+            in {
+                CatalogueMediaStatus.REJECTED,
+                CatalogueMediaStatus.WITHDRAWN,
+                CatalogueMediaStatus.HIDDEN,
+                CatalogueMediaStatus.DUPLICATE,
+                CatalogueMediaStatus.FAILED,
+            }
+            for row in media_rows
+        ),
+        "catalogue_media_primaries": sum(
+            row[1] == duplicate_item_id and row[4] for row in media_rows
+        ),
+        "catalogue_media_exact_collisions": media_checksum_collisions,
     }
     actions = {
         "rewire_collection_items": affected["collection_items"],
@@ -601,6 +686,10 @@ async def build_merge_preview(
         "retain_historical_contributions": affected["contributions"],
         "retain_historical_source_records": affected["source_records"],
         "flatten_inbound_tombstones": affected["inbound_tombstones"],
+        "rewire_catalogue_media": affected["catalogue_media"],
+        "consolidate_catalogue_media_exact_duplicates": media_checksum_collisions,
+        "retain_catalogue_media_rights_records": affected["catalogue_media"],
+        "resolve_catalogue_media_primary": affected["catalogue_media_primaries"],
     }
     fingerprint_payload: dict[str, object] = {
         "survivor": survivor,
@@ -619,6 +708,102 @@ async def build_merge_preview(
         preview_sha256=_fingerprint(fingerprint_payload),
         executable=not conflicts,
     )
+
+
+async def _merge_catalogue_media(
+    session: AsyncSession, *, survivor_item_id: UUID, duplicate_item_id: UUID
+) -> None:
+    """Rewire shared media while retaining declarations and deterministic publication state."""
+
+    rows = list(
+        await session.scalars(
+            select(CatalogueMedia)
+            .where(CatalogueMedia.catalogue_item_id.in_([survivor_item_id, duplicate_item_id]))
+            .order_by(CatalogueMedia.created_at, CatalogueMedia.id)
+            .with_for_update()
+        )
+    )
+    if not rows:
+        return
+    original_targets = {row.id: row.catalogue_item_id for row in rows}
+    survivor_primary = next(
+        (
+            row
+            for row in rows
+            if original_targets[row.id] == survivor_item_id
+            and row.processing_status == CatalogueMediaStatus.APPROVED
+            and row.is_primary
+        ),
+        None,
+    )
+    duplicate_primary = next(
+        (
+            row
+            for row in rows
+            if original_targets[row.id] == duplicate_item_id
+            and row.processing_status == CatalogueMediaStatus.APPROVED
+            and row.is_primary
+        ),
+        None,
+    )
+    max_survivor_order = max(
+        (row.sort_order for row in rows if original_targets[row.id] == survivor_item_id),
+        default=-1,
+    )
+    next_order = max_survivor_order + 1
+    for row in rows:
+        if original_targets[row.id] == duplicate_item_id:
+            row.catalogue_item_id = survivor_item_id
+            row.sort_order = next_order
+            next_order += 1
+
+    checksum_groups: dict[bytes, list[CatalogueMedia]] = {}
+    for row in rows:
+        if row.content_sha256 is not None:
+            checksum_groups.setdefault(row.content_sha256, []).append(row)
+    for group in checksum_groups.values():
+        sides = {original_targets[row.id] for row in group}
+        if sides != {survivor_item_id, duplicate_item_id}:
+            continue
+        canonical = min(
+            group,
+            key=lambda row: (
+                row.processing_status != CatalogueMediaStatus.APPROVED,
+                original_targets[row.id] != survivor_item_id,
+                row.created_at,
+                row.id,
+            ),
+        )
+        canonical.duplicate_of_id = None
+        for row in group:
+            if row.id == canonical.id:
+                continue
+            row.duplicate_of_id = canonical.id
+            row.is_primary = False
+            if row.processing_status == CatalogueMediaStatus.APPROVED:
+                row.processing_status = CatalogueMediaStatus.DUPLICATE
+
+    for row in rows:
+        row.is_primary = False
+    preferred = survivor_primary
+    if preferred is None or preferred.processing_status != CatalogueMediaStatus.APPROVED:
+        preferred = duplicate_primary
+    if preferred is None or preferred.processing_status != CatalogueMediaStatus.APPROVED:
+        preferred = next(
+            (
+                row
+                for row in sorted(
+                    rows, key=lambda value: (value.sort_order, value.created_at, value.id)
+                )
+                if row.processing_status == CatalogueMediaStatus.APPROVED
+            ),
+            None,
+        )
+    if preferred is not None:
+        preferred.is_primary = True
+    for row in rows:
+        if row.content_sha256 is not None:
+            row.review_fingerprint = review_fingerprint(row)
 
 
 async def execute_catalogue_merge(
@@ -715,6 +900,11 @@ async def execute_catalogue_merge(
             .where(model.catalogue_item_id == duplicate_item_id)
             .values(catalogue_item_id=survivor_item_id)
         )
+    await _merge_catalogue_media(
+        session,
+        survivor_item_id=survivor_item_id,
+        duplicate_item_id=duplicate_item_id,
+    )
     await session.execute(
         delete(CatalogueMatchDismissal).where(
             CatalogueMatchDismissal.catalogue_item_id == duplicate_item_id

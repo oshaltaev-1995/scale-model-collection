@@ -148,3 +148,7 @@ The generated UI references were used only for composition cues: left desktop na
 Backend integration tests exercise the complete API → signed Garage POST → durable worker → private signed read → cleanup flow with real PostgreSQL and Garage. Memory storage supplements this with deterministic tenant, concurrency, partial-write, failure, recovery, and purge tests. Playwright exercises the phone UI/direct-upload contract with controlled API responses; HEIF decoder behavior remains a backend/container integration concern because Chromium does not provide a representative iPhone HEIC chooser/decoder boundary.
 
 Deferred to later approved phases are portable export execution (the original/key model is ready), wishlist, imports, analytics, AI/OCR/classification, public/shared media, videos/live photos, arbitrary components/accessories, and production provider selection. Arbitrary per-photo captions and content-hash/checksum duplicate detection are intentionally absent: current alpha workflows use stable photo type, order, primary state, and private original filename, while either addition would require unproven schema/API/export scope. P7 owns production storage operations.
+
+Platform P3.6 later adds shared, moderated Catalogue images through the separate `CatalogueMedia`
+aggregate and `catalogue-media/...` object namespace. It does not promote, reuse, expose, checksum
+against, delete, or export these private `Media` rows. See `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.

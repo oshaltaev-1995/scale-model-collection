@@ -172,6 +172,26 @@ class CatalogueContributionStatus(StrEnum):
     WITHDRAWN = "withdrawn"
 
 
+class CatalogueMediaStatus(StrEnum):
+    AWAITING_UPLOAD = "awaiting_upload"
+    QUARANTINED = "quarantined"
+    PROCESSING = "processing"
+    PENDING_REVIEW = "pending_review"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    WITHDRAWN = "withdrawn"
+    HIDDEN = "hidden"
+    DUPLICATE = "duplicate"
+    FAILED = "failed"
+
+
+class CatalogueMediaRightsBasis(StrEnum):
+    OWN_WORK = "own_work"
+    LICENSED = "licensed"
+    RIGHTS_HOLDER_PERMISSION = "rights_holder_permission"
+    PUBLIC_DOMAIN = "public_domain"
+
+
 def _historical_date_shape(prefix: str, *, optional: bool) -> str:
     """Return the PostgreSQL shape invariant used by every historical date."""
 
@@ -1409,6 +1429,198 @@ class CatalogueMerge(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+
+
+class CatalogueMedia(TimestampMixin, Base):
+    """Shared, moderated Catalogue image; deliberately separate from private Media."""
+
+    __tablename__ = "catalogue_media"
+    __table_args__ = (
+        UniqueConstraint("quarantine_storage_key", name="uq_catalogue_media_quarantine_key"),
+        UniqueConstraint("original_storage_key", name="uq_catalogue_media_original_key"),
+        CheckConstraint(
+            "processing_status IN ('awaiting_upload', 'quarantined', 'processing', "
+            "'pending_review', 'approved', 'rejected', 'withdrawn', 'hidden', "
+            "'duplicate', 'failed')",
+            name="ck_catalogue_media_status",
+        ),
+        CheckConstraint(
+            "media_type IS NULL OR media_type IN "
+            "('general', 'front', 'rear', 'side', 'bottom', 'interior', "
+            "'packaging', 'marking', 'other')",
+            name="ck_catalogue_media_type",
+        ),
+        CheckConstraint(
+            "rights_basis IS NULL OR rights_basis IN "
+            "('own_work', 'licensed', 'rights_holder_permission', 'public_domain')",
+            name="ck_catalogue_media_rights_basis",
+        ),
+        CheckConstraint("sort_order >= 0", name="ck_catalogue_media_sort_order"),
+        CheckConstraint("byte_size IS NULL OR byte_size > 0", name="ck_catalogue_media_byte_size"),
+        CheckConstraint("width IS NULL OR width > 0", name="ck_catalogue_media_width"),
+        CheckConstraint("height IS NULL OR height > 0", name="ck_catalogue_media_height"),
+        CheckConstraint(
+            "content_sha256 IS NULL OR octet_length(content_sha256) = 32",
+            name="ck_catalogue_media_sha256",
+        ),
+        CheckConstraint(
+            "review_fingerprint IS NULL OR octet_length(review_fingerprint) = 32",
+            name="ck_catalogue_media_review_fingerprint",
+        ),
+        CheckConstraint(
+            "rights_declaration_version IS NULL OR "
+            "char_length(btrim(rights_declaration_version)) > 0",
+            name="ck_catalogue_media_declaration_version",
+        ),
+        CheckConstraint(
+            "public_attribution IS NULL OR char_length(btrim(public_attribution)) > 0",
+            name="ck_catalogue_media_public_attribution",
+        ),
+        CheckConstraint(
+            "NOT attribution_required OR public_attribution IS NOT NULL",
+            name="ck_catalogue_media_required_attribution",
+        ),
+        CheckConstraint(
+            "duplicate_of_id IS NULL OR duplicate_of_id <> id",
+            name="ck_catalogue_media_not_duplicate_of_self",
+        ),
+        CheckConstraint(
+            "NOT is_primary OR processing_status = 'approved'",
+            name="ck_catalogue_media_primary_approved",
+        ),
+        CheckConstraint(
+            "processing_status NOT IN ('processing', 'pending_review', 'approved', 'rejected', "
+            "'hidden', 'duplicate') OR "
+            "(rights_basis IS NOT NULL AND rights_declared_at IS NOT NULL AND "
+            "rights_declaration_version IS NOT NULL AND rights_confirmed)",
+            name="ck_catalogue_media_rights_complete",
+        ),
+        CheckConstraint(
+            "processing_status NOT IN ('pending_review', 'approved', 'rejected', 'hidden', "
+            "'duplicate') OR (original_storage_key IS NOT NULL AND "
+            "detected_media_type IS NOT NULL AND byte_size IS NOT NULL AND width IS NOT NULL "
+            "AND height IS NOT NULL AND content_sha256 IS NOT NULL AND "
+            "review_fingerprint IS NOT NULL)",
+            name="ck_catalogue_media_processed_metadata",
+        ),
+        Index(
+            "uq_catalogue_media_one_primary_item",
+            "catalogue_item_id",
+            unique=True,
+            postgresql_where=text("is_primary"),
+        ),
+        Index(
+            "ix_catalogue_media_item_status_order",
+            "catalogue_item_id",
+            "processing_status",
+            "sort_order",
+            "created_at",
+        ),
+        Index(
+            "ix_catalogue_media_submitter_status_created",
+            "submitter_user_id",
+            "processing_status",
+            "created_at",
+        ),
+        Index("ix_catalogue_media_review_queue", "processing_status", "created_at", "id"),
+        Index("ix_catalogue_media_checksum", "catalogue_item_id", "content_sha256"),
+        Index("ix_catalogue_media_upload_expiry", "processing_status", "upload_expires_at"),
+        Index("ix_catalogue_media_duplicate_of", "duplicate_of_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", name="fk_catalogue_media_item", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    original_target_catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_media_original_target",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    submitter_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_media_submitter", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_media_reviewer", ondelete="RESTRICT"),
+    )
+    duplicate_of_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_media.id", name="fk_catalogue_media_duplicate", ondelete="RESTRICT"),
+    )
+    quarantine_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    original_storage_key: Mapped[str | None] = mapped_column(String(500))
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    declared_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    detected_media_type: Mapped[str | None] = mapped_column(String(100))
+    byte_size: Mapped[int | None] = mapped_column(Integer)
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    processing_status: Mapped[str] = mapped_column(
+        String(24), default=CatalogueMediaStatus.AWAITING_UPLOAD, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    media_type: Mapped[str | None] = mapped_column(String(24))
+    caption: Mapped[str | None] = mapped_column(String(500))
+    rights_basis: Mapped[str | None] = mapped_column(String(32))
+    rights_declaration_version: Mapped[str | None] = mapped_column(String(80))
+    rights_declared_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    rights_confirmed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    source_url: Mapped[str | None] = mapped_column(String(2048))
+    licence_name: Mapped[str | None] = mapped_column(String(200))
+    licence_url: Mapped[str | None] = mapped_column(String(2048))
+    permission_reference: Mapped[str | None] = mapped_column(Text)
+    evidence_note: Mapped[str | None] = mapped_column(Text)
+    attribution_required: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    public_attribution: Mapped[str | None] = mapped_column(String(1000))
+    review_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    review_reason: Mapped[str | None] = mapped_column(String(1000))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    is_primary: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CatalogueMediaDerivative(TimestampMixin, Base):
+    __tablename__ = "catalogue_media_derivatives"
+    __table_args__ = (
+        UniqueConstraint("catalogue_media_id", "kind", name="uq_catalogue_media_derivative_kind"),
+        UniqueConstraint("storage_key", name="uq_catalogue_media_derivative_key"),
+        CheckConstraint(
+            "kind IN ('thumbnail', 'gallery', 'detail')",
+            name="ck_catalogue_media_derivative_kind",
+        ),
+        CheckConstraint("byte_size > 0", name="ck_catalogue_media_derivative_byte_size"),
+        CheckConstraint("width > 0", name="ck_catalogue_media_derivative_width"),
+        CheckConstraint("height > 0", name="ck_catalogue_media_derivative_height"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id", name="fk_catalogue_media_derivative_media", ondelete="CASCADE"
+        ),
+        nullable=False,
+    )
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class Tag(TimestampMixin, Base):

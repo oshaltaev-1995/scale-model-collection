@@ -374,16 +374,16 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.6 — Catalogue media. P3.1 Catalogue
+**Next execution package:** P3.7 — Catalogue provenance. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
-historical-evidence extension, P3.3 advisory matching, P3.4 contributions, and P3.5 controlled
-duplicate merge are closed; see
+historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
+duplicate merge, and P3.6 Catalogue media are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`, `PLATFORM_P3_3_CATALOGUE_MATCHING.md`, and
 `PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md` and
-`PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
+`PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`, and `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.
 
 ## Goal
 
@@ -501,17 +501,16 @@ merged. See `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
 
 ## P3.6 — Catalogue media
 
-Separate shared catalogue media from private collection-item photos.
+Status: **CLOSED**. Shared Catalogue images now use a dedicated aggregate, Catalogue-only object-key
+namespace, versioned rights declaration, server-side validation/derivatives, and explicit reviewer
+moderation. Only approved rows can appear in bounded gallery and primary projections; exact-byte
+duplicates remain non-published evidence records, and PostgreSQL enforces zero/one approved primary.
 
-Define:
-
-- ownership/licensing/provenance expectations;
-- upload rules;
-- moderation;
-- primary image;
-- duplicates.
-
-Do not silently publish users' private item photos into catalogue media.
+Private CollectionItem photos are never promoted or used as fallback. P3.5 merge preview and
+execution preserve Catalogue-media rights/history and deterministic primary behavior. Existing P3.3
+surfaces receive only an approved primary thumbnail. Collector and reviewer flows are EN/RU complete;
+the withdrawn Catalogue Browse/Search/Detail scope remains withdrawn. Production activation remains
+gated on final legal review of declaration/terms wording. See `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.
 
 ## P3.7 — Catalogue provenance
 

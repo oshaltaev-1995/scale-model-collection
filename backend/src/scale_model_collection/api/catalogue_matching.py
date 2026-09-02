@@ -1,13 +1,17 @@
 """Owner-scoped advisory Catalogue matching API."""
 
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Request, Response, status
+from fastapi import APIRouter, Depends, Request, Response, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from scale_model_collection.api.catalogue import (
+    CataloguePrimaryImageResponse,
+    primary_image_projections,
+)
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_matching import (
     MatchReason,
@@ -15,9 +19,18 @@ from scale_model_collection.catalogue_matching import (
     catalogue_matches_for_item,
     dismiss_catalogue_match,
 )
+from scale_model_collection.config import Settings
 from scale_model_collection.models import CollectionItem
+from scale_model_collection.storage import ObjectStorage
 
 router = APIRouter(prefix="/api/v1/items", tags=["catalogue-matching"])
+
+
+def _storage(request: Request) -> ObjectStorage:
+    return cast(ObjectStorage, request.app.state.storage)
+
+
+Storage = Annotated[ObjectStorage, Depends(_storage)]
 
 
 class CatalogueMatchItemResponse(BaseModel):
@@ -32,6 +45,7 @@ class CatalogueMatchItemResponse(BaseModel):
     prototype_model: str | None
     colour_name: str | None
     release_date: date | None
+    primary_image: CataloguePrimaryImageResponse | None = None
 
 
 class CatalogueMatchSuggestionResponse(BaseModel):
@@ -69,8 +83,10 @@ async def _owned_item(
 @router.get("/{item_id}/catalogue-suggestions", response_model=CatalogueMatchResponse)
 async def get_catalogue_suggestions(
     item_id: UUID,
+    request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
 ) -> CatalogueMatchResponse:
     item = await _owned_item(session, owner_user_id=auth.user.id, item_id=item_id)
     if item.catalogue_item_id is not None:
@@ -78,6 +94,12 @@ async def get_catalogue_suggestions(
     if item.archived_at is not None:
         return CatalogueMatchResponse(state="archived")
     matches = await catalogue_matches_for_item(session, item=item)
+    primary_images = await primary_image_projections(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [(match.catalogue_item, match.manufacturer) for match in matches],
+    )
     return CatalogueMatchResponse(
         state="unlinked",
         suggestions=[
@@ -94,6 +116,7 @@ async def get_catalogue_suggestions(
                     prototype_model=match.catalogue_item.prototype_model,
                     colour_name=match.catalogue_item.colour_name,
                     release_date=match.catalogue_item.release_date,
+                    primary_image=primary_images.get(match.catalogue_item.id),
                 ),
                 strength=match.strength,
                 ambiguous=match.ambiguous,

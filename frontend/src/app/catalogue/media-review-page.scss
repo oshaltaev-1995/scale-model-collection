@@ -1,0 +1,145 @@
+:host {
+  display: block;
+}
+
+.catalogue-media-review-page {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.page-header p {
+  max-width: 55rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted-text, #5f665f);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: 1.25rem;
+  border: 1px solid var(--line, #d8ddd7);
+  border-radius: 0.8rem;
+  background: var(--surface, #fff);
+}
+
+.review-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-list article {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.8fr) minmax(20rem, 1.2fr);
+  gap: 1.25rem;
+}
+
+.image-column,
+.evidence-column,
+label {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.image-column img,
+.no-image {
+  width: 100%;
+  max-height: 28rem;
+  border-radius: 0.55rem;
+  background: #eef0ed;
+  object-fit: contain;
+}
+
+.no-image {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+}
+
+dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.35fr) 1fr;
+  gap: 0.75rem;
+}
+
+dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+textarea,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid #aeb6ae;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.danger {
+  border-color: #8a2d24;
+  color: #8a2d24;
+}
+
+.duplicate,
+.merged,
+.message {
+  padding: 0.75rem;
+  border-radius: 0.45rem;
+}
+
+.duplicate,
+.merged {
+  background: #fff7df;
+}
+
+.message.error {
+  background: #fff1e8;
+}
+
+.message.success {
+  background: #edf7ee;
+}
+
+@media (max-width: 48rem) {
+  .catalogue-media-review-page {
+    padding: 1rem;
+  }
+
+  .review-list article,
+  dl div {
+    grid-template-columns: 1fr;
+  }
+}

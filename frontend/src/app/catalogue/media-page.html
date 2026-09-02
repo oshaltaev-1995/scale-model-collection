@@ -1,0 +1,212 @@
+<section class="catalogue-media-page">
+  <header class="page-header">
+    <p class="eyebrow" i18n="@@catalogueMediaEyebrow">Shared Catalogue</p>
+    <h1 i18n="@@catalogueMediaTitle">Catalogue images</h1>
+    <p i18n="@@catalogueMediaIntro">
+      Catalogue images are shared reference media. They are separate from private photos of your
+      physical collection items and require rights evidence and reviewer approval.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  @if (message()) {
+    <p class="message success" role="status">{{ message() }}</p>
+  }
+
+  @if (catalogueItemId) {
+    <section class="panel" aria-labelledby="catalogue-media-submit-heading">
+      <h2 id="catalogue-media-submit-heading" i18n="@@catalogueMediaSubmitTitle">
+        Submit an image
+      </h2>
+      <p class="target">
+        <span i18n="@@catalogueMediaTarget">Catalogue target:</span>
+        <strong>{{ targetLabel() || catalogueItemId }}</strong>
+      </p>
+      <div class="warning" role="note">
+        <strong i18n="@@catalogueMediaSharedWarningTitle"
+          >This is a shared-Catalogue submission.</strong
+        >
+        <span i18n="@@catalogueMediaSharedWarningBody">
+          It is not a private item photo. Only submit an image you created or have documented
+          permission or a suitable licence to publish. “Official” or “found online” is not enough.
+        </span>
+      </div>
+      <form (ngSubmit)="submit()">
+        <label>
+          <span i18n="@@catalogueMediaFile">Image file</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+            (change)="selectFile($event)"
+            [disabled]="submitting()"
+            required
+          />
+        </label>
+        @if (previewUrl()) {
+          <img
+            class="preview"
+            [src]="previewUrl()"
+            alt="Selected Catalogue image preview"
+            i18n-alt="@@catalogueMediaPreviewAlt"
+          />
+        }
+        <label>
+          <span i18n="@@catalogueMediaRightsBasis">Rights basis</span>
+          <select name="rightsBasis" [(ngModel)]="rightsBasis">
+            <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
+            <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
+            <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
+              Rights-holder permission
+            </option>
+            <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
+              Public domain
+            </option>
+          </select>
+        </label>
+        @if (rightsBasis !== 'own_work') {
+          <label>
+            <span i18n="@@catalogueMediaSourceUrl">Original source URL</span>
+            <input type="url" name="sourceUrl" [(ngModel)]="sourceUrl" maxlength="2048" />
+          </label>
+        }
+        @if (rightsBasis === 'licensed') {
+          <div class="field-grid">
+            <label>
+              <span i18n="@@catalogueMediaLicenceName">Licence name</span>
+              <input name="licenceName" [(ngModel)]="licenceName" maxlength="200" required />
+            </label>
+            <label>
+              <span i18n="@@catalogueMediaLicenceUrl">Licence URL</span>
+              <input
+                type="url"
+                name="licenceUrl"
+                [(ngModel)]="licenceUrl"
+                maxlength="2048"
+                required
+              />
+            </label>
+          </div>
+        }
+        @if (rightsBasis === 'rights_holder_permission') {
+          <label>
+            <span i18n="@@catalogueMediaPermissionReference">Permission reference</span>
+            <textarea
+              name="permissionReference"
+              [(ngModel)]="permissionReference"
+              maxlength="4000"
+              required
+            ></textarea>
+          </label>
+        }
+        @if (rightsBasis === 'public_domain') {
+          <label>
+            <span i18n="@@catalogueMediaPublicDomainBasis">Public-domain basis</span>
+            <textarea
+              name="evidenceNote"
+              [(ngModel)]="evidenceNote"
+              maxlength="4000"
+              required
+            ></textarea>
+          </label>
+        } @else {
+          <label>
+            <span i18n="@@catalogueMediaEvidenceNote">Additional evidence note (optional)</span>
+            <textarea name="evidenceNote" [(ngModel)]="evidenceNote" maxlength="4000"></textarea>
+          </label>
+        }
+        <label>
+          <span i18n="@@catalogueMediaCaption">Public caption (optional)</span>
+          <input name="caption" [(ngModel)]="caption" maxlength="500" />
+        </label>
+        <label class="confirm">
+          <input type="checkbox" name="attributionRequired" [(ngModel)]="attributionRequired" />
+          <span i18n="@@catalogueMediaAttributionRequired"
+            >The licence requires public attribution.</span
+          >
+        </label>
+        @if (attributionRequired) {
+          <label>
+            <span i18n="@@catalogueMediaPublicAttribution">Public attribution text</span>
+            <textarea
+              name="publicAttribution"
+              [(ngModel)]="publicAttribution"
+              maxlength="1000"
+              required
+            ></textarea>
+          </label>
+        }
+        <label class="confirm rights-confirmation">
+          <input type="checkbox" name="rightsConfirmed" [(ngModel)]="rightsConfirmed" required />
+          <span i18n="@@catalogueMediaRightsConfirmation">
+            I confirm that I have the right to submit this image for shared Catalogue use and that
+            the rights evidence above is accurate.
+          </span>
+        </label>
+        <button
+          type="submit"
+          [disabled]="submitting() || !selectedFile || !rightsConfirmed"
+          [attr.aria-busy]="submitting()"
+          i18n="@@catalogueMediaSubmitAction"
+        >
+          Submit for review
+        </button>
+      </form>
+    </section>
+  } @else {
+    <section class="panel">
+      <h2 i18n="@@catalogueMediaChooseTargetTitle">Choose an exact Catalogue entry first</h2>
+      <p i18n="@@catalogueMediaChooseTargetBody">
+        Open a linked collection item and use “Submit Catalogue image” so the shared target is
+        explicit.
+      </p>
+    </section>
+  }
+
+  <section class="panel" aria-labelledby="catalogue-media-history-heading">
+    <h2 id="catalogue-media-history-heading" i18n="@@catalogueMediaHistoryTitle">
+      Your submissions
+    </h2>
+    @if (loading()) {
+      <p role="status" i18n="@@catalogueMediaLoading">Loading Catalogue image submissions…</p>
+    } @else if (!submissions().length) {
+      <p i18n="@@catalogueMediaEmpty">You have not submitted any Catalogue images.</p>
+    } @else {
+      <ul class="submission-list">
+        @for (row of submissions(); track row.id) {
+          <li>
+            @if (derivative(row)) {
+              <img
+                [src]="derivative(row)"
+                [alt]="row.target.manufacturer + ' ' + row.target.name"
+              />
+            } @else {
+              <span class="no-image" aria-hidden="true">◇</span>
+            }
+            <div>
+              <strong>{{ row.target.manufacturer }} · {{ row.target.name }}</strong>
+              <span class="status" [attr.data-status]="row.status">{{
+                statusLabel(row.status)
+              }}</span>
+              <span>{{ rightsLabel(row.rights_basis) }}</span>
+              @if (row.review_reason) {
+                <span>{{ row.review_reason }}</span>
+              }
+              @if (row.duplicate_of_id) {
+                <span i18n="@@catalogueMediaExactDuplicateNote">
+                  Exact bytes already exist for this Catalogue entry.
+                </span>
+              }
+              @if (canWithdraw(row)) {
+                <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
+                  Withdraw submission
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</section>

@@ -897,6 +897,26 @@ app-item-page {
     margin: 0;
     font-size: 1rem;
   }
+  .catalogue-identity {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .catalogue-identity img,
+  .catalogue-thumbnail,
+  .catalogue-no-image {
+    width: 4.5rem;
+    height: 3.25rem;
+    border-radius: 0.4rem;
+    background: var(--smc-surface-subtle);
+    object-fit: contain;
+  }
+  .catalogue-no-image {
+    display: grid;
+    place-items: center;
+    color: var(--smc-muted);
+    font-size: 1.5rem;
+  }
   .catalogue-guidance,
   .catalogue-reference p {
     margin: 0;

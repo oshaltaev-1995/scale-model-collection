@@ -85,6 +85,17 @@ export const routes: Routes = [
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
   },
   {
+    path: 'catalogue/media',
+    loadComponent: () =>
+      import('./catalogue/media-page').then((module) => module.CatalogueMediaPage),
+  },
+  {
+    path: 'catalogue/media-review',
+    canActivate: [catalogueReviewerGuard],
+    loadComponent: () =>
+      import('./catalogue/media-review-page').then((module) => module.CatalogueMediaReviewPage),
+  },
+  {
     path: 'catalogue/duplicates',
     canActivate: [catalogueReviewerGuard],
     loadComponent: () =>

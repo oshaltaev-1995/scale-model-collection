@@ -219,7 +219,14 @@
               Loading Catalogue reference…
             </p>
           } @else if (catalogueReference(); as reference) {
-            <p>{{ catalogueReferenceLabel(reference) }}</p>
+            <div class="catalogue-identity">
+              @if (reference.primary_image; as primary) {
+                <img [src]="primary.url" [alt]="primary.alt_text" />
+              } @else {
+                <span class="catalogue-no-image" aria-hidden="true">◇</span>
+              }
+              <p>{{ catalogueReferenceLabel(reference) }}</p>
+            </div>
             @if (!current.deleted_at) {
               <button
                 type="button"
@@ -236,6 +243,12 @@
                 i18n="@@suggestCatalogueCorrectionAction"
                 >Suggest a correction</a
               >
+              <a
+                [routerLink]="['/catalogue/media']"
+                [queryParams]="{ catalogueItemId: reference.id }"
+                i18n="@@submitCatalogueImageAction"
+                >Submit Catalogue image</a
+              >
             }
           } @else if (!catalogueError()) {
             <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
@@ -247,6 +260,17 @@
                 <ul class="catalogue-candidates">
                   @for (suggestion of catalogueSuggestions(); track suggestion.catalogue_item.id) {
                     <li>
+                      @if (suggestion.catalogue_item.primary_image; as primary) {
+                        <img
+                          class="catalogue-thumbnail"
+                          [src]="primary.url"
+                          [alt]="primary.alt_text"
+                        />
+                      } @else {
+                        <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
+                          >◇</span
+                        >
+                      }
                       <strong>{{ catalogueMatchLabel(suggestion.catalogue_item) }}</strong>
                       <span class="catalogue-evidence">
                         @if (suggestion.strength === 'strong') {
@@ -323,6 +347,17 @@
                 <ul class="catalogue-candidates catalogue-search-results">
                   @for (result of catalogueSearchResults(); track result.id) {
                     <li>
+                      @if (result.primary_image; as primary) {
+                        <img
+                          class="catalogue-thumbnail"
+                          [src]="primary.url"
+                          [alt]="primary.alt_text"
+                        />
+                      } @else {
+                        <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
+                          >◇</span
+                        >
+                      }
                       <strong>{{ catalogueReferenceLabel(result) }}</strong>
                       <button
                         type="button"

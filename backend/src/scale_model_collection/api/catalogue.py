@@ -1,16 +1,19 @@
 """Authenticated global Catalogue read API."""
 
+import asyncio
 from datetime import date, datetime
-from typing import Annotated, Any
+from typing import Annotated, Any, cast
 from uuid import UUID
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueBrand,
@@ -19,8 +22,22 @@ from scale_model_collection.models import (
     CatalogueScale,
     CatalogueSeries,
 )
+from scale_model_collection.storage import ObjectStorage, StorageError
 
 router = APIRouter(prefix="/api/v1/catalogue", tags=["catalogue"])
+
+
+class CataloguePrimaryImageResponse(BaseModel):
+    media_id: UUID
+    url: str
+    url_expires_at: datetime
+    media_type: str
+    width: int
+    height: int
+    view_type: str | None
+    alt_text: str
+    attribution_required: bool
+    public_attribution: str | None
 
 
 class CatalogueManufacturerResponse(BaseModel):
@@ -68,6 +85,7 @@ class CatalogueItemResponse(BaseModel):
     aliases: list[str] = Field(default_factory=list)
     merged_into_id: UUID | None
     merged_at: datetime | None
+    primary_image: CataloguePrimaryImageResponse | None = None
 
 
 class CatalogueItemPage(BaseModel):
@@ -111,6 +129,7 @@ def _item_response(
     scale: CatalogueScale | None,
     *,
     aliases: list[str] | None = None,
+    primary_image: CataloguePrimaryImageResponse | None = None,
 ) -> CatalogueItemResponse:
     return CatalogueItemResponse(
         id=item.id,
@@ -137,7 +156,56 @@ def _item_response(
         aliases=aliases or [],
         merged_into_id=item.merged_into_id,
         merged_at=item.merged_at,
+        primary_image=primary_image,
     )
+
+
+def _storage(request: Request) -> ObjectStorage:
+    return cast(ObjectStorage, request.app.state.storage)
+
+
+Storage = Annotated[ObjectStorage, Depends(_storage)]
+
+
+async def primary_image_projections(
+    session: DBSession,
+    storage: ObjectStorage,
+    settings: Settings,
+    item_rows: list[tuple[CatalogueItem, CatalogueManufacturer]],
+) -> dict[UUID, CataloguePrimaryImageResponse]:
+    primary_rows = await approved_primary_rows(session, [item.id for item, _maker in item_rows])
+    ordered = [
+        (item, maker, *primary_rows[item.id])
+        for item, maker in item_rows
+        if item.id in primary_rows
+    ]
+    try:
+        grants = await asyncio.gather(
+            *(
+                storage.create_read_grant(
+                    key=derivative.storage_key,
+                    expires_seconds=settings.s3_read_grant_seconds,
+                )
+                for _item, _maker, _media, derivative in ordered
+            )
+        )
+    except StorageError as exc:
+        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    return {
+        item.id: CataloguePrimaryImageResponse(
+            media_id=media.id,
+            url=grant.url,
+            url_expires_at=grant.expires_at,
+            media_type=derivative.media_type,
+            width=derivative.width,
+            height=derivative.height,
+            view_type=media.media_type,
+            alt_text=f"{maker.name} {item.name}",
+            attribution_required=media.attribution_required,
+            public_attribution=media.public_attribution,
+        )
+        for (item, maker, media, derivative), grant in zip(ordered, grants, strict=True)
+    }
 
 
 def _item_statement() -> tuple[Any, Any, Any, Any]:
@@ -156,8 +224,10 @@ def _item_statement() -> tuple[Any, Any, Any, Any]:
 
 @router.get("/items", response_model=CatalogueItemPage)
 async def list_catalogue_items(
+    request: Request,
     _auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     q: Annotated[str | None, Query(max_length=200)] = None,
     manufacturer_id: UUID | None = None,
     series_id: UUID | None = None,
@@ -200,8 +270,12 @@ async def list_catalogue_items(
             .limit(page_size)
         )
     ).all()
+    settings = cast(Settings, request.app.state.settings)
+    primary_images = await primary_image_projections(
+        session, storage, settings, [(row[0], row[1]) for row in rows]
+    )
     return CatalogueItemPage(
-        items=[_item_response(*row) for row in rows],
+        items=[_item_response(*row, primary_image=primary_images.get(row[0].id)) for row in rows],
         page=page,
         page_size=page_size,
         total=total,
@@ -210,7 +284,11 @@ async def list_catalogue_items(
 
 @router.get("/items/{catalogue_item_id}", response_model=CatalogueItemResponse)
 async def get_catalogue_item(
-    catalogue_item_id: UUID, _auth: CurrentAuth, session: DBSession
+    catalogue_item_id: UUID,
+    request: Request,
+    _auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
 ) -> CatalogueItemResponse:
     statement, _brand, _series, _scale = _item_statement()
     row = (
@@ -227,7 +305,9 @@ async def get_catalogue_item(
             )
         ).scalars()
     )
-    return _item_response(*row, aliases=aliases)
+    settings = cast(Settings, request.app.state.settings)
+    primary_images = await primary_image_projections(session, storage, settings, [(row[0], row[1])])
+    return _item_response(*row, aliases=aliases, primary_image=primary_images.get(row[0].id))
 
 
 @router.get("/manufacturers", response_model=CatalogueManufacturerPage)

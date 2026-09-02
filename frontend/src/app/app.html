@@ -54,7 +54,21 @@
           i18n="@@navCatalogueContributions"
           >Catalogue contributions</a
         >
+        <a
+          routerLink="/catalogue/media"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@navCatalogueMedia"
+          >Catalogue images</a
+        >
         @if (auth.user()?.is_catalogue_reviewer) {
+          <a
+            routerLink="/catalogue/media-review"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            i18n="@@navCatalogueMediaReview"
+            >Image review</a
+          >
           <a
             routerLink="/catalogue/duplicates"
             routerLinkActive="active"
@@ -191,7 +205,23 @@
             i18n="@@navCatalogueContributions"
             >Catalogue contributions</a
           >
+          <a
+            routerLink="/catalogue/media"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            i18n="@@navCatalogueMedia"
+            >Catalogue images</a
+          >
           @if (auth.user()?.is_catalogue_reviewer) {
+            <a
+              routerLink="/catalogue/media-review"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu(false)"
+              i18n="@@navCatalogueMediaReview"
+              >Image review</a
+            >
             <a
               routerLink="/catalogue/duplicates"
               routerLinkActive="active"

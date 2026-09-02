@@ -342,6 +342,26 @@ Contribution references do not move. Pending corrections to a tombstone conflict
 match dismissals are removed; survivor dismissals remain. CollectionItem personal fields and all
 personal child aggregates are outside the merge operation.
 
+## 6.7 Catalogue media (Platform P3.6)
+
+`CatalogueMedia` is one deliberate, rights-documented shared-image submission for an active
+canonical CatalogueItem. It is not `Media`, does not belong to a CollectionItem, and cannot be
+created from a private photo through matching, linking, import, or export. Its immutable original
+target retains historical submission intent when the current target is rewired by a Catalogue
+merge.
+
+Lifecycle states separate upload, processing, review, publication, moderation, duplicate, and
+failure. Publication is exactly `approved`; all other states are absent from normal Catalogue
+projections. Rights basis and its versioned declaration/evidence are required before processing can
+reach review. `CatalogueMediaDerivative` owns deterministic thumbnail/gallery/detail display
+objects; the non-public original is storage evidence, not a public DTO field.
+
+At most one approved row is primary per Item. Reviewer operations own approval, rejection,
+hide/unhide, and primary selection. The server-computed checksum detects exact same-Item bytes;
+duplicate rows retain their separate rights evidence but cannot be independently published. P3.5
+merge moves media to the survivor, retains original targets, preserves a survivor primary, adopts a
+duplicate-side primary only when needed, and consolidates exact collisions without erasing evidence.
+
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
 These are independent dimensions:

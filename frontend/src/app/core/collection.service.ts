@@ -103,6 +103,20 @@ export interface CatalogueItemReference {
   aliases: string[];
   merged_into_id?: string | null;
   merged_at?: string | null;
+  primary_image?: CataloguePrimaryImage | null;
+}
+
+export interface CataloguePrimaryImage {
+  media_id: string;
+  url: string;
+  url_expires_at: string;
+  media_type: string;
+  width: number;
+  height: number;
+  view_type: string | null;
+  alt_text: string;
+  attribution_required: boolean;
+  public_attribution: string | null;
 }
 
 export type CatalogueMatchStrength = 'strong' | 'possible' | 'weak';
@@ -133,6 +147,7 @@ export interface CatalogueMatchItem {
   prototype_model: string | null;
   colour_name: string | null;
   release_date: string | null;
+  primary_image?: CataloguePrimaryImage | null;
 }
 
 export interface CatalogueMatchSuggestion {

@@ -151,6 +151,12 @@ export class DuplicateReviewPage {
       historical_contributions: $localize`:@@catalogueMergeSummaryHistoricalContributions:Historical contributions`,
       source_records: $localize`:@@catalogueMergeSummarySourceRecords:Historical source records`,
       inbound_tombstones: $localize`:@@catalogueMergeSummaryTombstones:Earlier consolidated records`,
+      catalogue_media: $localize`:@@catalogueMergeSummaryMedia:Catalogue images`,
+      catalogue_media_approved: $localize`:@@catalogueMergeSummaryMediaApproved:Approved Catalogue images`,
+      catalogue_media_pending: $localize`:@@catalogueMergeSummaryMediaPending:Pending image submissions`,
+      catalogue_media_historical: $localize`:@@catalogueMergeSummaryMediaHistorical:Hidden or terminal image records`,
+      catalogue_media_primaries: $localize`:@@catalogueMergeSummaryMediaPrimaries:Primary images to resolve`,
+      catalogue_media_exact_collisions: $localize`:@@catalogueMergeSummaryMediaCollisions:Exact image collisions`,
       rewire_collection_items: $localize`:@@catalogueMergeActionCollectionItems:Relink personal Items`,
       rewire_source_links: $localize`:@@catalogueMergeActionSourceLinks:Relink active source links`,
       move_aliases: $localize`:@@catalogueMergeActionAliases:Move unique aliases`,
@@ -163,6 +169,10 @@ export class DuplicateReviewPage {
       retain_historical_contributions: $localize`:@@catalogueMergeActionContributions:Retain historical contributions`,
       retain_historical_source_records: $localize`:@@catalogueMergeActionSourceRecords:Retain historical source records`,
       flatten_inbound_tombstones: $localize`:@@catalogueMergeActionTombstones:Point earlier tombstones to the survivor`,
+      rewire_catalogue_media: $localize`:@@catalogueMergeActionMedia:Move Catalogue image records`,
+      consolidate_catalogue_media_exact_duplicates: $localize`:@@catalogueMergeActionMediaDuplicates:Consolidate exact image duplicates`,
+      retain_catalogue_media_rights_records: $localize`:@@catalogueMergeActionMediaRights:Retain image rights records`,
+      resolve_catalogue_media_primary: $localize`:@@catalogueMergeActionMediaPrimary:Resolve the primary image`,
     };
     return labels[key] ?? key.replaceAll('_', ' ');
   }

@@ -377,13 +377,15 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 **Next execution package:** P3.7 — Catalogue provenance. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
 historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
-duplicate merge, and P3.6 Catalogue media are closed; see
+duplicate merge, P3.6 Catalogue media, and the bounded P3.6A illustration feasibility POC are
+closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`, `PLATFORM_P3_3_CATALOGUE_MATCHING.md`, and
 `PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md` and
-`PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`, and `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.
+`PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`, `PLATFORM_P3_6_CATALOGUE_MEDIA.md`, and
+`PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md`.
 
 ## Goal
 
@@ -511,6 +513,20 @@ execution preserve Catalogue-media rights/history and deterministic primary beha
 surfaces receive only an approved primary thumbnail. Collector and reviewer flows are EN/RU complete;
 the withdrawn Catalogue Browse/Search/Detail scope remains withdrawn. Production activation remains
 gated on final legal review of declaration/terms wording. See `PLATFORM_P3_6_CATALOGUE_MEDIA.md`.
+
+## P3.6A — Catalogue illustration feasibility POC
+
+Status: **CLOSED as a bounded feasibility experiment; recommendation REVISE POC**. A fixed
+30-vehicle manifest, rights-allowlisted Wikidata/Commons reference path, versioned generation
+packet, bounded correction loop, deterministic plus semantic QA, resumable state, and an ignored
+human-review bundle were exercised without changing the database or P3.6 publication semantics.
+
+All identities resolved, but only 3/30 retained eligible references after visual triage. The three
+generated candidates reached QA pass within two correction retries; all remain human-review-only.
+Metadata-only reference filtering admitted watermarked, modified, and poorly isolated vehicles, so
+a production follow-on must add a stronger image-level reference gate and improve lawful reference
+coverage without weakening the PD/CC0/CC BY allowlist. See
+`PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md`.
 
 ## P3.7 — Catalogue provenance
 

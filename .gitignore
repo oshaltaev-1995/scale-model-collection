@@ -29,3 +29,6 @@ frontend/test-results/
 .vscode/
 *.log
 .local/
+
+# P3.6A experimental reference downloads, generated illustrations, and review bundles
+artifacts/catalogue-illustration-poc/

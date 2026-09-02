@@ -35,7 +35,7 @@ MAX_CORRECTION_RETRIES = 2
 USER_AGENT = "ScaleModelCollection-P3.6A/1.0 (github.com/oshaltaev-1995)"
 
 API_HOSTS = frozenset({"www.wikidata.org", "commons.wikimedia.org", "api.openverse.org"})
-IMAGE_HOSTS = frozenset({"upload.wikimedia.org"})
+IMAGE_HOSTS = frozenset({"upload.wikimedia.org", "thumb.wikimedia.org"})
 REFERENCE_PAGE_HOSTS = frozenset({"commons.wikimedia.org"})
 ALLOWED_IMAGE_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
 REJECTED_TITLE_TERMS = frozenset(

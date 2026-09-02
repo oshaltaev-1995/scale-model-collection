@@ -528,6 +528,16 @@ a production follow-on must add a stronger image-level reference gate and improv
 coverage without weakening the PD/CC0/CC BY allowlist. See
 `PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md`.
 
+### P3.6A-R1 — Reference Coverage & Visual Consistency Revision
+
+Status: **CLOSED as a bounded revision; P3.6 and P3.6A remain closed**. The same 30 identities were
+re-run through deeper lawful discovery, primary Commons licence verification, a checksum-and-target
+bound image-quality gate, V2 standardized generation, bounded correction, and batch-consistency QA.
+Reference coverage increased from 3/30 to 30/30; 27 new candidates reached final QA pass in 30
+attempts, and the V2 batch passed consistency at 95/100. All artifacts remain ignored,
+human-review-only experimental evidence. P3.6B was not started and P3.7 remains the next execution
+package. See `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`.
+
 ## P3.7 — Catalogue provenance
 
 Shared facts should have traceable provenance where practical.

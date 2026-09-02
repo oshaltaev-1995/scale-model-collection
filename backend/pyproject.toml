@@ -25,6 +25,7 @@ dependencies = [
 [project.scripts]
 smc-catalogue = "scale_model_collection.catalogue_cli:main"
 smc-illustration-poc = "scale_model_collection.catalogue_illustration_cli:main"
+smc-illustration-poc-r1 = "scale_model_collection.catalogue_illustration_revision_cli:main"
 
 [dependency-groups]
 dev = [

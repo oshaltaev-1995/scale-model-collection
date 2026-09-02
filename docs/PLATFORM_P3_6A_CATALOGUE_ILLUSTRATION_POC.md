@@ -9,6 +9,10 @@ reference discovery reached only 3 of 30 vehicles after visual triage. Metadata-
 admitted watermarked, modified, and non-isolated vehicles, so a production follow-on needs a
 stronger visual-reference gate before it can reduce operator review safely.
 
+The bounded P3.6A-R1 follow-up subsequently tested that missing gate and deeper source coverage
+without rewriting this baseline. It reached 30/30 generation-ready reference coverage; see
+`PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md` for the separately preserved revision evidence.
+
 > A Catalogue illustration represents a real vehicle prototype or an explicitly labelled
 > vehicle-family fallback. It is not a photograph of the user’s physical scale model and must never
 > be presented as one.

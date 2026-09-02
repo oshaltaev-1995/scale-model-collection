@@ -207,6 +207,22 @@ review queue. It displays current-to-proposed values and likely Catalogue candid
 exposing ingestion batches or historical-evidence internals. There is no generic admin console,
 notification platform, or community subsystem.
 
+### Catalogue duplicate review and canonical resolution
+
+P3.5 adds a small `catalogue_merges` domain/service and reviewer API to the modular monolith. Exact
+candidate discovery only narrows review. Preview reads the full known CatalogueItem dependency graph
+and hashes the Item snapshots, references, actions, and conflicts. Execution locks the explicitly
+ordered pair, recomputes the plan, defers only the four Item-local composite evidence constraints,
+then rewires all active relationships and records the tombstone, merge decision, and audit in one
+transaction.
+
+Historical ingestion SourceRecord and P3.4 Contribution references remain immutable in meaning;
+active SourceLinks and evidence move. Active Catalogue reads and P3.3 matching filter tombstones.
+The shared canonical resolver is used at personal link and narrowly at ingestion targets so an old
+ID resolves to its active survivor without turning ingestion into automatic deduplication. The
+Angular review route is capability-gated for navigation but server authorization remains decisive.
+There is no background merge worker, search index, generic admin framework, or physical delete.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

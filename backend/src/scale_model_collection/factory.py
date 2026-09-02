@@ -17,6 +17,7 @@ from scale_model_collection.api.catalogue_contributions import (
     reviewer_router as catalogue_reviewer_router,
 )
 from scale_model_collection.api.catalogue_matching import router as catalogue_matching_router
+from scale_model_collection.api.catalogue_merges import router as catalogue_merges_router
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
@@ -86,6 +87,7 @@ def create_app(
     app.include_router(catalogue_contributor_router)
     app.include_router(catalogue_reviewer_router)
     app.include_router(catalogue_matching_router)
+    app.include_router(catalogue_merges_router)
     app.include_router(analytics_router)
     app.include_router(collections_router)
     app.include_router(history_router)

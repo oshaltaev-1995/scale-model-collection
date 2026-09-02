@@ -1,0 +1,780 @@
+"""Reviewer-controlled Catalogue duplicate preview and atomic merge semantics."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from typing import Any, cast
+from uuid import UUID
+
+from sqlalchemy import delete, select, text, update
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
+
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.models import (
+    CatalogueAlias,
+    CatalogueArticleAssignment,
+    CatalogueBrand,
+    CatalogueContribution,
+    CatalogueContributionStatus,
+    CatalogueItem,
+    CatalogueItemSourceLink,
+    CatalogueManufacturer,
+    CatalogueMatchDismissal,
+    CatalogueMerge,
+    CataloguePriceEvidence,
+    CatalogueProductionAssignment,
+    CatalogueScale,
+    CatalogueSeries,
+    CatalogueSourceRecord,
+    CatalogueVariant,
+    CollectionItem,
+)
+from scale_model_collection.security import utcnow
+
+
+class CatalogueMergeError(RuntimeError):
+    """Stable merge workflow conflict."""
+
+
+@dataclass(frozen=True)
+class CatalogueMergeCandidate:
+    item: CatalogueItem
+    manufacturer: CatalogueManufacturer
+    brand: CatalogueBrand | None
+    series: CatalogueSeries | None
+    scale: CatalogueScale | None
+    aliases: tuple[str, ...]
+    signals: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class CatalogueMergePlan:
+    survivor: dict[str, object]
+    duplicate: dict[str, object]
+    differences: tuple[dict[str, object], ...]
+    conflicts: tuple[dict[str, str], ...]
+    affected: dict[str, int]
+    actions: dict[str, int]
+    preview_sha256: bytes
+    executable: bool
+
+
+@dataclass(frozen=True)
+class CatalogueMergeResult:
+    merge: CatalogueMerge
+    plan: CatalogueMergePlan
+    canonical_survivor_id: UUID
+    already_merged: bool
+
+
+CatalogueContext = tuple[
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueBrand | None,
+    CatalogueSeries | None,
+    CatalogueScale | None,
+]
+
+
+def _fingerprint(payload: dict[str, object]) -> bytes:
+    encoded = json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+    return hashlib.sha256(encoded).digest()
+
+
+def _normalized_optional(value: str | None, maximum_length: int) -> str | None:
+    if value is None:
+        return None
+    return normalize_catalogue_name(value, maximum_length=maximum_length)[1]
+
+
+def _context_statement() -> Any:
+    brand = aliased(CatalogueBrand)
+    series = aliased(CatalogueSeries)
+    scale = aliased(CatalogueScale)
+    return (
+        select(CatalogueItem, CatalogueManufacturer, brand, series, scale)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .outerjoin(brand, brand.id == CatalogueItem.brand_id)
+        .outerjoin(series, series.id == CatalogueItem.series_id)
+        .outerjoin(scale, scale.id == CatalogueItem.scale_id)
+    )
+
+
+async def _context(session: AsyncSession, item_id: UUID) -> CatalogueContext | None:
+    return cast(
+        CatalogueContext | None,
+        (
+            await session.execute(_context_statement().where(CatalogueItem.id == item_id))
+        ).one_or_none(),
+    )
+
+
+async def resolve_catalogue_item(
+    session: AsyncSession,
+    item_id: UUID,
+    *,
+    lock: bool = False,
+) -> tuple[CatalogueItem, tuple[UUID, ...]] | None:
+    """Resolve a tombstone chain to one active item while detecting corrupt cycles."""
+
+    current_id = item_id
+    path: list[UUID] = []
+    for _ in range(100):
+        statement = select(CatalogueItem).where(CatalogueItem.id == current_id)
+        if lock:
+            statement = statement.with_for_update()
+        item = await session.scalar(statement)
+        if item is None:
+            return None
+        if item.id in path:
+            raise CatalogueMergeError("CATALOGUE_MERGE_CYCLE")
+        path.append(item.id)
+        if item.merged_into_id is None:
+            return item, tuple(path)
+        current_id = item.merged_into_id
+    raise CatalogueMergeError("CATALOGUE_MERGE_CHAIN_TOO_DEEP")
+
+
+async def _aliases_by_item(
+    session: AsyncSession, item_ids: list[UUID]
+) -> dict[UUID, list[CatalogueAlias]]:
+    result: dict[UUID, list[CatalogueAlias]] = {item_id: [] for item_id in item_ids}
+    aliases = list(
+        await session.scalars(
+            select(CatalogueAlias)
+            .where(CatalogueAlias.catalogue_item_id.in_(item_ids))
+            .order_by(CatalogueAlias.catalogue_item_id, CatalogueAlias.normalized_value)
+        )
+    )
+    for alias in aliases:
+        result[alias.catalogue_item_id].append(alias)
+    return result
+
+
+async def duplicate_candidates(
+    session: AsyncSession, *, item_id: UUID, limit: int = 20
+) -> list[CatalogueMergeCandidate]:
+    """Return exact deterministic hints; never a merge decision."""
+
+    target_context = await _context(session, item_id)
+    if target_context is None or target_context[0].merged_into_id is not None:
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
+    target, target_manufacturer, _target_brand, target_series, _target_scale = target_context
+    rows = cast(
+        list[CatalogueContext],
+        list(
+            (
+                await session.execute(
+                    _context_statement()
+                    .where(
+                        CatalogueItem.id != target.id,
+                        CatalogueItem.merged_into_id.is_(None),
+                        CatalogueItem.manufacturer_id == target.manufacturer_id,
+                    )
+                    .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
+                )
+            ).all()
+        ),
+    )
+    item_ids = [target.id, *(row[0].id for row in rows)]
+    aliases = await _aliases_by_item(session, item_ids)
+    target_names = {target.normalized_name} | {
+        alias.normalized_value for alias in aliases[target.id]
+    }
+    candidates: list[CatalogueMergeCandidate] = []
+    for item, manufacturer, brand, series, scale in rows:
+        signals: list[str] = ["same_manufacturer"]
+        candidate_names = {item.normalized_name} | {
+            alias.normalized_value for alias in aliases[item.id]
+        }
+        if target.normalized_name == item.normalized_name:
+            signals.append("same_normalized_name")
+        if target_names & candidate_names:
+            signals.append("shared_identity_name")
+        if (
+            target_series is not None
+            and series is not None
+            and target_series.id == series.id
+            and target.issue_number is not None
+            and target.issue_number == item.issue_number
+        ):
+            signals.append("same_series_issue")
+        if len(signals) == 1:
+            continue
+        if target.scale_id is not None and target.scale_id == item.scale_id:
+            signals.append("same_scale")
+        candidates.append(
+            CatalogueMergeCandidate(
+                item=item,
+                manufacturer=manufacturer,
+                brand=brand,
+                series=series,
+                scale=scale,
+                aliases=tuple(alias.value for alias in aliases[item.id]),
+                signals=tuple(signals),
+            )
+        )
+    candidates.sort(
+        key=lambda candidate: (
+            -len(candidate.signals),
+            candidate.item.normalized_name,
+            str(candidate.item.id),
+        )
+    )
+    return candidates[:limit]
+
+
+def _item_values(context: CatalogueContext, aliases: list[CatalogueAlias]) -> dict[str, object]:
+    item, manufacturer, brand, series, scale = context
+    return {
+        "id": str(item.id),
+        "manufacturer_id": str(manufacturer.id),
+        "manufacturer": manufacturer.name,
+        "brand_id": str(brand.id) if brand else None,
+        "brand": brand.name if brand else None,
+        "series_id": str(series.id) if series else None,
+        "series": series.name if series else None,
+        "scale_id": str(scale.id) if scale else None,
+        "scale": scale.display_name if scale else None,
+        "name": item.name,
+        "normalized_name": item.normalized_name,
+        "article_number": item.article_number,
+        "issue_number": item.issue_number,
+        "prototype_model": item.prototype_model,
+        "colour_name": item.colour_name,
+        "release_date": item.release_date.isoformat() if item.release_date else None,
+        "aliases": [alias.value for alias in aliases],
+        "merged_into_id": str(item.merged_into_id) if item.merged_into_id else None,
+        "updated_at": item.updated_at.isoformat(),
+    }
+
+
+def _canonical_differences(
+    survivor: dict[str, object], duplicate: dict[str, object]
+) -> tuple[tuple[dict[str, object], ...], tuple[dict[str, str], ...]]:
+    fields = (
+        "manufacturer",
+        "brand",
+        "series",
+        "scale",
+        "name",
+        "article_number",
+        "issue_number",
+        "prototype_model",
+        "colour_name",
+        "release_date",
+    )
+    differences: list[dict[str, object]] = []
+    for field in fields:
+        if survivor[field] != duplicate[field]:
+            differences.append(
+                {
+                    "field": field,
+                    "survivor": survivor[field],
+                    "duplicate": duplicate[field],
+                }
+            )
+
+    conflicts: list[dict[str, str]] = []
+    identity_ids = {
+        "manufacturer": "manufacturer_id",
+        "brand": "brand_id",
+        "series": "series_id",
+        "scale": "scale_id",
+    }
+    for field, identity_field in identity_ids.items():
+        survivor_value = survivor[identity_field]
+        duplicate_value = duplicate[identity_field]
+        if field == "manufacturer" and survivor_value != duplicate_value:
+            conflicts.append({"field": field, "code": "incompatible_manufacturer"})
+        elif (
+            survivor_value is not None
+            and duplicate_value is not None
+            and survivor_value != duplicate_value
+        ):
+            conflicts.append({"field": field, "code": f"incompatible_{field}"})
+
+    string_identity = {
+        "issue_number": 64,
+        "prototype_model": 200,
+        "colour_name": 100,
+    }
+    for field, maximum_length in string_identity.items():
+        left = survivor[field]
+        right = duplicate[field]
+        if isinstance(left, str) and isinstance(right, str):
+            if _normalized_optional(left, maximum_length) != _normalized_optional(
+                right, maximum_length
+            ):
+                conflicts.append({"field": field, "code": f"incompatible_{field}"})
+    if (
+        survivor["release_date"] is not None
+        and duplicate["release_date"] is not None
+        and survivor["release_date"] != duplicate["release_date"]
+    ):
+        conflicts.append({"field": "release_date", "code": "incompatible_release_date"})
+    return tuple(differences), tuple(conflicts)
+
+
+async def _relation_rows(
+    session: AsyncSession, survivor_id: UUID, duplicate_id: UUID
+) -> dict[str, list[Any]]:
+    pair = [survivor_id, duplicate_id]
+    return {
+        "collection_items": list(
+            (
+                await session.execute(
+                    select(CollectionItem.id, CollectionItem.catalogue_item_id)
+                    .where(CollectionItem.catalogue_item_id.in_(pair))
+                    .order_by(CollectionItem.id)
+                )
+            ).all()
+        ),
+        "source_links": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueItemSourceLink.id,
+                        CatalogueItemSourceLink.catalogue_item_id,
+                        CatalogueItemSourceLink.source_id,
+                        CatalogueItemSourceLink.source_record_key,
+                    )
+                    .where(CatalogueItemSourceLink.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueItemSourceLink.id)
+                )
+            ).all()
+        ),
+        "variants": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueVariant.id,
+                        CatalogueVariant.catalogue_item_id,
+                        CatalogueVariant.normalized_designation,
+                        CatalogueVariant.execution_type,
+                        CatalogueVariant.source_record_id,
+                        CatalogueVariant.source_fact_key,
+                    )
+                    .where(CatalogueVariant.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueVariant.id)
+                )
+            ).all()
+        ),
+        "article_assignments": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueArticleAssignment.id,
+                        CatalogueArticleAssignment.catalogue_item_id,
+                        CatalogueArticleAssignment.article_code_id,
+                        CatalogueArticleAssignment.catalogue_variant_id,
+                        CatalogueArticleAssignment.source_record_id,
+                        CatalogueArticleAssignment.source_fact_key,
+                    )
+                    .where(CatalogueArticleAssignment.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueArticleAssignment.id)
+                )
+            ).all()
+        ),
+        "price_evidence": list(
+            (
+                await session.execute(
+                    select(
+                        CataloguePriceEvidence.id,
+                        CataloguePriceEvidence.catalogue_item_id,
+                        CataloguePriceEvidence.catalogue_variant_id,
+                        CataloguePriceEvidence.article_assignment_id,
+                        CataloguePriceEvidence.source_record_id,
+                        CataloguePriceEvidence.source_fact_key,
+                    )
+                    .where(CataloguePriceEvidence.catalogue_item_id.in_(pair))
+                    .order_by(CataloguePriceEvidence.id)
+                )
+            ).all()
+        ),
+        "production_assignments": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueProductionAssignment.id,
+                        CatalogueProductionAssignment.catalogue_item_id,
+                        CatalogueProductionAssignment.catalogue_variant_id,
+                        CatalogueProductionAssignment.manufacturer_id,
+                        CatalogueProductionAssignment.role,
+                        CatalogueProductionAssignment.source_record_id,
+                        CatalogueProductionAssignment.source_fact_key,
+                    )
+                    .where(CatalogueProductionAssignment.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueProductionAssignment.id)
+                )
+            ).all()
+        ),
+        "dismissals": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueMatchDismissal.id,
+                        CatalogueMatchDismissal.catalogue_item_id,
+                        CatalogueMatchDismissal.collection_item_id,
+                        CatalogueMatchDismissal.candidate_sha256,
+                    )
+                    .where(CatalogueMatchDismissal.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueMatchDismissal.id)
+                )
+            ).all()
+        ),
+        "contributions": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueContribution.id,
+                        CatalogueContribution.status,
+                        CatalogueContribution.target_catalogue_item_id,
+                        CatalogueContribution.resulting_catalogue_item_id,
+                        CatalogueContribution.updated_at,
+                    )
+                    .where(
+                        (CatalogueContribution.target_catalogue_item_id.in_(pair))
+                        | (CatalogueContribution.resulting_catalogue_item_id.in_(pair))
+                    )
+                    .order_by(CatalogueContribution.id)
+                )
+            ).all()
+        ),
+        "source_records": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueSourceRecord.id,
+                        CatalogueSourceRecord.status,
+                        CatalogueSourceRecord.target_catalogue_item_id,
+                        CatalogueSourceRecord.updated_at,
+                    )
+                    .where(CatalogueSourceRecord.target_catalogue_item_id.in_(pair))
+                    .order_by(CatalogueSourceRecord.id)
+                )
+            ).all()
+        ),
+        "inbound_tombstones": list(
+            (
+                await session.execute(
+                    select(CatalogueItem.id, CatalogueItem.updated_at)
+                    .where(CatalogueItem.merged_into_id == duplicate_id)
+                    .order_by(CatalogueItem.id)
+                )
+            ).all()
+        ),
+    }
+
+
+def _json_relation_rows(rows: dict[str, list[Any]]) -> dict[str, object]:
+    return {
+        key: [
+            [
+                value.hex()
+                if isinstance(value, bytes)
+                else value.isoformat()
+                if hasattr(value, "isoformat")
+                else str(value)
+                if isinstance(value, UUID)
+                else value
+                for value in row
+            ]
+            for row in values
+        ]
+        for key, values in rows.items()
+    }
+
+
+async def build_merge_preview(
+    session: AsyncSession,
+    *,
+    survivor_item_id: UUID,
+    duplicate_item_id: UUID,
+) -> CatalogueMergePlan:
+    if survivor_item_id == duplicate_item_id:
+        raise CatalogueMergeError("CATALOGUE_MERGE_SELF")
+    contexts = {
+        item_id: await _context(session, item_id)
+        for item_id in (survivor_item_id, duplicate_item_id)
+    }
+    if any(context is None for context in contexts.values()):
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
+    survivor_context = cast(CatalogueContext, contexts[survivor_item_id])
+    duplicate_context = cast(CatalogueContext, contexts[duplicate_item_id])
+    if (
+        survivor_context[0].merged_into_id is not None
+        or duplicate_context[0].merged_into_id is not None
+    ):
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_ALREADY_MERGED")
+
+    aliases = await _aliases_by_item(session, [survivor_item_id, duplicate_item_id])
+    survivor = _item_values(survivor_context, aliases[survivor_item_id])
+    duplicate = _item_values(duplicate_context, aliases[duplicate_item_id])
+    differences, conflicts = _canonical_differences(survivor, duplicate)
+    survivor_names = {survivor_context[0].normalized_name} | {
+        alias.normalized_value for alias in aliases[survivor_item_id]
+    }
+    duplicate_names = {duplicate_context[0].normalized_name} | {
+        alias.normalized_value for alias in aliases[duplicate_item_id]
+    }
+    same_series_issue = (
+        survivor_context[0].series_id is not None
+        and survivor_context[0].series_id == duplicate_context[0].series_id
+        and survivor_context[0].issue_number is not None
+        and survivor_context[0].issue_number == duplicate_context[0].issue_number
+    )
+    duplicate_identity_supported = survivor_context[0].manufacturer_id == duplicate_context[
+        0
+    ].manufacturer_id and (bool(survivor_names & duplicate_names) or same_series_issue)
+    if not duplicate_identity_supported:
+        conflicts = (
+            *conflicts,
+            {"field": "identity", "code": "insufficient_duplicate_identity"},
+        )
+    relation_rows = await _relation_rows(session, survivor_item_id, duplicate_item_id)
+
+    survivor_variant_keys = {
+        (row[2], row[3])
+        for row in relation_rows["variants"]
+        if row[1] == survivor_item_id and row[2] is not None
+    }
+    duplicate_variant_keys = {
+        (row[2], row[3])
+        for row in relation_rows["variants"]
+        if row[1] == duplicate_item_id and row[2] is not None
+    }
+    if survivor_variant_keys & duplicate_variant_keys:
+        conflicts = (
+            *conflicts,
+            {"field": "variants", "code": "ambiguous_variant_collision"},
+        )
+
+    survivor_aliases = {alias.normalized_value for alias in aliases[survivor_item_id]}
+    duplicate_aliases = aliases[duplicate_item_id]
+    alias_deduplicated = sum(
+        alias.normalized_value in survivor_aliases for alias in duplicate_aliases
+    )
+    affected = {
+        "collection_items": sum(
+            row[1] == duplicate_item_id for row in relation_rows["collection_items"]
+        ),
+        "source_links": sum(row[1] == duplicate_item_id for row in relation_rows["source_links"]),
+        "aliases": len(duplicate_aliases),
+        "variants": sum(row[1] == duplicate_item_id for row in relation_rows["variants"]),
+        "article_assignments": sum(
+            row[1] == duplicate_item_id for row in relation_rows["article_assignments"]
+        ),
+        "price_evidence": sum(
+            row[1] == duplicate_item_id for row in relation_rows["price_evidence"]
+        ),
+        "production_assignments": sum(
+            row[1] == duplicate_item_id for row in relation_rows["production_assignments"]
+        ),
+        "dismissals": sum(row[1] == duplicate_item_id for row in relation_rows["dismissals"]),
+        "contributions": len(relation_rows["contributions"]),
+        "pending_contributions": sum(
+            row[1] == CatalogueContributionStatus.PENDING and row[2] == duplicate_item_id
+            for row in relation_rows["contributions"]
+        ),
+        "source_records": len(relation_rows["source_records"]),
+        "inbound_tombstones": len(relation_rows["inbound_tombstones"]),
+    }
+    actions = {
+        "rewire_collection_items": affected["collection_items"],
+        "rewire_source_links": affected["source_links"],
+        "move_aliases": affected["aliases"] - alias_deduplicated,
+        "deduplicate_aliases": alias_deduplicated,
+        "move_variants": affected["variants"],
+        "move_article_assignments": affected["article_assignments"],
+        "move_price_evidence": affected["price_evidence"],
+        "move_production_assignments": affected["production_assignments"],
+        "remove_obsolete_dismissals": affected["dismissals"],
+        "retain_historical_contributions": affected["contributions"],
+        "retain_historical_source_records": affected["source_records"],
+        "flatten_inbound_tombstones": affected["inbound_tombstones"],
+    }
+    fingerprint_payload: dict[str, object] = {
+        "survivor": survivor,
+        "duplicate": duplicate,
+        "relations": _json_relation_rows(relation_rows),
+        "actions": actions,
+        "conflicts": list(conflicts),
+    }
+    return CatalogueMergePlan(
+        survivor=survivor,
+        duplicate=duplicate,
+        differences=differences,
+        conflicts=conflicts,
+        affected=affected,
+        actions=actions,
+        preview_sha256=_fingerprint(fingerprint_payload),
+        executable=not conflicts,
+    )
+
+
+async def execute_catalogue_merge(
+    session: AsyncSession,
+    *,
+    survivor_item_id: UUID,
+    duplicate_item_id: UUID,
+    reviewer_user_id: UUID,
+    reason: str,
+    expected_preview_sha256: bytes,
+) -> CatalogueMergeResult:
+    cleaned_reason = reason.strip()
+    if not cleaned_reason:
+        raise CatalogueMergeError("CATALOGUE_MERGE_REASON_REQUIRED")
+    if survivor_item_id == duplicate_item_id:
+        raise CatalogueMergeError("CATALOGUE_MERGE_SELF")
+
+    locked_items = list(
+        await session.scalars(
+            select(CatalogueItem)
+            .where(CatalogueItem.id.in_([survivor_item_id, duplicate_item_id]))
+            .order_by(CatalogueItem.id)
+            .with_for_update()
+        )
+    )
+    if len(locked_items) != 2:
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_UNAVAILABLE")
+    by_id = {item.id: item for item in locked_items}
+    survivor_item = by_id[survivor_item_id]
+    duplicate_item = by_id[duplicate_item_id]
+
+    if duplicate_item.merged_into_id is not None:
+        resolved_duplicate = await resolve_catalogue_item(session, duplicate_item.id, lock=True)
+        resolved_survivor = await resolve_catalogue_item(session, survivor_item.id, lock=True)
+        if (
+            resolved_duplicate is not None
+            and resolved_survivor is not None
+            and resolved_duplicate[0].id == resolved_survivor[0].id
+        ):
+            merge = await session.scalar(
+                select(CatalogueMerge).where(CatalogueMerge.duplicate_item_id == duplicate_item_id)
+            )
+            if merge is None:
+                raise CatalogueMergeError("CATALOGUE_MERGE_HISTORY_MISSING")
+            plan = await _stored_plan(session, merge, resolved_duplicate[0].id)
+            return CatalogueMergeResult(
+                merge=merge,
+                plan=plan,
+                canonical_survivor_id=resolved_duplicate[0].id,
+                already_merged=True,
+            )
+        raise CatalogueMergeError("CATALOGUE_MERGE_ITEM_ALREADY_MERGED")
+    if survivor_item.merged_into_id is not None:
+        raise CatalogueMergeError("CATALOGUE_MERGE_SURVIVOR_OBSOLETE")
+
+    plan = await build_merge_preview(
+        session,
+        survivor_item_id=survivor_item_id,
+        duplicate_item_id=duplicate_item_id,
+    )
+    if plan.preview_sha256 != expected_preview_sha256:
+        raise CatalogueMergeError("CATALOGUE_MERGE_PREVIEW_STALE")
+    if not plan.executable:
+        raise CatalogueMergeError("CATALOGUE_MERGE_CONFLICT")
+
+    await session.execute(
+        text(
+            "SET CONSTRAINTS "
+            "fk_catalogue_article_assignments_variant_item, "
+            "fk_catalogue_price_evidence_variant_item, "
+            "fk_catalogue_price_evidence_assignment_item, "
+            "fk_catalogue_production_assignments_variant_item DEFERRED"
+        )
+    )
+    aliases = await _aliases_by_item(session, [survivor_item_id, duplicate_item_id])
+    survivor_aliases = {alias.normalized_value for alias in aliases[survivor_item_id]}
+    for alias in aliases[duplicate_item_id]:
+        if alias.normalized_value in survivor_aliases:
+            await session.delete(alias)
+        else:
+            alias.catalogue_item_id = survivor_item_id
+            survivor_aliases.add(alias.normalized_value)
+
+    for model in (
+        CatalogueArticleAssignment,
+        CataloguePriceEvidence,
+        CatalogueProductionAssignment,
+        CatalogueVariant,
+        CatalogueItemSourceLink,
+        CollectionItem,
+    ):
+        await session.execute(
+            update(model)
+            .where(model.catalogue_item_id == duplicate_item_id)
+            .values(catalogue_item_id=survivor_item_id)
+        )
+    await session.execute(
+        delete(CatalogueMatchDismissal).where(
+            CatalogueMatchDismissal.catalogue_item_id == duplicate_item_id
+        )
+    )
+    await session.execute(
+        update(CatalogueItem)
+        .where(CatalogueItem.merged_into_id == duplicate_item_id)
+        .values(merged_into_id=survivor_item_id)
+    )
+    now = utcnow()
+    duplicate_item.merged_into_id = survivor_item_id
+    duplicate_item.merged_at = now
+    merge = CatalogueMerge(
+        survivor_item_id=survivor_item_id,
+        duplicate_item_id=duplicate_item_id,
+        reviewer_user_id=reviewer_user_id,
+        reason=cleaned_reason,
+        preview_sha256=plan.preview_sha256,
+        plan_summary_json={
+            "survivor_item_id": str(survivor_item_id),
+            "duplicate_item_id": str(duplicate_item_id),
+            "affected": plan.affected,
+            "actions": plan.actions,
+            "differences": list(plan.differences),
+        },
+        created_at=now,
+    )
+    session.add(merge)
+    await session.flush()
+    return CatalogueMergeResult(
+        merge=merge,
+        plan=plan,
+        canonical_survivor_id=survivor_item_id,
+        already_merged=False,
+    )
+
+
+async def _stored_plan(
+    session: AsyncSession, merge: CatalogueMerge, canonical_survivor_id: UUID
+) -> CatalogueMergePlan:
+    survivor_context = await _context(session, canonical_survivor_id)
+    duplicate_context = await _context(session, merge.duplicate_item_id)
+    if survivor_context is None or duplicate_context is None:
+        raise CatalogueMergeError("CATALOGUE_MERGE_HISTORY_MISSING")
+    aliases = await _aliases_by_item(session, [canonical_survivor_id, merge.duplicate_item_id])
+    summary = merge.plan_summary_json
+    affected_value = summary.get("affected", {})
+    actions_value = summary.get("actions", {})
+    differences_value = summary.get("differences", [])
+    affected = affected_value if isinstance(affected_value, dict) else {}
+    actions = actions_value if isinstance(actions_value, dict) else {}
+    differences = differences_value if isinstance(differences_value, list) else []
+    return CatalogueMergePlan(
+        survivor=_item_values(survivor_context, aliases[canonical_survivor_id]),
+        duplicate=_item_values(duplicate_context, aliases[merge.duplicate_item_id]),
+        differences=tuple(value for value in differences if isinstance(value, dict)),
+        conflicts=(),
+        affected={str(key): int(value) for key, value in affected.items()},
+        actions={str(key): int(value) for key, value in actions.items()},
+        preview_sha256=merge.preview_sha256,
+        executable=True,
+    )

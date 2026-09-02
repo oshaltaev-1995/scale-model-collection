@@ -143,6 +143,7 @@ async def catalogue_matches_for_item(
             .outerjoin(brand_model, brand_model.id == CatalogueItem.brand_id)
             .outerjoin(series_model, series_model.id == CatalogueItem.series_id)
             .outerjoin(scale_model, scale_model.id == CatalogueItem.scale_id)
+            .where(CatalogueItem.merged_into_id.is_(None))
             .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
         )
     ).all()

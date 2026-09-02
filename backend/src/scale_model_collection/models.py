@@ -421,10 +421,20 @@ class CatalogueItem(TimestampMixin, Base):
             "issue_number IS NULL OR char_length(btrim(issue_number)) > 0",
             name="ck_catalogue_items_issue_number",
         ),
+        CheckConstraint(
+            "merged_into_id IS NULL OR merged_into_id <> id",
+            name="ck_catalogue_items_not_merged_into_self",
+        ),
+        CheckConstraint(
+            "(merged_into_id IS NULL AND merged_at IS NULL) OR "
+            "(merged_into_id IS NOT NULL AND merged_at IS NOT NULL)",
+            name="ck_catalogue_items_merge_shape",
+        ),
         Index("ix_catalogue_items_manufacturer", "manufacturer_id"),
         Index("ix_catalogue_items_brand", "brand_id"),
         Index("ix_catalogue_items_series", "series_id"),
         Index("ix_catalogue_items_scale", "scale_id"),
+        Index("ix_catalogue_items_merged_into", "merged_into_id"),
         Index(
             "uq_catalogue_items_series_issue",
             "series_id",
@@ -460,6 +470,15 @@ class CatalogueItem(TimestampMixin, Base):
     prototype_model: Mapped[str | None] = mapped_column(String(200))
     colour_name: Mapped[str | None] = mapped_column(String(100))
     release_date: Mapped[date | None] = mapped_column(Date)
+    merged_into_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_items_merged_into",
+            ondelete="RESTRICT",
+        ),
+    )
+    merged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class CatalogueAlias(Base):
@@ -589,6 +608,8 @@ class CatalogueArticleAssignment(TimestampMixin, Base):
             ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
             name="fk_catalogue_article_assignments_variant_item",
             ondelete="CASCADE",
+            deferrable=True,
+            initially="IMMEDIATE",
         ),
         CheckConstraint(
             "sequence_ordinal IS NULL OR sequence_ordinal > 0",
@@ -662,12 +683,16 @@ class CataloguePriceEvidence(TimestampMixin, Base):
             ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
             name="fk_catalogue_price_evidence_variant_item",
             ondelete="CASCADE",
+            deferrable=True,
+            initially="IMMEDIATE",
         ),
         ForeignKeyConstraint(
             ["article_assignment_id", "catalogue_item_id"],
             ["catalogue_article_assignments.id", "catalogue_article_assignments.catalogue_item_id"],
             name="fk_catalogue_price_evidence_assignment_item",
             ondelete="CASCADE",
+            deferrable=True,
+            initially="IMMEDIATE",
         ),
         CheckConstraint("amount > 0", name="ck_catalogue_price_evidence_amount"),
         CheckConstraint(
@@ -739,6 +764,8 @@ class CatalogueProductionAssignment(TimestampMixin, Base):
             ["catalogue_variants.id", "catalogue_variants.catalogue_item_id"],
             name="fk_catalogue_production_assignments_variant_item",
             ondelete="CASCADE",
+            deferrable=True,
+            initially="IMMEDIATE",
         ),
         CheckConstraint(
             "role IN ('designed_by', 'tooling_owner', 'produced_by', 'assembled_by', 'other')",
@@ -1332,6 +1359,55 @@ class CatalogueContribution(TimestampMixin, Base):
             name="fk_catalogue_contributions_result",
             ondelete="RESTRICT",
         ),
+    )
+
+
+class CatalogueMerge(Base):
+    __tablename__ = "catalogue_merges"
+    __table_args__ = (
+        UniqueConstraint("duplicate_item_id", name="uq_catalogue_merges_duplicate"),
+        CheckConstraint(
+            "survivor_item_id <> duplicate_item_id",
+            name="ck_catalogue_merges_distinct_items",
+        ),
+        CheckConstraint("char_length(btrim(reason)) > 0", name="ck_catalogue_merges_reason"),
+        CheckConstraint(
+            "octet_length(preview_sha256) = 32",
+            name="ck_catalogue_merges_preview_sha256",
+        ),
+        Index("ix_catalogue_merges_survivor", "survivor_item_id"),
+        Index("ix_catalogue_merges_reviewer_created", "reviewer_user_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    survivor_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_merges_survivor",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    duplicate_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_merges_duplicate",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    reviewer_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_merges_reviewer", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    preview_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    plan_summary_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
 
 

@@ -1,0 +1,232 @@
+<section class="duplicate-page">
+  <header>
+    <p class="eyebrow" i18n="@@catalogueMergeEyebrow">Catalogue review</p>
+    <h1 i18n="@@catalogueMergeTitle">Resolve duplicate Catalogue records</h1>
+    <p i18n="@@catalogueMergeIntro">
+      Compare two records, explicitly choose the canonical survivor, preview every affected
+      relationship, and confirm only when both records represent the same model.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="message success" role="status">{{ notice() }}</p>
+  }
+
+  <section class="panel" aria-labelledby="candidate-heading">
+    <h2 id="candidate-heading" i18n="@@catalogueMergeCandidateHeading">Find a duplicate pair</h2>
+    <label>
+      <span i18n="@@catalogueMergeItemId">Catalogue item ID</span>
+      <input name="catalogueItemId" [(ngModel)]="itemId" autocomplete="off" />
+    </label>
+    <button type="button" (click)="discover()" [disabled]="loading()" i18n="@@catalogueMergeFind">
+      Find deterministic candidates
+    </button>
+    @if (candidates().length) {
+      <label>
+        <span i18n="@@catalogueMergeCandidate">Possible duplicate</span>
+        <select
+          name="candidate"
+          [(ngModel)]="selectedCandidateId"
+          (ngModelChange)="chooseCandidate()"
+        >
+          <option value="" i18n="@@catalogueMergeChooseCandidate">Choose a record</option>
+          @for (candidate of candidates(); track candidate.item.id) {
+            <option [value]="candidate.item.id">
+              {{ candidate.item.manufacturer }} · {{ candidate.item.name }} ·
+              {{ candidate.item.scale || '—' }}
+            </option>
+          }
+        </select>
+      </label>
+    } @else if (!loading() && itemId.trim()) {
+      <p class="hint" i18n="@@catalogueMergeNoCandidates">No deterministic candidates found.</p>
+    }
+    <label>
+      <span i18n="@@catalogueMergeSecondItemId">Second Catalogue item ID</span>
+      <input
+        name="secondItemId"
+        [(ngModel)]="secondItemId"
+        (ngModelChange)="useDirectPair()"
+        autocomplete="off"
+      />
+      <span class="hint" i18n="@@catalogueMergeSecondItemHint">
+        Use a known record ID to inspect a pair that was not suggested automatically.
+      </span>
+    </label>
+  </section>
+
+  @if (secondItemId.trim()) {
+    <section class="panel" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading" i18n="@@catalogueMergeComparisonHeading">
+        Compare and select the survivor
+      </h2>
+      <div class="comparison">
+        <article [class.selected]="survivor === 'source'">
+          <label class="survivor-choice">
+            <input type="radio" name="survivor" value="source" [(ngModel)]="survivor" />
+            <span i18n="@@catalogueMergeKeepA">Keep Item A</span>
+          </label>
+          <h3 i18n="@@catalogueMergeItemA">Item A</h3>
+          <p>
+            <strong>{{ itemId }}</strong>
+          </p>
+        </article>
+        <article [class.selected]="survivor === 'candidate'">
+          <label class="survivor-choice">
+            <input type="radio" name="survivor" value="candidate" [(ngModel)]="survivor" />
+            <span i18n="@@catalogueMergeKeepB">Keep Item B</span>
+          </label>
+          @if (selectedCandidate(); as candidate) {
+            <h3>{{ candidate.manufacturer }} · {{ candidate.name }}</h3>
+            <dl>
+              <div>
+                <dt i18n="@@catalogueMergeScale">Scale</dt>
+                <dd>{{ candidate.scale || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeSeries">Series</dt>
+                <dd>{{ candidate.series || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeIssue">Issue</dt>
+                <dd>{{ candidate.issue_number || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeArticle">Article</dt>
+                <dd>{{ candidate.article_number || '—' }}</dd>
+              </div>
+              <div>
+                <dt i18n="@@catalogueMergeAliases">Aliases</dt>
+                <dd>{{ candidate.aliases.join(', ') || '—' }}</dd>
+              </div>
+            </dl>
+          } @else {
+            <h3 i18n="@@catalogueMergeItemB">Item B</h3>
+            <p>
+              <strong>{{ secondItemId }}</strong>
+            </p>
+          }
+        </article>
+      </div>
+      <button
+        type="button"
+        (click)="preview()"
+        [disabled]="loading()"
+        i18n="@@catalogueMergePreview"
+      >
+        Preview merge
+      </button>
+    </section>
+  }
+
+  @if (previewPlan(); as plan) {
+    <section class="panel" aria-labelledby="preview-heading">
+      <h2 id="preview-heading" i18n="@@catalogueMergePreviewHeading">Reviewed merge plan</h2>
+      <p class="canonical">
+        <span i18n="@@catalogueMergeCanonicalSurvivor">Canonical survivor:</span>
+        <strong>{{ plan.survivor.manufacturer }} · {{ plan.survivor.name }}</strong>
+      </p>
+      <div class="comparison details">
+        @for (item of [plan.survivor, plan.duplicate]; track item.id) {
+          <article>
+            <h3>{{ item.manufacturer }} · {{ item.name }}</h3>
+            <dl>
+              @for (
+                field of [
+                  'brand',
+                  'series',
+                  'scale',
+                  'issue_number',
+                  'article_number',
+                  'prototype_model',
+                  'colour_name',
+                  'release_date',
+                  'aliases',
+                ];
+                track field
+              ) {
+                <div>
+                  <dt>{{ summaryLabel(field) }}</dt>
+                  <dd>{{ itemValue(item, $any(field)) }}</dd>
+                </div>
+              }
+            </dl>
+          </article>
+        }
+      </div>
+
+      @if (plan.differences.length) {
+        <h3 i18n="@@catalogueMergeDifferences">Canonical differences</h3>
+        <ul class="facts">
+          @for (difference of plan.differences; track difference.field) {
+            <li>
+              <strong>{{ summaryLabel(difference.field) }}</strong
+              >: {{ difference.survivor ?? '—' }} → {{ difference.duplicate ?? '—' }}
+            </li>
+          }
+        </ul>
+      }
+      @if (plan.conflicts.length) {
+        <div class="conflicts" role="alert">
+          <h3 i18n="@@catalogueMergeConflicts">Blocking identity conflicts</h3>
+          <ul>
+            @for (conflict of plan.conflicts; track conflict.code) {
+              <li>{{ summaryLabel(conflict.field) }} — {{ conflictLabel(conflict.code) }}</li>
+            }
+          </ul>
+          <p i18n="@@catalogueMergeConflictHelp">
+            Resolve the historical identity question outside this operation; the merge is blocked.
+          </p>
+        </div>
+      }
+
+      <h3 i18n="@@catalogueMergeAffected">Affected records</h3>
+      <dl class="summary-grid">
+        @for (entry of plan.affected | keyvalue; track entry.key) {
+          <div>
+            <dt>{{ summaryLabel(entry.key) }}</dt>
+            <dd>{{ entry.value }}</dd>
+          </div>
+        }
+      </dl>
+      <h3 i18n="@@catalogueMergeActions">Planned actions</h3>
+      <dl class="summary-grid">
+        @for (entry of plan.actions | keyvalue; track entry.key) {
+          <div>
+            <dt>{{ summaryLabel(entry.key) }}</dt>
+            <dd>{{ entry.value }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="hint" i18n="@@catalogueMergeHistoryHint">
+        Historical source and contribution references remain attached to their original record.
+        Personal Collection metadata is never changed.
+      </p>
+
+      @if (plan.executable && !notice()) {
+        <label>
+          <span i18n="@@catalogueMergeReason">Merge reason and evidence</span>
+          <textarea name="reason" [(ngModel)]="reason" maxlength="2000"></textarea>
+        </label>
+        <label class="confirm">
+          <input type="checkbox" name="confirmed" [(ngModel)]="confirmed" />
+          <span i18n="@@catalogueMergeConfirmText">
+            I reviewed both records and confirm that they represent one canonical model.
+          </span>
+        </label>
+        <button
+          class="danger"
+          type="button"
+          (click)="execute()"
+          [disabled]="merging() || !confirmed || !reason.trim()"
+          i18n="@@catalogueMergeConfirmButton"
+        >
+          Confirm merge
+        </button>
+      }
+    </section>
+  }
+</section>

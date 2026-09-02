@@ -38,7 +38,8 @@ Global Catalogue (shared; no owner_id)
 │   ├── CatalogueArticleAssignment[] -> CatalogueArticleCode
 │   ├── CataloguePriceEvidence[]
 │   ├── CatalogueProductionAssignment[] -> CatalogueManufacturer
-│   └── CatalogueItemSourceLink[]
+│   ├── CatalogueItemSourceLink[]
+│   └── CatalogueMerge[] (survivor or retained duplicate tombstone)
 └── CatalogueSource[]
     └── CatalogueIngestionBatch[]
         └── CatalogueSourceRecord[]
@@ -316,6 +317,30 @@ and outcome. Approval never links or alters a `CollectionItem`.
 `User.is_catalogue_reviewer` is the narrow server-enforced P3.4 authorization primitive. It is not
 a general RBAC system and has no collector mutation endpoint. Reviewers cannot review their own
 proposals. Ordinary users can read only their own contribution history.
+
+## 6.6 Catalogue duplicate merge (Platform P3.5)
+
+`CatalogueItem.merged_into_id` and `merged_at` form an all-null or all-present tombstone state. An
+active Item has neither value; a merged Item points to a different CatalogueItem. Domain resolution
+follows the retained chain with cycle/depth protection, while each successful operation flattens
+incoming tombstones to the selected active survivor.
+
+`CatalogueMerge` is the immutable reviewer decision: direct survivor, duplicate, reviewer, required
+reason, reviewed plan SHA-256, bounded relationship/action summary, and timestamp. The duplicate is
+unique in this history so it cannot acquire conflicting destinations. This is identity
+canonicalization, not deletion or ordinary field editing.
+
+Preview is non-mutating and includes canonical differences, blocking conflicts, active references,
+historical references, dismissal effects, and deterministic actions. Its fingerprint covers the
+Item snapshots and relationships. Execute locks both Items, rebuilds the preview, requires the exact
+fingerprint, and changes the graph in one transaction. It never chooses a survivor or a canonical
+field value for the reviewer.
+
+Active CollectionItem relationships, SourceLinks, unique Aliases, Variants, ArticleAssignments,
+PriceEvidence, and ProductionAssignments move to the survivor. Historical SourceRecord and
+Contribution references do not move. Pending corrections to a tombstone conflict. Obsolete-candidate
+match dismissals are removed; survivor dismissals remain. CollectionItem personal fields and all
+personal child aggregates are outside the merge operation.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 

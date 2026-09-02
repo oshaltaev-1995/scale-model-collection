@@ -54,6 +54,15 @@
           i18n="@@navCatalogueContributions"
           >Catalogue contributions</a
         >
+        @if (auth.user()?.is_catalogue_reviewer) {
+          <a
+            routerLink="/catalogue/duplicates"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            i18n="@@navCatalogueDuplicates"
+            >Duplicate review</a
+          >
+        }
         <a
           routerLink="/account"
           routerLinkActive="active"
@@ -182,6 +191,16 @@
             i18n="@@navCatalogueContributions"
             >Catalogue contributions</a
           >
+          @if (auth.user()?.is_catalogue_reviewer) {
+            <a
+              routerLink="/catalogue/duplicates"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu(false)"
+              i18n="@@navCatalogueDuplicates"
+              >Duplicate review</a
+            >
+          }
           <a
             routerLink="/account"
             routerLinkActive="active"

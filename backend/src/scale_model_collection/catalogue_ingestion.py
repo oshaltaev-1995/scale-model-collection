@@ -21,6 +21,7 @@ from scale_model_collection.catalogue_domain import (
     clean_optional_catalogue_text,
     normalize_catalogue_name,
 )
+from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.models import (
     AuditEvent,
     CatalogueAlias,
@@ -1053,11 +1054,15 @@ async def _exact_series_issue_target(
                     CatalogueSeries.normalized_name == series_identity,
                     CatalogueItem.issue_number == candidate.issue_number,
                 )
-                .limit(2)
             )
         ).scalars()
     )
-    return matches[0] if len(matches) == 1 else None
+    canonical: dict[UUID, CatalogueItem] = {}
+    for match in matches:
+        resolved = await resolve_catalogue_item(session, match.id)
+        if resolved is not None:
+            canonical[resolved[0].id] = resolved[0]
+    return next(iter(canonical.values())) if len(canonical) == 1 else None
 
 
 async def _classify_candidate(
@@ -1411,9 +1416,9 @@ async def approve_catalogue_record(
             raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
         row.target_catalogue_item_id = None
     elif action == "link":
-        if (
-            target_catalogue_item_id is None
-            or await session.get(CatalogueItem, target_catalogue_item_id) is None
+        if target_catalogue_item_id is None or (
+            (target := await session.get(CatalogueItem, target_catalogue_item_id)) is None
+            or target.merged_into_id is not None
         ):
             raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
         existing_link = await session.scalar(
@@ -1442,7 +1447,7 @@ async def approve_catalogue_record(
         if link is None or target_id is None or link.catalogue_item_id != target_id:
             raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
         item = await session.get(CatalogueItem, target_id)
-        if item is None:
+        if item is None or item.merged_into_id is not None:
             raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
         candidate_values = _candidate_projection(candidate)
         if any(candidate_values.get(field) is None for field in selected_fields):
@@ -1949,7 +1954,10 @@ async def _link_candidate(
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
     item = await session.scalar(
         select(CatalogueItem)
-        .where(CatalogueItem.id == row.target_catalogue_item_id)
+        .where(
+            CatalogueItem.id == row.target_catalogue_item_id,
+            CatalogueItem.merged_into_id.is_(None),
+        )
         .with_for_update()
     )
     if item is None:
@@ -1981,7 +1989,10 @@ async def _update_from_candidate(
         raise CatalogueIngestionError(CATALOGUE_APPLY_CONFLICT)
     item = await session.scalar(
         select(CatalogueItem)
-        .where(CatalogueItem.id == row.target_catalogue_item_id)
+        .where(
+            CatalogueItem.id == row.target_catalogue_item_id,
+            CatalogueItem.merged_into_id.is_(None),
+        )
         .with_for_update()
     )
     if item is None:

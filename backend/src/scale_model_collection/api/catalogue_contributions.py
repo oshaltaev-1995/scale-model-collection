@@ -4,19 +4,13 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from scale_model_collection.auth import (
-    AuthenticatedContext,
-    CurrentAuth,
-    DBSession,
-    UnsafeAuth,
-    audit,
-    auth_error,
-)
+from scale_model_collection.api.catalogue_review_auth import ReviewerAuth, ReviewerUnsafeAuth
+from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_contributions import (
     ContributionCreate,
     ContributionDomainError,
@@ -37,15 +31,6 @@ contributor_router = APIRouter(
 reviewer_router = APIRouter(
     prefix="/api/v1/catalogue-contribution-reviews", tags=["catalogue-contributions"]
 )
-
-
-async def require_catalogue_reviewer(auth: CurrentAuth) -> AuthenticatedContext:
-    if not auth.user.is_catalogue_reviewer:
-        raise auth_error("CATALOGUE_REVIEW_FORBIDDEN", status.HTTP_403_FORBIDDEN)
-    return auth
-
-
-ReviewerAuth = Annotated[AuthenticatedContext, Depends(require_catalogue_reviewer)]
 
 
 class StrictRequest(BaseModel):
@@ -124,6 +109,7 @@ def _domain_error(error: ContributionDomainError) -> HTTPException:
         "CATALOGUE_CONTRIBUTION_NOT_PENDING",
         "CATALOGUE_CONTRIBUTION_STALE",
         "CATALOGUE_CONTRIBUTION_TARGET_UNAVAILABLE",
+        "CATALOGUE_CONTRIBUTION_TARGET_MERGED",
     }:
         return auth_error(code, status.HTTP_409_CONFLICT)
     if code == "CATALOGUE_CONTRIBUTION_SELF_REVIEW":
@@ -315,7 +301,7 @@ async def approve_catalogue_contribution(
     contribution_id: UUID,
     payload: ReviewDecision,
     request: Request,
-    auth: ReviewerAuth,
+    auth: ReviewerUnsafeAuth,
     session: DBSession,
 ) -> CatalogueContributionResponse:
     try:
@@ -347,7 +333,7 @@ async def reject_catalogue_contribution(
     contribution_id: UUID,
     payload: RejectionDecision,
     request: Request,
-    auth: ReviewerAuth,
+    auth: ReviewerUnsafeAuth,
     session: DBSession,
 ) -> CatalogueContributionResponse:
     try:

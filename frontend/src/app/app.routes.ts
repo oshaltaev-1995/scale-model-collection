@@ -13,6 +13,18 @@ export const guestOnlyGuard: CanActivateFn = () => {
     .pipe(map((user) => (user ? router.createUrlTree(['/home']) : true)));
 };
 
+export const catalogueReviewerGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth
+    .ensureInitialized()
+    .pipe(
+      map((user) =>
+        user?.is_catalogue_reviewer ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
+      ),
+    );
+};
+
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
@@ -71,6 +83,12 @@ export const routes: Routes = [
     path: 'catalogue/contributions',
     loadComponent: () =>
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
+  },
+  {
+    path: 'catalogue/duplicates',
+    canActivate: [catalogueReviewerGuard],
+    loadComponent: () =>
+      import('./catalogue/duplicate-review-page').then((module) => module.DuplicateReviewPage),
   },
   {
     path: 'items/:itemId',

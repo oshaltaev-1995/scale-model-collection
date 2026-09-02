@@ -102,6 +102,12 @@ PriceEvidence, and ProductionAssignment facts for the curated Saratov source. It
 hash-bound review, per-record transaction, SourceLink, audit, and incomplete-snapshot semantics; it
 does not weaken or reopen P3.2a. See `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`.
 
+P3.5 adds canonical tombstone resolution at the narrow apply/link target boundary. A stable source
+identity already linked to an Item that was later merged resolves to the active survivor rather than
+recreating an obvious duplicate. An explicitly reviewed link/update targeting a tombstone conflicts;
+ingestion still never auto-merges candidates, and article remains non-identity. Historical
+SourceRecord targets are not rewritten. See `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
+
 ## Migration and verification
 
 Alembic `20260831_0015` additively creates `catalogue_sources`,

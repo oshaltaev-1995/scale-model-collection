@@ -58,7 +58,8 @@ async def saratov_context(tmp_path: Path) -> AsyncIterator[tuple[Database, Setti
         await connection.execute(
             text(
                 "TRUNCATE background_jobs, audit_events, catalogue_sources, "
-                "catalogue_manufacturers, catalogue_brands, catalogue_scales "
+                "catalogue_manufacturers, catalogue_brands, catalogue_scales, "
+                "catalogue_article_codes "
                 "RESTART IDENTITY CASCADE"
             )
         )

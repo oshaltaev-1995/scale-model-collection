@@ -374,14 +374,16 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.5 — Catalogue duplicate detection and merge strategy. P3.1 Catalogue
+**Next execution package:** P3.6 — Catalogue media. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
-historical-evidence extension, P3.3 advisory matching, and P3.4 contributions are closed; see
+historical-evidence extension, P3.3 advisory matching, P3.4 contributions, and P3.5 controlled
+duplicate merge are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`, `PLATFORM_P3_3_CATALOGUE_MATCHING.md`, and
-`PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md`.
+`PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md` and
+`PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
 
 ## Goal
 
@@ -485,16 +487,17 @@ discussion, notifications, media, and broader community moderation remain deferr
 
 ## P3.5 — Duplicate detection and merge strategy
 
-Introduce cautious duplicate detection.
+Status: **CLOSED**. Exact deterministic hints assist the narrow Catalogue reviewer but never decide
+identity. A reviewer explicitly selects the survivor, reviews a non-mutating relationship-aware
+preview, supplies a reason, and confirms a fingerprint-bound atomic operation. Identity conflicts
+and stale plans fail closed.
 
-Use suggestions, not destructive automatic merging.
-
-Support eventual administrative merge while preserving:
-
-- user links;
-- references;
-- media;
-- contribution history.
+The duplicate remains a traceable tombstone redirect. CollectionItem FKs and active Catalogue
+evidence move to the survivor without changing personal metadata; SourceRecord and contribution
+history retain their original meaning. Active search, P3.3 matching, contribution mutation, and
+ingestion resolution exclude or canonicalize tombstones as appropriate. The operation is audited,
+repeat-safe, chain-safe, EN/RU reviewer UI is included, and no real development Catalogue rows are
+merged. See `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`.
 
 ## P3.6 — Catalogue media
 

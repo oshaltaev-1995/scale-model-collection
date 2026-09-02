@@ -3,7 +3,7 @@ import { Router, UrlTree } from '@angular/router';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { vi } from 'vitest';
 
-import { guestOnlyGuard, routes } from './app.routes';
+import { catalogueReviewerGuard, guestOnlyGuard, routes } from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
 
 describe('guestOnlyGuard', () => {
@@ -61,5 +61,74 @@ describe('guestOnlyGuard', () => {
     );
 
     expect(result).toBe(true);
+  });
+});
+
+describe('catalogueReviewerGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('allows only an authenticated Catalogue reviewer', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () =>
+              of({
+                id: 'reviewer-a',
+                email: 'reviewer@example.com',
+                preferred_locale: 'en',
+                preferred_currency: 'EUR',
+                status: 'active',
+                default_collection_id: 'collection-a',
+                default_collection_name: 'Collection',
+                is_catalogue_reviewer: true,
+              }),
+          },
+        },
+        { provide: Router, useValue: { createUrlTree: vi.fn() } },
+      ],
+    });
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          catalogueReviewerGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+  });
+
+  it('redirects a normal authenticated user away from merge review', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () =>
+              of({
+                id: 'user-a',
+                email: 'collector@example.com',
+                preferred_locale: 'en',
+                preferred_currency: 'EUR',
+                status: 'active',
+                default_collection_id: 'collection-a',
+                default_collection_name: 'Collection',
+                is_catalogue_reviewer: false,
+              }),
+          },
+        },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          catalogueReviewerGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
   });
 });

@@ -57,6 +57,11 @@ remain unsafe authenticated operations protected by the platform session, CSRF, 
 Catalogue display data follows the existing authenticated global read policy and suggestions expose
 no owner aggregates, provenance payloads, private fields, or internal score.
 
+P3.5 subsequently makes matching active-canonical-only. A merged tombstone is never suggested.
+During an explicit reviewed merge, dismissals against the obsolete duplicate are removed so they do
+not suppress the survivor; a dismissal already recorded against the survivor retains this section's
+evidence-fingerprint semantics. Linking by a retained old Catalogue ID stores the active survivor.
+
 ## Collector experience
 
 An active unlinked Item shows a quiet no-result state or a compact shortlist with the Catalogue
@@ -83,6 +88,7 @@ Personal Collection search remains based on personal fields.
 
 ## Deferred
 
-P3.3 adds no auto-linking, bulk matching, fuzzy similarity, embeddings, LLM service, vector search,
+P3.3 itself adds no auto-linking, bulk matching, fuzzy similarity, embeddings, LLM service, vector search,
 background matcher, Catalogue-media ingestion, advanced Catalogue browser, Variant-level personal
-link, P3.4 contribution workflow, or later duplicate/merge behavior.
+link, P3.4 contribution workflow, or duplicate/merge behavior; the separate reviewed P3.5 package
+later supplies the controlled merge boundary.

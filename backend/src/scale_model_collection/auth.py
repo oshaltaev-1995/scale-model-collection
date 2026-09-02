@@ -285,6 +285,7 @@ def audit(
     resource_id: UUID | None,
     request_id: str | None,
     actor_user_id: UUID | None = None,
+    metadata: dict[str, object] | None = None,
 ) -> None:
     session.add(
         AuditEvent(
@@ -294,6 +295,7 @@ def audit(
             resource_type=resource_type,
             resource_id=resource_id,
             request_id=request_id,
+            metadata_json=metadata or {},
         )
     )
 

@@ -255,9 +255,11 @@ async def create_contribution(
             status=CatalogueContributionStatus.PENDING,
         )
     else:
-        context = await _catalogue_context(session, payload.target_catalogue_item_id)
+        context = await _catalogue_context(session, payload.target_catalogue_item_id, lock=True)
         if context is None:
             raise ContributionDomainError("CATALOGUE_ITEM_NOT_FOUND")
+        if context[0].merged_into_id is not None:
+            raise ContributionDomainError("CATALOGUE_CONTRIBUTION_TARGET_MERGED")
         proposed = _json_payload(payload.proposed, exclude_unset=True)
         if (
             "manufacturer_name" in proposed
@@ -292,12 +294,12 @@ async def likely_catalogue_matches(
         return []
     _, normalized_name = normalize_catalogue_name(name)
     scale = aliased(CatalogueScale)
-    predicates = [CatalogueItem.normalized_name == normalized_name]
+    identity_predicates = [CatalogueItem.normalized_name == normalized_name]
     series_name = proposed_payload.get("series_name")
     issue_number = proposed_payload.get("issue_number")
     if isinstance(series_name, str) and isinstance(issue_number, str):
         _, normalized_series = normalize_catalogue_name(series_name, maximum_length=200)
-        predicates.append(
+        identity_predicates.append(
             CatalogueItem.id.in_(
                 select(CatalogueItem.id)
                 .join(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
@@ -311,7 +313,10 @@ async def likely_catalogue_matches(
         select(CatalogueItem, CatalogueManufacturer, scale)
         .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
         .outerjoin(scale, scale.id == CatalogueItem.scale_id)
-        .where(or_(*predicates))
+        .where(
+            CatalogueItem.merged_into_id.is_(None),
+            or_(*identity_predicates),
+        )
         .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
         .limit(limit)
     )
@@ -362,6 +367,7 @@ async def _exact_duplicate(
         await session.scalar(
             select(CatalogueItem).where(
                 CatalogueItem.manufacturer_id == manufacturer_id,
+                CatalogueItem.merged_into_id.is_(None),
                 CatalogueItem.normalized_name == normalized_name,
                 CatalogueItem.brand_id.is_not_distinct_from(brand_id),
                 CatalogueItem.series_id.is_not_distinct_from(series_id),
@@ -434,6 +440,8 @@ async def approve_contribution(
         )
         if context is None:
             raise ContributionDomainError("CATALOGUE_CONTRIBUTION_TARGET_UNAVAILABLE")
+        if context[0].merged_into_id is not None:
+            raise ContributionDomainError("CATALOGUE_CONTRIBUTION_TARGET_MERGED")
         correction_proposal = CorrectionProposal.model_validate(contribution.proposed_payload_json)
         patch = _json_payload(correction_proposal, exclude_unset=True)
         current_snapshot = await _snapshot_for_patch(session, context, patch)

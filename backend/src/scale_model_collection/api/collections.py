@@ -26,11 +26,11 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_matching import clear_catalogue_match_dismissal
+from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.collection_domain import next_collection_slug
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
-    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -1298,18 +1298,18 @@ async def set_item_catalogue_link(
 
     async with session.begin():
         item = await _owned_item(session, auth.user.id, item_id, lock=True)
+        resolved_catalogue_item_id = payload.catalogue_item_id
         if payload.catalogue_item_id is not None:
-            exists = await session.scalar(
-                select(CatalogueItem.id).where(CatalogueItem.id == payload.catalogue_item_id)
-            )
-            if exists is None:
+            resolved = await resolve_catalogue_item(session, payload.catalogue_item_id, lock=True)
+            if resolved is None:
                 raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_422_UNPROCESSABLE_CONTENT)
+            resolved_catalogue_item_id = resolved[0].id
             await clear_catalogue_match_dismissal(
                 session,
                 item=item,
-                catalogue_item_id=payload.catalogue_item_id,
+                catalogue_item_id=resolved_catalogue_item_id,
             )
-        item.catalogue_item_id = payload.catalogue_item_id
+        item.catalogue_item_id = resolved_catalogue_item_id
         audit(
             session,
             action=(

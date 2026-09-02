@@ -101,6 +101,8 @@ export interface CatalogueItemReference {
   created_at: string;
   updated_at: string;
   aliases: string[];
+  merged_into_id?: string | null;
+  merged_at?: string | null;
 }
 
 export type CatalogueMatchStrength = 'strong' | 'possible' | 'weak';

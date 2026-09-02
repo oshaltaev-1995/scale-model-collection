@@ -728,7 +728,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">159,161</context>
+          <context context-type="linenumber">168,170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsWishlistActive" datatype="html">
@@ -1068,7 +1068,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">229,231</context>
+          <context context-type="linenumber">248,250</context>
         </context-group>
         <note priority="1" from="description">Brand shown in the header</note>
         <note priority="1" from="meaning">Application name</note>
@@ -1081,7 +1081,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">130,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navHome" datatype="html">
@@ -1092,7 +1092,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">153,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCollections" datatype="html">
@@ -1103,7 +1103,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">151,154</context>
+          <context context-type="linenumber">160,163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAnalytics" datatype="html">
@@ -1114,7 +1114,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">176,178</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navTransfers" datatype="html">
@@ -1125,44 +1125,55 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">175,177</context>
+          <context context-type="linenumber">184,186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueContributions" datatype="html">
         <source>Catalogue contributions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">55,58</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">183,186</context>
+          <context context-type="linenumber">192,194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navCatalogueDuplicates" datatype="html">
+        <source>Duplicate review</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">63,67</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">201,204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAccount" datatype="html">
         <source>Account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">62,64</context>
+          <context context-type="linenumber">71,73</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">191,193</context>
+          <context context-type="linenumber">210,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">75</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">195</context>
+          <context context-type="linenumber">214</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">251</context>
         </context-group>
         <note priority="1" from="description">Language switcher label</note>
       </trans-unit>
@@ -1170,61 +1181,61 @@
         <source> Log out </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">86,87</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">215,216</context>
+          <context context-type="linenumber">234,235</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mobileProductName" datatype="html">
         <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">92,94</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">231,232</context>
+          <context context-type="linenumber">250,251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="openNavigation" datatype="html">
         <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">104,106</context>
+          <context context-type="linenumber">113,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeNavigation" datatype="html">
         <source>Close navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">112,113</context>
+          <context context-type="linenumber">121,122</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">139,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navigationTitle" datatype="html">
         <source>Navigate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">125,127</context>
+          <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogin" datatype="html">
         <source>Log in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">233,234</context>
+          <context context-type="linenumber">252,253</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navRegister" datatype="html">
         <source>Register</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">234,236</context>
+          <context context-type="linenumber">253,255</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountEyebrow" datatype="html">
@@ -1627,7 +1638,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldName" datatype="html">
@@ -1638,7 +1649,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">240</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldBrand" datatype="html">
@@ -1649,7 +1660,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">241</context>
+          <context context-type="linenumber">244</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldSeries" datatype="html">
@@ -1660,7 +1671,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldScale" datatype="html">
@@ -1671,7 +1682,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">243</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldArticle" datatype="html">
@@ -1682,7 +1693,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldIssue" datatype="html">
@@ -1693,7 +1704,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">245</context>
+          <context context-type="linenumber">248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldPrototype" datatype="html">
@@ -1704,7 +1715,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">246</context>
+          <context context-type="linenumber">249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldColour" datatype="html">
@@ -1715,7 +1726,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldReleaseDate" datatype="html">
@@ -1726,7 +1737,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionFieldAlias" datatype="html">
@@ -1737,7 +1748,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">249</context>
+          <context context-type="linenumber">252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionVariantDescription" datatype="html">
@@ -1878,84 +1889,665 @@
         <source>Explain why this Catalogue change is needed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionSubmitted" datatype="html">
         <source>Your Catalogue proposal was submitted for review.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionIdentityRequired" datatype="html">
         <source>Manufacturer and model name are required.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">115</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionTargetRequired" datatype="html">
         <source>Choose an existing Catalogue entry to correct.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionChangeRequired" datatype="html">
         <source>Enter at least one proposed change.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionRejectionReasonRequired" datatype="html">
         <source>Enter a reason before rejecting this proposal.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">202</context>
+          <context context-type="linenumber">205</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionStatusPending" datatype="html">
         <source>Pending</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionStatusApproved" datatype="html">
         <source>Approved</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionStatusRejected" datatype="html">
         <source>Rejected</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionStatusWithdrawn" datatype="html">
         <source>Withdrawn</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">259</context>
+          <context context-type="linenumber">262</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionTypeMissing" datatype="html">
         <source>Missing Catalogue entry</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">265</context>
+          <context context-type="linenumber">268</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionTypeCorrection" datatype="html">
         <source>Catalogue correction</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/contributions-page.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">269</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeEyebrow" datatype="html">
+        <source>Catalogue review</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeTitle" datatype="html">
+        <source>Resolve duplicate Catalogue records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeIntro" datatype="html">
+        <source> Compare two records, explicitly choose the canonical survivor, preview every affected relationship, and confirm only when both records represent the same model. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">6,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateHeading" datatype="html">
+        <source>Find a duplicate pair</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeItemId" datatype="html">
+        <source>Catalogue item ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFind" datatype="html">
+        <source> Find deterministic candidates </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidate" datatype="html">
+        <source>Possible duplicate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeChooseCandidate" datatype="html">
+        <source>Choose a record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeNoCandidates" datatype="html">
+        <source>No deterministic candidates found.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">45,48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSecondItemId" datatype="html">
+        <source>Second Catalogue item ID</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSecondItemHint" datatype="html">
+        <source> Use a known record ID to inspect a pair that was not suggested automatically. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">56,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeComparisonHeading" datatype="html">
+        <source> Compare and select the survivor </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">64,66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeKeepA" datatype="html">
+        <source>Keep Item A</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeItemA" datatype="html">
+        <source>Item A</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">72,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeKeepB" datatype="html">
+        <source>Keep Item B</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">80,82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeScale" datatype="html">
+        <source>Scale</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSeries" datatype="html">
+        <source>Series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">90,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeIssue" datatype="html">
+        <source>Issue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeArticle" datatype="html">
+        <source>Article</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">98,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeAliases" datatype="html">
+        <source>Aliases</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">102,103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeItemB" datatype="html">
+        <source>Item B</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">107,108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergePreview" datatype="html">
+        <source> Preview merge </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">118,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergePreviewHeading" datatype="html">
+        <source>Reviewed merge plan</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">125,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCanonicalSurvivor" datatype="html">
+        <source>Canonical survivor:</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">127,128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeDifferences" datatype="html">
+        <source>Canonical differences</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">160,162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflicts" datatype="html">
+        <source>Blocking identity conflicts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">172,174</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictHelp" datatype="html">
+        <source> Resolve the historical identity question outside this operation; the merge is blocked. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">179,181</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeAffected" datatype="html">
+        <source>Affected records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">184,185</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActions" datatype="html">
+        <source>Planned actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">193,194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeHistoryHint" datatype="html">
+        <source> Historical source and contribution references remain attached to their original record. Personal Collection metadata is never changed. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">203,207</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeReason" datatype="html">
+        <source>Merge reason and evidence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">209,210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmText" datatype="html">
+        <source> I reviewed both records and confirm that they represent one canonical model. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">215,217</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmButton" datatype="html">
+        <source> Confirm merge </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.html</context>
+          <context context-type="linenumber">225,228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeItemRequired" datatype="html">
+        <source>Enter a Catalogue item ID.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeCandidateRequired" datatype="html">
+        <source>Choose a duplicate candidate.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConfirmationRequired" datatype="html">
+        <source>Enter a reason and explicitly confirm the reviewed merge.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSucceeded" datatype="html">
+        <source>The duplicate was consolidated into the selected canonical Catalogue item.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldManufacturer" datatype="html">
+        <source>Manufacturer</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldBrand" datatype="html">
+        <source>Brand</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">132</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldSeries" datatype="html">
+        <source>Series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldScale" datatype="html">
+        <source>Scale</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldName" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldArticle" datatype="html">
+        <source>Article number</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldIssue" datatype="html">
+        <source>Issue number</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldPrototype" datatype="html">
+        <source>Prototype model</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldColour" datatype="html">
+        <source>Colour</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeFieldReleaseDate" datatype="html">
+        <source>Release date</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryCollectionItems" datatype="html">
+        <source>Personal Collection links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummarySourceLinks" datatype="html">
+        <source>Catalogue source links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryAliases" datatype="html">
+        <source>Aliases</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryVariants" datatype="html">
+        <source>Variants</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryArticles" datatype="html">
+        <source>Article assignments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryPrices" datatype="html">
+        <source>Price evidence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryProduction" datatype="html">
+        <source>Production assignments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">147</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryDismissals" datatype="html">
+        <source>Match dismissals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryPendingContributions" datatype="html">
+        <source>Pending contributions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">149</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryContributions" datatype="html">
+        <source>Contribution references</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">150</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryHistoricalContributions" datatype="html">
+        <source>Historical contributions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummarySourceRecords" datatype="html">
+        <source>Historical source records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeSummaryTombstones" datatype="html">
+        <source>Earlier consolidated records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionCollectionItems" datatype="html">
+        <source>Relink personal Items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">154</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionSourceLinks" datatype="html">
+        <source>Relink active source links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionAliases" datatype="html">
+        <source>Move unique aliases</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionDeduplicateAliases" datatype="html">
+        <source>Deduplicate aliases</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">157</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionVariants" datatype="html">
+        <source>Move variants</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionArticles" datatype="html">
+        <source>Move article assignments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionPrices" datatype="html">
+        <source>Move price evidence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionProduction" datatype="html">
+        <source>Move production assignments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionDismissals" datatype="html">
+        <source>Remove obsolete match dismissals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionContributions" datatype="html">
+        <source>Retain historical contributions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">163</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionSourceRecords" datatype="html">
+        <source>Retain historical source records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeActionTombstones" datatype="html">
+        <source>Point earlier tombstones to the survivor</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictManufacturer" datatype="html">
+        <source>Different manufacturers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">172</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictBrand" datatype="html">
+        <source>Incompatible brands</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictSeries" datatype="html">
+        <source>Incompatible Series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">174</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictScale" datatype="html">
+        <source>Incompatible scales</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">175</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictIssue" datatype="html">
+        <source>Incompatible issue numbers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">176</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictPrototype" datatype="html">
+        <source>Incompatible prototype models</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">177</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictColour" datatype="html">
+        <source>Incompatible colours</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">178</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictReleaseDate" datatype="html">
+        <source>Incompatible release dates</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictIdentity" datatype="html">
+        <source>Insufficient duplicate identity evidence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">180</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictVariant" datatype="html">
+        <source>Ambiguous variant identity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">181</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeConflictUnknown" datatype="html">
+        <source>Unrecognized identity conflict</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/duplicate-review-page.ts</context>
+          <context context-type="linenumber">184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionsEyebrow" datatype="html">
@@ -6753,25 +7345,88 @@
           <context context-type="linenumber">133</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="contributionErrorTargetMerged" datatype="html">
+        <source>This Catalogue record was consolidated. Review the proposal against the canonical record before approving it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-contribution.service.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="contributionErrorForbidden" datatype="html">
         <source>You do not have permission to review Catalogue proposals.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-contribution.service.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionErrorInvalid" datatype="html">
         <source>Check the proposed fields and evidence, then try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-contribution.service.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionErrorUnavailable" datatype="html">
         <source>We could not complete the Catalogue proposal action. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-contribution.service.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorStale" datatype="html">
+        <source>The Catalogue changed after this preview. Build and review a new preview before merging.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorConflict" datatype="html">
+        <source>These records have identity conflicts and cannot be merged.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorAlreadyMerged" datatype="html">
+        <source>One of these records was already consolidated. Reload the canonical record.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorUnavailableItem" datatype="html">
+        <source>This Catalogue record is unavailable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorSelf" datatype="html">
+        <source>Choose two different Catalogue records.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorForbidden" datatype="html">
+        <source>You do not have permission to review Catalogue duplicates.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorInvalid" datatype="html">
+        <source>Check the selected records and confirmation details.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMergeErrorUnavailable" datatype="html">
+        <source>The Catalogue merge could not be completed. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dateNotRecorded" datatype="html">

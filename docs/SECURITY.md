@@ -138,6 +138,19 @@ the server does not fetch, scrape, redirect to, or mirror them. Contribution app
 identifiers; full evidence and proposed values remain in the contribution provenance row. Approval
 never changes CollectionItem fields or links.
 
+P3.5 candidate inspection requires the persisted Catalogue reviewer capability. Preview and execute
+also require the normal unsafe-request CSRF token and exact Origin; typed payloads accept only the two
+Item IDs, reviewed SHA-256, bounded reason, and literal confirmation. The server never trusts
+frontend route visibility, candidate membership, or client-supplied affected counts. It locks and
+reloads both records, independently rebuilds the complete plan, blocks identity conflicts,
+self/cycle/obsolete destinations, and rejects stale fingerprints before mutation.
+
+The atomic operation changes only global Catalogue relationships and the nullable Catalogue FK on
+affected personal Items. It does not load personal fields into merge/audit payloads and cannot alter
+personal metadata or child aggregates. Normal Catalogue DTOs expose tombstone redirect state but not
+reviewer identity, reason, plan summary, contribution evidence, or ingestion payloads. Repeat-safe
+execution returns the existing decision and emits no second audit event.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

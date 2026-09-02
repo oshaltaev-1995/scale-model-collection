@@ -63,6 +63,10 @@ basic fields and additive Alias are supported; arbitrary JSON, clearing, IDs, pr
 Variant, ArticleAssignment, PriceEvidence, and ProductionAssignment changes are rejected. Previous
 and proposed values remain in the contribution.
 
+If the correction target is later merged, the pending proposal conflicts and remains pending for
+explicit re-evaluation against the canonical record. Decided target/result references remain
+historical and are never rewritten to imply that the original review concerned a different Item.
+
 Approval never links or mutates a CollectionItem. An approved missing entry merely becomes available
 to later P3.3 suggestions/manual search; the collector still explicitly confirms any personal link.
 

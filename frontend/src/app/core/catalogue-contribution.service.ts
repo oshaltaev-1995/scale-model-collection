@@ -131,6 +131,7 @@ export class CatalogueContributionService {
       CATALOGUE_CONTRIBUTION_DUPLICATE: $localize`:@@contributionErrorDuplicate:An identical Catalogue entry already exists.`,
       CATALOGUE_CONTRIBUTION_NOT_PENDING: $localize`:@@contributionErrorNotPending:This proposal is no longer pending.`,
       CATALOGUE_CONTRIBUTION_SERIES_REQUIRED: $localize`:@@contributionErrorSeriesRequired:Choose a Series when changing the manufacturer of an entry that belongs to a Series.`,
+      CATALOGUE_CONTRIBUTION_TARGET_MERGED: $localize`:@@contributionErrorTargetMerged:This Catalogue record was consolidated. Review the proposal against the canonical record before approving it.`,
       CATALOGUE_REVIEW_FORBIDDEN: $localize`:@@contributionErrorForbidden:You do not have permission to review Catalogue proposals.`,
       REQUEST_INVALID: $localize`:@@contributionErrorInvalid:Check the proposed fields and evidence, then try again.`,
       CATALOGUE_CONTRIBUTION_UNAVAILABLE: $localize`:@@contributionErrorUnavailable:We could not complete the Catalogue proposal action. Try again.`,

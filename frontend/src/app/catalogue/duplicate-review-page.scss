@@ -1,0 +1,143 @@
+:host {
+  display: block;
+}
+
+.duplicate-page {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header > p {
+  max-width: 52rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted-text, #5f665f);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line, #d8ddd7);
+  border-radius: 0.8rem;
+  background: var(--surface, #fff);
+}
+
+label,
+dl div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+input:not([type='radio'], [type='checkbox']),
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #aeb6ae;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+textarea {
+  min-height: 7rem;
+}
+
+button {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.comparison article {
+  padding: 1rem;
+  border: 1px solid var(--line, #d8ddd7);
+  border-radius: 0.6rem;
+}
+
+.comparison article.selected {
+  border-color: #315f3a;
+  box-shadow: 0 0 0 2px #dcebdc;
+}
+
+.survivor-choice,
+.confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+dl div {
+  grid-template-columns: minmax(8rem, 0.45fr) 1fr;
+}
+
+dt {
+  color: var(--muted-text, #5f665f);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.message,
+.conflicts {
+  padding: 0.8rem 1rem;
+  border-radius: 0.45rem;
+}
+
+.message.error,
+.conflicts {
+  background: #fff1e8;
+}
+
+.message.success {
+  background: #edf7ee;
+}
+
+.hint {
+  color: var(--muted-text, #5f665f);
+}
+
+.danger {
+  border-color: #8a2d24;
+  color: #8a2d24;
+}
+
+@media (max-width: 44rem) {
+  .duplicate-page {
+    padding: 1rem;
+  }
+
+  .comparison,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

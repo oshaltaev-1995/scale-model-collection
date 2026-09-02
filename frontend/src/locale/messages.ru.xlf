@@ -1104,6 +1104,99 @@
       <trans-unit id="contributionErrorForbidden" datatype="html"><source>You do not have permission to review Catalogue proposals.</source><target state="final">У вас нет прав на проверку предложений в каталог.</target></trans-unit>
       <trans-unit id="contributionErrorInvalid" datatype="html"><source>Check the proposed fields and evidence, then try again.</source><target state="final">Проверьте предлагаемые поля и сведения об источнике, затем повторите попытку.</target></trans-unit>
       <trans-unit id="contributionErrorUnavailable" datatype="html"><source>We could not complete the Catalogue proposal action. Try again.</source><target state="final">Не удалось выполнить действие с предложением в каталог. Повторите попытку.</target></trans-unit>
+      <trans-unit id="navCatalogueDuplicates" datatype="html"><source>Duplicate review</source><target state="final">Проверка дубликатов</target></trans-unit>
+      <trans-unit id="catalogueMergeEyebrow" datatype="html"><source>Catalogue review</source><target state="final">Проверка каталога</target></trans-unit>
+      <trans-unit id="catalogueMergeTitle" datatype="html"><source>Resolve duplicate Catalogue records</source><target state="final">Объединение дублирующихся записей каталога</target></trans-unit>
+      <trans-unit id="catalogueMergeIntro" datatype="html"><source> Compare two records, explicitly choose the canonical survivor, preview every affected relationship, and confirm only when both records represent the same model. </source><target state="final"> Сравните две записи, явно выберите каноническую запись, проверьте все затронутые связи и подтвердите объединение, только если обе записи описывают одну модель. </target></trans-unit>
+      <trans-unit id="catalogueMergeCandidateHeading" datatype="html"><source>Find a duplicate pair</source><target state="final">Найдите пару дубликатов</target></trans-unit>
+      <trans-unit id="catalogueMergeItemId" datatype="html"><source>Catalogue item ID</source><target state="final">ID записи каталога</target></trans-unit>
+      <trans-unit id="catalogueMergeFind" datatype="html"><source> Find deterministic candidates </source><target state="final"> Найти точные совпадения </target></trans-unit>
+      <trans-unit id="catalogueMergeCandidate" datatype="html"><source>Possible duplicate</source><target state="final">Возможный дубликат</target></trans-unit>
+      <trans-unit id="catalogueMergeChooseCandidate" datatype="html"><source>Choose a record</source><target state="final">Выберите запись</target></trans-unit>
+      <trans-unit id="catalogueMergeNoCandidates" datatype="html"><source>No deterministic candidates found.</source><target state="final">Точные совпадения не найдены.</target></trans-unit>
+      <trans-unit id="catalogueMergeComparisonHeading" datatype="html"><source> Compare and select the survivor </source><target state="final"> Сравните записи и выберите основную </target></trans-unit>
+      <trans-unit id="catalogueMergeKeepA" datatype="html"><source>Keep Item A</source><target state="final">Оставить запись A</target></trans-unit>
+      <trans-unit id="catalogueMergeItemA" datatype="html"><source>Item A</source><target state="final">Запись A</target></trans-unit>
+      <trans-unit id="catalogueMergeKeepB" datatype="html"><source>Keep Item B</source><target state="final">Оставить запись B</target></trans-unit>
+      <trans-unit id="catalogueMergeScale" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="catalogueMergeSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="catalogueMergeIssue" datatype="html"><source>Issue</source><target state="final">Выпуск</target></trans-unit>
+      <trans-unit id="catalogueMergeArticle" datatype="html"><source>Article</source><target state="final">Артикул</target></trans-unit>
+      <trans-unit id="catalogueMergeAliases" datatype="html"><source>Aliases</source><target state="final">Альтернативные названия</target></trans-unit>
+      <trans-unit id="catalogueMergePreview" datatype="html"><source> Preview merge </source><target state="final"> Предпросмотр объединения </target></trans-unit>
+      <trans-unit id="catalogueMergePreviewHeading" datatype="html"><source>Reviewed merge plan</source><target state="final">План объединения</target></trans-unit>
+      <trans-unit id="catalogueMergeCanonicalSurvivor" datatype="html"><source>Canonical survivor:</source><target state="final">Каноническая запись:</target></trans-unit>
+      <trans-unit id="catalogueMergeDifferences" datatype="html"><source>Canonical differences</source><target state="final">Различия основных полей</target></trans-unit>
+      <trans-unit id="catalogueMergeConflicts" datatype="html"><source>Blocking identity conflicts</source><target state="final">Блокирующие противоречия идентичности</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictHelp" datatype="html"><source> Resolve the historical identity question outside this operation; the merge is blocked. </source><target state="final"> Уточните историческую идентичность вне этой операции: объединение заблокировано. </target></trans-unit>
+      <trans-unit id="catalogueMergeAffected" datatype="html"><source>Affected records</source><target state="final">Затронутые записи</target></trans-unit>
+      <trans-unit id="catalogueMergeHistoryHint" datatype="html"><source> Historical source and contribution references remain attached to their original record. Personal Collection metadata is never changed. </source><target state="final"> Исторические ссылки на источники и предложения остаются привязаны к исходной записи. Личные данные коллекции не изменяются. </target></trans-unit>
+      <trans-unit id="catalogueMergeReason" datatype="html"><source>Merge reason and evidence</source><target state="final">Причина и доказательства объединения</target></trans-unit>
+      <trans-unit id="catalogueMergeConfirmText" datatype="html"><source> I reviewed both records and confirm that they represent one canonical model. </source><target state="final"> Я проверил(а) обе записи и подтверждаю, что они описывают одну каноническую модель. </target></trans-unit>
+      <trans-unit id="catalogueMergeConfirmButton" datatype="html"><source> Confirm merge </source><target state="final"> Подтвердить объединение </target></trans-unit>
+      <trans-unit id="catalogueMergeItemRequired" datatype="html"><source>Enter a Catalogue item ID.</source><target state="final">Введите ID записи каталога.</target></trans-unit>
+      <trans-unit id="catalogueMergeCandidateRequired" datatype="html"><source>Choose a duplicate candidate.</source><target state="final">Выберите возможный дубликат.</target></trans-unit>
+      <trans-unit id="catalogueMergeConfirmationRequired" datatype="html"><source>Enter a reason and explicitly confirm the reviewed merge.</source><target state="final">Укажите причину и явно подтвердите проверенное объединение.</target></trans-unit>
+      <trans-unit id="catalogueMergeSucceeded" datatype="html"><source>The duplicate was consolidated into the selected canonical Catalogue item.</source><target state="final">Дубликат объединён с выбранной канонической записью каталога.</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryCollectionItems" datatype="html"><source>Personal Collection links</source><target state="final">Связи с личными экземплярами</target></trans-unit>
+      <trans-unit id="catalogueMergeSummarySourceLinks" datatype="html"><source>Catalogue source links</source><target state="final">Связи с источниками каталога</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryAliases" datatype="html"><source>Aliases</source><target state="final">Альтернативные названия</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryVariants" datatype="html"><source>Variants</source><target state="final">Варианты</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryArticles" datatype="html"><source>Article assignments</source><target state="final">Назначения артикулов</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryPrices" datatype="html"><source>Price evidence</source><target state="final">Сведения о ценах</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryProduction" datatype="html"><source>Production assignments</source><target state="final">Сведения о производстве</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryDismissals" datatype="html"><source>Match dismissals</source><target state="final">Отклонённые совпадения</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryPendingContributions" datatype="html"><source>Pending contributions</source><target state="final">Ожидающие предложения</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryHistoricalContributions" datatype="html"><source>Historical contributions</source><target state="final">История предложений</target></trans-unit>
+      <trans-unit id="catalogueMergeSummarySourceRecords" datatype="html"><source>Historical source records</source><target state="final">Исторические записи источников</target></trans-unit>
+      <trans-unit id="contributionErrorTargetMerged" datatype="html"><source>This Catalogue record was consolidated. Review the proposal against the canonical record before approving it.</source><target state="final">Эта запись каталога была объединена. Перед одобрением проверьте предложение относительно канонической записи.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorStale" datatype="html"><source>The Catalogue changed after this preview. Build and review a new preview before merging.</source><target state="final">После предпросмотра каталог изменился. Перед объединением создайте и проверьте новый план.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorConflict" datatype="html"><source>These records have identity conflicts and cannot be merged.</source><target state="final">У записей есть противоречия идентичности, поэтому объединить их нельзя.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorAlreadyMerged" datatype="html"><source>One of these records was already consolidated. Reload the canonical record.</source><target state="final">Одна из записей уже объединена. Загрузите каноническую запись заново.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorUnavailableItem" datatype="html"><source>This Catalogue record is unavailable.</source><target state="final">Эта запись каталога недоступна.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorSelf" datatype="html"><source>Choose two different Catalogue records.</source><target state="final">Выберите две разные записи каталога.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorForbidden" datatype="html"><source>You do not have permission to review Catalogue duplicates.</source><target state="final">У вас нет прав на проверку дубликатов каталога.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorInvalid" datatype="html"><source>Check the selected records and confirmation details.</source><target state="final">Проверьте выбранные записи и данные подтверждения.</target></trans-unit>
+      <trans-unit id="catalogueMergeErrorUnavailable" datatype="html"><source>The Catalogue merge could not be completed. Try again.</source><target state="final">Не удалось выполнить объединение записей каталога. Повторите попытку.</target></trans-unit>
+      <trans-unit id="catalogueMergeActions" datatype="html"><source>Planned actions</source><target state="final">Планируемые действия</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldManufacturer" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldBrand" datatype="html"><source>Brand</source><target state="final">Марка</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldScale" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldName" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldArticle" datatype="html"><source>Article number</source><target state="final">Артикул</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldIssue" datatype="html"><source>Issue number</source><target state="final">Номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldPrototype" datatype="html"><source>Prototype model</source><target state="final">Модель прототипа</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldColour" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
+      <trans-unit id="catalogueMergeFieldReleaseDate" datatype="html"><source>Release date</source><target state="final">Дата выпуска</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryContributions" datatype="html"><source>Contribution references</source><target state="final">Ссылки на предложения</target></trans-unit>
+      <trans-unit id="catalogueMergeSummaryTombstones" datatype="html"><source>Earlier consolidated records</source><target state="final">Ранее объединённые записи</target></trans-unit>
+      <trans-unit id="catalogueMergeActionCollectionItems" datatype="html"><source>Relink personal Items</source><target state="final">Перепривязать личные экземпляры</target></trans-unit>
+      <trans-unit id="catalogueMergeActionSourceLinks" datatype="html"><source>Relink active source links</source><target state="final">Перепривязать активные связи с источниками</target></trans-unit>
+      <trans-unit id="catalogueMergeActionAliases" datatype="html"><source>Move unique aliases</source><target state="final">Перенести уникальные альтернативные названия</target></trans-unit>
+      <trans-unit id="catalogueMergeActionDeduplicateAliases" datatype="html"><source>Deduplicate aliases</source><target state="final">Устранить дубли альтернативных названий</target></trans-unit>
+      <trans-unit id="catalogueMergeActionVariants" datatype="html"><source>Move variants</source><target state="final">Перенести варианты</target></trans-unit>
+      <trans-unit id="catalogueMergeActionArticles" datatype="html"><source>Move article assignments</source><target state="final">Перенести назначения артикулов</target></trans-unit>
+      <trans-unit id="catalogueMergeActionPrices" datatype="html"><source>Move price evidence</source><target state="final">Перенести сведения о ценах</target></trans-unit>
+      <trans-unit id="catalogueMergeActionProduction" datatype="html"><source>Move production assignments</source><target state="final">Перенести сведения о производстве</target></trans-unit>
+      <trans-unit id="catalogueMergeActionDismissals" datatype="html"><source>Remove obsolete match dismissals</source><target state="final">Удалить устаревшие отклонения совпадений</target></trans-unit>
+      <trans-unit id="catalogueMergeActionContributions" datatype="html"><source>Retain historical contributions</source><target state="final">Сохранить историю предложений</target></trans-unit>
+      <trans-unit id="catalogueMergeActionSourceRecords" datatype="html"><source>Retain historical source records</source><target state="final">Сохранить исторические записи источников</target></trans-unit>
+      <trans-unit id="catalogueMergeActionTombstones" datatype="html"><source>Point earlier tombstones to the survivor</source><target state="final">Перенаправить ранее объединённые записи на основную</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictManufacturer" datatype="html"><source>Different manufacturers</source><target state="final">Разные производители</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictBrand" datatype="html"><source>Incompatible brands</source><target state="final">Несовместимые марки</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictSeries" datatype="html"><source>Incompatible Series</source><target state="final">Несовместимые серии</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictScale" datatype="html"><source>Incompatible scales</source><target state="final">Несовместимые масштабы</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictIssue" datatype="html"><source>Incompatible issue numbers</source><target state="final">Несовместимые номера выпусков</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictPrototype" datatype="html"><source>Incompatible prototype models</source><target state="final">Несовместимые модели прототипов</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictColour" datatype="html"><source>Incompatible colours</source><target state="final">Несовместимые цвета</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictReleaseDate" datatype="html"><source>Incompatible release dates</source><target state="final">Несовместимые даты выпуска</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictIdentity" datatype="html"><source>Insufficient duplicate identity evidence</source><target state="final">Недостаточно доказательств идентичности дубликатов</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictVariant" datatype="html"><source>Ambiguous variant identity</source><target state="final">Неоднозначная идентичность варианта</target></trans-unit>
+      <trans-unit id="catalogueMergeConflictUnknown" datatype="html"><source>Unrecognized identity conflict</source><target state="final">Неизвестное противоречие идентичности</target></trans-unit>
+      <trans-unit id="catalogueMergeSecondItemId" datatype="html"><source>Second Catalogue item ID</source><target state="final">ID второй записи каталога</target></trans-unit>
+      <trans-unit id="catalogueMergeSecondItemHint" datatype="html"><source> Use a known record ID to inspect a pair that was not suggested automatically. </source><target state="final"> Укажите известный ID записи, чтобы проверить пару, которую система не предложила автоматически. </target></trans-unit>
+      <trans-unit id="catalogueMergeItemB" datatype="html"><source>Item B</source><target state="final">Запись B</target></trans-unit>
     </body>
   </file>
 </xliff>

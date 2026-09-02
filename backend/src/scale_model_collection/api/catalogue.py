@@ -66,6 +66,8 @@ class CatalogueItemResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
     aliases: list[str] = Field(default_factory=list)
+    merged_into_id: UUID | None
+    merged_at: datetime | None
 
 
 class CatalogueItemPage(BaseModel):
@@ -133,6 +135,8 @@ def _item_response(
         created_at=item.created_at,
         updated_at=item.updated_at,
         aliases=aliases or [],
+        merged_into_id=item.merged_into_id,
+        merged_at=item.merged_at,
     )
 
 
@@ -161,7 +165,7 @@ async def list_catalogue_items(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
-    predicates: list[ColumnElement[bool]] = []
+    predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     if manufacturer_id:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
     if series_id:

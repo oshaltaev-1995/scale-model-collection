@@ -1298,6 +1298,66 @@
       <trans-unit id="catalogueMediaErrorStorage" datatype="html"><source>Image storage is temporarily unavailable. Try again.</source><target state="final">Хранилище изображений временно недоступно. Повторите попытку.</target></trans-unit>
       <trans-unit id="catalogueMediaErrorInvalid" datatype="html"><source>This file could not be accepted as a supported image.</source><target state="final">Файл не удалось принять как поддерживаемое изображение.</target></trans-unit>
       <trans-unit id="catalogueMediaErrorUnavailable" datatype="html"><source>We could not complete the Catalogue image action. Try again.</source><target state="final">Не удалось выполнить действие с изображением каталога. Повторите попытку.</target></trans-unit>
+      <trans-unit id="catalogueMediaRightsGenerated" datatype="html">
+        <source>Generated illustration</source>
+        <target>Сгенерированная иллюстрация</target>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeIllustration" datatype="html">
+        <source>Prototype illustration</source>
+        <target>Иллюстрация прототипа</target>
+      </trans-unit>
+      <trans-unit id="cataloguePrototypeExplanation" datatype="html">
+        <source>This is an illustration of the real vehicle prototype, not a photo of the physical scale model.</source>
+        <target>Это иллюстрация реального автомобиля-прототипа, а не фотография физической масштабной модели.</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEvidence" datatype="html">
+        <source>Generation evidence</source>
+        <target>Данные о создании</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCoveredReleases" datatype="html">
+        <source>Catalogue releases</source>
+        <target>выпусков Каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationAttempts" datatype="html">
+        <source>Generation attempts</source>
+        <target>Попытки генерации</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRegenerate" datatype="html">
+        <source>Regenerate</source>
+        <target>Сгенерировать заново</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationIdentityReview" datatype="html">
+        <source>Require identity review</source>
+        <target>Проверить идентичность</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReferenceReview" datatype="html">
+        <source>Require reference review</source>
+        <target>Проверить референсы</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationLeaveMissing" datatype="html">
+        <source>Leave missing</source>
+        <target>Оставить без иллюстрации</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRoutedNotice" datatype="html">
+        <source>Prototype illustration routed for follow-up.</source>
+        <target>Иллюстрация прототипа направлена на дополнительную проверку.</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationExact" datatype="html">
+        <source>Exact modification</source>
+        <target>Точная модификация</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBase" datatype="html">
+        <source>Base vehicle fallback</source>
+        <target>Иллюстрация базового автомобиля</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationFamily" datatype="html">
+        <source>Vehicle family fallback</source>
+        <target>Иллюстрация семейства автомобилей</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationShort" datatype="html">
+        <source>Catalogue illustration</source>
+        <target>Каталожная иллюстрация</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

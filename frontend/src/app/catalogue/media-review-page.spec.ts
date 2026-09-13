@@ -14,6 +14,7 @@ describe('CatalogueMediaReviewPage', () => {
     hide: ReturnType<typeof vi.fn>;
     unhide: ReturnType<typeof vi.fn>;
     setPrimary: ReturnType<typeof vi.fn>;
+    illustrationAction: ReturnType<typeof vi.fn>;
     errorMessage: ReturnType<typeof vi.fn>;
   };
 
@@ -26,6 +27,7 @@ describe('CatalogueMediaReviewPage', () => {
       hide: vi.fn(() => of({ ...pending, status: 'hidden' })),
       unhide: vi.fn(() => of({ ...pending, status: 'approved' })),
       setPrimary: vi.fn(() => of({ ...pending, status: 'approved', is_primary: true })),
+      illustrationAction: vi.fn(() => of({ ...pending, status: 'rejected' })),
       errorMessage: vi.fn(() => 'Review failed'),
     };
     await TestBed.configureTestingModule({
@@ -78,6 +80,37 @@ describe('CatalogueMediaReviewPage', () => {
     ) as HTMLButtonElement;
     expect(approve.disabled).toBe(true);
   });
+
+  it('labels real-prototype artwork and exposes bounded follow-up actions', () => {
+    const generated = row({
+      content_kind: 'prototype_illustration',
+      prototype_granularity: 'vehicle_family',
+      rights_basis: 'generated',
+      illustration_evidence: {
+        prototype_key: 'uaz-452',
+        canonical_name: 'УАЗ-452',
+        identity_confidence: 'high',
+        granularity: 'vehicle_family',
+        workflow_status: 'needs_human_review',
+        catalogue_item_count: 5,
+        selected_references: [],
+        attempts: [],
+        warnings: [],
+      },
+    });
+    api.listReviewQueue.mockReturnValue(
+      of({ items: [generated], page: 1, page_size: 20, total: 1 }),
+    );
+    fixture = TestBed.createComponent(CatalogueMediaReviewPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.textContent).toContain('Prototype illustration');
+    expect(root.textContent).toContain('Vehicle family fallback');
+    expect(root.textContent).toContain('not a photo of the physical scale model');
+    expect(root.textContent).toContain('Regenerate');
+    expect(root.textContent).toContain('Leave missing');
+  });
 });
 
 function row(overrides: Partial<CatalogueMediaSubmission> = {}): CatalogueMediaSubmission {
@@ -88,6 +121,8 @@ function row(overrides: Partial<CatalogueMediaSubmission> = {}): CatalogueMediaS
     status: 'pending_review',
     error_code: null,
     view_type: 'front',
+    content_kind: 'photograph',
+    prototype_granularity: null,
     caption: null,
     detected_media_type: 'image/jpeg',
     byte_size: 102400,
@@ -113,6 +148,7 @@ function row(overrides: Partial<CatalogueMediaSubmission> = {}): CatalogueMediaS
     created_at: '2026-09-02T00:00:00Z',
     derivatives: [],
     submitter_email: 'collector@example.com',
+    illustration_evidence: null,
     ...overrides,
   };
 }

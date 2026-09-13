@@ -73,6 +73,27 @@ export class CatalogueMediaReviewPage implements OnInit {
     );
   }
 
+  protected illustrationAction(
+    row: CatalogueMediaSubmission,
+    action: 'regenerate' | 'identity_review' | 'reference_review' | 'leave_missing',
+  ): void {
+    if (!this.reason.trim()) return;
+    this.mutate(
+      row,
+      this.api.illustrationAction(row, action, this.reason.trim()),
+      $localize`:@@catalogueIllustrationRoutedNotice:Prototype illustration routed for follow-up.`,
+    );
+  }
+
+  protected granularityLabel(row: CatalogueMediaSubmission): string {
+    const labels = {
+      exact_modification: $localize`:@@catalogueIllustrationExact:Exact modification`,
+      base_vehicle: $localize`:@@catalogueIllustrationBase:Base vehicle fallback`,
+      vehicle_family: $localize`:@@catalogueIllustrationFamily:Vehicle family fallback`,
+    };
+    return row.prototype_granularity ? labels[row.prototype_granularity] : '—';
+  }
+
   protected derivative(row: CatalogueMediaSubmission): string {
     return (
       row.derivatives.find((value) => value.kind === 'detail')?.url ??
@@ -87,6 +108,7 @@ export class CatalogueMediaReviewPage implements OnInit {
       licensed: $localize`:@@catalogueMediaRightsLicensed:Licensed`,
       rights_holder_permission: $localize`:@@catalogueMediaRightsPermission:Rights-holder permission`,
       public_domain: $localize`:@@catalogueMediaRightsPublicDomain:Public domain`,
+      generated: $localize`:@@catalogueMediaRightsGenerated:Generated illustration`,
     };
     return row.rights_basis ? labels[row.rights_basis] : '—';
   }

@@ -178,6 +178,20 @@ not destroyed by expiry cleanup. Restrictive submitter/reviewer FKs conservative
 and moderation history; final account-deletion and later withdrawal policy requires legal/privacy
 approval, while immediate reviewer hide remains available.
 
+P3.6B generated prototype candidates use an internal-only `generated` rights basis. Collector
+request schemas cannot select it. Only PD, CC0, and attribution-complete CC BY references are
+generation eligible; verified page/file URLs, licence data, retrieval time, and server-computed
+checksums remain durable, while third-party reference bytes remain outside application storage.
+Commons template markup/style leakage is removed from bounded creator/credit fields before
+persistence. This preserves evidence without treating scraped markup as trusted presentation.
+
+Generated attempt objects use deterministic `catalogue-illustration/candidates/...` keys and enter
+publication only by a second P3.6 quarantine copy followed by the existing decoder, MIME/size/pixel
+limits, derivative worker, fingerprint, reviewer authorization, Origin/CSRF checks, and audit. No
+provider credential is stored in the repository or browser. Normal CI does not call live source or
+generation services. Private `Media` bytes and CollectionItem fields never enter planning,
+generation packets, review bundles, or shared-media rows.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

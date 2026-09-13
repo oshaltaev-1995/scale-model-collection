@@ -68,6 +68,18 @@ describe('CatalogueMediaService', () => {
       ),
     ).toContain('licence name');
   });
+
+  it('routes a generated candidate to an explicit bounded follow-up state', () => {
+    service.illustrationAction(row(), 'identity_review', 'Body identity is ambiguous').subscribe();
+
+    const request = http.expectOne('/api/v1/catalogue/review/media/media-a/illustration-action');
+    expect(request.request.body).toEqual({
+      action: 'identity_review',
+      reason: 'Body identity is ambiguous',
+      review_fingerprint: 'a'.repeat(64),
+    });
+    request.flush(row());
+  });
 });
 
 function row(): CatalogueMediaSubmission {
@@ -78,6 +90,8 @@ function row(): CatalogueMediaSubmission {
     status: 'pending_review',
     error_code: null,
     view_type: null,
+    content_kind: 'photograph',
+    prototype_granularity: null,
     caption: null,
     detected_media_type: 'image/jpeg',
     byte_size: 100,
@@ -103,5 +117,6 @@ function row(): CatalogueMediaSubmission {
     created_at: '2026-09-02T00:00:00Z',
     derivatives: [],
     submitter_email: null,
+    illustration_evidence: null,
   };
 }

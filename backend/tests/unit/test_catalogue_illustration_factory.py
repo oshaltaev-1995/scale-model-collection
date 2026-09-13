@@ -1,0 +1,88 @@
+"""Deterministic P3.6B factory policy and curated planning coverage."""
+
+from pathlib import Path
+
+import pytest
+
+from scale_model_collection.catalogue_illustration_factory import (
+    FactoryError,
+    clean_credit,
+    load_factory,
+    resolve_target,
+    validate_reference_licence,
+    validate_reference_url,
+)
+from scale_model_collection.catalogue_media import (
+    CatalogueMediaError,
+    RightsDeclaration,
+    validate_rights,
+)
+
+REPOSITORY = Path(__file__).parents[3]
+MANIFEST = REPOSITORY / "reference/catalogue/illustration-factory-v1.json"
+
+
+def test_production_manifest_reuses_the_complete_closed_r1_vehicle_set() -> None:
+    manifest, paths = load_factory(REPOSITORY, MANIFEST)
+
+    assert len(manifest.targets) == 30
+    assert paths.baseline_state.name == "poc-state.json"
+    assert paths.revision_state.name == "r1-state.json"
+    assert {row.granularity for row in manifest.targets} == {
+        "exact_modification",
+        "base_vehicle",
+        "vehicle_family",
+    }
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("ВАЗ-2101 милиция", "vaz-2101"),
+        ("ГАЗ-24-02 Волга Аэрофлот", "gaz-24-02"),
+        ("ГАЗ-24 Волга", "gaz-24"),
+        ("УАЗ-452 санитарный", "uaz-452"),
+        ("Unknown catalogue release", None),
+    ],
+)
+def test_curated_rules_group_releases_without_merging_items(
+    name: str, expected: str | None
+) -> None:
+    manifest, _paths = load_factory(REPOSITORY, MANIFEST)
+
+    assert resolve_target(name, None, manifest.targets) == expected
+
+
+def test_reference_rights_allowlist_keeps_cc_by_attribution_and_rejects_sharealike() -> None:
+    validate_reference_licence(
+        "cc-by", "Example creator / CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"
+    )
+    validate_reference_licence("cc0", None, "https://creativecommons.org/publicdomain/zero/1.0/")
+
+    with pytest.raises(FactoryError):
+        validate_reference_licence("cc-by", None)
+    with pytest.raises(FactoryError):
+        validate_reference_licence("cc-by-sa", "Example creator")
+
+
+def test_collectors_cannot_declare_an_upload_as_internally_generated() -> None:
+    with pytest.raises(CatalogueMediaError):
+        validate_rights(RightsDeclaration(rights_basis="generated", confirmed=True))
+
+
+def test_commons_creator_template_css_is_not_persisted_as_credit() -> None:
+    leaked = ".mw-parser-output .creator{color:inherit}} Artyom Svetlov (1986–)"
+
+    assert clean_credit(leaked, fallback="source page", maximum_length=500) == (
+        "Artyom Svetlov (1986–)"
+    )
+    assert clean_credit("x" * 501, fallback="source page", maximum_length=500) == "source page"
+
+
+def test_reference_urls_require_an_approved_https_host() -> None:
+    assert validate_reference_url("https://commons.wikimedia.org/wiki/File:Example.jpg")
+
+    with pytest.raises(FactoryError):
+        validate_reference_url("http://commons.wikimedia.org/wiki/File:Example.jpg")
+    with pytest.raises(FactoryError):
+        validate_reference_url("https://example.test/reference.jpg")

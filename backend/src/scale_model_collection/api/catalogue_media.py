@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import datetime, timedelta
-from typing import Annotated, Literal, cast
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Query, Request, status
@@ -17,12 +17,14 @@ from scale_model_collection.api.catalogue_review_auth import (
     ReviewerUnsafeAuth,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_illustration_factory import sync_illustration_moderation
 from scale_model_collection.catalogue_media import (
     ACTIVE_SUBMISSION_STATUSES,
     RIGHTS_DECLARATION_VERSION,
     CatalogueMediaError,
     RightsDeclaration,
     apply_declaration,
+    approved_primary_rows,
     catalogue_media_keys,
     declarations_match,
     promote_primary_fallback,
@@ -34,6 +36,10 @@ from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     BackgroundJob,
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
+    CatalogueIllustrationReference,
     CatalogueItem,
     CatalogueManufacturer,
     CatalogueMedia,
@@ -137,6 +143,10 @@ class ReviewReasonRequest(ReviewFingerprintRequest):
         return cleaned
 
 
+class IllustrationAlternativeRequest(ReviewReasonRequest):
+    action: Literal["regenerate", "identity_review", "reference_review", "leave_missing"]
+
+
 class ModerationReasonRequest(StrictRequest):
     reason: str = Field(min_length=1, max_length=1000)
 
@@ -180,6 +190,8 @@ class CatalogueMediaSubmissionResponse(BaseModel):
     status: str
     error_code: str | None
     view_type: str | None
+    content_kind: str
+    prototype_granularity: str | None
     caption: str | None
     detected_media_type: str | None
     byte_size: int | None
@@ -205,6 +217,7 @@ class CatalogueMediaSubmissionResponse(BaseModel):
     created_at: datetime
     derivatives: list[CatalogueMediaDerivativeResponse]
     submitter_email: str | None = None
+    illustration_evidence: dict[str, Any] | None = None
 
 
 class CatalogueMediaUploadIntentResponse(BaseModel):
@@ -222,6 +235,8 @@ class CatalogueMediaSubmissionPage(BaseModel):
 class CatalogueMediaPublicResponse(BaseModel):
     id: UUID
     view_type: str | None
+    content_kind: str
+    prototype_granularity: str | None
     caption: str | None
     attribution_required: bool
     public_attribution: str | None
@@ -263,6 +278,7 @@ def _media_error(error: CatalogueMediaError) -> Exception:
         "CATALOGUE_MEDIA_REVIEW_STALE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_EXACT_DUPLICATE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_NOT_APPROVED": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_RETRY_LIMIT": status.HTTP_409_CONFLICT,
     }
     return auth_error(error.code, statuses.get(error.code, status.HTTP_409_CONFLICT))
 
@@ -361,6 +377,76 @@ async def _submission_response(
         submitter_email = await session.scalar(
             select(User.email).where(User.id == row.submitter_user_id)
         )
+    illustration_evidence = None
+    if include_submitter and row.content_kind == "prototype_illustration":
+        attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.catalogue_media_id == row.id
+            )
+        )
+        if attempt is not None:
+            job = await session.get(CatalogueIllustrationJob, attempt.illustration_job_id)
+            if job is not None:
+                references = list(
+                    await session.scalars(
+                        select(CatalogueIllustrationReference)
+                        .where(CatalogueIllustrationReference.illustration_job_id == job.id)
+                        .order_by(
+                            CatalogueIllustrationReference.selected.desc(),
+                            CatalogueIllustrationReference.ordinal,
+                        )
+                    )
+                )
+                attempts = list(
+                    await session.scalars(
+                        select(CatalogueIllustrationAttempt)
+                        .where(CatalogueIllustrationAttempt.illustration_job_id == job.id)
+                        .order_by(CatalogueIllustrationAttempt.attempt_number)
+                    )
+                )
+                target_count = int(
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(CatalogueIllustrationItemPlan)
+                        .where(CatalogueIllustrationItemPlan.illustration_job_id == job.id)
+                    )
+                    or 0
+                )
+                illustration_evidence = {
+                    "prototype_key": job.prototype_key,
+                    "canonical_name": job.canonical_name,
+                    "identity_confidence": job.identity_confidence,
+                    "granularity": job.target_granularity,
+                    "workflow_status": job.status,
+                    "catalogue_item_count": target_count,
+                    "selected_references": [
+                        {
+                            "source_system": reference.source_system,
+                            "source_page_url": reference.source_page_url,
+                            "creator": reference.creator,
+                            "licence_identifier": reference.licence_identifier,
+                            "licence_name": reference.licence_name,
+                            "licence_url": reference.licence_url,
+                            "attribution_text": reference.attribution_text,
+                            "visual_qa": reference.visual_qa_json,
+                        }
+                        for reference in references
+                        if reference.selected
+                    ],
+                    "attempts": [
+                        {
+                            "attempt_number": value.attempt_number,
+                            "provider": value.provider,
+                            "model": value.model,
+                            "template_version": value.template_version,
+                            "correction_instructions": value.correction_instructions_json,
+                            "qa": value.candidate_qa_json,
+                            "qa_recommendation": value.qa_recommendation,
+                        }
+                        for value in attempts
+                    ],
+                    "warnings": job.discovery_diagnostics_json.get("warnings", []),
+                }
     return CatalogueMediaSubmissionResponse(
         id=row.id,
         target=target,
@@ -368,6 +454,8 @@ async def _submission_response(
         status=row.processing_status,
         error_code=row.error_code,
         view_type=row.media_type,
+        content_kind=row.content_kind,
+        prototype_granularity=row.prototype_granularity,
         caption=row.caption,
         detected_media_type=row.detected_media_type,
         byte_size=row.byte_size,
@@ -404,6 +492,7 @@ async def _submission_response(
             for derivative, grant in zip(derivatives, grants, strict=True)
         ],
         submitter_email=submitter_email,
+        illustration_evidence=illustration_evidence,
     )
 
 
@@ -754,27 +843,33 @@ async def catalogue_media_gallery(
         item, merged_from_id = await _canonical_item(session, catalogue_item_id)
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
-    rows = (
-        await session.execute(
-            select(CatalogueMedia, CatalogueMediaDerivative)
-            .join(
-                CatalogueMediaDerivative,
-                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
-                & (CatalogueMediaDerivative.kind == "gallery"),
+    rows = [
+        (media, derivative)
+        for media, derivative in (
+            await session.execute(
+                select(CatalogueMedia, CatalogueMediaDerivative)
+                .join(
+                    CatalogueMediaDerivative,
+                    (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
+                    & (CatalogueMediaDerivative.kind == "gallery"),
+                )
+                .where(
+                    CatalogueMedia.catalogue_item_id == item.id,
+                    CatalogueMedia.processing_status == CatalogueMediaStatus.APPROVED,
+                )
+                .order_by(
+                    case((CatalogueMedia.is_primary.is_(True), 0), else_=1),
+                    CatalogueMedia.sort_order,
+                    CatalogueMedia.created_at,
+                    CatalogueMedia.id,
+                )
+                .limit(50)
             )
-            .where(
-                CatalogueMedia.catalogue_item_id == item.id,
-                CatalogueMedia.processing_status == CatalogueMediaStatus.APPROVED,
-            )
-            .order_by(
-                case((CatalogueMedia.is_primary.is_(True), 0), else_=1),
-                CatalogueMedia.sort_order,
-                CatalogueMedia.created_at,
-                CatalogueMedia.id,
-            )
-            .limit(50)
-        )
-    ).all()
+        ).all()
+    ]
+    reusable = await approved_primary_rows(session, [item.id], derivative_kind="gallery")
+    if item.id in reusable and all(media.id != reusable[item.id][0].id for media, _ in rows):
+        rows.append(reusable[item.id])
     try:
         grants = await asyncio.gather(
             *(
@@ -794,6 +889,8 @@ async def catalogue_media_gallery(
             CatalogueMediaPublicResponse(
                 id=media.id,
                 view_type=media.media_type,
+                content_kind=media.content_kind,
+                prototype_granularity=media.prototype_granularity,
                 caption=media.caption,
                 attribution_required=media.attribution_required,
                 public_attribution=media.public_attribution,
@@ -906,6 +1003,13 @@ async def approve_catalogue_media(
                 row.processing_status = CatalogueMediaStatus.APPROVED
                 row.is_primary = False
                 review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+                await sync_illustration_moderation(
+                    session,
+                    row,
+                    reviewer_user_id=auth.user.id,
+                    decision="approved",
+                    reason=payload.reason,
+                )
                 audit(
                     session,
                     action="catalogue_media.approved",
@@ -946,6 +1050,13 @@ async def reject_catalogue_media(
             row.processing_status = CatalogueMediaStatus.REJECTED
             row.is_primary = False
             review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+            await sync_illustration_moderation(
+                session,
+                row,
+                reviewer_user_id=auth.user.id,
+                decision="rejected",
+                reason=payload.reason,
+            )
             _enqueue_job(
                 session,
                 kind="delete_catalogue_media_objects",
@@ -965,6 +1076,98 @@ async def reject_catalogue_media(
                 resource_id=row.id,
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
+            )
+        return await _submission_response(
+            row, session, storage, _settings(request), include_submitter=True
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post(
+    "/{media_id}/illustration-action", response_model=CatalogueMediaSubmissionResponse
+)
+async def catalogue_illustration_action(
+    media_id: UUID,
+    payload: IllustrationAlternativeRequest,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    """Route an illustration to a bounded correction or explicit unresolved state."""
+
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            if row.submitter_user_id == auth.user.id:
+                raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
+            if (
+                row.processing_status != CatalogueMediaStatus.PENDING_REVIEW
+                or row.content_kind != "prototype_illustration"
+            ):
+                raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+            _assert_review_current(row, payload.review_fingerprint)
+            if payload.action == "regenerate":
+                attempt = await session.scalar(
+                    select(CatalogueIllustrationAttempt).where(
+                        CatalogueIllustrationAttempt.catalogue_media_id == row.id
+                    )
+                )
+                if attempt is None:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+                attempt_count = int(
+                    await session.scalar(
+                        select(func.count())
+                        .select_from(CatalogueIllustrationAttempt)
+                        .where(
+                            CatalogueIllustrationAttempt.illustration_job_id
+                            == attempt.illustration_job_id
+                        )
+                    )
+                    or 0
+                )
+                if attempt_count >= 3:
+                    raise CatalogueMediaError("CATALOGUE_ILLUSTRATION_RETRY_LIMIT")
+            decision = cast(
+                Literal["regenerate", "identity_review", "reference_review", "missing"],
+                {
+                    "regenerate": "regenerate",
+                    "identity_review": "identity_review",
+                    "reference_review": "reference_review",
+                    "leave_missing": "missing",
+                }[payload.action],
+            )
+            row.processing_status = CatalogueMediaStatus.REJECTED
+            row.is_primary = False
+            review_row(row, reviewer_user_id=auth.user.id, reason=payload.reason)
+            await sync_illustration_moderation(
+                session,
+                row,
+                reviewer_user_id=auth.user.id,
+                decision=decision,
+                reason=payload.reason,
+            )
+            _enqueue_job(
+                session,
+                kind="delete_catalogue_media_objects",
+                idempotency_key=f"catalogue-media-delete:{row.id}",
+                payload={
+                    "catalogue_media_id": str(row.id),
+                    "submitter_user_id": str(row.submitter_user_id),
+                },
+                run_after=utcnow(),
+                settings=_settings(request),
+            )
+            audit(
+                session,
+                action=f"catalogue_illustration.{payload.action}",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+                metadata={"reason": payload.reason},
             )
         return await _submission_response(
             row, session, storage, _settings(request), include_submitter=True

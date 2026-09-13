@@ -1,0 +1,352 @@
+"""P3.6B planning, reuse, and private-media boundary integration coverage."""
+
+import json
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from uuid import uuid4
+
+import pytest
+from PIL import Image
+from sqlalchemy import func, select, text
+from tests.destructive_safety import isolated_database_url
+
+from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.catalogue_illustration_factory import (
+    FactoryPaths,
+    build_plan,
+    import_closed_experiment,
+    load_factory,
+    reconcile_processing_states,
+    sync_illustration_moderation,
+)
+from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.config import Settings
+from scale_model_collection.database import Database
+from scale_model_collection.models import (
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
+    CollectionItem,
+    Media,
+)
+from scale_model_collection.security import utcnow
+
+REPOSITORY = Path(__file__).parents[3]
+MANIFEST = REPOSITORY / "reference/catalogue/illustration-factory-v1.json"
+
+
+class ImportStorage:
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
+        self.objects[key] = path.read_bytes()  # noqa: ASYNC240 -- local fixture bytes
+
+
+def isolated_closed_evidence(paths: FactoryPaths, tmp_path: Path) -> FactoryPaths:
+    revision_root = tmp_path / "r1"
+    revision_root.mkdir()
+    candidate = revision_root / "candidate.png"
+    Image.new("RGB", (64, 48), "ivory").save(candidate)
+    reference = {
+        "source_system": "wikimedia_commons",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Fixture.jpg",
+        "original_file_url": "https://upload.wikimedia.org/fixture.jpg",
+        "retrieval_url": "https://upload.wikimedia.org/fixture.jpg",
+        "creator": "Fixture creator",
+        "licence": {
+            "identifier": "cc0",
+            "name": "CC0 1.0",
+            "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "author": "Fixture creator",
+            "attribution_text": None,
+        },
+        "retrieved_at": datetime.now(UTC).isoformat(),
+        "width": 64,
+        "height": 48,
+        "mime_type": "image/jpeg",
+        "checksum": "a" * 64,
+        "matching_confidence": "exact",
+    }
+    attempt = {
+        "attempt": 1,
+        "provider": "fixture",
+        "model": "fixture",
+        "template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_V2",
+        "candidate_path": "candidate.png",
+        "correction_instructions": [],
+        "qa": {"recommendation": "pass", "total_score": 100},
+    }
+    baseline_state = tmp_path / "poc-state.json"
+    revision_state = revision_root / "r1-state.json"
+    baseline_state.write_text(
+        json.dumps({"vehicles": [{"vehicle_key": "vaz-2101", "attempts": []}]}),
+        encoding="utf-8",
+    )
+    revision_state.write_text(
+        json.dumps(
+            {
+                "vehicles": [
+                    {
+                        "vehicle_key": "vaz-2101",
+                        "packet_v2": {
+                            "selected_references": [reference],
+                            "reference_assessments": [
+                                {
+                                    "candidate_checksum": "a" * 64,
+                                    "recommendation": "pass",
+                                }
+                            ],
+                        },
+                        "reference_candidates": [{"candidate": reference}],
+                        "attempts": [attempt],
+                        "selected_attempt": 1,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    return replace(
+        paths,
+        baseline_state=baseline_state,
+        revision_state=revision_state,
+        baseline_artifacts=tmp_path,
+        revision_artifacts=revision_root,
+    )
+
+
+@pytest.mark.integration
+async def test_planner_is_idempotent_and_one_prototype_can_cover_multiple_releases() -> None:
+    database = Database(isolated_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE background_jobs, catalogue_illustration_jobs, catalogue_media, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    manifest, paths = load_factory(REPOSITORY, MANIFEST)
+    user_id, collection_id = uuid4(), uuid4()
+    async with database.engine.begin() as connection:
+        await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        await connection.execute(
+            text(
+                "INSERT INTO users (id, default_collection_id, email, password_hash, "
+                "preferred_locale, preferred_currency, status) VALUES "
+                "(:user, :collection, 'factory@example.test', 'hash', 'en', 'EUR', 'active')"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+        await connection.execute(
+            text(
+                "INSERT INTO collections (id, owner_user_id, name, slug, is_default) "
+                "VALUES (:collection, :user, 'Factory', 'factory', true)"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        maker = await mutation.create_manufacturer("Two release maker")
+        first = await mutation.create_item(manufacturer_id=maker.id, name="ВАЗ-2101 журнал №1")
+        second = await mutation.create_item(manufacturer_id=maker.id, name="VAZ-2101 export issue")
+        unresolved = await mutation.create_item(
+            manufacturer_id=maker.id, name="Prototype identity requires curation"
+        )
+        result = await build_plan(session, manifest, paths, apply=True)
+        assert (result.scanned, result.target_items, result.unresolved_items) == (3, 2, 1)
+        assert result.unique_targets == 1
+    async with database.sessions.begin() as session:
+        repeated = await build_plan(session, manifest, paths, apply=True)
+        assert repeated.created_jobs == 0
+        assert repeated.created_item_plans == 0
+        assert repeated.changed_item_plans == 0
+        plans = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan).order_by(
+                    CatalogueIllustrationItemPlan.catalogue_item_id
+                )
+            )
+        )
+        targeted = [row for row in plans if row.illustration_job_id is not None]
+        assert len({row.illustration_job_id for row in targeted}) == 1
+        assert next(
+            row for row in plans if row.catalogue_item_id == unresolved.id
+        ).unresolved_reason
+
+        job = await session.scalar(select(CatalogueIllustrationJob))
+        assert job is not None
+        media_id = uuid4()
+        media = CatalogueMedia(
+            id=media_id,
+            catalogue_item_id=first.id,
+            original_target_catalogue_item_id=first.id,
+            submitter_user_id=user_id,
+            quarantine_storage_key=f"catalogue-media/quarantine/{user_id}/{media_id}/upload",
+            original_storage_key=f"catalogue-media/originals/{media_id}/original",
+            original_filename="vaz-2101.png",
+            declared_media_type="image/png",
+            detected_media_type="image/png",
+            byte_size=100,
+            width=100,
+            height=80,
+            content_sha256=b"a" * 32,
+            processing_status=CatalogueMediaStatus.APPROVED,
+            media_type="general",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights_basis="generated",
+            rights_declaration_version="catalogue-prototype-illustration-v1",
+            rights_declared_at=utcnow(),
+            rights_confirmed=True,
+            attribution_required=False,
+            review_fingerprint=b"b" * 32,
+            sort_order=0,
+            is_primary=False,
+            upload_expires_at=utcnow() + timedelta(days=1),
+        )
+        session.add(media)
+        await session.flush([media])
+        session.add(
+            CatalogueMediaDerivative(
+                catalogue_media_id=media_id,
+                kind="thumbnail",
+                storage_key=f"catalogue-media/derivatives/{media_id}/v1/thumbnail.webp",
+                media_type="image/webp",
+                byte_size=50,
+                width=80,
+                height=64,
+            )
+        )
+        session.add(
+            CatalogueIllustrationAttempt(
+                illustration_job_id=job.id,
+                attempt_number=1,
+                provider="fixture",
+                model="fixture",
+                template_version="COLLECTOR_CATALOGUE_ILLUSTRATION_V2",
+                candidate_storage_key=f"catalogue-illustration/candidates/{job.id}/attempt-1.png",
+                candidate_checksum=b"a" * 32,
+                byte_size=100,
+                width=100,
+                height=80,
+                mime_type="image/png",
+                correction_instructions_json=[],
+                candidate_qa_json={"recommendation": "pass"},
+                qa_recommendation="pass",
+                catalogue_media_id=media_id,
+            )
+        )
+        job.selected_attempt_number = 1
+        await session.flush()
+        await sync_illustration_moderation(
+            session,
+            media,
+            reviewer_user_id=user_id,
+            decision="approved",
+            reason="Reviewed fixture candidate",
+        )
+        assert job.status == "published"
+        assert all(row.planning_status == "covered" for row in targeted)
+        projections = await approved_primary_rows(session, [first.id, second.id])
+        assert projections[first.id][0].id == media_id
+        assert projections[second.id][0].id == media_id
+        assert int(await session.scalar(select(func.count()).select_from(CollectionItem)) or 0) == 0
+        assert int(await session.scalar(select(func.count()).select_from(Media)) or 0) == 0
+    await database.dispose()
+
+
+@pytest.mark.integration
+async def test_closed_experiment_import_flushes_media_before_attempt_and_is_idempotent(
+    settings: Settings, tmp_path: Path
+) -> None:
+    database = Database(isolated_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE background_jobs, catalogue_illustration_jobs, catalogue_media, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    manifest, paths = load_factory(REPOSITORY, MANIFEST)
+    paths = isolated_closed_evidence(paths, tmp_path)
+    user_id, collection_id = uuid4(), uuid4()
+    async with database.engine.begin() as connection:
+        await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        await connection.execute(
+            text(
+                "INSERT INTO users (id, default_collection_id, email, password_hash, "
+                "preferred_locale, preferred_currency, status) VALUES "
+                "(:user, :collection, 'import@example.test', 'hash', 'en', 'EUR', 'active')"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+        await connection.execute(
+            text(
+                "INSERT INTO collections (id, owner_user_id, name, slug, is_default) "
+                "VALUES (:collection, :user, 'Import', 'import', true)"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+    storage = ImportStorage()
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        maker = await mutation.create_manufacturer("Import maker")
+        await mutation.create_item(manufacturer_id=maker.id, name="ВАЗ-2101")
+        await build_plan(session, manifest, paths, apply=True)
+    async with database.sessions.begin() as session:
+        imported = await import_closed_experiment(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            manifest,
+            paths,
+            submitter_user_id=user_id,
+            apply=True,
+        )
+        assert imported.jobs == 1
+        assert imported.media_candidates == 1
+        assert imported.attempts >= 1
+    async with database.sessions.begin() as session:
+        repeated = await import_closed_experiment(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            manifest,
+            paths,
+            submitter_user_id=user_id,
+            apply=True,
+        )
+        assert repeated.references == 0
+        assert repeated.attempts == 0
+        assert repeated.media_candidates == 0
+        assert repeated.already_present > 0
+        selected = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.catalogue_media_id.is_not(None)
+            )
+        )
+        assert selected is not None
+        assert await session.get(CatalogueMedia, selected.catalogue_media_id) is not None
+        selected_media = await session.get(CatalogueMedia, selected.catalogue_media_id)
+        assert selected_media is not None
+        selected_media.original_storage_key = (
+            f"catalogue-media/originals/{selected_media.id}/original"
+        )
+        selected_media.detected_media_type = "image/png"
+        selected_media.byte_size = selected.byte_size
+        selected_media.width = selected.width
+        selected_media.height = selected.height
+        selected_media.content_sha256 = selected.candidate_checksum
+        selected_media.review_fingerprint = b"r" * 32
+        selected_media.processing_status = CatalogueMediaStatus.PENDING_REVIEW
+        reconciled = await reconcile_processing_states(session, apply=True)
+        assert reconciled.changed == 1
+        job = await session.get(CatalogueIllustrationJob, selected.illustration_job_id)
+        assert job is not None
+        assert job.status == "needs_human_review"
+    await database.dispose()

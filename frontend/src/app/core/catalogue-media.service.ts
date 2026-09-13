@@ -5,7 +5,8 @@ import { Observable } from 'rxjs';
 import { API_BASE_URL } from './api-base-url';
 
 export type CatalogueMediaRightsBasis =
-  'own_work' | 'licensed' | 'rights_holder_permission' | 'public_domain';
+  'own_work' | 'licensed' | 'rights_holder_permission' | 'public_domain' | 'generated';
+export type CatalogueMediaSubmissionRightsBasis = Exclude<CatalogueMediaRightsBasis, 'generated'>;
 export type CatalogueMediaStatus =
   | 'awaiting_upload'
   | 'quarantined'
@@ -35,6 +36,8 @@ export interface CatalogueMediaSubmission {
   status: CatalogueMediaStatus;
   error_code: string | null;
   view_type: string | null;
+  content_kind: 'photograph' | 'prototype_illustration';
+  prototype_granularity: 'exact_modification' | 'base_vehicle' | 'vehicle_family' | null;
   caption: string | null;
   detected_media_type: string | null;
   byte_size: number | null;
@@ -60,6 +63,34 @@ export interface CatalogueMediaSubmission {
   created_at: string;
   derivatives: CatalogueMediaDerivative[];
   submitter_email: string | null;
+  illustration_evidence: {
+    prototype_key: string;
+    canonical_name: string;
+    identity_confidence: string;
+    granularity: string;
+    workflow_status: string;
+    catalogue_item_count: number;
+    selected_references: {
+      source_system: string;
+      source_page_url: string;
+      creator: string;
+      licence_identifier: string;
+      licence_name: string;
+      licence_url: string;
+      attribution_text: string | null;
+      visual_qa: Record<string, unknown> | null;
+    }[];
+    attempts: {
+      attempt_number: number;
+      provider: string;
+      model: string;
+      template_version: string;
+      correction_instructions: unknown[];
+      qa: Record<string, unknown>;
+      qa_recommendation: 'pass' | 'review' | 'fail';
+    }[];
+    warnings: string[];
+  } | null;
 }
 
 export interface CatalogueMediaPage {
@@ -80,7 +111,7 @@ export interface CatalogueMediaUploadIntent {
 }
 
 export interface CatalogueMediaDeclaration {
-  rights_basis: CatalogueMediaRightsBasis;
+  rights_basis: CatalogueMediaSubmissionRightsBasis;
   rights_confirmed: boolean;
   source_url?: string;
   licence_name?: string;
@@ -170,6 +201,17 @@ export class CatalogueMediaService {
     return this.http.post<CatalogueMediaSubmission>(
       `${this.apiBase}/catalogue/review/media/${id}/primary`,
       {},
+    );
+  }
+
+  illustrationAction(
+    row: CatalogueMediaSubmission,
+    action: 'regenerate' | 'identity_review' | 'reference_review' | 'leave_missing',
+    reason: string,
+  ): Observable<CatalogueMediaSubmission> {
+    return this.http.post<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${row.id}/illustration-action`,
+      { action, reason, review_fingerprint: row.review_fingerprint },
     );
   }
 

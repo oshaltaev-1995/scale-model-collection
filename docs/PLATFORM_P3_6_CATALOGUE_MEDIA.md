@@ -156,3 +156,12 @@ Deferred: perceptual duplicate detection, cross-Item asset deduplication, privat
 Variant/Series/manufacturer galleries, public profiles, comments/voting/reputation, notifications,
 anonymous/public Catalogue pages, Catalogue browse/search/detail, broad media reorder tooling,
 irreversible account-deletion policy, P3.7 provenance completion, P3.8 closure, and Phase 4.
+
+## P3.6B additive integration
+
+P3.6 remains closed and authoritative. The later P3.6B production factory additively distinguishes
+ordinary photographs from exact/base/family prototype illustrations, retains source/generation/QA
+provenance in a narrow work graph, and sends selected candidates through this same storage,
+processing, moderation, and projection lifecycle. It does not weaken collector publication rights,
+primary constraints, private-media separation, or merge history. See
+`PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.

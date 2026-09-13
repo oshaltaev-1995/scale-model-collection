@@ -243,6 +243,20 @@ Originals, logical keys, uploader identity, and internal rights evidence never e
 P3.5's dependency fingerprint and atomic rewire include the new aggregate. No remote fetcher,
 public gallery application, media CDN, search index, or new job platform is introduced.
 
+P3.6B adds a narrow production-planning layer above this publication boundary. A deterministic
+manifest maps reviewed release-name patterns to reusable `CatalogueIllustrationJob` targets;
+`CatalogueIllustrationItemPlan` checkpoints both mapped and unresolved Items. References and up to
+three generated attempts preserve rights, QA, and provider provenance. Accepted P3.6A/R1 candidates
+are imported with deterministic identities into object storage and the existing PostgreSQL media
+worker; processing-state reconciliation makes deployment interruption recoverable. No Redis,
+parallel publication system, broad Prototype graph, private-photo promotion, or live-network CI is
+introduced.
+
+Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
+published illustration job may provide a labelled exact/base/family fallback to several distinct
+CatalogueItems. Reviewer approval/rejection remains the only publication decision, and P3.5 merge
+planning includes the Item-to-illustration mapping.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

@@ -222,6 +222,15 @@
             <div class="catalogue-identity">
               @if (reference.primary_image; as primary) {
                 <img [src]="primary.url" [alt]="primary.alt_text" />
+                @if (primary.content_kind === 'prototype_illustration') {
+                  <span
+                    class="prototype-image-label"
+                    i18n="@@cataloguePrototypeIllustration"
+                    title="This is an illustration of the real vehicle prototype, not a photo of the physical scale model."
+                    i18n-title="@@cataloguePrototypeExplanation"
+                    >Prototype illustration</span
+                  >
+                }
               } @else {
                 <span class="catalogue-no-image" aria-hidden="true">◇</span>
               }
@@ -266,6 +275,11 @@
                           [src]="primary.url"
                           [alt]="primary.alt_text"
                         />
+                        @if (primary.content_kind === 'prototype_illustration') {
+                          <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                            >Catalogue illustration</span
+                          >
+                        }
                       } @else {
                         <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
                           >◇</span
@@ -353,6 +367,11 @@
                           [src]="primary.url"
                           [alt]="primary.alt_text"
                         />
+                        @if (primary.content_kind === 'prototype_illustration') {
+                          <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                            >Catalogue illustration</span
+                          >
+                        }
                       } @else {
                         <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
                           >◇</span

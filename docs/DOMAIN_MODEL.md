@@ -362,6 +362,25 @@ duplicate rows retain their separate rights evidence but cannot be independently
 merge moves media to the survivor, retains original targets, preserves a survivor primary, adopts a
 duplicate-side primary only when needed, and consolidates exact collisions without erasing evidence.
 
+### Prototype illustration production (Platform P3.6B)
+
+`CatalogueMedia.content_kind` durably distinguishes an ordinary `photograph` from a generated
+`prototype_illustration`; the latter also requires `prototype_granularity` of
+`exact_modification`, `base_vehicle`, or `vehicle_family`. `generated` is an internal rights basis,
+not a collector-selectable upload declaration. Publication still means P3.6 `approved`.
+
+`CatalogueIllustrationJob` is one curated, reusable real-vehicle visual target, not canonical
+Catalogue product identity. `CatalogueIllustrationItemPlan` maps distinct active CatalogueItems to
+that target or records identity review as an explicit non-target. Reuse never merges CatalogueItems
+or promotes a base/family fallback to exact. `CatalogueIllustrationReference` retains the lawful
+source/licence/attribution/checksum and visual-QA record without retaining third-party bytes.
+`CatalogueIllustrationAttempt` retains at most three provider/template/correction/candidate-QA
+attempts and links only the selected candidate to P3.6 moderation.
+
+An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
+Private Item media always remains a separate physical-specimen record and is never copied into this
+graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
+
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 
 These are independent dimensions:

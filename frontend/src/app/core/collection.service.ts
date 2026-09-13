@@ -114,6 +114,8 @@ export interface CataloguePrimaryImage {
   width: number;
   height: number;
   view_type: string | null;
+  content_kind: 'photograph' | 'prototype_illustration';
+  prototype_granularity: 'exact_modification' | 'base_vehicle' | 'vehicle_family' | null;
   alt_text: string;
   attribution_required: boolean;
   public_attribution: string | null;

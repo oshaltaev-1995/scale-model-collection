@@ -16,6 +16,10 @@ from scale_model_collection.config import Settings
 from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
     BackgroundJob,
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
+    CatalogueIllustrationStatus,
     CatalogueItem,
     CatalogueMedia,
     CatalogueMediaDerivative,
@@ -136,6 +140,8 @@ def review_fingerprint(row: CatalogueMedia) -> bytes:
         "width": row.width,
         "height": row.height,
         "media_type": row.media_type,
+        "content_kind": row.content_kind,
+        "prototype_granularity": row.prototype_granularity,
         "declaration_version": row.rights_declaration_version,
         "declaration": stored_declaration_payload(row),
     }
@@ -157,7 +163,7 @@ def catalogue_media_keys(
 
 
 async def approved_primary_rows(
-    session: AsyncSession, item_ids: list[UUID]
+    session: AsyncSession, item_ids: list[UUID], *, derivative_kind: str = "thumbnail"
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     if not item_ids:
         return {}
@@ -167,7 +173,7 @@ async def approved_primary_rows(
             .join(
                 CatalogueMediaDerivative,
                 (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
-                & (CatalogueMediaDerivative.kind == "thumbnail"),
+                & (CatalogueMediaDerivative.kind == derivative_kind),
             )
             .where(
                 CatalogueMedia.catalogue_item_id.in_(item_ids),
@@ -176,7 +182,48 @@ async def approved_primary_rows(
             )
         )
     ).all()
-    return {media.catalogue_item_id: (media, derivative) for media, derivative in rows}
+    result = {media.catalogue_item_id: (media, derivative) for media, derivative in rows}
+    missing = [item_id for item_id in item_ids if item_id not in result]
+    if not missing:
+        return result
+    reusable = (
+        await session.execute(
+            select(
+                CatalogueIllustrationItemPlan.catalogue_item_id,
+                CatalogueMedia,
+                CatalogueMediaDerivative,
+            )
+            .join(
+                CatalogueIllustrationJob,
+                CatalogueIllustrationJob.id == CatalogueIllustrationItemPlan.illustration_job_id,
+            )
+            .join(
+                CatalogueIllustrationAttempt,
+                (CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id)
+                & (
+                    CatalogueIllustrationAttempt.attempt_number
+                    == CatalogueIllustrationJob.selected_attempt_number
+                ),
+            )
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
+            )
+            .join(
+                CatalogueMediaDerivative,
+                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
+                & (CatalogueMediaDerivative.kind == derivative_kind),
+            )
+            .where(
+                CatalogueIllustrationItemPlan.catalogue_item_id.in_(missing),
+                CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
+                CatalogueMedia.processing_status == PUBLISHED_STATUS,
+            )
+            .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+        )
+    ).all()
+    result.update({item_id: (media, derivative) for item_id, media, derivative in reusable})
+    return result
 
 
 async def _delete_keys(storage: ObjectStorage, keys: list[str]) -> None:
@@ -250,6 +297,17 @@ async def process_catalogue_media(
                 row.processing_status = CatalogueMediaStatus.FAILED
                 row.error_code = exc.code
                 row.is_primary = False
+                attempt = await session.scalar(
+                    select(CatalogueIllustrationAttempt).where(
+                        CatalogueIllustrationAttempt.catalogue_media_id == row.id
+                    )
+                )
+                if attempt is not None:
+                    illustration = await session.get(
+                        CatalogueIllustrationJob, attempt.illustration_job_id
+                    )
+                    if illustration is not None:
+                        illustration.status = CatalogueIllustrationStatus.QA_FAILED
         return f"rejected:{exc.code}"
 
     checksum = hashlib.sha256(data).digest()
@@ -340,6 +398,17 @@ async def process_catalogue_media(
             )
             row.duplicate_of_id = duplicate.id if duplicate is not None else None
             row.review_fingerprint = review_fingerprint(row)
+            illustration_attempt = await session.scalar(
+                select(CatalogueIllustrationAttempt).where(
+                    CatalogueIllustrationAttempt.catalogue_media_id == row.id
+                )
+            )
+            if illustration_attempt is not None:
+                illustration = await session.get(
+                    CatalogueIllustrationJob, illustration_attempt.illustration_job_id
+                )
+                if illustration is not None:
+                    illustration.status = CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW
             if duplicate is not None:
                 completion = "catalogue-media-exact-duplicate"
     if remove_generated:

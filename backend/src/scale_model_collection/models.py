@@ -190,6 +190,43 @@ class CatalogueMediaRightsBasis(StrEnum):
     LICENSED = "licensed"
     RIGHTS_HOLDER_PERMISSION = "rights_holder_permission"
     PUBLIC_DOMAIN = "public_domain"
+    GENERATED = "generated"
+
+
+class CatalogueMediaContentKind(StrEnum):
+    PHOTOGRAPH = "photograph"
+    PROTOTYPE_ILLUSTRATION = "prototype_illustration"
+
+
+class CataloguePrototypeGranularity(StrEnum):
+    EXACT_MODIFICATION = "exact_modification"
+    BASE_VEHICLE = "base_vehicle"
+    VEHICLE_FAMILY = "vehicle_family"
+
+
+class CatalogueIllustrationStatus(StrEnum):
+    PLANNED = "planned"
+    IDENTITY_REVIEW_REQUIRED = "identity_review_required"
+    REFERENCE_SEARCHING = "reference_searching"
+    NO_LAWFUL_REFERENCE = "no_lawful_reference"
+    REFERENCE_REVIEW_REQUIRED = "reference_review_required"
+    GENERATION_READY = "generation_ready"
+    QUEUED = "queued"
+    GENERATING = "generating"
+    GENERATED = "generated"
+    QA_FAILED = "qa_failed"
+    RETRY_QUEUED = "retry_queued"
+    NEEDS_HUMAN_REVIEW = "needs_human_review"
+    PUBLISHED = "published"
+    REJECTED = "rejected"
+    SUPERSEDED = "superseded"
+
+
+class CatalogueIllustrationPlanningStatus(StrEnum):
+    TARGETED = "targeted"
+    IDENTITY_REVIEW_REQUIRED = "identity_review_required"
+    COVERED = "covered"
+    SUPERSEDED = "superseded"
 
 
 def _historical_date_shape(prefix: str, *, optional: bool) -> str:
@@ -1452,8 +1489,27 @@ class CatalogueMedia(TimestampMixin, Base):
         ),
         CheckConstraint(
             "rights_basis IS NULL OR rights_basis IN "
-            "('own_work', 'licensed', 'rights_holder_permission', 'public_domain')",
+            "('own_work', 'licensed', 'rights_holder_permission', 'public_domain', 'generated')",
             name="ck_catalogue_media_rights_basis",
+        ),
+        CheckConstraint(
+            "content_kind IN ('photograph', 'prototype_illustration')",
+            name="ck_catalogue_media_content_kind",
+        ),
+        CheckConstraint(
+            "prototype_granularity IS NULL OR prototype_granularity IN "
+            "('exact_modification', 'base_vehicle', 'vehicle_family')",
+            name="ck_catalogue_media_prototype_granularity",
+        ),
+        CheckConstraint(
+            "(content_kind = 'photograph' AND prototype_granularity IS NULL) OR "
+            "(content_kind = 'prototype_illustration' AND prototype_granularity IS NOT NULL)",
+            name="ck_catalogue_media_content_shape",
+        ),
+        CheckConstraint(
+            "(content_kind = 'prototype_illustration' AND rights_basis = 'generated') OR "
+            "(content_kind = 'photograph' AND rights_basis IS DISTINCT FROM 'generated')",
+            name="ck_catalogue_media_generated_shape",
         ),
         CheckConstraint("sort_order >= 0", name="ck_catalogue_media_sort_order"),
         CheckConstraint("byte_size IS NULL OR byte_size > 0", name="ck_catalogue_media_byte_size"),
@@ -1570,6 +1626,10 @@ class CatalogueMedia(TimestampMixin, Base):
     )
     error_code: Mapped[str | None] = mapped_column(String(80))
     media_type: Mapped[str | None] = mapped_column(String(24))
+    content_kind: Mapped[str] = mapped_column(
+        String(32), default=CatalogueMediaContentKind.PHOTOGRAPH, nullable=False
+    )
+    prototype_granularity: Mapped[str | None] = mapped_column(String(24))
     caption: Mapped[str | None] = mapped_column(String(500))
     rights_basis: Mapped[str | None] = mapped_column(String(32))
     rights_declaration_version: Mapped[str | None] = mapped_column(String(80))
@@ -1621,6 +1681,255 @@ class CatalogueMediaDerivative(TimestampMixin, Base):
     byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class CatalogueIllustrationJob(TimestampMixin, Base):
+    """One reusable, curated real-vehicle prototype illustration target."""
+
+    __tablename__ = "catalogue_illustration_jobs"
+    __table_args__ = (
+        UniqueConstraint("prototype_key", name="uq_catalogue_illustration_jobs_key"),
+        CheckConstraint(
+            "char_length(btrim(prototype_key)) > 0",
+            name="ck_catalogue_illustration_jobs_key_nonblank",
+        ),
+        CheckConstraint(
+            "char_length(btrim(canonical_name)) > 0",
+            name="ck_catalogue_illustration_jobs_name_nonblank",
+        ),
+        CheckConstraint(
+            "identity_confidence IN ('exact', 'high', 'review_required')",
+            name="ck_catalogue_illustration_jobs_confidence",
+        ),
+        CheckConstraint(
+            "target_granularity IN ('exact_modification', 'base_vehicle', 'vehicle_family')",
+            name="ck_catalogue_illustration_jobs_granularity",
+        ),
+        CheckConstraint(
+            "status IN ('planned', 'identity_review_required', 'reference_searching', "
+            "'no_lawful_reference', 'reference_review_required', 'generation_ready', "
+            "'queued', 'generating', 'generated', 'qa_failed', 'retry_queued', "
+            "'needs_human_review', 'published', 'rejected', 'superseded')",
+            name="ck_catalogue_illustration_jobs_status",
+        ),
+        CheckConstraint(
+            "selected_attempt_number IS NULL OR selected_attempt_number > 0",
+            name="ck_catalogue_illustration_jobs_selected_attempt",
+        ),
+        Index("ix_catalogue_illustration_jobs_status", "status", "prototype_key"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    prototype_key: Mapped[str] = mapped_column(String(160), nullable=False)
+    canonical_name: Mapped[str] = mapped_column(String(300), nullable=False)
+    normalized_identity: Mapped[str] = mapped_column(String(300), nullable=False)
+    identity_confidence: Mapped[str] = mapped_column(String(24), nullable=False)
+    target_granularity: Mapped[str] = mapped_column(String(24), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(32), default=CatalogueIllustrationStatus.PLANNED, nullable=False
+    )
+    manifest_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    planner_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    search_plan_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    discovery_diagnostics_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    generation_packet_json: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    batch_qa_json: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    selected_attempt_number: Mapped[int | None] = mapped_column(Integer)
+    unresolved_reason: Mapped[str | None] = mapped_column(String(1000))
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_illustration_jobs_reviewer", ondelete="RESTRICT"),
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    review_reason: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CatalogueIllustrationItemPlan(TimestampMixin, Base):
+    """Stable planning result connecting a Catalogue release to a prototype target."""
+
+    __tablename__ = "catalogue_illustration_item_plans"
+    __table_args__ = (
+        UniqueConstraint("catalogue_item_id", name="uq_catalogue_illustration_item_plans_item"),
+        CheckConstraint(
+            "planning_status IN ('targeted', 'identity_review_required', 'covered', 'superseded')",
+            name="ck_catalogue_illustration_item_plans_status",
+        ),
+        CheckConstraint(
+            "coverage_granularity IS NULL OR coverage_granularity IN "
+            "('exact_modification', 'base_vehicle', 'vehicle_family')",
+            name="ck_catalogue_illustration_item_plans_granularity",
+        ),
+        CheckConstraint(
+            "(planning_status = 'identity_review_required' AND illustration_job_id IS NULL) OR "
+            "(planning_status <> 'identity_review_required' AND illustration_job_id IS NOT NULL)",
+            name="ck_catalogue_illustration_item_plans_target_shape",
+        ),
+        Index("ix_catalogue_illustration_item_plans_job", "illustration_job_id"),
+        Index("ix_catalogue_illustration_item_plans_status", "planning_status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_illustration_item_plans_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    original_catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_illustration_item_plans_original_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    illustration_job_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_illustration_jobs.id",
+            name="fk_catalogue_illustration_item_plans_job",
+            ondelete="RESTRICT",
+        ),
+    )
+    planning_status: Mapped[str] = mapped_column(String(32), nullable=False)
+    coverage_granularity: Mapped[str | None] = mapped_column(String(24))
+    source_key: Mapped[str | None] = mapped_column(String(160))
+    source_record_key: Mapped[str | None] = mapped_column(String(300))
+    planner_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    unresolved_reason: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CatalogueIllustrationReference(TimestampMixin, Base):
+    """Verified reference metadata; third-party image bytes are not durable application data."""
+
+    __tablename__ = "catalogue_illustration_references"
+    __table_args__ = (
+        UniqueConstraint(
+            "illustration_job_id",
+            "reference_checksum",
+            name="uq_catalogue_illustration_references_job_checksum",
+        ),
+        CheckConstraint("ordinal > 0", name="ck_catalogue_illustration_references_ordinal"),
+        CheckConstraint(
+            "licence_identifier IN ('public-domain', 'cc0', 'cc-by')",
+            name="ck_catalogue_illustration_references_licence",
+        ),
+        CheckConstraint(
+            "reference_granularity IN ('exact_modification', 'base_vehicle', 'vehicle_family')",
+            name="ck_catalogue_illustration_references_granularity",
+        ),
+        CheckConstraint(
+            "octet_length(reference_checksum) = 32",
+            name="ck_catalogue_illustration_references_checksum",
+        ),
+        CheckConstraint("width > 0", name="ck_catalogue_illustration_references_width"),
+        CheckConstraint("height > 0", name="ck_catalogue_illustration_references_height"),
+        Index(
+            "ix_catalogue_illustration_references_job_selected",
+            "illustration_job_id",
+            "selected",
+            "ordinal",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    illustration_job_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_illustration_jobs.id",
+            name="fk_catalogue_illustration_references_job",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    selected: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    source_system: Mapped[str] = mapped_column(String(80), nullable=False)
+    source_page_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    original_file_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    retrieval_url: Mapped[str | None] = mapped_column(String(2048))
+    creator: Mapped[str] = mapped_column(String(500), nullable=False)
+    licence_identifier: Mapped[str] = mapped_column(String(40), nullable=False)
+    licence_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    licence_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    attribution_text: Mapped[str | None] = mapped_column(String(1000))
+    attribution_required: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    reference_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
+    mime_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    reference_granularity: Mapped[str] = mapped_column(String(24), nullable=False)
+    primary_verified: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    visual_qa_json: Mapped[dict[str, object] | None] = mapped_column(JSONB)
+    selection_reason: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CatalogueIllustrationAttempt(TimestampMixin, Base):
+    """Immutable generation-attempt evidence plus the optional P3.6 media candidate."""
+
+    __tablename__ = "catalogue_illustration_attempts"
+    __table_args__ = (
+        UniqueConstraint(
+            "illustration_job_id",
+            "attempt_number",
+            name="uq_catalogue_illustration_attempts_number",
+        ),
+        UniqueConstraint("catalogue_media_id", name="uq_catalogue_illustration_attempts_media"),
+        UniqueConstraint("candidate_storage_key", name="uq_catalogue_illustration_attempts_key"),
+        CheckConstraint(
+            "attempt_number BETWEEN 1 AND 3",
+            name="ck_catalogue_illustration_attempts_bounded",
+        ),
+        CheckConstraint(
+            "octet_length(candidate_checksum) = 32",
+            name="ck_catalogue_illustration_attempts_checksum",
+        ),
+        CheckConstraint("byte_size > 0", name="ck_catalogue_illustration_attempts_byte_size"),
+        CheckConstraint("width > 0", name="ck_catalogue_illustration_attempts_width"),
+        CheckConstraint("height > 0", name="ck_catalogue_illustration_attempts_height"),
+        CheckConstraint(
+            "qa_recommendation IN ('pass', 'review', 'fail')",
+            name="ck_catalogue_illustration_attempts_qa",
+        ),
+        Index("ix_catalogue_illustration_attempts_job", "illustration_job_id", "attempt_number"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    illustration_job_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_illustration_jobs.id",
+            name="fk_catalogue_illustration_attempts_job",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    attempt_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    provider: Mapped[str] = mapped_column(String(100), nullable=False)
+    model: Mapped[str] = mapped_column(String(160), nullable=False)
+    template_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    candidate_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    candidate_checksum: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
+    mime_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    correction_instructions_json: Mapped[list[object]] = mapped_column(JSONB, nullable=False)
+    candidate_qa_json: Mapped[dict[str, object]] = mapped_column(JSONB, nullable=False)
+    qa_recommendation: Mapped[str] = mapped_column(String(16), nullable=False)
+    catalogue_media_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_illustration_attempts_media",
+            ondelete="SET NULL",
+        ),
+    )
 
 
 class Tag(TimestampMixin, Base):

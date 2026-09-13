@@ -52,6 +52,16 @@
           </div>
           <div class="evidence-column">
             <h2>{{ row.target.manufacturer }} · {{ row.target.name }}</h2>
+            @if (row.content_kind === 'prototype_illustration') {
+              <p class="prototype-notice">
+                <strong i18n="@@cataloguePrototypeIllustration">Prototype illustration</strong>
+                · {{ granularityLabel(row) }}
+              </p>
+              <p i18n="@@cataloguePrototypeExplanation">
+                This is an illustration of the real vehicle prototype, not a photo of the physical
+                scale model.
+              </p>
+            }
             @if (row.target.merged_from_id) {
               <p class="merged" i18n="@@catalogueMediaMergedTarget">
                 Submitted through a merged Catalogue record; review now targets the canonical entry.
@@ -83,6 +93,31 @@
                 <dd>{{ row.created_at | date: 'medium' }}</dd>
               </div>
             </dl>
+            @if (row.illustration_evidence; as evidence) {
+              <details class="illustration-evidence">
+                <summary i18n="@@catalogueIllustrationEvidence">Generation evidence</summary>
+                <p>
+                  {{ evidence.canonical_name }} · {{ evidence.catalogue_item_count }}
+                  <span i18n="@@catalogueIllustrationCoveredReleases">Catalogue releases</span>
+                </p>
+                <ul>
+                  @for (
+                    reference of evidence.selected_references;
+                    track reference.source_page_url
+                  ) {
+                    <li>
+                      <a [href]="reference.source_page_url" target="_blank" rel="noreferrer">
+                        {{ reference.creator }} · {{ reference.licence_name }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+                <p>
+                  <span i18n="@@catalogueIllustrationAttempts">Generation attempts</span>:
+                  {{ evidence.attempts.length }}
+                </p>
+              </details>
+            }
             @if (row.duplicate_of_id) {
               <p class="duplicate" role="status" i18n="@@catalogueMediaExactDuplicateReview">
                 Exact checksum duplicate detected. This record and its rights evidence remain
@@ -112,6 +147,40 @@
                 >
                   Reject
                 </button>
+                @if (row.content_kind === 'prototype_illustration') {
+                  <button
+                    type="button"
+                    (click)="illustrationAction(row, 'regenerate')"
+                    [disabled]="pendingId() || !reason.trim()"
+                    i18n="@@catalogueIllustrationRegenerate"
+                  >
+                    Regenerate
+                  </button>
+                  <button
+                    type="button"
+                    (click)="illustrationAction(row, 'identity_review')"
+                    [disabled]="pendingId() || !reason.trim()"
+                    i18n="@@catalogueIllustrationIdentityReview"
+                  >
+                    Require identity review
+                  </button>
+                  <button
+                    type="button"
+                    (click)="illustrationAction(row, 'reference_review')"
+                    [disabled]="pendingId() || !reason.trim()"
+                    i18n="@@catalogueIllustrationReferenceReview"
+                  >
+                    Require reference review
+                  </button>
+                  <button
+                    type="button"
+                    (click)="illustrationAction(row, 'leave_missing')"
+                    [disabled]="pendingId() || !reason.trim()"
+                    i18n="@@catalogueIllustrationLeaveMissing"
+                  >
+                    Leave missing
+                  </button>
+                }
               </div>
             } @else if (view === 'approved') {
               <label>

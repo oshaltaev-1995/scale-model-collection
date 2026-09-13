@@ -125,6 +125,23 @@ button {
   background: #fff7df;
 }
 
+.prototype-notice {
+  margin: 0;
+  color: #6f4d16;
+}
+
+.illustration-evidence {
+  padding: 0.75rem;
+  border: 1px solid #d4c39e;
+  border-radius: 0.45rem;
+  background: #fffaf0;
+}
+
+.illustration-evidence summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
 .message.error {
   background: #fff1e8;
 }

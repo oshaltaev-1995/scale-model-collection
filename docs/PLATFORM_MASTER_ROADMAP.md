@@ -374,10 +374,11 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Next execution package:** P3.7 — Catalogue provenance. P3.1 Catalogue
+**Current execution package:** P3.6B — Production Catalogue Illustration Factory. P3.7 Catalogue
+provenance remains next after P3.6B closes. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
 historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
-duplicate merge, P3.6 Catalogue media, and the bounded P3.6A illustration feasibility POC are
+duplicate merge, P3.6 Catalogue media, and the bounded P3.6A/R1 illustration experiments are
 closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
@@ -385,7 +386,8 @@ closed; see
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`, `PLATFORM_P3_3_CATALOGUE_MATCHING.md`, and
 `PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md` and
 `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`, `PLATFORM_P3_6_CATALOGUE_MEDIA.md`, and
-`PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md`.
+`PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md` and
+`PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`.
 
 ## Goal
 
@@ -535,8 +537,20 @@ re-run through deeper lawful discovery, primary Commons licence verification, a 
 bound image-quality gate, V2 standardized generation, bounded correction, and batch-consistency QA.
 Reference coverage increased from 3/30 to 30/30; 27 new candidates reached final QA pass in 30
 attempts, and the V2 batch passed consistency at 95/100. All artifacts remain ignored,
-human-review-only experimental evidence. P3.6B was not started and P3.7 remains the next execution
-package. See `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`.
+human-review-only experimental evidence. See `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`.
+
+### P3.6B — Production Catalogue Illustration Factory
+
+Status: **ACTIVE — production candidates await human moderation; P3.7 is deferred**. The narrow
+production factory retains reusable prototype targets, exact/base/family semantics, lawful
+reference provenance, bounded generation attempts and QA, deterministic Item planning, and
+restart-safe operator state while P3.6 remains the publication authority. The initial 990-Item run
+mapped 79 releases to 28 proven prototype identities, processed 28 QA-passed candidates into real
+Catalogue storage and 84 derivatives, and left all candidates pending review because the
+development environment has no reviewer. Another 911 release names remain explicitly identity
+review required. No private Media or Catalogue facts were repurposed. P3.6B is not closed and P3.7
+must not start until moderation and final closure verification finish. See
+`PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 ## P3.7 — Catalogue provenance
 

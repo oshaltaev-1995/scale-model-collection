@@ -6,6 +6,7 @@ import { firstValueFrom, finalize } from 'rxjs';
 
 import {
   CatalogueMediaRightsBasis,
+  CatalogueMediaSubmissionRightsBasis,
   CatalogueMediaService,
   CatalogueMediaSubmission,
 } from '../core/catalogue-media.service';
@@ -31,7 +32,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected readonly previewUrl = signal('');
   protected catalogueItemId = '';
   protected selectedFile: File | null = null;
-  protected rightsBasis: CatalogueMediaRightsBasis = 'own_work';
+  protected rightsBasis: CatalogueMediaSubmissionRightsBasis = 'own_work';
   protected sourceUrl = '';
   protected licenceName = '';
   protected licenceUrl = '';
@@ -161,6 +162,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       licensed: $localize`:@@catalogueMediaRightsLicensed:Licensed`,
       rights_holder_permission: $localize`:@@catalogueMediaRightsPermission:Rights-holder permission`,
       public_domain: $localize`:@@catalogueMediaRightsPublicDomain:Public domain`,
+      generated: $localize`:@@catalogueMediaRightsGenerated:Generated illustration`,
     };
     return labels[basis];
   }

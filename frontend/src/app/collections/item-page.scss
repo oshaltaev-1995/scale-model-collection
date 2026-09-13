@@ -917,6 +917,16 @@ app-item-page {
     color: var(--smc-muted);
     font-size: 1.5rem;
   }
+  .prototype-image-label {
+    width: fit-content;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid #d4c39e;
+    border-radius: 999px;
+    background: #fffaf0;
+    color: #6f4d16;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
   .catalogue-guidance,
   .catalogue-reference p {
     margin: 0;

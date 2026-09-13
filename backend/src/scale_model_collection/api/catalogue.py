@@ -35,6 +35,8 @@ class CataloguePrimaryImageResponse(BaseModel):
     width: int
     height: int
     view_type: str | None
+    content_kind: str
+    prototype_granularity: str | None
     alt_text: str
     attribution_required: bool
     public_attribution: str | None
@@ -200,6 +202,8 @@ async def primary_image_projections(
             width=derivative.width,
             height=derivative.height,
             view_type=media.media_type,
+            content_kind=media.content_kind,
+            prototype_granularity=media.prototype_granularity,
             alt_text=f"{maker.name} {item.name}",
             attribution_required=media.attribution_required,
             public_attribution=media.public_attribution,

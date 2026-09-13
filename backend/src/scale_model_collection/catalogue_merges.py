@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     CatalogueBrand,
     CatalogueContribution,
     CatalogueContributionStatus,
+    CatalogueIllustrationItemPlan,
     CatalogueItem,
     CatalogueItemSourceLink,
     CatalogueManufacturer,
@@ -476,6 +477,22 @@ async def _relation_rows(
                 )
             ).all()
         ),
+        "illustration_item_plans": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueIllustrationItemPlan.id,
+                        CatalogueIllustrationItemPlan.catalogue_item_id,
+                        CatalogueIllustrationItemPlan.illustration_job_id,
+                        CatalogueIllustrationItemPlan.planning_status,
+                        CatalogueIllustrationItemPlan.coverage_granularity,
+                        CatalogueIllustrationItemPlan.updated_at,
+                    )
+                    .where(CatalogueIllustrationItemPlan.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueIllustrationItemPlan.id)
+                )
+            ).all()
+        ),
         "catalogue_media": list(
             (
                 await session.execute(
@@ -603,6 +620,14 @@ async def build_merge_preview(
             {"field": "variants", "code": "ambiguous_variant_collision"},
         )
 
+    illustration_plans = relation_rows["illustration_item_plans"]
+    illustration_job_ids = {row[2] for row in illustration_plans if row[2] is not None}
+    if len(illustration_job_ids) > 1:
+        conflicts = (
+            *conflicts,
+            {"field": "illustration_target", "code": "ambiguous_illustration_target"},
+        )
+
     survivor_aliases = {alias.normalized_value for alias in aliases[survivor_item_id]}
     duplicate_aliases = aliases[duplicate_item_id]
     alias_deduplicated = sum(
@@ -640,6 +665,7 @@ async def build_merge_preview(
         ),
         "source_records": len(relation_rows["source_records"]),
         "inbound_tombstones": len(relation_rows["inbound_tombstones"]),
+        "illustration_item_plans": sum(row[1] == duplicate_item_id for row in illustration_plans),
         "catalogue_media": sum(row[1] == duplicate_item_id for row in media_rows),
         "catalogue_media_approved": sum(
             row[1] == duplicate_item_id and row[3] == CatalogueMediaStatus.APPROVED
@@ -686,6 +712,7 @@ async def build_merge_preview(
         "retain_historical_contributions": affected["contributions"],
         "retain_historical_source_records": affected["source_records"],
         "flatten_inbound_tombstones": affected["inbound_tombstones"],
+        "reconcile_illustration_item_plan": affected["illustration_item_plans"],
         "rewire_catalogue_media": affected["catalogue_media"],
         "consolidate_catalogue_media_exact_duplicates": media_checksum_collisions,
         "retain_catalogue_media_rights_records": affected["catalogue_media"],
@@ -806,6 +833,38 @@ async def _merge_catalogue_media(
             row.review_fingerprint = review_fingerprint(row)
 
 
+async def _merge_illustration_item_plans(
+    session: AsyncSession, *, survivor_item_id: UUID, duplicate_item_id: UUID
+) -> None:
+    rows = list(
+        await session.scalars(
+            select(CatalogueIllustrationItemPlan)
+            .where(
+                CatalogueIllustrationItemPlan.catalogue_item_id.in_(
+                    [survivor_item_id, duplicate_item_id]
+                )
+            )
+            .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+            .with_for_update()
+        )
+    )
+    survivor = next((row for row in rows if row.catalogue_item_id == survivor_item_id), None)
+    duplicate = next((row for row in rows if row.catalogue_item_id == duplicate_item_id), None)
+    if duplicate is None:
+        return
+    if survivor is None:
+        duplicate.catalogue_item_id = survivor_item_id
+        return
+    if survivor.illustration_job_id is None and duplicate.illustration_job_id is not None:
+        survivor.illustration_job_id = duplicate.illustration_job_id
+        survivor.planning_status = duplicate.planning_status
+        survivor.coverage_granularity = duplicate.coverage_granularity
+        survivor.source_key = duplicate.source_key
+        survivor.source_record_key = duplicate.source_record_key
+        survivor.unresolved_reason = duplicate.unresolved_reason
+    await session.delete(duplicate)
+
+
 async def execute_catalogue_merge(
     session: AsyncSession,
     *,
@@ -901,6 +960,11 @@ async def execute_catalogue_merge(
             .values(catalogue_item_id=survivor_item_id)
         )
     await _merge_catalogue_media(
+        session,
+        survivor_item_id=survivor_item_id,
+        duplicate_item_id=duplicate_item_id,
+    )
+    await _merge_illustration_item_plans(
         session,
         survivor_item_id=survivor_item_id,
         duplicate_item_id=duplicate_item_id,

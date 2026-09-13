@@ -1,0 +1,1080 @@
+"""Production P3.6B prototype-illustration planning, provenance, and import.
+
+The factory deliberately models only illustration work. Catalogue release identity remains in
+``CatalogueItem`` and publication remains in the P3.6 ``CatalogueMedia`` lifecycle.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import unicodedata
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Literal, cast
+from urllib.parse import urlparse
+from uuid import UUID, uuid5
+
+from PIL import Image
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_media import catalogue_media_keys
+from scale_model_collection.config import Settings
+from scale_model_collection.models import (
+    BackgroundJob,
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
+    CatalogueIllustrationPlanningStatus,
+    CatalogueIllustrationReference,
+    CatalogueIllustrationStatus,
+    CatalogueItem,
+    CatalogueItemSourceLink,
+    CatalogueMedia,
+    CatalogueMediaContentKind,
+    CatalogueMediaRightsBasis,
+    CatalogueMediaStatus,
+    CatalogueSource,
+    JobStatus,
+)
+from scale_model_collection.security import encrypt_job_payload, utcnow
+from scale_model_collection.storage import ObjectStorage
+
+FACTORY_NAMESPACE = UUID("899ae699-334f-42a0-80ed-8aac074a17a7")
+FACTORY_RIGHTS_VERSION = "catalogue-prototype-illustration-v1"
+MAX_ATTEMPTS = 3
+ALLOWED_REFERENCE_LICENCES = frozenset({"public-domain", "cc0", "cc-by"})
+ALLOWED_REFERENCE_HOSTS = frozenset(
+    {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
+)
+
+
+class FactoryError(RuntimeError):
+    """Stable operator-visible factory failure."""
+
+
+class ProductionTarget(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    vehicle_key: str = Field(min_length=1, max_length=120)
+    match: str = Field(min_length=1, max_length=500)
+    granularity: Literal["exact_modification", "base_vehicle", "vehicle_family"]
+
+
+class ProductionEvidencePaths(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    baseline_state: str
+    revision_state: str
+    sanitized_manifest: str
+    generation_template: str
+    reference_qa_version: str
+    candidate_qa_version: str
+    batch_qa_version: str
+
+
+class ProductionManifest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    manifest_version: str
+    planner_version: str
+    identity_manifest: str
+    evidence: ProductionEvidencePaths
+    targets: list[ProductionTarget] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def stable_target_keys(self) -> ProductionManifest:
+        keys = [row.vehicle_key for row in self.targets]
+        if len(keys) != len(set(keys)):
+            raise ValueError("production target keys must be unique")
+        for row in self.targets:
+            re.compile(row.match, re.IGNORECASE)
+        return self
+
+
+@dataclass(frozen=True)
+class FactoryPaths:
+    repository: Path
+    manifest: Path
+    identity_manifest: Path
+    baseline_state: Path
+    revision_state: Path
+    sanitized_manifest: Path
+    baseline_artifacts: Path
+    revision_artifacts: Path
+
+
+@dataclass(frozen=True)
+class PlannedItem:
+    item_id: UUID
+    target_key: str | None
+    status: str
+    granularity: str | None
+    source_key: str | None
+    source_record_key: str | None
+    unresolved_reason: str | None
+
+
+@dataclass(frozen=True)
+class PlanResult:
+    scanned: int
+    target_items: int
+    unresolved_items: int
+    unique_targets: int
+    created_jobs: int
+    created_item_plans: int
+    changed_item_plans: int
+    dry_run: bool
+
+
+@dataclass(frozen=True)
+class ImportResult:
+    jobs: int
+    references: int
+    selected_references: int
+    attempts: int
+    media_candidates: int
+    already_present: int
+    dry_run: bool
+
+
+@dataclass(frozen=True)
+class ReconcileResult:
+    inspected: int
+    changed: int
+    dry_run: bool
+
+
+def deterministic_id(kind: str, key: str) -> UUID:
+    return uuid5(FACTORY_NAMESPACE, f"{kind}:{key}")
+
+
+def load_factory(repository: Path, manifest_path: Path) -> tuple[ProductionManifest, FactoryPaths]:
+    manifest = ProductionManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+    reference_root = manifest_path.parent
+    baseline_state = repository / manifest.evidence.baseline_state
+    revision_state = repository / manifest.evidence.revision_state
+    paths = FactoryPaths(
+        repository=repository,
+        manifest=manifest_path,
+        identity_manifest=reference_root / manifest.identity_manifest,
+        baseline_state=baseline_state,
+        revision_state=revision_state,
+        sanitized_manifest=repository / manifest.evidence.sanitized_manifest,
+        baseline_artifacts=baseline_state.parent,
+        revision_artifacts=revision_state.parent,
+    )
+    if not paths.identity_manifest.is_file():
+        raise FactoryError(
+            f"production identity manifest is unavailable: {paths.identity_manifest.name}"
+        )
+    return manifest, paths
+
+
+def _identity_specs(paths: FactoryPaths) -> dict[str, dict[str, object]]:
+    value = cast(dict[str, Any], json.loads(paths.identity_manifest.read_text(encoding="utf-8")))
+    return {str(row["key"]): cast(dict[str, object], row) for row in value["vehicles"]}
+
+
+def _state(path: Path) -> dict[str, dict[str, object]]:
+    value = cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
+    return {str(row["vehicle_key"]): cast(dict[str, object], row) for row in value["vehicles"]}
+
+
+def _compact_reference(value: Mapping[str, object]) -> dict[str, object]:
+    licence = cast(dict[str, object], value["licence"])
+    return {
+        "source_system": value["source_system"],
+        "source_page_url": value["source_page_url"],
+        "original_file_url": value["original_file_url"],
+        "retrieval_url": value.get("retrieval_url"),
+        "creator": value.get("creator"),
+        "licence": {
+            "identifier": licence["identifier"],
+            "name": licence["name"],
+            "url": licence["url"],
+            "author": licence.get("author"),
+            "attribution_text": licence.get("attribution_text"),
+        },
+        "retrieved_at": value["retrieved_at"],
+        "width": value["width"],
+        "height": value["height"],
+        "mime_type": value["mime_type"],
+        "checksum": value["checksum"],
+        "matching_confidence": value.get("matching_confidence"),
+    }
+
+
+def sanitized_closed_evidence(
+    manifest: ProductionManifest, paths: FactoryPaths
+) -> dict[str, object]:
+    """Remove downloaded bytes and bulky source payloads from the closed-run evidence."""
+
+    identities = _identity_specs(paths)
+    baseline = _state(paths.baseline_state)
+    revision = _state(paths.revision_state)
+    revision_root = cast(
+        dict[str, object], json.loads(paths.revision_state.read_text(encoding="utf-8"))
+    )
+    targets: list[dict[str, object]] = []
+    for target in manifest.targets:
+        packet, references, attempts, selected, root_selector = _evidence_for_target(
+            target.vehicle_key, baseline, revision
+        )
+        selected_checksums = {
+            str(row.get("checksum"))
+            for row in cast(list[dict[str, object]], packet.get("selected_references", []))
+        }
+        assessments = {
+            str(row.get("candidate_checksum")): row
+            for row in cast(list[dict[str, object]], packet.get("reference_assessments", []))
+        }
+        compact_packet = dict(packet)
+        compact_packet["selected_references"] = [
+            _compact_reference(row)
+            for row in cast(list[dict[str, object]], packet.get("selected_references", []))
+        ]
+        targets.append(
+            {
+                "vehicle_key": target.vehicle_key,
+                "identity": identities[target.vehicle_key],
+                "granularity": target.granularity,
+                "generation_packet": compact_packet,
+                "discovery_counts": revision[target.vehicle_key].get("discovery_counts", {}),
+                "warnings": revision[target.vehicle_key].get("warnings", []),
+                "references": [
+                    {
+                        **_compact_reference(row),
+                        "selected": str(row.get("checksum")) in selected_checksums,
+                        "visual_qa": assessments.get(str(row.get("checksum"))),
+                    }
+                    for row in references
+                    if str(row.get("checksum")) in selected_checksums
+                ],
+                "attempts": attempts,
+                "selected_attempt": selected,
+                "artifact_root": str(root_selector),
+            }
+        )
+    return {
+        "evidence_version": "p3.6b-production-evidence-1",
+        "source_manifest_version": manifest.manifest_version,
+        "generation_template": manifest.evidence.generation_template,
+        "batch_qa": revision_root.get("batch_consistency"),
+        "targets": targets,
+    }
+
+
+def _sanitized_document(paths: FactoryPaths) -> dict[str, object]:
+    if not paths.sanitized_manifest.is_file():
+        raise FactoryError(
+            f"sanitized production evidence is unavailable: {paths.sanitized_manifest.name}"
+        )
+    return cast(
+        dict[str, object],
+        json.loads(paths.sanitized_manifest.read_text(encoding="utf-8")),
+    )
+
+
+def _sanitized_targets(paths: FactoryPaths) -> dict[str, dict[str, object]]:
+    value = _sanitized_document(paths)
+    return {str(row["vehicle_key"]): row for row in cast(list[dict[str, object]], value["targets"])}
+
+
+def normalize_for_planning(value: str) -> str:
+    normalized = unicodedata.normalize("NFKC", value).casefold().replace("ё", "е")
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def resolve_target(
+    name: str, prototype_model: str | None, targets: Sequence[ProductionTarget]
+) -> str | None:
+    """Return a target only when exactly one curated rule matches the Catalogue facts."""
+
+    candidate = normalize_for_planning(" ".join(filter(None, [name, prototype_model])))
+    matches = [row.vehicle_key for row in targets if re.search(row.match, candidate, re.IGNORECASE)]
+    return matches[0] if len(matches) == 1 else None
+
+
+def validate_reference_licence(
+    identifier: str, attribution_text: str | None, licence_url: str | None = None
+) -> None:
+    if identifier not in ALLOWED_REFERENCE_LICENCES:
+        raise FactoryError(f"reference licence is not production-eligible: {identifier}")
+    if identifier == "cc-by" and not (attribution_text or "").strip():
+        raise FactoryError("CC BY reference is missing attribution")
+    if licence_url is not None and not licence_url.startswith(("https://", "http://")):
+        raise FactoryError("reference licence URL is missing or invalid")
+
+
+def validate_reference_url(value: object) -> str:
+    url = str(value or "")
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_REFERENCE_HOSTS:
+        raise FactoryError("reference URL is outside the production HTTPS host allowlist")
+    return url
+
+
+def clean_credit(value: object, *, fallback: str, maximum_length: int) -> str:
+    """Keep human credit text while removing Commons template CSS leakage."""
+
+    credit = html.unescape(str(value or ""))
+    if ".mw-parser-output" in credit and "}}" in credit:
+        credit = credit.rsplit("}}", maxsplit=1)[1]
+    credit = re.sub(r"<[^>]+>", " ", credit)
+    credit = re.sub(r"\s+", " ", credit).strip() or fallback
+    if len(credit) > maximum_length:
+        return fallback
+    return credit
+
+
+def _evidence_for_target(
+    vehicle_key: str,
+    baseline: Mapping[str, dict[str, object]],
+    revision: Mapping[str, dict[str, object]],
+) -> tuple[dict[str, object], list[dict[str, object]], list[dict[str, object]], int | None, Path]:
+    base = baseline[vehicle_key]
+    revised = revision[vehicle_key]
+    packet = cast(dict[str, object] | None, revised.get("packet_v2"))
+    if packet is None:
+        raise FactoryError(f"{vehicle_key} has no production V2 packet")
+    revised_attempts = cast(list[dict[str, object]], revised.get("attempts", []))
+    base_attempts = cast(list[dict[str, object]], base.get("attempts", []))
+    if revised_attempts:
+        attempts = revised_attempts
+        selected = cast(int | None, revised.get("selected_attempt"))
+        root_selector = Path("r1")
+    else:
+        attempts = base_attempts
+        selected = cast(int | None, base.get("selected_attempt"))
+        root_selector = Path("baseline")
+    references = [
+        cast(dict[str, object], row["candidate"])
+        for row in cast(list[dict[str, object]], revised.get("reference_candidates", []))
+    ]
+    if not references:
+        references = cast(list[dict[str, object]], base.get("references", []))
+    return packet, references, attempts, selected, root_selector
+
+
+async def _source_refs(session: AsyncSession) -> dict[UUID, tuple[str, str]]:
+    rows = (
+        await session.execute(
+            select(
+                CatalogueItemSourceLink.catalogue_item_id,
+                CatalogueSource.source_key,
+                CatalogueItemSourceLink.source_record_key,
+            )
+            .join(CatalogueSource, CatalogueSource.id == CatalogueItemSourceLink.source_id)
+            .order_by(
+                CatalogueItemSourceLink.catalogue_item_id,
+                CatalogueSource.source_key,
+                CatalogueItemSourceLink.source_record_key,
+            )
+        )
+    ).all()
+    result: dict[UUID, tuple[str, str]] = {}
+    for item_id, source_key, source_record_key in rows:
+        result.setdefault(item_id, (source_key, source_record_key))
+    return result
+
+
+async def build_plan(
+    session: AsyncSession,
+    manifest: ProductionManifest,
+    paths: FactoryPaths,
+    *,
+    apply: bool,
+) -> PlanResult:
+    evidence_document = _sanitized_document(paths)
+    evidence = {
+        str(row["vehicle_key"]): row
+        for row in cast(list[dict[str, object]], evidence_document["targets"])
+    }
+    batch_qa = cast(dict[str, object] | None, evidence_document.get("batch_qa"))
+    identities = {key: cast(dict[str, object], row["identity"]) for key, row in evidence.items()}
+    target_by_key = {row.vehicle_key: row for row in manifest.targets}
+    if set(target_by_key) != set(identities):
+        raise FactoryError("production and identity manifests have different target sets")
+    source_refs = await _source_refs(session)
+    items = list(
+        await session.scalars(
+            select(CatalogueItem)
+            .where(CatalogueItem.merged_into_id.is_(None))
+            .order_by(CatalogueItem.id)
+        )
+    )
+    planned: list[PlannedItem] = []
+    for item in items:
+        target_key = resolve_target(item.name, item.prototype_model, manifest.targets)
+        source_ref = source_refs.get(item.id)
+        target = target_by_key.get(target_key or "")
+        planned.append(
+            PlannedItem(
+                item_id=item.id,
+                target_key=target_key,
+                status=(
+                    CatalogueIllustrationPlanningStatus.TARGETED
+                    if target_key
+                    else CatalogueIllustrationPlanningStatus.IDENTITY_REVIEW_REQUIRED
+                ),
+                granularity=target.granularity if target else None,
+                source_key=source_ref[0] if source_ref else None,
+                source_record_key=source_ref[1] if source_ref else None,
+                unresolved_reason=None
+                if target_key
+                else "identity_not_in_curated_production_manifest",
+            )
+        )
+    target_keys = sorted({row.target_key for row in planned if row.target_key})
+    existing_jobs = {
+        row.prototype_key: row
+        for row in await session.scalars(
+            select(CatalogueIllustrationJob).where(
+                CatalogueIllustrationJob.prototype_key.in_(target_keys)
+            )
+        )
+    }
+    existing_plans = {
+        row.catalogue_item_id: row
+        for row in await session.scalars(select(CatalogueIllustrationItemPlan))
+    }
+    created_jobs = 0
+    created_plans = 0
+    changed_plans = 0
+    jobs = dict(existing_jobs)
+    for key in target_keys:
+        target = target_by_key[key]
+        identity = identities[key]
+        evidence_row = evidence[key]
+        packet = cast(dict[str, object], evidence_row["generation_packet"])
+        attempts = cast(list[dict[str, object]], evidence_row["attempts"])
+        selected = cast(int | None, evidence_row.get("selected_attempt"))
+        status = (
+            CatalogueIllustrationStatus.GENERATION_READY
+            if selected is not None and attempts
+            else CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+        )
+        diagnostics = {
+            "source": "closed-p3.6a-r1",
+            "identity_resolved": True,
+            "commons_exact_complete": True,
+            "commons_aliases_complete": True,
+            "commons_category_complete": True,
+            "primary_page_verification": True,
+            "openverse_supplementary": True,
+            "counts": evidence_row.get("discovery_counts", {}),
+            "warnings": evidence_row.get("warnings", []),
+        }
+        search_plan = {
+            "qid": identity.get("qid"),
+            "commons_category": identity.get("commons_category"),
+            "aliases": identity.get("aliases", []),
+            "canonical_name": identity["canonical_name"],
+        }
+        row = jobs.get(key)
+        if row is None:
+            row = CatalogueIllustrationJob(
+                id=deterministic_id("job", key),
+                prototype_key=key,
+                canonical_name=str(identity["canonical_name"]),
+                normalized_identity=normalize_catalogue_name(
+                    str(identity["canonical_name"]), maximum_length=300
+                )[1],
+                identity_confidence=str(identity["resolution_confidence"]),
+                target_granularity=target.granularity,
+                status=status,
+                manifest_version=manifest.manifest_version,
+                planner_version=manifest.planner_version,
+                search_plan_json=search_plan,
+                discovery_diagnostics_json=diagnostics,
+                generation_packet_json=packet,
+                batch_qa_json=batch_qa,
+                selected_attempt_number=selected,
+            )
+            jobs[key] = row
+            created_jobs += 1
+            if apply:
+                session.add(row)
+        elif apply:
+            # Batch QA is immutable closed-run provenance and can be repaired without
+            # rewinding a moderation/publication state.
+            row.batch_qa_json = batch_qa
+            if row.status not in {
+                CatalogueIllustrationStatus.PUBLISHED,
+                CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+                CatalogueIllustrationStatus.REJECTED,
+            }:
+                row.manifest_version = manifest.manifest_version
+                row.planner_version = manifest.planner_version
+                row.search_plan_json = search_plan
+                row.discovery_diagnostics_json = diagnostics
+                row.generation_packet_json = packet
+                row.selected_attempt_number = selected
+                row.status = status
+    if apply:
+        await session.flush()
+    for candidate in planned:
+        current = existing_plans.get(candidate.item_id)
+        job = jobs.get(candidate.target_key or "")
+        values = (
+            job.id if job else None,
+            candidate.status,
+            candidate.granularity,
+            candidate.source_key,
+            candidate.source_record_key,
+            manifest.planner_version,
+            candidate.unresolved_reason,
+        )
+        if current is None:
+            created_plans += 1
+            if apply:
+                session.add(
+                    CatalogueIllustrationItemPlan(
+                        id=deterministic_id("item-plan", str(candidate.item_id)),
+                        catalogue_item_id=candidate.item_id,
+                        original_catalogue_item_id=candidate.item_id,
+                        illustration_job_id=values[0],
+                        planning_status=values[1],
+                        coverage_granularity=values[2],
+                        source_key=values[3],
+                        source_record_key=values[4],
+                        planner_version=values[5],
+                        unresolved_reason=values[6],
+                    )
+                )
+        else:
+            old = (
+                current.illustration_job_id,
+                current.planning_status,
+                current.coverage_granularity,
+                current.source_key,
+                current.source_record_key,
+                current.planner_version,
+                current.unresolved_reason,
+            )
+            if old != values:
+                changed_plans += 1
+                if apply:
+                    (
+                        current.illustration_job_id,
+                        current.planning_status,
+                        current.coverage_granularity,
+                        current.source_key,
+                        current.source_record_key,
+                        current.planner_version,
+                        current.unresolved_reason,
+                    ) = values
+    if apply:
+        await session.flush()
+    return PlanResult(
+        scanned=len(items),
+        target_items=sum(row.target_key is not None for row in planned),
+        unresolved_items=sum(row.target_key is None for row in planned),
+        unique_targets=len(target_keys),
+        created_jobs=created_jobs,
+        created_item_plans=created_plans,
+        changed_item_plans=changed_plans,
+        dry_run=not apply,
+    )
+
+
+def _reference_rows(
+    packet: Mapping[str, object], references: Sequence[dict[str, object]]
+) -> list[tuple[dict[str, object], bool, dict[str, object] | None]]:
+    selected = {
+        str(row.get("checksum"))
+        for row in cast(list[dict[str, object]], packet.get("selected_references", []))
+    }
+    assessments = {
+        str(row.get("candidate_checksum")): row
+        for row in cast(list[dict[str, object]], packet.get("reference_assessments", []))
+    }
+    return [
+        (row, str(row.get("checksum")) in selected, assessments.get(str(row.get("checksum"))))
+        for row in references
+    ]
+
+
+def _attempt_path(
+    paths: FactoryPaths, root_selector: Path, vehicle_key: str, attempt: Mapping[str, object]
+) -> Path:
+    relative = Path(str(attempt["candidate_path"]))
+    root = paths.revision_artifacts if root_selector == Path("r1") else paths.baseline_artifacts
+    path = (root / relative).resolve()
+    if root.resolve() not in path.parents or not path.is_file():
+        raise FactoryError(f"candidate path is unavailable or outside artifacts: {vehicle_key}")
+    return path
+
+
+def _candidate_metadata(path: Path) -> tuple[bytes, int, int, int, str]:
+    body = path.read_bytes()
+    with Image.open(path) as image:
+        image.load()
+        if image.format != "PNG":
+            raise FactoryError("production candidate must be PNG")
+        width, height = image.size
+    return hashlib.sha256(body).digest(), len(body), width, height, "image/png"
+
+
+async def import_closed_experiment(
+    session: AsyncSession,
+    storage: ObjectStorage,
+    settings: Settings,
+    manifest: ProductionManifest,
+    paths: FactoryPaths,
+    *,
+    submitter_user_id: UUID,
+    apply: bool,
+) -> ImportResult:
+    """Import accepted P3.6A/R1 evidence as moderated production candidates, idempotently."""
+
+    for path in (paths.baseline_state, paths.revision_state):
+        if not path.is_file():
+            raise FactoryError(f"required P3.6A evidence is unavailable: {path.name}")
+    baseline = _state(paths.baseline_state)
+    revision = _state(paths.revision_state)
+    jobs = list(
+        await session.scalars(
+            select(CatalogueIllustrationJob)
+            .where(CatalogueIllustrationJob.selected_attempt_number.is_not(None))
+            .order_by(CatalogueIllustrationJob.prototype_key)
+        )
+    )
+    plan_rows = (
+        await session.execute(
+            select(
+                CatalogueIllustrationItemPlan.illustration_job_id,
+                CatalogueIllustrationItemPlan.catalogue_item_id,
+            )
+            .where(CatalogueIllustrationItemPlan.illustration_job_id.is_not(None))
+            .order_by(
+                CatalogueIllustrationItemPlan.illustration_job_id,
+                CatalogueIllustrationItemPlan.catalogue_item_id,
+            )
+        )
+    ).all()
+    representative: dict[UUID, UUID] = {}
+    for job_id, item_id in plan_rows:
+        representative.setdefault(job_id, item_id)
+    existing_refs = set(await session.scalars(select(CatalogueIllustrationReference.id)))
+    existing_attempts = set(await session.scalars(select(CatalogueIllustrationAttempt.id)))
+    existing_media = set(await session.scalars(select(CatalogueMedia.id)))
+    reference_count = selected_reference_count = attempt_count = media_count = already = 0
+    for job in jobs:
+        target = next(row for row in manifest.targets if row.vehicle_key == job.prototype_key)
+        packet, references, attempts, selected, root_selector = _evidence_for_target(
+            job.prototype_key, baseline, revision
+        )
+        for ordinal, (reference, is_selected, visual_qa) in enumerate(
+            _reference_rows(packet, references), start=1
+        ):
+            checksum_text = str(reference.get("checksum", ""))
+            if not re.fullmatch(r"[a-f0-9]{64}", checksum_text):
+                continue
+            licence = cast(dict[str, object], reference["licence"])
+            identifier = str(licence["identifier"])
+            creator = clean_credit(
+                reference.get("creator") or licence.get("author"),
+                fallback="Creator identified on source page",
+                maximum_length=500,
+            )
+            attribution = clean_credit(
+                licence.get("attribution_text"),
+                fallback=creator,
+                maximum_length=1000,
+            )
+            licence_url = cast(str | None, licence.get("url"))
+            validate_reference_licence(identifier, attribution, licence_url)
+            if licence_url is None:
+                raise FactoryError("reference licence URL is missing")
+            source_page_url = validate_reference_url(reference.get("source_page_url"))
+            original_file_url = validate_reference_url(reference.get("original_file_url"))
+            retrieval_url = (
+                validate_reference_url(reference.get("retrieval_url"))
+                if reference.get("retrieval_url")
+                else None
+            )
+            row_id = deterministic_id("reference", f"{job.prototype_key}:{checksum_text}")
+            if row_id in existing_refs:
+                already += 1
+                continue
+            reference_count += 1
+            selected_reference_count += int(is_selected)
+            if apply:
+                session.add(
+                    CatalogueIllustrationReference(
+                        id=row_id,
+                        illustration_job_id=job.id,
+                        ordinal=ordinal,
+                        selected=is_selected,
+                        source_system=str(reference["source_system"]),
+                        source_page_url=source_page_url,
+                        original_file_url=original_file_url,
+                        retrieval_url=retrieval_url,
+                        creator=creator,
+                        licence_identifier=identifier,
+                        licence_name=str(licence["name"]),
+                        licence_url=licence_url,
+                        attribution_text=attribution,
+                        attribution_required=identifier == "cc-by",
+                        retrieved_at=datetime.fromisoformat(str(reference["retrieved_at"])),
+                        reference_checksum=bytes.fromhex(checksum_text),
+                        width=int(cast(int, reference["width"])),
+                        height=int(cast(int, reference["height"])),
+                        mime_type=str(reference["mime_type"]),
+                        reference_granularity=target.granularity,
+                        primary_verified=True,
+                        visual_qa_json=visual_qa,
+                        selection_reason=(
+                            "Selected by the closed P3.6A-R1 ranked visual-reference gate"
+                            if is_selected
+                            else None
+                        ),
+                    )
+                )
+        for attempt in attempts:
+            attempt_number = int(cast(int, attempt["attempt"]))
+            if not 1 <= attempt_number <= MAX_ATTEMPTS:
+                raise FactoryError("closed experiment exceeds production retry bound")
+            row_id = deterministic_id("attempt", f"{job.prototype_key}:{attempt_number}")
+            if row_id in existing_attempts:
+                already += 1
+                continue
+            path = _attempt_path(paths, root_selector, job.prototype_key, attempt)
+            checksum, byte_size, width, height, mime_type = _candidate_metadata(path)
+            qa = cast(dict[str, object] | None, attempt.get("qa"))
+            recommendation = str((qa or {}).get("recommendation", "review"))
+            if recommendation not in {"pass", "review", "fail"}:
+                raise FactoryError("candidate QA recommendation is invalid")
+            candidate_key = (
+                f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
+            )
+            selected_attempt = attempt_number == selected
+            media_id = deterministic_id("media", job.prototype_key) if selected_attempt else None
+            attempt_count += 1
+            attempt_row: CatalogueIllustrationAttempt | None = None
+            if apply:
+                await storage.put_path(key=candidate_key, path=path, content_type=mime_type)
+                attempt_row = CatalogueIllustrationAttempt(
+                    id=row_id,
+                    illustration_job_id=job.id,
+                    attempt_number=attempt_number,
+                    provider=str(attempt["provider"]),
+                    model=str(attempt["model"]),
+                    template_version=str(attempt["template_version"]),
+                    candidate_storage_key=candidate_key,
+                    candidate_checksum=checksum,
+                    byte_size=byte_size,
+                    width=width,
+                    height=height,
+                    mime_type=mime_type,
+                    correction_instructions_json=cast(
+                        list[object], attempt.get("correction_instructions", [])
+                    ),
+                    candidate_qa_json=qa or {"recommendation": "review"},
+                    qa_recommendation=recommendation,
+                    catalogue_media_id=(media_id if media_id in existing_media else None),
+                )
+                session.add(attempt_row)
+            if not selected_attempt or media_id in existing_media:
+                if selected_attempt and media_id in existing_media:
+                    already += 1
+                continue
+            if media_id is None:
+                raise FactoryError("selected attempt has no deterministic media identity")
+            item_id = representative.get(job.id)
+            if item_id is None:
+                raise FactoryError(f"{job.prototype_key} has no Catalogue item mapping")
+            media_count += 1
+            if apply:
+                quarantine_key, _original, _derivatives = catalogue_media_keys(
+                    media_id, submitter_user_id
+                )
+                await storage.put_path(key=quarantine_key, path=path, content_type=mime_type)
+                now = utcnow()
+                media = CatalogueMedia(
+                    id=media_id,
+                    catalogue_item_id=item_id,
+                    original_target_catalogue_item_id=item_id,
+                    submitter_user_id=submitter_user_id,
+                    quarantine_storage_key=quarantine_key,
+                    original_filename=f"{job.prototype_key}.png",
+                    declared_media_type=mime_type,
+                    processing_status=CatalogueMediaStatus.QUARANTINED,
+                    media_type="general",
+                    content_kind=CatalogueMediaContentKind.PROTOTYPE_ILLUSTRATION,
+                    prototype_granularity=job.target_granularity,
+                    caption=f"Prototype illustration — {job.canonical_name}",
+                    rights_basis=CatalogueMediaRightsBasis.GENERATED,
+                    rights_declaration_version=FACTORY_RIGHTS_VERSION,
+                    rights_declared_at=now,
+                    rights_confirmed=True,
+                    evidence_note=(
+                        "Generated candidate; reference rights and QA are retained in the "
+                        "P3.6B illustration evidence records. Publication requires moderation."
+                    ),
+                    attribution_required=False,
+                    sort_order=0,
+                    is_primary=False,
+                    upload_expires_at=now + timedelta(days=3650),
+                )
+                session.add(media)
+                background_id = deterministic_id("background-job", job.prototype_key)
+                session.add(
+                    BackgroundJob(
+                        id=background_id,
+                        kind="process_catalogue_media",
+                        payload_encrypted=encrypt_job_payload(
+                            {
+                                "catalogue_media_id": str(media_id),
+                                "submitter_user_id": str(submitter_user_id),
+                            },
+                            job_id=str(background_id),
+                            settings=settings,
+                        ),
+                        idempotency_key=f"catalogue-illustration-process:{job.prototype_key}",
+                        status=JobStatus.QUEUED,
+                        attempts=0,
+                        max_attempts=settings.worker_max_attempts,
+                        run_after=now,
+                    )
+                )
+                # The attempt-to-media FK has no ORM relationship to establish insert
+                # ordering. Flush the new media first, then attach the selected attempt.
+                await session.flush([media])
+                if attempt_row is None:
+                    raise FactoryError("selected attempt was not prepared for import")
+                attempt_row.catalogue_media_id = media_id
+                job.status = CatalogueIllustrationStatus.QUEUED
+    if apply:
+        await session.flush()
+    return ImportResult(
+        jobs=len(jobs),
+        references=reference_count,
+        selected_references=selected_reference_count,
+        attempts=attempt_count,
+        media_candidates=media_count,
+        already_present=already,
+        dry_run=not apply,
+    )
+
+
+async def sync_illustration_moderation(
+    session: AsyncSession,
+    media: CatalogueMedia,
+    *,
+    reviewer_user_id: UUID,
+    decision: Literal[
+        "approved", "rejected", "regenerate", "identity_review", "reference_review", "missing"
+    ],
+    reason: str,
+) -> None:
+    attempt = await session.scalar(
+        select(CatalogueIllustrationAttempt).where(
+            CatalogueIllustrationAttempt.catalogue_media_id == media.id
+        )
+    )
+    if attempt is None:
+        return
+    job = await session.get(CatalogueIllustrationJob, attempt.illustration_job_id)
+    if job is None:
+        raise FactoryError("illustration attempt has no job")
+    states = {
+        "approved": CatalogueIllustrationStatus.PUBLISHED,
+        "rejected": CatalogueIllustrationStatus.REJECTED,
+        "regenerate": CatalogueIllustrationStatus.RETRY_QUEUED,
+        "identity_review": CatalogueIllustrationStatus.IDENTITY_REVIEW_REQUIRED,
+        "reference_review": CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED,
+        "missing": CatalogueIllustrationStatus.NO_LAWFUL_REFERENCE,
+    }
+    job.status = states[decision]
+    job.reviewer_user_id = reviewer_user_id
+    job.reviewed_at = utcnow()
+    job.review_reason = reason.strip()
+    planning_status = (
+        CatalogueIllustrationPlanningStatus.COVERED
+        if decision == "approved"
+        else CatalogueIllustrationPlanningStatus.TARGETED
+    )
+    for row in await session.scalars(
+        select(CatalogueIllustrationItemPlan).where(
+            CatalogueIllustrationItemPlan.illustration_job_id == job.id
+        )
+    ):
+        row.planning_status = planning_status
+
+
+async def reconcile_processing_states(session: AsyncSession, *, apply: bool) -> ReconcileResult:
+    """Recover durable factory state after media-worker or deployment interruption."""
+
+    rows = (
+        await session.execute(
+            select(CatalogueIllustrationJob, CatalogueMedia.processing_status)
+            .join(
+                CatalogueIllustrationAttempt,
+                CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id,
+            )
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
+            )
+            .where(CatalogueIllustrationAttempt.catalogue_media_id.is_not(None))
+        )
+    ).all()
+    desired = {
+        CatalogueMediaStatus.QUARANTINED: CatalogueIllustrationStatus.QUEUED,
+        CatalogueMediaStatus.PROCESSING: CatalogueIllustrationStatus.QUEUED,
+        CatalogueMediaStatus.PENDING_REVIEW: CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+        CatalogueMediaStatus.DUPLICATE: CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+        CatalogueMediaStatus.APPROVED: CatalogueIllustrationStatus.PUBLISHED,
+        CatalogueMediaStatus.REJECTED: CatalogueIllustrationStatus.REJECTED,
+        CatalogueMediaStatus.FAILED: CatalogueIllustrationStatus.QA_FAILED,
+    }
+    changed = 0
+    for job, media_status in rows:
+        target = desired.get(media_status)
+        if target is not None and job.status != target:
+            changed += 1
+            if apply:
+                job.status = target
+    if apply:
+        await session.flush()
+    return ReconcileResult(inspected=len(rows), changed=changed, dry_run=not apply)
+
+
+async def metrics(session: AsyncSession) -> dict[str, object]:
+    job_rows = list(await session.scalars(select(CatalogueIllustrationJob)))
+    reference_rows = list(await session.scalars(select(CatalogueIllustrationReference)))
+    attempt_rows = list(await session.scalars(select(CatalogueIllustrationAttempt)))
+    scanned = int(
+        await session.scalar(select(func.count()).select_from(CatalogueIllustrationItemPlan)) or 0
+    )
+    plans: dict[str, int] = {
+        key: int(count)
+        for key, count in (
+            await session.execute(
+                select(
+                    CatalogueIllustrationItemPlan.planning_status,
+                    func.count(),
+                ).group_by(CatalogueIllustrationItemPlan.planning_status)
+            )
+        ).all()
+    }
+    jobs: dict[str, int] = {
+        key: int(count)
+        for key, count in (
+            await session.execute(
+                select(CatalogueIllustrationJob.status, func.count()).group_by(
+                    CatalogueIllustrationJob.status
+                )
+            )
+        ).all()
+    }
+    granularities: dict[str, int] = {
+        key: int(count)
+        for key, count in (
+            await session.execute(
+                select(CatalogueIllustrationJob.target_granularity, func.count()).group_by(
+                    CatalogueIllustrationJob.target_granularity
+                )
+            )
+        ).all()
+    }
+    media: dict[str, int] = {
+        key: int(count)
+        for key, count in (
+            await session.execute(
+                select(CatalogueMedia.processing_status, func.count())
+                .where(
+                    CatalogueMedia.content_kind == CatalogueMediaContentKind.PROTOTYPE_ILLUSTRATION
+                )
+                .group_by(CatalogueMedia.processing_status)
+            )
+        ).all()
+    }
+    attempts = len(attempt_rows)
+    references = len(reference_rows)
+    selected_references = sum(row.selected for row in reference_rows)
+    generated_jobs = {row.illustration_job_id for row in attempt_rows}
+    first_passes = sum(
+        row.attempt_number == 1 and row.qa_recommendation == "pass" for row in attempt_rows
+    )
+    selected_attempts = {(row.illustration_job_id, row.attempt_number): row for row in attempt_rows}
+    final_passes = sum(
+        (selected := selected_attempts.get((row.id, row.selected_attempt_number or 0))) is not None
+        and selected.qa_recommendation == "pass"
+        for row in job_rows
+    )
+    licence_counts: dict[str, int] = {}
+    for row in reference_rows:
+        if row.selected:
+            licence_counts[row.licence_identifier] = (
+                licence_counts.get(row.licence_identifier, 0) + 1
+            )
+    primary_verified = sum(
+        int(
+            cast(
+                int,
+                cast(dict[str, object], row.discovery_diagnostics_json.get("counts", {})).get(
+                    "primary_verified_candidates", 0
+                ),
+            )
+        )
+        for row in job_rows
+    )
+    covered = plans.get(CatalogueIllustrationPlanningStatus.COVERED, 0)
+    return {
+        "catalogue_items_scanned": scanned,
+        "item_plan_states": dict(plans),
+        "unique_prototype_targets": sum(jobs.values()),
+        "job_states": dict(jobs),
+        "target_granularities": dict(granularities),
+        "references": references,
+        "selected_references": selected_references,
+        "selected_reference_licences": licence_counts,
+        "primary_verified_candidates": primary_verified,
+        "lawful_reference_coverage_percent": (
+            round(
+                100
+                * len({row.illustration_job_id for row in reference_rows if row.selected})
+                / len(job_rows),
+                2,
+            )
+            if job_rows
+            else 0.0
+        ),
+        "reference_qa_rejections": references - selected_references,
+        "generated_unique_prototypes": len(generated_jobs),
+        "generation_attempts": attempts,
+        "first_attempt_qa_passes": first_passes,
+        "first_attempt_qa_pass_percent": (
+            round(100 * first_passes / len(generated_jobs), 2) if generated_jobs else 0.0
+        ),
+        "retry_count": attempts - len(generated_jobs),
+        "average_retries": (
+            round((attempts - len(generated_jobs)) / len(generated_jobs), 2)
+            if generated_jobs
+            else 0.0
+        ),
+        "final_qa_passes": final_passes,
+        "final_qa_pass_percent": (
+            round(100 * final_passes / len(generated_jobs), 2) if generated_jobs else 0.0
+        ),
+        "media_states": dict(media),
+        "published_catalogue_items_covered": covered,
+        "visual_coverage_percent": round(100 * covered / scanned, 2) if scanned else 0.0,
+        "average_catalogue_items_per_published_illustration": (
+            round(covered / media[CatalogueMediaStatus.APPROVED], 2)
+            if media.get(CatalogueMediaStatus.APPROVED, 0)
+            else None
+        ),
+        "human_seconds_per_approved_asset": None,
+    }

@@ -7,7 +7,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 from sqlalchemy import func, select, text
 from tests.destructive_safety import isolated_database_url
 
@@ -16,10 +16,13 @@ from scale_model_collection.catalogue_illustration_factory import (
     FactoryPaths,
     build_plan,
     import_closed_experiment,
+    import_generated_candidate,
     load_factory,
+    metrics,
     reconcile_processing_states,
     sync_illustration_moderation,
 )
+from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -27,6 +30,7 @@ from scale_model_collection.models import (
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
+    CatalogueIllustrationReference,
     CatalogueMedia,
     CatalogueMediaDerivative,
     CatalogueMediaStatus,
@@ -261,6 +265,52 @@ async def test_planner_is_idempotent_and_one_prototype_can_cover_multiple_releas
 
 
 @pytest.mark.integration
+async def test_planner_supersedes_only_unselected_planned_targets_removed_by_resolution() -> None:
+    database = Database(isolated_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE catalogue_illustration_jobs, catalogue_media, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    manifest, paths = load_factory(REPOSITORY, MANIFEST)
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        maker = await mutation.create_manufacturer("Supersession maker")
+        await mutation.create_item(manufacturer_id=maker.id, name="ВАЗ-2101")
+        stale = CatalogueIllustrationJob(
+            prototype_key="resolved:obsolete:0000000000",
+            canonical_name="Obsolete",
+            normalized_identity="obsolete",
+            identity_confidence="high",
+            target_granularity="exact_modification",
+            status="planned",
+            manifest_version="old",
+            planner_version="old",
+            search_plan_json={},
+            discovery_diagnostics_json={},
+        )
+        restored = CatalogueIllustrationJob(
+            prototype_key="vaz-2101",
+            canonical_name="ВАЗ-2101",
+            normalized_identity="ваз 2101",
+            identity_confidence="exact",
+            target_granularity="exact_modification",
+            status="superseded",
+            manifest_version="old",
+            planner_version="old",
+            search_plan_json={},
+            discovery_diagnostics_json={},
+        )
+        session.add_all([stale, restored])
+        await build_plan(session, manifest, paths, apply=True)
+        assert stale.status == "superseded"
+        assert restored.status == "generation_ready"
+    await database.dispose()
+
+
+@pytest.mark.integration
 async def test_closed_experiment_import_flushes_media_before_attempt_and_is_idempotent(
     settings: Settings, tmp_path: Path
 ) -> None:
@@ -349,4 +399,143 @@ async def test_closed_experiment_import_flushes_media_before_attempt_and_is_idem
         job = await session.get(CatalogueIllustrationJob, selected.illustration_job_id)
         assert job is not None
         assert job.status == "needs_human_review"
+    await database.dispose()
+
+
+@pytest.mark.integration
+async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
+    settings: Settings, tmp_path: Path
+) -> None:
+    database = Database(isolated_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE background_jobs, catalogue_illustration_jobs, catalogue_media, users, "
+                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    manifest, paths = load_factory(REPOSITORY, MANIFEST)
+    user_id, collection_id = uuid4(), uuid4()
+    async with database.engine.begin() as connection:
+        await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        await connection.execute(
+            text(
+                "INSERT INTO users (id, default_collection_id, email, password_hash, "
+                "preferred_locale, preferred_currency, status) VALUES "
+                "(:user, :collection, 'live-import@example.test', 'hash', 'en', 'EUR', 'active')"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+        await connection.execute(
+            text(
+                "INSERT INTO collections (id, owner_user_id, name, slug, is_default) "
+                "VALUES (:collection, :user, 'Live import', 'live-import', true)"
+            ),
+            {"user": user_id, "collection": collection_id},
+        )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        maker = await mutation.create_manufacturer("Live import maker")
+        await mutation.create_item(manufacturer_id=maker.id, name="ВАЗ-2101")
+        await build_plan(session, manifest, paths, apply=True)
+        job = await session.scalar(select(CatalogueIllustrationJob))
+        assert job is not None
+        job.status = "generation_ready"
+        job.generation_packet_json = {"template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_V2"}
+        session.add(
+            CatalogueIllustrationReference(
+                illustration_job_id=job.id,
+                ordinal=1,
+                selected=True,
+                source_system="wikimedia_commons",
+                source_page_url="https://commons.wikimedia.org/wiki/File:Fixture.jpg",
+                original_file_url="https://upload.wikimedia.org/fixture.jpg",
+                retrieval_url="https://upload.wikimedia.org/fixture.jpg",
+                creator="Fixture creator",
+                licence_identifier="cc0",
+                licence_name="CC0 1.0",
+                licence_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                attribution_text=None,
+                attribution_required=False,
+                retrieved_at=datetime.now(UTC),
+                reference_checksum=b"x" * 32,
+                width=1600,
+                height=1200,
+                mime_type="image/jpeg",
+                reference_granularity="exact_modification",
+                primary_verified=True,
+                visual_qa_json={"recommendation": "pass", "total_score": 100},
+                selection_reason="Deterministic integration fixture",
+            )
+        )
+    candidate = tmp_path / "candidate.png"
+    image = Image.new("RGB", (1024, 768), "ivory")
+    ImageDraw.Draw(image).rectangle((120, 120, 904, 648), fill="navy")
+    image.save(candidate)
+    semantic = SemanticQaInput(
+        overall_vehicle_identity=98,
+        body_type=98,
+        door_count=98,
+        body_proportions=98,
+        wheelbase_impression=98,
+        window_geometry=98,
+        roofline=98,
+        bonnet_and_boot=98,
+        grille=98,
+        headlights=98,
+        taillights=98,
+        wheels_and_hubcaps=98,
+        obvious_artifacts=98,
+        registration_plates=100,
+        random_text=100,
+        watermarks=100,
+        problems=[],
+        confidence="high",
+    )
+    storage = ImportStorage()
+    async with database.sessions.begin() as session:
+        first = await import_generated_candidate(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            prototype_key="vaz-2101",
+            candidate_path=candidate,
+            submitter_user_id=user_id,
+            semantic=semantic,
+            provider="fixture",
+            model="fixture",
+            apply=True,
+        )
+        assert first.media_candidate is True
+        assert first.already_present is False
+        media = await session.scalar(select(CatalogueMedia))
+        assert media is not None
+        assert media.processing_status == CatalogueMediaStatus.QUARANTINED
+        assert media.reviewer_user_id is None
+        assert media.reviewed_at is None
+        snapshot = await metrics(session)
+        assert snapshot["potential_catalogue_items_covered"] == 1
+        assert snapshot["generated_unique_prototypes"] == 1
+    async with database.sessions.begin() as session:
+        repeated = await import_generated_candidate(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            prototype_key="vaz-2101",
+            candidate_path=candidate,
+            submitter_user_id=user_id,
+            semantic=semantic,
+            provider="fixture",
+            model="fixture",
+            apply=True,
+        )
+        assert repeated.already_present is True
+        assert int(await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0) == 1
+        assert (
+            int(
+                await session.scalar(select(func.count()).select_from(CatalogueIllustrationAttempt))
+                or 0
+            )
+            == 1
+        )
     await database.dispose()

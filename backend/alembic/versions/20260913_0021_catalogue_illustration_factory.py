@@ -342,12 +342,8 @@ def upgrade() -> None:
             "attempt_number",
             name="uq_catalogue_illustration_attempts_number",
         ),
-        sa.UniqueConstraint(
-            "catalogue_media_id", name="uq_catalogue_illustration_attempts_media"
-        ),
-        sa.UniqueConstraint(
-            "candidate_storage_key", name="uq_catalogue_illustration_attempts_key"
-        ),
+        sa.UniqueConstraint("catalogue_media_id", name="uq_catalogue_illustration_attempts_media"),
+        sa.UniqueConstraint("candidate_storage_key", name="uq_catalogue_illustration_attempts_key"),
     )
     op.create_index(
         "ix_catalogue_illustration_attempts_job",
@@ -380,9 +376,7 @@ def downgrade() -> None:
 
     op.drop_constraint("ck_catalogue_media_generated_shape", "catalogue_media", type_="check")
     op.drop_constraint("ck_catalogue_media_content_shape", "catalogue_media", type_="check")
-    op.drop_constraint(
-        "ck_catalogue_media_prototype_granularity", "catalogue_media", type_="check"
-    )
+    op.drop_constraint("ck_catalogue_media_prototype_granularity", "catalogue_media", type_="check")
     op.drop_constraint("ck_catalogue_media_content_kind", "catalogue_media", type_="check")
     op.drop_constraint("ck_catalogue_media_rights_basis", "catalogue_media", type_="check")
     # P3.6 cannot represent internally generated illustration submissions. A package

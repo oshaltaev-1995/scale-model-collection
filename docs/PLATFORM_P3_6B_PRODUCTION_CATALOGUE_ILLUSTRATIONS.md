@@ -46,23 +46,31 @@ sanitized evidence export, and an ignored operator review bundle.
 
 ## Identity, grouping, and backfill boundary
 
-The planner uses exact reviewed match rules. One prototype illustration may cover several distinct
-Catalogue releases, but it never merges those releases or upgrades fallback granularity. Ambiguous
-or unknown names remain `identity_review_required`; fuzzy similarity does not create generation
-work. Approved direct primary Catalogue media outranks a reusable prototype fallback.
+The planner uses reviewed manifest rules first, followed by the bounded P3.6B-R1 source-aware
+resolver for the five packaged P3.2b source families. That resolver removes only reviewed terminal
+year/country and commercial colour suffixes, decomposes explicit maker/model/body designations,
+groups equivalent Latin/Cyrillic spellings, and emits stable hashed target keys. It never uses an
+article number, miniature manufacturer, fuzzy similarity, or guessed chassis/body relation as
+prototype identity. One prototype illustration may cover several distinct Catalogue releases, but
+it never merges those releases or upgrades fallback granularity. Ambiguous or unknown names remain
+`identity_review_required`. Approved direct primary Catalogue media outranks a reusable prototype
+fallback.
 
-The first development run scanned 990 active CatalogueItems. The accepted 30-target experiment
-mapped 79 releases to 28 prototype targets; `vaz-2110` and `zil-115` had no matching current
-Catalogue release. The remaining 911 rows were checkpointed as requiring identity curation. This is
-not a claim that lawful references do not exist; it prevents an unstructured release name from
-silently becoming an exact vehicle identity.
+The first development run scanned 990 active CatalogueItems. Its 79 mapped releases were the exact
+intersection with the accepted 30-target experiment, not the practical ceiling of the production
+Catalogue. P3.6B-R1 reconciled all 911 old unresolved rows through the source-aware resolver. The
+result is 791 mapped releases and 199 still unresolved, across 624 distinct current prototype
+targets. The 712 newly resolved Items are deterministic decisions; the remaining 199 are explicit
+non-decisions: 98 titles lack an explicit manufacturer or model, 95 have an ambiguous chassis/body
+designation, and six lack enough prototype detail. These records remain reviewable instead of
+being converted into guessed identities.
 
-The 28 mapped targets retained 437 primary-verified Commons candidates, 220 bounded reference-QA
-records, and 28 selected references (25 CC BY and three CC0). Thirty-five retained generation
-attempts produced 28 final QA passes; 24 passed on the first attempt, seven were correction retries,
-and the closed V2 batch-consistency score is 95/100. Target granularity is 22 exact, three base, and
-three family. The accepted candidates were copied through real object storage into P3.6 quarantine,
-processed into 84 derivatives, and left pending review. No candidate was auto-published.
+The original 28 mapped targets retained 437 primary-verified Commons candidates, 220 bounded
+reference-QA records, and 28 selected references (25 CC BY and three CC0). Thirty-five retained
+generation attempts produced 28 final QA passes; 24 passed on the first attempt, seven were
+correction retries, and the closed V2 batch-consistency score is 95/100. P3.6B-R1 preserves every
+one of those jobs, references, attempts, candidates, and provenance records while adding resumable
+discovery and generation work for resolved Catalogue targets. Exact run totals are recorded below.
 
 ## Discovery, rights, generation, and QA
 
@@ -88,8 +96,11 @@ The retry ceiling is one initial attempt plus two evidence-directed corrections.
 
 The web application does not carry generation-provider credentials. Provider calls and live source
 discovery remain explicit operator actions using the reviewed P3.6A/R1 tooling; accepted outputs
-enter production only through the deterministic import and P3.6 worker. `retry_queued`, identity
-review, and reference review are durable hand-off states rather than fabricated success.
+enter production only through the deterministic import and P3.6 worker. P3.6B-R1 adds the
+source-aware `plan`, per-job `discover`, checksum-bound `assess-reference`, and
+`record-candidate` operator path. Discovery checkpoints each job and candidate import is
+checksum-idempotent. `retry_queued`, identity review, and reference review are durable hand-off
+states rather than fabricated success.
 
 ## Moderation, publication, and projections
 
@@ -127,19 +138,60 @@ the established HTTPS/host allowlist, SSRF, redirect, timeout, size, MIME, pixel
 checksum, and bounded-concurrency controls. Normal CI uses sanitized evidence and performs no live
 network or generation call.
 
+## P3.6B-R1 full-Catalogue reconciliation
+
+P3.6B-R1 is a completion run inside the active P3.6B package, not a new roadmap phase. It keeps the
+30-vehicle evidence as the highest-priority curated rule set and extends planning only where a
+source adapter has explicit, testable title semantics. The resolver is deliberately conservative:
+
+- common year/country suffixes are metadata, not identity;
+- NAP colour/commerce suffixes are release attributes, not prototype identity;
+- explicit service body or equipment designations stay in the target key;
+- chassis/body strings that cannot be decomposed safely stay unresolved;
+- Latin/Cyrillic aliases can share one target only after normalized token equivalence;
+- rerunning the planner reuses current jobs, supersedes obsolete unreferenced jobs, and reactivates
+  a current target if an earlier interrupted run marked it superseded.
+
+The lawful discovery adapter performs bounded direct Wikimedia Commons queries, verifies each file
+page's primary licence metadata, retains only Public Domain/CC0/CC BY, applies technical image QA,
+and stores ignored reference artifacts with checksum-bound database evidence. HTML fallback and
+Openverse remain optional supplementary paths; the recorded R1 run used direct Commons because the
+Docker environment was correctly denied by Commons robots policy and the host operator path was
+available. A search hit is not an identity decision: false-positive and body-mismatched references
+were rejected at the visual gate.
+
+Generation remains a bounded interactive operator step because this environment has no unattended
+generation-provider API or credentials. The built-in image generator was invoked once per distinct
+asset with the selected lawful reference and V2 packet. Automated QA pass candidates entered real
+P3.6 quarantine and the worker produced three derivatives each. Failed attempts remain evidence;
+they do not become media. No generated candidate was approved, made primary, or published.
+
 ## Current resumable state and closure gate
 
 The development database retains 990 active CatalogueItems, 990 SourceLinks, 161 CollectionItems,
-zero contributions, zero reviewers, zero merges, and nine private Media. P3.6B added 28 illustration
-jobs, 990 plans, 220 reference records, 35 attempts, 28 pending-review CatalogueMedia records, 84
-derivatives, and 28 completed processing jobs. Repeated plan/import/reconciliation creates no work.
+zero contributions, zero reviewers, zero merges, and nine private Media. P3.6B-R1 does not alter any
+of those Catalogue or Collection records. The full pass searched all 596 new targets. Its final
+per-target diagnostics retain 7,913 Commons search candidates and 774 bounded shortlist downloads;
+643 new primary-verified lawful references cover 202 new targets. Image-level QA selected 33 new
+targets for generation and explicitly rejected recorded wrong-identity examples. Thirty-six new
+attempts across those 33 targets produced 29 first-attempt passes, three successful correction
+retries, one safely retained exhausted/open retry target, and 32 new final passes.
 
-Publication metrics remain deliberately zero until a different authorized reviewer performs
-human review. Consequently visual coverage is currently 0/990 published even though 79 releases
-have QA-passed candidates. Human review time is unmeasured. P3.6B may be marked CLOSED only after
-those decisions and final verification; P3.7 remains deferred until then.
+Together with the preserved initial batch, the database therefore contains 863 reference records,
+61 selected lawful references (37 CC BY and 24 CC0), 71 generation attempts, 60 final-QA-pass
+prototype illustrations, 60 `pending_review` CatalogueMedia records, and 180 processed derivatives.
+Those candidates could cover 133 CatalogueItems (13.43%) if approved; published coverage remains
+zero. Repeated planning produces zero changes after reconciliation, rediscovery skips completed
+jobs and queues only 18 genuinely incomplete/reviewable searches, and replaying an imported
+candidate checksum returns the existing attempt/media.
 
-Deferred: curation/discovery/generation for the 911 unresolved releases, any newly added Catalogue
-Items, live-provider CI, perceptual deduplication, product-specific miniature photography, private
-photo promotion, a broad Prototype graph, public Catalogue browsing, final legal determination of
+Publication metrics remain deliberately zero until a different authorized reviewer performs human
+review. Consequently visual coverage is currently 0/990 published even though substantially more
+releases now have QA-passed candidates. Human review time is unmeasured. P3.6B may be marked CLOSED
+only after those decisions and final verification; P3.7 remains deferred until then.
+
+Deferred: explicit human identity curation for the remaining 199 unresolved releases, reference
+review and generation for the still-open resolved targets, any newly added Catalogue Items,
+live-provider CI, perceptual deduplication, product-specific miniature photography, private photo
+promotion, a broad Prototype graph, public Catalogue browsing, final legal determination of
 generated-reference attribution presentation, and P3.7 fact provenance.

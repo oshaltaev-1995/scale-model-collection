@@ -1,6 +1,6 @@
 {
-  "manifest_version": "p3.6b-production-targets-1",
-  "planner_version": "p3.6b-planner-1",
+  "manifest_version": "p3.6b-production-targets-r1",
+  "planner_version": "p3.6b-planner-r1-source-aware",
   "identity_manifest": "illustration-poc-v1.json",
   "evidence": {
     "baseline_state": "artifacts/catalogue-illustration-poc/poc-state.json",

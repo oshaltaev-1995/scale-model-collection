@@ -544,12 +544,14 @@ human-review-only experimental evidence. See `PLATFORM_P3_6A_R1_REFERENCE_COVERA
 Status: **ACTIVE — production candidates await human moderation; P3.7 is deferred**. The narrow
 production factory retains reusable prototype targets, exact/base/family semantics, lawful
 reference provenance, bounded generation attempts and QA, deterministic Item planning, and
-restart-safe operator state while P3.6 remains the publication authority. The initial 990-Item run
-mapped 79 releases to 28 proven prototype identities, processed 28 QA-passed candidates into real
-Catalogue storage and 84 derivatives, and left all candidates pending review because the
-development environment has no reviewer. Another 911 release names remain explicitly identity
-review required. No private Media or Catalogue facts were repurposed. P3.6B is not closed and P3.7
-must not start until moderation and final closure verification finish. See
+restart-safe operator state while P3.6 remains the publication authority. P3.6B-R1 reconciled the
+911 initially unresolved names with bounded source-aware rules: 791 of 990 releases now map to 624
+prototype targets and 199 remain explicitly unresolved rather than guessed. Lawful direct-Commons
+discovery, checksum-bound reference QA, V2 generation, automated candidate QA, and the existing
+P3.6 quarantine/derivative path were exercised without approving or publishing any candidate. The
+original 28 candidates and all provenance remain intact; no private Media or Catalogue facts were
+repurposed. P3.6B is not closed and P3.7 must not start until human moderation and final closure
+verification finish. See
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 ## P3.7 — Catalogue provenance

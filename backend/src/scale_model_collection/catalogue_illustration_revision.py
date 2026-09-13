@@ -1020,39 +1020,30 @@ class DeepReferenceClient:
         return candidates
 
     async def commons_search_deep(self, vehicle: VehicleSpec) -> list[ReferenceCandidate]:
-        aliases = search_aliases(vehicle)[:MAX_QUERY_ALIASES]
-        queries = [aliases[index : index + 4] for index in range(0, len(aliases), 4)]
+        # At catalogue scale, use the most discriminating aliases serially and stop
+        # after the first useful bounded page.  The old cross-product of aliases and
+        # pagination triggered Commons throttling before it returned any rows.
+        aliases = search_aliases(vehicle)[:3]
+        queries = [[alias] for alias in aliases]
         if vehicle.qid:
-            queries.append([f"haswbstatement:P180={vehicle.qid}"])
+            queries.insert(0, [f"haswbstatement:P180={vehicle.qid}"])
         rows: list[ReferenceCandidate] = []
         for query_group in queries:
-            continuation: str | None = None
-            for _page in range(MAX_SOURCE_PAGES):
-                if len(query_group) == 1 and query_group[0].startswith("haswbstatement:"):
-                    search = query_group[0]
-                else:
-                    aliases_query = " OR ".join(f'"{query}"' for query in query_group)
-                    search = f"({aliases_query}) filetype:bitmap"
-                params = {
+            payload = await self._get_json(
+                "https://commons.wikimedia.org/w/api.php",
+                {
                     **self._commons_image_params(),
                     "generator": "search",
-                    "gsrsearch": search,
+                    "gsrsearch": query_group[0],
                     "gsrnamespace": "6",
                     "gsrlimit": "40",
-                }
-                if continuation:
-                    params["gsroffset"] = continuation
-                payload = await self._get_json("https://commons.wikimedia.org/w/api.php", params)
-                rows.extend(
-                    parse_commons_candidates(
-                        payload, qid=vehicle.qid, retrieved_at=datetime.now(UTC)
-                    )
-                )
-                value = payload.get("continue")
-                continuation = value.get("gsroffset") if isinstance(value, Mapping) else None
-                if not isinstance(continuation, int | str):
-                    break
-                continuation = str(continuation)
+                },
+            )
+            rows.extend(
+                parse_commons_candidates(payload, qid=vehicle.qid, retrieved_at=datetime.now(UTC))
+            )
+            if rows:
+                break
         return rows
 
     async def openverse_pageids(self, vehicle: VehicleSpec) -> tuple[list[str], int, int]:

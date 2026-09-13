@@ -11,15 +11,27 @@ from datetime import date, datetime
 from pathlib import Path
 from uuid import UUID
 
-from sqlalchemy import select
+import httpx
+from sqlalchemy import and_, func, or_, select
 
+from scale_model_collection.catalogue_illustration_backfill import (
+    assess_job_reference,
+    discover_job,
+    persist_job_discovery,
+)
 from scale_model_collection.catalogue_illustration_factory import (
     build_plan,
     import_closed_experiment,
+    import_generated_candidate,
     load_factory,
     metrics,
     reconcile_processing_states,
     sanitized_closed_evidence,
+)
+from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
+from scale_model_collection.catalogue_illustration_revision import (
+    DeepReferenceClient,
+    ReferenceVisualSemanticInput,
 )
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Database
@@ -64,6 +76,25 @@ def build_parser() -> argparse.ArgumentParser:
     imported.add_argument("--apply", action="store_true")
     reconcile = commands.add_parser("reconcile")
     reconcile.add_argument("--apply", action="store_true")
+    discover = commands.add_parser("discover")
+    discover.add_argument("--job", action="append", default=[])
+    discover.add_argument("--limit", type=int)
+    discover.add_argument("--skip-html-fallback", action="store_true")
+    discover.add_argument("--apply", action="store_true")
+    assess = commands.add_parser("assess-reference")
+    assess.add_argument("prototype_key")
+    assess.add_argument("checksum")
+    assess.add_argument("semantic_json", type=Path)
+    assess.add_argument("--select", action="store_true")
+    candidate = commands.add_parser("record-candidate")
+    candidate.add_argument("prototype_key")
+    candidate.add_argument("candidate", type=Path)
+    candidate.add_argument("semantic_json", type=Path)
+    candidate.add_argument("--submitter", type=_uuid, required=True)
+    candidate.add_argument("--provider", default="openai-built-in-imagegen")
+    candidate.add_argument("--model", default="configured-built-in-model")
+    candidate.add_argument("--correction", action="append", default=[])
+    candidate.add_argument("--apply", action="store_true")
     commands.add_parser("metrics")
     exported = commands.add_parser("export-evidence")
     exported.add_argument("--output", type=Path)
@@ -215,10 +246,172 @@ async def run(args: argparse.Namespace) -> int:
             async with database.sessions() as session:
                 _emit(await metrics(session))
             return 0
+        if args.command == "discover":
+            requested = set(args.job)
+            async with database.sessions() as session:
+                statement = (
+                    select(CatalogueIllustrationJob.id)
+                    .join(
+                        CatalogueIllustrationItemPlan,
+                        CatalogueIllustrationItemPlan.illustration_job_id
+                        == CatalogueIllustrationJob.id,
+                    )
+                    .where(
+                        or_(
+                            CatalogueIllustrationJob.status.in_(["planned", "reference_searching"]),
+                            and_(
+                                CatalogueIllustrationJob.status == "reference_review_required",
+                                ~select(CatalogueIllustrationReference.id)
+                                .where(
+                                    CatalogueIllustrationReference.illustration_job_id
+                                    == CatalogueIllustrationJob.id
+                                )
+                                .exists(),
+                            ),
+                        )
+                    )
+                    .group_by(CatalogueIllustrationJob.id)
+                    .order_by(
+                        func.count(CatalogueIllustrationItemPlan.id).desc(),
+                        CatalogueIllustrationJob.prototype_key,
+                    )
+                )
+                job_ids = list(await session.scalars(statement))
+                if requested:
+                    known = {
+                        row.prototype_key: row.id
+                        for row in await session.scalars(
+                            select(CatalogueIllustrationJob).where(
+                                CatalogueIllustrationJob.prototype_key.in_(requested)
+                            )
+                        )
+                    }
+                    missing = requested - set(known)
+                    if missing:
+                        raise ValueError(f"unknown prototype key(s): {', '.join(sorted(missing))}")
+                    job_ids = [known[key] for key in sorted(requested)]
+                if args.limit is not None:
+                    if args.limit < 1:
+                        raise ValueError("--limit must be positive")
+                    job_ids = job_ids[: args.limit]
+            if not args.apply:
+                _emit({"queued_jobs": len(job_ids), "dry_run": True})
+                return 0
+            artifacts = repository / "artifacts/catalogue-illustration-factory/references-r1"
+            results: list[dict[str, object]] = []
+            async with httpx.AsyncClient(
+                headers={
+                    "User-Agent": ("ScaleModelCollection-P3.6B-R1/1.0 (github.com/oshaltaev-1995)"),
+                    "Accept": "application/json",
+                },
+                timeout=httpx.Timeout(30.0, connect=8.0, read=30.0, write=8.0, pool=8.0),
+                follow_redirects=False,
+            ) as source_client:
+                client = DeepReferenceClient(source_client)
+                for index, job_id in enumerate(job_ids, start=1):
+                    result_row: dict[str, object]
+                    async with database.sessions.begin() as session:
+                        job = await session.get(CatalogueIllustrationJob, job_id)
+                        if job is None or job.status not in {
+                            "planned",
+                            "reference_searching",
+                            "reference_review_required",
+                        }:
+                            continue
+                        job.status = "reference_searching"
+                    try:
+                        rows, diagnostics = await discover_job(
+                            job,
+                            client=client,
+                            artifacts=artifacts,
+                            html_fallback=not args.skip_html_fallback,
+                        )
+                    except Exception as exc:  # noqa: BLE001 -- checkpoint the operator failure
+                        async with database.sessions.begin() as session:
+                            failed = await session.get(CatalogueIllustrationJob, job_id)
+                            if failed is not None:
+                                failed.status = "reference_review_required"
+                                failed.unresolved_reason = "source_discovery_failed_safely"
+                                failed.discovery_diagnostics_json = {
+                                    **failed.discovery_diagnostics_json,
+                                    "warnings": [f"Discovery failed safely: {type(exc).__name__}"],
+                                }
+                        result_row = {
+                            "prototype_key": job.prototype_key,
+                            "error": type(exc).__name__,
+                        }
+                    else:
+                        async with database.sessions.begin() as session:
+                            current = await session.get(CatalogueIllustrationJob, job_id)
+                            if current is None:
+                                continue
+                            written = await persist_job_discovery(
+                                session, current, rows, diagnostics
+                            )
+                        result_row = asdict(written)
+                    results.append(result_row)
+                    print(
+                        json.dumps(
+                            {"progress": f"{index}/{len(job_ids)}", **result_row},
+                            ensure_ascii=False,
+                            default=_default,
+                        ),
+                        flush=True,
+                    )
+            _emit(
+                {
+                    "processed_jobs": len(results),
+                    "references_created": sum(
+                        value if isinstance(value := row.get("created_references", 0), int) else 0
+                        for row in results
+                    ),
+                    "failures": sum("error" in row for row in results),
+                    "dry_run": False,
+                }
+            )
+            return 0
+        if args.command == "assess-reference":
+            semantic = ReferenceVisualSemanticInput.model_validate_json(
+                args.semantic_json.read_text(encoding="utf-8")
+            )
+            async with database.sessions.begin() as session:
+                assessment = await assess_job_reference(
+                    session,
+                    artifacts=(
+                        repository / "artifacts/catalogue-illustration-factory/references-r1"
+                    ),
+                    prototype_key=args.prototype_key,
+                    checksum=args.checksum,
+                    semantic=semantic,
+                    select_for_generation=args.select,
+                )
+            _emit(asdict(assessment))
+            return 0
+        if args.command == "record-candidate":
+            candidate_semantic = SemanticQaInput.model_validate_json(
+                args.semantic_json.read_text(encoding="utf-8")
+            )
+            storage = build_object_storage(settings)
+            async with database.sessions.begin() as session:
+                result = await import_generated_candidate(
+                    session,
+                    storage,
+                    settings,
+                    prototype_key=args.prototype_key,
+                    candidate_path=args.candidate.resolve(),
+                    submitter_user_id=args.submitter,
+                    semantic=candidate_semantic,
+                    provider=args.provider,
+                    model=args.model,
+                    correction_instructions=args.correction,
+                    apply=args.apply,
+                )
+            _emit(asdict(result))
+            return 0
         if args.command == "reconcile":
             async with database.sessions.begin() as session:
-                result = await reconcile_processing_states(session, apply=args.apply)
-            _emit(asdict(result))
+                reconcile_result = await reconcile_processing_states(session, apply=args.apply)
+            _emit(asdict(reconcile_result))
             return 0
         if args.command == "export-evidence":
             output = (args.output or paths.sanitized_manifest).resolve()

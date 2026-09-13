@@ -12,6 +12,7 @@ from scale_model_collection.catalogue_illustration_factory import (
     validate_reference_licence,
     validate_reference_url,
 )
+from scale_model_collection.catalogue_illustration_resolution import resolve_source_title
 from scale_model_collection.catalogue_media import (
     CatalogueMediaError,
     RightsDeclaration,
@@ -86,3 +87,61 @@ def test_reference_urls_require_an_approved_https_host() -> None:
         validate_reference_url("http://commons.wikimedia.org/wiki/File:Example.jpg")
     with pytest.raises(FactoryError):
         validate_reference_url("https://example.test/reference.jpg")
+
+
+@pytest.mark.parametrize(
+    ("source_key", "name", "canonical", "reason"),
+    [
+        (
+            "deagostini.autolegends-ussr",
+            'GAZ-31029 "Volga" (1992-1997)',
+            'GAZ-31029 "Volga"',
+            None,
+        ),
+        (
+            "nash-avtoprom.catalogue",
+            "БелАЗ-540А карьерный самосвал - красный/жёлтый",
+            "БелАЗ-540А карьерный самосвал",
+            None,
+        ),
+        (
+            "nash-avtoprom.catalogue",
+            "Самосвал 503А (1975)",
+            "Самосвал 503А",
+            "ambiguous_chassis_or_body_designation",
+        ),
+        (
+            "nash-avtoprom.catalogue",
+            "п/прицеп 9380 (1986)",
+            "п/прицеп 9380",
+            "ambiguous_chassis_or_body_designation",
+        ),
+    ],
+)
+def test_source_aware_resolution_preserves_identity_and_classifies_ambiguity(
+    source_key: str, name: str, canonical: str, reason: str | None
+) -> None:
+    result = resolve_source_title(source_key=source_key, name=name)
+
+    assert result.canonical_name == canonical
+    assert result.unresolved_reason == reason
+    assert (result.prototype_key is None) == (reason is not None)
+
+
+def test_source_aware_keys_group_latin_and_cyrillic_maker_spellings() -> None:
+    latin = resolve_source_title(
+        source_key="deagostini.autolegends-ussr", name="GAZ-3302 (1995-1998)"
+    )
+    cyrillic = resolve_source_title(source_key="nash-avtoprom.catalogue", name="ГАЗ-3302 - белый")
+
+    assert latin.prototype_key == cyrillic.prototype_key
+    assert latin.granularity == cyrillic.granularity == "exact_modification"
+
+
+def test_source_aware_resolution_does_not_use_article_or_miniature_manufacturer() -> None:
+    result = resolve_source_title(
+        source_key="nash-avtoprom.catalogue", name="Модель 21И - светло-зелёный"
+    )
+
+    assert result.prototype_key is None
+    assert result.unresolved_reason == "ambiguous_chassis_or_body_designation"

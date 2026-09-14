@@ -42,11 +42,22 @@ describe('CatalogueMediaService', () => {
     });
     approval.flush({});
 
-    service.listReviewQueue('hidden').subscribe();
+    service
+      .listReviewQueue('review', 2, 50, {
+        granularity: 'base_vehicle',
+        hasQaWarning: true,
+        retryUsed: true,
+      })
+      .subscribe();
     const queue = http.expectOne(
       (request) => request.url === '/api/v1/catalogue/review/media/queue',
     );
-    expect(queue.request.params.get('view')).toBe('hidden');
+    expect(queue.request.params.get('view')).toBe('review');
+    expect(queue.request.params.get('page')).toBe('2');
+    expect(queue.request.params.get('page_size')).toBe('50');
+    expect(queue.request.params.get('granularity')).toBe('base_vehicle');
+    expect(queue.request.params.get('has_qa_warning')).toBe('true');
+    expect(queue.request.params.get('retry_used')).toBe('true');
     queue.flush({ items: [], page: 1, page_size: 20, total: 0 });
   });
 
@@ -67,6 +78,14 @@ describe('CatalogueMediaService', () => {
         }),
       ),
     ).toContain('licence name');
+    expect(
+      service.errorMessage(
+        new HttpErrorResponse({
+          error: { detail: { code: 'CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE' } },
+          status: 409,
+        }),
+      ),
+    ).toContain('no longer attached');
   });
 
   it('routes a generated candidate to an explicit bounded follow-up state', () => {

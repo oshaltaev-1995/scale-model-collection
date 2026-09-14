@@ -93,6 +93,16 @@ describe('CatalogueMediaReviewPage', () => {
         granularity: 'vehicle_family',
         workflow_status: 'needs_human_review',
         catalogue_item_count: 5,
+        catalogue_items: [
+          { id: 'item-a', manufacturer: 'Maker', name: 'First release' },
+          { id: 'item-b', manufacturer: 'Maker', name: 'Second release' },
+        ],
+        selected_attempt_number: 2,
+        retry_count: 1,
+        template_version: 'COLLECTOR_CATALOGUE_ILLUSTRATION_V2',
+        final_qa_result: 'pass',
+        final_qa_score: 94,
+        qa_warnings: ['Inspect the grille'],
         selected_references: [],
         attempts: [],
         warnings: [],
@@ -108,8 +118,34 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.textContent).toContain('Prototype illustration');
     expect(root.textContent).toContain('Vehicle family fallback');
     expect(root.textContent).toContain('not a photo of the physical scale model');
+    expect(root.textContent).toContain('94/100');
+    expect(root.textContent).toContain('Inspect the grille');
+    expect(root.textContent).toContain('Maker · First release');
     expect(root.textContent).toContain('Regenerate');
     expect(root.textContent).toContain('Leave missing');
+  });
+
+  it('reloads with compact review filters and requests the next page', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const granularity = root.querySelector<HTMLSelectElement>('[name="granularity"]');
+    if (!granularity) throw new Error('Missing granularity filter');
+    granularity.value = 'base_vehicle';
+    granularity.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    expect(api.listReviewQueue).toHaveBeenLastCalledWith('review', 1, 50, {
+      granularity: 'base_vehicle',
+    });
+
+    api.listReviewQueue.mockReturnValue(of({ items: [row()], page: 1, page_size: 50, total: 51 }));
+    granularity.value = '';
+    granularity.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    const next = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Next'),
+    ) as HTMLButtonElement;
+    expect(next.disabled).toBe(false);
+    next.click();
+    expect(api.listReviewQueue).toHaveBeenLastCalledWith('review', 2, 50, {});
   });
 });
 

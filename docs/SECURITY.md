@@ -192,6 +192,10 @@ provider credential is stored in the repository or browser. Normal CI does not c
 generation services. Private `Media` bytes and CollectionItem fields never enter planning,
 generation packets, review bundles, or shared-media rows.
 
+Generated-candidate moderation also locks and rechecks the selected QA-pass attempt, current
+`needs_human_review` job, and at least one targeted Item plan. A retained candidate whose plans were
+superseded cannot be approved through a stale queue response or a direct API request.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

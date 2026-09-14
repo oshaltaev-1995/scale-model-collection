@@ -2713,7 +2713,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">76,77</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsOwnWork" datatype="html">
@@ -2728,7 +2728,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsLicensed" datatype="html">
@@ -2743,7 +2743,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsPermission" datatype="html">
@@ -2758,7 +2758,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRightsPublicDomain" datatype="html">
@@ -2773,7 +2773,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSourceUrl" datatype="html">
@@ -2917,7 +2917,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaUploading" datatype="html">
@@ -3019,7 +3019,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaReviewerEyebrow" datatype="html">
@@ -3078,32 +3078,111 @@
           <context context-type="linenumber">21,24</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueIllustrationReviewFilters" datatype="html">
+        <source>Prototype review filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationGranularityFilter" datatype="html">
+        <source>Prototype scope</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationAllActionable" datatype="html">
+        <source> All actionable pending </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">36,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationExact" datatype="html">
+        <source> Exact modification </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationBase" datatype="html">
+        <source> Base vehicle fallback </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">42,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationFamily" datatype="html">
+        <source> Vehicle family fallback </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
+          <context context-type="linenumber">121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationHasQaWarning" datatype="html">
+        <source>Has QA warning</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRetryUsed" datatype="html">
+        <source>Retry used</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">65,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionableCandidates" datatype="html">
+        <source>actionable candidates</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">69,74</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">331,334</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueMediaReviewLoading" datatype="html">
         <source>Loading Catalogue image review…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">33,35</context>
+          <context context-type="linenumber">81,83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaReviewEmpty" datatype="html">
         <source>No images are in this review view.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">84,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaNoProcessedImage" datatype="html">
         <source>No processed image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">49,51</context>
+          <context context-type="linenumber">97,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cataloguePrototypeIllustration" datatype="html">
         <source>Prototype illustration</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">57,58</context>
+          <context context-type="linenumber">105,106</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -3114,7 +3193,7 @@
         <source> This is an illustration of the real vehicle prototype, not a photo of the physical scale model. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">61,63</context>
+          <context context-type="linenumber">109,111</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
@@ -3125,210 +3204,288 @@
         <source> Submitted through a merged Catalogue record; review now targets the canonical entry. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">67,69</context>
+          <context context-type="linenumber">117,119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSubmitter" datatype="html">
         <source>Submitter</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">72,73</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSourceEvidence" datatype="html">
         <source>Source / evidence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">80,81</context>
+          <context context-type="linenumber">130,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaLicencePermission" datatype="html">
         <source>Licence / permission</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">134,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaAttributionPreview" datatype="html">
         <source>Public attribution</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">88,89</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSubmittedAt" datatype="html">
         <source>Submitted</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">92,93</context>
+          <context context-type="linenumber">142,143</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationEvidence" datatype="html">
-        <source>Generation evidence</source>
+      <trans-unit id="catalogueIllustrationFinalQa" datatype="html">
+        <source>Final QA</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">98,100</context>
+          <context context-type="linenumber">150,151</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRetries" datatype="html">
+        <source>correction retries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">155,157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationCoveredReleases" datatype="html">
         <source>Catalogue releases</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">101,104</context>
+          <context context-type="linenumber">159,161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQaWarnings" datatype="html">
+        <source>QA warnings</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">164,166</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationEvidence" datatype="html">
+        <source> Generation and reference evidence </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">174,175</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationTemplate" datatype="html">
+        <source>Template</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">177,178</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCoveredItems" datatype="html">
+        <source>Covered Catalogue releases</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">181,183</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationLawfulReferences" datatype="html">
+        <source>Selected lawful references</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">189,192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationAttempts" datatype="html">
         <source>Generation attempts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">116,117</context>
+          <context context-type="linenumber">208,209</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaExactDuplicateReview" datatype="html">
         <source> Exact checksum duplicate detected. This record and its rights evidence remain retained, but it cannot be published as a second image. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">123,125</context>
+          <context context-type="linenumber">215,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaReviewReason" datatype="html">
         <source>Decision reason</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">129,130</context>
+          <context context-type="linenumber">221,222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaApprove" datatype="html">
         <source> Approve </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">139,140</context>
+          <context context-type="linenumber">231,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaReject" datatype="html">
         <source> Reject </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">148,149</context>
+          <context context-type="linenumber">240,241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationRegenerate" datatype="html">
         <source> Regenerate </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">157,158</context>
+          <context context-type="linenumber">249,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationIdentityReview" datatype="html">
         <source> Require identity review </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">165,167</context>
+          <context context-type="linenumber">257,259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationReferenceReview" datatype="html">
         <source> Require reference review </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">173,175</context>
+          <context context-type="linenumber">265,267</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationLeaveMissing" datatype="html">
         <source> Leave missing </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">181,183</context>
+          <context context-type="linenumber">273,275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaHideReason" datatype="html">
         <source>Reason to hide / unpublish</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">187,188</context>
+          <context context-type="linenumber">279,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaSetPrimary" datatype="html">
         <source> Set primary </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">197,198</context>
+          <context context-type="linenumber">289,290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaHide" datatype="html">
         <source> Hide / unpublish </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">206,207</context>
+          <context context-type="linenumber">298,299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaUnhide" datatype="html">
         <source> Restore as approved </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
-          <context context-type="linenumber">216,217</context>
+          <context context-type="linenumber">308,309</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMediaReviewPages" datatype="html">
+        <source>Review queue pages</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">317,318</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="previousPage" datatype="html">
+        <source> Previous </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">326,328</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">756,757</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pageLabel" datatype="html">
+        <source>Page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">329</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nextPage" datatype="html">
+        <source> Next </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/media-review-page.html</context>
+          <context context-type="linenumber">335,336</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">767,768</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaApprovedNotice" datatype="html">
         <source>Catalogue image approved.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaRejectedNotice" datatype="html">
         <source>Catalogue image rejected.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaHiddenNotice" datatype="html">
         <source>Catalogue image hidden from normal display.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaUnhiddenNotice" datatype="html">
         <source>Catalogue image restored as approved.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaPrimaryNotice" datatype="html">
         <source>Primary Catalogue image updated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueIllustrationRoutedNotice" datatype="html">
         <source>Prototype illustration routed for follow-up.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">113</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationExact" datatype="html">
-        <source>Exact modification</source>
+      <trans-unit id="catalogueIllustrationQaPass" datatype="html">
+        <source>Pass</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">158</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationBase" datatype="html">
-        <source>Base vehicle fallback</source>
+      <trans-unit id="catalogueIllustrationQaReview" datatype="html">
+        <source>Needs review</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="linenumber">159</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationFamily" datatype="html">
-        <source>Vehicle family fallback</source>
+      <trans-unit id="catalogueIllustrationQaFail" datatype="html">
+        <source>Fail</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/media-review-page.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionsEyebrow" datatype="html">
@@ -8176,77 +8333,84 @@
         <source>Confirm that you have the right to submit this image to the shared Catalogue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">224</context>
+          <context context-type="linenumber">251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorLicence" datatype="html">
         <source>Provide the source, licence name, and licence URL.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">225</context>
+          <context context-type="linenumber">252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorPermission" datatype="html">
         <source>Provide the rights-holder permission reference.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">253</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorPublicDomain" datatype="html">
         <source>Provide the source and the basis for the public-domain claim.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">254</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorAttribution" datatype="html">
         <source>Provide the public attribution required by the licence.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">255</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorDuplicate" datatype="html">
         <source>These exact image bytes are already associated with this Catalogue entry.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">256</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorStale" datatype="html">
         <source>The image or evidence changed. Reload before reviewing.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">230</context>
+          <context context-type="linenumber">257</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationErrorInactive" datatype="html">
+        <source>This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
+          <context context-type="linenumber">258</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorLimit" datatype="html">
         <source>Too many image submissions are pending for this Catalogue entry.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">231</context>
+          <context context-type="linenumber">259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorStorage" datatype="html">
         <source>Image storage is temporarily unavailable.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">233</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorInvalid" datatype="html">
         <source>Check the image and rights evidence, then try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">234</context>
+          <context context-type="linenumber">262</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMediaErrorUnavailable" datatype="html">
         <source>We could not complete the Catalogue image action. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-media.service.ts</context>
-          <context context-type="linenumber">235</context>
+          <context context-type="linenumber">263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueMergeErrorStale" datatype="html">
@@ -9397,25 +9561,11 @@
           <context context-type="linenumber">747,748</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="previousPage" datatype="html">
-        <source> Previous </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">756,757</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="previewPageState" datatype="html">
         <source> Page <x id="INTERPOLATION" equiv-text="{{ previewPage() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ previewPageCount() }}"/> · <x id="INTERPOLATION_2" equiv-text="{{ previewTotal() }}"/> rows </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">759,760</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="nextPage" datatype="html">
-        <source> Next </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">767,768</context>
         </context-group>
       </trans-unit>
       <trans-unit id="previewReviewed" datatype="html">

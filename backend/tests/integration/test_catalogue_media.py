@@ -3,7 +3,7 @@
 from collections.abc import AsyncIterator
 from datetime import timedelta
 from io import BytesIO
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -31,6 +31,9 @@ from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
     CatalogueItem,
     CatalogueMedia,
     CatalogueMediaDerivative,
@@ -129,7 +132,7 @@ async def _authenticate(
 async def _catalogue_item(database: Database, name: str = "Shared model") -> UUID:
     async with database.sessions.begin() as session:
         mutation = CatalogueMutationService(session)
-        manufacturer = await mutation.create_manufacturer("Shared maker")
+        manufacturer = await mutation.resolve_or_create_manufacturer("Shared maker")
         item = await mutation.create_item(manufacturer_id=manufacturer.id, name=name)
         return item.id
 
@@ -184,6 +187,78 @@ async def _submitter_id(database: Database, media_id: UUID) -> UUID:
         )
         assert value is not None
         return value
+
+
+async def _attach_illustration_candidate(
+    database: Database,
+    *,
+    media_id: UUID,
+    item_ids: list[UUID],
+    prototype_key: str,
+    canonical_name: str,
+    granularity: str,
+    attempt_number: int = 1,
+    warning: str | None = None,
+) -> None:
+    async with database.sessions.begin() as session:
+        media = await session.get(CatalogueMedia, media_id)
+        assert media is not None and media.content_sha256 is not None
+        media.content_kind = "prototype_illustration"
+        media.prototype_granularity = granularity
+        media.rights_basis = "generated"
+        media.rights_declaration_version = "catalogue-prototype-illustration-v1"
+        job = CatalogueIllustrationJob(
+            id=uuid4(),
+            prototype_key=prototype_key,
+            canonical_name=canonical_name,
+            normalized_identity=canonical_name.casefold(),
+            identity_confidence="exact",
+            target_granularity=granularity,
+            status="needs_human_review",
+            manifest_version="fixture-v1",
+            planner_version="fixture-v1",
+            search_plan_json={},
+            discovery_diagnostics_json={"warnings": [warning] if warning else []},
+            selected_attempt_number=attempt_number,
+        )
+        session.add(job)
+        await session.flush([job])
+        for item_id in item_ids:
+            session.add(
+                CatalogueIllustrationItemPlan(
+                    id=uuid4(),
+                    catalogue_item_id=item_id,
+                    original_catalogue_item_id=item_id,
+                    illustration_job_id=job.id,
+                    planning_status="targeted",
+                    coverage_granularity=granularity,
+                    planner_version="fixture-v1",
+                )
+            )
+        session.add(
+            CatalogueIllustrationAttempt(
+                id=uuid4(),
+                illustration_job_id=job.id,
+                attempt_number=attempt_number,
+                provider="fixture",
+                model="fixture",
+                template_version="COLLECTOR_CATALOGUE_ILLUSTRATION_V2",
+                candidate_storage_key=f"catalogue-illustration/candidates/{job.id}/candidate.png",
+                candidate_checksum=media.content_sha256,
+                byte_size=media.byte_size or 1,
+                width=media.width or 1,
+                height=media.height or 1,
+                mime_type=media.detected_media_type or "image/jpeg",
+                correction_instructions_json=[] if attempt_number == 1 else ["fixture correction"],
+                candidate_qa_json={
+                    "recommendation": "pass",
+                    "total_score": 94,
+                    "detected_problems": [warning] if warning else [],
+                },
+                qa_recommendation="pass",
+                catalogue_media_id=media.id,
+            )
+        )
 
 
 async def _approve_primary(
@@ -351,6 +426,128 @@ async def test_shared_catalogue_media_requires_rights_review_and_stays_private_d
             "catalogue_media.hidden",
             "catalogue_media.unhidden",
         } <= actions
+
+
+@pytest.mark.integration
+async def test_review_queue_excludes_inactive_illustrations_orders_and_filters_actionable_rows(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, reviewer, database, settings, storage = catalogue_media_context
+    collector_headers, reviewer_headers, _collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    exact_item = await _catalogue_item(database, "Exact release")
+    base_item = await _catalogue_item(database, "Base release")
+    base_second_item = await _catalogue_item(database, "Base second release")
+    inactive_item = await _catalogue_item(database, "Historical release")
+    exact_media = await _submit(
+        collector, database, settings, storage, collector_headers, exact_item, _jpeg("red")
+    )
+    base_media = await _submit(
+        collector, database, settings, storage, collector_headers, base_item, _jpeg("blue")
+    )
+    inactive_media = await _submit(
+        collector, database, settings, storage, collector_headers, inactive_item, _jpeg("green")
+    )
+    await _attach_illustration_candidate(
+        database,
+        media_id=UUID(str(exact_media["id"])),
+        item_ids=[exact_item],
+        prototype_key="fixture:exact",
+        canonical_name="A exact prototype",
+        granularity="exact_modification",
+    )
+    await _attach_illustration_candidate(
+        database,
+        media_id=UUID(str(base_media["id"])),
+        item_ids=[base_item, base_second_item],
+        prototype_key="fixture:base",
+        canonical_name="A base prototype",
+        granularity="base_vehicle",
+        attempt_number=2,
+        warning="Inspect the grille",
+    )
+    await _attach_illustration_candidate(
+        database,
+        media_id=UUID(str(inactive_media["id"])),
+        item_ids=[],
+        prototype_key="fixture:superseded",
+        canonical_name="Superseded prototype",
+        granularity="exact_modification",
+    )
+
+    queue = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue?page_size=50", headers=reviewer_headers
+    )
+    assert queue.status_code == 200, queue.text
+    payload = queue.json()
+    assert payload["total"] == 2
+    assert [row["id"] for row in payload["items"]] == [exact_media["id"], base_media["id"]]
+    base_evidence = payload["items"][1]["illustration_evidence"]
+    assert base_evidence["catalogue_item_count"] == 2
+    assert len(base_evidence["catalogue_items"]) == 2
+    assert base_evidence["retry_count"] == 1
+    assert base_evidence["final_qa_score"] == 94
+    assert base_evidence["qa_warnings"] == ["Inspect the grille"]
+
+    base_only = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue?granularity=base_vehicle",
+        headers=reviewer_headers,
+    )
+    warning_only = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue?has_qa_warning=true",
+        headers=reviewer_headers,
+    )
+    retry_only = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue?retry_used=true",
+        headers=reviewer_headers,
+    )
+    assert [row["id"] for row in base_only.json()["items"]] == [base_media["id"]]
+    assert [row["id"] for row in warning_only.json()["items"]] == [base_media["id"]]
+    assert [row["id"] for row in retry_only.json()["items"]] == [base_media["id"]]
+
+    async with database.sessions.begin() as session:
+        base_job_id = await session.scalar(
+            select(CatalogueIllustrationAttempt.illustration_job_id).where(
+                CatalogueIllustrationAttempt.catalogue_media_id == UUID(str(base_media["id"]))
+            )
+        )
+        assert base_job_id is not None
+        for plan in await session.scalars(
+            select(CatalogueIllustrationItemPlan).where(
+                CatalogueIllustrationItemPlan.illustration_job_id == base_job_id
+            )
+        ):
+            plan.planning_status = "superseded"
+    stale_review = await reviewer.post(
+        f"/api/v1/catalogue/review/media/{base_media['id']}/approve",
+        headers=reviewer_headers,
+        json={
+            "review_fingerprint": base_media["review_fingerprint"],
+            "reason": "A queued candidate whose plan changed must fail closed",
+        },
+    )
+    assert stale_review.status_code == 409
+    assert stale_review.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE"
+    async with database.sessions() as session:
+        assert (
+            int(
+                await session.scalar(select(func.count()).select_from(CatalogueIllustrationAttempt))
+                or 0
+            )
+            == 3
+        )
+        assert (
+            int(
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueMedia)
+                    .where(CatalogueMedia.processing_status == "pending_review")
+                )
+                or 0
+            )
+            == 3
+        )
 
 
 @pytest.mark.integration

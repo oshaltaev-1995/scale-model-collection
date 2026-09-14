@@ -255,6 +255,62 @@ the JSON files are operator evidence, not a replacement UI.
 
 Planner and reconciliation replays both report zero changes. There are no active planned targets in
 `generation_ready`, `queued`, `generating`, or `retry_queued`. Human review remains the closure
-gate: 187 pending candidates require an authorized moderation pass, while identity/reference
-review and the four exhausted candidate failures remain explicit follow-up decisions. P3.6B stays
-ACTIVE and P3.7 stays NOT STARTED.
+gate: 181 current candidates require an authorized moderation pass; six additional pending media
+rows are retained superseded evidence. Identity/reference review and the four exhausted candidate
+failures remain explicit follow-up decisions. P3.6B stays ACTIVE and P3.7 stays NOT STARTED.
+
+## P3.6B-R3 moderation-queue integrity and owner-review preparation
+
+P3.6B-R3 reconciled every one of the 187 `pending_review` generated media rows against its attempt,
+selected attempt number, job, and current Item plans. The exact classification is 181
+`active_review_candidate`, six `superseded_candidate`, zero `evidence_only_candidate`, zero
+orphan/integrity errors, and zero duplicate actionable candidates. All 187 remain valid selected
+QA-pass generation evidence; none was deleted or rejected.
+
+The six non-actionable rows are the earlier `-volga` prototype-key candidates for GAZ-22,
+GAZ-31029, GAZ-3105, GAZ-3110, GAZ-31105, and GAZ-3111. R2's reviewed normalization moved their
+CatalogueItem plans to replacement normalized prototype keys, each of which has its own current
+candidate. The old jobs deliberately retained their attempts, media, derivatives, QA, and lawful
+reference history. They are therefore superseded evidence, not database orphans. The earlier
+187-versus-181 report mixed retained media history with current plan coverage.
+
+The normal pending-review projection now requires a generated candidate to be the job's selected
+QA-pass attempt, for a `needs_human_review` job, with at least one current targeted Item plan.
+Photograph submissions keep their existing review behavior. A direct moderation request repeats
+the generated-candidate checks under row locks and fails closed if planning changed since the queue
+was loaded. No schema or data rewrite is required.
+
+The owner queue defaults to exact-modification, then base-vehicle, then vehicle-family candidates;
+within each class it orders higher release coverage first and canonical prototype name next. It is
+paginated at 50 rows and offers compact granularity, QA-warning, and retry-used filters. Cards show
+the large candidate, prototype semantics, all covered releases, final QA score/result, correction
+retry count, warnings, template, and selected lawful reference creator/licence/source. A completed
+decision reloads the current page so the reviewed row naturally disappears and the next row fills
+its place. Bulk decisions remain deferred: individual fingerprint-bound actions are already fast
+and auditable, while a bulk workflow would expand the stale-state and confirmation surface.
+
+The current development database still has zero Catalogue reviewers; P3.4 intentionally seeded no
+privilege and there is no application endpoint or existing operator CLI that grants it. An operator
+must first list active accounts and explicitly select the owner account. From the repository:
+
+```console
+docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+Then, in `psql`, inspect accounts and replace the placeholder only after choosing the exact owner:
+
+```sql
+SELECT email, status, is_catalogue_reviewer FROM users ORDER BY email;
+UPDATE users
+SET is_catalogue_reviewer = true
+WHERE email = 'OWNER_SELECTED_EMAIL' AND status = 'active'
+RETURNING email, status, is_catalogue_reviewer;
+```
+
+Exactly one intended row should be returned. Reload the application, open
+`/catalogue/media-review`, and review the 181 actionable candidates. This capability assignment is
+an explicit local operator action; P3.6B-R3 does not guess an account or grant it automatically.
+Approval and publication counts remain zero until those human decisions occur. After moderation,
+the owner must resolve any deliberately routed follow-up states, verify approved projection and
+attribution behavior, record review/coverage metrics, run final regression and legal/policy checks,
+and only then decide whether P3.6B can close. P3.7 remains not started.

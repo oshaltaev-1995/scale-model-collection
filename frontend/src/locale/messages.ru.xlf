@@ -1311,8 +1311,8 @@
         <target>Это иллюстрация реального автомобиля-прототипа, а не фотография физической масштабной модели.</target>
       </trans-unit>
       <trans-unit id="catalogueIllustrationEvidence" datatype="html">
-        <source>Generation evidence</source>
-        <target>Данные о создании</target>
+        <source>Generation and reference evidence</source>
+        <target>Данные о создании и референсах</target>
       </trans-unit>
       <trans-unit id="catalogueIllustrationCoveredReleases" datatype="html">
         <source>Catalogue releases</source>
@@ -1357,6 +1357,78 @@
       <trans-unit id="catalogueIllustrationShort" datatype="html">
         <source>Catalogue illustration</source>
         <target>Каталожная иллюстрация</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationReviewFilters" datatype="html">
+        <source>Prototype review filters</source>
+        <target>Фильтры проверки прототипов</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationGranularityFilter" datatype="html">
+        <source>Prototype scope</source>
+        <target>Уровень прототипа</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationAllActionable" datatype="html">
+        <source>All actionable pending</source>
+        <target>Все актуальные на проверке</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationHasQaWarning" datatype="html">
+        <source>Has QA warning</source>
+        <target>Есть предупреждение QA</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRetryUsed" datatype="html">
+        <source>Retry used</source>
+        <target>Была повторная попытка</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationActionableCandidates" datatype="html">
+        <source>actionable candidates</source>
+        <target>актуальных кандидатов</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationFinalQa" datatype="html">
+        <source>Final QA</source>
+        <target>Итоговый QA</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationRetries" datatype="html">
+        <source>correction retries</source>
+        <target>повторных коррекций</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQaWarnings" datatype="html">
+        <source>QA warnings</source>
+        <target>Предупреждения QA</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationTemplate" datatype="html">
+        <source>Template</source>
+        <target>Шаблон</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCoveredItems" datatype="html">
+        <source>Covered Catalogue releases</source>
+        <target>Охватываемые выпуски каталога</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationLawfulReferences" datatype="html">
+        <source>Selected lawful references</source>
+        <target>Выбранные правомерные референсы</target>
+      </trans-unit>
+      <trans-unit id="catalogueMediaReviewPages" datatype="html">
+        <source>Review queue pages</source>
+        <target>Страницы очереди проверки</target>
+      </trans-unit>
+      <trans-unit id="pageLabel" datatype="html">
+        <source>Page</source>
+        <target>Страница</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationErrorInactive" datatype="html">
+        <source>This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.</source>
+        <target>Этот кандидат прототипа больше не связан с активным планом каталога. Обновите очередь проверки.</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQaPass" datatype="html">
+        <source>Pass</source>
+        <target>Пройден</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQaReview" datatype="html">
+        <source>Needs review</source>
+        <target>Требует проверки</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationQaFail" datatype="html">
+        <source>Fail</source>
+        <target>Не пройден</target>
       </trans-unit>
     </body>
   </file>

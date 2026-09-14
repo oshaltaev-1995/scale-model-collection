@@ -257,6 +257,11 @@ published illustration job may provide a labelled exact/base/family fallback to 
 CatalogueItems. Reviewer approval/rejection remains the only publication decision, and P3.5 merge
 planning includes the Item-to-illustration mapping.
 
+The pending reviewer projection correlates generated media back to the selected QA-pass attempt and
+at least one current targeted Item plan. Superseded candidate media remains in the evidence graph
+but is absent from the normal queue. The same relationship is checked under locks at decision time,
+so a plan change after rendering the page fails closed instead of publishing stale work.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

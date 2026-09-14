@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
@@ -13,12 +13,21 @@ import { CatalogueMediaService, CatalogueMediaSubmission } from '../core/catalog
 })
 export class CatalogueMediaReviewPage implements OnInit {
   private readonly api = inject(CatalogueMediaService);
+  private loadGeneration = 0;
   protected readonly rows = signal<CatalogueMediaSubmission[]>([]);
   protected readonly loading = signal(true);
   protected readonly pendingId = signal('');
   protected readonly error = signal('');
   protected readonly notice = signal('');
+  protected readonly total = signal(0);
+  protected readonly canGoBack = computed(() => this.page() > 1);
+  protected readonly canGoForward = computed(() => this.page() * this.pageSize < this.total());
+  protected readonly page = signal(1);
+  protected readonly pageSize = 50;
   protected view: 'review' | 'approved' | 'hidden' = 'review';
+  protected granularity: '' | 'exact_modification' | 'base_vehicle' | 'vehicle_family' = '';
+  protected hasQaWarning = false;
+  protected retryUsed = false;
   protected reason = '';
 
   ngOnInit(): void {
@@ -27,6 +36,26 @@ export class CatalogueMediaReviewPage implements OnInit {
 
   protected changeView(): void {
     this.reason = '';
+    this.page.set(1);
+    this.resetFilters();
+    this.load();
+  }
+
+  protected changeFilters(): void {
+    this.reason = '';
+    this.page.set(1);
+    this.load();
+  }
+
+  protected previousPage(): void {
+    if (!this.canGoBack()) return;
+    this.page.update((value) => value - 1);
+    this.load();
+  }
+
+  protected nextPage(): void {
+    if (!this.canGoForward()) return;
+    this.page.update((value) => value + 1);
     this.load();
   }
 
@@ -119,16 +148,55 @@ export class CatalogueMediaReviewPage implements OnInit {
     return `${row.detected_media_type ?? '—'} · ${dimensions} · ${bytes}`;
   }
 
+  protected candidateWarnings(row: CatalogueMediaSubmission): string[] {
+    const evidence = row.illustration_evidence;
+    return evidence ? [...new Set([...evidence.qa_warnings, ...evidence.warnings])] : [];
+  }
+
+  protected qaResultLabel(result: 'pass' | 'review' | 'fail'): string {
+    return {
+      pass: $localize`:@@catalogueIllustrationQaPass:Pass`,
+      review: $localize`:@@catalogueIllustrationQaReview:Needs review`,
+      fail: $localize`:@@catalogueIllustrationQaFail:Fail`,
+    }[result];
+  }
+
   private load(): void {
+    const generation = ++this.loadGeneration;
     this.loading.set(true);
     this.error.set('');
     this.api
-      .listReviewQueue(this.view)
-      .pipe(finalize(() => this.loading.set(false)))
+      .listReviewQueue(this.view, this.page(), this.pageSize, {
+        ...(this.granularity ? { granularity: this.granularity } : {}),
+        ...(this.hasQaWarning ? { hasQaWarning: true } : {}),
+        ...(this.retryUsed ? { retryUsed: true } : {}),
+      })
+      .pipe(
+        finalize(() => {
+          if (generation === this.loadGeneration) this.loading.set(false);
+        }),
+      )
       .subscribe({
-        next: (page) => this.rows.set(page.items),
-        error: (reason) => this.error.set(this.api.errorMessage(reason)),
+        next: (page) => {
+          if (generation !== this.loadGeneration) return;
+          this.total.set(page.total);
+          if (!page.items.length && page.total > 0 && this.page() > 1) {
+            this.page.update((value) => value - 1);
+            this.load();
+            return;
+          }
+          this.rows.set(page.items);
+        },
+        error: (reason) => {
+          if (generation === this.loadGeneration) this.error.set(this.api.errorMessage(reason));
+        },
       });
+  }
+
+  private resetFilters(): void {
+    this.granularity = '';
+    this.hasQaWarning = false;
+    this.retryUsed = false;
   }
 
   private mutate(

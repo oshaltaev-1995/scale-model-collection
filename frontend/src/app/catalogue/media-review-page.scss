@@ -35,6 +35,33 @@
   gap: 1rem;
 }
 
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #d8ddd7);
+  border-radius: 0.8rem;
+  background: var(--surface, #fff);
+}
+
+.review-tools > label:first-child {
+  min-width: min(100%, 18rem);
+}
+
+.check-filter {
+  display: flex;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.check-filter input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .review-list article {
   display: grid;
   grid-template-columns: minmax(16rem, 0.8fr) minmax(20rem, 1.2fr);
@@ -135,6 +162,43 @@ button {
   border: 1px solid #d4c39e;
   border-radius: 0.45rem;
   background: #fffaf0;
+}
+
+.candidate-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.candidate-summary div {
+  display: grid;
+  min-width: 8rem;
+  padding: 0.65rem;
+  border-radius: 0.45rem;
+  background: #f4f6f2;
+}
+
+.candidate-summary strong {
+  font-size: 1.15rem;
+}
+
+.qa-warnings {
+  padding: 0.75rem;
+  border-radius: 0.45rem;
+  background: #fff1e8;
+}
+
+.qa-warnings ul,
+.covered-items {
+  margin-block: 0.4rem 0;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .illustration-evidence summary {

@@ -377,6 +377,11 @@ source/licence/attribution/checksum and visual-QA record without retaining third
 `CatalogueIllustrationAttempt` retains at most three provider/template/correction/candidate-QA
 attempts and links only the selected candidate to P3.6 moderation.
 
+A generated candidate is actionable in the normal moderation queue only while it is the selected
+QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
+candidate whose plans move to a replacement target remains historical generation evidence and is
+not deleted, rejected, or presented as a current owner decision.
+
 An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
 Private Item media always remains a separate physical-specimen record and is never copied into this
 graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.

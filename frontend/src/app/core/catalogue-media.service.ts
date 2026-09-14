@@ -70,6 +70,17 @@ export interface CatalogueMediaSubmission {
     granularity: string;
     workflow_status: string;
     catalogue_item_count: number;
+    catalogue_items: {
+      id: string;
+      manufacturer: string;
+      name: string;
+    }[];
+    selected_attempt_number: number;
+    retry_count: number;
+    template_version: string;
+    final_qa_result: 'pass' | 'review' | 'fail';
+    final_qa_score: number | null;
+    qa_warnings: string[];
     selected_references: {
       source_system: string;
       source_page_url: string;
@@ -98,6 +109,12 @@ export interface CatalogueMediaPage {
   page: number;
   page_size: number;
   total: number;
+}
+
+export interface CatalogueMediaReviewFilters {
+  granularity?: 'exact_modification' | 'base_vehicle' | 'vehicle_family';
+  hasQaWarning?: boolean;
+  retryUsed?: boolean;
 }
 
 export interface CatalogueMediaUploadIntent {
@@ -163,9 +180,19 @@ export class CatalogueMediaService {
 
   listReviewQueue(
     view: 'review' | 'approved' | 'hidden' = 'review',
+    page = 1,
+    pageSize = 50,
+    filters: CatalogueMediaReviewFilters = {},
   ): Observable<CatalogueMediaPage> {
     return this.http.get<CatalogueMediaPage>(`${this.apiBase}/catalogue/review/media/queue`, {
-      params: { view },
+      params: {
+        view,
+        page,
+        page_size: pageSize,
+        ...(filters.granularity ? { granularity: filters.granularity } : {}),
+        ...(filters.hasQaWarning ? { has_qa_warning: true } : {}),
+        ...(filters.retryUsed ? { retry_used: true } : {}),
+      },
     });
   }
 
@@ -228,6 +255,7 @@ export class CatalogueMediaService {
       CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED: $localize`:@@catalogueMediaErrorAttribution:Provide the public attribution required by the licence.`,
       CATALOGUE_MEDIA_EXACT_DUPLICATE: $localize`:@@catalogueMediaErrorDuplicate:These exact image bytes are already associated with this Catalogue entry.`,
       CATALOGUE_MEDIA_REVIEW_STALE: $localize`:@@catalogueMediaErrorStale:The image or evidence changed. Reload before reviewing.`,
+      CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,
       CATALOGUE_MEDIA_SUBMISSION_LIMIT_REACHED: $localize`:@@catalogueMediaErrorLimit:Too many image submissions are pending for this Catalogue entry.`,
       MEDIA_FILE_TOO_LARGE: $localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`,
       MEDIA_STORAGE_UNAVAILABLE: $localize`:@@catalogueMediaErrorStorage:Image storage is temporarily unavailable.`,

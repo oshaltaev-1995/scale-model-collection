@@ -23,6 +23,54 @@
     </label>
   </nav>
 
+  @if (view === 'review') {
+    <section
+      class="review-tools"
+      aria-label="Prototype review filters"
+      i18n-aria-label="@@catalogueIllustrationReviewFilters"
+    >
+      <label>
+        <span i18n="@@catalogueIllustrationGranularityFilter">Prototype scope</span>
+        <select name="granularity" [(ngModel)]="granularity" (ngModelChange)="changeFilters()">
+          <option value="" i18n="@@catalogueIllustrationAllActionable">
+            All actionable pending
+          </option>
+          <option value="exact_modification" i18n="@@catalogueIllustrationExact">
+            Exact modification
+          </option>
+          <option value="base_vehicle" i18n="@@catalogueIllustrationBase">
+            Base vehicle fallback
+          </option>
+          <option value="vehicle_family" i18n="@@catalogueIllustrationFamily">
+            Vehicle family fallback
+          </option>
+        </select>
+      </label>
+      <label class="check-filter">
+        <input
+          type="checkbox"
+          name="hasQaWarning"
+          [(ngModel)]="hasQaWarning"
+          (ngModelChange)="changeFilters()"
+        />
+        <span i18n="@@catalogueIllustrationHasQaWarning">Has QA warning</span>
+      </label>
+      <label class="check-filter">
+        <input
+          type="checkbox"
+          name="retryUsed"
+          [(ngModel)]="retryUsed"
+          (ngModelChange)="changeFilters()"
+        />
+        <span i18n="@@catalogueIllustrationRetryUsed">Retry used</span>
+      </label>
+      <strong>
+        {{ total() }}
+        <span i18n="@@catalogueIllustrationActionableCandidates">actionable candidates</span>
+      </strong>
+    </section>
+  }
+
   @if (error()) {
     <p class="message error" role="alert">{{ error() }}</p>
   }
@@ -51,8 +99,8 @@
             <span>{{ technical(row) }}</span>
           </div>
           <div class="evidence-column">
-            <h2>{{ row.target.manufacturer }} · {{ row.target.name }}</h2>
             @if (row.content_kind === 'prototype_illustration') {
+              <h2>{{ row.illustration_evidence?.canonical_name || row.target.name }}</h2>
               <p class="prototype-notice">
                 <strong i18n="@@cataloguePrototypeIllustration">Prototype illustration</strong>
                 · {{ granularityLabel(row) }}
@@ -61,6 +109,8 @@
                 This is an illustration of the real vehicle prototype, not a photo of the physical
                 scale model.
               </p>
+            } @else {
+              <h2>{{ row.target.manufacturer }} · {{ row.target.name }}</h2>
             }
             @if (row.target.merged_from_id) {
               <p class="merged" i18n="@@catalogueMediaMergedTarget">
@@ -94,12 +144,50 @@
               </div>
             </dl>
             @if (row.illustration_evidence; as evidence) {
-              <details class="illustration-evidence">
-                <summary i18n="@@catalogueIllustrationEvidence">Generation evidence</summary>
-                <p>
-                  {{ evidence.canonical_name }} · {{ evidence.catalogue_item_count }}
+              <section class="candidate-summary">
+                <div>
+                  <strong>{{ evidence.final_qa_score ?? '—' }}/100</strong>
+                  <span i18n="@@catalogueIllustrationFinalQa">Final QA</span>
+                  · {{ qaResultLabel(evidence.final_qa_result) }}
+                </div>
+                <div>
+                  <strong>{{ evidence.retry_count }}</strong>
+                  <span i18n="@@catalogueIllustrationRetries">correction retries</span>
+                </div>
+                <div>
+                  <strong>{{ evidence.catalogue_item_count }}</strong>
                   <span i18n="@@catalogueIllustrationCoveredReleases">Catalogue releases</span>
+                </div>
+              </section>
+              @if (candidateWarnings(row).length) {
+                <div class="qa-warnings" role="status">
+                  <strong i18n="@@catalogueIllustrationQaWarnings">QA warnings</strong>
+                  <ul>
+                    @for (warning of candidateWarnings(row); track $index) {
+                      <li>{{ warning }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              <details class="illustration-evidence" open>
+                <summary i18n="@@catalogueIllustrationEvidence">
+                  Generation and reference evidence
+                </summary>
+                <p>
+                  <span i18n="@@catalogueIllustrationTemplate">Template</span>:
+                  {{ evidence.template_version }}
                 </p>
+                <strong i18n="@@catalogueIllustrationCoveredItems"
+                  >Covered Catalogue releases</strong
+                >
+                <ul class="covered-items">
+                  @for (item of evidence.catalogue_items; track item.id) {
+                    <li>{{ item.manufacturer }} · {{ item.name }}</li>
+                  }
+                </ul>
+                <strong i18n="@@catalogueIllustrationLawfulReferences"
+                  >Selected lawful references</strong
+                >
                 <ul>
                   @for (
                     reference of evidence.selected_references;
@@ -107,8 +195,12 @@
                   ) {
                     <li>
                       <a [href]="reference.source_page_url" target="_blank" rel="noreferrer">
-                        {{ reference.creator }} · {{ reference.licence_name }}
+                        {{ reference.source_system }} · {{ reference.creator }} ·
+                        {{ reference.licence_name }}
                       </a>
+                      @if (reference.attribution_text) {
+                        <span> — {{ reference.attribution_text }}</span>
+                      }
                     </li>
                   }
                 </ul>
@@ -220,5 +312,28 @@
         </article>
       }
     </div>
+    <nav
+      class="pagination"
+      aria-label="Review queue pages"
+      i18n-aria-label="@@catalogueMediaReviewPages"
+    >
+      <button
+        type="button"
+        (click)="previousPage()"
+        [disabled]="!canGoBack()"
+        i18n="@@previousPage"
+      >
+        Previous
+      </button>
+      <span>
+        <span i18n="@@pageLabel">Page</span> {{ page() }} · {{ total() }}
+        @if (view === 'review') {
+          <span i18n="@@catalogueIllustrationActionableCandidates">actionable candidates</span>
+        }
+      </span>
+      <button type="button" (click)="nextPage()" [disabled]="!canGoForward()" i18n="@@nextPage">
+        Next
+      </button>
+    </nav>
   }
 </section>

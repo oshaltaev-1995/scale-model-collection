@@ -9,8 +9,9 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import case, func, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
@@ -232,6 +233,9 @@ class CatalogueMediaSubmissionPage(BaseModel):
     total: int
 
 
+ReviewGranularity = Literal["exact_modification", "base_vehicle", "vehicle_family"]
+
+
 class CatalogueMediaPublicResponse(BaseModel):
     id: UUID
     view_type: str | None
@@ -279,6 +283,7 @@ def _media_error(error: CatalogueMediaError) -> Exception:
         "CATALOGUE_MEDIA_EXACT_DUPLICATE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_NOT_APPROVED": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_RETRY_LIMIT": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE": status.HTTP_409_CONFLICT,
     }
     return auth_error(error.code, statuses.get(error.code, status.HTTP_409_CONFLICT))
 
@@ -404,21 +409,50 @@ async def _submission_response(
                         .order_by(CatalogueIllustrationAttempt.attempt_number)
                     )
                 )
-                target_count = int(
-                    await session.scalar(
-                        select(func.count())
-                        .select_from(CatalogueIllustrationItemPlan)
+                catalogue_items = (
+                    await session.execute(
+                        select(CatalogueItem, CatalogueManufacturer)
+                        .join(
+                            CatalogueIllustrationItemPlan,
+                            CatalogueIllustrationItemPlan.catalogue_item_id == CatalogueItem.id,
+                        )
+                        .join(
+                            CatalogueManufacturer,
+                            CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                        )
                         .where(CatalogueIllustrationItemPlan.illustration_job_id == job.id)
+                        .order_by(
+                            CatalogueManufacturer.normalized_name,
+                            CatalogueItem.normalized_name,
+                            CatalogueItem.id,
+                        )
                     )
-                    or 0
-                )
+                ).all()
+                job_warnings = job.discovery_diagnostics_json.get("warnings", [])
+                qa_warnings = attempt.candidate_qa_json.get("detected_problems", [])
                 illustration_evidence = {
                     "prototype_key": job.prototype_key,
                     "canonical_name": job.canonical_name,
                     "identity_confidence": job.identity_confidence,
                     "granularity": job.target_granularity,
                     "workflow_status": job.status,
-                    "catalogue_item_count": target_count,
+                    "catalogue_item_count": len(catalogue_items),
+                    "catalogue_items": [
+                        {
+                            "id": str(item.id),
+                            "manufacturer": manufacturer.name,
+                            "name": item.name,
+                        }
+                        for item, manufacturer in catalogue_items
+                    ],
+                    "selected_attempt_number": attempt.attempt_number,
+                    "retry_count": max(0, attempt.attempt_number - 1),
+                    "template_version": attempt.template_version,
+                    "final_qa_result": attempt.qa_recommendation,
+                    "final_qa_score": attempt.candidate_qa_json.get("total_score"),
+                    "qa_warnings": [str(value) for value in qa_warnings]
+                    if isinstance(qa_warnings, list)
+                    else [],
                     "selected_references": [
                         {
                             "source_system": reference.source_system,
@@ -445,7 +479,9 @@ async def _submission_response(
                         }
                         for value in attempts
                     ],
-                    "warnings": job.discovery_diagnostics_json.get("warnings", []),
+                    "warnings": [str(value) for value in job_warnings]
+                    if isinstance(job_warnings, list)
+                    else [],
                 }
     return CatalogueMediaSubmissionResponse(
         id=row.id,
@@ -494,6 +530,109 @@ async def _submission_response(
         submitter_email=submitter_email,
         illustration_evidence=illustration_evidence,
     )
+
+
+def _actionable_illustration_condition() -> Any:
+    return (
+        select(CatalogueIllustrationAttempt.id)
+        .join(
+            CatalogueIllustrationJob,
+            CatalogueIllustrationJob.id == CatalogueIllustrationAttempt.illustration_job_id,
+        )
+        .join(
+            CatalogueIllustrationItemPlan,
+            CatalogueIllustrationItemPlan.illustration_job_id == CatalogueIllustrationJob.id,
+        )
+        .where(
+            CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id,
+            CatalogueIllustrationAttempt.attempt_number
+            == CatalogueIllustrationJob.selected_attempt_number,
+            CatalogueIllustrationAttempt.qa_recommendation == "pass",
+            CatalogueIllustrationJob.status == "needs_human_review",
+            CatalogueIllustrationItemPlan.planning_status == "targeted",
+        )
+        .exists()
+    )
+
+
+def _selected_attempt_condition(*, has_warning: bool | None, retry_used: bool | None) -> Any:
+    conditions = [
+        CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id,
+        CatalogueIllustrationAttempt.attempt_number
+        == CatalogueIllustrationJob.selected_attempt_number,
+    ]
+    if has_warning is not None:
+        warning_condition = or_(
+            func.coalesce(
+                func.jsonb_array_length(
+                    CatalogueIllustrationAttempt.candidate_qa_json["detected_problems"]
+                ),
+                0,
+            )
+            > 0,
+            func.coalesce(
+                func.jsonb_array_length(
+                    CatalogueIllustrationJob.discovery_diagnostics_json["warnings"]
+                ),
+                0,
+            )
+            > 0,
+        )
+        conditions.append(warning_condition if has_warning else ~warning_condition)
+    if retry_used is not None:
+        retry_condition = CatalogueIllustrationAttempt.attempt_number > 1
+        conditions.append(retry_condition if retry_used else ~retry_condition)
+    return (
+        select(CatalogueIllustrationAttempt.id)
+        .join(
+            CatalogueIllustrationJob,
+            CatalogueIllustrationJob.id == CatalogueIllustrationAttempt.illustration_job_id,
+        )
+        .where(*conditions)
+        .exists()
+    )
+
+
+async def _assert_illustration_candidate_actionable(
+    session: AsyncSession, row: CatalogueMedia
+) -> None:
+    if row.content_kind != "prototype_illustration":
+        return
+    attempt = await session.scalar(
+        select(CatalogueIllustrationAttempt)
+        .where(CatalogueIllustrationAttempt.catalogue_media_id == row.id)
+        .with_for_update()
+    )
+    if attempt is None:
+        raise CatalogueMediaError("CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE")
+    job = await session.scalar(
+        select(CatalogueIllustrationJob)
+        .where(CatalogueIllustrationJob.id == attempt.illustration_job_id)
+        .with_for_update()
+    )
+    plan_ids = (
+        list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan.id)
+                .where(
+                    CatalogueIllustrationItemPlan.illustration_job_id
+                    == attempt.illustration_job_id,
+                    CatalogueIllustrationItemPlan.planning_status == "targeted",
+                )
+                .with_for_update()
+            )
+        )
+        if job is not None
+        else []
+    )
+    if (
+        job is None
+        or job.status != "needs_human_review"
+        or job.selected_attempt_number != attempt.attempt_number
+        or attempt.qa_recommendation != "pass"
+        or not plan_ids
+    ):
+        raise CatalogueMediaError("CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE")
 
 
 async def _owned_submission(
@@ -919,13 +1058,67 @@ async def list_catalogue_media_review_queue(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 20,
     view: Annotated[Literal["review", "approved", "hidden"], Query()] = "review",
+    granularity: Annotated[ReviewGranularity | None, Query()] = None,
+    has_qa_warning: Annotated[bool | None, Query()] = None,
+    retry_used: Annotated[bool | None, Query()] = None,
 ) -> CatalogueMediaSubmissionPage:
     statuses = {
         "review": [CatalogueMediaStatus.PENDING_REVIEW, CatalogueMediaStatus.DUPLICATE],
         "approved": [CatalogueMediaStatus.APPROVED],
         "hidden": [CatalogueMediaStatus.HIDDEN],
     }[view]
-    predicate = CatalogueMedia.processing_status.in_(statuses)
+    predicate: ColumnElement[bool] = CatalogueMedia.processing_status.in_(statuses)
+    if view == "review":
+        predicate = and_(
+            predicate,
+            or_(
+                CatalogueMedia.content_kind != "prototype_illustration",
+                _actionable_illustration_condition(),
+            ),
+        )
+        if granularity is not None:
+            predicate = and_(
+                predicate,
+                CatalogueMedia.content_kind == "prototype_illustration",
+                CatalogueMedia.prototype_granularity == granularity,
+            )
+        if has_qa_warning is not None or retry_used is not None:
+            predicate = and_(
+                predicate,
+                CatalogueMedia.content_kind == "prototype_illustration",
+                _selected_attempt_condition(
+                    has_warning=has_qa_warning,
+                    retry_used=retry_used,
+                ),
+            )
+    plan_count = (
+        select(func.count())
+        .select_from(CatalogueIllustrationItemPlan)
+        .join(
+            CatalogueIllustrationAttempt,
+            CatalogueIllustrationAttempt.illustration_job_id
+            == CatalogueIllustrationItemPlan.illustration_job_id,
+        )
+        .where(CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id)
+        .correlate(CatalogueMedia)
+        .scalar_subquery()
+    )
+    canonical_name = (
+        select(CatalogueIllustrationJob.canonical_name)
+        .join(
+            CatalogueIllustrationAttempt,
+            CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id,
+        )
+        .where(CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id)
+        .correlate(CatalogueMedia)
+        .scalar_subquery()
+    )
+    granularity_rank = case(
+        (CatalogueMedia.prototype_granularity == "exact_modification", 0),
+        (CatalogueMedia.prototype_granularity == "base_vehicle", 1),
+        (CatalogueMedia.prototype_granularity == "vehicle_family", 2),
+        else_=3,
+    )
     total = int(
         (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(predicate)))
         or 0
@@ -934,7 +1127,13 @@ async def list_catalogue_media_review_queue(
         await session.scalars(
             select(CatalogueMedia)
             .where(predicate)
-            .order_by(CatalogueMedia.created_at, CatalogueMedia.id)
+            .order_by(
+                granularity_rank,
+                plan_count.desc(),
+                func.coalesce(canonical_name, ""),
+                CatalogueMedia.created_at,
+                CatalogueMedia.id,
+            )
             .offset((page - 1) * page_size)
             .limit(page_size)
         )
@@ -986,6 +1185,7 @@ async def approve_catalogue_media(
             elif row.processing_status != CatalogueMediaStatus.PENDING_REVIEW:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
             else:
+                await _assert_illustration_candidate_actionable(session, row)
                 _assert_review_current(row, payload.review_fingerprint)
                 derivative_kinds = set(
                     await session.scalars(
@@ -1046,6 +1246,7 @@ async def reject_catalogue_media(
                 CatalogueMediaStatus.DUPLICATE,
             }:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+            await _assert_illustration_candidate_actionable(session, row)
             _assert_review_current(row, payload.review_fingerprint)
             row.processing_status = CatalogueMediaStatus.REJECTED
             row.is_primary = False
@@ -1107,6 +1308,7 @@ async def catalogue_illustration_action(
                 or row.content_kind != "prototype_illustration"
             ):
                 raise CatalogueMediaError("CATALOGUE_MEDIA_REVIEW_NOT_PENDING")
+            await _assert_illustration_candidate_actionable(session, row)
             _assert_review_current(row, payload.review_fingerprint)
             if payload.action == "regenerate":
                 attempt = await session.scalar(

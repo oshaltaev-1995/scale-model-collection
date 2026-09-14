@@ -195,3 +195,66 @@ review and generation for the still-open resolved targets, any newly added Catal
 live-provider CI, perceptual deduplication, product-specific miniature photography, private photo
 promotion, a broad Prototype graph, public Catalogue browsing, final legal determination of
 generated-reference attribution presentation, and P3.7 fact provenance.
+
+## P3.6B-R2 automated completion run
+
+P3.6B-R2 is a bounded completion run inside the still-active P3.6B package. It does not approve or
+publish media and does not start P3.7. The run first recovered every locally retained reference
+binary (including 192 legacy records that lacked a current artifact-path annotation), rendered 169
+target-bound contact sheets, and completed semantic assessment of the 607 technical-review and 192
+previously unassessed reference records. Of the 169 reference-bearing targets, 123 became
+generation-ready, four retained an honest semantic-review decision, and 42 had every stored image
+rejected. The 528 newly completed decisions in that cohort were 269 pass, 221 reject, and 38 review;
+the 221 rejected references carried 222 recorded reason observations: 76 wrong/adjacent identity,
+46 other semantic-quality failures, 37 insufficient complete geometry, 33 non-vehicle or prohibited
+media, 29 modified/damaged/non-factory subjects, and one technical-resolution failure. The one
+extra observation belongs to a reference with two applicable reasons.
+
+The exact-resolution sanity audit found systematic overstatement in descriptive service,
+chassis/body, and family titles. It conservatively downgraded 28 targets without changing any
+CatalogueItem identity. A normalization correction also makes the three documented GAZ-21/M-21
+spellings reuse one prototype instead of generating duplicate illustrations. All 199 unresolved
+CatalogueItems were reconsidered against source links and normalized evidence; none could be
+resolved without inference, so the authoritative buckets remain 98 titles lacking an explicit
+manufacturer/model, 95 ambiguous chassis/body descriptions, and six titles lacking prototype
+detail.
+
+All 18 interrupted searches were resumed from checkpoints, and every one of the 376 shallow
+Commons misses received the deep route: expanded aliases, Commons API/category/file-page search,
+bounded HTML fallback, primary-page licence verification, and a supplementary Openverse attempt.
+The old miss set yielded 30 new lawful records across ten targets. Nine newly planned targets were
+also searched, producing 21 more lawful records across seven targets. No rate-limit or transport
+response was treated as an empty result. Wikimedia Commons completed; Openverse consistently
+returned an external HTTP error, so 369 active targets retain `source_discovery_incomplete` rather
+than a false exhausted assertion. A malformed or missing candidate licence URL is now skipped and
+recorded as a warning instead of aborting the checkpointed batch.
+
+The final reference store contains 914 lawful records: 530 image-QA pass, 346 reject, and 38 review;
+194 are selected. Across R2, 850 checksum/target-bound semantic assessments were completed (799
+existing records and all 51 newly discovered records). Lawful references now cover 237 active
+prototype targets and generation-quality references cover 185.
+
+Generation exhausted every active ready target through the existing three-attempt bound. R2 added
+166 generated attempts: 106 targets passed on their first R2 attempt, 36 correction attempts were
+used, and 127 new pending-review candidates resulted. The outstanding ErAZ job passed its third and
+final attempt. Four targets—Avtokam-2160, IZH-2126 “Orbita”, ZIS-101A, and Ural-4320—remain
+`qa_failed` after three attempts. The resulting development state is 237 total attempts, 187
+final-QA-passing prototype jobs, 187 pending-review `CatalogueMedia`, and 561 derivatives. Those
+candidates represent 262/990 CatalogueItems (26.46% potential coverage); approved, published, and
+published coverage all remain zero.
+
+The final active funnel is 990 CatalogueItems → 791 resolved Items → 621 unique targets (595 exact,
+12 base, 14 family) → 237 targets with lawful references → 185 with generation-quality references
+→ 191 generated targets → 187 final-QA-passing/pending candidates → 262 potentially covered Items.
+The ignored operator bundle is
+`artifacts/catalogue-illustration-factory/p3.6b-r2-review.json`; compact ignored hand-off manifests
+are `p3.6b-r2-unresolved-identities.json` (199 Items grouped by reason) and
+`p3.6b-r2-unresolved-references.json` (436 resolved targets grouped by retrieval/visual-review
+reason) in the same directory. The authenticated moderation route remains the human-facing queue;
+the JSON files are operator evidence, not a replacement UI.
+
+Planner and reconciliation replays both report zero changes. There are no active planned targets in
+`generation_ready`, `queued`, `generating`, or `retry_queued`. Human review remains the closure
+gate: 187 pending candidates require an authorized moderation pass, while identity/reference
+review and the four exhausted candidate failures remain explicit follow-up decisions. P3.6B stays
+ACTIVE and P3.7 stays NOT STARTED.

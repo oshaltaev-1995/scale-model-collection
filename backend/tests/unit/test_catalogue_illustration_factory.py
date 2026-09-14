@@ -138,6 +138,21 @@ def test_source_aware_keys_group_latin_and_cyrillic_maker_spellings() -> None:
     assert latin.granularity == cyrillic.granularity == "exact_modification"
 
 
+def test_source_aware_keys_do_not_duplicate_gaz_model_family_nickname() -> None:
+    plain = resolve_source_title(source_key="deagostini.autolegends-ussr", name="GAZ-21")
+    named = resolve_source_title(source_key="deagostini.autolegends-ussr", name='GAZ-21 "Volga"')
+    m21 = resolve_source_title(source_key="deagostini.autolegends-ussr", name='GAZ-M21 "Volga"')
+    short_m21 = resolve_source_title(source_key="deagostini.autolegends-ussr", name='M-21 "Volga"')
+    rally = resolve_source_title(
+        source_key="deagostini.autolegends-ussr", name='GAZ-21 "Volga" Rally'
+    )
+
+    assert (
+        plain.prototype_key == named.prototype_key == m21.prototype_key == short_m21.prototype_key
+    )
+    assert rally.prototype_key != plain.prototype_key
+
+
 def test_source_aware_resolution_does_not_use_article_or_miniature_manufacturer() -> None:
     result = resolve_source_title(
         source_key="nash-avtoprom.catalogue", name="Модель 21И - светло-зелёный"

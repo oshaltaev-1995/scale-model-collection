@@ -16,6 +16,7 @@ from sqlalchemy import and_, func, or_, select
 
 from scale_model_collection.catalogue_illustration_backfill import (
     assess_job_reference,
+    attach_reference_artifact,
     discover_job,
     persist_job_discovery,
 )
@@ -80,12 +81,19 @@ def build_parser() -> argparse.ArgumentParser:
     discover.add_argument("--job", action="append", default=[])
     discover.add_argument("--limit", type=int)
     discover.add_argument("--skip-html-fallback", action="store_true")
+    discover.add_argument("--deep", action="store_true")
+    discover.add_argument("--include-exhausted", action="store_true")
     discover.add_argument("--apply", action="store_true")
     assess = commands.add_parser("assess-reference")
     assess.add_argument("prototype_key")
     assess.add_argument("checksum")
     assess.add_argument("semantic_json", type=Path)
     assess.add_argument("--select", action="store_true")
+    attach = commands.add_parser("attach-reference-artifact")
+    attach.add_argument("prototype_key")
+    attach.add_argument("checksum")
+    attach.add_argument("candidate", type=Path)
+    attach.add_argument("--apply", action="store_true")
     candidate = commands.add_parser("record-candidate")
     candidate.add_argument("prototype_key")
     candidate.add_argument("candidate", type=Path)
@@ -268,6 +276,12 @@ async def run(args: argparse.Namespace) -> int:
                                 )
                                 .exists(),
                             ),
+                            and_(
+                                args.include_exhausted,
+                                CatalogueIllustrationJob.status == "no_lawful_reference",
+                                CatalogueIllustrationJob.unresolved_reason
+                                == "bounded_commons_discovery_exhausted",
+                            ),
                         )
                     )
                     .group_by(CatalogueIllustrationJob.id)
@@ -312,11 +326,14 @@ async def run(args: argparse.Namespace) -> int:
                     result_row: dict[str, object]
                     async with database.sessions.begin() as session:
                         job = await session.get(CatalogueIllustrationJob, job_id)
-                        if job is None or job.status not in {
+                        allowed_statuses = {
                             "planned",
                             "reference_searching",
                             "reference_review_required",
-                        }:
+                        }
+                        if args.include_exhausted:
+                            allowed_statuses.add("no_lawful_reference")
+                        if job is None or job.status not in allowed_statuses:
                             continue
                         job.status = "reference_searching"
                     try:
@@ -325,6 +342,7 @@ async def run(args: argparse.Namespace) -> int:
                             client=client,
                             artifacts=artifacts,
                             html_fallback=not args.skip_html_fallback,
+                            deep=args.deep,
                         )
                     except Exception as exc:  # noqa: BLE001 -- checkpoint the operator failure
                         async with database.sessions.begin() as session:
@@ -369,6 +387,22 @@ async def run(args: argparse.Namespace) -> int:
                     "dry_run": False,
                 }
             )
+            return 0
+        if args.command == "attach-reference-artifact":
+            if not args.apply:
+                _emit({"dry_run": True, "candidate": args.candidate.resolve()})
+                return 0
+            async with database.sessions.begin() as session:
+                relative = await attach_reference_artifact(
+                    session,
+                    artifacts=(
+                        repository / "artifacts/catalogue-illustration-factory/references-r1"
+                    ),
+                    prototype_key=args.prototype_key,
+                    checksum=args.checksum,
+                    candidate_path=args.candidate,
+                )
+            _emit({"artifact_relative_path": relative})
             return 0
         if args.command == "assess-reference":
             semantic = ReferenceVisualSemanticInput.model_validate_json(

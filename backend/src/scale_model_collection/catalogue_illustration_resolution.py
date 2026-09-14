@@ -189,6 +189,13 @@ def _identity_signature(value: str) -> str:
     signature = re.sub(r"[\"'«»“”„]", " ", signature)
     signature = re.sub(r"(?<=\w)[ _]+(?=\d)", "-", signature)
     signature = re.sub(r"[^a-z0-9]+", "-", signature)
+    signature = re.sub(r"^m-21(?=-|$)", "gaz-21", signature)
+    signature = re.sub(r"^gaz-m21(?=-|$)", "gaz-21", signature)
+    # A factory/model identity does not change merely because the well-known
+    # model-family name is present. Keep subsequent execution terms (for
+    # example, "rally") so genuinely different represented prototypes remain
+    # distinct.
+    signature = re.sub(r"^(gaz-\d+)-volga(?=-|$)", r"\1", signature)
     return signature.strip("-")
 
 

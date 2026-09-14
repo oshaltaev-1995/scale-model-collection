@@ -290,21 +290,42 @@ its place. Bulk decisions remain deferred: individual fingerprint-bound actions 
 and auditable, while a bulk workflow would expand the stale-state and confirmation surface.
 
 The current development database still has zero Catalogue reviewers; P3.4 intentionally seeded no
-privilege and there is no application endpoint or existing operator CLI that grants it. An operator
-must first list active accounts and explicitly select the owner account. From the repository:
+privilege and there is no application endpoint or existing operator CLI that grants it. There are
+two active accounts: one submitted the generated candidates and is ineligible to review them under
+the existing self-review prohibition; the other is the only currently eligible distinct reviewer.
+An operator must identify the intended owner account rather than guessing from that count. From the
+repository:
 
 ```console
 docker compose exec postgres sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
-Then, in `psql`, inspect accounts and replace the placeholder only after choosing the exact owner:
+Then, in `psql`, inspect accounts and replace the placeholder only after choosing the exact owner.
+The submission count makes the self-review boundary visible, and the update repeats it fail-closed:
 
 ```sql
-SELECT email, status, is_catalogue_reviewer FROM users ORDER BY email;
-UPDATE users
+SELECT
+  u.email,
+  u.status,
+  u.is_catalogue_reviewer,
+  count(m.id) FILTER (WHERE m.content_kind = 'prototype_illustration')
+    AS generated_candidates_submitted
+FROM users u
+LEFT JOIN catalogue_media m ON m.submitter_user_id = u.id
+GROUP BY u.id
+ORDER BY u.email;
+
+UPDATE users u
 SET is_catalogue_reviewer = true
-WHERE email = 'OWNER_SELECTED_EMAIL' AND status = 'active'
-RETURNING email, status, is_catalogue_reviewer;
+WHERE u.email = 'OWNER_SELECTED_EMAIL'
+  AND u.status = 'active'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM catalogue_media m
+    WHERE m.submitter_user_id = u.id
+      AND m.content_kind = 'prototype_illustration'
+  )
+RETURNING u.email, u.status, u.is_catalogue_reviewer;
 ```
 
 Exactly one intended row should be returned. Reload the application, open

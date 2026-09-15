@@ -374,12 +374,12 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Current execution package:** P3.8 — Catalogue exit criteria. P3.7 Catalogue provenance and P3.6B
-Production Catalogue Illustration Factory are closed. P3.1 Catalogue
-Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
-historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
-duplicate merge, P3.6 Catalogue media, and the bounded P3.6A/R1 illustration experiments are
-closed; see
+**Status:** **CLOSED / COMPLETE**. P3.8 verified all eight exit criteria across the integrated
+Catalogue domain. P3.1 Catalogue Foundation, the complete P3.2 ingestion/source-adapter layer, the
+intentional P3.2c Saratov historical-evidence extension, P3.3 advisory matching, P3.4
+contributions, P3.5 controlled duplicate merge, P3.6 Catalogue media, the bounded P3.6A/R1
+illustration experiments, P3.6B Production Catalogue Illustration Factory, and P3.7 Catalogue
+provenance are closed; see
 `PLATFORM_P3_1_CATALOGUE_FOUNDATION.md`,
 `PLATFORM_P3_2A_CATALOGUE_INGESTION_FOUNDATION.md`, and
 `PLATFORM_P3_2B_INITIAL_CATALOGUE_SOURCES.md`, plus
@@ -387,7 +387,11 @@ closed; see
 `PLATFORM_P3_4_CATALOGUE_CONTRIBUTIONS.md` and
 `PLATFORM_P3_5_CATALOGUE_DUPLICATE_MERGE.md`, `PLATFORM_P3_6_CATALOGUE_MEDIA.md`, and
 `PLATFORM_P3_6A_CATALOGUE_ILLUSTRATION_POC.md` and
-`PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`.
+`PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
+`PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
+
+**Next execution package:** P4.1 — Public profile identity. Phase 4 was not started by the Phase 3
+closure.
 
 ## Goal
 
@@ -584,6 +588,11 @@ Potential sources:
 Avoid presenting uncertain catalogue data as unquestionable fact.
 
 ## P3.8 — Catalogue exit criteria
+
+Status: **CLOSED**. The integrated exit audit passed all eight criteria, the Phase 3 invariants,
+privacy and tenant-isolation review, development-data integrity checks, and the full regression
+matrix. No runtime or schema defect was found; closure required documentation only. See
+`PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
 Phase 3 is complete when:
 

@@ -11,7 +11,9 @@ ingestion is therefore closed; P3.3 matching has not started.
 
 The subsequent intentional P3.2c Saratov evidence extension is documented separately in
 `PLATFORM_P3_2C_SARATOV_CATALOGUE.md`; it does not rewrite these six adapters or their 990 applied
-Items. Its implementation is complete, with environment-blocked closure verification still pending.
+Items. Its later isolated closure verification passed and P3.2c is closed; the development database
+intentionally remains at the original 990 until the explicit incomplete Saratov source operation is
+run.
 
 P3.2b adds no migration. Alembic remains `20260831_0015`.
 

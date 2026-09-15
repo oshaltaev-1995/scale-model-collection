@@ -96,6 +96,57 @@ const catalogueReference: CatalogueItemReference = {
   aliases: ['Moskvich 407'],
 };
 
+const catalogueProvenance = {
+  requested_catalogue_item_id: 'catalogue-a',
+  catalogue_item_id: 'catalogue-a',
+  summary: {
+    fact_count: 5,
+    supported_fact_count: 4,
+    unsupported_fact_count: 1,
+    conflicting_fact_count: 0,
+    multiple_source_fact_count: 0,
+    assertion_count: 4,
+    truncated: false,
+  },
+  facts: [
+    {
+      fact_key: 'name',
+      current_value: 'Москвич-407',
+      status: 'supported' as const,
+      supporting_source_count: 1,
+      evidence: [
+        {
+          id: 'assertion-a',
+          value: 'Москвич-407',
+          supports_current_value: true,
+          origin: 'external_dataset',
+          status: 'supported' as const,
+          source_title: 'Factory schedule',
+          source_reference: 'issue:1',
+          source_url: 'https://example.test/issue-1',
+          source_record_id: 'record-a',
+          contribution_id: null,
+          created_at: '2026-09-16T00:00:00Z',
+        },
+      ],
+    },
+    {
+      fact_key: 'colour_name',
+      current_value: 'Красный',
+      status: 'unsupported' as const,
+      supporting_source_count: 0,
+      evidence: [],
+    },
+  ],
+  specialized_evidence: {
+    variants: 0,
+    article_assignments: 0,
+    price_evidence: 0,
+    production_assignments: 0,
+  },
+  media_provenance_separate: true,
+};
+
 const packagingRecord: PackagingRecord = {
   id: 'packaging-created',
   collection_item_id: 'item-a',
@@ -232,6 +283,7 @@ function makeApi(
   return {
     getItem: vi.fn(() => of(item)),
     getCatalogueItem: vi.fn(() => of(catalogueReference)),
+    getCatalogueItemProvenance: vi.fn(() => of(catalogueProvenance)),
     getCatalogueSuggestions: vi.fn(() => of({ state: 'unlinked', suggestions: [] })),
     dismissCatalogueSuggestion: vi.fn(() => of(undefined)),
     searchCatalogueItems: vi.fn(() =>
@@ -782,13 +834,28 @@ describe('ItemPage collector view and edit modes', () => {
     });
 
     expect(api.getCatalogueItem).toHaveBeenCalledWith(catalogueReference.id);
+    expect(api.getCatalogueItemProvenance).toHaveBeenCalledWith(catalogueReference.id);
     expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(fixture.nativeElement.textContent).toContain('Some facts are not confirmed');
+    expect(fixture.nativeElement.textContent).toContain('Sources');
     click(fixture, 'Unlink');
     expect(setCatalogueLink).toHaveBeenCalledWith(baseItem.id, null);
     expect(editor(fixture).item()?.catalogue_item_id).toBeNull();
     expect(editor(fixture).item()?.colour).toBe('Deep red');
     expect(editor(fixture).item()?.series).toBe('Magazine series');
     expect(fixture.nativeElement.textContent).toContain('Not linked');
+  });
+
+  it('keeps the Catalogue reference usable when provenance cannot be loaded', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const { fixture } = await render(linked, false, false, false, null, {
+      getCatalogueItemProvenance: vi.fn(() =>
+        throwError(() => new Error('synthetic provenance failure')),
+      ),
+    });
+
+    expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(fixture.nativeElement.textContent).toContain('Provenance unavailable');
   });
 
   it('keeps the linked reference visible when unlink fails', async () => {

@@ -172,6 +172,26 @@ class CatalogueContributionStatus(StrEnum):
     WITHDRAWN = "withdrawn"
 
 
+class CatalogueProvenanceOrigin(StrEnum):
+    EXTERNAL_DATASET = "external_dataset"
+    MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
+    PACKAGING = "packaging"
+    COLLECTOR_REFERENCE = "collector_reference"
+    REVIEWED_USER_CONTRIBUTION = "reviewed_user_contribution"
+    CURATED_HISTORICAL_EVIDENCE = "curated_historical_evidence"
+    OPERATOR_CURATION = "operator_curation"
+    DERIVED_FROM_EXISTING_SOURCE = "derived_from_existing_source"
+    OTHER = "other"
+
+
+class CatalogueEvidenceStatus(StrEnum):
+    VERIFIED = "verified"
+    STRONG = "strong"
+    SUPPORTED = "supported"
+    UNCERTAIN = "uncertain"
+    CONFLICTING = "conflicting"
+
+
 class CatalogueMediaStatus(StrEnum):
     AWAITING_UPLOAD = "awaiting_upload"
     QUARANTINED = "quarantined"
@@ -1166,6 +1186,106 @@ class CatalogueItemSourceLink(TimestampMixin, Base):
     first_seen_record_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     latest_seen_record_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
     last_applied_record_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+
+
+class CatalogueFactAssertion(TimestampMixin, Base):
+    """Value-bound evidence for an ordinary canonical CatalogueItem fact."""
+
+    __tablename__ = "catalogue_fact_assertions"
+    __table_args__ = (
+        CheckConstraint(
+            "fact_key IN ('manufacturer', 'brand', 'series', 'scale', 'name', "
+            "'article_number', 'issue_number', 'prototype_model', 'colour_name', "
+            "'release_date', 'alias')",
+            name="ck_catalogue_fact_assertions_fact_key",
+        ),
+        CheckConstraint(
+            "evidence_origin IN ('external_dataset', 'manufacturer_documentation', "
+            "'packaging', 'collector_reference', 'reviewed_user_contribution', "
+            "'curated_historical_evidence', 'operator_curation', "
+            "'derived_from_existing_source', 'other')",
+            name="ck_catalogue_fact_assertions_origin",
+        ),
+        CheckConstraint(
+            "evidence_status IN ('verified', 'strong', 'supported', 'uncertain', 'conflicting')",
+            name="ck_catalogue_fact_assertions_status",
+        ),
+        CheckConstraint(
+            "(source_record_id IS NOT NULL AND contribution_id IS NULL) OR "
+            "(source_record_id IS NULL AND contribution_id IS NOT NULL)",
+            name="ck_catalogue_fact_assertions_evidence_ref",
+        ),
+        CheckConstraint(
+            "octet_length(value_sha256) = 32",
+            name="ck_catalogue_fact_assertions_value_sha256",
+        ),
+        Index("ix_catalogue_fact_assertions_item_fact", "catalogue_item_id", "fact_key"),
+        Index(
+            "ix_catalogue_fact_assertions_original_item",
+            "original_catalogue_item_id",
+        ),
+        Index("ix_catalogue_fact_assertions_source_record", "source_record_id"),
+        Index("ix_catalogue_fact_assertions_contribution", "contribution_id"),
+        Index(
+            "uq_catalogue_fact_assertions_source_value",
+            "source_record_id",
+            "original_catalogue_item_id",
+            "fact_key",
+            "value_sha256",
+            unique=True,
+            postgresql_where=text("source_record_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_catalogue_fact_assertions_contribution_value",
+            "contribution_id",
+            "original_catalogue_item_id",
+            "fact_key",
+            "value_sha256",
+            unique=True,
+            postgresql_where=text("contribution_id IS NOT NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_fact_assertions_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    original_catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_fact_assertions_original_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    fact_key: Mapped[str] = mapped_column(String(40), nullable=False)
+    value_json: Mapped[object] = mapped_column(JSONB, nullable=False)
+    value_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    evidence_origin: Mapped[str] = mapped_column(String(48), nullable=False)
+    evidence_status: Mapped[str] = mapped_column(String(24), nullable=False)
+    source_record_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_source_records.id",
+            name="fk_catalogue_fact_assertions_source_record",
+            ondelete="RESTRICT",
+        ),
+    )
+    contribution_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_contributions.id",
+            name="fk_catalogue_fact_assertions_contribution",
+            ondelete="RESTRICT",
+        ),
+    )
 
 
 class CollectionItem(TimestampMixin, Base):

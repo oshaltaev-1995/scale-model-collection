@@ -39,6 +39,7 @@ Global Catalogue (shared; no owner_id)
 │   ├── CataloguePriceEvidence[]
 │   ├── CatalogueProductionAssignment[] -> CatalogueManufacturer
 │   ├── CatalogueItemSourceLink[]
+│   ├── CatalogueFactAssertion[]
 │   └── CatalogueMerge[] (survivor or retained duplicate tombstone)
 └── CatalogueSource[]
     └── CatalogueIngestionBatch[]
@@ -385,6 +386,21 @@ not deleted, rejected, or presented as a current owner decision.
 An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
 Private Item media always remains a separate physical-specimen record and is never copied into this
 graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
+
+## 6.8 Catalogue fact provenance (Platform P3.7)
+
+`CatalogueFactAssertion` binds one ordinary CatalogueItem fact/value snapshot to exactly one durable
+reviewed evidence record: an applied ingestion SourceRecord or an approved CatalogueContribution.
+Its current target may move through a P3.5 merge, while its immutable original target retains the
+historical meaning. SHA-256 of canonical JSON binds evidence to the stated value; current support is
+derived by comparing that snapshot with the live canonical projection, so later edits make old
+evidence stale rather than silently transferable.
+
+Origins are bounded source classifications and evidence status is `verified`, `strong`,
+`supported`, `uncertain`, or `conflicting`; `unsupported` is derived when a populated fact has no
+current supporting assertion. Source popularity and AI probability are not authority. Ordinary
+collectors cannot mutate assertions. Saratov historical evidence, media rights provenance, and
+illustration-generation provenance remain specialized authoritative structures.
 
 ## 7. Lifecycle, Holding Role, Archive, and Delete
 

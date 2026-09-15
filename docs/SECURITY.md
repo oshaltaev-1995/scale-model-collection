@@ -196,6 +196,19 @@ Generated-candidate moderation also locks and rechecks the selected QA-pass atte
 `needs_human_review` job, and at least one targeted Item plan. A retained candidate whose plans were
 superseded cannot be approved through a stale queue response or a direct API request.
 
+P3.7 Catalogue fact provenance is authenticated, read-only to collectors, bounded to 200 assertions,
+and projected from global Catalogue evidence only. It never joins or serializes CollectionItem,
+seller, acquisition, valuation, private-note, private-media, contributor-identity, reviewer-identity,
+credential, filesystem-path, or raw-ingestion-payload data. Displayable external links must be
+credential-free public-network HTTP(S); local/private-network targets are suppressed, and the
+service does not fetch, redirect to, scrape, or mirror links.
+
+Assertions can be created only by reviewed ingestion, approved contribution, or the explicit
+host-authorized deterministic backfill. A contribution that is pending, rejected, withdrawn, stale,
+or self-reviewed cannot become canonical support. Evidence-only operations cannot mutate canonical
+Catalogue fields. Value fingerprints prevent older evidence from being presented as support for a
+later changed value, while merge preserves original targets and audit history.
+
 ## 7. Verification and Reset Tokens
 
 - Email verification lifetime: 24 hours.

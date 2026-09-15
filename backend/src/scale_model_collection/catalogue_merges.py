@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     CatalogueBrand,
     CatalogueContribution,
     CatalogueContributionStatus,
+    CatalogueFactAssertion,
     CatalogueIllustrationItemPlan,
     CatalogueItem,
     CatalogueItemSourceLink,
@@ -468,6 +469,23 @@ async def _relation_rows(
                 )
             ).all()
         ),
+        "fact_assertions": list(
+            (
+                await session.execute(
+                    select(
+                        CatalogueFactAssertion.id,
+                        CatalogueFactAssertion.catalogue_item_id,
+                        CatalogueFactAssertion.original_catalogue_item_id,
+                        CatalogueFactAssertion.fact_key,
+                        CatalogueFactAssertion.value_sha256,
+                        CatalogueFactAssertion.evidence_status,
+                        CatalogueFactAssertion.updated_at,
+                    )
+                    .where(CatalogueFactAssertion.catalogue_item_id.in_(pair))
+                    .order_by(CatalogueFactAssertion.id)
+                )
+            ).all()
+        ),
         "inbound_tombstones": list(
             (
                 await session.execute(
@@ -664,6 +682,9 @@ async def build_merge_preview(
             for row in relation_rows["contributions"]
         ),
         "source_records": len(relation_rows["source_records"]),
+        "fact_assertions": sum(
+            row[1] == duplicate_item_id for row in relation_rows["fact_assertions"]
+        ),
         "inbound_tombstones": len(relation_rows["inbound_tombstones"]),
         "illustration_item_plans": sum(row[1] == duplicate_item_id for row in illustration_plans),
         "catalogue_media": sum(row[1] == duplicate_item_id for row in media_rows),
@@ -711,6 +732,8 @@ async def build_merge_preview(
         "remove_obsolete_dismissals": affected["dismissals"],
         "retain_historical_contributions": affected["contributions"],
         "retain_historical_source_records": affected["source_records"],
+        "rewire_fact_assertions": affected["fact_assertions"],
+        "retain_fact_assertion_original_targets": affected["fact_assertions"],
         "flatten_inbound_tombstones": affected["inbound_tombstones"],
         "reconcile_illustration_item_plan": affected["illustration_item_plans"],
         "rewire_catalogue_media": affected["catalogue_media"],
@@ -952,6 +975,7 @@ async def execute_catalogue_merge(
         CatalogueProductionAssignment,
         CatalogueVariant,
         CatalogueItemSourceLink,
+        CatalogueFactAssertion,
         CollectionItem,
     ):
         await session.execute(

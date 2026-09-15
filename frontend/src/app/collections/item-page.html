@@ -236,6 +236,80 @@
               }
               <p>{{ catalogueReferenceLabel(reference) }}</p>
             </div>
+            @if (catalogueProvenance(); as provenance) {
+              <div class="catalogue-provenance-summary" aria-live="polite">
+                @if (provenance.summary.conflicting_fact_count) {
+                  <span class="status-badge warning" i18n="@@catalogueSourcesConflicting"
+                    >Sources conflict</span
+                  >
+                } @else if (provenance.summary.unsupported_fact_count) {
+                  <span class="status-badge warning" i18n="@@catalogueSourcesIncomplete"
+                    >Some facts are not confirmed</span
+                  >
+                } @else {
+                  <span class="status-badge" i18n="@@catalogueSourcesSupported">Source-backed</span>
+                }
+                <details>
+                  <summary i18n="@@catalogueSourcesAction">Sources</summary>
+                  <ul class="catalogue-provenance-facts">
+                    @for (fact of provenance.facts; track fact.fact_key) {
+                      <li>
+                        <strong>{{ catalogueFactLabel(fact.fact_key) }}</strong>
+                        @if (fact.status === 'conflicting') {
+                          — <span i18n="@@catalogueFactConflicting">conflicting sources</span>
+                        } @else if (fact.status === 'unsupported') {
+                          — <span i18n="@@catalogueFactUnsupported">provenance unavailable</span>
+                        } @else {
+                          — {{ fact.supporting_source_count }}
+                          <span i18n="@@catalogueFactSourceCount">supporting source(s)</span>
+                        }
+                        @if (fact.evidence.length) {
+                          <ul>
+                            @for (evidence of fact.evidence; track evidence.id) {
+                              <li>
+                                @if (evidence.source_url) {
+                                  <a
+                                    [href]="evidence.source_url"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >{{
+                                      evidence.source_title ?? catalogueOriginLabel(evidence.origin)
+                                    }}</a
+                                  >
+                                } @else {
+                                  {{
+                                    evidence.source_title ?? catalogueOriginLabel(evidence.origin)
+                                  }}
+                                }
+                                @if (!evidence.supports_current_value) {
+                                  <span i18n="@@catalogueEvidenceOlderValue">
+                                    (different value)</span
+                                  >
+                                }
+                              </li>
+                            }
+                          </ul>
+                        }
+                      </li>
+                    }
+                  </ul>
+                  @if (
+                    provenance.specialized_evidence.variants ||
+                    provenance.specialized_evidence.article_assignments ||
+                    provenance.specialized_evidence.price_evidence ||
+                    provenance.specialized_evidence.production_assignments
+                  ) {
+                    <p i18n="@@catalogueHistoricalEvidenceAvailable">
+                      Specialized historical evidence is available for this Catalogue record.
+                    </p>
+                  }
+                </details>
+              </div>
+            } @else if (catalogueProvenanceUnavailable()) {
+              <span class="status-badge warning" i18n="@@catalogueProvenanceUnavailable">
+                Provenance unavailable
+              </span>
+            }
             @if (!current.deleted_at) {
               <button
                 type="button"

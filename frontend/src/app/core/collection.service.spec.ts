@@ -155,6 +155,11 @@ describe('CollectionService', () => {
     expect(reference.request.method).toBe('GET');
     reference.flush({});
 
+    service.getCatalogueItemProvenance('catalogue-a').subscribe();
+    const provenance = http.expectOne('/api/v1/catalogue/items/catalogue-a/provenance');
+    expect(provenance.request.method).toBe('GET');
+    provenance.flush({});
+
     service.setCatalogueLink('item-a', 'catalogue-a').subscribe();
     const linked = http.expectOne('/api/v1/items/item-a/catalogue-link');
     expect(linked.request.method).toBe('PUT');

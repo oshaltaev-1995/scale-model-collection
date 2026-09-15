@@ -171,6 +171,53 @@ export interface CatalogueItemPage {
   total: number;
 }
 
+export type CatalogueEvidenceStatus =
+  'verified' | 'strong' | 'supported' | 'uncertain' | 'conflicting' | 'unsupported';
+
+export interface CatalogueProvenanceEvidence {
+  id: string;
+  value: unknown;
+  supports_current_value: boolean;
+  origin: string;
+  status: Exclude<CatalogueEvidenceStatus, 'unsupported'>;
+  source_title: string | null;
+  source_reference: string | null;
+  source_url: string | null;
+  source_record_id: string | null;
+  contribution_id: string | null;
+  created_at: string;
+}
+
+export interface CatalogueFactProvenance {
+  fact_key: string;
+  current_value: unknown;
+  status: CatalogueEvidenceStatus;
+  supporting_source_count: number;
+  evidence: CatalogueProvenanceEvidence[];
+}
+
+export interface CatalogueItemProvenance {
+  requested_catalogue_item_id: string;
+  catalogue_item_id: string;
+  summary: {
+    fact_count: number;
+    supported_fact_count: number;
+    unsupported_fact_count: number;
+    conflicting_fact_count: number;
+    multiple_source_fact_count: number;
+    assertion_count: number;
+    truncated: boolean;
+  };
+  facts: CatalogueFactProvenance[];
+  specialized_evidence: {
+    variants: number;
+    article_assignments: number;
+    price_evidence: number;
+    production_assignments: number;
+  };
+  media_provenance_separate: boolean;
+}
+
 export type PhotoType =
   | 'general'
   | 'front'
@@ -550,6 +597,12 @@ export class CollectionService {
 
   getCatalogueItem(id: string): Observable<CatalogueItemReference> {
     return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
+  }
+
+  getCatalogueItemProvenance(id: string): Observable<CatalogueItemProvenance> {
+    return this.http.get<CatalogueItemProvenance>(
+      `${this.apiBase}/catalogue/items/${id}/provenance`,
+    );
   }
 
   setCatalogueLink(id: string, catalogueItemId: string | null): Observable<CollectionItem> {

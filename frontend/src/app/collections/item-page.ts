@@ -19,6 +19,7 @@ import {
   CharacteristicDefinition,
   CharacteristicValue,
   CatalogueItemReference,
+  CatalogueItemProvenance,
   CatalogueMatchItem,
   CatalogueMatchReason,
   CatalogueMatchSuggestion,
@@ -71,6 +72,8 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
   protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
+  protected readonly catalogueProvenance = signal<CatalogueItemProvenance | null>(null);
+  protected readonly catalogueProvenanceUnavailable = signal(false);
   protected readonly catalogueSuggestions = signal<CatalogueMatchSuggestion[]>([]);
   protected readonly catalogueSearchResults = signal<CatalogueItemReference[]>([]);
   protected readonly catalogueLoading = signal(false);
@@ -282,6 +285,8 @@ export class ItemPage implements OnInit, OnDestroy {
 
   private loadCatalogueReference(item: CollectionItem): void {
     this.catalogueReference.set(null);
+    this.catalogueProvenance.set(null);
+    this.catalogueProvenanceUnavailable.set(false);
     this.catalogueSuggestions.set([]);
     this.catalogueSearchResults.set([]);
     this.catalogueError.set('');
@@ -308,7 +313,16 @@ export class ItemPage implements OnInit, OnDestroy {
       .getCatalogueItem(item.catalogue_item_id)
       .pipe(finalize(() => this.catalogueLoading.set(false)))
       .subscribe({
-        next: (reference) => this.catalogueReference.set(reference),
+        next: (reference) => {
+          this.catalogueReference.set(reference);
+          this.api.getCatalogueItemProvenance(reference.id).subscribe({
+            next: (provenance) => this.catalogueProvenance.set(provenance),
+            error: () => {
+              this.catalogueProvenance.set(null);
+              this.catalogueProvenanceUnavailable.set(true);
+            },
+          });
+        },
         error: () =>
           this.catalogueError.set(
             $localize`:@@catalogueReferenceLoadError:Catalogue reference is unavailable.`,
@@ -324,6 +338,38 @@ export class ItemPage implements OnInit, OnDestroy {
         ? ` ${reference.article_number}`
         : '';
     return `${identity}${number} — ${reference.name}`;
+  }
+
+  protected catalogueFactLabel(key: string): string {
+    const labels: Record<string, string> = {
+      manufacturer: $localize`:@@catalogueFactManufacturer:Manufacturer`,
+      brand: $localize`:@@catalogueFactBrand:Brand`,
+      series: $localize`:@@catalogueFactSeries:Series`,
+      scale: $localize`:@@catalogueFactScale:Scale`,
+      name: $localize`:@@catalogueFactName:Name`,
+      article_number: $localize`:@@catalogueFactArticle:Article`,
+      issue_number: $localize`:@@catalogueFactIssue:Issue`,
+      prototype_model: $localize`:@@catalogueFactPrototype:Prototype`,
+      colour_name: $localize`:@@catalogueFactColour:Colour`,
+      release_date: $localize`:@@catalogueFactReleaseDate:Release date`,
+      alias: $localize`:@@catalogueFactAlias:Alias`,
+    };
+    return labels[key] ?? key;
+  }
+
+  protected catalogueOriginLabel(origin: string): string {
+    const labels: Record<string, string> = {
+      external_dataset: $localize`:@@catalogueOriginDataset:External dataset`,
+      manufacturer_documentation: $localize`:@@catalogueOriginManufacturer:Manufacturer documentation`,
+      packaging: $localize`:@@catalogueOriginPackaging:Packaging`,
+      collector_reference: $localize`:@@catalogueOriginCollector:Collector reference`,
+      reviewed_user_contribution: $localize`:@@catalogueOriginContribution:Reviewed contribution`,
+      curated_historical_evidence: $localize`:@@catalogueOriginHistorical:Curated historical evidence`,
+      operator_curation: $localize`:@@catalogueOriginOperator:Operator curation`,
+      derived_from_existing_source: $localize`:@@catalogueOriginDerived:Derived from existing source`,
+      other: $localize`:@@catalogueOriginOther:Other reviewed source`,
+    };
+    return labels[origin] ?? origin;
   }
 
   protected catalogueMatchLabel(item: CatalogueMatchItem): string {

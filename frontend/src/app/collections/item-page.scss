@@ -931,6 +931,42 @@ app-item-page {
   .catalogue-reference p {
     margin: 0;
   }
+  .catalogue-provenance-summary {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .catalogue-provenance-summary .status-badge {
+    background: #e4f3e9;
+    border: 1px solid #afd0ba;
+    border-radius: 999px;
+    color: #245c37;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    width: fit-content;
+  }
+  .catalogue-provenance-summary .status-badge.warning {
+    background: #fff4dc;
+    border-color: #ddc082;
+    color: #67480e;
+  }
+  .catalogue-provenance-summary summary {
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding-block: 0.7rem;
+  }
+  .catalogue-provenance-facts {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  .catalogue-provenance-facts ul {
+    color: var(--smc-muted);
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+    padding-left: 1.1rem;
+  }
   .catalogue-candidates {
     display: grid;
     gap: 0.65rem;

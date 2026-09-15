@@ -29,6 +29,7 @@ from scale_model_collection.catalogue_ingestion import (
     request_ingestion_batch,
 )
 from scale_model_collection.catalogue_jobs import enqueue_catalogue_ingestion
+from scale_model_collection.catalogue_provenance import backfill_catalogue_provenance
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
@@ -208,6 +209,9 @@ def build_parser() -> argparse.ArgumentParser:
     bulk_approve.add_argument("batch_id", type=_uuid)
     bulk_approve.add_argument("--operator", required=True)
     bulk_approve.add_argument("--yes", action="store_true")
+    provenance_backfill = sub.add_parser("provenance-backfill")
+    provenance_backfill.add_argument("--operator", required=True)
+    provenance_backfill.add_argument("--yes", action="store_true")
     return parser
 
 
@@ -453,6 +457,30 @@ async def run_cli(argv: Sequence[str], *, settings: Settings | None = None) -> i
                 async with database.sessions() as session:
                     bulk_result = await clean_create_preview(session, batch_id=args.batch_id)
             _emit(bulk_result)
+        elif args.command == "provenance-backfill":
+            if not args.yes:
+                _emit(
+                    {
+                        "confirmation_required": True,
+                        "operation": "deterministic Catalogue provenance backfill",
+                    }
+                )
+            else:
+                async with database.sessions.begin() as session:
+                    backfill_result = await backfill_catalogue_provenance(session)
+                    session.add(
+                        AuditEvent(
+                            action="catalogue.provenance_backfilled",
+                            resource_type="catalogue_fact_assertion",
+                            resource_id=None,
+                            metadata_json={
+                                "operator_ref": args.operator,
+                                "inserted": backfill_result.inserted,
+                                "total_assertions": backfill_result.total_assertions,
+                            },
+                        )
+                    )
+                _emit(backfill_result.__dict__)
         return 0
     finally:
         await database.dispose()

@@ -22,6 +22,7 @@ from scale_model_collection.catalogue_domain import (
     normalize_catalogue_name,
 )
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
+from scale_model_collection.catalogue_provenance import record_ingestion_assertions
 from scale_model_collection.models import (
     AuditEvent,
     CatalogueAlias,
@@ -2121,6 +2122,12 @@ async def _apply_record_transaction(
     row.applied_at = await _database_now(session)
     row.status = CatalogueRecordStatus.APPLIED
     row.error_code = None
+    await record_ingestion_assertions(
+        session,
+        source_record=row,
+        catalogue_item=item,
+        original_catalogue_item_id=item.id,
+    )
     _audit(
         session,
         action=audit_action,

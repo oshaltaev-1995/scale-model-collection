@@ -13,6 +13,8 @@ from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
 from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.catalogue_merges import resolve_catalogue_item
+from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CatalogueAlias,
@@ -95,6 +97,54 @@ class CatalogueItemPage(BaseModel):
     page: int
     page_size: int
     total: int
+
+
+class CatalogueProvenanceEvidenceResponse(BaseModel):
+    id: UUID
+    value: Any
+    supports_current_value: bool
+    origin: str
+    status: str
+    source_title: str | None
+    source_reference: str | None
+    source_url: str | None
+    source_record_id: UUID | None
+    contribution_id: UUID | None
+    created_at: datetime
+
+
+class CatalogueFactProvenanceResponse(BaseModel):
+    fact_key: str
+    current_value: Any
+    status: str
+    supporting_source_count: int
+    evidence: list[CatalogueProvenanceEvidenceResponse]
+
+
+class CatalogueProvenanceSummaryResponse(BaseModel):
+    fact_count: int
+    supported_fact_count: int
+    unsupported_fact_count: int
+    conflicting_fact_count: int
+    multiple_source_fact_count: int
+    assertion_count: int
+    truncated: bool
+
+
+class CatalogueSpecializedEvidenceResponse(BaseModel):
+    variants: int
+    article_assignments: int
+    price_evidence: int
+    production_assignments: int
+
+
+class CatalogueItemProvenanceResponse(BaseModel):
+    requested_catalogue_item_id: UUID
+    catalogue_item_id: UUID
+    summary: CatalogueProvenanceSummaryResponse
+    facts: list[CatalogueFactProvenanceResponse]
+    specialized_evidence: CatalogueSpecializedEvidenceResponse
+    media_provenance_separate: bool
 
 
 class CatalogueManufacturerPage(BaseModel):
@@ -312,6 +362,24 @@ async def get_catalogue_item(
     settings = cast(Settings, request.app.state.settings)
     primary_images = await primary_image_projections(session, storage, settings, [(row[0], row[1])])
     return _item_response(*row, aliases=aliases, primary_image=primary_images.get(row[0].id))
+
+
+@router.get(
+    "/items/{catalogue_item_id}/provenance",
+    response_model=CatalogueItemProvenanceResponse,
+)
+async def get_catalogue_item_provenance(
+    catalogue_item_id: UUID,
+    _auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueItemProvenanceResponse:
+    resolved = await resolve_catalogue_item(session, catalogue_item_id)
+    if resolved is None:
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    item, _path = resolved
+    projection = await provenance_projection(session, catalogue_item=item)
+    projection["requested_catalogue_item_id"] = catalogue_item_id
+    return CatalogueItemProvenanceResponse.model_validate(projection)
 
 
 @router.get("/manufacturers", response_model=CatalogueManufacturerPage)

@@ -184,6 +184,55 @@ async function mockWorkspace(
       }),
     }),
   );
+  await page.route('**/api/v1/catalogue/items/catalogue-p3-1/provenance', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        requested_catalogue_item_id: 'catalogue-p3-1',
+        catalogue_item_id: 'catalogue-p3-1',
+        summary: {
+          fact_count: 5,
+          supported_fact_count: 5,
+          unsupported_fact_count: 0,
+          conflicting_fact_count: 0,
+          multiple_source_fact_count: 0,
+          assertion_count: 5,
+          truncated: false,
+        },
+        facts: [
+          {
+            fact_key: 'name',
+            current_value: 'Москвич-407',
+            status: 'supported',
+            supporting_source_count: 1,
+            evidence: [
+              {
+                id: 'assertion-p3-7',
+                value: 'Москвич-407',
+                supports_current_value: true,
+                origin: 'external_dataset',
+                status: 'supported',
+                source_title: 'Issue schedule',
+                source_reference: 'issue:1',
+                source_url: 'https://example.test/issue-1',
+                source_record_id: 'source-record-p3-7',
+                contribution_id: null,
+                created_at: '2026-09-16T10:00:00Z',
+              },
+            ],
+          },
+        ],
+        specialized_evidence: {
+          variants: 0,
+          article_assignments: 0,
+          price_evidence: 0,
+          production_assignments: 0,
+        },
+        media_provenance_separate: true,
+      }),
+    }),
+  );
   await page.route(`**/api/v1/items/${itemId}/catalogue-suggestions`, (route) =>
     route.fulfill({
       status: 200,
@@ -383,6 +432,9 @@ test('P3.1 linked Catalogue reference unlinks by keyboard without changing the I
 
   await expect(page.getByRole('heading', { name: 'Catalogue' })).toBeVisible();
   await expect(page.getByText('Автолегенды СССР #1 — Москвич-407')).toBeVisible();
+  await expect(page.getByText('Source-backed')).toBeVisible();
+  await page.getByText('Sources', { exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Issue schedule' })).toBeVisible();
   const unlink = page.getByRole('button', { name: 'Unlink' });
   await unlink.focus();
   await page.keyboard.press('Enter');

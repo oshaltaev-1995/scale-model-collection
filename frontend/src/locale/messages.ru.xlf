@@ -1450,6 +1450,36 @@
         <source>Fail</source>
         <target>Не пройден</target>
       </trans-unit>
+      <trans-unit id="catalogueSourcesConflicting" datatype="html"><source>Sources conflict</source><target>Источники расходятся</target></trans-unit>
+      <trans-unit id="catalogueSourcesIncomplete" datatype="html"><source>Some facts are not confirmed</source><target>Некоторые сведения не подтверждены</target></trans-unit>
+      <trans-unit id="catalogueSourcesSupported" datatype="html"><source>Source-backed</source><target>Подтверждено источниками</target></trans-unit>
+      <trans-unit id="catalogueSourcesAction" datatype="html"><source>Sources</source><target>Источники</target></trans-unit>
+      <trans-unit id="catalogueProvenanceUnavailable" datatype="html"><source>Provenance unavailable</source><target>Данные об источниках недоступны</target></trans-unit>
+      <trans-unit id="catalogueFactConflicting" datatype="html"><source>conflicting sources</source><target>источники расходятся</target></trans-unit>
+      <trans-unit id="catalogueFactUnsupported" datatype="html"><source>provenance unavailable</source><target>происхождение данных неизвестно</target></trans-unit>
+      <trans-unit id="catalogueFactSourceCount" datatype="html"><source>supporting source(s)</source><target>подтверждающих источников</target></trans-unit>
+      <trans-unit id="catalogueEvidenceOlderValue" datatype="html"><source> (different value)</source><target> (другое значение)</target></trans-unit>
+      <trans-unit id="catalogueHistoricalEvidenceAvailable" datatype="html"><source>Specialized historical evidence is available for this Catalogue record.</source><target>Для этой записи каталога доступны специализированные исторические свидетельства.</target></trans-unit>
+      <trans-unit id="catalogueFactManufacturer" datatype="html"><source>Manufacturer</source><target>Производитель</target></trans-unit>
+      <trans-unit id="catalogueFactBrand" datatype="html"><source>Brand</source><target>Марка</target></trans-unit>
+      <trans-unit id="catalogueFactSeries" datatype="html"><source>Series</source><target>Серия</target></trans-unit>
+      <trans-unit id="catalogueFactScale" datatype="html"><source>Scale</source><target>Масштаб</target></trans-unit>
+      <trans-unit id="catalogueFactName" datatype="html"><source>Name</source><target>Название</target></trans-unit>
+      <trans-unit id="catalogueFactArticle" datatype="html"><source>Article</source><target>Артикул</target></trans-unit>
+      <trans-unit id="catalogueFactIssue" datatype="html"><source>Issue</source><target>Выпуск</target></trans-unit>
+      <trans-unit id="catalogueFactPrototype" datatype="html"><source>Prototype</source><target>Прототип</target></trans-unit>
+      <trans-unit id="catalogueFactColour" datatype="html"><source>Colour</source><target>Цвет</target></trans-unit>
+      <trans-unit id="catalogueFactReleaseDate" datatype="html"><source>Release date</source><target>Дата выпуска</target></trans-unit>
+      <trans-unit id="catalogueFactAlias" datatype="html"><source>Alias</source><target>Альтернативное название</target></trans-unit>
+      <trans-unit id="catalogueOriginDataset" datatype="html"><source>External dataset</source><target>Внешний набор данных</target></trans-unit>
+      <trans-unit id="catalogueOriginManufacturer" datatype="html"><source>Manufacturer documentation</source><target>Документация производителя</target></trans-unit>
+      <trans-unit id="catalogueOriginPackaging" datatype="html"><source>Packaging</source><target>Упаковка</target></trans-unit>
+      <trans-unit id="catalogueOriginCollector" datatype="html"><source>Collector reference</source><target>Коллекционерский справочник</target></trans-unit>
+      <trans-unit id="catalogueOriginContribution" datatype="html"><source>Reviewed contribution</source><target>Проверенное предложение</target></trans-unit>
+      <trans-unit id="catalogueOriginHistorical" datatype="html"><source>Curated historical evidence</source><target>Проверенные исторические свидетельства</target></trans-unit>
+      <trans-unit id="catalogueOriginOperator" datatype="html"><source>Operator curation</source><target>Редакторская проверка</target></trans-unit>
+      <trans-unit id="catalogueOriginDerived" datatype="html"><source>Derived from existing source</source><target>Получено из существующего источника</target></trans-unit>
+      <trans-unit id="catalogueOriginOther" datatype="html"><source>Other reviewed source</source><target>Другой проверенный источник</target></trans-unit>
     </body>
   </file>
 </xliff>

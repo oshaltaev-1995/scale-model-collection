@@ -262,6 +262,21 @@ at least one current targeted Item plan. Superseded candidate media remains in t
 but is absent from the normal queue. The same relationship is checked under locks at decision time,
 so a plan change after rendering the page fails closed instead of publishing stale work.
 
+### Catalogue fact provenance
+
+P3.7 adds one narrow `CatalogueFactAssertion` ledger for ordinary canonical CatalogueItem fields.
+It reuses reviewed ingestion SourceRecords and approved contributions rather than introducing a
+second source repository. Assertions store a value snapshot/fingerprint; the read service compares
+it with the live projection and derives supported, stale, conflicting, and unsupported states.
+Deterministic backfill and future trusted mutations use the same idempotent service.
+
+The authenticated bounded endpoint resolves merge tombstones, exposes safe source metadata and
+specialized historical-evidence counts, and never returns raw source payloads or private Collection
+data. P3.5 moves the active assertion target while retaining its original target. P3.2c historical
+facts, P3.6 rights provenance, and P3.6B generation provenance remain separate authorities. The
+existing Item-linked Catalogue card uses progressive disclosure; no public Catalogue browser or
+remote-source fetcher is introduced.
+
 ### Wishlist and daily read models
 
 `WishlistItem` is a separate user-scoped aggregate with active/fulfilled/dismissed state derived from timestamps and a unique same-owner one-result fulfilment link while that item exists. Its optional target collection is a conversion preference. Maximum desired price is an exact amount/currency pair and never actual acquisition data. The locked conversion transaction resolves an explicit/preferred/default owned collection, creates one owned item with confirmed curated/duplicate role, optionally creates a confirmed acquisition, links fulfilment, and commits once. Repeat/concurrent requests return the same linked item. Final physical-item purge sets only the link to `NULL`; the fulfilment timestamp and fulfilled state remain, and conversion returns a conflict rather than creating another item.

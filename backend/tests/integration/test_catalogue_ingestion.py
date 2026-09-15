@@ -59,6 +59,7 @@ from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
     CatalogueBatchStatus,
+    CatalogueFactAssertion,
     CatalogueIngestionBatch,
     CatalogueItem,
     CatalogueItemSourceLink,
@@ -394,8 +395,16 @@ async def test_each_initial_adapter_fixture_crosses_review_apply_and_provenance(
     async with database.sessions() as session:
         item_count = await session.scalar(select(func.count()).select_from(CatalogueItem))
         link_count = await session.scalar(select(func.count()).select_from(CatalogueItemSourceLink))
+        assertion_count = await session.scalar(
+            select(func.count()).select_from(CatalogueFactAssertion)
+        )
+        assertion_record_count = await session.scalar(
+            select(func.count(func.distinct(CatalogueFactAssertion.source_record_id)))
+        )
     assert item_count == applied_records
     assert link_count == applied_records
+    assert assertion_count is not None and assertion_count > applied_records
+    assert assertion_record_count == applied_records
 
 
 @pytest.mark.integration

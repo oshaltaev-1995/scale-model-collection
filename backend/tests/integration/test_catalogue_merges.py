@@ -19,6 +19,7 @@ from scale_model_collection.catalogue_merges import (
     build_merge_preview,
     execute_catalogue_merge,
 )
+from scale_model_collection.catalogue_provenance import record_ingestion_assertions
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
@@ -27,6 +28,7 @@ from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueArticleAssignment,
     CatalogueContribution,
+    CatalogueFactAssertion,
     CatalogueIngestionBatch,
     CatalogueItem,
     CatalogueItemSourceLink,
@@ -207,6 +209,12 @@ async def _seed_duplicate_graph(database: Database) -> dict[str, UUID]:
             batch=batch,
             key="duplicate",
             item_id=duplicate.id,
+        )
+        await record_ingestion_assertions(
+            session, source_record=survivor_record, catalogue_item=survivor
+        )
+        await record_ingestion_assertions(
+            session, source_record=duplicate_record, catalogue_item=duplicate
         )
         variant = await mutation.create_variant(
             catalogue_item_id=duplicate.id,
@@ -530,6 +538,17 @@ async def test_merge_rewires_active_graph_preserves_private_and_historical_data(
             )
             == 2
         )
+        fact_assertions = list(
+            await session.scalars(
+                select(CatalogueFactAssertion).order_by(CatalogueFactAssertion.id)
+            )
+        )
+        assert len(fact_assertions) == 2
+        assert {row.catalogue_item_id for row in fact_assertions} == {ids["survivor"]}
+        assert {row.original_catalogue_item_id for row in fact_assertions} == {
+            ids["survivor"],
+            ids["duplicate"],
+        }
         assert (
             await session.scalar(
                 select(func.count(CatalogueAlias.id)).where(

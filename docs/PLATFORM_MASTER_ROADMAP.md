@@ -374,8 +374,8 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Current execution package:** P3.7 — Catalogue provenance. P3.6B Production Catalogue
-Illustration Factory is closed. P3.1 Catalogue
+**Current execution package:** P3.8 — Catalogue exit criteria. P3.7 Catalogue provenance and P3.6B
+Production Catalogue Illustration Factory are closed. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
 historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
 duplicate merge, P3.6 Catalogue media, and the bounded P3.6A/R1 illustration experiments are
@@ -561,6 +561,15 @@ Catalogue facts were repurposed. P3.7 is next but was not started by this closur
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 ## P3.7 — Catalogue provenance
+
+Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by
+reviewed ingestion SourceRecords or approved contributions. Current support, stale values,
+conflicts, multiple sources, and unsupported populated facts are derived without treating a
+SourceLink as blanket authority. Saratov history and media/generation provenance remain specialized;
+merge retains original assertion targets. The authenticated bounded API and linked-Item disclosure
+present uncertainty progressively in EN/RU. The deterministic development backfill created 4,829
+assertions across all 990 current CatalogueItems without changing canonical values or private data.
+See `PLATFORM_P3_7_CATALOGUE_PROVENANCE.md`.
 
 Shared facts should have traceable provenance where practical.
 

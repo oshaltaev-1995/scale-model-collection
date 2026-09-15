@@ -13,6 +13,7 @@ from scale_model_collection.catalogue_domain import (
     CatalogueMutationService,
     normalize_catalogue_name,
 )
+from scale_model_collection.catalogue_provenance import record_contribution_assertions
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueBrand,
@@ -490,6 +491,12 @@ async def approve_contribution(
     contribution.review_note = _clean_optional(review_note)
     contribution.resulting_catalogue_item_id = item.id
     await session.flush()
+    await record_contribution_assertions(
+        session,
+        contribution=contribution,
+        catalogue_item=item,
+        original_catalogue_item_id=item.id,
+    )
     return contribution
 
 

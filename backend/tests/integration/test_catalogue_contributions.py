@@ -18,6 +18,7 @@ from scale_model_collection.models import (
     AuditEvent,
     CatalogueAlias,
     CatalogueContribution,
+    CatalogueFactAssertion,
     CatalogueItem,
     CollectionItem,
     User,
@@ -305,6 +306,23 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
             "catalogue.contribution_submitted",
             "catalogue.contribution_approved",
         }
+        assertions = list(
+            await session.scalars(
+                select(CatalogueFactAssertion).where(
+                    CatalogueFactAssertion.contribution_id == UUID(contribution_id)
+                )
+            )
+        )
+        assert {assertion.fact_key for assertion in assertions} == {
+            "manufacturer",
+            "scale",
+            "name",
+            "article_number",
+            "prototype_model",
+        }
+        assert {assertion.evidence_origin for assertion in assertions} == {
+            "reviewed_user_contribution"
+        }
 
     correction = await contributor.post(
         "/api/v1/catalogue-contributions",
@@ -334,6 +352,14 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
             )
             == "Lada 2102"
         )
+        correction_assertions = list(
+            await session.scalars(
+                select(CatalogueFactAssertion).where(
+                    CatalogueFactAssertion.contribution_id == UUID(correction.json()["id"])
+                )
+            )
+        )
+        assert {row.fact_key for row in correction_assertions} == {"name", "alias"}
 
     same_article = await contributor.post(
         "/api/v1/catalogue-contributions",
@@ -406,6 +432,15 @@ async def test_stale_rejection_withdrawal_and_self_review_are_safe(
     assert rejection.status_code == 200
     assert rejection.json()["status"] == "rejected"
     assert "does not establish" in rejection.json()["review_note"]
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count(CatalogueFactAssertion.id)).where(
+                    CatalogueFactAssertion.contribution_id == UUID(rejected_id)
+                )
+            )
+            == 0
+        )
     assert (
         await contributor.post(
             f"/api/v1/catalogue-contributions/{rejected_id}/withdraw",

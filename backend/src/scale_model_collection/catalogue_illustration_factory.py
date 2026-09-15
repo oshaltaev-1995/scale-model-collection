@@ -648,9 +648,14 @@ async def build_plan(
     for candidate in planned:
         current = existing_plans.get(candidate.item_id)
         job = jobs.get(candidate.target_key or "")
+        planning_status = (
+            CatalogueIllustrationPlanningStatus.COVERED
+            if job is not None and job.status == CatalogueIllustrationStatus.PUBLISHED
+            else candidate.status
+        )
         values = (
             job.id if job else None,
-            candidate.status,
+            planning_status,
             candidate.granularity,
             candidate.source_key,
             candidate.source_record_key,
@@ -1477,7 +1482,11 @@ async def reconcile_processing_states(session: AsyncSession, *, apply: bool) -> 
                 CatalogueMedia,
                 CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
             )
-            .where(CatalogueIllustrationAttempt.catalogue_media_id.is_not(None))
+            .where(
+                CatalogueIllustrationAttempt.catalogue_media_id.is_not(None),
+                CatalogueIllustrationAttempt.attempt_number
+                == CatalogueIllustrationJob.selected_attempt_number,
+            )
         )
     ).all()
     desired = {

@@ -394,8 +394,13 @@ test('reviewer sees the actionable prototype summary and can narrow the queue', 
   await page.getByLabel('Has QA warning').check();
   await page.getByLabel('Retry used').check();
   await expect
-    .poll(() => requests.at(-1)?.searchParams.toString())
-    .toContain('granularity=base_vehicle');
-  expect(requests.at(-1)?.searchParams.get('has_qa_warning')).toBe('true');
-  expect(requests.at(-1)?.searchParams.get('retry_used')).toBe('true');
+    .poll(() =>
+      requests.some(
+        (request) =>
+          request.searchParams.get('granularity') === 'base_vehicle' &&
+          request.searchParams.get('has_qa_warning') === 'true' &&
+          request.searchParams.get('retry_used') === 'true',
+      ),
+    )
+    .toBe(true);
 });

@@ -399,6 +399,9 @@ async def test_closed_experiment_import_flushes_media_before_attempt_and_is_idem
         selected_media.content_sha256 = selected.candidate_checksum
         selected_media.review_fingerprint = b"r" * 32
         selected_media.processing_status = CatalogueMediaStatus.PENDING_REVIEW
+        selected_job = await session.get(CatalogueIllustrationJob, selected.illustration_job_id)
+        assert selected_job is not None
+        selected_job.selected_attempt_number = selected.attempt_number
         reconciled = await reconcile_processing_states(session, apply=True)
         assert reconciled.changed == 1
         job = await session.get(CatalogueIllustrationJob, selected.illustration_job_id)
@@ -635,4 +638,49 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         )
         assert replacement_repeated.already_present is True
         assert int(await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0) == 2
+    async with database.sessions.begin() as session:
+        old_media = await session.get(CatalogueMedia, source_media_id)
+        new_media = await session.get(CatalogueMedia, replacement.replacement_media_id)
+        new_attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.catalogue_media_id == replacement.replacement_media_id
+            )
+        )
+        job = await session.scalar(select(CatalogueIllustrationJob))
+        assert (
+            old_media is not None
+            and new_media is not None
+            and new_attempt is not None
+            and job is not None
+        )
+        old_media.processing_status = CatalogueMediaStatus.REJECTED
+        new_media.original_storage_key = f"catalogue-media/originals/{new_media.id}/original"
+        new_media.detected_media_type = "image/png"
+        new_media.byte_size = new_attempt.byte_size
+        new_media.width = new_attempt.width
+        new_media.height = new_attempt.height
+        new_media.content_sha256 = new_attempt.candidate_checksum
+        new_media.review_fingerprint = b"n" * 32
+        new_media.processing_status = CatalogueMediaStatus.APPROVED
+        new_media.reviewer_user_id = user_id
+        new_media.reviewed_at = utcnow()
+        new_media.review_reason = "Final owner decision"
+        job.status = "published"
+        for plan in await session.scalars(select(CatalogueIllustrationItemPlan)):
+            plan.planning_status = "covered"
+    async with database.sessions.begin() as session:
+        reconciled = await reconcile_processing_states(session, apply=False)
+        replayed = await build_plan(session, manifest, paths, apply=False)
+        assert reconciled.inspected == 1
+        assert reconciled.changed == 0
+        assert replayed.changed_item_plans == 0
+        old_media = await session.get(CatalogueMedia, source_media_id)
+        new_media = await session.get(CatalogueMedia, replacement.replacement_media_id)
+        job = await session.scalar(select(CatalogueIllustrationJob))
+        plans = list(await session.scalars(select(CatalogueIllustrationItemPlan)))
+        assert old_media is not None and new_media is not None and job is not None
+        assert old_media.processing_status == CatalogueMediaStatus.REJECTED
+        assert new_media.processing_status == CatalogueMediaStatus.APPROVED
+        assert job.status == "published"
+        assert all(plan.planning_status == "covered" for plan in plans)
     await database.dispose()

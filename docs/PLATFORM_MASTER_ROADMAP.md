@@ -374,8 +374,8 @@ See `PLATFORM_P2_14_COLLECTION_CORE_CLOSURE.md`.
 
 # 6. Platform Phase 3 — Global Catalogue
 
-**Current execution package:** P3.6B — Production Catalogue Illustration Factory. P3.7 Catalogue
-provenance remains next after P3.6B closes. P3.1 Catalogue
+**Current execution package:** P3.7 — Catalogue provenance. P3.6B Production Catalogue
+Illustration Factory is closed. P3.1 Catalogue
 Foundation, the complete P3.2 ingestion/source-adapter layer, the intentional P3.2c Saratov
 historical-evidence extension, P3.3 advisory matching, P3.4 contributions, P3.5 controlled
 duplicate merge, P3.6 Catalogue media, and the bounded P3.6A/R1 illustration experiments are
@@ -541,8 +541,7 @@ human-review-only experimental evidence. See `PLATFORM_P3_6A_R1_REFERENCE_COVERA
 
 ### P3.6B — Production Catalogue Illustration Factory
 
-Status: **ACTIVE — first moderation completed; corrected candidates require final re-review; P3.7
-is deferred**. The narrow
+Status: **CLOSED**. The narrow
 production factory retains reusable prototype targets, exact/base/family semantics, lawful
 reference provenance, bounded generation attempts and QA, deterministic Item planning, and
 restart-safe operator state while P3.6 remains the publication authority. P3.6B-R1 reconciled the
@@ -550,12 +549,15 @@ restart-safe operator state while P3.6 remains the publication authority. P3.6B-
 prototype targets and 199 remain explicitly unresolved rather than guessed. Lawful direct-Commons
 discovery, checksum-bound reference QA, V2 generation, automated candidate QA, and the existing
 P3.6 quarantine/derivative path were exercised. R3 reconciled the actionable queue and the owner
-completed its first human pass. P3.6B-R4 now preserves those decisions while standardizing only
+completed its first human pass. P3.6B-R4 preserved those decisions while standardizing only
 opposite-facing candidates to the corrected nose-left/driver-side visual contract, repairing the
 owner-found identity/fascia defects, and projecting locale-aware prototype labels. Corrected media
-must receive a fresh human decision. All prior candidates and provenance remain intact; no private
-Media or Catalogue facts are repurposed. P3.6B is not closed and P3.7 must not start until final
-re-review and closure verification finish. See
+received fresh human decisions. Final reconciliation publishes 177 current illustrations covering
+252 of 990 CatalogueItems (25.45%): 152 exact, 11 base, and 14 family. Four current targets are
+owner-rejected, zero actionable candidates remain, zero reverse-orientation images remain in the
+approved set, and all prior candidates and provenance remain intact. The explicit unresolved
+identity/reference/QA/rejected backlogs are deferred coverage opportunities; no private Media or
+Catalogue facts were repurposed. P3.7 is next but was not started by this closure. See
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 ## P3.7 — Catalogue provenance

@@ -4,9 +4,9 @@
 
 P3.6B is an owner-approved production package between the closed P3.6A-R1 revision and P3.7.
 It integrates the proven illustration evidence with P3.6 shared media; it does not reopen P3.6 or
-start P3.7. The implementation, bulk run, and first owner moderation pass are complete. Closure is
-now blocked on the final human re-review of materially corrected R4 candidates; automatic approval
-remains forbidden. The roadmap therefore remains open at P3.6B.
+start P3.7. The implementation, production run, two owner moderation passes, publication
+reconciliation, and closure verification are complete. P3.6B is **CLOSED**; P3.7 is the next
+execution package. Automatic approval remains forbidden.
 
 > A generated Catalogue illustration represents the real vehicle prototype or an explicitly
 > labelled base/family fallback. It is not a photograph of a specific scale model release and must
@@ -409,7 +409,55 @@ plus six historical superseded rows), and six retained owner rejections. All 181
 decisions remain intact. The unchanged approved set plus the replacement set still potentially
 covers 262 of 990 CatalogueItems (26.46%); R4 deliberately adds no coverage.
 
-P3.6B remains ACTIVE. The owner must review only the 73 actionable replacement cards. After that
-pass, reconcile the resulting media/job/plan states, confirm no actionable pending rows, verify
-projection and attribution behavior for the final approved set, perform the final policy and
-regression audit, and record closure metrics before P3.6B can close. P3.7 remains not started.
+## Final owner decisions, publication reconciliation, and closure
+
+The owner completed all 73 R4 replacement decisions: 69 replacements were approved and four were
+rejected. The current rejected targets are `IZH-21251`, `Lada Bronto March-1`, `Moskvich-411`, and
+`Москвич-412`; their recorded reasons, reviewer identities, timestamps, attempts, references, and
+QA remain unchanged. No rejected replacement restored its predecessor. Across the 73 chains, all
+predecessor media remain non-selected history: 67 are hidden and six retain their earlier rejected
+state. The six remaining `pending_review` rows are the already documented GAZ/Volga evidence-only
+jobs with no active Item plan, so the normal moderation projection contains zero actionable rows.
+
+The final current production set contains 177 approved and published prototype illustrations: 152
+exact-modification, 11 base-vehicle, and 14 vehicle-family assets. They cover 252 of 990 active
+CatalogueItems, or **25.45% actual published coverage**, with an average of 1.42 Items per
+illustration. The 791 resolved Items still map to 621 active planned targets. Deferred coverage is
+explicit: 199 unresolved Item identities, 388 reference-review-required targets, 48 targets with
+no lawful reference, four prior QA-failed targets, and four human-rejected targets covering ten
+Items. These are future improvement opportunities, not unfinished moderation.
+
+The final current approved orientation set is 176 canonical nose-left/driver-side illustrations
+plus the documented near-frontal `UAZ-3741` exemption; zero current approved images have reverse
+orientation. The 69 approved R4 replacements carry structured canonical-orientation QA, while the
+unchanged set is the 107 canonical examples and one exemption preserved by the R4 audit. No raster
+was mirrored. Locale-aware projection continues to render the reviewed Cyrillic maker forms in RU,
+Latin/export forms in EN, and foreign Latin-standard identities unchanged. The UI labels these
+assets `Prototype illustration` / `Иллюстрация прототипа`, retains exact/base/family fallback
+semantics, and keeps private physical-model photos separate.
+
+Every current published job has one selected, primary-verified Wikimedia Commons generation
+reference with source page, creator, licence URL, checksum, generation packet, attempts, QA, and
+human moderation evidence. The final selected reference mix is 90 CC BY and 87 CC0; no disallowed
+licence is selected. Five ordinary web URLs used for R4 factual visual verification remain only in
+the explicitly non-reusable QA field and were not promoted into generation-reference provenance.
+All 531 current published derivatives (three per illustration) exist in object storage and produce
+read grants. P3.6's deterministic fallback projection publishes the selected approved attempt for
+all 252 covered Items; rejected, hidden, non-selected, and evidence-only rows are excluded.
+
+Final database media state is 260 generated `CatalogueMedia` rows: 177 approved, 67 hidden, ten
+rejected (four current plus six historical predecessors), and six evidence-only pending rows. There
+are 750 retained derivatives across current and historical media. CatalogueItems (990), source
+links (990), CollectionItems (161), and private Media (nine) did not change.
+
+Closure found and fixed two replay-integrity defects without changing owner data. Planning replay
+now preserves `covered` Item plans for published jobs instead of demoting them to `targeted`, and
+processing-state reconciliation now reads only the job's selected attempt instead of allowing a
+historical rejected predecessor to compete with its approved replacement. A regression test models
+that exact chain. With the packaged R1 manifest, both apply and preview replays report zero created
+jobs, zero changed plans, zero supersessions, and zero reconciliation changes; all owner decisions
+remain stable.
+
+P3.6B is **CLOSED**. The production factory, lawful-reference and QA gates, P3.6 publication path,
+human moderation, replacement history, localization, orientation contract, and private-media
+boundary are operational. P3.7 remains not started and is the next roadmap package.

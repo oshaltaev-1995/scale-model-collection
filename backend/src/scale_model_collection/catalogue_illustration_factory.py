@@ -14,18 +14,25 @@ import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 from typing import Any, Literal, cast
 from urllib.parse import urlparse
 from uuid import UUID, uuid5
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput, evaluate_candidate
+from scale_model_collection.catalogue_illustration_r4 import (
+    R4_TEMPLATE_VERSION,
+    R4CandidateQaInput,
+    r4_generation_packet,
+    r4_qa_payload,
+)
 from scale_model_collection.catalogue_illustration_resolution import (
     PrototypeResolution,
     resolve_source_title,
@@ -55,6 +62,7 @@ from scale_model_collection.storage import ObjectStorage
 FACTORY_NAMESPACE = UUID("899ae699-334f-42a0-80ed-8aac074a17a7")
 FACTORY_RIGHTS_VERSION = "catalogue-prototype-illustration-v1"
 MAX_ATTEMPTS = 3
+MAX_RECORDED_ATTEMPTS = 99
 ALLOWED_REFERENCE_LICENCES = frozenset({"public-domain", "cc0", "cc-by"})
 ALLOWED_REFERENCE_HOSTS = frozenset(
     {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
@@ -158,6 +166,19 @@ class CandidateImportResult:
     recommendation: str
     total_score: int
     media_candidate: bool
+    already_present: bool
+    dry_run: bool
+
+
+@dataclass(frozen=True)
+class ReplacementImportResult:
+    prototype_key: str
+    attempt_number: int
+    recommendation: str
+    total_score: int
+    media_candidate: bool
+    replaced_media_id: UUID
+    replacement_media_id: UUID | None
     already_present: bool
     dry_run: bool
 
@@ -728,6 +749,18 @@ def _candidate_metadata(path: Path) -> tuple[bytes, int, int, int, str]:
     return hashlib.sha256(body).digest(), len(body), width, height, "image/png"
 
 
+def _is_horizontal_raster_mirror(candidate_path: Path, source_body: bytes) -> bool:
+    """Reject the prohibited pixel-mirror shortcut regardless of PNG encoding metadata."""
+
+    with Image.open(candidate_path) as candidate_image, Image.open(BytesIO(source_body)) as source:
+        candidate = candidate_image.convert("RGB")
+        mirrored = ImageOps.mirror(source.convert("RGB"))
+        return (
+            candidate.size == mirrored.size
+            and ImageChops.difference(candidate, mirrored).getbbox() is None
+        )
+
+
 async def import_generated_candidate(
     session: AsyncSession,
     storage: ObjectStorage,
@@ -906,6 +939,237 @@ async def import_generated_candidate(
         recommendation=qa.recommendation,
         total_score=qa.total_score,
         media_candidate=media_candidate,
+        already_present=False,
+        dry_run=not apply,
+    )
+
+
+async def import_replacement_candidate(
+    session: AsyncSession,
+    storage: ObjectStorage,
+    settings: Settings,
+    *,
+    prototype_key: str,
+    candidate_path: Path,
+    submitter_user_id: UUID,
+    assessment: R4CandidateQaInput,
+    provider: str,
+    model: str,
+    apply: bool,
+) -> ReplacementImportResult:
+    """Import one human-directed R4 replacement without rewriting reviewed evidence."""
+
+    job = await session.scalar(
+        select(CatalogueIllustrationJob)
+        .where(CatalogueIllustrationJob.prototype_key == prototype_key)
+        .with_for_update()
+    )
+    if job is None:
+        raise FactoryError("unknown prototype key")
+    source_media = await session.get(CatalogueMedia, assessment.supersedes_media_id)
+    source_attempt = await session.scalar(
+        select(CatalogueIllustrationAttempt).where(
+            CatalogueIllustrationAttempt.catalogue_media_id == assessment.supersedes_media_id
+        )
+    )
+    checksum, byte_size, width, height, mime_type = _candidate_metadata(candidate_path)
+    existing = await session.scalar(
+        select(CatalogueIllustrationAttempt).where(
+            CatalogueIllustrationAttempt.illustration_job_id == job.id,
+            CatalogueIllustrationAttempt.candidate_checksum == checksum,
+        )
+    )
+    if existing is not None:
+        if (
+            source_media is None
+            or source_attempt is None
+            or source_attempt.illustration_job_id != job.id
+            or job.selected_attempt_number != existing.attempt_number
+        ):
+            raise FactoryError("idempotent replacement does not match the current target history")
+        return ReplacementImportResult(
+            prototype_key=prototype_key,
+            attempt_number=existing.attempt_number,
+            recommendation=existing.qa_recommendation,
+            total_score=cast(int, existing.candidate_qa_json.get("total_score", 0)),
+            media_candidate=existing.catalogue_media_id is not None,
+            replaced_media_id=assessment.supersedes_media_id,
+            replacement_media_id=existing.catalogue_media_id,
+            already_present=True,
+            dry_run=not apply,
+        )
+    if (
+        source_media is None
+        or source_attempt is None
+        or source_attempt.illustration_job_id != job.id
+        or job.selected_attempt_number != source_attempt.attempt_number
+        or source_media.processing_status
+        not in {CatalogueMediaStatus.APPROVED, CatalogueMediaStatus.REJECTED}
+    ):
+        raise FactoryError("replacement source is not the selected reviewed candidate")
+    cross_target = await session.scalar(
+        select(CatalogueIllustrationAttempt.id).where(
+            CatalogueIllustrationAttempt.candidate_checksum == checksum,
+            CatalogueIllustrationAttempt.illustration_job_id != job.id,
+        )
+    )
+    if cross_target is not None:
+        raise FactoryError("candidate checksum is already bound to a different prototype target")
+    source_body = await storage.get(key=source_attempt.candidate_storage_key)
+    if _is_horizontal_raster_mirror(candidate_path, source_body):
+        raise FactoryError("horizontal mirroring of a reviewed raster is prohibited")
+    if job.generation_packet_json is None:
+        raise FactoryError("replacement requires an existing generation packet")
+    base_qa = evaluate_candidate(
+        vehicle_key=prototype_key,
+        candidate_path=candidate_path,
+        semantic=assessment.semantic,
+    ).model_dump(mode="json")
+    qa = r4_qa_payload(prototype_key=prototype_key, assessment=assessment, base_qa=base_qa)
+    attempt_number = (
+        int(
+            await session.scalar(
+                select(func.max(CatalogueIllustrationAttempt.attempt_number)).where(
+                    CatalogueIllustrationAttempt.illustration_job_id == job.id
+                )
+            )
+            or 0
+        )
+        + 1
+    )
+    if attempt_number > MAX_RECORDED_ATTEMPTS:
+        raise FactoryError("human-directed correction history bound exhausted")
+    candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
+    media_candidate = qa["recommendation"] == "pass"
+    media_id = (
+        deterministic_id("media", f"{prototype_key}:attempt:{attempt_number}")
+        if media_candidate
+        else None
+    )
+    if apply:
+        await storage.put_path(key=candidate_key, path=candidate_path, content_type=mime_type)
+        packet = r4_generation_packet(
+            prototype_key=prototype_key,
+            canonical_name=job.canonical_name,
+            packet=job.generation_packet_json,
+        )
+        qa["generation_packet"] = packet
+        attempt = CatalogueIllustrationAttempt(
+            id=deterministic_id("attempt", f"{prototype_key}:{attempt_number}"),
+            illustration_job_id=job.id,
+            attempt_number=attempt_number,
+            provider=provider[:100],
+            model=model[:160],
+            template_version=R4_TEMPLATE_VERSION,
+            candidate_storage_key=candidate_key,
+            candidate_checksum=checksum,
+            byte_size=byte_size,
+            width=width,
+            height=height,
+            mime_type=mime_type,
+            correction_instructions_json=[
+                assessment.correction_reason,
+                "Regenerate; do not horizontally mirror the prior raster.",
+                "Front/nose on canvas left; driver side visible; headlamp-height camera.",
+            ],
+            candidate_qa_json=qa,
+            qa_recommendation=cast(Literal["pass", "fail", "review"], qa["recommendation"]),
+            catalogue_media_id=None,
+        )
+        session.add(attempt)
+        if media_candidate:
+            item_id = await session.scalar(
+                select(CatalogueIllustrationItemPlan.catalogue_item_id)
+                .where(CatalogueIllustrationItemPlan.illustration_job_id == job.id)
+                .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+                .limit(1)
+            )
+            if item_id is None or media_id is None:
+                raise FactoryError("replacement target has no representative Catalogue item")
+            quarantine_key, _original, _derivatives = catalogue_media_keys(
+                media_id, submitter_user_id
+            )
+            await storage.put_path(key=quarantine_key, path=candidate_path, content_type=mime_type)
+            now = utcnow()
+            media = CatalogueMedia(
+                id=media_id,
+                catalogue_item_id=item_id,
+                original_target_catalogue_item_id=item_id,
+                submitter_user_id=submitter_user_id,
+                quarantine_storage_key=quarantine_key,
+                original_filename=f"{prototype_key}-r4-{attempt_number}.png",
+                declared_media_type=mime_type,
+                processing_status=CatalogueMediaStatus.QUARANTINED,
+                media_type="general",
+                content_kind=CatalogueMediaContentKind.PROTOTYPE_ILLUSTRATION,
+                prototype_granularity=job.target_granularity,
+                caption=f"Prototype illustration — {job.canonical_name}",
+                rights_basis=CatalogueMediaRightsBasis.GENERATED,
+                rights_declaration_version=FACTORY_RIGHTS_VERSION,
+                rights_declared_at=now,
+                rights_confirmed=True,
+                evidence_note=(
+                    "P3.6B-R4 generated replacement; lawful references and structured visual "
+                    "verification remain attached to the illustration job. Fresh moderation is "
+                    "required."
+                ),
+                attribution_required=False,
+                sort_order=0,
+                is_primary=False,
+                upload_expires_at=now + timedelta(days=3650),
+            )
+            session.add(media)
+            background_id = deterministic_id(
+                "background-job", f"{prototype_key}:attempt:{attempt_number}"
+            )
+            session.add(
+                BackgroundJob(
+                    id=background_id,
+                    kind="process_catalogue_media",
+                    payload_encrypted=encrypt_job_payload(
+                        {
+                            "catalogue_media_id": str(media_id),
+                            "submitter_user_id": str(submitter_user_id),
+                        },
+                        job_id=str(background_id),
+                        settings=settings,
+                    ),
+                    idempotency_key=(
+                        f"catalogue-illustration-process:{prototype_key}:{attempt_number}"
+                    ),
+                    status=JobStatus.QUEUED,
+                    attempts=0,
+                    max_attempts=settings.worker_max_attempts,
+                    run_after=now,
+                )
+            )
+            await session.flush([media])
+            attempt.catalogue_media_id = media_id
+            if source_media.processing_status == CatalogueMediaStatus.APPROVED:
+                source_media.processing_status = CatalogueMediaStatus.HIDDEN
+                source_media.hidden_at = now
+                source_media.is_primary = False
+            job.generation_packet_json = packet
+            job.selected_attempt_number = attempt_number
+            job.status = CatalogueIllustrationStatus.QUEUED
+            job.reviewer_user_id = None
+            job.reviewed_at = None
+            job.review_reason = None
+            for plan in await session.scalars(
+                select(CatalogueIllustrationItemPlan).where(
+                    CatalogueIllustrationItemPlan.illustration_job_id == job.id
+                )
+            ):
+                plan.planning_status = CatalogueIllustrationPlanningStatus.TARGETED
+        await session.flush()
+    return ReplacementImportResult(
+        prototype_key=prototype_key,
+        attempt_number=attempt_number,
+        recommendation=str(qa["recommendation"]),
+        total_score=cast(int, qa["total_score"]),
+        media_candidate=media_candidate,
+        replaced_media_id=assessment.supersedes_media_id,
+        replacement_media_id=media_id,
         already_present=False,
         dry_run=not apply,
     )

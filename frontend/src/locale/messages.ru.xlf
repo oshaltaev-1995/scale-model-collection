@@ -1386,6 +1386,26 @@
         <source>Final QA</source>
         <target>Итоговый QA</target>
       </trans-unit>
+      <trans-unit id="catalogueIllustrationCorrectionReason" datatype="html">
+        <source>Reason for re-review</source>
+        <target>Причина повторной проверки</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCorrectionBinding" datatype="html">
+        <source>Reference mismatch corrected</source>
+        <target>Несоответствие источника исправлено</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCorrectionIdentity" datatype="html">
+        <source>Vehicle identity corrected</source>
+        <target>Идентичность автомобиля исправлена</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCorrectionFascia" datatype="html">
+        <source>Front fascia corrected</source>
+        <target>Передняя часть кузова исправлена</target>
+      </trans-unit>
+      <trans-unit id="catalogueIllustrationCorrectionOrientation" datatype="html">
+        <source>Orientation standardized</source>
+        <target>Ориентация стандартизирована</target>
+      </trans-unit>
       <trans-unit id="catalogueIllustrationRetries" datatype="html">
         <source>correction retries</source>
         <target>повторных коррекций</target>

@@ -344,6 +344,8 @@ def test_packet_v2_requires_passed_reference_and_standardizes_style() -> None:
         packet.style_anchor["background"]
         == "uniform museum ivory #F3EAD8, no texture or checkerboard"
     )
+    assert "nose on canvas left" in packet.style_anchor["viewpoint"]
+    assert "driver's longitudinal side visible" in packet.style_anchor["viewpoint"]
     assert "baked transparency grids" in packet.prompt
 
 

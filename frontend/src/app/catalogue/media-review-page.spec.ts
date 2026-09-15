@@ -88,7 +88,8 @@ describe('CatalogueMediaReviewPage', () => {
       rights_basis: 'generated',
       illustration_evidence: {
         prototype_key: 'uaz-452',
-        canonical_name: 'УАЗ-452',
+        canonical_name: 'UAZ-452',
+        display_name: 'УАЗ-452',
         identity_confidence: 'high',
         granularity: 'vehicle_family',
         workflow_status: 'needs_human_review',
@@ -103,6 +104,7 @@ describe('CatalogueMediaReviewPage', () => {
         final_qa_result: 'pass',
         final_qa_score: 94,
         qa_warnings: ['Inspect the grille'],
+        correction_reason: 'Orientation standardized',
         selected_references: [],
         attempts: [],
         warnings: [],
@@ -116,6 +118,9 @@ describe('CatalogueMediaReviewPage', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.textContent).toContain('Prototype illustration');
+    expect(root.textContent).toContain('УАЗ-452');
+    expect(root.textContent).not.toContain('UAZ-452');
+    expect(root.textContent).toContain('Orientation standardized');
     expect(root.textContent).toContain('Vehicle family fallback');
     expect(root.textContent).toContain('not a photo of the physical scale model');
     expect(root.textContent).toContain('94/100');

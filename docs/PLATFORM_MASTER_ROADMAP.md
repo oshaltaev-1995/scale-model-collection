@@ -541,17 +541,21 @@ human-review-only experimental evidence. See `PLATFORM_P3_6A_R1_REFERENCE_COVERA
 
 ### P3.6B — Production Catalogue Illustration Factory
 
-Status: **ACTIVE — production candidates await human moderation; P3.7 is deferred**. The narrow
+Status: **ACTIVE — first moderation completed; corrected candidates require final re-review; P3.7
+is deferred**. The narrow
 production factory retains reusable prototype targets, exact/base/family semantics, lawful
 reference provenance, bounded generation attempts and QA, deterministic Item planning, and
 restart-safe operator state while P3.6 remains the publication authority. P3.6B-R1 reconciled the
 911 initially unresolved names with bounded source-aware rules: 791 of 990 releases now map to 624
 prototype targets and 199 remain explicitly unresolved rather than guessed. Lawful direct-Commons
 discovery, checksum-bound reference QA, V2 generation, automated candidate QA, and the existing
-P3.6 quarantine/derivative path were exercised without approving or publishing any candidate. The
-original 28 candidates and all provenance remain intact; no private Media or Catalogue facts were
-repurposed. P3.6B is not closed and P3.7 must not start until human moderation and final closure
-verification finish. See
+P3.6 quarantine/derivative path were exercised. R3 reconciled the actionable queue and the owner
+completed its first human pass. P3.6B-R4 now preserves those decisions while standardizing only
+opposite-facing candidates to the corrected nose-left/driver-side visual contract, repairing the
+owner-found identity/fascia defects, and projecting locale-aware prototype labels. Corrected media
+must receive a fresh human decision. All prior candidates and provenance remain intact; no private
+Media or Catalogue facts are repurposed. P3.6B is not closed and P3.7 must not start until final
+re-review and closure verification finish. See
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
 ## P3.7 — Catalogue provenance

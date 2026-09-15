@@ -100,7 +100,13 @@
           </div>
           <div class="evidence-column">
             @if (row.content_kind === 'prototype_illustration') {
-              <h2>{{ row.illustration_evidence?.canonical_name || row.target.name }}</h2>
+              <h2>
+                {{
+                  row.illustration_evidence?.display_name ||
+                    row.illustration_evidence?.canonical_name ||
+                    row.target.name
+                }}
+              </h2>
               <p class="prototype-notice">
                 <strong i18n="@@cataloguePrototypeIllustration">Prototype illustration</strong>
                 · {{ granularityLabel(row) }}
@@ -144,6 +150,13 @@
               </div>
             </dl>
             @if (row.illustration_evidence; as evidence) {
+              @if (evidence.correction_reason) {
+                <p class="correction-reason" role="status">
+                  <strong i18n="@@catalogueIllustrationCorrectionReason"
+                    >Reason for re-review</strong
+                  >: {{ correctionReasonLabel(row) }}
+                </p>
+              }
               <section class="candidate-summary">
                 <div>
                   <strong>{{ evidence.final_qa_score ?? '—' }}/100</strong>

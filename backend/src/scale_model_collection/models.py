@@ -1882,7 +1882,7 @@ class CatalogueIllustrationAttempt(TimestampMixin, Base):
         UniqueConstraint("catalogue_media_id", name="uq_catalogue_illustration_attempts_media"),
         UniqueConstraint("candidate_storage_key", name="uq_catalogue_illustration_attempts_key"),
         CheckConstraint(
-            "attempt_number BETWEEN 1 AND 3",
+            "attempt_number BETWEEN 1 AND 99",
             name="ck_catalogue_illustration_attempts_bounded",
         ),
         CheckConstraint(

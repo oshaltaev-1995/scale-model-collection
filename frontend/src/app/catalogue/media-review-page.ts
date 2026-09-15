@@ -161,6 +161,18 @@ export class CatalogueMediaReviewPage implements OnInit {
     }[result];
   }
 
+  protected correctionReasonLabel(row: CatalogueMediaSubmission): string {
+    const evidence = row.illustration_evidence;
+    const labels: Record<string, string> = {
+      binding_mismatch: $localize`:@@catalogueIllustrationCorrectionBinding:Reference mismatch corrected`,
+      identity_correction: $localize`:@@catalogueIllustrationCorrectionIdentity:Vehicle identity corrected`,
+      front_fascia: $localize`:@@catalogueIllustrationCorrectionFascia:Front fascia corrected`,
+      orientation: $localize`:@@catalogueIllustrationCorrectionOrientation:Orientation standardized`,
+    };
+    const mapped = evidence?.correction_kind ? labels[evidence.correction_kind] : undefined;
+    return mapped ?? evidence?.correction_reason ?? '';
+  }
+
   private load(): void {
     const generation = ++this.loadGeneration;
     this.loading.set(true);

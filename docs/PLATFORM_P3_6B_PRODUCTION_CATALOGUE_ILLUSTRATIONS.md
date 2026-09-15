@@ -4,9 +4,9 @@
 
 P3.6B is an owner-approved production package between the closed P3.6A-R1 revision and P3.7.
 It integrates the proven illustration evidence with P3.6 shared media; it does not reopen P3.6 or
-start P3.7. The implementation and first bulk run are complete, but closure remains blocked on
-human moderation: the development environment has no Catalogue reviewer and automatic approval is
-forbidden. The roadmap therefore remains open at P3.6B.
+start P3.7. The implementation, bulk run, and first owner moderation pass are complete. Closure is
+now blocked on the final human re-review of materially corrected R4 candidates; automatic approval
+remains forbidden. The roadmap therefore remains open at P3.6B.
 
 > A generated Catalogue illustration represents the real vehicle prototype or an explicitly
 > labelled base/family fallback. It is not a photograph of a specific scale model release and must
@@ -30,9 +30,10 @@ vehicle Prototype graph:
 - `CatalogueIllustrationReference` retains the verified page/file URLs, creator, licence,
   attribution, retrieval time, checksum, dimensions, reference granularity, selection decision,
   and visual QA; third-party reference bytes are not application data;
-- `CatalogueIllustrationAttempt` retains each of at most three generated attempts, its provider,
-  model, template, correction request, candidate object/checksum, structured QA, and optional
-  moderated `CatalogueMedia` candidate;
+- `CatalogueIllustrationAttempt` retains generated attempts, provider, model, template, correction
+  request, candidate object/checksum, structured QA, and optional moderated `CatalogueMedia`
+  candidate. Automatic generation remains bounded to three attempts per cycle; a higher hard
+  storage bound permits explicit human-directed correction cycles without discarding history;
 - `CatalogueMedia.content_kind` distinguishes `photograph` from `prototype_illustration`, while
   `prototype_granularity` durably retains `exact_modification`, `base_vehicle`, or
   `vehicle_family`.
@@ -87,12 +88,19 @@ escaped data; leaked Commons template styling is stripped before persistence. At
 retained for legal/operator inspection without asserting that this engineering policy is final
 legal advice or that every generated display has settled attribution requirements.
 
-The versioned production packet remains `COLLECTOR_CATALOGUE_ILLUSTRATION_V2`: a complete real
-vehicle, consistent front-left three-quarter museum-catalogue composition, ivory background,
+The accepted production style remains V2: a complete real vehicle, consistent three-quarter
+museum-catalogue composition, ivory background,
 restrained lighting/shadow, plausible factory colour, and no scenery, people, packaging, toy
 styling, invented geometry, registration text, watermark, or random lettering. Candidate QA
 retains identity, body geometry, factory details, text/artifact, composition, and template scores.
 The retry ceiling is one initial attempt plus two evidence-directed corrections.
+
+R4 removes an ambiguity in the old “front-left” wording. The authoritative image-coordinate rule
+is: the vehicle nose/front is on the **left** of the canvas, the rear is on the **right**, and the
+driver's longitudinal side is visible in the established three-quarter view at approximately
+headlamp height. A finished raster must never be horizontally mirrored to meet this rule. The R4
+packet records this contract explicitly and replacement QA records `canonical`, `reverse`,
+`ambiguous`, or a reasoned exemption.
 
 The web application does not carry generation-provider credentials. Provider calls and live source
 discovery remain explicit operator actions using the reviewed P3.6A/R1 tooling; accepted outputs
@@ -335,3 +343,73 @@ Approval and publication counts remain zero until those human decisions occur. A
 the owner must resolve any deliberately routed follow-up states, verify approved projection and
 attribution behavior, record review/coverage metrics, run final regression and legal/policy checks,
 and only then decide whether P3.6B can close. P3.7 remains not started.
+
+## P3.6B-R4 final visual standardization and owner-found corrections
+
+The owner completed the first actionable moderation pass: 181 candidates received decisions (175
+approved and six rejected). Approval is immediately eligible for the normal Catalogue projection,
+so those 175 jobs were published. Six older GAZ/Volga `pending_review` rows remain deliberately
+superseded evidence and were never actionable. R4 preserves every decision, attempt, QA record,
+derivative, and lawful-reference record; a previously approved binary is never overwritten.
+
+The corrected and authoritative image-coordinate contract is nose/front on the **left**, rear on
+the **right**, and the driver's longitudinal side visible in the established three-quarter view.
+The 175 accepted candidates classified as 107 canonical, 67 reverse, and one near-frontal
+reasoned exemption (`UAZ-3741`). The 107 canonical candidates and the exemption were not
+regenerated. The 67 reverse candidates received new generated attempts and new media objects; no
+finished raster was mirrored. Together with six targeted corrections, the final
+publication-worthy candidate set is 180 canonical plus one explicit exemption, with zero reverse
+candidates. Background, lighting, complete-vehicle framing, and exact/base/family labels remain
+consistent with V2. This yields 100% safe orientation standardization and a 99/100 batch score when
+the explicit near-frontal exemption is counted as a small consistency variance.
+
+The six targeted corrections correspond exactly to recorded owner findings. `UAZ Profi` and
+`Ural-375D` had correct jobs, packets, selected lawful references, and Item plans, but their
+candidate binaries were crossed during recording/binding. Both now have identity-correct
+replacements, and replacement import verifies candidate/reference/media prototype keys plus
+cross-job candidate checksums. `IZH-21251` now records and renders its verified two round lamps,
+dark grille, bumper, and liftback identity. `IZH-27175` now preserves its VAZ-2104-derived front
+and raised cargo body rather than a generic van. The bounded fascia audit corrected the two other
+high-confidence recorded defects: rectangular headlamps for `Moskvich-412` and four headlamps for
+`Moskvich-408 Tourist`. No speculative bulk fascia regeneration was performed.
+
+Rights-cleared generation references and visual-verification research remain separate. Formal
+generation input is still restricted to primary-verified Public Domain, CC0, or CC BY records.
+Ordinary web pages may support a structured factual check of geometry, lamps, grille, or model
+identity, but those pages/images are not imported, copied into storage, or represented as reusable
+references. R4's structured QA records verification URLs under that explicit non-reuse boundary.
+
+Prototype names are now locale-aware projections rather than rewrites of source facts. A verified
+Cyrillic alias or the bounded Soviet/Russian maker vocabulary produces labels such as `ВАЗ-2101`,
+`ГАЗ-24`, `УАЗ-452`, and `ИЖ-21251` in RU; EN retains `VAZ-2101`, `GAZ-24`, `UAZ-452`, and
+`IZH-21251`. Foreign Latin-standard identities such as `ARO 240`, `Dacia 1300`, and
+`FSO Warszawa` remain Latin in both locales. Prototype keys, imported Catalogue names, source
+records, aliases, and user-entered CollectionItem names do not change. The reviewer response
+contains both labels, selects the active locale for display, and exposes the structured correction
+reason without requiring raw JSON.
+
+R4 replacement recording is an explicit operator action. It validates the selected source media,
+normal production QA, R4 orientation, fascia/headlamp assertions, and three-way target binding;
+rejects a candidate checksum already bound to another job; rejects a pixel-identical horizontal
+mirror of the reviewed raster; and is checksum-idempotent. It creates a new attempt and a new
+quarantined media object, retains the old row as approved/rejected history (hiding only a replaced
+approved projection), then uses the normal worker to create derivatives and move the replacement
+to `pending_review`. It never carries approval forward. The normal automatic generation cycle
+remains capped at three attempts. Migration `20260915_0022` raises only the database's historical
+attempt ordinal ceiling to 99 so explicit later human correction cycles can be retained without
+discarding earlier attempts.
+
+The resulting owner queue contains 73 actionable replacements: 67 orientation, two binding
+mismatches, two identity corrections, and two front-fascia corrections. Its critical ordering is
+binding mismatch, identity correction, front fascia, then orientation; the established
+exact/base/family, release-coverage, and canonical-name ordering remains within each class. The 73
+rows are 64 exact, five base, and four family candidates covering 102 CatalogueItems. Current
+media state is 108 approved, 67 hidden replaced approvals, 79 pending (73 actionable replacements
+plus six historical superseded rows), and six retained owner rejections. All 181 original owner
+decisions remain intact. The unchanged approved set plus the replacement set still potentially
+covers 262 of 990 CatalogueItems (26.46%); R4 deliberately adds no coverage.
+
+P3.6B remains ACTIVE. The owner must review only the 73 actionable replacement cards. After that
+pass, reconcile the resulting media/job/plan states, confirm no actionable pending rows, verify
+projection and attribution behavior for the final approved set, perform the final policy and
+regression audit, and record closure metrics before P3.6B can close. P3.7 remains not started.

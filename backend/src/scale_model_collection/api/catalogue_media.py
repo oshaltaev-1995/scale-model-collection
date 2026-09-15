@@ -34,6 +34,7 @@ from scale_model_collection.catalogue_media import (
     validate_rights,
 )
 from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve_catalogue_item
+from scale_model_collection.catalogue_prototype_display import prototype_display_labels
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     BackgroundJob,
@@ -355,6 +356,7 @@ async def _submission_response(
     *,
     include_submitter: bool = False,
     merged_from_id: UUID | None = None,
+    locale: str = "en",
 ) -> CatalogueMediaSubmissionResponse:
     derivatives = list(
         await session.scalars(
@@ -392,6 +394,15 @@ async def _submission_response(
         if attempt is not None:
             job = await session.get(CatalogueIllustrationJob, attempt.illustration_job_id)
             if job is not None:
+                packet = job.generation_packet_json or {}
+                raw_aliases = packet.get("aliases", [])
+                aliases = (
+                    [str(value) for value in raw_aliases] if isinstance(raw_aliases, list) else []
+                )
+                display_names = prototype_display_labels(job.canonical_name, aliases)
+                r4 = attempt.candidate_qa_json.get("r4", {})
+                if not isinstance(r4, dict):
+                    r4 = {}
                 references = list(
                     await session.scalars(
                         select(CatalogueIllustrationReference)
@@ -433,6 +444,8 @@ async def _submission_response(
                 illustration_evidence = {
                     "prototype_key": job.prototype_key,
                     "canonical_name": job.canonical_name,
+                    "display_name": display_names["ru" if locale == "ru" else "en"],
+                    "display_names": display_names,
                     "identity_confidence": job.identity_confidence,
                     "granularity": job.target_granularity,
                     "workflow_status": job.status,
@@ -453,6 +466,9 @@ async def _submission_response(
                     "qa_warnings": [str(value) for value in qa_warnings]
                     if isinstance(qa_warnings, list)
                     else [],
+                    "correction_reason": r4.get("correction_reason"),
+                    "correction_kind": r4.get("correction_kind"),
+                    "orientation": r4.get("orientation"),
                     "selected_references": [
                         {
                             "source_system": reference.source_system,
@@ -1119,6 +1135,19 @@ async def list_catalogue_media_review_queue(
         (CatalogueMedia.prototype_granularity == "vehicle_family", 2),
         else_=3,
     )
+    correction_kind = (
+        select(CatalogueIllustrationAttempt.candidate_qa_json["r4"]["correction_kind"].astext)
+        .where(CatalogueIllustrationAttempt.catalogue_media_id == CatalogueMedia.id)
+        .correlate(CatalogueMedia)
+        .scalar_subquery()
+    )
+    correction_rank = case(
+        (correction_kind == "binding_mismatch", 0),
+        (correction_kind == "identity_correction", 1),
+        (correction_kind == "front_fascia", 2),
+        (correction_kind == "orientation", 3),
+        else_=4,
+    )
     total = int(
         (await session.scalar(select(func.count()).select_from(CatalogueMedia).where(predicate)))
         or 0
@@ -1128,6 +1157,7 @@ async def list_catalogue_media_review_queue(
             select(CatalogueMedia)
             .where(predicate)
             .order_by(
+                correction_rank,
                 granularity_rank,
                 plan_count.desc(),
                 func.coalesce(canonical_name, ""),
@@ -1140,7 +1170,12 @@ async def list_catalogue_media_review_queue(
     )
     items = [
         await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=_auth.user.preferred_locale,
         )
         for row in rows
     ]
@@ -1158,7 +1193,12 @@ async def get_catalogue_media_for_review(
     try:
         row = await _review_submission(session, media_id=media_id)
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=_auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1221,7 +1261,12 @@ async def approve_catalogue_media(
                     metadata={"catalogue_item_id": str(row.catalogue_item_id)},
                 )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1279,7 +1324,12 @@ async def reject_catalogue_media(
                 actor_user_id=auth.user.id,
             )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1372,7 +1422,12 @@ async def catalogue_illustration_action(
                 metadata={"reason": payload.reason},
             )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1410,7 +1465,12 @@ async def hide_catalogue_media(
                 actor_user_id=auth.user.id,
             )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1444,7 +1504,12 @@ async def unhide_catalogue_media(
                 actor_user_id=auth.user.id,
             )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
@@ -1474,7 +1539,12 @@ async def make_catalogue_media_primary(
                 metadata={"catalogue_item_id": str(row.catalogue_item_id)},
             )
         return await _submission_response(
-            row, session, storage, _settings(request), include_submitter=True
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
         )
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc

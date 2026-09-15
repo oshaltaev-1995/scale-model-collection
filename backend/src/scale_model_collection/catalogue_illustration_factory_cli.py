@@ -24,12 +24,14 @@ from scale_model_collection.catalogue_illustration_factory import (
     build_plan,
     import_closed_experiment,
     import_generated_candidate,
+    import_replacement_candidate,
     load_factory,
     metrics,
     reconcile_processing_states,
     sanitized_closed_evidence,
 )
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
+from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
 from scale_model_collection.catalogue_illustration_revision import (
     DeepReferenceClient,
     ReferenceVisualSemanticInput,
@@ -103,6 +105,14 @@ def build_parser() -> argparse.ArgumentParser:
     candidate.add_argument("--model", default="configured-built-in-model")
     candidate.add_argument("--correction", action="append", default=[])
     candidate.add_argument("--apply", action="store_true")
+    replacement = commands.add_parser("record-r4-replacement")
+    replacement.add_argument("prototype_key")
+    replacement.add_argument("candidate", type=Path)
+    replacement.add_argument("assessment_json", type=Path)
+    replacement.add_argument("--submitter", type=_uuid, required=True)
+    replacement.add_argument("--provider", default="openai-built-in-imagegen")
+    replacement.add_argument("--model", default="configured-built-in-model")
+    replacement.add_argument("--apply", action="store_true")
     commands.add_parser("metrics")
     exported = commands.add_parser("export-evidence")
     exported.add_argument("--output", type=Path)
@@ -441,6 +451,26 @@ async def run(args: argparse.Namespace) -> int:
                     apply=args.apply,
                 )
             _emit(asdict(result))
+            return 0
+        if args.command == "record-r4-replacement":
+            r4_assessment = R4CandidateQaInput.model_validate_json(
+                args.assessment_json.read_text(encoding="utf-8")
+            )
+            storage = build_object_storage(settings)
+            async with database.sessions.begin() as session:
+                replacement_result = await import_replacement_candidate(
+                    session,
+                    storage,
+                    settings,
+                    prototype_key=args.prototype_key,
+                    candidate_path=args.candidate.resolve(),
+                    submitter_user_id=args.submitter,
+                    assessment=r4_assessment,
+                    provider=args.provider,
+                    model=args.model,
+                    apply=args.apply,
+                )
+            _emit(asdict(replacement_result))
             return 0
         if args.command == "reconcile":
             async with database.sessions.begin() as session:

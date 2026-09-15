@@ -725,7 +725,10 @@ def build_generation_packet_v2(
         "complete unmodified vehicle with no crop through bodywork",
     ]
     style_anchor = {
-        "viewpoint": "front-left three-quarter, eye level at headlamp height",
+        "viewpoint": (
+            "three-quarter view at headlamp height; vehicle nose on canvas left, rear on canvas "
+            "right, driver's longitudinal side visible"
+        ),
         "framing": "complete vehicle, centred, approximately 78% of canvas width",
         "background": "uniform museum ivory #F3EAD8, no texture or checkerboard",
         "lighting": "soft upper-left archival studio key, restrained shadow directly below",

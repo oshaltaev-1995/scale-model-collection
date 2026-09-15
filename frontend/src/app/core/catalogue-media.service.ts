@@ -66,6 +66,8 @@ export interface CatalogueMediaSubmission {
   illustration_evidence: {
     prototype_key: string;
     canonical_name: string;
+    display_name?: string;
+    display_names?: { ru: string; en: string };
     identity_confidence: string;
     granularity: string;
     workflow_status: string;
@@ -81,6 +83,9 @@ export interface CatalogueMediaSubmission {
     final_qa_result: 'pass' | 'review' | 'fail';
     final_qa_score: number | null;
     qa_warnings: string[];
+    correction_reason?: string | null;
+    correction_kind?: string | null;
+    orientation?: Record<string, unknown> | null;
     selected_references: {
       source_system: string;
       source_page_url: string;

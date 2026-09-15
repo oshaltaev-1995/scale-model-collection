@@ -17,12 +17,14 @@ from scale_model_collection.catalogue_illustration_factory import (
     build_plan,
     import_closed_experiment,
     import_generated_candidate,
+    import_replacement_candidate,
     load_factory,
     metrics,
     reconcile_processing_states,
     sync_illustration_moderation,
 )
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
+from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -49,6 +51,9 @@ class ImportStorage:
 
     async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
         self.objects[key] = path.read_bytes()  # noqa: ASYNC240 -- local fixture bytes
+
+    async def get(self, *, key: str) -> bytes:
+        return self.objects[key]
 
 
 def isolated_closed_evidence(paths: FactoryPaths, tmp_path: Path) -> FactoryPaths:
@@ -538,4 +543,96 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             )
             == 1
         )
+        source_media = await session.scalar(select(CatalogueMedia))
+        source_attempt = await session.scalar(select(CatalogueIllustrationAttempt))
+        source_job = await session.scalar(select(CatalogueIllustrationJob))
+        assert source_media is not None and source_attempt is not None and source_job is not None
+        source_media.original_storage_key = f"catalogue-media/originals/{source_media.id}/original"
+        source_media.detected_media_type = "image/png"
+        source_media.byte_size = source_attempt.byte_size
+        source_media.width = source_attempt.width
+        source_media.height = source_attempt.height
+        source_media.content_sha256 = source_attempt.candidate_checksum
+        source_media.review_fingerprint = b"r" * 32
+        source_media.processing_status = CatalogueMediaStatus.APPROVED
+        source_media.reviewer_user_id = user_id
+        source_media.reviewed_at = utcnow()
+        source_media.review_reason = "Original owner decision"
+        source_job.status = "published"
+        for plan in await session.scalars(select(CatalogueIllustrationItemPlan)):
+            plan.planning_status = "covered"
+        source_media_id = source_media.id
+    replacement_path = tmp_path / "replacement.png"
+    replacement_image = Image.new("RGB", (1024, 768), "ivory")
+    replacement_draw = ImageDraw.Draw(replacement_image)
+    replacement_draw.polygon([(150, 620), (300, 220), (900, 350), (850, 650)], fill="navy")
+    replacement_image.save(replacement_path)
+    assessment = R4CandidateQaInput.model_validate(
+        {
+            "semantic": semantic.model_dump(mode="json"),
+            "correction_kind": "orientation",
+            "correction_reason": "Orientation standardized",
+            "supersedes_media_id": str(source_media_id),
+            "orientation": {
+                "classification": "canonical",
+                "nose_direction": "left",
+                "visible_side": "driver",
+                "viewpoint_compliant": True,
+                "framing_compliant": True,
+            },
+            "bindings": {
+                "candidate_prototype_key": "vaz-2101",
+                "reference_prototype_key": "vaz-2101",
+                "media_prototype_key": "vaz-2101",
+            },
+            "front_fascia_correct": True,
+            "headlight_arrangement_correct": True,
+        }
+    )
+    async with database.sessions.begin() as session:
+        replacement = await import_replacement_candidate(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            prototype_key="vaz-2101",
+            candidate_path=replacement_path,
+            submitter_user_id=user_id,
+            assessment=assessment,
+            provider="fixture",
+            model="fixture",
+            apply=True,
+        )
+        assert replacement.attempt_number == 2
+        assert replacement.media_candidate is True
+        assert replacement.replacement_media_id != source_media_id
+        old_media = await session.get(CatalogueMedia, source_media_id)
+        new_media = await session.get(CatalogueMedia, replacement.replacement_media_id)
+        job = await session.scalar(select(CatalogueIllustrationJob))
+        assert old_media is not None and new_media is not None and job is not None
+        assert old_media.processing_status == CatalogueMediaStatus.HIDDEN
+        assert old_media.review_reason == "Original owner decision"
+        assert old_media.reviewer_user_id == user_id
+        assert new_media.processing_status == CatalogueMediaStatus.QUARANTINED
+        assert new_media.reviewer_user_id is None
+        assert job.selected_attempt_number == 2
+        assert job.status == "queued"
+        assert all(
+            plan.planning_status == "targeted"
+            for plan in await session.scalars(select(CatalogueIllustrationItemPlan))
+        )
+    async with database.sessions.begin() as session:
+        replacement_repeated = await import_replacement_candidate(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            prototype_key="vaz-2101",
+            candidate_path=replacement_path,
+            submitter_user_id=user_id,
+            assessment=assessment,
+            provider="fixture",
+            model="fixture",
+            apply=True,
+        )
+        assert replacement_repeated.already_present is True
+        assert int(await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0) == 2
     await database.dispose()

@@ -199,6 +199,8 @@ async def _attach_illustration_candidate(
     granularity: str,
     attempt_number: int = 1,
     warning: str | None = None,
+    aliases: list[str] | None = None,
+    correction_kind: str | None = None,
 ) -> None:
     async with database.sessions.begin() as session:
         media = await session.get(CatalogueMedia, media_id)
@@ -219,6 +221,7 @@ async def _attach_illustration_candidate(
             planner_version="fixture-v1",
             search_plan_json={},
             discovery_diagnostics_json={"warnings": [warning] if warning else []},
+            generation_packet_json={"aliases": aliases or []},
             selected_attempt_number=attempt_number,
         )
         session.add(job)
@@ -254,6 +257,16 @@ async def _attach_illustration_candidate(
                     "recommendation": "pass",
                     "total_score": 94,
                     "detected_problems": [warning] if warning else [],
+                    **(
+                        {
+                            "r4": {
+                                "correction_kind": correction_kind,
+                                "correction_reason": "Fixture correction reason",
+                            }
+                        }
+                        if correction_kind
+                        else {}
+                    ),
                 },
                 qa_recommendation="pass",
                 catalogue_media_id=media.id,
@@ -454,8 +467,10 @@ async def test_review_queue_excludes_inactive_illustrations_orders_and_filters_a
         media_id=UUID(str(exact_media["id"])),
         item_ids=[exact_item],
         prototype_key="fixture:exact",
-        canonical_name="A exact prototype",
+        canonical_name="UAZ-452",
         granularity="exact_modification",
+        aliases=["УАЗ-452"],
+        correction_kind="orientation",
     )
     await _attach_illustration_candidate(
         database,
@@ -466,6 +481,7 @@ async def test_review_queue_excludes_inactive_illustrations_orders_and_filters_a
         granularity="base_vehicle",
         attempt_number=2,
         warning="Inspect the grille",
+        correction_kind="binding_mismatch",
     )
     await _attach_illustration_candidate(
         database,
@@ -482,8 +498,26 @@ async def test_review_queue_excludes_inactive_illustrations_orders_and_filters_a
     assert queue.status_code == 200, queue.text
     payload = queue.json()
     assert payload["total"] == 2
-    assert [row["id"] for row in payload["items"]] == [exact_media["id"], base_media["id"]]
-    base_evidence = payload["items"][1]["illustration_evidence"]
+    assert [row["id"] for row in payload["items"]] == [base_media["id"], exact_media["id"]]
+    rows_by_id = {row["id"]: row for row in payload["items"]}
+    exact_evidence = rows_by_id[exact_media["id"]]["illustration_evidence"]
+    assert exact_evidence["display_name"] == "UAZ-452"
+    assert exact_evidence["display_names"] == {"ru": "УАЗ-452", "en": "UAZ-452"}
+    assert exact_evidence["correction_kind"] == "orientation"
+    assert exact_evidence["correction_reason"] == "Fixture correction reason"
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.scalar(
+            select(User).where(User.email == "catalogue-media-reviewer@example.com")
+        )
+        assert reviewer_user is not None
+        reviewer_user.preferred_locale = "ru"
+    russian_queue = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue?page_size=50", headers=reviewer_headers
+    )
+    assert russian_queue.status_code == 200, russian_queue.text
+    russian_rows = {row["id"]: row for row in russian_queue.json()["items"]}
+    assert russian_rows[exact_media["id"]]["illustration_evidence"]["display_name"] == "УАЗ-452"
+    base_evidence = rows_by_id[base_media["id"]]["illustration_evidence"]
     assert base_evidence["catalogue_item_count"] == 2
     assert len(base_evidence["catalogue_items"]) == 2
     assert base_evidence["retry_count"] == 1

@@ -490,6 +490,20 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - P4.7 closes with no Critical or High Phase 4 privacy/security finding. See
   `PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
 
+## 17.8 Platform Phase 4 closure (Platform P4.8)
+
+- All seven Phase 4 exit criteria pass without weakening the P4.7 controls or adding a new
+  anonymous, owner-mutation, Media or social endpoint.
+- Public identity, canonical public resources and bearer capability reads remain separate bounded
+  allowlists; authentication identity and ownership DTOs remain private.
+- Private-by-default visibility, lifecycle suppression, parent/child independence, ShareLink
+  independence and owner tenant isolation remain server-enforced and regression-covered.
+- Personal Media remains owner-only in every public/profile/share combination; approved
+  CatalogueMedia is the only shared visual projection.
+- Phase 4 closes with zero unresolved Critical and zero unresolved High privacy/security finding.
+  Production access-log handling of bearer-token paths remains the explicit Platform Phase 7
+  dependency recorded by P4.7. See `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

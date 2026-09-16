@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.8 — Profiles/Privacy exit criteria. Phase 4 is active; P4.1–P4.7 are
-closed.
+**Next execution package:** P5.1 — Follow model. Platform Phase 4 is closed/complete; Platform Phase
+5 has not started.
 
 ## Goal
 
@@ -609,9 +609,10 @@ Phase 3 is complete when:
 
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
-**Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model, P4.3 Public collection
-views, P4.4 Shareable links, P4.5 Public profile collections, P4.6 Privacy controls UX and P4.7
-Privacy/security audit are closed. P4.8 is next; Phase 5 social behavior has not begun.
+**Status:** **CLOSED / COMPLETE**. P4.8 verified all seven exit criteria across P4.1 Public profile
+identity, P4.2 Privacy model, P4.3 Public collection views, P4.4 Shareable links, P4.5 Public profile
+collections, P4.6 Privacy controls UX and P4.7 Privacy/security audit. The authoritative integrated
+closure record is `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`. Phase 5 has not begun.
 
 ## Goal
 
@@ -771,6 +772,13 @@ Phase 4 is complete when:
 5. sensitive ownership fields remain private;
 6. API authorization enforces visibility;
 7. privacy tests are comprehensive.
+
+Status: **CLOSED**. All seven criteria pass. Public identity remains separate from authentication;
+private-by-default stored/effective visibility, public Collection/Item projections, unlisted
+ShareLinks, public-profile composition and the owner privacy workspace integrate without exposing
+personal Media or ownership facts. Server-side authorization, two-user isolation and direct-route
+coverage pass with zero unresolved Critical or High Phase 4 finding. See
+`PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
 
 ---
 

@@ -541,6 +541,18 @@ tests. Production reverse-proxy/access-log handling for token-bearing paths rema
 7 deployment hardening because that infrastructure is not selected in Phase 4. See
 `PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
 
+## 18.8 Profiles, Privacy & Sharing closure boundary (Platform P4.8)
+
+P4.8 adds no runtime component or persistence. It closes the integrated P4.1–P4.7 architecture
+after verifying public identity, private authentication identity, explicit stored/effective
+visibility, canonical public Collection/Item projections, sensitive-field exclusion, server-side
+authorization and comprehensive privacy coverage as one system.
+
+The closure preserves the Phase 5 boundary: no Follow, audience, Activity, feed or reaction model
+exists yet. PublicProfile avatar media and public Wishlist rendering remain separate enhancements;
+production bearer-path log redaction remains Platform Phase 7 deployment hardening. See
+`PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

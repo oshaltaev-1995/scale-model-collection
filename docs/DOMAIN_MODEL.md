@@ -1057,7 +1057,8 @@ P4.2/P4.4 commands. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 
 ## 29. Remaining Domain Decisions
 
-Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.7's
-integrated direct-URL/API and tenant-isolation audit is closed; P4.8 owns the Phase 4 exit gate and
-later social phases own relationships/activity. These deferred decisions do not alter current
-privacy invariants. See `PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
+Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
+closed all seven Phase 4 exit criteria without changing the domain model; P5.1 is the next explicit
+package and later social phases own relationships/activity. Deferred avatar, public Wishlist,
+audience and advanced sharing work does not alter current privacy invariants. See
+`PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

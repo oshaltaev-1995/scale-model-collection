@@ -457,6 +457,20 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   P4.5 adds no enumeration endpoint beyond a known active handle and no cache that can outlive a
   visibility change.
 
+## 17.6 Privacy-management security (Platform P4.6)
+
+- `/api/v1/privacy/overview` is authenticated and owner-scoped; anonymous and cross-owner requests
+  cannot enumerate exposure state.
+- It lists stored-public Collections/Items and active ShareLinks only. It does not bulk-return the
+  owner's private inventory, personal Media, email, financial/seller/note data or security state.
+- Share summaries contain the already-approved recognition hint, target and lifecycle state, never
+  the raw token or digest. Regenerated raw URLs are returned by P4.4 once and retained only in
+  transient frontend memory.
+- Make-private, revoke and regenerate reuse the existing CSRF/origin, tenant, row-lock,
+  optimistic-concurrency and audit boundaries. No frontend status is authorization.
+- Profile deactivation, visibility changes and ShareLink lifecycle remain independent and are
+  explained rather than silently coupled. The overview adds no cache that can delay restriction.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

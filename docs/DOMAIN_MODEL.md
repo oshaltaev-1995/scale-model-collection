@@ -998,6 +998,8 @@ Lock the immutable approved operation, verify it is not already applied, create 
 36. Public-profile content includes only independently public Collections and Items; ShareLink
     possession never makes a private target discoverable, and all displayed totals count public
     eligible rows only.
+37. Owner privacy UX presents visibility and ShareLink access as independent dimensions; reducing
+    one never silently mutates the other or child visibility.
 
 ## 24. Platform P4.2 visibility
 
@@ -1042,9 +1044,16 @@ from a public Item as a hero. Item summaries reuse P4.3 safe facts; a private pa
 when its child Item is public. ShareLink rows and personal `Media` are outside the query. See
 `PLATFORM_P4_5_PUBLIC_PROFILE_COLLECTIONS.md`.
 
-## 28. Remaining Domain Decisions
+## 28. Platform P4.6 privacy owner read model
 
-Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. Later
-Phase 4 packages own comprehensive privacy controls;
-later social phases own relationships/activity. These deferred decisions do not alter current
-privacy invariants.
+P4.6 adds no entity. `PrivacyOverviewResponse` is an ephemeral, authenticated owner read model over
+the existing PublicProfile, stored/effective resource visibility, active ShareLinks and Wishlist
+preference. It lists only stored-public resources and active capabilities, never every private
+resource, and exposes a link hint rather than its raw token or digest. All mutations remain the
+P4.2/P4.4 commands. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
+
+## 29. Remaining Domain Decisions
+
+Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.7
+owns the final privacy/security audit; later social phases own relationships/activity. These
+deferred decisions do not alter current privacy invariants.

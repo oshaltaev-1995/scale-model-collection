@@ -390,7 +390,7 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.6 — Privacy controls UX. Phase 4 is active; P4.1–P4.5 are closed.
+**Next execution package:** P4.7 — Privacy/security audit. Phase 4 is active; P4.1–P4.6 are closed.
 
 ## Goal
 
@@ -609,8 +609,8 @@ Phase 3 is complete when:
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
 **Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model, P4.3 Public collection
-views, P4.4 Shareable links and P4.5 Public profile collections are closed. P4.6 is next; the
-comprehensive privacy-controls UX and later social behavior have not begun.
+views, P4.4 Shareable links, P4.5 Public profile collections and P4.6 Privacy controls UX are
+closed. P4.7 is next; its final privacy/security audit and later social behavior have not begun.
 
 ## Goal
 
@@ -731,6 +731,13 @@ Visibility controls must be understandable.
 Avoid dozens of low-level toggles.
 
 Prefer sensible defaults and clear scopes.
+
+Status: **CLOSED**. Authenticated `/privacy` presents PublicProfile state, bounded stored-public
+Collection/Item exposure and active ShareLinks as two independent dimensions. Owners can reduce
+exposure through existing stale-safe make-private/revoke/regenerate commands; raw regenerated URLs
+remain one-time, private resources are not bulk-listed, and Wishlist state is described without a
+nonexistent public page. No visibility value, schema migration, bulk publisher or P4.7 audit was
+added. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 
 ## P4.7 — Privacy/security audit
 

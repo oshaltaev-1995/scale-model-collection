@@ -269,6 +269,15 @@ export class CollectionsPage implements OnInit, OnDestroy {
       this.visibilityPending()
     )
       return;
+    if (
+      visibility === 'private' &&
+      !globalThis.confirm(
+        this.shareState()?.active
+          ? $localize`:@@collectionPrivateActiveLinkConfirm:This will hide the collection page. Public items inside it will remain public individually, and the active share link will keep working until you revoke it.`
+          : $localize`:@@collectionPrivateConfirm:This will hide the collection page. Public items inside it will remain public individually.`,
+      )
+    )
+      return;
     this.visibilityPending.set(true);
     this.error.set('');
     this.api

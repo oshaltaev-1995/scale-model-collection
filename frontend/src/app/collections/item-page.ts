@@ -441,6 +441,15 @@ export class ItemPage implements OnInit, OnDestroy {
       this.visibilityPending()
     )
       return;
+    if (
+      visibility === 'private' &&
+      !globalThis.confirm(
+        this.shareState()?.active
+          ? $localize`:@@itemPrivateActiveLinkConfirm:Making this item private removes its public page, but the active share link will keep working until you revoke it.`
+          : $localize`:@@itemPrivateConfirm:Make this item private? Its public page will stop working.`,
+      )
+    )
+      return;
     this.visibilityPending.set(true);
     this.error.set('');
     this.api

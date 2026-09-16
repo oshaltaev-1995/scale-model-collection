@@ -67,7 +67,7 @@ describe('guestOnlyGuard', () => {
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('protects profile management while leaving the public handle route open', async () => {
+  it('protects profile and privacy management while leaving the public handle route open', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -77,6 +77,9 @@ describe('authenticatedGuard', () => {
       ],
     });
     expect(routes.find((route) => route.path === 'profile')?.canActivate).toContain(
+      authenticatedGuard,
+    );
+    expect(routes.find((route) => route.path === 'privacy')?.canActivate).toContain(
       authenticatedGuard,
     );
     expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();

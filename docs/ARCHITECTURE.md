@@ -515,6 +515,19 @@ capabilities cannot become profile discovery. Angular `/u/:handle` composes iden
 without changing the canonical Collection and Item route shapes. See
 `PLATFORM_P4_5_PUBLIC_PROFILE_COLLECTIONS.md`.
 
+## 18.6 Owner privacy overview boundary (Platform P4.6)
+
+The authenticated, bounded `/api/v1/privacy/overview` query composes existing P4.1 profile state,
+P4.2 effective decisions, stored-public Collections/Items, active P4.4 ShareLinks and Wishlist
+preference. It queries only exposure-management rows and never constructs a complete owner
+inventory, loads personal Media or projects raw/digested bearer credentials. Collections, Items and
+links paginate independently with deterministic ordering.
+
+Angular `/privacy` is an overview and exposure-reduction workspace. It calls the existing stale-safe
+visibility and ShareLink commands for make-private, revoke and regenerate; no presentation state is
+durable. Visibility and link access remain independent, and one-time regenerated URLs live only in
+component memory. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -85,6 +85,13 @@
           >Public profile</a
         >
         <a
+          routerLink="/privacy"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@navPrivacySharing"
+          >Privacy & sharing</a
+        >
+        <a
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
@@ -245,6 +252,14 @@
             (click)="closeMobileMenu(false)"
             i18n="@@navPublicProfile"
             >Public profile</a
+          >
+          <a
+            routerLink="/privacy"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            i18n="@@navPrivacySharing"
+            >Privacy & sharing</a
           >
           <a
             routerLink="/account"

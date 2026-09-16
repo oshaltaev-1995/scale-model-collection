@@ -390,7 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.7 — Privacy/security audit. Phase 4 is active; P4.1–P4.6 are closed.
+**Next execution package:** P4.8 — Profiles/Privacy exit criteria. Phase 4 is active; P4.1–P4.7 are
+closed.
 
 ## Goal
 
@@ -609,8 +610,8 @@ Phase 3 is complete when:
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
 **Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model, P4.3 Public collection
-views, P4.4 Shareable links, P4.5 Public profile collections and P4.6 Privacy controls UX are
-closed. P4.7 is next; its final privacy/security audit and later social behavior have not begun.
+views, P4.4 Shareable links, P4.5 Public profile collections, P4.6 Privacy controls UX and P4.7
+Privacy/security audit are closed. P4.8 is next; Phase 5 social behavior has not begun.
 
 ## Goal
 
@@ -752,6 +753,12 @@ Test:
 - API tenant isolation.
 
 No private data may be exposed by relying only on UI visibility.
+
+Status: **CLOSED**. Direct URL/API, mixed-visibility, lifecycle, two-user tenant-isolation,
+private-Media, ShareLink, DTO, CSRF/origin, logging and dependency audits pass with zero unresolved
+Critical or High Phase 4 finding. The only deferred operational concern is token-bearing access-log
+redaction when Platform Phase 7 selects the production proxy/runtime. See
+`PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
 
 ## P4.8 — Profiles/Privacy exit criteria
 

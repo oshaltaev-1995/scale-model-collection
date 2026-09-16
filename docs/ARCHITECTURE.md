@@ -528,6 +528,19 @@ visibility and ShareLink commands for make-private, revoke and regenerate; no pr
 durable. Visibility and link access remain independent, and one-time regenerated URLs live only in
 component memory. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 
+## 18.7 Integrated privacy/security audit boundary (Platform P4.7)
+
+P4.7 adds no runtime component or persistence. It verifies the P4.1–P4.6 boundaries as one attack
+surface: anonymous reads remain limited to five dedicated allowlisted endpoint shapes, owner APIs
+retain session/CSRF/origin and tenant predicates, ShareLink possession authorizes only its safe
+projection, and private Media grants remain independently owner-scoped.
+
+The automated two-user matrix exercises direct identifiers and cross-tenant owner operations in
+addition to the existing mixed-visibility, lifecycle, media, profile-content and bearer-capability
+tests. Production reverse-proxy/access-log handling for token-bearing paths remains Platform Phase
+7 deployment hardening because that infrastructure is not selected in Phase 4. See
+`PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

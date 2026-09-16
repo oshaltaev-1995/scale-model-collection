@@ -471,6 +471,25 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Profile deactivation, visibility changes and ShareLink lifecycle remain independent and are
   explained rather than silently coupled. The overview adds no cache that can delay restriction.
 
+## 17.7 Integrated Phase 4 privacy audit (Platform P4.7)
+
+- Direct anonymous, foreign-user and bearer-token attempts confirm that frontend route visibility
+  is never authorization; all private identifiers remain server-scoped.
+- Public profile, content, Collection and Item responses plus ShareLink responses are distinct
+  allowlists. Forbidden ownership, financial, seller, note, Tag/custom-field, audit and private
+  Media data is structurally absent.
+- Cross-tenant tests cover owner Collection/Item reads, visibility mutations, Wishlist preference,
+  ShareLink state/create/revoke/regenerate, privacy overview and private Media grants.
+- Account/profile/archive/delete gates are evaluated on every relevant read. Neutral public/share
+  errors do not disclose private state; profile deactivation and visibility/link lifecycle remain
+  independent as documented.
+- Production dependency audit is clean. Development-only Angular toolchain advisories have no
+  production dependency path and remain a reviewed-toolchain update, not a runtime exception.
+- Generic runtime/reverse-proxy access logs may record bearer-token paths; the selected Platform
+  Phase 7 deployment must redact or suppress `/s/...` and `/api/v1/shared/...` credentials.
+- P4.7 closes with no Critical or High Phase 4 privacy/security finding. See
+  `PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

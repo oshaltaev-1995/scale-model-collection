@@ -1000,6 +1000,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
     eligible rows only.
 37. Owner privacy UX presents visibility and ShareLink access as independent dimensions; reducing
     one never silently mutates the other or child visibility.
+38. Every Phase 4 public/share route is an explicit server-authorized allowlist: known route IDs,
+    authenticated-owner UI state and bearer possession outside the target scope never grant access
+    to owner DTOs or personal `Media`.
 
 ## 24. Platform P4.2 visibility
 
@@ -1054,6 +1057,7 @@ P4.2/P4.4 commands. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 
 ## 29. Remaining Domain Decisions
 
-Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.7
-owns the final privacy/security audit; later social phases own relationships/activity. These
-deferred decisions do not alter current privacy invariants.
+Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.7's
+integrated direct-URL/API and tenant-isolation audit is closed; P4.8 owns the Phase 4 exit gate and
+later social phases own relationships/activity. These deferred decisions do not alter current
+privacy invariants. See `PLATFORM_P4_7_PRIVACY_SECURITY_AUDIT.md`.

@@ -421,6 +421,25 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   public route. Unsafe visibility mutations remain CSRF/origin protected and stale-safe.
 - P4.3 performs no arbitrary URL fetch and adds no caching that could outlive a visibility change.
 
+## 17.4 Share-link capability security (Platform P4.4)
+
+- A share token is a 256-bit random bearer capability in one neutral `/s/{token}` namespace. It
+  contains no user/resource identifier; PostgreSQL and audits retain no plaintext token.
+- SHA-256 lookup is appropriate because the input has cryptographic entropy. Digest and partial
+  active-target unique indexes prevent scans and multiple simultaneous capabilities per target.
+- Unknown, malformed, revoked, disabled-owner, archived and deleted targets use the same neutral
+  404. Account/resource state is evaluated on every read; visibility changes are independent.
+- Owner management is tenant-scoped and unsafe create/revoke/regenerate calls keep existing
+  session, origin/CSRF, lock, stale-state and audit controls. Audits never contain the raw URL.
+- The anonymous response is a dedicated allowlist. It cannot invoke owner mutations, mint personal
+  media grants, expose money/sellers/notes/history, enumerate other targets, or infer a private
+  parent from a directly shared Item.
+- Share pages use `noindex, nofollow, noarchive`; the application uses a `no-referrer` browser
+  policy and embeds no arbitrary third-party resource. Production reverse-proxy/access-log token
+  redaction remains an explicit deployment-hardening task because infrastructure can log paths.
+- Raw credentials and digests are excluded from portable export. Loss of the creation-time URL is
+  handled by regeneration, not plaintext storage or bespoke encryption.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

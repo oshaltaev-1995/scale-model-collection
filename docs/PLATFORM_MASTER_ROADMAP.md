@@ -390,7 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.4 — Shareable links. Phase 4 is active; P4.1–P4.3 are closed.
+**Next execution package:** P4.5 — Public profile collections. Phase 4 is active; P4.1–P4.4 are
+closed.
 
 ## Goal
 
@@ -608,8 +609,9 @@ Phase 3 is complete when:
 
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
-**Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model and P4.3 Public collection
-views are closed. P4.4 is next; token/share-link semantics and later social behavior have not begun.
+**Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model, P4.3 Public collection
+views and P4.4 Shareable links are closed. P4.5 is next; profile Collection listings and later
+social behavior have not begun.
 
 ## Goal
 
@@ -695,6 +697,14 @@ or broad privacy center was added. See `PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md
 Add stable public/share routes where appropriate.
 
 Do not expose internal/private UUID access without authorization merely because a route exists.
+
+Status: **CLOSED**. `ShareLink` is a separate revocable bearer capability, not a visibility value.
+One active high-entropy, hash-only link may target a Collection or Item; create/regenerate returns
+the raw URL once, revocation immediately disables it, and lifecycle/account gates fail closed. The
+generic `/s/:token` page uses an explicit P4.3-compatible safe allowlist, never private Media or
+ownership data. Collection links are live and include current/future active Items; direct Item
+links do not disclose private parents. PublicProfile is optional, management is owner-only and
+audited, and share links remain unlisted. See `PLATFORM_P4_4_SHAREABLE_LINKS.md`.
 
 ## P4.5 — Public profile collections
 

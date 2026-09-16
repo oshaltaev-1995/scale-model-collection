@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { ShareLinkCreated, ShareLinkState, ShareTarget } from './share-link.service';
 import type { OwnerPublicProfile } from './public-profile.service';
 
 export type Visibility = 'private' | 'public';
@@ -538,6 +539,35 @@ export class CollectionService {
 
   getOwnPublicProfile(): Observable<OwnerPublicProfile> {
     return this.http.get<OwnerPublicProfile>(`${this.apiBase}/public-profile`);
+  }
+
+  getShareLinkState(target: ShareTarget, id: string): Observable<ShareLinkState> {
+    return this.http.get<ShareLinkState>(`${this.apiBase}/share-links/${target}/${id}`);
+  }
+
+  createShareLink(target: ShareTarget, id: string): Observable<ShareLinkCreated> {
+    return this.http.post<ShareLinkCreated>(`${this.apiBase}/share-links/${target}/${id}`, {});
+  }
+
+  revokeShareLink(
+    target: ShareTarget,
+    id: string,
+    expectedUpdatedAt: string,
+  ): Observable<ShareLinkState> {
+    return this.http.post<ShareLinkState>(`${this.apiBase}/share-links/${target}/${id}/revoke`, {
+      expected_updated_at: expectedUpdatedAt,
+    });
+  }
+
+  regenerateShareLink(
+    target: ShareTarget,
+    id: string,
+    expectedUpdatedAt: string,
+  ): Observable<ShareLinkCreated> {
+    return this.http.post<ShareLinkCreated>(
+      `${this.apiBase}/share-links/${target}/${id}/regenerate`,
+      { expected_updated_at: expectedUpdatedAt },
+    );
   }
 
   getCollectionVisibility(collectionId: string): Observable<VisibilityState> {

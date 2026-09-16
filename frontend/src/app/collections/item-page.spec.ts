@@ -310,6 +310,27 @@ function makeApi(
         updated_at: '2026-09-18T01:00:00Z',
       }),
     ),
+    getShareLinkState: vi.fn(() =>
+      of({
+        target_type: 'item',
+        active: false,
+        token_hint: null,
+        created_at: null,
+        updated_at: null,
+      }),
+    ),
+    createShareLink: vi.fn(() =>
+      of({
+        target_type: 'item',
+        active: true,
+        token_hint: '12345678',
+        created_at: '2026-09-18T00:00:00Z',
+        updated_at: '2026-09-18T00:00:00Z',
+        share_path: '/s/abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ',
+      }),
+    ),
+    revokeShareLink: vi.fn(),
+    regenerateShareLink: vi.fn(),
     getItem: vi.fn(() => of(item)),
     getCatalogueItem: vi.fn(() => of(catalogueReference)),
     getCatalogueItemProvenance: vi.fn(() => of(catalogueProvenance)),
@@ -752,6 +773,20 @@ describe('ItemPage collector view and edit modes', () => {
     expect(api.setItemVisibility).toHaveBeenCalledWith('item-a', 'public', '2026-09-18T00:00:00Z');
     const preview = fixture.nativeElement.querySelector('a[href="/u/owner-43/items/item-a"]');
     expect(preview?.textContent).toContain('View public page');
+  });
+
+  it('creates an unlisted Item share link without changing public visibility', async () => {
+    const { fixture, api } = await render();
+    const page = fixture.componentInstance as unknown as {
+      loadItemSharingContext(event: Event): void;
+      createItemShareLink(): void;
+    };
+    page.loadItemSharingContext({ currentTarget: { open: true } } as unknown as Event);
+    page.createItemShareLink();
+    fixture.detectChanges();
+    expect(api.createShareLink).toHaveBeenCalledWith('items', 'item-a');
+    expect(api.setItemVisibility).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#item-share-url').value).toContain('/s/');
   });
 
   it('shows the explicit unlinked Catalogue state without loading global data', async () => {

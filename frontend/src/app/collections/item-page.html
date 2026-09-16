@@ -241,6 +241,73 @@
                 Loading visibility…
               </p>
             }
+            <div class="share-control">
+              <h3 i18n="@@shareLink">Share link</h3>
+              <p i18n="@@itemShareLinkDifference">
+                A share link gives unlisted read-only access to this item. It does not make the item
+                public. Private photos, prices, seller data, notes, and a private parent collection
+                stay private.
+              </p>
+              @if (shareState(); as share) {
+                @if (share.active) {
+                  <p>
+                    <span i18n="@@shareLinkActive">Share link active</span>
+                    @if (share.token_hint) {
+                      <span> · …{{ share.token_hint }}</span>
+                    }
+                  </p>
+                  @if (shareUrl()) {
+                    <label for="item-share-url" i18n="@@shareUrl">Share URL</label>
+                    <input id="item-share-url" class="share-url" [value]="shareUrl()" readonly />
+                    <button type="button" (click)="copyItemShareLink()" i18n="@@copyLink">
+                      Copy link
+                    </button>
+                  } @else {
+                    <p i18n="@@shareSecretUnavailable">
+                      For security, the original address is shown only when created. Create a new
+                      link if you need another copy.
+                    </p>
+                  }
+                  <div class="form-actions">
+                    <button
+                      type="button"
+                      [disabled]="sharePending()"
+                      (click)="regenerateItemShareLink()"
+                      i18n="@@regenerateLink"
+                    >
+                      Create new link
+                    </button>
+                    <button
+                      type="button"
+                      [disabled]="sharePending()"
+                      (click)="revokeItemShareLink()"
+                      i18n="@@revokeLink"
+                    >
+                      Revoke link
+                    </button>
+                  </div>
+                } @else {
+                  <button
+                    type="button"
+                    [disabled]="sharePending()"
+                    (click)="createItemShareLink()"
+                    i18n="@@createShareLink"
+                  >
+                    Create share link
+                  </button>
+                }
+              } @else {
+                <p class="operation-status" role="status" i18n="@@shareStateLoading">
+                  Loading share-link state…
+                </p>
+              }
+              @if (shareStatus()) {
+                <p class="operation-status" role="status">{{ shareStatus() }}</p>
+              }
+              @if (shareError()) {
+                <p class="error" role="alert">{{ shareError() }}</p>
+              }
+            </div>
           </details>
         }
         <section class="catalogue-reference" aria-labelledby="catalogue-reference-title">

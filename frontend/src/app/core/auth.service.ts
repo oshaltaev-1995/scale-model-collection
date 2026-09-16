@@ -132,7 +132,8 @@ export class AuthService {
         '/forgot-password',
         '/reset-password',
       ].includes(routePath) ||
-        routePath.startsWith('/u/'))
+        routePath.startsWith('/u/') ||
+        routePath.startsWith('/s/'))
     )
       return;
     this.sessionExpiryPending = true;

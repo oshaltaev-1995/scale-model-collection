@@ -109,4 +109,23 @@ describe('AuthService session expiry', () => {
     expect(auth.user()).toBeNull();
     expect(navigate).not.toHaveBeenCalled();
   });
+
+  it('keeps an anonymous bearer-share route in place when account probing returns 401', async () => {
+    const navigate = vi.fn(() => Promise.resolve(true));
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Router, useValue: { navigate, url: '/s/opaque-capability' } },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    const auth = TestBed.inject(AuthService);
+
+    auth.expireSession();
+    await Promise.resolve();
+
+    expect(auth.user()).toBeNull();
+    expect(navigate).not.toHaveBeenCalled();
+  });
 });

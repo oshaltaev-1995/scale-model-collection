@@ -989,6 +989,12 @@ Lock the immutable approved operation, verify it is not already applied, create 
     an owner aggregate with fields hidden by the frontend.
 32. Public Collection counts include only independently public active Items, and a standalone
     public Item discloses its parent only when that Collection is independently public.
+33. Share-by-link is a bearer capability, never a third resource visibility value; creating,
+    revoking, or regenerating it does not mutate public/private intent.
+34. At most one active `ShareLink` exists per Collection or Item, only its high-entropy token digest
+    is durable, and possession authorizes only an explicit safe read model.
+35. A Collection capability is live over its active Items; an Item capability never discloses a
+    private parent, and neither capability grants access to personal `Media` or ownership facts.
 
 ## 24. Platform P4.2 visibility
 
@@ -1009,9 +1015,22 @@ policy remains authoritative for eligibility and parent/child visibility remains
 Personal money, sellers, history, notes, Tags, custom characteristics and `Media` are outside these
 read models. See `PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md`.
 
-## 26. Remaining Domain Decisions
+## 26. Platform P4.4 share capabilities
+
+`ShareLink` belongs to one owner and exactly one `Collection` or `CollectionItem`. It stores a
+SHA-256 digest and recognition hint for a cryptographically random token, lifecycle timestamps and
+revocation state; the plaintext exists only in the create/regenerate response. Partial unique
+indexes enforce one active link per target while preserving revoked history.
+
+The share projection reuses the P4.3 safe Item facts and approved Catalogue media but evaluates the
+bearer capability instead of stored visibility. Collection links project their live active
+membership; Item links reveal an independently public parent only. Active PublicProfile identity
+is optional and account/resource lifecycle always fails closed. See
+`PLATFORM_P4_4_SHAREABLE_LINKS.md`.
+
+## 27. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. Later
-Phase 4 packages own share links, profile collection discovery and comprehensive privacy controls;
+Phase 4 packages own profile collection discovery and comprehensive privacy controls;
 later social phases own relationships/activity. These deferred decisions do not alter current
 privacy invariants.

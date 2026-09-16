@@ -487,6 +487,20 @@ routes and compact owner controls, but does not add profile discovery (P4.5) or 
 (P4.4). Visibility changes are read immediately; P4.3 introduces no public cache layer. See
 `PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md`.
 
+## 18.4 Bearer share-link boundary (Platform P4.4)
+
+Owner-only operations under `/api/v1/share-links` create, inspect, revoke and regenerate one active
+Collection or Item capability. Unsafe mutations retain normal authentication, origin/CSRF,
+tenant-row and audit protections. A 32-byte random URL-safe secret is returned once; PostgreSQL
+stores only its SHA-256 digest and a short hint. Regeneration revokes the prior row atomically.
+
+The anonymous indexed resolver `/api/v1/shared/{token}` verifies account/resource lifecycle and
+returns a dedicated P4.3-compatible allowlist. A Collection capability intentionally projects its
+live active membership regardless of each Item's stored visibility; an Item capability never
+inherits access to its parent. Personal `Media` is never queried. Active PublicProfile identity is
+optional, and absent identity has no account-data fallback. Angular `/s/:token` is unlisted,
+non-indexable and read-only. See `PLATFORM_P4_4_SHAREABLE_LINKS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

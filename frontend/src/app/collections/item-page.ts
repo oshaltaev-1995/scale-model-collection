@@ -44,6 +44,7 @@ import {
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
+import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
@@ -111,6 +112,11 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly visibilityState = signal<VisibilityState | null>(null);
   protected readonly visibilityPending = signal(false);
   protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
+  protected readonly shareState = signal<ShareLinkState | null>(null);
+  protected readonly sharePending = signal(false);
+  protected readonly shareUrl = signal('');
+  protected readonly shareStatus = signal('');
+  protected readonly shareError = signal('');
   protected readonly editorDataLoading = computed(
     () => this.collectionDataLoading() || this.acquisitionLoading() || this.packagingLoading(),
   );
@@ -292,12 +298,128 @@ export class ItemPage implements OnInit, OnDestroy {
   protected loadItemSharingContext(event: Event): void {
     const details = event.currentTarget as HTMLDetailsElement;
     const current = this.item();
-    if (!details.open || !current || this.visibilityState()) return;
-    this.loadItemVisibility(current.id);
-    this.api.getOwnPublicProfile?.().subscribe({
-      next: (profile) => this.ownProfile.set(profile),
-      error: () => this.ownProfile.set(null),
+    if (!details.open || !current) return;
+    if (!this.visibilityState()) this.loadItemVisibility(current.id);
+    if (!this.shareState()) this.loadItemShareState(current.id);
+    if (!this.ownProfile()) {
+      this.api.getOwnPublicProfile?.().subscribe({
+        next: (profile) => this.ownProfile.set(profile),
+        error: () => this.ownProfile.set(null),
+      });
+    }
+  }
+
+  private loadItemShareState(itemId: string): void {
+    this.shareUrl.set('');
+    this.shareError.set('');
+    this.api.getShareLinkState?.('items', itemId).subscribe({
+      next: (state) => this.shareState.set(state),
+      error: () =>
+        this.shareError.set($localize`:@@shareStateLoadError:Could not load share-link state.`),
     });
+  }
+
+  protected createItemShareLink(): void {
+    const current = this.item();
+    if (!current || !this.api.createShareLink || this.sharePending()) return;
+    this.sharePending.set(true);
+    this.shareError.set('');
+    this.api
+      .createShareLink('items', current.id)
+      .pipe(finalize(() => this.sharePending.set(false)))
+      .subscribe({
+        next: (created) => this.receiveShareLink(created),
+        error: () =>
+          this.shareError.set($localize`:@@shareCreateError:Could not create the share link.`),
+      });
+  }
+
+  protected revokeItemShareLink(): void {
+    const current = this.item();
+    const state = this.shareState();
+    if (!current || !state?.updated_at || !this.api.revokeShareLink || this.sharePending()) return;
+    if (
+      !globalThis.confirm(
+        $localize`:@@revokeShareConfirm:Revoke this share link? The old address will stop working immediately.`,
+      )
+    )
+      return;
+    this.sharePending.set(true);
+    this.shareError.set('');
+    this.api
+      .revokeShareLink('items', current.id, state.updated_at)
+      .pipe(finalize(() => this.sharePending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.shareState.set(updated);
+          this.shareUrl.set('');
+          this.shareStatus.set($localize`:@@shareRevoked:Link revoked.`);
+        },
+        error: () => {
+          this.shareError.set(
+            $localize`:@@shareRevokeError:Could not revoke the share link. Reload and try again.`,
+          );
+          this.loadItemShareState(current.id);
+        },
+      });
+  }
+
+  protected regenerateItemShareLink(): void {
+    const current = this.item();
+    const state = this.shareState();
+    if (!current || !state?.updated_at || !this.api.regenerateShareLink || this.sharePending())
+      return;
+    if (
+      !globalThis.confirm(
+        $localize`:@@regenerateShareConfirm:Create a new share link? The old address will stop working immediately.`,
+      )
+    )
+      return;
+    this.sharePending.set(true);
+    this.shareError.set('');
+    this.api
+      .regenerateShareLink('items', current.id, state.updated_at)
+      .pipe(finalize(() => this.sharePending.set(false)))
+      .subscribe({
+        next: (created) => this.receiveShareLink(created),
+        error: () => {
+          this.shareError.set(
+            $localize`:@@shareRegenerateError:Could not create a new share link. Reload and try again.`,
+          );
+          this.loadItemShareState(current.id);
+        },
+      });
+  }
+
+  private receiveShareLink(created: ShareLinkCreated): void {
+    this.shareState.set(created);
+    this.shareUrl.set(this.absoluteShareUrl(created.share_path));
+    this.shareStatus.set(
+      $localize`:@@shareCreated:Share link created. Copy it now; it is not stored in recoverable form.`,
+    );
+  }
+
+  protected async copyItemShareLink(): Promise<void> {
+    const value = this.shareUrl();
+    if (!value || !globalThis.navigator?.clipboard) {
+      this.shareError.set(
+        $localize`:@@shareCopyUnavailable:Copy is unavailable. Select the address manually.`,
+      );
+      return;
+    }
+    try {
+      await globalThis.navigator.clipboard.writeText(value);
+      this.shareStatus.set($localize`:@@shareCopied:Link copied.`);
+    } catch {
+      this.shareError.set(
+        $localize`:@@shareCopyUnavailable:Copy is unavailable. Select the address manually.`,
+      );
+    }
+  }
+
+  private absoluteShareUrl(path: string): string {
+    const locale = globalThis.location.pathname.match(/^\/(en|ru)(?:\/|$)/)?.[1];
+    return new URL(locale ? `/${locale}${path}` : path, globalThis.location.origin).toString();
   }
 
   private loadItemVisibility(itemId: string): void {

@@ -98,6 +98,29 @@ describe('CollectionService', () => {
     request.flush(null);
   });
 
+  it('uses explicit owner share-link state and stale-safe lifecycle commands', () => {
+    service.getShareLinkState('collections', 'collection-a').subscribe();
+    const state = http.expectOne('/api/v1/share-links/collections/collection-a');
+    expect(state.request.method).toBe('GET');
+    state.flush({ active: false });
+
+    service.createShareLink('items', 'item-a').subscribe();
+    const create = http.expectOne('/api/v1/share-links/items/item-a');
+    expect(create.request.method).toBe('POST');
+    expect(create.request.body).toEqual({});
+    create.flush({});
+
+    service.revokeShareLink('items', 'item-a', '2026-09-19T10:00:00Z').subscribe();
+    const revoke = http.expectOne('/api/v1/share-links/items/item-a/revoke');
+    expect(revoke.request.body).toEqual({ expected_updated_at: '2026-09-19T10:00:00Z' });
+    revoke.flush({});
+
+    service.regenerateShareLink('items', 'item-a', '2026-09-19T11:00:00Z').subscribe();
+    const regenerate = http.expectOne('/api/v1/share-links/items/item-a/regenerate');
+    expect(regenerate.request.body).toEqual({ expected_updated_at: '2026-09-19T11:00:00Z' });
+    regenerate.flush({});
+  });
+
   it('uses explicit collection archive and restore commands', () => {
     service.archiveCollection('collection-a').subscribe();
     const archive = http.expectOne('/api/v1/collections/collection-a/archive');

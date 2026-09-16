@@ -12,6 +12,17 @@ const json = (body: unknown) => ({
 
 /** Current owner-scoped APIs loaded by authenticated shell pages in unrelated mocked scenarios. */
 export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
+  await page.route('**/api/v1/share-links/**', (route) =>
+    route.fulfill(
+      json({
+        target_type: route.request().url().includes('/items/') ? 'item' : 'collection',
+        active: false,
+        token_hint: null,
+        created_at: null,
+        updated_at: null,
+      }),
+    ),
+  );
   await page.route('**/api/v1/public-profile', (route) =>
     route.fulfill(
       json({

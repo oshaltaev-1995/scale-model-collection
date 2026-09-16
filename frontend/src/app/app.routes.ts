@@ -70,6 +70,11 @@ export const routes: Routes = [
     loadComponent: () => import('./profile/profile-page').then((module) => module.ProfilePage),
   },
   {
+    path: 's/:token',
+    loadComponent: () =>
+      import('./share/shared-resource-page').then((module) => module.SharedResourcePage),
+  },
+  {
     path: 'u/:handle/collections/:collectionSlug',
     loadComponent: () =>
       import('./public-collections/public-collection-page').then(

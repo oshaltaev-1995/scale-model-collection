@@ -126,6 +126,8 @@ interface PageHarness {
   categoryNameLabel(name: string): string;
   characteristicNameLabel(name: string): string;
   setCollectionVisibility(visibility: 'private' | 'public'): void;
+  createCollectionShareLink(): void;
+  revokeCollectionShareLink(): void;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -148,6 +150,10 @@ describe('CollectionsPage collection management', () => {
     getOwnPublicProfile: ReturnType<typeof vi.fn>;
     getCollectionVisibility: ReturnType<typeof vi.fn>;
     setCollectionVisibility: ReturnType<typeof vi.fn>;
+    getShareLinkState: ReturnType<typeof vi.fn>;
+    createShareLink: ReturnType<typeof vi.fn>;
+    revokeShareLink: ReturnType<typeof vi.fn>;
+    regenerateShareLink: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -203,6 +209,35 @@ describe('CollectionsPage collection management', () => {
           updated_at: '2026-09-18T11:00:00Z',
         }),
       ),
+      getShareLinkState: vi.fn(() =>
+        of({
+          target_type: 'collection',
+          active: false,
+          token_hint: null,
+          created_at: null,
+          updated_at: null,
+        }),
+      ),
+      createShareLink: vi.fn(() =>
+        of({
+          target_type: 'collection',
+          active: true,
+          token_hint: '12345678',
+          created_at: timestamps.created_at,
+          updated_at: timestamps.updated_at,
+          share_path: '/s/abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ',
+        }),
+      ),
+      revokeShareLink: vi.fn(() =>
+        of({
+          target_type: 'collection',
+          active: false,
+          token_hint: null,
+          created_at: null,
+          updated_at: null,
+        }),
+      ),
+      regenerateShareLink: vi.fn(),
     };
     await TestBed.configureTestingModule({
       imports: [CollectionsPage],
@@ -261,6 +296,17 @@ describe('CollectionsPage collection management', () => {
       'a[href="/u/owner-43/collections/my-collection"]',
     );
     expect(preview?.textContent).toContain('View public page');
+  });
+
+  it('creates a Collection share link only after the live-sharing warning is visible', () => {
+    page.toggleSettings();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('new items added later');
+    page.createCollectionShareLink();
+    fixture.detectChanges();
+    expect(api.createShareLink).toHaveBeenCalledWith('collections', 'default');
+    expect(fixture.nativeElement.querySelector('#collection-share-url').value).toContain('/s/');
+    expect(rows[0].visibility).not.toBe('public');
   });
 
   it('creates with an optional description, blocks duplicates, resets on success, and clears pending on error', () => {

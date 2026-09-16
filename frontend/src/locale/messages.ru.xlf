@@ -1568,6 +1568,45 @@
       <trans-unit id="visibilityPublic" datatype="html"><source>Public</source><target state="final">Публично</target></trans-unit>
       <trans-unit id="visibilitySaveError" datatype="html"><source>Could not save visibility. Reload and try again.</source><target state="final">Не удалось сохранить видимость. Обновите страницу и повторите попытку.</target></trans-unit>
       <trans-unit id="visibilitySaved" datatype="html"><source>Visibility saved.</source><target state="final">Видимость сохранена.</target></trans-unit>
+      <trans-unit id="shareLink" datatype="html"><source>Share link</source><target state="final">Ссылка для доступа</target></trans-unit>
+      <trans-unit id="shareSecretUnavailable" datatype="html"><source> For security, the original address is shown only when created. Create a new link if you need another copy. </source><target state="final"> В целях безопасности исходный адрес показывается только при создании. Создайте новую ссылку, если вам нужна ещё одна копия. </target></trans-unit>
+      <trans-unit id="itemShareLinkDifference" datatype="html"><source> A share link gives unlisted read-only access to this item. It does not make the item public. Private photos, prices, seller data, notes, and a private parent collection stay private. </source><target state="final"> Ссылка даёт доступ только для чтения к этой модели без публикации в каталоге. Она не делает модель публичной. Личные фотографии, цены, данные продавца, заметки и приватная родительская коллекция остаются приватными. </target></trans-unit>
+      <trans-unit id="sharedPageTitle" datatype="html"><source><x id="resource name" equiv-text="name"/> — Shared</source><target state="final"><x id="resource name" equiv-text="name"/> — По ссылке</target></trans-unit>
+      <trans-unit id="shareCreateError" datatype="html"><source>Could not create the share link.</source><target state="final">Не удалось создать ссылку для доступа.</target></trans-unit>
+      <trans-unit id="sharedUnavailable" datatype="html"><source>This link is no longer available</source><target state="final">Эта ссылка больше недоступна</target></trans-unit>
+      <trans-unit id="shareStateLoadError" datatype="html"><source>Could not load share-link state.</source><target state="final">Не удалось загрузить состояние ссылки.</target></trans-unit>
+      <trans-unit id="sharedCollection" datatype="html"><source>Shared collection</source><target state="final">Коллекция по ссылке</target></trans-unit>
+      <trans-unit id="copyLink" datatype="html"><source> Copy link </source><target state="final"> Скопировать ссылку </target></trans-unit>
+      <trans-unit id="shareCopyUnavailable" datatype="html"><source>Copy is unavailable. Select the address manually.</source><target state="final">Копирование недоступно. Выделите адрес вручную.</target></trans-unit>
+      <trans-unit id="createShareLink" datatype="html"><source> Create share link </source><target state="final"> Создать ссылку </target></trans-unit>
+      <trans-unit id="sharedUnavailableBody" datatype="html"><source>The link may be incorrect, revoked, or unavailable.</source><target state="final">Ссылка может быть неверной, отозванной или недоступной.</target></trans-unit>
+      <trans-unit id="sharedLoadError" datatype="html"><source>This shared content could not be loaded.</source><target state="final">Не удалось загрузить материал по ссылке.</target></trans-unit>
+      <trans-unit id="sharedItem" datatype="html"><source>Shared item</source><target state="final">Модель по ссылке</target></trans-unit>
+      <trans-unit id="sharedCollectionEmptyBody" datatype="html"><source> This shared collection currently has no active items. </source><target state="final"> В этой коллекции сейчас нет активных моделей. </target></trans-unit>
+      <trans-unit id="shareCopied" datatype="html"><source>Link copied.</source><target state="final">Ссылка скопирована.</target></trans-unit>
+      <trans-unit id="regenerateShareConfirm" datatype="html"><source>Create a new share link? The old address will stop working immediately.</source><target state="final">Создать новую ссылку? Старый адрес сразу перестанет работать.</target></trans-unit>
+      <trans-unit id="revokeLink" datatype="html"><source> Revoke link </source><target state="final"> Отозвать ссылку </target></trans-unit>
+      <trans-unit id="sharedCollectionItems" datatype="html"><source>Shared collection items</source><target state="final">Модели в коллекции по ссылке</target></trans-unit>
+      <trans-unit id="noSharedImage" datatype="html"><source>No shared image</source><target state="final">Нет общего изображения</target></trans-unit>
+      <trans-unit id="regenerateLink" datatype="html"><source> Create new link </source><target state="final"> Создать новую ссылку </target></trans-unit>
+      <trans-unit id="items" datatype="html"><source>items</source><target state="final">моделей</target></trans-unit>
+      <trans-unit id="shareUrl" datatype="html"><source>Share URL</source><target state="final">Адрес ссылки</target></trans-unit>
+      <trans-unit id="sharedUnavailableLabel" datatype="html"><source>Shared page unavailable</source><target state="final">Страница по ссылке недоступна</target></trans-unit>
+      <trans-unit id="shareRevokeError" datatype="html"><source>Could not revoke the share link. Reload and try again.</source><target state="final">Не удалось отозвать ссылку. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="sharedLoading" datatype="html"><source> Loading shared content… </source><target state="final"> Загружаем материал по ссылке… </target></trans-unit>
+      <trans-unit id="sharedCollectionPages" datatype="html"><source>Shared collection pages</source><target state="final">Страницы коллекции по ссылке</target></trans-unit>
+      <trans-unit id="shareLinkDifference" datatype="html"><source> A share link is unlisted bearer access. It does not make this collection public, and anyone with the link can view the safe read-only page until you revoke it. </source><target state="final"> Ссылка даёт непубличный доступ предъявителю. Она не делает коллекцию публичной; любой обладатель ссылки сможет открыть безопасную страницу только для чтения, пока вы не отзовёте ссылку. </target></trans-unit>
+      <trans-unit id="anyoneWithLinkCanView" datatype="html"><source> Anyone with this link can view this content. </source><target state="final"> Любой, у кого есть эта ссылка, сможет просматривать этот материал. </target></trans-unit>
+      <trans-unit id="revokeShareConfirm" datatype="html"><source>Revoke this share link? The old address will stop working immediately.</source><target state="final">Отозвать эту ссылку? Старый адрес сразу перестанет работать.</target></trans-unit>
+      <trans-unit id="shareCreated" datatype="html"><source>Share link created. Copy it now; it is not stored in recoverable form.</source><target state="final">Ссылка создана. Скопируйте её сейчас: адрес не хранится в восстанавливаемом виде.</target></trans-unit>
+      <trans-unit id="shareLinkActive" datatype="html"><source>Share link active</source><target state="final">Ссылка активна</target></trans-unit>
+      <trans-unit id="sharedContext" datatype="html"><source>Shared context</source><target state="final">Контекст доступа по ссылке</target></trans-unit>
+      <trans-unit id="shareStateLoading" datatype="html"><source> Loading share-link state… </source><target state="final"> Загружаем состояние ссылки… </target></trans-unit>
+      <trans-unit id="shareRevoked" datatype="html"><source>Link revoked.</source><target state="final">Ссылка отозвана.</target></trans-unit>
+      <trans-unit id="sharedContentTitle" datatype="html"><source>Shared content</source><target state="final">Материал по ссылке</target></trans-unit>
+      <trans-unit id="shareRegenerateError" datatype="html"><source>Could not create a new share link. Reload and try again.</source><target state="final">Не удалось создать новую ссылку. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="collectionLiveShareWarning" datatype="html"><source> Active items in this collection are shared, including new items added later. Private photos, prices, seller data, and notes remain private. </source><target state="final"> По ссылке доступны активные модели в этой коллекции, включая добавленные позже. Личные фотографии, цены, данные продавца и заметки остаются приватными. </target></trans-unit>
+      <trans-unit id="sharedCollectionEmpty" datatype="html"><source>No active items</source><target state="final">Нет активных моделей</target></trans-unit>
     </body>
   </file>
 </xliff>

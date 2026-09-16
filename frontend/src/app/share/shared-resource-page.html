@@ -1,0 +1,224 @@
+<main class="shared-page">
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@sharedLoading">
+      Loading shared content…
+    </p>
+  } @else if (notFound()) {
+    <section class="state-card ui-surface">
+      <p class="eyebrow ui-eyebrow" i18n="@@sharedUnavailableLabel">Shared page unavailable</p>
+      <h1 i18n="@@sharedUnavailable">This link is no longer available</h1>
+      <p i18n="@@sharedUnavailableBody">The link may be incorrect, revoked, or unavailable.</p>
+      <a routerLink="/" i18n="@@publicProfileReturnHome">Return to Scale Model Collection</a>
+    </section>
+  } @else if (error()) {
+    <p class="state-card ui-surface error" role="alert">{{ error() }}</p>
+  } @else if (resource(); as current) {
+    @if (current.collection; as collection) {
+      <header class="shared-header">
+        <div>
+          <p class="eyebrow ui-eyebrow" i18n="@@sharedCollection">Shared collection</p>
+          <h1>{{ collection.name }}</h1>
+          @if (current.owner; as owner) {
+            <p class="owner">
+              <span i18n="@@collectedBy">Collected by</span>
+              <a [routerLink]="['/u', owner.handle]">{{ owner.display_name }}</a>
+            </p>
+          }
+          @if (collection.description) {
+            <p class="description">{{ collection.description }}</p>
+          }
+          <p class="capability-note" i18n="@@anyoneWithLinkCanView">
+            Anyone with this link can view this content.
+          </p>
+        </div>
+        <p class="count">
+          <strong>{{ collection.total }}</strong
+          ><span i18n="@@items">items</span>
+        </p>
+      </header>
+
+      @if (collection.items.length === 0) {
+        <section class="state-card ui-surface empty">
+          <h2 i18n="@@sharedCollectionEmpty">No active items</h2>
+          <p i18n="@@sharedCollectionEmptyBody">
+            This shared collection currently has no active items.
+          </p>
+        </section>
+      } @else {
+        <section
+          class="item-grid"
+          aria-label="Shared collection items"
+          i18n-aria-label="@@sharedCollectionItems"
+        >
+          @for (item of collection.items; track $index) {
+            <article class="item-card ui-surface">
+              <div class="image-frame">
+                @if (image(item); as imageUrl) {
+                  <img [src]="imageUrl" [alt]="imageAlt(item)" />
+                } @else {
+                  <span
+                    class="placeholder"
+                    role="img"
+                    aria-label="No shared image"
+                    i18n-aria-label="@@noSharedImage"
+                    i18n="@@noSharedImage"
+                    >No shared image</span
+                  >
+                }
+              </div>
+              <div class="card-copy">
+                @if (isPrototype(item)) {
+                  <span class="media-kind" i18n="@@prototypeIllustration"
+                    >Prototype illustration</span
+                  >
+                }
+                <h2>{{ item.name }}</h2>
+                @if (subtitle(item)) {
+                  <p>{{ subtitle(item) }}</p>
+                }
+                @if (granularity(item)) {
+                  <span class="granularity">{{ granularity(item) }}</span>
+                }
+              </div>
+            </article>
+          }
+        </section>
+        @if (collection.total > collection.page_size) {
+          <nav
+            class="pagination"
+            aria-label="Shared collection pages"
+            i18n-aria-label="@@sharedCollectionPages"
+          >
+            <a
+              [class.disabled]="collection.page <= 1"
+              [attr.aria-disabled]="collection.page <= 1"
+              [attr.tabindex]="collection.page <= 1 ? -1 : null"
+              [routerLink]="[]"
+              [queryParams]="{ page: collection.page - 1 }"
+              i18n="@@previousPage"
+              >Previous</a
+            >
+            <span>{{ collection.page }}</span>
+            <a
+              [class.disabled]="collection.page * collection.page_size >= collection.total"
+              [attr.aria-disabled]="collection.page * collection.page_size >= collection.total"
+              [attr.tabindex]="
+                collection.page * collection.page_size >= collection.total ? -1 : null
+              "
+              [routerLink]="[]"
+              [queryParams]="{ page: collection.page + 1 }"
+              i18n="@@nextPage"
+              >Next</a
+            >
+          </nav>
+        }
+      }
+    } @else if (current.item; as item) {
+      <nav class="shared-nav" aria-label="Shared context" i18n-aria-label="@@sharedContext">
+        @if (item.collection && current.owner) {
+          <a [routerLink]="['/u', current.owner.handle, 'collections', item.collection.slug]"
+            >← {{ item.collection.name }}</a
+          >
+        } @else {
+          <a routerLink="/" i18n="@@publicProfileReturnHome">← Scale Model Collection</a>
+        }
+      </nav>
+      <article class="shared-item ui-surface">
+        <div class="image-frame item-image">
+          @if (image(item); as imageUrl) {
+            <img [src]="imageUrl" [alt]="imageAlt(item)" />
+            @if (isPrototype(item)) {
+              <div class="image-labels">
+                <span i18n="@@prototypeIllustration">Prototype illustration</span>
+                @if (granularity(item)) {
+                  <span>{{ granularity(item) }}</span>
+                }
+              </div>
+            }
+          } @else {
+            <span
+              class="placeholder"
+              role="img"
+              aria-label="No shared image"
+              i18n-aria-label="@@noSharedImage"
+              i18n="@@noSharedImage"
+              >No shared image</span
+            >
+          }
+        </div>
+        <div class="item-copy">
+          <p class="eyebrow ui-eyebrow" i18n="@@sharedItem">Shared item</p>
+          <h1>{{ item.name }}</h1>
+          @if (current.owner; as owner) {
+            <p class="owner">
+              <span i18n="@@collectedBy">Collected by</span>
+              <a [routerLink]="['/u', owner.handle]">{{ owner.display_name }}</a>
+            </p>
+          }
+          <p class="capability-note" i18n="@@anyoneWithLinkCanView">
+            Anyone with this link can view this content.
+          </p>
+          @if (item.description) {
+            <p class="description">{{ item.description }}</p>
+          }
+          <dl class="facts">
+            @if (item.model_manufacturer) {
+              <div>
+                <dt i18n="@@modelManufacturer">Model manufacturer</dt>
+                <dd>{{ item.model_manufacturer }}</dd>
+              </div>
+            }
+            @if (item.model_number) {
+              <div>
+                <dt i18n="@@modelNumber">Model number</dt>
+                <dd>{{ item.model_number }}</dd>
+              </div>
+            }
+            @if (item.prototype_brand) {
+              <div>
+                <dt i18n="@@prototypeBrand">Prototype brand</dt>
+                <dd>{{ item.prototype_brand }}</dd>
+              </div>
+            }
+            @if (item.prototype_model) {
+              <div>
+                <dt i18n="@@prototypeModel">Prototype model</dt>
+                <dd>{{ item.prototype_model }}</dd>
+              </div>
+            }
+            @if (item.series) {
+              <div>
+                <dt i18n="@@itemSeries">Series</dt>
+                <dd>{{ item.series }}</dd>
+              </div>
+            }
+            @if (item.scale) {
+              <div>
+                <dt i18n="@@itemScale">Scale</dt>
+                <dd>{{ item.scale }}</dd>
+              </div>
+            }
+            @if (item.colour) {
+              <div>
+                <dt i18n="@@itemColour">Colour</dt>
+                <dd>{{ item.colour }}</dd>
+              </div>
+            }
+            @if (item.condition) {
+              <div>
+                <dt i18n="@@itemCondition">Condition</dt>
+                <dd>{{ item.condition }}</dd>
+              </div>
+            }
+          </dl>
+          @if (item.catalogue) {
+            <section class="catalogue" aria-labelledby="shared-catalogue-heading">
+              <h2 id="shared-catalogue-heading" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+              <p>{{ item.catalogue.manufacturer }} — {{ item.catalogue.name }}</p>
+            </section>
+          }
+        </div>
+      </article>
+    }
+  }
+</main>

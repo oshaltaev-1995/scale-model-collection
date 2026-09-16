@@ -63,8 +63,7 @@ class PublicCatalogueIdentity(BaseModel):
     primary_image: CataloguePrimaryImageResponse | None = None
 
 
-class PublicCollectionItemProjection(BaseModel):
-    public_id: UUID
+class SafeCollectionItemProjection(BaseModel):
     name: str
     description: str | None
     vehicle_type: str | None
@@ -80,6 +79,10 @@ class PublicCollectionItemProjection(BaseModel):
     production_date: PublicHistoricalDate | None
     condition: str | None
     catalogue: PublicCatalogueIdentity | None
+
+
+class PublicCollectionItemProjection(SafeCollectionItemProjection):
+    public_id: UUID
 
 
 class PublicCollectionResponse(BaseModel):
@@ -201,11 +204,10 @@ async def _catalogue_projections(
     }
 
 
-def _item_projection(
+def safe_item_projection(
     item: CollectionItem, catalogue: PublicCatalogueIdentity | None
-) -> PublicCollectionItemProjection:
-    return PublicCollectionItemProjection(
-        public_id=item.id,
+) -> SafeCollectionItemProjection:
+    return SafeCollectionItemProjection(
         name=item.name,
         description=item.description,
         vehicle_type=item.vehicle_type,
@@ -221,6 +223,15 @@ def _item_projection(
         production_date=_historical_date(item),
         condition=item.condition,
         catalogue=catalogue,
+    )
+
+
+def _item_projection(
+    item: CollectionItem, catalogue: PublicCatalogueIdentity | None
+) -> PublicCollectionItemProjection:
+    return PublicCollectionItemProjection(
+        public_id=item.id,
+        **safe_item_projection(item, catalogue).model_dump(),
     )
 
 

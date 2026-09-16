@@ -1488,6 +1488,63 @@ class CollectionItem(TimestampMixin, Base):
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class ShareLink(TimestampMixin, Base):
+    __tablename__ = "share_links"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["collection_id", "owner_user_id"],
+            ["collections.id", "collections.owner_user_id"],
+            name="fk_share_links_collection_owner",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            name="fk_share_links_item_owner",
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(
+            "(collection_id IS NOT NULL AND collection_item_id IS NULL) OR "
+            "(collection_id IS NULL AND collection_item_id IS NOT NULL)",
+            name="ck_share_links_one_target",
+        ),
+        CheckConstraint(
+            "octet_length(token_hash) = 32",
+            name="ck_share_links_token_hash",
+        ),
+        CheckConstraint(
+            "char_length(token_hint) = 8",
+            name="ck_share_links_token_hint",
+        ),
+        UniqueConstraint("token_hash", name="uq_share_links_token_hash"),
+        Index(
+            "uq_share_links_active_collection",
+            "collection_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL AND collection_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_share_links_active_item",
+            "collection_item_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL AND collection_item_id IS NOT NULL"),
+        ),
+        Index("ix_share_links_owner_created", "owner_user_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_share_links_owner", ondelete="CASCADE"),
+        nullable=False,
+    )
+    collection_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    collection_item_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    token_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    token_hint: Mapped[str] = mapped_column(String(8), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class CatalogueMatchDismissal(TimestampMixin, Base):
     __tablename__ = "catalogue_match_dismissals"
     __table_args__ = (

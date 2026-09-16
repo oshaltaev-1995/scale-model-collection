@@ -96,6 +96,14 @@ test('owner creates and revokes an unlisted live Collection link without publish
   await page.getByRole('button', { name: 'Create share link' }).click();
   await expect(page.getByLabel('Share URL')).toHaveValue(new RegExp(`/en/s/${token}$`));
   await expect(page.getByLabel('Visibility', { exact: true })).toHaveValue('private');
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expectNoOverflow(page);
+  }
 
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Revoke link' }).click();
@@ -146,6 +154,13 @@ test('anonymous Collection and Item capability pages are safe, neutral, responsi
   await expectNoSeriousAxeViolations(page);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
+  for (const viewport of [
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expectNoOverflow(page);
+  }
 
   const itemToken = 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210abcdefg';
   await page.route(`**/api/v1/shared/${itemToken}**`, (route) =>

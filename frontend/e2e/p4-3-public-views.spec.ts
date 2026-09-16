@@ -195,6 +195,14 @@ test('anonymous RU public views stay allowlisted, responsive, accessible, and hi
   await expect(page.getByText('PRIVATE NOTE')).toHaveCount(0);
   await expectNoOverflow(page);
   await expectNoSeriousAxeViolations(page);
+  for (const viewport of [
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expectNoOverflow(page);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('link', { name: /ВАЗ-2101/u }).click();
   await expect(page.getByRole('heading', { name: 'ВАЗ-2101' })).toBeVisible();
   await expect(page.getByText('Private shelf')).toHaveCount(0);

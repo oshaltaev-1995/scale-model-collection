@@ -1286,6 +1286,9 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     )
     assert exported_wishlist["fulfilled_at"] is not None
     assert exported_wishlist["fulfilled_collection_item_id"] is None
+    assert tables["PrivacySettings"] == [{"wishlist_visibility": "private"}]
+    assert all(row["visibility"] == "private" for row in tables["Collections"])
+    assert all(row["visibility"] == "private" for row in tables["CollectionItems"])
     exported_packaging = [
         row for row in tables["Packaging"] if row["collection_item_id"] == str(owner_item.id)
     ]
@@ -1399,6 +1402,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert selected_data["scope"] == "collection"
         assert selected_data["collection_id"] == collection_id
         assert "Wishlist" not in selected_data["tables"]
+        assert "PrivacySettings" not in selected_data["tables"]
         assert {row["id"] for row in selected_data["tables"]["Tags"]} == exported_tag_ids
         with zipfile.ZipFile(BytesIO(archive.read("collection.xlsx"))) as workbook_archive:
             assert b"Wishlist" not in workbook_archive.read("xl/workbook.xml")

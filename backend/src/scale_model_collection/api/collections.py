@@ -183,6 +183,7 @@ class CollectionResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
     archived_at: datetime | None
+    visibility: Literal["private", "public"]
     item_count: int = 0
     duplicate_count: int = 0
 
@@ -345,6 +346,7 @@ class ItemResponse(BaseModel):
     name: str
     lifecycle_status: str
     holding_role: str
+    visibility: Literal["private", "public"]
     vehicle_type: str | None
     prototype_brand: str | None
     prototype_model: str | None
@@ -511,6 +513,7 @@ def _collection_response(row: Collection, counts: tuple[int, int] = (0, 0)) -> C
         created_at=row.created_at,
         updated_at=row.updated_at,
         archived_at=row.archived_at,
+        visibility=cast(Literal["private", "public"], row.visibility),
         item_count=counts[0],
         duplicate_count=counts[1],
     )
@@ -530,6 +533,7 @@ def _item_response(
         name=item.name,
         lifecycle_status=item.lifecycle_status,
         holding_role=item.holding_role,
+        visibility=cast(Literal["private", "public"], item.visibility),
         vehicle_type=item.vehicle_type,
         prototype_brand=item.prototype_brand,
         prototype_model=item.prototype_model,

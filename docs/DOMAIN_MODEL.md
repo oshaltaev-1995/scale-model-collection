@@ -977,8 +977,25 @@ Lock the immutable approved operation, verify it is not already applied, create 
     fulfilment timestamp or state.
 26. A Catalogue contribution is inert while pending; only a distinct authorized reviewer may apply
     its typed, current-snapshot-valid proposal, and approval never changes personal Item linkage.
+27. Collection, CollectionItem, and the owner-level Wishlist aggregate use only explicit
+    `private | public` stored visibility; defaults and migrated rows are private.
+28. Effective public eligibility additionally requires an active owner account and active
+    PublicProfile, and fails closed for archive/deletion without rewriting stored intent.
+29. Collection and Item visibility do not inherit: a private Item stays private in a public
+    Collection, while a public Item does not disclose its private parent Collection.
+30. Personal `Media` remains private regardless of resource visibility; approved Catalogue media
+    is a separate shared aggregate.
 
-## 24. Remaining Domain Decisions
+## 24. Platform P4.2 visibility
+
+`PublicProfile` activation remains the public-identity gate from P4.1. `Collection.visibility`,
+`CollectionItem.visibility`, and `User.wishlist_visibility` record separate owner intent. The
+central privacy policy evaluates stored preference plus account/profile/resource lifecycle and
+returns a bounded effective-access reason. P4.3 must use that policy and dedicated public DTO
+allowlists; it must not serialize owner-private entities. Audience-scoped values and Activity
+visibility are deferred until their enforceable domains exist. See `PLATFORM_P4_2_PRIVACY_MODEL.md`.
+
+## 25. Remaining Domain Decisions
 
 P3.2 and P3.3 resolve ingestion/provenance and matching; P3.4 resolves the first bounded collector
 proposal/review path. Public browsing, shared media, field-level authority beyond the allow-list,

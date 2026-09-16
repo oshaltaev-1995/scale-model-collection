@@ -390,7 +390,7 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.2 — Privacy model. Phase 4 is active; P4.1 is closed.
+**Next execution package:** P4.3 — Public collection views. Phase 4 is active; P4.1 and P4.2 are closed.
 
 ## Goal
 
@@ -608,8 +608,8 @@ Phase 3 is complete when:
 
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
-**Status:** **ACTIVE**. P4.1 Public profile identity is closed. P4.2 is next; no broader visibility,
-public Collection or social behavior was started by P4.1.
+**Status:** **ACTIVE**. P4.1 Public profile identity and P4.2 Privacy model are closed. P4.3 is next;
+no public Collection/Item rendering or social behavior was started by P4.2.
 
 ## Goal
 
@@ -658,6 +658,14 @@ Visibility may apply to:
 - activity.
 
 Default should remain privacy-preserving.
+
+Status: **CLOSED**. Current enforceable resource visibility is `private | public`, defaults and all
+existing Collection/CollectionItem rows are private, and an owner-level Wishlist preference uses
+the same vocabulary. Effective eligibility additionally requires an active account, active
+`PublicProfile`, and active resource lifecycle. Collection and Item preferences are independent;
+private `Media` never becomes public through either. Followers/activity, anonymous projections,
+share links and comprehensive controls remain in their designated later packages. See
+`PLATFORM_P4_2_PRIVACY_MODEL.md`.
 
 ## P4.3 — Public collection views
 

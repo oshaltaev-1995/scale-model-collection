@@ -39,6 +39,7 @@ def _tables() -> dict[str, list[dict[str, object]]]:
         "CustomEvents": [],
         "Media": [],
         "Wishlist": [],
+        "PrivacySettings": [],
     }
 
 

@@ -40,6 +40,11 @@ class PublicProfileStatus(StrEnum):
     INACTIVE = "inactive"
 
 
+class ResourceVisibility(StrEnum):
+    PRIVATE = "private"
+    PUBLIC = "public"
+
+
 class JobStatus(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"
@@ -313,6 +318,10 @@ class User(TimestampMixin, Base):
             "status IN ('pending_verification', 'active', 'disabled')",
             name="ck_users_status",
         ),
+        CheckConstraint(
+            "wishlist_visibility IN ('private', 'public')",
+            name="ck_users_wishlist_visibility",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -323,6 +332,9 @@ class User(TimestampMixin, Base):
     preferred_locale: Mapped[str] = mapped_column(String(2), default="en", nullable=False)
     preferred_currency: Mapped[str] = mapped_column(String(3), default="EUR", nullable=False)
     status: Mapped[str] = mapped_column(String(32), default=UserStatus.PENDING_VERIFICATION)
+    wishlist_visibility: Mapped[str] = mapped_column(
+        String(16), default=ResourceVisibility.PRIVATE, nullable=False
+    )
     is_catalogue_reviewer: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
@@ -386,6 +398,16 @@ class Collection(TimestampMixin, Base):
             "archived_at",
             "created_at",
         ),
+        CheckConstraint(
+            "visibility IN ('private', 'public')",
+            name="ck_collections_visibility",
+        ),
+        Index(
+            "ix_collections_owner_visibility_archived",
+            "owner_user_id",
+            "visibility",
+            "archived_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -397,6 +419,9 @@ class Collection(TimestampMixin, Base):
     description: Mapped[str | None] = mapped_column(Text)
     is_default: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    visibility: Mapped[str] = mapped_column(
+        String(16), default=ResourceVisibility.PRIVATE, nullable=False
+    )
 
 
 class CollectionCategory(TimestampMixin, Base):
@@ -1357,6 +1382,10 @@ class CollectionItem(TimestampMixin, Base):
             name="ck_collection_items_holding_role",
         ),
         CheckConstraint(
+            "visibility IN ('private', 'public')",
+            name="ck_collection_items_visibility",
+        ),
+        CheckConstraint(
             "condition IS NULL OR condition IN "
             "('mint', 'excellent', 'good', 'fair', 'poor', 'damaged', 'unknown', 'other')",
             name="ck_collection_items_condition",
@@ -1406,6 +1435,13 @@ class CollectionItem(TimestampMixin, Base):
             "holding_role",
             "archived_at",
         ),
+        Index(
+            "ix_collection_items_owner_visibility_state",
+            "owner_user_id",
+            "visibility",
+            "archived_at",
+            "deleted_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -1425,6 +1461,9 @@ class CollectionItem(TimestampMixin, Base):
     )
     holding_role: Mapped[str] = mapped_column(
         String(20), default=HoldingRole.COLLECTION, nullable=False
+    )
+    visibility: Mapped[str] = mapped_column(
+        String(16), default=ResourceVisibility.PRIVATE, nullable=False
     )
     vehicle_type: Mapped[str | None] = mapped_column(String(100))
     prototype_brand: Mapped[str | None] = mapped_column(String(160))

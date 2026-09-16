@@ -456,6 +456,21 @@ reversible publication without implementing P4.2's generic visibility model. The
 dedicated public-profile media/quarantine/derivative path exists; private `Media` and shared
 `CatalogueMedia` remain separate sources of truth. See `PLATFORM_P4_1_PUBLIC_PROFILE_IDENTITY.md`.
 
+## 18.2 Resource visibility policy (Platform P4.2)
+
+Collection, CollectionItem and the owner-level Wishlist aggregate persist only `private | public`,
+defaulting to private at both ORM and PostgreSQL boundaries. A small central policy combines that
+stored intent with account status, PublicProfile status and archive/delete state to produce an
+effective eligibility result and bounded reason. Profile/account deactivation suppresses access
+without bulk updates. Collection and Item visibility are independent.
+
+Owner-only `/api/v1/privacy/...` operations use existing session/origin/CSRF protection,
+tenant-scoped row locks and optimistic timestamps. No anonymous Collection/Item/Wishlist route is
+introduced. P4.3 must call this policy before applying a dedicated public allowlist. Private Media
+read grants remain owner-only; shared Catalogue media remains structurally separate. Portable 1.2
+adds the stored preferences without exposing another user's identity. See
+`PLATFORM_P4_2_PRIVACY_MODEL.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -42,6 +42,7 @@ from scale_model_collection.models import (
     MediaStatus,
     PackagingRecord,
     Tag,
+    User,
     Valuation,
     WishlistItem,
 )
@@ -124,6 +125,9 @@ async def _snapshot(
             ).scalar_one_or_none()
             if job is None:
                 raise ValueError("export job missing")
+            owner = await session.scalar(select(User).where(User.id == owner_user_id))
+            if owner is None:
+                raise ValueError("export owner missing")
             snapshot_at = await _database_now(session)
             collection_predicate = Collection.owner_user_id == owner_user_id
             if job.scope == "collection":
@@ -401,6 +405,7 @@ async def _snapshot(
             }
             if job.scope == "all":
                 tables["Wishlist"] = [_row(value) for value in wishlist]
+                tables["PrivacySettings"] = [{"wishlist_visibility": owner.wishlist_visibility}]
             return (
                 tables,
                 media_manifest,

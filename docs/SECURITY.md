@@ -386,6 +386,22 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   Catalogue media cannot be used as a profile avatar; avatar remains deferred pending its own safe
   public-media aggregate.
 
+## 17.2 Resource visibility security (Platform P4.2)
+
+- `private` is the database and application default; migration backfills every existing personal
+  resource without publishing it.
+- `public` is stored eligibility, not authorization by itself. Effective eligibility also requires
+  an active account, active PublicProfile, and non-archived/non-deleted resource.
+- Owner mutations remain tenant-scoped, CSRF/origin protected, row-locked, stale-safe and audited.
+  UUID knowledge grants no visibility read or mutation authority.
+- Collection and Item state never inherits implicitly. A public Item cannot disclose a private
+  parent Collection, and a public Collection cannot publish a private Item.
+- Private `Media`, object keys and read grants remain owner-bound regardless of Item visibility.
+  Existing approved Catalogue media is a distinct shared source of truth.
+- P4.2 creates no anonymous resource retrieval or enumeration endpoint. P4.3 must enforce the
+  central policy server-side and use explicit public DTO allowlists.
+- No follower/approved-audience option is stored until such an audience can be enforced.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

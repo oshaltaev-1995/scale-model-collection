@@ -66,5 +66,227 @@
         </nav>
       }
     </article>
+
+    @if (content(); as publicContent) {
+      <div class="public-content">
+        <section class="content-section" aria-labelledby="public-collections-heading">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow ui-eyebrow" i18n="@@publicProfileCollectionEyebrow">
+                Public shelves
+              </p>
+              <h2 id="public-collections-heading" i18n="@@publicCollections">Public collections</h2>
+            </div>
+            <p class="public-count">
+              <strong>{{ publicContent.collections_total }}</strong>
+              <span i18n="@@publicCollectionsCount">public collections</span>
+            </p>
+          </header>
+
+          @if (publicContent.collections.length === 0) {
+            <div class="empty-card ui-surface">
+              <h3 i18n="@@noPublicCollectionsYet">No public collections yet</h3>
+              <p i18n="@@noPublicCollectionsBody">
+                This collector has not published any collections.
+              </p>
+            </div>
+          } @else {
+            <div class="collection-grid">
+              @for (collection of publicContent.collections; track collection.slug) {
+                <a
+                  class="collection-card ui-surface"
+                  [routerLink]="['/u', publicProfile.handle, 'collections', collection.slug]"
+                >
+                  <div class="image-frame collection-image">
+                    @if (collection.hero_image; as hero) {
+                      <img [src]="hero.url" [alt]="hero.alt_text" />
+                      @if (hero.content_kind === 'prototype_illustration') {
+                        <span class="media-kind" i18n="@@prototypeIllustration"
+                          >Prototype illustration</span
+                        >
+                      }
+                    } @else {
+                      <span
+                        class="placeholder"
+                        role="img"
+                        aria-label="No public image"
+                        i18n-aria-label="@@noPublicImage"
+                        i18n="@@noPublicImage"
+                        >No public image</span
+                      >
+                    }
+                  </div>
+                  <div class="card-copy">
+                    <h3>{{ collection.name }}</h3>
+                    @if (collection.description) {
+                      <p>{{ collection.description }}</p>
+                    }
+                    <p class="card-meta">
+                      <strong>{{ collection.public_item_count }}</strong>
+                      <span i18n="@@publicItemsCount">public items</span>
+                    </p>
+                    <span class="card-action" i18n="@@viewCollection">View collection</span>
+                  </div>
+                </a>
+              }
+            </div>
+          }
+
+          @if (publicContent.collections_total > publicContent.collections_page_size) {
+            <nav
+              class="pagination"
+              aria-label="Public collection pages"
+              i18n-aria-label="@@publicCollectionPages"
+            >
+              <a
+                [class.disabled]="publicContent.collections_page <= 1"
+                [attr.aria-disabled]="publicContent.collections_page <= 1"
+                [attr.tabindex]="publicContent.collections_page <= 1 ? -1 : null"
+                [routerLink]="[]"
+                [queryParams]="{
+                  collectionsPage: publicContent.collections_page - 1,
+                  itemsPage: publicContent.items_page,
+                }"
+                i18n="@@previousPage"
+                >Previous</a
+              >
+              <span>{{ publicContent.collections_page }}</span>
+              <a
+                [class.disabled]="
+                  publicContent.collections_page * publicContent.collections_page_size >=
+                  publicContent.collections_total
+                "
+                [attr.aria-disabled]="
+                  publicContent.collections_page * publicContent.collections_page_size >=
+                  publicContent.collections_total
+                "
+                [attr.tabindex]="
+                  publicContent.collections_page * publicContent.collections_page_size >=
+                  publicContent.collections_total
+                    ? -1
+                    : null
+                "
+                [routerLink]="[]"
+                [queryParams]="{
+                  collectionsPage: publicContent.collections_page + 1,
+                  itemsPage: publicContent.items_page,
+                }"
+                i18n="@@nextPage"
+                >Next</a
+              >
+            </nav>
+          }
+        </section>
+
+        <section class="content-section" aria-labelledby="public-items-heading">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow ui-eyebrow" i18n="@@publicProfileItemsEyebrow">
+                Selected for public view
+              </p>
+              <h2 id="public-items-heading" i18n="@@publicItems">Public items</h2>
+            </div>
+            <p class="public-count">
+              <strong>{{ publicContent.items_total }}</strong>
+              <span i18n="@@publicItemsCount">public items</span>
+            </p>
+          </header>
+
+          @if (publicContent.items.length === 0) {
+            <div class="empty-card ui-surface">
+              <h3 i18n="@@noPublicItemsYet">No public items yet</h3>
+              <p i18n="@@noPublicItemsBody">This collector has not published any items.</p>
+            </div>
+          } @else {
+            <div class="item-grid">
+              @for (item of publicContent.items; track item.public_id) {
+                <a
+                  class="item-card ui-surface"
+                  [routerLink]="['/u', publicProfile.handle, 'items', item.public_id]"
+                >
+                  <div class="image-frame">
+                    @if (item.catalogue?.primary_image; as image) {
+                      <img [src]="image.url" [alt]="image.alt_text" />
+                    } @else {
+                      <span
+                        class="placeholder"
+                        role="img"
+                        aria-label="No public image"
+                        i18n-aria-label="@@noPublicImage"
+                        i18n="@@noPublicImage"
+                        >No public image</span
+                      >
+                    }
+                  </div>
+                  <div class="card-copy">
+                    @if (isPrototype(item)) {
+                      <span class="media-kind" i18n="@@prototypeIllustration"
+                        >Prototype illustration</span
+                      >
+                    }
+                    <h3>{{ item.name }}</h3>
+                    @if (subtitle(item)) {
+                      <p>{{ subtitle(item) }}</p>
+                    }
+                    @if (item.collection) {
+                      <p class="collection-context">{{ item.collection.name }}</p>
+                    }
+                    @if (granularity(item)) {
+                      <span class="granularity">{{ granularity(item) }}</span>
+                    }
+                    <span class="card-action" i18n="@@viewItem">View item</span>
+                  </div>
+                </a>
+              }
+            </div>
+          }
+
+          @if (publicContent.items_total > publicContent.items_page_size) {
+            <nav
+              class="pagination"
+              aria-label="Public item pages"
+              i18n-aria-label="@@publicItemPages"
+            >
+              <a
+                [class.disabled]="publicContent.items_page <= 1"
+                [attr.aria-disabled]="publicContent.items_page <= 1"
+                [attr.tabindex]="publicContent.items_page <= 1 ? -1 : null"
+                [routerLink]="[]"
+                [queryParams]="{
+                  collectionsPage: publicContent.collections_page,
+                  itemsPage: publicContent.items_page - 1,
+                }"
+                i18n="@@previousPage"
+                >Previous</a
+              >
+              <span>{{ publicContent.items_page }}</span>
+              <a
+                [class.disabled]="
+                  publicContent.items_page * publicContent.items_page_size >=
+                  publicContent.items_total
+                "
+                [attr.aria-disabled]="
+                  publicContent.items_page * publicContent.items_page_size >=
+                  publicContent.items_total
+                "
+                [attr.tabindex]="
+                  publicContent.items_page * publicContent.items_page_size >=
+                  publicContent.items_total
+                    ? -1
+                    : null
+                "
+                [routerLink]="[]"
+                [queryParams]="{
+                  collectionsPage: publicContent.collections_page,
+                  itemsPage: publicContent.items_page + 1,
+                }"
+                i18n="@@nextPage"
+                >Next</a
+              >
+            </nav>
+          }
+        </section>
+      </div>
+    }
   }
 </section>

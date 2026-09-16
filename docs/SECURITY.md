@@ -440,6 +440,23 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Raw credentials and digests are excluded from portable export. Loss of the creation-time URL is
   handled by regeneration, not plaintext storage or bespoke encryption.
 
+## 17.5 Public-profile content security (Platform P4.5)
+
+- Profile content requires the same active account and active PublicProfile identity gate as P4.3
+  and evaluates Collection/Item effective visibility server-side.
+- The content endpoint is an explicit bounded allowlist. Counts include public eligible rows only;
+  private inventory size, ownership totals, money, sellers, notes and operational metadata are not
+  selected or serialized.
+- A public Item under a private Collection has no parent context. A public Collection never causes a
+  private Item to appear or contribute to its count or hero.
+- `ShareLink` is not joined or projected. An active bearer capability cannot make its private target
+  discoverable through a profile, and no token, digest, hint or link count is exposed.
+- Personal `Media` and read grants remain owner-only. Profile cards may use only the existing
+  approved shared Catalogue-media projection; pending/rejected/hidden/superseded media is excluded.
+- Responses are viewer-invariant for anonymous visitors, other authenticated users and the owner.
+  P4.5 adds no enumeration endpoint beyond a known active handle and no cache that can outlive a
+  visibility change.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

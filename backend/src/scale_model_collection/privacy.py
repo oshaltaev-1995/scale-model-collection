@@ -43,6 +43,12 @@ def _identity_gate(user: User, profile: PublicProfile | None) -> PublicAccessRea
     return None
 
 
+def public_identity_available(user: User, profile: PublicProfile | None) -> bool:
+    """Return whether the shared P4 identity gate permits public projections."""
+
+    return _identity_gate(user, profile) is None
+
+
 def _decision(stored_visibility: str, reason: PublicAccessReason | None) -> VisibilityDecision:
     if reason is None:
         return VisibilityDecision(

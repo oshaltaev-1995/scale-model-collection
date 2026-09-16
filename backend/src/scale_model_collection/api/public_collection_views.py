@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Path, Query, Request, status
 from pydantic import BaseModel
 from sqlalchemy import func, select
+from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue import (
     CataloguePrimaryImageResponse,
@@ -26,7 +27,11 @@ from scale_model_collection.models import (
     ResourceVisibility,
     User,
 )
-from scale_model_collection.privacy import collection_visibility, item_visibility
+from scale_model_collection.privacy import (
+    collection_visibility,
+    item_visibility,
+    public_identity_available,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
     PublicProfileValidationError,
@@ -99,6 +104,29 @@ class PublicCollectionResponse(BaseModel):
 class PublicCollectionItemResponse(PublicCollectionItemProjection):
     owner: PublicOwnerSummary
     collection: PublicCollectionSummary | None
+
+
+class PublicProfileCollectionSummary(BaseModel):
+    slug: str
+    name: str
+    description: str | None
+    public_item_count: int
+    hero_image: CataloguePrimaryImageResponse | None
+
+
+class PublicProfileItemSummary(PublicCollectionItemProjection):
+    collection: PublicCollectionSummary | None
+
+
+class PublicProfileContentResponse(BaseModel):
+    collections: list[PublicProfileCollectionSummary]
+    collections_page: int
+    collections_page_size: int
+    collections_total: int
+    items: list[PublicProfileItemSummary]
+    items_page: int
+    items_page_size: int
+    items_total: int
 
 
 def _storage(request: Request) -> ObjectStorage:
@@ -239,6 +267,190 @@ def _catalogue_for(
     item: CollectionItem, catalogue: dict[UUID, PublicCatalogueIdentity]
 ) -> PublicCatalogueIdentity | None:
     return catalogue.get(item.catalogue_item_id) if item.catalogue_item_id is not None else None
+
+
+def _public_item_predicates(owner_id: UUID) -> tuple[ColumnElement[bool], ...]:
+    return (
+        CollectionItem.owner_user_id == owner_id,
+        CollectionItem.visibility == ResourceVisibility.PUBLIC,
+        CollectionItem.archived_at.is_(None),
+        CollectionItem.deleted_at.is_(None),
+    )
+
+
+async def _profile_collection_heroes(
+    request: Request,
+    session: DBSession,
+    storage: ObjectStorage,
+    owner_id: UUID,
+    collection_ids: list[UUID],
+) -> dict[UUID, CataloguePrimaryImageResponse]:
+    if not collection_ids:
+        return {}
+    ranked = (
+        select(
+            CollectionItem.id.label("item_id"),
+            CollectionItem.collection_id.label("collection_id"),
+            func.row_number()
+            .over(
+                partition_by=CollectionItem.collection_id,
+                order_by=(func.lower(CollectionItem.name), CollectionItem.id),
+            )
+            .label("item_rank"),
+        )
+        .where(
+            *_public_item_predicates(owner_id),
+            CollectionItem.collection_id.in_(collection_ids),
+            CollectionItem.catalogue_item_id.is_not(None),
+        )
+        .subquery()
+    )
+    rows = (
+        await session.execute(
+            select(ranked.c.collection_id, CollectionItem)
+            .join(CollectionItem, CollectionItem.id == ranked.c.item_id)
+            .where(ranked.c.item_rank <= 6)
+            .order_by(ranked.c.collection_id, ranked.c.item_rank)
+        )
+    ).all()
+    candidates = [item for _collection_id, item in rows]
+    catalogue = await _catalogue_projections(request, session, storage, candidates)
+    result: dict[UUID, CataloguePrimaryImageResponse] = {}
+    for collection_id, item in rows:
+        identity = _catalogue_for(item, catalogue)
+        if collection_id not in result and identity and identity.primary_image:
+            result[collection_id] = identity.primary_image
+    return result
+
+
+@router.get("/{handle}/content", response_model=PublicProfileContentResponse)
+async def get_public_profile_content(
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+    handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
+    collections_page: Annotated[int, Query(ge=1)] = 1,
+    collections_page_size: Annotated[int, Query(ge=1, le=12)] = 6,
+    items_page: Annotated[int, Query(ge=1)] = 1,
+    items_page_size: Annotated[int, Query(ge=1, le=24)] = 12,
+) -> PublicProfileContentResponse:
+    profile, owner = await _public_identity(session, handle)
+    if not public_identity_available(owner, profile):
+        raise _not_found()
+
+    collection_predicates = (
+        Collection.owner_user_id == owner.id,
+        Collection.visibility == ResourceVisibility.PUBLIC,
+        Collection.archived_at.is_(None),
+    )
+    collections_total = int(
+        (
+            await session.scalar(
+                select(func.count()).select_from(Collection).where(*collection_predicates)
+            )
+        )
+        or 0
+    )
+    collections = list(
+        await session.scalars(
+            select(Collection)
+            .where(*collection_predicates)
+            .order_by(func.lower(Collection.name), Collection.id)
+            .offset((collections_page - 1) * collections_page_size)
+            .limit(collections_page_size)
+        )
+    )
+    collections = [
+        collection
+        for collection in collections
+        if collection_visibility(collection, owner=owner, profile=profile).effectively_public
+    ]
+    collection_ids = [collection.id for collection in collections]
+    count_rows = (
+        await session.execute(
+            select(CollectionItem.collection_id, func.count(CollectionItem.id))
+            .where(
+                *_public_item_predicates(owner.id),
+                CollectionItem.collection_id.in_(collection_ids),
+            )
+            .group_by(CollectionItem.collection_id)
+        )
+    ).all()
+    public_item_counts = {collection_id: int(count) for collection_id, count in count_rows}
+    heroes = await _profile_collection_heroes(request, session, storage, owner.id, collection_ids)
+
+    item_predicates = _public_item_predicates(owner.id)
+    items_total = int(
+        (
+            await session.scalar(
+                select(func.count()).select_from(CollectionItem).where(*item_predicates)
+            )
+        )
+        or 0
+    )
+    items = list(
+        await session.scalars(
+            select(CollectionItem)
+            .where(*item_predicates)
+            .order_by(func.lower(CollectionItem.name), CollectionItem.id)
+            .offset((items_page - 1) * items_page_size)
+            .limit(items_page_size)
+        )
+    )
+    items = [
+        item
+        for item in items
+        if item_visibility(item, owner=owner, profile=profile).effectively_public
+    ]
+    catalogue = await _catalogue_projections(request, session, storage, items)
+    parent_ids = list(dict.fromkeys(item.collection_id for item in items))
+    parent_rows = list(
+        await session.scalars(
+            select(Collection).where(
+                Collection.id.in_(parent_ids),
+                Collection.owner_user_id == owner.id,
+                Collection.visibility == ResourceVisibility.PUBLIC,
+                Collection.archived_at.is_(None),
+            )
+        )
+    )
+    public_parents = {
+        parent.id: parent
+        for parent in parent_rows
+        if collection_visibility(parent, owner=owner, profile=profile).effectively_public
+    }
+    return PublicProfileContentResponse(
+        collections=[
+            PublicProfileCollectionSummary(
+                slug=collection.slug,
+                name=collection.name,
+                description=collection.description,
+                public_item_count=public_item_counts.get(collection.id, 0),
+                hero_image=heroes.get(collection.id),
+            )
+            for collection in collections
+        ],
+        collections_page=collections_page,
+        collections_page_size=collections_page_size,
+        collections_total=collections_total,
+        items=[
+            PublicProfileItemSummary(
+                **_item_projection(item, _catalogue_for(item, catalogue)).model_dump(),
+                collection=(
+                    PublicCollectionSummary(
+                        slug=public_parents[item.collection_id].slug,
+                        name=public_parents[item.collection_id].name,
+                    )
+                    if item.collection_id in public_parents
+                    else None
+                ),
+            )
+            for item in items
+        ],
+        items_page=items_page,
+        items_page_size=items_page_size,
+        items_total=items_total,
+    )
 
 
 @router.get("/{handle}/collections/{collection_slug}", response_model=PublicCollectionResponse)

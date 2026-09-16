@@ -995,6 +995,9 @@ Lock the immutable approved operation, verify it is not already applied, create 
     is durable, and possession authorizes only an explicit safe read model.
 35. A Collection capability is live over its active Items; an Item capability never discloses a
     private parent, and neither capability grants access to personal `Media` or ownership facts.
+36. Public-profile content includes only independently public Collections and Items; ShareLink
+    possession never makes a private target discoverable, and all displayed totals count public
+    eligible rows only.
 
 ## 24. Platform P4.2 visibility
 
@@ -1028,9 +1031,20 @@ membership; Item links reveal an independently public parent only. Active Public
 is optional and account/resource lifecycle always fails closed. See
 `PLATFORM_P4_4_SHAREABLE_LINKS.md`.
 
-## 27. Remaining Domain Decisions
+## 27. Platform P4.5 public profile content
+
+P4.5 adds no entity. `PublicProfileContentResponse` is an ephemeral read model composing bounded
+pages of public Collection summaries and public Item cards. “Selected” means the existing explicit
+`CollectionItem.visibility = public`; there is no FeaturedItem or recommendation domain.
+
+Collection summaries count only public active Items and may use approved shared Catalogue media
+from a public Item as a hero. Item summaries reuse P4.3 safe facts; a private parent is absent even
+when its child Item is public. ShareLink rows and personal `Media` are outside the query. See
+`PLATFORM_P4_5_PUBLIC_PROFILE_COLLECTIONS.md`.
+
+## 28. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. Later
-Phase 4 packages own profile collection discovery and comprehensive privacy controls;
+Phase 4 packages own comprehensive privacy controls;
 later social phases own relationships/activity. These deferred decisions do not alter current
 privacy invariants.

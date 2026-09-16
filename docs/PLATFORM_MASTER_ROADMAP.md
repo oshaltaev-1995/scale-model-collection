@@ -390,8 +390,7 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.5 — Public profile collections. Phase 4 is active; P4.1–P4.4 are
-closed.
+**Next execution package:** P4.6 — Privacy controls UX. Phase 4 is active; P4.1–P4.5 are closed.
 
 ## Goal
 
@@ -610,8 +609,8 @@ Phase 3 is complete when:
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
 **Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model, P4.3 Public collection
-views and P4.4 Shareable links are closed. P4.5 is next; profile Collection listings and later
-social behavior have not begun.
+views, P4.4 Shareable links and P4.5 Public profile collections are closed. P4.6 is next; the
+comprehensive privacy-controls UX and later social behavior have not begun.
 
 ## Goal
 
@@ -717,6 +716,13 @@ Support:
 - catalogue-linked identity where useful.
 
 Do not automatically expose total financial value or personal collection totals.
+
+Status: **CLOSED**. `/u/:handle` now composes the existing identity with independently paginated
+public Collection summaries and explicitly public Item cards. Counts include public content only;
+private parents, ownership/financial facts, private Media and P4.4 share-only resources remain
+absent. The additive content endpoint reuses P4.2 eligibility and P4.3 Catalogue/media allowlists,
+with deterministic ordering, EN/RU responsive rendering and no migration or featured-item model.
+See `PLATFORM_P4_5_PUBLIC_PROFILE_COLLECTIONS.md`.
 
 ## P4.6 — Privacy controls UX
 

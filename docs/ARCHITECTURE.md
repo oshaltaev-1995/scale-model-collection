@@ -501,6 +501,20 @@ inherits access to its parent. Personal `Media` is never queried. Active PublicP
 optional, and absent identity has no account-data fallback. Angular `/s/:token` is unlisted,
 non-indexable and read-only. See `PLATFORM_P4_4_SHAREABLE_LINKS.md`.
 
+## 18.5 Public-profile content query boundary (Platform P4.5)
+
+The additive `/api/v1/public-profiles/{handle}/content` endpoint keeps P4.1 identity reads small
+while composing P4.2 eligibility and P4.3 safe projections. It queries public Collections and Items
+directly with bounded, deterministic pagination; it does not construct owner DTOs or load private
+ownership aggregates before filtering.
+
+Collection summaries expose only public-Item counts and optionally derive a hero from approved
+Catalogue media on a public Item. Public Item cards may carry parent context only when that parent
+is independently public. The query does not join `ShareLink` or personal `Media`, so unlisted
+capabilities cannot become profile discovery. Angular `/u/:handle` composes identity and content
+without changing the canonical Collection and Item route shapes. See
+`PLATFORM_P4_5_PUBLIC_PROFILE_COLLECTIONS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

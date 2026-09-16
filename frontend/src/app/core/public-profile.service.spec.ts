@@ -34,6 +34,17 @@ describe('PublicProfileService', () => {
     expect(publicRead.request.method).toBe('GET');
     publicRead.flush({});
 
+    service.getPublicContent('collector/unsafe', 2, 3).subscribe();
+    const contentRead = http.expectOne(
+      (request) => request.url === '/api/v1/public-profiles/collector%2Funsafe/content',
+    );
+    expect(contentRead.request.method).toBe('GET');
+    expect(contentRead.request.params.get('collections_page')).toBe('2');
+    expect(contentRead.request.params.get('collections_page_size')).toBe('6');
+    expect(contentRead.request.params.get('items_page')).toBe('3');
+    expect(contentRead.request.params.get('items_page_size')).toBe('12');
+    contentRead.flush({});
+
     service
       .create({
         handle: 'collector-43',

@@ -1,8 +1,10 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { CataloguePrimaryImage } from './collection.service';
+import type { PublicCollectionItem } from './public-collection.service';
 
 export interface PublicProfileLink {
   label: string;
@@ -22,6 +24,29 @@ export interface PublicProfile {
 export interface OwnerPublicProfile extends PublicProfile {
   status: 'active' | 'inactive';
   updated_at: string;
+}
+
+export interface PublicProfileCollectionSummary {
+  slug: string;
+  name: string;
+  description: string | null;
+  public_item_count: number;
+  hero_image: CataloguePrimaryImage | null;
+}
+
+export interface PublicProfileItemSummary extends PublicCollectionItem {
+  collection: { slug: string; name: string } | null;
+}
+
+export interface PublicProfileContent {
+  collections: PublicProfileCollectionSummary[];
+  collections_page: number;
+  collections_page_size: number;
+  collections_total: number;
+  items: PublicProfileItemSummary[];
+  items_page: number;
+  items_page_size: number;
+  items_total: number;
 }
 
 export interface CreatePublicProfileInput {
@@ -63,6 +88,23 @@ export class PublicProfileService {
   getPublic(handle: string): Observable<PublicProfile> {
     return this.http.get<PublicProfile>(
       `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}`,
+    );
+  }
+
+  getPublicContent(
+    handle: string,
+    collectionsPage = 1,
+    itemsPage = 1,
+  ): Observable<PublicProfileContent> {
+    return this.http.get<PublicProfileContent>(
+      `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/content`,
+      {
+        params: new HttpParams()
+          .set('collections_page', collectionsPage)
+          .set('collections_page_size', 6)
+          .set('items_page', itemsPage)
+          .set('items_page_size', 12),
+      },
     );
   }
 

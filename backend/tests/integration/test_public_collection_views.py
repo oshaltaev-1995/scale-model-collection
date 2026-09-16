@@ -401,6 +401,13 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
     assert "approved-thumbnail.webp" in image["url"]
     assert "private-owner-photo" not in response.text
     assert "private/do-not-publish" not in response.text
+    profile_content = await client.get("/api/v1/public-profiles/media-owner/content")
+    assert profile_content.status_code == 200, profile_content.text
+    profile_image = profile_content.json()["items"][0]["catalogue"]["primary_image"]
+    assert profile_image["media_id"] == image["media_id"]
+    assert profile_content.json()["collections"] == []
+    assert "private-owner-photo" not in profile_content.text
+    assert "private/do-not-publish" not in profile_content.text
     anonymous_app = create_app(settings=settings, database=database, storage=storage)
     async with AsyncClient(
         transport=ASGITransport(app=anonymous_app), base_url=ORIGIN
@@ -416,3 +423,219 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
     assert (
         await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
     ).status_code == 404
+    assert (await client.get("/api/v1/public-profiles/media-owner/content")).status_code == 404
+
+
+@pytest.mark.integration
+async def test_public_profile_content_lists_only_explicit_public_resources_and_excludes_share_links(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, public_collection = await _profile_and_default_collection(
+        client, database, settings, email="profile-content@example.com", handle="content-owner"
+    )
+    private_collection_response = await client.post(
+        "/api/v1/collections",
+        headers=headers,
+        json={"name": "Private linked shelf", "description": "SECRET COLLECTION"},
+    )
+    assert private_collection_response.status_code == 201
+    private_collection = private_collection_response.json()
+
+    public_item = await _create_item(
+        client, headers, str(public_collection["id"]), name="Alpha public model"
+    )
+    private_shared_item = await _create_item(
+        client,
+        headers,
+        str(public_collection["id"]),
+        name="Hidden shared model",
+        private_notes="SECRET ITEM NOTE",
+    )
+    standalone_public_item = await _create_item(
+        client,
+        headers,
+        str(private_collection["id"]),
+        name="Beta standalone model",
+    )
+    await _set_visibility(client, headers, f"/api/v1/privacy/collections/{public_collection['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{public_item['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{standalone_public_item['id']}")
+    acquisition = await client.put(
+        f"/api/v1/items/{public_item['id']}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "purchase",
+            "seller_name": "SECRET SELLER",
+            "source": "SECRET SOURCE",
+            "price": "123.4500",
+            "currency": "EUR",
+            "notes": "SECRET ACQUISITION NOTE",
+        },
+    )
+    assert acquisition.status_code == 200
+
+    collection_link = await client.post(
+        f"/api/v1/share-links/collections/{private_collection['id']}", headers=headers
+    )
+    item_link = await client.post(
+        f"/api/v1/share-links/items/{private_shared_item['id']}", headers=headers
+    )
+    assert collection_link.status_code == 201
+    assert item_link.status_code == 201
+    collection_token = collection_link.json()["share_path"].removeprefix("/s/")
+    item_token = item_link.json()["share_path"].removeprefix("/s/")
+    assert (await client.get(f"/api/v1/shared/{collection_token}")).status_code == 200
+    assert (await client.get(f"/api/v1/shared/{item_token}")).status_code == 200
+
+    response = await client.get(
+        "/api/v1/public-profiles/content-owner/content",
+        params={
+            "collections_page": 1,
+            "collections_page_size": 1,
+            "items_page": 1,
+            "items_page_size": 12,
+        },
+    )
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert set(payload) == {
+        "collections",
+        "collections_page",
+        "collections_page_size",
+        "collections_total",
+        "items",
+        "items_page",
+        "items_page_size",
+        "items_total",
+    }
+    assert payload["collections_total"] == 1
+    assert payload["collections"] == [
+        {
+            "slug": public_collection["slug"],
+            "name": public_collection["name"],
+            "description": public_collection["description"],
+            "public_item_count": 1,
+            "hero_image": None,
+        }
+    ]
+    assert payload["items_total"] == 2
+    assert [item["name"] for item in payload["items"]] == [
+        "Alpha public model",
+        "Beta standalone model",
+    ]
+    assert payload["items"][0]["collection"] == {
+        "slug": public_collection["slug"],
+        "name": public_collection["name"],
+    }
+    assert payload["items"][1]["collection"] is None
+    assert set(payload["items"][0]) == {
+        "public_id",
+        "name",
+        "description",
+        "vehicle_type",
+        "prototype_brand",
+        "prototype_model",
+        "model_manufacturer",
+        "model_number",
+        "article_number",
+        "series",
+        "scale",
+        "colour",
+        "colour_hex",
+        "production_date",
+        "condition",
+        "catalogue",
+        "collection",
+    }
+    for forbidden in (
+        "Private linked shelf",
+        "SECRET COLLECTION",
+        "Hidden shared model",
+        "SECRET ITEM NOTE",
+        "SECRET SELLER",
+        "SECRET SOURCE",
+        "SECRET ACQUISITION NOTE",
+        "123.4500",
+        collection_token,
+        item_token,
+        collection_link.json()["token_hint"],
+        item_link.json()["token_hint"],
+        "share_path",
+        "owner_user_id",
+        "private_notes",
+        "valuation",
+    ):
+        assert forbidden not in response.text
+
+
+@pytest.mark.integration
+async def test_public_profile_content_is_bounded_ordered_and_fails_closed(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, collection = await _profile_and_default_collection(
+        client, database, settings, email="profile-pages@example.com", handle="profile-pages"
+    )
+    for name in ("Charlie", "alpha", "Bravo"):
+        item = await _create_item(client, headers, str(collection["id"]), name=name)
+        await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/collections/{collection['id']}")
+
+    first = await client.get(
+        "/api/v1/public-profiles/profile-pages/content",
+        params={"items_page": 1, "items_page_size": 2},
+    )
+    second = await client.get(
+        "/api/v1/public-profiles/profile-pages/content",
+        params={"items_page": 2, "items_page_size": 2},
+    )
+    assert [item["name"] for item in first.json()["items"]] == ["alpha", "Bravo"]
+    assert [item["name"] for item in second.json()["items"]] == ["Charlie"]
+    assert first.json()["items_total"] == 3
+    assert (
+        await client.get(
+            "/api/v1/public-profiles/profile-pages/content",
+            params={"items_page_size": 25},
+        )
+    ).status_code == 422
+
+    profile = await client.get("/api/v1/public-profile")
+    hidden = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={"expected_updated_at": profile.json()["updated_at"], "active": False},
+    )
+    assert hidden.status_code == 200
+    assert (await client.get("/api/v1/public-profiles/profile-pages/content")).status_code == 404
+    visible = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={"expected_updated_at": hidden.json()["updated_at"], "active": True},
+    )
+    assert visible.status_code == 200
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == "profile-pages@example.com"))
+        assert owner is not None
+        owner.status = UserStatus.DISABLED
+    assert (await client.get("/api/v1/public-profiles/profile-pages/content")).status_code == 404
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == "profile-pages@example.com"))
+        assert owner is not None
+        owner.status = UserStatus.ACTIVE
+        archived_item = await session.scalar(
+            select(CollectionItem).where(CollectionItem.name == "Charlie")
+        )
+        assert archived_item is not None
+        archived_item.lifecycle_status = "sold"
+        archived_item.archived_at = utcnow()
+        archived_collection = await session.get(Collection, UUID(str(collection["id"])))
+        assert archived_collection is not None
+        archived_collection.archived_at = utcnow()
+    lifecycle_filtered = await client.get("/api/v1/public-profiles/profile-pages/content")
+    assert lifecycle_filtered.status_code == 200
+    assert lifecycle_filtered.json()["collections_total"] == 0
+    assert lifecycle_filtered.json()["items_total"] == 2
+    assert all(item["collection"] is None for item in lifecycle_filtered.json()["items"])

@@ -1607,6 +1607,19 @@
       <trans-unit id="shareRegenerateError" datatype="html"><source>Could not create a new share link. Reload and try again.</source><target state="final">Не удалось создать новую ссылку. Обновите страницу и повторите попытку.</target></trans-unit>
       <trans-unit id="collectionLiveShareWarning" datatype="html"><source> Active items in this collection are shared, including new items added later. Private photos, prices, seller data, and notes remain private. </source><target state="final"> По ссылке доступны активные модели в этой коллекции, включая добавленные позже. Личные фотографии, цены, данные продавца и заметки остаются приватными. </target></trans-unit>
       <trans-unit id="sharedCollectionEmpty" datatype="html"><source>No active items</source><target state="final">Нет активных моделей</target></trans-unit>
+      <trans-unit id="publicProfileCollectionEyebrow" datatype="html"><source> Public shelves </source><target state="final"> Публичные витрины </target></trans-unit>
+      <trans-unit id="publicCollections" datatype="html"><source>Public collections</source><target state="final">Публичные коллекции</target></trans-unit>
+      <trans-unit id="publicCollectionsCount" datatype="html"><source>public collections</source><target state="final">публичных коллекций</target></trans-unit>
+      <trans-unit id="noPublicCollectionsYet" datatype="html"><source>No public collections yet</source><target state="final">Публичных коллекций пока нет</target></trans-unit>
+      <trans-unit id="noPublicCollectionsBody" datatype="html"><source> This collector has not published any collections. </source><target state="final"> Этот коллекционер пока не опубликовал ни одной коллекции. </target></trans-unit>
+      <trans-unit id="viewCollection" datatype="html"><source>View collection</source><target state="final">Открыть коллекцию</target></trans-unit>
+      <trans-unit id="publicCollectionPages" datatype="html"><source>Public collection pages</source><target state="final">Страницы публичных коллекций</target></trans-unit>
+      <trans-unit id="publicProfileItemsEyebrow" datatype="html"><source> Selected for public view </source><target state="final"> Выбрано для публичного просмотра </target></trans-unit>
+      <trans-unit id="publicItems" datatype="html"><source>Public items</source><target state="final">Публичные модели</target></trans-unit>
+      <trans-unit id="noPublicItemsYet" datatype="html"><source>No public items yet</source><target state="final">Публичных моделей пока нет</target></trans-unit>
+      <trans-unit id="noPublicItemsBody" datatype="html"><source>This collector has not published any items.</source><target state="final">Этот коллекционер пока не опубликовал ни одной модели.</target></trans-unit>
+      <trans-unit id="viewItem" datatype="html"><source>View item</source><target state="final">Открыть модель</target></trans-unit>
+      <trans-unit id="publicItemPages" datatype="html"><source>Public item pages</source><target state="final">Страницы публичных моделей</target></trans-unit>
     </body>
   </file>
 </xliff>

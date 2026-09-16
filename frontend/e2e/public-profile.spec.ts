@@ -71,6 +71,9 @@ test('owner explicitly creates and edits a stable public identity', async ({ pag
 
 test('anonymous RU route exposes public identity only and remains phone-safe', async ({ page }) => {
   await mockAnonymousSession(page);
+  await page.route('**/api/v1/public-profiles/collector-43/content*', (route) =>
+    route.fulfill(json(publicContent)),
+  );
   await page.route('**/api/v1/public-profiles/collector-43', (route) =>
     route.fulfill(
       json({
@@ -84,17 +87,102 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
       }),
     ),
   );
+  await page.route(
+    '**/api/v1/public-profiles/collector-43/collections/public-numbered-models**',
+    (route) =>
+      route.fulfill(
+        json({
+          slug: 'public-numbered-models',
+          name: 'Public Numbered Models',
+          description: 'Only explicitly public models.',
+          owner: { handle: profile.handle, display_name: profile.display_name },
+          items: [publicItem],
+          page: 1,
+          page_size: 24,
+          total: 1,
+        }),
+      ),
+  );
+  await page.route(
+    `**/api/v1/public-profiles/collector-43/items/${publicItem.public_id}`,
+    (route) =>
+      route.fulfill(
+        json({
+          ...publicItem,
+          owner: { handle: profile.handle, display_name: profile.display_name },
+        }),
+      ),
+  );
 
   await page.goto(`${russianOrigin}/u/collector-43`);
   await expect(page.getByRole('heading', { name: profile.display_name })).toBeVisible();
   await expect(page.getByText('Профиль коллекционера')).toBeVisible();
   await expect(page.getByText('@collector-43')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Интересы в коллекционировании' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Публичные коллекции' })).toBeVisible();
+  await expect(page.getByText('Public Numbered Models')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Публичные модели' })).toBeVisible();
+  await expect(page.getByText('Standalone public model')).toBeVisible();
   await expect(page.getByText('private-owner@example.com')).toHaveCount(0);
   await expect(page.getByText('Secret model')).toHaveCount(0);
+  await expect(page.getByText('Share-only private shelf')).toHaveCount(0);
   await expectNoOverflow(page);
   await expectNoSeriousAxeViolations(page);
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expectNoOverflow(page);
+  }
+
+  await page.getByRole('link', { name: /Public Numbered Models/u }).click();
+  await expect(page.getByRole('heading', { name: 'Public Numbered Models' })).toBeVisible();
+  await page.goto(`${russianOrigin}/u/collector-43`);
+  await page.getByRole('link', { name: /Standalone public model/u }).click();
+  await expect(page.getByRole('heading', { name: 'Standalone public model' })).toBeVisible();
+  await expect(page.getByText('Private parent shelf')).toHaveCount(0);
 });
+
+const publicItem = {
+  public_id: '30000000-0000-4000-8000-000000000041',
+  name: 'Standalone public model',
+  description: null,
+  vehicle_type: null,
+  prototype_brand: 'Москвич',
+  prototype_model: '408',
+  model_manufacturer: 'Тантал',
+  model_number: 'A1',
+  article_number: null,
+  series: 'Numbered',
+  scale: '1:43',
+  colour: null,
+  colour_hex: null,
+  production_date: null,
+  condition: null,
+  catalogue: null,
+  collection: null,
+};
+
+const publicContent = {
+  collections: [
+    {
+      slug: 'public-numbered-models',
+      name: 'Public Numbered Models',
+      description: 'Only explicitly public models.',
+      public_item_count: 1,
+      hero_image: null,
+    },
+  ],
+  collections_page: 1,
+  collections_page_size: 6,
+  collections_total: 1,
+  items: [publicItem],
+  items_page: 1,
+  items_page_size: 12,
+  items_total: 1,
+};
 
 async function mockAuthenticatedSession(page: Page): Promise<void> {
   await page

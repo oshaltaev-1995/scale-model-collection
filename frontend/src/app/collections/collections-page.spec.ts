@@ -125,6 +125,7 @@ interface PageHarness {
   cancelCollectionEdit(): void;
   categoryNameLabel(name: string): string;
   characteristicNameLabel(name: string): string;
+  setCollectionVisibility(visibility: 'private' | 'public'): void;
 }
 
 describe('CollectionsPage collection management', () => {
@@ -144,6 +145,9 @@ describe('CollectionsPage collection management', () => {
     archiveCollection: ReturnType<typeof vi.fn>;
     restoreCollection: ReturnType<typeof vi.fn>;
     deleteCollection: ReturnType<typeof vi.fn>;
+    getOwnPublicProfile: ReturnType<typeof vi.fn>;
+    getCollectionVisibility: ReturnType<typeof vi.fn>;
+    setCollectionVisibility: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -170,6 +174,35 @@ describe('CollectionsPage collection management', () => {
       archiveCollection: vi.fn(() => of(rows[1])),
       restoreCollection: vi.fn(() => of(rows[1])),
       deleteCollection: vi.fn(() => of(undefined)),
+      getOwnPublicProfile: vi.fn(() =>
+        of({
+          handle: 'owner-43',
+          display_name: 'Owner 43',
+          bio: null,
+          location: null,
+          interests: [],
+          links: [],
+          joined_at: timestamps.created_at,
+          status: 'active',
+          updated_at: timestamps.updated_at,
+        }),
+      ),
+      getCollectionVisibility: vi.fn(() =>
+        of({
+          visibility: 'private',
+          effectively_public: false,
+          reason: 'resource_private',
+          updated_at: timestamps.updated_at,
+        }),
+      ),
+      setCollectionVisibility: vi.fn(() =>
+        of({
+          visibility: 'public',
+          effectively_public: true,
+          reason: 'public_eligible',
+          updated_at: '2026-09-18T11:00:00Z',
+        }),
+      ),
     };
     await TestBed.configureTestingModule({
       imports: [CollectionsPage],
@@ -212,6 +245,22 @@ describe('CollectionsPage collection management', () => {
     fixture.detectChanges();
     expect(page.selectedId()).toBe('second');
     expect(page.defaultInvariantViolation()).toBe(false);
+  });
+
+  it('changes visibility stale-safely and exposes a public preview only when effective', () => {
+    page.toggleSettings();
+    fixture.detectChanges();
+    page.setCollectionVisibility('public');
+    fixture.detectChanges();
+    expect(api.setCollectionVisibility).toHaveBeenCalledWith(
+      'default',
+      'public',
+      timestamps.updated_at,
+    );
+    const preview = fixture.nativeElement.querySelector(
+      'a[href="/u/owner-43/collections/my-collection"]',
+    );
+    expect(preview?.textContent).toContain('View public page');
   });
 
   it('creates with an optional description, blocks duplicates, resets on success, and clears pending on error', () => {

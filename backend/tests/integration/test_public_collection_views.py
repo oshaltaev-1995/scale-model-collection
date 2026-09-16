@@ -1,0 +1,418 @@
+"""P4.3 privacy-safe anonymous Collection and Item projection acceptance tests."""
+
+from collections.abc import AsyncIterator
+from datetime import timedelta
+from uuid import UUID
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import select, text
+from tests.destructive_safety import isolated_database_url
+from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.test_private_media import MemoryStorage
+
+from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.factory import create_app
+from scale_model_collection.models import (
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
+    Collection,
+    CollectionItem,
+    Media,
+    PublicProfile,
+    PublicProfileStatus,
+    User,
+    UserStatus,
+)
+from scale_model_collection.security import utcnow
+
+ORIGIN = "http://testserver"
+
+
+@pytest.fixture
+async def public_views_context() -> AsyncIterator[
+    tuple[AsyncClient, Database, Settings, MemoryStorage]
+]:
+    database_url = isolated_database_url()
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(database_url),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+    )
+    database = Database(database_url)
+    async with database.engine.begin() as connection:
+        await connection.execute(text("TRUNCATE users RESTART IDENTITY CASCADE"))
+        await connection.execute(text("TRUNCATE catalogue_manufacturers RESTART IDENTITY CASCADE"))
+    storage = MemoryStorage()
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
+        yield client, database, settings, storage
+    await database.dispose()
+
+
+async def _profile_and_default_collection(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    *,
+    email: str,
+    handle: str,
+) -> tuple[dict[str, str], dict[str, object]]:
+    headers = await _register_verify_login(client, database, settings, email=email)
+    created = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "handle": handle,
+            "display_name": f"Collector {handle}",
+            "interests": [],
+            "links": [],
+        },
+    )
+    assert created.status_code == 201, created.text
+    collection = (await client.get("/api/v1/collections")).json()[0]
+    return headers, collection
+
+
+async def _set_visibility(
+    client: AsyncClient, headers: dict[str, str], path: str, visibility: str = "public"
+) -> None:
+    current = await client.get(path)
+    assert current.status_code == 200
+    response = await client.put(
+        path,
+        headers=headers,
+        json={"visibility": visibility, "expected_updated_at": current.json()["updated_at"]},
+    )
+    assert response.status_code == 200, response.text
+
+
+async def _create_item(
+    client: AsyncClient,
+    headers: dict[str, str],
+    collection_id: str,
+    *,
+    name: str,
+    private_notes: str = "PRIVATE NOTE",
+) -> dict[str, object]:
+    response = await client.post(
+        f"/api/v1/collections/{collection_id}/items",
+        headers=headers,
+        json={
+            "name": name,
+            "description": f"Public description for {name}",
+            "private_notes": private_notes,
+            "prototype_brand": "Москвич",
+            "prototype_model": "408",
+            "model_manufacturer": "Тантал",
+            "model_number": "A1",
+            "article_number": "С-СО-51Д",
+            "series": "Numbered",
+            "scale": "1:43",
+            "colour": "Red",
+            "colour_hex": "#AA0000",
+            "condition": "excellent",
+        },
+    )
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+@pytest.mark.integration
+async def test_public_collection_and_item_allowlists_enforce_independent_visibility_and_parent_hiding(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, public_collection = await _profile_and_default_collection(
+        client, database, settings, email="public-owner@example.com", handle="public-owner"
+    )
+    private_collection_response = await client.post(
+        "/api/v1/collections",
+        headers=headers,
+        json={"name": "Private shelf", "description": "SECRET SHELF"},
+    )
+    private_collection = private_collection_response.json()
+    public_item = await _create_item(
+        client, headers, str(public_collection["id"]), name="Alpha model"
+    )
+    acquisition = await client.put(
+        f"/api/v1/items/{public_item['id']}/acquisition",
+        headers=headers,
+        json={
+            "acquisition_type": "purchase",
+            "seller_name": "SECRET SELLER",
+            "source": "SECRET SOURCE",
+            "price": "999.9900",
+            "currency": "EUR",
+            "notes": "SECRET ACQUISITION NOTE",
+        },
+    )
+    assert acquisition.status_code == 200
+    private_item = await _create_item(
+        client, headers, str(public_collection["id"]), name="Hidden model"
+    )
+    standalone_item = await _create_item(
+        client, headers, str(private_collection["id"]), name="Standalone model"
+    )
+    await _set_visibility(client, headers, f"/api/v1/privacy/collections/{public_collection['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{public_item['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{standalone_item['id']}")
+
+    collection_url = f"/api/v1/public-profiles/public-owner/collections/{public_collection['slug']}"
+    response = await client.get(collection_url)
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert set(payload) == {
+        "slug",
+        "name",
+        "description",
+        "owner",
+        "items",
+        "page",
+        "page_size",
+        "total",
+    }
+    assert payload["total"] == 1
+    assert [item["name"] for item in payload["items"]] == ["Alpha model"]
+    assert set(payload["owner"]) == {"handle", "display_name"}
+    public_item_payload = payload["items"][0]
+    assert set(public_item_payload) == {
+        "public_id",
+        "name",
+        "description",
+        "vehicle_type",
+        "prototype_brand",
+        "prototype_model",
+        "model_manufacturer",
+        "model_number",
+        "article_number",
+        "series",
+        "scale",
+        "colour",
+        "colour_hex",
+        "production_date",
+        "condition",
+        "catalogue",
+    }
+    forbidden = (
+        "PRIVATE NOTE",
+        "SECRET SELLER",
+        "SECRET SOURCE",
+        "SECRET ACQUISITION NOTE",
+        "999.9900",
+        "Hidden model",
+        "private_notes",
+        "collection_id",
+        "owner_user_id",
+        "seller",
+        "valuation",
+        "purchase",
+        "primary_thumbnail_url",
+    )
+    assert all(value not in response.text for value in forbidden)
+
+    standalone = await client.get(
+        f"/api/v1/public-profiles/public-owner/items/{standalone_item['id']}"
+    )
+    assert standalone.status_code == 200
+    assert standalone.json()["collection"] is None
+    assert "Private shelf" not in standalone.text
+    assert "SECRET SHELF" not in standalone.text
+    assert (
+        await client.get(f"/api/v1/public-profiles/public-owner/items/{private_item['id']}")
+    ).status_code == 404
+    assert (
+        await client.get(
+            f"/api/v1/public-profiles/public-owner/collections/{private_collection['slug']}"
+        )
+    ).status_code == 404
+
+
+@pytest.mark.integration
+async def test_public_routes_fail_closed_for_identity_lifecycle_and_cross_owner_guesses(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, collection = await _profile_and_default_collection(
+        client, database, settings, email="lifecycle-owner@example.com", handle="lifecycle-owner"
+    )
+    item = await _create_item(client, headers, str(collection["id"]), name="Lifecycle model")
+    await _set_visibility(client, headers, f"/api/v1/privacy/collections/{collection['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}")
+    collection_url = f"/api/v1/public-profiles/lifecycle-owner/collections/{collection['slug']}"
+    item_url = f"/api/v1/public-profiles/lifecycle-owner/items/{item['id']}"
+    assert (await client.get(collection_url)).status_code == 200
+    assert (await client.get(item_url)).status_code == 200
+    assert (
+        await client.get("/api/v1/public-profiles/lifecycle-owner/items/not-a-uuid")
+    ).status_code == 404
+    assert (
+        await client.get(f"/api/v1/public-profiles/wrong-owner/items/{item['id']}")
+    ).status_code == 404
+
+    profile = await client.get("/api/v1/public-profile")
+    deactivated = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={"expected_updated_at": profile.json()["updated_at"], "active": False},
+    )
+    assert deactivated.status_code == 200
+    assert (await client.get(collection_url)).status_code == 404
+    assert (await client.get(item_url)).status_code == 404
+    reactivated = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={"expected_updated_at": deactivated.json()["updated_at"], "active": True},
+    )
+    assert reactivated.status_code == 200
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(
+            select(User).where(User.email == "lifecycle-owner@example.com")
+        )
+        assert owner is not None
+        owner.status = UserStatus.DISABLED
+    assert (await client.get(collection_url)).status_code == 404
+    assert (await client.get(item_url)).status_code == 404
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(
+            select(User).where(User.email == "lifecycle-owner@example.com")
+        )
+        assert owner is not None
+        owner.status = UserStatus.ACTIVE
+    assert (await client.get(collection_url)).status_code == 200
+    assert (await client.get(item_url)).status_code == 200
+
+    await _set_visibility(
+        client, headers, f"/api/v1/privacy/collections/{collection['id']}", "private"
+    )
+    assert (await client.get(collection_url)).status_code == 404
+    assert (await client.get(item_url)).status_code == 200
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}", "private")
+    assert (await client.get(item_url)).status_code == 404
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}", "public")
+    async with database.sessions.begin() as session:
+        stored = await session.get(CollectionItem, UUID(str(item["id"])))
+        assert stored is not None
+        stored.lifecycle_status = "sold"
+        stored.archived_at = utcnow()
+    assert (await client.get(item_url)).status_code == 404
+    await _set_visibility(
+        client, headers, f"/api/v1/privacy/collections/{collection['id']}", "public"
+    )
+    async with database.sessions.begin() as session:
+        stored_collection = await session.get(Collection, UUID(str(collection["id"])))
+        assert stored_collection is not None
+        stored_collection.archived_at = utcnow()
+    assert (await client.get(collection_url)).status_code == 404
+    async with database.sessions.begin() as session:
+        stored = await session.get(CollectionItem, UUID(str(item["id"])))
+        assert stored is not None
+        stored.deleted_at = utcnow()
+        stored.purge_after = utcnow() + timedelta(days=30)
+    assert (await client.get(item_url)).status_code == 404
+
+
+@pytest.mark.integration
+async def test_public_item_uses_only_approved_catalogue_media_and_never_private_media(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = public_views_context
+    headers, collection = await _profile_and_default_collection(
+        client, database, settings, email="media-owner@example.com", handle="media-owner"
+    )
+    item = await _create_item(client, headers, str(collection["id"]), name="Illustrated model")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}")
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == "media-owner@example.com"))
+        assert owner is not None
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Catalogue maker")
+        catalogue_item = await service.create_item(manufacturer_id=maker.id, name="Catalogue model")
+        personal_item = await session.get(CollectionItem, UUID(str(item["id"])))
+        assert personal_item is not None
+        personal_item.catalogue_item_id = catalogue_item.id
+        session.add(
+            Media(
+                owner_user_id=owner.id,
+                collection_item_id=personal_item.id,
+                quarantine_storage_key="private/do-not-publish",
+                original_filename="private-owner-photo.jpg",
+                declared_media_type="image/jpeg",
+                upload_expires_at=utcnow() + timedelta(hours=1),
+            )
+        )
+        approved = CatalogueMedia(
+            catalogue_item_id=catalogue_item.id,
+            original_target_catalogue_item_id=catalogue_item.id,
+            submitter_user_id=owner.id,
+            reviewer_user_id=owner.id,
+            quarantine_storage_key="catalogue/quarantine/approved",
+            original_storage_key="catalogue/original/approved",
+            original_filename="prototype.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
+            byte_size=4,
+            width=640,
+            height=400,
+            content_sha256=b"a" * 32,
+            processing_status=CatalogueMediaStatus.APPROVED,
+            media_type="general",
+            content_kind="prototype_illustration",
+            prototype_granularity="base_vehicle",
+            rights_basis="generated",
+            rights_declaration_version="test-v1",
+            rights_declared_at=utcnow(),
+            rights_confirmed=True,
+            review_fingerprint=b"b" * 32,
+            attribution_required=False,
+            sort_order=0,
+            is_primary=True,
+            upload_expires_at=utcnow() + timedelta(hours=1),
+        )
+        session.add(approved)
+        await session.flush()
+        session.add(
+            CatalogueMediaDerivative(
+                catalogue_media_id=approved.id,
+                kind="thumbnail",
+                storage_key="catalogue-media/approved-thumbnail.webp",
+                media_type="image/webp",
+                byte_size=4,
+                width=320,
+                height=200,
+            )
+        )
+    storage.objects["catalogue-media/approved-thumbnail.webp"] = b"safe"
+
+    response = await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
+    assert response.status_code == 200, response.text
+    image = response.json()["catalogue"]["primary_image"]
+    assert image["content_kind"] == "prototype_illustration"
+    assert image["prototype_granularity"] == "base_vehicle"
+    assert "approved-thumbnail.webp" in image["url"]
+    assert "private-owner-photo" not in response.text
+    assert "private/do-not-publish" not in response.text
+    anonymous_app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(
+        transport=ASGITransport(app=anonymous_app), base_url=ORIGIN
+    ) as anonymous:
+        assert (await anonymous.get(f"/api/v1/items/{item['id']}/media")).status_code == 401
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.handle == "media-owner")
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.INACTIVE
+    assert (
+        await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
+    ).status_code == 404

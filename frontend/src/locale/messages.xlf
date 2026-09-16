@@ -11927,6 +11927,366 @@
           <context context-type="linenumber">401</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="collectionVisibility" datatype="html">
+        <source> Collection visibility </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">188,190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilityLabel" datatype="html">
+        <source>Visibility</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">191,193</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">219,220</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilityPrivate" datatype="html">
+        <source>Private</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">198,199</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">226,227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilityPublic" datatype="html">
+        <source>Public</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">199,200</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">227,228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionVisibilityHelp" datatype="html">
+        <source> Public pages never include private photos, financial details, seller data, or private notes. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewPublicPage" datatype="html">
+        <source>View public page</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">209,211</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">237,239</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilityLoading" datatype="html">
+        <source> Loading visibility… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.html</context>
+          <context context-type="linenumber">213,215</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">241,242</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilityLoadError" datatype="html">
+        <source>Could not load visibility.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">253</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">300</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilitySaved" datatype="html">
+        <source>Visibility saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">279</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">325</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="visibilitySaveError" datatype="html">
+        <source>Could not save visibility. Reload and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">283</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">329</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileRequired" datatype="html">
+        <source>Marked public, but unavailable until you create an active public profile.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">302</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">348</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileInactiveReason" datatype="html">
+        <source>Marked public, but unavailable until your public profile is active.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">304</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">350</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicResourceArchivedReason" datatype="html">
+        <source>Marked public, but archived content is unavailable publicly.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">306</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">352</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicResourceUnavailableReason" datatype="html">
+        <source>Marked public, but currently unavailable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/collections-page.ts</context>
+          <context context-type="linenumber">307</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.ts</context>
+          <context context-type="linenumber">353</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemVisibility" datatype="html">
+        <source>Item visibility</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">217,218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemVisibilityHelp" datatype="html">
+        <source> Public pages use approved Catalogue imagery only. Your private photos, prices, seller data, and notes stay private. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/collections/item-page.html</context>
+          <context context-type="linenumber">230,232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionLoading" datatype="html">
+        <source> Loading public collection… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicContentUnavailable" datatype="html">
+        <source>Public page unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionUnavailable" datatype="html">
+        <source>This public collection is not available</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicContentUnavailableBody" datatype="html">
+        <source> The address may be incorrect, or the content may no longer be public. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionLabel" datatype="html">
+        <source>Public collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectedBy" datatype="html">
+        <source>Collected by</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">53,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicItemsCount" datatype="html">
+        <source>public items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">32,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionEmpty" datatype="html">
+        <source>No public items yet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionEmptyBody" datatype="html">
+        <source> This collection is public, but it has no public items. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">40,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionItems" datatype="html">
+        <source>Public collection items</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noPublicImage" datatype="html">
+        <source>No public image</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="prototypeIllustration" datatype="html">
+        <source>Prototype illustration</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectionPages" datatype="html">
+        <source>Collection pages</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicCollectionLoadError" datatype="html">
+        <source>This public collection could not be loaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="exactPrototype" datatype="html">
+        <source>Exact prototype</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baseVehicle" datatype="html">
+        <source>Base vehicle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="vehicleFamily" datatype="html">
+        <source>Vehicle family</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicItemLoading" datatype="html">
+        <source> Loading public item… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicItemUnavailable" datatype="html">
+        <source>This public item is not available</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicContext" datatype="html">
+        <source>Public context</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicItemLabel" datatype="html">
+        <source>Public item</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">50,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemSeries" datatype="html">
+        <source>Series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="itemColour" datatype="html">
+        <source>Colour</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">98,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicItemLoadError" datatype="html">
+        <source>This public item could not be loaded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

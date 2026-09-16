@@ -402,6 +402,25 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   central policy server-side and use explicit public DTO allowlists.
 - No follower/approved-audience option is stored until such an audience can be enforced.
 
+## 17.3 Public Collection/Item projection security (Platform P4.3)
+
+- Anonymous Collection and Item endpoints call the central P4.2 evaluator and return one neutral
+  404 for nonexistent, private, profile/account-suppressed, archived, deleted, invalid or
+  cross-owner resources.
+- Responses are explicit allowlists, not owner DTOs. Email/user IDs, money, sellers, private notes,
+  personal history, Tags/custom fields, operational metadata and hidden parent membership are not
+  selected or serialized.
+- Public Collection pagination filters/counts public active Items only; hidden inventory size cannot
+  be inferred from a total.
+- Item UUID and Collection slug are route identifiers, never authorization or secret links. No
+  anonymous global enumeration/search endpoint exists.
+- Personal `Media` and grant endpoints remain authenticated owner-only. Public pages may receive
+  only the existing approved shared Catalogue-media projection; non-approved media is excluded by
+  its source-of-truth projector.
+- Public responses are viewer-invariant: an authenticated owner receives no extra fields on the
+  public route. Unsafe visibility mutations remain CSRF/origin protected and stale-safe.
+- P4.3 performs no arbitrary URL fetch and adds no caching that could outlive a visibility change.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

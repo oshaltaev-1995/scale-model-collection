@@ -1,0 +1,119 @@
+<main class="public-item-page">
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@publicItemLoading">
+      Loading public item…
+    </p>
+  } @else if (notFound()) {
+    <section class="state-card ui-surface">
+      <p class="eyebrow ui-eyebrow" i18n="@@publicContentUnavailable">Public page unavailable</p>
+      <h1 i18n="@@publicItemUnavailable">This public item is not available</h1>
+      <p i18n="@@publicContentUnavailableBody">
+        The address may be incorrect, or the content may no longer be public.
+      </p>
+      <a routerLink="/" i18n="@@publicProfileReturnHome">Return to Scale Model Collection</a>
+    </section>
+  } @else if (error()) {
+    <p class="state-card ui-surface error" role="alert">{{ error() }}</p>
+  } @else if (item(); as current) {
+    <nav class="public-nav" aria-label="Public context" i18n-aria-label="@@publicContext">
+      @if (current.collection) {
+        <a [routerLink]="['/u', current.owner.handle, 'collections', current.collection.slug]"
+          >← {{ current.collection.name }}</a
+        >
+      } @else {
+        <a [routerLink]="['/u', current.owner.handle]">← {{ current.owner.display_name }}</a>
+      }
+    </nav>
+    <article class="item-card ui-surface">
+      <div class="image-frame">
+        @if (current.catalogue?.primary_image; as image) {
+          <img [src]="image.url" [alt]="image.alt_text" />
+          @if (image.content_kind === 'prototype_illustration') {
+            <div class="image-labels">
+              <span i18n="@@prototypeIllustration">Prototype illustration</span>
+              @if (granularity(current)) {
+                <span>{{ granularity(current) }}</span>
+              }
+            </div>
+          }
+        } @else {
+          <span
+            class="placeholder"
+            role="img"
+            aria-label="No public image"
+            i18n-aria-label="@@noPublicImage"
+            i18n="@@noPublicImage"
+            >No public image</span
+          >
+        }
+      </div>
+      <div class="item-copy">
+        <p class="eyebrow ui-eyebrow" i18n="@@publicItemLabel">Public item</p>
+        <h1>{{ current.name }}</h1>
+        <p class="owner">
+          <span i18n="@@collectedBy">Collected by</span>
+          <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
+        </p>
+        @if (current.description) {
+          <p class="description">{{ current.description }}</p>
+        }
+        <dl class="facts">
+          @if (current.model_manufacturer) {
+            <div>
+              <dt i18n="@@modelManufacturer">Model manufacturer</dt>
+              <dd>{{ current.model_manufacturer }}</dd>
+            </div>
+          }
+          @if (current.model_number) {
+            <div>
+              <dt i18n="@@modelNumber">Model number</dt>
+              <dd>{{ current.model_number }}</dd>
+            </div>
+          }
+          @if (current.prototype_brand) {
+            <div>
+              <dt i18n="@@prototypeBrand">Prototype brand</dt>
+              <dd>{{ current.prototype_brand }}</dd>
+            </div>
+          }
+          @if (current.prototype_model) {
+            <div>
+              <dt i18n="@@prototypeModel">Prototype model</dt>
+              <dd>{{ current.prototype_model }}</dd>
+            </div>
+          }
+          @if (current.series) {
+            <div>
+              <dt i18n="@@itemSeries">Series</dt>
+              <dd>{{ current.series }}</dd>
+            </div>
+          }
+          @if (current.scale) {
+            <div>
+              <dt i18n="@@itemScale">Scale</dt>
+              <dd>{{ current.scale }}</dd>
+            </div>
+          }
+          @if (current.colour) {
+            <div>
+              <dt i18n="@@itemColour">Colour</dt>
+              <dd>{{ current.colour }}</dd>
+            </div>
+          }
+          @if (current.condition) {
+            <div>
+              <dt i18n="@@itemCondition">Condition</dt>
+              <dd>{{ current.condition }}</dd>
+            </div>
+          }
+        </dl>
+        @if (current.catalogue) {
+          <section class="catalogue" aria-labelledby="public-catalogue-heading">
+            <h2 id="public-catalogue-heading" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+            <p>{{ current.catalogue.manufacturer }} — {{ current.catalogue.name }}</p>
+          </section>
+        }
+      </div>
+    </article>
+  }
+</main>

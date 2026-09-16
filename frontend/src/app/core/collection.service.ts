@@ -3,6 +3,23 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { OwnerPublicProfile } from './public-profile.service';
+
+export type Visibility = 'private' | 'public';
+
+export interface VisibilityState {
+  visibility: Visibility;
+  effectively_public: boolean;
+  reason:
+    | 'resource_private'
+    | 'profile_missing'
+    | 'profile_inactive'
+    | 'account_inactive'
+    | 'resource_archived'
+    | 'resource_deleted'
+    | 'public_eligible';
+  updated_at: string;
+}
 
 export interface CollectionSummary {
   id: string;
@@ -13,6 +30,7 @@ export interface CollectionSummary {
   created_at: string;
   updated_at: string;
   archived_at: string | null;
+  visibility?: 'private' | 'public';
   item_count: number;
   duplicate_count: number;
 }
@@ -51,6 +69,7 @@ export interface CollectionItem {
   name: string;
   lifecycle_status: LifecycleStatus;
   holding_role: HoldingRole;
+  visibility?: 'private' | 'public';
   vehicle_type: string | null;
   prototype_brand: string | null;
   prototype_model: string | null;
@@ -515,6 +534,40 @@ export class CollectionService {
 
   listCollections(): Observable<CollectionSummary[]> {
     return this.http.get<CollectionSummary[]>(`${this.apiBase}/collections`);
+  }
+
+  getOwnPublicProfile(): Observable<OwnerPublicProfile> {
+    return this.http.get<OwnerPublicProfile>(`${this.apiBase}/public-profile`);
+  }
+
+  getCollectionVisibility(collectionId: string): Observable<VisibilityState> {
+    return this.http.get<VisibilityState>(`${this.apiBase}/privacy/collections/${collectionId}`);
+  }
+
+  setCollectionVisibility(
+    collectionId: string,
+    visibility: Visibility,
+    expectedUpdatedAt: string,
+  ): Observable<VisibilityState> {
+    return this.http.put<VisibilityState>(`${this.apiBase}/privacy/collections/${collectionId}`, {
+      visibility,
+      expected_updated_at: expectedUpdatedAt,
+    });
+  }
+
+  getItemVisibility(itemId: string): Observable<VisibilityState> {
+    return this.http.get<VisibilityState>(`${this.apiBase}/privacy/items/${itemId}`);
+  }
+
+  setItemVisibility(
+    itemId: string,
+    visibility: Visibility,
+    expectedUpdatedAt: string,
+  ): Observable<VisibilityState> {
+    return this.http.put<VisibilityState>(`${this.apiBase}/privacy/items/${itemId}`, {
+      visibility,
+      expected_updated_at: expectedUpdatedAt,
+    });
   }
 
   createCollection(name: string, description?: string): Observable<CollectionSummary> {

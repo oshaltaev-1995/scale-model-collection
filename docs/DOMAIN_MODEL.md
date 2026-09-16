@@ -985,6 +985,10 @@ Lock the immutable approved operation, verify it is not already applied, create 
     Collection, while a public Item does not disclose its private parent Collection.
 30. Personal `Media` remains private regardless of resource visibility; approved Catalogue media
     is a separate shared aggregate.
+31. A P4.3 public Collection/Item representation is a dedicated server-side allowlist; it is never
+    an owner aggregate with fields hidden by the frontend.
+32. Public Collection counts include only independently public active Items, and a standalone
+    public Item discloses its parent only when that Collection is independently public.
 
 ## 24. Platform P4.2 visibility
 
@@ -995,10 +999,19 @@ returns a bounded effective-access reason. P4.3 must use that policy and dedicat
 allowlists; it must not serialize owner-private entities. Audience-scoped values and Activity
 visibility are deferred until their enforceable domains exist. See `PLATFORM_P4_2_PRIVACY_MODEL.md`.
 
-## 25. Remaining Domain Decisions
+## 25. Platform P4.3 public read models
 
-P3.2 and P3.3 resolve ingestion/provenance and matching; P3.4 resolves the first bounded collector
-proposal/review path. Public browsing, shared media, field-level authority beyond the allow-list,
-duplicate merge policy, and broader community moderation remain later reviewed Phase 3 packages.
-Provider/topology and public-launch legal/privacy decisions remain in
-`OPEN_QUESTIONS.md` and do not alter these invariants.
+P4.3 adds no canonical entity. `PublicCollectionResponse` and `PublicCollectionItemResponse` are
+ephemeral read models over `PublicProfile`, `Collection`, `CollectionItem`, optional Catalogue
+identity and approved shared Catalogue media. Owner-scoped Collection slug and stable Item UUIDv4
+form route identity with the immutable profile handle; neither identifier grants access. The P4.2
+policy remains authoritative for eligibility and parent/child visibility remains independent.
+Personal money, sellers, history, notes, Tags, custom characteristics and `Media` are outside these
+read models. See `PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md`.
+
+## 26. Remaining Domain Decisions
+
+Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. Later
+Phase 4 packages own share links, profile collection discovery and comprehensive privacy controls;
+later social phases own relationships/activity. These deferred decisions do not alter current
+privacy invariants.

@@ -23,10 +23,13 @@ import {
   ItemSortKey,
   SortDirection,
   TagResponse,
+  Visibility,
+  VisibilityState,
   activeCollectionChoices,
   actualDefaultCollection,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { OwnerPublicProfile } from '../core/public-profile.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
@@ -74,6 +77,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly itemsError = signal('');
   protected readonly status = signal('');
+  protected readonly visibilityState = signal<VisibilityState | null>(null);
+  protected readonly visibilityPending = signal(false);
+  protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
   protected readonly defaultInvariantViolation = signal(false);
   protected readonly showQuickAdd = signal(false);
   protected readonly quickAddPending = signal(false);
@@ -234,6 +240,67 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.api.listDefinitions(id).subscribe((rows) => {
       if (this.selectedId() === id) this.definitions.set(rows);
     });
+  }
+
+  private loadCollectionVisibility(collectionId: string): void {
+    this.visibilityState.set(null);
+    this.api.getCollectionVisibility?.(collectionId).subscribe({
+      next: (state) => this.visibilityState.set(state),
+      error: () => this.error.set($localize`:@@visibilityLoadError:Could not load visibility.`),
+    });
+  }
+
+  protected setCollectionVisibility(visibility: Visibility): void {
+    const selected = this.selected();
+    const current = this.visibilityState();
+    if (
+      !selected ||
+      !current ||
+      !this.api.setCollectionVisibility ||
+      current.visibility === visibility ||
+      this.visibilityPending()
+    )
+      return;
+    this.visibilityPending.set(true);
+    this.error.set('');
+    this.api
+      .setCollectionVisibility(selected.id, visibility, current.updated_at)
+      .pipe(finalize(() => this.visibilityPending.set(false)))
+      .subscribe({
+        next: (state) => {
+          this.visibilityState.set(state);
+          this.collections.update((rows) =>
+            rows.map((row) => (row.id === selected.id ? { ...row, visibility } : row)),
+          );
+          this.status.set($localize`:@@visibilitySaved:Visibility saved.`);
+        },
+        error: () => {
+          this.error.set(
+            $localize`:@@visibilitySaveError:Could not save visibility. Reload and try again.`,
+          );
+          this.loadCollectionVisibility(selected.id);
+        },
+      });
+  }
+
+  protected publicCollectionRoute(): string[] | null {
+    const selected = this.selected();
+    const profile = this.ownProfile();
+    return selected && profile?.status === 'active' && this.visibilityState()?.effectively_public
+      ? ['/u', profile.handle, 'collections', selected.slug]
+      : null;
+  }
+
+  protected visibilityReason(): string {
+    const state = this.visibilityState();
+    if (!state || state.visibility !== 'public' || state.effectively_public) return '';
+    if (state.reason === 'profile_missing')
+      return $localize`:@@publicProfileRequired:Marked public, but unavailable until you create an active public profile.`;
+    if (state.reason === 'profile_inactive')
+      return $localize`:@@publicProfileInactiveReason:Marked public, but unavailable until your public profile is active.`;
+    if (state.reason === 'resource_archived')
+      return $localize`:@@publicResourceArchivedReason:Marked public, but archived content is unavailable publicly.`;
+    return $localize`:@@publicResourceUnavailableReason:Marked public, but currently unavailable.`;
   }
 
   protected chooseSection(
@@ -632,6 +699,15 @@ export class CollectionsPage implements OnInit, OnDestroy {
     }
     this.resetCollectionDraft(this.selected());
     this.showSettings.set(true);
+    this.loadCollectionSharingContext(this.selectedId());
+  }
+
+  private loadCollectionSharingContext(collectionId: string): void {
+    this.loadCollectionVisibility(collectionId);
+    this.api.getOwnPublicProfile?.().subscribe({
+      next: (profile) => this.ownProfile.set(profile),
+      error: () => this.ownProfile.set(null),
+    });
   }
 
   protected cancelCollectionEdit(): void {

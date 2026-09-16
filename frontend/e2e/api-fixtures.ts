@@ -12,6 +12,28 @@ const json = (body: unknown) => ({
 
 /** Current owner-scoped APIs loaded by authenticated shell pages in unrelated mocked scenarios. */
 export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
+  await page.route('**/api/v1/public-profile', (route) =>
+    route.fulfill(
+      json({
+        handle: 'fixture-owner',
+        display_name: 'Fixture Owner',
+        bio: null,
+        status: 'active',
+        created_at: '2026-09-18T10:00:00Z',
+        updated_at: '2026-09-18T10:00:00Z',
+      }),
+    ),
+  );
+  await page.route('**/api/v1/privacy/**', (route) =>
+    route.fulfill(
+      json({
+        visibility: 'private',
+        effectively_public: false,
+        reason: 'resource_private',
+        updated_at: '2026-09-18T10:00:00Z',
+      }),
+    ),
+  );
   await page.route('**/api/v1/tags', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );

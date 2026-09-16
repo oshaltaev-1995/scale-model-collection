@@ -183,6 +183,37 @@
             </button>
           </div>
         </form>
+        <section class="visibility-control" aria-labelledby="collection-visibility-heading">
+          <h3 id="collection-visibility-heading" i18n="@@collectionVisibility">
+            Collection visibility
+          </h3>
+          @if (visibilityState(); as visibility) {
+            <label for="collection-visibility" i18n="@@visibilityLabel">Visibility</label>
+            <select
+              id="collection-visibility"
+              [ngModel]="visibility.visibility"
+              [disabled]="visibilityPending()"
+              (ngModelChange)="setCollectionVisibility($event)"
+            >
+              <option value="private" i18n="@@visibilityPrivate">Private</option>
+              <option value="public" i18n="@@visibilityPublic">Public</option>
+            </select>
+            <p i18n="@@collectionVisibilityHelp">
+              Public pages never include private photos, financial details, seller data, or private
+              notes.
+            </p>
+            @if (visibilityReason()) {
+              <p class="operation-status" role="status">{{ visibilityReason() }}</p>
+            }
+            @if (publicCollectionRoute(); as publicRoute) {
+              <a [routerLink]="publicRoute" i18n="@@viewPublicPage">View public page</a>
+            }
+          } @else {
+            <p class="operation-status" role="status" i18n="@@visibilityLoading">
+              Loading visibility…
+            </p>
+          }
+        </section>
       </div>
       <details class="advanced-settings">
         <summary i18n="@@advancedCollectionSettings">Advanced</summary>

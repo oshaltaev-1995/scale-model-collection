@@ -212,6 +212,37 @@
             </div>
           }
         </dl>
+        @if (!current.deleted_at) {
+          <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
+            <summary id="item-visibility-heading" i18n="@@itemVisibility">Item visibility</summary>
+            @if (visibilityState(); as visibility) {
+              <label for="item-visibility" i18n="@@visibilityLabel">Visibility</label>
+              <select
+                id="item-visibility"
+                [ngModel]="visibility.visibility"
+                [disabled]="visibilityPending()"
+                (ngModelChange)="setItemVisibility($event)"
+              >
+                <option value="private" i18n="@@visibilityPrivate">Private</option>
+                <option value="public" i18n="@@visibilityPublic">Public</option>
+              </select>
+              <p i18n="@@itemVisibilityHelp">
+                Public pages use approved Catalogue imagery only. Your private photos, prices,
+                seller data, and notes stay private.
+              </p>
+              @if (itemVisibilityReason()) {
+                <p class="operation-status" role="status">{{ itemVisibilityReason() }}</p>
+              }
+              @if (publicItemRoute(); as publicRoute) {
+                <a [routerLink]="publicRoute" i18n="@@viewPublicPage">View public page</a>
+              }
+            } @else {
+              <p class="operation-status" role="status" i18n="@@visibilityLoading">
+                Loading visibility…
+              </p>
+            }
+          </details>
+        }
         <section class="catalogue-reference" aria-labelledby="catalogue-reference-title">
           <h2 id="catalogue-reference-title" i18n="@@catalogueReferenceTitle">Catalogue</h2>
           @if (catalogueLoading()) {

@@ -281,6 +281,35 @@ function makeApi(
   acquisition: AcquisitionRecord | null = null,
 ) {
   return {
+    getOwnPublicProfile: vi.fn(() =>
+      of({
+        handle: 'owner-43',
+        display_name: 'Owner 43',
+        bio: null,
+        location: null,
+        interests: [],
+        links: [],
+        joined_at: '2026-09-18T00:00:00Z',
+        status: 'active',
+        updated_at: '2026-09-18T00:00:00Z',
+      }),
+    ),
+    getItemVisibility: vi.fn(() =>
+      of({
+        visibility: 'private',
+        effectively_public: false,
+        reason: 'resource_private',
+        updated_at: '2026-09-18T00:00:00Z',
+      }),
+    ),
+    setItemVisibility: vi.fn(() =>
+      of({
+        visibility: 'public',
+        effectively_public: true,
+        reason: 'public_eligible',
+        updated_at: '2026-09-18T01:00:00Z',
+      }),
+    ),
     getItem: vi.fn(() => of(item)),
     getCatalogueItem: vi.fn(() => of(catalogueReference)),
     getCatalogueItemProvenance: vi.fn(() => of(catalogueProvenance)),
@@ -710,6 +739,20 @@ function history(fixture: ComponentFixture<ItemPage>): HistoryHarness {
 
 describe('ItemPage collector view and edit modes', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('changes Item visibility stale-safely and shows the effective public preview', async () => {
+    const { fixture, api } = await render();
+    const page = fixture.componentInstance as unknown as {
+      loadItemSharingContext(event: Event): void;
+      setItemVisibility(visibility: 'private' | 'public'): void;
+    };
+    page.loadItemSharingContext({ currentTarget: { open: true } } as unknown as Event);
+    page.setItemVisibility('public');
+    fixture.detectChanges();
+    expect(api.setItemVisibility).toHaveBeenCalledWith('item-a', 'public', '2026-09-18T00:00:00Z');
+    const preview = fixture.nativeElement.querySelector('a[href="/u/owner-43/items/item-a"]');
+    expect(preview?.textContent).toContain('View public page');
+  });
 
   it('shows the explicit unlinked Catalogue state without loading global data', async () => {
     const { fixture, api } = await render(baseItem, false, false);

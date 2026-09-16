@@ -39,8 +39,11 @@ import {
   TagSummary,
   TimelineEntry,
   Valuation,
+  Visibility,
+  VisibilityState,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { OwnerPublicProfile } from '../core/public-profile.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
@@ -105,6 +108,9 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly persistedValues = signal<Record<string, unknown>>({});
   protected readonly saved = signal('');
   protected readonly error = signal('');
+  protected readonly visibilityState = signal<VisibilityState | null>(null);
+  protected readonly visibilityPending = signal(false);
+  protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
   protected readonly editorDataLoading = computed(
     () => this.collectionDataLoading() || this.acquisitionLoading() || this.packagingLoading(),
   );
@@ -281,6 +287,77 @@ export class ItemPage implements OnInit, OnDestroy {
         },
         error: () => this.error.set($localize`:@@itemLoadError:Could not load the item.`),
       });
+  }
+
+  protected loadItemSharingContext(event: Event): void {
+    const details = event.currentTarget as HTMLDetailsElement;
+    const current = this.item();
+    if (!details.open || !current || this.visibilityState()) return;
+    this.loadItemVisibility(current.id);
+    this.api.getOwnPublicProfile?.().subscribe({
+      next: (profile) => this.ownProfile.set(profile),
+      error: () => this.ownProfile.set(null),
+    });
+  }
+
+  private loadItemVisibility(itemId: string): void {
+    this.visibilityState.set(null);
+    this.api.getItemVisibility?.(itemId).subscribe({
+      next: (state) => this.visibilityState.set(state),
+      error: () => this.error.set($localize`:@@visibilityLoadError:Could not load visibility.`),
+    });
+  }
+
+  protected setItemVisibility(visibility: Visibility): void {
+    const currentItem = this.item();
+    const current = this.visibilityState();
+    if (
+      !currentItem ||
+      !current ||
+      !this.api.setItemVisibility ||
+      current.visibility === visibility ||
+      this.visibilityPending()
+    )
+      return;
+    this.visibilityPending.set(true);
+    this.error.set('');
+    this.api
+      .setItemVisibility(currentItem.id, visibility, current.updated_at)
+      .pipe(finalize(() => this.visibilityPending.set(false)))
+      .subscribe({
+        next: (state) => {
+          this.visibilityState.set(state);
+          this.item.update((item) => (item ? { ...item, visibility } : item));
+          this.draft.update((item) => (item ? { ...item, visibility } : item));
+          this.saved.set($localize`:@@visibilitySaved:Visibility saved.`);
+        },
+        error: () => {
+          this.error.set(
+            $localize`:@@visibilitySaveError:Could not save visibility. Reload and try again.`,
+          );
+          this.loadItemVisibility(currentItem.id);
+        },
+      });
+  }
+
+  protected publicItemRoute(): string[] | null {
+    const current = this.item();
+    const profile = this.ownProfile();
+    return current && profile?.status === 'active' && this.visibilityState()?.effectively_public
+      ? ['/u', profile.handle, 'items', current.id]
+      : null;
+  }
+
+  protected itemVisibilityReason(): string {
+    const state = this.visibilityState();
+    if (!state || state.visibility !== 'public' || state.effectively_public) return '';
+    if (state.reason === 'profile_missing')
+      return $localize`:@@publicProfileRequired:Marked public, but unavailable until you create an active public profile.`;
+    if (state.reason === 'profile_inactive')
+      return $localize`:@@publicProfileInactiveReason:Marked public, but unavailable until your public profile is active.`;
+    if (state.reason === 'resource_archived' || state.reason === 'resource_deleted')
+      return $localize`:@@publicResourceArchivedReason:Marked public, but archived content is unavailable publicly.`;
+    return $localize`:@@publicResourceUnavailableReason:Marked public, but currently unavailable.`;
   }
 
   private loadCatalogueReference(item: CollectionItem): void {

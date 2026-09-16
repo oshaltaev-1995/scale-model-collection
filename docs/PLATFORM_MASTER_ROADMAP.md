@@ -390,7 +390,7 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.3 — Public collection views. Phase 4 is active; P4.1 and P4.2 are closed.
+**Next execution package:** P4.4 — Shareable links. Phase 4 is active; P4.1–P4.3 are closed.
 
 ## Goal
 
@@ -608,8 +608,8 @@ Phase 3 is complete when:
 
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
-**Status:** **ACTIVE**. P4.1 Public profile identity and P4.2 Privacy model are closed. P4.3 is next;
-no public Collection/Item rendering or social behavior was started by P4.2.
+**Status:** **ACTIVE**. P4.1 Public profile identity, P4.2 Privacy model and P4.3 Public collection
+views are closed. P4.4 is next; token/share-link semantics and later social behavior have not begun.
 
 ## Goal
 
@@ -680,6 +680,15 @@ Public views should exclude by default:
 - private operational metadata.
 
 Public rendering must be based on explicit visibility rules, not accidental frontend hiding.
+
+Status: **CLOSED**. Dedicated anonymous Collection and standalone Item allowlists consume the P4.2
+effective policy at `/u/:handle/collections/:collectionSlug` and `/u/:handle/items/:publicItemId`.
+Public Collection pages count/list only explicitly public active Items; standalone public Items hide
+private parents. Personal Media, money, seller data, notes, arbitrary Tags/custom characteristics
+and operational metadata are structurally absent, while approved shared Catalogue media may appear
+with prototype-illustration semantics. Contextual stale-safe owner controls and preview links are
+included; `/u/:handle` remains identity-only. No migration, token link, profile Collection listing
+or broad privacy center was added. See `PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md`.
 
 ## P4.4 — Shareable links
 

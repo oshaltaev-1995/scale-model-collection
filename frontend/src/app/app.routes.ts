@@ -70,6 +70,18 @@ export const routes: Routes = [
     loadComponent: () => import('./profile/profile-page').then((module) => module.ProfilePage),
   },
   {
+    path: 'u/:handle/collections/:collectionSlug',
+    loadComponent: () =>
+      import('./public-collections/public-collection-page').then(
+        (module) => module.PublicCollectionPage,
+      ),
+  },
+  {
+    path: 'u/:handle/items/:publicItemId',
+    loadComponent: () =>
+      import('./public-collections/public-item-page').then((module) => module.PublicItemPage),
+  },
+  {
     path: 'u/:handle',
     loadComponent: () =>
       import('./profile/public-profile-page').then((module) => module.PublicProfilePage),

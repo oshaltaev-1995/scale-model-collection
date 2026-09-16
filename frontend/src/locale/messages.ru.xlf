@@ -1528,6 +1528,46 @@
       <trans-unit id="publicProfileReturnHome" datatype="html"><source>Return to Scale Model Collection</source><target state="final">Вернуться в «Коллекцию масштабных моделей»</target></trans-unit>
       <trans-unit id="collectorPublicProfile" datatype="html"><source>Collector profile</source><target state="final">Профиль коллекционера</target></trans-unit>
       <trans-unit id="publicProfileJoined" datatype="html"><source>Profile created</source><target state="final">Профиль создан</target></trans-unit>
+      <trans-unit id="baseVehicle" datatype="html"><source>Base vehicle</source><target state="final">Базовый автомобиль</target></trans-unit>
+      <trans-unit id="collectedBy" datatype="html"><source>Collected by</source><target state="final">Коллекционер:</target></trans-unit>
+      <trans-unit id="collectionPages" datatype="html"><source>Collection pages</source><target state="final">Страницы коллекции</target></trans-unit>
+      <trans-unit id="collectionVisibility" datatype="html"><source>Collection visibility</source><target state="final">Видимость коллекции</target></trans-unit>
+      <trans-unit id="collectionVisibilityHelp" datatype="html"><source> Public pages never include private photos, financial details, seller data, or private notes. </source><target state="final"> На публичных страницах никогда не отображаются личные фотографии, финансовые сведения, данные продавца и приватные заметки. </target></trans-unit>
+      <trans-unit id="exactPrototype" datatype="html"><source>Exact prototype</source><target state="final">Точный прототип</target></trans-unit>
+      <trans-unit id="itemColour" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
+      <trans-unit id="itemSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="itemVisibility" datatype="html"><source>Item visibility</source><target state="final">Видимость модели</target></trans-unit>
+      <trans-unit id="itemVisibilityHelp" datatype="html"><source> Public pages use approved Catalogue imagery only. Your private photos, prices, seller data, and notes stay private. </source><target state="final"> На публичных страницах используются только одобренные изображения Каталога. Ваши личные фотографии, цены, данные продавца и заметки остаются приватными. </target></trans-unit>
+      <trans-unit id="noPublicImage" datatype="html"><source>No public image</source><target state="final">Нет публичного изображения</target></trans-unit>
+      <trans-unit id="prototypeIllustration" datatype="html"><source>Prototype illustration</source><target state="final">Иллюстрация прототипа</target></trans-unit>
+      <trans-unit id="publicCollectionEmpty" datatype="html"><source>No public items yet</source><target state="final">Публичных моделей пока нет</target></trans-unit>
+      <trans-unit id="publicCollectionEmptyBody" datatype="html"><source>This collection is public, but it has no public items.</source><target state="final">Эта коллекция публична, но в ней пока нет публичных моделей.</target></trans-unit>
+      <trans-unit id="publicCollectionItems" datatype="html"><source>Public collection items</source><target state="final">Публичные модели коллекции</target></trans-unit>
+      <trans-unit id="publicCollectionLabel" datatype="html"><source>Public collection</source><target state="final">Публичная коллекция</target></trans-unit>
+      <trans-unit id="publicCollectionLoadError" datatype="html"><source>This public collection could not be loaded.</source><target state="final">Не удалось загрузить публичную коллекцию.</target></trans-unit>
+      <trans-unit id="publicCollectionLoading" datatype="html"><source> Loading public collection… </source><target state="final"> Загружаем публичную коллекцию… </target></trans-unit>
+      <trans-unit id="publicCollectionUnavailable" datatype="html"><source>This public collection is not available</source><target state="final">Эта публичная коллекция недоступна</target></trans-unit>
+      <trans-unit id="publicContentUnavailable" datatype="html"><source>Public page unavailable</source><target state="final">Публичная страница недоступна</target></trans-unit>
+      <trans-unit id="publicContentUnavailableBody" datatype="html"><source> The address may be incorrect, or the content may no longer be public. </source><target state="final"> Возможно, адрес указан неверно или содержимое больше не является публичным. </target></trans-unit>
+      <trans-unit id="publicContext" datatype="html"><source>Public context</source><target state="final">Публичный контекст</target></trans-unit>
+      <trans-unit id="publicItemLabel" datatype="html"><source>Public item</source><target state="final">Публичная модель</target></trans-unit>
+      <trans-unit id="publicItemLoadError" datatype="html"><source>This public item could not be loaded.</source><target state="final">Не удалось загрузить публичную модель.</target></trans-unit>
+      <trans-unit id="publicItemLoading" datatype="html"><source>Loading public item…</source><target state="final">Загружаем публичную модель…</target></trans-unit>
+      <trans-unit id="publicItemUnavailable" datatype="html"><source>This public item is not available</source><target state="final">Эта публичная модель недоступна</target></trans-unit>
+      <trans-unit id="publicItemsCount" datatype="html"><source>public items</source><target state="final">публичных моделей</target></trans-unit>
+      <trans-unit id="publicProfileInactiveReason" datatype="html"><source>Marked public, but unavailable until your public profile is active.</source><target state="final">Отмечено как публичное, но страница недоступна, пока публичный профиль не активен.</target></trans-unit>
+      <trans-unit id="publicProfileRequired" datatype="html"><source>Marked public, but unavailable until you create an active public profile.</source><target state="final">Отмечено как публичное, но страница недоступна, пока вы не создадите активный публичный профиль.</target></trans-unit>
+      <trans-unit id="publicResourceArchivedReason" datatype="html"><source>Marked public, but archived content is unavailable publicly.</source><target state="final">Отмечено как публичное, но архивное содержимое недоступно публично.</target></trans-unit>
+      <trans-unit id="publicResourceUnavailableReason" datatype="html"><source>Marked public, but currently unavailable.</source><target state="final">Отмечено как публичное, но сейчас недоступно.</target></trans-unit>
+      <trans-unit id="vehicleFamily" datatype="html"><source>Vehicle family</source><target state="final">Семейство автомобиля</target></trans-unit>
+      <trans-unit id="viewPublicPage" datatype="html"><source>View public page</source><target state="final">Открыть публичную страницу</target></trans-unit>
+      <trans-unit id="visibilityLabel" datatype="html"><source>Visibility</source><target state="final">Видимость</target></trans-unit>
+      <trans-unit id="visibilityLoadError" datatype="html"><source>Could not load visibility.</source><target state="final">Не удалось загрузить настройки видимости.</target></trans-unit>
+      <trans-unit id="visibilityLoading" datatype="html"><source>Loading visibility…</source><target state="final">Загружаем настройки видимости…</target></trans-unit>
+      <trans-unit id="visibilityPrivate" datatype="html"><source>Private</source><target state="final">Приватно</target></trans-unit>
+      <trans-unit id="visibilityPublic" datatype="html"><source>Public</source><target state="final">Публично</target></trans-unit>
+      <trans-unit id="visibilitySaveError" datatype="html"><source>Could not save visibility. Reload and try again.</source><target state="final">Не удалось сохранить видимость. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="visibilitySaved" datatype="html"><source>Visibility saved.</source><target state="final">Видимость сохранена.</target></trans-unit>
     </body>
   </file>
 </xliff>

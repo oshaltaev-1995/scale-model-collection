@@ -471,6 +471,22 @@ read grants remain owner-only; shared Catalogue media remains structurally separ
 adds the stored preferences without exposing another user's identity. See
 `PLATFORM_P4_2_PRIVACY_MODEL.md`.
 
+## 18.3 Public Collection/Item query boundary (Platform P4.3)
+
+Anonymous reads use a dedicated query/API boundary under
+`/api/v1/public-profiles/{handle}/collections/{slug}` and
+`/api/v1/public-profiles/{handle}/items/{uuid}`. It resolves the active public identity, evaluates
+P4.2 policy server-side, selects explicit safe columns and returns bounded DTOs. It never invokes an
+owner API and strips nothing from a private aggregate after serialization. Collection lists filter
+and count only explicit public active Items with deterministic pagination. Standalone Item parent
+projection is conditional on an independently public Collection.
+
+The query boundary may reuse the approved Catalogue primary-media projector. It never queries
+personal `Media`; no approved shared image means a placeholder. Angular exposes direct anonymous
+routes and compact owner controls, but does not add profile discovery (P4.5) or secret/token access
+(P4.4). Visibility changes are read immediately; P4.3 introduces no public cache layer. See
+`PLATFORM_P4_3_PUBLIC_COLLECTION_VIEWS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

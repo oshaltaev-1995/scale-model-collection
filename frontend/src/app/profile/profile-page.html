@@ -1,0 +1,134 @@
+<section class="profile-workspace">
+  <header class="ui-page-header">
+    <div>
+      <p class="eyebrow ui-eyebrow" i18n="@@publicProfileEyebrow">Public identity</p>
+      <h1 i18n="@@publicProfileHeading">Public profile</h1>
+      <p i18n="@@publicProfileIntro">
+        Choose what other collectors can see. Your account email and private collection data are
+        never shown here.
+      </p>
+    </div>
+    @if (profile()?.status === 'active') {
+      <a class="secondary-link" [routerLink]="['/u', profile()?.handle]" i18n="@@viewPublicProfile"
+        >View public profile</a
+      >
+    }
+  </header>
+
+  @if (error()) {
+    <p class="profile-message error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="profile-message success" role="status">{{ notice() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="ui-surface loading" i18n="@@ownerPublicProfileLoading">
+      Loading your public profile…
+    </p>
+  } @else {
+    <form class="profile-form ui-surface" (ngSubmit)="save()">
+      <div class="visibility-row">
+        <div>
+          <strong i18n="@@publicProfileVisibility">Profile visibility</strong>
+          <p>
+            @if (!profile()) {
+              <span i18n="@@publicProfileNotCreated">Not created — nothing is public.</span>
+            } @else if (profile()?.status === 'active') {
+              <span i18n="@@publicProfileActive">Active — visible to anyone with the link.</span>
+            } @else {
+              <span i18n="@@publicProfileInactive">Hidden — your handle remains reserved.</span>
+            }
+          </p>
+        </div>
+        @if (profile()) {
+          <button
+            type="button"
+            class="secondary-action"
+            [disabled]="saving()"
+            (click)="setActive(profile()?.status !== 'active')"
+          >
+            @if (profile()?.status === 'active') {
+              <span i18n="@@hidePublicProfile">Hide profile</span>
+            } @else {
+              <span i18n="@@activatePublicProfile">Make profile visible</span>
+            }
+          </button>
+        }
+      </div>
+
+      <div class="field-grid">
+        <label>
+          <span i18n="@@publicProfileHandle">Public handle</span>
+          <div class="handle-input">
+            <span aria-hidden="true">/u/</span
+            ><input
+              name="handle"
+              [(ngModel)]="handle"
+              [readOnly]="!!profile()"
+              required
+              minlength="3"
+              maxlength="32"
+              pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+              autocomplete="off"
+              aria-describedby="handle-help"
+            />
+          </div>
+          <small id="handle-help" i18n="@@publicProfileHandleHelp"
+            >3–32 lowercase letters, numbers, and single hyphens. It cannot be changed later.</small
+          >
+        </label>
+        <label>
+          <span i18n="@@publicProfileDisplayName">Display name</span>
+          <input name="displayName" [(ngModel)]="displayName" required maxlength="80" />
+        </label>
+        <label class="wide-field">
+          <span i18n="@@publicProfileBio">Short bio</span>
+          <textarea name="bio" [(ngModel)]="bio" maxlength="500" rows="4"></textarea>
+        </label>
+        <label>
+          <span i18n="@@publicProfileLocation">Location</span>
+          <input name="location" [(ngModel)]="location" maxlength="100" />
+          <small i18n="@@publicProfileLocationHelp"
+            >Use only the level of detail you want public.</small
+          >
+        </label>
+        <label>
+          <span i18n="@@publicProfileInterests">Collecting interests</span>
+          <textarea
+            name="interests"
+            [(ngModel)]="interestsText"
+            maxlength="810"
+            rows="4"
+          ></textarea>
+          <small i18n="@@publicProfileInterestsHelp">One interest per line, up to 10.</small>
+        </label>
+        <label class="wide-field">
+          <span i18n="@@publicProfileLinks">Public links</span>
+          <textarea name="links" [(ngModel)]="linksText" maxlength="1300" rows="4"></textarea>
+          <small i18n="@@publicProfileLinksHelp"
+            >One per line: Label | https://example.com. Up to 5 safe public links.</small
+          >
+        </label>
+      </div>
+      <div class="form-actions">
+        <button
+          type="button"
+          class="secondary-action"
+          [disabled]="saving()"
+          (click)="reset()"
+          i18n="@@cancelAction"
+        >
+          Cancel
+        </button>
+        <button type="submit" class="primary-action" [disabled]="saving()">
+          @if (profile()) {
+            <span i18n="@@savePublicProfile">Save profile</span>
+          } @else {
+            <span i18n="@@createPublicProfile">Create public profile</span>
+          }
+        </button>
+      </div>
+    </form>
+  }
+</section>

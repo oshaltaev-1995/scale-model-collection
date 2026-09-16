@@ -13,6 +13,14 @@ export const guestOnlyGuard: CanActivateFn = () => {
     .pipe(map((user) => (user ? router.createUrlTree(['/home']) : true)));
 };
 
+export const authenticatedGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth
+    .ensureInitialized()
+    .pipe(map((user) => (user ? true : router.createUrlTree(['/login']))));
+};
+
 export const catalogueReviewerGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -55,6 +63,16 @@ export const routes: Routes = [
   {
     path: 'account',
     loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),
+  },
+  {
+    path: 'profile',
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./profile/profile-page').then((module) => module.ProfilePage),
+  },
+  {
+    path: 'u/:handle',
+    loadComponent: () =>
+      import('./profile/public-profile-page').then((module) => module.PublicProfilePage),
   },
   {
     path: 'home',

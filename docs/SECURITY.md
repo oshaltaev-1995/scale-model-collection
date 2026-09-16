@@ -368,6 +368,24 @@ Collection-item deletion is archive-first and limited to archived terminal items
 
 These are internal targets, not public SLA promises, and must be re-evaluated before larger commercial launch.
 
+## 17.1 Public profile security (Platform P4.1)
+
+- Public profile creation is explicit opt-in; migration and account creation create no profile.
+- The unauthenticated DTO is an allowlist over `PublicProfile`, never a serialized `User` or owner
+  aggregate. Email, user ID, verification/session state, locale, capabilities, Collections, Items,
+  Wishlist, money and private Media are structurally absent.
+- Missing, inactive, disabled-owner and deleted-owner profiles return the same non-disclosing 404.
+- Owner mutations require the normal authenticated unsafe-request controls, lock the profile and
+  compare `expected_updated_at`; other users have no profile-ID mutation route.
+- Handles are bounded, normalized, globally unique, route-safe and protected by an explicit bounded
+  reserved set. They are immutable and remain reserved during deactivation.
+- Bio/location/interests/link labels are bounded plain text with control-character checks. Explicit
+  links use the existing safe external URL policy and render with defensive `rel` attributes; no
+  URL fetching, embedded HTML, script schemes or avatar hotlinking is introduced.
+- Account disable/soft deletion suppresses the public profile. Private CollectionItem `Media` and
+  Catalogue media cannot be used as a profile avatar; avatar remains deferred pending its own safe
+  public-media aggregate.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

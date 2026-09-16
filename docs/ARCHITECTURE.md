@@ -442,6 +442,20 @@ master-roadmap packages and reconciliation gates.
 Public/commercial launch additionally requires qualified legal/privacy review and final
 provider/topology/geography/domain decisions.
 
+## 18.1 Public identity boundary (Platform P4.1)
+
+Public identity is a separate optional aggregate, not a projection of the private `User` row.
+Authenticated owner endpoints create and mutate `PublicProfile` under the existing session,
+origin/CSRF and audit controls. An unauthenticated exact-handle endpoint returns a dedicated DTO
+allowlisting only handle, display name, bio, coarse location, explicit interests/links and profile
+creation date. It never joins to or serializes private Collection Core resources.
+
+The global normalized handle is immutable in P4.1. A profile-level active/inactive state provides
+reversible publication without implementing P4.2's generic visibility model. The Angular routes are
+`/profile` for owner management and `/u/:handle` for public identity. Avatar is deferred until a
+dedicated public-profile media/quarantine/derivative path exists; private `Media` and shared
+`CatalogueMedia` remain separate sources of truth. See `PLATFORM_P4_1_PUBLIC_PROFILE_IDENTITY.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -78,6 +78,13 @@
           >
         }
         <a
+          routerLink="/profile"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@navPublicProfile"
+          >Public profile</a
+        >
+        <a
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
@@ -231,6 +238,14 @@
               >Duplicate review</a
             >
           }
+          <a
+            routerLink="/profile"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            i18n="@@navPublicProfile"
+            >Public profile</a
+          >
           <a
             routerLink="/account"
             routerLinkActive="active"

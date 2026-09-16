@@ -28,6 +28,8 @@ from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
 from scale_model_collection.api.media import router as media_router
+from scale_model_collection.api.public_profiles import owner_router as public_profile_owner_router
+from scale_model_collection.api.public_profiles import public_router as public_profile_public_router
 from scale_model_collection.api.tags import router as tags_router
 from scale_model_collection.api.transfers import router as transfers_router
 from scale_model_collection.api.wishlist import router as wishlist_router
@@ -100,6 +102,8 @@ def create_app(
     app.include_router(collections_router)
     app.include_router(history_router)
     app.include_router(media_router)
+    app.include_router(public_profile_owner_router)
+    app.include_router(public_profile_public_router)
     app.include_router(tags_router)
     app.include_router(wishlist_router)
     app.include_router(transfers_router)

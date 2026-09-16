@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: calc(100vw - 1.5rem);
+}
+
+.public-profile-page {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 8rem);
+  padding: clamp(1rem, 5vw, 4rem);
+}
+
+.profile-card {
+  width: min(100%, 48rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-identity > div:last-child {
+  min-width: 0;
+}
+
+.profile-initial {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(4.5rem, 12vw, 6.5rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--smc-private-border);
+  border-radius: 50%;
+  background: var(--smc-private-surface);
+  color: var(--smc-walnut);
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 6vw, 3.3rem);
+  line-height: 1.05;
+}
+
+.handle {
+  margin: 0.45rem 0 0;
+  color: var(--smc-muted);
+}
+
+.bio {
+  margin: 1.75rem 0;
+  white-space: pre-line;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--smc-border);
+}
+
+.profile-details div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.profile-details dt {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profile-details dd {
+  margin: 0;
+}
+
+.profile-section {
+  margin-top: 1.5rem;
+}
+
+.profile-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.interest-list,
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.interest-list li {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface-subtle);
+}
+
+.link-list a {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.not-found,
+.error {
+  text-align: center;
+}
+
+@media (max-width: 34rem) {
+  .profile-identity {
+    align-items: flex-start;
+  }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+}

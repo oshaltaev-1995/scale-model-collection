@@ -1,0 +1,173 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, Page, test } from '@playwright/test';
+
+import { englishOrigin, russianOrigin } from './environment';
+
+const profile = {
+  handle: 'collector-43',
+  display_name: 'Коллекционер 43',
+  bio: 'Scale models, carefully documented.',
+  location: 'Helsinki, Finland',
+  interests: ['Soviet models', 'Автобусы'],
+  links: [{ label: 'Reference', url: 'https://example.com/collector' }],
+  joined_at: '2026-09-16T10:00:00Z',
+  status: 'active',
+  updated_at: '2026-09-16T10:00:00Z',
+};
+
+test('owner explicitly creates and edits a stable public identity', async ({ page }) => {
+  await mockAuthenticatedSession(page);
+  let stored: typeof profile | null = null;
+  let mutations = 0;
+  await page.route('**/api/v1/public-profile', async (route) => {
+    const method = route.request().method();
+    if (method === 'GET') {
+      await route.fulfill(
+        stored
+          ? json(stored)
+          : {
+              status: 404,
+              contentType: 'application/json',
+              body: error('PUBLIC_PROFILE_NOT_FOUND'),
+            },
+      );
+      return;
+    }
+    mutations += 1;
+    const body = route.request().postDataJSON() as Record<string, unknown>;
+    stored = {
+      ...profile,
+      ...body,
+      status: body['active'] === false ? 'inactive' : 'active',
+      updated_at: `2026-09-16T10:0${mutations}:00Z`,
+    };
+    await route.fulfill(json(stored, method === 'POST' ? 201 : 200));
+  });
+
+  await page.goto(`${englishOrigin}/profile`);
+  await expect(page.getByText('Not created — nothing is public.')).toBeVisible();
+  await page.getByLabel('Public handle').fill('collector-43');
+  await page.getByLabel('Display name').fill('Коллекционер 43');
+  await page.getByLabel('Short bio').fill(profile.bio);
+  await page.getByLabel('Location').fill(profile.location);
+  await page.getByLabel('Collecting interests').fill('Soviet models\nАвтобусы');
+  await page.getByLabel('Public links').fill('Reference | https://example.com/collector');
+  await page.getByRole('button', { name: 'Create public profile' }).click();
+  await expect(page.getByText('Your public profile was saved.')).toBeVisible();
+  await expect(page.getByLabel('Public handle')).toHaveAttribute('readonly', '');
+  await page.getByLabel('Short bio').fill('An edited public biography.');
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  await expect.poll(() => mutations).toBe(2);
+  for (const viewport of [
+    { width: 360, height: 800 },
+    { width: 768, height: 900 },
+    { width: 1280, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expectNoOverflow(page);
+  }
+  await expectNoSeriousAxeViolations(page);
+});
+
+test('anonymous RU route exposes public identity only and remains phone-safe', async ({ page }) => {
+  await mockAnonymousSession(page);
+  await page.route('**/api/v1/public-profiles/collector-43', (route) =>
+    route.fulfill(
+      json({
+        handle: profile.handle,
+        display_name: profile.display_name,
+        bio: profile.bio,
+        location: profile.location,
+        interests: profile.interests,
+        links: profile.links,
+        joined_at: profile.joined_at,
+      }),
+    ),
+  );
+
+  await page.goto(`${russianOrigin}/u/collector-43`);
+  await expect(page.getByRole('heading', { name: profile.display_name })).toBeVisible();
+  await expect(page.getByText('Профиль коллекционера')).toBeVisible();
+  await expect(page.getByText('@collector-43')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Интересы в коллекционировании' })).toBeVisible();
+  await expect(page.getByText('private-owner@example.com')).toHaveCount(0);
+  await expect(page.getByText('Secret model')).toHaveCount(0);
+  await expectNoOverflow(page);
+  await expectNoSeriousAxeViolations(page);
+});
+
+async function mockAuthenticatedSession(page: Page): Promise<void> {
+  await page
+    .context()
+    .addCookies([{ name: 'XSRF-TOKEN', value: 'profile-csrf', url: englishOrigin }]);
+  await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill(
+      json({
+        id: '10000000-0000-4000-8000-000000000041',
+        email: 'private-owner@example.com',
+        preferred_locale: 'en',
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: '20000000-0000-4000-8000-000000000041',
+        default_collection_name: 'Private collection',
+        is_catalogue_reviewer: false,
+      }),
+    ),
+  );
+}
+
+async function mockAnonymousSession(page: Page): Promise<void> {
+  await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: error('AUTH_SESSION_EXPIRED'),
+    }),
+  );
+}
+
+function json(body: unknown, status = 200) {
+  return { status, contentType: 'application/json', body: JSON.stringify(body) };
+}
+
+function error(code: string): string {
+  return JSON.stringify({ detail: { code } });
+}
+
+async function expectNoOverflow(page: Page): Promise<void> {
+  const dimensions = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('*')]
+      .filter(
+        (element) =>
+          element.getBoundingClientRect().right > document.documentElement.clientWidth + 1,
+      )
+      .slice(0, 5)
+      .map((element) => ({
+        className: element.className,
+        right: element.getBoundingClientRect().right,
+        tag: element.tagName,
+        text: element.textContent?.trim().slice(0, 80),
+      })),
+  }));
+  expect(dimensions.scrollWidth, JSON.stringify(dimensions.offenders)).toBeLessThanOrEqual(
+    dimensions.clientWidth + 1,
+  );
+}
+
+async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    result.violations
+      .filter((violation) => violation.impact === 'serious' || violation.impact === 'critical')
+      .map((violation) => ({
+        id: violation.id,
+        targets: violation.nodes.map((node) => node.target),
+      })),
+  ).toEqual([]);
+}

@@ -1480,6 +1480,54 @@
       <trans-unit id="catalogueOriginOperator" datatype="html"><source>Operator curation</source><target>Редакторская проверка</target></trans-unit>
       <trans-unit id="catalogueOriginDerived" datatype="html"><source>Derived from existing source</source><target>Получено из существующего источника</target></trans-unit>
       <trans-unit id="catalogueOriginOther" datatype="html"><source>Other reviewed source</source><target>Другой проверенный источник</target></trans-unit>
+      <trans-unit id="navPublicProfile" datatype="html"><source>Public profile</source><target state="final">Публичный профиль</target></trans-unit>
+      <trans-unit id="publicProfileHeading" datatype="html"><source>Public profile</source><target state="final">Публичный профиль</target></trans-unit>
+      <trans-unit id="accountPublicProfileHelp" datatype="html"><source>Create an optional public identity without exposing your account email or private collection.</source><target state="final">Создайте необязательный публичный профиль, не раскрывая адрес почты аккаунта или личную коллекцию.</target></trans-unit>
+      <trans-unit id="managePublicProfile" datatype="html"><source>Manage public profile</source><target state="final">Настроить публичный профиль</target></trans-unit>
+      <trans-unit id="publicProfileErrorHandleInvalid" datatype="html"><source>Use 3–32 lowercase letters, numbers, or single hyphens for the public handle.</source><target state="final">Используйте для публичного имени 3–32 строчные латинские буквы, цифры или одиночные дефисы.</target></trans-unit>
+      <trans-unit id="publicProfileErrorHandleReserved" datatype="html"><source>This public handle is reserved. Choose another one.</source><target state="final">Это публичное имя зарезервировано. Выберите другое.</target></trans-unit>
+      <trans-unit id="publicProfileErrorHandleTaken" datatype="html"><source>This public handle is already in use.</source><target state="final">Это публичное имя уже занято.</target></trans-unit>
+      <trans-unit id="publicProfileErrorAlreadyExists" datatype="html"><source>Your account already has a public profile. Reload it to continue.</source><target state="final">У вашего аккаунта уже есть публичный профиль. Обновите страницу, чтобы продолжить.</target></trans-unit>
+      <trans-unit id="publicProfileErrorStale" datatype="html"><source>Your public profile changed in another session. Reload it and try again.</source><target state="final">Ваш публичный профиль изменился в другом сеансе. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="publicProfileErrorLinkInvalid" datatype="html"><source>Use a safe public HTTP or HTTPS link.</source><target state="final">Используйте безопасную публичную ссылку HTTP или HTTPS.</target></trans-unit>
+      <trans-unit id="publicProfileErrorLinksInvalid" datatype="html"><source>Check the public link labels and use safe HTTP or HTTPS URLs.</source><target state="final">Проверьте названия публичных ссылок и используйте безопасные адреса HTTP или HTTPS.</target></trans-unit>
+      <trans-unit id="publicProfileErrorNotFound" datatype="html"><source>This public profile is unavailable.</source><target state="final">Этот публичный профиль недоступен.</target></trans-unit>
+      <trans-unit id="publicProfileErrorInvalid" datatype="html"><source>Check the public profile fields and try again.</source><target state="final">Проверьте поля публичного профиля и повторите попытку.</target></trans-unit>
+      <trans-unit id="publicProfileErrorUnavailable" datatype="html"><source>We could not complete the public profile action. Try again.</source><target state="final">Не удалось выполнить действие с публичным профилем. Повторите попытку.</target></trans-unit>
+      <trans-unit id="publicProfileEyebrow" datatype="html"><source>Public identity</source><target state="final">Публичная идентичность</target></trans-unit>
+      <trans-unit id="publicProfileIntro" datatype="html"><source> Choose what other collectors can see. Your account email and private collection data are never shown here. </source><target state="final"> Выберите, что смогут видеть другие коллекционеры. Здесь никогда не показываются почта аккаунта и данные личной коллекции. </target></trans-unit>
+      <trans-unit id="viewPublicProfile" datatype="html"><source>View public profile</source><target state="final">Посмотреть публичный профиль</target></trans-unit>
+      <trans-unit id="ownerPublicProfileLoading" datatype="html"><source>Loading your public profile…</source><target state="final">Загружаем ваш публичный профиль…</target></trans-unit>
+      <trans-unit id="publicProfileLoading" datatype="html"><source>Loading public profile…</source><target state="final">Загружаем публичный профиль…</target></trans-unit>
+      <trans-unit id="publicProfileVisibility" datatype="html"><source>Profile visibility</source><target state="final">Видимость профиля</target></trans-unit>
+      <trans-unit id="publicProfileNotCreated" datatype="html"><source>Not created — nothing is public.</source><target state="final">Не создан — ничего не опубликовано.</target></trans-unit>
+      <trans-unit id="publicProfileActive" datatype="html"><source>Active — visible to anyone with the link.</source><target state="final">Активен — виден всем, у кого есть ссылка.</target></trans-unit>
+      <trans-unit id="publicProfileInactive" datatype="html"><source>Hidden — your handle remains reserved.</source><target state="final">Скрыт — публичное имя остаётся за вами.</target></trans-unit>
+      <trans-unit id="hidePublicProfile" datatype="html"><source>Hide profile</source><target state="final">Скрыть профиль</target></trans-unit>
+      <trans-unit id="activatePublicProfile" datatype="html"><source>Make profile visible</source><target state="final">Сделать профиль видимым</target></trans-unit>
+      <trans-unit id="publicProfileHandle" datatype="html"><source>Public handle</source><target state="final">Публичное имя</target></trans-unit>
+      <trans-unit id="publicProfileHandleHelp" datatype="html"><source>3–32 lowercase letters, numbers, and single hyphens. It cannot be changed later.</source><target state="final">3–32 строчные латинские буквы, цифры и одиночные дефисы. Позже изменить его нельзя.</target></trans-unit>
+      <trans-unit id="publicProfileDisplayName" datatype="html"><source>Display name</source><target state="final">Отображаемое имя</target></trans-unit>
+      <trans-unit id="publicProfileBio" datatype="html"><source>Short bio</source><target state="final">Кратко о себе</target></trans-unit>
+      <trans-unit id="publicProfileLocation" datatype="html"><source>Location</source><target state="final">Местоположение</target></trans-unit>
+      <trans-unit id="publicProfileLocationHelp" datatype="html"><source>Use only the level of detail you want public.</source><target state="final">Укажите только ту степень подробности, которую хотите сделать публичной.</target></trans-unit>
+      <trans-unit id="publicProfileInterests" datatype="html"><source>Collecting interests</source><target state="final">Интересы в коллекционировании</target></trans-unit>
+      <trans-unit id="publicProfileInterestsHelp" datatype="html"><source>One interest per line, up to 10.</source><target state="final">Один интерес в строке, не более 10.</target></trans-unit>
+      <trans-unit id="publicProfileLinks" datatype="html"><source>Public links</source><target state="final">Публичные ссылки</target></trans-unit>
+      <trans-unit id="publicProfileLinksHelp" datatype="html"><source>One per line: Label | https://example.com. Up to 5 safe public links.</source><target state="final">По одной в строке: Название | https://example.com. Не более 5 безопасных публичных ссылок.</target></trans-unit>
+      <trans-unit id="savePublicProfile" datatype="html"><source>Save profile</source><target state="final">Сохранить профиль</target></trans-unit>
+      <trans-unit id="createPublicProfile" datatype="html"><source>Create public profile</source><target state="final">Создать публичный профиль</target></trans-unit>
+      <trans-unit id="publicProfileDisplayNameRequired" datatype="html"><source>Enter a public display name.</source><target state="final">Введите публичное отображаемое имя.</target></trans-unit>
+      <trans-unit id="publicProfileSaved" datatype="html"><source>Your public profile was saved.</source><target state="final">Публичный профиль сохранён.</target></trans-unit>
+      <trans-unit id="publicProfileActivated" datatype="html"><source>Your public profile is visible again.</source><target state="final">Ваш публичный профиль снова виден.</target></trans-unit>
+      <trans-unit id="publicProfileDeactivated" datatype="html"><source>Your public profile is now hidden.</source><target state="final">Ваш публичный профиль теперь скрыт.</target></trans-unit>
+      <trans-unit id="publicProfileLinksFormat" datatype="html"><source>Write each link as “Label | https://example.com”.</source><target state="final">Запишите каждую ссылку в виде «Название | https://example.com».</target></trans-unit>
+      <trans-unit id="publicProfileUnavailableEyebrow" datatype="html"><source>Profile unavailable</source><target state="final">Профиль недоступен</target></trans-unit>
+      <trans-unit id="publicProfileUnavailableHeading" datatype="html"><source>This public profile is not visible</source><target state="final">Этот публичный профиль не виден</target></trans-unit>
+      <trans-unit id="publicProfileUnavailableBody" datatype="html"><source> It may not exist, or the collector may have chosen to hide it. </source><target state="final"> Возможно, профиль не существует или коллекционер решил его скрыть. </target></trans-unit>
+      <trans-unit id="publicProfileReturnHome" datatype="html"><source>Return to Scale Model Collection</source><target state="final">Вернуться в «Коллекцию масштабных моделей»</target></trans-unit>
+      <trans-unit id="collectorPublicProfile" datatype="html"><source>Collector profile</source><target state="final">Профиль коллекционера</target></trans-unit>
+      <trans-unit id="publicProfileJoined" datatype="html"><source>Profile created</source><target state="final">Профиль создан</target></trans-unit>
     </body>
   </file>
 </xliff>

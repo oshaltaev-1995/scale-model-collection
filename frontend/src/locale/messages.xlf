@@ -728,7 +728,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">182,184</context>
+          <context context-type="linenumber">189,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsWishlistActive" datatype="html">
@@ -1068,7 +1068,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">278,280</context>
+          <context context-type="linenumber">293,295</context>
         </context-group>
         <note priority="1" from="description">Brand shown in the header</note>
         <note priority="1" from="meaning">Application name</note>
@@ -1081,7 +1081,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">151,152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navHome" datatype="html">
@@ -1092,7 +1092,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">167,168</context>
+          <context context-type="linenumber">174,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCollections" datatype="html">
@@ -1103,7 +1103,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">174,177</context>
+          <context context-type="linenumber">181,184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAnalytics" datatype="html">
@@ -1114,7 +1114,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">190,192</context>
+          <context context-type="linenumber">197,199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navTransfers" datatype="html">
@@ -1125,7 +1125,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">198,200</context>
+          <context context-type="linenumber">205,207</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueContributions" datatype="html">
@@ -1136,7 +1136,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">206,209</context>
+          <context context-type="linenumber">213,216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueMedia" datatype="html">
@@ -1147,7 +1147,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">214,216</context>
+          <context context-type="linenumber">221,223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueMediaReview" datatype="html">
@@ -1158,7 +1158,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">223,226</context>
+          <context context-type="linenumber">230,233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueDuplicates" datatype="html">
@@ -1169,33 +1169,44 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">231,234</context>
+          <context context-type="linenumber">238,241</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navPublicProfile" datatype="html">
+        <source>Public profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">85,88</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">247,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAccount" datatype="html">
         <source>Account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">85,87</context>
+          <context context-type="linenumber">92,94</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">240,242</context>
+          <context context-type="linenumber">255,257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">259</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">281</context>
+          <context context-type="linenumber">296</context>
         </context-group>
         <note priority="1" from="description">Language switcher label</note>
       </trans-unit>
@@ -1203,61 +1214,61 @@
         <source> Log out </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">109,110</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">264,265</context>
+          <context context-type="linenumber">279,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mobileProductName" datatype="html">
         <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">122,124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">280,281</context>
+          <context context-type="linenumber">295,296</context>
         </context-group>
       </trans-unit>
       <trans-unit id="openNavigation" datatype="html">
         <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">127,129</context>
+          <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeNavigation" datatype="html">
         <source>Close navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">135,136</context>
+          <context context-type="linenumber">142,143</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">153,154</context>
+          <context context-type="linenumber">160,161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navigationTitle" datatype="html">
         <source>Navigate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">148,150</context>
+          <context context-type="linenumber">155,157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogin" datatype="html">
         <source>Log in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">282,283</context>
+          <context context-type="linenumber">297,298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navRegister" datatype="html">
         <source>Register</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">283,285</context>
+          <context context-type="linenumber">298,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountEyebrow" datatype="html">
@@ -1323,39 +1334,64 @@
           <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicProfileHeading" datatype="html">
+        <source>Public profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">57,58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountPublicProfileHelp" datatype="html">
+        <source> Create an optional public identity without exposing your account email or private collection. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">59,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="managePublicProfile" datatype="html">
+        <source>Manage public profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/auth/account-page.html</context>
+          <context context-type="linenumber">63,66</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="accountSecurity" datatype="html">
         <source>Security</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
-          <context context-type="linenumber">57,58</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logoutAllHelp" datatype="html">
         <source> If a device is lost or unfamiliar, end every active session and sign in again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">69,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logoutAllDevices" datatype="html">
         <source> Log out all devices </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
-          <context context-type="linenumber">68,70</context>
+          <context context-type="linenumber">78,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sessionChecking" datatype="html">
         <source>Checking your secure session…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
-          <context context-type="linenumber">74,75</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="returnLogin" datatype="html">
         <source>Return to sign in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
-          <context context-type="linenumber">75,78</context>
+          <context context-type="linenumber">85,88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="authCabinetBrand" datatype="html">
@@ -3600,6 +3636,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/collections/collections-page.html</context>
           <context context-type="linenumber">182,183</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -8452,70 +8492,70 @@
         <source>Email or password is incorrect.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">151</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorEmailNotVerified" datatype="html">
         <source>Verify your email before signing in.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorAccountDisabled" datatype="html">
         <source>This account is unavailable.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorPasswordLength" datatype="html">
         <source>Use 15 to 128 characters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">148</context>
+          <context context-type="linenumber">154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorPasswordBlocked" datatype="html">
         <source>Choose a less predictable password.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorTokenExpired" datatype="html">
         <source>This link has expired. Request a new one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorTokenInvalid" datatype="html">
         <source>This link is invalid or has already been used.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorCsrf" datatype="html">
         <source>Your security token expired. Refresh and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorRateLimited" datatype="html">
         <source>Too many attempts. Please wait and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorUnavailable" datatype="html">
         <source>We could not complete the request. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
-          <context context-type="linenumber">154</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="contributionErrorStale" datatype="html">
@@ -8725,6 +8765,76 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicProfileErrorHandleInvalid" datatype="html">
+        <source>Use 3–32 lowercase letters, numbers, or single hyphens for the public handle.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorHandleReserved" datatype="html">
+        <source>This public handle is reserved. Choose another one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorHandleTaken" datatype="html">
+        <source>This public handle is already in use.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorAlreadyExists" datatype="html">
+        <source>Your account already has a public profile. Reload it to continue.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorStale" datatype="html">
+        <source>Your public profile changed in another session. Reload it and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorLinkInvalid" datatype="html">
+        <source>Use a safe public HTTP or HTTPS link.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorLinksInvalid" datatype="html">
+        <source>Check the public link labels and use safe HTTP or HTTPS URLs.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorNotFound" datatype="html">
+        <source>This public profile is unavailable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorInvalid" datatype="html">
+        <source>Check the public profile fields and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileErrorUnavailable" datatype="html">
+        <source>We could not complete the public profile action. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/public-profile.service.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="dailyWorkspace" datatype="html">
         <source>Daily workspace</source>
         <context-group purpose="location">
@@ -8865,6 +8975,256 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/daily/home-page.ts</context>
           <context context-type="linenumber">166</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileEyebrow" datatype="html">
+        <source>Public identity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileIntro" datatype="html">
+        <source> Choose what other collectors can see. Your account email and private collection data are never shown here. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewPublicProfile" datatype="html">
+        <source>View public profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">13,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ownerPublicProfileLoading" datatype="html">
+        <source> Loading your public profile… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">27,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileVisibility" datatype="html">
+        <source>Profile visibility</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileNotCreated" datatype="html">
+        <source>Not created — nothing is public.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileActive" datatype="html">
+        <source>Active — visible to anyone with the link.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">38,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileInactive" datatype="html">
+        <source>Hidden — your handle remains reserved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="hidePublicProfile" datatype="html">
+        <source>Hide profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">52,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="activatePublicProfile" datatype="html">
+        <source>Make profile visible</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">54,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileHandle" datatype="html">
+        <source>Public handle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileHandleHelp" datatype="html">
+        <source>3–32 lowercase letters, numbers, and single hyphens. It cannot be changed later.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">78,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileDisplayName" datatype="html">
+        <source>Display name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileBio" datatype="html">
+        <source>Short bio</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLocation" datatype="html">
+        <source>Location</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">90,91</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLocationHelp" datatype="html">
+        <source>Use only the level of detail you want public.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">93,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileInterests" datatype="html">
+        <source>Collecting interests</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">97,99</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileInterestsHelp" datatype="html">
+        <source>One interest per line, up to 10.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">104,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLinks" datatype="html">
+        <source>Public links</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">107,108</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLinksHelp" datatype="html">
+        <source>One per line: Label | https://example.com. Up to 5 safe public links.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">110,113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="savePublicProfile" datatype="html">
+        <source>Save profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">126,128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="createPublicProfile" datatype="html">
+        <source>Create public profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.html</context>
+          <context context-type="linenumber">128,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileDisplayNameRequired" datatype="html">
+        <source>Enter a public display name.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileSaved" datatype="html">
+        <source>Your public profile was saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.ts</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileActivated" datatype="html">
+        <source>Your public profile is visible again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileDeactivated" datatype="html">
+        <source>Your public profile is now hidden.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLinksFormat" datatype="html">
+        <source>Write each link as “Label | https://example.com”.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/profile-page.ts</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileLoading" datatype="html">
+        <source>Loading public profile…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileUnavailableEyebrow" datatype="html">
+        <source>Profile unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileUnavailableHeading" datatype="html">
+        <source>This public profile is not visible</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileUnavailableBody" datatype="html">
+        <source> It may not exist, or the collector may have chosen to hide it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileReturnHome" datatype="html">
+        <source>Return to Scale Model Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="collectorPublicProfile" datatype="html">
+        <source>Collector profile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfileJoined" datatype="html">
+        <source>Profile created</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">38,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transferEyebrow" datatype="html">

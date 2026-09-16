@@ -1,0 +1,70 @@
+<section class="public-profile-page">
+  @if (loading()) {
+    <p class="profile-card ui-surface" i18n="@@publicProfileLoading">Loading public profile…</p>
+  } @else if (notFound()) {
+    <div class="profile-card ui-surface not-found">
+      <p class="eyebrow ui-eyebrow" i18n="@@publicProfileUnavailableEyebrow">Profile unavailable</p>
+      <h1 i18n="@@publicProfileUnavailableHeading">This public profile is not visible</h1>
+      <p i18n="@@publicProfileUnavailableBody">
+        It may not exist, or the collector may have chosen to hide it.
+      </p>
+      <a routerLink="/" i18n="@@publicProfileReturnHome">Return to Scale Model Collection</a>
+    </div>
+  } @else if (error()) {
+    <p class="profile-card ui-surface error" role="alert">{{ error() }}</p>
+  } @else if (profile(); as publicProfile) {
+    <article class="profile-card ui-surface">
+      <header class="profile-identity">
+        <div class="profile-initial" aria-hidden="true">{{ initial() }}</div>
+        <div>
+          <p class="eyebrow ui-eyebrow" i18n="@@collectorPublicProfile">Collector profile</p>
+          <h1>{{ publicProfile.display_name }}</h1>
+          <p class="handle">&#64;{{ publicProfile.handle }}</p>
+        </div>
+      </header>
+
+      @if (publicProfile.bio) {
+        <p class="bio">{{ publicProfile.bio }}</p>
+      }
+
+      <dl class="profile-details">
+        @if (publicProfile.location) {
+          <div>
+            <dt i18n="@@publicProfileLocation">Location</dt>
+            <dd>{{ publicProfile.location }}</dd>
+          </div>
+        }
+        <div>
+          <dt i18n="@@publicProfileJoined">Profile created</dt>
+          <dd>{{ publicProfile.joined_at | date: 'longDate' }}</dd>
+        </div>
+      </dl>
+
+      @if (publicProfile.interests.length) {
+        <section class="profile-section" aria-labelledby="interests-heading">
+          <h2 id="interests-heading" i18n="@@publicProfileInterests">Collecting interests</h2>
+          <ul class="interest-list">
+            @for (interest of publicProfile.interests; track interest) {
+              <li>{{ interest }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (publicProfile.links.length) {
+        <nav class="profile-section" aria-labelledby="links-heading">
+          <h2 id="links-heading" i18n="@@publicProfileLinks">Public links</h2>
+          <ul class="link-list">
+            @for (link of publicProfile.links; track link.url) {
+              <li>
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer nofollow">{{
+                  link.label
+                }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </article>
+  }
+</section>

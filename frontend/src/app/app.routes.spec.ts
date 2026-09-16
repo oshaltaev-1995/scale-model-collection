@@ -3,7 +3,7 @@ import { Router, UrlTree } from '@angular/router';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { vi } from 'vitest';
 
-import { catalogueReviewerGuard, guestOnlyGuard, routes } from './app.routes';
+import { authenticatedGuard, catalogueReviewerGuard, guestOnlyGuard, routes } from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
 
 describe('guestOnlyGuard', () => {
@@ -61,6 +61,33 @@ describe('guestOnlyGuard', () => {
     );
 
     expect(result).toBe(true);
+  });
+});
+
+describe('authenticatedGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('protects profile management while leaving the public handle route open', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: { ensureInitialized: () => of(null) } },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(routes.find((route) => route.path === 'profile')?.canActivate).toContain(
+      authenticatedGuard,
+    );
+    expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          authenticatedGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
   });
 });
 

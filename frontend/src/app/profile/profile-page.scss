@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+.profile-workspace {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ui-page-header {
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.ui-page-header p:not(.eyebrow) {
+  max-width: 44rem;
+  color: var(--smc-muted);
+}
+
+.profile-form,
+.loading {
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.visibility-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--smc-border);
+}
+
+.visibility-row p {
+  margin: 0.35rem 0 0;
+  color: var(--smc-muted);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+label {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  font-weight: 650;
+}
+
+label small {
+  color: var(--smc-muted);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.72rem 0.8rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.65rem;
+  background: var(--smc-paper-raised);
+  color: inherit;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid color-mix(in srgb, var(--smc-focus) 28%, transparent);
+  border-color: var(--smc-focus-edge);
+}
+
+input[readonly] {
+  background: var(--smc-surface-subtle);
+  color: var(--smc-muted);
+}
+
+.wide-field {
+  grid-column: 1 / -1;
+}
+
+.handle-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.handle-input span {
+  padding: 0.72rem 0 0.72rem 0.8rem;
+  color: var(--smc-muted);
+  font-weight: 500;
+}
+
+.handle-input input {
+  border: 0;
+  border-radius: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.profile-message {
+  padding: 0.8rem 1rem;
+  border-radius: 0.65rem;
+}
+
+.profile-message.error {
+  background: var(--danger-soft-color, #fff1f1);
+  color: var(--danger-color, #8f1d1d);
+}
+
+.profile-message.success {
+  background: #edf8f1;
+  color: #176537;
+}
+
+@media (max-width: 700px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-field {
+    grid-column: auto;
+  }
+
+  .visibility-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

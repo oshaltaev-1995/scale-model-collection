@@ -390,8 +390,7 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P4.1 — Public profile identity. Phase 4 was not started by the Phase 3
-closure.
+**Next execution package:** P4.2 — Privacy model. Phase 4 is active; P4.1 is closed.
 
 ## Goal
 
@@ -609,6 +608,9 @@ Phase 3 is complete when:
 
 # 7. Platform Phase 4 — Profiles, Privacy & Sharing
 
+**Status:** **ACTIVE**. P4.1 Public profile identity is closed. P4.2 is next; no broader visibility,
+public Collection or social behavior was started by P4.1.
+
 ## Goal
 
 Introduce user-facing identities and controlled sharing while keeping private collections private by default.
@@ -630,6 +632,12 @@ Possible fields:
 Do not expose email address.
 
 Do not use private account fields as public profile fields automatically.
+
+Status: **CLOSED**. An explicitly created `PublicProfile` is separate from `User`; a permanent,
+normalized handle resolves the allowlisted anonymous `/u/:handle` projection only while active.
+Email, account roles/metadata, Collections, CollectionItems, Wishlist and private Media remain
+private. Avatar and portable-export integration are explicitly deferred rather than reusing private
+media or silently changing the backup contract. See `PLATFORM_P4_1_PUBLIC_PROFILE_IDENTITY.md`.
 
 ## P4.2 — Privacy model
 

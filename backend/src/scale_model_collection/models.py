@@ -35,6 +35,11 @@ class UserStatus(StrEnum):
     DISABLED = "disabled"
 
 
+class PublicProfileStatus(StrEnum):
+    ACTIVE = "active"
+    INACTIVE = "inactive"
+
+
 class JobStatus(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"
@@ -322,6 +327,46 @@ class User(TimestampMixin, Base):
         Boolean, default=False, server_default=text("false"), nullable=False
     )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PublicProfile(TimestampMixin, Base):
+    __tablename__ = "public_profiles"
+    __table_args__ = (
+        UniqueConstraint("owner_user_id", name="uq_public_profiles_owner"),
+        UniqueConstraint("normalized_handle", name="uq_public_profiles_normalized_handle"),
+        CheckConstraint(
+            "handle = normalized_handle "
+            "AND normalized_handle ~ '^[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$' "
+            "AND normalized_handle NOT LIKE '%--%'",
+            name="ck_public_profiles_handle",
+        ),
+        CheckConstraint(
+            "status IN ('active', 'inactive')",
+            name="ck_public_profiles_status",
+        ),
+        CheckConstraint(
+            "char_length(btrim(display_name)) BETWEEN 1 AND 80",
+            name="ck_public_profiles_display_name",
+        ),
+        Index("ix_public_profiles_status_handle", "status", "normalized_handle"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_public_profiles_owner", ondelete="CASCADE"),
+        nullable=False,
+    )
+    handle: Mapped[str] = mapped_column(String(32), nullable=False)
+    normalized_handle: Mapped[str] = mapped_column(String(32), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    bio: Mapped[str | None] = mapped_column(String(500))
+    location: Mapped[str | None] = mapped_column(String(100))
+    interests_json: Mapped[list[str]] = mapped_column(JSONB, nullable=False, default=list)
+    links_json: Mapped[list[dict[str, str]]] = mapped_column(JSONB, nullable=False, default=list)
+    status: Mapped[str] = mapped_column(
+        String(16), default=PublicProfileStatus.ACTIVE, nullable=False
+    )
 
 
 class Collection(TimestampMixin, Base):

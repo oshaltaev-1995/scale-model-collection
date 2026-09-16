@@ -112,6 +112,32 @@ Rules:
 - account disable and session revocation are auditable admin operations;
 - account deletion follows soft delete, 30-day recovery, and asynchronous purge, subject to final legal policy.
 
+## 4.1 PublicProfile (Platform P4.1)
+
+```text
+PublicProfile
+  id
+  owner_user_id           unique -> User
+  handle                  permanent public route label
+  normalized_handle       globally unique case-insensitive identity
+  display_name            Unicode, user-entered
+  bio                     optional bounded plain text
+  location                optional coarse user-entered text
+  interests_json          ordered bounded list
+  links_json              ordered bounded {label, safe URL} list
+  status                  active | inactive
+  created_at
+  updated_at
+```
+
+`User 1 -> 0..1 PublicProfile`. Absence is the default and means no public profile. No field is
+derived automatically from account email, locale, roles, Collections or private Media. An active
+profile resolves by exact normalized handle through a dedicated allowlisted public DTO; inactive
+profiles and disabled/deleted owners do not resolve. Handles are immutable and remain reserved
+through reversible deactivation. `created_at` means profile-created/public-community date, not
+private account registration date. Generic Collection/Item/Wishlist visibility remains P4.2/P4.3
+scope, and avatar awaits a dedicated public-profile media aggregate.
+
 ## 5. Collection
 
 ```text

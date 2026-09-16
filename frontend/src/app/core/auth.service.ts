@@ -124,9 +124,15 @@ export class AuthService {
     const routePath = this.router.url.split(/[?#]/u, 1)[0];
     if (
       !this.user() &&
-      ['/', '/login', '/register', '/verify-email', '/forgot-password', '/reset-password'].includes(
-        routePath,
-      )
+      ([
+        '/',
+        '/login',
+        '/register',
+        '/verify-email',
+        '/forgot-password',
+        '/reset-password',
+      ].includes(routePath) ||
+        routePath.startsWith('/u/'))
     )
       return;
     this.sessionExpiryPending = true;

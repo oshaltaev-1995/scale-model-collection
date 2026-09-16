@@ -381,6 +381,46 @@ class PublicProfile(TimestampMixin, Base):
     )
 
 
+class PublicProfileFollow(Base):
+    __tablename__ = "public_profile_follows"
+    __table_args__ = (
+        UniqueConstraint(
+            "follower_user_id",
+            "followed_public_profile_id",
+            name="uq_public_profile_follows_follower_target",
+        ),
+        Index(
+            "ix_public_profile_follows_follower_created",
+            "follower_user_id",
+            "created_at",
+        ),
+        Index(
+            "ix_public_profile_follows_target_created",
+            "followed_public_profile_id",
+            "created_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    follower_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_public_profile_follows_follower", ondelete="CASCADE"),
+        nullable=False,
+    )
+    followed_public_profile_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_public_profile_follows_target",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class Collection(TimestampMixin, Base):
     __tablename__ = "collections"
     __table_args__ = (

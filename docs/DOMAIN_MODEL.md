@@ -8,6 +8,8 @@ This document is authoritative for MVP domain names, relationships, invariants, 
 
 ```text
 User
+├── PublicProfile? -> PublicProfileFollow[] (incoming target)
+├── PublicProfileFollow[] (outgoing private social preference)
 ├── Tag[]
 ├── Collection[] (exactly one default)
 │   └── CollectionItem[]
@@ -137,6 +139,23 @@ profiles and disabled/deleted owners do not resolve. Handles are immutable and r
 through reversible deactivation. `created_at` means profile-created/public-community date, not
 private account registration date. Generic Collection/Item/Wishlist visibility remains P4.2/P4.3
 scope, and avatar awaits a dedicated public-profile media aggregate.
+
+### PublicProfileFollow (Platform P5.1)
+
+```text
+PublicProfileFollow
+  id
+  follower_user_id             -> User
+  followed_public_profile_id   -> PublicProfile
+  created_at
+```
+
+The edge is one-way and unique per follower/target. The authenticated follower need not own a
+PublicProfile; the target is an active public identity rather than a raw User. Self-follow is
+invalid. Deactivation preserves stored intent but suppresses effective use, while permanent User or
+PublicProfile deletion cascades the edge. Follow state does not grant visibility, create a
+ShareLink, activate a profile, or publish either party. The graph and target-side identities/counts
+remain non-public in P5.1.
 
 ## 5. Collection
 
@@ -1003,6 +1022,12 @@ Lock the immutable approved operation, verify it is not already applied, create 
 38. Every Phase 4 public/share route is an explicit server-authorized allowlist: known route IDs,
     authenticated-owner UI state and bearer possession outside the target scope never grant access
     to owner DTOs or personal `Media`.
+39. A `PublicProfileFollow` is one-way, unique and private owner state from an authenticated User to
+    a PublicProfile; it is never friendship, an audience grant or a visibility value.
+40. Stored Follow intent survives temporary target suppression, while effective use requires active
+    follower and target accounts plus an active target PublicProfile.
+41. Following never creates PublicProfile, ShareLink, Activity, Feed, notification or private-content
+    access, and no public follower identity list/count exists in P5.1.
 
 ## 24. Platform P4.2 visibility
 
@@ -1055,10 +1080,18 @@ preference. It lists only stored-public resources and active capabilities, never
 resource, and exposes a link hint rather than its raw token or digest. All mutations remain the
 P4.2/P4.4 commands. See `PLATFORM_P4_6_PRIVACY_CONTROLS_UX.md`.
 
-## 29. Remaining Domain Decisions
+## 29. Platform P5.1 follow relationship
+
+`PublicProfileFollow` is the durable input boundary for later Phase 5 work. The application service
+owns idempotent follow/unfollow, self-follow rejection, authenticated viewer state, the bounded
+owner list and the derived effective-target query. PublicProfile deactivation and account disable
+do not rewrite rows; permanent deletion uses foreign-key cleanup. See
+`PLATFORM_P5_1_FOLLOW_MODEL.md`.
+
+## 30. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
-closed all seven Phase 4 exit criteria without changing the domain model; P5.1 is the next explicit
-package and later social phases own relationships/activity. Deferred avatar, public Wishlist,
+closed all seven Phase 4 exit criteria. P5.1 adds only the private one-way follow edge; P5.2 is the
+next explicit package and later social phases own Activity/Feed. Deferred avatar, public Wishlist,
 audience and advanced sharing work does not alter current privacy invariants. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

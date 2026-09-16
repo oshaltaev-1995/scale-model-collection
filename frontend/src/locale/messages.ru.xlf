@@ -1695,6 +1695,27 @@
       <trans-unit id="publicCollectionsHeading" datatype="html"><source>Public Collections</source><target state="final">Публичные коллекции</target></trans-unit>
       <trans-unit id="publicItemsHeading" datatype="html"><source>Public Items</source><target state="final">Публичные модели</target></trans-unit>
       <trans-unit id="publicProfileShareLinksIndependent" datatype="html"><source> Hiding your public profile does not revoke active share links. Manage them in Privacy &amp; sharing. </source><target state="final"> Отключение публичного профиля не отзывает активные ссылки. Управляйте ими в разделе «Приватность и доступ». </target></trans-unit>
+      <trans-unit id="navFollowing" datatype="html"><source>Following</source><target state="final">Подписки</target></trans-unit>
+      <trans-unit id="followErrorSelf" datatype="html"><source>You cannot follow your own public profile.</source><target state="final">Нельзя подписаться на собственный публичный профиль.</target></trans-unit>
+      <trans-unit id="followErrorTargetUnavailable" datatype="html"><source>This public profile is no longer available.</source><target state="final">Этот публичный профиль больше недоступен.</target></trans-unit>
+      <trans-unit id="followErrorSession" datatype="html"><source>Sign in again to manage who you follow.</source><target state="final">Войдите снова, чтобы управлять подписками.</target></trans-unit>
+      <trans-unit id="followErrorUnavailable" datatype="html"><source>We could not update this follow. Try again.</source><target state="final">Не удалось обновить подписку. Повторите попытку.</target></trans-unit>
+      <trans-unit id="followingEyebrow" datatype="html"><source>Your social preferences</source><target state="final">Ваши социальные настройки</target></trans-unit>
+      <trans-unit id="followingHeading" datatype="html"><source>Following</source><target state="final">Подписки</target></trans-unit>
+      <trans-unit id="followingIntroduction" datatype="html"><source> Profiles you follow are private account preferences. Following never unlocks private collections or items. </source><target state="final"> Подписки — это приватные настройки аккаунта. Они никогда не открывают доступ к приватным коллекциям или моделям. </target></trans-unit>
+      <trans-unit id="followingCountLabel" datatype="html"><source>followed profiles</source><target state="final">профилей в подписках</target></trans-unit>
+      <trans-unit id="followingLoading" datatype="html"><source>Loading profiles…</source><target state="final">Загружаем профили…</target></trans-unit>
+      <trans-unit id="followingEmptyHeading" datatype="html"><source>You are not following anyone yet</source><target state="final">Вы пока ни на кого не подписаны</target></trans-unit>
+      <trans-unit id="followingEmptyBody" datatype="html"><source> Follow an active collector from their public profile when you find one you want to keep track of. </source><target state="final"> Подпишитесь на коллекционера в его публичном профиле, если хотите следить за его будущими публичными материалами. </target></trans-unit>
+      <trans-unit id="followProfileUnavailable" datatype="html"><source>Profile unavailable</source><target state="final">Профиль недоступен</target></trans-unit>
+      <trans-unit id="followProfileUnavailableBody" datatype="html"><source> This relationship is retained without exposing inactive profile or account details. </source><target state="final"> Подписка сохранена без раскрытия данных неактивного профиля или аккаунта. </target></trans-unit>
+      <trans-unit id="unfollowAction" datatype="html"><source> Unfollow </source><target state="final"> Отписаться </target></trans-unit>
+      <trans-unit id="followingPages" datatype="html"><source>Following pages</source><target state="final">Страницы подписок</target></trans-unit>
+      <trans-unit id="followingRemoved" datatype="html"><source>The profile was removed from Following.</source><target state="final">Профиль удалён из подписок.</target></trans-unit>
+      <trans-unit id="followAction" datatype="html"><source>Follow</source><target state="final">Подписаться</target></trans-unit>
+      <trans-unit id="followingCollectorStatus" datatype="html"><source>You are following this collector</source><target state="final">Вы подписаны на этого коллекционера</target></trans-unit>
+      <trans-unit id="followSuccess" datatype="html"><source>You are now following this collector.</source><target state="final">Вы подписались на этого коллекционера.</target></trans-unit>
+      <trans-unit id="unfollowSuccess" datatype="html"><source>You are no longer following this collector.</source><target state="final">Вы отписались от этого коллекционера.</target></trans-unit>
     </body>
   </file>
 </xliff>

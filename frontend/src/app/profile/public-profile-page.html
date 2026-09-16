@@ -16,12 +16,40 @@
     <article class="profile-card ui-surface">
       <header class="profile-identity">
         <div class="profile-initial" aria-hidden="true">{{ initial() }}</div>
-        <div>
+        <div class="identity-copy">
           <p class="eyebrow ui-eyebrow" i18n="@@collectorPublicProfile">Collector profile</p>
           <h1>{{ publicProfile.display_name }}</h1>
           <p class="handle">&#64;{{ publicProfile.handle }}</p>
         </div>
+        @if (followState(); as state) {
+          @if (state.may_follow) {
+            <div class="follow-actions">
+              <button
+                type="button"
+                [disabled]="followBusy()"
+                [attr.aria-pressed]="state.is_following"
+                (click)="toggleFollow()"
+              >
+                @if (state.is_following) {
+                  <span i18n="@@unfollowAction">Unfollow</span>
+                } @else {
+                  <span i18n="@@followAction">Follow</span>
+                }
+              </button>
+              @if (state.is_following) {
+                <span i18n="@@followingCollectorStatus">You are following this collector</span>
+              }
+            </div>
+          }
+        }
       </header>
+
+      @if (followError()) {
+        <p class="follow-message error" role="alert">{{ followError() }}</p>
+      }
+      @if (followStatus()) {
+        <p class="follow-message" role="status" aria-live="polite">{{ followStatus() }}</p>
+      }
 
       @if (publicProfile.bio) {
         <p class="bio">{{ publicProfile.bio }}</p>

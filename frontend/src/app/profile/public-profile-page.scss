@@ -186,8 +186,34 @@
   gap: 1.25rem;
 }
 
-.profile-identity > div:last-child {
+.identity-copy {
   min-width: 0;
+}
+
+.follow-actions {
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  margin-left: auto;
+  text-align: right;
+}
+
+.follow-actions button {
+  min-width: 7rem;
+}
+
+.follow-actions span {
+  color: var(--smc-muted);
+  font-size: 0.85rem;
+}
+
+.follow-message {
+  margin: 1rem 0 0;
+  color: var(--smc-muted);
+}
+
+.follow-message.error {
+  color: var(--smc-danger);
 }
 
 .profile-initial {
@@ -288,7 +314,17 @@ h1 {
 
 @media (max-width: 34rem) {
   .profile-identity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: flex-start;
+  }
+
+  .follow-actions {
+    grid-column: 1 / -1;
+    justify-items: stretch;
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
   }
 
   .profile-details {

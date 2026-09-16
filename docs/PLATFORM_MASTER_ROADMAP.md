@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.1 — Follow model. Platform Phase 4 is closed/complete; Platform Phase
-5 has not started.
+**Next execution package:** P5.2 — Activity model. Platform Phase 4 is closed/complete; Platform
+Phase 5 is active after P5.1 closure.
 
 ## Goal
 
@@ -784,6 +784,9 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
+**Status:** **ACTIVE**. P5.1 Follow model is closed. P5.2 Activity model is the next execution
+package; later Phase 5 packages have not started.
+
 ## Goal
 
 Create a lightweight social discovery layer around collecting without immediately building a full forum or marketplace.
@@ -801,7 +804,16 @@ Define:
 
 Do not introduce complex friendship semantics unless needed.
 
+Status: **CLOSED**. `PublicProfileFollow` is a one-way, unique, private relationship from an
+authenticated User to an active PublicProfile. Follow/unfollow, separate authenticated viewer state
+and a bounded owner-only `/following` workspace are implemented without requiring the follower to
+publish a profile. Stored rows survive target deactivation while effective-follow queries suppress
+inactive accounts/profiles. Following grants no visibility or ShareLink access, exposes no public
+graph/count, and creates no Activity, Feed or notification. See `PLATFORM_P5_1_FOLLOW_MODEL.md`.
+
 ## P5.2 — Activity model
+
+Status: **NEXT / NOT STARTED**.
 
 Define which events may become social activities.
 

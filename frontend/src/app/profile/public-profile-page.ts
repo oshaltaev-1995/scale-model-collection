@@ -5,6 +5,8 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
+import { AuthService } from '../core/auth.service';
+import { FollowService, FollowState } from '../core/follow.service';
 import {
   PublicProfile,
   PublicProfileContent,
@@ -20,6 +22,8 @@ import {
 })
 export class PublicProfilePage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
+  private readonly follows = inject(FollowService);
+  private readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly title = inject(Title);
@@ -29,6 +33,10 @@ export class PublicProfilePage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
+  protected readonly followState = signal<FollowState | null>(null);
+  protected readonly followBusy = signal(false);
+  protected readonly followError = signal('');
+  protected readonly followStatus = signal('');
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -42,10 +50,16 @@ export class PublicProfilePage implements OnInit {
           const handle = path.get('handle') ?? '';
           const collectionsPage = this.page(query.get('collectionsPage'));
           const itemsPage = this.page(query.get('itemsPage'));
-          return forkJoin({
-            profile: this.profiles.getPublic(handle),
-            content: this.profiles.getPublicContent(handle, collectionsPage, itemsPage),
-          }).pipe(
+          return this.auth.ensureInitialized().pipe(
+            switchMap((user) =>
+              forkJoin({
+                profile: this.profiles.getPublic(handle),
+                content: this.profiles.getPublicContent(handle, collectionsPage, itemsPage),
+                followState: user
+                  ? this.follows.state(handle).pipe(catchError(() => of(null)))
+                  : of(null),
+              }),
+            ),
             map((result) => ({ result, error: null as unknown })),
             catchError((error: unknown) => of({ result: null, error })),
           );
@@ -58,15 +72,44 @@ export class PublicProfilePage implements OnInit {
           if (result) {
             this.profile.set(result.profile);
             this.content.set(result.content);
+            this.followState.set(result.followState);
             this.title.setTitle(`${result.profile.display_name} — Scale Model Collection`);
             return;
           }
           this.profile.set(null);
           this.content.set(null);
+          this.followState.set(null);
           if (this.profiles.isNotFound(error)) this.notFound.set(true);
           else this.error.set(this.profiles.errorMessage(error));
         },
       });
+  }
+
+  protected toggleFollow(): void {
+    const profile = this.profile();
+    const state = this.followState();
+    if (!profile || !state?.may_follow || this.followBusy()) return;
+    this.followBusy.set(true);
+    this.followError.set('');
+    this.followStatus.set('');
+    const action = state.is_following
+      ? this.follows.unfollow(profile.handle)
+      : this.follows.follow(profile.handle);
+    action.subscribe({
+      next: (updated) => {
+        this.followBusy.set(false);
+        this.followState.set(updated);
+        this.followStatus.set(
+          updated.is_following
+            ? $localize`:@@followSuccess:You are now following this collector.`
+            : $localize`:@@unfollowSuccess:You are no longer following this collector.`,
+        );
+      },
+      error: (error: unknown) => {
+        this.followBusy.set(false);
+        this.followError.set(this.follows.errorMessage(error));
+      },
+    });
   }
 
   protected initial(): string {

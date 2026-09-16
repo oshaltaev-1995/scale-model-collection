@@ -504,6 +504,25 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   Production access-log handling of bearer-token paths remains the explicit Platform Phase 7
   dependency recorded by P4.7. See `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
 
+## 17.9 Follow relationship security (Platform P5.1)
+
+- Follow mutation and list/state operations require an active authenticated session; unsafe
+  operations retain same-origin Origin/Referer and session-bound CSRF enforcement.
+- The server derives `follower_user_id` from the session. Every list/removal query includes that
+  owner predicate, and no endpoint enumerates another user's follows or a target's followers.
+- A new target must be an active PublicProfile owned by an active account. Self-follow is rejected,
+  database uniqueness prevents duplicate edges, and temporary profile/account suppression is
+  derived without rewriting stored intent.
+- Active rows return only the existing safe PublicProfile summary. Unavailable rows expose only an
+  owner-authorized opaque relationship ID and no handle, display name, email, User ID or lifecycle
+  reason.
+- Following is not authorization: it never changes visibility, creates a ShareLink, bypasses
+  PublicProfile gating, unlocks private Collections/Items/Media, or establishes a follower audience.
+- Follow/unfollow audits contain no private credentials and enqueue no Activity, Feed, notification
+  or email job. The public profile/content/share DTOs expose no graph, relationship state or count.
+- The Following page is authenticated and bounded; personalized state is never cached in the
+  anonymous PublicProfile response.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

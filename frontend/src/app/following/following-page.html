@@ -1,0 +1,104 @@
+<section class="following-page">
+  <header class="page-heading">
+    <div>
+      <p class="ui-eyebrow" i18n="@@followingEyebrow">Your social preferences</p>
+      <h1 i18n="@@followingHeading">Following</h1>
+      <p i18n="@@followingIntroduction">
+        Profiles you follow are private account preferences. Following never unlocks private
+        collections or items.
+      </p>
+    </div>
+    @if (result(); as page) {
+      <p class="following-count">
+        <strong>{{ page.total }}</strong>
+        <span i18n="@@followingCountLabel">followed profiles</span>
+      </p>
+    }
+  </header>
+
+  @if (error()) {
+    <p class="workspace-message error" role="alert">{{ error() }}</p>
+  }
+  @if (status()) {
+    <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="following-card ui-surface" i18n="@@followingLoading">Loading profiles…</p>
+  } @else if (result(); as page) {
+    @if (page.items.length === 0) {
+      <div class="following-card ui-surface empty-state">
+        <h2 i18n="@@followingEmptyHeading">You are not following anyone yet</h2>
+        <p i18n="@@followingEmptyBody">
+          Follow an active collector from their public profile when you find one you want to keep
+          track of.
+        </p>
+      </div>
+    } @else {
+      <ul class="following-list">
+        @for (entry of page.items; track entry.relationship_id) {
+          <li class="following-card ui-surface">
+            @if (entry.profile; as profile) {
+              <div class="profile-initial" aria-hidden="true">
+                {{ profile.display_name.trim().charAt(0).toLocaleUpperCase() || '•' }}
+              </div>
+              <div class="profile-summary">
+                <h2>
+                  <a [routerLink]="['/u', profile.handle]">{{ profile.display_name }}</a>
+                </h2>
+                <p class="handle">&#64;{{ profile.handle }}</p>
+                @if (profile.bio) {
+                  <p>{{ profile.bio }}</p>
+                } @else if (profile.location) {
+                  <p>{{ profile.location }}</p>
+                }
+              </div>
+            } @else {
+              <div class="profile-initial unavailable" aria-hidden="true">•</div>
+              <div class="profile-summary">
+                <h2 i18n="@@followProfileUnavailable">Profile unavailable</h2>
+                <p i18n="@@followProfileUnavailableBody">
+                  This relationship is retained without exposing inactive profile or account
+                  details.
+                </p>
+              </div>
+            }
+            <button
+              type="button"
+              class="secondary-action"
+              [disabled]="removing() === entry.relationship_id"
+              (click)="remove(entry)"
+              i18n="@@unfollowAction"
+            >
+              Unfollow
+            </button>
+          </li>
+        }
+      </ul>
+
+      @if (page.total > page.page_size) {
+        <nav class="pagination" aria-label="Following pages" i18n-aria-label="@@followingPages">
+          <a
+            [class.disabled]="page.page <= 1"
+            [attr.aria-disabled]="page.page <= 1"
+            [attr.tabindex]="page.page <= 1 ? -1 : null"
+            [routerLink]="[]"
+            [queryParams]="{ page: page.page - 1 }"
+            i18n="@@previousPage"
+            >Previous</a
+          >
+          <span>{{ page.page }}</span>
+          <a
+            [class.disabled]="page.page * page.page_size >= page.total"
+            [attr.aria-disabled]="page.page * page.page_size >= page.total"
+            [attr.tabindex]="page.page * page.page_size >= page.total ? -1 : null"
+            [routerLink]="[]"
+            [queryParams]="{ page: page.page + 1 }"
+            i18n="@@nextPage"
+            >Next</a
+          >
+        </nav>
+      }
+    }
+  }
+</section>

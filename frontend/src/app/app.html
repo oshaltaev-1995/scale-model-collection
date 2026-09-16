@@ -92,6 +92,13 @@
           >Privacy & sharing</a
         >
         <a
+          routerLink="/following"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          i18n="@@navFollowing"
+          >Following</a
+        >
+        <a
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
@@ -260,6 +267,14 @@
             (click)="closeMobileMenu(false)"
             i18n="@@navPrivacySharing"
             >Privacy & sharing</a
+          >
+          <a
+            routerLink="/following"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            i18n="@@navFollowing"
+            >Following</a
           >
           <a
             routerLink="/account"

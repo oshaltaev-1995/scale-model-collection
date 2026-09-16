@@ -75,6 +75,12 @@ export const routes: Routes = [
     loadComponent: () => import('./privacy/privacy-page').then((module) => module.PrivacyPage),
   },
   {
+    path: 'following',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./following/following-page').then((module) => module.FollowingPage),
+  },
+  {
     path: 's/:token',
     loadComponent: () =>
       import('./share/shared-resource-page').then((module) => module.SharedResourcePage),

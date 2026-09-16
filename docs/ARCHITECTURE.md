@@ -553,6 +553,24 @@ exists yet. PublicProfile avatar media and public Wishlist rendering remain sepa
 production bearer-path log redaction remains Platform Phase 7 deployment hardening. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
 
+## 18.9 Follow relationship boundary (Platform P5.1)
+
+The additive `public_profile_follows` relation connects an authenticated follower User to a target
+PublicProfile. A narrow follow service owns idempotent follow/unfollow, self-follow rejection,
+viewer state, bounded owner listing and an effective-target query that evaluates both accounts and
+target-profile lifecycle. Database uniqueness makes concurrent creation safe; cascading foreign
+keys prevent permanent-deletion orphans.
+
+Authenticated `/api/v1/follows` endpoints never accept follower identity from the client. The
+anonymous PublicProfile projection remains viewer-invariant; Angular requests personalized state
+separately and exposes an authenticated `/following` management page. An unavailable retained edge
+uses a neutral removable placeholder without projecting its target identity.
+
+This boundary deliberately produces no Activity, Feed, notification, public graph/count, follower
+audience or private-content entitlement. `effective_followed_profile_ids()` is the only future-feed
+input exposed by P5.1; P5.2/P5.3 must still apply their own public-content policy. See
+`PLATFORM_P5_1_FOLLOW_MODEL.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

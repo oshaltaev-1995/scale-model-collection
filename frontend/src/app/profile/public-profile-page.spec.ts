@@ -4,6 +4,8 @@ import { convertToParamMap } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
+import { AuthService } from '../core/auth.service';
+import { FollowService } from '../core/follow.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { PublicProfilePage } from './public-profile-page';
 
@@ -72,12 +74,63 @@ describe('PublicProfilePage', () => {
       'may not exist, or the collector may have chosen to hide it',
     );
   });
+
+  it('shows authoritative follow state to an authenticated non-owner and toggles it safely', async () => {
+    const follow = vi.fn(() =>
+      of({ is_following: true, may_follow: true, reason: 'available' as const }),
+    );
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow,
+        unfollow: vi.fn(),
+      },
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const button = Array.from(root.querySelectorAll('button')).find((candidate) =>
+      candidate.textContent?.includes('Follow'),
+    );
+    expect(button).toBeDefined();
+    button?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(follow).toHaveBeenCalledWith('collector-43');
+    expect(root.textContent).toContain('You are following this collector');
+  });
+
+  it('does not show a follow control for the profile owner', async () => {
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'owner-a' },
+        state: vi.fn(() => of({ is_following: false, may_follow: false, reason: 'self' as const })),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+    );
+    expect((fixture.nativeElement as HTMLElement).querySelector('.follow-actions')).toBeNull();
+  });
 });
 
 async function createFixture(
   getPublic: ReturnType<typeof vi.fn>,
   getPublicContent: ReturnType<typeof vi.fn>,
   notFound = false,
+  followFixture?: {
+    user: { id: string };
+    state: ReturnType<typeof vi.fn>;
+    follow: ReturnType<typeof vi.fn>;
+    unfollow: ReturnType<typeof vi.fn>;
+  },
 ): Promise<ComponentFixture<PublicProfilePage>> {
   await TestBed.configureTestingModule({
     imports: [PublicProfilePage],
@@ -98,6 +151,28 @@ async function createFixture(
           isNotFound: () => notFound,
           errorMessage: () => 'Profile unavailable',
         },
+      },
+      {
+        provide: AuthService,
+        useValue: {
+          ensureInitialized: () => of(followFixture?.user ?? null),
+        },
+      },
+      {
+        provide: FollowService,
+        useValue: followFixture
+          ? {
+              state: followFixture.state,
+              follow: followFixture.follow,
+              unfollow: followFixture.unfollow,
+              errorMessage: () => 'Follow unavailable',
+            }
+          : {
+              state: vi.fn(),
+              follow: vi.fn(),
+              unfollow: vi.fn(),
+              errorMessage: () => 'Follow unavailable',
+            },
       },
     ],
   }).compileComponents();

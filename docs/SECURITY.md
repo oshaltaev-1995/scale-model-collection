@@ -556,6 +556,26 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Unfollow and privacy withdrawal affect the next query immediately. Retired publication epochs
   remain excluded after re-publication; ShareLink-only content has no Feed path.
 
+## 17.12 Activity Like security (Platform P5.4)
+
+- Like/Unlike requires an active authenticated session plus the existing origin/CSRF controls; the
+  server derives User identity and accepts no client actor or arbitrary target type.
+- Mutation intersects P5.1 effective follows with P5.2 effective Activity policy. Unknown,
+  non-followed, retired, private, archived, deleted or actor-ineligible Activity receives one
+  neutral unavailable response; self-reaction is independently denied.
+- A database unique constraint and conflict-safe insert make Like repeat-safe; Unlike is repeat-safe
+  while the target remains eligible. User and Activity permanent deletion cascade Like rows.
+- Feed publishes only integer aggregate count and the current viewer's boolean state. No endpoint
+  exposes liker IDs, handles, email, account state or another viewer's reaction state.
+- Counts and viewer state are batch-aggregated for the already-authorized page. Reaction never
+  affects Feed order, cursor, inclusion, authorization, canonical routes or private field/media
+  projection.
+- Unfollow and lifecycle/privacy suppression hide Activity and reaction state together without
+  deleting the Like. A retired epoch cannot resurface, and its Likes never transfer to a new
+  publication Activity.
+- Like/Unlike creates no SocialActivity, ShareLink, visibility mutation, notification, email,
+  audit-history UI, ranking input, public profile metric or gamification path.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

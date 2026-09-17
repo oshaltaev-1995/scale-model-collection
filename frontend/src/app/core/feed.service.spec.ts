@@ -38,4 +38,17 @@ describe('FeedService', () => {
     expect(next.request.params.get('cursor')).toBe('opaque-next');
     next.flush({ items: [], next_cursor: null });
   });
+
+  it('uses narrow idempotent Like and Unlike endpoints', () => {
+    service.like('activity-1').subscribe();
+    const like = http.expectOne('/api/v1/social/activities/activity-1/like');
+    expect(like.request.method).toBe('PUT');
+    expect(like.request.body).toEqual({});
+    like.flush({ activity_id: 'activity-1', like_count: 1, viewer_liked: true });
+
+    service.unlike('activity-1').subscribe();
+    const unlike = http.expectOne('/api/v1/social/activities/activity-1/like');
+    expect(unlike.request.method).toBe('DELETE');
+    unlike.flush({ activity_id: 'activity-1', like_count: 0, viewer_liked: false });
+  });
 });

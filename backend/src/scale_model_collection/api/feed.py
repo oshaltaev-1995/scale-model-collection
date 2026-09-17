@@ -37,6 +37,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.reactions import reaction_summaries
 from scale_model_collection.storage import ObjectStorage
 
 router = APIRouter(prefix="/api/v1/feed", tags=["feed"])
@@ -63,6 +64,8 @@ class FeedItemResponse(BaseModel):
     created_at: datetime
     actor: FeedActorResponse
     subject: FeedSubjectResponse
+    like_count: int
+    viewer_liked: bool
 
 
 class FeedResponse(BaseModel):
@@ -311,6 +314,11 @@ async def get_feed(
     actors = await _active_actors(session, page.activities)
     collections, items, catalogue = await _current_subjects(session, page.activities)
     identities = await _catalogue_identities(request, session, storage, catalogue)
+    summaries = await reaction_summaries(
+        session,
+        viewer_user_id=auth.user.id,
+        activity_ids=[activity.id for activity in page.activities],
+    )
     responses: list[FeedItemResponse] = []
     for activity in page.activities:
         actor = actors.get(activity.actor_public_profile_id)
@@ -333,6 +341,8 @@ async def get_feed(
                 created_at=activity.created_at,
                 actor=FeedActorResponse(handle=actor.handle, display_name=actor.display_name),
                 subject=subject,
+                like_count=summaries[activity.id].like_count,
+                viewer_liked=summaries[activity.id].viewer_liked,
             )
         )
     next_cursor = _encode_cursor(page.activities[-1]) if page.has_more and page.activities else None

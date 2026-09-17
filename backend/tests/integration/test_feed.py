@@ -128,7 +128,17 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
         (row["created_at"] for row in rows), reverse=True
     )
     for row in rows:
-        assert set(row) == {"activity_id", "activity_type", "created_at", "actor", "subject"}
+        assert set(row) == {
+            "activity_id",
+            "activity_type",
+            "created_at",
+            "actor",
+            "subject",
+            "like_count",
+            "viewer_liked",
+        }
+        assert row["like_count"] == 0
+        assert row["viewer_liked"] is False
         assert set(row["actor"]) == {"handle", "display_name"}
         assert set(row["subject"]) == {"kind", "title", "route", "context", "catalogue"}
         assert row["actor"] == {
@@ -411,6 +421,8 @@ async def test_feed_includes_safe_catalogue_contribution_from_followed_profile(
                         "primary_image": None,
                     },
                 },
+                "like_count": 0,
+                "viewer_liked": False,
             }
         ],
         "next_cursor": None,

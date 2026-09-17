@@ -51,7 +51,7 @@ test('privacy withdrawal, re-publication, actor lifecycle, and unfollow affect t
   await expect(page.getByRole('heading', { name: 'Republished model' })).toBeVisible();
 });
 
-test('Feed is localized, responsive, and accessible without recommendations or interaction controls', async ({
+test('Feed is localized, responsive, and accessible without recommendations or future interactions', async ({
   page,
 }) => {
   await mockFeedFixture(page);
@@ -60,7 +60,15 @@ test('Feed is localized, responsive, and accessible without recommendations or i
   await expect(page.getByText('Новая публичная модель от')).toBeVisible();
   await expect(page.getByText('Иллюстрация прототипа')).toBeVisible();
   await expect(page.getByText(/рекоменд/u)).toHaveCount(0);
-  await expect(page.getByText(/нравится/u)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Нравится 0/u }).first()).toBeVisible();
+  await expect(page.getByText(/заклад/u)).toHaveCount(0);
+  const keyboardLike = page.getByRole('button', { name: /Нравится 0/u }).first();
+  await keyboardLike.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: /Понравилось 1/u }).first()).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },
@@ -75,6 +83,43 @@ test('Feed is localized, responsive, and accessible without recommendations or i
       ['serious', 'critical'].includes(violation.impact ?? ''),
     ),
   ).toEqual([]);
+});
+
+test('Like is durable across reload and refollow but does not transfer to a republished Activity', async ({
+  page,
+}) => {
+  const fixture = await mockFeedFixture(page);
+  await page.goto(`${englishOrigin}/feed`);
+  const itemCard = page
+    .getByRole('heading', { name: 'Published model' })
+    .locator('xpath=ancestor::article');
+  const like = itemCard.getByRole('button', { name: /Like 0/u });
+  await like.click();
+  await expect(itemCard.getByRole('button', { name: /Liked 1/u })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Liked 1/u }).first()).toBeVisible();
+
+  fixture.unfollow();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Your feed is empty' })).toBeVisible();
+  fixture.refollow();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Liked 1/u }).first()).toBeVisible();
+
+  fixture.makeItemPrivate();
+  await page.reload();
+  fixture.republishItem();
+  await page.reload();
+  const republished = page
+    .getByRole('heading', { name: 'Republished model' })
+    .locator('xpath=ancestor::article');
+  await expect(republished.getByRole('button', { name: /Like 0/u })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
 });
 
 async function mockFeedFixture(page: Page): Promise<{
@@ -93,6 +138,7 @@ async function mockFeedFixture(page: Page): Promise<{
   let followed = true;
   let profileReads = 0;
   const returnedItemIds: string[] = [];
+  const liked = new Set<string>();
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'feed-csrf', url: englishOrigin }]);
   await page.route('**/api/v1/**', async (route) => {
     const url = new URL(route.request().url());
@@ -104,10 +150,28 @@ async function mockFeedFixture(page: Page): Promise<{
       return route.fulfill(error('PUBLIC_PROFILE_NOT_FOUND', 404));
     }
     if (path === '/api/v1/feed') {
-      const activities = actorActive && followed ? feedActivities(itemPublic, republished) : [];
+      const activities =
+        actorActive && followed ? feedActivities(itemPublic, republished, liked) : [];
       const itemActivity = activities.find((entry) => entry.subject.kind === 'item');
       if (itemActivity) returnedItemIds.push(itemActivity.activity_id);
       return route.fulfill(json({ items: activities, next_cursor: null }));
+    }
+    const reaction = path.match(/^\/api\/v1\/social\/activities\/([^/]+)\/like$/u);
+    if (reaction) {
+      const activityId = reaction[1];
+      const currentId = republished ? 'new-item-activity' : 'old-item-activity';
+      if (!followed || !actorActive || !itemPublic || activityId !== currentId) {
+        return route.fulfill(error('SOCIAL_ACTIVITY_UNAVAILABLE', 404));
+      }
+      if (route.request().method() === 'PUT') liked.add(activityId);
+      if (route.request().method() === 'DELETE') liked.delete(activityId);
+      return route.fulfill(
+        json({
+          activity_id: activityId,
+          like_count: liked.has(activityId) ? 1 : 0,
+          viewer_liked: liked.has(activityId),
+        }),
+      );
     }
     if (path === '/api/v1/public-profiles/feed-actor/items/item-public') {
       return route.fulfill(
@@ -147,13 +211,19 @@ async function mockFeedFixture(page: Page): Promise<{
   };
 }
 
-function feedActivities(itemPublic: boolean, republished: boolean): FeedItem[] {
+function feedActivities(
+  itemPublic: boolean,
+  republished: boolean,
+  liked: ReadonlySet<string>,
+): FeedItem[] {
   const actor = { handle: 'feed-actor', display_name: 'Feed Actor' };
   const activities = [
     {
       activity_id: 'contribution-activity',
       activity_type: 'catalogue_contribution_published',
       created_at: '2026-09-21T10:00:00Z',
+      like_count: 0,
+      viewer_liked: false,
       actor,
       subject: {
         kind: 'catalogue_contribution',
@@ -167,6 +237,8 @@ function feedActivities(itemPublic: boolean, republished: boolean): FeedItem[] {
       activity_id: 'collection-activity',
       activity_type: 'collection_published',
       created_at: '2026-09-21T09:00:00Z',
+      like_count: 0,
+      viewer_liked: false,
       actor,
       subject: {
         kind: 'collection',
@@ -178,10 +250,13 @@ function feedActivities(itemPublic: boolean, republished: boolean): FeedItem[] {
     },
   ];
   if (itemPublic) {
+    const activityId = republished ? 'new-item-activity' : 'old-item-activity';
     activities.unshift({
-      activity_id: republished ? 'new-item-activity' : 'old-item-activity',
+      activity_id: activityId,
       activity_type: 'item_published',
       created_at: republished ? '2026-09-21T12:00:00Z' : '2026-09-21T11:00:00Z',
+      like_count: liked.has(activityId) ? 1 : 0,
+      viewer_liked: liked.has(activityId),
       actor,
       subject: {
         kind: 'item',

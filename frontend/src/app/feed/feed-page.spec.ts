@@ -9,7 +9,7 @@ import { FeedPage } from './feed-page';
 describe('FeedPage', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('renders all supported safe Activity cards without future interaction controls', async () => {
+  it('renders all supported safe Activity cards with only the minimal Like control', async () => {
     const fixture = await createFixture({
       items: [
         activity(
@@ -36,9 +36,14 @@ describe('FeedPage', () => {
     expect(text).toContain('Catalogue contribution from');
     expect(text).toContain('Prototype illustration');
     expect(text).toContain('Catalogue identity is shown without a separate public Catalogue route');
-    expect(text).not.toContain('Like');
+    expect(text).toContain('Like');
     expect(text).not.toContain('Bookmark');
     expect(text).not.toContain('Comment');
+    const buttons = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.like-toggle'),
+    );
+    expect(buttons).toHaveLength(3);
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
   });
 
   it('distinguishes recommendation-free empty and failed states with retry', async () => {
@@ -50,8 +55,9 @@ describe('FeedPage', () => {
     TestBed.resetTestingModule();
 
     const service = {
+      ...serviceStub({ items: [], next_cursor: null }),
       list: vi.fn(() => throwError(() => new Error('offline'))),
-      errorMessage: () => 'Your feed could not be loaded. Try again.',
+      errorMessage: vi.fn(() => 'Your feed could not be loaded. Try again.'),
     };
     const failed = await configuredFixture(service);
     const text = (failed.nativeElement as HTMLElement).textContent ?? '';
@@ -78,12 +84,13 @@ describe('FeedPage', () => {
       next_cursor: null,
     };
     const service = {
+      ...serviceStub({ items: [], next_cursor: null }),
       list: vi
         .fn()
         .mockReturnValueOnce(oldRequest)
         .mockReturnValueOnce(of(fresh))
         .mockReturnValueOnce(of(next)),
-      errorMessage: () => 'Feed unavailable',
+      errorMessage: vi.fn(() => 'Feed unavailable'),
     };
     const fixture = await configuredFixture(service);
     (fixture.componentInstance as unknown as { retry(): void }).retry();
@@ -103,6 +110,62 @@ describe('FeedPage', () => {
     expect(text).toContain('Older shelf');
     expect(text).toContain('No more activity');
   });
+
+  it('applies authoritative Like state to only the targeted card', async () => {
+    const service = serviceStub({
+      items: [
+        activity('item-1', 'item_published', 'item', 'First item', '/u/a/items/one'),
+        activity('item-2', 'item_published', 'item', 'Second item', '/u/a/items/two'),
+      ],
+      next_cursor: null,
+    });
+    const mutation = new Subject<{
+      activity_id: string;
+      like_count: number;
+      viewer_liked: boolean;
+    }>();
+    service.like.mockReturnValue(mutation);
+    const fixture = await configuredFixture(service);
+    const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      '.like-toggle',
+    );
+    buttons[0].click();
+    fixture.detectChanges();
+    expect(service.like).toHaveBeenCalledWith('item-1');
+    expect(buttons[0].disabled).toBe(true);
+    mutation.next({ activity_id: 'item-1', like_count: 1, viewer_liked: true });
+    fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[0].textContent).toContain('Liked');
+    expect(buttons[0].textContent).toContain('1');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('false');
+
+    service.unlike.mockReturnValue(
+      of({ activity_id: 'item-1', like_count: 0, viewer_liked: false }),
+    );
+    buttons[0].click();
+    fixture.detectChanges();
+    expect(service.unlike).toHaveBeenCalledWith('item-1');
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('keeps state on mutation failure and reports the error accessibly', async () => {
+    const service = serviceStub({
+      items: [activity('failed', 'item_published', 'item', 'Failed item', '/u/a/items/failed')],
+      next_cursor: null,
+    });
+    service.like.mockReturnValue(throwError(() => new Error('offline')));
+    service.reactionErrorMessage.mockReturnValue('Your Like could not be updated. Try again.');
+    const fixture = await configuredFixture(service);
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.like-toggle',
+    );
+    button?.click();
+    fixture.detectChanges();
+    expect(button?.getAttribute('aria-pressed')).toBe('false');
+    const alert = (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]');
+    expect(alert?.textContent).toContain('Your Like could not be updated');
+  });
 });
 
 function activity(
@@ -117,6 +180,8 @@ function activity(
     activity_id: id,
     activity_type: type,
     created_at: '2026-09-21T12:00:00Z',
+    like_count: 0,
+    viewer_liked: false,
     actor: { handle: 'collector-a', display_name: 'Collector A' },
     subject: {
       kind,
@@ -154,16 +219,23 @@ function activity(
 }
 
 async function createFixture(result: FeedResponse): Promise<ComponentFixture<FeedPage>> {
-  return configuredFixture({
-    list: vi.fn(() => of(result)),
-    errorMessage: () => 'Feed unavailable',
-  });
+  return configuredFixture(serviceStub(result));
 }
 
-async function configuredFixture(service: {
-  list: ReturnType<typeof vi.fn>;
-  errorMessage: (error: unknown) => string;
-}): Promise<ComponentFixture<FeedPage>> {
+function serviceStub(result: FeedResponse) {
+  return {
+    list: vi.fn(() => of(result)),
+    like: vi.fn(() => of({ activity_id: '', like_count: 0, viewer_liked: false })),
+    unlike: vi.fn(() => of({ activity_id: '', like_count: 0, viewer_liked: false })),
+    errorMessage: vi.fn(() => 'Feed unavailable'),
+    reactionErrorMessage: vi.fn(() => 'Like unavailable'),
+    reactionUnavailable: vi.fn(() => false),
+  };
+}
+
+async function configuredFixture(
+  service: ReturnType<typeof serviceStub>,
+): Promise<ComponentFixture<FeedPage>> {
   await TestBed.configureTestingModule({
     imports: [FeedPage],
     providers: [provideRouter([]), { provide: FeedService, useValue: service }],

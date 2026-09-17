@@ -600,6 +600,20 @@ the snapshot is display context only. Approved current CatalogueMedia may be pro
 batched pass, while private Media and owner DTOs are never queried. Angular `/feed` is authenticated
 and separate from Home and `/following`. See `PLATFORM_P5_3_FEED.md`.
 
+## 18.12 Activity Like boundary (Platform P5.4)
+
+The additive `social_activity_likes` table stores one database-unique authenticated User reaction
+to one `SocialActivity`. The reaction service accepts no User ID, reuses P5.1 effective follows and
+P5.2 effective Activity policy at mutation time, and exposes only idempotent Like/Unlike commands.
+There is no generic polymorphic reaction target or public reactor query.
+
+Feed selects and projects Activities exactly as in P5.3, then performs one bounded set-based
+aggregate for count and current-viewer state. Like rows never authorize subjects, change Activity
+timestamps/cursors, rank Feed, create Activity/notification jobs or persist Feed entries. Privacy
+withdrawal hides the Activity and reaction summary together; the Like stays on its retired epoch
+and cannot migrate to a new publication Activity. Angular adds one accessible server-authoritative
+toggle per Feed card. See `PLATFORM_P5_4_REACTIONS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

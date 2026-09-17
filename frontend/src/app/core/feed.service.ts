@@ -12,6 +12,8 @@ export interface FeedItem {
   activity_id: string;
   activity_type: FeedActivityType;
   created_at: string;
+  like_count: number;
+  viewer_liked: boolean;
   actor: {
     handle: string;
     display_name: string;
@@ -23,6 +25,12 @@ export interface FeedItem {
     context: 'missing_item' | 'correction' | null;
     catalogue: PublicCatalogueIdentity | null;
   };
+}
+
+export interface ActivityLikeResponse {
+  activity_id: string;
+  like_count: number;
+  viewer_liked: boolean;
 }
 
 export interface FeedResponse {
@@ -39,6 +47,39 @@ export class FeedService {
     let params = new HttpParams().set('limit', limit);
     if (cursor) params = params.set('cursor', cursor);
     return this.http.get<FeedResponse>(`${this.apiBase}/feed`, { params });
+  }
+
+  like(activityId: string): Observable<ActivityLikeResponse> {
+    return this.http.put<ActivityLikeResponse>(
+      `${this.apiBase}/social/activities/${activityId}/like`,
+      {},
+    );
+  }
+
+  unlike(activityId: string): Observable<ActivityLikeResponse> {
+    return this.http.delete<ActivityLikeResponse>(
+      `${this.apiBase}/social/activities/${activityId}/like`,
+    );
+  }
+
+  reactionUnavailable(error: unknown): boolean {
+    return (
+      error instanceof HttpErrorResponse &&
+      error.error?.detail?.code === 'SOCIAL_ACTIVITY_UNAVAILABLE'
+    );
+  }
+
+  reactionErrorMessage(error: unknown): string {
+    if (this.reactionUnavailable(error)) {
+      return $localize`:@@feedReactionUnavailable:This activity is no longer available. Your feed has been refreshed.`;
+    }
+    if (
+      error instanceof HttpErrorResponse &&
+      error.error?.detail?.code === 'AUTH_SESSION_EXPIRED'
+    ) {
+      return $localize`:@@feedReactionSessionExpired:Sign in again to update your Like.`;
+    }
+    return $localize`:@@feedReactionError:Your Like could not be updated. Try again.`;
   }
 
   errorMessage(error: unknown): string {

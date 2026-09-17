@@ -1684,6 +1684,38 @@ class SocialActivity(Base):
     )
 
 
+class SocialActivityLike(Base):
+    __tablename__ = "social_activity_likes"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "social_activity_id",
+            name="uq_social_activity_likes_user_activity",
+        ),
+        Index("ix_social_activity_likes_activity", "social_activity_id"),
+        Index("ix_social_activity_likes_user", "user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_social_activity_likes_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    social_activity_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "social_activities.id",
+            name="fk_social_activity_likes_activity",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class CatalogueMatchDismissal(TimestampMixin, Base):
     __tablename__ = "catalogue_match_dismissals"
     __table_args__ = (

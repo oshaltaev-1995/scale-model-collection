@@ -130,6 +130,60 @@ time,
   overflow-wrap: anywhere;
 }
 
+.activity-actions {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0.65rem 1.15rem;
+  border-top: 1px solid var(--smc-border);
+}
+
+.like-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.like-toggle:hover,
+.like-toggle:focus-visible,
+.like-toggle.is-liked {
+  border-color: var(--smc-accent);
+  background: var(--smc-accent-soft);
+}
+
+.like-toggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--smc-accent) 42%, transparent);
+  outline-offset: 2px;
+}
+
+.like-toggle:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.like-toggle > [aria-hidden='true'] {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.like-count {
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.reaction-message {
+  margin-top: 1rem;
+}
+
 .state-card {
   padding: 2rem;
   text-align: center;

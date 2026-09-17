@@ -221,6 +221,27 @@ async def activity_is_currently_eligible(session: AsyncSession, *, activity_id: 
     ) is not None
 
 
+async def get_effective_activity_for_actor_profiles(
+    session: AsyncSession,
+    *,
+    activity_id: UUID,
+    actor_public_profile_ids: list[UUID],
+) -> SocialActivity | None:
+    """Resolve one Activity through the same effective policy used by Feed."""
+
+    if not actor_public_profile_ids:
+        return None
+    return cast(
+        SocialActivity | None,
+        await session.scalar(
+            _effective_statement().where(
+                SocialActivity.id == activity_id,
+                SocialActivity.actor_public_profile_id.in_(actor_public_profile_ids),
+            )
+        ),
+    )
+
+
 async def list_effective_activities_for_actor_profiles(
     session: AsyncSession,
     *,

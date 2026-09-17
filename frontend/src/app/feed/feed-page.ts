@@ -22,6 +22,8 @@ export class FeedPage implements OnInit {
   protected readonly loadingMore = signal(false);
   protected readonly error = signal('');
   protected readonly paginationError = signal('');
+  protected readonly reactionError = signal('');
+  protected readonly pendingReactions = signal<ReadonlySet<string>>(new Set());
 
   ngOnInit(): void {
     this.loadInitial();
@@ -37,6 +39,40 @@ export class FeedPage implements OnInit {
     this.loadingMore.set(true);
     this.paginationError.set('');
     this.load(cursor, true);
+  }
+
+  protected toggleLike(item: FeedItem): void {
+    if (this.pendingReactions().has(item.activity_id)) return;
+    this.reactionError.set('');
+    this.pendingReactions.update((current) => new Set(current).add(item.activity_id));
+    const request = item.viewer_liked
+      ? this.feed.unlike(item.activity_id)
+      : this.feed.like(item.activity_id);
+    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (result) => {
+        this.items.update((items) =>
+          items.map((current) =>
+            current.activity_id === result.activity_id
+              ? {
+                  ...current,
+                  like_count: result.like_count,
+                  viewer_liked: result.viewer_liked,
+                }
+              : current,
+          ),
+        );
+        this.finishReaction(item.activity_id);
+      },
+      error: (reason: unknown) => {
+        this.reactionError.set(this.feed.reactionErrorMessage(reason));
+        this.finishReaction(item.activity_id);
+        if (this.feed.reactionUnavailable(reason)) this.loadInitial();
+      },
+    });
+  }
+
+  protected reactionPending(activityId: string): boolean {
+    return this.pendingReactions().has(activityId);
   }
 
   protected granularity(item: FeedItem): string {
@@ -80,5 +116,13 @@ export class FeedPage implements OnInit {
           this.loadingMore.set(false);
         },
       });
+  }
+
+  private finishReaction(activityId: string): void {
+    this.pendingReactions.update((current) => {
+      const next = new Set(current);
+      next.delete(activityId);
+      return next;
+    });
   }
 }

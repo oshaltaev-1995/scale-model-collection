@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.4 — Reactions. Platform Phase 4 is closed/complete; Platform Phase 5
-is active after P5.3 closure.
+**Next execution package:** P5.5 — Saved/bookmarked public content. Platform Phase 4 is
+closed/complete; Platform Phase 5 is active after P5.4 closure.
 
 ## Goal
 
@@ -612,7 +612,8 @@ Phase 3 is complete when:
 **Status:** **CLOSED / COMPLETE**. P4.8 verified all seven exit criteria across P4.1 Public profile
 identity, P4.2 Privacy model, P4.3 Public collection views, P4.4 Shareable links, P4.5 Public profile
 collections, P4.6 Privacy controls UX and P4.7 Privacy/security audit. The authoritative integrated
-closure record is `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`. Phase 5 has not begun.
+closure record is `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`. Phase 5 is active and proceeds
+independently from this closed phase.
 
 ## Goal
 
@@ -784,8 +785,9 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model, P5.2 Activity model and P5.3 Feed are closed. P5.4
-Reactions is the next execution package; later Phase 5 packages have not started.
+**Status:** **ACTIVE**. P5.1 Follow model, P5.2 Activity model, P5.3 Feed and P5.4 Reactions are
+closed. P5.5 Saved/bookmarked public content is the next execution package; later Phase 5 packages
+have not started.
 
 ## Goal
 
@@ -861,11 +863,20 @@ recommendations, interest ranking, reactions, bookmarks, comments or notificatio
 
 ## P5.4 — Reactions
 
+Status: **CLOSED**.
+
 Introduce a minimal reaction/like mechanism if useful.
 
 Avoid excessive engagement mechanics.
 
 No gamified pressure loops.
+
+Implemented as one unique, idempotent authenticated User Like on a currently viewer-Feed-eligible
+`SocialActivity`. Feed adds only aggregate count and current-viewer state using one batched query;
+reactor identities remain private and count never changes chronology, inclusion or cursor state.
+Likes survive unfollow but cannot expose unavailable Activity, and old publication-epoch Likes do
+not transfer to a republished Activity. There are no notification, Activity-on-Like, public metric,
+reaction picker, ranking or gamification paths. See `PLATFORM_P5_4_REACTIONS.md`.
 
 ## P5.5 — Saved/bookmarked public content
 

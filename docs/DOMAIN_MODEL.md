@@ -10,6 +10,7 @@ This document is authoritative for MVP domain names, relationships, invariants, 
 User
 ├── PublicProfile? -> PublicProfileFollow[] (incoming target)
 ├── PublicProfileFollow[] (outgoing private social preference)
+├── SocialActivityLike[] (private reactions on eligible Feed Activities)
 ├── Tag[]
 ├── Collection[] (exactly one default)
 │   └── CollectionItem[]
@@ -156,6 +157,21 @@ invalid. Deactivation preserves stored intent but suppresses effective use, whil
 PublicProfile deletion cascades the edge. Follow state does not grant visibility, create a
 ShareLink, activate a profile, or publish either party. The graph and target-side identities/counts
 remain non-public in P5.1.
+
+### SocialActivityLike (Platform P5.4)
+
+```text
+SocialActivityLike
+  id
+  user_id              -> User
+  social_activity_id   -> SocialActivity
+  created_at
+```
+
+One unique row means one Like. The User need not have a PublicProfile, but mutation requires that
+the target Activity is currently available through that User's effective followed-profile Feed.
+The edge is private: Feed publishes only aggregate count and current-viewer state. User or Activity
+deletion cascades the row; Follow/profile/subject suppression does not rewrite it or grant access.
 
 ## 5. Collection
 
@@ -1116,11 +1132,21 @@ chronological and public-safe; Activity existence never grants subject access. N
 fan-out, ranking state, unread state or viewer PublicProfile requirement exists. See
 `PLATFORM_P5_3_FEED.md`.
 
-## 32. Remaining Domain Decisions
+## 32. Platform P5.4 Activity Likes
+
+`SocialActivityLike` is the sole P5.4 reaction aggregate. A database-unique User/Activity edge
+supports idempotent Like/Unlike and is authorized through the same effective Follow and Activity
+policies as Feed. A bounded set-based summary adds count/viewer state to Feed without exposing
+reactor identities or changing chronological ordering. Likes remain attached to their publication
+epoch; privacy withdrawal hides the card and re-publication starts a distinct unliked Activity.
+See `PLATFORM_P5_4_REACTIONS.md`.
+
+## 33. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
 closed all seven Phase 4 exit criteria. P5.1 adds the private one-way follow edge, P5.2 adds trusted
-social Activity candidates, and P5.3 composes them without new persistence. Deferred
+social Activity candidates, P5.3 composes them without new persistence, and P5.4 adds the private
+Activity-scoped Like edge. Deferred
 avatar, public Wishlist, audience and advanced sharing work does not alter current privacy
 invariants. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

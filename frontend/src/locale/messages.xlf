@@ -9440,18 +9440,39 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="feedReactionUnavailable" datatype="html">
+        <source>This activity is no longer available. Your feed has been refreshed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/feed.service.ts</context>
+          <context context-type="linenumber">74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feedReactionSessionExpired" datatype="html">
+        <source>Sign in again to update your Like.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/feed.service.ts</context>
+          <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feedReactionError" datatype="html">
+        <source>Your Like could not be updated. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/feed.service.ts</context>
+          <context context-type="linenumber">82</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="feedSessionExpired" datatype="html">
         <source>Sign in again to view your feed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/feed.service.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="feedLoadError" datatype="html">
         <source>Your feed could not be loaded. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/feed.service.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="followErrorSelf" datatype="html">
@@ -9881,32 +9902,46 @@
           <context context-type="linenumber">104,105</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="feedLiked" datatype="html">
+        <source>Liked</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feed/feed-page.html</context>
+          <context context-type="linenumber">120,121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feedLike" datatype="html">
+        <source>Like</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feed/feed-page.html</context>
+          <context context-type="linenumber">122,123</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="feedLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.html</context>
-          <context context-type="linenumber">126,128</context>
+          <context context-type="linenumber">150,152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="feedLoadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.html</context>
-          <context context-type="linenumber">128,130</context>
+          <context context-type="linenumber">152,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="feedEnd" datatype="html">
         <source>No more activity</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">156,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exactPrototype" datatype="html">
         <source>Exact prototype</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
@@ -9929,7 +9964,7 @@
         <source>Base vehicle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">81</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
@@ -9952,7 +9987,7 @@
         <source>Vehicle family</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">82</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>

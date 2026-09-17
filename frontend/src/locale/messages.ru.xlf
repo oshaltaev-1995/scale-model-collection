@@ -1735,6 +1735,11 @@
       <trans-unit id="feedLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
       <trans-unit id="feedLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
       <trans-unit id="feedEnd" datatype="html"><source>No more activity</source><target state="final">Больше событий нет</target></trans-unit>
+      <trans-unit id="feedReactionUnavailable" datatype="html"><source>This activity is no longer available. Your feed has been refreshed.</source><target state="final">Это событие больше недоступно. Лента обновлена.</target></trans-unit>
+      <trans-unit id="feedReactionSessionExpired" datatype="html"><source>Sign in again to update your Like.</source><target state="final">Войдите снова, чтобы изменить отметку «Нравится».</target></trans-unit>
+      <trans-unit id="feedReactionError" datatype="html"><source>Your Like could not be updated. Try again.</source><target state="final">Не удалось изменить отметку «Нравится». Попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="feedLiked" datatype="html"><source>Liked</source><target state="final">Понравилось</target></trans-unit>
+      <trans-unit id="feedLike" datatype="html"><source>Like</source><target state="final">Нравится</target></trans-unit>
     </body>
   </file>
 </xliff>

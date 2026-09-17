@@ -8,6 +8,12 @@ from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
 
+from scale_model_collection.activities import (
+    record_collection_publication,
+    record_item_publication,
+    retire_collection_publications,
+    retire_item_publications,
+)
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.models import (
     Collection,
@@ -409,8 +415,21 @@ async def set_collection_visibility(
     async with session.begin():
         row = await _collection(session, auth.user.id, collection_id, lock=True)
         _stale(row.updated_at, payload.expected_updated_at)
-        row.visibility = ResourceVisibility(payload.visibility)
+        previous_visibility = row.visibility
+        next_visibility = ResourceVisibility(payload.visibility)
+        row.visibility = next_visibility
         await session.flush()
+        if previous_visibility != next_visibility:
+            if next_visibility == ResourceVisibility.PUBLIC:
+                await record_collection_publication(
+                    session,
+                    collection=row,
+                    idempotency_key=(
+                        f"collection-published:{row.id}:{payload.expected_updated_at.isoformat()}"
+                    ),
+                )
+            else:
+                await retire_collection_publications(session, collection_id=row.id)
         audit(
             session,
             action="collection.visibility_changed",
@@ -446,8 +465,21 @@ async def set_item_visibility(
     async with session.begin():
         row = await _item(session, auth.user.id, item_id, lock=True)
         _stale(row.updated_at, payload.expected_updated_at)
-        row.visibility = ResourceVisibility(payload.visibility)
+        previous_visibility = row.visibility
+        next_visibility = ResourceVisibility(payload.visibility)
+        row.visibility = next_visibility
         await session.flush()
+        if previous_visibility != next_visibility:
+            if next_visibility == ResourceVisibility.PUBLIC:
+                await record_item_publication(
+                    session,
+                    item=row,
+                    idempotency_key=(
+                        f"item-published:{row.id}:{payload.expected_updated_at.isoformat()}"
+                    ),
+                )
+            else:
+                await retire_item_publications(session, item_id=row.id)
         audit(
             session,
             action="item.visibility_changed",

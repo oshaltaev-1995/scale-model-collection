@@ -523,6 +523,23 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - The Following page is authenticated and bounded; personalized state is never cached in the
   anonymous PublicProfile response.
 
+## 17.10 Social Activity security (Platform P5.2)
+
+- No client Activity-create endpoint exists. Actor identity comes only from the authenticated
+  owner publication or approved-contribution transition and resolves to an active PublicProfile.
+- Activity subject shapes and types are database constrained. The immutable snapshot has bounded
+  scalar fields and structurally cannot hold owner DTOs, money, sellers, valuations, notes, Tags,
+  custom characteristics, private Media, ShareLink credentials, email, reviewer or audit data.
+- Publication emission shares the authoritative mutation transaction and uses a durable unique
+  source key. Retries cannot create duplicate events or a partial publish-without-Activity result.
+- `public -> private` retires prior subject Activity in the same transaction. A new publication
+  creates a new epoch, and retired Activity can never silently resurface.
+- Row existence is not authorization. The effective policy rechecks actor account/profile and
+  Collection/Item visibility/archive/delete state or approved current Catalogue result on every
+  query.
+- Follow, ShareLink, profile creation, private edits, privacy reduction and lifecycle operations
+  emit no social event. There is no public Activity/Feed API, fan-out, notification or email path.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

@@ -571,6 +571,23 @@ audience or private-content entitlement. `effective_followed_profile_ids()` is t
 input exposed by P5.1; P5.2/P5.3 must still apply their own public-content policy. See
 `PLATFORM_P5_1_FOLLOW_MODEL.md`.
 
+## 18.10 Social Activity boundary (Platform P5.2)
+
+The additive `social_activities` table stores one canonical event per trusted publication
+transition, not one copy per follower. Its actor is a PublicProfile, and explicit nullable subject
+foreign keys are guarded by a type/shape constraint. The immutable snapshot is limited to a display
+title and safe contribution kind; it is never an owner DTO, arbitrary JSON, Media URL, audit payload
+or Feed projection.
+
+Existing visibility and contribution transactions invoke a narrow Activity service. Unique source
+keys make emission repeat-safe. A `public -> private` transition retires the current publication
+epoch atomically; later re-publication appends a new row, preventing stale Activity resurrection.
+Account/profile state and subject visibility/archive/delete/currentness remain derived query gates.
+
+The bounded chronological effective-Activity query is an internal P5.3 input only. It provides no
+viewer/follow composition, ranking, fan-out, cache, endpoint or UI. P5.3 must combine it with P5.1;
+P5.6 must audit integrated Feed privacy. See `PLATFORM_P5_2_ACTIVITY_MODEL.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

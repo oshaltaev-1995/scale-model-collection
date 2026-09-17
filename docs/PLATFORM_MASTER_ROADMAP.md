@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.2 — Activity model. Platform Phase 4 is closed/complete; Platform
-Phase 5 is active after P5.1 closure.
+**Next execution package:** P5.3 — Feed. Platform Phase 4 is closed/complete; Platform Phase 5 is
+active after P5.2 closure.
 
 ## Goal
 
@@ -784,8 +784,8 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model is closed. P5.2 Activity model is the next execution
-package; later Phase 5 packages have not started.
+**Status:** **ACTIVE**. P5.1 Follow model and P5.2 Activity model are closed. P5.3 Feed is the next
+execution package; later Phase 5 packages have not started.
 
 ## Goal
 
@@ -813,7 +813,7 @@ graph/count, and creates no Activity, Feed or notification. See `PLATFORM_P5_1_F
 
 ## P5.2 — Activity model
 
-Status: **NEXT / NOT STARTED**.
+Status: **CLOSED**.
 
 Define which events may become social activities.
 
@@ -826,6 +826,15 @@ Examples:
 - user updated selected public content.
 
 Do not expose private acquisition prices, sellers, valuations, notes, or private item actions.
+
+Implemented as the constrained `SocialActivity` aggregate with three initial trusted event types:
+explicit Collection publication, explicit Item publication, and approved Catalogue contribution
+publication. Actor identity is an active PublicProfile; snapshots contain only bounded safe display
+facts. Private/profile-ineligible actions emit nothing, privacy withdrawal durably retires the old
+publication epoch, and re-publication creates a distinct idempotent event without resurrecting the
+old one. An internal bounded current-eligibility query exists for P5.3, but no public Activity API,
+Feed, notification, update/milestone Activity, or historical backfill was added. See
+`PLATFORM_P5_2_ACTIVITY_MODEL.md`.
 
 ## P5.3 — Feed
 

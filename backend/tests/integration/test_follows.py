@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     PublicProfileFollow,
     PublicProfileStatus,
     ShareLink,
+    SocialActivity,
     User,
     UserStatus,
 )
@@ -87,6 +88,8 @@ async def test_account_without_profile_can_follow_idempotently_without_changing_
             )
             is None
         )
+        follow = await session.scalar(select(PublicProfileFollow))
+        assert follow is not None
         assert await session.scalar(select(func.count()).select_from(PublicProfileFollow)) == 1
         assert await effective_followed_profile_ids(session, follower_user_id=follower.id) == [
             await session.scalar(
@@ -94,13 +97,16 @@ async def test_account_without_profile_can_follow_idempotently_without_changing_
             )
         ]
         assert await session.scalar(select(func.count()).select_from(ShareLink)) == 0
+        assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0
         assert (
             await session.scalar(select(func.count()).select_from(BackgroundJob))
             == jobs_before_follow
         )
         follow_audits = list(
             await session.scalars(
-                select(AuditEvent).where(AuditEvent.action == "public_profile_follow.created")
+                select(AuditEvent)
+                .where(AuditEvent.action == "public_profile_follow.created")
+                .where(AuditEvent.resource_id == follow.id)
             )
         )
         assert len(follow_audits) == 1

@@ -1028,6 +1028,13 @@ Lock the immutable approved operation, verify it is not already applied, create 
     follower and target accounts plus an active target PublicProfile.
 41. Following never creates PublicProfile, ShareLink, Activity, Feed, notification or private-content
     access, and no public follower identity list/count exists in P5.1.
+42. `SocialActivity` is a trusted, append-oriented public-event candidate whose actor is a
+    PublicProfile and whose subject/snapshot shape is database constrained; it is not domain truth,
+    an audit event, notification or Feed row.
+43. Visibility withdrawal retires the current subject publication epoch durably. Re-publication
+    appends a new idempotent Activity and never makes a retired event eligible again.
+44. Activity existence grants no access: current eligibility re-evaluates actor account/profile and
+    subject public/archive/delete state, while private actions, Follow and ShareLink emit nothing.
 
 ## 24. Platform P4.2 visibility
 
@@ -1088,10 +1095,24 @@ owner list and the derived effective-target query. PublicProfile deactivation an
 do not rewrite rows; permanent deletion uses foreign-key cleanup. See
 `PLATFORM_P5_1_FOLLOW_MODEL.md`.
 
-## 30. Remaining Domain Decisions
+## 30. Platform P5.2 social Activity
+
+`SocialActivity` stores one actor PublicProfile, one constrained Collection/CollectionItem or
+Catalogue-contribution subject, an immutable bounded display title, optional safe contribution
+kind, a unique source idempotency key, creation time and optional retirement time. Explicit foreign
+keys and type/subject-shape constraints prevent arbitrary polymorphic payloads.
+
+Only deliberate `private -> public` Collection/Item transitions and first successful approved
+Catalogue contributions may emit. The visibility commands retire unretired subject Activities on
+`public -> private`; a later publication creates a distinct epoch. The internal effective query
+derives actor and subject eligibility without a stale visibility column and provides a bounded
+chronological primitive for P5.3. See `PLATFORM_P5_2_ACTIVITY_MODEL.md`.
+
+## 31. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
-closed all seven Phase 4 exit criteria. P5.1 adds only the private one-way follow edge; P5.2 is the
-next explicit package and later social phases own Activity/Feed. Deferred avatar, public Wishlist,
-audience and advanced sharing work does not alter current privacy invariants. See
+closed all seven Phase 4 exit criteria. P5.1 adds the private one-way follow edge and P5.2 adds only
+trusted social Activity candidates; P5.3 is the next explicit package and owns Feed. Deferred
+avatar, public Wishlist, audience and advanced sharing work does not alter current privacy
+invariants. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

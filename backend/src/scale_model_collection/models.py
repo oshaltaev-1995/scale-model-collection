@@ -182,6 +182,12 @@ class CatalogueContributionStatus(StrEnum):
     WITHDRAWN = "withdrawn"
 
 
+class SocialActivityType(StrEnum):
+    COLLECTION_PUBLISHED = "collection_published"
+    ITEM_PUBLISHED = "item_published"
+    CATALOGUE_CONTRIBUTION_PUBLISHED = "catalogue_contribution_published"
+
+
 class CatalogueProvenanceOrigin(StrEnum):
     EXTERNAL_DATASET = "external_dataset"
     MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
@@ -1583,6 +1589,99 @@ class ShareLink(TimestampMixin, Base):
     token_hash: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
     token_hint: Mapped[str] = mapped_column(String(8), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class SocialActivity(Base):
+    __tablename__ = "social_activities"
+    __table_args__ = (
+        CheckConstraint(
+            "activity_type IN ('collection_published', 'item_published', "
+            "'catalogue_contribution_published')",
+            name="ck_social_activities_type",
+        ),
+        CheckConstraint(
+            "(activity_type = 'collection_published' AND collection_id IS NOT NULL "
+            "AND collection_item_id IS NULL AND catalogue_contribution_id IS NULL "
+            "AND catalogue_item_id IS NULL AND subject_context IS NULL) OR "
+            "(activity_type = 'item_published' AND collection_id IS NULL "
+            "AND collection_item_id IS NOT NULL AND catalogue_contribution_id IS NULL "
+            "AND catalogue_item_id IS NULL AND subject_context IS NULL) OR "
+            "(activity_type = 'catalogue_contribution_published' "
+            "AND collection_id IS NULL AND collection_item_id IS NULL "
+            "AND catalogue_contribution_id IS NOT NULL AND catalogue_item_id IS NOT NULL "
+            "AND subject_context IN ('missing_item', 'correction'))",
+            name="ck_social_activities_subject_shape",
+        ),
+        CheckConstraint(
+            "char_length(btrim(subject_title)) BETWEEN 1 AND 240",
+            name="ck_social_activities_subject_title",
+        ),
+        CheckConstraint(
+            "char_length(btrim(idempotency_key)) > 0",
+            name="ck_social_activities_idempotency_key",
+        ),
+        UniqueConstraint("idempotency_key", name="uq_social_activities_idempotency_key"),
+        Index(
+            "ix_social_activities_actor_created",
+            "actor_public_profile_id",
+            "created_at",
+            "id",
+        ),
+        Index("ix_social_activities_collection", "collection_id"),
+        Index("ix_social_activities_item", "collection_item_id"),
+        Index("ix_social_activities_contribution", "catalogue_contribution_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    actor_public_profile_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_social_activities_actor_profile",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    activity_type: Mapped[str] = mapped_column(String(48), nullable=False)
+    collection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collections.id",
+            name="fk_social_activities_collection",
+            ondelete="CASCADE",
+        ),
+    )
+    collection_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_social_activities_item",
+            ondelete="CASCADE",
+        ),
+    )
+    catalogue_contribution_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_contributions.id",
+            name="fk_social_activities_contribution",
+            ondelete="CASCADE",
+        ),
+    )
+    catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_social_activities_catalogue_item",
+            ondelete="CASCADE",
+        ),
+    )
+    subject_title: Mapped[str] = mapped_column(String(240), nullable=False)
+    subject_context: Mapped[str | None] = mapped_column(String(24))
+    idempotency_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    retired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class CatalogueMatchDismissal(TimestampMixin, Base):

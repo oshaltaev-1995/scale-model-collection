@@ -9,6 +9,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from scale_model_collection.activities import record_catalogue_contribution_publication
 from scale_model_collection.catalogue_domain import (
     CatalogueMutationService,
     normalize_catalogue_name,
@@ -496,6 +497,11 @@ async def approve_contribution(
         contribution=contribution,
         catalogue_item=item,
         original_catalogue_item_id=item.id,
+    )
+    await record_catalogue_contribution_publication(
+        session,
+        contribution=contribution,
+        catalogue_item=item,
     )
     return contribution
 

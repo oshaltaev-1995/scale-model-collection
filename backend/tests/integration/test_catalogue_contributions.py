@@ -21,6 +21,9 @@ from scale_model_collection.models import (
     CatalogueFactAssertion,
     CatalogueItem,
     CollectionItem,
+    PublicProfile,
+    SocialActivity,
+    SocialActivityType,
     User,
 )
 
@@ -290,6 +293,7 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
     assert repeated.status_code == 200
     assert repeated.json()["resulting_catalogue_item_id"] == result_id
     async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0
         assert int(await session.scalar(select(func.count(CatalogueItem.id))) or 0) == (
             item_count_before + 1
         )
@@ -324,6 +328,48 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
             "reviewed_user_contribution"
         }
 
+    profile = await contributor.post(
+        "/api/v1/public-profile",
+        headers=contributor_headers,
+        json={
+            "handle": "catalogue-contributor",
+            "display_name": "Catalogue contributor",
+            "interests": [],
+            "links": [],
+        },
+    )
+    assert profile.status_code == 201, profile.text
+    async with database.sessions() as session:
+        contributor_profile_id = await session.scalar(
+            select(PublicProfile.id).where(PublicProfile.handle == "catalogue-contributor")
+        )
+        assert contributor_profile_id is not None
+
+    socially_rejected = await contributor.post(
+        "/api/v1/catalogue-contributions",
+        headers=contributor_headers,
+        json=_missing_payload(name="Rejected after public profile"),
+    )
+    rejected_result = await reviewer.post(
+        f"/api/v1/catalogue-contribution-reviews/{socially_rejected.json()['id']}/reject",
+        headers=reviewer_headers,
+        json={"review_note": "Insufficient evidence."},
+    )
+    assert rejected_result.status_code == 200
+    socially_withdrawn = await contributor.post(
+        "/api/v1/catalogue-contributions",
+        headers=contributor_headers,
+        json=_missing_payload(name="Withdrawn after public profile"),
+    )
+    withdrawn_result = await contributor.post(
+        f"/api/v1/catalogue-contributions/{socially_withdrawn.json()['id']}/withdraw",
+        headers=contributor_headers,
+        json={},
+    )
+    assert withdrawn_result.status_code == 200
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(SocialActivity)) == 0
+
     correction = await contributor.post(
         "/api/v1/catalogue-contributions",
         headers=contributor_headers,
@@ -341,6 +387,12 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
         json={},
     )
     assert corrected.status_code == 200, corrected.text
+    corrected_replay = await reviewer.post(
+        f"/api/v1/catalogue-contribution-reviews/{correction.json()['id']}/approve",
+        headers=reviewer_headers,
+        json={},
+    )
+    assert corrected_replay.status_code == 200
     async with database.sessions() as session:
         item = await session.get(CatalogueItem, existing_id)
         assert item is not None
@@ -360,6 +412,17 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
             )
         )
         assert {row.fact_key for row in correction_assertions} == {"name", "alias"}
+        activities = list(await session.scalars(select(SocialActivity)))
+        assert len(activities) == 1
+        activity = activities[0]
+        assert activity.activity_type == SocialActivityType.CATALOGUE_CONTRIBUTION_PUBLISHED
+        assert activity.catalogue_contribution_id == UUID(correction.json()["id"])
+        assert activity.catalogue_item_id == existing_id
+        assert activity.subject_title == "ВАЗ-2102 универсал"
+        assert activity.subject_context == "correction"
+        assert activity.actor_public_profile_id == contributor_profile_id
+        assert "reviewer" not in SocialActivity.__table__.columns.keys()
+        assert "evidence" not in repr(activity)
 
     same_article = await contributor.post(
         "/api/v1/catalogue-contributions",

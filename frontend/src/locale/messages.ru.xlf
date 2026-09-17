@@ -1821,6 +1821,19 @@
       <trans-unit id="notificationsLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
       <trans-unit id="notificationsLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
       <trans-unit id="notificationsMarkedAll" datatype="html"><source>All available notifications are read.</source><target state="final">Все доступные уведомления прочитаны.</target></trans-unit>
+      <trans-unit id="notificationPreferencesSessionExpired" datatype="html"><source>Sign in again to manage notification settings.</source><target state="final">Войдите снова, чтобы управлять настройками уведомлений.</target></trans-unit>
+      <trans-unit id="notificationPreferencesLoadError" datatype="html"><source>Unable to load notification settings.</source><target state="final">Не удалось загрузить настройки уведомлений.</target></trans-unit>
+      <trans-unit id="notificationPreferencesUpdateError" datatype="html"><source>Unable to save notification settings. Try again.</source><target state="final">Не удалось сохранить настройки уведомлений. Повторите попытку.</target></trans-unit>
+      <trans-unit id="notificationPreferencesEyebrow" datatype="html"><source>Private account settings</source><target state="final">Личные настройки аккаунта</target></trans-unit>
+      <trans-unit id="notificationPreferencesHeading" datatype="html"><source>Notification settings</source><target state="final">Настройки уведомлений</target></trans-unit>
+      <trans-unit id="notificationPreferencesScope" datatype="html"><source> These settings control in-app notifications. </source><target state="final">Эти настройки относятся к уведомлениям в приложении.</target></trans-unit>
+      <trans-unit id="notificationPreferencesLoading" datatype="html"><source> Loading notification settings… </source><target state="final">Загружаем настройки уведомлений…</target></trans-unit>
+      <trans-unit id="notificationPreferenceItemComments" datatype="html"><source>Comments on my items</source><target state="final">Комментарии к моим моделям</target></trans-unit>
+      <trans-unit id="notificationPreferenceItemCommentsHelp" datatype="html"><source> Receive an in-app notification when someone comments on one of your public items. </source><target state="final">Получать уведомление в приложении, когда кто-то комментирует вашу публичную модель.</target></trans-unit>
+      <trans-unit id="notificationPreferenceReplies" datatype="html"><source>Replies to my comments</source><target state="final">Ответы на мои комментарии</target></trans-unit>
+      <trans-unit id="notificationPreferenceRepliesHelp" datatype="html"><source> Receive an in-app notification when someone replies to one of your comments. </source><target state="final">Получать уведомление в приложении, когда кто-то отвечает на ваш комментарий.</target></trans-unit>
+      <trans-unit id="notificationPreferencesSaved" datatype="html"><source>Notification settings saved.</source><target state="final">Настройки уведомлений сохранены.</target></trans-unit>
+      <trans-unit id="notificationSettingsLink" datatype="html"><source>Notification settings</source><target state="final">Настройки уведомлений</target></trans-unit>
     </body>
   </file>
 </xliff>

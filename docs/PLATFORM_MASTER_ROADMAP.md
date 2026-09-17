@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.4 — Notification preferences. Platform Phases 4 and 5 are
-closed/complete; Platform Phase 6 is active and P6.1–P6.3 are closed.
+**Next execution package:** P6.5 — Mentions. Platform Phases 4 and 5 are closed/complete; Platform
+Phase 6 is active and P6.1–P6.4 are closed.
 
 ## Goal
 
@@ -937,8 +937,9 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions, P6.2 — Discussion structure and P6.3 —
-Notifications domain are closed. P6.4 — Notification preferences is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions, P6.2 — Discussion structure, P6.3 —
+Notifications domain and P6.4 — Notification preferences are closed. P6.5 — Mentions is the next
+execution package.
 
 ## Goal
 
@@ -1020,6 +1021,8 @@ event type. See `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
 ## P6.4 — Notification preferences
 
+Status: **CLOSED**.
+
 Allow users to control appropriate notification channels.
 
 Start simple:
@@ -1028,6 +1031,14 @@ Start simple:
 - email for selected classes.
 
 Do not create dozens of toggles initially.
+
+Implemented as two private, default-enabled in-app creation controls matching the only current
+notification types: comments on the User's public Items and replies to the User's comments.
+Missing rows mean enabled; explicit User/type rows are unique and prospective only. Opt-out skips
+future trusted emission without affecting discussion success, existing inbox history, read state or
+unread counts; re-enable performs no backfill. The authenticated settings page requires no
+PublicProfile and exposes no email/push, mention, mute, frequency or future-event controls. See
+`PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
 
 ## P6.5 — Mentions
 

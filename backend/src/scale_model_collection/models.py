@@ -1665,6 +1665,35 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class NotificationPreference(TimestampMixin, Base):
+    __tablename__ = "notification_preferences"
+    __table_args__ = (
+        CheckConstraint(
+            "notification_type IN ('item_comment_created', 'comment_reply_created')",
+            name="ck_notification_preferences_type",
+        ),
+        UniqueConstraint(
+            "user_id",
+            "notification_type",
+            name="uq_notification_preferences_user_type",
+        ),
+        Index("ix_notification_preferences_user", "user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_notification_preferences_user",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    notification_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
+
+
 class ShareLink(TimestampMixin, Base):
     __tablename__ = "share_links"
     __table_args__ = (

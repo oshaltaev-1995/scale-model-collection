@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.preferences-page {
+  display: grid;
+  gap: 1.25rem;
+  width: min(100%, 48rem);
+  margin: 0 auto;
+}
+
+.page-heading h1 {
+  margin: 0.2rem 0;
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.preference-list {
+  display: grid;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.preference-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4.5rem;
+  padding: 1rem 0;
+  cursor: pointer;
+}
+
+.preference-row + .preference-row {
+  border-top: 1px solid var(--smc-border);
+}
+
+.preference-row span {
+  display: grid;
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.preference-row small {
+  color: var(--smc-muted);
+  line-height: 1.5;
+}
+
+.preference-row input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--smc-accent);
+}
+
+.preference-row input:focus-visible {
+  outline: 0.2rem solid var(--smc-focus);
+  outline-offset: 0.25rem;
+}
+
+.state-card,
+.workspace-message {
+  margin: 0;
+  padding: 1rem;
+}
+
+.retry-action {
+  display: flex;
+  justify-content: center;
+}
+
+.workspace-message {
+  border-radius: var(--smc-radius-md);
+}
+
+.workspace-message.error {
+  background: var(--smc-danger-surface);
+  color: var(--smc-danger);
+}
+
+.workspace-message.success {
+  background: #edf8f1;
+  color: #176537;
+}
+
+@media (max-width: 30rem) {
+  .preference-row {
+    gap: 0.75rem;
+  }
+}

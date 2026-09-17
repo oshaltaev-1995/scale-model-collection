@@ -5,14 +5,19 @@
       <h1 i18n="@@notificationsHeading">Notifications</h1>
       <p i18n="@@notificationsIntroduction">New public Item comments and replies appear here.</p>
     </div>
-    <button
-      type="button"
-      [disabled]="markingAll() || unreadCount() === 0"
-      (click)="markAllRead()"
-      i18n="@@notificationsMarkAllRead"
-    >
-      Mark all as read
-    </button>
+    <div class="heading-actions">
+      <a routerLink="/notifications/preferences" i18n="@@notificationSettingsLink"
+        >Notification settings</a
+      >
+      <button
+        type="button"
+        [disabled]="markingAll() || unreadCount() === 0"
+        (click)="markAllRead()"
+        i18n="@@notificationsMarkAllRead"
+      >
+        Mark all as read
+      </button>
+    </div>
   </header>
 
   @if (error()) {

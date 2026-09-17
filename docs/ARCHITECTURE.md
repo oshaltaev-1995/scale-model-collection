@@ -698,6 +698,19 @@ Angular `/notifications` is authenticated private owner UI. It loads server-owne
 restrained unread badge without polling, realtime transport or durable browser storage. See
 `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
+## 18.18 Notification preference boundary (Platform P6.4)
+
+The additive `notification_preferences` table stores one explicit allowlisted in-app creation
+choice per User/type; absence is the default-enabled state. A narrow preference service owns
+effective resolution and conflict-safe updates. The Notification service consults it after
+self-suppression and before its existing idempotent insert, inside the discussion transaction.
+
+List, unread, read-state and lifecycle projection remain wholly independent from preferences, so
+historical rows never disappear when a setting changes. Angular
+`/notifications/preferences` uses a dedicated service and server-authoritative switches without
+polling or local persistence. No email/push channel, worker, digest, mention or generic settings
+engine was introduced. See `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

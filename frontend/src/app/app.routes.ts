@@ -91,6 +91,14 @@ export const routes: Routes = [
     loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),
   },
   {
+    path: 'notifications/preferences',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./notification-preferences/notification-preferences-page').then(
+        (module) => module.NotificationPreferencesPage,
+      ),
+  },
+  {
     path: 'notifications',
     canActivate: [authenticatedGuard],
     loadComponent: () =>

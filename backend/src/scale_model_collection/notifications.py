@@ -24,6 +24,7 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.notification_preferences import notification_enabled
 from scale_model_collection.privacy import item_visibility
 from scale_model_collection.security import utcnow
 
@@ -58,6 +59,12 @@ async def _emit(
     source_comment: PublicItemComment,
 ) -> UUID | None:
     if actor.owner_user_id == recipient_user_id:
+        return None
+    if not await notification_enabled(
+        session,
+        user_id=recipient_user_id,
+        notification_type=notification_type,
+    ):
         return None
     notification_id = uuid4()
     statement = (

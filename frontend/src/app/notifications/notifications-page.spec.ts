@@ -56,6 +56,10 @@ describe('NotificationsPage', () => {
     expect(text).toContain('Notification unavailable');
     expect(text).not.toContain('comment body');
     expect(fixture.nativeElement.querySelectorAll('.notification-card.unread')).toHaveLength(1);
+    expect(
+      (fixture.nativeElement.querySelector('a[href="/notifications/preferences"]') as HTMLElement)
+        .textContent,
+    ).toContain('Notification settings');
   });
 
   it('applies authoritative mark-read and mark-all results without polling', async () => {

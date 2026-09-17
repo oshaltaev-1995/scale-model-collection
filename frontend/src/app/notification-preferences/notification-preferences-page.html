@@ -1,0 +1,62 @@
+<section class="preferences-page">
+  <header class="page-heading">
+    <p class="ui-eyebrow" i18n="@@notificationPreferencesEyebrow">Private account settings</p>
+    <h1 i18n="@@notificationPreferencesHeading">Notification settings</h1>
+    <p i18n="@@notificationPreferencesScope">These settings control in-app notifications.</p>
+  </header>
+
+  @if (error()) {
+    <p class="workspace-message error" role="alert">{{ error() }}</p>
+  }
+  @if (status()) {
+    <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@notificationPreferencesLoading">
+      Loading notification settings…
+    </p>
+  } @else if (!preferences()) {
+    <div class="retry-action">
+      <button type="button" (click)="load()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (preferences(); as settings) {
+    <div class="preference-list ui-surface">
+      <label class="preference-row" for="item-comment-notifications">
+        <span>
+          <strong i18n="@@notificationPreferenceItemComments">Comments on my items</strong>
+          <small id="item-comment-description" i18n="@@notificationPreferenceItemCommentsHelp">
+            Receive an in-app notification when someone comments on one of your public items.
+          </small>
+        </span>
+        <input
+          id="item-comment-notifications"
+          type="checkbox"
+          role="switch"
+          [checked]="settings.item_comment_created"
+          [disabled]="pending() !== null"
+          aria-describedby="item-comment-description"
+          (change)="setPreference('item_comment_created', $event)"
+        />
+      </label>
+
+      <label class="preference-row" for="comment-reply-notifications">
+        <span>
+          <strong i18n="@@notificationPreferenceReplies">Replies to my comments</strong>
+          <small id="comment-reply-description" i18n="@@notificationPreferenceRepliesHelp">
+            Receive an in-app notification when someone replies to one of your comments.
+          </small>
+        </span>
+        <input
+          id="comment-reply-notifications"
+          type="checkbox"
+          role="switch"
+          [checked]="settings.comment_reply_created"
+          [disabled]="pending() !== null"
+          aria-describedby="comment-reply-description"
+          (change)="setPreference('comment_reply_created', $event)"
+        />
+      </label>
+    </div>
+  }
+</section>

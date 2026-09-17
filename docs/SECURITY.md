@@ -675,6 +675,23 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   polling, WebSocket, local-storage authority, preference or mention path exists in P6.3. See
   `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
+## 17.18 Notification preference security (Platform P6.4)
+
+- Preference ownership is the authenticated session User; there is no User-ID path/payload,
+  anonymous/public route or PublicProfile requirement. GET is owner-only and PUT retains exact
+  origin plus session-bound CSRF enforcement.
+- Only the two current discussion notification types and strict booleans are accepted. Database
+  type and User/type uniqueness constraints prevent a generic settings key space or duplicate rows.
+- Emission checks preferences internally; comment/reply responses reveal no recipient setting and
+  opt-out never changes discussion authorization or success. Self-suppression and enabled-event
+  rollback/idempotency remain intact.
+- Preferences are prospective only. Inbox/history/read/unread projection does not consult them,
+  and re-enable never fabricates missed events. DTOs expose only two known booleans—no email,
+  identity, source, counts or history.
+- Updates create no Notification, SocialActivity, email or job. No delivery, mention, mute,
+  frequency or moderation preference exists. See
+  `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

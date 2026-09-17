@@ -21,6 +21,14 @@
   max-width: 42rem;
 }
 
+.heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 h1 {
   margin: 0.2rem 0;
   font-family: var(--smc-font-display);
@@ -116,6 +124,10 @@ time,
   .notification-card {
     display: grid;
     align-items: start;
+  }
+
+  .heading-actions {
+    justify-content: start;
   }
 
   .mark-read {

@@ -1220,3 +1220,17 @@ unavailable card. `read_at` is owner-private state; source/actor suppression doe
 Recipient deletion cascades, Item/source deletion cascades, and actor-profile deletion sets the
 actor reference null. Notification is never authorization. See
 `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
+
+## 37. Platform P6.4 notification preferences
+
+`NotificationPreference` is private account state owned by one `User`. Its allowlisted type is
+either `item_comment_created` or `comment_reply_created`, its value is an enabled boolean, and the
+database permits one row per User/type. No row means enabled, so defaults require no backfill or
+read-time row creation. Permanent User deletion cascades explicit settings; there is no
+PublicProfile or individual-Notification relationship.
+
+The preference is evaluated only when trusted discussion emission would create a new Notification.
+It never filters historical inbox rows or changes their read/source lifecycle. Disabled-period
+events are not backfilled after re-enable. The domain has no global switch, delivery channel,
+frequency, Item/actor mute, mention or future-event placeholder. See
+`PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.

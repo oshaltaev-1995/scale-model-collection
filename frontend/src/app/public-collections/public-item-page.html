@@ -250,6 +250,18 @@
                           Delete comment
                         </button>
                       }
+                      @if (canReport(thread)) {
+                        <button
+                          type="button"
+                          class="text-action report-action"
+                          (click)="openReport(thread)"
+                          i18n="@@reportComment"
+                        >
+                          Report
+                        </button>
+                      } @else if (isReported(thread.id)) {
+                        <span class="reported-state" i18n="@@commentReported">Reported</span>
+                      }
                     </div>
                     @if (replyRootId() === thread.id) {
                       <form class="reply-composer" (submit)="postReply($event, thread.id)">
@@ -375,6 +387,20 @@
                               </button>
                             </div>
                           }
+                          @if (canReport(reply)) {
+                            <div class="comment-actions">
+                              <button
+                                type="button"
+                                class="text-action report-action"
+                                (click)="openReport(reply)"
+                                i18n="@@reportComment"
+                              >
+                                Report
+                              </button>
+                            </div>
+                          } @else if (isReported(reply.id)) {
+                            <p class="reported-state" i18n="@@commentReported">Reported</p>
+                          }
                         </article>
                       </li>
                     }
@@ -457,9 +483,94 @@
       @if (commentMessage()) {
         <p class="comment-status" role="status">{{ commentMessage() }}</p>
       }
+      @if (reportStatus()) {
+        <p class="comment-status" role="status">{{ reportStatus() }}</p>
+      }
       @if (commentError()) {
         <p class="error" role="alert">{{ commentError() }}</p>
       }
     </section>
+  }
+
+  @if (reportComment(); as target) {
+    <button
+      class="report-dialog-scrim"
+      type="button"
+      [disabled]="reportPending()"
+      (click)="closeReport()"
+      aria-label="Close"
+      i18n-aria-label="@@close"
+    ></button>
+    <aside
+      appDialogFocus
+      class="report-dialog ui-surface"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="report-dialog-title"
+      [attr.aria-busy]="reportPending()"
+    >
+      <h2 id="report-dialog-title" i18n="@@reportDialogTitle">Report comment</h2>
+      <form (submit)="submitReport($event)">
+        <label for="report-reason" i18n="@@reportReasonLabel">Why are you reporting this?</label>
+        <select
+          data-dialog-initial-focus
+          id="report-reason"
+          required
+          [value]="reportReason()"
+          [disabled]="reportPending()"
+          (change)="updateReportReason($event)"
+        >
+          <option value="" disabled i18n="@@reportChooseReason">Choose a reason</option>
+          <option value="spam" i18n="@@reportReasonSpam">Spam</option>
+          <option value="harassment_or_abuse" i18n="@@reportReasonHarassment">
+            Harassment or abuse
+          </option>
+          <option value="hate_or_discrimination" i18n="@@reportReasonHate">
+            Hate or discrimination
+          </option>
+          <option value="privacy_or_personal_information" i18n="@@reportReasonPrivacy">
+            Personal or private information
+          </option>
+          <option value="other" i18n="@@reportReasonOther">Other</option>
+        </select>
+
+        <label for="report-details" i18n="@@reportDetailsLabel">Additional details</label>
+        <textarea
+          id="report-details"
+          rows="5"
+          maxlength="1000"
+          [required]="reportReason() === 'other'"
+          [value]="reportDetails()"
+          [disabled]="reportPending()"
+          (input)="updateReportDetails($event)"
+        ></textarea>
+        <span class="character-count">{{ reportDetails().length }}/1000</span>
+        @if (reportError()) {
+          <p class="error" role="alert">{{ reportError() }}</p>
+        }
+        <div class="report-dialog-actions">
+          <button
+            type="submit"
+            [disabled]="
+              reportPending() ||
+              !reportReason() ||
+              (reportReason() === 'other' && !reportDetails().trim())
+            "
+            i18n="@@submitReport"
+          >
+            Submit report
+          </button>
+          <button
+            type="button"
+            class="secondary-action"
+            [disabled]="reportPending()"
+            (click)="closeReport()"
+            i18n="@@cancel"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </aside>
   }
 </main>

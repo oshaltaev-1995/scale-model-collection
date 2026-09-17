@@ -732,6 +732,27 @@ plain text into text nodes and approved router links without `innerHTML`; lifecy
 falls back to raw text. No new discussion target, Activity, Feed, email/push job, polling, report or
 moderation path is introduced. See `PLATFORM_P6_5_MENTIONS.md`.
 
+## 18.20 Discussion reporting boundary (Platform P6.6)
+
+The additive `discussion_reports` table is a separate private moderation-input domain for active,
+currently renderable public Item roots/replies. A narrow Reporting service reuses the P4/P6 live
+target and author predicates, derives the authenticated reporter and target context server-side,
+rejects self-reporting, normalizes bounded private details, and conflict-safely creates at most one
+row per reporter/Comment. Controllers do not manipulate Report rows directly.
+
+Each Report stores a constrained reason and the exact normalized Comment body at submission time as
+immutable evidence. This intentional snapshot differs from Notification: it preserves what was
+reported after edit, privacy withdrawal or erasure, while excluding Item private fields, Media,
+account data and broad identity snapshots. Nullable `SET NULL` references anonymize deleted
+reporters/authors and preserve evidence across permanent Comment/Item deletion.
+
+The only reader surface is a bounded authenticated batch endpoint returning the current User's own
+reported Comment IDs for already rendered cards. Public Comment DTOs remain viewer-independent and
+there is no Report list/detail, count, status, moderator role, queue, action, automatic hiding,
+Notification, email, Activity or abuse classifier. Angular merges this private state client-side
+and exposes an accessible EN/RU form to authenticated accounts, including those without a
+PublicProfile. See `PLATFORM_P6_6_REPORTING.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

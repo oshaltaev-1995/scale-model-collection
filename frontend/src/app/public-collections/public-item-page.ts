@@ -3,17 +3,19 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, finalize, map, Observable, of, switchMap } from 'rxjs';
+import { catchError, finalize, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { DiscussionReportReason, DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService, PublicItemComment, PublicItemThread } from '../core/discussion.service';
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { MentionText } from './mention-text';
 
 @Component({
-  imports: [DatePipe, RouterLink, MentionText],
+  imports: [DatePipe, RouterLink, MentionText, DialogFocusDirective],
   selector: 'app-public-item-page',
   styleUrl: './public-item-page.scss',
   templateUrl: './public-item-page.html',
@@ -25,6 +27,7 @@ export class PublicItemPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly saved = inject(SavedContentService);
   private readonly discussion = inject(DiscussionService);
+  private readonly reports = inject(DiscussionReportService);
   private readonly profiles = inject(PublicProfileService);
   private readonly destroyRef = inject(DestroyRef);
   private handle = '';
@@ -61,6 +64,13 @@ export class PublicItemPage implements OnInit {
   protected readonly editCommentId = signal<string | null>(null);
   protected readonly editBody = signal('');
   protected readonly editPending = signal(false);
+  protected readonly reportedCommentIds = signal<Set<string>>(new Set());
+  protected readonly reportComment = signal<PublicItemComment | null>(null);
+  protected readonly reportReason = signal<DiscussionReportReason | ''>('');
+  protected readonly reportDetails = signal('');
+  protected readonly reportPending = signal(false);
+  protected readonly reportError = signal('');
+  protected readonly reportStatus = signal('');
 
   ngOnInit(): void {
     this.handle = this.route.snapshot.paramMap.get('handle') ?? '';
@@ -90,6 +100,18 @@ export class PublicItemPage implements OnInit {
 
   protected canManage(comment: PublicItemComment): boolean {
     return this.ownProfile()?.handle === comment.author.handle;
+  }
+
+  protected canReport(comment: PublicItemComment): boolean {
+    return (
+      this.viewerAuthenticated() &&
+      !this.canManage(comment) &&
+      !this.reportedCommentIds().has(comment.id)
+    );
+  }
+
+  protected isReported(commentId: string): boolean {
+    return this.reportedCommentIds().has(commentId);
   }
 
   protected hasMoreComments(): boolean {
@@ -206,6 +228,7 @@ export class PublicItemPage implements OnInit {
               has_more_replies: replies.length < result.total,
             };
           });
+          this.loadReportState();
         },
         error: () => this.commentError.set($localize`:@@repliesLoadError:Unable to load replies.`),
       });
@@ -263,6 +286,58 @@ export class PublicItemPage implements OnInit {
           this.commentMessage.set($localize`:@@commentDeleted:Comment deleted.`);
         },
         error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+      });
+  }
+
+  protected openReport(comment: PublicItemComment): void {
+    if (!this.canReport(comment)) return;
+    this.reportComment.set(comment);
+    this.reportReason.set('');
+    this.reportDetails.set('');
+    this.reportError.set('');
+  }
+
+  protected closeReport(): void {
+    if (this.reportPending()) return;
+    this.reportComment.set(null);
+    this.reportError.set('');
+  }
+
+  protected updateReportReason(event: Event): void {
+    this.reportReason.set((event.target as HTMLSelectElement).value as DiscussionReportReason | '');
+    this.reportError.set('');
+  }
+
+  protected updateReportDetails(event: Event): void {
+    this.reportDetails.set((event.target as HTMLTextAreaElement).value);
+    this.reportError.set('');
+  }
+
+  protected submitReport(event: Event): void {
+    event.preventDefault();
+    const comment = this.reportComment();
+    const reason = this.reportReason();
+    const details = this.reportDetails().trim();
+    if (!comment || !reason || this.reportPending()) return;
+    if (reason === 'other' && !details) {
+      this.reportError.set($localize`:@@reportOtherRequired:Tell us what the issue is.`);
+      return;
+    }
+    this.reportPending.set(true);
+    this.reportError.set('');
+    this.reports
+      .create(comment.id, reason, details || null)
+      .pipe(
+        finalize(() => this.reportPending.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: () => {
+          this.reportedCommentIds.update((current) => new Set([...current, comment.id]));
+          this.reportComment.set(null);
+          this.reportStatus.set($localize`:@@reportSubmitted:Report submitted.`);
+        },
+        error: (reason: unknown) => this.reportError.set(this.reports.errorMessage(reason)),
       });
   }
 
@@ -325,6 +400,7 @@ export class PublicItemPage implements OnInit {
       .subscribe((profile) => {
         this.ownProfile.set(profile);
         this.profileStateReady.set(true);
+        this.loadReportState();
       });
   }
 
@@ -355,6 +431,7 @@ export class PublicItemPage implements OnInit {
           this.rootTotal.set(result.total);
           this.commentsTotal.set(result.comment_count);
           this.commentsPage = result.page;
+          this.loadReportState();
         },
         error: () => {
           const message = $localize`:@@commentsLoadError:Unable to load comments.`;
@@ -367,6 +444,31 @@ export class PublicItemPage implements OnInit {
   private clearCommentFeedback(): void {
     this.commentError.set('');
     this.commentMessage.set('');
+  }
+
+  private loadReportState(): void {
+    if (!this.viewerAuthenticated()) return;
+    const commentIds = [
+      ...new Set(
+        this.comments().flatMap((thread) => [
+          ...(thread.kind === 'comment' ? [thread.id] : []),
+          ...thread.replies.map((reply) => reply.id),
+        ]),
+      ),
+    ];
+    if (!commentIds.length) return;
+    const chunks: string[][] = [];
+    for (let index = 0; index < commentIds.length; index += 50) {
+      chunks.push(commentIds.slice(index, index + 50));
+    }
+    forkJoin(chunks.map((ids) => this.reports.state(ids)))
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (states) =>
+          this.reportedCommentIds.set(
+            new Set(states.flatMap((state) => state.reported_comment_ids)),
+          ),
+      });
   }
 
   private mergeThreads(incoming: PublicItemThread[]): void {

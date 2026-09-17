@@ -4,6 +4,7 @@ import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
+import { DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService } from '../core/discussion.service';
 import { PublicCollectionService } from '../core/public-collection.service';
 import { PublicProfileService } from '../core/public-profile.service';
@@ -11,6 +12,21 @@ import { SavedContentService } from '../core/saved-content.service';
 import { PublicItemPage } from './public-item-page';
 
 describe('PublicItemPage', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: DiscussionReportService,
+          useValue: {
+            state: vi.fn(() => of({ reported_comment_ids: [] })),
+            create: vi.fn(() => of({ reported: true })),
+            errorMessage: vi.fn(() => 'Unable to submit report. Try again.'),
+          },
+        },
+      ],
+    });
+  });
+
   it('shows a standalone public item without inventing private parent or owner data', async () => {
     const item = {
       public_id: 'item-public',
@@ -529,6 +545,92 @@ describe('PublicItemPage', () => {
     expect(fixture.nativeElement.textContent).toContain('Comment unavailable');
     expect(fixture.nativeElement.textContent).toContain('<script>reply</script>');
     expect(fixture.nativeElement.textContent).not.toContain('Edited root');
+  });
+
+  it('lets an authenticated no-profile viewer privately report foreign roots and keeps failed drafts', async () => {
+    const create = vi
+      .fn()
+      .mockReturnValueOnce(throwError(() => new Error('offline')))
+      .mockReturnValueOnce(of({ reported: true }));
+    const state = vi.fn(() => of({ reported_comment_ids: [] }));
+    const root = {
+      ...normalComment('report-root', 'foreign-author', 'Visible content remains'),
+      replies: [normalComment('report-reply', 'foreign-author', 'Reply content')],
+      reply_count: 1,
+      has_more_replies: false,
+    };
+    await TestBed.configureTestingModule({
+      imports: [PublicItemPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PublicCollectionService,
+          useValue: { getItem: () => of(publicItem('report-item')), isNotFound: () => false },
+        },
+        { provide: AuthService, useValue: { ensureInitialized: () => of({}) } },
+        {
+          provide: SavedContentService,
+          useValue: {
+            itemState: () =>
+              of({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' }),
+          },
+        },
+        {
+          provide: DiscussionService,
+          useValue: {
+            list: () =>
+              of({ comments: [root], page: 1, page_size: 20, total: 1, comment_count: 2 }),
+          },
+        },
+        {
+          provide: DiscussionReportService,
+          useValue: { state, create, errorMessage: () => 'Unable to submit report. Try again.' },
+        },
+        {
+          provide: PublicProfileService,
+          useValue: { getOwn: () => throwError(() => new Error('no profile')) },
+        },
+        { provide: ActivatedRoute, useValue: publicItemRoute('report-item') },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PublicItemPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(state).toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelectorAll('.report-action')).toHaveLength(2);
+    clickButton(fixture.nativeElement, 'Report');
+    fixture.detectChanges();
+    const dialog = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    expect(dialog.getAttribute('aria-labelledby')).toBe('report-dialog-title');
+    const reason = dialog.querySelector('select') as HTMLSelectElement;
+    reason.value = 'other';
+    reason.dispatchEvent(new Event('change'));
+    const details = dialog.querySelector('textarea') as HTMLTextAreaElement;
+    details.value = '<script>private plain-text context</script>';
+    details.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    clickButton(dialog, 'Submit report');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(create).toHaveBeenCalledWith(
+      'report-root',
+      'other',
+      '<script>private plain-text context</script>',
+    );
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Unable to submit report. Try again.');
+    expect(
+      (fixture.nativeElement.querySelector('.report-dialog textarea') as HTMLTextAreaElement).value,
+    ).toContain('private plain-text context');
+
+    clickButton(fixture.nativeElement, 'Submit report');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Reported');
+    expect(fixture.nativeElement.textContent).toContain('Visible content remains');
   });
 });
 

@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.6 — Reporting. Platform Phases 4 and 5 are closed/complete; Platform
-Phase 6 is active and P6.1–P6.5 are closed.
+**Next execution package:** P6.7 — Moderation roles. Platform Phases 4 and 5 are closed/complete;
+Platform Phase 6 is active and P6.1–P6.6 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.5 — Mentions are closed. P6.6 —
-Reporting is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.6 — Reporting are closed. P6.7 —
+Moderation roles is the next execution package.
 
 ## Goal
 
@@ -1061,6 +1061,8 @@ reporting or moderation was added. See `PLATFORM_P6_5_MENTIONS.md`.
 
 ## P6.6 — Reporting
 
+Status: **CLOSED**.
+
 Users need a way to report:
 
 - comments;
@@ -1070,6 +1072,17 @@ Users need a way to report:
 - other user-generated public material.
 
 Reports must be durable and auditable.
+
+The initial bounded implementation reports currently renderable public Item roots/replies only.
+`DiscussionReport` is private authenticated-User state with a five-value reason, optional bounded
+plain-text context and an immutable report-time body snapshot. Reporter/author/Comment/Item
+references become null on permanent erasure so evidence survives without stale identity. One
+reporter/Comment pair is conflict-safe; self-reporting and direct UUID access to hidden content fail
+closed. Reporting never changes content or authors and creates no public count, Notification,
+email, Activity, moderation role, queue or automatic action. A separate bounded owner-state lookup
+drives the EN/RU Report/Reported UI without changing the viewer-independent Comment DTO. Public
+profiles, Items, Catalogue and other roadmap targets remain deliberate later extensions. See
+`PLATFORM_P6_6_REPORTING.md`.
 
 ## P6.7 — Moderation roles
 

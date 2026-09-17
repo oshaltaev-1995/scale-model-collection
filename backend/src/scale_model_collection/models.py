@@ -194,6 +194,14 @@ class NotificationType(StrEnum):
     MENTION_CREATED = "mention_created"
 
 
+class DiscussionReportReason(StrEnum):
+    SPAM = "spam"
+    HARASSMENT_OR_ABUSE = "harassment_or_abuse"
+    HATE_OR_DISCRIMINATION = "hate_or_discrimination"
+    PRIVACY_OR_PERSONAL_INFORMATION = "privacy_or_personal_information"
+    OTHER = "other"
+
+
 class CatalogueProvenanceOrigin(StrEnum):
     EXTERNAL_DATASET = "external_dataset"
     MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
@@ -1639,6 +1647,79 @@ class CommentMention(Base):
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
     removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DiscussionReport(Base):
+    __tablename__ = "discussion_reports"
+    __table_args__ = (
+        CheckConstraint(
+            "reason IN ('spam', 'harassment_or_abuse', 'hate_or_discrimination', "
+            "'privacy_or_personal_information', 'other')",
+            name="ck_discussion_reports_reason",
+        ),
+        CheckConstraint(
+            "details IS NULL OR char_length(details) BETWEEN 1 AND 1000",
+            name="ck_discussion_reports_details",
+        ),
+        CheckConstraint(
+            "char_length(reported_body_snapshot) BETWEEN 1 AND 2000",
+            name="ck_discussion_reports_body_snapshot",
+        ),
+        CheckConstraint(
+            "reason <> 'other' OR details IS NOT NULL",
+            name="ck_discussion_reports_other_details",
+        ),
+        Index(
+            "uq_discussion_reports_reporter_comment",
+            "reporter_user_id",
+            "reported_comment_id",
+            unique=True,
+            postgresql_where=text(
+                "reporter_user_id IS NOT NULL AND reported_comment_id IS NOT NULL"
+            ),
+        ),
+        Index("ix_discussion_reports_reporter", "reporter_user_id"),
+        Index("ix_discussion_reports_comment", "reported_comment_id"),
+        Index("ix_discussion_reports_author", "reported_author_public_profile_id"),
+        Index("ix_discussion_reports_item", "collection_item_id"),
+        Index("ix_discussion_reports_created", "created_at", "id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    reporter_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_discussion_reports_reporter", ondelete="SET NULL"),
+    )
+    reported_comment_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_item_comments.id",
+            name="fk_discussion_reports_comment",
+            ondelete="SET NULL",
+        ),
+    )
+    reported_author_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_discussion_reports_author_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    collection_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_discussion_reports_item",
+            ondelete="SET NULL",
+        ),
+    )
+    reason: Mapped[str] = mapped_column(String(40), nullable=False)
+    details: Mapped[str | None] = mapped_column(Text)
+    reported_body_snapshot: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class Notification(Base):

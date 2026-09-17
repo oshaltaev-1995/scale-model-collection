@@ -1203,8 +1203,9 @@ is omitted. Permanent author erasure sets the author reference null so deleting 
 destroys another author's reply, while permanent Item deletion cascades the whole discussion.
 Before P6.3, replies, edits and deletes created no notification; P6.3 now adds a notification only
 for a newly created foreign root or reply. P6.5 adds durable explicit Mention metadata on trusted
-create/edit while the body remains plain text. Comments still create no Activity, reaction, report
-or moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`,
+create/edit while the body remains plain text. P6.6 adds a separate private Report relation without
+placing report or moderation state on the Comment itself. Comments still create no Activity or
+reaction. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`,
 `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md` and `PLATFORM_P6_5_MENTIONS.md`.
 
 ## 36. Platform P6.3 private notifications
@@ -1251,3 +1252,23 @@ later automatically. The original normalized body remains authoritative plain te
 distinct syntactic handles are accepted, duplicate occurrences represent one relation, and Mention
 never authorizes any private resource or changes Follow/Feed state. See
 `PLATFORM_P6_5_MENTIONS.md`.
+
+## 39. Platform P6.6 discussion reports
+
+`DiscussionReport` is private moderation input owned initially by one authenticated reporter
+`User`. It can target only a currently renderable normal root/reply `PublicItemComment`; no
+PublicProfile is required for the reporter, and a User cannot report content authored by their own
+PublicProfile. One non-deleted User/Comment pair is unique. Report creation never changes the
+Comment, Item, author, Activity, Notification, Mention or other social state.
+
+The constrained reason is `spam`, `harassment_or_abuse`, `hate_or_discrimination`,
+`privacy_or_personal_information` or `other`. Optional normalized plain-text details are bounded to
+1,000 characters, and `other` requires details. The row preserves the exact current normalized
+Comment body as immutable private moderation evidence. It deliberately snapshots no Item fields,
+Media, account identity or broad PublicProfile data.
+
+Reporter, reported author, source Comment and source Item references use nullable lifecycle-safe
+relationships. Permanent erasure nulls the corresponding identity/target reference rather than
+destroying the Report; the private evidence and creation time remain for the later P6.8 moderation
+workflow. There is no report status/action taxonomy, queue, reader API, author notification,
+automatic content action, withdrawal or public count in P6.6. See `PLATFORM_P6_6_REPORTING.md`.

@@ -718,6 +718,30 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   access. No directory/autocomplete, email/push job, reporting, moderation or blocking path was
   introduced. See `PLATFORM_P6_5_MENTIONS.md`.
 
+## 17.20 Discussion reporting security (Platform P6.6)
+
+- Report ownership is the authenticated session User; no PublicProfile, client reporter ID or
+  arbitrary target context is accepted. POST retains exact-origin and session-bound CSRF controls.
+- The service independently proves that the target is a currently visible active root/reply under
+  the canonical P4 Item and P6 author lifecycle policy. Private, ShareLink-only, archived,
+  deleted, lifecycle-hidden and tombstone UUIDs fail with neutral public-unavailable behavior.
+  Self-reporting is rejected server-side; visible replies behind a tombstone remain reportable.
+- Reason is a five-value database constraint. Details are normalized plain text bounded to 1,000
+  characters, `other` requires context, and one partial unique reporter/Comment index makes
+  duplicate/concurrent submission safe.
+- The immutable report-time body snapshot is private moderation evidence. No Report field or state
+  is added to public Comment/Profile/Item/Feed/Notification/Mention DTOs. Evidence excludes email,
+  User IDs in any response, private Item fields, personal Media, ShareLink data and broad identity
+  snapshots.
+- Reporter, reported author, Comment and Item deletion nulls only the relevant reference; evidence
+  survives without stale identity and never becomes ACL evidence for unavailable content. The
+  owner-state endpoint returns only the session User's own reported IDs for at most 50 requested
+  Comments and exposes no reason, details, other reporter, count or workflow state.
+- Report creation does not hide/edit/delete content, punish an author, notify an author/Item owner,
+  send email, enqueue work or change Follow, Activity, Feed, Like, Saved, Notification,
+  NotificationPreference or Mention. P6.7–P6.9 own roles, queue/actions and broader abuse controls.
+  See `PLATFORM_P6_6_REPORTING.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

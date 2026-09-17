@@ -1839,6 +1839,25 @@
       <trans-unit id="commentMentionLimitExceeded" datatype="html"><source>Use no more than 10 distinct mentions in one comment.</source><target state="final">Используйте не более 10 разных упоминаний в одном комментарии.</target></trans-unit>
       <trans-unit id="notificationPreferencesSaved" datatype="html"><source>Notification settings saved.</source><target state="final">Настройки уведомлений сохранены.</target></trans-unit>
       <trans-unit id="notificationSettingsLink" datatype="html"><source>Notification settings</source><target state="final">Настройки уведомлений</target></trans-unit>
+      <trans-unit id="reportInvalid" datatype="html"><source>Check the report details and try again.</source><target state="final">Проверьте данные жалобы и повторите попытку.</target></trans-unit>
+      <trans-unit id="reportSelfNotAllowed" datatype="html"><source>You cannot report your own comment.</source><target state="final">Нельзя пожаловаться на собственный комментарий.</target></trans-unit>
+      <trans-unit id="reportSessionExpired" datatype="html"><source>Your session expired. Sign in and try again.</source><target state="final">Сеанс завершён. Войдите и повторите попытку.</target></trans-unit>
+      <trans-unit id="reportTargetUnavailable" datatype="html"><source>This comment is no longer available to report.</source><target state="final">На этот комментарий больше нельзя пожаловаться.</target></trans-unit>
+      <trans-unit id="reportSubmitError" datatype="html"><source>Unable to submit report. Try again.</source><target state="final">Не удалось отправить жалобу. Повторите попытку.</target></trans-unit>
+      <trans-unit id="reportComment" datatype="html"><source> Report </source><target state="final"> Пожаловаться </target></trans-unit>
+      <trans-unit id="commentReported" datatype="html"><source>Reported</source><target state="final">Жалоба отправлена</target></trans-unit>
+      <trans-unit id="reportDialogTitle" datatype="html"><source>Report comment</source><target state="final">Пожаловаться на комментарий</target></trans-unit>
+      <trans-unit id="reportReasonLabel" datatype="html"><source>Why are you reporting this?</source><target state="final">Почему вы хотите пожаловаться?</target></trans-unit>
+      <trans-unit id="reportChooseReason" datatype="html"><source>Choose a reason</source><target state="final">Выберите причину</target></trans-unit>
+      <trans-unit id="reportReasonSpam" datatype="html"><source>Spam</source><target state="final">Спам</target></trans-unit>
+      <trans-unit id="reportReasonHarassment" datatype="html"><source>Harassment or abuse</source><target state="final">Оскорбления или травля</target></trans-unit>
+      <trans-unit id="reportReasonHate" datatype="html"><source>Hate or discrimination</source><target state="final">Ненависть или дискриминация</target></trans-unit>
+      <trans-unit id="reportReasonPrivacy" datatype="html"><source>Personal or private information</source><target state="final">Личная или конфиденциальная информация</target></trans-unit>
+      <trans-unit id="reportReasonOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="reportDetailsLabel" datatype="html"><source>Additional details</source><target state="final">Дополнительная информация</target></trans-unit>
+      <trans-unit id="submitReport" datatype="html"><source> Submit report </source><target state="final"> Отправить жалобу </target></trans-unit>
+      <trans-unit id="reportOtherRequired" datatype="html"><source>Tell us what the issue is.</source><target state="final">Опишите проблему.</target></trans-unit>
+      <trans-unit id="reportSubmitted" datatype="html"><source>Report submitted.</source><target state="final">Жалоба отправлена.</target></trans-unit>
     </body>
   </file>
 </xliff>

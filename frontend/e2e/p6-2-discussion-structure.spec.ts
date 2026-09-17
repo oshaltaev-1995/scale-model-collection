@@ -160,6 +160,9 @@ async function mockActiveAuthor(page: Page): Promise<void> {
       json({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' }),
     ),
   );
+  await page.route('**/api/v1/discussion-reports/state**', (route) =>
+    route.fulfill(json({ reported_comment_ids: [] })),
+  );
   await page.route(
     (url) =>
       url.pathname.endsWith(`/public-profiles/discussion-owner/items/${itemId}`) &&

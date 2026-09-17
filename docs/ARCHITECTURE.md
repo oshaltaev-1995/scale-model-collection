@@ -642,6 +642,18 @@ use a detail-free unavailable projection while suppressed. Angular keeps Feed/Sa
 component memory and now refetches Feed immediately when a Save mutation reports a stale unavailable
 target. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
 
+## 18.15 Social layer closure boundary (Platform P5.7)
+
+P5.7 adds no runtime component or persistence. It closes the integrated P5.1–P5.6 architecture
+after verifying one-way effective Follow, trusted publication Activity, live chronological Feed,
+Activity-scoped Like and private canonical Saved relationships as one system.
+
+The architecture remains a modular monolith with no FeedEntry/fan-out store, message broker,
+recommendation/ranking subsystem or public social graph. Phase 4 effective visibility and lifecycle
+remain the only content authority; Feed and interaction enrichment cannot widen access. Phase 6
+discussion, notification, reporting, blocking and moderation domains remain unstarted. See
+`PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -616,6 +616,20 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - P5.6 closes with zero unresolved Critical and zero unresolved High social privacy/security finding.
   See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
 
+## 17.15 Platform Phase 5 closure (Platform P5.7)
+
+- All six Phase 5 exit criteria pass without adding a public social graph, arbitrary-user Feed,
+  client-created Activity, public liker/saver surface or new authorization mechanism.
+- Follow, Activity, Feed membership, Like and Saved remain identifiers/preferences, never ACL
+  evidence. Phase 4 effective visibility, canonical routes and private-Media authorization remain
+  decisive on every current request.
+- Session-derived ownership, effective actor/subject policy, transactional publication retirement,
+  detail-free unavailable bookmarks, neutral direct-ID failures and existing CSRF/origin controls
+  remain regression-covered.
+- Phase 5 closes with zero unresolved Critical and zero unresolved High social/runtime security
+  finding. Production bearer-path log redaction remains Platform Phase 7 hardening. See
+  `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

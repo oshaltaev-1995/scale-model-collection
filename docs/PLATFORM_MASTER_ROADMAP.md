@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.7 — Social exit criteria. Platform Phase 4 is closed/complete;
-Platform Phase 5 is active after P5.6 closure.
+**Next execution package:** P6.1 — Comments / discussions. Platform Phases 4 and 5 are
+closed/complete; Platform Phase 6 has not started.
 
 ## Goal
 
@@ -785,8 +785,9 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model through P5.6 Feed privacy enforcement are closed.
-P5.7 Social exit criteria is the next execution package and has not started.
+**Status:** **CLOSED / COMPLETE**. P5.7 verified all six integrated social-layer exit criteria.
+P5.1 Follow model through P5.6 Feed privacy enforcement remain closed. The authoritative closure
+record is `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
 
 ## Goal
 
@@ -913,6 +914,8 @@ public endpoint was added. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
 
 ## P5.7 — Social exit criteria
 
+Status: **CLOSED**.
+
 Phase 5 is complete when:
 
 1. public users can be followed;
@@ -922,9 +925,19 @@ Phase 5 is complete when:
 5. visibility changes are respected;
 6. basic interaction is available without turning the app into a generic social network.
 
+All six criteria pass. Follow remains a private one-way preference, Activity remains a trusted
+public-event candidate, Feed remains a live chronological composition of effective follows and
+effective Activities, and Like/Saved remain bounded independent interactions. Phase 4 visibility
+and lifecycle are re-evaluated throughout; social state never acts as authorization. Private
+events, ownership fields and personal Media remain absent, while recommendations, public social
+graphs, gamification and Phase 6 domains were not introduced. See
+`PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
+
 ---
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
+
+**Status:** **NOT STARTED**. P6.1 — Comments / discussions is the next execution package.
 
 ## Goal
 

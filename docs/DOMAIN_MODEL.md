@@ -1173,3 +1173,8 @@ invariants. P5.5 adds private canonical-resource bookmarks without changing thos
 P5.6 adds no entity. It closes the integrated social privacy-enforcement boundary by verifying that
 current Follow, actor, subject and lifecycle eligibility is applied before Feed projection and
 before Like/Saved enrichment. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
+
+P5.7 adds no entity. It closes Platform Phase 5 after verifying that Follow, Activity, Feed, Like
+and Saved form a coherent, bounded social layer without becoming access-control evidence or a
+generic social network. All six roadmap exit criteria pass; Platform Phase 6 remains unstarted.
+See `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.

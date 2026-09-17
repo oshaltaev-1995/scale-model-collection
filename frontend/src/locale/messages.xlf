@@ -11401,6 +11401,54 @@
           <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="commentEditedMarker" datatype="html">
+        <source>Edited</source>
+      </trans-unit>
+      <trans-unit id="editCommentBody" datatype="html">
+        <source>Edit comment</source>
+      </trans-unit>
+      <trans-unit id="saveChanges" datatype="html">
+        <source>Save changes</source>
+      </trans-unit>
+      <trans-unit id="reply" datatype="html">
+        <source>Reply</source>
+      </trans-unit>
+      <trans-unit id="editComment" datatype="html">
+        <source>Edit</source>
+      </trans-unit>
+      <trans-unit id="addReply" datatype="html">
+        <source>Add a reply</source>
+      </trans-unit>
+      <trans-unit id="postReply" datatype="html">
+        <source>Post reply</source>
+      </trans-unit>
+      <trans-unit id="commentUnavailable" datatype="html">
+        <source>Comment unavailable</source>
+      </trans-unit>
+      <trans-unit id="repliesLabel" datatype="html">
+        <source>Replies</source>
+      </trans-unit>
+      <trans-unit id="editReplyBody" datatype="html">
+        <source>Edit reply</source>
+      </trans-unit>
+      <trans-unit id="deleteReply" datatype="html">
+        <source>Delete reply</source>
+      </trans-unit>
+      <trans-unit id="showMoreReplies" datatype="html">
+        <source>Show more replies</source>
+      </trans-unit>
+      <trans-unit id="replyTargetInvalid" datatype="html">
+        <source>This comment can no longer receive replies.</source>
+      </trans-unit>
+      <trans-unit id="replyPosted" datatype="html">
+        <source>Reply posted.</source>
+      </trans-unit>
+      <trans-unit id="repliesLoadError" datatype="html">
+        <source>Unable to load replies.</source>
+      </trans-unit>
+      <trans-unit id="commentEdited" datatype="html">
+        <source>Comment updated.</source>
+      </trans-unit>
       <trans-unit id="savedEyebrow" datatype="html">
         <source>Your private references</source>
         <context-group purpose="location">

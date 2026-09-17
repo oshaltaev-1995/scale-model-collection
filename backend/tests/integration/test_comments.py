@@ -83,7 +83,9 @@ async def test_public_item_comments_are_flat_bounded_anonymous_and_public_profil
     assert (
         first.json()["body"] == "First line\n<script>alert('x')</script> & URL https://example.test"
     )
-    assert set(first.json()) == {"id", "author", "body", "created_at"}
+    assert set(first.json()) == {"kind", "id", "author", "body", "created_at", "edited_at"}
+    assert first.json()["kind"] == "comment"
+    assert first.json()["edited_at"] is None
     assert set(first.json()["author"]) == {"handle", "display_name"}
     assert first.json()["author"]["handle"] == "comment-owner"
     second = await client.post(path, headers=owner_headers, json={"body": "Second comment"})

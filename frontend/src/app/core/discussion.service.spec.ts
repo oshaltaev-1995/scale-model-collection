@@ -35,7 +35,7 @@ describe('DiscussionService', () => {
     expect(list.request.method).toBe('GET');
     expect(list.request.params.get('page')).toBe('2');
     expect(list.request.params.get('page_size')).toBe('20');
-    list.flush({ comments: [], page: 2, page_size: 20, total: 0 });
+    list.flush({ comments: [], page: 2, page_size: 20, total: 0, comment_count: 0 });
 
     service.create('collector name', 'item/id', 'Plain text').subscribe();
     const create = http.expectOne(
@@ -44,11 +44,34 @@ describe('DiscussionService', () => {
     expect(create.request.method).toBe('POST');
     expect(create.request.body).toEqual({ body: 'Plain text' });
     create.flush({
+      kind: 'comment',
       id: 'comment-id',
       author: { handle: 'commenter', display_name: 'Commenter' },
       body: 'Plain text',
       created_at: '2026-09-24T10:00:00Z',
+      edited_at: null,
     });
+  });
+
+  it('uses bounded root reply and author-owned edit routes', () => {
+    service.listReplies('root/id', 2).subscribe();
+    const list = http.expectOne((request) => request.url === '/api/v1/comments/root%2Fid/replies');
+    expect(list.request.method).toBe('GET');
+    expect(list.request.params.get('page')).toBe('2');
+    expect(list.request.params.get('page_size')).toBe('20');
+    list.flush({ replies: [], page: 2, page_size: 20, total: 0 });
+
+    service.reply('root/id', 'Reply text').subscribe();
+    const reply = http.expectOne('/api/v1/comments/root%2Fid/replies');
+    expect(reply.request.method).toBe('POST');
+    expect(reply.request.body).toEqual({ body: 'Reply text' });
+    reply.flush({});
+
+    service.edit('comment/id', 'Edited text').subscribe();
+    const edit = http.expectOne('/api/v1/comments/comment%2Fid');
+    expect(edit.request.method).toBe('PATCH');
+    expect(edit.request.body).toEqual({ body: 'Edited text' });
+    edit.flush({});
   });
 
   it('deletes only through the opaque comment id endpoint', () => {

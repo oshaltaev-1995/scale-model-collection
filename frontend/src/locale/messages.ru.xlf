@@ -1784,6 +1784,22 @@
       <trans-unit id="commentPosted" datatype="html"><source>Comment posted.</source><target state="final">Комментарий опубликован.</target></trans-unit>
       <trans-unit id="commentDeleted" datatype="html"><source>Comment deleted.</source><target state="final">Комментарий удалён.</target></trans-unit>
       <trans-unit id="commentsLoadError" datatype="html"><source>Unable to load comments.</source><target state="final">Не удалось загрузить комментарии.</target></trans-unit>
+      <trans-unit id="commentEditedMarker" datatype="html"><source>Edited</source><target state="final">Изменено</target></trans-unit>
+      <trans-unit id="editCommentBody" datatype="html"><source>Edit comment</source><target state="final">Изменить комментарий</target></trans-unit>
+      <trans-unit id="saveChanges" datatype="html"><source>Save changes</source><target state="final">Сохранить</target></trans-unit>
+      <trans-unit id="reply" datatype="html"><source>Reply</source><target state="final">Ответить</target></trans-unit>
+      <trans-unit id="editComment" datatype="html"><source>Edit</source><target state="final">Изменить</target></trans-unit>
+      <trans-unit id="addReply" datatype="html"><source>Add a reply</source><target state="final">Добавить ответ</target></trans-unit>
+      <trans-unit id="postReply" datatype="html"><source>Post reply</source><target state="final">Опубликовать ответ</target></trans-unit>
+      <trans-unit id="commentUnavailable" datatype="html"><source>Comment unavailable</source><target state="final">Комментарий недоступен</target></trans-unit>
+      <trans-unit id="repliesLabel" datatype="html"><source>Replies</source><target state="final">Ответы</target></trans-unit>
+      <trans-unit id="editReplyBody" datatype="html"><source>Edit reply</source><target state="final">Изменить ответ</target></trans-unit>
+      <trans-unit id="deleteReply" datatype="html"><source>Delete reply</source><target state="final">Удалить ответ</target></trans-unit>
+      <trans-unit id="showMoreReplies" datatype="html"><source>Show more replies</source><target state="final">Показать ещё ответы</target></trans-unit>
+      <trans-unit id="replyTargetInvalid" datatype="html"><source>This comment can no longer receive replies.</source><target state="final">На этот комментарий больше нельзя ответить.</target></trans-unit>
+      <trans-unit id="replyPosted" datatype="html"><source>Reply posted.</source><target state="final">Ответ опубликован.</target></trans-unit>
+      <trans-unit id="repliesLoadError" datatype="html"><source>Unable to load replies.</source><target state="final">Не удалось загрузить ответы.</target></trans-unit>
+      <trans-unit id="commentEdited" datatype="html"><source>Comment updated.</source><target state="final">Комментарий обновлён.</target></trans-unit>
     </body>
   </file>
 </xliff>

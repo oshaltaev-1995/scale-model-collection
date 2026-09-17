@@ -10,14 +10,40 @@ export interface CommentAuthor {
 }
 
 export interface PublicItemComment {
+  kind: 'comment';
   id: string;
   author: CommentAuthor;
   body: string;
   created_at: string;
+  edited_at: string | null;
 }
 
+export interface PublicItemRootComment extends PublicItemComment {
+  replies: PublicItemComment[];
+  reply_count: number;
+  has_more_replies: boolean;
+}
+
+export interface PublicItemUnavailableRoot {
+  kind: 'unavailable';
+  id: string;
+  replies: PublicItemComment[];
+  reply_count: number;
+  has_more_replies: boolean;
+}
+
+export type PublicItemThread = PublicItemRootComment | PublicItemUnavailableRoot;
+
 export interface CommentPage {
-  comments: PublicItemComment[];
+  comments: PublicItemThread[];
+  page: number;
+  page_size: number;
+  total: number;
+  comment_count: number;
+}
+
+export interface ReplyPage {
+  replies: PublicItemComment[];
   page: number;
   page_size: number;
   total: number;
@@ -42,6 +68,27 @@ export class DiscussionService {
     );
   }
 
+  listReplies(rootId: string, page = 1): Observable<ReplyPage> {
+    return this.http.get<ReplyPage>(
+      `${this.apiBase}/comments/${encodeURIComponent(rootId)}/replies`,
+      { params: new HttpParams().set('page', page).set('page_size', 20) },
+    );
+  }
+
+  reply(rootId: string, body: string): Observable<PublicItemComment> {
+    return this.http.post<PublicItemComment>(
+      `${this.apiBase}/comments/${encodeURIComponent(rootId)}/replies`,
+      { body },
+    );
+  }
+
+  edit(commentId: string, body: string): Observable<PublicItemComment> {
+    return this.http.patch<PublicItemComment>(
+      `${this.apiBase}/comments/${encodeURIComponent(commentId)}`,
+      { body },
+    );
+  }
+
   remove(commentId: string): Observable<void> {
     return this.http.delete<void>(`${this.apiBase}/comments/${encodeURIComponent(commentId)}`);
   }
@@ -54,6 +101,7 @@ export class DiscussionService {
     const messages: Record<string, string> = {
       COMMENT_BODY_INVALID: $localize`:@@commentBodyInvalid:Enter a comment of up to 2,000 characters.`,
       COMMENT_PUBLIC_PROFILE_REQUIRED: $localize`:@@commentProfileRequiredError:Create and activate a public profile to join the discussion.`,
+      DISCUSSION_REPLY_TARGET_INVALID: $localize`:@@replyTargetInvalid:This comment can no longer receive replies.`,
       PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@commentTargetUnavailable:The public item is no longer available.`,
       AUTH_SESSION_EXPIRED: $localize`:@@commentSessionExpired:Your session expired. Sign in and try again.`,
       AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,

@@ -137,10 +137,13 @@ h1 {
   padding: 0;
   list-style: none;
 }
+.comment-thread {
+  min-width: 0;
+  border-top: 1px solid var(--smc-border);
+}
 .comment-card {
   min-width: 0;
   padding: 1.1rem 0;
-  border-top: 1px solid var(--smc-border);
 }
 .comment-card header {
   display: flex;
@@ -150,6 +153,11 @@ h1 {
 }
 .comment-card time {
   margin-inline-start: auto;
+}
+.edited-marker {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+  font-style: italic;
 }
 .comment-body {
   margin: 0.75rem 0;
@@ -168,6 +176,58 @@ h1 {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+.comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.text-action {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--smc-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.reply-list {
+  display: grid;
+  margin: 0 0 0.75rem clamp(0.75rem, 5vw, 2.75rem);
+  padding: 0 0 0 1rem;
+  border-inline-start: 2px solid var(--smc-border);
+  list-style: none;
+}
+.reply-list li + li {
+  border-top: 1px solid var(--smc-border);
+}
+.reply-card {
+  padding: 0.9rem 0;
+}
+.reply-composer,
+.comment-edit {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  background: var(--smc-surface-subtle);
+}
+.reply-composer label,
+.comment-edit label {
+  font-weight: 750;
+}
+.show-replies {
+  margin: 0 0 1rem clamp(0.75rem, 5vw, 2.75rem);
+}
+.comment-tombstone {
+  margin: 0;
+  color: var(--smc-muted);
+  font-style: italic;
+}
 .comment-composer {
   display: grid;
   gap: 0.65rem;
@@ -178,7 +238,9 @@ h1 {
 .comment-composer label {
   font-weight: 750;
 }
-.comment-composer textarea {
+.comment-composer textarea,
+.reply-composer textarea,
+.comment-edit textarea {
   width: 100%;
   min-height: 7.5rem;
   resize: vertical;
@@ -191,6 +253,8 @@ h1 {
   line-height: 1.5;
 }
 .comment-composer button,
+.reply-composer button[type='submit'],
+.comment-edit button[type='submit'],
 .secondary-action {
   min-height: 2.75rem;
   padding: 0.65rem 1rem;
@@ -239,6 +303,13 @@ a:focus-visible {
   }
   .image-frame {
     min-height: min(70vw, 28rem);
+  }
+  .reply-list {
+    margin-inline-start: 0.35rem;
+    padding-inline-start: 0.7rem;
+  }
+  .show-replies {
+    margin-inline-start: 0.35rem;
   }
 }
 @media (max-width: 30rem) {

@@ -39,15 +39,21 @@ test('anonymous RU discussion is readable, escaped, responsive, and accessible',
         json({
           comments: [
             {
+              kind: 'comment',
               id: '62000000-0000-4000-8000-000000000062',
               author: { handle: 'public-commenter', display_name: 'Публичный коллекционер' },
               body: '<script>alert("x")</script> Длинный безопасный комментарий о модели',
               created_at: timestamp,
+              edited_at: null,
+              replies: [],
+              reply_count: 0,
+              has_more_replies: false,
             },
           ],
           page: 1,
           page_size: 20,
           total: 1,
+          comment_count: 1,
         }),
       ),
   );
@@ -117,16 +123,31 @@ test('active PublicProfile author posts and deletes their own flat comment', asy
       if (route.request().method() === 'POST') {
         const body = (await route.request().postDataJSON()) as { body: string };
         const comment = {
+          kind: 'comment',
           id: '62000000-0000-4000-8000-000000000065',
           author: { handle: 'active-commenter', display_name: 'Active Commenter' },
           body: body.body,
           created_at: timestamp,
+          edited_at: null,
         };
         comments = [comment];
         await route.fulfill(json(comment, 201));
         return;
       }
-      await route.fulfill(json({ comments, page: 1, page_size: 20, total: comments.length }));
+      await route.fulfill(
+        json({
+          comments: comments.map((comment) => ({
+            ...comment,
+            replies: [],
+            reply_count: 0,
+            has_more_replies: false,
+          })),
+          page: 1,
+          page_size: 20,
+          total: comments.length,
+          comment_count: comments.length,
+        }),
+      );
     },
   );
   await page.route('**/api/v1/comments/*', (route) => {
@@ -144,7 +165,7 @@ test('active PublicProfile author posts and deletes their own flat comment', asy
   await page.getByRole('button', { name: 'Delete comment' }).click();
   await expect(page.getByText('A plain public comment')).toHaveCount(0);
   await expect(page.getByText('Comment deleted.')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Reply|Report|Like/u })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Report|Like/u })).toHaveCount(0);
 });
 
 async function mockAnonymousSession(page: Page): Promise<void> {

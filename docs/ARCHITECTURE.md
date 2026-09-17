@@ -656,7 +656,7 @@ discussion, notification, reporting, blocking and moderation domains were not st
 
 ## 18.16 Public Item discussion boundary (Platform P6.1)
 
-The additive `public_item_comments` table stores one flat plain-text comment against a canonical
+The additive `public_item_comments` table stores bounded plain-text discussion against a canonical
 `CollectionItem` and an author `PublicProfile`. A narrow service owns live P4 public-target
 resolution, active public-author validation, bounded chronological listing and author-only soft
 deletion. It is not a generic polymorphic discussion engine.
@@ -667,9 +667,17 @@ filters inactive identities; Item/profile/account/privacy lifecycle is resolved 
 The Angular public Item page uses safe interpolation and component memory only. ShareLink and owner
 private Item pages do not embed discussion.
 
-The component adds no parent/reply tree, edit history, notification, Activity, reaction, mention,
-report, moderation or abuse subsystem. P6.2 and later packages own those boundaries. See
-`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
+P6.2 extends the same table/service with a nullable same-Item root reference and edit timestamp.
+Only roots may be reply targets. Root pages use set-based visible-reply counts plus a three-reply
+windowed preview; one root's reply endpoint is separately bounded. Both levels retain chronological
+creation ordering. Edit mutates only current plain text and `edited_at`; it never changes ordering.
+
+Soft-deleted/unavailable roots become minimal tombstones only where visible replies require thread
+continuity. The author FK is nullable `ON DELETE SET NULL`, preventing permanent root-author
+erasure from cascading foreign replies; unavailable replies are omitted and Item deletion still
+cascades the full discussion. The component adds no deep tree, edit history, notification,
+Activity, reaction, mention, report, moderation or abuse subsystem. See
+`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
 
 ## 19. Current and Open Decisions
 

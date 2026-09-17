@@ -642,13 +642,19 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   rejected; Angular interpolation renders HTML/URLs as inert text and attachments are unsupported.
 - Author-only deletion is enforced server-side. Item ownership grants no deletion/moderation power,
   and unknown/foreign identifiers receive the same non-disclosing response.
-- Inactive/disabled authors and unavailable targets are filtered live. Permanent Item or
-  PublicProfile deletion cascades comments, preventing orphan public projections.
+- Inactive/disabled authors and unavailable targets are filtered live. P6.2 preserves visible
+  foreign replies behind a detail-free root tombstone and changes permanent author cleanup to a
+  nullable `ON DELETE SET NULL` identity reference; authorless replies stay hidden. Permanent Item
+  deletion still cascades the complete discussion.
 - Existing authenticated unsafe-request origin and CSRF controls apply to create/delete. Comment
   state never authorizes Item/Media/ShareLink access and exposes no private Item fields or Media.
-- Create/delete emits no SocialActivity, notification, email or background job. Reply, edit,
-  mention, reporting, moderation and abuse systems remain later Phase 6 boundaries. See
-  `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
+- Reply creation and author editing/deletion use the same session-derived identity, body validator,
+  live target policy and origin/CSRF boundary. Only roots accept replies; same-Item composite FK and
+  service checks block cross-target/deep structures. Root/reply pagination, counts and previews
+  include only currently renderable authors and never reveal tombstone identity/body/reason.
+- Create/reply/edit/delete emits no SocialActivity, notification, email or background job. Mention,
+  reporting, moderation and abuse systems remain later Phase 6 boundaries. See
+  `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
 
 ## 18. Release Gates
 

@@ -1548,6 +1548,25 @@ class PublicItemComment(Base):
             "id",
         ),
         Index("ix_public_item_comments_author", "author_public_profile_id"),
+        Index(
+            "ix_public_item_comments_parent_created",
+            "parent_comment_id",
+            "created_at",
+            "id",
+        ),
+        UniqueConstraint(
+            "id",
+            "collection_item_id",
+            name="uq_public_item_comments_id_item",
+        ),
+        ForeignKeyConstraint(
+            ["parent_comment_id", "collection_item_id"],
+            ["public_item_comments.id", "public_item_comments.collection_item_id"],
+            name="fk_public_item_comments_parent_same_item",
+            ondelete="NO ACTION",
+            deferrable=True,
+            initially="DEFERRED",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -1560,19 +1579,22 @@ class PublicItemComment(Base):
         ),
         nullable=False,
     )
-    author_public_profile_id: Mapped[UUID] = mapped_column(
+    author_public_profile_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey(
             "public_profiles.id",
             name="fk_public_item_comments_author_profile",
-            ondelete="CASCADE",
+            ondelete="SET NULL",
         ),
-        nullable=False,
+    )
+    parent_comment_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
     )
     body: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 

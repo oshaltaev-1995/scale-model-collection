@@ -1,12 +1,12 @@
-import { Title } from '@angular/platform-browser';
 import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, finalize, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
-import { DiscussionService, PublicItemComment } from '../core/discussion.service';
+import { DiscussionService, PublicItemComment, PublicItemThread } from '../core/discussion.service';
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
@@ -29,6 +29,7 @@ export class PublicItemPage implements OnInit {
   private handle = '';
   private publicId = '';
   private commentsPage = 0;
+  private readonly replyPages = new Map<string, number>();
 
   protected readonly item = signal<PublicItem | null>(null);
   protected readonly loading = signal(true);
@@ -37,7 +38,8 @@ export class PublicItemPage implements OnInit {
   protected readonly savedState = signal<SavedState | null>(null);
   protected readonly savePending = signal(false);
   protected readonly saveMessage = signal('');
-  protected readonly comments = signal<PublicItemComment[]>([]);
+  protected readonly comments = signal<PublicItemThread[]>([]);
+  protected readonly rootTotal = signal(0);
   protected readonly commentsTotal = signal(0);
   protected readonly commentsLoading = signal(false);
   protected readonly commentsLoadingMore = signal(false);
@@ -51,6 +53,13 @@ export class PublicItemPage implements OnInit {
   protected readonly deletingCommentId = signal<string | null>(null);
   protected readonly commentMessage = signal('');
   protected readonly commentError = signal('');
+  protected readonly replyRootId = signal<string | null>(null);
+  protected readonly replyBody = signal('');
+  protected readonly replyPending = signal(false);
+  protected readonly repliesLoadingRootId = signal<string | null>(null);
+  protected readonly editCommentId = signal<string | null>(null);
+  protected readonly editBody = signal('');
+  protected readonly editPending = signal(false);
 
   ngOnInit(): void {
     this.handle = this.route.snapshot.paramMap.get('handle') ?? '';
@@ -78,16 +87,24 @@ export class PublicItemPage implements OnInit {
     return this.ownProfile()?.status === 'active';
   }
 
-  protected canDelete(comment: PublicItemComment): boolean {
+  protected canManage(comment: PublicItemComment): boolean {
     return this.ownProfile()?.handle === comment.author.handle;
   }
 
   protected hasMoreComments(): boolean {
-    return this.comments().length < this.commentsTotal();
+    return this.comments().length < this.rootTotal();
   }
 
   protected updateCommentBody(event: Event): void {
     this.commentBody.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected updateReplyBody(event: Event): void {
+    this.replyBody.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected updateEditBody(event: Event): void {
+    this.editBody.set((event.target as HTMLTextAreaElement).value);
   }
 
   protected loadMoreComments(): void {
@@ -104,8 +121,7 @@ export class PublicItemPage implements OnInit {
     const body = this.commentBody().trim();
     if (!body || !this.canComment() || this.commentPending()) return;
     this.commentPending.set(true);
-    this.commentError.set('');
-    this.commentMessage.set('');
+    this.clearCommentFeedback();
     this.discussion
       .create(this.handle, this.publicId, body)
       .pipe(
@@ -114,7 +130,8 @@ export class PublicItemPage implements OnInit {
       )
       .subscribe({
         next: (comment) => {
-          this.mergeComments([comment]);
+          this.mergeThreads([{ ...comment, replies: [], reply_count: 0, has_more_replies: false }]);
+          this.rootTotal.update((total) => total + 1);
           this.commentsTotal.update((total) => total + 1);
           this.commentBody.set('');
           this.commentMessage.set($localize`:@@commentPosted:Comment posted.`);
@@ -123,11 +140,115 @@ export class PublicItemPage implements OnInit {
       });
   }
 
-  protected deleteComment(comment: PublicItemComment): void {
-    if (!this.canDelete(comment) || this.deletingCommentId()) return;
+  protected openReply(thread: PublicItemThread): void {
+    if (thread.kind !== 'comment' || !this.canComment()) return;
+    this.replyRootId.set(this.replyRootId() === thread.id ? null : thread.id);
+    this.replyBody.set('');
+    this.clearCommentFeedback();
+  }
+
+  protected cancelReply(): void {
+    this.replyRootId.set(null);
+    this.replyBody.set('');
+  }
+
+  protected postReply(event: Event, rootId: string): void {
+    event.preventDefault();
+    const body = this.replyBody().trim();
+    if (!body || !this.canComment() || this.replyPending()) return;
+    this.replyPending.set(true);
+    this.clearCommentFeedback();
+    this.discussion
+      .reply(rootId, body)
+      .pipe(
+        finalize(() => this.replyPending.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (reply) => {
+          this.updateThread(rootId, (thread) => ({
+            ...thread,
+            replies: this.mergeReplies(thread.replies, [reply]),
+            reply_count: thread.reply_count + 1,
+            has_more_replies:
+              thread.has_more_replies || thread.replies.length + 1 < thread.reply_count + 1,
+          }));
+          this.commentsTotal.update((total) => total + 1);
+          this.replyRootId.set(null);
+          this.replyBody.set('');
+          this.commentMessage.set($localize`:@@replyPosted:Reply posted.`);
+        },
+        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+      });
+  }
+
+  protected loadMoreReplies(thread: PublicItemThread): void {
+    if (!thread.has_more_replies || this.repliesLoadingRootId()) return;
+    const page = (this.replyPages.get(thread.id) ?? 0) + 1;
+    this.repliesLoadingRootId.set(thread.id);
+    this.clearCommentFeedback();
+    this.discussion
+      .listReplies(thread.id, page)
+      .pipe(
+        finalize(() => this.repliesLoadingRootId.set(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (result) => {
+          this.replyPages.set(thread.id, result.page);
+          this.updateThread(thread.id, (current) => {
+            const replies = this.mergeReplies(current.replies, result.replies);
+            return {
+              ...current,
+              replies,
+              reply_count: result.total,
+              has_more_replies: replies.length < result.total,
+            };
+          });
+        },
+        error: () => this.commentError.set($localize`:@@repliesLoadError:Unable to load replies.`),
+      });
+  }
+
+  protected startEdit(comment: PublicItemComment): void {
+    if (!this.canManage(comment)) return;
+    this.editCommentId.set(comment.id);
+    this.editBody.set(comment.body);
+    this.cancelReply();
+    this.clearCommentFeedback();
+  }
+
+  protected cancelEdit(): void {
+    this.editCommentId.set(null);
+    this.editBody.set('');
+  }
+
+  protected saveEdit(event: Event, comment: PublicItemComment): void {
+    event.preventDefault();
+    const body = this.editBody().trim();
+    if (!body || !this.canManage(comment) || this.editPending()) return;
+    this.editPending.set(true);
+    this.clearCommentFeedback();
+    this.discussion
+      .edit(comment.id, body)
+      .pipe(
+        finalize(() => this.editPending.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (updated) => {
+          this.replaceComment(updated);
+          this.cancelEdit();
+          this.commentMessage.set($localize`:@@commentEdited:Comment updated.`);
+        },
+        error: (reason: unknown) => this.commentError.set(this.discussion.errorMessage(reason)),
+      });
+  }
+
+  protected deleteComment(comment: PublicItemComment, rootId: string): void {
+    if (!this.canManage(comment) || this.deletingCommentId()) return;
     this.deletingCommentId.set(comment.id);
-    this.commentError.set('');
-    this.commentMessage.set('');
+    this.clearCommentFeedback();
     this.discussion
       .remove(comment.id)
       .pipe(
@@ -136,7 +257,7 @@ export class PublicItemPage implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.comments.update((comments) => comments.filter((entry) => entry.id !== comment.id));
+          this.removeProjectedComment(comment.id, rootId);
           this.commentsTotal.update((total) => Math.max(0, total - 1));
           this.commentMessage.set($localize`:@@commentDeleted:Comment deleted.`);
         },
@@ -212,6 +333,7 @@ export class PublicItemPage implements OnInit {
       this.commentsLoading.set(true);
       this.commentsError.set('');
       this.commentsPageError.set('');
+      this.replyPages.clear();
     } else {
       this.commentsLoadingMore.set(true);
       this.commentsPageError.set('');
@@ -228,8 +350,9 @@ export class PublicItemPage implements OnInit {
       .subscribe({
         next: (result) => {
           if (reset) this.comments.set([]);
-          this.mergeComments(result.comments);
-          this.commentsTotal.set(result.total);
+          this.mergeThreads(result.comments);
+          this.rootTotal.set(result.total);
+          this.commentsTotal.set(result.comment_count);
           this.commentsPage = result.page;
         },
         error: () => {
@@ -240,14 +363,91 @@ export class PublicItemPage implements OnInit {
       });
   }
 
-  private mergeComments(incoming: PublicItemComment[]): void {
+  private clearCommentFeedback(): void {
+    this.commentError.set('');
+    this.commentMessage.set('');
+  }
+
+  private mergeThreads(incoming: PublicItemThread[]): void {
     this.comments.update((current) => {
-      const byId = new Map(current.map((comment) => [comment.id, comment]));
-      for (const comment of incoming) byId.set(comment.id, comment);
-      return [...byId.values()].sort(
-        (left, right) =>
-          Date.parse(left.created_at) - Date.parse(right.created_at) ||
-          left.id.localeCompare(right.id),
+      const byId = new Map(current.map((thread) => [thread.id, thread]));
+      for (const thread of incoming) byId.set(thread.id, thread);
+      return [...byId.values()];
+    });
+  }
+
+  private mergeReplies(
+    current: PublicItemComment[],
+    incoming: PublicItemComment[],
+  ): PublicItemComment[] {
+    const byId = new Map(current.map((reply) => [reply.id, reply]));
+    for (const reply of incoming) byId.set(reply.id, reply);
+    return [...byId.values()].sort(
+      (left, right) =>
+        Date.parse(left.created_at) - Date.parse(right.created_at) ||
+        left.id.localeCompare(right.id),
+    );
+  }
+
+  private updateThread(
+    rootId: string,
+    transform: (thread: PublicItemThread) => PublicItemThread,
+  ): void {
+    this.comments.update((threads) =>
+      threads.map((thread) => (thread.id === rootId ? transform(thread) : thread)),
+    );
+  }
+
+  private replaceComment(updated: PublicItemComment): void {
+    this.comments.update((threads) =>
+      threads.map((thread) => {
+        if (thread.id === updated.id && thread.kind === 'comment') {
+          return { ...thread, ...updated };
+        }
+        return {
+          ...thread,
+          replies: thread.replies.map((reply) => (reply.id === updated.id ? updated : reply)),
+        };
+      }),
+    );
+  }
+
+  private removeProjectedComment(commentId: string, rootId: string): void {
+    this.comments.update((threads) => {
+      const thread = threads.find((entry) => entry.id === rootId);
+      if (!thread) return threads;
+      if (commentId === rootId) {
+        if (thread.reply_count === 0) {
+          this.rootTotal.update((total) => Math.max(0, total - 1));
+          return threads.filter((entry) => entry.id !== rootId);
+        }
+        return threads.map((entry) =>
+          entry.id === rootId
+            ? {
+                kind: 'unavailable' as const,
+                id: rootId,
+                replies: entry.replies,
+                reply_count: entry.reply_count,
+                has_more_replies: entry.has_more_replies,
+              }
+            : entry,
+        );
+      }
+      const replies = thread.replies.filter((reply) => reply.id !== commentId);
+      const replyCount = Math.max(0, thread.reply_count - 1);
+      if (thread.kind === 'unavailable' && replyCount === 0) {
+        this.rootTotal.update((total) => Math.max(0, total - 1));
+        return threads.filter((entry) => entry.id !== rootId);
+      }
+      return threads.map((entry) =>
+        entry.id === rootId
+          ? {
+              ...entry,
+              replies,
+              reply_count: replyCount,
+              has_more_replies: replies.length < replyCount,
+            }
+          : entry,
       );
     });
   }

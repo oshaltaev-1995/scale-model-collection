@@ -1,25 +1,31 @@
-"""P6.1 flat public discussion attached to canonical public Items."""
+"""P6.2 shallow public discussion attached to canonical public Items."""
 
 from __future__ import annotations
 
 import unicodedata
 from dataclasses import dataclass
+from typing import Any, cast
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, exists, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
+from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.models import (
+    CollectionItem,
     PublicItemComment,
     PublicProfile,
     PublicProfileStatus,
     User,
     UserStatus,
 )
+from scale_model_collection.privacy import item_visibility
 from scale_model_collection.saved_content import SavedTargetUnavailableError, resolve_public_item
 from scale_model_collection.security import utcnow
 
 COMMENT_BODY_MAX_LENGTH = 2000
+COMMENT_REPLY_PREVIEW_SIZE = 3
 
 
 class CommentTargetUnavailableError(ValueError):
@@ -34,6 +40,14 @@ class CommentValidationError(ValueError):
     """The comment body is empty, too long, or contains unsafe controls."""
 
 
+class CommentReplyTargetInvalidError(ValueError):
+    """The requested reply parent is not an active root comment."""
+
+
+class CommentUnavailableError(ValueError):
+    """The requested author-owned comment is unavailable."""
+
+
 @dataclass(frozen=True)
 class CommentEntry:
     comment: PublicItemComment
@@ -41,7 +55,22 @@ class CommentEntry:
 
 
 @dataclass(frozen=True)
+class RootThreadEntry:
+    root_id: UUID
+    root: CommentEntry | None
+    replies: list[CommentEntry]
+    reply_count: int
+
+
+@dataclass(frozen=True)
 class CommentPage:
+    entries: list[RootThreadEntry]
+    total: int
+    comment_count: int
+
+
+@dataclass(frozen=True)
+class ReplyPage:
     entries: list[CommentEntry]
     total: int
 
@@ -73,6 +102,130 @@ async def _public_item(session: AsyncSession, *, handle: str, item_id: UUID) -> 
     return item.id
 
 
+async def _active_author(session: AsyncSession, user_id: UUID) -> PublicProfile:
+    row = (
+        await session.execute(
+            select(PublicProfile, User)
+            .join(User, User.id == PublicProfile.owner_user_id)
+            .where(PublicProfile.owner_user_id == user_id)
+        )
+    ).one_or_none()
+    if row is None:
+        raise CommentAuthorUnavailableError
+    profile, owner = row
+    if (
+        profile.status != PublicProfileStatus.ACTIVE
+        or owner.status != UserStatus.ACTIVE
+        or owner.deleted_at is not None
+    ):
+        raise CommentAuthorUnavailableError
+    return cast(PublicProfile, profile)
+
+
+async def _ensure_comment_target_public(
+    session: AsyncSession,
+    comment: PublicItemComment,
+) -> None:
+    row = (
+        await session.execute(
+            select(CollectionItem, PublicProfile, User)
+            .join(User, User.id == CollectionItem.owner_user_id)
+            .join(PublicProfile, PublicProfile.owner_user_id == User.id)
+            .where(CollectionItem.id == comment.collection_item_id)
+        )
+    ).one_or_none()
+    if row is None:
+        raise CommentTargetUnavailableError
+    item, profile, owner = row
+    if not item_visibility(item, owner=owner, profile=profile).effectively_public:
+        raise CommentTargetUnavailableError
+
+
+def _active_author_predicate(profile: Any, user: Any) -> ColumnElement[bool]:
+    return and_(
+        profile.status == PublicProfileStatus.ACTIVE,
+        user.status == UserStatus.ACTIVE,
+        user.deleted_at.is_(None),
+    )
+
+
+def _visible_reply_exists(root: Any) -> ColumnElement[bool]:
+    reply = aliased(PublicItemComment)
+    profile = aliased(PublicProfile)
+    user = aliased(User)
+    return exists(
+        select(reply.id)
+        .join(profile, profile.id == reply.author_public_profile_id)
+        .join(user, user.id == profile.owner_user_id)
+        .where(
+            reply.parent_comment_id == root.id,
+            reply.deleted_at.is_(None),
+            _active_author_predicate(profile, user),
+        )
+    )
+
+
+async def _reply_summaries(
+    session: AsyncSession,
+    root_ids: list[UUID],
+) -> tuple[dict[UUID, int], dict[UUID, list[CommentEntry]]]:
+    if not root_ids:
+        return {}, {}
+    reply = aliased(PublicItemComment)
+    profile = aliased(PublicProfile)
+    user = aliased(User)
+    visible = (
+        reply.parent_comment_id.in_(root_ids),
+        reply.deleted_at.is_(None),
+        _active_author_predicate(profile, user),
+    )
+    count_rows = (
+        await session.execute(
+            select(reply.parent_comment_id, func.count())
+            .join(profile, profile.id == reply.author_public_profile_id)
+            .join(user, user.id == profile.owner_user_id)
+            .where(*visible)
+            .group_by(reply.parent_comment_id)
+        )
+    ).all()
+    counts = {row[0]: int(row[1]) for row in count_rows if row[0] is not None}
+
+    ranked = (
+        select(
+            reply.id.label("comment_id"),
+            func.row_number()
+            .over(
+                partition_by=reply.parent_comment_id,
+                order_by=(reply.created_at, reply.id),
+            )
+            .label("reply_number"),
+        )
+        .join(profile, profile.id == reply.author_public_profile_id)
+        .join(user, user.id == profile.owner_user_id)
+        .where(*visible)
+        .subquery()
+    )
+    preview_rows = (
+        await session.execute(
+            select(PublicItemComment, PublicProfile)
+            .join(ranked, ranked.c.comment_id == PublicItemComment.id)
+            .join(PublicProfile, PublicProfile.id == PublicItemComment.author_public_profile_id)
+            .where(ranked.c.reply_number <= COMMENT_REPLY_PREVIEW_SIZE)
+            .order_by(
+                PublicItemComment.parent_comment_id,
+                PublicItemComment.created_at,
+                PublicItemComment.id,
+            )
+        )
+    ).all()
+    previews: dict[UUID, list[CommentEntry]] = {}
+    for comment, author in preview_rows:
+        if comment.parent_comment_id is None:
+            raise RuntimeError("reply preview lost its root reference")
+        previews.setdefault(comment.parent_comment_id, []).append(CommentEntry(comment, author))
+    return counts, previews
+
+
 async def list_comments(
     session: AsyncSession,
     *,
@@ -82,26 +235,112 @@ async def list_comments(
     page_size: int,
 ) -> CommentPage:
     target_id = await _public_item(session, handle=handle, item_id=item_id)
-    predicates = (
-        PublicItemComment.collection_item_id == target_id,
+    root_profile = aliased(PublicProfile)
+    root_user = aliased(User)
+    root_active = and_(
         PublicItemComment.deleted_at.is_(None),
-        PublicProfile.status == PublicProfileStatus.ACTIVE,
-        User.status == UserStatus.ACTIVE,
-        User.deleted_at.is_(None),
+        PublicItemComment.author_public_profile_id.is_not(None),
+        _active_author_predicate(root_profile, root_user),
     )
-    base = (
-        select(PublicItemComment, PublicProfile)
-        .join(PublicProfile, PublicProfile.id == PublicItemComment.author_public_profile_id)
-        .join(User, User.id == PublicProfile.owner_user_id)
-        .where(*predicates)
+    root_filter = (
+        PublicItemComment.collection_item_id == target_id,
+        PublicItemComment.parent_comment_id.is_(None),
+        or_(root_active, _visible_reply_exists(PublicItemComment)),
     )
     total = int(
         (
             await session.scalar(
                 select(func.count())
                 .select_from(PublicItemComment)
-                .join(PublicProfile, PublicProfile.id == PublicItemComment.author_public_profile_id)
-                .join(User, User.id == PublicProfile.owner_user_id)
+                .outerjoin(
+                    root_profile, root_profile.id == PublicItemComment.author_public_profile_id
+                )
+                .outerjoin(root_user, root_user.id == root_profile.owner_user_id)
+                .where(*root_filter)
+            )
+        )
+        or 0
+    )
+    rows = (
+        await session.execute(
+            select(PublicItemComment, root_profile, root_user)
+            .outerjoin(root_profile, root_profile.id == PublicItemComment.author_public_profile_id)
+            .outerjoin(root_user, root_user.id == root_profile.owner_user_id)
+            .where(*root_filter)
+            .order_by(PublicItemComment.created_at, PublicItemComment.id)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    ).all()
+    root_ids = [row[0].id for row in rows]
+    reply_counts, previews = await _reply_summaries(session, root_ids)
+    entries: list[RootThreadEntry] = []
+    for comment, author, author_user in rows:
+        normal = (
+            comment.deleted_at is None
+            and author is not None
+            and author_user is not None
+            and author.status == PublicProfileStatus.ACTIVE
+            and author_user.status == UserStatus.ACTIVE
+            and author_user.deleted_at is None
+        )
+        entries.append(
+            RootThreadEntry(
+                root_id=comment.id,
+                root=CommentEntry(comment, author) if normal else None,
+                replies=previews.get(comment.id, []),
+                reply_count=reply_counts.get(comment.id, 0),
+            )
+        )
+
+    author_profile = aliased(PublicProfile)
+    author_user = aliased(User)
+    comment_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(PublicItemComment)
+                .join(
+                    author_profile, author_profile.id == PublicItemComment.author_public_profile_id
+                )
+                .join(author_user, author_user.id == author_profile.owner_user_id)
+                .where(
+                    PublicItemComment.collection_item_id == target_id,
+                    PublicItemComment.deleted_at.is_(None),
+                    _active_author_predicate(author_profile, author_user),
+                )
+            )
+        )
+        or 0
+    )
+    return CommentPage(entries=entries, total=total, comment_count=comment_count)
+
+
+async def list_replies(
+    session: AsyncSession,
+    *,
+    root_id: UUID,
+    page: int,
+    page_size: int,
+) -> ReplyPage:
+    root = await session.get(PublicItemComment, root_id)
+    if root is None or root.parent_comment_id is not None:
+        raise CommentTargetUnavailableError
+    await _ensure_comment_target_public(session, root)
+    profile = aliased(PublicProfile)
+    user = aliased(User)
+    predicates = (
+        PublicItemComment.parent_comment_id == root.id,
+        PublicItemComment.deleted_at.is_(None),
+        _active_author_predicate(profile, user),
+    )
+    total = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(PublicItemComment)
+                .join(profile, profile.id == PublicItemComment.author_public_profile_id)
+                .join(user, user.id == profile.owner_user_id)
                 .where(*predicates)
             )
         )
@@ -109,15 +348,16 @@ async def list_comments(
     )
     rows = (
         await session.execute(
-            base.order_by(PublicItemComment.created_at, PublicItemComment.id)
+            select(PublicItemComment, profile)
+            .join(profile, profile.id == PublicItemComment.author_public_profile_id)
+            .join(user, user.id == profile.owner_user_id)
+            .where(*predicates)
+            .order_by(PublicItemComment.created_at, PublicItemComment.id)
             .offset((page - 1) * page_size)
             .limit(page_size)
         )
     ).all()
-    return CommentPage(
-        entries=[CommentEntry(comment=row[0], author=row[1]) for row in rows],
-        total=total,
-    )
+    return ReplyPage([CommentEntry(row[0], row[1]) for row in rows], total)
 
 
 async def create_comment(
@@ -130,22 +370,7 @@ async def create_comment(
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     target_id = await _public_item(session, handle=handle, item_id=item_id)
-    author_row = (
-        await session.execute(
-            select(PublicProfile, User)
-            .join(User, User.id == PublicProfile.owner_user_id)
-            .where(PublicProfile.owner_user_id == author_user_id)
-        )
-    ).one_or_none()
-    if author_row is None:
-        raise CommentAuthorUnavailableError
-    author, owner = author_row
-    if (
-        author.status != PublicProfileStatus.ACTIVE
-        or owner.status != UserStatus.ACTIVE
-        or owner.deleted_at is not None
-    ):
-        raise CommentAuthorUnavailableError
+    author = await _active_author(session, author_user_id)
     comment = PublicItemComment(
         collection_item_id=target_id,
         author_public_profile_id=author.id,
@@ -154,6 +379,83 @@ async def create_comment(
     session.add(comment)
     await session.flush()
     return CommentEntry(comment=comment, author=author)
+
+
+async def create_reply(
+    session: AsyncSession,
+    *,
+    author_user_id: UUID,
+    root_id: UUID,
+    body: str,
+) -> CommentEntry:
+    cleaned = clean_comment_body(body)
+    root = await session.scalar(
+        select(PublicItemComment).where(PublicItemComment.id == root_id).with_for_update()
+    )
+    if root is None:
+        raise CommentTargetUnavailableError
+    if root.parent_comment_id is not None:
+        raise CommentReplyTargetInvalidError
+    await _ensure_comment_target_public(session, root)
+    if root.deleted_at is not None or root.author_public_profile_id is None:
+        raise CommentReplyTargetInvalidError
+    root_author_row = (
+        await session.execute(
+            select(PublicProfile, User)
+            .join(User, User.id == PublicProfile.owner_user_id)
+            .where(PublicProfile.id == root.author_public_profile_id)
+        )
+    ).one_or_none()
+    if root_author_row is None or (
+        root_author_row[0].status != PublicProfileStatus.ACTIVE
+        or root_author_row[1].status != UserStatus.ACTIVE
+        or root_author_row[1].deleted_at is not None
+    ):
+        raise CommentReplyTargetInvalidError
+    author = await _active_author(session, author_user_id)
+    reply = PublicItemComment(
+        collection_item_id=root.collection_item_id,
+        author_public_profile_id=author.id,
+        parent_comment_id=root.id,
+        body=cleaned,
+    )
+    session.add(reply)
+    await session.flush()
+    return CommentEntry(reply, author)
+
+
+async def edit_own_comment(
+    session: AsyncSession,
+    *,
+    author_user_id: UUID,
+    comment_id: UUID,
+    body: str,
+) -> CommentEntry:
+    cleaned = clean_comment_body(body)
+    row = (
+        await session.execute(
+            select(PublicItemComment, PublicProfile)
+            .join(PublicProfile, PublicProfile.id == PublicItemComment.author_public_profile_id)
+            .join(User, User.id == PublicProfile.owner_user_id)
+            .where(
+                PublicItemComment.id == comment_id,
+                PublicItemComment.deleted_at.is_(None),
+                PublicProfile.owner_user_id == author_user_id,
+                PublicProfile.status == PublicProfileStatus.ACTIVE,
+                User.status == UserStatus.ACTIVE,
+                User.deleted_at.is_(None),
+            )
+            .with_for_update()
+        )
+    ).one_or_none()
+    if row is None:
+        raise CommentUnavailableError
+    comment, author = row
+    await _ensure_comment_target_public(session, comment)
+    comment.body = cleaned
+    comment.edited_at = utcnow()
+    await session.flush()
+    return CommentEntry(comment, author)
 
 
 async def delete_own_comment(

@@ -162,27 +162,216 @@
           <p class="discussion-state" i18n="@@commentsEmpty">No comments yet.</p>
         } @else {
           <ol class="comment-list">
-            @for (comment of comments(); track comment.id) {
-              <li class="comment-card">
-                <header>
-                  <a [routerLink]="['/u', comment.author.handle]">
-                    {{ comment.author.display_name }}
-                  </a>
-                  <span class="comment-handle">@{{ comment.author.handle }}</span>
-                  <time [attr.datetime]="comment.created_at">
-                    {{ comment.created_at | date: 'medium' }}
-                  </time>
-                </header>
-                <p class="comment-body">{{ comment.body }}</p>
-                @if (canDelete(comment)) {
+            @for (thread of comments(); track thread.id) {
+              <li class="comment-thread">
+                <article class="comment-card">
+                  @if (thread.kind === 'comment') {
+                    <header>
+                      <a [routerLink]="['/u', thread.author.handle]">
+                        {{ thread.author.display_name }}
+                      </a>
+                      <span class="comment-handle">@{{ thread.author.handle }}</span>
+                      <time [attr.datetime]="thread.created_at">
+                        {{ thread.created_at | date: 'medium' }}
+                      </time>
+                      @if (thread.edited_at) {
+                        <span class="edited-marker" i18n="@@commentEditedMarker">Edited</span>
+                      }
+                    </header>
+                    @if (editCommentId() === thread.id) {
+                      <form class="comment-edit" (submit)="saveEdit($event, thread)">
+                        <label [for]="'edit-' + thread.id" i18n="@@editCommentBody"
+                          >Edit comment</label
+                        >
+                        <textarea
+                          [id]="'edit-' + thread.id"
+                          rows="4"
+                          maxlength="2000"
+                          [value]="editBody()"
+                          [disabled]="editPending()"
+                          (input)="updateEditBody($event)"
+                        ></textarea>
+                        <div class="comment-actions">
+                          <button
+                            type="submit"
+                            [disabled]="editPending() || !editBody().trim()"
+                            i18n="@@saveChanges"
+                          >
+                            Save changes
+                          </button>
+                          <button
+                            type="button"
+                            class="text-action"
+                            [disabled]="editPending()"
+                            (click)="cancelEdit()"
+                            i18n="@@cancel"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    } @else {
+                      <p class="comment-body">{{ thread.body }}</p>
+                    }
+                    <div class="comment-actions">
+                      @if (canComment()) {
+                        <button
+                          type="button"
+                          class="text-action"
+                          (click)="openReply(thread)"
+                          i18n="@@reply"
+                        >
+                          Reply
+                        </button>
+                      }
+                      @if (canManage(thread)) {
+                        <button
+                          type="button"
+                          class="text-action"
+                          (click)="startEdit(thread)"
+                          i18n="@@editComment"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          class="comment-delete"
+                          [disabled]="deletingCommentId() !== null"
+                          (click)="deleteComment(thread, thread.id)"
+                          i18n="@@deleteComment"
+                        >
+                          Delete comment
+                        </button>
+                      }
+                    </div>
+                    @if (replyRootId() === thread.id) {
+                      <form class="reply-composer" (submit)="postReply($event, thread.id)">
+                        <label [for]="'reply-' + thread.id" i18n="@@addReply">Add a reply</label>
+                        <textarea
+                          [id]="'reply-' + thread.id"
+                          rows="4"
+                          maxlength="2000"
+                          [value]="replyBody()"
+                          [disabled]="replyPending()"
+                          (input)="updateReplyBody($event)"
+                        ></textarea>
+                        <div class="composer-footer">
+                          <span class="character-count">{{ replyBody().length }}/2000</span>
+                          <div class="comment-actions">
+                            <button
+                              type="submit"
+                              [disabled]="replyPending() || !replyBody().trim()"
+                              i18n="@@postReply"
+                            >
+                              Post reply
+                            </button>
+                            <button
+                              type="button"
+                              class="text-action"
+                              [disabled]="replyPending()"
+                              (click)="cancelReply()"
+                              i18n="@@cancel"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                    }
+                  } @else {
+                    <p class="comment-tombstone" role="note" i18n="@@commentUnavailable">
+                      Comment unavailable
+                    </p>
+                  }
+                </article>
+
+                @if (thread.replies.length > 0) {
+                  <ol class="reply-list" i18n-aria-label="@@repliesLabel" aria-label="Replies">
+                    @for (reply of thread.replies; track reply.id) {
+                      <li>
+                        <article class="comment-card reply-card">
+                          <header>
+                            <a [routerLink]="['/u', reply.author.handle]">
+                              {{ reply.author.display_name }}
+                            </a>
+                            <span class="comment-handle">@{{ reply.author.handle }}</span>
+                            <time [attr.datetime]="reply.created_at">
+                              {{ reply.created_at | date: 'medium' }}
+                            </time>
+                            @if (reply.edited_at) {
+                              <span class="edited-marker" i18n="@@commentEditedMarker">Edited</span>
+                            }
+                          </header>
+                          @if (editCommentId() === reply.id) {
+                            <form class="comment-edit" (submit)="saveEdit($event, reply)">
+                              <label [for]="'edit-' + reply.id" i18n="@@editReplyBody"
+                                >Edit reply</label
+                              >
+                              <textarea
+                                [id]="'edit-' + reply.id"
+                                rows="4"
+                                maxlength="2000"
+                                [value]="editBody()"
+                                [disabled]="editPending()"
+                                (input)="updateEditBody($event)"
+                              ></textarea>
+                              <div class="comment-actions">
+                                <button
+                                  type="submit"
+                                  [disabled]="editPending() || !editBody().trim()"
+                                  i18n="@@saveChanges"
+                                >
+                                  Save changes
+                                </button>
+                                <button
+                                  type="button"
+                                  class="text-action"
+                                  [disabled]="editPending()"
+                                  (click)="cancelEdit()"
+                                  i18n="@@cancel"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            </form>
+                          } @else {
+                            <p class="comment-body">{{ reply.body }}</p>
+                          }
+                          @if (canManage(reply)) {
+                            <div class="comment-actions">
+                              <button
+                                type="button"
+                                class="text-action"
+                                (click)="startEdit(reply)"
+                                i18n="@@editComment"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                class="comment-delete"
+                                [disabled]="deletingCommentId() !== null"
+                                (click)="deleteComment(reply, thread.id)"
+                                i18n="@@deleteReply"
+                              >
+                                Delete reply
+                              </button>
+                            </div>
+                          }
+                        </article>
+                      </li>
+                    }
+                  </ol>
+                }
+                @if (thread.has_more_replies) {
                   <button
                     type="button"
-                    class="comment-delete"
-                    [disabled]="deletingCommentId() !== null"
-                    (click)="deleteComment(comment)"
-                    i18n="@@deleteComment"
+                    class="text-action show-replies"
+                    [disabled]="repliesLoadingRootId() !== null"
+                    (click)="loadMoreReplies(thread)"
+                    i18n="@@showMoreReplies"
                   >
-                    Delete comment
+                    Show more replies
                   </button>
                 }
               </li>

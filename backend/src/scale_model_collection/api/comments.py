@@ -1,7 +1,7 @@
-"""P6.1 anonymous comment reads and authenticated author mutations."""
+"""P6.2 public Item thread reads and authenticated author mutations."""
 
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal, NoReturn
 from uuid import UUID
 
 from fastapi import APIRouter, Path, Query, Request, status
@@ -12,11 +12,17 @@ from scale_model_collection.comments import (
     COMMENT_BODY_MAX_LENGTH,
     CommentAuthorUnavailableError,
     CommentEntry,
+    CommentReplyTargetInvalidError,
     CommentTargetUnavailableError,
+    CommentUnavailableError,
     CommentValidationError,
+    RootThreadEntry,
     create_comment,
+    create_reply,
     delete_own_comment,
+    edit_own_comment,
     list_comments,
+    list_replies,
 )
 from scale_model_collection.public_profiles import PUBLIC_PROFILE_HANDLE_MAX_LENGTH
 
@@ -28,7 +34,7 @@ class StrictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class CommentCreateRequest(StrictRequest):
+class CommentBodyRequest(StrictRequest):
     body: str = Field(min_length=1, max_length=COMMENT_BODY_MAX_LENGTH)
 
 
@@ -38,14 +44,44 @@ class CommentAuthorResponse(BaseModel):
 
 
 class PublicItemCommentResponse(BaseModel):
+    kind: Literal["comment"] = "comment"
     id: UUID
     author: CommentAuthorResponse
     body: str
     created_at: datetime
+    edited_at: datetime | None
+
+
+class PublicItemRootCommentResponse(PublicItemCommentResponse):
+    replies: list[PublicItemCommentResponse]
+    reply_count: int
+    has_more_replies: bool
+
+
+class PublicItemUnavailableRootResponse(BaseModel):
+    kind: Literal["unavailable"] = "unavailable"
+    id: UUID
+    replies: list[PublicItemCommentResponse]
+    reply_count: int
+    has_more_replies: bool
+
+
+PublicItemRootResponse = Annotated[
+    PublicItemRootCommentResponse | PublicItemUnavailableRootResponse,
+    Field(discriminator="kind"),
+]
 
 
 class PublicItemCommentPageResponse(BaseModel):
-    comments: list[PublicItemCommentResponse]
+    comments: list[PublicItemRootResponse]
+    page: int
+    page_size: int
+    total: int
+    comment_count: int
+
+
+class PublicItemReplyPageResponse(BaseModel):
+    replies: list[PublicItemCommentResponse]
     page: int
     page_size: int
     total: int
@@ -57,6 +93,10 @@ def _request_id(request: Request) -> str | None:
 
 def _target_unavailable() -> Exception:
     return auth_error("PUBLIC_RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+
+
+def _comment_unavailable() -> Exception:
+    return auth_error("COMMENT_UNAVAILABLE", status.HTTP_404_NOT_FOUND)
 
 
 def _parsed_uuid(value: str) -> UUID:
@@ -75,7 +115,35 @@ def _response(entry: CommentEntry) -> PublicItemCommentResponse:
         ),
         body=entry.comment.body,
         created_at=entry.comment.created_at,
+        edited_at=entry.comment.edited_at,
     )
+
+
+def _root_response(entry: RootThreadEntry) -> PublicItemRootResponse:
+    replies = [_response(reply) for reply in entry.replies]
+    common = {
+        "id": entry.root_id,
+        "replies": replies,
+        "reply_count": entry.reply_count,
+        "has_more_replies": entry.reply_count > len(replies),
+    }
+    if entry.root is None:
+        return PublicItemUnavailableRootResponse(**common)
+    root = _response(entry.root)
+    return PublicItemRootCommentResponse(
+        **root.model_dump(),
+        replies=replies,
+        reply_count=entry.reply_count,
+        has_more_replies=entry.reply_count > len(replies),
+    )
+
+
+def _raise_body_or_author(error: Exception) -> NoReturn:
+    if isinstance(error, CommentAuthorUnavailableError):
+        raise auth_error("COMMENT_PUBLIC_PROFILE_REQUIRED", status.HTTP_409_CONFLICT) from error
+    if isinstance(error, CommentValidationError):
+        raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+    raise error
 
 
 @item_router.get(
@@ -100,10 +168,11 @@ async def get_public_item_comments(
     except CommentTargetUnavailableError as error:
         raise _target_unavailable() from error
     return PublicItemCommentPageResponse(
-        comments=[_response(entry) for entry in result.entries],
+        comments=[_root_response(entry) for entry in result.entries],
         page=page,
         page_size=page_size,
         total=result.total,
+        comment_count=result.comment_count,
     )
 
 
@@ -113,7 +182,7 @@ async def get_public_item_comments(
     status_code=status.HTTP_201_CREATED,
 )
 async def post_public_item_comment(
-    payload: CommentCreateRequest,
+    payload: CommentBodyRequest,
     request: Request,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
@@ -141,11 +210,107 @@ async def post_public_item_comment(
             )
     except CommentTargetUnavailableError as error:
         raise _target_unavailable() from error
-    except CommentAuthorUnavailableError as error:
-        raise auth_error(
-            "COMMENT_PUBLIC_PROFILE_REQUIRED",
-            status.HTTP_409_CONFLICT,
-        ) from error
+    except (CommentAuthorUnavailableError, CommentValidationError) as error:
+        _raise_body_or_author(error)
+    return _response(entry)
+
+
+@comment_router.get(
+    "/{root_comment_id}/replies",
+    response_model=PublicItemReplyPageResponse,
+)
+async def get_public_item_comment_replies(
+    root_comment_id: Annotated[str, Path(min_length=1, max_length=64)],
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=50)] = 20,
+) -> PublicItemReplyPageResponse:
+    try:
+        result = await list_replies(
+            session,
+            root_id=_parsed_uuid(root_comment_id),
+            page=page,
+            page_size=page_size,
+        )
+    except CommentTargetUnavailableError as error:
+        raise _target_unavailable() from error
+    return PublicItemReplyPageResponse(
+        replies=[_response(entry) for entry in result.entries],
+        page=page,
+        page_size=page_size,
+        total=result.total,
+    )
+
+
+@comment_router.post(
+    "/{root_comment_id}/replies",
+    response_model=PublicItemCommentResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def post_public_item_comment_reply(
+    payload: CommentBodyRequest,
+    request: Request,
+    root_comment_id: Annotated[str, Path(min_length=1, max_length=64)],
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> PublicItemCommentResponse:
+    try:
+        async with session.begin():
+            entry = await create_reply(
+                session,
+                author_user_id=auth.user.id,
+                root_id=_parsed_uuid(root_comment_id),
+                body=payload.body,
+            )
+            audit(
+                session,
+                action="public_item_comment.replied",
+                actor_user_id=auth.user.id,
+                target_user_id=auth.user.id,
+                resource_type="public_item_comment",
+                resource_id=entry.comment.id,
+                request_id=_request_id(request),
+                metadata={"root_comment_id": root_comment_id},
+            )
+    except CommentTargetUnavailableError as error:
+        raise _target_unavailable() from error
+    except CommentReplyTargetInvalidError as error:
+        raise auth_error("DISCUSSION_REPLY_TARGET_INVALID", status.HTTP_409_CONFLICT) from error
+    except (CommentAuthorUnavailableError, CommentValidationError) as error:
+        _raise_body_or_author(error)
+    return _response(entry)
+
+
+@comment_router.patch(
+    "/{comment_id}",
+    response_model=PublicItemCommentResponse,
+)
+async def patch_public_item_comment(
+    payload: CommentBodyRequest,
+    request: Request,
+    comment_id: Annotated[str, Path(min_length=1, max_length=64)],
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> PublicItemCommentResponse:
+    try:
+        async with session.begin():
+            entry = await edit_own_comment(
+                session,
+                author_user_id=auth.user.id,
+                comment_id=_parsed_uuid(comment_id),
+                body=payload.body,
+            )
+            audit(
+                session,
+                action="public_item_comment.edited",
+                actor_user_id=auth.user.id,
+                target_user_id=auth.user.id,
+                resource_type="public_item_comment",
+                resource_id=entry.comment.id,
+                request_id=_request_id(request),
+            )
+    except (CommentTargetUnavailableError, CommentUnavailableError) as error:
+        raise _comment_unavailable() from error
     except CommentValidationError as error:
         raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
     return _response(entry)

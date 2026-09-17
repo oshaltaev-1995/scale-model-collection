@@ -1192,6 +1192,15 @@ Target privacy withdrawal retains rows but suppresses the whole discussion; late
 restore it. Inactive/disabled authors are omitted until their public identity is eligible again.
 Anonymous users may read, while creation requires a session User with an active PublicProfile.
 
-P6.1 is flat: it has no parent/reply, edit history, reactions, mentions, report/moderation state or
-notification fields. Author deletion is a soft lifecycle marker, not owner moderation. See
-`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
+P6.1 began flat. P6.2 adds exactly one reply level through a nullable parent that must reference a
+root on the same Item, plus a nullable edit timestamp. Root and reply order remains creation time
+plus UUID; edits never reorder and retain no revision history. Root and reply pages are independently
+bounded, and a root page uses batched visible-reply counts and previews.
+
+Author deletion remains a soft lifecycle marker, not owner moderation. A deleted or unavailable
+root is a detail-free tombstone only while visible foreign replies require it; an unavailable reply
+is omitted. Permanent author erasure sets the author reference null so deleting a root author never
+destroys another author's reply, while permanent Item deletion cascades the whole discussion.
+Replies, edits and deletes create no Activity, notification, mention, reaction, report or
+moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and
+`PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.

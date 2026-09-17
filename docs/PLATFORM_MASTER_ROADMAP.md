@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.2 — Discussion structure. Platform Phases 4 and 5 are
-closed/complete; Platform Phase 6 is active and P6.1 is closed.
+**Next execution package:** P6.3 — Notifications domain. Platform Phases 4 and 5 are
+closed/complete; Platform Phase 6 is active and P6.1–P6.2 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions is closed. P6.2 — Discussion structure is the
-next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions and P6.2 — Discussion structure are closed.
+P6.3 — Notifications domain is the next execution package.
 
 ## Goal
 
@@ -972,6 +972,8 @@ editing, notifications, Activity, reactions, reporting or moderation were added.
 
 ## P6.2 — Discussion structure
 
+Status: **CLOSED**.
+
 Support:
 
 - comments/messages;
@@ -982,6 +984,13 @@ Support:
 - reply structure if needed.
 
 Avoid unlimited deeply nested threads.
+
+Implemented as one reply level on the existing public-Item comment aggregate. Authors may edit
+their own roots/replies without reordering; author soft deletion and lifecycle suppression preserve
+visible foreign replies behind a detail-free root tombstone. Root and reply pages are separately
+bounded, reply previews/counts are set-based and privacy-filtered, and permanent author erasure does
+not cascade another user's replies. No new discussion target, notification, mention, reaction,
+report or moderation domain was added. See `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
 
 ## P6.3 — Notifications domain
 

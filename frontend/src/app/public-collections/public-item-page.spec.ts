@@ -50,15 +50,21 @@ describe('PublicItemPage', () => {
               of({
                 comments: [
                   {
+                    kind: 'comment',
                     id: 'comment-1',
                     author: { handle: 'public-author', display_name: 'Public Author' },
                     body: '<script>alert("x")</script> & plain text',
                     created_at: '2026-09-24T10:00:00Z',
+                    edited_at: null,
+                    replies: [],
+                    reply_count: 0,
+                    has_more_replies: false,
                   },
                 ],
                 page: 1,
                 page_size: 20,
                 total: 1,
+                comment_count: 1,
               }),
             ),
           },
@@ -128,7 +134,7 @@ describe('PublicItemPage', () => {
         {
           provide: DiscussionService,
           useValue: {
-            list: () => of({ comments: [], page: 1, page_size: 20, total: 0 }),
+            list: () => of({ comments: [], page: 1, page_size: 20, total: 0, comment_count: 0 }),
           },
         },
         {
@@ -205,7 +211,9 @@ describe('PublicItemPage', () => {
         },
         {
           provide: DiscussionService,
-          useValue: { list: () => of({ comments: [], page: 1, page_size: 20, total: 0 }) },
+          useValue: {
+            list: () => of({ comments: [], page: 1, page_size: 20, total: 0, comment_count: 0 }),
+          },
         },
         {
           provide: PublicProfileService,
@@ -238,7 +246,9 @@ describe('PublicItemPage', () => {
     const list = vi
       .fn()
       .mockReturnValueOnce(throwError(() => new Error('offline')))
-      .mockReturnValueOnce(of({ comments: [], page: 1, page_size: 20, total: 0 }));
+      .mockReturnValueOnce(
+        of({ comments: [], page: 1, page_size: 20, total: 0, comment_count: 0 }),
+      );
     await TestBed.configureTestingModule({
       imports: [PublicItemPage],
       providers: [
@@ -274,15 +284,21 @@ describe('PublicItemPage', () => {
         ? of({
             comments: [
               {
+                kind: 'comment',
                 id: 'first-comment',
                 author: { handle: 'another-author', display_name: 'Another Author' },
                 body: 'First page',
                 created_at: '2026-09-24T09:00:00Z',
+                edited_at: null,
+                replies: [],
+                reply_count: 0,
+                has_more_replies: false,
               },
             ],
             page: 1,
             page_size: 20,
             total: 2,
+            comment_count: 1,
           })
         : throwError(() => new Error('next page failed')),
     );
@@ -341,7 +357,197 @@ describe('PublicItemPage', () => {
     expect(textarea.value).toBe('Keep this draft');
     expect(fixture.nativeElement.textContent).toContain('Unable to post comment');
   });
+
+  it('renders shallow edited threads, neutral tombstones, and bounded reply expansion', async () => {
+    const listReplies = vi.fn(() =>
+      of({
+        replies: [normalComment('reply-1', 'other', 'Reply one')],
+        page: 1,
+        page_size: 20,
+        total: 1,
+      }),
+    );
+    const threads = [
+      {
+        ...normalComment('root-1', 'other', '<img onerror=alert(1)> root'),
+        edited_at: '2026-09-25T11:00:00Z',
+        replies: [],
+        reply_count: 1,
+        has_more_replies: true,
+      },
+      {
+        kind: 'unavailable' as const,
+        id: 'root-2',
+        replies: [normalComment('reply-2', 'other', 'Preserved reply')],
+        reply_count: 1,
+        has_more_replies: false,
+      },
+    ];
+    await TestBed.configureTestingModule({
+      imports: [PublicItemPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PublicCollectionService,
+          useValue: { getItem: () => of(publicItem('thread-item')), isNotFound: () => false },
+        },
+        { provide: AuthService, useValue: { ensureInitialized: () => of(null) } },
+        { provide: SavedContentService, useValue: { itemState: vi.fn() } },
+        {
+          provide: DiscussionService,
+          useValue: {
+            list: () =>
+              of({
+                comments: threads,
+                page: 1,
+                page_size: 20,
+                total: 2,
+                comment_count: 3,
+              }),
+            listReplies,
+          },
+        },
+        { provide: PublicProfileService, useValue: { getOwn: vi.fn() } },
+        { provide: ActivatedRoute, useValue: publicItemRoute('thread-item') },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PublicItemPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('<img onerror=alert(1)> root');
+    expect(fixture.nativeElement.querySelector('.comment-body img')).toBeNull();
+    expect(text).toContain('Edited');
+    expect(text).toContain('Comment unavailable');
+    expect(text).toContain('Preserved reply');
+    expect(fixture.nativeElement.querySelectorAll('.reply-list').length).toBe(1);
+    expect(text).not.toContain('Reply to reply');
+
+    (fixture.nativeElement.querySelector('.show-replies') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(listReplies).toHaveBeenCalledWith('root-1', 1);
+    expect(fixture.nativeElement.textContent).toContain('Reply one');
+    expect(fixture.nativeElement.querySelector('.show-replies')).toBeNull();
+  });
+
+  it('keeps reply, edit, and structure-aware delete state isolated', async () => {
+    const root = {
+      ...normalComment('own-root', 'comment-author', 'Original root'),
+      replies: [],
+      reply_count: 0,
+      has_more_replies: false,
+    };
+    const reply = vi.fn(() =>
+      of(normalComment('new-reply', 'comment-author', '<script>reply</script>')),
+    );
+    const edit = vi.fn((_id: string, body: string) =>
+      of({
+        ...normalComment('own-root', 'comment-author', body),
+        edited_at: '2026-09-25T12:00:00Z',
+      }),
+    );
+    const remove = vi.fn(() => of(undefined));
+    await TestBed.configureTestingModule({
+      imports: [PublicItemPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PublicCollectionService,
+          useValue: { getItem: () => of(publicItem('mutate-thread')), isNotFound: () => false },
+        },
+        { provide: AuthService, useValue: { ensureInitialized: () => of({}) } },
+        {
+          provide: SavedContentService,
+          useValue: {
+            itemState: () =>
+              of({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' }),
+          },
+        },
+        {
+          provide: DiscussionService,
+          useValue: {
+            list: () =>
+              of({
+                comments: [root],
+                page: 1,
+                page_size: 20,
+                total: 1,
+                comment_count: 1,
+              }),
+            reply,
+            edit,
+            remove,
+            errorMessage: () => 'Mutation failed',
+          },
+        },
+        {
+          provide: PublicProfileService,
+          useValue: { getOwn: () => of(activeProfile('comment-author')) },
+        },
+        { provide: ActivatedRoute, useValue: publicItemRoute('mutate-thread') },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PublicItemPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    clickButton(fixture.nativeElement, 'Reply');
+    fixture.detectChanges();
+    const replyBox = fixture.nativeElement.querySelector('.reply-composer textarea');
+    replyBox.value = '<script>reply</script>';
+    replyBox.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    clickButton(fixture.nativeElement, 'Post reply');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(reply).toHaveBeenCalledWith('own-root', '<script>reply</script>');
+    expect(fixture.nativeElement.querySelector('.reply-card script')).toBeNull();
+
+    clickButton(fixture.nativeElement, 'Edit');
+    fixture.detectChanges();
+    const editBox = fixture.nativeElement.querySelector('.comment-edit textarea');
+    editBox.value = 'Edited root';
+    editBox.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    clickButton(fixture.nativeElement, 'Save changes');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(edit).toHaveBeenCalledWith('own-root', 'Edited root');
+    expect(fixture.nativeElement.textContent).toContain('Edited root');
+    expect(fixture.nativeElement.textContent).toContain('Edited');
+
+    clickButton(fixture.nativeElement, 'Delete comment');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(remove).toHaveBeenCalledWith('own-root');
+    expect(fixture.nativeElement.textContent).toContain('Comment unavailable');
+    expect(fixture.nativeElement.textContent).toContain('<script>reply</script>');
+    expect(fixture.nativeElement.textContent).not.toContain('Edited root');
+  });
 });
+
+function normalComment(id: string, handle: string, body: string) {
+  return {
+    kind: 'comment' as const,
+    id,
+    author: { handle, display_name: handle },
+    body,
+    created_at: '2026-09-25T10:00:00Z',
+    edited_at: null,
+  };
+}
+
+function clickButton(root: HTMLElement, label: string): void {
+  const button = [...root.querySelectorAll<HTMLButtonElement>('button')].find(
+    (candidate) => candidate.textContent?.trim() === label,
+  );
+  expect(button).toBeTruthy();
+  button?.click();
+}
 
 function publicItem(id: string) {
   return {

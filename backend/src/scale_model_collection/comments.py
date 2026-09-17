@@ -189,6 +189,7 @@ def _visible_reply_exists(root: Any) -> ColumnElement[bool]:
         .where(
             reply.parent_comment_id == root.id,
             reply.deleted_at.is_(None),
+            reply.moderation_removed_at.is_(None),
             _active_author_predicate(profile, user),
         )
     )
@@ -206,6 +207,7 @@ async def _reply_summaries(
     visible = (
         reply.parent_comment_id.in_(root_ids),
         reply.deleted_at.is_(None),
+        reply.moderation_removed_at.is_(None),
         _active_author_predicate(profile, user),
     )
     count_rows = (
@@ -276,6 +278,7 @@ async def list_comments(
     root_user = aliased(User)
     root_active = and_(
         PublicItemComment.deleted_at.is_(None),
+        PublicItemComment.moderation_removed_at.is_(None),
         PublicItemComment.author_public_profile_id.is_not(None),
         _active_author_predicate(root_profile, root_user),
     )
@@ -316,6 +319,7 @@ async def list_comments(
     for comment, author, author_user in rows:
         normal = (
             comment.deleted_at is None
+            and comment.moderation_removed_at is None
             and author is not None
             and author_user is not None
             and author.status == PublicProfileStatus.ACTIVE
@@ -349,6 +353,7 @@ async def list_comments(
                 .where(
                     PublicItemComment.collection_item_id == target_id,
                     PublicItemComment.deleted_at.is_(None),
+                    PublicItemComment.moderation_removed_at.is_(None),
                     _active_author_predicate(author_profile, author_user),
                 )
             )
@@ -374,6 +379,7 @@ async def list_replies(
     predicates = (
         PublicItemComment.parent_comment_id == root.id,
         PublicItemComment.deleted_at.is_(None),
+        PublicItemComment.moderation_removed_at.is_(None),
         _active_author_predicate(profile, user),
     )
     total = int(
@@ -453,7 +459,11 @@ async def create_reply(
     if root.parent_comment_id is not None:
         raise CommentReplyTargetInvalidError
     await _ensure_comment_target_public(session, root)
-    if root.deleted_at is not None or root.author_public_profile_id is None:
+    if (
+        root.deleted_at is not None
+        or root.moderation_removed_at is not None
+        or root.author_public_profile_id is None
+    ):
         raise CommentReplyTargetInvalidError
     root_author_row = (
         await session.execute(
@@ -509,6 +519,7 @@ async def edit_own_comment(
             .where(
                 PublicItemComment.id == comment_id,
                 PublicItemComment.deleted_at.is_(None),
+                PublicItemComment.moderation_removed_at.is_(None),
                 PublicProfile.owner_user_id == author_user_id,
                 PublicProfile.status == PublicProfileStatus.ACTIVE,
                 User.status == UserStatus.ACTIVE,

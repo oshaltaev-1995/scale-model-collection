@@ -1,0 +1,227 @@
+<section class="moderation-page">
+  <header>
+    <p class="ui-eyebrow" i18n="@@moderationEyebrow">Community safety</p>
+    <h1 i18n="@@moderationHeading">Moderation</h1>
+    <p i18n="@@moderationIntroduction">
+      Review private report evidence and record one explicit decision without exposing broader
+      account or collection data.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="message success" role="status">{{ notice() }}</p>
+  }
+
+  <nav
+    class="queue-tabs"
+    aria-label="Moderation report status"
+    i18n-aria-label="@@moderationFilters"
+  >
+    <button
+      type="button"
+      [class.active]="queueStatus() === 'open'"
+      [attr.aria-pressed]="queueStatus() === 'open'"
+      (click)="selectQueue('open')"
+      i18n="@@moderationOpenReports"
+    >
+      Open reports
+    </button>
+    <button
+      type="button"
+      [class.active]="queueStatus() === 'resolved'"
+      [attr.aria-pressed]="queueStatus() === 'resolved'"
+      (click)="selectQueue('resolved')"
+      i18n="@@moderationResolvedReports"
+    >
+      Resolved reports
+    </button>
+  </nav>
+
+  @if (loading()) {
+    <p class="state-card" role="status" i18n="@@moderationLoading">Loading reports…</p>
+  } @else if (!reports().length) {
+    <div class="state-card">
+      @if (queueStatus() === 'open') {
+        <h2 i18n="@@moderationNoOpenReports">No open reports</h2>
+      } @else {
+        <h2 i18n="@@moderationNoResolvedReports">No resolved reports</h2>
+      }
+    </div>
+  } @else {
+    <ol class="report-list">
+      @for (report of reports(); track report.id) {
+        <li>
+          <article class="report-card">
+            <div class="report-card-heading">
+              <div>
+                <p class="reason">{{ reasonLabel(report.reason) }}</p>
+                <p class="meta">
+                  @if (report.current_target.kind === 'reply') {
+                    <span i18n="@@moderationReplyTarget">Reply</span>
+                  } @else if (report.current_target.kind === 'root') {
+                    <span i18n="@@moderationRootTarget">Root comment</span>
+                  } @else {
+                    <span i18n="@@moderationUnknownTarget">Discussion content</span>
+                  }
+                  ·
+                  <time [attr.datetime]="report.reported_at">{{
+                    report.reported_at | date: 'medium'
+                  }}</time>
+                </p>
+              </div>
+              @if (report.resolution) {
+                <span class="status resolved">{{ outcomeLabel(report.resolution.outcome) }}</span>
+              } @else {
+                <span class="status open" i18n="@@moderationOpenStatus">Open</span>
+              }
+            </div>
+            <p class="evidence-preview">{{ report.reported_body_snapshot }}</p>
+            <p class="current-state">
+              @if (report.current_target.state === 'available') {
+                <span i18n="@@moderationCurrentAvailable">Current content available</span>
+              } @else if (report.current_target.state === 'moderation_removed') {
+                <span i18n="@@moderationAlreadyRemoved">Content already removed by moderation</span>
+              } @else {
+                <span i18n="@@moderationCurrentUnavailable">Content currently unavailable</span>
+              }
+            </p>
+            <button type="button" (click)="openReport(report.id)" i18n="@@moderationReviewReport">
+              Review report
+            </button>
+          </article>
+        </li>
+      }
+    </ol>
+    @if (reports().length < total()) {
+      <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+        @if (loadingMore()) {
+          <span i18n="@@moderationLoadingMore">Loading…</span>
+        } @else {
+          <span i18n="@@moderationLoadMore">Load more</span>
+        }
+      </button>
+    }
+  }
+
+  @if (detailLoading()) {
+    <p class="state-card" role="status" i18n="@@moderationDetailLoading">Loading report details…</p>
+  }
+  @if (selected(); as report) {
+    <section class="report-detail" aria-labelledby="moderation-detail-heading">
+      <div class="detail-heading">
+        <div>
+          <p class="ui-eyebrow" i18n="@@moderationReportDetailEyebrow">Private moderation record</p>
+          <h2 id="moderation-detail-heading" i18n="@@moderationReportDetail">Report detail</h2>
+        </div>
+        <button type="button" (click)="closeDetail()" i18n="@@moderationCloseDetail">Close</button>
+      </div>
+      @if (resolutionError()) {
+        <p class="message error" role="alert">{{ resolutionError() }}</p>
+      }
+
+      <dl class="facts">
+        <div>
+          <dt i18n="@@moderationReason">Reason</dt>
+          <dd>{{ reasonLabel(report.reason) }}</dd>
+        </div>
+        <div>
+          <dt i18n="@@moderationReportedAt">Reported</dt>
+          <dd>
+            <time [attr.datetime]="report.reported_at">{{
+              report.reported_at | date: 'medium'
+            }}</time>
+          </dd>
+        </div>
+      </dl>
+
+      @if (report.details) {
+        <section class="plain-text-block" aria-labelledby="report-details-heading">
+          <h3 id="report-details-heading" i18n="@@moderationReportDetails">Report details</h3>
+          <p>{{ report.details }}</p>
+        </section>
+      }
+
+      <section class="plain-text-block evidence" aria-labelledby="reported-content-heading">
+        <h3 id="reported-content-heading" i18n="@@moderationReportedContent">Reported content</h3>
+        <p>{{ report.reported_body_snapshot }}</p>
+      </section>
+
+      <section class="plain-text-block current" aria-labelledby="current-content-heading">
+        <h3 id="current-content-heading" i18n="@@moderationCurrentContent">Current content</h3>
+        @if (report.current_target.state === 'available') {
+          @if (report.current_target.author; as author) {
+            <p class="meta">
+              <a [routerLink]="['/u', author.handle]"
+                >{{ author.display_name }} · @{{ author.handle }}</a
+              >
+              @if (report.current_target.item_route) {
+                ·
+                <a [routerLink]="report.current_target.item_route">{{
+                  report.current_target.item_name
+                }}</a>
+              }
+            </p>
+          }
+          <p>{{ report.current_target.body }}</p>
+        } @else if (report.current_target.state === 'moderation_removed') {
+          <p i18n="@@moderationAlreadyRemoved">Content already removed by moderation</p>
+        } @else {
+          <p i18n="@@moderationCurrentUnavailable">Content currently unavailable</p>
+        }
+      </section>
+
+      @if (report.resolution; as resolution) {
+        <section class="resolution-summary" aria-labelledby="resolution-heading">
+          <h3 id="resolution-heading" i18n="@@moderationResolution">Resolution</h3>
+          <p>
+            <strong>{{ outcomeLabel(resolution.outcome) }}</strong>
+          </p>
+          <time [attr.datetime]="resolution.created_at">{{
+            resolution.created_at | date: 'medium'
+          }}</time>
+          @if (resolution.note) {
+            <h4 i18n="@@moderationModeratorNote">Moderator note</h4>
+            <p>{{ resolution.note }}</p>
+          }
+        </section>
+      } @else {
+        <section class="resolution-form" aria-labelledby="resolution-heading">
+          <h3 id="resolution-heading" i18n="@@moderationResolveReport">Resolve report</h3>
+          <label for="moderator-note" i18n="@@moderationModeratorNote">Moderator note</label>
+          <textarea
+            id="moderator-note"
+            name="moderatorNote"
+            [(ngModel)]="moderatorNote"
+            maxlength="1000"
+            [disabled]="resolving()"
+          ></textarea>
+          <p class="hint" i18n="@@moderationNotePrivate">
+            Private and visible only in moderation tooling.
+          </p>
+          <div class="resolution-actions">
+            <button
+              type="button"
+              (click)="resolve('no_action')"
+              [disabled]="resolving()"
+              i18n="@@moderationNoAction"
+            >
+              No action
+            </button>
+            <button
+              class="danger"
+              type="button"
+              (click)="resolve('content_removed')"
+              [disabled]="resolving() || !report.can_remove_content"
+              i18n="@@moderationRemoveContent"
+            >
+              Remove content
+            </button>
+          </div>
+        </section>
+      }
+    </section>
+  }
+</section>

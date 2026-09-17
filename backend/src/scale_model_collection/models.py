@@ -202,6 +202,11 @@ class DiscussionReportReason(StrEnum):
     OTHER = "other"
 
 
+class DiscussionReportResolutionOutcome(StrEnum):
+    NO_ACTION = "no_action"
+    CONTENT_REMOVED = "content_removed"
+
+
 class CatalogueProvenanceOrigin(StrEnum):
     EXTERNAL_DATASET = "external_dataset"
     MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
@@ -1613,6 +1618,17 @@ class PublicItemComment(Base):
     )
     edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    moderation_resolution_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "discussion_report_resolutions.id",
+            name="fk_public_item_comments_moderation_resolution",
+            ondelete="SET NULL",
+            use_alter=True,
+        ),
+        unique=True,
+    )
 
 
 class CommentMention(Base):
@@ -1720,6 +1736,50 @@ class DiscussionReport(Base):
     reason: Mapped[str] = mapped_column(String(40), nullable=False)
     details: Mapped[str | None] = mapped_column(Text)
     reported_body_snapshot: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class DiscussionReportResolution(Base):
+    __tablename__ = "discussion_report_resolutions"
+    __table_args__ = (
+        UniqueConstraint(
+            "discussion_report_id",
+            name="uq_discussion_report_resolutions_report",
+        ),
+        CheckConstraint(
+            "outcome IN ('no_action', 'content_removed')",
+            name="ck_discussion_report_resolutions_outcome",
+        ),
+        CheckConstraint(
+            "note IS NULL OR char_length(note) BETWEEN 1 AND 1000",
+            name="ck_discussion_report_resolutions_note",
+        ),
+        Index("ix_discussion_report_resolutions_created", "created_at", "id"),
+        Index("ix_discussion_report_resolutions_moderator", "moderator_user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    discussion_report_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "discussion_reports.id",
+            name="fk_discussion_report_resolutions_report",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    moderator_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_discussion_report_resolutions_moderator",
+            ondelete="SET NULL",
+        ),
+    )
+    outcome: Mapped[str] = mapped_column(String(32), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )

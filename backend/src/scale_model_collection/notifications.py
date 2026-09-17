@@ -220,6 +220,7 @@ def _effective_predicate(
         source.id == Notification.source_comment_id,
         source.author_public_profile_id == Notification.actor_public_profile_id,
         source.deleted_at.is_(None),
+        source.moderation_removed_at.is_(None),
         item.id == Notification.collection_item_id,
         item.visibility == ResourceVisibility.PUBLIC,
         item.archived_at.is_(None),
@@ -337,6 +338,7 @@ def _row_available(
         and notification.actor_public_profile_id == actor.id
         and source.author_public_profile_id == actor.id
         and source.deleted_at is None
+        and source.moderation_removed_at is None
         and actor.status == PublicProfileStatus.ACTIVE
         and actor_user.status == UserStatus.ACTIVE
         and actor_user.deleted_at is None

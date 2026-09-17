@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.8 — Moderation queue. Platform Phases 4 and 5 are closed/complete;
-Platform Phase 6 is active and P6.1–P6.7 are closed.
+**Next execution package:** P6.9 — Abuse controls. Platform Phases 4 and 5 are closed/complete;
+Platform Phase 6 is active and P6.1–P6.8 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.7 — Moderation roles are closed.
-P6.8 — Moderation queue is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.8 — Moderation queue are
+closed. P6.9 — Abuse controls is the next execution package.
 
 ## Goal
 
@@ -1111,6 +1111,8 @@ documented boundary until approved administration infrastructure exists. See
 
 ## P6.8 — Moderation queue
 
+Status: **CLOSED**.
+
 Provide a practical moderation workflow:
 
 - pending reports;
@@ -1129,6 +1131,16 @@ Potential actions:
 - suspend.
 
 Exact policy can evolve, but technical state transitions must be explicit.
+
+Implemented as one private moderator-only queue over P6.6 Reports, with deterministic open and
+resolved views, immutable report-time evidence, current public target context where still eligible,
+and one terminal resolution per Report. The only approved P6.8 outcomes are `no_action` and
+`content_removed`; content removal is an atomic moderation lifecycle marker, preserves replies
+behind the existing neutral root tombstone, and does not delete evidence. Resolution records retain
+the decision, optional private note and nullable internal moderator reference, while a separate
+AuditEvent records the moderator, Report and outcome without the note or evidence. No warning,
+restriction, suspension, notification, email, appeal, role-management or abuse-control program was
+started. See `PLATFORM_P6_8_MODERATION_QUEUE.md`.
 
 ## P6.9 — Abuse controls
 

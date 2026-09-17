@@ -105,6 +105,7 @@ async def _reportable_target(
             .where(
                 PublicItemComment.id == comment_id,
                 PublicItemComment.deleted_at.is_(None),
+                PublicItemComment.moderation_removed_at.is_(None),
             )
             .with_for_update(of=PublicItemComment)
         )

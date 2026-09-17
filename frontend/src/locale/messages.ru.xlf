@@ -1858,6 +1858,48 @@
       <trans-unit id="submitReport" datatype="html"><source> Submit report </source><target state="final"> Отправить жалобу </target></trans-unit>
       <trans-unit id="reportOtherRequired" datatype="html"><source>Tell us what the issue is.</source><target state="final">Опишите проблему.</target></trans-unit>
       <trans-unit id="reportSubmitted" datatype="html"><source>Report submitted.</source><target state="final">Жалоба отправлена.</target></trans-unit>
+      <trans-unit id="navModeration" datatype="html"><source>Moderation</source><target state="final">Модерация</target></trans-unit>
+      <trans-unit id="moderationTargetNotActionable" datatype="html"><source>The current content is no longer available for removal. Refresh the report and choose No action.</source><target state="final">Текущее содержимое больше нельзя удалить. Обновите жалобу и выберите «Без действий».</target></trans-unit>
+      <trans-unit id="moderationForbidden" datatype="html"><source>Moderation access is unavailable.</source><target state="final">Доступ к модерации недоступен.</target></trans-unit>
+      <trans-unit id="moderationRequestError" datatype="html"><source>Unable to load or update moderation reports.</source><target state="final">Не удалось загрузить или обновить жалобы.</target></trans-unit>
+      <trans-unit id="moderationEyebrow" datatype="html"><source>Community safety</source><target state="final">Безопасность сообщества</target></trans-unit>
+      <trans-unit id="moderationHeading" datatype="html"><source>Moderation</source><target state="final">Модерация</target></trans-unit>
+      <trans-unit id="moderationIntroduction" datatype="html"><source> Review private report evidence and record one explicit decision without exposing broader account or collection data. </source><target state="final">Просматривайте закрытые материалы жалоб и фиксируйте одно явное решение без раскрытия дополнительных данных аккаунта или коллекции.</target></trans-unit>
+      <trans-unit id="moderationFilters" datatype="html"><source>Moderation report status</source><target state="final">Статус жалоб для модерации</target></trans-unit>
+      <trans-unit id="moderationOpenReports" datatype="html"><source> Open reports </source><target state="final"> Открытые жалобы </target></trans-unit>
+      <trans-unit id="moderationResolvedReports" datatype="html"><source> Resolved reports </source><target state="final"> Рассмотренные жалобы </target></trans-unit>
+      <trans-unit id="moderationLoading" datatype="html"><source>Loading reports…</source><target state="final">Загружаем жалобы…</target></trans-unit>
+      <trans-unit id="moderationNoOpenReports" datatype="html"><source>No open reports</source><target state="final">Нет открытых жалоб</target></trans-unit>
+      <trans-unit id="moderationNoResolvedReports" datatype="html"><source>No resolved reports</source><target state="final">Нет рассмотренных жалоб</target></trans-unit>
+      <trans-unit id="moderationReplyTarget" datatype="html"><source>Reply</source><target state="final">Ответ</target></trans-unit>
+      <trans-unit id="moderationRootTarget" datatype="html"><source>Root comment</source><target state="final">Корневой комментарий</target></trans-unit>
+      <trans-unit id="moderationUnknownTarget" datatype="html"><source>Discussion content</source><target state="final">Материал обсуждения</target></trans-unit>
+      <trans-unit id="moderationOpenStatus" datatype="html"><source>Open</source><target state="final">Открыта</target></trans-unit>
+      <trans-unit id="moderationCurrentAvailable" datatype="html"><source>Current content available</source><target state="final">Текущее содержимое доступно</target></trans-unit>
+      <trans-unit id="moderationAlreadyRemoved" datatype="html"><source>Content already removed by moderation</source><target state="final">Содержимое уже удалено модерацией</target></trans-unit>
+      <trans-unit id="moderationCurrentUnavailable" datatype="html"><source>Content currently unavailable</source><target state="final">Текущее содержимое недоступно</target></trans-unit>
+      <trans-unit id="moderationReviewReport" datatype="html"><source> Review report </source><target state="final"> Рассмотреть жалобу </target></trans-unit>
+      <trans-unit id="moderationLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="moderationLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="moderationDetailLoading" datatype="html"><source>Loading report details…</source><target state="final">Загружаем данные жалобы…</target></trans-unit>
+      <trans-unit id="moderationReportDetailEyebrow" datatype="html"><source>Private moderation record</source><target state="final">Закрытая запись модерации</target></trans-unit>
+      <trans-unit id="moderationReportDetail" datatype="html"><source>Report detail</source><target state="final">Данные жалобы</target></trans-unit>
+      <trans-unit id="moderationCloseDetail" datatype="html"><source>Close</source><target state="final">Закрыть</target></trans-unit>
+      <trans-unit id="moderationReason" datatype="html"><source>Reason</source><target state="final">Причина</target></trans-unit>
+      <trans-unit id="moderationReportedAt" datatype="html"><source>Reported</source><target state="final">Дата жалобы</target></trans-unit>
+      <trans-unit id="moderationReportDetails" datatype="html"><source>Report details</source><target state="final">Описание жалобы</target></trans-unit>
+      <trans-unit id="moderationReportedContent" datatype="html"><source>Reported content</source><target state="final">Содержимое на момент жалобы</target></trans-unit>
+      <trans-unit id="moderationCurrentContent" datatype="html"><source>Current content</source><target state="final">Текущее содержимое</target></trans-unit>
+      <trans-unit id="moderationResolution" datatype="html"><source>Resolution</source><target state="final">Решение</target></trans-unit>
+      <trans-unit id="moderationModeratorNote" datatype="html"><source>Moderator note</source><target state="final">Заметка модератора</target></trans-unit>
+      <trans-unit id="moderationResolveReport" datatype="html"><source>Resolve report</source><target state="final">Рассмотреть жалобу</target></trans-unit>
+      <trans-unit id="moderationNotePrivate" datatype="html"><source> Private and visible only in moderation tooling. </source><target state="final">Закрытая заметка, доступная только в инструментах модерации.</target></trans-unit>
+      <trans-unit id="moderationNoAction" datatype="html"><source> No action </source><target state="final"> Без действий </target></trans-unit>
+      <trans-unit id="moderationRemoveContent" datatype="html"><source> Remove content </source><target state="final"> Удалить содержимое </target></trans-unit>
+      <trans-unit id="moderationRemoveConfirmation" datatype="html"><source>The reported comment or reply will no longer be publicly visible. Existing replies to a removed root will remain behind a neutral placeholder. Continue?</source><target state="final">Комментарий или ответ больше не будет виден публично. Существующие ответы на удалённый корневой комментарий сохранятся за нейтральной заглушкой. Продолжить?</target></trans-unit>
+      <trans-unit id="moderationResolutionSaved" datatype="html"><source>The report decision was saved.</source><target state="final">Решение по жалобе сохранено.</target></trans-unit>
+      <trans-unit id="moderationOutcomeNoAction" datatype="html"><source>No action</source><target state="final">Без действий</target></trans-unit>
+      <trans-unit id="moderationOutcomeContentRemoved" datatype="html"><source>Content removed</source><target state="final">Содержимое удалено</target></trans-unit>
     </body>
   </file>
 </xliff>

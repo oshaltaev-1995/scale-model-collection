@@ -3,8 +3,15 @@ import { Router, UrlTree } from '@angular/router';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { vi } from 'vitest';
 
-import { authenticatedGuard, catalogueReviewerGuard, guestOnlyGuard, routes } from './app.routes';
+import {
+  authenticatedGuard,
+  catalogueReviewerGuard,
+  communityModeratorGuard,
+  guestOnlyGuard,
+  routes,
+} from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
+import { ModerationService } from './core/moderation.service';
 
 describe('guestOnlyGuard', () => {
   const user: AuthUser = {
@@ -171,6 +178,63 @@ describe('catalogueReviewerGuard', () => {
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
           catalogueReviewerGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+  });
+});
+
+describe('communityModeratorGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('protects the moderation route with the dedicated server capability', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: { ensureInitialized: () => of({ id: 'moderator' }) } },
+        {
+          provide: ModerationService,
+          useValue: { loadCapabilities: () => of({ can_moderate_community: true }) },
+        },
+        { provide: Router, useValue: { createUrlTree: vi.fn() } },
+      ],
+    });
+
+    expect(routes.find((route) => route.path === 'moderation')?.canActivate).toContain(
+      communityModeratorGuard,
+    );
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          communityModeratorGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+  });
+
+  it('redirects an ordinary authenticated user without trusting Catalogue reviewer state', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () => of({ id: 'reviewer', is_catalogue_reviewer: true }),
+          },
+        },
+        {
+          provide: ModerationService,
+          useValue: { loadCapabilities: () => of({ can_moderate_community: false }) },
+        },
+        { provide: Router, useValue: router },
+      ],
+    });
+
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          communityModeratorGuard({} as never, {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);

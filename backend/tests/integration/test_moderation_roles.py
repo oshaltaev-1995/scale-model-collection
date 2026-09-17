@@ -121,7 +121,7 @@ async def test_self_capability_is_private_live_and_independent_from_public_profi
 
 
 @pytest.mark.integration
-async def test_moderator_has_no_foreign_comment_private_content_or_report_queue_power(
+async def test_moderator_queue_capability_does_not_grant_foreign_content_power(
     public_views_context: tuple[AsyncClient, Database, Settings, object],
 ) -> None:
     client, database, settings, _storage = public_views_context
@@ -182,7 +182,9 @@ async def test_moderator_has_no_foreign_comment_private_content_or_report_queue_
     assert public_comments.status_code == 200
     assert public_comments.json()["comments"][0]["body"] == "Foreign authored comment"
 
-    assert (await client.get("/api/v1/moderation/reports")).status_code == 404
+    queue = await client.get("/api/v1/moderation/reports")
+    assert queue.status_code == 200
+    assert queue.json() == {"reports": [], "page": 1, "page_size": 25, "total": 0}
     assert (await client.get(f"/api/v1/shared/{uuid4()}")).status_code == 404
     async with database.sessions() as session:
         moderator = (

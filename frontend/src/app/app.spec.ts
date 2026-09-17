@@ -7,6 +7,7 @@ import { vi } from 'vitest';
 import { App } from './app';
 import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
+import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 
 @Component({ template: '<h1>Home test page</h1>' })
@@ -40,6 +41,10 @@ describe('App', () => {
         {
           provide: NotificationService,
           useValue: { unreadCount: signal(0), loadUnreadCount: vi.fn(), reset: vi.fn() },
+        },
+        {
+          provide: ModerationService,
+          useValue: { canModerate: signal(false), refreshCapabilities: vi.fn(), reset: vi.fn() },
         },
       ],
     }).compileComponents();

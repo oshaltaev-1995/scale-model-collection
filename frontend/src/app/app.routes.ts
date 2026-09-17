@@ -1,9 +1,10 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router, Routes } from '@angular/router';
-import { map } from 'rxjs';
+import { catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
+import { ModerationService } from './core/moderation.service';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -31,6 +32,23 @@ export const catalogueReviewerGuard: CanActivateFn = () => {
         user?.is_catalogue_reviewer ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
       ),
     );
+};
+
+export const communityModeratorGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const moderation = inject(ModerationService);
+  const router = inject(Router);
+  return auth.ensureInitialized().pipe(
+    switchMap((user) => {
+      if (!user) return of(router.createUrlTree(['/login']));
+      return moderation.loadCapabilities().pipe(
+        map((capabilities) =>
+          capabilities.can_moderate_community ? true : router.createUrlTree(['/home']),
+        ),
+        catchError(() => of(router.createUrlTree(['/home']))),
+      );
+    }),
+  );
 };
 
 export const routes: Routes = [
@@ -103,6 +121,12 @@ export const routes: Routes = [
     canActivate: [authenticatedGuard],
     loadComponent: () =>
       import('./notifications/notifications-page').then((module) => module.NotificationsPage),
+  },
+  {
+    path: 'moderation',
+    canActivate: [communityModeratorGuard],
+    loadComponent: () =>
+      import('./moderation/moderation-page').then((module) => module.ModerationPage),
   },
   {
     path: 's/:token',

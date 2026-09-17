@@ -762,6 +762,30 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   P6.7 creates no fabricated application AuditEvent for an action the application cannot perform.
   See `PLATFORM_P6_7_MODERATION_ROLES.md`.
 
+## 17.22 Moderation queue security (Platform P6.8)
+
+- Queue, detail and resolve endpoints require the live P6.7 capability; anonymous, ordinary,
+  disabled and revoked accounts fail before evidence access. Catalogue reviewer status, Item
+  ownership, reporting and PublicProfile state do not imply authority. Unsafe resolution retains
+  exact-origin and session-bound CSRF enforcement.
+- Report evidence is private and bounded. Projection exposes no reporter User ID/email, moderator
+  identity, account metadata, private Item fields, private Media, ShareLink credentials or broad
+  target-owner state. Current context is returned only through the canonical public Item and active
+  author policy; unavailable targets remain evidence-only.
+- One database-unique, row-locked Resolution makes concurrent/repeated decisions terminal and
+  deterministic. The outcome constraint permits only `no_action` and `content_removed`; note is
+  normalized plain text bounded to 1,000 characters and is never copied into AuditEvent metadata.
+- Content removal is atomic with Resolution and is an explicit moderation marker, not hard deletion.
+  Roots preserve visible replies through a detail-free tombstone; replies disappear; edits/new
+  replies/new reports fail; author deletion remains available. Existing Report evidence is never
+  rewritten, and downstream Notification/Mention state becomes unavailable without exposing text.
+- AuditEvent records acting moderator, Report resource, outcome and request context. It stores no
+  reporter details, evidence body, moderator note or private target data. Permanent moderator
+  erasure nulls the Resolution identity reference without erasing the decision/audit history.
+- Resolution creates no author/reporter Notification, email, worker job, Activity, Feed event,
+  warning, restriction, suspension or public moderation signal. P6.9 owns abuse controls and P6.10
+  owns delivery integration. See `PLATFORM_P6_8_MODERATION_QUEUE.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

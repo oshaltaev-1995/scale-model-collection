@@ -122,6 +122,15 @@
             >
           }
         </a>
+        @if (moderation.canModerate()) {
+          <a
+            routerLink="/moderation"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            i18n="@@navModeration"
+            >Moderation</a
+          >
+        }
         <a
           routerLink="/account"
           routerLinkActive="active"
@@ -330,6 +339,16 @@
               >
             }
           </a>
+          @if (moderation.canModerate()) {
+            <a
+              routerLink="/moderation"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu(false)"
+              i18n="@@navModeration"
+              >Moderation</a
+            >
+          }
           <a
             routerLink="/account"
             routerLinkActive="active"

@@ -15,6 +15,9 @@ export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   await page.route('**/api/v1/notifications/unread-count', (route) =>
     route.fulfill(json({ unread_count: 0 })),
   );
+  await page.route('**/api/v1/moderation/capabilities', (route) =>
+    route.fulfill(json({ can_moderate_community: false })),
+  );
   await page.route('**/api/v1/share-links/**', (route) =>
     route.fulfill(
       json({

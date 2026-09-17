@@ -768,6 +768,28 @@ database change until a separately approved administration surface exists. No ge
 frontend feature or public moderator identity was introduced. See
 `PLATFORM_P6_7_MODERATION_ROLES.md`.
 
+## 18.22 Moderation queue boundary (Platform P6.8)
+
+The additive `discussion_report_resolutions` table stores one immutable terminal decision for each
+private Report. A narrow moderation service owns bounded queue/detail projection, note
+normalization, row-locked resolution and atomic content removal. Open reports are oldest first;
+resolved reports are newest decision first. One set-loaded query joins only the current Comment,
+safe author profile and canonical public Item context required for the page, preventing per-row
+lookups and avoiding private ownership fields.
+
+Moderator endpoints reuse the P6.7 safe/unsafe dependencies. Queue DTOs contain immutable Report
+evidence plus either current public-safe target context or an explicit unavailable/removed state;
+they contain no reporter account identity, moderator identity, private Item/Media data or unrelated
+account state. The Angular `/moderation` route is guarded by the server capability and exposes the
+same two explicit outcomes with EN/RU, responsive and accessible UI.
+
+`content_removed` sets a separate Comment lifecycle marker in the same transaction as its
+Resolution. Existing discussion list/reply, edit, replyability, report eligibility and Notification
+projection paths all enforce that marker. The operation preserves other authors' replies and the
+immutable Report snapshot; it creates no delivery job or broad sanction. One existing AuditEvent
+records the acting moderator, Report resource and outcome without private note/evidence. See
+`PLATFORM_P6_8_MODERATION_QUEUE.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

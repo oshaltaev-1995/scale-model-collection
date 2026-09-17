@@ -1287,3 +1287,20 @@ does not authorize private Items, Media, ShareLinks, another User's private stat
 mutation or Report evidence. P6.7 provides a reusable server-side requirement and a self-only
 effective-capability projection, but no role-management API, moderator directory, queue or content
 action. See `PLATFORM_P6_7_MODERATION_ROLES.md`.
+
+## 41. Platform P6.8 moderation resolutions
+
+`DiscussionReportResolution` is the single terminal private decision for one P6.6
+`DiscussionReport`. Its constrained outcome is `no_action` or `content_removed`; it also stores an
+optional bounded private note, creation time and nullable internal moderator `User` reference. A
+database-unique Report relationship makes resolution immutable and retry-safe. Moderator erasure
+sets the reference null while preserving the decision. Resolution creates no notification, email,
+SocialActivity or public moderator identity.
+
+`PublicItemComment` gains an independent moderation-removal lifecycle marker and nullable source
+resolution reference. Moderation removal is distinct from author soft deletion: an affected reply
+is omitted, while an affected root becomes the same detail-free tombstone only when visible replies
+require thread continuity. Author deletion remains available and retains both lifecycle facts.
+Report evidence and resolution survive target deletion through the existing nullable Report
+references; Notification/Mention projections become unavailable rather than leaking removed text.
+See `PLATFORM_P6_8_MODERATION_QUEUE.md`.

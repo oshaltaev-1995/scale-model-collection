@@ -4,6 +4,7 @@ import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
 import { AppLocale, LocaleService } from './core/locale.service';
+import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 
@@ -16,6 +17,7 @@ import { DialogFocusDirective } from './ui/dialog-focus.directive';
 export class App implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
+  protected readonly moderation = inject(ModerationService);
   protected readonly notifications = inject(NotificationService);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
@@ -29,8 +31,13 @@ export class App implements OnInit, OnDestroy {
       const userId = this.auth.user()?.id ?? null;
       if (userId === notificationUserId) return;
       notificationUserId = userId;
-      if (userId) this.notifications.loadUnreadCount();
-      else this.notifications.reset();
+      if (userId) {
+        this.notifications.loadUnreadCount();
+        this.moderation.refreshCapabilities();
+      } else {
+        this.notifications.reset();
+        this.moderation.reset();
+      }
     });
   }
 

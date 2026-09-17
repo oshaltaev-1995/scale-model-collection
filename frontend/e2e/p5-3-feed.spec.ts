@@ -224,6 +224,7 @@ function feedActivities(
       created_at: '2026-09-21T10:00:00Z',
       like_count: 0,
       viewer_liked: false,
+      save_target: null,
       actor,
       subject: {
         kind: 'catalogue_contribution',
@@ -239,6 +240,13 @@ function feedActivities(
       created_at: '2026-09-21T09:00:00Z',
       like_count: 0,
       viewer_liked: false,
+      save_target: {
+        kind: 'collection',
+        collection_slug: 'published-collection',
+        public_item_id: null,
+        viewer_saved: false,
+        saved_id: null,
+      },
       actor,
       subject: {
         kind: 'collection',
@@ -257,6 +265,13 @@ function feedActivities(
       created_at: republished ? '2026-09-21T12:00:00Z' : '2026-09-21T11:00:00Z',
       like_count: liked.has(activityId) ? 1 : 0,
       viewer_liked: liked.has(activityId),
+      save_target: {
+        kind: 'item',
+        collection_slug: null,
+        public_item_id: 'item-public',
+        viewer_saved: false,
+        saved_id: null,
+      },
       actor,
       subject: {
         kind: 'item',

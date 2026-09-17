@@ -1740,6 +1740,30 @@
       <trans-unit id="feedReactionError" datatype="html"><source>Your Like could not be updated. Try again.</source><target state="final">Не удалось изменить отметку «Нравится». Попробуйте ещё раз.</target></trans-unit>
       <trans-unit id="feedLiked" datatype="html"><source>Liked</source><target state="final">Понравилось</target></trans-unit>
       <trans-unit id="feedLike" datatype="html"><source>Like</source><target state="final">Нравится</target></trans-unit>
+      <trans-unit id="navSaved" datatype="html"><source>Saved</source><target state="final">Сохранённое</target></trans-unit>
+      <trans-unit id="savedTargetUnavailable" datatype="html"><source>This content is no longer available.</source><target state="final">Этот материал больше недоступен.</target></trans-unit>
+      <trans-unit id="savedSessionExpired" datatype="html"><source>Sign in again to manage Saved content.</source><target state="final">Войдите снова, чтобы управлять сохранёнными материалами.</target></trans-unit>
+      <trans-unit id="savedActionError" datatype="html"><source>Saved content could not be updated. Try again.</source><target state="final">Не удалось обновить сохранённые материалы. Попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="savedState" datatype="html"><source>Saved</source><target state="final">Сохранено</target></trans-unit>
+      <trans-unit id="removeFromSaved" datatype="html"><source>Remove from Saved</source><target state="final">Удалить из сохранённого</target></trans-unit>
+      <trans-unit id="savedEyebrow" datatype="html"><source>Your private references</source><target state="final">Ваши личные закладки</target></trans-unit>
+      <trans-unit id="savedHeading" datatype="html"><source>Saved</source><target state="final">Сохранённое</target></trans-unit>
+      <trans-unit id="savedIntroduction" datatype="html"><source> Saved keeps public collector content for later. Wishlist tracks models you may want to acquire. </source><target state="final">«Сохранённое» хранит публичные материалы коллекционеров на потом. Список желаний предназначен для моделей, которые вы хотите приобрести.</target></trans-unit>
+      <trans-unit id="savedCount" datatype="html"><source>saved</source><target state="final">сохранено</target></trans-unit>
+      <trans-unit id="savedFilters" datatype="html"><source>Saved content filters</source><target state="final">Фильтры сохранённых материалов</target></trans-unit>
+      <trans-unit id="allFilter" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
+      <trans-unit id="collectionsFilter" datatype="html"><source>Collections</source><target state="final">Коллекции</target></trans-unit>
+      <trans-unit id="itemsFilter" datatype="html"><source>Items</source><target state="final">Модели</target></trans-unit>
+      <trans-unit id="savedLoading" datatype="html"><source>Loading Saved content…</source><target state="final">Загружаем сохранённые материалы…</target></trans-unit>
+      <trans-unit id="savedEmptyHeading" datatype="html"><source>Nothing saved yet</source><target state="final">Пока ничего не сохранено</target></trans-unit>
+      <trans-unit id="savedEmptyBody" datatype="html"><source>Save public collections or items to find them here later.</source><target state="final">Сохраняйте публичные коллекции и модели, чтобы вернуться к ним позже.</target></trans-unit>
+      <trans-unit id="savedCollectionKind" datatype="html"><source>Public collection</source><target state="final">Публичная коллекция</target></trans-unit>
+      <trans-unit id="savedItemKind" datatype="html"><source>Public item</source><target state="final">Публичная модель</target></trans-unit>
+      <trans-unit id="savedFrom" datatype="html"><source>From</source><target state="final">От</target></trans-unit>
+      <trans-unit id="savedUnavailable" datatype="html"><source>Content unavailable</source><target state="final">Материал недоступен</target></trans-unit>
+      <trans-unit id="savedUnavailableBody" datatype="html"><source> No title, owner, image, or reason is shown while this content is unavailable. </source><target state="final">Пока материал недоступен, его название, владелец, изображение и причина недоступности не показываются.</target></trans-unit>
+      <trans-unit id="savedPages" datatype="html"><source>Saved pages</source><target state="final">Страницы сохранённых материалов</target></trans-unit>
+      <trans-unit id="savedRemoved" datatype="html"><source>The content was removed from Saved.</source><target state="final">Материал удалён из сохранённого.</target></trans-unit>
     </body>
   </file>
 </xliff>

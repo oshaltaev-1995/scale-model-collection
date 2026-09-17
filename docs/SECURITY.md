@@ -576,6 +576,24 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Like/Unlike creates no SocialActivity, ShareLink, visibility mutation, notification, email,
   audit-history UI, ranking input, public profile metric or gamification path.
 
+## 17.13 Saved public-content security (Platform P5.5)
+
+- Save/list/remove requires an active authenticated session and existing CSRF/origin protections;
+  User identity comes only from the session and every relation removal/list query is owner-scoped.
+- New saves resolve canonical handle/resource identity and reuse P4 effective-public policy.
+  Guessed private IDs, inactive profiles/accounts, archived/deleted targets and ShareLink-only
+  capabilities all receive the same neutral unavailable result.
+- The relation stores no target snapshot or ShareLink credential. An unavailable list row projects
+  no title, owner, image, parent or lifecycle/privacy reason and cannot authorize the target.
+- Self-save is denied, uniqueness makes duplicate creation safe, removal is repeat-safe, and User or
+  permanent target deletion cascades relationship cleanup.
+- Public Collection/Item DTOs remain viewer-independent. There is no anonymous Saved endpoint,
+  saver list, target count, public profile metric or arbitrary User lookup.
+- Available cards reuse only P4 allowlisted fields and approved current CatalogueMedia. Financial,
+  seller, note, Tag, private-parent, private-Media and ShareLink data remain absent.
+- Save/unsave changes no Wishlist, Like, Follow, Activity, visibility or Feed ordering and emits no
+  notification, email, job, ranking or recommendation signal.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

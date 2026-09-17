@@ -31,7 +31,27 @@
         <strong>{{ current.total }}</strong>
         <span i18n="@@publicItemsCount">public items</span>
       </p>
+      @if (savedState(); as state) {
+        @if (state.can_save) {
+          <button
+            type="button"
+            class="save-action"
+            [attr.aria-pressed]="state.viewer_saved"
+            [disabled]="savePending()"
+            (click)="toggleSaved()"
+          >
+            @if (state.viewer_saved) {
+              <span i18n="@@removeFromSaved">Remove from Saved</span>
+            } @else {
+              <span i18n="@@saveAction">Save</span>
+            }
+          </button>
+        }
+      }
     </header>
+    @if (saveMessage()) {
+      <p class="save-message" role="alert">{{ saveMessage() }}</p>
+    }
 
     @if (current.items.length === 0) {
       <section class="state-card ui-surface empty">

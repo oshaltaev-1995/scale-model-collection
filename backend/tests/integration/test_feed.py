@@ -136,9 +136,13 @@ async def test_feed_requires_auth_and_composes_followed_effective_activities_wit
             "subject",
             "like_count",
             "viewer_liked",
+            "save_target",
         }
         assert row["like_count"] == 0
         assert row["viewer_liked"] is False
+        assert row["save_target"] is not None
+        assert row["save_target"]["viewer_saved"] is False
+        assert row["save_target"]["saved_id"] is None
         assert set(row["actor"]) == {"handle", "display_name"}
         assert set(row["subject"]) == {"kind", "title", "route", "context", "catalogue"}
         assert row["actor"] == {
@@ -423,6 +427,7 @@ async def test_feed_includes_safe_catalogue_contribution_from_followed_profile(
                 },
                 "like_count": 0,
                 "viewer_liked": False,
+                "save_target": None,
             }
         ],
         "next_cursor": None,

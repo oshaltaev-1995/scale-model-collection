@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.5 — Saved/bookmarked public content. Platform Phase 4 is
-closed/complete; Platform Phase 5 is active after P5.4 closure.
+**Next execution package:** P5.6 — Feed privacy enforcement. Platform Phase 4 is closed/complete;
+Platform Phase 5 is active after P5.5 closure.
 
 ## Goal
 
@@ -785,8 +785,8 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model, P5.2 Activity model, P5.3 Feed and P5.4 Reactions are
-closed. P5.5 Saved/bookmarked public content is the next execution package; later Phase 5 packages
+**Status:** **ACTIVE**. P5.1 Follow model through P5.5 Saved/bookmarked public content are closed.
+P5.6 Feed privacy enforcement is the next execution package; later Phase 5 packages
 have not started.
 
 ## Goal
@@ -880,9 +880,19 @@ reaction picker, ranking or gamification paths. See `PLATFORM_P5_4_REACTIONS.md`
 
 ## P5.5 — Saved/bookmarked public content
 
+Status: **CLOSED**.
+
 Optionally allow saving public catalogue/social content for later reference.
 
 Keep this separate from Wishlist unless the product semantics clearly overlap.
+
+Implemented as the private `SavedPublicContent` User relationship to exactly one canonical public
+Collection or CollectionItem. Save creation reuses P4 effective-public policy; ShareLink-only and
+self-owned targets are rejected. `/saved`, public resource controls and Feed subject controls expose
+only owner state, with no public graph/count, ranking, notification or Activity. Relationship-only
+storage lets privacy withdrawal show a detail-free unavailable placeholder and later
+re-publication restore the same canonical bookmark. Wishlist and Like remain independent. See
+`PLATFORM_P5_5_SAVED_PUBLIC_CONTENT.md`.
 
 ## P5.6 — Feed privacy enforcement
 

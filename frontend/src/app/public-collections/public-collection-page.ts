@@ -1,13 +1,16 @@
 import { Title } from '@angular/platform-browser';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, map, Observable, of, switchMap } from 'rxjs';
 
+import { AuthService } from '../core/auth.service';
 import {
   PublicCollectionItem,
   PublicCollectionPage as PublicCollectionProjection,
   PublicCollectionService,
 } from '../core/public-collection.service';
+import { SavedContentService, SavedState } from '../core/saved-content.service';
 
 @Component({
   imports: [RouterLink],
@@ -19,11 +22,17 @@ export class PublicCollectionPage implements OnInit {
   private readonly api = inject(PublicCollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly title = inject(Title);
+  private readonly auth = inject(AuthService);
+  private readonly saved = inject(SavedContentService);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly collection = signal<PublicCollectionProjection | null>(null);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
+  protected readonly savedState = signal<SavedState | null>(null);
+  protected readonly savePending = signal(false);
+  protected readonly saveMessage = signal('');
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe((params) => this.load(Number(params.get('page') ?? '1')));
@@ -42,6 +51,7 @@ export class PublicCollectionPage implements OnInit {
         next: (collection) => {
           this.collection.set(collection);
           this.title.setTitle(`${collection.name} — ${collection.owner.display_name}`);
+          this.loadSavedState(collection);
         },
         error: (reason) => {
           if (this.api.isNotFound(reason)) this.notFound.set(true);
@@ -50,6 +60,50 @@ export class PublicCollectionPage implements OnInit {
               $localize`:@@publicCollectionLoadError:This public collection could not be loaded.`,
             );
         },
+      });
+  }
+
+  protected toggleSaved(): void {
+    const current = this.collection();
+    const state = this.savedState();
+    if (!current || !state?.can_save || this.savePending()) return;
+    this.savePending.set(true);
+    this.saveMessage.set('');
+    const request: Observable<string | null> =
+      state.viewer_saved && state.saved_id
+        ? this.saved.remove(state.saved_id).pipe(map(() => null))
+        : this.saved
+            .saveCollection(current.owner.handle, current.slug)
+            .pipe(map((result) => result.saved_id));
+    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (savedId) => {
+        this.savedState.set({
+          can_save: true,
+          viewer_saved: !state.viewer_saved,
+          saved_id: savedId,
+          reason: 'available',
+        });
+        this.savePending.set(false);
+      },
+      error: (reason: unknown) => {
+        this.saveMessage.set(this.saved.errorMessage(reason));
+        this.savePending.set(false);
+      },
+    });
+  }
+
+  private loadSavedState(collection: PublicCollectionProjection): void {
+    this.auth
+      .ensureInitialized()
+      .pipe(
+        switchMap((user) =>
+          user ? this.saved.collectionState(collection.owner.handle, collection.slug) : of(null),
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (state) => this.savedState.set(state),
+        error: () => this.savedState.set(null),
       });
   }
 

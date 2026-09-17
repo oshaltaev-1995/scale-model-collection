@@ -38,6 +38,7 @@ from scale_model_collection.models import (
     UserStatus,
 )
 from scale_model_collection.reactions import reaction_summaries
+from scale_model_collection.saved_content import saved_relations_for_targets
 from scale_model_collection.storage import ObjectStorage
 
 router = APIRouter(prefix="/api/v1/feed", tags=["feed"])
@@ -56,6 +57,14 @@ class FeedSubjectResponse(BaseModel):
     catalogue: PublicCatalogueIdentity | None = None
 
 
+class FeedSaveTargetResponse(BaseModel):
+    kind: Literal["collection", "item"]
+    collection_slug: str | None = None
+    public_item_id: UUID | None = None
+    viewer_saved: bool
+    saved_id: UUID | None
+
+
 class FeedItemResponse(BaseModel):
     activity_id: UUID
     activity_type: Literal[
@@ -66,6 +75,7 @@ class FeedItemResponse(BaseModel):
     subject: FeedSubjectResponse
     like_count: int
     viewer_liked: bool
+    save_target: FeedSaveTargetResponse | None
 
 
 class FeedResponse(BaseModel):
@@ -319,6 +329,20 @@ async def get_feed(
         viewer_user_id=auth.user.id,
         activity_ids=[activity.id for activity in page.activities],
     )
+    saved_collections, saved_items = await saved_relations_for_targets(
+        session,
+        user_id=auth.user.id,
+        collection_ids=[
+            activity.collection_id
+            for activity in page.activities
+            if activity.collection_id is not None
+        ],
+        item_ids=[
+            activity.collection_item_id
+            for activity in page.activities
+            if activity.collection_item_id is not None
+        ],
+    )
     responses: list[FeedItemResponse] = []
     for activity in page.activities:
         actor = actors.get(activity.actor_public_profile_id)
@@ -327,6 +351,27 @@ async def get_feed(
         subject = _subject(activity, actor, collections, items, catalogue, identities)
         if subject is None:
             continue
+        save_target = None
+        if activity.collection_id is not None:
+            collection = collections.get(activity.collection_id)
+            if collection is not None:
+                saved = saved_collections.get(collection.id)
+                save_target = FeedSaveTargetResponse(
+                    kind="collection",
+                    collection_slug=collection.slug,
+                    viewer_saved=saved is not None,
+                    saved_id=saved.id if saved is not None else None,
+                )
+        elif activity.collection_item_id is not None:
+            item = items.get(activity.collection_item_id)
+            if item is not None:
+                saved = saved_items.get(item.id)
+                save_target = FeedSaveTargetResponse(
+                    kind="item",
+                    public_item_id=item.id,
+                    viewer_saved=saved is not None,
+                    saved_id=saved.id if saved is not None else None,
+                )
         responses.append(
             FeedItemResponse(
                 activity_id=activity.id,
@@ -343,6 +388,7 @@ async def get_feed(
                 subject=subject,
                 like_count=summaries[activity.id].like_count,
                 viewer_liked=summaries[activity.id].viewer_liked,
+                save_target=save_target,
             )
         )
     next_cursor = _encode_cursor(page.activities[-1]) if page.has_more and page.activities else None

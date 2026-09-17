@@ -133,12 +133,15 @@ time,
 .activity-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   min-height: 3.5rem;
   padding: 0.65rem 1.15rem;
   border-top: 1px solid var(--smc-border);
 }
 
-.like-toggle {
+.like-toggle,
+.save-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -155,17 +158,22 @@ time,
 
 .like-toggle:hover,
 .like-toggle:focus-visible,
-.like-toggle.is-liked {
+.like-toggle.is-liked,
+.save-toggle:hover,
+.save-toggle:focus-visible,
+.save-toggle.is-saved {
   border-color: var(--smc-accent);
   background: var(--smc-accent-soft);
 }
 
-.like-toggle:focus-visible {
+.like-toggle:focus-visible,
+.save-toggle:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--smc-accent) 42%, transparent);
   outline-offset: 2px;
 }
 
-.like-toggle:disabled {
+.like-toggle:disabled,
+.save-toggle:disabled {
   cursor: wait;
   opacity: 0.68;
 }

@@ -14,6 +14,13 @@ export interface FeedItem {
   created_at: string;
   like_count: number;
   viewer_liked: boolean;
+  save_target: {
+    kind: 'collection' | 'item';
+    collection_slug: string | null;
+    public_item_id: string | null;
+    viewer_saved: boolean;
+    saved_id: string | null;
+  } | null;
   actor: {
     handle: string;
     display_name: string;

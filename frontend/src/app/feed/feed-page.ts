@@ -2,8 +2,10 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { map, Observable } from 'rxjs';
 
 import { FeedItem, FeedService } from '../core/feed.service';
+import { SavedContentService } from '../core/saved-content.service';
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -13,6 +15,7 @@ import { FeedItem, FeedService } from '../core/feed.service';
 })
 export class FeedPage implements OnInit {
   private readonly feed = inject(FeedService);
+  private readonly saved = inject(SavedContentService);
   private readonly destroyRef = inject(DestroyRef);
   private requestGeneration = 0;
 
@@ -23,7 +26,9 @@ export class FeedPage implements OnInit {
   protected readonly error = signal('');
   protected readonly paginationError = signal('');
   protected readonly reactionError = signal('');
+  protected readonly savedError = signal('');
   protected readonly pendingReactions = signal<ReadonlySet<string>>(new Set());
+  protected readonly pendingSaves = signal<ReadonlySet<string>>(new Set());
 
   ngOnInit(): void {
     this.loadInitial();
@@ -75,6 +80,55 @@ export class FeedPage implements OnInit {
     return this.pendingReactions().has(activityId);
   }
 
+  protected toggleSaved(item: FeedItem): void {
+    const target = item.save_target;
+    if (!target || this.pendingSaves().has(item.activity_id)) return;
+    this.savedError.set('');
+    this.pendingSaves.update((current) => new Set(current).add(item.activity_id));
+    const request: Observable<string | null> | null =
+      target.viewer_saved && target.saved_id
+        ? this.saved.remove(target.saved_id).pipe(map(() => null))
+        : target.kind === 'collection' && target.collection_slug
+          ? this.saved
+              .saveCollection(item.actor.handle, target.collection_slug)
+              .pipe(map((result) => result.saved_id))
+          : target.kind === 'item' && target.public_item_id
+            ? this.saved
+                .saveItem(item.actor.handle, target.public_item_id)
+                .pipe(map((result) => result.saved_id))
+            : null;
+    if (!request) {
+      this.finishSave(item.activity_id);
+      return;
+    }
+    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (savedId) => {
+        this.items.update((items) =>
+          items.map((current) => {
+            if (current.activity_id !== item.activity_id || !current.save_target) return current;
+            return {
+              ...current,
+              save_target: {
+                ...current.save_target,
+                viewer_saved: !target.viewer_saved,
+                saved_id: savedId,
+              },
+            };
+          }),
+        );
+        this.finishSave(item.activity_id);
+      },
+      error: (reason: unknown) => {
+        this.savedError.set(this.saved.errorMessage(reason));
+        this.finishSave(item.activity_id);
+      },
+    });
+  }
+
+  protected savePending(activityId: string): boolean {
+    return this.pendingSaves().has(activityId);
+  }
+
   protected granularity(item: FeedItem): string {
     const value = item.subject.catalogue?.primary_image?.prototype_granularity;
     if (value === 'exact_modification') return $localize`:@@exactPrototype:Exact prototype`;
@@ -120,6 +174,14 @@ export class FeedPage implements OnInit {
 
   private finishReaction(activityId: string): void {
     this.pendingReactions.update((current) => {
+      const next = new Set(current);
+      next.delete(activityId);
+      return next;
+    });
+  }
+
+  private finishSave(activityId: string): void {
+    this.pendingSaves.update((current) => {
       const next = new Set(current);
       next.delete(activityId);
       return next;

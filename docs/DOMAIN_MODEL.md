@@ -1141,12 +1141,25 @@ reactor identities or changing chronological ordering. Likes remain attached to 
 epoch; privacy withdrawal hides the card and re-publication starts a distinct unliked Activity.
 See `PLATFORM_P5_4_REACTIONS.md`.
 
-## 33. Remaining Domain Decisions
+## 33. Platform P5.5 saved public content
+
+`SavedPublicContent` is a private, database-unique relationship from an authenticated User to
+exactly one Collection or CollectionItem. Explicit nullable foreign keys plus a one-target check
+avoid arbitrary polymorphism; cascading deletes prevent account/resource orphans. The row stores no
+target snapshot and therefore cannot preserve a withdrawn title, owner, image or parent context.
+
+Creation resolves a canonical P4 public route and applies current effective visibility. Owner list
+projection resolves the same allowlisted public summaries live; an ineligible retained target is a
+detail-free removable placeholder, while re-publication of the same canonical resource restores
+availability. Saved is independent of Wishlist, Like, Follow, Activity and ShareLink and grants no
+access. See `PLATFORM_P5_5_SAVED_PUBLIC_CONTENT.md`.
+
+## 34. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
 closed all seven Phase 4 exit criteria. P5.1 adds the private one-way follow edge, P5.2 adds trusted
 social Activity candidates, P5.3 composes them without new persistence, and P5.4 adds the private
 Activity-scoped Like edge. Deferred
 avatar, public Wishlist, audience and advanced sharing work does not alter current privacy
-invariants. See
+invariants. P5.5 adds private canonical-resource bookmarks without changing those domains. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

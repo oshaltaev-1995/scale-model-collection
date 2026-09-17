@@ -123,6 +123,23 @@
                 }
                 <span class="like-count">{{ item.like_count }}</span>
               </button>
+              @if (item.save_target; as target) {
+                <button
+                  type="button"
+                  class="save-toggle"
+                  [class.is-saved]="target.viewer_saved"
+                  [attr.aria-pressed]="target.viewer_saved"
+                  [disabled]="savePending(item.activity_id)"
+                  (click)="toggleSaved(item)"
+                >
+                  <span aria-hidden="true">▱</span>
+                  @if (target.viewer_saved) {
+                    <span i18n="@@savedState">Saved</span>
+                  } @else {
+                    <span i18n="@@saveAction">Save</span>
+                  }
+                </button>
+              }
             </footer>
           </article>
         </li>
@@ -132,6 +149,11 @@
     @if (reactionError()) {
       <p class="workspace-message error reaction-message" role="alert">
         {{ reactionError() }}
+      </p>
+    }
+    @if (savedError()) {
+      <p class="workspace-message error reaction-message" role="alert">
+        {{ savedError() }}
       </p>
     }
 

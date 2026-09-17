@@ -54,6 +54,26 @@
           <span i18n="@@collectedBy">Collected by</span>
           <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
         </p>
+        @if (savedState(); as state) {
+          @if (state.can_save) {
+            <button
+              type="button"
+              class="save-action"
+              [attr.aria-pressed]="state.viewer_saved"
+              [disabled]="savePending()"
+              (click)="toggleSaved()"
+            >
+              @if (state.viewer_saved) {
+                <span i18n="@@removeFromSaved">Remove from Saved</span>
+              } @else {
+                <span i18n="@@saveAction">Save</span>
+              }
+            </button>
+          }
+        }
+        @if (saveMessage()) {
+          <p class="save-message" role="alert">{{ saveMessage() }}</p>
+        }
         @if (current.description) {
           <p class="description">{{ current.description }}</p>
         }

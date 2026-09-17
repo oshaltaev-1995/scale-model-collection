@@ -1716,6 +1716,61 @@ class SocialActivityLike(Base):
     )
 
 
+class SavedPublicContent(Base):
+    __tablename__ = "saved_public_content"
+    __table_args__ = (
+        CheckConstraint(
+            "(collection_id IS NOT NULL AND collection_item_id IS NULL) OR "
+            "(collection_id IS NULL AND collection_item_id IS NOT NULL)",
+            name="ck_saved_public_content_one_target",
+        ),
+        UniqueConstraint(
+            "user_id",
+            "collection_id",
+            name="uq_saved_public_content_user_collection",
+        ),
+        UniqueConstraint(
+            "user_id",
+            "collection_item_id",
+            name="uq_saved_public_content_user_item",
+        ),
+        Index(
+            "ix_saved_public_content_user_created",
+            "user_id",
+            "created_at",
+            "id",
+        ),
+        Index("ix_saved_public_content_collection", "collection_id"),
+        Index("ix_saved_public_content_item", "collection_item_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_saved_public_content_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    collection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collections.id",
+            name="fk_saved_public_content_collection",
+            ondelete="CASCADE",
+        ),
+    )
+    collection_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_saved_public_content_item",
+            ondelete="CASCADE",
+        ),
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class CatalogueMatchDismissal(TimestampMixin, Base):
     __tablename__ = "catalogue_match_dismissals"
     __table_args__ = (

@@ -4,6 +4,7 @@ import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { FeedItem, FeedResponse, FeedService } from '../core/feed.service';
+import { SavedContentService } from '../core/saved-content.service';
 import { FeedPage } from './feed-page';
 
 describe('FeedPage', () => {
@@ -44,6 +45,8 @@ describe('FeedPage', () => {
     );
     expect(buttons).toHaveLength(3);
     expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    const saveButtons = (fixture.nativeElement as HTMLElement).querySelectorAll('.save-toggle');
+    expect(saveButtons).toHaveLength(2);
   });
 
   it('distinguishes recommendation-free empty and failed states with retry', async () => {
@@ -182,6 +185,24 @@ function activity(
     created_at: '2026-09-21T12:00:00Z',
     like_count: 0,
     viewer_liked: false,
+    save_target:
+      kind === 'collection'
+        ? {
+            kind: 'collection',
+            collection_slug: 'public-shelf',
+            public_item_id: null,
+            viewer_saved: false,
+            saved_id: null,
+          }
+        : kind === 'item'
+          ? {
+              kind: 'item',
+              collection_slug: null,
+              public_item_id: id,
+              viewer_saved: false,
+              saved_id: null,
+            }
+          : null,
     actor: { handle: 'collector-a', display_name: 'Collector A' },
     subject: {
       kind,
@@ -238,7 +259,21 @@ async function configuredFixture(
 ): Promise<ComponentFixture<FeedPage>> {
   await TestBed.configureTestingModule({
     imports: [FeedPage],
-    providers: [provideRouter([]), { provide: FeedService, useValue: service }],
+    providers: [
+      provideRouter([]),
+      { provide: FeedService, useValue: service },
+      {
+        provide: SavedContentService,
+        useValue: {
+          saveCollection: vi.fn(),
+          saveItem: vi.fn(() =>
+            of({ saved_id: 'saved-1', target_kind: 'item', viewer_saved: true }),
+          ),
+          remove: vi.fn(() => of(undefined)),
+          errorMessage: vi.fn(() => 'Saved unavailable'),
+        },
+      },
+    ],
   }).compileComponents();
   const fixture = TestBed.createComponent(FeedPage);
   fixture.detectChanges();

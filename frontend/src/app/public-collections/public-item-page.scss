@@ -85,6 +85,23 @@ h1 {
 .catalogue h2 {
   font-size: 1rem;
 }
+.save-action {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+.save-action[aria-pressed='true'] {
+  border-color: var(--smc-accent);
+  background: var(--smc-accent-soft);
+}
+.save-message {
+  color: var(--smc-danger);
+}
 .state-card {
   width: min(100%, 44rem);
   margin: 3rem auto;

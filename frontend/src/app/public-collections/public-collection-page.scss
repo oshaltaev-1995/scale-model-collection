@@ -43,6 +43,23 @@ h1 {
   font-family: var(--smc-font-display);
   font-size: 2rem;
 }
+.save-action {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+.save-action[aria-pressed='true'] {
+  border-color: var(--smc-accent);
+  background: var(--smc-accent-soft);
+}
+.save-message {
+  color: var(--smc-danger);
+}
 .item-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -121,5 +138,8 @@ h1 {
   .count {
     border-left: 0;
     border-top: 1px solid var(--smc-border);
+  }
+  .save-action {
+    width: 100%;
   }
 }

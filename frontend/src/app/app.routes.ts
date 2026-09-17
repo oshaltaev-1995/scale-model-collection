@@ -86,6 +86,11 @@ export const routes: Routes = [
       import('./following/following-page').then((module) => module.FollowingPage),
   },
   {
+    path: 'saved',
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),
+  },
+  {
     path: 's/:token',
     loadComponent: () =>
       import('./share/shared-resource-page').then((module) => module.SharedResourcePage),

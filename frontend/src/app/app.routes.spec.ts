@@ -67,7 +67,7 @@ describe('guestOnlyGuard', () => {
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('protects profile, privacy, Feed, and Following while leaving public profiles open', async () => {
+  it('protects profile, privacy, Feed, Following, and Saved while public profiles stay open', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -86,6 +86,9 @@ describe('authenticatedGuard', () => {
       authenticatedGuard,
     );
     expect(routes.find((route) => route.path === 'feed')?.canActivate).toContain(
+      authenticatedGuard,
+    );
+    expect(routes.find((route) => route.path === 'saved')?.canActivate).toContain(
       authenticatedGuard,
     );
     expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();

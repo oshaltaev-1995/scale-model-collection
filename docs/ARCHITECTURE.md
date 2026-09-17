@@ -614,6 +614,20 @@ withdrawal hides the Activity and reaction summary together; the Like stays on i
 and cannot migrate to a new publication Activity. Angular adds one accessible server-authoritative
 toggle per Feed card. See `PLATFORM_P5_4_REACTIONS.md`.
 
+## 18.13 Saved public-content boundary (Platform P5.5)
+
+The additive `saved_public_content` relation stores one authenticated User edge to either a
+Collection or CollectionItem. A narrow service owns canonical-route resolution, P4 effective-public
+validation, self-save rejection, conflict-safe creation, owner-scoped removal, batched Feed state
+and bounded owner listing. It is not a generic favourites engine and stores no snapshot.
+
+`GET /api/v1/saved` bulk-loads one page of relations and resolves live public-safe summaries;
+ineligible targets retain only relation ID/time for neutral removal. Feed batch-loads state for
+Collection/Item Activity subjects after its existing eligibility query. Public DTOs remain
+viewer-independent and share-token routes never participate. Angular `/saved` is authenticated and
+separate from Wishlist, Feed, Following and Privacy. See
+`PLATFORM_P5_5_SAVED_PUBLIC_CONTENT.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

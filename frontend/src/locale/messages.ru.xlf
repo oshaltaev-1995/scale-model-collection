@@ -1800,6 +1800,27 @@
       <trans-unit id="replyPosted" datatype="html"><source>Reply posted.</source><target state="final">Ответ опубликован.</target></trans-unit>
       <trans-unit id="repliesLoadError" datatype="html"><source>Unable to load replies.</source><target state="final">Не удалось загрузить ответы.</target></trans-unit>
       <trans-unit id="commentEdited" datatype="html"><source>Comment updated.</source><target state="final">Комментарий обновлён.</target></trans-unit>
+      <trans-unit id="navNotifications" datatype="html"><source>Notifications</source><target state="final">Уведомления</target></trans-unit>
+      <trans-unit id="notificationsUnreadLabel" datatype="html"><source><x id="PH" equiv-text="count"/> unread notifications</source><target state="final"><x id="PH" equiv-text="count"/> непрочитанных уведомлений</target></trans-unit>
+      <trans-unit id="notificationsSessionExpired" datatype="html"><source>Sign in again to view notifications.</source><target state="final">Войдите снова, чтобы просмотреть уведомления.</target></trans-unit>
+      <trans-unit id="notificationsLoadError" datatype="html"><source>Unable to load notifications.</source><target state="final">Не удалось загрузить уведомления.</target></trans-unit>
+      <trans-unit id="notificationsUpdateError" datatype="html"><source>Unable to update notifications. Try again.</source><target state="final">Не удалось обновить уведомления. Повторите попытку.</target></trans-unit>
+      <trans-unit id="notificationsEyebrow" datatype="html"><source>Your private inbox</source><target state="final">Ваши личные уведомления</target></trans-unit>
+      <trans-unit id="notificationsHeading" datatype="html"><source>Notifications</source><target state="final">Уведомления</target></trans-unit>
+      <trans-unit id="notificationsIntroduction" datatype="html"><source>New public Item comments and replies appear here.</source><target state="final">Здесь появляются новые комментарии к публичным моделям и ответы.</target></trans-unit>
+      <trans-unit id="notificationsMarkAllRead" datatype="html"><source> Mark all as read </source><target state="final"> Отметить все как прочитанные </target></trans-unit>
+      <trans-unit id="notificationsLoading" datatype="html"><source> Loading notifications… </source><target state="final"> Загружаем уведомления… </target></trans-unit>
+      <trans-unit id="notificationsEmpty" datatype="html"><source>No notifications yet</source><target state="final">Уведомлений пока нет</target></trans-unit>
+      <trans-unit id="notificationList" datatype="html"><source>Notifications</source><target state="final">Уведомления</target></trans-unit>
+      <trans-unit id="notificationRead" datatype="html"><source>Read</source><target state="final">Прочитано</target></trans-unit>
+      <trans-unit id="notificationUnread" datatype="html"><source>Unread</source><target state="final">Не прочитано</target></trans-unit>
+      <trans-unit id="notificationItemComment" datatype="html"><source>New comment on your item from</source><target state="final">Новый комментарий к вашей модели от</target></trans-unit>
+      <trans-unit id="notificationCommentReply" datatype="html"><source>New reply to your comment from</source><target state="final">Новый ответ на ваш комментарий от</target></trans-unit>
+      <trans-unit id="notificationUnavailable" datatype="html"><source>Notification unavailable</source><target state="final">Уведомление недоступно</target></trans-unit>
+      <trans-unit id="notificationMarkRead" datatype="html"><source> Mark as read </source><target state="final"> Отметить как прочитанное </target></trans-unit>
+      <trans-unit id="notificationsLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="notificationsLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="notificationsMarkedAll" datatype="html"><source>All available notifications are read.</source><target state="final">Все доступные уведомления прочитаны.</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -1201,6 +1201,22 @@ Author deletion remains a soft lifecycle marker, not owner moderation. A deleted
 root is a detail-free tombstone only while visible foreign replies require it; an unavailable reply
 is omitted. Permanent author erasure sets the author reference null so deleting a root author never
 destroys another author's reply, while permanent Item deletion cascades the whole discussion.
-Replies, edits and deletes create no Activity, notification, mention, reaction, report or
-moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and
+Before P6.3, replies, edits and deletes created no notification; P6.3 now adds a notification only
+for a newly created foreign root or reply. Comments still create no Activity, mention, reaction,
+report or moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and
 `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
+
+## 36. Platform P6.3 private notifications
+
+`Notification` is a durable private relationship from one recipient `User` to an explicit
+discussion event. Its constrained initial types are `item_comment_created` and
+`comment_reply_created`; both reference one source `PublicItemComment` and its `CollectionItem`,
+while the visible actor is a nullable `PublicProfile`. A unique idempotency key permits exactly one
+logical row per type/source/recipient without introducing an arbitrary payload or event bus.
+
+The row stores no comment body, Item/actor snapshot, email or delivery state. Current P4 Item and
+P6 author eligibility determine whether it projects as a normal safe card or a detail-free
+unavailable card. `read_at` is owner-private state; source/actor suppression does not rewrite it.
+Recipient deletion cascades, Item/source deletion cascades, and actor-profile deletion sets the
+actor reference null. Notification is never authorization. See
+`PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.

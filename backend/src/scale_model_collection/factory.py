@@ -32,6 +32,7 @@ from scale_model_collection.api.follows import router as follows_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
 from scale_model_collection.api.media import router as media_router
+from scale_model_collection.api.notifications import router as notifications_router
 from scale_model_collection.api.privacy import router as privacy_router
 from scale_model_collection.api.public_collection_views import (
     router as public_collection_views_router,
@@ -118,6 +119,7 @@ def create_app(
     app.include_router(feed_router)
     app.include_router(history_router)
     app.include_router(media_router)
+    app.include_router(notifications_router)
     app.include_router(public_profile_owner_router)
     app.include_router(public_profile_public_router)
     app.include_router(public_collection_views_router)

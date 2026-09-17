@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.3 — Notifications domain. Platform Phases 4 and 5 are
-closed/complete; Platform Phase 6 is active and P6.1–P6.2 are closed.
+**Next execution package:** P6.4 — Notification preferences. Platform Phases 4 and 5 are
+closed/complete; Platform Phase 6 is active and P6.1–P6.3 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions and P6.2 — Discussion structure are closed.
-P6.3 — Notifications domain is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions, P6.2 — Discussion structure and P6.3 —
+Notifications domain are closed. P6.4 — Notification preferences is the next execution package.
 
 ## Goal
 
@@ -994,6 +994,8 @@ report or moderation domain was added. See `PLATFORM_P6_2_DISCUSSION_STRUCTURE.m
 
 ## P6.3 — Notifications domain
 
+Status: **CLOSED**.
+
 Introduce durable notifications for meaningful events.
 
 Potential types:
@@ -1007,6 +1009,14 @@ Potential types:
 - important account event.
 
 Keep in-app notification semantics independent of email delivery.
+
+Implemented as a durable private recipient-User inbox for two existing discussion events only:
+foreign root comments notify the public Item owner, and foreign replies notify the root author.
+Self-events are suppressed and unique event/source/recipient identity is retry-safe. Projection
+rechecks current actor, comment and P4 Item eligibility; unavailable rows expose no source or actor
+details and do not pressure the unread badge. The bounded owner inbox and read operations expose no
+comment-body/private snapshot and add no email, push, worker, polling, preference, mention or other
+event type. See `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
 ## P6.4 — Notification preferences
 

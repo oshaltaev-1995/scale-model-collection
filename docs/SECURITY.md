@@ -652,9 +652,28 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   live target policy and origin/CSRF boundary. Only roots accept replies; same-Item composite FK and
   service checks block cross-target/deep structures. Root/reply pagination, counts and previews
   include only currently renderable authors and never reveal tombstone identity/body/reason.
-- Create/reply/edit/delete emits no SocialActivity, notification, email or background job. Mention,
-  reporting, moderation and abuse systems remain later Phase 6 boundaries. See
+- Create/reply/edit/delete emits no SocialActivity, email or background job. P6.3 adds only a
+  private durable Notification row for new foreign roots/replies; edit/delete remain silent.
+  Mention, reporting, moderation and abuse systems remain later Phase 6 boundaries. See
   `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
+
+## 17.17 Private notification security (Platform P6.3)
+
+- Recipient identity is session-derived `User` state. List, unread count and read mutations are
+  authenticated and owner-scoped; foreign/unknown UUIDs fail neutrally. Unsafe mutations retain
+  exact-origin and session-bound CSRF validation.
+- Trusted root/reply creation emits through one service in the same database transaction. Actor
+  equals recipient is suppressed and database idempotency prevents retry duplicates. Users cannot
+  submit recipient/actor IDs or manufacture notifications.
+- Projection re-evaluates source comment, actor profile/account and canonical P4 Item eligibility.
+  Ineligible rows expose only notification ID/time/read state and do not contribute to the unread
+  badge. Restoration does not duplicate the row or rewrite read state.
+- Storage and DTOs contain no comment body, account/email identity, private Item fields, private
+  Media, price, seller, valuation, notes, taxonomy, ShareLink data or arbitrary JSON snapshot.
+  Normal navigation is only the canonical public Item route and must pass its own policy.
+- Notification is never ACL evidence and creates no Media/ShareLink grant. No email, push, job,
+  polling, WebSocket, local-storage authority, preference or mention path exists in P6.3. See
+  `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
 ## 18. Release Gates
 

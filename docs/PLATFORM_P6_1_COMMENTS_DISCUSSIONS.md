@@ -85,11 +85,12 @@ Follow, Feed, Like or Saved state as access evidence. It loads only safe PublicP
 does not project private Item fields, personal Media, seller, acquisition, valuation, notes,
 ShareLink material or account identity. Mutation audits are operational records only.
 
-Comment create/delete emits no SocialActivity, notification, email or background job and changes no
-Follow, Like, Saved or Wishlist state. Comments have no reactions, mentions, reports, moderator
-roles, queue or bespoke abuse system. Existing generic authentication controls and the body bound
-are the only P6.1 abuse boundary; P6.9 owns broader controls. Comments are community data and are not
-added to Collection portable backup.
+At P6.1 closure, comment create/delete emitted no SocialActivity, notification, email or background
+job and changed no Follow, Like, Saved or Wishlist state. P6.3 later added only a private durable
+in-app notification for a new foreign root or reply. Comments have no reactions, mentions, reports,
+moderator roles, queue or bespoke abuse system. Existing generic authentication controls and the
+body bound are the only P6.1 abuse boundary; P6.9 owns broader controls. Comments are community data
+and are not added to Collection portable backup.
 
 ## Migration and verification
 

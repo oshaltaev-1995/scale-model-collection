@@ -91,6 +91,12 @@ export const routes: Routes = [
     loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),
   },
   {
+    path: 'notifications',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./notifications/notifications-page').then((module) => module.NotificationsPage),
+  },
+  {
     path: 's/:token',
     loadComponent: () =>
       import('./share/shared-resource-page').then((module) => module.SharedResourcePage),

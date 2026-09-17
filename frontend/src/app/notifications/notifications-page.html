@@ -1,0 +1,99 @@
+<section class="notifications-page">
+  <header class="page-heading">
+    <div>
+      <p class="ui-eyebrow" i18n="@@notificationsEyebrow">Your private inbox</p>
+      <h1 i18n="@@notificationsHeading">Notifications</h1>
+      <p i18n="@@notificationsIntroduction">New public Item comments and replies appear here.</p>
+    </div>
+    <button
+      type="button"
+      [disabled]="markingAll() || unreadCount() === 0"
+      (click)="markAllRead()"
+      i18n="@@notificationsMarkAllRead"
+    >
+      Mark all as read
+    </button>
+  </header>
+
+  @if (error()) {
+    <p class="workspace-message error" role="alert">{{ error() }}</p>
+  }
+  @if (status()) {
+    <p class="workspace-message success" role="status" aria-live="polite">{{ status() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@notificationsLoading">
+      Loading notifications…
+    </p>
+  } @else if (entries().length === 0) {
+    <section class="state-card ui-surface empty-state">
+      <h2 i18n="@@notificationsEmpty">No notifications yet</h2>
+    </section>
+  } @else {
+    <ol class="notification-list" aria-label="Notifications" i18n-aria-label="@@notificationList">
+      @for (entry of entries(); track entry.id) {
+        <li class="notification-card ui-surface" [class.unread]="!entry.is_read">
+          <span class="read-state">
+            @if (entry.is_read) {
+              <span i18n="@@notificationRead">Read</span>
+            } @else {
+              <strong i18n="@@notificationUnread">Unread</strong>
+            }
+          </span>
+          @if (entry.kind === 'notification') {
+            <div class="notification-copy">
+              <p>
+                @if (entry.notification_type === 'item_comment_created') {
+                  <span i18n="@@notificationItemComment">New comment on your item from</span>
+                } @else {
+                  <span i18n="@@notificationCommentReply">New reply to your comment from</span>
+                }
+                <a [routerLink]="['/u', entry.actor.handle]">{{ entry.actor.display_name }}</a>
+              </p>
+              <a
+                class="source-link"
+                [routerLink]="entry.source.route"
+                (click)="open($event, entry)"
+              >
+                {{ entry.source.item_name }}
+              </a>
+              <time [attr.datetime]="entry.created_at">{{
+                entry.created_at | date: 'medium'
+              }}</time>
+            </div>
+          } @else {
+            <div class="notification-copy unavailable-copy">
+              <p i18n="@@notificationUnavailable">Notification unavailable</p>
+              <time [attr.datetime]="entry.created_at">{{
+                entry.created_at | date: 'medium'
+              }}</time>
+            </div>
+          }
+          @if (!entry.is_read) {
+            <button
+              type="button"
+              class="mark-read"
+              [disabled]="marking().has(entry.id)"
+              (click)="markRead(entry)"
+              i18n="@@notificationMarkRead"
+            >
+              Mark as read
+            </button>
+          }
+        </li>
+      }
+    </ol>
+    <div class="load-more" aria-live="polite">
+      @if (hasMore()) {
+        <button type="button" [disabled]="loadingMore()" (click)="loadMore()">
+          @if (loadingMore()) {
+            <span i18n="@@notificationsLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@notificationsLoadMore">Load more</span>
+          }
+        </button>
+      }
+    </div>
+  }
+</section>

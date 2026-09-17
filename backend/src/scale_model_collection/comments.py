@@ -20,6 +20,10 @@ from scale_model_collection.models import (
     User,
     UserStatus,
 )
+from scale_model_collection.notifications import (
+    emit_comment_reply_created,
+    emit_item_comment_created,
+)
 from scale_model_collection.privacy import item_visibility
 from scale_model_collection.saved_content import SavedTargetUnavailableError, resolve_public_item
 from scale_model_collection.security import utcnow
@@ -378,6 +382,7 @@ async def create_comment(
     )
     session.add(comment)
     await session.flush()
+    await emit_item_comment_created(session, actor=author, source_comment=comment)
     return CommentEntry(comment=comment, author=author)
 
 
@@ -421,6 +426,12 @@ async def create_reply(
     )
     session.add(reply)
     await session.flush()
+    await emit_comment_reply_created(
+        session,
+        recipient_user_id=root_author_row[1].id,
+        actor=author,
+        source_comment=reply,
+    )
     return CommentEntry(reply, author)
 
 

@@ -1,11 +1,11 @@
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClient, HttpContext, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { vi } from 'vitest';
 
 import { API_BASE_URL } from './api-base-url';
-import { authSessionInterceptor } from './auth-session.interceptor';
+import { authSessionInterceptor, IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
 import { AuthService, AuthUser } from './auth.service';
 
 const user: AuthUser = {
@@ -45,6 +45,31 @@ describe('authSessionInterceptor', () => {
       .expectOne('/api/v1/auth/login')
       .flush({}, { status: 401, statusText: 'Unauthorized' });
     expect(expireSession).toHaveBeenCalledTimes(1);
+    controller.verify();
+  });
+
+  it('keeps optional shell data failures from tearing down the active view', () => {
+    const expireSession = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([authSessionInterceptor])),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { expireSession } },
+      ],
+    });
+    const http = TestBed.inject(HttpClient);
+    const controller = TestBed.inject(HttpTestingController);
+
+    http
+      .get('/api/v1/notifications/unread-count', {
+        context: new HttpContext().set(IGNORE_SESSION_EXPIRY, true),
+      })
+      .subscribe({ error: () => undefined });
+    controller
+      .expectOne('/api/v1/notifications/unread-count')
+      .flush({}, { status: 401, statusText: 'Unauthorized' });
+
+    expect(expireSession).not.toHaveBeenCalled();
     controller.verify();
   });
 });

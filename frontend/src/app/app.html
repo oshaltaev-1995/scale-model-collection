@@ -112,6 +112,16 @@
           i18n="@@navSaved"
           >Saved</a
         >
+        <a routerLink="/notifications" routerLinkActive="active" ariaCurrentWhenActive="page"
+          ><span i18n="@@navNotifications">Notifications</span>
+          @if (notifications.unreadCount() > 0) {
+            <span
+              class="notification-badge"
+              [attr.aria-label]="unreadLabel(notifications.unreadCount())"
+              >{{ notifications.unreadCount() }}</span
+            >
+          }
+        </a>
         <a
           routerLink="/account"
           routerLinkActive="active"
@@ -306,6 +316,20 @@
             i18n="@@navSaved"
             >Saved</a
           >
+          <a
+            routerLink="/notifications"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu(false)"
+            ><span i18n="@@navNotifications">Notifications</span>
+            @if (notifications.unreadCount() > 0) {
+              <span
+                class="notification-badge"
+                [attr.aria-label]="unreadLabel(notifications.unreadCount())"
+                >{{ notifications.unreadCount() }}</span
+              >
+            }
+          </a>
           <a
             routerLink="/account"
             routerLinkActive="active"

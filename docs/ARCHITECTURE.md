@@ -675,9 +675,28 @@ creation ordering. Edit mutates only current plain text and `edited_at`; it neve
 Soft-deleted/unavailable roots become minimal tombstones only where visible replies require thread
 continuity. The author FK is nullable `ON DELETE SET NULL`, preventing permanent root-author
 erasure from cascading foreign replies; unavailable replies are omitted and Item deletion still
-cascades the full discussion. The component adds no deep tree, edit history, notification,
-Activity, reaction, mention, report, moderation or abuse subsystem. See
+cascades the full discussion. The component adds no deep tree, edit history, Activity, reaction,
+mention, report, moderation or abuse subsystem. P6.3 later integrates trusted root/reply creation
+with the separate private Notification service. See
 `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
+
+## 18.17 Private notification boundary (Platform P6.3)
+
+The additive `notifications` table stores recipient User, one constrained discussion-event type,
+nullable actor PublicProfile, explicit Item/comment sources, idempotency key, creation time and
+optional read time. The comment application service emits synchronously inside the root/reply
+transaction through a narrow Notification service; there is no client create API, event bus,
+email/push job or worker integration.
+
+Owner list projection outer-joins the bounded page's actor, source and target lifecycle context and
+applies the existing P4 public Item policy. Unavailable sources become detail-free discriminated
+cards; one set-based effective predicate provides unread count and mark-all semantics. Normal cards
+contain only safe actor identity, current public Item name and canonical route. Notification rows
+never authorize that route or widen discussion access.
+
+Angular `/notifications` is authenticated private owner UI. It loads server-owned read state and a
+restrained unread badge without polling, realtime transport or durable browser storage. See
+`PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
 ## 19. Current and Open Decisions
 

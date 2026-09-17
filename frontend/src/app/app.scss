@@ -2,3 +2,16 @@
   display: block;
   min-height: 100dvh;
 }
+
+.notification-badge {
+  display: inline-grid;
+  min-width: 1.45rem;
+  min-height: 1.45rem;
+  margin-inline-start: 0.35rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}

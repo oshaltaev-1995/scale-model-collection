@@ -1,9 +1,10 @@
-import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, effect, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
 import { AppLocale, LocaleService } from './core/locale.service';
+import { NotificationService } from './core/notification.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 
 @Component({
@@ -15,11 +16,23 @@ import { DialogFocusDirective } from './ui/dialog-focus.directive';
 export class App implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
+  protected readonly notifications = inject(NotificationService);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;
   private lastRoutePath = '';
   private routeNavigationSeen = false;
+
+  constructor() {
+    let notificationUserId: string | null = null;
+    effect(() => {
+      const userId = this.auth.user()?.id ?? null;
+      if (userId === notificationUserId) return;
+      notificationUserId = userId;
+      if (userId) this.notifications.loadUnreadCount();
+      else this.notifications.reset();
+    });
+  }
 
   ngOnInit(): void {
     this.auth.initialize();
@@ -55,6 +68,10 @@ export class App implements OnInit, OnDestroy {
 
   protected changeLocale(event: Event, locale: AppLocale): void {
     this.locale.switch(event, locale, Boolean(this.auth.user()));
+  }
+
+  protected unreadLabel(count: number): string {
+    return $localize`:@@notificationsUnreadLabel:${count} unread notifications`;
   }
 
   protected openMobileMenu(): void {

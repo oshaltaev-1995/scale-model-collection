@@ -32,7 +32,8 @@ eligible discussion. Root and reply IDs remain stable future Report references.
 
 Creating either form requires an authenticated active account with an active PublicProfile.
 Authorship is always session-derived PublicProfile identity; following and Item ownership are not
-required. Replies do not create mentions, notifications, email, jobs or SocialActivity.
+required. At P6.2 closure, replies did not create mentions, notifications, email, jobs or
+SocialActivity; P6.3 later added only the private durable in-app notification row.
 
 ## Editing and deletion
 

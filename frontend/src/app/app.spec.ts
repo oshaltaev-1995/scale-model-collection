@@ -7,6 +7,7 @@ import { vi } from 'vitest';
 import { App } from './app';
 import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
+import { NotificationService } from './core/notification.service';
 
 @Component({ template: '<h1>Home test page</h1>' })
 class HomeTestPage {}
@@ -35,6 +36,10 @@ describe('App', () => {
         {
           provide: LocaleService,
           useValue: { current: 'en', url: () => '/en/', switch: vi.fn() },
+        },
+        {
+          provide: NotificationService,
+          useValue: { unreadCount: signal(0), loadUnreadCount: vi.fn(), reset: vi.fn() },
         },
       ],
     }).compileComponents();

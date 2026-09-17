@@ -728,7 +728,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">217,219</context>
+          <context context-type="linenumber">230,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="analyticsWishlistActive" datatype="html">
@@ -1068,7 +1068,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">353,355</context>
+          <context context-type="linenumber">380,382</context>
         </context-group>
         <note priority="1" from="description">Brand shown in the header</note>
         <note priority="1" from="meaning">Application name</note>
@@ -1081,7 +1081,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">179,180</context>
+          <context context-type="linenumber">192,193</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navHome" datatype="html">
@@ -1092,7 +1092,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">202,203</context>
+          <context context-type="linenumber">215,216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCollections" datatype="html">
@@ -1103,7 +1103,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">209,212</context>
+          <context context-type="linenumber">222,225</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAnalytics" datatype="html">
@@ -1114,7 +1114,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">225,227</context>
+          <context context-type="linenumber">238,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navTransfers" datatype="html">
@@ -1125,7 +1125,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">233,235</context>
+          <context context-type="linenumber">246,248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueContributions" datatype="html">
@@ -1136,7 +1136,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">241,244</context>
+          <context context-type="linenumber">254,257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueMedia" datatype="html">
@@ -1147,7 +1147,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">249,251</context>
+          <context context-type="linenumber">262,264</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueMediaReview" datatype="html">
@@ -1158,7 +1158,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">258,261</context>
+          <context context-type="linenumber">271,274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navCatalogueDuplicates" datatype="html">
@@ -1169,7 +1169,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">266,269</context>
+          <context context-type="linenumber">279,282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navPublicProfile" datatype="html">
@@ -1180,7 +1180,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">275,278</context>
+          <context context-type="linenumber">288,291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navPrivacySharing" datatype="html">
@@ -1191,7 +1191,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">283,286</context>
+          <context context-type="linenumber">296,299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFeed" datatype="html">
@@ -1202,7 +1202,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">292,293</context>
+          <context context-type="linenumber">305,306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFollowing" datatype="html">
@@ -1213,7 +1213,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">299,301</context>
+          <context context-type="linenumber">312,314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSaved" datatype="html">
@@ -1224,33 +1224,44 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">308,309</context>
+          <context context-type="linenumber">321,322</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navNotifications" datatype="html">
+        <source>Notifications</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">327,328</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAccount" datatype="html">
         <source>Account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">120,122</context>
+          <context context-type="linenumber">133,135</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">315,317</context>
+          <context context-type="linenumber">342,344</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">124</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">319</context>
+          <context context-type="linenumber">346</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">356</context>
+          <context context-type="linenumber">383</context>
         </context-group>
         <note priority="1" from="description">Language switcher label</note>
       </trans-unit>
@@ -1258,61 +1269,68 @@
         <source> Log out </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">157,158</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">339,340</context>
+          <context context-type="linenumber">366,367</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mobileProductName" datatype="html">
         <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">150,152</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">355,356</context>
+          <context context-type="linenumber">382,383</context>
         </context-group>
       </trans-unit>
       <trans-unit id="openNavigation" datatype="html">
         <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">162,164</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeNavigation" datatype="html">
         <source>Close navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">183,184</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">188,189</context>
+          <context context-type="linenumber">201,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navigationTitle" datatype="html">
         <source>Navigate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">183,185</context>
+          <context context-type="linenumber">196,198</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogin" datatype="html">
         <source>Log in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">357,358</context>
+          <context context-type="linenumber">384,385</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navRegister" datatype="html">
         <source>Register</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">358,360</context>
+          <context context-type="linenumber">385,387</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsUnreadLabel" datatype="html">
+        <source><x id="PH" equiv-text="count"/> unread notifications</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.ts</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountEyebrow" datatype="html">
@@ -1408,7 +1426,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">240,242</context>
+          <context context-type="linenumber">429,431</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accountSecurity" datatype="html">
@@ -6509,6 +6527,18 @@
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">1506,1507</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">209</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">275</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">333</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="basicInformation" datatype="html">
         <source>Basic information</source>
@@ -9247,7 +9277,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorRateLimited" datatype="html">
@@ -9464,35 +9494,42 @@
         <source>Enter a comment of up to 2,000 characters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentProfileRequiredError" datatype="html">
         <source>Create and activate a public profile to join the discussion.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="replyTargetInvalid" datatype="html">
+        <source>This comment can no longer receive replies.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentTargetUnavailable" datatype="html">
         <source>The public item is no longer available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentSessionExpired" datatype="html">
         <source>Your session expired. Sign in and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentActionUnavailable" datatype="html">
         <source>We could not complete the comment action. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dateNotRecorded" datatype="html">
@@ -9567,6 +9604,27 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/follow.service.ts</context>
           <context context-type="linenumber">80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsSessionExpired" datatype="html">
+        <source>Sign in again to view notifications.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/notification.service.ts</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsLoadError" datatype="html">
+        <source>Unable to load notifications.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/notification.service.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsUpdateError" datatype="html">
+        <source>Unable to update notifications. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/notification.service.ts</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileErrorHandleInvalid" datatype="html">
@@ -10074,7 +10132,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">457</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -10097,7 +10155,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">458</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -10120,7 +10178,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">259</context>
+          <context context-type="linenumber">459</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -10213,6 +10271,118 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/following/following-page.ts</context>
           <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsEyebrow" datatype="html">
+        <source>Your private inbox</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsHeading" datatype="html">
+        <source>Notifications</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsIntroduction" datatype="html">
+        <source>New public Item comments and replies appear here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsMarkAllRead" datatype="html">
+        <source> Mark all as read </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">14,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsLoading" datatype="html">
+        <source> Loading notifications… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">27,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsEmpty" datatype="html">
+        <source>No notifications yet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationList" datatype="html">
+        <source>Notifications</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationRead" datatype="html">
+        <source>Read</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationUnread" datatype="html">
+        <source>Unread</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationItemComment" datatype="html">
+        <source>New comment on your item from</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationCommentReply" datatype="html">
+        <source>New reply to your comment from</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">50,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationUnavailable" datatype="html">
+        <source>Notification unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationMarkRead" datatype="html">
+        <source> Mark as read </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsLoadingMore" datatype="html">
+        <source>Loading…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">87,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsLoadMore" datatype="html">
+        <source>Load more</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">89,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationsMarkedAll" datatype="html">
+        <source>All available notifications are read.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.ts</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyEyebrow" datatype="html">
@@ -11324,130 +11494,199 @@
           <context context-type="linenumber">162,164</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="commentEditedMarker" datatype="html">
+        <source>Edited</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">178,180</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">302,303</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editCommentBody" datatype="html">
+        <source>Edit comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">184,185</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="saveChanges" datatype="html">
+        <source> Save changes </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">200</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">324</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reply" datatype="html">
+        <source> Reply </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">224</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editComment" datatype="html">
+        <source> Edit </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">348</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="deleteComment" datatype="html">
         <source> Delete comment </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">185,186</context>
+          <context context-type="linenumber">243,244</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addReply" datatype="html">
+        <source>Add a reply</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">249,250</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="postReply" datatype="html">
+        <source> Post reply </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">266</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentUnavailable" datatype="html">
+        <source> Comment unavailable </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">283,284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repliesLabel" datatype="html">
+        <source>Replies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">289,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editReplyBody" datatype="html">
+        <source>Edit reply</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">308,309</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteReply" datatype="html">
+        <source> Delete reply </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">357</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="showMoreReplies" datatype="html">
+        <source> Show more replies </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">374,375</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentsLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">201,203</context>
+          <context context-type="linenumber">390,392</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">203,205</context>
+          <context context-type="linenumber">392,394</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addComment" datatype="html">
         <source>Add a comment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">215,216</context>
+          <context context-type="linenumber">404,405</context>
         </context-group>
       </trans-unit>
       <trans-unit id="postComment" datatype="html">
         <source> Post comment </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">231,232</context>
+          <context context-type="linenumber">420,421</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentProfileRequired" datatype="html">
         <source>Create and activate a public profile to join the discussion.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">238,240</context>
+          <context context-type="linenumber">427,429</context>
         </context-group>
       </trans-unit>
       <trans-unit id="signInToComment" datatype="html">
         <source>Sign in to comment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">244,247</context>
+          <context context-type="linenumber">433,436</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicItemLoadError" datatype="html">
         <source>This public item could not be loaded.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentPosted" datatype="html">
         <source>Comment posted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="replyPosted" datatype="html">
+        <source>Reply posted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="repliesLoadError" datatype="html">
+        <source>Unable to load replies.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentEdited" datatype="html">
+        <source>Comment updated.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentDeleted" datatype="html">
         <source>Comment deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">262</context>
         </context-group>
       </trans-unit>
       <trans-unit id="commentsLoadError" datatype="html">
         <source>Unable to load comments.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">359</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="commentEditedMarker" datatype="html">
-        <source>Edited</source>
-      </trans-unit>
-      <trans-unit id="editCommentBody" datatype="html">
-        <source>Edit comment</source>
-      </trans-unit>
-      <trans-unit id="saveChanges" datatype="html">
-        <source>Save changes</source>
-      </trans-unit>
-      <trans-unit id="reply" datatype="html">
-        <source>Reply</source>
-      </trans-unit>
-      <trans-unit id="editComment" datatype="html">
-        <source>Edit</source>
-      </trans-unit>
-      <trans-unit id="addReply" datatype="html">
-        <source>Add a reply</source>
-      </trans-unit>
-      <trans-unit id="postReply" datatype="html">
-        <source>Post reply</source>
-      </trans-unit>
-      <trans-unit id="commentUnavailable" datatype="html">
-        <source>Comment unavailable</source>
-      </trans-unit>
-      <trans-unit id="repliesLabel" datatype="html">
-        <source>Replies</source>
-      </trans-unit>
-      <trans-unit id="editReplyBody" datatype="html">
-        <source>Edit reply</source>
-      </trans-unit>
-      <trans-unit id="deleteReply" datatype="html">
-        <source>Delete reply</source>
-      </trans-unit>
-      <trans-unit id="showMoreReplies" datatype="html">
-        <source>Show more replies</source>
-      </trans-unit>
-      <trans-unit id="replyTargetInvalid" datatype="html">
-        <source>This comment can no longer receive replies.</source>
-      </trans-unit>
-      <trans-unit id="replyPosted" datatype="html">
-        <source>Reply posted.</source>
-      </trans-unit>
-      <trans-unit id="repliesLoadError" datatype="html">
-        <source>Unable to load replies.</source>
-      </trans-unit>
-      <trans-unit id="commentEdited" datatype="html">
-        <source>Comment updated.</source>
       </trans-unit>
       <trans-unit id="savedEyebrow" datatype="html">
         <source>Your private references</source>

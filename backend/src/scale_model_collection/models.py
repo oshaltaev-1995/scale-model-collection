@@ -188,6 +188,11 @@ class SocialActivityType(StrEnum):
     CATALOGUE_CONTRIBUTION_PUBLISHED = "catalogue_contribution_published"
 
 
+class NotificationType(StrEnum):
+    ITEM_COMMENT_CREATED = "item_comment_created"
+    COMMENT_REPLY_CREATED = "comment_reply_created"
+
+
 class CatalogueProvenanceOrigin(StrEnum):
     EXTERNAL_DATASET = "external_dataset"
     MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
@@ -1596,6 +1601,68 @@ class PublicItemComment(Base):
     )
     edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+    __table_args__ = (
+        CheckConstraint(
+            "notification_type IN ('item_comment_created', 'comment_reply_created')",
+            name="ck_notifications_type",
+        ),
+        UniqueConstraint("idempotency_key", name="uq_notifications_idempotency_key"),
+        Index(
+            "ix_notifications_recipient_created",
+            "recipient_user_id",
+            "created_at",
+            "id",
+        ),
+        Index(
+            "ix_notifications_recipient_read",
+            "recipient_user_id",
+            "read_at",
+        ),
+        Index("ix_notifications_actor", "actor_public_profile_id"),
+        Index("ix_notifications_item", "collection_item_id"),
+        Index("ix_notifications_source_comment", "source_comment_id"),
+        ForeignKeyConstraint(
+            ["source_comment_id", "collection_item_id"],
+            ["public_item_comments.id", "public_item_comments.collection_item_id"],
+            name="fk_notifications_source_comment_item",
+            ondelete="CASCADE",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    recipient_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_notifications_recipient", ondelete="CASCADE"),
+        nullable=False,
+    )
+    notification_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_notifications_actor_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    collection_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_notifications_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    source_comment_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ShareLink(TimestampMixin, Base):

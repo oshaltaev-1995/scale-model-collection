@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 
@@ -14,6 +14,9 @@ const guestAuthEndpoints = [
   '/auth/reset-password',
 ];
 
+/** Optional shell data may fail without invalidating an otherwise usable authenticated view. */
+export const IGNORE_SESSION_EXPIRY = new HttpContextToken<boolean>(() => false);
+
 function isGuestAuthRequest(url: string): boolean {
   return guestAuthEndpoints.some((endpoint) => url.endsWith(endpoint));
 }
@@ -25,6 +28,7 @@ export const authSessionInterceptor: HttpInterceptorFn = (request, next) => {
       if (
         error instanceof HttpErrorResponse &&
         error.status === 401 &&
+        !request.context.get(IGNORE_SESSION_EXPIRY) &&
         !isGuestAuthRequest(request.url)
       ) {
         auth.expireSession();

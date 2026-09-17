@@ -653,8 +653,9 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   service checks block cross-target/deep structures. Root/reply pagination, counts and previews
   include only currently renderable authors and never reveal tombstone identity/body/reason.
 - Create/reply/edit/delete emits no SocialActivity, email or background job. P6.3 adds only a
-  private durable Notification row for new foreign roots/replies; edit/delete remain silent.
-  Mention, reporting, moderation and abuse systems remain later Phase 6 boundaries. See
+  private durable Notification row for new foreign roots/replies; ordinary edit/delete remain
+  silent. P6.5 adds bounded Mention metadata and permits only a genuinely first-time Mention added
+  by edit to notify. Reporting, moderation and abuse systems remain later Phase 6 boundaries. See
   `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
 
 ## 17.17 Private notification security (Platform P6.3)
@@ -672,25 +673,50 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   Media, price, seller, valuation, notes, taxonomy, ShareLink data or arbitrary JSON snapshot.
   Normal navigation is only the canonical public Item route and must pass its own policy.
 - Notification is never ACL evidence and creates no Media/ShareLink grant. No email, push, job,
-  polling, WebSocket, local-storage authority, preference or mention path exists in P6.3. See
-  `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
+  polling, WebSocket or local-storage authority exists. P6.4/P6.5 add narrowly constrained
+  preferences/Mentions without widening that boundary. See `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
 ## 17.18 Notification preference security (Platform P6.4)
 
 - Preference ownership is the authenticated session User; there is no User-ID path/payload,
   anonymous/public route or PublicProfile requirement. GET is owner-only and PUT retains exact
   origin plus session-bound CSRF enforcement.
-- Only the two current discussion notification types and strict booleans are accepted. Database
-  type and User/type uniqueness constraints prevent a generic settings key space or duplicate rows.
+- Only explicit current discussion notification types and strict booleans are accepted. P6.5 adds
+  `mention_created` as the third real type; database type and User/type uniqueness constraints
+  prevent a generic settings key space or duplicate rows.
 - Emission checks preferences internally; comment/reply responses reveal no recipient setting and
   opt-out never changes discussion authorization or success. Self-suppression and enabled-event
   rollback/idempotency remain intact.
 - Preferences are prospective only. Inbox/history/read/unread projection does not consult them,
   and re-enable never fabricates missed events. DTOs expose only two known booleans—no email,
   identity, source, counts or history.
-- Updates create no Notification, SocialActivity, email or job. No delivery, mention, mute,
-  frequency or moderation preference exists. See
-  `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
+- Updates create no Notification, SocialActivity, email or job. No delivery, mute, frequency or
+  moderation preference exists. See `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md` and
+  `PLATFORM_P6_5_MENTIONS.md`.
+
+## 17.19 Discussion Mention security (Platform P6.5)
+
+- Mention syntax reuses the canonical P4.1 handle grammar and safe token boundaries. At most ten
+  distinct syntactic handles are accepted before resolution, so limit behavior cannot enumerate
+  which profiles exist. Unknown, inactive, disabled or deleted targets remain plain text and return
+  no diagnostic.
+- One trusted parser/reconciliation service runs inside root/reply/edit transactions. Clients
+  cannot submit target User/Profile IDs or manufacture Mention rows. Durable uniqueness plus
+  first-time-only notification semantics prevent duplicate-token and remove/re-add spam.
+- Mention targets are PublicProfiles; notification recipients are privately resolved Users. Self
+  notifications are suppressed. Enabled base comment/reply notification takes precedence for the
+  same recipient/source, while preference combinations remain effective and third-party Mention
+  recipients stay independent.
+- Public DTOs expose only currently active mentioned handles. Angular renders plain text plus
+  approved router links through interpolation, never `innerHTML`; email-like strings, unknown
+  handles and lifecycle-withdrawn identities remain inert text.
+- Mention Notifications store no body/token/identity snapshot. Removed relations, deleted comments,
+  unavailable Items and inactive actors project as the existing detail-free unavailable card.
+  Recipient profile deactivation does not expose private identity or remove their account-owned
+  inbox; permanent profile deletion nulls the relation target and exposes no stale handle.
+- Mention is never authorization and creates no Follow, Activity, Feed, Saved, Media or ShareLink
+  access. No directory/autocomplete, email/push job, reporting, moderation or blocking path was
+  introduced. See `PLATFORM_P6_5_MENTIONS.md`.
 
 ## 18. Release Gates
 

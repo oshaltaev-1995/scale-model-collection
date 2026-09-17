@@ -24,6 +24,7 @@ from scale_model_collection.comments import (
     list_comments,
     list_replies,
 )
+from scale_model_collection.mentions import CommentMentionLimitError
 from scale_model_collection.public_profiles import PUBLIC_PROFILE_HANDLE_MAX_LENGTH
 
 item_router = APIRouter(prefix="/api/v1/public-profiles", tags=["public-item-comments"])
@@ -43,6 +44,10 @@ class CommentAuthorResponse(BaseModel):
     display_name: str
 
 
+class CommentMentionResponse(BaseModel):
+    handle: str
+
+
 class PublicItemCommentResponse(BaseModel):
     kind: Literal["comment"] = "comment"
     id: UUID
@@ -50,6 +55,7 @@ class PublicItemCommentResponse(BaseModel):
     body: str
     created_at: datetime
     edited_at: datetime | None
+    mentions: list[CommentMentionResponse]
 
 
 class PublicItemRootCommentResponse(PublicItemCommentResponse):
@@ -116,6 +122,7 @@ def _response(entry: CommentEntry) -> PublicItemCommentResponse:
         body=entry.comment.body,
         created_at=entry.comment.created_at,
         edited_at=entry.comment.edited_at,
+        mentions=[CommentMentionResponse(handle=profile.handle) for profile in entry.mentions],
     )
 
 
@@ -143,6 +150,10 @@ def _raise_body_or_author(error: Exception) -> NoReturn:
         raise auth_error("COMMENT_PUBLIC_PROFILE_REQUIRED", status.HTTP_409_CONFLICT) from error
     if isinstance(error, CommentValidationError):
         raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+    if isinstance(error, CommentMentionLimitError):
+        raise auth_error(
+            "COMMENT_MENTION_LIMIT_EXCEEDED", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
     raise error
 
 
@@ -210,7 +221,11 @@ async def post_public_item_comment(
             )
     except CommentTargetUnavailableError as error:
         raise _target_unavailable() from error
-    except (CommentAuthorUnavailableError, CommentValidationError) as error:
+    except (
+        CommentAuthorUnavailableError,
+        CommentValidationError,
+        CommentMentionLimitError,
+    ) as error:
         _raise_body_or_author(error)
     return _response(entry)
 
@@ -276,7 +291,11 @@ async def post_public_item_comment_reply(
         raise _target_unavailable() from error
     except CommentReplyTargetInvalidError as error:
         raise auth_error("DISCUSSION_REPLY_TARGET_INVALID", status.HTTP_409_CONFLICT) from error
-    except (CommentAuthorUnavailableError, CommentValidationError) as error:
+    except (
+        CommentAuthorUnavailableError,
+        CommentValidationError,
+        CommentMentionLimitError,
+    ) as error:
         _raise_body_or_author(error)
     return _response(entry)
 
@@ -311,8 +330,8 @@ async def patch_public_item_comment(
             )
     except (CommentTargetUnavailableError, CommentUnavailableError) as error:
         raise _comment_unavailable() from error
-    except CommentValidationError as error:
-        raise auth_error("COMMENT_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+    except (CommentValidationError, CommentMentionLimitError) as error:
+        _raise_body_or_author(error)
     return _response(entry)
 
 

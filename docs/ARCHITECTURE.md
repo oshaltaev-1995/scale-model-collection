@@ -676,8 +676,9 @@ Soft-deleted/unavailable roots become minimal tombstones only where visible repl
 continuity. The author FK is nullable `ON DELETE SET NULL`, preventing permanent root-author
 erasure from cascading foreign replies; unavailable replies are omitted and Item deletion still
 cascades the full discussion. The component adds no deep tree, edit history, Activity, reaction,
-mention, report, moderation or abuse subsystem. P6.3 later integrates trusted root/reply creation
-with the separate private Notification service. See
+report, moderation or abuse subsystem. P6.3 integrates trusted root/reply creation with the
+separate private Notification service, and P6.5 adds bounded Mention metadata without changing the
+plain-text authority. See
 `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and `PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
 
 ## 18.17 Private notification boundary (Platform P6.3)
@@ -708,8 +709,28 @@ self-suppression and before its existing idempotent insert, inside the discussio
 List, unread, read-state and lifecycle projection remain wholly independent from preferences, so
 historical rows never disappear when a setting changes. Angular
 `/notifications/preferences` uses a dedicated service and server-authoritative switches without
-polling or local persistence. No email/push channel, worker, digest, mention or generic settings
-engine was introduced. See `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
+polling or local persistence. No email/push channel, worker, digest or generic settings engine was
+introduced. P6.5 extends the explicit allowlist with one real Mention type. See
+`PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md` and `PLATFORM_P6_5_MENTIONS.md`.
+
+## 18.19 Discussion Mention boundary (Platform P6.5)
+
+The additive `comment_mentions` table stores one durable relation per Comment/PublicProfile with an
+optional removal timestamp. One shared service parses the P4.1 handle grammar, resolves only active
+public profiles/accounts and reconciles create/reply/edit in the existing discussion transaction.
+Unknown identities remain text; no public directory, autocomplete, client target IDs or historical
+backfill exists.
+
+Notification orchestration processes the bounded resolved targets, applies self suppression and
+recipient preferences, and gives an enabled ordinary comment/reply event precedence for the same
+recipient/source. A first-time third-party Mention can create the constrained `mention_created`
+row; remove/re-add restores the same relation/notification state. The Notification FK binds the
+Mention to its source Comment, with no arbitrary JSON or body snapshot.
+
+Public Comment projection batch-loads only active Mention handles. Angular turns the authoritative
+plain text into text nodes and approved router links without `innerHTML`; lifecycle withdrawal
+falls back to raw text. No new discussion target, Activity, Feed, email/push job, polling, report or
+moderation path is introduced. See `PLATFORM_P6_5_MENTIONS.md`.
 
 ## 19. Current and Open Decisions
 

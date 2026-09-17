@@ -50,6 +50,7 @@ describe('DiscussionService', () => {
       body: 'Plain text',
       created_at: '2026-09-24T10:00:00Z',
       edited_at: null,
+      mentions: [],
     });
   });
 

@@ -36,7 +36,9 @@ event, an email job, an ACL or a snapshot of source content.
 Root comments notify only the Item owner. Replies notify only the root author; the Item owner does
 not receive an additional copy. Actor and recipient equality suppresses self-notifications.
 Edits, deletes, Follow, Like, Saved, publication and profile lifecycle transitions emit nothing.
-Mentions remain inert plain text.
+At P6.3 closure, Mentions remained inert plain text. P6.5 later extended the constrained vocabulary
+and lifecycle projection with `mention_created`; it did not change the P6.3 recipient/read/privacy
+model or add a delivery channel.
 
 The comment service calls the notification service after the new comment has been flushed and
 inside the same API transaction. A notification failure therefore rolls back the discussion

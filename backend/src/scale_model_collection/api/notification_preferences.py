@@ -18,12 +18,13 @@ router = APIRouter(
     tags=["notification-preferences"],
 )
 
-PreferenceType = Literal["item_comment_created", "comment_reply_created"]
+PreferenceType = Literal["item_comment_created", "comment_reply_created", "mention_created"]
 
 
 class NotificationPreferencesResponse(BaseModel):
     item_comment_created: bool
     comment_reply_created: bool
+    mention_created: bool
 
 
 class NotificationPreferenceUpdate(BaseModel):
@@ -36,6 +37,7 @@ def _response(settings: NotificationPreferenceSettings) -> NotificationPreferenc
     return NotificationPreferencesResponse(
         item_comment_created=settings.item_comment_created,
         comment_reply_created=settings.comment_reply_created,
+        mention_created=settings.mention_created,
     )
 
 

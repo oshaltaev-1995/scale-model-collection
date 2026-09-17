@@ -238,6 +238,9 @@ h1 {
 .comment-composer label {
   font-weight: 750;
 }
+.mention-hint {
+  color: var(--smc-muted);
+}
 .comment-composer textarea,
 .reply-composer textarea,
 .comment-edit textarea {

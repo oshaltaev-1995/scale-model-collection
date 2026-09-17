@@ -57,6 +57,25 @@
           (change)="setPreference('comment_reply_created', $event)"
         />
       </label>
+
+      <label class="preference-row" for="mention-notifications">
+        <span>
+          <strong i18n="@@notificationPreferenceMentions">Mentions</strong>
+          <small id="mention-description" i18n="@@notificationPreferenceMentionsHelp">
+            Receive an in-app notification when someone mentions your public profile in a
+            discussion.
+          </small>
+        </span>
+        <input
+          id="mention-notifications"
+          type="checkbox"
+          role="switch"
+          [checked]="settings.mention_created"
+          [disabled]="pending() !== null"
+          aria-describedby="mention-description"
+          (change)="setPreference('mention_created', $event)"
+        />
+      </label>
     </div>
   }
 </section>

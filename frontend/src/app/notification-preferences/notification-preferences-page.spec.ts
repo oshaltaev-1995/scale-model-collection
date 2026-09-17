@@ -19,26 +19,28 @@ interface PreferencesServiceMock {
 describe('NotificationPreferencesPage', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('renders the two current enabled in-app preferences without requiring profile state', async () => {
+  it('renders the three current enabled in-app preferences without requiring profile state', async () => {
     const { fixture } = await render({
       item_comment_created: true,
       comment_reply_created: true,
+      mention_created: true,
     });
     const element = fixture.nativeElement as HTMLElement;
     const controls = [...element.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
-    expect(controls).toHaveLength(2);
+    expect(controls).toHaveLength(3);
     expect(controls.every((control) => control.checked)).toBe(true);
     expect(element.textContent).toContain('Comments on my items');
     expect(element.textContent).toContain('Replies to my comments');
+    expect(element.textContent).toContain('Mentions');
     expect(element.textContent).toContain('These settings control in-app notifications');
     expect(element.textContent).not.toContain('Email');
-    expect(element.textContent).not.toContain('Mentions');
   });
 
   it('saves each setting independently from the authoritative response', async () => {
     const { fixture, service } = await render({
       item_comment_created: true,
       comment_reply_created: true,
+      mention_created: true,
     });
     const commentToggle = fixture.nativeElement.querySelector(
       '#item-comment-notifications',
@@ -59,7 +61,7 @@ describe('NotificationPreferencesPage', () => {
   it('disables concurrent changes and restores authoritative state after failure', async () => {
     const pending = new Subject<NotificationPreferences>();
     const { fixture } = await render(
-      { item_comment_created: true, comment_reply_created: false },
+      { item_comment_created: true, comment_reply_created: false, mention_created: true },
       { update: vi.fn(() => pending.asObservable()) },
     );
     const commentToggle = fixture.nativeElement.querySelector(
@@ -83,10 +85,10 @@ describe('NotificationPreferencesPage', () => {
   it('distinguishes loading failure and retry from a loaded settings form', async () => {
     const responses = [
       throwError(() => new Error('offline')),
-      of({ item_comment_created: true, comment_reply_created: true }),
+      of({ item_comment_created: true, comment_reply_created: true, mention_created: true }),
     ];
     const failed = await render(
-      { item_comment_created: true, comment_reply_created: true },
+      { item_comment_created: true, comment_reply_created: true, mention_created: true },
       { get: vi.fn(() => responses.shift()!) },
     );
     expect((failed.fixture.nativeElement as HTMLElement).textContent).toContain(
@@ -97,7 +99,7 @@ describe('NotificationPreferencesPage', () => {
     ).click();
     failed.fixture.detectChanges();
     expect(failed.service.get).toHaveBeenCalledTimes(2);
-    expect(failed.fixture.nativeElement.querySelectorAll('input')).toHaveLength(2);
+    expect(failed.fixture.nativeElement.querySelectorAll('input')).toHaveLength(3);
   });
 });
 

@@ -9,6 +9,7 @@ test('notification preferences are independent, durable, responsive, and accessi
   const settings = {
     item_comment_created: true,
     comment_reply_created: true,
+    mention_created: true,
   };
   await mockAuthenticatedPreferences(page, settings);
 
@@ -17,8 +18,10 @@ test('notification preferences are independent, durable, responsive, and accessi
   await expect(page.getByRole('heading', { name: 'Notification settings' })).toBeVisible();
   const comments = page.getByRole('switch', { name: /Comments on my items/u });
   const replies = page.getByRole('switch', { name: /Replies to my comments/u });
+  const mentions = page.getByRole('switch', { name: /Mentions/u });
   await expect(comments).toBeChecked();
   await expect(replies).toBeChecked();
+  await expect(mentions).toBeChecked();
 
   await comments.uncheck();
   await expect(comments).not.toBeChecked();
@@ -42,6 +45,7 @@ test('inbox links to localized settings without requiring a PublicProfile', asyn
   const settings = {
     item_comment_created: true,
     comment_reply_created: false,
+    mention_created: true,
   };
   await mockAuthenticatedPreferences(page, settings);
   await page.goto(`${russianOrigin}/notifications`);
@@ -51,13 +55,18 @@ test('inbox links to localized settings without requiring a PublicProfile', asyn
   await expect(page.getByRole('heading', { name: 'Настройки уведомлений' })).toBeVisible();
   await expect(page.getByText('Комментарии к моим моделям')).toBeVisible();
   await expect(page.getByText('Ответы на мои комментарии')).toBeVisible();
+  await expect(page.getByText('Упоминания')).toBeVisible();
   await expect(page.getByRole('switch', { name: /Комментарии к моим моделям/u })).toBeChecked();
   await expect(page.getByRole('switch', { name: /Ответы на мои комментарии/u })).not.toBeChecked();
 });
 
 async function mockAuthenticatedPreferences(
   page: Page,
-  settings: { item_comment_created: boolean; comment_reply_created: boolean },
+  settings: {
+    item_comment_created: boolean;
+    comment_reply_created: boolean;
+    mention_created: boolean;
+  },
 ): Promise<void> {
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'p6-4-csrf', url: englishOrigin }]);
   await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));

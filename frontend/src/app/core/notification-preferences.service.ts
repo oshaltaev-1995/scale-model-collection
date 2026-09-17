@@ -8,6 +8,7 @@ import { NotificationType } from './notification.service';
 export interface NotificationPreferences {
   item_comment_created: boolean;
   comment_reply_created: boolean;
+  mention_created: boolean;
 }
 
 @Injectable({ providedIn: 'root' })

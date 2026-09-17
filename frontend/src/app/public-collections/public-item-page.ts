@@ -10,9 +10,10 @@ import { DiscussionService, PublicItemComment, PublicItemThread } from '../core/
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
+import { MentionText } from './mention-text';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, MentionText],
   selector: 'app-public-item-page',
   styleUrl: './public-item-page.scss',
   templateUrl: './public-item-page.html',

@@ -1202,17 +1202,19 @@ root is a detail-free tombstone only while visible foreign replies require it; a
 is omitted. Permanent author erasure sets the author reference null so deleting a root author never
 destroys another author's reply, while permanent Item deletion cascades the whole discussion.
 Before P6.3, replies, edits and deletes created no notification; P6.3 now adds a notification only
-for a newly created foreign root or reply. Comments still create no Activity, mention, reaction,
-report or moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md` and
-`PLATFORM_P6_2_DISCUSSION_STRUCTURE.md`.
+for a newly created foreign root or reply. P6.5 adds durable explicit Mention metadata on trusted
+create/edit while the body remains plain text. Comments still create no Activity, reaction, report
+or moderation state. See `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`,
+`PLATFORM_P6_2_DISCUSSION_STRUCTURE.md` and `PLATFORM_P6_5_MENTIONS.md`.
 
 ## 36. Platform P6.3 private notifications
 
 `Notification` is a durable private relationship from one recipient `User` to an explicit
-discussion event. Its constrained initial types are `item_comment_created` and
-`comment_reply_created`; both reference one source `PublicItemComment` and its `CollectionItem`,
-while the visible actor is a nullable `PublicProfile`. A unique idempotency key permits exactly one
-logical row per type/source/recipient without introducing an arbitrary payload or event bus.
+discussion event. Its constrained types are `item_comment_created`, `comment_reply_created` and,
+from P6.5, `mention_created`; all reference one source `PublicItemComment` and its
+`CollectionItem`, while the visible actor is a nullable `PublicProfile`. Mention Notifications also
+reference the exact durable `CommentMention`. A unique idempotency key permits exactly one logical
+row per type/source/recipient without introducing an arbitrary payload or event bus.
 
 The row stores no comment body, Item/actor snapshot, email or delivery state. Current P4 Item and
 P6 author eligibility determine whether it projects as a normal safe card or a detail-free
@@ -1224,13 +1226,28 @@ actor reference null. Notification is never authorization. See
 ## 37. Platform P6.4 notification preferences
 
 `NotificationPreference` is private account state owned by one `User`. Its allowlisted type is
-either `item_comment_created` or `comment_reply_created`, its value is an enabled boolean, and the
-database permits one row per User/type. No row means enabled, so defaults require no backfill or
-read-time row creation. Permanent User deletion cascades explicit settings; there is no
-PublicProfile or individual-Notification relationship.
+`item_comment_created`, `comment_reply_created` or, from P6.5, `mention_created`; its value is an
+enabled boolean, and the database permits one row per User/type. No row means enabled, so defaults
+require no backfill or read-time row creation. Permanent User deletion cascades explicit settings;
+there is no PublicProfile or individual-Notification relationship.
 
 The preference is evaluated only when trusted discussion emission would create a new Notification.
 It never filters historical inbox rows or changes their read/source lifecycle. Disabled-period
 events are not backfilled after re-enable. The domain has no global switch, delivery channel,
-frequency, Item/actor mute, mention or future-event placeholder. See
-`PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md`.
+frequency, Item/actor mute or future-event placeholder. See
+`PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md` and `PLATFORM_P6_5_MENTIONS.md`.
+
+## 38. Platform P6.5 discussion mentions
+
+`CommentMention` is durable metadata connecting one `PublicItemComment` with one nullable mentioned
+`PublicProfile`. One Comment/Profile pair is unique. `removed_at` distinguishes active from removed
+relations so edit/re-add restores the same logical Mention and cannot produce repeated
+notifications. Profile deletion sets the identity reference null without retaining a snapshot;
+Comment/Item deletion cascades the relation.
+
+One bounded parser reuses the canonical P4.1 handle grammar at create/reply/edit time. Only current
+active profiles/accounts resolve; unknown/inactive tokens remain plain text and never resolve
+later automatically. The original normalized body remains authoritative plain text. At most ten
+distinct syntactic handles are accepted, duplicate occurrences represent one relation, and Mention
+never authorizes any private resource or changes Follow/Feed state. See
+`PLATFORM_P6_5_MENTIONS.md`.

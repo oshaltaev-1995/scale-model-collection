@@ -183,6 +183,9 @@
                         <label [for]="'edit-' + thread.id" i18n="@@editCommentBody"
                           >Edit comment</label
                         >
+                        <small class="mention-hint" i18n="@@mentionHint"
+                          >Use @handle to mention a public collector.</small
+                        >
                         <textarea
                           [id]="'edit-' + thread.id"
                           rows="4"
@@ -211,7 +214,11 @@
                         </div>
                       </form>
                     } @else {
-                      <p class="comment-body">{{ thread.body }}</p>
+                      <app-mention-text
+                        class="comment-body"
+                        [body]="thread.body"
+                        [mentions]="thread.mentions ?? []"
+                      />
                     }
                     <div class="comment-actions">
                       @if (canComment()) {
@@ -247,6 +254,9 @@
                     @if (replyRootId() === thread.id) {
                       <form class="reply-composer" (submit)="postReply($event, thread.id)">
                         <label [for]="'reply-' + thread.id" i18n="@@addReply">Add a reply</label>
+                        <small class="mention-hint" i18n="@@mentionHint"
+                          >Use @handle to mention a public collector.</small
+                        >
                         <textarea
                           [id]="'reply-' + thread.id"
                           rows="4"
@@ -307,6 +317,9 @@
                               <label [for]="'edit-' + reply.id" i18n="@@editReplyBody"
                                 >Edit reply</label
                               >
+                              <small class="mention-hint" i18n="@@mentionHint"
+                                >Use @handle to mention a public collector.</small
+                              >
                               <textarea
                                 [id]="'edit-' + reply.id"
                                 rows="4"
@@ -335,7 +348,11 @@
                               </div>
                             </form>
                           } @else {
-                            <p class="comment-body">{{ reply.body }}</p>
+                            <app-mention-text
+                              class="comment-body"
+                              [body]="reply.body"
+                              [mentions]="reply.mentions ?? []"
+                            />
                           }
                           @if (canManage(reply)) {
                             <div class="comment-actions">
@@ -402,6 +419,9 @@
         @if (canComment()) {
           <form class="comment-composer" (submit)="postComment($event)">
             <label for="comment-body" i18n="@@addComment">Add a comment</label>
+            <small class="mention-hint" i18n="@@mentionHint"
+              >Use @handle to mention a public collector.</small
+            >
             <textarea
               id="comment-body"
               rows="5"

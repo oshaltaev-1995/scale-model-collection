@@ -191,6 +191,7 @@ class SocialActivityType(StrEnum):
 class NotificationType(StrEnum):
     ITEM_COMMENT_CREATED = "item_comment_created"
     COMMENT_REPLY_CREATED = "comment_reply_created"
+    MENTION_CREATED = "mention_created"
 
 
 class CatalogueProvenanceOrigin(StrEnum):
@@ -1603,12 +1604,55 @@ class PublicItemComment(Base):
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class CommentMention(Base):
+    __tablename__ = "comment_mentions"
+    __table_args__ = (
+        UniqueConstraint(
+            "comment_id",
+            "mentioned_public_profile_id",
+            name="uq_comment_mentions_comment_profile",
+        ),
+        UniqueConstraint("id", "comment_id", name="uq_comment_mentions_id_comment"),
+        Index("ix_comment_mentions_comment", "comment_id"),
+        Index("ix_comment_mentions_profile", "mentioned_public_profile_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    comment_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_item_comments.id",
+            name="fk_comment_mentions_comment",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    mentioned_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_comment_mentions_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class Notification(Base):
     __tablename__ = "notifications"
     __table_args__ = (
         CheckConstraint(
-            "notification_type IN ('item_comment_created', 'comment_reply_created')",
+            "notification_type IN "
+            "('item_comment_created', 'comment_reply_created', 'mention_created')",
             name="ck_notifications_type",
+        ),
+        CheckConstraint(
+            "(notification_type = 'mention_created' AND comment_mention_id IS NOT NULL) OR "
+            "(notification_type <> 'mention_created' AND comment_mention_id IS NULL)",
+            name="ck_notifications_mention_shape",
         ),
         UniqueConstraint("idempotency_key", name="uq_notifications_idempotency_key"),
         Index(
@@ -1625,10 +1669,17 @@ class Notification(Base):
         Index("ix_notifications_actor", "actor_public_profile_id"),
         Index("ix_notifications_item", "collection_item_id"),
         Index("ix_notifications_source_comment", "source_comment_id"),
+        Index("ix_notifications_comment_mention", "comment_mention_id"),
         ForeignKeyConstraint(
             ["source_comment_id", "collection_item_id"],
             ["public_item_comments.id", "public_item_comments.collection_item_id"],
             name="fk_notifications_source_comment_item",
+            ondelete="CASCADE",
+        ),
+        ForeignKeyConstraint(
+            ["comment_mention_id", "source_comment_id"],
+            ["comment_mentions.id", "comment_mentions.comment_id"],
+            name="fk_notifications_comment_mention_source",
             ondelete="CASCADE",
         ),
     )
@@ -1658,6 +1709,7 @@ class Notification(Base):
         nullable=False,
     )
     source_comment_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    comment_mention_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     idempotency_key: Mapped[str] = mapped_column(String(200), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
@@ -1669,7 +1721,8 @@ class NotificationPreference(TimestampMixin, Base):
     __tablename__ = "notification_preferences"
     __table_args__ = (
         CheckConstraint(
-            "notification_type IN ('item_comment_created', 'comment_reply_created')",
+            "notification_type IN "
+            "('item_comment_created', 'comment_reply_created', 'mention_created')",
             name="ck_notification_preferences_type",
         ),
         UniqueConstraint(

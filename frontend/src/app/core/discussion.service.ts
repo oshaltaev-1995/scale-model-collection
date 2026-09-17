@@ -9,6 +9,10 @@ export interface CommentAuthor {
   display_name: string;
 }
 
+export interface CommentMention {
+  handle: string;
+}
+
 export interface PublicItemComment {
   kind: 'comment';
   id: string;
@@ -16,6 +20,7 @@ export interface PublicItemComment {
   body: string;
   created_at: string;
   edited_at: string | null;
+  mentions: CommentMention[];
 }
 
 export interface PublicItemRootComment extends PublicItemComment {
@@ -100,6 +105,7 @@ export class DiscussionService {
         : 'COMMENT_UNAVAILABLE';
     const messages: Record<string, string> = {
       COMMENT_BODY_INVALID: $localize`:@@commentBodyInvalid:Enter a comment of up to 2,000 characters.`,
+      COMMENT_MENTION_LIMIT_EXCEEDED: $localize`:@@commentMentionLimitExceeded:Use no more than 10 distinct mentions in one comment.`,
       COMMENT_PUBLIC_PROFILE_REQUIRED: $localize`:@@commentProfileRequiredError:Create and activate a public profile to join the discussion.`,
       DISCUSSION_REPLY_TARGET_INVALID: $localize`:@@replyTargetInvalid:This comment can no longer receive replies.`,
       PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@commentTargetUnavailable:The public item is no longer available.`,

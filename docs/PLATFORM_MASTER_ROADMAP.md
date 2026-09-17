@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.5 — Mentions. Platform Phases 4 and 5 are closed/complete; Platform
-Phase 6 is active and P6.1–P6.4 are closed.
+**Next execution package:** P6.6 — Reporting. Platform Phases 4 and 5 are closed/complete; Platform
+Phase 6 is active and P6.1–P6.5 are closed.
 
 ## Goal
 
@@ -937,9 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions, P6.2 — Discussion structure, P6.3 —
-Notifications domain and P6.4 — Notification preferences are closed. P6.5 — Mentions is the next
-execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.5 — Mentions are closed. P6.6 —
+Reporting is the next execution package.
 
 ## Goal
 
@@ -1042,11 +1041,23 @@ PublicProfile and exposes no email/push, mention, mute, frequency or future-even
 
 ## P6.5 — Mentions
 
+Status: **CLOSED**.
+
 If mentions are implemented:
 
 - validate target users;
 - avoid notification spam;
 - handle renamed/deleted accounts safely.
+
+Implemented only in public-Item roots/replies. A bounded parser reuses canonical PublicProfile
+handles, resolves only currently active public identities and stores one durable relation per
+Comment/Profile without changing the plain-text body. Unknown/inactive tokens remain non-disclosing
+text; edits retain/remove/reactivate relations without repeat notification spam. The new
+`mention_created` in-app type and default-enabled preference use preference-aware precedence so an
+ordinary comment/reply notification and explicit Mention do not duplicate for the same recipient
+and source event. Rendering uses text nodes plus safe active-profile links; deletion/lifecycle
+withdrawal exposes no stale identity. No directory/autocomplete, SocialActivity, email/worker,
+reporting or moderation was added. See `PLATFORM_P6_5_MENTIONS.md`.
 
 ## P6.6 — Reporting
 

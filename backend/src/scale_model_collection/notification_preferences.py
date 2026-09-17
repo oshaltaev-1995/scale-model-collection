@@ -18,6 +18,7 @@ from scale_model_collection.security import utcnow
 PREFERENCE_CAPABLE_TYPES: tuple[NotificationType, ...] = (
     NotificationType.ITEM_COMMENT_CREATED,
     NotificationType.COMMENT_REPLY_CREATED,
+    NotificationType.MENTION_CREATED,
 )
 
 
@@ -25,6 +26,7 @@ PREFERENCE_CAPABLE_TYPES: tuple[NotificationType, ...] = (
 class NotificationPreferenceSettings:
     item_comment_created: bool
     comment_reply_created: bool
+    mention_created: bool
 
 
 def _supported(notification_type: NotificationType) -> None:
@@ -69,6 +71,7 @@ async def get_notification_preferences(
     return NotificationPreferenceSettings(
         item_comment_created=explicit.get(NotificationType.ITEM_COMMENT_CREATED.value, True),
         comment_reply_created=explicit.get(NotificationType.COMMENT_REPLY_CREATED.value, True),
+        mention_created=explicit.get(NotificationType.MENTION_CREATED.value, True),
     )
 
 

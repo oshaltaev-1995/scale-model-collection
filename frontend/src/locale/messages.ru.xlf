@@ -1832,6 +1832,11 @@
       <trans-unit id="notificationPreferenceItemCommentsHelp" datatype="html"><source> Receive an in-app notification when someone comments on one of your public items. </source><target state="final">Получать уведомление в приложении, когда кто-то комментирует вашу публичную модель.</target></trans-unit>
       <trans-unit id="notificationPreferenceReplies" datatype="html"><source>Replies to my comments</source><target state="final">Ответы на мои комментарии</target></trans-unit>
       <trans-unit id="notificationPreferenceRepliesHelp" datatype="html"><source> Receive an in-app notification when someone replies to one of your comments. </source><target state="final">Получать уведомление в приложении, когда кто-то отвечает на ваш комментарий.</target></trans-unit>
+      <trans-unit id="notificationPreferenceMentions" datatype="html"><source>Mentions</source><target state="final">Упоминания</target></trans-unit>
+      <trans-unit id="notificationPreferenceMentionsHelp" datatype="html"><source> Receive an in-app notification when someone mentions your public profile in a discussion. </source><target state="final">Получать уведомление в приложении, когда кто-то упоминает ваш публичный профиль в обсуждении.</target></trans-unit>
+      <trans-unit id="notificationMention" datatype="html"><source>New mention from</source><target state="final">Новое упоминание от</target></trans-unit>
+      <trans-unit id="mentionHint" datatype="html"><source>Use @handle to mention a public collector.</source><target state="final">Используйте @имя-профиля, чтобы упомянуть публичного коллекционера.</target></trans-unit>
+      <trans-unit id="commentMentionLimitExceeded" datatype="html"><source>Use no more than 10 distinct mentions in one comment.</source><target state="final">Используйте не более 10 разных упоминаний в одном комментарии.</target></trans-unit>
       <trans-unit id="notificationPreferencesSaved" datatype="html"><source>Notification settings saved.</source><target state="final">Настройки уведомлений сохранены.</target></trans-unit>
       <trans-unit id="notificationSettingsLink" datatype="html"><source>Notification settings</source><target state="final">Настройки уведомлений</target></trans-unit>
     </body>

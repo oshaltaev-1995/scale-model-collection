@@ -56,6 +56,7 @@ describe('PublicItemPage', () => {
                     body: '<script>alert("x")</script> & plain text',
                     created_at: '2026-09-24T10:00:00Z',
                     edited_at: null,
+                    mentions: [],
                     replies: [],
                     reply_count: 0,
                     has_more_replies: false,
@@ -290,6 +291,7 @@ describe('PublicItemPage', () => {
                 body: 'First page',
                 created_at: '2026-09-24T09:00:00Z',
                 edited_at: null,
+                mentions: [],
                 replies: [],
                 reply_count: 0,
                 has_more_replies: false,
@@ -538,6 +540,7 @@ function normalComment(id: string, handle: string, body: string) {
     body,
     created_at: '2026-09-25T10:00:00Z',
     edited_at: null,
+    mentions: [],
   };
 }
 

@@ -32,7 +32,7 @@ class NotificationSourceResponse(BaseModel):
 class AvailableNotificationResponse(BaseModel):
     kind: Literal["notification"] = "notification"
     id: UUID
-    notification_type: Literal["item_comment_created", "comment_reply_created"]
+    notification_type: Literal["item_comment_created", "comment_reply_created", "mention_created"]
     actor: NotificationActorResponse
     source: NotificationSourceResponse
     created_at: datetime

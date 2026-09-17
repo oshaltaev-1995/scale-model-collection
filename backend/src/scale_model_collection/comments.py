@@ -12,6 +12,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.mentions import (
+    active_mentions_for_comments,
+    parse_mention_handles,
+    reconcile_comment_mentions,
+)
 from scale_model_collection.models import (
     CollectionItem,
     PublicItemComment,
@@ -23,6 +28,7 @@ from scale_model_collection.models import (
 from scale_model_collection.notifications import (
     emit_comment_reply_created,
     emit_item_comment_created,
+    emit_mentions_created,
 )
 from scale_model_collection.privacy import item_visibility
 from scale_model_collection.saved_content import SavedTargetUnavailableError, resolve_public_item
@@ -56,6 +62,7 @@ class CommentUnavailableError(ValueError):
 class CommentEntry:
     comment: PublicItemComment
     author: PublicProfile
+    mentions: tuple[PublicProfile, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -92,6 +99,24 @@ def clean_comment_body(value: str) -> str:
     ):
         raise CommentValidationError
     return cleaned
+
+
+def _validate_mention_bound(body: str) -> None:
+    parse_mention_handles(body)
+
+
+async def _with_active_mentions(
+    session: AsyncSession,
+    entries: list[CommentEntry],
+) -> list[CommentEntry]:
+    mentions = await active_mentions_for_comments(
+        session,
+        [entry.comment.id for entry in entries],
+    )
+    return [
+        CommentEntry(entry.comment, entry.author, mentions.get(entry.comment.id, ()))
+        for entry in entries
+    ]
 
 
 async def _public_item(session: AsyncSession, *, handle: str, item_id: UUID) -> UUID:
@@ -227,6 +252,14 @@ async def _reply_summaries(
         if comment.parent_comment_id is None:
             raise RuntimeError("reply preview lost its root reference")
         previews.setdefault(comment.parent_comment_id, []).append(CommentEntry(comment, author))
+    preview_entries = [entry for entries in previews.values() for entry in entries]
+    enriched = {
+        entry.comment.id: entry for entry in await _with_active_mentions(session, preview_entries)
+    }
+    previews = {
+        root_id: [enriched[entry.comment.id] for entry in entries]
+        for root_id, entries in previews.items()
+    }
     return counts, previews
 
 
@@ -278,6 +311,7 @@ async def list_comments(
     ).all()
     root_ids = [row[0].id for row in rows]
     reply_counts, previews = await _reply_summaries(session, root_ids)
+    root_mentions = await active_mentions_for_comments(session, root_ids)
     entries: list[RootThreadEntry] = []
     for comment, author, author_user in rows:
         normal = (
@@ -291,7 +325,11 @@ async def list_comments(
         entries.append(
             RootThreadEntry(
                 root_id=comment.id,
-                root=CommentEntry(comment, author) if normal else None,
+                root=(
+                    CommentEntry(comment, author, root_mentions.get(comment.id, ()))
+                    if normal
+                    else None
+                ),
                 replies=previews.get(comment.id, []),
                 reply_count=reply_counts.get(comment.id, 0),
             )
@@ -361,7 +399,8 @@ async def list_replies(
             .limit(page_size)
         )
     ).all()
-    return ReplyPage([CommentEntry(row[0], row[1]) for row in rows], total)
+    entries = [CommentEntry(row[0], row[1]) for row in rows]
+    return ReplyPage(await _with_active_mentions(session, entries), total)
 
 
 async def create_comment(
@@ -373,6 +412,7 @@ async def create_comment(
     body: str,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
+    _validate_mention_bound(cleaned)
     target_id = await _public_item(session, handle=handle, item_id=item_id)
     author = await _active_author(session, author_user_id)
     comment = PublicItemComment(
@@ -382,8 +422,18 @@ async def create_comment(
     )
     session.add(comment)
     await session.flush()
-    await emit_item_comment_created(session, actor=author, source_comment=comment)
-    return CommentEntry(comment=comment, author=author)
+    mentions, new_mentions = await reconcile_comment_mentions(
+        session,
+        comment=comment,
+        body=cleaned,
+    )
+    await emit_item_comment_created(
+        session,
+        actor=author,
+        source_comment=comment,
+        mentions=new_mentions,
+    )
+    return CommentEntry(comment=comment, author=author, mentions=mentions)
 
 
 async def create_reply(
@@ -394,6 +444,7 @@ async def create_reply(
     body: str,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
+    _validate_mention_bound(cleaned)
     root = await session.scalar(
         select(PublicItemComment).where(PublicItemComment.id == root_id).with_for_update()
     )
@@ -426,13 +477,19 @@ async def create_reply(
     )
     session.add(reply)
     await session.flush()
+    mentions, new_mentions = await reconcile_comment_mentions(
+        session,
+        comment=reply,
+        body=cleaned,
+    )
     await emit_comment_reply_created(
         session,
         recipient_user_id=root_author_row[1].id,
         actor=author,
         source_comment=reply,
+        mentions=new_mentions,
     )
-    return CommentEntry(reply, author)
+    return CommentEntry(reply, author, mentions)
 
 
 async def edit_own_comment(
@@ -443,6 +500,7 @@ async def edit_own_comment(
     body: str,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
+    _validate_mention_bound(cleaned)
     row = (
         await session.execute(
             select(PublicItemComment, PublicProfile)
@@ -465,8 +523,19 @@ async def edit_own_comment(
     await _ensure_comment_target_public(session, comment)
     comment.body = cleaned
     comment.edited_at = utcnow()
+    mentions, new_mentions = await reconcile_comment_mentions(
+        session,
+        comment=comment,
+        body=cleaned,
+    )
+    await emit_mentions_created(
+        session,
+        actor=author,
+        source_comment=comment,
+        mentions=new_mentions,
+    )
     await session.flush()
-    return CommentEntry(comment, author)
+    return CommentEntry(comment, author, mentions)
 
 
 async def delete_own_comment(

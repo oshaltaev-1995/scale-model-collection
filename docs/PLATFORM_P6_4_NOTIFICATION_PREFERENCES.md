@@ -24,10 +24,13 @@ would misrepresent the product.
 
 `NotificationPreference` belongs to `User`, never `PublicProfile`. It stores only one allowlisted
 notification type and an enabled boolean, with a unique `(user_id, notification_type)` constraint.
-The preference-capable types are exactly:
+At P6.4 closure, the preference-capable types were exactly:
 
 - `item_comment_created` — comments on the User's public Items;
 - `comment_reply_created` — replies to the User's root comments.
+
+P6.5 later added the real `mention_created` type to the same allowlist and absent-row default
+semantics; it added no unrelated placeholder toggle or delivery-channel setting.
 
 Absence of a row means enabled. Reading preferences materializes no rows, so all existing Users get
 sensible enabled defaults with no backfill. Explicit rows are created only after an owner changes a

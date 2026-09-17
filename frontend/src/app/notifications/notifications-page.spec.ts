@@ -62,6 +62,31 @@ describe('NotificationsPage', () => {
     ).toContain('Notification settings');
   });
 
+  it('renders a mention notification without comment-body content', async () => {
+    const { fixture } = await render({
+      notifications: [
+        {
+          kind: 'notification',
+          id: 'mention-1',
+          notification_type: 'mention_created',
+          actor: { handle: 'mention-author', display_name: 'Mention Author' },
+          source: { item_name: 'Public model', route: '/u/owner/items/item-1' },
+          created_at: '2026-09-28T10:00:00Z',
+          read_at: null,
+          is_read: false,
+        },
+      ],
+      page: 1,
+      page_size: 20,
+      total: 1,
+    });
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('New mention from');
+    expect(text).toContain('Mention Author');
+    expect(text).not.toContain('@owner');
+    expect(text).not.toContain('comment body');
+  });
+
   it('applies authoritative mark-read and mark-all results without polling', async () => {
     const pending = new Subject<{
       notification_id: string;

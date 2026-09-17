@@ -51,8 +51,10 @@
               <p>
                 @if (entry.notification_type === 'item_comment_created') {
                   <span i18n="@@notificationItemComment">New comment on your item from</span>
-                } @else {
+                } @else if (entry.notification_type === 'comment_reply_created') {
                   <span i18n="@@notificationCommentReply">New reply to your comment from</span>
+                } @else {
+                  <span i18n="@@notificationMention">New mention from</span>
                 }
                 <a [routerLink]="['/u', entry.actor.handle]">{{ entry.actor.display_name }}</a>
               </p>

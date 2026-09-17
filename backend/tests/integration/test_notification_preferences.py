@@ -35,6 +35,7 @@ async def test_defaults_require_only_an_authenticated_user_and_create_no_rows(
     assert response.json() == {
         "item_comment_created": True,
         "comment_reply_created": True,
+        "mention_created": True,
     }
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(NotificationPreference)) == 0
@@ -45,7 +46,7 @@ async def test_defaults_require_only_an_authenticated_user_and_create_no_rows(
     )
     assert missing_csrf.status_code == 403
     invalid_type = await client.put(
-        f"{PREFERENCES}/mention_created",
+        f"{PREFERENCES}/follow_created",
         headers=headers,
         json={"enabled": False},
     )
@@ -85,6 +86,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
     assert disabled_comments.json() == {
         "item_comment_created": False,
         "comment_reply_created": True,
+        "mention_created": True,
     }
     repeated = await client.put(
         f"{PREFERENCES}/item_comment_created",
@@ -100,6 +102,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
     assert disabled_both.json() == {
         "item_comment_created": False,
         "comment_reply_created": False,
+        "mention_created": True,
     }
 
     async with database.sessions() as session:
@@ -115,6 +118,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
     assert (await client.get(PREFERENCES)).json() == {
         "item_comment_created": True,
         "comment_reply_created": True,
+        "mention_created": True,
     }
     enabled_comments = await client.put(
         f"{PREFERENCES}/item_comment_created",

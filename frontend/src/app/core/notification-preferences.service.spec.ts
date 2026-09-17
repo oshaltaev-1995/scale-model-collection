@@ -30,14 +30,22 @@ describe('NotificationPreferencesService', () => {
     service.get().subscribe((result) => expect(result.item_comment_created).toBe(true));
     const get = http.expectOne('/api/v1/notification-preferences');
     expect(get.request.method).toBe('GET');
-    get.flush({ item_comment_created: true, comment_reply_created: true });
+    get.flush({ item_comment_created: true, comment_reply_created: true, mention_created: true });
 
     service.update('comment_reply_created', false).subscribe((result) => {
-      expect(result).toEqual({ item_comment_created: true, comment_reply_created: false });
+      expect(result).toEqual({
+        item_comment_created: true,
+        comment_reply_created: false,
+        mention_created: true,
+      });
     });
     const update = http.expectOne('/api/v1/notification-preferences/comment_reply_created');
     expect(update.request.method).toBe('PUT');
     expect(update.request.body).toEqual({ enabled: false });
-    update.flush({ item_comment_created: true, comment_reply_created: false });
+    update.flush({
+      item_comment_created: true,
+      comment_reply_created: false,
+      mention_created: true,
+    });
   });
 });

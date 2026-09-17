@@ -1051,6 +1051,12 @@ Lock the immutable approved operation, verify it is not already applied, create 
     appends a new idempotent Activity and never makes a retired event eligible again.
 44. Activity existence grants no access: current eligibility re-evaluates actor account/profile and
     subject public/archive/delete state, while private actions, Follow and ShareLink emit nothing.
+45. Follow, Activity, Feed membership, Like and Saved state are never access-control evidence.
+    Every social projection re-evaluates current effective Follow and/or Phase 4 public eligibility;
+    privacy withdrawal hides Feed/reaction data and leaves an unavailable Saved row detail-free.
+46. A retired publication Activity is permanently ineligible. Re-publication creates a distinct
+    Activity and cannot inherit the earlier epoch's Likes, while a canonical Saved relationship may
+    become available again only through the target's current Phase 4 public eligibility.
 
 ## 24. Platform P4.2 visibility
 
@@ -1163,3 +1169,7 @@ Activity-scoped Like edge. Deferred
 avatar, public Wishlist, audience and advanced sharing work does not alter current privacy
 invariants. P5.5 adds private canonical-resource bookmarks without changing those domains. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.
+
+P5.6 adds no entity. It closes the integrated social privacy-enforcement boundary by verifying that
+current Follow, actor, subject and lifecycle eligibility is applied before Feed projection and
+before Like/Saved enrichment. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.

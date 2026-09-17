@@ -628,6 +628,20 @@ viewer-independent and share-token routes never participate. Angular `/saved` is
 separate from Wishlist, Feed, Following and Privacy. See
 `PLATFORM_P5_5_SAVED_PUBLIC_CONTENT.md`.
 
+## 18.14 Integrated social privacy boundary (Platform P5.6)
+
+P5.6 adds no persistence or endpoint. Feed composition first obtains P5.1 effective target profiles,
+then P5.2 effective Activities, and only then batch-enriches that authorized page with P5.4 Like and
+P5.5 Saved state. Neither enrichment can add a candidate Activity or authorize its subject.
+
+Every cursor page repeats the effective-policy query. Unfollow, actor profile/account suppression,
+subject privacy withdrawal, archive and delete therefore affect the next request without fan-out or
+cache invalidation. Public-to-private transitions retire the current Activity epoch; re-publication
+creates a new epoch whose Like state is independent. Saved targets resolve live through P4 policy and
+use a detail-free unavailable projection while suppressed. Angular keeps Feed/Saved data only in
+component memory and now refetches Feed immediately when a Save mutation reports a stale unavailable
+target. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

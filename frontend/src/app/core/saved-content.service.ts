@@ -105,4 +105,10 @@ export class SavedContentService {
     }
     return $localize`:@@savedActionError:Saved content could not be updated. Try again.`;
   }
+
+  targetUnavailable(error: unknown): boolean {
+    return (
+      error instanceof HttpErrorResponse && error.error?.detail?.code === 'SAVED_TARGET_UNAVAILABLE'
+    );
+  }
 }

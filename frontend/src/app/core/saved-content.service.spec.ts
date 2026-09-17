@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
@@ -55,5 +55,14 @@ describe('SavedContentService', () => {
     const state = http.expectOne('/api/v1/saved/items/collector/item-id/state');
     expect(state.request.method).toBe('GET');
     state.flush({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' });
+  });
+
+  it('recognizes the neutral unavailable response used to evict stale social content', () => {
+    const unavailable = new HttpErrorResponse({
+      status: 404,
+      error: { detail: { code: 'SAVED_TARGET_UNAVAILABLE' } },
+    });
+    expect(service.targetUnavailable(unavailable)).toBe(true);
+    expect(service.targetUnavailable(new Error('offline'))).toBe(false);
   });
 });

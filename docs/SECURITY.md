@@ -594,6 +594,28 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Save/unsave changes no Wishlist, Like, Follow, Activity, visibility or Feed ordering and emits no
   notification, email, job, ranking or recommendation signal.
 
+## 17.14 Integrated Feed privacy enforcement (Platform P5.6)
+
+- Social state is never an ACL. Feed is the intersection of effective follows and effective
+  Activities; Like mutation reuses that same intersection; Saved creation independently requires
+  current canonical P4 public eligibility.
+- Each request and cursor continuation rechecks actor account/profile state plus subject
+  visibility/archive/delete state. Like and Saved batch enrichment occurs only after Feed candidate
+  authorization and cannot widen the result set.
+- Public-to-private retirement is transactional with visibility reduction. Re-publication creates a
+  distinct Activity, and old Likes remain isolated on the permanently retired epoch. A canonical
+  Saved relation may become available again only if the target independently passes current policy.
+- Unavailable Saved rows contain only the owner-authorized relationship ID, target kind and saved
+  timestamp. Feed, Like and Saved DTOs contain no private Media, money, seller/source, notes, Tags,
+  custom characteristics, ShareLink credentials, account identity or reactor/saver graph.
+- Direct Activity/target/relationship identifiers, malformed cursors, non-followed actors and
+  foreign Saved rows fail closed. Unsafe Follow, Like and Saved operations retain authenticated
+  session, exact-origin and session-bound CSRF enforcement.
+- Client Feed/Saved state is not durably persisted. A neutral unavailable Save response now triggers
+  an authoritative Feed refetch so a stale card is removed immediately.
+- P5.6 closes with zero unresolved Critical and zero unresolved High social privacy/security finding.
+  See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

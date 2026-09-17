@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Subject, of, throwError } from 'rxjs';
@@ -169,6 +170,44 @@ describe('FeedPage', () => {
     const alert = (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]');
     expect(alert?.textContent).toContain('Your Like could not be updated');
   });
+
+  it('refreshes the Feed when Save reports that a stale target is unavailable', async () => {
+    const initial = {
+      items: [activity('stale-save', 'item_published', 'item', 'Withdrawn item', '/u/a/items/x')],
+      next_cursor: null,
+    };
+    const service = serviceStub(initial);
+    const saved = {
+      saveCollection: vi.fn(),
+      saveItem: vi.fn(() =>
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 404,
+              error: { detail: { code: 'SAVED_TARGET_UNAVAILABLE' } },
+            }),
+        ),
+      ),
+      remove: vi.fn(() => of(undefined)),
+      errorMessage: vi.fn(() => 'This content is no longer available.'),
+      targetUnavailable: vi.fn(() => true),
+    };
+    service.list
+      .mockReset()
+      .mockReturnValueOnce(of(initial))
+      .mockReturnValueOnce(of({ items: [], next_cursor: null }));
+    const fixture = await configuredFixture(service, saved);
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.save-toggle',
+    );
+    button?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(saved.targetUnavailable).toHaveBeenCalled();
+    expect(service.list).toHaveBeenCalledTimes(2);
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Withdrawn item');
+  });
 });
 
 function activity(
@@ -256,23 +295,26 @@ function serviceStub(result: FeedResponse) {
 
 async function configuredFixture(
   service: ReturnType<typeof serviceStub>,
+  savedService: {
+    saveCollection: ReturnType<typeof vi.fn>;
+    saveItem: ReturnType<typeof vi.fn>;
+    remove: ReturnType<typeof vi.fn>;
+    errorMessage: ReturnType<typeof vi.fn>;
+    targetUnavailable: ReturnType<typeof vi.fn>;
+  } = {
+    saveCollection: vi.fn(),
+    saveItem: vi.fn(() => of({ saved_id: 'saved-1', target_kind: 'item', viewer_saved: true })),
+    remove: vi.fn(() => of(undefined)),
+    errorMessage: vi.fn(() => 'Saved unavailable'),
+    targetUnavailable: vi.fn(() => false),
+  },
 ): Promise<ComponentFixture<FeedPage>> {
   await TestBed.configureTestingModule({
     imports: [FeedPage],
     providers: [
       provideRouter([]),
       { provide: FeedService, useValue: service },
-      {
-        provide: SavedContentService,
-        useValue: {
-          saveCollection: vi.fn(),
-          saveItem: vi.fn(() =>
-            of({ saved_id: 'saved-1', target_kind: 'item', viewer_saved: true }),
-          ),
-          remove: vi.fn(() => of(undefined)),
-          errorMessage: vi.fn(() => 'Saved unavailable'),
-        },
-      },
+      { provide: SavedContentService, useValue: savedService },
     ],
   }).compileComponents();
   const fixture = TestBed.createComponent(FeedPage);

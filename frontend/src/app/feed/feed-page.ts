@@ -121,6 +121,7 @@ export class FeedPage implements OnInit {
       error: (reason: unknown) => {
         this.savedError.set(this.saved.errorMessage(reason));
         this.finishSave(item.activity_id);
+        if (this.saved.targetUnavailable(reason)) this.loadInitial();
       },
     });
   }

@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.6 — Feed privacy enforcement. Platform Phase 4 is closed/complete;
-Platform Phase 5 is active after P5.5 closure.
+**Next execution package:** P5.7 — Social exit criteria. Platform Phase 4 is closed/complete;
+Platform Phase 5 is active after P5.6 closure.
 
 ## Goal
 
@@ -785,9 +785,8 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model through P5.5 Saved/bookmarked public content are closed.
-P5.6 Feed privacy enforcement is the next execution package; later Phase 5 packages
-have not started.
+**Status:** **ACTIVE**. P5.1 Follow model through P5.6 Feed privacy enforcement are closed.
+P5.7 Social exit criteria is the next execution package and has not started.
 
 ## Goal
 
@@ -896,11 +895,21 @@ re-publication restore the same canonical bookmark. Wishlist and Like remain ind
 
 ## P5.6 — Feed privacy enforcement
 
+Status: **CLOSED**.
+
 Every activity entry must derive from content that is actually visible to the viewer.
 
 Visibility changes must propagate correctly.
 
 If content becomes private, corresponding feed access must disappear.
+
+The integrated Follow → Activity → Feed → Like → Saved audit confirms that every social projection
+re-evaluates current Phase 4 visibility and lifecycle. Privacy withdrawal, actor suppression,
+unfollow and page-cursor continuation fail closed; retired publication epochs and their Likes do not
+resurface, while canonical Saved relationships become detail-free unavailable placeholders. One
+narrow client defect was fixed so a neutral unavailable Save response immediately evicts the stale
+Feed card through an authoritative refetch. No new persistence, Activity type, social feature or
+public endpoint was added. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
 
 ## P5.7 — Social exit criteria
 

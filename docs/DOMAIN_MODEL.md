@@ -1272,3 +1272,18 @@ relationships. Permanent erasure nulls the corresponding identity/target referen
 destroying the Report; the private evidence and creation time remain for the later P6.8 moderation
 workflow. There is no report status/action taxonomy, queue, reader API, author notification,
 automatic content action, withdrawal or public count in P6.6. See `PLATFORM_P6_6_REPORTING.md`.
+
+## 40. Platform P6.7 community moderation capability
+
+Community moderation is one narrow private capability on `User`: `is_community_moderator`. It is
+independent from `is_catalogue_reviewer`, requires no `PublicProfile`, defaults to false for every
+existing/new account and introduces no generic Role/Permission graph. The stored flag is effective
+only while the User remains active and not deleted; disable suppresses it without rewriting the
+assignment, reactivation restores it, revocation sets it false and permanent User erasure removes
+it with the account row.
+
+The capability is authorization metadata only. It is absent from public identity/social DTOs and
+does not authorize private Items, Media, ShareLinks, another User's private state, foreign Comment
+mutation or Report evidence. P6.7 provides a reusable server-side requirement and a self-only
+effective-capability projection, but no role-management API, moderator directory, queue or content
+action. See `PLATFORM_P6_7_MODERATION_ROLES.md`.

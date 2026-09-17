@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.7 — Moderation roles. Platform Phases 4 and 5 are closed/complete;
-Platform Phase 6 is active and P6.1–P6.6 are closed.
+**Next execution package:** P6.8 — Moderation queue. Platform Phases 4 and 5 are closed/complete;
+Platform Phase 6 is active and P6.1–P6.7 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.6 — Reporting are closed. P6.7 —
-Moderation roles is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.7 — Moderation roles are closed.
+P6.8 — Moderation queue is the next execution package.
 
 ## Goal
 
@@ -1086,6 +1086,8 @@ profiles, Items, Catalogue and other roadmap targets remain deliberate later ext
 
 ## P6.7 — Moderation roles
 
+Status: **CLOSED**.
+
 Define narrow moderation permissions.
 
 Possible roles:
@@ -1097,6 +1099,15 @@ Possible roles:
 Keep moderation powers explicit and auditable.
 
 Do not grant broad database-like access through the UI.
+
+Implemented as one private, default-false `User.is_community_moderator` capability, separate from
+PublicProfile identity and the Catalogue reviewer capability. Effective moderation requires the
+stored flag plus the existing live active-account gate; profile state is irrelevant. A reusable
+server dependency and authenticated self-only capability endpoint prepare P6.8 without adding a
+queue, Report reader, content action, navigation or public role signal. There is no self-service or
+in-app assignment surface; trusted operator provisioning/revocation remains an explicitly
+documented boundary until approved administration infrastructure exists. See
+`PLATFORM_P6_7_MODERATION_ROLES.md`.
 
 ## P6.8 — Moderation queue
 

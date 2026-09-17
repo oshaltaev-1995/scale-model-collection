@@ -753,6 +753,21 @@ Notification, email, Activity or abuse classifier. Angular merges this private s
 and exposes an accessible EN/RU form to authenticated accounts, including those without a
 PublicProfile. See `PLATFORM_P6_6_REPORTING.md`.
 
+## 18.21 Community moderation authorization boundary (Platform P6.7)
+
+The additive `users.is_community_moderator` flag follows the repository's existing narrow
+capability pattern while remaining fully independent from `is_catalogue_reviewer`. One policy
+derives effective authority from the stored flag plus current active/non-deleted account state;
+PublicProfile presence or lifecycle never participates. The reusable authenticated dependency is
+the only authorization boundary future P6.8 community-moderation endpoints may consume.
+
+`GET /api/v1/moderation/capabilities` projects one boolean for the session User only. P6.7 exposes
+no arbitrary-User lookup, assignment mutation, moderator directory/navigation, Report reader,
+queue, content action or private-resource bypass. Provisioning remains a controlled operator
+database change until a separately approved administration surface exists. No generic RBAC graph,
+frontend feature or public moderator identity was introduced. See
+`PLATFORM_P6_7_MODERATION_ROLES.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

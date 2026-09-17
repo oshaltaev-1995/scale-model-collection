@@ -688,8 +688,8 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   opt-out never changes discussion authorization or success. Self-suppression and enabled-event
   rollback/idempotency remain intact.
 - Preferences are prospective only. Inbox/history/read/unread projection does not consult them,
-  and re-enable never fabricates missed events. DTOs expose only two known booleans—no email,
-  identity, source, counts or history.
+  and re-enable never fabricates missed events. DTOs expose only current allowlisted booleans—no
+  email, identity, source, counts or history.
 - Updates create no Notification, SocialActivity, email or job. No delivery, mute, frequency or
   moderation preference exists. See `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md` and
   `PLATFORM_P6_5_MENTIONS.md`.
@@ -741,6 +741,26 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   send email, enqueue work or change Follow, Activity, Feed, Like, Saved, Notification,
   NotificationPreference or Mention. P6.7–P6.9 own roles, queue/actions and broader abuse controls.
   See `PLATFORM_P6_6_REPORTING.md`.
+
+## 17.21 Community moderation capability security (Platform P6.7)
+
+- Community moderation is a private default-false User capability, not a PublicProfile field,
+  public badge, Catalogue-reviewer implication, client role token or generic RBAC assignment.
+- Authentication reloads the current User on every request. Effective authority requires both the
+  stored capability and an active/non-deleted account, so disable/revocation takes effect on the
+  next request while profile deactivation has no effect.
+- The self endpoint returns only `can_moderate_community` for the session User. There is no
+  arbitrary-User lookup, moderator list or self-service grant/revoke mutation.
+- The reusable server dependency returns forbidden for authenticated ordinary Users and does not
+  confer access by itself. Existing owner predicates, public policy and bearer-token boundaries
+  remain authoritative for Comments, Items, Media, ShareLinks, Notifications and other private
+  state.
+- A moderator still cannot edit/delete another author's Comment or read P6.6 Report evidence. No
+  queue, moderation action, sanction, Notification, email/job, Activity or Feed event exists in
+  P6.7. P6.8 must explicitly authorize and safely project its own queue/actions.
+- Trusted operator provisioning is outside public HTTP and must use controlled change records;
+  P6.7 creates no fabricated application AuditEvent for an action the application cannot perform.
+  See `PLATFORM_P6_7_MODERATION_ROLES.md`.
 
 ## 18. Release Gates
 

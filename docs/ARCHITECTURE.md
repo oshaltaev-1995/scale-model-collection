@@ -651,8 +651,25 @@ Activity-scoped Like and private canonical Saved relationships as one system.
 The architecture remains a modular monolith with no FeedEntry/fan-out store, message broker,
 recommendation/ranking subsystem or public social graph. Phase 4 effective visibility and lifecycle
 remain the only content authority; Feed and interaction enrichment cannot widen access. Phase 6
-discussion, notification, reporting, blocking and moderation domains remain unstarted. See
+discussion, notification, reporting, blocking and moderation domains were not started by P5.7. See
 `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
+
+## 18.16 Public Item discussion boundary (Platform P6.1)
+
+The additive `public_item_comments` table stores one flat plain-text comment against a canonical
+`CollectionItem` and an author `PublicProfile`. A narrow service owns live P4 public-target
+resolution, active public-author validation, bounded chronological listing and author-only soft
+deletion. It is not a generic polymorphic discussion engine.
+
+Anonymous GET and authenticated POST share the canonical public Item route identity. DELETE derives
+the author User from the session. Listing joins author profiles/accounts in one bounded query and
+filters inactive identities; Item/profile/account/privacy lifecycle is resolved on every request.
+The Angular public Item page uses safe interpolation and component memory only. ShareLink and owner
+private Item pages do not embed discussion.
+
+The component adds no parent/reply tree, edit history, notification, Activity, reaction, mention,
+report, moderation or abuse subsystem. P6.2 and later packages own those boundaries. See
+`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
 
 ## 19. Current and Open Decisions
 

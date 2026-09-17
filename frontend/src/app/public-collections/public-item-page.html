@@ -135,5 +135,122 @@
         }
       </div>
     </article>
+    <section class="discussion ui-surface" aria-labelledby="discussion-heading">
+      <div class="discussion-heading">
+        <div>
+          <p class="eyebrow ui-eyebrow" i18n="@@publicDiscussionLabel">Public discussion</p>
+          <h2 id="discussion-heading" i18n="@@discussionHeading">Discussion</h2>
+        </div>
+        @if (!commentsLoading() && !commentsError()) {
+          <p class="comment-count">
+            <span i18n="@@commentsLabel">Comments</span>: {{ commentsTotal() }}
+          </p>
+        }
+      </div>
+
+      @if (commentsLoading()) {
+        <p role="status" i18n="@@commentsLoading">Loading comments…</p>
+      } @else if (commentsError()) {
+        <div class="discussion-state error" role="alert">
+          <p>{{ commentsError() }}</p>
+          <button type="button" class="secondary-action" (click)="retryComments()" i18n="@@retry">
+            Retry
+          </button>
+        </div>
+      } @else {
+        @if (comments().length === 0) {
+          <p class="discussion-state" i18n="@@commentsEmpty">No comments yet.</p>
+        } @else {
+          <ol class="comment-list">
+            @for (comment of comments(); track comment.id) {
+              <li class="comment-card">
+                <header>
+                  <a [routerLink]="['/u', comment.author.handle]">
+                    {{ comment.author.display_name }}
+                  </a>
+                  <span class="comment-handle">@{{ comment.author.handle }}</span>
+                  <time [attr.datetime]="comment.created_at">
+                    {{ comment.created_at | date: 'medium' }}
+                  </time>
+                </header>
+                <p class="comment-body">{{ comment.body }}</p>
+                @if (canDelete(comment)) {
+                  <button
+                    type="button"
+                    class="comment-delete"
+                    [disabled]="deletingCommentId() !== null"
+                    (click)="deleteComment(comment)"
+                    i18n="@@deleteComment"
+                  >
+                    Delete comment
+                  </button>
+                }
+              </li>
+            }
+          </ol>
+        }
+
+        @if (hasMoreComments()) {
+          <button
+            type="button"
+            class="secondary-action load-more"
+            [disabled]="commentsLoadingMore()"
+            (click)="loadMoreComments()"
+          >
+            @if (commentsLoadingMore()) {
+              <span i18n="@@commentsLoadingMore">Loading…</span>
+            } @else {
+              <span i18n="@@loadMore">Load more</span>
+            }
+          </button>
+        }
+        @if (commentsPageError()) {
+          <p class="error" role="alert">{{ commentsPageError() }}</p>
+        }
+      }
+
+      @if (profileStateReady()) {
+        @if (canComment()) {
+          <form class="comment-composer" (submit)="postComment($event)">
+            <label for="comment-body" i18n="@@addComment">Add a comment</label>
+            <textarea
+              id="comment-body"
+              rows="5"
+              maxlength="2000"
+              [value]="commentBody()"
+              [disabled]="commentPending()"
+              (input)="updateCommentBody($event)"
+            ></textarea>
+            <div class="composer-footer">
+              <span class="character-count">{{ commentBody().length }}/2000</span>
+              <button
+                type="submit"
+                [disabled]="commentPending() || !commentBody().trim()"
+                i18n="@@postComment"
+              >
+                Post comment
+              </button>
+            </div>
+          </form>
+        } @else if (viewerAuthenticated()) {
+          <p class="discussion-prompt">
+            <span i18n="@@commentProfileRequired"
+              >Create and activate a public profile to join the discussion.</span
+            >
+            <a routerLink="/profile" i18n="@@managePublicProfile">Manage public profile</a>
+          </p>
+        } @else {
+          <p class="discussion-prompt">
+            <a routerLink="/login" i18n="@@signInToComment">Sign in to comment</a>
+          </p>
+        }
+      }
+      @if (commentMessage()) {
+        <p class="comment-status" role="status">{{ commentMessage() }}</p>
+      }
+      @if (commentError()) {
+        <p class="error" role="alert">{{ commentError() }}</p>
+      }
+    </section>
   }
 </main>

@@ -1,0 +1,64 @@
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { API_BASE_URL } from './api-base-url';
+
+export interface CommentAuthor {
+  handle: string;
+  display_name: string;
+}
+
+export interface PublicItemComment {
+  id: string;
+  author: CommentAuthor;
+  body: string;
+  created_at: string;
+}
+
+export interface CommentPage {
+  comments: PublicItemComment[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+@Injectable({ providedIn: 'root' })
+export class DiscussionService {
+  private readonly apiBase = inject(API_BASE_URL);
+  private readonly http = inject(HttpClient);
+
+  list(handle: string, itemId: string, page = 1): Observable<CommentPage> {
+    return this.http.get<CommentPage>(
+      `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/items/${encodeURIComponent(itemId)}/comments`,
+      { params: new HttpParams().set('page', page).set('page_size', 20) },
+    );
+  }
+
+  create(handle: string, itemId: string, body: string): Observable<PublicItemComment> {
+    return this.http.post<PublicItemComment>(
+      `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/items/${encodeURIComponent(itemId)}/comments`,
+      { body },
+    );
+  }
+
+  remove(commentId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiBase}/comments/${encodeURIComponent(commentId)}`);
+  }
+
+  errorMessage(error: unknown): string {
+    const code =
+      error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'
+        ? error.error.detail.code
+        : 'COMMENT_UNAVAILABLE';
+    const messages: Record<string, string> = {
+      COMMENT_BODY_INVALID: $localize`:@@commentBodyInvalid:Enter a comment of up to 2,000 characters.`,
+      COMMENT_PUBLIC_PROFILE_REQUIRED: $localize`:@@commentProfileRequiredError:Create and activate a public profile to join the discussion.`,
+      PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@commentTargetUnavailable:The public item is no longer available.`,
+      AUTH_SESSION_EXPIRED: $localize`:@@commentSessionExpired:Your session expired. Sign in and try again.`,
+      AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,
+      COMMENT_UNAVAILABLE: $localize`:@@commentActionUnavailable:We could not complete the comment action. Try again.`,
+    };
+    return messages[code] ?? messages['COMMENT_UNAVAILABLE'];
+  }
+}

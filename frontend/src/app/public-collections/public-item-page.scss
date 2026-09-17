@@ -108,6 +108,131 @@ h1 {
   padding: 2rem;
   text-align: center;
 }
+.discussion {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.discussion-heading,
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.discussion-heading h2 {
+  margin: 0.15rem 0 0;
+  font-family: var(--smc-font-display);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+}
+.comment-count,
+.comment-handle,
+.comment-card time,
+.character-count {
+  color: var(--smc-muted);
+  font-size: 0.85rem;
+}
+.comment-list {
+  display: grid;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.comment-card {
+  min-width: 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--smc-border);
+}
+.comment-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.65rem;
+}
+.comment-card time {
+  margin-inline-start: auto;
+}
+.comment-body {
+  margin: 0.75rem 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.comment-delete {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--smc-danger);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.comment-composer {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--smc-border);
+}
+.comment-composer label {
+  font-weight: 750;
+}
+.comment-composer textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  padding: 0.8rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.6rem;
+  background: var(--smc-surface);
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+}
+.comment-composer button,
+.secondary-action {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--smc-border);
+  border-radius: 999px;
+  background: var(--smc-primary);
+  color: var(--smc-paper-raised);
+  font: inherit;
+  font-weight: 750;
+}
+.secondary-action {
+  background: var(--smc-surface);
+  color: inherit;
+}
+.load-more {
+  display: block;
+  margin: 0 auto;
+}
+.discussion-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--smc-border);
+}
+.discussion-state {
+  color: var(--smc-muted);
+}
+.error,
+.comment-status {
+  margin-top: 0.75rem;
+}
+.error {
+  color: var(--smc-danger);
+}
+button:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--smc-focus);
+  outline-offset: 3px;
+}
 @media (max-width: 48rem) {
   .item-card {
     grid-template-columns: 1fr;
@@ -119,5 +244,17 @@ h1 {
 @media (max-width: 30rem) {
   .facts {
     grid-template-columns: 1fr;
+  }
+  .discussion-heading,
+  .composer-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .comment-card time {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+  .comment-composer button {
+    width: 100%;
   }
 }

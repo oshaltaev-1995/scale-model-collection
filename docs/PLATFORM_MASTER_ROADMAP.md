@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.1 — Comments / discussions. Platform Phases 4 and 5 are
-closed/complete; Platform Phase 6 has not started.
+**Next execution package:** P6.2 — Discussion structure. Platform Phases 4 and 5 are
+closed/complete; Platform Phase 6 is active and P6.1 is closed.
 
 ## Goal
 
@@ -937,7 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **NOT STARTED**. P6.1 — Comments / discussions is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions is closed. P6.2 — Discussion structure is the
+next execution package.
 
 ## Goal
 
@@ -946,6 +947,8 @@ Add the community-management layer required before inviting a larger closed alph
 This phase provides the beginnings of the modern alternative to fragmented forum/group discussion.
 
 ## P6.1 — Comments / discussions
+
+Status: **CLOSED**.
 
 Allow discussions around suitable public entities.
 
@@ -959,6 +962,13 @@ Possible targets:
 Start with a small coherent model.
 
 Do not immediately build a legacy forum clone with deep subforum hierarchy.
+
+Implemented as a flat, bounded public discussion attached only to canonical public
+`CollectionItem` pages. Anonymous visitors may read; posting requires an authenticated active
+PublicProfile. Plain-text comments are oldest-first, author-deletable and live-gated by target and
+author lifecycle. Private/share-only/archived/deleted Items have no discussion surface. No replies,
+editing, notifications, Activity, reactions, reporting or moderation were added. See
+`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
 
 ## P6.2 — Discussion structure
 

@@ -1764,6 +1764,26 @@
       <trans-unit id="savedUnavailableBody" datatype="html"><source> No title, owner, image, or reason is shown while this content is unavailable. </source><target state="final">Пока материал недоступен, его название, владелец, изображение и причина недоступности не показываются.</target></trans-unit>
       <trans-unit id="savedPages" datatype="html"><source>Saved pages</source><target state="final">Страницы сохранённых материалов</target></trans-unit>
       <trans-unit id="savedRemoved" datatype="html"><source>The content was removed from Saved.</source><target state="final">Материал удалён из сохранённого.</target></trans-unit>
+      <trans-unit id="commentBodyInvalid" datatype="html"><source>Enter a comment of up to 2,000 characters.</source><target state="final">Введите комментарий длиной до 2 000 символов.</target></trans-unit>
+      <trans-unit id="commentProfileRequiredError" datatype="html"><source>Create and activate a public profile to join the discussion.</source><target state="final">Создайте и активируйте публичный профиль, чтобы участвовать в обсуждении.</target></trans-unit>
+      <trans-unit id="commentTargetUnavailable" datatype="html"><source>The public item is no longer available.</source><target state="final">Публичная модель больше недоступна.</target></trans-unit>
+      <trans-unit id="commentSessionExpired" datatype="html"><source>Your session expired. Sign in and try again.</source><target state="final">Сеанс завершён. Войдите и повторите попытку.</target></trans-unit>
+      <trans-unit id="commentActionUnavailable" datatype="html"><source>We could not complete the comment action. Try again.</source><target state="final">Не удалось выполнить действие с комментарием. Повторите попытку.</target></trans-unit>
+      <trans-unit id="publicDiscussionLabel" datatype="html"><source>Public discussion</source><target state="final">Публичное обсуждение</target></trans-unit>
+      <trans-unit id="discussionHeading" datatype="html"><source>Discussion</source><target state="final">Обсуждение</target></trans-unit>
+      <trans-unit id="commentsLabel" datatype="html"><source>Comments</source><target state="final">Комментарии</target></trans-unit>
+      <trans-unit id="commentsLoading" datatype="html"><source>Loading comments…</source><target state="final">Загружаем комментарии…</target></trans-unit>
+      <trans-unit id="commentsEmpty" datatype="html"><source>No comments yet.</source><target state="final">Комментариев пока нет.</target></trans-unit>
+      <trans-unit id="deleteComment" datatype="html"><source>Delete comment</source><target state="final">Удалить комментарий</target></trans-unit>
+      <trans-unit id="commentsLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="loadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="addComment" datatype="html"><source>Add a comment</source><target state="final">Добавить комментарий</target></trans-unit>
+      <trans-unit id="postComment" datatype="html"><source>Post comment</source><target state="final">Опубликовать комментарий</target></trans-unit>
+      <trans-unit id="commentProfileRequired" datatype="html"><source>Create and activate a public profile to join the discussion.</source><target state="final">Создайте и активируйте публичный профиль, чтобы участвовать в обсуждении.</target></trans-unit>
+      <trans-unit id="signInToComment" datatype="html"><source>Sign in to comment</source><target state="final">Войдите, чтобы оставить комментарий</target></trans-unit>
+      <trans-unit id="commentPosted" datatype="html"><source>Comment posted.</source><target state="final">Комментарий опубликован.</target></trans-unit>
+      <trans-unit id="commentDeleted" datatype="html"><source>Comment deleted.</source><target state="final">Комментарий удалён.</target></trans-unit>
+      <trans-unit id="commentsLoadError" datatype="html"><source>Unable to load comments.</source><target state="final">Не удалось загрузить комментарии.</target></trans-unit>
     </body>
   </file>
 </xliff>

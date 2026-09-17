@@ -1176,5 +1176,22 @@ before Like/Saved enrichment. See `PLATFORM_P5_6_FEED_PRIVACY_ENFORCEMENT.md`.
 
 P5.7 adds no entity. It closes Platform Phase 5 after verifying that Follow, Activity, Feed, Like
 and Saved form a coherent, bounded social layer without becoming access-control evidence or a
-generic social network. All six roadmap exit criteria pass; Platform Phase 6 remains unstarted.
+generic social network. All six roadmap exit criteria pass; P5.7 did not start Platform Phase 6.
 See `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
+
+## 35. Platform P6.1 public Item comments
+
+`PublicItemComment` is the first discussion aggregate. It belongs to exactly one
+`CollectionItem`, is authored by exactly one `PublicProfile`, and stores bounded plain text,
+creation time and optional author-deletion time. Item or author-profile permanent deletion cascades
+the row; no orphan discussion has independent meaning.
+
+The canonical P4 public Item policy remains the discussion target authority. Private,
+ShareLink-only, archived, deleted or lifecycle-ineligible Items cannot expose or accept comments.
+Target privacy withdrawal retains rows but suppresses the whole discussion; later eligibility may
+restore it. Inactive/disabled authors are omitted until their public identity is eligible again.
+Anonymous users may read, while creation requires a session User with an active PublicProfile.
+
+P6.1 is flat: it has no parent/reply, edit history, reactions, mentions, report/moderation state or
+notification fields. Author deletion is a soft lifecycle marker, not owner moderation. See
+`PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.

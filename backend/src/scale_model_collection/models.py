@@ -1534,6 +1534,48 @@ class CollectionItem(TimestampMixin, Base):
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class PublicItemComment(Base):
+    __tablename__ = "public_item_comments"
+    __table_args__ = (
+        CheckConstraint(
+            "char_length(btrim(body)) BETWEEN 1 AND 2000",
+            name="ck_public_item_comments_body",
+        ),
+        Index(
+            "ix_public_item_comments_item_created",
+            "collection_item_id",
+            "created_at",
+            "id",
+        ),
+        Index("ix_public_item_comments_author", "author_public_profile_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    collection_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_public_item_comments_item",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    author_public_profile_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_public_item_comments_author_profile",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class ShareLink(TimestampMixin, Base):
     __tablename__ = "share_links"
     __table_args__ = (

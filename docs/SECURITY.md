@@ -630,6 +630,26 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   finding. Production bearer-path log redaction remains Platform Phase 7 hardening. See
   `PLATFORM_P5_7_SOCIAL_LAYER_CLOSURE.md`.
 
+## 17.16 Public Item discussion security (Platform P6.1)
+
+- Anonymous list and authenticated create resolve the target through the same canonical P4 public
+  Item policy on every request. Private, ShareLink-only, archived, deleted or actor-ineligible Items
+  return neutral public-not-found behavior and reveal no comment existence/count/author.
+- Comment authorship is session User to active PublicProfile. No client author identifier is
+  accepted and the public DTO contains only handle/display name, comment ID/body/time—not User ID,
+  email, role, locale or account status.
+- Bodies are normalized bounded plain text. Empty, over-2,000-character and unsafe control input is
+  rejected; Angular interpolation renders HTML/URLs as inert text and attachments are unsupported.
+- Author-only deletion is enforced server-side. Item ownership grants no deletion/moderation power,
+  and unknown/foreign identifiers receive the same non-disclosing response.
+- Inactive/disabled authors and unavailable targets are filtered live. Permanent Item or
+  PublicProfile deletion cascades comments, preventing orphan public projections.
+- Existing authenticated unsafe-request origin and CSRF controls apply to create/delete. Comment
+  state never authorizes Item/Media/ShareLink access and exposes no private Item fields or Media.
+- Create/delete emits no SocialActivity, notification, email or background job. Reply, edit,
+  mention, reporting, moderation and abuse systems remain later Phase 6 boundaries. See
+  `PLATFORM_P6_1_COMMENTS_DISCUSSIONS.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

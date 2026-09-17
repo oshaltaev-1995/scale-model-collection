@@ -1,0 +1,60 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+
+import { API_BASE_URL } from './api-base-url';
+import { DiscussionService } from './discussion.service';
+
+describe('DiscussionService', () => {
+  let service: DiscussionService;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    service = TestBed.inject(DiscussionService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+    TestBed.resetTestingModule();
+  });
+
+  it('uses the canonical public Item route for bounded anonymous reads and creates', () => {
+    service.list('collector name', 'item/id', 2).subscribe();
+    const list = http.expectOne(
+      (request) =>
+        request.url === '/api/v1/public-profiles/collector%20name/items/item%2Fid/comments',
+    );
+    expect(list.request.method).toBe('GET');
+    expect(list.request.params.get('page')).toBe('2');
+    expect(list.request.params.get('page_size')).toBe('20');
+    list.flush({ comments: [], page: 2, page_size: 20, total: 0 });
+
+    service.create('collector name', 'item/id', 'Plain text').subscribe();
+    const create = http.expectOne(
+      '/api/v1/public-profiles/collector%20name/items/item%2Fid/comments',
+    );
+    expect(create.request.method).toBe('POST');
+    expect(create.request.body).toEqual({ body: 'Plain text' });
+    create.flush({
+      id: 'comment-id',
+      author: { handle: 'commenter', display_name: 'Commenter' },
+      body: 'Plain text',
+      created_at: '2026-09-24T10:00:00Z',
+    });
+  });
+
+  it('deletes only through the opaque comment id endpoint', () => {
+    service.remove('comment/id').subscribe();
+    const remove = http.expectOne('/api/v1/comments/comment%2Fid');
+    expect(remove.request.method).toBe('DELETE');
+    remove.flush(null);
+  });
+});

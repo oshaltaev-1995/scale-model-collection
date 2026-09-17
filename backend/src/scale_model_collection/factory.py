@@ -25,6 +25,8 @@ from scale_model_collection.api.catalogue_media import (
 )
 from scale_model_collection.api.catalogue_merges import router as catalogue_merges_router
 from scale_model_collection.api.collections import router as collections_router
+from scale_model_collection.api.comments import comment_router
+from scale_model_collection.api.comments import item_router as comments_item_router
 from scale_model_collection.api.feed import router as feed_router
 from scale_model_collection.api.follows import router as follows_router
 from scale_model_collection.api.health import router as health_router
@@ -110,6 +112,8 @@ def create_app(
     app.include_router(catalogue_merges_router)
     app.include_router(analytics_router)
     app.include_router(collections_router)
+    app.include_router(comments_item_router)
+    app.include_router(comment_router)
     app.include_router(follows_router)
     app.include_router(feed_router)
     app.include_router(history_router)

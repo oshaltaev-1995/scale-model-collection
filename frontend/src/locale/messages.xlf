@@ -1406,6 +1406,10 @@
           <context context-type="sourcefile">src/app/privacy/privacy-page.html</context>
           <context context-type="linenumber">48,50</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">240,242</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="accountSecurity" datatype="html">
         <source>Security</source>
@@ -5929,6 +5933,10 @@
           <context context-type="sourcefile">src/app/collections/item-page.html</context>
           <context context-type="linenumber">2013,2014</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">157,158</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="mediaLoading" datatype="html">
         <source>Loading photos…</source>
@@ -9237,6 +9245,10 @@
           <context context-type="sourcefile">src/app/core/auth.service.ts</context>
           <context context-type="linenumber">159</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="errorRateLimited" datatype="html">
         <source>Too many attempts. Please wait and try again.</source>
@@ -9446,6 +9458,41 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/catalogue-merge.service.ts</context>
           <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentBodyInvalid" datatype="html">
+        <source>Enter a comment of up to 2,000 characters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentProfileRequiredError" datatype="html">
+        <source>Create and activate a public profile to join the discussion.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentTargetUnavailable" datatype="html">
+        <source>The public item is no longer available.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentSessionExpired" datatype="html">
+        <source>Your session expired. Sign in and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentActionUnavailable" datatype="html">
+        <source>We could not complete the comment action. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/discussion.service.ts</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dateNotRecorded" datatype="html">
@@ -10015,7 +10062,7 @@
         <source>Exact prototype</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">135</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
@@ -10023,11 +10070,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
-          <context context-type="linenumber">121</context>
+          <context context-type="linenumber">124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">96</context>
+          <context context-type="linenumber">257</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -10038,7 +10085,7 @@
         <source>Base vehicle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">136</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
@@ -10046,11 +10093,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">125</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">258</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -10061,7 +10108,7 @@
         <source>Vehicle family</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/feed/feed-page.ts</context>
-          <context context-type="linenumber">136</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
@@ -10069,11 +10116,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">126</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">259</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/share/shared-resource-page.ts</context>
@@ -11242,11 +11289,116 @@
           <context context-type="linenumber">203,204</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicDiscussionLabel" datatype="html">
+        <source>Public discussion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">141,142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="discussionHeading" datatype="html">
+        <source>Discussion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">142,144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentsLabel" datatype="html">
+        <source>Comments</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentsLoading" datatype="html">
+        <source>Loading comments…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">152,153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentsEmpty" datatype="html">
+        <source>No comments yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">162,164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteComment" datatype="html">
+        <source> Delete comment </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">185,186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentsLoadingMore" datatype="html">
+        <source>Loading…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">201,203</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loadMore" datatype="html">
+        <source>Load more</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">203,205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addComment" datatype="html">
+        <source>Add a comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">215,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="postComment" datatype="html">
+        <source> Post comment </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">231,232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentProfileRequired" datatype="html">
+        <source>Create and activate a public profile to join the discussion.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">238,240</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="signInToComment" datatype="html">
+        <source>Sign in to comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">244,247</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="publicItemLoadError" datatype="html">
         <source>This public item could not be loaded.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentPosted" datatype="html">
+        <source>Comment posted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentDeleted" datatype="html">
+        <source>Comment deleted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="commentsLoadError" datatype="html">
+        <source>Unable to load comments.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.ts</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="savedEyebrow" datatype="html">

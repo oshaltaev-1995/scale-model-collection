@@ -1716,6 +1716,25 @@
       <trans-unit id="followingCollectorStatus" datatype="html"><source>You are following this collector</source><target state="final">Вы подписаны на этого коллекционера</target></trans-unit>
       <trans-unit id="followSuccess" datatype="html"><source>You are now following this collector.</source><target state="final">Вы подписались на этого коллекционера.</target></trans-unit>
       <trans-unit id="unfollowSuccess" datatype="html"><source>You are no longer following this collector.</source><target state="final">Вы отписались от этого коллекционера.</target></trans-unit>
+      <trans-unit id="navFeed" datatype="html"><source>Feed</source><target state="final">Лента</target></trans-unit>
+      <trans-unit id="feedSessionExpired" datatype="html"><source>Sign in again to view your feed.</source><target state="final">Войдите снова, чтобы открыть ленту.</target></trans-unit>
+      <trans-unit id="feedLoadError" datatype="html"><source>Your feed could not be loaded. Try again.</source><target state="final">Не удалось загрузить ленту. Попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="feedEyebrow" datatype="html"><source>Public activity from collectors you follow</source><target state="final">Публичная активность коллекционеров из ваших подписок</target></trans-unit>
+      <trans-unit id="feedHeading" datatype="html"><source>Your feed</source><target state="final">Ваша лента</target></trans-unit>
+      <trans-unit id="feedIntroduction" datatype="html"><source> A chronological view of currently public collecting activity. Following never unlocks private content. </source><target state="final"> Публичные события коллекционеров в хронологическом порядке. Подписка никогда не открывает приватный контент. </target></trans-unit>
+      <trans-unit id="feedManageFollowing" datatype="html"><source>Manage Following</source><target state="final">Управлять подписками</target></trans-unit>
+      <trans-unit id="feedLoading" datatype="html"><source>Loading your feed…</source><target state="final">Загружаем ленту…</target></trans-unit>
+      <trans-unit id="feedEmptyHeading" datatype="html"><source>Your feed is empty</source><target state="final">Ваша лента пока пуста</target></trans-unit>
+      <trans-unit id="feedEmptyBody" datatype="html"><source> Follow public collectors to see their public activity here. </source><target state="final"> Подпишитесь на публичных коллекционеров, чтобы видеть здесь их публичную активность. </target></trans-unit>
+      <trans-unit id="feedOpenFollowing" datatype="html"><source>Open Following</source><target state="final">Открыть подписки</target></trans-unit>
+      <trans-unit id="feedActivityList" datatype="html"><source>Feed activity</source><target state="final">События ленты</target></trans-unit>
+      <trans-unit id="feedNewCollection" datatype="html"><source>New public collection from</source><target state="final">Новая публичная коллекция от</target></trans-unit>
+      <trans-unit id="feedNewItem" datatype="html"><source>New public item from</source><target state="final">Новая публичная модель от</target></trans-unit>
+      <trans-unit id="feedCatalogueContribution" datatype="html"><source>Catalogue contribution from</source><target state="final">Вклад в Каталог от</target></trans-unit>
+      <trans-unit id="feedCatalogueNoRoute" datatype="html"><source> Catalogue identity is shown without a separate public Catalogue route. </source><target state="final"> Данные Каталога показаны без отдельной публичной страницы Каталога. </target></trans-unit>
+      <trans-unit id="feedLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="feedLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="feedEnd" datatype="html"><source>No more activity</source><target state="final">Больше событий нет</target></trans-unit>
     </body>
   </file>
 </xliff>

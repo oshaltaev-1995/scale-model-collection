@@ -1,0 +1,136 @@
+<section class="feed-page">
+  <header class="feed-heading">
+    <div>
+      <p class="ui-eyebrow" i18n="@@feedEyebrow">Public activity from collectors you follow</p>
+      <h1 i18n="@@feedHeading">Your feed</h1>
+      <p i18n="@@feedIntroduction">
+        A chronological view of currently public collecting activity. Following never unlocks
+        private content.
+      </p>
+    </div>
+    <a class="secondary-link" routerLink="/following" i18n="@@feedManageFollowing"
+      >Manage Following</a
+    >
+  </header>
+
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@feedLoading">Loading your feed…</p>
+  } @else if (error()) {
+    <section class="state-card ui-surface" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" class="secondary-action" (click)="retry()" i18n="@@retryAction">
+        Retry
+      </button>
+    </section>
+  } @else if (items().length === 0) {
+    <section class="state-card ui-surface empty-state">
+      <h2 i18n="@@feedEmptyHeading">Your feed is empty</h2>
+      <p i18n="@@feedEmptyBody">Follow public collectors to see their public activity here.</p>
+      <a routerLink="/following" i18n="@@feedOpenFollowing">Open Following</a>
+    </section>
+  } @else {
+    <ol class="feed-list" aria-label="Feed activity" i18n-aria-label="@@feedActivityList">
+      @for (item of items(); track item.activity_id) {
+        <li>
+          <article class="feed-card ui-surface">
+            <header class="activity-header">
+              <div class="profile-initial" aria-hidden="true">
+                {{ item.actor.display_name.trim().charAt(0).toLocaleUpperCase() || '•' }}
+              </div>
+              <div>
+                <p class="activity-kind">
+                  @switch (item.activity_type) {
+                    @case ('collection_published') {
+                      <span i18n="@@feedNewCollection">New public collection from</span>
+                    }
+                    @case ('item_published') {
+                      <span i18n="@@feedNewItem">New public item from</span>
+                    }
+                    @case ('catalogue_contribution_published') {
+                      <span i18n="@@feedCatalogueContribution">Catalogue contribution from</span>
+                    }
+                  }
+                  <a [routerLink]="['/u', item.actor.handle]">{{ item.actor.display_name }}</a>
+                </p>
+                <time [attr.datetime]="item.created_at">{{
+                  item.created_at | date: 'medium'
+                }}</time>
+              </div>
+            </header>
+
+            <div class="subject-layout">
+              <div class="image-frame">
+                @if (item.subject.catalogue?.primary_image; as image) {
+                  <img [src]="image.url" [alt]="image.alt_text" />
+                  @if (image.content_kind === 'prototype_illustration') {
+                    <div class="image-labels">
+                      <span i18n="@@prototypeIllustration">Prototype illustration</span>
+                      @if (granularity(item)) {
+                        <span>{{ granularity(item) }}</span>
+                      }
+                    </div>
+                  }
+                } @else {
+                  <span
+                    class="placeholder"
+                    role="img"
+                    aria-label="No public image"
+                    i18n-aria-label="@@noPublicImage"
+                    i18n="@@noPublicImage"
+                    >No public image</span
+                  >
+                }
+              </div>
+              <div class="subject-copy">
+                <h2>{{ item.subject.title }}</h2>
+                @if (item.subject.catalogue; as catalogue) {
+                  <p class="catalogue-identity">
+                    {{ catalogue.manufacturer }} — {{ catalogue.name }}
+                    @if (catalogue.scale) {
+                      <span> · {{ catalogue.scale }}</span>
+                    }
+                  </p>
+                }
+                @if (item.subject.route) {
+                  <a class="primary-link" [routerLink]="item.subject.route">
+                    @if (item.subject.kind === 'collection') {
+                      <span i18n="@@viewCollection">View collection</span>
+                    } @else {
+                      <span i18n="@@viewItem">View item</span>
+                    }
+                  </a>
+                } @else {
+                  <p class="non-link-note" i18n="@@feedCatalogueNoRoute">
+                    Catalogue identity is shown without a separate public Catalogue route.
+                  </p>
+                }
+              </div>
+            </div>
+          </article>
+        </li>
+      }
+    </ol>
+
+    <div class="feed-more" aria-live="polite">
+      @if (paginationError()) {
+        <p class="workspace-message error" role="alert">{{ paginationError() }}</p>
+      }
+      @if (nextCursor()) {
+        <button
+          type="button"
+          class="secondary-action"
+          [disabled]="loadingMore()"
+          (click)="loadMore()"
+        >
+          @if (loadingMore()) {
+            <span i18n="@@feedLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@feedLoadMore">Load more</span>
+          }
+        </button>
+      } @else {
+        <p class="feed-end" i18n="@@feedEnd">No more activity</p>
+      }
+    </div>
+  }
+</section>

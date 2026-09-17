@@ -588,6 +588,18 @@ The bounded chronological effective-Activity query is an internal P5.3 input onl
 viewer/follow composition, ranking, fan-out, cache, endpoint or UI. P5.3 must combine it with P5.1;
 P5.6 must audit integrated Feed privacy. See `PLATFORM_P5_2_ACTIVITY_MODEL.md`.
 
+## 18.11 Personalized Feed boundary (Platform P5.3)
+
+The authenticated `/api/v1/feed` read composes `effective_followed_profile_ids()` with the bounded
+P5.2 effective-Activity query. It applies no recommendation/ranking input and persists no Feed row
+or per-follower copy. Reverse-chronological timestamp/UUID cursor pages are capped at 50.
+
+The controller bulk-loads currently active public actors and eligible Collection, Item or Catalogue
+subjects, then projects an explicit Feed DTO. Canonical P4 routes remain authorization boundaries;
+the snapshot is display context only. Approved current CatalogueMedia may be projected in one
+batched pass, while private Media and owner DTOs are never queried. Angular `/feed` is authenticated
+and separate from Home and `/following`. See `PLATFORM_P5_3_FEED.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

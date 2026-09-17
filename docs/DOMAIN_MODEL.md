@@ -1108,11 +1108,19 @@ Catalogue contributions may emit. The visibility commands retire unretired subje
 derives actor and subject eligibility without a stale visibility column and provides a bounded
 chronological primitive for P5.3. See `PLATFORM_P5_2_ACTIVITY_MODEL.md`.
 
-## 31. Remaining Domain Decisions
+## 31. Platform P5.3 personalized Feed
+
+P5.3 adds no canonical entity. `FeedResponse` is an ephemeral authenticated read model over the
+viewer's P5.1 effective followed PublicProfiles and P5.2 effective SocialActivities. It is bounded,
+chronological and public-safe; Activity existence never grants subject access. No Feed row,
+fan-out, ranking state, unread state or viewer PublicProfile requirement exists. See
+`PLATFORM_P5_3_FEED.md`.
+
+## 32. Remaining Domain Decisions
 
 Provider/topology and public-launch legal/privacy decisions remain in `OPEN_QUESTIONS.md`. P4.8
-closed all seven Phase 4 exit criteria. P5.1 adds the private one-way follow edge and P5.2 adds only
-trusted social Activity candidates; P5.3 is the next explicit package and owns Feed. Deferred
+closed all seven Phase 4 exit criteria. P5.1 adds the private one-way follow edge, P5.2 adds trusted
+social Activity candidates, and P5.3 composes them without new persistence. Deferred
 avatar, public Wishlist, audience and advanced sharing work does not alter current privacy
 invariants. See
 `PLATFORM_P4_8_PROFILES_PRIVACY_CLOSURE.md`.

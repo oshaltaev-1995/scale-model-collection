@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P5.3 — Feed. Platform Phase 4 is closed/complete; Platform Phase 5 is
-active after P5.2 closure.
+**Next execution package:** P5.4 — Reactions. Platform Phase 4 is closed/complete; Platform Phase 5
+is active after P5.3 closure.
 
 ## Goal
 
@@ -784,8 +784,8 @@ coverage pass with zero unresolved Critical or High Phase 4 finding. See
 
 # 8. Platform Phase 5 — Social Layer & Activity Feed
 
-**Status:** **ACTIVE**. P5.1 Follow model and P5.2 Activity model are closed. P5.3 Feed is the next
-execution package; later Phase 5 packages have not started.
+**Status:** **ACTIVE**. P5.1 Follow model, P5.2 Activity model and P5.3 Feed are closed. P5.4
+Reactions is the next execution package; later Phase 5 packages have not started.
 
 ## Goal
 
@@ -838,6 +838,8 @@ Feed, notification, update/milestone Activity, or historical backfill was added.
 
 ## P5.3 — Feed
 
+Status: **CLOSED**.
+
 Create a feed based on approved public activity.
 
 Initial feed may prioritize:
@@ -849,6 +851,13 @@ Initial feed may prioritize:
 Avoid opaque algorithmic ranking initially.
 
 Chronological or lightly ranked feed is sufficient.
+
+Implemented as authenticated `/feed` and `GET /api/v1/feed`: a reverse-chronological, cursor-paged
+projection of currently effective P5.2 Activities from currently effective P5.1 followed
+PublicProfiles. The viewer needs no PublicProfile. Cards use explicit public-safe actor/subject DTOs,
+canonical P4 routes and approved CatalogueMedia only. No Feed persistence/fan-out, global stream,
+recommendations, interest ranking, reactions, bookmarks, comments or notifications were added. See
+`PLATFORM_P5_3_FEED.md`.
 
 ## P5.4 — Reactions
 

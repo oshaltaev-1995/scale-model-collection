@@ -75,6 +75,11 @@ export const routes: Routes = [
     loadComponent: () => import('./privacy/privacy-page').then((module) => module.PrivacyPage),
   },
   {
+    path: 'feed',
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./feed/feed-page').then((module) => module.FeedPage),
+  },
+  {
     path: 'following',
     canActivate: [authenticatedGuard],
     loadComponent: () =>

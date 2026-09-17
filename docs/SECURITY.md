@@ -540,6 +540,22 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
 - Follow, ShareLink, profile creation, private edits, privacy reduction and lifecycle operations
   emit no social event. There is no public Activity/Feed API, fan-out, notification or email path.
 
+## 17.11 Personalized Feed security (Platform P5.3)
+
+- `/api/v1/feed` requires an active authenticated session and derives the viewer from it; no User ID
+  or arbitrary actor list is accepted.
+- Candidates are the intersection of P5.1 effective follows and P5.2 currently effective Activity.
+  Inactive actors and retired/private/archived/deleted subjects are filtered server-side.
+- Feed cards are a dedicated allowlist containing public actor identity, bounded safe snapshot,
+  current public route and optional approved Catalogue projection. They contain no account,
+  financial, seller, note, ShareLink, private-parent or personal-Media data.
+- Activity existence and Follow never authorize a subject. Current subjects are reloaded before DTO
+  construction and canonical public routes independently enforce P4 policy.
+- The cursor is length-bounded and validates only a timezone-aware timestamp and UUID. Feed queries
+  are owner-specific, bounded and never publicly cached or persisted as follower inboxes.
+- Unfollow and privacy withdrawal affect the next query immediately. Retired publication epochs
+  remain excluded after re-publication; ShareLink-only content has no Feed path.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

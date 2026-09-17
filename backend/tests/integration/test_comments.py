@@ -22,9 +22,12 @@ from scale_model_collection.models import (
     CollectionItem,
     PublicItemComment,
     PublicProfile,
+    PublicProfileFollow,
     PublicProfileStatus,
+    SavedPublicContent,
     ShareLink,
     SocialActivity,
+    SocialActivityLike,
     User,
     UserStatus,
 )
@@ -273,12 +276,16 @@ async def test_only_author_can_delete_idempotently_and_comments_emit_no_social_o
         handle="delete-author",
     )
     async with database.sessions() as session:
-        jobs_before = int(
-            (await session.scalar(select(func.count()).select_from(BackgroundJob))) or 0
-        )
-        activities_before = int(
-            (await session.scalar(select(func.count()).select_from(SocialActivity))) or 0
-        )
+        before = {
+            model: int((await session.scalar(select(func.count()).select_from(model))) or 0)
+            for model in (
+                BackgroundJob,
+                PublicProfileFollow,
+                SocialActivity,
+                SocialActivityLike,
+                SavedPublicContent,
+            )
+        }
     created = await client.post(path, headers=author_headers, json={"body": "Delete me"})
     assert created.status_code == 201
     comment_id = created.json()["id"]
@@ -304,11 +311,8 @@ async def test_only_author_can_delete_idempotently_and_comments_emit_no_social_o
     async with database.sessions() as session:
         stored = await session.get(PublicItemComment, UUID(comment_id))
         assert stored is not None and stored.deleted_at is not None
-        assert await session.scalar(select(func.count()).select_from(BackgroundJob)) == jobs_before
-        assert (
-            await session.scalar(select(func.count()).select_from(SocialActivity))
-            == activities_before
-        )
+        for model, count_before in before.items():
+            assert await session.scalar(select(func.count()).select_from(model)) == count_before
 
 
 @pytest.mark.integration

@@ -30,13 +30,19 @@ describe('NotificationPreferencesService', () => {
     service.get().subscribe((result) => expect(result.item_comment_created).toBe(true));
     const get = http.expectOne('/api/v1/notification-preferences');
     expect(get.request.method).toBe('GET');
-    get.flush({ item_comment_created: true, comment_reply_created: true, mention_created: true });
+    get.flush({
+      item_comment_created: true,
+      comment_reply_created: true,
+      mention_created: true,
+      email_delivery_enabled: false,
+    });
 
     service.update('comment_reply_created', false).subscribe((result) => {
       expect(result).toEqual({
         item_comment_created: true,
         comment_reply_created: false,
         mention_created: true,
+        email_delivery_enabled: false,
       });
     });
     const update = http.expectOne('/api/v1/notification-preferences/comment_reply_created');
@@ -46,6 +52,19 @@ describe('NotificationPreferencesService', () => {
       item_comment_created: true,
       comment_reply_created: false,
       mention_created: true,
+      email_delivery_enabled: false,
+    });
+
+    service.update('email_delivery', true).subscribe((result) => {
+      expect(result.email_delivery_enabled).toBe(true);
+    });
+    const emailUpdate = http.expectOne('/api/v1/notification-preferences/email_delivery');
+    expect(emailUpdate.request.body).toEqual({ enabled: true });
+    emailUpdate.flush({
+      item_comment_created: true,
+      comment_reply_created: false,
+      mention_created: true,
+      email_delivery_enabled: true,
     });
   });
 });

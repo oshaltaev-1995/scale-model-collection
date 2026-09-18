@@ -1224,6 +1224,14 @@ Recipient deletion cascades, Item/source deletion cascades, and actor-profile de
 actor reference null. Notification is never authorization. See
 `PLATFORM_P6_3_NOTIFICATIONS_DOMAIN.md`.
 
+P6.10 adds separate `NotificationEmailPreference` and `NotificationEmailDelivery` records without
+changing Notification meaning. The one-row-per-User channel preference is absent/default-off. A
+delivery is unique per Notification and stores only sent/suppressed terminal state; recipient
+email and message content are never snapshotted. Its encrypted background job contains only the
+delivery UUID. Notification deletion cascades its delivery, User deletion cascades the channel
+preference, and missing work settles safely. See
+`PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
+
 ## 37. Platform P6.4 notification preferences
 
 `NotificationPreference` is private account state owned by one `User`. Its allowlisted type is
@@ -1232,7 +1240,8 @@ enabled boolean, and the database permits one row per User/type. No row means en
 require no backfill or read-time row creation. Permanent User deletion cascades explicit settings;
 there is no PublicProfile or individual-Notification relationship.
 
-The preference is evaluated only when trusted discussion emission would create a new Notification.
+The type preference is evaluated only when trusted discussion emission would create a new
+Notification.
 It never filters historical inbox rows or changes their read/source lifecycle. Disabled-period
 events are not backfilled after re-enable. The domain has no global switch, delivery channel,
 frequency, Item/actor mute or future-event placeholder. See

@@ -10,6 +10,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.models import (
+    NotificationEmailPreference,
     NotificationPreference,
     NotificationType,
 )
@@ -27,6 +28,7 @@ class NotificationPreferenceSettings:
     item_comment_created: bool
     comment_reply_created: bool
     mention_created: bool
+    email_delivery_enabled: bool
 
 
 def _supported(notification_type: NotificationType) -> None:
@@ -68,10 +70,16 @@ async def get_notification_preferences(
         )
     ).all()
     explicit = {str(notification_type): bool(enabled) for notification_type, enabled in rows}
+    email_enabled = await session.scalar(
+        select(NotificationEmailPreference.enabled).where(
+            NotificationEmailPreference.user_id == user_id
+        )
+    )
     return NotificationPreferenceSettings(
         item_comment_created=explicit.get(NotificationType.ITEM_COMMENT_CREATED.value, True),
         comment_reply_created=explicit.get(NotificationType.COMMENT_REPLY_CREATED.value, True),
         mention_created=explicit.get(NotificationType.MENTION_CREATED.value, True),
+        email_delivery_enabled=False if email_enabled is None else bool(email_enabled),
     )
 
 
@@ -95,6 +103,37 @@ async def set_notification_preference(
         )
         .on_conflict_do_update(
             constraint="uq_notification_preferences_user_type",
+            set_={"enabled": enabled, "updated_at": utcnow()},
+        )
+    )
+    await session.execute(statement)
+    return await get_notification_preferences(session, user_id=user_id)
+
+
+async def notification_email_enabled(session: AsyncSession, *, user_id: UUID) -> bool:
+    """Resolve the opt-in email-copy channel setting without creating a default row."""
+
+    stored = await session.scalar(
+        select(NotificationEmailPreference.enabled).where(
+            NotificationEmailPreference.user_id == user_id
+        )
+    )
+    return False if stored is None else bool(stored)
+
+
+async def set_notification_email_preference(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    enabled: bool,
+) -> NotificationPreferenceSettings:
+    """Persist the private account-level email-copy opt-in idempotently."""
+
+    statement = (
+        pg_insert(NotificationEmailPreference)
+        .values(user_id=user_id, enabled=enabled)
+        .on_conflict_do_update(
+            index_elements=[NotificationEmailPreference.user_id],
             set_={"enabled": enabled, "updated_at": utcnow()},
         )
     )

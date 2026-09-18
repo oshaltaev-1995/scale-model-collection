@@ -13,6 +13,7 @@ from sqlalchemy.orm import aliased
 from sqlalchemy.sql import Select
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.config import Settings
 from scale_model_collection.mentions import MentionNotificationTarget
 from scale_model_collection.models import (
     CollectionItem,
@@ -61,6 +62,7 @@ async def _emit(
     source_comment: PublicItemComment,
     comment_mention: CommentMention | None = None,
     preference_checked: bool = False,
+    settings: Settings | None = None,
 ) -> UUID | None:
     if actor.owner_user_id == recipient_user_id:
         return None
@@ -90,7 +92,18 @@ async def _emit(
         .on_conflict_do_nothing(constraint="uq_notifications_idempotency_key")
         .returning(Notification.id)
     )
-    return cast(UUID | None, await session.scalar(statement))
+    inserted_id = cast(UUID | None, await session.scalar(statement))
+    if inserted_id is not None:
+        from scale_model_collection.notification_email import enqueue_notification_email
+
+        if settings is not None:
+            await enqueue_notification_email(
+                session,
+                notification_id=inserted_id,
+                recipient_user_id=recipient_user_id,
+                settings=settings,
+            )
+    return inserted_id
 
 
 async def emit_item_comment_created(
@@ -99,6 +112,7 @@ async def emit_item_comment_created(
     actor: PublicProfile,
     source_comment: PublicItemComment,
     mentions: tuple[MentionNotificationTarget, ...] = (),
+    settings: Settings | None = None,
 ) -> UUID | None:
     """Notify the Item owner once for a foreign root comment."""
 
@@ -116,6 +130,7 @@ async def emit_item_comment_created(
         actor=actor,
         source_comment=source_comment,
         mentions=mentions,
+        settings=settings,
     )
 
 
@@ -126,6 +141,7 @@ async def emit_comment_reply_created(
     actor: PublicProfile,
     source_comment: PublicItemComment,
     mentions: tuple[MentionNotificationTarget, ...] = (),
+    settings: Settings | None = None,
 ) -> UUID | None:
     """Notify only the root author once for a foreign direct reply."""
 
@@ -136,6 +152,7 @@ async def emit_comment_reply_created(
         actor=actor,
         source_comment=source_comment,
         mentions=mentions,
+        settings=settings,
     )
 
 
@@ -147,6 +164,7 @@ async def _emit_discussion_event(
     actor: PublicProfile,
     source_comment: PublicItemComment,
     mentions: tuple[MentionNotificationTarget, ...],
+    settings: Settings | None,
 ) -> UUID | None:
     """Emit one base event and preference-aware, non-redundant mention events."""
 
@@ -164,6 +182,7 @@ async def _emit_discussion_event(
             actor=actor,
             source_comment=source_comment,
             preference_checked=True,
+            settings=settings,
         )
     await emit_mentions_created(
         session,
@@ -171,6 +190,7 @@ async def _emit_discussion_event(
         source_comment=source_comment,
         mentions=mentions,
         suppress_recipient_user_id=base_recipient_user_id if base_enabled else None,
+        settings=settings,
     )
     return base_notification
 
@@ -182,6 +202,7 @@ async def emit_mentions_created(
     source_comment: PublicItemComment,
     mentions: tuple[MentionNotificationTarget, ...],
     suppress_recipient_user_id: UUID | None = None,
+    settings: Settings | None = None,
 ) -> None:
     """Emit at most one first-time mention notification per recipient/source comment."""
 
@@ -196,6 +217,7 @@ async def emit_mentions_created(
             actor=actor,
             source_comment=source_comment,
             comment_mention=target.mention,
+            settings=settings,
         )
 
 
@@ -418,6 +440,64 @@ async def list_notifications(
             )
         )
     return NotificationPage(entries=entries, total=total)
+
+
+async def get_notification_entry(
+    session: AsyncSession,
+    *,
+    notification_id: UUID,
+    recipient_user_id: UUID,
+) -> NotificationEntry | None:
+    """Project one Notification through the same current-availability policy as the inbox."""
+
+    actor = aliased(PublicProfile)
+    actor_user = aliased(User)
+    source = aliased(PublicItemComment)
+    item = aliased(CollectionItem)
+    item_owner = aliased(User)
+    item_owner_profile = aliased(PublicProfile)
+    mention = aliased(CommentMention)
+    mentioned_profile = aliased(PublicProfile)
+    row = (
+        await session.execute(
+            select(
+                Notification,
+                actor,
+                actor_user,
+                source,
+                item,
+                item_owner,
+                item_owner_profile,
+                mention,
+                mentioned_profile,
+            )
+            .outerjoin(actor, actor.id == Notification.actor_public_profile_id)
+            .outerjoin(actor_user, actor_user.id == actor.owner_user_id)
+            .outerjoin(source, source.id == Notification.source_comment_id)
+            .outerjoin(item, item.id == Notification.collection_item_id)
+            .outerjoin(item_owner, item_owner.id == item.owner_user_id)
+            .outerjoin(item_owner_profile, item_owner_profile.owner_user_id == item_owner.id)
+            .outerjoin(mention, mention.id == Notification.comment_mention_id)
+            .outerjoin(
+                mentioned_profile,
+                mentioned_profile.id == mention.mentioned_public_profile_id,
+            )
+            .where(
+                Notification.id == notification_id,
+                Notification.recipient_user_id == recipient_user_id,
+            )
+        )
+    ).one_or_none()
+    if row is None:
+        return None
+    available = _row_available(*row[:9])
+    return NotificationEntry(
+        notification=row[0],
+        actor=row[1] if available else None,
+        item=row[4] if available else None,
+        item_owner_profile=row[6] if available else None,
+        available=available,
+    )
 
 
 async def unread_notification_count(session: AsyncSession, *, recipient_user_id: UUID) -> int:

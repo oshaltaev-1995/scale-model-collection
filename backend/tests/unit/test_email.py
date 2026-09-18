@@ -9,7 +9,7 @@ import pytest
 from pydantic import SecretStr
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
-from scale_model_collection.email import EmailCommand, SMTPEmailService
+from scale_model_collection.email import EmailCommand, NotificationEmailCommand, SMTPEmailService
 
 
 class RecordingSMTP:
@@ -64,6 +64,44 @@ async def test_local_smtp_builds_clickable_verification_and_reset_messages(
         in RecordingSMTP.messages[0].get_body(preferencelist=("html",)).get_content()
     )
     assert reset.link in RecordingSMTP.messages[1].get_body(preferencelist=("plain",)).get_content()
+
+
+@pytest.mark.asyncio
+async def test_local_smtp_notification_email_is_localized_minimal_and_html_escaped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    RecordingSMTP.messages.clear()
+    monkeypatch.setattr(smtplib, "SMTP", RecordingSMTP)
+    settings = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr("postgresql+psycopg://smc_test:test@postgres/smc_test"),
+        email_provider="smtp",
+        email_smtp_host="mailpit",
+        email_sender_address="no-reply@smc.test",
+    )
+    service = SMTPEmailService(settings)
+    command = NotificationEmailCommand(
+        intent_id=uuid4(),
+        recipient="collector@example.test",
+        locale="ru",
+        notification_type="mention_created",
+        actor_display_name='<script>alert("actor")</script>',
+        actor_handle="safe-handle",
+        item_name="Model <img onerror=alert(1)>",
+        link="http://127.0.0.1:14300/ru/u/owner/items/00000000-0000-0000-0000-000000000001",
+    )
+
+    assert await service.send_notification_email(command) == f"smtp:{command.intent_id}"
+    message = RecordingSMTP.messages[0]
+    assert message["Subject"] == "Новое упоминание в обсуждении"
+    plain = message.get_body(preferencelist=("plain",)).get_content()
+    html_body = message.get_body(preferencelist=("html",)).get_content()
+    assert command.link in plain
+    assert '<script>alert("actor")</script>' in plain
+    assert "<script>" not in html_body
+    assert "&lt;script&gt;" in html_body
+    assert "<img" not in html_body
+    assert "&lt;img onerror=" in html_body
 
 
 def test_non_local_configuration_rejects_local_smtp() -> None:

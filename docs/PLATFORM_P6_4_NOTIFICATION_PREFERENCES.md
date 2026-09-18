@@ -105,3 +105,7 @@ derivatives, 4,829 fact assertions, 3 Collections and 2 Users. PublicProfiles, p
 ShareLinks, Follows, Activities, Likes, Saved rows, roots, replies, Notifications and explicit
 NotificationPreference rows all remained zero. Migration `20260927_0034` was applied without a
 backfill, and it is the single final Alembic head.
+
+P6.10 subsequently added one separate default-off account-level email-copy preference. The three
+per-type controls still govern Notification creation prospectively and are not a delivery-channel
+matrix; see `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.

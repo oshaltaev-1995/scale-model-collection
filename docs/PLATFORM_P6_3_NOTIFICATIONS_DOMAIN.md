@@ -133,3 +133,7 @@ P6.4 owns notification preferences. P6.5 owns mention parsing and any mention no
 P6.6–P6.8 own reporting/moderation events. P6.10 owns provider-neutral worker delivery. Follow,
 Like, Saved, publication, push, email, realtime transport, retention/deletion UI and mark-unread are
 not part of P6.3.
+
+P6.10 subsequently added an optional provider-neutral email copy as separate delivery state and a
+PostgreSQL worker job. Notification creation, availability, read state and DTOs remain unchanged;
+see `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.

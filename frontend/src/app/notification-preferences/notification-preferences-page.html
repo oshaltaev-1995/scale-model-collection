@@ -2,7 +2,9 @@
   <header class="page-heading">
     <p class="ui-eyebrow" i18n="@@notificationPreferencesEyebrow">Private account settings</p>
     <h1 i18n="@@notificationPreferencesHeading">Notification settings</h1>
-    <p i18n="@@notificationPreferencesScope">These settings control in-app notifications.</p>
+    <p i18n="@@notificationPreferencesScope">
+      Choose which discussion events create notifications and whether email copies are sent.
+    </p>
   </header>
 
   @if (error()) {
@@ -77,5 +79,31 @@
         />
       </label>
     </div>
+
+    <section class="delivery-settings ui-surface" aria-labelledby="email-delivery-heading">
+      <div class="delivery-heading">
+        <h2 id="email-delivery-heading" i18n="@@notificationEmailHeading">Email notifications</h2>
+        <p i18n="@@notificationEmailScope">
+          Email copies are sent only for the discussion notifications enabled above.
+        </p>
+      </div>
+      <label class="preference-row" for="email-delivery-notifications">
+        <span>
+          <strong i18n="@@notificationEmailPreference">Send email copies</strong>
+          <small id="email-delivery-description" i18n="@@notificationEmailPreferenceHelp">
+            Send email copies of your enabled discussion notifications.
+          </small>
+        </span>
+        <input
+          id="email-delivery-notifications"
+          type="checkbox"
+          role="switch"
+          [checked]="settings.email_delivery_enabled"
+          [disabled]="pending() !== null"
+          aria-describedby="email-delivery-description"
+          (change)="setPreference('email_delivery', $event)"
+        />
+      </label>
+    </section>
   }
 </section>

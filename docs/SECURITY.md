@@ -809,6 +809,27 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   score, IP/device fingerprint, spam classifier, notification, email or worker integration. See
   `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
 
+## 17.24 Notification email delivery security (Platform P6.10)
+
+- Social email is a private default-off User channel. P6.4 type settings still decide whether a
+  Notification exists; email cannot bypass that decision, create an inbox row or reveal recipient
+  settings to the actor. Channel changes are prospective and create no backfill.
+- Each eligible new Notification creates at most one delivery and encrypted PostgreSQL job in the
+  same transaction. The payload contains only a delivery UUID—never email, Comment/Mention body,
+  Item title, actor text, ShareLink or private ownership data.
+- The worker re-evaluates active recipient account, verified current email, channel opt-in and the
+  existing P6.3/P6.5 effective Notification projection immediately before sending. Private,
+  archived, deleted or moderator-removed sources, deleted comments, removed mentions and inactive
+  actors terminally suppress without retry or later resurrection. Recipient PublicProfile state
+  and Notification read state are irrelevant.
+- Provider-neutral EN/RU messages contain only escaped current public actor summary, public Item
+  name and canonical configured application URL. No body/evidence/private Media/financial fields,
+  ShareLink token, tracking pixel or user-controlled href is emitted.
+- Transient provider failures retain existing retry/backoff; terminal sent/suppressed handlers are
+  idempotent. No Redis/RabbitMQ, push/SMS/realtime transport, delivery-status UI or production
+  provider/domain configuration was introduced. See
+  `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

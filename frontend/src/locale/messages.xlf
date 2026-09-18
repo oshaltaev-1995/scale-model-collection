@@ -4874,7 +4874,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">21,23</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
@@ -9742,21 +9742,21 @@
         <source>Sign in again to manage notification settings.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification-preferences.service.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesLoadError" datatype="html">
         <source>Unable to load notification settings.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification-preferences.service.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesUpdateError" datatype="html">
         <source>Unable to save notification settings. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification-preferences.service.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsSessionExpired" datatype="html">
@@ -10865,59 +10865,87 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesScope" datatype="html">
-        <source>These settings control in-app notifications.</source>
+        <source> Choose which discussion events create notifications and whether email copies are sent. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">5,9</context>
+          <context context-type="linenumber">6,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesLoading" datatype="html">
         <source> Loading notification settings… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceItemComments" datatype="html">
         <source>Comments on my items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceItemCommentsHelp" datatype="html">
         <source> Receive an in-app notification when someone comments on one of your public items. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">29,32</context>
+          <context context-type="linenumber">31,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceReplies" datatype="html">
         <source>Replies to my comments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">47,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceRepliesHelp" datatype="html">
         <source> Receive an in-app notification when someone replies to one of your comments. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">47,50</context>
+          <context context-type="linenumber">49,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceMentions" datatype="html">
         <source>Mentions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">65,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferenceMentionsHelp" datatype="html">
         <source> Receive an in-app notification when someone mentions your public profile in a discussion. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
-          <context context-type="linenumber">65,68</context>
+          <context context-type="linenumber">67,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationEmailHeading" datatype="html">
+        <source>Email notifications</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
+          <context context-type="linenumber">85,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationEmailScope" datatype="html">
+        <source> Email copies are sent only for the discussion notifications enabled above. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
+          <context context-type="linenumber">87,90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationEmailPreference" datatype="html">
+        <source>Send email copies</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
+          <context context-type="linenumber">92,93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationEmailPreferenceHelp" datatype="html">
+        <source> Send email copies of your enabled discussion notifications. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notification-preferences/notification-preferences-page.html</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesSaved" datatype="html">

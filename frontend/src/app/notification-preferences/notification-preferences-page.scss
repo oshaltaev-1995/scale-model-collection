@@ -21,6 +21,27 @@
   padding: clamp(1rem, 3vw, 1.5rem);
 }
 
+.delivery-settings {
+  display: grid;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.delivery-heading h2,
+.delivery-heading p {
+  margin: 0;
+}
+
+.delivery-heading {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--smc-border);
+}
+
+.delivery-heading p {
+  color: var(--smc-muted);
+}
+
 .preference-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

@@ -13,6 +13,7 @@ from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.community_abuse import enforce_discussion_mutation
+from scale_model_collection.config import Settings
 from scale_model_collection.mentions import (
     active_mentions_for_comments,
     parse_mention_handles,
@@ -418,6 +419,7 @@ async def create_comment(
     handle: str,
     item_id: UUID,
     body: str,
+    settings: Settings | None = None,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
@@ -445,6 +447,7 @@ async def create_comment(
         actor=author,
         source_comment=comment,
         mentions=new_mentions,
+        settings=settings,
     )
     return CommentEntry(comment=comment, author=author, mentions=mentions)
 
@@ -455,6 +458,7 @@ async def create_reply(
     author_user_id: UUID,
     root_id: UUID,
     body: str,
+    settings: Settings | None = None,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
@@ -510,6 +514,7 @@ async def create_reply(
         actor=author,
         source_comment=reply,
         mentions=new_mentions,
+        settings=settings,
     )
     return CommentEntry(reply, author, mentions)
 
@@ -520,6 +525,7 @@ async def edit_own_comment(
     author_user_id: UUID,
     comment_id: UUID,
     body: str,
+    settings: Settings | None = None,
 ) -> CommentEntry:
     cleaned = clean_comment_body(body)
     _validate_mention_bound(cleaned)
@@ -561,6 +567,7 @@ async def edit_own_comment(
         actor=author,
         source_comment=comment,
         mentions=new_mentions,
+        settings=settings,
     )
     await session.flush()
     return CommentEntry(comment, author, mentions)

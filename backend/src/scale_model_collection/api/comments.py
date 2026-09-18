@@ -1,7 +1,7 @@
 """P6.2 public Item thread reads and authenticated author mutations."""
 
 from datetime import datetime
-from typing import Annotated, Literal, NoReturn
+from typing import Annotated, Literal, NoReturn, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Path, Query, Request, status
@@ -28,6 +28,7 @@ from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
 )
+from scale_model_collection.config import Settings
 from scale_model_collection.mentions import CommentMentionLimitError
 from scale_model_collection.public_profiles import PUBLIC_PROFILE_HANDLE_MAX_LENGTH
 
@@ -228,6 +229,7 @@ async def post_public_item_comment(
                 handle=handle,
                 item_id=_parsed_uuid(public_item_id),
                 body=payload.body,
+                settings=cast(Settings, request.app.state.settings),
             )
             audit(
                 session,
@@ -298,6 +300,7 @@ async def post_public_item_comment_reply(
                 author_user_id=auth.user.id,
                 root_id=_parsed_uuid(root_comment_id),
                 body=payload.body,
+                settings=cast(Settings, request.app.state.settings),
             )
             audit(
                 session,
@@ -342,6 +345,7 @@ async def patch_public_item_comment(
                 author_user_id=auth.user.id,
                 comment_id=_parsed_uuid(comment_id),
                 body=payload.body,
+                settings=cast(Settings, request.app.state.settings),
             )
             audit(
                 session,

@@ -208,6 +208,7 @@ async def test_preference_precedence_and_edit_reconciliation_are_prospective(
         "item_comment_created": False,
         "comment_reply_created": True,
         "mention_created": True,
+        "email_delivery_enabled": False,
     }
     await _logout(client, owner_headers)
     author_headers = await _login(client, email="mention-edit-author@example.com")

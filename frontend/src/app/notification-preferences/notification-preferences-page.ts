@@ -3,9 +3,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import {
   NotificationPreferences,
+  NotificationPreferenceKey,
   NotificationPreferencesService,
 } from '../core/notification-preferences.service';
-import { NotificationType } from '../core/notification.service';
 
 @Component({
   selector: 'app-notification-preferences-page',
@@ -18,7 +18,7 @@ export class NotificationPreferencesPage implements OnInit {
 
   protected readonly preferences = signal<NotificationPreferences | null>(null);
   protected readonly loading = signal(true);
-  protected readonly pending = signal<NotificationType | null>(null);
+  protected readonly pending = signal<NotificationPreferenceKey | null>(null);
   protected readonly error = signal('');
   protected readonly status = signal('');
 
@@ -44,7 +44,7 @@ export class NotificationPreferencesPage implements OnInit {
       });
   }
 
-  protected setPreference(type: NotificationType, event: Event): void {
+  protected setPreference(type: NotificationPreferenceKey, event: Event): void {
     if (this.pending() !== null) return;
     const control = event.target as HTMLInputElement;
     const enabled = control.checked;

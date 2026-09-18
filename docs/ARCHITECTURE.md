@@ -713,6 +713,9 @@ polling or local persistence. No email/push channel, worker, digest or generic s
 introduced. P6.5 extends the explicit allowlist with one real Mention type. See
 `PLATFORM_P6_4_NOTIFICATION_PREFERENCES.md` and `PLATFORM_P6_5_MENTIONS.md`.
 
+P6.10 adds one separate default-off email-copy channel preference; it does not change these
+prospective type controls or filter historical inbox state.
+
 ## 18.19 Discussion Mention boundary (Platform P6.5)
 
 The additive `comment_mentions` table stores one durable relation per Comment/PublicProfile with an
@@ -808,6 +811,26 @@ Moderator actions extend the P6.8 report detail without creating general account
 loads the affected User's minimal self-state alongside their public-profile capability, suppresses
 root/reply/edit controls during an active restriction, retains Delete/Report/read actions and
 renders localized expiry guidance. See `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
+
+## 18.24 Notification email worker boundary (Platform P6.10)
+
+In-app Notification insertion remains synchronous domain truth. When the private User-owned email
+channel is explicitly enabled, the same transaction inserts one unique
+`NotificationEmailDelivery` and one encrypted `send_notification_email` BackgroundJob. The job
+payload contains only the delivery UUID; PostgreSQL queue idempotency and delivery uniqueness
+prevent duplicate logical work without a broker or asynchronous in-app fan-out.
+
+The existing worker resolves the current active recipient, verified email, locale, Notification
+availability, safe actor, public Item title and canonical route immediately before sending through
+the provider-neutral email adapter. Preference/source/account ineligibility records a terminal
+suppression; transient adapter errors use existing retry/backoff. Sent/suppressed handlers are
+idempotent, while the established provider-send/process-crash ambiguity remains a P7.10 reliability
+review boundary.
+
+SMTP/File adapters support local delivery; production notification-email provider templates,
+sending domain, SPF/DKIM/DMARC and bounce handling remain P7.8. Angular extends the existing
+preferences page with one accessible default-off channel switch and exposes no job/delivery state.
+See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
 ## 19. Current and Open Decisions
 

@@ -10,6 +10,7 @@ from scale_model_collection.models import NotificationType
 from scale_model_collection.notification_preferences import (
     NotificationPreferenceSettings,
     get_notification_preferences,
+    set_notification_email_preference,
     set_notification_preference,
 )
 
@@ -18,13 +19,19 @@ router = APIRouter(
     tags=["notification-preferences"],
 )
 
-PreferenceType = Literal["item_comment_created", "comment_reply_created", "mention_created"]
+PreferenceType = Literal[
+    "item_comment_created",
+    "comment_reply_created",
+    "mention_created",
+    "email_delivery",
+]
 
 
 class NotificationPreferencesResponse(BaseModel):
     item_comment_created: bool
     comment_reply_created: bool
     mention_created: bool
+    email_delivery_enabled: bool
 
 
 class NotificationPreferenceUpdate(BaseModel):
@@ -38,6 +45,7 @@ def _response(settings: NotificationPreferenceSettings) -> NotificationPreferenc
         item_comment_created=settings.item_comment_created,
         comment_reply_created=settings.comment_reply_created,
         mention_created=settings.mention_created,
+        email_delivery_enabled=settings.email_delivery_enabled,
     )
 
 
@@ -57,10 +65,17 @@ async def put_preference(
     session: DBSession,
 ) -> NotificationPreferencesResponse:
     async with session.begin():
-        settings = await set_notification_preference(
-            session,
-            user_id=auth.user.id,
-            notification_type=NotificationType(notification_type),
-            enabled=body.enabled,
-        )
+        if notification_type == "email_delivery":
+            settings = await set_notification_email_preference(
+                session,
+                user_id=auth.user.id,
+                enabled=body.enabled,
+            )
+        else:
+            settings = await set_notification_preference(
+                session,
+                user_id=auth.user.id,
+                notification_type=NotificationType(notification_type),
+                enabled=body.enabled,
+            )
     return _response(settings)

@@ -69,7 +69,7 @@ backend-check: automation-migrate
 
 mail-test: automation-migrate
 	$(AUTOMATION_COMPOSE) stop backend worker
-	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_MAIL_TESTS=1 -e SMC_MAILPIT_API_URL=http://mailpit:8025 backend uv run pytest tests/integration/test_identity.py -k local_smtp_verification_and_reset_reach_mailpit
+	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_MAIL_TESTS=1 -e SMC_MAILPIT_API_URL=http://mailpit:8025 backend uv run pytest tests/integration/test_identity.py tests/integration/test_notification_email.py -k 'local_smtp_verification_and_reset_reach_mailpit or notification_email_reaches_mailpit'
 
 frontend-test:
 	npm --prefix frontend test

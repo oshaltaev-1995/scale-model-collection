@@ -9,7 +9,10 @@ export interface NotificationPreferences {
   item_comment_created: boolean;
   comment_reply_created: boolean;
   mention_created: boolean;
+  email_delivery_enabled: boolean;
 }
+
+export type NotificationPreferenceKey = NotificationType | 'email_delivery';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationPreferencesService {
@@ -20,7 +23,7 @@ export class NotificationPreferencesService {
     return this.http.get<NotificationPreferences>(`${this.apiBase}/notification-preferences`);
   }
 
-  update(type: NotificationType, enabled: boolean): Observable<NotificationPreferences> {
+  update(type: NotificationPreferenceKey, enabled: boolean): Observable<NotificationPreferences> {
     return this.http.put<NotificationPreferences>(
       `${this.apiBase}/notification-preferences/${encodeURIComponent(type)}`,
       { enabled },

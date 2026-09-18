@@ -1995,6 +1995,64 @@ class NotificationPreference(TimestampMixin, Base):
     enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
 
 
+class NotificationEmailPreference(TimestampMixin, Base):
+    __tablename__ = "notification_email_preferences"
+
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_notification_email_preferences_user",
+            ondelete="CASCADE",
+        ),
+        primary_key=True,
+    )
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
+
+
+class NotificationEmailDelivery(Base):
+    __tablename__ = "notification_email_deliveries"
+    __table_args__ = (
+        CheckConstraint(
+            "NOT (sent_at IS NOT NULL AND suppressed_at IS NOT NULL)",
+            name="ck_notification_email_deliveries_one_terminal_state",
+        ),
+        CheckConstraint(
+            "suppression_reason IS NULL OR suppression_reason IN "
+            "('email_disabled', 'recipient_unavailable', 'email_unverified', "
+            "'notification_unavailable')",
+            name="ck_notification_email_deliveries_suppression_reason",
+        ),
+        CheckConstraint(
+            "(suppressed_at IS NULL AND suppression_reason IS NULL) OR "
+            "(suppressed_at IS NOT NULL AND suppression_reason IS NOT NULL)",
+            name="ck_notification_email_deliveries_suppression_shape",
+        ),
+        UniqueConstraint(
+            "notification_id",
+            name="uq_notification_email_deliveries_notification",
+        ),
+        Index("ix_notification_email_deliveries_notification", "notification_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    notification_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "notifications.id",
+            name="fk_notification_email_deliveries_notification",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    suppressed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    suppression_reason: Mapped[str | None] = mapped_column(String(40))
+
+
 class ShareLink(TimestampMixin, Base):
     __tablename__ = "share_links"
     __table_args__ = (

@@ -49,6 +49,10 @@ from scale_model_collection.models import (
     MediaDerivative,
     MediaStatus,
 )
+from scale_model_collection.notification_email import (
+    NOTIFICATION_EMAIL_JOB_KIND,
+    process_notification_email,
+)
 from scale_model_collection.portable_export import (
     expire_export,
     generate_export,
@@ -413,6 +417,18 @@ class Worker:
                     owner_user_id=owner_user_id,
                     expected_expiry=expires_at,
                 )
+            elif job.kind == NOTIFICATION_EMAIL_JOB_KIND:
+                try:
+                    delivery_id = UUID(str(payload["delivery_id"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid notification email payload") from exc
+                outcome = await process_notification_email(
+                    self.sessions,
+                    delivery_id=delivery_id,
+                    email_service=self.email_service,
+                    settings=self.settings,
+                )
+                provider_id = outcome.provider_message_id
             else:
                 expires_at = datetime.fromisoformat(str(payload["expires_at"]))
                 if expires_at.tzinfo is None or expires_at <= job.claimed_at:

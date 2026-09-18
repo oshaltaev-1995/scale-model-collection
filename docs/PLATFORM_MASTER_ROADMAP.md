@@ -937,8 +937,9 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.9 — Abuse controls are closed.
-P6.10 — Notifications worker integration is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.10 — Notifications worker
+integration are closed. P6.11 — Discussions/Notifications/Moderation exit criteria is the next
+execution package.
 
 ## Goal
 
@@ -1168,9 +1169,20 @@ automatic sanction, ML classifier, Notification, email or worker was added. See
 
 ## P6.10 — Notifications worker integration
 
+Status: **CLOSED**.
+
 Use durable background jobs where email or asynchronous fan-out is appropriate.
 
 Do not introduce Redis/RabbitMQ merely because social features exist unless measured load justifies it.
+
+Durable in-app Notification creation remains synchronous. A private default-off account preference
+may prospectively request email copies of the three enabled discussion notification types; each
+new Notification then creates at most one delivery plus encrypted PostgreSQL job in the same
+transaction. The existing worker resolves current verified recipient email, locale, safe actor and
+canonical public Item context at processing time, terminally suppressing stale/private/disabled
+work. Provider-neutral text/HTML mail contains no discussion body, private data, ShareLink or
+tracking. No broker, realtime transport, fan-out worker or production email-provider setup was
+added. See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
 ## P6.11 — Discussions/Notifications/Moderation exit criteria
 

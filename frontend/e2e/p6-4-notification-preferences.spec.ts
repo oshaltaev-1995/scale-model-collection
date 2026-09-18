@@ -10,6 +10,7 @@ test('notification preferences are independent, durable, responsive, and accessi
     item_comment_created: true,
     comment_reply_created: true,
     mention_created: true,
+    email_delivery_enabled: false,
   };
   await mockAuthenticatedPreferences(page, settings);
 
@@ -19,9 +20,14 @@ test('notification preferences are independent, durable, responsive, and accessi
   const comments = page.getByRole('switch', { name: /Comments on my items/u });
   const replies = page.getByRole('switch', { name: /Replies to my comments/u });
   const mentions = page.getByRole('switch', { name: /Mentions/u });
+  const email = page.getByRole('switch', { name: /Send email copies/u });
   await expect(comments).toBeChecked();
   await expect(replies).toBeChecked();
   await expect(mentions).toBeChecked();
+  await expect(email).not.toBeChecked();
+
+  await email.check();
+  await expect(email).toBeChecked();
 
   await comments.uncheck();
   await expect(comments).not.toBeChecked();
@@ -46,6 +52,7 @@ test('inbox links to localized settings without requiring a PublicProfile', asyn
     item_comment_created: true,
     comment_reply_created: false,
     mention_created: true,
+    email_delivery_enabled: false,
   };
   await mockAuthenticatedPreferences(page, settings);
   await page.goto(`${russianOrigin}/notifications`);
@@ -56,8 +63,12 @@ test('inbox links to localized settings without requiring a PublicProfile', asyn
   await expect(page.getByText('Комментарии к моим моделям')).toBeVisible();
   await expect(page.getByText('Ответы на мои комментарии')).toBeVisible();
   await expect(page.getByText('Упоминания')).toBeVisible();
+  await expect(page.getByText('Уведомления по электронной почте')).toBeVisible();
   await expect(page.getByRole('switch', { name: /Комментарии к моим моделям/u })).toBeChecked();
   await expect(page.getByRole('switch', { name: /Ответы на мои комментарии/u })).not.toBeChecked();
+  await expect(
+    page.getByRole('switch', { name: /Отправлять копии по электронной почте/u }),
+  ).not.toBeChecked();
 });
 
 async function mockAuthenticatedPreferences(
@@ -66,6 +77,7 @@ async function mockAuthenticatedPreferences(
     item_comment_created: boolean;
     comment_reply_created: boolean;
     mention_created: boolean;
+    email_delivery_enabled: boolean;
   },
 ): Promise<void> {
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'p6-4-csrf', url: englishOrigin }]);
@@ -96,7 +108,10 @@ async function mockAuthenticatedPreferences(
       await route.fulfill(json(settings));
       return;
     }
-    const type = route.request().url().split('/').at(-1) as keyof typeof settings;
+    const requested = route.request().url().split('/').at(-1);
+    const type = (
+      requested === 'email_delivery' ? 'email_delivery_enabled' : requested
+    ) as keyof typeof settings;
     const body = route.request().postDataJSON() as { enabled: boolean };
     settings[type] = body.enabled;
     await route.fulfill(json(settings));

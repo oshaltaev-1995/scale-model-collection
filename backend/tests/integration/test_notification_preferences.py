@@ -36,6 +36,7 @@ async def test_defaults_require_only_an_authenticated_user_and_create_no_rows(
         "item_comment_created": True,
         "comment_reply_created": True,
         "mention_created": True,
+        "email_delivery_enabled": False,
     }
     async with database.sessions() as session:
         assert await session.scalar(select(func.count()).select_from(NotificationPreference)) == 0
@@ -87,6 +88,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
         "item_comment_created": False,
         "comment_reply_created": True,
         "mention_created": True,
+        "email_delivery_enabled": False,
     }
     repeated = await client.put(
         f"{PREFERENCES}/item_comment_created",
@@ -103,6 +105,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
         "item_comment_created": False,
         "comment_reply_created": False,
         "mention_created": True,
+        "email_delivery_enabled": False,
     }
 
     async with database.sessions() as session:
@@ -119,6 +122,7 @@ async def test_supported_preferences_are_independent_idempotent_and_owner_scoped
         "item_comment_created": True,
         "comment_reply_created": True,
         "mention_created": True,
+        "email_delivery_enabled": False,
     }
     enabled_comments = await client.put(
         f"{PREFERENCES}/item_comment_created",

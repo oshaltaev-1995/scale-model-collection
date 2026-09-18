@@ -39,10 +39,24 @@ class EmailCommand:
     link: str
 
 
+@dataclass(frozen=True)
+class NotificationEmailCommand:
+    intent_id: UUID
+    recipient: str
+    locale: str
+    notification_type: str
+    actor_display_name: str
+    actor_handle: str
+    item_name: str
+    link: str
+
+
 class EmailService(Protocol):
     async def send_verification_email(self, command: EmailCommand) -> str: ...
 
     async def send_password_reset_email(self, command: EmailCommand) -> str: ...
+
+    async def send_notification_email(self, command: NotificationEmailCommand) -> str: ...
 
 
 class FileEmailService:
@@ -76,6 +90,30 @@ class FileEmailService:
 
     async def send_password_reset_email(self, command: EmailCommand) -> str:
         return await self._write("password_reset", command)
+
+    async def send_notification_email(self, command: NotificationEmailCommand) -> str:
+        self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        target = self.directory / f"{command.intent_id}.json"
+        if not target.exists():
+            target.write_text(
+                json.dumps(
+                    {
+                        "kind": "notification",
+                        "recipient": command.recipient,
+                        "locale": command.locale,
+                        "notification_type": command.notification_type,
+                        "actor_display_name": command.actor_display_name,
+                        "actor_handle": command.actor_handle,
+                        "item_name": command.item_name,
+                        "link": command.link,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            os.chmod(target, 0o600)
+        return f"file:{command.intent_id}"
 
 
 class SMTPEmailService:
@@ -142,6 +180,73 @@ class SMTPEmailService:
     async def send_password_reset_email(self, command: EmailCommand) -> str:
         return await self._send("password_reset", command)
 
+    def _notification_message(self, command: NotificationEmailCommand) -> EmailMessage:
+        copy = {
+            ("item_comment_created", "en"): (
+                "New comment on your model",
+                "{actor} (@{handle}) left a new comment on {item}.",
+                "Open the public model",
+            ),
+            ("comment_reply_created", "en"): (
+                "New reply to your comment",
+                "{actor} (@{handle}) replied in the discussion on {item}.",
+                "Open the public model",
+            ),
+            ("mention_created", "en"): (
+                "New mention in a discussion",
+                "{actor} (@{handle}) mentioned you in the discussion on {item}.",
+                "Open the public model",
+            ),
+            ("item_comment_created", "ru"): (
+                "Новый комментарий к вашей модели",
+                "Новый комментарий к модели «{item}» от {actor} (@{handle}).",
+                "Открыть публичную модель",
+            ),
+            ("comment_reply_created", "ru"): (
+                "Новый ответ на ваш комментарий",
+                "Новый ответ в обсуждении модели «{item}» от {actor} (@{handle}).",
+                "Открыть публичную модель",
+            ),
+            ("mention_created", "ru"): (
+                "Новое упоминание в обсуждении",
+                "Новое упоминание в обсуждении модели «{item}» от {actor} (@{handle}).",
+                "Открыть публичную модель",
+            ),
+        }
+        try:
+            subject, body_template, action = copy[(command.notification_type, command.locale)]
+        except KeyError as exc:
+            raise PermanentEmailError("unsupported notification email type or locale") from exc
+        body = body_template.format(
+            actor=command.actor_display_name,
+            handle=command.actor_handle,
+            item=command.item_name,
+        )
+        message = EmailMessage()
+        message["Subject"] = subject
+        message["From"] = self.sender
+        message["To"] = command.recipient
+        message["Message-ID"] = f"<{command.intent_id}@local.scale-model-collection.invalid>"
+        message.set_content(f"{body}\n\n{action}:\n{command.link}\n")
+        message.add_alternative(
+            f"<p>{html.escape(body)}</p>"
+            f'<p><a href="{html.escape(command.link, quote=True)}">'
+            f"{html.escape(action)}</a></p>",
+            subtype="html",
+        )
+        return message
+
+    async def send_notification_email(self, command: NotificationEmailCommand) -> str:
+        try:
+            await asyncio.to_thread(self._send_sync, self._notification_message(command))
+        except smtplib.SMTPResponseException as exc:
+            if 400 <= exc.smtp_code < 500:
+                raise TransientEmailError("local SMTP temporarily rejected the message") from exc
+            raise PermanentEmailError("local SMTP rejected the message") from exc
+        except (smtplib.SMTPException, OSError) as exc:
+            raise TransientEmailError("local SMTP delivery failed") from exc
+        return f"smtp:{command.intent_id}"
+
 
 class BrevoEmailService:
     """Brevo transport adapter; domain code never sees provider response types."""
@@ -199,6 +304,9 @@ class BrevoEmailService:
 
     async def send_password_reset_email(self, command: EmailCommand) -> str:
         return await self._send("reset", command)
+
+    async def send_notification_email(self, command: NotificationEmailCommand) -> str:
+        raise PermanentEmailError("production notification email delivery is not configured")
 
 
 def build_email_service(settings: Settings) -> EmailService:

@@ -155,6 +155,9 @@ async function mockActiveAuthor(page: Page): Promise<void> {
       }),
     ),
   );
+  await page.route('**/api/v1/community/posting-restriction', (route) =>
+    route.fulfill(json({ restricted: false, expires_at: null })),
+  );
   await page.route('**/api/v1/saved/items/**/state', (route) =>
     route.fulfill(
       json({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' }),

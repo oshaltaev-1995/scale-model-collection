@@ -8,6 +8,7 @@ import { DiscussionReportReason } from './discussion-report.service';
 
 export type ModerationQueueStatus = 'open' | 'resolved' | 'all';
 export type ModerationOutcome = 'no_action' | 'content_removed';
+export type CommunityRestrictionDuration = '24h' | '7d' | '30d';
 
 export interface ModerationCapabilities {
   can_moderate_community: boolean;
@@ -34,6 +35,17 @@ export interface ModerationResolution {
   created_at: string;
 }
 
+export interface ModerationAuthorRestriction {
+  id: string;
+  starts_at: string;
+  expires_at: string;
+}
+
+export interface ModerationRestrictionAction extends ModerationAuthorRestriction {
+  active: boolean;
+  revoked_at: string | null;
+}
+
 export interface ModerationReport {
   id: string;
   reason: DiscussionReportReason;
@@ -44,6 +56,8 @@ export interface ModerationReport {
   current_target: ModerationCurrentTarget;
   resolution: ModerationResolution | null;
   can_remove_content: boolean;
+  author_restriction: ModerationAuthorRestriction | null;
+  can_restrict_author: boolean;
 }
 
 export interface ModerationReportPage {
@@ -100,6 +114,24 @@ export class ModerationService {
     );
   }
 
+  imposePostingRestriction(
+    reportId: string,
+    duration: CommunityRestrictionDuration,
+    reason: string,
+  ): Observable<ModerationReport> {
+    return this.http.post<ModerationReport>(
+      `${this.apiBase}/moderation/reports/${encodeURIComponent(reportId)}/posting-restrictions`,
+      { duration, reason },
+    );
+  }
+
+  revokePostingRestriction(restrictionId: string): Observable<ModerationRestrictionAction> {
+    return this.http.post<ModerationRestrictionAction>(
+      `${this.apiBase}/moderation/posting-restrictions/${encodeURIComponent(restrictionId)}/revoke`,
+      {},
+    );
+  }
+
   errorMessage(error: unknown): string {
     const code =
       error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'
@@ -110,6 +142,15 @@ export class ModerationService {
     }
     if (code === 'COMMUNITY_MODERATION_FORBIDDEN') {
       return $localize`:@@moderationForbidden:Moderation access is unavailable.`;
+    }
+    if (code === 'COMMUNITY_RESTRICTION_CONFLICT') {
+      return $localize`:@@communityRestrictionConflict:This account already has an active community posting restriction.`;
+    }
+    if (code === 'COMMUNITY_RESTRICTION_TARGET_UNAVAILABLE') {
+      return $localize`:@@communityRestrictionTargetUnavailable:The reported author account is no longer available for this action.`;
+    }
+    if (code === 'COMMUNITY_RESTRICTION_INVALID') {
+      return $localize`:@@communityRestrictionInvalid:Choose a valid duration and enter a private reason.`;
     }
     return $localize`:@@moderationRequestError:Unable to load or update moderation reports.`;
   }

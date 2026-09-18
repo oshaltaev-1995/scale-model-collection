@@ -7,6 +7,7 @@ from fastapi import APIRouter, Path, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.community_abuse import CommunityRateLimitedError
 from scale_model_collection.discussion_reports import (
     REPORT_DETAILS_MAX_LENGTH,
     REPORT_STATE_MAX_COMMENTS,
@@ -109,5 +110,11 @@ async def post_discussion_report(
     except ReportValidationError as error:
         raise auth_error(
             "DISCUSSION_REPORT_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
+    except CommunityRateLimitedError as error:
+        raise auth_error(
+            "RATE_LIMITED",
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            retry_after_seconds=error.retry_after_seconds,
         ) from error
     return DiscussionReportCreateResponse(reported=True)

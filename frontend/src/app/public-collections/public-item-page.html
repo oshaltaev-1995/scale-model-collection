@@ -232,14 +232,16 @@
                         </button>
                       }
                       @if (canManage(thread)) {
-                        <button
-                          type="button"
-                          class="text-action"
-                          (click)="startEdit(thread)"
-                          i18n="@@editComment"
-                        >
-                          Edit
-                        </button>
+                        @if (canEdit(thread)) {
+                          <button
+                            type="button"
+                            class="text-action"
+                            (click)="startEdit(thread)"
+                            i18n="@@editComment"
+                          >
+                            Edit
+                          </button>
+                        }
                         <button
                           type="button"
                           class="comment-delete"
@@ -368,14 +370,16 @@
                           }
                           @if (canManage(reply)) {
                             <div class="comment-actions">
-                              <button
-                                type="button"
-                                class="text-action"
-                                (click)="startEdit(reply)"
-                                i18n="@@editComment"
-                              >
-                                Edit
-                              </button>
+                              @if (canEdit(reply)) {
+                                <button
+                                  type="button"
+                                  class="text-action"
+                                  (click)="startEdit(reply)"
+                                  i18n="@@editComment"
+                                >
+                                  Edit
+                                </button>
+                              }
                               <button
                                 type="button"
                                 class="comment-delete"
@@ -442,7 +446,23 @@
       }
 
       @if (profileStateReady()) {
-        @if (canComment()) {
+        @if (postingRestriction()?.restricted) {
+          <p class="discussion-prompt" role="status">
+            <span i18n="@@communityPostingRestricted"
+              >Community posting is temporarily restricted for this account.</span
+            >
+            @if (postingRestriction()?.expires_at; as expiresAt) {
+              <span>
+                <span i18n="@@communityPostingRestores">Posting restores after</span>
+                <time [attr.datetime]="expiresAt">{{ expiresAt | date: 'medium' }}</time
+                >.
+              </span>
+            }
+            <span i18n="@@communityRestrictionAllowedActions"
+              >You can still read, report, and delete your own comments.</span
+            >
+          </p>
+        } @else if (canComment()) {
           <form class="comment-composer" (submit)="postComment($event)">
             <label for="comment-body" i18n="@@addComment">Add a comment</label>
             <small class="mention-hint" i18n="@@mentionHint"

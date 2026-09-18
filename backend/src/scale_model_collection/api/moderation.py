@@ -12,6 +12,14 @@ from scale_model_collection.api.moderation_auth import (
     CommunityModeratorUnsafeAuth,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, audit, auth_error
+from scale_model_collection.community_abuse import (
+    COMMUNITY_RESTRICTION_REASON_MAX_LENGTH,
+    CommunityRestrictionConflictError,
+    CommunityRestrictionTargetUnavailableError,
+    CommunityRestrictionValidationError,
+    impose_posting_restriction,
+    revoke_posting_restriction,
+)
 from scale_model_collection.models import (
     DiscussionReportReason,
     DiscussionReportResolutionOutcome,
@@ -60,6 +68,17 @@ class ModerationResolutionResponse(BaseModel):
     created_at: datetime
 
 
+class ModerationAuthorRestrictionResponse(BaseModel):
+    id: UUID
+    starts_at: datetime
+    expires_at: datetime
+
+
+class ModerationRestrictionActionResponse(ModerationAuthorRestrictionResponse):
+    active: bool
+    revoked_at: datetime | None
+
+
 class ModerationReportResponse(BaseModel):
     id: UUID
     reason: DiscussionReportReason
@@ -70,6 +89,8 @@ class ModerationReportResponse(BaseModel):
     current_target: ModerationCurrentTargetResponse
     resolution: ModerationResolutionResponse | None
     can_remove_content: bool
+    author_restriction: ModerationAuthorRestrictionResponse | None
+    can_restrict_author: bool
 
 
 class ModerationReportPageResponse(BaseModel):
@@ -82,6 +103,11 @@ class ModerationReportPageResponse(BaseModel):
 class ModerationResolveRequest(StrictRequest):
     outcome: DiscussionReportResolutionOutcome
     note: str | None = Field(default=None, max_length=MODERATOR_NOTE_MAX_LENGTH)
+
+
+class ModerationRestrictionRequest(StrictRequest):
+    duration: Literal["24h", "7d", "30d"]
+    reason: str = Field(min_length=1, max_length=COMMUNITY_RESTRICTION_REASON_MAX_LENGTH)
 
 
 @router.get("/capabilities", response_model=ModerationCapabilitiesResponse)
@@ -124,6 +150,16 @@ def _report_response(entry: ModerationReportEntry) -> ModerationReportResponse:
             else None
         ),
         can_remove_content=entry.can_remove_content,
+        author_restriction=(
+            ModerationAuthorRestrictionResponse(
+                id=entry.author_restriction.id,
+                starts_at=entry.author_restriction.starts_at,
+                expires_at=entry.author_restriction.expires_at,
+            )
+            if entry.author_restriction is not None
+            else None
+        ),
+        can_restrict_author=entry.can_restrict_author,
     )
 
 
@@ -206,3 +242,99 @@ async def post_moderation_report_resolution(
             "MODERATION_RESOLUTION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
         ) from error
     return _report_response(entry)
+
+
+@router.post(
+    "/reports/{report_id}/posting-restrictions",
+    response_model=ModerationReportResponse,
+)
+async def post_moderation_posting_restriction(
+    payload: ModerationRestrictionRequest,
+    request: Request,
+    report_id: Annotated[str, Path(min_length=1, max_length=64)],
+    auth: CommunityModeratorUnsafeAuth,
+    session: DBSession,
+) -> ModerationReportResponse:
+    parsed_report_id = _parsed_report_id(report_id)
+    try:
+        async with session.begin():
+            result = await impose_posting_restriction(
+                session,
+                report_id=parsed_report_id,
+                moderator_user_id=auth.user.id,
+                duration=payload.duration,
+                reason=payload.reason,
+            )
+            audit(
+                session,
+                action="community_posting_restriction.imposed",
+                actor_user_id=auth.user.id,
+                target_user_id=result.restriction.user_id,
+                resource_type="community_posting_restriction",
+                resource_id=result.restriction.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={
+                    "duration": payload.duration,
+                    "source_discussion_report_id": report_id,
+                },
+            )
+            entry = await get_moderation_report(
+                session,
+                report_id=parsed_report_id,
+            )
+    except ModerationReportNotFoundError as error:
+        raise auth_error("MODERATION_REPORT_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
+    except CommunityRestrictionTargetUnavailableError as error:
+        raise auth_error(
+            "COMMUNITY_RESTRICTION_TARGET_UNAVAILABLE", status.HTTP_409_CONFLICT
+        ) from error
+    except CommunityRestrictionConflictError as error:
+        raise auth_error("COMMUNITY_RESTRICTION_CONFLICT", status.HTTP_409_CONFLICT) from error
+    except CommunityRestrictionValidationError as error:
+        raise auth_error(
+            "COMMUNITY_RESTRICTION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
+    return _report_response(entry)
+
+
+@router.post(
+    "/posting-restrictions/{restriction_id}/revoke",
+    response_model=ModerationRestrictionActionResponse,
+)
+async def post_moderation_posting_restriction_revocation(
+    request: Request,
+    restriction_id: Annotated[str, Path(min_length=1, max_length=64)],
+    auth: CommunityModeratorUnsafeAuth,
+    session: DBSession,
+) -> ModerationRestrictionActionResponse:
+    try:
+        parsed_id = UUID(restriction_id)
+    except ValueError as error:
+        raise auth_error("COMMUNITY_RESTRICTION_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
+    try:
+        async with session.begin():
+            result = await revoke_posting_restriction(
+                session,
+                restriction_id=parsed_id,
+                moderator_user_id=auth.user.id,
+            )
+            if result.changed:
+                audit(
+                    session,
+                    action="community_posting_restriction.revoked",
+                    actor_user_id=auth.user.id,
+                    target_user_id=result.restriction.user_id,
+                    resource_type="community_posting_restriction",
+                    resource_id=result.restriction.id,
+                    request_id=getattr(request.state, "request_id", None),
+                )
+    except CommunityRestrictionTargetUnavailableError as error:
+        raise auth_error("COMMUNITY_RESTRICTION_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
+    restriction = result.restriction
+    return ModerationRestrictionActionResponse(
+        id=restriction.id,
+        starts_at=restriction.starts_at,
+        expires_at=restriction.expires_at,
+        active=False,
+        revoked_at=restriction.revoked_at,
+    )

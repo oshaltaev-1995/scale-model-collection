@@ -111,6 +111,8 @@ export class DiscussionService {
       PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@commentTargetUnavailable:The public item is no longer available.`,
       AUTH_SESSION_EXPIRED: $localize`:@@commentSessionExpired:Your session expired. Sign in and try again.`,
       AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,
+      COMMUNITY_POSTING_RESTRICTED: $localize`:@@communityPostingRestrictedError:Community posting is temporarily restricted for this account. You can still read, report, and delete your own comments.`,
+      RATE_LIMITED: $localize`:@@communityRateLimited:Too many recent community actions. Wait a little and try again.`,
       COMMENT_UNAVAILABLE: $localize`:@@commentActionUnavailable:We could not complete the comment action. Try again.`,
     };
     return messages[code] ?? messages['COMMENT_UNAVAILABLE'];

@@ -4,6 +4,7 @@ import { Observable, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
+  CommunityRestrictionDuration,
   ModerationOutcome,
   ModerationQueueStatus,
   ModerationReport,
@@ -20,6 +21,18 @@ interface ModerationServiceMock {
     outcome: ModerationOutcome,
     note: string | null,
   ) => Observable<ModerationReport>;
+  imposePostingRestriction: (
+    id: string,
+    duration: CommunityRestrictionDuration,
+    reason: string,
+  ) => Observable<ModerationReport>;
+  revokePostingRestriction: (id: string) => Observable<{
+    id: string;
+    starts_at: string;
+    expires_at: string;
+    active: boolean;
+    revoked_at: string | null;
+  }>;
   errorMessage: (error: unknown) => string;
 }
 
@@ -52,7 +65,7 @@ describe('ModerationPage', () => {
     });
     (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
     fixture.detectChanges();
-    const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    const textarea = fixture.nativeElement.querySelector('#moderator-note') as HTMLTextAreaElement;
     textarea.value = '  Private moderator context  ';
     textarea.dispatchEvent(new Event('input'));
     const actionButtons = fixture.nativeElement.querySelectorAll('.resolution-actions button');
@@ -104,6 +117,56 @@ describe('ModerationPage', () => {
     );
     expect(service.resolve).not.toHaveBeenCalled();
   });
+
+  it('imposes and revokes one report-scoped temporary posting restriction', async () => {
+    const report = makeReport();
+    const restricted = makeReport({
+      author_restriction: {
+        id: 'restriction-1',
+        starts_at: '2026-10-01T10:00:00Z',
+        expires_at: '2026-10-02T10:00:00Z',
+      },
+      can_restrict_author: false,
+    });
+    const impose = vi.fn(() => of(restricted));
+    const revoke = vi.fn(() =>
+      of({
+        id: 'restriction-1',
+        starts_at: '2026-10-01T10:00:00Z',
+        expires_at: '2026-10-02T10:00:00Z',
+        active: false,
+        revoked_at: '2026-10-01T11:00:00Z',
+      }),
+    );
+    const { fixture } = await render(report, {
+      imposePostingRestriction: impose,
+      revokePostingRestriction: revoke,
+    });
+    (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const reason = fixture.nativeElement.querySelector(
+      '#restriction-reason',
+    ) as HTMLTextAreaElement;
+    reason.value = 'Private bounded reason';
+    reason.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const imposeButton = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Restrict community posting',
+    ) as HTMLButtonElement;
+    imposeButton.click();
+    expect(impose).toHaveBeenCalledWith(report.id, '24h', 'Private bounded reason');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Posting is restricted until',
+    );
+
+    const revokeButton = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Revoke restriction',
+    ) as HTMLButtonElement;
+    revokeButton.click();
+    expect(revoke).toHaveBeenCalledWith('restriction-1');
+  });
 });
 
 async function render(
@@ -116,6 +179,16 @@ async function render(
     ),
     detail: vi.fn(() => of(report)),
     resolve: vi.fn(() => of(report)),
+    imposePostingRestriction: vi.fn(() => of(report)),
+    revokePostingRestriction: vi.fn(() =>
+      of({
+        id: 'restriction-1',
+        starts_at: '2026-10-01T10:00:00Z',
+        expires_at: '2026-10-02T10:00:00Z',
+        active: false,
+        revoked_at: '2026-10-01T11:00:00Z',
+      }),
+    ),
     errorMessage: vi.fn(() => 'Unable to load or update moderation reports.'),
     ...overrides,
   };
@@ -149,6 +222,8 @@ function makeReport(overrides: Partial<ModerationReport> = {}): ModerationReport
     },
     resolution: null,
     can_remove_content: true,
+    author_restriction: null,
+    can_restrict_author: true,
     ...overrides,
   };
 }

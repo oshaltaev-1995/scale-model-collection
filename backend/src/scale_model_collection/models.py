@@ -207,6 +207,12 @@ class DiscussionReportResolutionOutcome(StrEnum):
     CONTENT_REMOVED = "content_removed"
 
 
+class CommunityAbuseEventType(StrEnum):
+    DISCUSSION_POST_CREATED = "discussion_post_created"
+    DISCUSSION_COMMENT_EDITED = "discussion_comment_edited"
+    DISCUSSION_REPORT_CREATED = "discussion_report_created"
+
+
 class CatalogueProvenanceOrigin(StrEnum):
     EXTERNAL_DATASET = "external_dataset"
     MANUFACTURER_DOCUMENTATION = "manufacturer_documentation"
@@ -1780,6 +1786,104 @@ class DiscussionReportResolution(Base):
     )
     outcome: Mapped[str] = mapped_column(String(32), nullable=False)
     note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class CommunityPostingRestriction(Base):
+    __tablename__ = "community_posting_restrictions"
+    __table_args__ = (
+        CheckConstraint(
+            "char_length(btrim(reason)) BETWEEN 1 AND 1000",
+            name="ck_community_posting_restrictions_reason",
+        ),
+        CheckConstraint(
+            "expires_at > starts_at",
+            name="ck_community_posting_restrictions_expiry",
+        ),
+        CheckConstraint(
+            "revoked_at IS NULL OR revoked_at >= starts_at",
+            name="ck_community_posting_restrictions_revocation",
+        ),
+        Index(
+            "ix_community_posting_restrictions_user_expiry",
+            "user_id",
+            "expires_at",
+            "id",
+        ),
+        Index(
+            "ix_community_posting_restrictions_source_report",
+            "source_discussion_report_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_community_posting_restrictions_user",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    imposed_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_community_posting_restrictions_imposed_by",
+            ondelete="SET NULL",
+        ),
+    )
+    source_discussion_report_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "discussion_reports.id",
+            name="fk_community_posting_restrictions_source_report",
+            ondelete="SET NULL",
+        ),
+    )
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    starts_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_community_posting_restrictions_revoked_by",
+            ondelete="SET NULL",
+        ),
+    )
+
+
+class CommunityAbuseEvent(Base):
+    __tablename__ = "community_abuse_events"
+    __table_args__ = (
+        CheckConstraint(
+            "event_type IN ('discussion_post_created', 'discussion_comment_edited', "
+            "'discussion_report_created')",
+            name="ck_community_abuse_events_type",
+        ),
+        Index(
+            "ix_community_abuse_events_user_type_created",
+            "user_id",
+            "event_type",
+            "created_at",
+            "id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_community_abuse_events_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    event_type: Mapped[str] = mapped_column(String(40), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )

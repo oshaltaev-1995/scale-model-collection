@@ -6,6 +6,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, finalize, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import {
+  CommunityAbuseService,
+  CommunityPostingRestrictionState,
+} from '../core/community-abuse.service';
 import { DiscussionReportReason, DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService, PublicItemComment, PublicItemThread } from '../core/discussion.service';
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
@@ -25,6 +29,7 @@ export class PublicItemPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly title = inject(Title);
   private readonly auth = inject(AuthService);
+  private readonly communityAbuse = inject(CommunityAbuseService);
   private readonly saved = inject(SavedContentService);
   private readonly discussion = inject(DiscussionService);
   private readonly reports = inject(DiscussionReportService);
@@ -52,6 +57,7 @@ export class PublicItemPage implements OnInit {
   protected readonly viewerAuthenticated = signal(false);
   protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
   protected readonly profileStateReady = signal(false);
+  protected readonly postingRestriction = signal<CommunityPostingRestrictionState | null>(null);
   protected readonly commentBody = signal('');
   protected readonly commentPending = signal(false);
   protected readonly deletingCommentId = signal<string | null>(null);
@@ -95,7 +101,11 @@ export class PublicItemPage implements OnInit {
   }
 
   protected canComment(): boolean {
-    return this.ownProfile()?.status === 'active';
+    return this.ownProfile()?.status === 'active' && !this.postingRestriction()?.restricted;
+  }
+
+  protected canEdit(comment: PublicItemComment): boolean {
+    return this.canManage(comment) && !this.postingRestriction()?.restricted;
   }
 
   protected canManage(comment: PublicItemComment): boolean {
@@ -235,7 +245,7 @@ export class PublicItemPage implements OnInit {
   }
 
   protected startEdit(comment: PublicItemComment): void {
-    if (!this.canManage(comment)) return;
+    if (!this.canEdit(comment)) return;
     this.editCommentId.set(comment.id);
     this.editBody.set(comment.body);
     this.cancelReply();
@@ -250,7 +260,7 @@ export class PublicItemPage implements OnInit {
   protected saveEdit(event: Event, comment: PublicItemComment): void {
     event.preventDefault();
     const body = this.editBody().trim();
-    if (!body || !this.canManage(comment) || this.editPending()) return;
+    if (!body || !this.canEdit(comment) || this.editPending()) return;
     this.editPending.set(true);
     this.clearCommentFeedback();
     this.discussion
@@ -392,13 +402,19 @@ export class PublicItemPage implements OnInit {
         switchMap((user) => {
           this.viewerAuthenticated.set(user !== null);
           return user
-            ? this.profiles.getOwn().pipe(catchError(() => of(null)))
-            : of<OwnerPublicProfile | null>(null);
+            ? forkJoin({
+                profile: this.profiles.getOwn().pipe(catchError(() => of(null))),
+                restriction: this.communityAbuse
+                  .currentPostingRestriction()
+                  .pipe(catchError(() => of({ restricted: false, expires_at: null }))),
+              })
+            : of({ profile: null, restriction: null });
         }),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((profile) => {
+      .subscribe(({ profile, restriction }) => {
         this.ownProfile.set(profile);
+        this.postingRestriction.set(restriction);
         this.profileStateReady.set(true);
         this.loadReportState();
       });

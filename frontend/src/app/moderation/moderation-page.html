@@ -173,6 +173,66 @@
         }
       </section>
 
+      <section class="restriction-form" aria-labelledby="posting-restriction-heading">
+        <h3 id="posting-restriction-heading" i18n="@@communityPostingRestrictionHeading">
+          Community posting restriction
+        </h3>
+        @if (report.author_restriction; as restriction) {
+          <p>
+            <span i18n="@@communityRestrictionActiveUntil">Posting is restricted until</span>
+            <time [attr.datetime]="restriction.expires_at">{{
+              restriction.expires_at | date: 'medium'
+            }}</time
+            >.
+          </p>
+          <button
+            type="button"
+            class="danger"
+            [disabled]="restrictionPending()"
+            (click)="revokeRestriction()"
+            i18n="@@communityRestrictionRevoke"
+          >
+            Revoke restriction
+          </button>
+        } @else if (report.can_restrict_author) {
+          <label for="restriction-duration" i18n="@@communityRestrictionDuration">Duration</label>
+          <select
+            id="restriction-duration"
+            name="restrictionDuration"
+            [(ngModel)]="restrictionDuration"
+            [disabled]="restrictionPending()"
+          >
+            <option value="24h" i18n="@@communityRestriction24Hours">24 hours</option>
+            <option value="7d" i18n="@@communityRestriction7Days">7 days</option>
+            <option value="30d" i18n="@@communityRestriction30Days">30 days</option>
+          </select>
+          <label for="restriction-reason" i18n="@@communityRestrictionReason">Private reason</label>
+          <textarea
+            id="restriction-reason"
+            name="restrictionReason"
+            [(ngModel)]="restrictionReason"
+            maxlength="1000"
+            [disabled]="restrictionPending()"
+          ></textarea>
+          <p class="hint" i18n="@@communityRestrictionReasonHint">
+            Visible only in moderation records. It is not shown publicly or to the affected user.
+          </p>
+          <button
+            type="button"
+            class="danger"
+            [disabled]="restrictionPending() || !restrictionReason.trim()"
+            (click)="imposeRestriction()"
+            i18n="@@communityRestrictionImpose"
+          >
+            Restrict community posting
+          </button>
+        } @else {
+          <p i18n="@@communityRestrictionUnavailable">
+            The reported author account is unavailable for this action.
+          </p>
+        }
+      </section>
+
       @if (report.resolution; as resolution) {
         <section class="resolution-summary" aria-labelledby="resolution-heading">
           <h3 id="resolution-heading" i18n="@@moderationResolution">Resolution</h3>

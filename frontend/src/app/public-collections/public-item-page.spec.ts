@@ -4,6 +4,7 @@ import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
+import { CommunityAbuseService } from '../core/community-abuse.service';
 import { DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService } from '../core/discussion.service';
 import { PublicCollectionService } from '../core/public-collection.service';
@@ -15,6 +16,12 @@ describe('PublicItemPage', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: CommunityAbuseService,
+          useValue: {
+            currentPostingRestriction: vi.fn(() => of({ restricted: false, expires_at: null })),
+          },
+        },
         {
           provide: DiscussionReportService,
           useValue: {
@@ -187,6 +194,65 @@ describe('PublicItemPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.save-action')).toBeNull();
     expect(fixture.nativeElement.querySelector('.comment-composer')).not.toBeNull();
+  });
+
+  it('shows private expiry guidance while preserving read and delete controls', async () => {
+    const own = normalComment('restricted-own', 'restricted-author', 'Existing content');
+    await TestBed.configureTestingModule({
+      imports: [PublicItemPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: CommunityAbuseService,
+          useValue: {
+            currentPostingRestriction: () =>
+              of({ restricted: true, expires_at: '2026-10-02T10:00:00Z' }),
+          },
+        },
+        {
+          provide: PublicCollectionService,
+          useValue: { getItem: () => of(publicItem('restricted-item')), isNotFound: () => false },
+        },
+        { provide: AuthService, useValue: { ensureInitialized: () => of({}) } },
+        {
+          provide: SavedContentService,
+          useValue: {
+            itemState: () =>
+              of({ can_save: true, viewer_saved: false, saved_id: null, reason: 'available' }),
+          },
+        },
+        {
+          provide: DiscussionService,
+          useValue: {
+            list: () =>
+              of({
+                comments: [{ ...own, replies: [], reply_count: 0, has_more_replies: false }],
+                page: 1,
+                page_size: 20,
+                total: 1,
+                comment_count: 1,
+              }),
+            remove: vi.fn(() => of(undefined)),
+          },
+        },
+        {
+          provide: PublicProfileService,
+          useValue: { getOwn: () => of(activeProfile('restricted-author')) },
+        },
+        { provide: ActivatedRoute, useValue: publicItemRoute('restricted-item') },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PublicItemPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Community posting is temporarily restricted');
+    expect(text).toContain('Existing content');
+    expect(fixture.nativeElement.querySelector('.comment-composer')).toBeNull();
+    expect(text).not.toContain('Reply');
+    expect(text).not.toContain('Edit');
+    expect(text).toContain('Delete comment');
   });
 
   it('requires an active public profile to show the composer', async () => {

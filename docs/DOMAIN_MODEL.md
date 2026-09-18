@@ -1304,3 +1304,22 @@ require thread continuity. Author deletion remains available and retains both li
 Report evidence and resolution survive target deletion through the existing nullable Report
 references; Notification/Mention projections become unavailable rather than leaking removed text.
 See `PLATFORM_P6_8_MODERATION_QUEUE.md`.
+
+## 42. Platform P6.9 community abuse controls
+
+`CommunityPostingRestriction` is private temporary state for one target `User`. It records a
+bounded private reason, server-controlled start/expiry, nullable imposing/revoking moderator User
+references, nullable source `DiscussionReport`, and optional revocation time. Duration is chosen
+from 24 hours, 7 days or 30 days. Target deletion cascades the record; moderator or Report deletion
+nulls attribution/source without rewriting history. Effective state is derived from time and
+revocation, not a public profile flag.
+
+The restriction affects only public Item root/reply creation and editing. It is neither account
+status nor authorization, and it leaves reading, author deletion, reporting and every Phase 4/5
+domain unchanged.
+
+`CommunityAbuseEvent` is a narrow operational ledger owned by one `User`, with exactly three event
+types: `discussion_post_created`, `discussion_comment_edited` and
+`discussion_report_created`. Same-User checks serialize on the User row and event insertion shares
+the authoritative mutation transaction. It stores no body, target, IP, device, report reason or
+identity snapshot. See `PLATFORM_P6_9_ABUSE_CONTROLS.md`.

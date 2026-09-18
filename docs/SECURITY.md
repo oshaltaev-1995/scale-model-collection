@@ -786,6 +786,29 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   warning, restriction, suspension or public moderation signal. P6.9 owns abuse controls and P6.10
   owns delivery integration. See `PLATFORM_P6_8_MODERATION_QUEUE.md`.
 
+## 17.23 Community abuse-control security (Platform P6.9)
+
+- Posting restrictions are private User state and can be imposed/revoked only through the live
+  P6.7 moderator unsafe dependency. Target identity is derived from a P6.6 Report's reported
+  PublicProfile; clients cannot submit a User/Profile target, and self-restriction is rejected.
+- The affected User self endpoint returns only effective state and expiry. Public discussion,
+  profile, Item, Feed and social DTOs contain no flag, reason, source Report, moderator or history.
+  Moderation detail exposes only dates/identifier required for action; private reason is excluded
+  from AuditEvent metadata.
+- Restriction blocks root/reply creation and edits only. Read, author deletion and Report creation
+  remain available; it grants no access and does not alter User/PublicProfile status, Item
+  visibility, ShareLink, private Media, Follow, Activity, Feed, Like, Saved or Notification state.
+- Same-account mutation limits are serialized by a User row lock and counted by minimal durable
+  type/timestamp events in the same transaction. Failed actions roll back their event. Duplicate
+  Reports are checked under the same lock and consume no slot; invalid/private targets fail
+  eligibility before rate evaluation.
+- Safe errors expose only restriction expiry or an approximate retry interval. CSRF/origin,
+  authenticated session ownership, public-target eligibility and plain-text/XSS boundaries remain
+  authoritative.
+- There is no automatic sanction, block graph, permanent/full/shadow suspension, warning, trust
+  score, IP/device fingerprint, spam classifier, notification, email or worker integration. See
+  `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

@@ -11,6 +11,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from scale_model_collection.community_abuse import consume_report_rate_event
 from scale_model_collection.models import (
     CollectionItem,
     DiscussionReport,
@@ -141,6 +142,14 @@ async def report_comment(
     comment, author, item = await _reportable_target(session, comment_id=comment_id)
     if author.owner_user_id == reporter_user_id:
         raise ReportSelfTargetError
+
+    existing_id = await consume_report_rate_event(
+        session,
+        user_id=reporter_user_id,
+        reported_comment_id=comment.id,
+    )
+    if existing_id is not None:
+        return ReportResult(reported=True, created=False, report_id=existing_id)
 
     report_id = uuid4()
     inserted_id = await session.scalar(

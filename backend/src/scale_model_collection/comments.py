@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.community_abuse import enforce_discussion_mutation
 from scale_model_collection.mentions import (
     active_mentions_for_comments,
     parse_mention_handles,
@@ -19,6 +20,7 @@ from scale_model_collection.mentions import (
 )
 from scale_model_collection.models import (
     CollectionItem,
+    CommunityAbuseEventType,
     PublicItemComment,
     PublicProfile,
     PublicProfileStatus,
@@ -421,6 +423,11 @@ async def create_comment(
     _validate_mention_bound(cleaned)
     target_id = await _public_item(session, handle=handle, item_id=item_id)
     author = await _active_author(session, author_user_id)
+    await enforce_discussion_mutation(
+        session,
+        user_id=author_user_id,
+        event_type=CommunityAbuseEventType.DISCUSSION_POST_CREATED,
+    )
     comment = PublicItemComment(
         collection_item_id=target_id,
         author_public_profile_id=author.id,
@@ -479,6 +486,11 @@ async def create_reply(
     ):
         raise CommentReplyTargetInvalidError
     author = await _active_author(session, author_user_id)
+    await enforce_discussion_mutation(
+        session,
+        user_id=author_user_id,
+        event_type=CommunityAbuseEventType.DISCUSSION_POST_CREATED,
+    )
     reply = PublicItemComment(
         collection_item_id=root.collection_item_id,
         author_public_profile_id=author.id,
@@ -532,6 +544,11 @@ async def edit_own_comment(
         raise CommentUnavailableError
     comment, author = row
     await _ensure_comment_target_public(session, comment)
+    await enforce_discussion_mutation(
+        session,
+        user_id=author_user_id,
+        event_type=CommunityAbuseEventType.DISCUSSION_COMMENT_EDITED,
+    )
     comment.body = cleaned
     comment.edited_at = utcnow()
     mentions, new_mentions = await reconcile_comment_mentions(

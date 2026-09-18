@@ -12,8 +12,10 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from scale_model_collection.community_abuse import active_restrictions_by_user_ids
 from scale_model_collection.models import (
     CollectionItem,
+    CommunityPostingRestriction,
     DiscussionReport,
     DiscussionReportResolution,
     DiscussionReportResolutionOutcome,
@@ -75,6 +77,8 @@ class ModerationReportEntry:
     current_target: ModerationCurrentTarget
     resolution: ModerationResolutionEntry | None
     can_remove_content: bool
+    author_restriction: CommunityPostingRestriction | None
+    can_restrict_author: bool
 
 
 @dataclass(frozen=True)
@@ -159,7 +163,10 @@ def _as_row(row: tuple[object, ...]) -> _ModerationRow:
     return _ModerationRow(*row)  # type: ignore[arg-type]
 
 
-def _project(row: _ModerationRow) -> ModerationReportEntry:
+def _project(
+    row: _ModerationRow,
+    restriction: CommunityPostingRestriction | None = None,
+) -> ModerationReportEntry:
     comment = row.comment
     target_kind: ModerationTargetKind | None = None
     if comment is not None:
@@ -218,6 +225,8 @@ def _project(row: _ModerationRow) -> ModerationReportEntry:
         current_target=target,
         resolution=resolution,
         can_remove_content=target.state in {"available", "moderation_removed"},
+        author_restriction=restriction,
+        can_restrict_author=row.author_user is not None and restriction is None,
     )
 
 
@@ -254,8 +263,19 @@ async def list_moderation_reports(
 
     total = int((await session.scalar(count_statement)) or 0)
     rows = (await session.execute(statement.offset((page - 1) * page_size).limit(page_size))).all()
+    typed_rows = [_as_row(tuple(row)) for row in rows]
+    restrictions = await active_restrictions_by_user_ids(
+        session,
+        user_ids=[row.author_user.id for row in typed_rows if row.author_user is not None],
+    )
     return ModerationReportPage(
-        reports=[_project(_as_row(tuple(row))) for row in rows],
+        reports=[
+            _project(
+                row,
+                restrictions.get(row.author_user.id) if row.author_user is not None else None,
+            )
+            for row in typed_rows
+        ],
         total=total,
     )
 
@@ -269,7 +289,15 @@ async def get_moderation_report(
     row = (await session.execute(statement.where(DiscussionReport.id == report_id))).one_or_none()
     if row is None:
         raise ModerationReportNotFoundError
-    return _project(_as_row(tuple(row)))
+    typed_row = _as_row(tuple(row))
+    restrictions = await active_restrictions_by_user_ids(
+        session,
+        user_ids=[typed_row.author_user.id] if typed_row.author_user is not None else [],
+    )
+    return _project(
+        typed_row,
+        restrictions.get(typed_row.author_user.id) if typed_row.author_user is not None else None,
+    )
 
 
 async def resolve_moderation_report(

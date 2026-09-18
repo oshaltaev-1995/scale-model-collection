@@ -24,6 +24,10 @@ from scale_model_collection.comments import (
     list_comments,
     list_replies,
 )
+from scale_model_collection.community_abuse import (
+    CommunityPostingRestrictedError,
+    CommunityRateLimitedError,
+)
 from scale_model_collection.mentions import CommentMentionLimitError
 from scale_model_collection.public_profiles import PUBLIC_PROFILE_HANDLE_MAX_LENGTH
 
@@ -157,6 +161,22 @@ def _raise_body_or_author(error: Exception) -> NoReturn:
     raise error
 
 
+def _raise_abuse_control(error: Exception) -> NoReturn:
+    if isinstance(error, CommunityPostingRestrictedError):
+        raise auth_error(
+            "COMMUNITY_POSTING_RESTRICTED",
+            status.HTTP_403_FORBIDDEN,
+            expires_at=error.expires_at.isoformat(),
+        ) from error
+    if isinstance(error, CommunityRateLimitedError):
+        raise auth_error(
+            "RATE_LIMITED",
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            retry_after_seconds=error.retry_after_seconds,
+        ) from error
+    raise error
+
+
 @item_router.get(
     "/{handle}/items/{public_item_id}/comments",
     response_model=PublicItemCommentPageResponse,
@@ -227,6 +247,8 @@ async def post_public_item_comment(
         CommentMentionLimitError,
     ) as error:
         _raise_body_or_author(error)
+    except (CommunityPostingRestrictedError, CommunityRateLimitedError) as error:
+        _raise_abuse_control(error)
     return _response(entry)
 
 
@@ -297,6 +319,8 @@ async def post_public_item_comment_reply(
         CommentMentionLimitError,
     ) as error:
         _raise_body_or_author(error)
+    except (CommunityPostingRestrictedError, CommunityRateLimitedError) as error:
+        _raise_abuse_control(error)
     return _response(entry)
 
 
@@ -332,6 +356,8 @@ async def patch_public_item_comment(
         raise _comment_unavailable() from error
     except (CommentValidationError, CommentMentionLimitError) as error:
         _raise_body_or_author(error)
+    except (CommunityPostingRestrictedError, CommunityRateLimitedError) as error:
+        _raise_abuse_control(error)
     return _response(entry)
 
 

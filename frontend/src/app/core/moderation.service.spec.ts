@@ -53,5 +53,16 @@ describe('ModerationService', () => {
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({ outcome: 'content_removed', note: 'Private note' });
     request.flush({});
+
+    service.imposePostingRestriction('report/a', '7d', 'Private reason').subscribe();
+    const restrict = http.expectOne('/api/v1/moderation/reports/report%2Fa/posting-restrictions');
+    expect(restrict.request.method).toBe('POST');
+    expect(restrict.request.body).toEqual({ duration: '7d', reason: 'Private reason' });
+    restrict.flush({});
+
+    service.revokePostingRestriction('restriction/a').subscribe();
+    const revoke = http.expectOne('/api/v1/moderation/posting-restrictions/restriction%2Fa/revoke');
+    expect(revoke.request.method).toBe('POST');
+    revoke.flush({});
   });
 });

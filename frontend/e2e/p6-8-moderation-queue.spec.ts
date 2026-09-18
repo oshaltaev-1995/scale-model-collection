@@ -134,6 +134,8 @@ function report(isResolved: boolean, unavailable = false) {
         }
       : null,
     can_remove_content: !unavailable,
+    author_restriction: null,
+    can_restrict_author: true,
   };
 }
 

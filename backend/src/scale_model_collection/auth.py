@@ -36,8 +36,8 @@ from scale_model_collection.security import (
 DBSession = Annotated[AsyncSession, Depends(database_session)]
 
 
-def auth_error(code: str, http_status: int) -> HTTPException:
-    return HTTPException(status_code=http_status, detail={"code": code})
+def auth_error(code: str, http_status: int, **details: object) -> HTTPException:
+    return HTTPException(status_code=http_status, detail={"code": code, **details})
 
 
 def _settings(request: Request) -> Settings:

@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.9 — Abuse controls. Platform Phases 4 and 5 are closed/complete;
-Platform Phase 6 is active and P6.1–P6.8 are closed.
+**Next execution package:** P6.10 — Notifications worker integration. Platform Phases 4 and 5 are
+closed/complete; Platform Phase 6 is active and P6.1–P6.9 are closed.
 
 ## Goal
 
@@ -937,8 +937,8 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.8 — Moderation queue are
-closed. P6.9 — Abuse controls is the next execution package.
+**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.9 — Abuse controls are closed.
+P6.10 — Notifications worker integration is the next execution package.
 
 ## Goal
 
@@ -1144,6 +1144,8 @@ started. See `PLATFORM_P6_8_MODERATION_QUEUE.md`.
 
 ## P6.9 — Abuse controls
 
+Status: **CLOSED**.
+
 Introduce proportionate controls:
 
 - rate limits;
@@ -1153,6 +1155,16 @@ Introduce proportionate controls:
 - safe URL/content handling.
 
 Do not overbuild machine-learning moderation before real usage exists.
+
+Implemented as one private, temporary account-level community-posting restriction plus bounded
+account mutation rates. A moderator may impose exactly 24-hour, 7-day or 30-day posting/editing
+restrictions only from a Report; expiry/revocation restores participation, while reading,
+author-deletion, reporting and all non-discussion domains remain available. Durable row-locked
+account event ledgers enforce shared root/reply, edit and successful-new-Report budgets without
+Redis or background delivery. Existing plain-text, Mention and duplicate-Report bounds remain the
+spam baseline. No block graph, warning, full suspension, permanent/shadow ban, trust score,
+automatic sanction, ML classifier, Notification, email or worker was added. See
+`PLATFORM_P6_9_ABUSE_CONTROLS.md`.
 
 ## P6.10 — Notifications worker integration
 

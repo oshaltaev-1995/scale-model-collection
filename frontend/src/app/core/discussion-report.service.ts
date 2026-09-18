@@ -54,6 +54,7 @@ export class DiscussionReportService {
       AUTH_SESSION_EXPIRED: $localize`:@@reportSessionExpired:Your session expired. Sign in and try again.`,
       AUTH_CSRF_INVALID: $localize`:@@errorCsrf:Your security token expired. Refresh and try again.`,
       PUBLIC_RESOURCE_NOT_FOUND: $localize`:@@reportTargetUnavailable:This comment is no longer available to report.`,
+      RATE_LIMITED: $localize`:@@reportRateLimited:Too many recent reports. Wait a little and try again.`,
       DISCUSSION_REPORT_UNAVAILABLE: $localize`:@@reportSubmitError:Unable to submit report. Try again.`,
     };
     return messages[code] ?? messages['DISCUSSION_REPORT_UNAVAILABLE'];

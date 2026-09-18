@@ -6,6 +6,7 @@ import { finalize } from 'rxjs';
 
 import { DiscussionReportReason } from '../core/discussion-report.service';
 import {
+  CommunityRestrictionDuration,
   ModerationOutcome,
   ModerationQueueStatus,
   ModerationReport,
@@ -30,10 +31,13 @@ export class ModerationPage implements OnInit {
   protected readonly loadingMore = signal(false);
   protected readonly detailLoading = signal(false);
   protected readonly resolving = signal(false);
+  protected readonly restrictionPending = signal(false);
   protected readonly error = signal('');
   protected readonly resolutionError = signal('');
   protected readonly notice = signal('');
   protected moderatorNote = '';
+  protected restrictionDuration: CommunityRestrictionDuration = '24h';
+  protected restrictionReason = '';
 
   ngOnInit(): void {
     this.load();
@@ -84,6 +88,7 @@ export class ModerationPage implements OnInit {
   protected openReport(reportId: string): void {
     this.detailLoading.set(true);
     this.resolutionError.set('');
+    this.restrictionReason = '';
     this.notice.set('');
     this.moderation
       .detail(reportId)
@@ -127,6 +132,54 @@ export class ModerationPage implements OnInit {
         },
         error: (error) => this.resolutionError.set(this.moderation.errorMessage(error)),
       });
+  }
+
+  protected imposeRestriction(): void {
+    const report = this.selected();
+    const reason = this.restrictionReason.trim();
+    if (!report?.can_restrict_author || !reason || this.restrictionPending()) return;
+    this.restrictionPending.set(true);
+    this.resolutionError.set('');
+    this.moderation
+      .imposePostingRestriction(report.id, this.restrictionDuration, reason)
+      .pipe(finalize(() => this.restrictionPending.set(false)))
+      .subscribe({
+        next: (updated) => {
+          this.selected.set(updated);
+          this.restrictionReason = '';
+          this.notice.set(
+            $localize`:@@communityRestrictionImposed:Community posting restriction imposed.`,
+          );
+          this.replaceReport(updated);
+        },
+        error: (error) => this.resolutionError.set(this.moderation.errorMessage(error)),
+      });
+  }
+
+  protected revokeRestriction(): void {
+    const report = this.selected();
+    const restriction = report?.author_restriction;
+    if (!report || !restriction || this.restrictionPending()) return;
+    this.restrictionPending.set(true);
+    this.resolutionError.set('');
+    this.moderation
+      .revokePostingRestriction(restriction.id)
+      .pipe(finalize(() => this.restrictionPending.set(false)))
+      .subscribe({
+        next: () => {
+          const updated = { ...report, author_restriction: null, can_restrict_author: true };
+          this.selected.set(updated);
+          this.notice.set(
+            $localize`:@@communityRestrictionRevoked:Community posting restriction revoked.`,
+          );
+          this.replaceReport(updated);
+        },
+        error: (error) => this.resolutionError.set(this.moderation.errorMessage(error)),
+      });
+  }
+
+  private replaceReport(updated: ModerationReport): void {
+    this.reports.update((rows) => rows.map((row) => (row.id === updated.id ? updated : row)));
   }
 
   private loadAfterResolution(resolved: ModerationReport): void {

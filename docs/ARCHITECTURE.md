@@ -790,6 +790,25 @@ immutable Report snapshot; it creates no delivery job or broad sanction. One exi
 records the acting moderator, Report resource and outcome without private note/evidence. See
 `PLATFORM_P6_8_MODERATION_QUEUE.md`.
 
+## 18.23 Community abuse-control boundary (Platform P6.9)
+
+A narrow community-abuse service owns effective posting-restriction lookup, Report-scoped
+imposition/revocation and three account mutation budgets. Discussion create/reply/edit calls it
+inside the existing transaction after target/author eligibility; restriction is evaluated before
+rate capacity. Reporting resolves public target and self-report first, then resolves duplicate
+state under the same User lock as its successful-new-Report slot. Controllers only translate typed
+domain failures into safe structured errors.
+
+The durable abuse-event ledger is used because edits have no immutable event row and concurrent
+limits require shared account serialization. Locking the authenticated User prevents threshold
+crossing; transaction rollback removes the provisional event with the failed mutation. This is a
+small database design, not a generic limiter, Redis dependency, queue or event bus.
+
+Moderator actions extend the P6.8 report detail without creating general account lookup. Angular
+loads the affected User's minimal self-state alongside their public-profile capability, suppresses
+root/reply/edit controls during an active restriction, retains Delete/Report/read actions and
+renders localized expiry guidance. See `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

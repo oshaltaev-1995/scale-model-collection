@@ -1900,6 +1900,28 @@
       <trans-unit id="moderationResolutionSaved" datatype="html"><source>The report decision was saved.</source><target state="final">Решение по жалобе сохранено.</target></trans-unit>
       <trans-unit id="moderationOutcomeNoAction" datatype="html"><source>No action</source><target state="final">Без действий</target></trans-unit>
       <trans-unit id="moderationOutcomeContentRemoved" datatype="html"><source>Content removed</source><target state="final">Содержимое удалено</target></trans-unit>
+      <trans-unit id="communityPostingRestrictedError" datatype="html"><source>Community posting is temporarily restricted for this account. You can still read, report, and delete your own comments.</source><target state="final">Публикация в сообществе для этого аккаунта временно ограничена. Вы по-прежнему можете читать, отправлять жалобы и удалять свои комментарии.</target></trans-unit>
+      <trans-unit id="communityRateLimited" datatype="html"><source>Too many recent community actions. Wait a little and try again.</source><target state="final">Слишком много действий в сообществе за последнее время. Немного подождите и повторите попытку.</target></trans-unit>
+      <trans-unit id="reportRateLimited" datatype="html"><source>Too many recent reports. Wait a little and try again.</source><target state="final">Слишком много жалоб за последнее время. Немного подождите и повторите попытку.</target></trans-unit>
+      <trans-unit id="communityPostingRestricted" datatype="html"><source>Community posting is temporarily restricted for this account.</source><target state="final">Публикация в сообществе для этого аккаунта временно ограничена.</target></trans-unit>
+      <trans-unit id="communityPostingRestores" datatype="html"><source>Posting restores after</source><target state="final">Публикация снова станет доступна после</target></trans-unit>
+      <trans-unit id="communityRestrictionAllowedActions" datatype="html"><source>You can still read, report, and delete your own comments.</source><target state="final">Вы по-прежнему можете читать, отправлять жалобы и удалять свои комментарии.</target></trans-unit>
+      <trans-unit id="communityPostingRestrictionHeading" datatype="html"><source> Community posting restriction </source><target state="final"> Ограничение публикации в сообществе </target></trans-unit>
+      <trans-unit id="communityRestrictionActiveUntil" datatype="html"><source>Posting is restricted until</source><target state="final">Публикация ограничена до</target></trans-unit>
+      <trans-unit id="communityRestrictionRevoke" datatype="html"><source> Revoke restriction </source><target state="final"> Отменить ограничение </target></trans-unit>
+      <trans-unit id="communityRestrictionDuration" datatype="html"><source>Duration</source><target state="final">Срок</target></trans-unit>
+      <trans-unit id="communityRestriction24Hours" datatype="html"><source>24 hours</source><target state="final">24 часа</target></trans-unit>
+      <trans-unit id="communityRestriction7Days" datatype="html"><source>7 days</source><target state="final">7 дней</target></trans-unit>
+      <trans-unit id="communityRestriction30Days" datatype="html"><source>30 days</source><target state="final">30 дней</target></trans-unit>
+      <trans-unit id="communityRestrictionReason" datatype="html"><source>Private reason</source><target state="final">Закрытая причина</target></trans-unit>
+      <trans-unit id="communityRestrictionReasonHint" datatype="html"><source> Visible only in moderation records. It is not shown publicly or to the affected user. </source><target state="final"> Видна только в записях модерации. Не показывается публично или затронутому пользователю. </target></trans-unit>
+      <trans-unit id="communityRestrictionImpose" datatype="html"><source> Restrict community posting </source><target state="final"> Ограничить публикацию в сообществе </target></trans-unit>
+      <trans-unit id="communityRestrictionUnavailable" datatype="html"><source> The reported author account is unavailable for this action. </source><target state="final"> Аккаунт автора содержимого, на которое поступила жалоба, недоступен для этого действия. </target></trans-unit>
+      <trans-unit id="communityRestrictionImposed" datatype="html"><source>Community posting restriction imposed.</source><target state="final">Ограничение публикации в сообществе установлено.</target></trans-unit>
+      <trans-unit id="communityRestrictionRevoked" datatype="html"><source>Community posting restriction revoked.</source><target state="final">Ограничение публикации в сообществе отменено.</target></trans-unit>
+      <trans-unit id="communityRestrictionConflict" datatype="html"><source>This account already has an active community posting restriction.</source><target state="final">Для этого аккаунта уже действует ограничение публикации в сообществе.</target></trans-unit>
+      <trans-unit id="communityRestrictionTargetUnavailable" datatype="html"><source>The reported author account is no longer available for this action.</source><target state="final">Аккаунт автора содержимого, на которое поступила жалоба, больше недоступен для этого действия.</target></trans-unit>
+      <trans-unit id="communityRestrictionInvalid" datatype="html"><source>Choose a valid duration and enter a private reason.</source><target state="final">Выберите допустимый срок и укажите закрытую причину.</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -431,12 +431,13 @@ and exclude secrets and unnecessary private content.
 
 Monitor errors, latency, capacity, database, queue age/dead jobs, media/email failures, disk, TLS, and backup freshness. Approved recovery baseline is daily encrypted off-server PostgreSQL backup, automated result verification, object-storage protection/versioning where supported, isolated restore at least monthly, internal RPO ≤24h and RTO ≤8h. These are not public SLA promises.
 
-The P7.2 starting hypothesis is one dedicated application host for proxy, static frontend, backend
-and one worker, with PostgreSQL colocated only if measurement and recovery evidence support it.
-Final compute and PostgreSQL placement follow CPU/RAM/disk/network/co-tenancy, Argon2id, image,
-queue and backup/restore measurement. S3/backup/email providers, sending domain, reverse-proxy
-implementation, geography, brand and domain remain open. Off-host backup and an external uptime
-observer are mandatory logical boundaries. See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
+P7.2 measurements approve one dedicated 4-vCPU/8-GB/80-GB application host for proxy, static
+frontend, one backend process, one sequential worker and initially colocated PostgreSQL. External
+private S3, 30–40% normal memory headroom and off-host backup bound that decision; image processing
+sets worker concurrency one. Provider ordering remains a recommendation until provisioned. S3,
+backup and email providers, sending domain, reverse-proxy implementation, brand and domain remain
+open. See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md` and
+`PLATFORM_P7_2_CAPACITY_PLANNING.md`.
 
 ## 17. Testing Strategy
 
@@ -884,12 +885,26 @@ Physical placement and capacity belong to P7.2; environment values, domain, prox
 storage, email, secrets, worker reliability, health, observability, backups, migration operations,
 security and deployment remain P7.3–P7.18. See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
+## 18.27 Closed-Alpha capacity boundary (Platform P7.2)
+
+P7.2 measures the unchanged modular-monolith topology and approves an initial dedicated
+4-vCPU/8-GB/80-GB host class. One FastAPI process, one separate sequential worker and colocated
+PostgreSQL are the initial process/placement decision; private bulk media remains external S3.
+Measured image processing, not API or relational load, sets the dominant memory peak, so effective
+heavy-job concurrency remains one. PostgreSQL separation and additional worker/backend processes
+require observed contention, backlog or availability evidence.
+
+The primary recommendation is a capacity-limited Hetzner CAX21 in Helsinki, with UpCloud Helsinki
+as fallback; this is a measured planning decision, not a purchase or production configuration.
+Normal load must retain 30–40% memory headroom, an explicit 50-connection database budget and
+bounded temporary disk. See `PLATFORM_P7_2_CAPACITY_PLANNING.md` and its aggregate evidence file.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
-- production physical placement/capacity and providers, reverse-proxy implementation, geography,
-  brand/domain, and sending domain;
+- production provisioning and provider confirmation, reverse-proxy implementation, object/email/
+  backup providers, brand/domain, and sending domain;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

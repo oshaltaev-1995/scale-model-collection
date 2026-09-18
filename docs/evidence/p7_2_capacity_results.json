@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-09-18T10:22:00Z",
+  "git_commit": "562d99e39ba4094ddc0fa30f485a8a1b50bcd2ff",
+  "isolation": {
+    "compose_project": "scale-model-collection-capacity",
+    "database": "smc_capacity_test",
+    "bucket": "smc-capacity-private-media-test",
+    "synthetic_only": true,
+    "destroyed_after_run": true
+  },
+  "environment": {
+    "host_os": "macOS 26.6.2",
+    "host_architecture": "arm64",
+    "host_logical_cpus": 8,
+    "host_ram_bytes": 8589934592,
+    "docker_version": "28.5.2",
+    "docker_os": "Docker Desktop Linux",
+    "docker_logical_cpus": 8,
+    "docker_ram_bytes": 4109217792,
+    "container_os": "Linux 6.12.54 linuxkit aarch64",
+    "python": "3.14.7",
+    "node": "24.19.0",
+    "postgresql": "18.6-alpine"
+  },
+  "dataset": {
+    "api_collection_items": 5000,
+    "applied_import_items": 1600,
+    "database_inventory_collection_items": 6600,
+    "api_endpoints": 9
+  },
+  "idle": {
+    "backend_mib": 156.2,
+    "worker_mib": 141.3,
+    "postgresql_mib": 53.88,
+    "garage_mib": 8.0,
+    "backend_worker_startup_seconds": 7
+  },
+  "api_load": [
+    {"concurrency": 1, "requests": 10467, "rps": 174.43, "errors": 0, "p50_ms": 5.34, "p95_ms": 9.96, "p99_ms": 13.61},
+    {"concurrency": 5, "requests": 16561, "rps": 275.56, "errors": 0, "p50_ms": 16.69, "p95_ms": 29.87, "p99_ms": 46.63},
+    {"concurrency": 10, "requests": 14869, "rps": 247.70, "errors": 0, "p50_ms": 35.73, "p95_ms": 69.98, "p99_ms": 148.99},
+    {"concurrency": 25, "requests": 15108, "rps": 251.56, "errors": 0, "p50_ms": 86.66, "p95_ms": 202.33, "p99_ms": 307.86},
+    {"concurrency": 50, "requests": 13708, "rps": 227.80, "errors": 0, "p50_ms": 177.92, "p95_ms": 500.09, "p99_ms": 752.07}
+  ],
+  "api_resource_peaks": {
+    "backend_cpu_percent": 108.72,
+    "backend_memory_mib": 204.4,
+    "postgresql_cpu_percent": 75.12,
+    "postgresql_memory_mib": 106.6,
+    "worker_memory_mib": 141.3
+  },
+  "images": [
+    {"format": "JPEG", "dimensions": "4032x3024", "input_bytes": 7270278, "wall_seconds": 1.826, "cpu_seconds": 1.807, "peak_rss_mib": 336.79, "derivatives": 3, "output_bytes": 828904},
+    {"format": "JPEG", "dimensions": "6000x4000", "input_bytes": 14310768, "wall_seconds": 1.854, "cpu_seconds": 1.842, "peak_rss_mib": 528.95, "derivatives": 3, "output_bytes": 569946},
+    {"format": "PNG", "dimensions": "3000x2000", "input_bytes": 14105458, "wall_seconds": 1.330, "cpu_seconds": 1.328, "peak_rss_mib": 241.33, "derivatives": 3, "output_bytes": 864908},
+    {"format": "HEIF", "dimensions": "3000x2000", "input_bytes": 5340882, "wall_seconds": 1.610, "cpu_seconds": 1.608, "peak_rss_mib": 235.80, "derivatives": 3, "output_bytes": 866032}
+  ],
+  "image_two_job_overlap": {
+    "fixture": "6000x4000 JPEG",
+    "wall_seconds": 4.003,
+    "combined_child_peak_rss_mib": 1017.63
+  },
+  "large_image_profile": {
+    "profiled_pipeline_seconds": 1.7689,
+    "header_open_and_validation_seconds": 0.0046,
+    "decode_load_cumulative_seconds": 0.2505,
+    "three_derivative_encode_cumulative_seconds": 0.9492,
+    "remaining_orientation_resize_copy_seconds": 0.5646,
+    "method": "cProfile cumulative-call attribution; values are diagnostic and may overlap"
+  },
+  "imports": [
+    {"rows": 100, "csv_inspect_seconds": 0.0006, "csv_preview_seconds": 0.0033, "xlsx_inspect_seconds": 0.0159, "xlsx_preview_seconds": 0.0022, "apply_seconds": 0.1282, "peak_rss_mib": 134.24},
+    {"rows": 500, "csv_inspect_seconds": 0.0012, "csv_preview_seconds": 0.0104, "xlsx_inspect_seconds": 0.0271, "xlsx_preview_seconds": 0.0098, "apply_seconds": 0.5305, "peak_rss_mib": 140.14},
+    {"rows": 1000, "csv_inspect_seconds": 0.0020, "csv_preview_seconds": 0.0193, "xlsx_inspect_seconds": 0.0443, "xlsx_preview_seconds": 0.0195, "apply_seconds": 0.9057, "peak_rss_mib": 148.21},
+    {"rows": 5000, "preview_only": true, "csv_inspect_seconds": 0.0107, "csv_preview_seconds": 0.1404, "xlsx_inspect_seconds": 0.2741, "xlsx_preview_seconds": 0.1034, "peak_rss_mib": 171.16}
+  ],
+  "exports": [
+    {"rows": 100, "readable_xlsx_seconds": 0.1199, "portable_seconds": 0.0669, "peak_rss_mib": 149.61},
+    {"rows": 500, "readable_xlsx_seconds": 0.1778, "portable_seconds": 0.1340, "peak_rss_mib": 153.96},
+    {"rows": 1000, "media_input_bytes": 1005701, "readable_xlsx_seconds": 0.2772, "readable_xlsx_bytes": 138069, "portable_seconds": 0.2500, "portable_bytes": 1239264, "peak_rss_mib": 170.83}
+  ],
+  "queue_backlog": {
+    "jobs": 40,
+    "media_jobs": 20,
+    "email_jobs": 20,
+    "terminal_succeeded": 40,
+    "mailpit_messages": 20,
+    "concurrent_api_requests": 8003,
+    "concurrent_api_errors": 0,
+    "concurrent_api_p95_ms": 62.61,
+    "suite_wall_seconds": 34
+  },
+  "postgresql": {
+    "database_bytes": 23082687,
+    "active_connections_after_workloads": 7,
+    "max_connections_default": 100,
+    "shared_buffers_default": "128MB",
+    "largest_relations": [
+      {"name": "collection_items", "total_bytes": 3751936},
+      {"name": "import_rows", "total_bytes": 2465792},
+      {"name": "acquisitions", "total_bytes": 1114112},
+      {"name": "valuations", "total_bytes": 745472}
+    ]
+  },
+  "frontend": {
+    "localized_static_total_bytes": 5101726,
+    "localized_static_total_kib": 5180,
+    "en_kib": 2536,
+    "ru_kib": 2616,
+    "initial_raw_kib_per_locale": 469.53,
+    "initial_estimated_transfer_kib_per_locale": 118.09,
+    "build_seconds": 10.667
+  },
+  "container_images": {
+    "backend_content_bytes": 267875339,
+    "backend_docker_display_size": "1.16GB",
+    "frontend_development_image_content_bytes": 199818711,
+    "frontend_development_docker_display_size": "807MB",
+    "note": "The frontend image is a development Node image, not the future production static image."
+  }
+}

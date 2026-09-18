@@ -4,9 +4,9 @@
 
 Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS without premature distributed infrastructure.
 
-Phase 0 local Docker work is complete. Platform P7.1 approves the initial logical production
-topology below; physical placement, capacity and providers remain unselected until P7.2 and their
-later implementation packages.
+Phase 0 local Docker work is complete. Platform P7.1 approves the logical topology below. P7.2
+approves a measured initial host/process budget and provider ordering; later packages still own
+provisioning and production configuration.
 
 ## 2. Environments
 
@@ -194,20 +194,17 @@ These targets are internal, not public SLA promises. Backup retention and deleti
 
 ## 14. VPS Capacity Assessment
 
-Before deciding shared existing VDSina versus dedicated VPS, measure:
+P7.2 used isolated synthetic data and real API, image, import, export, queue and PostgreSQL paths.
+The approved initial planning class is a **dedicated 4-vCPU/8-GB/80-GB NVMe host**, one FastAPI
+process, one separate worker with heavy-job concurrency one, and initially colocated PostgreSQL.
+Normal operation must retain 30–40% RAM headroom. Use a 50-connection PostgreSQL cap/budget, 10-GB
+temporary-work area, 1.25-GB worker budget and 512-MB backend budget as implementation inputs.
 
-- CPU architecture/count and sustained headroom;
-- RAM and swap pressure;
-- disk type, available capacity, IOPS/latency, and growth;
-- current colocated workloads and interference risk;
-- network throughput/latency and provider constraints;
-- Docker availability and security posture;
-- backup/restore throughput;
-- representative Argon2id benchmark;
-- representative image decode/derivative workload;
-- PostgreSQL/worker concurrency and queue latency.
-
-Use safe synthetic data. The shared VPS is acceptable only if isolation, capacity headroom, patching, backup, restore, and incident ownership meet the documented gates. Otherwise use a dedicated VPS. Do not decide by preference alone.
+Hetzner CAX21 Helsinki is the primary candidate and UpCloud Helsinki 4-CPU/8-GB is the fallback;
+confirm price/availability at implementation time. No provider resource exists yet. A 2-vCPU/4-GB
+host is only the constrained minimum and the already-shared reference server is not selected.
+Detailed measurements, growth assumptions and triggers are in
+`PLATFORM_P7_2_CAPACITY_PLANNING.md`.
 
 ## 15. Admin and Operational Runbooks
 
@@ -254,7 +251,7 @@ Before public/commercial launch:
 
 ## 18. Open Deployment Decisions
 
-The remaining choices are listed in `OPEN_QUESTIONS.md`: physical compute/PostgreSQL placement
-after measurement, S3 provider, backup provider, final email provider/sending domain,
-reverse-proxy implementation, provider geography, and final brand/domain. These do not justify
-adding distributed infrastructure or changing the approved logical topology.
+The remaining choices are listed in `OPEN_QUESTIONS.md`: actual compute provisioning/order-time
+availability, S3 provider, backup provider, final email provider/sending domain, reverse-proxy
+implementation, and final brand/domain. These do not justify adding distributed infrastructure or
+changing the approved logical topology.

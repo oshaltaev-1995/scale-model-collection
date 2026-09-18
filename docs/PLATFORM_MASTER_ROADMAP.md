@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.2 — Capacity planning. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active and P7.1 is closed.
+**Next execution package:** P7.3 — Environment separation. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active and P7.1–P7.2 are closed.
 
 ## Goal
 
@@ -1211,8 +1211,8 @@ unchanged, and no Phase 7 production work was started. See
 
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
-**Status:** **ACTIVE**. P7.1 — Production topology is closed; P7.2 — Capacity planning is the next
-execution package.
+**Status:** **ACTIVE**. P7.1 — Production topology and P7.2 — Capacity planning are closed; P7.3 —
+Environment separation is the next execution package.
 
 ## Goal
 
@@ -1254,6 +1254,8 @@ See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
 ## P7.2 — Capacity planning
 
+Status: **CLOSED**.
+
 Use real measurements.
 
 Known current reference VPS:
@@ -1274,6 +1276,13 @@ Before deployment:
 - establish reasonable resource limits.
 
 A separate Collector production machine is preferred.
+
+Isolated synthetic measurements approve a dedicated initial 4-vCPU/8-GB/80-GB host class, one
+FastAPI process, one separate sequential worker with heavy-job concurrency one, and initially
+colocated PostgreSQL. Hetzner CAX21 Helsinki is the primary provider candidate and UpCloud
+Helsinki is the fallback; no resource was purchased or provisioned. A 2-vCPU/4-GB/60-GB host is
+only the constrained minimum. See `PLATFORM_P7_2_CAPACITY_PLANNING.md` and the compact aggregate
+evidence in `evidence/p7_2_capacity_results.json`.
 
 ## P7.3 — Environment separation
 

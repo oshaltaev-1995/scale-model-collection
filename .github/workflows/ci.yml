@@ -54,6 +54,25 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run mypy
+      - name: Validate synthetic production configuration policy
+        env:
+          SMC_CSRF_SIGNING_SECRET: synthetic-ci-csrf-material-longer-than-32
+          SMC_DATABASE_URL: postgresql+psycopg://collector:synthetic-ci-only@db.internal.invalid/collector
+          SMC_EMAIL_PAYLOAD_KEY: cHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHA=
+          SMC_EMAIL_PROVIDER: brevo
+          SMC_ENVIRONMENT: production
+          SMC_PUBLIC_APP_LOCALE_PATH_EN: /en
+          SMC_PUBLIC_APP_LOCALE_PATH_RU: /ru
+          SMC_PUBLIC_APP_URL: https://collector.example.invalid
+          SMC_S3_ACCESS_KEY: synthetic-ci-access
+          SMC_S3_BUCKET: collector-private-media-placeholder
+          SMC_S3_ENDPOINT_URL: https://s3.internal.example.invalid
+          SMC_S3_MANAGE_BUCKET: "false"
+          SMC_S3_PUBLIC_ENDPOINT_URL: https://s3.example.invalid
+          SMC_S3_REGION: eu-example-1
+          SMC_S3_SECRET_KEY: synthetic-ci-secret-not-real
+          SMC_SESSION_COOKIE_NAME: __Host-smc-session
+        run: uv run python -m scale_model_collection.config validate
       - run: uv run alembic current
       - run: uv run alembic upgrade head
       - run: uv run pytest

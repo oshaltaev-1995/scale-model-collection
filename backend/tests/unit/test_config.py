@@ -1,9 +1,55 @@
 """Configuration safety tests."""
 
+import base64
+
 import pytest
 from pydantic import SecretStr, ValidationError
 
-from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.config import (
+    RuntimeEnvironment,
+    Settings,
+    safe_configuration_summary,
+)
+
+DEPLOYED_PAYLOAD_KEY = base64.urlsafe_b64encode(b"p" * 32).decode()
+DEPLOYED_SETTINGS: dict[str, object] = {
+    "database_url": SecretStr(
+        "postgresql+psycopg://collector:synthetic-only-password@db.internal.invalid/collector"
+    ),
+    "public_app_url": "https://collector.example.invalid",
+    "public_app_locale_path_en": "/en",
+    "public_app_locale_path_ru": "/ru",
+    "session_cookie_name": "__Host-smc-session",
+    "csrf_signing_secret": SecretStr("synthetic-only-csrf-material-32-characters"),
+    "email_provider": "brevo",
+    "email_payload_key": SecretStr(DEPLOYED_PAYLOAD_KEY),
+    "s3_endpoint_url": "https://s3.internal.example.invalid",
+    "s3_public_endpoint_url": "https://s3.example.invalid",
+    "s3_region": "eu-example-1",
+    "s3_bucket": "collector-private-media-placeholder",
+    "s3_access_key": SecretStr("synthetic-non-local-access-key"),
+    "s3_secret_key": SecretStr("synthetic-non-local-secret-key-material"),
+}
+
+
+def deployed_settings(
+    *,
+    environment: RuntimeEnvironment = RuntimeEnvironment.PRODUCTION,
+    process_role: str = "api",
+    **overrides: object,
+) -> Settings:
+    values = {**DEPLOYED_SETTINGS, "environment": environment, "process_role": process_role}
+    if process_role == "worker":
+        values.update(
+            email_api_key=SecretStr("synthetic-provider-key-not-for-delivery"),
+            email_sender_address="sender@example.invalid",
+            email_verification_template_en=1,
+            email_verification_template_ru=2,
+            email_reset_template_en=3,
+            email_reset_template_ru=4,
+        )
+    values.update(overrides)
+    return Settings(**values)  # type: ignore[arg-type]
 
 
 def test_local_defaults_are_safe_and_predictable() -> None:
@@ -19,6 +65,21 @@ def test_local_defaults_are_safe_and_predictable() -> None:
     assert settings.session_absolute_days == 30
     assert settings.public_app_locale_path("en") == ""
     assert settings.public_app_locale_path("ru") == ""
+
+
+def test_environment_vocabulary_is_exact_and_unknown_values_fail_closed() -> None:
+    assert {environment.value for environment in RuntimeEnvironment} == {
+        "local",
+        "test",
+        "staging",
+        "production",
+    }
+    for unknown in ("prod", "prodction", "live", "development"):
+        with pytest.raises(ValidationError, match="environment"):
+            Settings(
+                environment=unknown,  # type: ignore[arg-type]
+                database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
+            )
 
 
 def test_public_app_locale_paths_are_normalized_and_reject_urls() -> None:
@@ -83,3 +144,204 @@ def test_non_local_environment_requires_explicit_locale_paths() -> None:
 def test_database_driver_is_explicit() -> None:
     with pytest.raises(ValidationError, match="PostgreSQL psycopg driver"):
         Settings(database_url=SecretStr("sqlite+aiosqlite:///local.db"))
+
+
+def test_synthetic_production_and_staging_configurations_validate_without_network() -> None:
+    production = deployed_settings()
+    staging = deployed_settings(
+        environment=RuntimeEnvironment.STAGING,
+        database_url=SecretStr(
+            "postgresql+psycopg://collector:synthetic-only-password@db.internal.invalid/collector_staging"
+        ),
+        public_app_url="https://staging.example.invalid",
+        s3_bucket="collector-staging-private-media-placeholder",
+    )
+
+    assert production.environment is RuntimeEnvironment.PRODUCTION
+    assert staging.environment is RuntimeEnvironment.STAGING
+    assert production.secure_cookies is True
+    assert staging.secure_cookies is True
+    assert production.log_json is True
+    assert staging.log_json is True
+
+
+def test_staging_and_production_resource_markers_cannot_cross() -> None:
+    with pytest.raises(ValidationError, match="staging database names"):
+        deployed_settings(environment=RuntimeEnvironment.STAGING)
+    with pytest.raises(ValidationError, match="staging bucket names"):
+        deployed_settings(
+            environment=RuntimeEnvironment.STAGING,
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-only-password"
+                "@db.internal.invalid/collector_staging"
+            ),
+        )
+    with pytest.raises(ValidationError, match="staging database name"):
+        deployed_settings(
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-only-password"
+                "@db.internal.invalid/collector_staging"
+            )
+        )
+    with pytest.raises(ValidationError, match="staging bucket"):
+        deployed_settings(s3_bucket="collector-staging-private-media")
+
+
+@pytest.mark.parametrize("database_name", ["smc_test", "smc_automation_test", "test_collector"])
+@pytest.mark.parametrize("environment", [RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION])
+def test_deployed_environments_reject_repository_test_database_names(
+    environment: RuntimeEnvironment, database_name: str
+) -> None:
+    with pytest.raises(ValidationError, match="test database name"):
+        deployed_settings(
+            environment=environment,
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-only-password"
+                f"@db.internal.invalid/{database_name}"
+            ),
+        )
+
+
+@pytest.mark.parametrize("provider", ["file", "smtp"])
+def test_deployed_environments_reject_local_email_adapters(provider: str) -> None:
+    with pytest.raises(ValidationError, match="local email adapters"):
+        deployed_settings(email_provider=provider)
+
+
+def test_deployed_environments_reject_mailpit_even_when_adapter_does_not_use_smtp() -> None:
+    with pytest.raises(ValidationError, match="SMTP host configuration"):
+        deployed_settings(email_smtp_host="mailpit")
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({"s3_endpoint_url": "http://garage:3900"}, "must use HTTPS"),
+        ({"s3_endpoint_url": "https://garage"}, "Garage/loopback"),
+        ({"s3_public_endpoint_url": "https://localhost:3900"}, "Garage/loopback"),
+        ({"s3_region": "garage"}, "Garage storage region"),
+        ({"s3_bucket": "smc-private-media"}, "local/test object-storage buckets"),
+        ({"s3_bucket": "smc-automation-private-media-test"}, "local/test object-storage buckets"),
+        (
+            {"s3_access_key": SecretStr("GK0123456789abcdef0123456789abcdef")},
+            "object-storage credentials",
+        ),
+    ],
+)
+def test_deployed_environments_reject_local_or_test_storage(
+    overrides: dict[str, object], message: str
+) -> None:
+    with pytest.raises(ValidationError, match=message):
+        deployed_settings(**overrides)
+
+
+@pytest.mark.parametrize(
+    "public_url",
+    ["https://localhost", "https://127.0.0.1", "https://collector.localhost"],
+)
+def test_deployed_public_url_rejects_local_hosts(public_url: str) -> None:
+    with pytest.raises(ValidationError, match="must not use localhost"):
+        deployed_settings(public_app_url=public_url)
+
+
+def test_deployed_database_rejects_loopback_and_repository_credentials() -> None:
+    with pytest.raises(ValidationError, match="loopback host"):
+        deployed_settings(
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-only-password@127.0.0.1/collector"
+            )
+        )
+    with pytest.raises(ValidationError, match="credentials must be supplied securely"):
+        deployed_settings(
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:test-only-password@db.internal.invalid/collector"
+            )
+        )
+
+
+def test_deployed_environments_reject_debug_and_repository_secret_defaults() -> None:
+    with pytest.raises(ValidationError, match="debug mode"):
+        deployed_settings(debug=True)
+    with pytest.raises(ValidationError, match="CSRF signing secret"):
+        deployed_settings(csrf_signing_secret=SecretStr("automation-only-csrf-signing-secret"))
+    with pytest.raises(ValidationError, match="email payload key"):
+        deployed_settings(
+            email_payload_key=SecretStr("bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=")
+        )
+
+
+def test_worker_uses_the_same_deployed_environment_validation() -> None:
+    worker = deployed_settings(process_role="worker")
+    assert worker.process_role == "worker"
+
+    with pytest.raises(ValidationError, match="test database name"):
+        deployed_settings(
+            process_role="worker",
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-only-password"
+                "@db.internal.invalid/smc_capacity_test"
+            ),
+        )
+    with pytest.raises(ValidationError, match="SMTP host configuration"):
+        deployed_settings(process_role="worker", email_smtp_host="mailpit")
+    with pytest.raises(ValidationError, match="Garage/loopback"):
+        deployed_settings(process_role="worker", s3_endpoint_url="https://garage")
+
+
+def test_local_and_automation_provider_conventions_remain_available() -> None:
+    local = Settings(
+        environment=RuntimeEnvironment.LOCAL,
+        database_url=SecretStr(
+            "postgresql+psycopg://smc_local:local-only-change-me@postgres/smc_local"
+        ),
+        email_provider="smtp",
+        email_smtp_host="mailpit",
+        email_sender_address="no-reply@smc.localhost",
+        s3_endpoint_url="http://garage:3900",
+        s3_public_endpoint_url="http://localhost:3900",
+        s3_region="garage",
+        s3_bucket="smc-private-media",
+        s3_access_key=SecretStr("GK0123456789abcdef0123456789abcdef"),
+        s3_secret_key=SecretStr("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
+        s3_manage_bucket=True,
+    )
+    automation = Settings(
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(
+            "postgresql+psycopg://smc_test:test-only-password@postgres/smc_automation_test"
+        ),
+        email_provider="smtp",
+        email_smtp_host="mailpit",
+        email_sender_address="no-reply@automation.smc.test",
+        s3_endpoint_url="http://garage:3900",
+        s3_public_endpoint_url="http://garage:3900",
+        s3_region="garage",
+        s3_bucket="smc-automation-private-media-test",
+        s3_access_key=SecretStr("GKtest1234567890abcdef1234567890abc"),
+        s3_secret_key=SecretStr("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"),
+        s3_manage_bucket=True,
+    )
+
+    assert local.storage_configured is True
+    assert automation.storage_configured is True
+    assert local.secure_cookies is False
+    assert automation.secure_cookies is False
+
+
+def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> None:
+    settings = deployed_settings(process_role="worker")
+    summary = safe_configuration_summary(settings)
+
+    assert summary == {
+        "debug": False,
+        "email_provider": "brevo",
+        "environment": "production",
+        "log_json": True,
+        "process_role": "worker",
+        "public_url_scheme": "https",
+        "storage": "s3",
+        "valid": True,
+    }
+    encoded = str(summary)
+    assert "synthetic-only-password" not in encoded
+    assert "synthetic-provider-key" not in encoded

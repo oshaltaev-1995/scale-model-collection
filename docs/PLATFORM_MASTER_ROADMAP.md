@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.3 — Environment separation. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active and P7.1–P7.2 are closed.
+**Next execution package:** P7.4 — Domain and DNS. Platform Phases 4, 5 and 6 are closed/complete;
+Platform Phase 7 is active and P7.1–P7.3 are closed.
 
 ## Goal
 
@@ -1211,8 +1211,8 @@ unchanged, and no Phase 7 production work was started. See
 
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
-**Status:** **ACTIVE**. P7.1 — Production topology and P7.2 — Capacity planning are closed; P7.3 —
-Environment separation is the next execution package.
+**Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, and P7.3 — Environment
+separation are closed; P7.4 — Domain and DNS is the next execution package.
 
 ## Goal
 
@@ -1286,6 +1286,8 @@ evidence in `evidence/p7_2_capacity_results.json`.
 
 ## P7.3 — Environment separation
 
+Status: **CLOSED**.
+
 Finalize:
 
 - local;
@@ -1300,6 +1302,14 @@ Ensure:
 - no Mailpit/file mail adapter;
 - no local Garage assumptions;
 - no debug configuration.
+
+One typed, shared API/worker configuration policy now recognizes exactly `local`, `test`,
+`staging`, and `production`. Unknown identities fail; deployed modes reject repository test DBs,
+local/test/staging resource crossover, Garage/Mailpit/File/SMTP dependencies, HTTP/localhost public
+identity, placeholder credentials, and debug behavior. Local/manual and guarded disposable
+automation workflows remain intact. Staging/production templates contain placeholders only, and no
+domain, provider, secret, infrastructure, or migration was created. See
+`PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
 
 ## P7.4 — Domain and DNS
 

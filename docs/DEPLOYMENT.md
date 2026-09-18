@@ -5,22 +5,43 @@
 Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS without premature distributed infrastructure.
 
 Phase 0 local Docker work is complete. Platform P7.1 approves the logical topology below. P7.2
-approves a measured initial host/process budget and provider ordering; later packages still own
-provisioning and production configuration.
+approves a measured initial host/process budget and provider ordering. P7.3 approves the four
+fail-closed configuration environments below; later packages still own domains, providers,
+secrets, provisioning, and deployment.
 
 ## 2. Environments
 
 ### Local
 
-Docker Compose provides persistent manual-development PostgreSQL/Garage state plus a loopback-only Mailpit inbox. Frontend/backend/worker may run in containers or documented host development commands. Local configuration is reproducible and uses no production secrets. Tests, E2E, and visual review run in separately named Compose projects with their own database/media volumes; rebuilds and automated cleanup cannot target manual data.
+Docker Compose provides persistent manual-development PostgreSQL/Garage state plus a loopback-only
+Mailpit inbox. Frontend/backend/worker may run in containers or documented host development
+commands. Local configuration is reproducible and uses no production secrets.
+
+### Test / automation
+
+Tests, E2E, visual review, and capacity benchmarks run only with `SMC_ENVIRONMENT=test`, in
+separately named Compose projects with their own database/media volumes and resource-name guards.
+Rebuilds and automated cleanup cannot target manual data. External production providers are not
+required.
 
 ### Staging
 
-Production-like routing, migrations, media, worker, email sandbox/test recipient policy, backup checks, and deployment verification. No unexplained production-data copy.
+Production-like static frontend/runtime behavior, explicit HTTPS public URL, private non-local
+storage, a separate staging-marked database/bucket, secure cookies, debug disabled, and a dedicated
+transactional-email sandbox/recipient policy. It contains only synthetic or sanitized data and
+shares no mutable data or secrets with production. No staging infrastructure exists yet.
 
 ### Production
 
-An approved VPS/topology with TLS, private service networking, protected object storage, off-server backups, monitoring, and controlled deployment/rollback.
+The only environment intended for real Closed-Alpha user data. Configuration is explicit and
+rejects test databases, local Garage/Mailpit/File/SMTP adapters, localhost/HTTP public URLs,
+placeholder secrets, debug behavior, and local/test/staging resource identities. The approved
+VPS/topology still requires later-package TLS, private networking, object storage, email, secrets,
+backups, monitoring, and controlled deployment/rollback. Nothing is deployed yet.
+
+`SMC_ENVIRONMENT` is the one identity source and accepts exactly `local`, `test`, `staging`, or
+`production`; unknown values fail. The complete matrix and actual setting inventory are in
+`PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
 
 ## 3. Target Topology
 
@@ -132,8 +153,14 @@ Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP port
 
 ## 10. Configuration and Secrets
 
-- Typed configuration validates required values and rejects unsafe production defaults.
-- Environment-specific configuration is documented; secrets are never committed.
+- Typed configuration validates required values and rejects unsafe staging/production defaults in
+  both API and worker processes.
+- Validate a prepared environment without network access using
+  `cd backend && uv run python -m scale_model_collection.config validate`.
+- `.env.example` is local-only. `.env.staging.example` and `.env.production.example` are
+  non-runnable, non-secret policy templates; real environment files remain ignored.
+- Environment-specific configuration is documented; secrets are never committed or embedded in
+  Angular assets.
 - Separate app, migration, backup, object-storage, and email privileges where practical.
 - Production cookies require HTTPS and the documented `__Host-` attributes.
 - Rotate credentials through a runbook and verify old credentials cease working.

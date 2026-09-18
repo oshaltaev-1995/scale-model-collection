@@ -877,6 +877,29 @@ This is a trust-boundary decision, not the P7.16 hardening audit. Provider, fire
 monitoring and backup controls remain unimplemented until their assigned Phase 7 packages. See
 `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
+## 17.27 Environment configuration security boundary (Platform P7.3)
+
+- `SMC_ENVIRONMENT` accepts only `local`, `test`, `staging`, and `production`; misspellings and
+  aliases fail rather than inheriting development behavior.
+- FastAPI and the worker construct the same typed Settings and run the same safety policy before
+  serving requests or claiming durable jobs.
+- Staging/production reject repository test database names, loopback databases, local/test
+  credentials, local Garage endpoints/region/buckets, Mailpit/File/SMTP adapters, HTTP/localhost
+  public URLs, placeholder secrets, and debug mode. Staging and production resource identities are
+  also mutually separated.
+- Destructive tests still require both `SMC_ENVIRONMENT=test` and known test-scoped DB/bucket
+  names; local reset and the capacity harness retain their additional exact confirmation guards.
+- Deployed cookies use the approved Secure, HttpOnly, SameSite=Lax, Path `/`, host-only design and
+  exact-origin CSRF. No wildcard credentialed CORS or trusted-forwarded-header shortcut was added.
+- Angular uses relative `/api/v1`; production assets and versioned environment templates contain
+  no database, S3, email, session, or CSRF secret.
+- Validation errors and the offline configuration check identify unsafe categories without
+  returning credential-bearing URLs or secret values.
+
+This is not the P7.16 security-hardening audit and does not configure a domain, TLS proxy,
+production provider, credential, secret manager, or infrastructure resource. See
+`PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

@@ -1,5 +1,8 @@
 """Typed, environment-driven application settings."""
 
+import argparse
+import json
+import re
 from enum import StrEnum
 from functools import lru_cache
 from typing import Literal
@@ -16,6 +19,44 @@ class RuntimeEnvironment(StrEnum):
     TEST = "test"
     STAGING = "staging"
     PRODUCTION = "production"
+
+
+_DEPLOYED_ENVIRONMENTS = {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}
+_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+_LOCAL_STORAGE_HOSTS = {*_LOOPBACK_HOSTS, "garage"}
+_LOCAL_STORAGE_REGIONS = {"garage"}
+_LOCAL_STORAGE_BUCKETS = {"smc-private-media"}
+_LOCAL_STORAGE_ACCESS_KEYS = {
+    "GK0123456789abcdef0123456789abcdef",
+    "GKtest1234567890abcdef1234567890abc",
+}
+_LOCAL_STORAGE_SECRET_KEYS = {"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}
+_LOCAL_CSRF_SECRETS = {
+    "local-test-only-csrf-secret-change-me",
+    "automation-only-csrf-signing-secret",
+}
+_LOCAL_EMAIL_PAYLOAD_KEY = "bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE="
+_LOCAL_DATABASE_PASSWORDS = {"local-only-change-me", "test-only-password", "change-me"}
+
+
+def _database_name(parsed_database: object) -> str:
+    path = getattr(parsed_database, "path", "")
+    return str(path).lstrip("/").casefold()
+
+
+def _is_test_database_name(name: str) -> bool:
+    """Match repository test naming conventions without rejecting incidental substrings."""
+
+    return name == "smc_test" or name.startswith("test_") or name.endswith("_test")
+
+
+def _is_test_bucket_name(name: str) -> bool:
+    normalized = name.casefold()
+    return normalized.endswith(("-test", "_test"))
+
+
+def _has_resource_marker(value: str, marker: str) -> bool:
+    return marker in re.split(r"[-_.]+", value.casefold())
 
 
 class Settings(BaseSettings):
@@ -141,27 +182,49 @@ class Settings(BaseSettings):
             raise ValueError("SMC_DATABASE_URL must use the PostgreSQL psycopg driver")
 
         storage_configured = self.storage_configured
-        if self.environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}:
+        if self.environment in _DEPLOYED_ENVIRONMENTS:
             if self.debug:
                 raise ValueError("debug mode is forbidden outside local/test environments")
             if self.public_app_url.scheme != "https":
                 raise ValueError("staging and production public URLs must use HTTPS")
+            if self.public_app_url.host in _LOOPBACK_HOSTS or (
+                self.public_app_url.host and self.public_app_url.host.endswith(".localhost")
+            ):
+                raise ValueError("staging and production public URLs must not use localhost")
             if self.public_app_locale_path_en is None or self.public_app_locale_path_ru is None:
                 raise ValueError(
                     "staging and production must explicitly configure both public app locale paths"
                 )
-            if not parsed_database.password or "change-me" in parsed_database.password.lower():
+            database_name = _database_name(parsed_database)
+            if _is_test_database_name(database_name):
+                raise ValueError("staging and production must not use a test database name")
+            if self.environment is RuntimeEnvironment.STAGING and not _has_resource_marker(
+                database_name, "staging"
+            ):
+                raise ValueError("staging database names must include a staging marker")
+            if self.environment is RuntimeEnvironment.PRODUCTION and _has_resource_marker(
+                database_name, "staging"
+            ):
+                raise ValueError("production must not use a staging database name")
+            if parsed_database.hostname in _LOOPBACK_HOSTS:
+                raise ValueError("staging and production databases must not use a loopback host")
+            if not parsed_database.password or (
+                parsed_database.password in _LOCAL_DATABASE_PASSWORDS
+                or "change-me" in parsed_database.password.lower()
+            ):
                 raise ValueError("non-local database credentials must be supplied securely")
             if not self.session_cookie_name.startswith("__Host-"):
                 raise ValueError("staging and production session cookies must use __Host-")
-            if "change-me" in self.csrf_signing_secret.get_secret_value():
+            csrf_secret = self.csrf_signing_secret.get_secret_value()
+            if len(csrf_secret) < 32 or csrf_secret in _LOCAL_CSRF_SECRETS:
                 raise ValueError("a non-placeholder CSRF signing secret is required")
-            if self.email_payload_key.get_secret_value() == (
-                "bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE="
-            ):
+            payload_key = self.email_payload_key.get_secret_value()
+            if payload_key == _LOCAL_EMAIL_PAYLOAD_KEY:
                 raise ValueError("a non-placeholder email payload key is required")
             if self.email_provider in {"file", "smtp"}:
                 raise ValueError("local email adapters are forbidden outside local/test")
+            if self.email_smtp_host is not None:
+                raise ValueError("SMTP host configuration is local/test only")
             if self.process_role == "worker" and self.email_provider == "brevo":
                 brevo_required = (
                     self.email_api_key,
@@ -189,20 +252,48 @@ class Settings(BaseSettings):
                 self.s3_secret_key.get_secret_value().lower()
             ):
                 raise ValueError("non-local object storage credentials must not be placeholders")
+            storage_hosts = {
+                self.s3_endpoint_url.host if self.s3_endpoint_url is not None else None,
+                self.s3_public_endpoint_url.host
+                if self.s3_public_endpoint_url is not None
+                else None,
+            }
+            if storage_hosts & _LOCAL_STORAGE_HOSTS:
+                raise ValueError("local Garage/loopback object storage is forbidden")
+            if self.s3_region is not None and self.s3_region.casefold() in _LOCAL_STORAGE_REGIONS:
+                raise ValueError("the local Garage storage region is forbidden")
+            if self.s3_bucket is not None and (
+                self.s3_bucket.casefold() in _LOCAL_STORAGE_BUCKETS
+                or _is_test_bucket_name(self.s3_bucket)
+            ):
+                raise ValueError("local/test object-storage buckets are forbidden")
+            if (
+                self.environment is RuntimeEnvironment.STAGING
+                and self.s3_bucket is not None
+                and not _has_resource_marker(self.s3_bucket, "staging")
+            ):
+                raise ValueError("staging bucket names must include a staging marker")
+            if (
+                self.environment is RuntimeEnvironment.PRODUCTION
+                and self.s3_bucket is not None
+                and _has_resource_marker(self.s3_bucket, "staging")
+            ):
+                raise ValueError("production must not use a staging bucket")
+            if self.s3_access_key is not None and (
+                self.s3_access_key.get_secret_value() in _LOCAL_STORAGE_ACCESS_KEYS
+            ):
+                raise ValueError("local/test object-storage credentials are forbidden")
+            if self.s3_secret_key is not None and (
+                self.s3_secret_key.get_secret_value() in _LOCAL_STORAGE_SECRET_KEYS
+            ):
+                raise ValueError("local/test object-storage credentials are forbidden")
 
         if self.process_role == "worker" and self.email_provider == "smtp":
             if not self.email_smtp_host or not self.email_sender_address:
                 raise ValueError("local SMTP requires a host and sender address")
 
-        if self.environment is RuntimeEnvironment.PRODUCTION:
-            if parsed_database.hostname in {None, "localhost", "127.0.0.1", "::1"}:
-                raise ValueError("production database must not use a loopback host")
-
         if self.log_json is None:
-            self.log_json = self.environment in {
-                RuntimeEnvironment.STAGING,
-                RuntimeEnvironment.PRODUCTION,
-            }
+            self.log_json = self.environment in _DEPLOYED_ENVIRONMENTS
         return self
 
     @property
@@ -222,7 +313,7 @@ class Settings(BaseSettings):
 
     @property
     def secure_cookies(self) -> bool:
-        return self.environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}
+        return self.environment in _DEPLOYED_ENVIRONMENTS
 
     def public_app_locale_path(self, locale: str) -> str:
         """Return the configured mount path for one supported Angular locale."""
@@ -242,3 +333,32 @@ def get_settings() -> Settings:
     """Load settings once per process."""
 
     return Settings()
+
+
+def safe_configuration_summary(settings: Settings) -> dict[str, object]:
+    """Return allowlisted operator metadata without endpoints, identities, or secrets."""
+
+    return {
+        "debug": settings.debug,
+        "email_provider": settings.email_provider,
+        "environment": settings.environment.value,
+        "log_json": bool(settings.log_json),
+        "process_role": settings.process_role,
+        "public_url_scheme": settings.public_app_url.scheme,
+        "storage": "s3" if settings.storage_configured else "unavailable",
+        "valid": True,
+    }
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Validate configuration without contacting configured providers."""
+
+    parser = argparse.ArgumentParser(description="Scale Model Collection configuration policy")
+    parser.add_argument("command", choices=("validate",))
+    args = parser.parse_args(argv)
+    if args.command == "validate":
+        print(json.dumps(safe_configuration_summary(Settings()), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

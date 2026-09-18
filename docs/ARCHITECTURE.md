@@ -899,6 +899,24 @@ as fallback; this is a measured planning decision, not a purchase or production 
 Normal load must retain 30–40% memory headroom, an explicit 50-connection database budget and
 bounded temporary disk. See `PLATFORM_P7_2_CAPACITY_PLANNING.md` and its aggregate evidence file.
 
+## 18.28 Environment-separation boundary (Platform P7.3)
+
+The P7.1 topology is configured through exactly four identities: `local`, `test`, `staging`, and
+`production`. `SMC_ENVIRONMENT` is the sole identity source; resource names, hosts, adapters, and
+frontend builds are validated against it rather than used to infer it. One typed Settings
+constructor and runtime-safety validator is shared by FastAPI and the worker, so an unsafe deployed
+configuration fails before requests are served or jobs are claimed.
+
+Local keeps persistent PostgreSQL/Garage/Mailpit development behavior. Test automation remains
+disposable and independently guarded. Staging and production require explicit HTTPS identity,
+private non-local S3, production-capable email, secure cookie/origin policy, debug disabled, and
+separate DB/bucket/secret identities; production additionally rejects repository test/staging
+resources. Angular retains a relative same-origin `/api/v1` base and contains no server secret.
+
+This is a configuration-policy decision, not a deployment: no domain, provider, secret, proxy,
+database, bucket, sender, or infrastructure resource was created. See
+`PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

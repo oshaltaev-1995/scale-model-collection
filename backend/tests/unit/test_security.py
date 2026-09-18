@@ -67,7 +67,7 @@ def test_non_local_rejects_unsafe_cookie_and_placeholder_secrets() -> None:
     try:
         Settings(
             environment=RuntimeEnvironment.STAGING,
-            database_url=SecretStr("postgresql+psycopg://app:secure@db/app"),
+            database_url=SecretStr("postgresql+psycopg://app:secure@db/app_staging"),
             public_app_url="https://example.com",
             session_cookie_name="smc-session",
             **PRODUCTION_LOCALE_PATHS,

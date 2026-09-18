@@ -108,12 +108,12 @@ def test_non_local_configuration_rejects_local_smtp() -> None:
     with pytest.raises(ValueError, match="local email adapters"):
         Settings(
             environment=RuntimeEnvironment.STAGING,
-            database_url=SecretStr("postgresql+psycopg://app:secure@db/app"),
+            database_url=SecretStr("postgresql+psycopg://app:secure@db/collector_staging"),
             public_app_url="https://example.com",  # type: ignore[arg-type]
             public_app_locale_path_en="/en",
             public_app_locale_path_ru="/ru",
             session_cookie_name="__Host-smc-session",
-            csrf_signing_secret=SecretStr("non-placeholder-csrf-secret"),
+            csrf_signing_secret=SecretStr("non-placeholder-csrf-secret-material"),
             email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
             email_provider="smtp",
             email_smtp_host="mailpit",

@@ -6,7 +6,11 @@ This register contains only decisions that remain unresolved after the owner-dec
 
 None of these questions blocked completed Phases 0–7. Production and public/commercial launch gates remain blocked where stated below.
 
-## OQ-INF1 — Which production providers and topology will be used?
+## OQ-INF1 — Which production providers and physical placement will be used?
+
+Platform P7.1 approved the logical modular-monolith topology in
+`PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`. The unresolved choices below are physical/provider
+implementation decisions; they do not reopen that logical boundary.
 
 ### Decisions still required
 
@@ -24,11 +28,15 @@ These choices affect isolation, capacity, data location, recovery procedures, em
 
 ### Recommendation, not a decision
 
-Before selecting production topology, measure the existing VDSina VPS and choose the smallest topology that satisfies documented capacity, isolation, backup, and restore criteria. Keep application interfaces provider-neutral. Do not add Redis, RabbitMQ, Kubernetes, or microservices for MVP.
+Before selecting physical placement and providers, measure the existing VDSina VPS and choose the
+smallest placement that satisfies documented capacity, isolation, backup, and restore criteria.
+Keep application interfaces provider-neutral. Do not add Redis, RabbitMQ, Kubernetes, or
+microservices for MVP.
 
 ### Gate
 
-This question does not block local Docker or the provider-neutral Phase 1 email adapter. It blocks final production topology, provider-specific configuration, and external launch readiness.
+This question does not block local Docker or the provider-neutral email/storage adapters. It blocks
+final physical placement, provider-specific configuration, and external launch readiness.
 
 ## OQ-LEGAL1 — What final legal/privacy policy applies to public or commercial launch?
 

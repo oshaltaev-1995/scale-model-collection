@@ -4,7 +4,9 @@
 
 Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS without premature distributed infrastructure.
 
-Phase 0 local Docker work is complete. Production topology is not selected until the actual VDSina VPS is measured.
+Phase 0 local Docker work is complete. Platform P7.1 approves the initial logical production
+topology below; physical placement, capacity and providers remain unselected until P7.2 and their
+later implementation packages.
 
 ## 2. Environments
 
@@ -22,6 +24,10 @@ An approved VPS/topology with TLS, private service networking, protected object 
 
 ## 3. Target Topology
 
+This is the approved logical Closed-Alpha topology, not a deployed or provider-specific manifest.
+See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md` for the decision record, trust boundaries, failure modes
+and package handoffs.
+
 ```text
 Internet
   -> reverse proxy / TLS
@@ -35,7 +41,10 @@ private network
   worker -> transactional email provider adapter
 ```
 
-MVP is one modular monolith plus a separate worker process. PostgreSQL is both system of record and durable queue. Do not add Redis, RabbitMQ, Kubernetes, or microservices.
+MVP is one modular monolith plus a separate worker process. PostgreSQL is both system of record and
+durable queue. The proxy serves immutable localized Angular static assets directly and routes the
+same-origin `/api`; no production Node/SSR service is required. Do not add Redis, RabbitMQ,
+Kubernetes, or microservices.
 
 ## 4. Containers and Networking
 
@@ -245,4 +254,7 @@ Before public/commercial launch:
 
 ## 18. Open Deployment Decisions
 
-The remaining choices are listed in `OPEN_QUESTIONS.md`: compute topology after measurement, S3 provider, backup provider, final email provider/sending domain, reverse proxy, provider geography, and final brand/domain. These do not justify adding distributed infrastructure.
+The remaining choices are listed in `OPEN_QUESTIONS.md`: physical compute/PostgreSQL placement
+after measurement, S3 provider, backup provider, final email provider/sending domain,
+reverse-proxy implementation, provider geography, and final brand/domain. These do not justify
+adding distributed infrastructure or changing the approved logical topology.

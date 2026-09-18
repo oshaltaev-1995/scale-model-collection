@@ -852,6 +852,31 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   Platform Phase 7 work. See
   `PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
 
+## 17.26 Initial production topology security boundary (Platform P7.1)
+
+- The reverse proxy is the sole normal public ingress. Localized Angular assets are static and
+  contain no server secrets; FastAPI, worker and PostgreSQL have no direct internet exposure.
+- Same-origin Angular plus `/api` routing preserves the approved `__Host-` cookie, session-bound
+  CSRF and exact Origin/Referer design. A Notification, Report, moderator capability or public
+  route never becomes infrastructure authorization.
+- PostgreSQL remains private to backend, worker, migrations and narrow trusted operations. There
+  is no public database administration UI, Redis/RabbitMQ broker or new service credential plane.
+- S3-compatible storage remains private and provider-neutral. Backend/worker use server
+  credentials; browsers receive only approved short-lived scoped grants. Garage is local/CI only.
+- Transactional email remains behind the worker-owned provider adapter. Mailpit and file/SMTP
+  adapters are local/test only; no provider configuration or credential is selected by P7.1.
+- `/s/{token}` and `/api/v1/shared/{token}` are sensitive bearer paths. P7.5/P7.12/P7.16 must
+  suppress or redact token values in proxy/access/error/telemetry logs; signed URLs and query
+  credentials also remain excluded.
+- PostgreSQL backup and object-storage protection must leave the application-host failure domain.
+  At least one uptime observer must also be external so total host loss is detectable.
+- P7.1 records secret categories only. P7.9 must provide environment/role separation, secure
+  injection and rotation; no secret belongs in source control, Compose defaults or Angular output.
+
+This is a trust-boundary decision, not the P7.16 hardening audit. Provider, firewall, proxy/TLS,
+monitoring and backup controls remain unimplemented until their assigned Phase 7 packages. See
+`PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:
@@ -873,4 +898,6 @@ Before public/commercial launch:
 
 ## 19. Remaining Security Decisions
 
-Only provider/geography choices and final public-launch legal/privacy policy remain open. The approved controls above are not optional implementation suggestions.
+Only physical placement/capacity, provider/geography choices, concrete production controls and
+final public-launch legal/privacy policy remain open. The P7.1 logical topology and approved
+controls above are not optional implementation suggestions.

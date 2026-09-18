@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.1 — Production topology. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 has not started.
+**Next execution package:** P7.2 — Capacity planning. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active and P7.1 is closed.
 
 ## Goal
 
@@ -1211,7 +1211,8 @@ unchanged, and no Phase 7 production work was started. See
 
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
-**Status:** **NOT STARTED**. P7.1 — Production topology is the next execution package.
+**Status:** **ACTIVE**. P7.1 — Production topology is closed; P7.2 — Capacity planning is the next
+execution package.
 
 ## Goal
 
@@ -1222,6 +1223,8 @@ This phase absorbs the majority of the historical Phase 8 Private-Beta Readiness
 Production infrastructure should be finalized **here**, after the application shape is known.
 
 ## P7.1 — Production topology
+
+Status: **CLOSED**.
 
 Define final initial topology.
 
@@ -1240,6 +1243,14 @@ Expected starting shape:
 Remain a modular monolith.
 
 No Kubernetes unless a measured requirement appears.
+
+The approved initial logical topology is one containerized modular monolith behind a sole public
+reverse-proxy/TLS boundary: immutable localized Angular static assets, one internal FastAPI
+application, one distinct initial worker, one private PostgreSQL authority/job queue, private
+provider-neutral S3 storage, provider-neutral transactional email, monitoring with an external
+uptime boundary and off-host backup. Physical placement, capacity and every provider/configuration
+choice remain assigned to P7.2 and later packages. No production infrastructure was provisioned.
+See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
 ## P7.2 — Capacity planning
 

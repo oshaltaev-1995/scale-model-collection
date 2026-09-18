@@ -20,6 +20,10 @@ Use a FastAPI modular monolith, Angular frontend, PostgreSQL, and a separate wor
 
 ## 3. High-Level System
 
+Platform P7.1 approves this as the initial **logical** Closed-Alpha production topology. Physical
+placement, capacity, providers, domain, proxy implementation, production configuration and secrets
+remain later Platform Phase 7 decisions; the diagram does not claim that production is deployed.
+
 ```text
 Browser (Angular, RU/EN, responsive)
         | same-origin HTTPS
@@ -33,10 +37,14 @@ Reverse proxy
                           v
                        Worker
                          ├── images/import/export/purge
-                         └── email adapter (Brevo preferred)
+                         └── transactional email adapter
 ```
 
-Only the proxy is public. The frontend never accesses PostgreSQL. Private storage access uses short-lived, server-authorised grants; permanent public media URLs are not canonical data.
+Only the proxy is public. The proxy directly serves immutable localized Angular static assets and
+routes same-origin `/api` requests to internal FastAPI; Angular SSR or a production Node server is
+not required. The frontend never accesses PostgreSQL. Private storage access uses short-lived,
+server-authorised grants; permanent public media URLs are not canonical data. See
+`PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
 ## 4. Repository and Modules
 
@@ -414,11 +422,21 @@ Item archive is non-destructive and independent, accepts only terminal items, an
 
 ## 16. Deployment, Observability, and Recovery
 
-Only the reverse proxy exposes HTTP(S); PostgreSQL and worker are private. Configuration is typed and fails on unsafe production defaults. Migrations run as a controlled deployment step. Logs are structured/correlated and exclude secrets and unnecessary private content.
+The approved initial production topology is a containerized modular monolith. Only the reverse
+proxy exposes HTTP(S); it serves Angular static assets and routes the same-origin API. FastAPI,
+PostgreSQL and the distinct worker process are private. Configuration is typed and fails on unsafe
+production defaults. Backend and worker use the same application release, and migrations run once
+as a controlled deployment step before compatible processes start. Logs are structured/correlated
+and exclude secrets and unnecessary private content.
 
 Monitor errors, latency, capacity, database, queue age/dead jobs, media/email failures, disk, TLS, and backup freshness. Approved recovery baseline is daily encrypted off-server PostgreSQL backup, automated result verification, object-storage protection/versioning where supported, isolated restore at least monthly, internal RPO ≤24h and RTO ≤8h. These are not public SLA promises.
 
-Final compute is chosen between existing VDSina and dedicated VPS only after measuring CPU/RAM/disk/network/co-tenancy, Argon2id, images, PostgreSQL/queue, and backup/restore. S3/backup/email providers, sending domain, reverse proxy, geography, brand, and domain remain open.
+The P7.2 starting hypothesis is one dedicated application host for proxy, static frontend, backend
+and one worker, with PostgreSQL colocated only if measurement and recovery evidence support it.
+Final compute and PostgreSQL placement follow CPU/RAM/disk/network/co-tenancy, Argon2id, image,
+queue and backup/restore measurement. S3/backup/email providers, sending domain, reverse-proxy
+implementation, geography, brand and domain remain open. Off-host backup and an external uptime
+observer are mandatory logical boundaries. See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
 
 ## 17. Testing Strategy
 
@@ -848,11 +866,30 @@ moderators may read immutable Report evidence but not current private target con
 boundary is P7.1 production topology, which P6.11 does not begin. See
 `PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
 
+## 18.26 Initial production topology boundary (Platform P7.1)
+
+P7.1 approves logical deployment units without claiming production implementation: one public
+reverse-proxy/TLS boundary, immutable localized Angular static assets, one internal FastAPI
+modular monolith, one distinct initial worker, one private PostgreSQL authority and provider-neutral
+private S3/email boundaries. PostgreSQL remains both relational store and durable queue; no Redis,
+RabbitMQ, Kubernetes, service mesh or microservice split is introduced.
+
+PostgreSQL and object storage are the authoritative persistent state. Proxy, frontend, backend and
+worker are disposable release components. Off-host PostgreSQL backup, object-storage protection
+and an external uptime signal are required, but their providers/tools are deferred. The same-origin
+`/api` route preserves the current session/CSRF model. Development Garage, Mailpit, reload server,
+bind mounts and mutable Compose volumes are not production services.
+
+Physical placement and capacity belong to P7.2; environment values, domain, proxy, database,
+storage, email, secrets, worker reliability, health, observability, backups, migration operations,
+security and deployment remain P7.3–P7.18. See `PLATFORM_P7_1_PRODUCTION_TOPOLOGY.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
-- production compute and providers, reverse proxy, geography, brand/domain, and sending domain;
+- production physical placement/capacity and providers, reverse-proxy implementation, geography,
+  brand/domain, and sending domain;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

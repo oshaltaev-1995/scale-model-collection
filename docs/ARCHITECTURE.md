@@ -12,7 +12,9 @@ forward sequencing and schedules production hardening at Platform Phase 7.
 
 MVP includes private accounts, multiple collections, physical items, acquisition/packaging, photos, valuations/history, disposition, holding roles, archive/deletion, wishlist, search/views, XLSX/CSV tabular import, full portable backup plus human-readable XLSX export, expanded analytics, RU/EN, responsive web, and production operations.
 
-MVP excludes AI, billing, global catalogue implementation, marketplace, community/social/chat, native apps, automatic FX, and premature distributed infrastructure.
+MVP excludes AI, billing, marketplace, private chat, native apps, automatic FX, and premature
+distributed infrastructure. Platform Phases 3–6 add the approved global Catalogue, public/social
+and community-management layers without changing the modular-monolith boundary.
 
 Use a FastAPI modular monolith, Angular frontend, PostgreSQL, and a separate worker. PostgreSQL is both record store and durable MVP queue. Do not add Redis, RabbitMQ, Kubernetes, or microservices without measured requirements and an approved architecture change.
 
@@ -831,6 +833,20 @@ SMTP/File adapters support local delivery; production notification-email provide
 sending domain, SPF/DKIM/DMARC and bounce handling remain P7.8. Angular extends the existing
 preferences page with one accessible default-off channel switch and exposes no job/delivery state.
 See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
+
+## 18.25 Discussions, notifications and moderation closure boundary (Platform P6.11)
+
+P6.11 adds no runtime component or persistence. It closes the integrated P6.1–P6.10 architecture
+after verifying that canonical public Item discussions, private Notifications/preferences,
+Mentions, private Reporting, narrow moderator authorization, the moderation queue, audited terminal
+actions, abuse controls and optional provider-neutral email delivery operate as one privacy-safe
+community-management layer.
+
+Phase 4 effective public visibility remains the only discussion target authority. Notification,
+Report, moderation and restriction state never grant general private-resource access; authorized
+moderators may read immutable Report evidence but not current private target content. The next
+boundary is P7.1 production topology, which P6.11 does not begin. See
+`PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
 
 ## 19. Current and Open Decisions
 

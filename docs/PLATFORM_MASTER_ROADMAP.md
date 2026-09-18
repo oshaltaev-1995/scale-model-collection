@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P6.10 — Notifications worker integration. Platform Phases 4 and 5 are
-closed/complete; Platform Phase 6 is active and P6.1–P6.9 are closed.
+**Next execution package:** P7.1 — Production topology. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 has not started.
 
 ## Goal
 
@@ -937,9 +937,10 @@ graphs, gamification and Phase 6 domains were not introduced. See
 
 # 9. Platform Phase 6 — Discussions, Notifications & Moderation
 
-**Status:** **ACTIVE**. P6.1 — Comments / discussions through P6.10 — Notifications worker
-integration are closed. P6.11 — Discussions/Notifications/Moderation exit criteria is the next
-execution package.
+**Status:** **CLOSED / COMPLETE**. P6.11 verified all eight integrated community-management exit
+criteria across P6.1 — Comments / discussions through P6.10 — Notifications worker integration.
+The authoritative closure record is
+`PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
 
 ## Goal
 
@@ -1186,6 +1187,8 @@ added. See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
 ## P6.11 — Discussions/Notifications/Moderation exit criteria
 
+Status: **CLOSED**.
+
 Phase 6 is complete when:
 
 1. public discussions work;
@@ -1197,9 +1200,18 @@ Phase 6 is complete when:
 7. private content cannot be pulled into public discussion accidentally;
 8. email notification delivery remains provider-neutral.
 
+All eight criteria pass. Public Item discussions, private durable Notifications and preferences,
+Mentions, private Reporting, the narrow moderator capability and queue, terminal audited
+resolutions, proportionate abuse controls, and opt-in provider-neutral email copies operate as one
+privacy-safe layer. Phase 4 public visibility remains authoritative, Phase 5 social state remains
+unchanged, and no Phase 7 production work was started. See
+`PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
+
 ---
 
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
+
+**Status:** **NOT STARTED**. P7.1 — Production topology is the next execution package.
 
 ## Goal
 

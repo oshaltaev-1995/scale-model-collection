@@ -1332,3 +1332,17 @@ types: `discussion_post_created`, `discussion_comment_edited` and
 `discussion_report_created`. Same-User checks serialize on the User row and event insertion shares
 the authoritative mutation transaction. It stores no body, target, IP, device, report reason or
 identity snapshot. See `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
+
+## 43. Platform P6.11 community-management closure
+
+P6.11 adds no entity. It closes Platform Phase 6 after verifying that P6.1–P6.10 form one coherent,
+privacy-safe community-management layer: public Item discussions with shallow structure; private
+Notifications, preferences and Mentions; immutable private Report evidence; narrow community
+moderator authorization; bounded terminal resolutions and audit; proportionate posting/rate
+controls; and optional provider-neutral notification-email delivery.
+
+Phase 4 effective visibility remains authoritative for current discussion and Notification
+context. A Report preserves only its approved immutable evidence, moderator capability is not a
+general privacy bypass, restrictions are not account bans, and delivery state is not Notification
+truth. No Platform Phase 7 domain or migration was introduced. See
+`PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.

@@ -830,6 +830,28 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   provider/domain configuration was introduced. See
   `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
+## 17.25 Platform Phase 6 closure (Platform P6.11)
+
+- All eight Phase 6 exit criteria pass without adding a private-content bypass, public moderation
+  signal, automatic sanction, new discussion target, new Notification type or Phase 7 deployment
+  component.
+- Public discussion and Report creation independently re-evaluate the canonical Phase 4 Item and
+  author policy. Direct Comment/reply identifiers reveal no private discussion state.
+- Notification, Report, moderation Resolution, restriction and delivery/job records are separate
+  constrained domains. None is authorization for the underlying Item, Comment, Media or account.
+- Community moderator capability grants only the explicit Report queue/actions. When a target is
+  private or unavailable, the queue exposes immutable Report evidence rather than current private
+  content or ownership fields.
+- Moderation removal is atomic, explicit and auditable; rate limits and temporary restrictions are
+  account-serialized and bounded without becoming bans or public reputation state.
+- Optional email copies re-evaluate current eligibility and pass only minimal escaped public-safe
+  context through the provider-neutral adapter. No body/evidence, private Media, ShareLink or
+  moderator/restriction text enters delivery.
+- Phase 6 closes with zero unresolved Critical and zero unresolved High runtime/security finding.
+  Production provider/domain controls and the documented send-success/process-crash review remain
+  Platform Phase 7 work. See
+  `PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

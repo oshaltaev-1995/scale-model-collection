@@ -1,0 +1,102 @@
+# The first virtual host is deliberately neutral. Unknown SNI cannot complete
+# TLS; unexpected HTTP Host never becomes a redirect destination.
+server {
+    listen 8080 default_server;
+    server_name _;
+    return 421;
+}
+
+server {
+    listen 8443 ssl default_server;
+    server_name _;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_reject_handshake on;
+    return 421;
+}
+
+server {
+    listen 8080;
+    server_name ${SMC_EDGE_CANONICAL_HOST} ${SMC_EDGE_ALIAS_HOST};
+    return 308 https://${SMC_EDGE_CANONICAL_HOST}$request_uri;
+}
+
+server {
+    listen 8443 ssl;
+    server_name ${SMC_EDGE_ALIAS_HOST};
+    ssl_certificate /etc/nginx/tls/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    return 308 https://${SMC_EDGE_CANONICAL_HOST}$request_uri;
+}
+
+server {
+    listen 8443 ssl;
+    server_name ${SMC_EDGE_CANONICAL_HOST};
+    ssl_certificate /etc/nginx/tls/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    root /usr/share/nginx/html;
+
+    include /etc/nginx/security-headers.conf;
+
+    client_max_body_size 64k;
+
+    location = /api {
+        return 404;
+    }
+    location /api/ {
+        client_max_body_size 2m;
+        gzip off;
+        proxy_pass http://backend:8000;
+        include /etc/nginx/proxy-headers.conf;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/security-headers.conf;
+    }
+    location /health/ {
+        gzip off;
+        proxy_pass http://backend:8000;
+        include /etc/nginx/proxy-headers.conf;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/security-headers.conf;
+    }
+
+    location = / {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+        try_files /index.html =404;
+    }
+    location = /en { return 308 /en/$is_args$args; }
+    location = /ru { return 308 /ru/$is_args$args; }
+
+    # Angular outputHashing=all produces e.g. main-EG3ME6YU.js and
+    # chunk-CN6tkJW-.js. Only these build-fingerprinted assets are immutable.
+    location ~* "^/(en|ru)/[^/]+-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$" {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /etc/nginx/security-headers.conf;
+        try_files $uri =404;
+    }
+    location ~* \.(js|css|png|jpe?g|webp|svg|ico|woff2?|json|map|txt)$ {
+        add_header Cache-Control "public, max-age=3600" always;
+        include /etc/nginx/security-headers.conf;
+        try_files $uri =404;
+    }
+    location /en/ {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+        try_files $uri $uri/ /en/index.html;
+    }
+    location /ru/ {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/security-headers.conf;
+        try_files $uri $uri/ /ru/index.html;
+    }
+    location ~ ^/(s|feed|notifications|moderation|u)/ {
+        return 302 /en$request_uri;
+    }
+    location / {
+        return 302 /;
+    }
+}

@@ -928,12 +928,26 @@ email links, while Angular continues to use a relative API base. No public worke
 storage hostname is selected. These are decisions, not active DNS/TLS/deployment or domain ownership.
 See `PLATFORM_P7_4_DOMAIN_DNS.md`.
 
+## 18.30 Reverse-proxy and offline TLS boundary (Platform P7.5)
+
+The approved edge is a version-pinned Nginx container that directly serves the compiled EN/RU
+Angular artifacts and routes same-origin `/api` to one internal FastAPI process. It implements
+canonical apex/www and HTTP/HTTPS behavior, modern TLS, conservative HSTS, bounded requests,
+static-only gzip/cache, safe forwarding and token-redacted access logs. Backend Uvicorn trusts
+one explicit private edge peer, not arbitrary forwarding headers or a whole subnet; its
+request-line access log is disabled. The worker and PostgreSQL remain private and unchanged.
+
+The edge is verified with a disposable offline HTTPS fixture, not deployed on the intended
+`omaverstas.com` domain. Local/automation HTTP workflows are unchanged; live DNS, certificate
+issuance, providers and production Compose remain later activation work. See
+`PLATFORM_P7_5_REVERSE_PROXY_TLS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
 - production provisioning and provider confirmation, domain registration/control, live DNS,
-  reverse-proxy implementation, object/email/backup providers, and email authentication;
+  production edge activation/certificate operations, object/email/backup providers, and email authentication;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

@@ -19,7 +19,8 @@ implementation decisions; they do not reopen that logical boundary.
 - encrypted off-server backup-storage provider;
 - final transactional-email provider and authentication/return-path implementation (Brevo is
   currently preferred; P7.4 selects `mail.omaverstas.com` as the intended namespace);
-- reverse proxy;
+- live certificate issuance/renewal and deployment of the P7.5-selected Nginx edge (the proxy
+  implementation itself is no longer open);
 - provider geography;
 - registration/control and live DNS for the P7.4-selected `omaverstas.com` domain; the public brand
   is OMA VERSTAS.

@@ -917,6 +917,26 @@ production provider, credential, secret manager, or infrastructure resource. See
 No domain purchase, DNS record, TLS endpoint or public service was created by P7.4. See
 `PLATFORM_P7_4_DOMAIN_DNS.md`.
 
+## 17.29 Offline-verified edge security boundary (Platform P7.5)
+
+- Nginx is the sole intended public ingress; unknown Host/SNI fails neutrally, HTTP and `www`
+  canonicalize to HTTPS apex, and TLS is limited to 1.2/1.3. One-day HSTS is issued only on the
+  canonical HTTPS host; live exposure waits for real certificate/domain verification.
+- The edge overwrites client forwarding headers. Uvicorn's production launcher trusts exactly
+  one configured private proxy peer, never `*` or a whole subnet. Backend request-line access logs
+  are disabled; P6.9 account-based community limits are unchanged.
+- Access logs omit all query strings and redact ShareLink/shared-API bearer paths. Edge error
+  logging is intentionally critical-only until P7.12 can provide a token-safe richer pipeline.
+  Cookies, Authorization/CSRF headers, bodies and signed URLs are not logged.
+- API responses receive `no-store`, while only build-fingerprinted Angular assets are immutable.
+  Static gzip does not compress dynamic authenticated API responses. Global no-referrer preserves
+  the stronger ShareLink privacy policy; existing secure cookie/exact-origin CSRF remain in force.
+- The offline test uses ephemeral self-signed keys outside Git and isolated containers. No live
+  certificate, ACME state, production credential, DNS record or public deployment exists.
+
+See `PLATFORM_P7_5_REVERSE_PROXY_TLS.md`. A tested Angular CSP and broader application audit
+remain P7.16 work, not an implied P7.5 completion claim.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

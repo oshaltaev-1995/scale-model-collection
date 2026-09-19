@@ -108,3 +108,5 @@ jobs:
       - run: docker compose --env-file .env.example config --quiet
       - run: docker compose -f compose.automation.yaml config --quiet
       - run: docker compose --env-file .env.example build
+      - name: Offline HTTPS edge contract
+        run: python3 scripts/p7_5_edge_smoke.py

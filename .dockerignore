@@ -12,6 +12,7 @@ backend/htmlcov
 backend/**/__pycache__
 backend/**/*.pyc
 frontend/.angular
+frontend/dist
 frontend/node_modules
 frontend/playwright-report
 frontend/test-results

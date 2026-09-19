@@ -7,8 +7,9 @@ Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS wit
 Phase 0 local Docker work is complete. Platform P7.1 approves the logical topology below. P7.2
 approves a measured initial host/process budget and provider ordering. P7.3 approves the four
 fail-closed configuration environments below. P7.4 selects OMA VERSTAS and the intended
-`https://omaverstas.com` same-origin application/API contract; domain registration, live DNS,
-TLS, providers, secrets, provisioning, and deployment remain later actions.
+`https://omaverstas.com` same-origin application/API contract. P7.5 adds an offline-verified,
+version-pinned Nginx edge artifact; domain registration, live DNS/certificate/TLS activation,
+providers, secrets, provisioning, and public deployment remain later actions.
 
 ## 2. Environments
 
@@ -83,9 +84,9 @@ Only HTTP/HTTPS is public. PostgreSQL, backend administrative paths, and worker 
 
 ## 5. Reverse Proxy and Request Limits
 
-The final reverse proxy is open. It must provide:
+P7.5 selects a version-pinned Nginx edge and verifies its contract offline. It provides:
 
-- TLS termination and renewal;
+- TLS termination with a runtime-mounted certificate (issuance/renewal is later deployment work);
 - same-origin routing for Angular and `/api`;
 - security headers;
 - request IDs/correlation forwarding;
@@ -94,7 +95,14 @@ The final reverse proxy is open. It must provide:
 - safe client-IP handling from explicitly trusted proxies only;
 - access logs that omit secrets and signed query strings.
 
-The maximum accepted image input is 20 MiB; proxy configuration must allow the required protocol overhead without silently expanding the application limit. Phase 6 workbooks also have a 20 MiB input limit, but are uploaded directly by a scoped signed object-storage grant, so the current reverse proxy does not receive that body. If routing changes, proxy/API/worker limits must be reconciled before deployment. Import archive and export generation limits are listed in `PHASE6_IMPORT_EXPORT.md` and `.env.example`.
+The maximum accepted image and Phase 6 workbook input is 20 MiB, but both currently upload
+directly by exact-key private object-storage grants; the edge does not receive those object
+bodies. Its `/api` request-body limit is 2 MiB, and other edge requests are limited to 64 KiB.
+If routing changes to proxy object uploads, this limit must be reconciled with API/worker bounds
+before deployment. Import archive and export generation limits are listed in
+`PHASE6_IMPORT_EXPORT.md` and `.env.example`. See `PLATFORM_P7_5_REVERSE_PROXY_TLS.md` for
+the HTTPS/host/forwarding/logging/cache contract and the offline test command. This is not a
+live production proxy or certificate deployment.
 
 ## 6. Frontend, Backend, and Worker
 

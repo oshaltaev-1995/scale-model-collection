@@ -89,7 +89,7 @@ def create_app(
             logger.info("application stopped")
 
     app = FastAPI(
-        title="Scale Model Collection API",
+        title="OMA VERSTAS API",
         version="0.1.0",
         debug=resolved_settings.debug,
         lifespan=lifespan,

@@ -900,6 +900,23 @@ This is not the P7.16 security-hardening audit and does not configure a domain, 
 production provider, credential, secret manager, or infrastructure resource. See
 `PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
 
+## 17.28 Public-host security contract (Platform P7.4)
+
+- `https://omaverstas.com` is the **intended**, not yet owned or served, canonical production
+  origin. The existing `SMC_PUBLIC_APP_URL` will provide it only when later deployment is ready;
+  local/test origins stay isolated and production templates remain non-runnable.
+- Frontend and `/api/v1` share that origin. Exact-origin CSRF remains narrow; no wildcard CORS,
+  wildcard subdomain trust or separate public API host is added. Redirect-only `www` is not a
+  normal authenticated application origin.
+- Session cookies remain host-only `__Host-`, Secure, HttpOnly and SameSite=Lax, with no broad
+  `.omaverstas.com` Domain attribute. The worker and PostgreSQL have no public hostnames.
+- Future transactional-email authentication may use `mail.omaverstas.com`; this does not grant
+  application-origin trust or configure a provider. ShareLink bearer paths and signed URLs still
+  require P7.5/P7.12/P7.16 access-log suppression/redaction.
+
+No domain purchase, DNS record, TLS endpoint or public service was created by P7.4. See
+`PLATFORM_P7_4_DOMAIN_DNS.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

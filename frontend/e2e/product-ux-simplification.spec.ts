@@ -1141,7 +1141,7 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
   ] as const) {
     await page.goto(`${russianOrigin}/${route}`);
     await expect(page.locator('.auth-hero-caption')).toBeHidden();
-    await expect(page.locator('.site-brand-short')).toHaveText('Коллекция');
+    await expect(page.locator('.site-brand-short')).toHaveText('OMA VERSTAS');
     await expect(page.locator('.site-brand-full')).toBeHidden();
     const headerBottom = await page
       .locator('.site-header')
@@ -1177,7 +1177,7 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
   await capture(page, 'item-with-secondary-info-ru-mobile.png');
 
   await page.goto(`${russianOrigin}/collections`);
-  await expect(page.locator('.mobile-brand-short')).toHaveText('Коллекция');
+  await expect(page.locator('.mobile-brand-short')).toHaveText('OMA VERSTAS');
   const mobileCardTitle = page.locator('.item-card .card-title').first();
   const mobileTitleBox = await mobileCardTitle.evaluate((element) => {
     const title = element.getBoundingClientRect();

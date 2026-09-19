@@ -914,15 +914,26 @@ separate DB/bucket/secret identities; production additionally rejects repository
 resources. Angular retains a relative same-origin `/api/v1` base and contains no server secret.
 
 This is a configuration-policy decision, not a deployment: no domain, provider, secret, proxy,
-database, bucket, sender, or infrastructure resource was created. See
+database, bucket, sender, or infrastructure resource was created by P7.3. See
 `PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
+
+## 18.29 Public identity and domain contract (Platform P7.4)
+
+The owner-selected public brand is **OMA VERSTAS** in both supported locales. The intended canonical
+production origin is `https://omaverstas.com`, with localized UI paths and the existing same-origin
+`/api/v1` route; `www` is redirect-only, not a second app origin. The conceptual staging host is
+`staging.omaverstas.com`. The future transactional sending namespace is `mail.omaverstas.com`.
+`SMC_PUBLIC_APP_URL` remains the single environment-configured source for auth and notification
+email links, while Angular continues to use a relative API base. No public worker, database, or
+storage hostname is selected. These are decisions, not active DNS/TLS/deployment or domain ownership.
+See `PLATFORM_P7_4_DOMAIN_DNS.md`.
 
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
-- production provisioning and provider confirmation, reverse-proxy implementation, object/email/
-  backup providers, brand/domain, and sending domain;
+- production provisioning and provider confirmation, domain registration/control, live DNS,
+  reverse-proxy implementation, object/email/backup providers, and email authentication;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

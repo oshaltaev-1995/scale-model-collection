@@ -55,11 +55,9 @@ describe('App', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('.brand')?.textContent).toContain(
-      'Scale Model Collection',
-    );
+    expect(fixture.nativeElement.querySelector('.brand')?.textContent).toContain('OMA VERSTAS');
     expect(fixture.nativeElement.querySelector('.site-brand-short')?.textContent).toContain(
-      'Collection',
+      'OMA VERSTAS',
     );
     expect(fixture.nativeElement.textContent).toContain('Log in');
     expect(fixture.nativeElement.querySelector('.skip-link')?.textContent).toContain(
@@ -98,7 +96,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.mobile-brand-short')?.textContent).toContain(
-      'Collection',
+      'OMA VERSTAS',
     );
   });
 

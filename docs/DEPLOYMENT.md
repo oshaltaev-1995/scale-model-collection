@@ -6,8 +6,9 @@ Provide a simple, secure, recoverable MVP deployment for an early micro-SaaS wit
 
 Phase 0 local Docker work is complete. Platform P7.1 approves the logical topology below. P7.2
 approves a measured initial host/process budget and provider ordering. P7.3 approves the four
-fail-closed configuration environments below; later packages still own domains, providers,
-secrets, provisioning, and deployment.
+fail-closed configuration environments below. P7.4 selects OMA VERSTAS and the intended
+`https://omaverstas.com` same-origin application/API contract; domain registration, live DNS,
+TLS, providers, secrets, provisioning, and deployment remain later actions.
 
 ## 2. Environments
 
@@ -252,7 +253,12 @@ Important operations are audited. Admin MFA is mandatory. A broad dashboard and 
 
 Application persistence uses provider-neutral internal keys and adapters for object storage and email. URLs, sending domains, and provider IDs are configuration, not personal-item domain fields. Final provider selection must capture geography, processor terms, durability, exit/export, pricing, and incident/support obligations.
 
-The preferred commercial TLD is `.com`; final brand/domain remain open.
+The selected public brand is **OMA VERSTAS**. `omaverstas.com` is the intended primary domain,
+`www` is a future redirect-only alias, and `mail.omaverstas.com` is the future transactional
+sending namespace. The domain is not registered/controlled here, and no DNS or TLS is active.
+Production/staging templates deliberately retain non-runnable `.invalid` placeholder origins;
+P7.5/P7.8/later deployment must replace them only after the relevant resources are ready. See
+`PLATFORM_P7_4_DOMAIN_DNS.md`.
 
 ## 17. Production Readiness Checklist
 
@@ -279,6 +285,6 @@ Before public/commercial launch:
 ## 18. Open Deployment Decisions
 
 The remaining choices are listed in `OPEN_QUESTIONS.md`: actual compute provisioning/order-time
-availability, S3 provider, backup provider, final email provider/sending domain, reverse-proxy
-implementation, and final brand/domain. These do not justify adding distributed infrastructure or
-changing the approved logical topology.
+availability, S3 provider, backup provider, final email provider/authentication, reverse-proxy
+implementation, and domain registration/live DNS. These do not justify adding distributed
+infrastructure or changing the approved logical topology.

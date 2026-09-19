@@ -73,7 +73,7 @@ export class PublicProfilePage implements OnInit {
             this.profile.set(result.profile);
             this.content.set(result.content);
             this.followState.set(result.followState);
-            this.title.setTitle(`${result.profile.display_name} — Scale Model Collection`);
+            this.title.setTitle(`${result.profile.display_name} — OMA VERSTAS`);
             return;
           }
           this.profile.set(null);

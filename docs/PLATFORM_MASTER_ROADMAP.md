@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.4 — Domain and DNS. Platform Phases 4, 5 and 6 are closed/complete;
-Platform Phase 7 is active and P7.1–P7.3 are closed.
+**Next execution package:** P7.5 — Reverse proxy / TLS. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active and P7.1–P7.4 are closed.
 
 ## Goal
 
@@ -1211,8 +1211,9 @@ unchanged, and no Phase 7 production work was started. See
 
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
-**Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, and P7.3 — Environment
-separation are closed; P7.4 — Domain and DNS is the next execution package.
+**Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
+separation, and P7.4 — Domain and DNS are closed; P7.5 — Reverse proxy / TLS is the next
+execution package.
 
 ## Goal
 
@@ -1312,6 +1313,12 @@ domain, provider, secret, infrastructure, or migration was created. See
 `PLATFORM_P7_3_ENVIRONMENT_SEPARATION.md`.
 
 ## P7.4 — Domain and DNS
+
+**Status:** **CLOSED**. The owner selected **OMA VERSTAS**, intended `omaverstas.com` as the
+canonical apex origin with same-origin `/api/v1`, `www` redirect-only, conceptual staging host,
+and `mail.omaverstas.com` as a future transactional sending namespace. No domain was registered,
+DNS/TLS activated, provider configured, or production service deployed. This is not a trademark
+exclusivity claim. See `PLATFORM_P7_4_DOMAIN_DNS.md`.
 
 Choose:
 

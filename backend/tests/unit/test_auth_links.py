@@ -2,7 +2,7 @@
 
 from urllib.parse import parse_qs, urlparse
 
-from pydantic import SecretStr
+from pydantic import AnyHttpUrl, SecretStr
 
 from scale_model_collection.auth import _action_link
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -40,3 +40,15 @@ def test_localized_build_links_use_each_explicit_mount_path_and_preserve_token()
     assert urlparse(reset).path == "/ru/reset-password"
     assert parse_qs(urlparse(verification).query)["token"] == [token]
     assert parse_qs(urlparse(reset).query)["token"] == [token]
+
+
+def test_intended_production_origin_is_configuration_not_a_hardcoded_link() -> None:
+    settings = _settings(en_path="/en", ru_path="/ru")
+    settings.public_app_url = AnyHttpUrl("https://omaverstas.com")
+
+    assert _action_link(settings, "en", "/verify-email", "token") == (
+        "https://omaverstas.com/en/verify-email?token=token"
+    )
+    assert _action_link(settings, "ru", "/reset-password", "token") == (
+        "https://omaverstas.com/ru/reset-password?token=token"
+    )

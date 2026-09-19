@@ -11,7 +11,7 @@ x-backend-environment: &backend-environment
   SMC_EMAIL_PROVIDER: smtp
   SMC_EMAIL_PAYLOAD_KEY: bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=
   SMC_EMAIL_SENDER_ADDRESS: no-reply@automation.smc.test
-  SMC_EMAIL_SENDER_NAME: Scale Model Collection
+  SMC_EMAIL_SENDER_NAME: OMA VERSTAS
   SMC_EMAIL_SMTP_HOST: mailpit
   SMC_EMAIL_SMTP_PORT: 1025
   SMC_EMAIL_SMTP_TIMEOUT_SECONDS: 15

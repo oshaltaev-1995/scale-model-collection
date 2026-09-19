@@ -5,6 +5,7 @@ import os
 
 import pytest
 from httpx import AsyncClient
+from pydantic import AnyHttpUrl
 from sqlalchemy import delete, func, select, update
 from tests.integration.test_comments import _comments_path, _public_item
 from tests.integration.test_feed import _logout
@@ -176,6 +177,9 @@ async def test_enabled_delivery_is_transactional_minimal_localized_and_idempoten
         notification.read_at = notification.created_at
         await session.commit()
 
+    # Link generation uses the configured origin at delivery time, not a hard-coded domain.
+    settings.public_app_url = AnyHttpUrl("https://omaverstas.com")
+    settings.public_app_locale_path_ru = "/ru"
     email = RecordingEmailService()
     await _drain(Worker(database.sessions, settings, email))
     assert len(email.notifications) == 1
@@ -183,7 +187,9 @@ async def test_enabled_delivery_is_transactional_minimal_localized_and_idempoten
     assert command.locale == "ru"
     assert command.notification_type == "item_comment_created"
     assert command.recipient == "notification-email-owner-ru@example.com"
-    assert command.link.endswith(f"/u/notification-email-owner-ru/items/{item['id']}")
+    assert command.link == (
+        f"https://omaverstas.com/ru/u/notification-email-owner-ru/items/{item['id']}"
+    )
     assert secret_body not in repr(command)
     assert "script" not in command.item_name.casefold()
     async with database.sessions() as session:

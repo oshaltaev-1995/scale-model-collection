@@ -1060,8 +1060,8 @@
           <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2538236143549237496" datatype="html">
-        <source> Scale Model Collection </source>
+      <trans-unit id="applicationBrand" datatype="html">
+        <source> OMA VERSTAS </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
           <context context-type="linenumber">12,14</context>
@@ -1288,7 +1288,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="mobileProductName" datatype="html">
-        <source>Collection</source>
+        <source>OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
           <context context-type="linenumber">169,171</context>
@@ -1476,7 +1476,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="authCabinetBrand" datatype="html">
-        <source>Scale Model Collection</source>
+        <source>OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">6,9</context>
@@ -11833,7 +11833,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileReturnHome" datatype="html">
-        <source>Return to Scale Model Collection</source>
+        <source>Return to OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
           <context context-type="linenumber">11,13</context>

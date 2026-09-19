@@ -58,6 +58,9 @@ async def test_local_smtp_builds_clickable_verification_and_reset_messages(
     assert await service.send_verification_email(verification) == f"smtp:{verification.intent_id}"
     assert await service.send_password_reset_email(reset) == f"smtp:{reset.intent_id}"
     assert len(RecordingSMTP.messages) == 2
+    assert RecordingSMTP.messages[0]["From"] == "OMA VERSTAS <no-reply@smc.test>"
+    assert RecordingSMTP.messages[0]["Subject"] == "Verify your OMA VERSTAS email"
+    assert RecordingSMTP.messages[1]["Subject"] == "Сбросьте пароль OMA VERSTAS"
     assert RecordingSMTP.messages[0]["To"] == "collector@example.test"
     assert (
         verification.link

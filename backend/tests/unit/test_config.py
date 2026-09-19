@@ -67,6 +67,13 @@ def test_local_defaults_are_safe_and_predictable() -> None:
     assert settings.public_app_locale_path("ru") == ""
 
 
+def test_intended_apex_origin_passes_production_policy_without_network_access() -> None:
+    settings = deployed_settings(public_app_url="https://omaverstas.com")
+
+    assert str(settings.public_app_url).rstrip("/") == "https://omaverstas.com"
+    assert settings.email_sender_name == "OMA VERSTAS"
+
+
 def test_environment_vocabulary_is_exact_and_unknown_values_fail_closed() -> None:
     assert {environment.value for environment in RuntimeEnvironment} == {
         "local",

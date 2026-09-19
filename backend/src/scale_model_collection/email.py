@@ -130,7 +130,7 @@ class SMTPEmailService:
     def _message(self, kind: str, command: EmailCommand) -> EmailMessage:
         copy = {
             ("verification", "en"): (
-                "Verify your Scale Model Collection email",
+                "Verify your OMA VERSTAS email",
                 "Verify your email address",
             ),
             ("verification", "ru"): (
@@ -138,11 +138,11 @@ class SMTPEmailService:
                 "Подтвердить адрес электронной почты",
             ),
             ("password_reset", "en"): (
-                "Reset your Scale Model Collection password",
+                "Reset your OMA VERSTAS password",
                 "Reset your password",
             ),
             ("password_reset", "ru"): (
-                "Сбросьте пароль Scale Model Collection",
+                "Сбросьте пароль OMA VERSTAS",
                 "Сбросить пароль",
             ),
         }

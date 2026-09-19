@@ -2,10 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="authCabinetBrand" datatype="html"><source>Scale Model Collection</source><target state="final">Коллекция масштабных моделей</target></trans-unit>
-      <trans-unit id="2538236143549237496" datatype="html">
-        <source> Scale Model Collection </source>
-        <target state="final"> Коллекция масштабных моделей </target>
+      <trans-unit id="authCabinetBrand" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
+      <trans-unit id="applicationBrand" datatype="html">
+        <source> OMA VERSTAS </source>
+        <target state="final"> OMA VERSTAS </target>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
@@ -674,7 +674,7 @@
       <trans-unit id="voidDispositionHelp" datatype="html"><source>Voiding restores ownership and the prior holding role. Enter a correction reason.</source><target state="final">Аннулирование восстановит владение и прежнюю роль хранения. Укажите причину исправления.</target></trans-unit>
       <trans-unit id="voidDispositionShort" datatype="html"><source>Void disposition</source><target state="final">Аннулировать выбытие</target></trans-unit>
       <trans-unit id="openNavigation" datatype="html"><source>Menu</source><target state="final">Меню</target></trans-unit>
-      <trans-unit id="mobileProductName" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="mobileProductName" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
       <trans-unit id="closeNavigation" datatype="html"><source>Close navigation</source><target state="final">Закрыть навигацию</target></trans-unit>
       <trans-unit id="navigationTitle" datatype="html"><source>Navigate</source><target state="final">Навигация</target></trans-unit>
       <trans-unit id="descriptionPrivateNotes" datatype="html"><source>Description &amp; private notes</source><target state="final">Описание и личные заметки</target></trans-unit>
@@ -1525,7 +1525,7 @@
       <trans-unit id="publicProfileUnavailableEyebrow" datatype="html"><source>Profile unavailable</source><target state="final">Профиль недоступен</target></trans-unit>
       <trans-unit id="publicProfileUnavailableHeading" datatype="html"><source>This public profile is not visible</source><target state="final">Этот публичный профиль не виден</target></trans-unit>
       <trans-unit id="publicProfileUnavailableBody" datatype="html"><source> It may not exist, or the collector may have chosen to hide it. </source><target state="final"> Возможно, профиль не существует или коллекционер решил его скрыть. </target></trans-unit>
-      <trans-unit id="publicProfileReturnHome" datatype="html"><source>Return to Scale Model Collection</source><target state="final">Вернуться в «Коллекцию масштабных моделей»</target></trans-unit>
+      <trans-unit id="publicProfileReturnHome" datatype="html"><source>Return to OMA VERSTAS</source><target state="final">Вернуться в OMA VERSTAS</target></trans-unit>
       <trans-unit id="collectorPublicProfile" datatype="html"><source>Collector profile</source><target state="final">Профиль коллекционера</target></trans-unit>
       <trans-unit id="publicProfileJoined" datatype="html"><source>Profile created</source><target state="final">Профиль создан</target></trans-unit>
       <trans-unit id="baseVehicle" datatype="html"><source>Base vehicle</source><target state="final">Базовый автомобиль</target></trans-unit>

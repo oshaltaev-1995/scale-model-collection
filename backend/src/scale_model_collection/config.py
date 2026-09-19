@@ -99,7 +99,7 @@ class Settings(BaseSettings):
     email_provider: Literal["file", "smtp", "brevo"] = "file"
     email_api_key: SecretStr | None = None
     email_sender_address: str | None = None
-    email_sender_name: str = "Scale Model Collection"
+    email_sender_name: str = "OMA VERSTAS"
     email_verification_template_en: int | None = None
     email_verification_template_ru: int | None = None
     email_reset_template_en: int | None = None

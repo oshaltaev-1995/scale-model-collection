@@ -8,8 +8,12 @@
 @if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a class="brand" routerLink="/home" i18n="Application name|Brand shown in the header">
-        Scale Model Collection
+      <a
+        class="brand"
+        routerLink="/home"
+        i18n="Application name|Brand shown in the header@@applicationBrand"
+      >
+        OMA VERSTAS
       </a>
       <nav aria-label="Workspace" i18n-aria-label="@@workspaceNavigation">
         <a
@@ -166,7 +170,7 @@
     </aside>
     <header class="mobile-header">
       <a class="brand" routerLink="/home">
-        <span class="mobile-brand-short" i18n="@@mobileProductName">Collection</span>
+        <span class="mobile-brand-short" i18n="@@mobileProductName">OMA VERSTAS</span>
       </a>
       <button
         id="mobile-menu-button"
@@ -391,11 +395,11 @@
     <a
       class="brand site-brand-full"
       routerLink="/"
-      i18n="Application name|Brand shown in the header"
+      i18n="Application name|Brand shown in the header@@applicationBrand"
     >
-      Scale Model Collection
+      OMA VERSTAS
     </a>
-    <a class="brand site-brand-short" routerLink="/" i18n="@@mobileProductName">Collection</a>
+    <a class="brand site-brand-short" routerLink="/" i18n="@@mobileProductName">OMA VERSTAS</a>
     <nav aria-label="Language" i18n-aria-label="Language switcher label">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>

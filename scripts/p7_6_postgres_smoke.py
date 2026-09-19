@@ -57,13 +57,18 @@ def main() -> None:
     project = f"smc-p76-{uuid4().hex[:10]}"
     with tempfile.TemporaryDirectory(prefix="smc-p76-") as temporary:
         folder = Path(temporary)
+        assert folder.stat().st_mode & 0o077 == 0, "fixture directory must be private"
         backup = folder / "backups"
         backup.mkdir(mode=0o700)
         files = {}
         for role in ("admin", "runtime", "migration"):
             path = folder / f"{role}.secret"
             path.write_text(secrets.token_urlsafe(40) + ":@/%+")
-            path.chmod(0o600)
+            # File-backed Compose secrets retain host modes on Linux. The
+            # postgres OS user must be able to read them after entrypoint
+            # privilege drop; the containing 0700 temp directory keeps the
+            # disposable fixture inaccessible to other host users.
+            path.chmod(0o644)
             files[role] = str(path)
         env = os.environ.copy()
         env.update(
@@ -192,6 +197,7 @@ def main() -> None:
                     "db-client",
                     "uv",
                     "run",
+                    "--no-sync",
                     "python",
                     "scripts/p7_6_db_exec.py",
                     "migration" if mode in {"seed", "prepare", "cleanup"} else "runtime",
@@ -209,11 +215,13 @@ def main() -> None:
                     "db-client",
                     "uv",
                     "run",
+                    "--no-sync",
                     "python",
                     "scripts/p7_6_db_exec.py",
                     "migration",
                     "uv",
                     "run",
+                    "--no-sync",
                     "alembic",
                     *args,
                     capture=True,
@@ -262,11 +270,13 @@ def main() -> None:
                 "db-client",
                 "uv",
                 "run",
+                "--no-sync",
                 "python",
                 "scripts/p7_6_db_exec.py",
                 "runtime",
                 "uv",
                 "run",
+                "--no-sync",
                 "alembic",
                 "upgrade",
                 "head",
@@ -355,6 +365,7 @@ def main() -> None:
                 "db-client",
                 "uv",
                 "run",
+                "--no-sync",
                 "python",
                 "scripts/p7_6_db_exec.py",
                 "runtime",

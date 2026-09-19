@@ -225,18 +225,30 @@ def main() -> None:
                     capture=True,
                 )
 
+            def bootstrap(database: str) -> None:
+                # docker exec inherits the Compose environment, not the root-stage
+                # entrypoint's exported tmpfs paths. On Linux the owner-only host
+                # mounts are unreadable to postgres, so use the staged copies.
+                compose(
+                    "exec",
+                    "-T",
+                    "-u",
+                    "postgres",
+                    "-e",
+                    f"SMC_POSTGRES_DB={database}",
+                    "-e",
+                    "SMC_DB_RUNTIME_PASSWORD_FILE=/run/postgres-secrets/runtime_password",
+                    "-e",
+                    "SMC_DB_MIGRATION_PASSWORD_FILE=/run/postgres-secrets/migration_password",
+                    "postgres",
+                    "sh",
+                    "/docker-entrypoint-initdb.d/010-bootstrap.sh",
+                )
+
             alembic("upgrade", "head")
             assert "20261003_0040" in alembic("current")
             assert "No new upgrade operations detected" in alembic("check")
-            compose(
-                "exec",
-                "-T",
-                "-u",
-                "postgres",
-                "postgres",
-                "sh",
-                "/docker-entrypoint-initdb.d/010-bootstrap.sh",
-            )
+            bootstrap("smc_p76_test")
             assert "20261003_0040" in alembic("current")
             assert "PASS prepare" in client("prepare", "python", "scripts/p7_6_db_probe.py")
             assert "PASS role" in client("role", "python", "scripts/p7_6_db_probe.py")
@@ -246,17 +258,7 @@ def main() -> None:
             print("PASS fresh migration, Alembic drift, least privilege and pool bound", flush=True)
 
             # A second synthetic DB tests the predecessor-to-head path without fixture data.
-            compose(
-                "exec",
-                "-T",
-                "-u",
-                "postgres",
-                "-e",
-                "SMC_POSTGRES_DB=smc_p76_upgrade_test",
-                "postgres",
-                "sh",
-                "/docker-entrypoint-initdb.d/010-bootstrap.sh",
-            )
+            bootstrap("smc_p76_upgrade_test")
             env["SMC_POSTGRES_DB"] = "smc_p76_upgrade_test"
             expect_failure(
                 *base,
@@ -304,17 +306,7 @@ def main() -> None:
             assert dump.is_file() and dump.stat().st_size > 1024
             assert dump.stat().st_mode & 0o777 == 0o600
             assert all(Path(path).read_text() not in dump.name for path in files.values())
-            compose(
-                "exec",
-                "-T",
-                "-u",
-                "postgres",
-                "-e",
-                "SMC_POSTGRES_DB=smc_p76_restore_test",
-                "postgres",
-                "sh",
-                "/docker-entrypoint-initdb.d/010-bootstrap.sh",
-            )
+            bootstrap("smc_p76_restore_test")
             env["SMC_POSTGRES_DB"] = "smc_p76_restore_test"
             compose(
                 "--profile",

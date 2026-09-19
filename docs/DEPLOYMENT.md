@@ -9,7 +9,8 @@ approves a measured initial host/process budget and provider ordering. P7.3 appr
 fail-closed configuration environments below. P7.4 selects OMA VERSTAS and the intended
 `https://omaverstas.com` same-origin application/API contract. P7.5 adds an offline-verified,
 version-pinned Nginx edge artifact; domain registration, live DNS/certificate/TLS activation,
-providers, secrets, provisioning, and public deployment remain later actions.
+providers, secrets, provisioning, and public deployment remain later actions. P7.6 adds the
+offline-verified private PostgreSQL unit and controlled migration/backup contract, not a live DB.
 
 ## 2. Environments
 
@@ -122,6 +123,14 @@ Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim tran
 
 ## 7. PostgreSQL and Migrations
 
+- P7.6 approves an **offline-verified** PostgreSQL 18.6 private unit with no host-published DB
+  port, a durable PG18 volume, SCRAM, distinct runtime/migration roles, API pool 5+5, worker pool
+  3+2 and a 50-connection ceiling under a 1.5-GiB DB memory budget. This is not live deployment.
+- The sole migration runner uses a separately supplied `SMC_DATABASE_MIGRATION_URL`; API/worker
+  receive only `SMC_DATABASE_URL`. Never run Alembic in each process startup.
+- P7.6 provides `pg_dump` custom-format backup and isolated restore verification. P7.13 must
+  implement encrypted off-host schedules, retention and drills before live use. See
+  `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md` and its activation checklist.
 - PostgreSQL is not public.
 - Use durable storage and capacity monitoring.
 - Run Alembic migrations as one controlled deployment step.

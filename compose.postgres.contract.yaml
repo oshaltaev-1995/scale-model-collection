@@ -1,0 +1,101 @@
+# P7.6 offline-verifiable production DB contract. No public port or real secret value.
+# A future deployment supplies paths to protected secret files; this file is not a live stack.
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --auth-local=peer --auth-host=scram-sha-256
+      SMC_POSTGRES_DB: ${SMC_POSTGRES_DB:?Set the dedicated database name}
+      SMC_DB_RUNTIME_PASSWORD_FILE: /run/secrets/runtime_password
+      SMC_DB_MIGRATION_PASSWORD_FILE: /run/secrets/migration_password
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - max_connections=50
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - timezone=UTC
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - log_statement=none
+      - -c
+      - log_min_error_statement=panic
+    mem_limit: 1536m
+    shm_size: 256m
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./infra/postgres/010-bootstrap.sh:/docker-entrypoint-initdb.d/010-bootstrap.sh:ro
+      - ./infra/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    secrets:
+      - postgres_admin_password
+      - runtime_password
+      - migration_password
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+      start_period: 5s
+    networks: [database]
+
+  db-client:
+    profiles: [verify]
+    image: scale-model-collection-backend:postgres-contract
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    environment:
+      SMC_ENVIRONMENT: test
+      SMC_POSTGRES_DB: ${SMC_POSTGRES_DB:?Set the dedicated database name}
+      SMC_DB_HOST: postgres
+      SMC_DB_RUNTIME_PASSWORD_FILE: /run/secrets/runtime_password
+      SMC_DB_MIGRATION_PASSWORD_FILE: /run/secrets/migration_password
+    secrets:
+      - runtime_password
+      - migration_password
+    networks: [database]
+
+  dbtools:
+    profiles: [verify]
+    image: postgres:18.6-alpine
+    environment:
+      PGHOST: postgres
+      PGUSER: smc_migration
+      SMC_POSTGRES_DB: ${SMC_POSTGRES_DB:?Set the dedicated database name}
+      SMC_DB_MIGRATION_PASSWORD_FILE: /run/secrets/migration_password
+    secrets:
+      - migration_password
+    volumes:
+      - ${SMC_DB_BACKUP_DIR:?Set an isolated, protected backup directory}:/backups
+      - ./infra/postgres:/opt/postgres:ro
+    networks: [database]
+
+secrets:
+  postgres_admin_password:
+    file: ${SMC_DB_ADMIN_PASSWORD_FILE:?Set a protected admin password file}
+  runtime_password:
+    file: ${SMC_DB_RUNTIME_PASSWORD_FILE:?Set a protected runtime password file}
+  migration_password:
+    file: ${SMC_DB_MIGRATION_PASSWORD_FILE:?Set a protected migration password file}
+
+volumes:
+  postgres-data:
+
+networks:
+  database:
+    internal: true

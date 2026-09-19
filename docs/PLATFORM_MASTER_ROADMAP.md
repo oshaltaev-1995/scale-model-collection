@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.6 — Production PostgreSQL. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active and P7.1–P7.5 are closed.
+**Next execution package:** P7.7 — Production object storage. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active and P7.1–P7.6 are closed.
 
 ## Goal
 
@@ -1212,8 +1212,8 @@ unchanged, and no Phase 7 production work was started. See
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
-separation, P7.4 — Domain and DNS, and P7.5 — Reverse proxy / TLS are closed; P7.6 — Production
-PostgreSQL is the next execution package.
+separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, and P7.6 — Production PostgreSQL
+are closed; P7.7 — Production object storage is the next execution package.
 
 ## Goal
 
@@ -1353,6 +1353,8 @@ and deferred provider boundaries are in `PLATFORM_P7_5_REVERSE_PROXY_TLS.md`.
 
 ## P7.6 — Production PostgreSQL
 
+Status: **CLOSED**.
+
 Configure:
 
 - dedicated credentials;
@@ -1364,7 +1366,15 @@ Configure:
 
 Do not expose PostgreSQL publicly.
 
+P7.6 approved and offline-verified a private PostgreSQL 18.6 unit: dedicated runtime/migration
+roles, SCRAM access, bounded API/worker pools and 50 connections, conservative 1.5-GiB memory
+settings, explicit Alembic step, custom-format logical dump/isolated restore, persistent volume,
+and aggregate size monitoring. It did not provision live infrastructure or implement off-host
+backup automation. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
+
 ## P7.7 — Production object storage
+
+Status: **NOT STARTED**; next execution package.
 
 Choose S3-compatible provider/geography.
 

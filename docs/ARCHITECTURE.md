@@ -942,6 +942,16 @@ The edge is verified with a disposable offline HTTPS fixture, not deployed on th
 issuance, providers and production Compose remain later activation work. See
 `PLATFORM_P7_5_REVERSE_PROXY_TLS.md`.
 
+## 18.31 Private production PostgreSQL contract (Platform P7.6)
+
+One PostgreSQL 18.6 authority remains the system of record and durable job queue. The approved
+offline contract has no published DB port, uses an internal-only network, a persistent PG18 volume,
+SCRAM authentication, restricted runtime and separate migration roles, bounded API/worker pools,
+and a 50-connection / 1.5-GiB database budget from P7.2. Alembic runs once as a controlled
+deployment step, never in API/worker startup. A custom-format logical dump and isolated restore
+are verified offline; encrypted off-host scheduling, monitoring and live provisioning are not yet
+implemented. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

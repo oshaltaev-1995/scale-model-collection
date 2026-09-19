@@ -937,6 +937,21 @@ No domain purchase, DNS record, TLS endpoint or public service was created by P7
 See `PLATFORM_P7_5_REVERSE_PROXY_TLS.md`. A tested Angular CSP and broader application audit
 remain P7.16 work, not an implied P7.5 completion claim.
 
+## 17.30 Private PostgreSQL security boundary (Platform P7.6)
+
+The production-style database unit publishes no host port and accepts only SCRAM-authenticated
+runtime/migration roles from the private database network. Local administration uses peer auth;
+neither FastAPI nor the worker receives the `postgres` or schema-owner credential. Runtime has
+only dedicated-DB CONNECT, schema USAGE, table CRUD and sequence use, not DDL, role creation or
+superuser privileges. A distinct controlled migration runner owns schema changes. Secret files
+are externally supplied, URLs are encoded without logging passwords, and database dumps are
+private evidence containing user data—not public artifacts or same-host disaster recovery.
+
+Offline checks reject wrong passwords, verify no trust rule or host publication, test privilege
+denial and preserve data through migration, backup/restore and restart. Real credential delivery,
+off-host encrypted backups, operational alerts, external exposure verification and the complete
+P7.16 review remain open. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

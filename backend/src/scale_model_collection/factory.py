@@ -68,7 +68,14 @@ def create_app(
     """Build an application from explicit or environment-loaded dependencies."""
 
     resolved_settings = settings or get_settings()
-    resolved_database = database or Database(resolved_settings.database_url.get_secret_value())
+    resolved_database = database or Database(
+        resolved_settings.database_url.get_secret_value(),
+        pool_size=resolved_settings.db_pool_size or 5,
+        max_overflow=resolved_settings.db_max_overflow
+        if resolved_settings.db_max_overflow is not None
+        else 5,
+        pool_timeout=resolved_settings.db_pool_timeout_seconds,
+    )
     resolved_storage = storage or build_object_storage(resolved_settings)
     logger = configure_logging(
         level=resolved_settings.log_level,

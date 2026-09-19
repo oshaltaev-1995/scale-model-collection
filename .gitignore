@@ -30,6 +30,8 @@ frontend/test-results/
 .idea/
 .vscode/
 *.log
+*.dump
+*.dump.partial
 .local/
 
 # P3.6A experimental reference downloads, generated illustrations, and review bundles

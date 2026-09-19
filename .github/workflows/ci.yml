@@ -53,6 +53,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff format --check .
       - run: uv run ruff check .
+      - run: uv run ruff format --check ../scripts/p7_6_postgres_smoke.py
+      - run: uv run ruff check ../scripts/p7_6_postgres_smoke.py
       - run: uv run mypy
       - name: Validate synthetic production configuration policy
         env:
@@ -110,3 +112,5 @@ jobs:
       - run: docker compose --env-file .env.example build
       - name: Offline HTTPS edge contract
         run: python3 scripts/p7_5_edge_smoke.py
+      - name: Offline PostgreSQL contract
+        run: python3 scripts/p7_6_postgres_smoke.py

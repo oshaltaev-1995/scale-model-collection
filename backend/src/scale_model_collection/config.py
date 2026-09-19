@@ -71,6 +71,9 @@ class Settings(BaseSettings):
 
     environment: RuntimeEnvironment = RuntimeEnvironment.LOCAL
     database_url: SecretStr
+    db_pool_size: int | None = Field(default=None, ge=1, le=10)
+    db_max_overflow: int | None = Field(default=None, ge=0, le=10)
+    db_pool_timeout_seconds: int = Field(default=5, ge=1, le=30)
     public_app_url: AnyHttpUrl = AnyHttpUrl("http://localhost:4200")
     public_app_locale_path_en: str | None = None
     public_app_locale_path_ru: str | None = None
@@ -183,6 +186,13 @@ class Settings(BaseSettings):
 
         storage_configured = self.storage_configured
         if self.environment in _DEPLOYED_ENVIRONMENTS:
+            default_pool, default_overflow, pool_cap = (
+                (3, 2, 5) if self.process_role == "worker" else (5, 5, 10)
+            )
+            if (self.db_pool_size if self.db_pool_size is not None else default_pool) + (
+                self.db_max_overflow if self.db_max_overflow is not None else default_overflow
+            ) > pool_cap:
+                raise ValueError("deployed database pool exceeds its process connection budget")
             if self.debug:
                 raise ValueError("debug mode is forbidden outside local/test environments")
             if self.public_app_url.scheme != "https":
@@ -213,6 +223,10 @@ class Settings(BaseSettings):
                 or "change-me" in parsed_database.password.lower()
             ):
                 raise ValueError("non-local database credentials must be supplied securely")
+            if parsed_database.username in {"postgres", "smc_migration"}:
+                raise ValueError(
+                    "runtime database connections must not use an admin or migration role"
+                )
             if not self.session_cookie_name.startswith("__Host-"):
                 raise ValueError("staging and production session cookies must use __Host-")
             csrf_secret = self.csrf_signing_secret.get_secret_value()

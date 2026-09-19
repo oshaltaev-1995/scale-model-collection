@@ -29,9 +29,19 @@ class DatabaseHealth(Protocol):
 class Database:
     """Own the async SQLAlchemy engine and session factory."""
 
-    def __init__(self, database_url: str) -> None:
+    def __init__(
+        self,
+        database_url: str,
+        *,
+        pool_size: int = 5,
+        max_overflow: int = 5,
+        pool_timeout: int = 5,
+    ) -> None:
         self.engine: AsyncEngine = create_async_engine(
             database_url,
+            pool_size=pool_size,
+            max_overflow=max_overflow,
+            pool_timeout=pool_timeout,
             pool_pre_ping=True,
             echo=False,
         )

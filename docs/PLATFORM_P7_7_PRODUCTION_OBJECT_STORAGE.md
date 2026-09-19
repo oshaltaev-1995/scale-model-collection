@@ -78,6 +78,9 @@ storage SSRF boundary. There is no application-defined cross-host redirect handl
 must confirm presigned calls resolve directly to the selected trusted provider host, without
 redirecting signed credentials to a different host. P7.9 owns delivery and rotation of real keys;
 no secret belongs in source, Compose, the Angular bundle, object metadata, logs or documentation.
+P7.9 now supplies the scoped API/worker file-backed delivery and rotation contract; it has not
+activated or provisioned real Yandex credentials. See
+[P7.9](PLATFORM_P7_9_PRODUCTION_SECRETS.md).
 
 Runtime credentials must be scoped to this bucket and the minimum exact object actions required by
 backend/worker: PutObject, GetObject/HeadObject and DeleteObject. Current startup also calls

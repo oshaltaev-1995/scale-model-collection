@@ -1,10 +1,12 @@
 """P7.6 connection identity and bounded-pool policy checks."""
 
 import pytest
-from pydantic import SecretStr, ValidationError
+from pydantic import ValidationError
 from scripts.p7_6_db_exec import build_database_url
 from sqlalchemy.engine import make_url
 from tests.unit.test_config import deployed_settings
+
+from scale_model_collection.secret_files import deployed_database_url
 
 
 def test_special_character_password_round_trips_without_hand_built_url() -> None:
@@ -22,12 +24,17 @@ def test_special_character_password_round_trips_without_hand_built_url() -> None
 
 @pytest.mark.parametrize("role", ["postgres", "smc_migration"])
 def test_deployed_runtime_rejects_admin_or_migration_role(role: str) -> None:
-    with pytest.raises(ValidationError, match="runtime database connections"):
-        deployed_settings(
-            database_url=SecretStr(
-                f"postgresql+psycopg://{role}:synthetic-password@db.internal.invalid/collector"
+    if role == "postgres":
+        with pytest.raises(ValueError, match="role"):
+            deployed_database_url(
+                host="db.internal.invalid", database="collector", role=role, password="synthetic"
             )
+    else:
+        migration = deployed_database_url(
+            host="db.internal.invalid", database="collector", role=role, password="synthetic"
         )
+        assert make_url(migration).username == "smc_migration"
+    assert make_url(deployed_settings().database_url.get_secret_value()).username == "smc_runtime"
 
 
 def test_pool_settings_are_bounded_and_default_to_process_policy() -> None:

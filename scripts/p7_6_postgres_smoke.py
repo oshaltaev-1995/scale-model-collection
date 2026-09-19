@@ -28,9 +28,9 @@ def run(*command: str, env: dict[str, str], capture: bool = False) -> str:
     if result.returncode:
         detail = result.stderr or ""
         for key in (
-            "SMC_DB_ADMIN_PASSWORD_FILE",
-            "SMC_DB_RUNTIME_PASSWORD_FILE",
-            "SMC_DB_MIGRATION_PASSWORD_FILE",
+            "SMC_HOST_DB_ADMIN_PASSWORD_FILE",
+            "SMC_HOST_DB_RUNTIME_PASSWORD_FILE",
+            "SMC_HOST_DB_MIGRATION_PASSWORD_FILE",
         ):
             secret_path = Path(env[key])
             if secret_path.exists():
@@ -64,18 +64,16 @@ def main() -> None:
         for role in ("admin", "runtime", "migration"):
             path = folder / f"{role}.secret"
             path.write_text(secrets.token_urlsafe(40) + ":@/%+")
-            # File-backed Compose secrets retain host modes on Linux. The
-            # postgres OS user must be able to read them after entrypoint
-            # privilege drop; the containing 0700 temp directory keeps the
-            # disposable fixture inaccessible to other host users.
-            path.chmod(0o644)
+            # P7.9 stages owner-only host files to a postgres-owned tmpfs
+            # before the official entrypoint drops privileges.
+            path.chmod(0o600)
             files[role] = str(path)
         env = os.environ.copy()
         env.update(
             SMC_POSTGRES_DB="smc_p76_test",
-            SMC_DB_ADMIN_PASSWORD_FILE=files["admin"],
-            SMC_DB_RUNTIME_PASSWORD_FILE=files["runtime"],
-            SMC_DB_MIGRATION_PASSWORD_FILE=files["migration"],
+            SMC_HOST_DB_ADMIN_PASSWORD_FILE=files["admin"],
+            SMC_HOST_DB_RUNTIME_PASSWORD_FILE=files["runtime"],
+            SMC_HOST_DB_MIGRATION_PASSWORD_FILE=files["migration"],
             SMC_DB_BACKUP_DIR=str(backup),
         )
         base = ("docker", "compose", "-p", project, "-f", str(COMPOSE))

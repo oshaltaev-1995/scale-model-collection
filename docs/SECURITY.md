@@ -327,8 +327,12 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
 
 ## 13. Secrets, Logging, and Audit
 
-- Secrets come from environment/secret management, never source control or frontend bundles.
-- Separate secrets by environment and role; rotate documented credentials.
+- Deployed secrets come from owner-only host files through service-specific read-only Compose
+  mounts and `SMC_*_FILE`; direct values are rejected in staging/production. Neither source control,
+  image/build arguments, ordinary container environment nor frontend bundles carry their values.
+- Runtime, migration and PostgreSQL-admin passwords are distinct. API/worker receive only the
+  runtime DB credential; Brevo is worker-only; TLS is edge-only when activated. See
+  `PLATFORM_P7_9_PRODUCTION_SECRETS.md` for the actual inventory and rotation/compromise contract.
 - Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
 - Wishlist maximum price and conversion acquisition data are private; conversion audits store identifiers/action only, never desired/actual prices, notes, seller, or source.
 - Audit important account disable, session revocation, admin, correction, deletion/recovery, import intent/finalization/mapping/approval/application request/completion, export request/completion/download grant, and job-retry actions.
@@ -882,8 +886,9 @@ These are internal targets, not public SLA promises, and must be re-evaluated be
   credentials also remain excluded.
 - PostgreSQL backup and object-storage protection must leave the application-host failure domain.
   At least one uptime observer must also be external so total host loss is detectable.
-- P7.1 records secret categories only. P7.9 must provide environment/role separation, secure
-  injection and rotation; no secret belongs in source control, Compose defaults or Angular output.
+- P7.1 recorded secret categories. P7.9 now provides environment/role separation, file-backed
+  injection and a rotation contract; no real secret belongs in source control, Compose defaults or
+  Angular output. Real provider activation remains deferred.
 
 This is a trust-boundary decision, not the P7.16 hardening audit. Provider, firewall, proxy/TLS,
 monitoring and backup controls remain unimplemented until their assigned Phase 7 packages. See

@@ -9,8 +9,9 @@ approves a measured initial host/process budget and provider ordering. P7.3 appr
 fail-closed configuration environments below. P7.4 selects OMA VERSTAS and the intended
 `https://omaverstas.com` same-origin application/API contract. P7.5 adds an offline-verified,
 version-pinned Nginx edge artifact; domain registration, live DNS/certificate/TLS activation,
-providers, secrets, provisioning, and public deployment remain later actions. P7.6 adds the
-offline-verified private PostgreSQL unit and controlled migration/backup contract, not a live DB.
+providers, real credentials, provisioning, and public deployment remain later actions. P7.6 adds
+the offline-verified private PostgreSQL unit and controlled migration/backup contract, not a live
+DB. P7.9 now defines and tests file-backed secret delivery without injecting real provider keys.
 
 ## 2. Environments
 
@@ -176,7 +177,8 @@ adapter contract. The intended, not-yet-verified visible sender is OMA VERSTAS
 namespace, not a replacement for authenticating the From domain. The worker calls an
 application-owned adapter; PostgreSQL job/idempotency state remains authoritative. No live
 domain/DNS/account/key/send exists. SPF, DKIM, DMARC, tracking/return-path inspection, bounce
-handling, safe staging recipients and P7.9 secret injection remain activation requirements.
+handling and safe staging recipients remain activation requirements. P7.9 supplies the file-backed
+credential injection contract, but no live key has been installed.
 See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP ports bind to host loopback, local SMTP requires no Brevo key, and non-local typed configuration rejects local SMTP/file providers. Mailpit is not part of the production topology.
@@ -194,6 +196,13 @@ Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP port
 - Separate app, migration, backup, object-storage, and email privileges where practical.
 - Production cookies require HTTPS and the documented `__Host-` attributes.
 - Rotate credentials through a runbook and verify old credentials cease working.
+
+P7.9 chooses `/etc/omaverstas/secrets/` (0700; 0600 files), service-specific read-only Compose
+secret mounts, and deployed `SMC_*_FILE` settings. The [production-secrets contract](PLATFORM_P7_9_PRODUCTION_SECRETS.md)
+documents inventory, operator-only generation, activation, rotation and compromise procedures.
+`compose.secrets.contract.yaml` is an offline-verified service/mount contract, **not** a complete
+deployable production stack. Local/test direct fixtures remain separate. P7.8 still requires live
+domain/provider activation; staging/production have not been deployed.
 
 ## 11. CI/CD and Deployment
 

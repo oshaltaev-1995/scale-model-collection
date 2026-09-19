@@ -390,9 +390,9 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.8 — Transactional email live activation. Platform Phases 4, 5
-and 6 are closed/complete; Platform Phase 7 is active, P7.1–P7.7 are closed, and P7.8A offline
-implementation is ready but externally blocked.
+**Next local execution package:** P7.10 — Worker reliability. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9 are closed, while P7.8 remains
+implementation-ready but externally blocked pending live domain/provider activation.
 
 ## Goal
 
@@ -1214,8 +1214,9 @@ unchanged, and no Phase 7 production work was started. See
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
-and P7.7 — Production object storage are closed; P7.8 — Transactional email has offline
-implementation ready but remains externally blocked and is the next execution package.
+and P7.7 — Production object storage are closed; P7.9 — Secrets is closed. P7.8 — Transactional
+email has offline implementation ready but remains externally blocked. P7.10 — Worker reliability
+is the next local execution package and is not started.
 
 ## Goal
 
@@ -1428,10 +1429,14 @@ EN/RU verification, reset and Notification email payloads, offline HTTP/error co
 fail-closed deployed sender-domain check. It prepared the sender, SPF/DKIM/DMARC, technical
 return-path and authenticated bounce-webhook contracts without registering the domain, publishing
 DNS, creating an account, injecting a real API key or sending live mail. These external activation
-requirements still block P7.8 closure; P7.9 was not started. See
+requirements still block P7.8 closure; P7.9's offline file-backed secret contract is now closed,
+but no real Brevo key has been installed. See
 `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 ## P7.9 — Secrets
+
+Status: **CLOSED**. P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
+P7.10 is **NEXT / NOT STARTED**.
 
 Move all production secrets out of repository and local defaults.
 
@@ -1446,7 +1451,16 @@ Cover:
 
 Document rotation procedure.
 
+P7.9 established the host-managed, owner-only file and service-specific Docker Compose secret
+contract, fail-closed deployed `*_FILE` resolution, separate PostgreSQL role credentials,
+provider-key boundaries, and bounded encrypted-job key rotation. Disposable offline fixtures
+verified mounts, image/environment/log hygiene, migration/runtime DB access and provider-neutral
+adapters without creating real secrets or provisioning a service. See
+`PLATFORM_P7_9_PRODUCTION_SECRETS.md`.
+
 ## P7.10 — Worker reliability
+
+Status: **NEXT / NOT STARTED**.
 
 Validate:
 

@@ -22,7 +22,8 @@ Use a FastAPI modular monolith, Angular frontend, PostgreSQL, and a separate wor
 
 Platform P7.1 approves this as the initial **logical** Closed-Alpha production topology. Physical
 placement, capacity, providers, domain, proxy implementation, production configuration and secrets
-remain later Platform Phase 7 decisions; the diagram does not claim that production is deployed.
+were resolved in later Platform Phase 7 contracts; the diagram does not claim that production is
+deployed or that real provider credentials have been activated.
 
 ```text
 Browser (Angular, RU/EN, responsive)
@@ -977,6 +978,19 @@ provider failures into existing durable worker outcomes. Production intends OMA 
 `<noreply@omaverstas.com>`; `mail.omaverstas.com` remains a candidate technical return-path
 namespace. No domain, DNS, account, key, external send or webhook is active. P7.8 remains open
 pending those live requirements; see `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+
+## 18.34 Production secret delivery (Platform P7.9)
+
+The approved initial single-host Compose architecture uses owner-restricted host files and
+service-specific read-only `/run/secrets/` mounts. API and worker share runtime DB, job-payload and
+scoped S3 credentials; only API receives the anonymous-CSRF key, only worker receives the future
+Brevo key, and only the migration runner receives the migration DB password. PostgreSQL's
+root-stage entrypoint transfers its owner-only files into container-only postgres-owned tmpfs
+before privilege drop. Deployed settings build role-specific URLs from files and reject direct
+secret values; local/test fixtures remain isolated. One optional previous AES job-payload key can
+read old queued rows during controlled rotation, while the active key writes. This is a secret
+contract, not a production deployment or P7.8 activation. See
+`PLATFORM_P7_9_PRODUCTION_SECRETS.md`.
 
 ## 19. Current and Open Decisions
 

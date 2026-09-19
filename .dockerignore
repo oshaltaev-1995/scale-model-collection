@@ -1,4 +1,11 @@
 .env
+.env.*
+secrets
+.secrets
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
 .git
 .github
 .mypy_cache

@@ -259,6 +259,14 @@ and automation overrides are local/test infrastructure inputs—not application 
 P7.9 still owns injection, storage, access control, and rotation. P7.3 introduces no Vault, SOPS,
 Docker Secrets, cloud secret manager, or credential lifecycle.
 
+Subsequent P7.9 implementation now uses `SMC_DB_HOST` + `SMC_POSTGRES_DB` and file-backed
+`SMC_DB_RUNTIME_PASSWORD_FILE`, `SMC_CSRF_SIGNING_SECRET_FILE`,
+`SMC_EMAIL_PAYLOAD_KEY_FILE`, `SMC_S3_ACCESS_KEY_FILE`, `SMC_S3_SECRET_KEY_FILE`, and worker-only
+`SMC_EMAIL_API_KEY_FILE` in staging/production. Deployed direct values shown in the historical
+inventory above are rejected; local/test direct fixtures remain permitted. See
+[P7.9](PLATFORM_P7_9_PRODUCTION_SECRETS.md) for the current authoritative secret inventory and
+rotation contract.
+
 ## Cross-talk audit
 
 Runtime hardcoded local values were classified as follows:

@@ -65,13 +65,14 @@ ownership/grants, and never drops the database or rewrites existing role passwor
 rotation is P7.9 work. Password files are supplied externally; bootstrap and backup do not put
 passwords in CLI arguments, SQL files or logs. URLs for special-character passwords are built
 with SQLAlchemy's `URL.create`, not string concatenation. The offline wrapper is test tooling;
-production API/worker receive **only** the runtime URL, while the sole migration runner receives
-the separate `SMC_DATABASE_MIGRATION_URL`.
+production API/worker now construct **only** the runtime URL from the runtime password file, while
+the sole migration runner constructs its URL from `SMC_DB_MIGRATION_PASSWORD_FILE`. The old URL
+compatibility wrapper is restricted to isolated P7.6 test databases.
 
-File-backed Compose secrets retain source-file permissions on Linux. P7.9 must make the mounted
-role-password files readable to the container's `postgres` OS user after the entrypoint drops
-privileges, while keeping their host location protected. The offline smoke uses readable synthetic
-files inside a private `0700` temporary directory; this is not a production secret-delivery policy.
+P7.9 resolved Linux file-backed Compose mount ownership: host role-password files remain 0600
+inside a 0700 host directory. The root-stage entrypoint copies them into a container-only tmpfs,
+sets 0400/postgres ownership, then runs the official entrypoint. The offline P7.6 smoke now passes
+with 0600 host fixtures. See [P7.9](PLATFORM_P7_9_PRODUCTION_SECRETS.md).
 
 ## Connection, memory and durability budget
 

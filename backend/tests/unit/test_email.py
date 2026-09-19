@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import pytest
 from pydantic import SecretStr
+from tests.unit.test_config import deployed_settings
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.email import EmailCommand, NotificationEmailCommand, SMTPEmailService
@@ -109,15 +110,12 @@ async def test_local_smtp_notification_email_is_localized_minimal_and_html_escap
 
 def test_non_local_configuration_rejects_local_smtp() -> None:
     with pytest.raises(ValueError, match="local email adapters"):
-        Settings(
+        deployed_settings(
             environment=RuntimeEnvironment.STAGING,
-            database_url=SecretStr("postgresql+psycopg://app:secure@db/collector_staging"),
-            public_app_url="https://example.com",  # type: ignore[arg-type]
-            public_app_locale_path_en="/en",
-            public_app_locale_path_ru="/ru",
-            session_cookie_name="__Host-smc-session",
-            csrf_signing_secret=SecretStr("non-placeholder-csrf-secret-material"),
-            email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+            database_url=SecretStr(
+                "postgresql+psycopg://smc_runtime:synthetic-long-enough-password@db.internal.invalid/collector_staging"
+            ),
+            s3_bucket="collector-staging-private-media-placeholder",
             email_provider="smtp",
             email_smtp_host="mailpit",
             email_sender_address="no-reply@example.test",

@@ -11,6 +11,7 @@ from typing import Any
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from email_validator import EmailNotValidError, validate_email
 
@@ -111,9 +112,19 @@ def encrypt_job_payload(payload: dict[str, Any], *, job_id: str, settings: Setti
 def decrypt_job_payload(payload: bytes, *, job_id: str, settings: Settings) -> dict[str, Any]:
     if len(payload) < 30 or payload[0] != 1:
         raise ValueError("unsupported encrypted job payload")
-    plaintext = AESGCM(_decode_aes_key(settings)).decrypt(
-        payload[1:13], payload[13:], job_id.encode("ascii")
-    )
+    keys = [_decode_aes_key(settings)]
+    if settings.email_payload_previous_key is not None:
+        keys.append(
+            base64.urlsafe_b64decode(settings.email_payload_previous_key.get_secret_value())
+        )
+    for key in keys:
+        try:
+            plaintext = AESGCM(key).decrypt(payload[1:13], payload[13:], job_id.encode("ascii"))
+            break
+        except InvalidTag:
+            continue
+    else:
+        raise InvalidTag
     decoded = json.loads(plaintext)
     if not isinstance(decoded, dict):
         raise ValueError("invalid encrypted job payload")

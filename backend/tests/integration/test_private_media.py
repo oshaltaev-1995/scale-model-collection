@@ -1084,6 +1084,14 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(
     secret_key = os.getenv("SMC_S3_SECRET_KEY")
     if not endpoint or not access_key or not secret_key:
         pytest.skip("configure the local/CI S3-compatible service to run its contract test")
+    # P7.9 exercises the production adapter with disposable file-backed keys,
+    # while the isolated Garage service itself retains test-only credentials.
+    access_file = tmp_path / "s3-access"
+    secret_file = tmp_path / "s3-secret"
+    access_file.write_text(access_key, encoding="utf-8")
+    secret_file.write_text(secret_key, encoding="utf-8")
+    access_file.chmod(0o600)
+    secret_file.chmod(0o600)
     settings = Settings(
         environment=RuntimeEnvironment.TEST,
         database_url=SecretStr(_database_url()),
@@ -1092,8 +1100,10 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(
         s3_public_endpoint_url=AnyHttpUrl(os.getenv("SMC_S3_PUBLIC_ENDPOINT_URL", endpoint)),
         s3_region=os.getenv("SMC_S3_REGION", "garage"),
         s3_bucket=bucket,
-        s3_access_key=SecretStr(access_key),
-        s3_secret_key=SecretStr(secret_key),
+        s3_access_key=None,
+        s3_secret_key=None,
+        s3_access_key_file=str(access_file),
+        s3_secret_key_file=str(secret_file),
         s3_manage_bucket=True,
     )
     storage = S3ObjectStorage(settings)

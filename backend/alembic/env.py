@@ -10,33 +10,44 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from scale_model_collection import models as _models  # noqa: F401
-from scale_model_collection.config import get_settings
+from scale_model_collection.config import RuntimeEnvironment, get_settings
 from scale_model_collection.database import Base
+from scale_model_collection.secret_files import deployed_database_url, read_secret_file
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-settings = get_settings()
-migration_url = os.environ.get("SMC_DATABASE_MIGRATION_URL")
-if settings.environment.value in {"staging", "production"} and not migration_url:
-    raise RuntimeError("SMC_DATABASE_MIGRATION_URL is required for deployed migrations")
-if migration_url:
-    runtime = make_url(settings.database_url.get_secret_value())
-    migration = make_url(migration_url)
-    if (
-        migration.drivername != "postgresql+psycopg"
-        or migration.host != runtime.host
-        or (migration.port or 5432) != (runtime.port or 5432)
-        or migration.database != runtime.database
-    ):
-        raise RuntimeError("migration URL must use the runtime database target")
-    if (
-        settings.environment.value in {"staging", "production"}
-        and migration.username != "smc_migration"
-    ):
-        raise RuntimeError("deployed migrations require the dedicated migration role")
-migration_url = migration_url or settings.database_url.get_secret_value()
+environment = RuntimeEnvironment(os.environ.get("SMC_ENVIRONMENT", "local"))
+if environment in {RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION}:
+    if os.environ.get("SMC_DATABASE_URL") or os.environ.get("SMC_DATABASE_MIGRATION_URL"):
+        raise RuntimeError("deployed migration credentials must use the dedicated secret file")
+    host = os.environ.get("SMC_DB_HOST", "")
+    database = os.environ.get("SMC_POSTGRES_DB", "")
+    password_file = os.environ.get("SMC_DB_MIGRATION_PASSWORD_FILE", "")
+    if not host or not database or not password_file:
+        raise RuntimeError("deployed migration host, database and password file are required")
+    migration_url = deployed_database_url(
+        host=host,
+        database=database,
+        role="smc_migration",
+        password=read_secret_file(password_file, name="SMC_DB_MIGRATION_PASSWORD_FILE"),
+        environment=environment.value,
+    )
+else:
+    settings = get_settings()
+    migration_url = os.environ.get("SMC_DATABASE_MIGRATION_URL")
+    if migration_url:
+        runtime = make_url(settings.database_url.get_secret_value())
+        migration = make_url(migration_url)
+        if (
+            migration.drivername != "postgresql+psycopg"
+            or migration.host != runtime.host
+            or (migration.port or 5432) != (runtime.port or 5432)
+            or migration.database != runtime.database
+        ):
+            raise RuntimeError("migration URL must use the runtime database target")
+    migration_url = migration_url or settings.database_url.get_secret_value()
 target_metadata = Base.metadata
 
 

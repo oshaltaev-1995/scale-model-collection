@@ -1,9 +1,12 @@
 """Configuration safety tests."""
 
 import base64
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from pydantic import SecretStr, ValidationError
+from sqlalchemy.engine import make_url
 
 from scale_model_collection.config import (
     RuntimeEnvironment,
@@ -14,7 +17,7 @@ from scale_model_collection.config import (
 DEPLOYED_PAYLOAD_KEY = base64.urlsafe_b64encode(b"p" * 32).decode()
 DEPLOYED_SETTINGS: dict[str, object] = {
     "database_url": SecretStr(
-        "postgresql+psycopg://collector:synthetic-only-password@db.internal.invalid/collector"
+        "postgresql+psycopg://collector:synthetic-long-enough-password@db.internal.invalid/collector"
     ),
     "public_app_url": "https://collector.example.invalid",
     "public_app_locale_path_en": "/en",
@@ -54,7 +57,44 @@ def deployed_settings(
             ),
         )
     values.update(overrides)
-    return Settings(**values)  # type: ignore[arg-type]
+    with TemporaryDirectory(prefix="smc-config-secrets-") as temporary:
+        root = Path(temporary)
+
+        def mounted(name: str, value: object) -> str:
+            path = root / name
+            path.write_text(
+                value.get_secret_value() if isinstance(value, SecretStr) else str(value),
+                encoding="utf-8",
+            )
+            path.chmod(0o600)
+            return str(path)
+
+        direct_url = values.pop("database_url", None)
+        if direct_url is not None:
+            url = make_url(
+                direct_url.get_secret_value()
+                if isinstance(direct_url, SecretStr)
+                else str(direct_url)
+            )
+            values["db_host"] = url.host
+            values["postgres_db"] = url.database
+            values["db_runtime_password_file"] = mounted("runtime-password", url.password)
+        for name, file_name in (
+            ("csrf_signing_secret", "csrf_signing_secret_file"),
+            ("email_payload_key", "email_payload_key_file"),
+            ("s3_access_key", "s3_access_key_file"),
+            ("s3_secret_key", "s3_secret_key_file"),
+            ("email_api_key", "email_api_key_file"),
+        ):
+            direct = values.pop(name, None)
+            if direct is not None and (process_role == "api" or name != "csrf_signing_secret"):
+                values[file_name] = mounted(name, direct)
+        # The full integration runner carries isolated test DB/Garage values in
+        # its environment; synthetic deployed settings must not inherit them.
+        values.setdefault("database_url", None)
+        values.setdefault("s3_access_key", None)
+        values.setdefault("s3_secret_key", None)
+        return Settings(**values)  # type: ignore[arg-type]
 
 
 def test_local_defaults_are_safe_and_predictable() -> None:
@@ -112,21 +152,13 @@ def test_public_app_locale_paths_are_normalized_and_reject_urls() -> None:
 
 def test_production_requires_https_public_url() -> None:
     with pytest.raises(ValidationError, match="must use HTTPS"):
-        Settings(
-            environment=RuntimeEnvironment.PRODUCTION,
-            database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
-            public_app_url="http://example.com",  # type: ignore[arg-type]
-        )
+        deployed_settings(public_app_url="http://example.com")
 
 
 def test_production_rejects_placeholder_database_credentials() -> None:
-    with pytest.raises(ValidationError, match="non-local database credentials"):
-        Settings(
-            environment=RuntimeEnvironment.PRODUCTION,
+    with pytest.raises(ValidationError, match="placeholder"):
+        deployed_settings(
             database_url=SecretStr("postgresql+psycopg://app:change-me@postgres/app"),
-            public_app_url="https://example.com",  # type: ignore[arg-type]
-            public_app_locale_path_en="/en",
-            public_app_locale_path_ru="/ru",
         )
 
 
@@ -146,10 +178,14 @@ def test_secret_values_are_hidden_in_validation_errors() -> None:
 
 def test_non_local_environment_requires_explicit_locale_paths() -> None:
     with pytest.raises(ValidationError, match="explicitly configure both public app locale paths"):
-        Settings(
+        deployed_settings(
             environment=RuntimeEnvironment.STAGING,
-            database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
-            public_app_url="https://example.com",  # type: ignore[arg-type]
+            database_url=SecretStr(
+                "postgresql+psycopg://collector:synthetic-long-enough-password"
+                "@db.internal.invalid/collector_staging"
+            ),
+            public_app_locale_path_en=None,
+            public_app_locale_path_ru=None,
         )
 
 
@@ -163,7 +199,7 @@ def test_synthetic_production_and_staging_configurations_validate_without_networ
     staging = deployed_settings(
         environment=RuntimeEnvironment.STAGING,
         database_url=SecretStr(
-            "postgresql+psycopg://collector:synthetic-only-password@db.internal.invalid/collector_staging"
+            "postgresql+psycopg://collector:synthetic-long-enough-password@db.internal.invalid/collector_staging"
         ),
         public_app_url="https://staging.example.invalid",
         s3_bucket="collector-staging-private-media-placeholder",
@@ -178,20 +214,20 @@ def test_synthetic_production_and_staging_configurations_validate_without_networ
 
 
 def test_staging_and_production_resource_markers_cannot_cross() -> None:
-    with pytest.raises(ValidationError, match="staging database names"):
+    with pytest.raises(ValidationError, match="staging database name"):
         deployed_settings(environment=RuntimeEnvironment.STAGING)
     with pytest.raises(ValidationError, match="staging bucket names"):
         deployed_settings(
             environment=RuntimeEnvironment.STAGING,
             database_url=SecretStr(
-                "postgresql+psycopg://collector:synthetic-only-password"
+                "postgresql+psycopg://collector:synthetic-long-enough-password"
                 "@db.internal.invalid/collector_staging"
             ),
         )
-    with pytest.raises(ValidationError, match="staging database name"):
+    with pytest.raises(ValidationError, match="production database name"):
         deployed_settings(
             database_url=SecretStr(
-                "postgresql+psycopg://collector:synthetic-only-password"
+                "postgresql+psycopg://collector:synthetic-long-enough-password"
                 "@db.internal.invalid/collector_staging"
             )
         )
@@ -204,11 +240,11 @@ def test_staging_and_production_resource_markers_cannot_cross() -> None:
 def test_deployed_environments_reject_repository_test_database_names(
     environment: RuntimeEnvironment, database_name: str
 ) -> None:
-    with pytest.raises(ValidationError, match="test database name"):
+    with pytest.raises(ValidationError, match="test database"):
         deployed_settings(
             environment=environment,
             database_url=SecretStr(
-                "postgresql+psycopg://collector:synthetic-only-password"
+                "postgresql+psycopg://collector:synthetic-long-enough-password"
                 f"@db.internal.invalid/{database_name}"
             ),
         )
@@ -257,13 +293,13 @@ def test_deployed_public_url_rejects_local_hosts(public_url: str) -> None:
 
 
 def test_deployed_database_rejects_loopback_and_repository_credentials() -> None:
-    with pytest.raises(ValidationError, match="loopback host"):
+    with pytest.raises(ValidationError, match="loopback"):
         deployed_settings(
             database_url=SecretStr(
-                "postgresql+psycopg://collector:synthetic-only-password@127.0.0.1/collector"
+                "postgresql+psycopg://collector:synthetic-long-enough-password@127.0.0.1/collector"
             )
         )
-    with pytest.raises(ValidationError, match="credentials must be supplied securely"):
+    with pytest.raises(ValidationError, match="placeholder"):
         deployed_settings(
             database_url=SecretStr(
                 "postgresql+psycopg://collector:test-only-password@db.internal.invalid/collector"
@@ -286,11 +322,11 @@ def test_worker_uses_the_same_deployed_environment_validation() -> None:
     worker = deployed_settings(process_role="worker")
     assert worker.process_role == "worker"
 
-    with pytest.raises(ValidationError, match="test database name"):
+    with pytest.raises(ValidationError, match="test database"):
         deployed_settings(
             process_role="worker",
             database_url=SecretStr(
-                "postgresql+psycopg://collector:synthetic-only-password"
+                "postgresql+psycopg://collector:synthetic-long-enough-password"
                 "@db.internal.invalid/smc_capacity_test"
             ),
         )
@@ -303,8 +339,8 @@ def test_worker_uses_the_same_deployed_environment_validation() -> None:
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [
-        ({"email_api_key": None}, "API key and sender"),
-        ({"email_api_key": SecretStr("placeholder-provider-key")}, "non-placeholder API key"),
+        ({"email_api_key": None}, "EMAIL_API_KEY_FILE is required"),
+        ({"email_api_key": SecretStr("placeholder-provider-key")}, "placeholder"),
         ({"email_sender_address": None}, "API key and sender"),
         ({"email_sender_address": "noreply@other.example"}, "sending domain"),
         ({"email_sending_domain": None}, "sending domain"),
@@ -323,7 +359,7 @@ def test_staging_worker_cannot_reuse_production_sender() -> None:
         "environment": RuntimeEnvironment.STAGING,
         "process_role": "worker",
         "database_url": SecretStr(
-            "postgresql+psycopg://collector:synthetic-only-password"
+            "postgresql+psycopg://collector:synthetic-long-enough-password"
             "@db.internal.invalid/collector_staging"
         ),
         "public_app_url": "https://staging.example.invalid",
@@ -401,5 +437,5 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "valid": True,
     }
     encoded = str(summary)
-    assert "synthetic-only-password" not in encoded
+    assert "synthetic-long-enough-password" not in encoded
     assert "xkeysib-" not in encoded

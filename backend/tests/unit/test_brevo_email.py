@@ -1,12 +1,14 @@
 """Offline HTTP contract for the production-capable transactional adapter."""
 
+import base64
 import json
 from collections.abc import Callable
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 import httpx
 import pytest
-from pydantic import SecretStr
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.email import (
@@ -18,30 +20,43 @@ from scale_model_collection.email import (
     TransientEmailError,
 )
 
+_SECRET_TREE = TemporaryDirectory(prefix="smc-brevo-secrets-")
+
+
+def _mounted(name: str, value: str) -> str:
+    path = Path(_SECRET_TREE.name) / name
+    path.write_text(value, encoding="utf-8")
+    path.chmod(0o600)
+    return str(path)
+
 
 def _production_settings() -> Settings:
     return Settings(
         environment=RuntimeEnvironment.PRODUCTION,
         process_role="worker",
-        database_url=SecretStr(
-            "postgresql+psycopg://app:synthetic-secure-password@db.example.invalid/collector"
-        ),
+        database_url=None,  # type: ignore[arg-type] - file-derived before model validation
+        s3_access_key=None,
+        s3_secret_key=None,
+        db_host="db.example.invalid",
+        postgres_db="collector",
+        db_runtime_password_file=_mounted("runtime-password", "synthetic-secure-password-long"),
         public_app_url="https://omaverstas.com",  # type: ignore[arg-type]
         public_app_locale_path_en="/en",
         public_app_locale_path_ru="/ru",
         session_cookie_name="__Host-smc-session",
-        csrf_signing_secret=SecretStr("synthetic-strong-csrf-material-32-characters"),
         email_provider="brevo",
-        email_api_key=SecretStr("xkeysib-" + "a" * 40),
+        email_api_key_file=_mounted("brevo-key", "xkeysib-" + "a" * 40),
         email_sender_address="noreply@omaverstas.com",
         email_sending_domain="omaverstas.com",
-        email_payload_key=SecretStr("eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg="),
+        email_payload_key_file=_mounted(
+            "payload-key", base64.urlsafe_b64encode(b"x" * 32).decode()
+        ),
         s3_endpoint_url="https://s3.example.invalid",  # type: ignore[arg-type]
         s3_public_endpoint_url="https://s3-public.example.invalid",  # type: ignore[arg-type]
         s3_region="ru-central1",
         s3_bucket="omaverstas-production-media-synthetic",
-        s3_access_key=SecretStr("synthetic-s3-access"),
-        s3_secret_key=SecretStr("synthetic-s3-secret"),
+        s3_access_key_file=_mounted("s3-access", "synthetic-s3-access"),
+        s3_secret_key_file=_mounted("s3-secret", "synthetic-s3-secret"),
     )
 
 

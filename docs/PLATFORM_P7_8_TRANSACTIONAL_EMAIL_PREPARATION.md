@@ -2,7 +2,8 @@
 
 Research and offline implementation: 2026-09-19 (Europe/Helsinki). This is **not P7.8 live
 closure**. `omaverstas.com` is not controlled, Brevo is not activated, and no real DNS record, API
-key, external send or webhook exists. P7.9 secrets work has not started.
+key, external send or webhook exists. P7.9 subsequently established the worker-only file-backed
+key contract, but no real Brevo key was installed; see `PLATFORM_P7_9_PRODUCTION_SECRETS.md`.
 
 ## Roadmap authority and reconciliation
 
@@ -35,7 +36,7 @@ The [master roadmap](PLATFORM_MASTER_ROADMAP.md) states:
 | Notification email | P6.10 local SMTP complete; Brevo method rejected it | Brevo adapter sends the same privacy-minimal EN/RU copy |
 | Synchronous API errors/retries | Partial | Bounded permanent/transient/ambiguous mapping, tested offline |
 | Sending domain, sender, SPF/DKIM/DMARC | Planned identity only | Exact strategy and fail-closed verification check; **live records blocked** |
-| API key and live test | Missing | Config contract only; **blocked by owner authorization/domain control/P7.9** |
+| API key and live test | Missing | P7.9 now supplies file-backed delivery/rotation; **real key and live test remain blocked by external activation** |
 | Asynchronous bounces/webhook | Missing | Secure event contract defined; **live secret, endpoint and suppression blocked** |
 
 This is a preparation/activation split, not a roadmap exception that permits a false `CLOSED`
@@ -187,4 +188,5 @@ Future **explicit opt-in**, owner-authorized activation checklist (do not run in
 **Blocked now:** domain registration/control; real DNS values and SPF/DKIM/DMARC publication;
 sender/domain verification; real P7.9-delivered key; live provider acceptance/deliverability;
 actual return-path/tracking inspection; activated authenticated bounce/error path. P7.8 remains
-**IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**, not CLOSED. P7.9 is NOT STARTED.
+**IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**, not CLOSED. P7.9's offline secrets
+contract does not satisfy these live activation requirements.

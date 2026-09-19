@@ -1,15 +1,19 @@
 """Typed, environment-driven application settings."""
 
 import argparse
+import base64
+import binascii
 import json
 import re
 from enum import StrEnum
 from functools import lru_cache
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import urlparse
 
 from pydantic import AnyHttpUrl, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from scale_model_collection.secret_files import deployed_database_url, read_secret_file
 
 
 class RuntimeEnvironment(StrEnum):
@@ -37,6 +41,16 @@ _LOCAL_CSRF_SECRETS = {
 }
 _LOCAL_EMAIL_PAYLOAD_KEY = "bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE="
 _LOCAL_DATABASE_PASSWORDS = {"local-only-change-me", "test-only-password", "change-me"}
+
+
+def _validated_payload_key(value: SecretStr, *, name: str) -> bytes:
+    try:
+        decoded = base64.b64decode(value.get_secret_value(), altchars=b"-_", validate=True)
+    except ValueError, binascii.Error:
+        raise ValueError(f"{name} must be a base64url-encoded 32-byte key") from None
+    if len(decoded) != 32:
+        raise ValueError(f"{name} must be a base64url-encoded 32-byte key")
+    return decoded
 
 
 def _database_name(parsed_database: object) -> str:
@@ -71,6 +85,9 @@ class Settings(BaseSettings):
 
     environment: RuntimeEnvironment = RuntimeEnvironment.LOCAL
     database_url: SecretStr
+    db_host: str | None = None
+    postgres_db: str | None = None
+    db_runtime_password_file: str | None = None
     db_pool_size: int | None = Field(default=None, ge=1, le=10)
     db_max_overflow: int | None = Field(default=None, ge=0, le=10)
     db_pool_timeout_seconds: int = Field(default=5, ge=1, le=30)
@@ -89,6 +106,7 @@ class Settings(BaseSettings):
     csrf_header_name: str = "X-XSRF-TOKEN"
     csrf_cookie_name: str = "XSRF-TOKEN"
     csrf_signing_secret: SecretStr = SecretStr("local-test-only-csrf-secret-change-me")
+    csrf_signing_secret_file: str | None = None
     verification_ttl_hours: int = Field(default=24, ge=1)
     reset_ttl_minutes: int = Field(default=60, ge=1)
     argon2_memory_kib: int = Field(default=65_536, ge=19_456)
@@ -101,10 +119,14 @@ class Settings(BaseSettings):
     process_role: Literal["api", "worker"] = "api"
     email_provider: Literal["file", "smtp", "brevo"] = "file"
     email_api_key: SecretStr | None = None
+    email_api_key_file: str | None = None
     email_sender_address: str | None = None
     email_sender_name: str = "OMA VERSTAS"
     email_sending_domain: str | None = None
     email_payload_key: SecretStr = SecretStr("bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=")
+    email_payload_key_file: str | None = None
+    email_payload_previous_key: SecretStr | None = None
+    email_payload_previous_key_file: str | None = None
     email_file_directory: str = "/tmp/smc-dev-emails"  # noqa: S108 - local-only fake inbox
     email_smtp_host: str | None = None
     email_smtp_port: int = Field(default=1025, ge=1, le=65_535)
@@ -120,7 +142,9 @@ class Settings(BaseSettings):
     s3_region: str | None = None
     s3_bucket: str | None = None
     s3_access_key: SecretStr | None = None
+    s3_access_key_file: str | None = None
     s3_secret_key: SecretStr | None = None
+    s3_secret_key_file: str | None = None
     s3_manage_bucket: bool = False
     s3_upload_grant_seconds: int = Field(default=300, ge=30, le=900)
     s3_read_grant_seconds: int = Field(default=60, ge=15, le=300)
@@ -144,6 +168,72 @@ class Settings(BaseSettings):
     import_retention_days: int = Field(default=7, ge=1, le=30)
     export_retention_hours: int = Field(default=24, ge=1, le=168)
     export_max_original_bytes: int = Field(default=5 * 1024 * 1024 * 1024, ge=1)
+
+    @model_validator(mode="before")
+    @classmethod
+    def resolve_secret_files(cls, raw: Any) -> Any:
+        """Resolve mounted files once; deployed processes may not use direct secret values."""
+
+        if not isinstance(raw, dict):
+            return raw
+        values = dict(raw)
+        deployed = values.get("environment", RuntimeEnvironment.LOCAL) in _DEPLOYED_ENVIRONMENTS
+        file_fields = {
+            "csrf_signing_secret": "csrf_signing_secret_file",
+            "email_payload_key": "email_payload_key_file",
+            "email_payload_previous_key": "email_payload_previous_key_file",
+            "s3_access_key": "s3_access_key_file",
+            "s3_secret_key": "s3_secret_key_file",
+            "email_api_key": "email_api_key_file",
+        }
+        for value_name, path_name in file_fields.items():
+            path = values.get(path_name)
+            direct = values.get(value_name)
+            if path is not None and direct is not None:
+                raise ValueError(f"{value_name} and {path_name} cannot both be supplied")
+            if deployed and direct is not None:
+                raise ValueError(f"deployed {value_name} must use {path_name}")
+            if path is not None:
+                values[value_name] = SecretStr(read_secret_file(str(path), name=path_name.upper()))
+
+        if deployed:
+            role = values.get("process_role", "api")
+            required = [
+                "db_runtime_password_file",
+                "email_payload_key_file",
+                "s3_access_key_file",
+                "s3_secret_key_file",
+            ]
+            if role == "api":
+                required.append("csrf_signing_secret_file")
+                if values.get("email_api_key_file") is not None:
+                    raise ValueError("API process must not receive email_api_key_file")
+            elif values.get("email_provider") == "brevo":
+                required.append("email_api_key_file")
+            for name in required:
+                if values.get(name) is None:
+                    raise ValueError(f"deployed {name.upper()} is required")
+            if values.get("database_url") is not None:
+                raise ValueError("deployed SMC_DATABASE_URL must be built from password file")
+            host = values.get("db_host")
+            database = values.get("postgres_db")
+            if not isinstance(host, str) or not re.fullmatch(r"[a-zA-Z0-9.-]+", host):
+                raise ValueError("deployed SMC_DB_HOST must be a plain private hostname")
+            if not isinstance(database, str) or not re.fullmatch(r"[a-z][a-z0-9_]{0,62}", database):
+                raise ValueError("deployed SMC_POSTGRES_DB must be a safe database name")
+            password = read_secret_file(
+                str(values["db_runtime_password_file"]), name="SMC_DB_RUNTIME_PASSWORD_FILE"
+            )
+            values["database_url"] = SecretStr(
+                deployed_database_url(
+                    host=host,
+                    database=database,
+                    role="smc_runtime",
+                    password=password,
+                    environment=str(values.get("environment")),
+                )
+            )
+        return values
 
     @field_validator("public_app_locale_path_en", "public_app_locale_path_ru")
     @classmethod
@@ -225,9 +315,13 @@ class Settings(BaseSettings):
                 raise ValueError("production must not use a staging database name")
             if parsed_database.hostname in _LOOPBACK_HOSTS:
                 raise ValueError("staging and production databases must not use a loopback host")
-            if not parsed_database.password or (
-                parsed_database.password in _LOCAL_DATABASE_PASSWORDS
-                or "change-me" in parsed_database.password.lower()
+            if (
+                not parsed_database.password
+                or len(parsed_database.password) < 24
+                or (
+                    parsed_database.password in _LOCAL_DATABASE_PASSWORDS
+                    or "change-me" in parsed_database.password.lower()
+                )
             ):
                 raise ValueError("non-local database credentials must be supplied securely")
             if parsed_database.username in {"postgres", "smc_migration"}:
@@ -236,12 +330,24 @@ class Settings(BaseSettings):
                 )
             if not self.session_cookie_name.startswith("__Host-"):
                 raise ValueError("staging and production session cookies must use __Host-")
-            csrf_secret = self.csrf_signing_secret.get_secret_value()
-            if len(csrf_secret) < 32 or csrf_secret in _LOCAL_CSRF_SECRETS:
-                raise ValueError("a non-placeholder CSRF signing secret is required")
+            if self.process_role == "api":
+                csrf_secret = self.csrf_signing_secret.get_secret_value()
+                if len(csrf_secret) < 32 or csrf_secret in _LOCAL_CSRF_SECRETS:
+                    raise ValueError("a non-placeholder CSRF signing secret is required")
             payload_key = self.email_payload_key.get_secret_value()
             if payload_key == _LOCAL_EMAIL_PAYLOAD_KEY:
                 raise ValueError("a non-placeholder email payload key is required")
+            active_key = _validated_payload_key(
+                self.email_payload_key, name="SMC_EMAIL_PAYLOAD_KEY"
+            )
+            if (
+                self.email_payload_previous_key is not None
+                and _validated_payload_key(
+                    self.email_payload_previous_key, name="SMC_EMAIL_PAYLOAD_PREVIOUS_KEY"
+                )
+                == active_key
+            ):
+                raise ValueError("previous job-payload key must differ from active key")
             if self.email_provider in {"file", "smtp"}:
                 raise ValueError("local email adapters are forbidden outside local/test")
             if self.email_smtp_host is not None:

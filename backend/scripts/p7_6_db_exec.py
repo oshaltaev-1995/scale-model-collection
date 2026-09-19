@@ -30,6 +30,13 @@ def main() -> None:
 
     if len(sys.argv) < 3 or sys.argv[1] not in {"runtime", "migration"}:
         raise SystemExit("Usage: p7_6_db_exec.py runtime|migration command [args...]")
+    database_name = os.environ.get("SMC_POSTGRES_DB", "")
+    if (
+        os.environ.get("SMC_ENVIRONMENT") != "test"
+        or not database_name.startswith("smc_p76_")
+        or not database_name.endswith("_test")
+    ):
+        raise SystemExit("P7.6 DB URL compatibility wrapper is restricted to isolated test DBs")
     database = os.environ["SMC_POSTGRES_DB"]
     host = os.environ["SMC_DB_HOST"]
     runtime_password = Path(os.environ["SMC_DB_RUNTIME_PASSWORD_FILE"]).read_text()

@@ -7,6 +7,12 @@ reference/private/
 !.env.example
 !.env.staging.example
 !.env.production.example
+/secrets/
+/.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Python
 __pycache__/

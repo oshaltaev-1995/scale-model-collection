@@ -153,11 +153,16 @@ Use a private S3-compatible provider through an application-owned adapter:
 - short-lived scoped upload/download grants where appropriate;
 - separate quarantine/original/derivative/import/export namespaces;
 - no permanent public media URL as canonical data;
-- encryption/versioning/protection where provider support allows;
-- lifecycle rules only for temporary quarantine/derivatives/exports as explicitly documented;
+- deliberate encryption/versioning/protection choices, with independent off-host backup later;
+- lifecycle rules only for temporary quarantine/import/export objects as explicitly documented;
 - originals retained until explicit user deletion or future approved policy.
 
-The final S3 provider and geography remain open. Portable export includes original accepted photos.
+P7.7 selects Yandex Object Storage in Russia (`ru-central1`) as the **future** production target,
+not an activated bucket or account. Initial versioning is OFF to preserve deterministic permanent
+deletion; temporary-prefix lifecycle is an activation requirement and independent protection of
+irreplaceable originals belongs to P7.13. Portable export includes original accepted photos.
+See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md` for the private bucket, CORS, grants and
+activation contract.
 
 Local/CI runs Garage 2.3 on loopback as a maintained S3-compatibility target. It must not be copied into production configuration by implication. The application currently uses 300-second upload grants, 60-second read grants, and 24-hour stale-upload expiry. Processing writes the exact validated input buffer as the retained original plus versioned WebP derivatives; expiry always sweeps quarantine after the grant lifetime, including settled/deleted media, while durable deletion jobs and the existing item-purge generation own retained-artifact cleanup. Monitor `process_media`, `expire_media_upload`, and `delete_media_objects` retry/dead states before external beta.
 
@@ -302,6 +307,7 @@ Before public/commercial launch:
 ## 18. Open Deployment Decisions
 
 The remaining choices are listed in `OPEN_QUESTIONS.md`: actual compute provisioning/order-time
-availability, S3 provider, backup provider, final email provider/authentication, reverse-proxy
+availability, activation of the selected S3 target, backup provider, final email
+provider/authentication, reverse-proxy
 implementation, and domain registration/live DNS. These do not justify adding distributed
 infrastructure or changing the approved logical topology.

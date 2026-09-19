@@ -1,0 +1,11 @@
+{
+  "CORSRules": [
+    {
+      "AllowedHeaders": ["Content-Type"],
+      "AllowedMethods": ["POST", "GET", "HEAD"],
+      "AllowedOrigins": ["https://omaverstas.com"],
+      "ExposeHeaders": ["ETag"],
+      "MaxAgeSeconds": 300
+    }
+  ]
+}

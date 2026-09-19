@@ -15,7 +15,8 @@ implementation decisions; they do not reopen that logical boundary.
 ### Decisions still required
 
 - existing VDSina VPS versus a dedicated VPS, after measuring the actual host;
-- private S3-compatible object-storage provider;
+- activation/contract acceptance of the P7.7-selected Yandex Object Storage `ru-central1`
+  target (no account, bucket or credentials are active yet);
 - encrypted off-server backup-storage provider;
 - final transactional-email provider and authentication/return-path implementation (Brevo is
   currently preferred; P7.4 selects `mail.omaverstas.com` as the intended namespace);

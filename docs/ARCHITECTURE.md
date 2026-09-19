@@ -361,7 +361,7 @@ validation. The 24-hour upload-expiry handler always removes the quarantine key 
 no longer be used, including for ready, failed, or logically deleted media. Ready originals and
 derivatives remain untouched by that settled-state sweep.
 
-The implemented adapter uses internal keys and 5-minute exact-key signed POST grants plus 60-second authorised read grants. Uploads expire after 24 hours. Active quota states are awaiting, quarantined, processing, and ready; failed/expired/deleted records do not count. Processing produces non-upscaled WebP boxes at 320, 960, and 1600 pixels. Local/CI uses Garage 2.3 as a real private S3-compatible contract target only; production provider choice remains open. See `PHASE4_PRIVATE_MEDIA.md`.
+The implemented adapter uses internal keys and 5-minute exact-key signed POST grants plus 60-second authorised read grants. Uploads expire after 24 hours. Active quota states are awaiting, quarantined, processing, and ready; failed/expired/deleted records do not count. Processing produces non-upscaled WebP boxes at 320, 960, and 1600 pixels. Local/CI uses Garage 2.3 as a real private S3-compatible contract target only. P7.7 selects Yandex Object Storage in Russia (`ru-central1`) for future activation; no production storage is active. See `PHASE4_PRIVATE_MEDIA.md` and `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## 11. Import and Export
 
@@ -952,12 +952,24 @@ deployment step, never in API/worker startup. A custom-format logical dump and i
 are verified offline; encrypted off-host scheduling, monitoring and live provisioning are not yet
 implemented. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
 
+## 18.32 Private production object-storage contract (Platform P7.7)
+
+One private external S3-compatible bucket remains behind `ObjectStorage`; the future target is
+Yandex Object Storage `ru-central1`, not yet provisioned. The bucket uses server-controlled
+class prefixes, SigV4 scoped short grants, narrow production/staging CORS and no anonymous access.
+Versioning starts OFF pending an all-versions privacy purge policy; canonical originals are not
+subject to a short provider lifecycle, while transient objects have bounded application cleanup
+and later provider safety-net expiry. Independent off-host protection is P7.13. Real offline
+Garage tests exercise the HEIC and ordinary image API/worker path but do not claim live-provider
+compatibility. See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
 - production provisioning and provider confirmation, domain registration/control, live DNS,
-  production edge activation/certificate operations, object/email/backup providers, and email authentication;
+  production edge activation/certificate operations, live object-storage activation, email/backup
+  providers, and email authentication;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

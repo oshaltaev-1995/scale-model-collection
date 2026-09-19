@@ -1,0 +1,34 @@
+{
+  "Rules": [
+    {
+      "ID": "expire-private-quarantine-safety-net",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "quarantine/" },
+      "Expiration": { "Days": 2 }
+    },
+    {
+      "ID": "expire-catalogue-quarantine-safety-net",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "catalogue-media/quarantine/" },
+      "Expiration": { "Days": 2 }
+    },
+    {
+      "ID": "expire-import-sources-safety-net",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "imports/" },
+      "Expiration": { "Days": 8 }
+    },
+    {
+      "ID": "expire-export-artifacts-safety-net",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "exports/" },
+      "Expiration": { "Days": 2 }
+    },
+    {
+      "ID": "abort-incomplete-multipart",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    }
+  ]
+}

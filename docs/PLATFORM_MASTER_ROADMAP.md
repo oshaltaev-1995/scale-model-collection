@@ -1212,8 +1212,8 @@ unchanged, and no Phase 7 production work was started. See
 # 10. Platform Phase 7 — Production Hardening & Closed-Alpha Readiness
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
-separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, and P7.6 — Production PostgreSQL
-are closed; P7.7 — Production object storage is the next execution package.
+separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
+and P7.7 — Production object storage are closed; P7.8 — Transactional email is next.
 
 ## Goal
 
@@ -1374,7 +1374,7 @@ backup automation. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
 
 ## P7.7 — Production object storage
 
-Status: **NOT STARTED**; next execution package.
+Status: **CLOSED**.
 
 Choose S3-compatible provider/geography.
 
@@ -1388,6 +1388,17 @@ Configure:
 - backup/protection expectations.
 
 Validate HEIC/image pipeline against real storage.
+
+P7.7 selected Yandex Object Storage in Russia (`ru-central1`) as a future private S3-compatible
+target without opening an account, spending money or configuring live credentials. The existing
+provider-neutral adapter remains authoritative; one bucket with separate private media,
+Catalogue media, quarantine, import and export prefixes is the initial contract. Production
+privacy, SigV4 grants, narrow CORS, 24-hour application expiry and transient-prefix lifecycle
+are specified. Versioning begins OFF so permanent deletion does not silently retain old versions;
+P7.13 still owes independent off-host protection for irreplaceable originals. Real offline Garage
+verification covers HEIC/JPEG through the API and worker, scoped/expired grants and anonymous
+denial. Production activation and provider-specific acceptance remain later owner-authorized work.
+See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## P7.8 — Transactional email
 

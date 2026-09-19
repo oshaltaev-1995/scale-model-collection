@@ -244,6 +244,19 @@ def _jpeg(colour: str = "orange") -> bytes:
     return output.getvalue()
 
 
+def _heic() -> bytes:
+    image = Image.new("RGB", (120, 80), "navy")
+    output = BytesIO()
+    image.save(output, format="HEIF")
+    return output.getvalue()
+
+
+def _png() -> bytes:
+    output = BytesIO()
+    Image.new("RGB", (120, 80), "red").save(output, format="PNG")
+    return output.getvalue()
+
+
 async def _run_until_media_ready(
     database: Database, settings: Settings, storage: MemoryStorage, media_id: str
 ) -> None:
@@ -1061,7 +1074,10 @@ async def test_stale_unfinished_upload_cleanup_releases_quota(
 
 
 @pytest.mark.integration
-async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Path) -> None:
+async def test_real_s3_presigned_post_head_get_and_delete_contract(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level("WARNING", logger="httpx")  # Do not log SigV4 query credentials.
     bucket = isolated_s3_bucket()
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
@@ -1082,6 +1098,16 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Pat
     )
     storage = S3ObjectStorage(settings)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
+    cors = await storage._call("get_bucket_cors", Bucket=bucket)  # noqa: SLF001
+    assert cors["CORSRules"] == [
+        {
+            "AllowedHeaders": ["Content-Type"],
+            "AllowedMethods": ["POST", "GET", "HEAD"],
+            "AllowedOrigins": [ORIGIN],
+            "ExposeHeaders": ["ETag"],
+            "MaxAgeSeconds": 300,
+        }
+    ]
     key = f"contract/{uuid4()}"
     grant = await storage.create_upload_grant(key=key, max_bytes=1024, expires_seconds=60)
     assert timedelta(seconds=0) < grant.expires_at - datetime.now(UTC) <= timedelta(seconds=60)
@@ -1100,24 +1126,61 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Pat
             grant.url, data=grant.fields, files={"file": ("probe.bin", b"x" * 1025)}
         )
         unsigned_listing = await client.get(f"{endpoint.rstrip('/')}/{settings.s3_bucket}")
+        unsigned_read = await client.get(f"{endpoint.rstrip('/')}/{settings.s3_bucket}/{key}")
+        unsigned_write = await client.put(
+            f"{endpoint.rstrip('/')}/{settings.s3_bucket}/{key}", content=b"overwrite"
+        )
+        unsigned_delete = await client.delete(f"{endpoint.rstrip('/')}/{settings.s3_bucket}/{key}")
     assert response.status_code == 204
     assert response.headers.get("access-control-allow-origin") == ORIGIN
     assert wrong_key.status_code != 204
     assert oversized.status_code != 204
     assert unsigned_listing.status_code in {401, 403}
+    assert unsigned_read.status_code in {401, 403}
+    assert unsigned_write.status_code in {401, 403}
+    assert unsigned_delete.status_code in {401, 403}
     assert (await storage.head(key=key)).byte_size == 7
     assert await storage.get(key=key) == b"private"
     downloaded = tmp_path / "downloaded"
     await storage.download_to_path(key=key, path=downloaded)
     assert downloaded.read_bytes() == b"private"
     generated = tmp_path / "generated.zip"
-    generated.write_bytes(b"streamed-private-export")
+    generated.write_bytes(b"x" * (9 * 1024 * 1024))
     generated_key = f"contract/{uuid4()}/generated.zip"
     await storage.put_path(key=generated_key, path=generated, content_type="application/zip")
-    assert await storage.get(key=generated_key) == b"streamed-private-export"
+    assert await storage.get(key=generated_key) == generated.read_bytes()
+    downloaded_large = tmp_path / "downloaded-large.zip"
+    await storage.download_to_path(key=generated_key, path=downloaded_large)
+    assert downloaded_large.read_bytes() == generated.read_bytes()
+    interrupted_key = f"contract/{uuid4()}/interrupted.zip"
+    multipart = await storage._call(  # noqa: SLF001 - real S3 multipart contract
+        "create_multipart_upload", Bucket=bucket, Key=interrupted_key
+    )
+    upload_id = multipart["UploadId"]
+    try:
+        pending = await storage._call(  # noqa: SLF001 - real S3 multipart contract
+            "list_multipart_uploads", Bucket=bucket, Prefix=interrupted_key
+        )
+        assert any(row["UploadId"] == upload_id for row in pending.get("Uploads", []))
+    finally:
+        await storage._call(  # noqa: SLF001 - real S3 multipart cleanup
+            "abort_multipart_upload", Bucket=bucket, Key=interrupted_key, UploadId=upload_id
+        )
+    with pytest.raises(StorageNotFound):
+        await storage.head(key=interrupted_key)
     read = await storage.create_read_grant(key=key, expires_seconds=60)
+    expired_read = await storage.create_read_grant(key=key, expires_seconds=-1)
     assert "X-Amz-Signature" in read.url
     assert timedelta(seconds=0) < read.expires_at - datetime.now(UTC) <= timedelta(seconds=60)
+    async with httpx.AsyncClient() as client:
+        signed_read = await client.get(read.url)
+        expired = await client.get(expired_read.url)
+        other_key = await client.get(read.url.replace(key, generated_key))
+        wrong_method = await client.put(read.url, content=b"overwrite")
+    assert signed_read.status_code == 200 and signed_read.content == b"private"
+    assert expired.status_code in {400, 401, 403}
+    assert other_key.status_code != 200
+    assert wrong_method.status_code != 200
     await storage.delete(key=key)
     await storage.delete(key=generated_key)
     with pytest.raises(StorageNotFound):
@@ -1125,7 +1188,19 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(tmp_path: Pat
 
 
 @pytest.mark.integration
-async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
+@pytest.mark.parametrize(
+    ("filename", "media_type", "fixture"),
+    [
+        ("iphone.jpg", "image/jpeg", "jpeg"),
+        ("iphone.heic", "image/heic", "heic"),
+        ("broken.heic", "image/heic", "broken"),
+        ("disguised.heic", "image/heic", "mismatch"),
+    ],
+)
+async def test_real_s3_api_worker_and_private_read_end_to_end(
+    filename: str, media_type: str, fixture: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level("WARNING", logger="httpx")  # Do not log SigV4 query credentials.
     bucket = isolated_s3_bucket()
     endpoint = os.getenv("SMC_S3_ENDPOINT_URL")
     access_key = os.getenv("SMC_S3_ACCESS_KEY")
@@ -1156,14 +1231,19 @@ async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
     storage = S3ObjectStorage(settings)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
     app = create_app(settings=settings, database=database, storage=storage)
-    original = _jpeg()
+    original = {
+        "jpeg": _jpeg,
+        "heic": _heic,
+        "broken": lambda: b"not a HEIC image",
+        "mismatch": _png,
+    }[fixture]()
     async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as client:
         headers = await _register_login(client, database, settings, "s3-owner@example.com")
         item_id = await _create_item(client, headers, "Real private storage item")
         intent = await client.post(
             f"/api/v1/items/{item_id}/media/upload-intent",
             headers=headers,
-            json={"filename": "iphone.jpg", "media_type": "image/jpeg"},
+            json={"filename": filename, "media_type": media_type},
         )
         assert intent.status_code == 201, intent.text
         body = intent.json()
@@ -1172,7 +1252,7 @@ async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
             uploaded = await storage_client.post(
                 body["upload"]["url"],
                 data=body["upload"]["fields"],
-                files={"file": ("iphone.jpg", original, "image/jpeg")},
+                files={"file": (filename, original, media_type)},
             )
         assert uploaded.status_code == 204
         assert (
@@ -1182,8 +1262,23 @@ async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
         for _ in range(5):
             await worker.run_once()
             gallery = (await client.get(f"/api/v1/items/{item_id}/media")).json()
-            if gallery and gallery[0]["processing_status"] == "ready":
+            if gallery and gallery[0]["processing_status"] in {"ready", "failed"}:
                 break
+        if fixture in {"broken", "mismatch"}:
+            assert gallery[0]["processing_status"] == "failed"
+            assert gallery[0]["derivatives"] == []
+            async with database.sessions() as session:
+                media = await session.get(Media, UUID(media_id))
+                assert media is not None and media.original_storage_key is None
+                assert media.error_code == (
+                    "MEDIA_TYPE_MISMATCH" if fixture == "mismatch" else "MEDIA_CORRUPT"
+                )
+                quarantine_key = media.quarantine_storage_key
+            if quarantine_key is not None:
+                with pytest.raises(StorageNotFound):
+                    await storage.head(key=quarantine_key)
+            await database.dispose()
+            return
         assert gallery[0]["processing_status"] == "ready"
         assert gallery[0]["is_primary"] is True
         assert {row["kind"] for row in gallery[0]["derivatives"]} == {
@@ -1194,11 +1289,50 @@ async def test_real_s3_api_worker_and_private_read_end_to_end() -> None:
         async with httpx.AsyncClient() as storage_client:
             private_read = await storage_client.get(gallery[0]["derivatives"][0]["url"])
         assert private_read.status_code == 200
+        with Image.open(BytesIO(private_read.content)) as derivative_image:
+            assert derivative_image.format == "WEBP"
+            assert not derivative_image.getexif()
+        async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as foreign:
+            await _register_login(foreign, database, settings, "s3-foreign@example.com")
+            assert (
+                await foreign.get(f"/api/v1/media/{media_id}/read-grant?kind=detail")
+            ).status_code == 404
         async with database.sessions() as session:
             media = await session.get(Media, UUID(media_id))
             assert media is not None and media.original_storage_key is not None
+            if fixture == "heic":
+                assert media.detected_media_type == "image/heif"
             original_key = media.original_storage_key
         assert await storage.get(key=original_key) == original
+        if fixture == "heic":
+            quarantine_key = body["upload"]["fields"]["key"]
+            async with httpx.AsyncClient() as storage_client:
+                recreated = await storage_client.post(
+                    body["upload"]["url"],
+                    data=body["upload"]["fields"],
+                    files={"file": (filename, original, media_type)},
+                )
+            assert recreated.status_code == 204
+            assert (await storage.head(key=quarantine_key)).byte_size == len(original)
+            expired_at = datetime.now(UTC) - timedelta(seconds=1)
+            async with database.sessions.begin() as session:
+                media = await session.get(Media, UUID(media_id))
+                assert media is not None
+                media.upload_expires_at = expired_at
+                owner_id = media.owner_user_id
+            assert (
+                await worker._expire_media_upload(  # noqa: SLF001 - real S3 expiry contract
+                    {
+                        "media_id": media_id,
+                        "owner_user_id": str(owner_id),
+                        "upload_expires_at": expired_at.isoformat(),
+                    }
+                )
+                == "media-upload-settled"
+            )
+            with pytest.raises(StorageNotFound):
+                await storage.head(key=quarantine_key)
+            assert await storage.get(key=original_key) == original
         assert (
             await client.delete(f"/api/v1/media/{media_id}", headers=headers)
         ).status_code == 204

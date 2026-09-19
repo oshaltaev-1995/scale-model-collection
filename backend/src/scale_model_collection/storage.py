@@ -130,7 +130,11 @@ class S3ObjectStorage:
             "region_name": region,
             "aws_access_key_id": access_key.get_secret_value(),
             "aws_secret_access_key": secret_key.get_secret_value(),
-            "config": Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+            "config": Config(
+                signature_version="s3v4",
+                s3={"addressing_style": "path"},
+                response_checksum_validation="when_required",
+            ),
         }
         self._client: Any = boto3.client(endpoint_url=str(endpoint_url).rstrip("/"), **common)
         self._signing_client: Any = boto3.client(
@@ -170,7 +174,7 @@ class S3ObjectStorage:
             CORSConfiguration={
                 "CORSRules": [
                     {
-                        "AllowedHeaders": ["*"],
+                        "AllowedHeaders": ["Content-Type"],
                         "AllowedMethods": ["POST", "GET", "HEAD"],
                         "AllowedOrigins": [allowed_origin],
                         "ExposeHeaders": ["ETag"],

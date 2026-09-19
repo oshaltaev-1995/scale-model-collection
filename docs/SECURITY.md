@@ -268,10 +268,14 @@ state.
 - Issue short-lived signed upload/download grants only after owner authorisation.
 - Restrict grant operation, key, content constraints, and duration.
 - Keep quarantine, originals, derivatives, imports, and exports under distinct controlled prefixes or buckets.
-- Apply least-privilege worker/API credentials and provider-side encryption/versioning/protection where supported.
+- Apply least-privilege worker/API credentials and an explicit provider encryption/protection policy.
 - Export downloads are private and expire independently of source content.
 
-The final S3 and backup providers/geography remain open.
+P7.7 selects Yandex Object Storage `ru-central1` as a future private target, not an activated
+provider. Initial versioning is OFF: retained old versions would otherwise undermine permanent
+deletion without an all-versions purge. Production HTTPS and narrow CORS are required; no real
+S3 key is present. Provider durability does not replace P7.13 independent off-host backup.
+See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## 11. Imports, Exports, and Jobs
 

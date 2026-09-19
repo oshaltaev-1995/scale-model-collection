@@ -86,7 +86,13 @@ def main() -> None:
             assert topology["networks"]["database"]["internal"]
             print("PASS no public DB port and internal-only network", flush=True)
 
-            compose("up", "-d", "--wait", "postgres")
+            try:
+                compose("up", "-d", "--wait", "postgres")
+            except RuntimeError as error:
+                startup_logs = compose("logs", "--no-color", "postgres", capture=True)
+                raise RuntimeError(
+                    f"isolated PostgreSQL startup failed: {startup_logs[-4000:]}"
+                ) from error
             compose("build", "db-client")
             settings = compose(
                 "exec",

@@ -68,6 +68,11 @@ with SQLAlchemy's `URL.create`, not string concatenation. The offline wrapper is
 production API/worker receive **only** the runtime URL, while the sole migration runner receives
 the separate `SMC_DATABASE_MIGRATION_URL`.
 
+File-backed Compose secrets retain source-file permissions on Linux. P7.9 must make the mounted
+role-password files readable to the container's `postgres` OS user after the entrypoint drops
+privileges, while keeping their host location protected. The offline smoke uses readable synthetic
+files inside a private `0700` temporary directory; this is not a production secret-delivery policy.
+
 ## Connection, memory and durability budget
 
 | Component | Pool size | Overflow | Maximum physical connections |

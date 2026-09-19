@@ -390,8 +390,9 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next execution package:** P7.7 — Production object storage. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active and P7.1–P7.6 are closed.
+**Next execution package:** P7.8 — Transactional email live activation. Platform Phases 4, 5
+and 6 are closed/complete; Platform Phase 7 is active, P7.1–P7.7 are closed, and P7.8A offline
+implementation is ready but externally blocked.
 
 ## Goal
 
@@ -1213,7 +1214,8 @@ unchanged, and no Phase 7 production work was started. See
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
-and P7.7 — Production object storage are closed; P7.8 — Transactional email is next.
+and P7.7 — Production object storage are closed; P7.8 — Transactional email has offline
+implementation ready but remains externally blocked and is the next execution package.
 
 ## Goal
 
@@ -1402,6 +1404,8 @@ See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## P7.8 — Transactional email
 
+Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**; **NOT CLOSED**.
+
 Configure real provider, initially Brevo unless changed by explicit decision.
 
 Complete:
@@ -1418,6 +1422,14 @@ Complete:
 - bounce/error handling where supported.
 
 Do not use provider delivery as application idempotency truth.
+
+P7.8A selected Brevo as the future transactional adapter target and completed the provider-neutral
+EN/RU verification, reset and Notification email payloads, offline HTTP/error contract and
+fail-closed deployed sender-domain check. It prepared the sender, SPF/DKIM/DMARC, technical
+return-path and authenticated bounce-webhook contracts without registering the domain, publishing
+DNS, creating an account, injecting a real API key or sending live mail. These external activation
+requirements still block P7.8 closure; P7.9 was not started. See
+`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 ## P7.9 — Secrets
 

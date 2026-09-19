@@ -18,8 +18,9 @@ implementation decisions; they do not reopen that logical boundary.
 - activation/contract acceptance of the P7.7-selected Yandex Object Storage `ru-central1`
   target (no account, bucket or credentials are active yet);
 - encrypted off-server backup-storage provider;
-- final transactional-email provider and authentication/return-path implementation (Brevo is
-  currently preferred; P7.4 selects `mail.omaverstas.com` as the intended namespace);
+- live activation of the P7.8A-selected Brevo transactional adapter: control/authenticate
+  `omaverstas.com`, confirm `mail.omaverstas.com` technical return-path suitability, publish
+  account-generated DNS records, secure a key via P7.9, and verify live bounce handling;
 - live certificate issuance/renewal and deployment of the P7.5-selected Nginx edge (the proxy
   implementation itself is no longer open);
 - provider geography;

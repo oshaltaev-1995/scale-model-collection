@@ -313,7 +313,15 @@ bulk disclosure path and remains owner-authorised and private.
 
 ## 12. Transactional Email
 
-Brevo is preferred but final provider/sending domain remain open. Email is sent by the worker through an application-owned adapter. The application job/idempotency record is authoritative; provider idempotency TTL alone is insufficient. Do not place secrets or unnecessary private data in provider metadata. Webhooks, if used, require signature/authenticity verification and replay-safe processing.
+P7.8A selects Brevo as the future target, without activating a live sender or domain. Email is
+sent by the worker through an application-owned adapter. Deployed workers require a configured
+sender/key and check Brevo's verified/authenticated sender-domain state before each send; the
+provider key stays worker-only. Application job/idempotency state is authoritative; provider
+idempotency TTL alone is insufficient. Inline EN/RU HTML escapes user-controlled context; Brevo
+errors do not expose response bodies or credentials. Do not place secrets or unnecessary private
+data in provider metadata. A future bounce webhook must use dedicated bearer authentication,
+bounded payloads and replay-safe processing; none is public yet. P7.8 is not live-closed. See
+`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 Local development uses a loopback-only Mailpit SMTP catcher through a local-only adapter. Staging and production configuration rejects Mailpit/local SMTP and the file adapter. Raw verification/reset tokens remain confined to encrypted queued payloads and the intended local inbox message; they are not logged.
 

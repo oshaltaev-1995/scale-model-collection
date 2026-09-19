@@ -103,10 +103,7 @@ class Settings(BaseSettings):
     email_api_key: SecretStr | None = None
     email_sender_address: str | None = None
     email_sender_name: str = "OMA VERSTAS"
-    email_verification_template_en: int | None = None
-    email_verification_template_ru: int | None = None
-    email_reset_template_en: int | None = None
-    email_reset_template_ru: int | None = None
+    email_sending_domain: str | None = None
     email_payload_key: SecretStr = SecretStr("bG9jYWwtdGVzdC1vbmx5LTMyLWJ5dGUta2V5ISEhISE=")
     email_file_directory: str = "/tmp/smc-dev-emails"  # noqa: S108 - local-only fake inbox
     email_smtp_host: str | None = None
@@ -133,8 +130,6 @@ class Settings(BaseSettings):
     media_max_dimension: int = Field(default=12_000, ge=1)
     media_max_photos_per_item: int = Field(default=10, ge=1, le=100)
     media_heif_enabled: bool = True
-    email_sending_domain: str | None = None
-
     # Phase 6 quarantined XLSX import and portable export boundaries.
     import_max_input_bytes: int = Field(default=20 * 1024 * 1024, ge=1)
     import_max_uncompressed_bytes: int = Field(default=100 * 1024 * 1024, ge=1)
@@ -171,6 +166,18 @@ class Settings(BaseSettings):
         ):
             raise ValueError("public app locale paths must be empty or absolute URL paths")
         return "/" + parsed.path.strip("/")
+
+    @field_validator("email_sending_domain")
+    @classmethod
+    def validate_email_sending_domain(cls, value: str | None) -> str | None:
+        """Keep the provider-status path an operator-supplied DNS name, never URL syntax."""
+
+        if value is None:
+            return None
+        label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+        if len(value) > 253 or re.fullmatch(rf"{label}(?:\.{label})+", value) is None:
+            raise ValueError("SMC_EMAIL_SENDING_DOMAIN must be a lowercase DNS name")
+        return value
 
     @model_validator(mode="after")
     def validate_runtime_safety(self) -> Settings:
@@ -240,16 +247,32 @@ class Settings(BaseSettings):
             if self.email_smtp_host is not None:
                 raise ValueError("SMTP host configuration is local/test only")
             if self.process_role == "worker" and self.email_provider == "brevo":
-                brevo_required = (
-                    self.email_api_key,
-                    self.email_sender_address,
-                    self.email_verification_template_en,
-                    self.email_verification_template_ru,
-                    self.email_reset_template_en,
-                    self.email_reset_template_ru,
-                )
-                if any(value is None for value in brevo_required):
-                    raise ValueError("Brevo key, sender, and RU/EN templates are required")
+                if self.email_api_key is None or self.email_sender_address is None:
+                    raise ValueError("deployed Brevo worker requires an API key and sender")
+                key = self.email_api_key.get_secret_value()
+                if len(key) < 24 or any(
+                    marker in key.casefold() for marker in ("change-me", "placeholder", "test-only")
+                ):
+                    raise ValueError("deployed Brevo worker requires a non-placeholder API key")
+                if (
+                    not self.email_sending_domain
+                    or self.email_sender_address.count("@") != 1
+                    or not self.email_sender_address.split("@", 1)[0]
+                    or self.email_sender_address.rsplit("@", 1)[-1].casefold()
+                    != self.email_sending_domain.casefold()
+                ):
+                    raise ValueError("Brevo sender must match the configured sending domain")
+                if self.environment is RuntimeEnvironment.PRODUCTION and (
+                    self.email_sender_address != "noreply@omaverstas.com"
+                    or self.email_sending_domain != "omaverstas.com"
+                    or self.email_sender_name != "OMA VERSTAS"
+                ):
+                    raise ValueError("production Brevo sender must use the approved identity")
+                if self.environment is RuntimeEnvironment.STAGING and (
+                    self.email_sending_domain == "omaverstas.com"
+                    or self.email_sender_address == "noreply@omaverstas.com"
+                ):
+                    raise ValueError("staging Brevo sender must be separate from production")
 
             if not storage_configured:
                 raise ValueError("private S3-compatible storage settings are required")

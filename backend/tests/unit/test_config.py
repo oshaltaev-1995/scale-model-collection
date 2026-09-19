@@ -41,12 +41,17 @@ def deployed_settings(
     values = {**DEPLOYED_SETTINGS, "environment": environment, "process_role": process_role}
     if process_role == "worker":
         values.update(
-            email_api_key=SecretStr("synthetic-provider-key-not-for-delivery"),
-            email_sender_address="sender@example.invalid",
-            email_verification_template_en=1,
-            email_verification_template_ru=2,
-            email_reset_template_en=3,
-            email_reset_template_ru=4,
+            email_api_key=SecretStr("xkeysib-" + "a" * 40),
+            email_sender_address=(
+                "sender@staging.example.invalid"
+                if environment is RuntimeEnvironment.STAGING
+                else "noreply@omaverstas.com"
+            ),
+            email_sending_domain=(
+                "staging.example.invalid"
+                if environment is RuntimeEnvironment.STAGING
+                else "omaverstas.com"
+            ),
         )
     values.update(overrides)
     return Settings(**values)  # type: ignore[arg-type]
@@ -295,6 +300,52 @@ def test_worker_uses_the_same_deployed_environment_validation() -> None:
         deployed_settings(process_role="worker", s3_endpoint_url="https://garage")
 
 
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
+        ({"email_api_key": None}, "API key and sender"),
+        ({"email_api_key": SecretStr("placeholder-provider-key")}, "non-placeholder API key"),
+        ({"email_sender_address": None}, "API key and sender"),
+        ({"email_sender_address": "noreply@other.example"}, "sending domain"),
+        ({"email_sending_domain": None}, "sending domain"),
+        ({"email_sender_name": "Development Sender"}, "approved identity"),
+    ],
+)
+def test_production_worker_rejects_unsafe_brevo_configuration(
+    overrides: dict[str, object], message: str
+) -> None:
+    with pytest.raises(ValidationError, match=message):
+        deployed_settings(process_role="worker", **overrides)
+
+
+def test_staging_worker_cannot_reuse_production_sender() -> None:
+    staging = {
+        "environment": RuntimeEnvironment.STAGING,
+        "process_role": "worker",
+        "database_url": SecretStr(
+            "postgresql+psycopg://collector:synthetic-only-password"
+            "@db.internal.invalid/collector_staging"
+        ),
+        "public_app_url": "https://staging.example.invalid",
+        "s3_bucket": "collector-staging-private-media-placeholder",
+    }
+    assert deployed_settings(**staging).email_sending_domain == "staging.example.invalid"
+    with pytest.raises(ValidationError, match="separate from production"):
+        deployed_settings(
+            **staging,
+            email_sender_address="noreply@omaverstas.com",
+            email_sending_domain="omaverstas.com",
+        )
+
+
+@pytest.mark.parametrize(
+    "domain", ["https://omaverstas.com", "omaverstas.com/other", "OmaVerstas.COM"]
+)
+def test_sender_domain_is_not_a_url_or_uncontrolled_provider_path(domain: str) -> None:
+    with pytest.raises(ValidationError, match="lowercase DNS name"):
+        deployed_settings(process_role="worker", email_sending_domain=domain)
+
+
 def test_local_and_automation_provider_conventions_remain_available() -> None:
     local = Settings(
         environment=RuntimeEnvironment.LOCAL,
@@ -351,4 +402,4 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
     }
     encoded = str(summary)
     assert "synthetic-only-password" not in encoded
-    assert "synthetic-provider-key" not in encoded
+    assert "xkeysib-" not in encoded

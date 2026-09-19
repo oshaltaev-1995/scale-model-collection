@@ -14,7 +14,7 @@ from uuid import UUID
 
 import httpx
 
-from scale_model_collection.config import Settings
+from scale_model_collection.config import RuntimeEnvironment, Settings
 
 
 class TransientEmailError(RuntimeError):
@@ -57,6 +57,102 @@ class EmailService(Protocol):
     async def send_password_reset_email(self, command: EmailCommand) -> str: ...
 
     async def send_notification_email(self, command: NotificationEmailCommand) -> str: ...
+
+
+@dataclass(frozen=True)
+class RenderedEmail:
+    subject: str
+    text: str
+    html: str
+
+
+def render_account_email(kind: str, command: EmailCommand) -> RenderedEmail:
+    """Keep account copy identical across local SMTP and production API delivery."""
+
+    copy = {
+        ("verification", "en"): (
+            "Verify your OMA VERSTAS email",
+            "Verify your email address",
+        ),
+        ("verification", "ru"): (
+            "Подтвердите адрес электронной почты в OMA VERSTAS",
+            "Подтвердить адрес электронной почты",
+        ),
+        ("password_reset", "en"): (
+            "Reset your OMA VERSTAS password",
+            "Reset your password",
+        ),
+        ("password_reset", "ru"): (
+            "Сбросьте пароль OMA VERSTAS",
+            "Сбросить пароль",
+        ),
+    }
+    try:
+        subject, action = copy[(kind, command.locale)]
+    except KeyError as exc:
+        raise PermanentEmailError("unsupported account email type or locale") from exc
+    return RenderedEmail(
+        subject=subject,
+        text=f"{action}:\n\n{command.link}\n",
+        html=(
+            f'<p><a href="{html.escape(command.link, quote=True)}">{html.escape(action)}</a></p>'
+        ),
+    )
+
+
+def render_notification_email(command: NotificationEmailCommand) -> RenderedEmail:
+    """Render only current, public notification context; never a discussion body."""
+
+    copy = {
+        ("item_comment_created", "en"): (
+            "New comment on your model",
+            "{actor} (@{handle}) left a new comment on {item}.",
+            "Open the public model",
+        ),
+        ("comment_reply_created", "en"): (
+            "New reply to your comment",
+            "{actor} (@{handle}) replied in the discussion on {item}.",
+            "Open the public model",
+        ),
+        ("mention_created", "en"): (
+            "New mention in a discussion",
+            "{actor} (@{handle}) mentioned you in the discussion on {item}.",
+            "Open the public model",
+        ),
+        ("item_comment_created", "ru"): (
+            "Новый комментарий к вашей модели",
+            "Новый комментарий к модели «{item}» от {actor} (@{handle}).",
+            "Открыть публичную модель",
+        ),
+        ("comment_reply_created", "ru"): (
+            "Новый ответ на ваш комментарий",
+            "Новый ответ в обсуждении модели «{item}» от {actor} (@{handle}).",
+            "Открыть публичную модель",
+        ),
+        ("mention_created", "ru"): (
+            "Новое упоминание в обсуждении",
+            "Новое упоминание в обсуждении модели «{item}» от {actor} (@{handle}).",
+            "Открыть публичную модель",
+        ),
+    }
+    try:
+        subject, body_template, action = copy[(command.notification_type, command.locale)]
+    except KeyError as exc:
+        raise PermanentEmailError("unsupported notification email type or locale") from exc
+    body = body_template.format(
+        actor=command.actor_display_name,
+        handle=command.actor_handle,
+        item=command.item_name,
+    )
+    return RenderedEmail(
+        subject=subject,
+        text=f"{body}\n\n{action}:\n{command.link}\n",
+        html=(
+            f"<p>{html.escape(body)}</p>"
+            f'<p><a href="{html.escape(command.link, quote=True)}">'
+            f"{html.escape(action)}</a></p>"
+        ),
+    )
 
 
 class FileEmailService:
@@ -128,35 +224,14 @@ class SMTPEmailService:
         self.sender = formataddr((settings.email_sender_name, settings.email_sender_address))
 
     def _message(self, kind: str, command: EmailCommand) -> EmailMessage:
-        copy = {
-            ("verification", "en"): (
-                "Verify your OMA VERSTAS email",
-                "Verify your email address",
-            ),
-            ("verification", "ru"): (
-                "Подтвердите адрес электронной почты",
-                "Подтвердить адрес электронной почты",
-            ),
-            ("password_reset", "en"): (
-                "Reset your OMA VERSTAS password",
-                "Reset your password",
-            ),
-            ("password_reset", "ru"): (
-                "Сбросьте пароль OMA VERSTAS",
-                "Сбросить пароль",
-            ),
-        }
-        subject, action = copy[(kind, command.locale)]
+        rendered = render_account_email(kind, command)
         message = EmailMessage()
-        message["Subject"] = subject
+        message["Subject"] = rendered.subject
         message["From"] = self.sender
         message["To"] = command.recipient
         message["Message-ID"] = f"<{command.intent_id}@local.scale-model-collection.invalid>"
-        message.set_content(f"{action}:\n\n{command.link}\n")
-        safe_link = html.escape(command.link, quote=True)
-        message.add_alternative(
-            f'<p><a href="{safe_link}">{html.escape(action)}</a></p>', subtype="html"
-        )
+        message.set_content(rendered.text)
+        message.add_alternative(rendered.html, subtype="html")
         return message
 
     def _send_sync(self, message: EmailMessage) -> None:
@@ -181,59 +256,14 @@ class SMTPEmailService:
         return await self._send("password_reset", command)
 
     def _notification_message(self, command: NotificationEmailCommand) -> EmailMessage:
-        copy = {
-            ("item_comment_created", "en"): (
-                "New comment on your model",
-                "{actor} (@{handle}) left a new comment on {item}.",
-                "Open the public model",
-            ),
-            ("comment_reply_created", "en"): (
-                "New reply to your comment",
-                "{actor} (@{handle}) replied in the discussion on {item}.",
-                "Open the public model",
-            ),
-            ("mention_created", "en"): (
-                "New mention in a discussion",
-                "{actor} (@{handle}) mentioned you in the discussion on {item}.",
-                "Open the public model",
-            ),
-            ("item_comment_created", "ru"): (
-                "Новый комментарий к вашей модели",
-                "Новый комментарий к модели «{item}» от {actor} (@{handle}).",
-                "Открыть публичную модель",
-            ),
-            ("comment_reply_created", "ru"): (
-                "Новый ответ на ваш комментарий",
-                "Новый ответ в обсуждении модели «{item}» от {actor} (@{handle}).",
-                "Открыть публичную модель",
-            ),
-            ("mention_created", "ru"): (
-                "Новое упоминание в обсуждении",
-                "Новое упоминание в обсуждении модели «{item}» от {actor} (@{handle}).",
-                "Открыть публичную модель",
-            ),
-        }
-        try:
-            subject, body_template, action = copy[(command.notification_type, command.locale)]
-        except KeyError as exc:
-            raise PermanentEmailError("unsupported notification email type or locale") from exc
-        body = body_template.format(
-            actor=command.actor_display_name,
-            handle=command.actor_handle,
-            item=command.item_name,
-        )
+        rendered = render_notification_email(command)
         message = EmailMessage()
-        message["Subject"] = subject
+        message["Subject"] = rendered.subject
         message["From"] = self.sender
         message["To"] = command.recipient
         message["Message-ID"] = f"<{command.intent_id}@local.scale-model-collection.invalid>"
-        message.set_content(f"{body}\n\n{action}:\n{command.link}\n")
-        message.add_alternative(
-            f"<p>{html.escape(body)}</p>"
-            f'<p><a href="{html.escape(command.link, quote=True)}">'
-            f"{html.escape(action)}</a></p>",
-            subtype="html",
-        )
+        message.set_content(rendered.text)
+        message.add_alternative(rendered.html, subtype="html")
         return message
 
     async def send_notification_email(self, command: NotificationEmailCommand) -> str:
@@ -251,42 +281,16 @@ class SMTPEmailService:
 class BrevoEmailService:
     """Brevo transport adapter; domain code never sees provider response types."""
 
-    def __init__(self, settings: Settings) -> None:
+    _endpoint = "https://api.brevo.com/v3"
+
+    def __init__(
+        self, settings: Settings, *, transport: httpx.AsyncBaseTransport | None = None
+    ) -> None:
         self.settings = settings
+        self.transport = transport
 
-    def _template_id(self, kind: str, locale: str) -> int:
-        value = getattr(self.settings, f"email_{kind}_template_{locale}", None)
-        if value is None:
-            raise PermanentEmailError("email template is not configured")
-        return int(value)
-
-    async def _send(self, kind: str, command: EmailCommand) -> str:
-        if self.settings.email_api_key is None or self.settings.email_sender_address is None:
-            raise PermanentEmailError("email provider credentials are not configured")
-        payload = {
-            "sender": {
-                "email": self.settings.email_sender_address,
-                "name": self.settings.email_sender_name,
-            },
-            "to": [{"email": command.recipient}],
-            "templateId": self._template_id(kind, command.locale),
-            "params": {"action_url": command.link},
-            "headers": {"idempotencyKey": str(command.intent_id)},
-        }
-        try:
-            async with httpx.AsyncClient(timeout=15) as client:
-                response = await client.post(
-                    "https://api.brevo.com/v3/smtp/email",
-                    headers={
-                        "api-key": self.settings.email_api_key.get_secret_value(),
-                        "accept": "application/json",
-                    },
-                    json=payload,
-                )
-        except httpx.TimeoutException as exc:
-            raise AmbiguousEmailError("provider outcome is unknown") from exc
-        except httpx.NetworkError as exc:
-            raise TransientEmailError("provider network failure") from exc
+    @staticmethod
+    def _raise_for_provider_response(response: httpx.Response) -> None:
         if response.status_code == 429 or response.status_code >= 500:
             retry_after = response.headers.get("Retry-After", "")
             retry_after_seconds = int(retry_after) if retry_after.isdecimal() else None
@@ -294,19 +298,102 @@ class BrevoEmailService:
                 f"provider temporarily unavailable ({response.status_code})",
                 retry_after_seconds=retry_after_seconds,
             )
-        if response.status_code >= 400:
+        if response.status_code >= 300:
+            # A retry of a possibly accepted send can return Brevo's duplicate_parameter.
+            # That is not proof of delivery or application-level completion.
+            try:
+                code = response.json().get("code")
+            except ValueError, AttributeError:
+                code = None
+            if code == "duplicate_parameter":
+                raise AmbiguousEmailError("provider outcome is unknown")
             raise PermanentEmailError(f"provider rejected message ({response.status_code})")
-        message_id = response.json().get("messageId")
-        return str(message_id or command.intent_id)
+
+    async def _request(
+        self,
+        client: httpx.AsyncClient,
+        method: str,
+        path: str,
+        *,
+        payload: dict[str, object] | None = None,
+    ) -> httpx.Response:
+        if self.settings.email_api_key is None:
+            raise PermanentEmailError("email provider credential is not configured")
+        try:
+            response = await client.request(
+                method,
+                f"{self._endpoint}{path}",
+                headers={
+                    "api-key": self.settings.email_api_key.get_secret_value(),
+                    "accept": "application/json",
+                },
+                json=payload,
+            )
+        except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+            raise TransientEmailError("provider connection failed") from exc
+        except httpx.TransportError as exc:
+            if method == "POST":
+                raise AmbiguousEmailError("provider outcome is unknown") from exc
+            raise TransientEmailError("provider verification unavailable") from exc
+        self._raise_for_provider_response(response)
+        return response
+
+    async def _assert_sender_verified(self, client: httpx.AsyncClient) -> None:
+        if self.settings.environment not in {
+            RuntimeEnvironment.STAGING,
+            RuntimeEnvironment.PRODUCTION,
+        }:
+            return
+        domain = self.settings.email_sending_domain
+        if domain is None:
+            raise PermanentEmailError("sender domain is not configured")
+        response = await self._request(client, "GET", f"/senders/domains/{domain}")
+        try:
+            state = response.json()
+        except ValueError as exc:
+            raise TransientEmailError("provider verification response invalid") from exc
+        if not isinstance(state, dict) or not (
+            state.get("verified") is True and state.get("authenticated") is True
+        ):
+            raise PermanentEmailError("sender domain is not verified and authenticated")
+
+    async def _send(
+        self, rendered: RenderedEmail, command: EmailCommand | NotificationEmailCommand
+    ) -> str:
+        if self.settings.email_api_key is None or self.settings.email_sender_address is None:
+            raise PermanentEmailError("email provider credentials are not configured")
+        payload: dict[str, object] = {
+            "sender": {
+                "email": self.settings.email_sender_address,
+                "name": self.settings.email_sender_name,
+            },
+            "to": [{"email": command.recipient}],
+            "subject": rendered.subject,
+            "textContent": rendered.text,
+            "htmlContent": rendered.html,
+            "headers": {"idempotencyKey": str(command.intent_id)},
+        }
+        async with httpx.AsyncClient(
+            timeout=15, transport=self.transport, follow_redirects=False
+        ) as client:
+            await self._assert_sender_verified(client)
+            response = await self._request(client, "POST", "/smtp/email", payload=payload)
+        try:
+            message_id = response.json().get("messageId")
+        except (ValueError, AttributeError) as exc:
+            raise AmbiguousEmailError("provider acceptance response invalid") from exc
+        if not isinstance(message_id, str) or not message_id:
+            raise AmbiguousEmailError("provider acceptance response missing message ID")
+        return message_id
 
     async def send_verification_email(self, command: EmailCommand) -> str:
-        return await self._send("verification", command)
+        return await self._send(render_account_email("verification", command), command)
 
     async def send_password_reset_email(self, command: EmailCommand) -> str:
-        return await self._send("reset", command)
+        return await self._send(render_account_email("password_reset", command), command)
 
     async def send_notification_email(self, command: NotificationEmailCommand) -> str:
-        raise PermanentEmailError("production notification email delivery is not configured")
+        return await self._send(render_notification_email(command), command)
 
 
 def build_email_service(settings: Settings) -> EmailService:

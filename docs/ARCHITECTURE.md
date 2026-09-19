@@ -412,7 +412,11 @@ Handlers and external side effects use stable idempotency keys. Stale workers ca
 
 ## 14. Email, Admin, and Audit
 
-The worker sends transactional email through an application-owned adapter. Brevo is preferred; final provider and sending domain remain open. Application job/idempotency state is authoritative, not provider idempotency TTL. Webhooks, if introduced, are authenticated and replay-safe.
+The worker sends transactional email through an application-owned adapter. P7.8A selects Brevo as
+the future target and implements the offline account/Notification payload contract. The intended
+sender/domain remain unverified and no live provider is active. Application job/idempotency state
+is authoritative, not provider idempotency TTL. A later bounce webhook, if activated, must be
+authenticated and replay-safe. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 MVP has narrow admin operations for account disable, session revocation, failed/dead job inspection and eligible retry, and documented recovery/support. Admin MFA is mandatory before external beta. Important actions are audited. A broad admin dashboard and routine direct production-database editing are excluded.
 
@@ -848,8 +852,9 @@ suppression; transient adapter errors use existing retry/backoff. Sent/suppresse
 idempotent, while the established provider-send/process-crash ambiguity remains a P7.10 reliability
 review boundary.
 
-SMTP/File adapters support local delivery; production notification-email provider templates,
-sending domain, SPF/DKIM/DMARC and bounce handling remain P7.8. Angular extends the existing
+SMTP/File adapters support local delivery; P7.8A adds the same EN/RU content through the Brevo
+adapter offline. Live sending domain, SPF/DKIM/DMARC and bounce handling remain P7.8 activation
+work. Angular extends the existing
 preferences page with one accessible default-off channel switch and exposes no job/delivery state.
 See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
@@ -963,13 +968,23 @@ and later provider safety-net expiry. Independent off-host protection is P7.13. 
 Garage tests exercise the HEIC and ordinary image API/worker path but do not claim live-provider
 compatibility. See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
+## 18.33 Transactional email preparation (Platform P7.8A)
+
+The provider-neutral `EmailService` now renders account verification, password reset and P6.10
+Notification copies once for both local SMTP and Brevo. The Brevo adapter sends inline EN/RU
+text/HTML, checks non-local sender-domain verification/authentication before posting, and maps
+provider failures into existing durable worker outcomes. Production intends OMA VERSTAS
+`<noreply@omaverstas.com>`; `mail.omaverstas.com` remains a candidate technical return-path
+namespace. No domain, DNS, account, key, external send or webhook is active. P7.8 remains open
+pending those live requirements; see `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
 - production provisioning and provider confirmation, domain registration/control, live DNS,
-  production edge activation/certificate operations, live object-storage activation, email/backup
-  providers, and email authentication;
+  production edge activation/certificate operations, live object-storage activation, Brevo email
+  activation/authentication/bounce handling, and backup provider;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

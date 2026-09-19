@@ -170,7 +170,14 @@ Phase 6 adds `imports/{owner}/{job}/source.xlsx` and `exports/{owner}/{job}/coll
 
 ## 9. Transactional Email
 
-Brevo is preferred but final provider and sending domain remain open. The worker calls an application-owned adapter. PostgreSQL job/idempotency state remains authoritative, not the provider's idempotency TTL. Configure SPF, DKIM, DMARC, bounce handling, sandbox/test policy, and secret rotation before external beta.
+P7.8A selects Brevo as the future provider and completes the offline EN/RU account/Notification
+adapter contract. The intended, not-yet-verified visible sender is OMA VERSTAS
+`<noreply@omaverstas.com>`; `mail.omaverstas.com` is a possible technical return-path/branding
+namespace, not a replacement for authenticating the From domain. The worker calls an
+application-owned adapter; PostgreSQL job/idempotency state remains authoritative. No live
+domain/DNS/account/key/send exists. SPF, DKIM, DMARC, tracking/return-path inspection, bounce
+handling, safe staging recipients and P7.9 secret injection remain activation requirements.
+See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
 
 Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP ports bind to host loopback, local SMTP requires no Brevo key, and non-local typed configuration rejects local SMTP/file providers. Mailpit is not part of the production topology.
 
@@ -307,7 +314,7 @@ Before public/commercial launch:
 ## 18. Open Deployment Decisions
 
 The remaining choices are listed in `OPEN_QUESTIONS.md`: actual compute provisioning/order-time
-availability, activation of the selected S3 target, backup provider, final email
-provider/authentication, reverse-proxy
-implementation, and domain registration/live DNS. These do not justify adding distributed
+availability, activation of the selected S3 target, backup provider, Brevo sender/domain
+authentication and live bounce handling, reverse-proxy activation, and domain registration/live
+DNS. These do not justify adding distributed
 infrastructure or changing the approved logical topology.

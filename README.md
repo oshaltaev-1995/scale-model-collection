@@ -95,7 +95,9 @@ make e2e
 For host-side frontend development, `npm --prefix frontend start` builds both locale trees in
 watch mode, serves `/en/` and `/ru/` on port 4200, and proxies `/api` and `/health` to
 `http://localhost:8000`. Compose overrides the proxy target with the internal backend service
-name. The locale chooser at `/` prefers an authenticated account preference, then the
+name. On an 8 GB Mac or another memory-constrained Docker host, use `make low-memory-dev` to
+build the EN and RU bundles sequentially and serve the completed bundles without Angular watch;
+rerun `make low-memory-build` after frontend changes. The locale chooser at `/` prefers an authenticated account preference, then the
 `smc-locale` cookie, then the browser language, with EN as the final fallback. Playwright uses the same
 locale paths on its dedicated loopback origin `http://127.0.0.1:14300`, never reuses the manual
 app on `4200`, and points unmocked API requests at the isolated automation backend on `18100`.

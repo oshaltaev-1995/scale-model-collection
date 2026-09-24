@@ -6,6 +6,7 @@
     "start": "node tools/localized-dev-server.mjs",
     "start:container": "node tools/localized-dev-server.mjs",
     "build": "ng build --localize && node tools/write-localized-root.mjs",
+    "build:low-memory": "node tools/build-localized-low-memory.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "test:e2e": "playwright test",

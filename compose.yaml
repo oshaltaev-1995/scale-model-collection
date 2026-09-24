@@ -183,6 +183,7 @@ services:
       dockerfile: ../infra/docker/frontend.Dockerfile
     environment:
       SMC_BACKEND_PROXY_TARGET: ${SMC_BACKEND_PROXY_TARGET:-http://backend:8000}
+      SMC_LOCALIZED_WATCH: ${SMC_LOCALIZED_WATCH:-true}
     command: ["npm", "run", "start:container"]
     init: true
     ports:

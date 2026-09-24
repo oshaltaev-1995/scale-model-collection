@@ -3,11 +3,13 @@ HERMETIC_TEST_ENV = env -u SMC_PUBLIC_APP_LOCALE_PATH_EN -u SMC_PUBLIC_APP_LOCAL
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
 VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
 
-.PHONY: help up stop dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
+.PHONY: help up stop low-memory-build low-memory-dev dev-reset logs migrate worker-once automation-infra automation-build automation-migrate automation-up automation-down automation-reset backend-test backend-check mail-test frontend-test frontend-check e2e visual-review-up visual-review-check visual-review-down visual-review-reset check
 
 help:
 	@echo "Manual local development:"
 	@echo "  make up                         Start persistent dev app + Mailpit"
+	@echo "  make low-memory-dev             Sequential EN/RU build + static frontend server"
+	@echo "  make low-memory-build           Rebuild EN/RU bundles without Angular watch"
 	@echo "  make stop                       Stop dev containers; preserve data"
 	@echo "  make dev-reset CONFIRM=delete-local-dev-data"
 	@echo "                                  DESTRUCTIVE: delete only dev DB/media/mail"
@@ -21,6 +23,13 @@ help:
 
 up:
 	docker compose up --build --detach
+
+low-memory-build:
+	docker compose run --build --rm --no-deps frontend npm run build:low-memory
+
+low-memory-dev: low-memory-build
+	docker compose up --build --detach --wait postgres garage mailpit backend worker
+	SMC_LOCALIZED_WATCH=false docker compose up --build --detach --wait frontend
 
 stop:
 	docker compose down

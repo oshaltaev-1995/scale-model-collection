@@ -13,9 +13,7 @@ HTTP_PORT = "18080"
 HTTPS_PORT = "18443"
 
 
-def run(
-    args: list[str], *, env: dict[str, str], input_bytes: bytes | None = None
-) -> str:
+def run(args: list[str], *, env: dict[str, str], input_bytes: bytes | None = None) -> str:
     result = subprocess.run(
         args,
         cwd=ROOT,
@@ -64,9 +62,7 @@ def request(
     if body is not None:
         args.extend(["--request", "POST", "--header", "Expect:", "--data-binary", "@-"])
     args.append(f"{scheme}://{host}:{port}{path}")
-    result = subprocess.run(
-        args, cwd=ROOT, env=env, input=body, capture_output=True, check=False
-    )
+    result = subprocess.run(args, cwd=ROOT, env=env, input=body, capture_output=True, check=False)
     if result.returncode:
         raise AssertionError(f"curl failed: {result.stderr.decode(errors='replace')}")
     raw_headers, response_body = result.stdout.split(b"\r\n\r\n", 1)
@@ -90,8 +86,7 @@ def check(condition: bool, description: str) -> None:
 def smoke(env: dict[str, str], cert: Path) -> None:
     status, headers, _ = request("/en/feed?x=1", env=env, cert=cert, secure=False)
     check(
-        status == 308
-        and headers.get("location") == "https://omaverstas.com/en/feed?x=1",
+        status == 308 and headers.get("location") == "https://omaverstas.com/en/feed?x=1",
         "HTTP canonical redirect preserves path/query",
     )
     check("strict-transport-security" not in headers, "plaintext HTTP has no HSTS")
@@ -174,16 +169,12 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     status, _, _ = request("/api", env=env, cert=cert)
     check(status == 404, "bare API path is not swallowed by SPA fallback")
 
-    status, headers, _ = request(
-        "/en/?a=1", env=env, cert=cert, host="www.omaverstas.com"
-    )
+    status, headers, _ = request("/en/?a=1", env=env, cert=cert, host="www.omaverstas.com")
     check(
         status == 308 and headers.get("location") == "https://omaverstas.com/en/?a=1",
         "www redirects to apex",
     )
-    status, _, _ = request(
-        "/en/", env=env, cert=cert, headers=["Host: attacker.invalid"]
-    )
+    status, _, _ = request("/en/", env=env, cert=cert, headers=["Host: attacker.invalid"])
     check(status == 421, "unexpected Host is rejected")
 
     status, _, body = request(
@@ -203,8 +194,7 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "Uvicorn uses the edge-derived client IP",
     )
     check(
-        spoof_probe["client"]
-        not in {"198.51.100.77", "198.51.100.78", "198.51.100.79"},
+        spoof_probe["client"] not in {"198.51.100.77", "198.51.100.78", "198.51.100.79"},
         "spoofed address is discarded",
     )
     check(
@@ -248,7 +238,7 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     status, _, _ = request("/en/missing-asset.js", env=env, cert=cert)
     check(status == 404, "missing static asset does not receive SPA HTML")
     status, headers, _ = request(
-        "/en/favicon.png", env=env, cert=cert, headers=["Accept-Encoding: gzip"]
+        "/en/favicon-32x32.png", env=env, cert=cert, headers=["Accept-Encoding: gzip"]
     )
     check(
         status == 200 and "immutable" not in headers.get("cache-control", ""),
@@ -273,9 +263,7 @@ def smoke(env: dict[str, str], cert: Path) -> None:
     logs = run(COMPOSE + ["logs", "--no-color", "edge", "backend"], env=env)
     check("fake-sensitive-share-token" not in logs, "ShareLink token absent from logs")
     check("fake-sensitive-api-token" not in logs, "shared API token absent from logs")
-    check(
-        "fake-sensitive-reset-token" not in logs, "reset query token absent from logs"
-    )
+    check("fake-sensitive-reset-token" not in logs, "reset query token absent from logs")
     check("198.51.100.77" not in logs, "spoofed forwarding header absent from logs")
     for line in logs.splitlines():
         marker = line.find('{"time":')

@@ -120,7 +120,20 @@ Expose versioned API routes plus liveness/readiness. Validate all required envir
 
 Run email, media processing, export generation, import parsing/preview/application/expiry, purge, and other durable background work. Worker failure must not take down the API. Phase 6 handlers stream object data through bounded temporary files, renew leases during long work, reject stale mapping/application generations, and keep database operations idempotent. The implemented collection-item purge handler locks the owner-scoped deletion generation, refuses early execution, and treats restored/stale/already-purged work as an idempotent no-op.
 
-Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim transactions, renewable leases, fencing/ownership checks, bounded retries/backoff, terminal `dead` state, and idempotent handlers. Operational tooling must inspect dead work and safely retry eligible jobs.
+Jobs are claimed from PostgreSQL with `FOR UPDATE SKIP LOCKED`, short claim transactions, renewable
+leases, fencing/ownership checks, bounded retries/backoff, terminal `dead` state, and idempotent
+handlers. Each worker process derives a unique ID from `SMC_WORKER_ID`, heartbeats every 10 seconds,
+and is stale after 45 seconds without a database-time heartbeat. Compose grants 70 seconds while the
+application drains for at most 60 seconds. Inspect without mutation using:
+
+```bash
+docker compose exec worker uv run python -m scale_model_collection.worker_ops status
+docker compose exec worker uv run python -m scale_model_collection.worker_ops failed --limit 20
+```
+
+The commands redact payloads and secrets. Succeeded/dead jobs are retained for 30/90 days and
+gracefully stopped process rows for 7 days; active or stale-running work is not pruned. Safe audited
+retry remains P7.15 work. See `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
 
 ## 7. PostgreSQL and Migrations
 

@@ -3,13 +3,14 @@
 import asyncio
 import logging
 import random
+from collections.abc import Awaitable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, cast
 from uuid import UUID, uuid4
 
 from cryptography.exceptions import InvalidTag
-from sqlalchemy import CursorResult, and_, func, or_, select, update
+from sqlalchemy import CursorResult, and_, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -48,6 +49,8 @@ from scale_model_collection.models import (
     Media,
     MediaDerivative,
     MediaStatus,
+    WorkerInstance,
+    WorkerState,
 )
 from scale_model_collection.notification_email import (
     NOTIFICATION_EMAIL_JOB_KIND,
@@ -63,6 +66,7 @@ from scale_model_collection.storage import ObjectStorage, StorageError, Unavaila
 
 LOGGER = logging.getLogger("scale_model_collection.worker")
 RETRY_DELAYS_SECONDS = (60, 300, 1_800, 7_200, 28_800)
+OPERATIONAL_HISTORY_PRUNE_SECONDS = 86_400
 
 
 @dataclass(frozen=True)
@@ -72,8 +76,13 @@ class ClaimedJob:
     payload_encrypted: bytes
     lease_token: UUID
     attempts: int
+    max_attempts: int
     first_attempted_at: datetime
     claimed_at: datetime
+
+
+class LeaseLostError(RuntimeError):
+    """Stop a handler whose process no longer owns the job fencing token."""
 
 
 async def database_now(session: AsyncSession) -> datetime:
@@ -83,6 +92,64 @@ async def database_now(session: AsyncSession) -> datetime:
     if not isinstance(value, datetime):
         raise RuntimeError("PostgreSQL did not return a timestamp")
     return value
+
+
+async def register_worker(session: AsyncSession, *, worker_id: str) -> None:
+    """Register one uniquely identified process before it starts polling."""
+
+    now = await database_now(session)
+    session.add(
+        WorkerInstance(
+            worker_id=worker_id,
+            started_at=now,
+            last_heartbeat_at=now,
+            state=WorkerState.RUNNING,
+        )
+    )
+
+
+async def update_worker_state(session: AsyncSession, *, worker_id: str, state: WorkerState) -> bool:
+    """Update heartbeat/state without treating a disappeared row as healthy."""
+
+    now = await database_now(session)
+    values: dict[str, object] = {
+        "last_heartbeat_at": now,
+        "state": state,
+        "stopped_at": now if state is WorkerState.STOPPED else None,
+    }
+    result = cast(
+        CursorResult[Any],
+        await session.execute(
+            update(WorkerInstance).where(WorkerInstance.worker_id == worker_id).values(**values)
+        ),
+    )
+    return result.rowcount == 1
+
+
+async def prune_operational_history(session: AsyncSession, *, settings: Settings) -> None:
+    """Apply bounded terminal-job and stopped-heartbeat retention."""
+
+    now = await database_now(session)
+    await session.execute(
+        delete(BackgroundJob).where(
+            BackgroundJob.status == JobStatus.SUCCEEDED,
+            BackgroundJob.completed_at
+            < now - timedelta(days=settings.worker_succeeded_retention_days),
+        )
+    )
+    await session.execute(
+        delete(BackgroundJob).where(
+            BackgroundJob.status == JobStatus.DEAD,
+            BackgroundJob.completed_at < now - timedelta(days=settings.worker_dead_retention_days),
+        )
+    )
+    await session.execute(
+        delete(WorkerInstance).where(
+            WorkerInstance.state == WorkerState.STOPPED,
+            WorkerInstance.stopped_at
+            < now - timedelta(days=settings.worker_instance_retention_days),
+        )
+    )
 
 
 async def claim_job(
@@ -121,14 +188,15 @@ async def claim_job(
     if job.first_attempted_at is None:
         job.first_attempted_at = now
     await session.flush()
-    if job.payload_encrypted is None:
-        raise RuntimeError("runnable job has no payload")
     return ClaimedJob(
         id=job.id,
         kind=job.kind,
-        payload_encrypted=job.payload_encrypted,
+        # A corrupt runnable row must become a safe terminal failure instead of
+        # rolling back its claim and wedging the polling loop forever.
+        payload_encrypted=job.payload_encrypted or b"",
         lease_token=token,
         attempts=job.attempts,
+        max_attempts=job.max_attempts,
         first_attempted_at=job.first_attempted_at,
         claimed_at=now,
     )
@@ -152,6 +220,7 @@ async def renew_lease(
                 BackgroundJob.status == JobStatus.RUNNING,
                 BackgroundJob.lease_owner == worker_id,
                 BackgroundJob.lease_token == lease_token,
+                BackgroundJob.lease_expires_at >= now,
             )
             .values(lease_expires_at=now + timedelta(seconds=lease_seconds))
         ),
@@ -199,16 +268,15 @@ async def fail_job(
     worker_id: str,
     summary: str,
     permanent: bool,
-    max_attempts: int,
     retry_after_seconds: int | None = None,
 ) -> bool:
     now = await database_now(session)
-    dead = permanent or job.attempts >= max_attempts
+    dead = permanent or job.attempts >= job.max_attempts
     delay_index = min(max(job.attempts - 1, 0), len(RETRY_DELAYS_SECONDS) - 1)
     jittered = (
-        min(retry_after_seconds, 86_400)
+        max(1, min(retry_after_seconds, 86_400))
         if retry_after_seconds is not None
-        else RETRY_DELAYS_SECONDS[delay_index] * random.random()  # noqa: S311
+        else RETRY_DELAYS_SECONDS[delay_index] * random.uniform(0.75, 1.0)  # noqa: S311 - bounded scheduling jitter
     )
     values: dict[str, object] = {
         "status": JobStatus.DEAD if dead else JobStatus.RETRY_WAIT,
@@ -236,25 +304,27 @@ class Worker:
         settings: Settings,
         email_service: EmailService,
         storage: ObjectStorage | None = None,
+        *,
+        worker_id: str | None = None,
     ) -> None:
         self.sessions = sessions
         self.settings = settings
         self.email_service = email_service
         self.storage = storage or UnavailableStorage()
+        label = settings.worker_id.rstrip(":")
+        self.worker_id = worker_id or f"{label}:{uuid4().hex[:12]}"
 
     async def run_once(self) -> bool:
         async with self.sessions.begin() as session:
             job = await claim_job(
                 session,
-                worker_id=self.settings.worker_id,
+                worker_id=self.worker_id,
                 lease_seconds=self.settings.worker_lease_seconds,
             )
         if job is None:
             return False
         try:
-            payload = decrypt_job_payload(
-                job.payload_encrypted, job_id=str(job.id), settings=self.settings
-            )
+            payload = self._decrypt_payload(job)
             if job.kind == "purge_collection_item":
                 provider_id = await self._purge_collection_item(payload)
             elif job.kind == "process_media":
@@ -473,6 +543,11 @@ class Worker:
             await self._fail(job, str(exc), permanent=False)
         except StorageError:
             await self._fail(job, "private storage operation failed", permanent=False)
+        except LeaseLostError:
+            LOGGER.warning(
+                "worker lost job lease; stale handler result discarded",
+                extra={"job_id": str(job.id), "worker_id": self.worker_id},
+            )
         except Exception:
             LOGGER.exception("job handler failed", extra={"job_id": str(job.id)})
             await self._fail(job, "unexpected handler failure", permanent=False)
@@ -481,7 +556,7 @@ class Worker:
                 if not await complete_job(
                     session,
                     job=job,
-                    worker_id=self.settings.worker_id,
+                    worker_id=self.worker_id,
                     provider_message_id=provider_id,
                 ):
                     LOGGER.warning(
@@ -489,7 +564,15 @@ class Worker:
                     )
         return True
 
-    async def _with_lease_renewal(self, job: ClaimedJob, operation: Any) -> str:
+    def _decrypt_payload(self, job: ClaimedJob) -> dict[str, Any]:
+        try:
+            return decrypt_job_payload(
+                job.payload_encrypted, job_id=str(job.id), settings=self.settings
+            )
+        except InvalidTag, ValueError:
+            raise PermanentEmailError("invalid encrypted job payload") from None
+
+    async def _with_lease_renewal(self, job: ClaimedJob, operation: Awaitable[Any]) -> str:
         """Renew a long handler's fenced lease until it finishes."""
 
         stopped = asyncio.Event()
@@ -505,19 +588,29 @@ class Worker:
                         current = await renew_lease(
                             session,
                             job_id=job.id,
-                            worker_id=self.settings.worker_id,
+                            worker_id=self.worker_id,
                             lease_token=job.lease_token,
                             lease_seconds=self.settings.worker_lease_seconds,
                         )
                     if not current:
-                        return
+                        raise LeaseLostError("job lease is no longer current") from None
 
         renewal = asyncio.create_task(renew())
+        operation_task = asyncio.ensure_future(operation)
         try:
-            return str(await operation)
+            done, _ = await asyncio.wait(
+                {operation_task, renewal}, return_when=asyncio.FIRST_COMPLETED
+            )
+            if renewal in done:
+                await renewal
+                raise LeaseLostError("job lease renewal stopped unexpectedly")
+            return str(await operation_task)
         finally:
             stopped.set()
-            await renewal
+            if not operation_task.done():
+                operation_task.cancel()
+                await asyncio.gather(operation_task, return_exceptions=True)
+            await asyncio.gather(renewal, return_exceptions=True)
 
     @staticmethod
     def _media_payload(payload: dict[str, Any]) -> tuple[UUID, UUID]:
@@ -948,7 +1041,7 @@ class Worker:
         permanent: bool,
         retry_after_seconds: int | None = None,
     ) -> None:
-        terminal = permanent or job.attempts >= self.settings.worker_max_attempts
+        terminal = permanent or job.attempts >= job.max_attempts
         import_identity: tuple[UUID, UUID] | None = None
         import_mapping_revision: int | None = None
         import_preview_hash: str | None = None
@@ -997,10 +1090,9 @@ class Worker:
             updated = await fail_job(
                 session,
                 job=job,
-                worker_id=self.settings.worker_id,
+                worker_id=self.worker_id,
                 summary=summary,
                 permanent=permanent,
-                max_attempts=self.settings.worker_max_attempts,
                 retry_after_seconds=retry_after_seconds,
             )
             if updated and terminal and import_identity is not None:
@@ -1033,14 +1125,74 @@ class Worker:
                     extra={"export_id": str(export_identity[0]) if export_identity else None},
                 )
 
-    async def run_forever(self) -> None:
-        LOGGER.info("worker started", extra={"worker_id": self.settings.worker_id})
-        while True:
+    async def run_forever(self, stop_event: asyncio.Event | None = None) -> None:
+        """Poll until asked to drain, then finish the active job and stop."""
+
+        stop = stop_event or asyncio.Event()
+        async with self.sessions.begin() as session:
+            await prune_operational_history(session, settings=self.settings)
+            await register_worker(session, worker_id=self.worker_id)
+        LOGGER.info("worker started", extra={"worker_id": self.worker_id})
+
+        async def heartbeat() -> None:
+            loop = asyncio.get_running_loop()
+            next_prune_at = loop.time() + OPERATIONAL_HISTORY_PRUNE_SECONDS
+            while not stop.is_set():
+                try:
+                    await asyncio.wait_for(
+                        stop.wait(), timeout=self.settings.worker_heartbeat_seconds
+                    )
+                except TimeoutError:
+                    try:
+                        async with self.sessions.begin() as session:
+                            await update_worker_state(
+                                session,
+                                worker_id=self.worker_id,
+                                state=WorkerState.RUNNING,
+                            )
+                            if loop.time() >= next_prune_at:
+                                await prune_operational_history(session, settings=self.settings)
+                                next_prune_at = loop.time() + OPERATIONAL_HISTORY_PRUNE_SECONDS
+                    except Exception:
+                        LOGGER.exception(
+                            "worker heartbeat failed", extra={"worker_id": self.worker_id}
+                        )
             try:
-                worked = await self.run_once()
+                async with self.sessions.begin() as session:
+                    await update_worker_state(
+                        session, worker_id=self.worker_id, state=WorkerState.DRAINING
+                    )
             except Exception:
-                # Missing migrations or a temporary database outage must not lose queued work.
-                LOGGER.exception("worker polling failed")
-                worked = False
-            if not worked:
-                await asyncio.sleep(self.settings.worker_poll_seconds)
+                LOGGER.exception(
+                    "worker draining heartbeat failed", extra={"worker_id": self.worker_id}
+                )
+
+        heartbeat_task = asyncio.create_task(heartbeat())
+        try:
+            while not stop.is_set():
+                try:
+                    worked = await self.run_once()
+                except Exception:
+                    # Missing migrations or a temporary database outage must not lose queued work.
+                    LOGGER.exception("worker polling failed")
+                    worked = False
+                if not worked and not stop.is_set():
+                    try:
+                        await asyncio.wait_for(
+                            stop.wait(), timeout=self.settings.worker_poll_seconds
+                        )
+                    except TimeoutError:
+                        pass
+        finally:
+            stop.set()
+            await heartbeat_task
+            try:
+                async with self.sessions.begin() as session:
+                    await update_worker_state(
+                        session, worker_id=self.worker_id, state=WorkerState.STOPPED
+                    )
+            except Exception:
+                LOGGER.exception(
+                    "worker stopped heartbeat failed", extra={"worker_id": self.worker_id}
+                )
+            LOGGER.info("worker stopped", extra={"worker_id": self.worker_id})

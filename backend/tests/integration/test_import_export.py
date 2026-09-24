@@ -15,7 +15,7 @@ import pytest
 import xlsxwriter  # type: ignore[import-untyped]
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
@@ -739,6 +739,10 @@ async def test_exhausted_worker_failure_synchronizes_import_job(
     terminal_settings = settings.model_copy(
         update={"worker_id": "terminal-import-worker", "worker_max_attempts": 1}
     )
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob).where(BackgroundJob.kind == "parse_import").values(max_attempts=1)
+        )
     worker = Worker(database.sessions, terminal_settings, NullEmail(), failing)
     for _ in range(5):
         await worker.run_once()
@@ -778,6 +782,12 @@ async def test_exhausted_export_worker_failure_settles_job_and_cleans_partial_ar
     terminal_settings = settings.model_copy(
         update={"worker_id": "terminal-export-worker", "worker_max_attempts": 1}
     )
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob)
+            .where(BackgroundJob.kind == "generate_export")
+            .values(max_attempts=1)
+        )
     worker = Worker(database.sessions, terminal_settings, NullEmail(), storage)
     for _ in range(5):
         await worker.run_once()
@@ -980,6 +990,11 @@ async def test_exhausted_preview_and_apply_workers_synchronize_import_job(
     terminal_settings = settings.model_copy(
         update={"worker_id": f"terminal-{stage}-worker", "worker_max_attempts": 1}
     )
+    job_kind = "preview_import" if stage == "preview" else "apply_import"
+    async with database.sessions.begin() as session:
+        await session.execute(
+            update(BackgroundJob).where(BackgroundJob.kind == job_kind).values(max_attempts=1)
+        )
     worker = Worker(database.sessions, terminal_settings, NullEmail(), storage)
     assert await worker.run_once()
     result = (await client.get(f"/api/v1/imports/{import_id}")).json()

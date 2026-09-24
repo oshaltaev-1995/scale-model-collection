@@ -409,7 +409,14 @@ MVP processing is at-least-once:
 5. Recover expired leases; retry transient failures with bounded backoff/jitter.
 6. Move permanent/exhausted work to `dead` with a sanitised summary.
 
-Handlers and external side effects use stable idempotency keys. Stale workers cannot finalise after losing a lease. Audited operations inspect and retry eligible jobs. Add another broker only if measurement proves PostgreSQL insufficient.
+Handlers and external side effects use stable idempotency keys. Stale workers cannot finalise after
+losing a lease. Each process has a unique runtime identity and durable running/draining/stopped
+heartbeat; the initial 10-second heartbeat and 45-second stale threshold use PostgreSQL time.
+SIGTERM/SIGINT stop new claims, allow the active job to finish within a bounded grace, and leave hard
+crashes recoverable through lease expiry. Read-only operator tooling exposes aggregate queue state
+and sanitised dead-job metadata without payloads. Audited recovery/retry remains P7.15 work. Add
+another broker only if measurement proves PostgreSQL insufficient. See
+`PLATFORM_P7_10_WORKER_RELIABILITY.md`.
 
 ## 14. Email, Admin, and Audit
 
@@ -991,6 +998,17 @@ secret values; local/test fixtures remain isolated. One optional previous AES jo
 read old queued rows during controlled rotation, while the active key writes. This is a secret
 contract, not a production deployment or P7.8 activation. See
 `PLATFORM_P7_9_PRODUCTION_SECRETS.md`.
+
+## 18.35 Worker reliability (Platform P7.10)
+
+The separate sequential worker retains the PostgreSQL `BackgroundJob` queue and at-least-once
+semantics. Claims use `SKIP LOCKED`, renewable time-bounded leases and per-claim fencing tokens;
+completion/failure and renewal require the current unique process identity. Retry exhaustion follows
+each job's persisted attempt limit and terminal payload bytes are erased. An additive
+`worker_instances` table records database-time heartbeats and running/draining/stopped state. The
+worker drains on SIGTERM/SIGINT within the Compose grace, while hard crashes become stale and jobs
+are reclaimed after lease expiry. Read-only CLI output is redacted. No broker, public endpoint, UI,
+or monitoring system was introduced. See `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
 
 ## 19. Current and Open Decisions
 

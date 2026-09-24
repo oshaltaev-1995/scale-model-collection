@@ -53,6 +53,12 @@ class JobStatus(StrEnum):
     DEAD = "dead"
 
 
+class WorkerState(StrEnum):
+    RUNNING = "running"
+    DRAINING = "draining"
+    STOPPED = "stopped"
+
+
 class LifecycleStatus(StrEnum):
     OWNED = "owned"
     SOLD = "sold"
@@ -3721,6 +3727,7 @@ class BackgroundJob(TimestampMixin, Base):
         ),
         Index("ix_background_jobs_due", "status", "run_after", "created_at", "id"),
         Index("ix_background_jobs_lease", "lease_expires_at"),
+        Index("ix_background_jobs_status_completed", "status", "completed_at"),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -3738,6 +3745,25 @@ class BackgroundJob(TimestampMixin, Base):
     provider_message_id: Mapped[str | None] = mapped_column(String(255))
     last_error_summary: Mapped[str | None] = mapped_column(String(500))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class WorkerInstance(Base):
+    """Durable process heartbeat used for internal worker operations."""
+
+    __tablename__ = "worker_instances"
+    __table_args__ = (
+        CheckConstraint(
+            "state IN ('running', 'draining', 'stopped')",
+            name="ck_worker_instances_state",
+        ),
+        Index("ix_worker_instances_state_heartbeat", "state", "last_heartbeat_at"),
+    )
+
+    worker_id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    last_heartbeat_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    state: Mapped[str] = mapped_column(String(20), nullable=False)
+    stopped_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class AuditEvent(Base):

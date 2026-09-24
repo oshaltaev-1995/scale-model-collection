@@ -131,10 +131,16 @@ class Settings(BaseSettings):
     email_smtp_host: str | None = None
     email_smtp_port: int = Field(default=1025, ge=1, le=65_535)
     email_smtp_timeout_seconds: float = Field(default=15, ge=1, le=60)
-    worker_id: str = "worker-local"
+    worker_id: str = Field(default="worker-local", min_length=1, max_length=96)
     worker_poll_seconds: float = Field(default=1.0, ge=0.05)
     worker_lease_seconds: int = Field(default=300, ge=10)
     worker_max_attempts: int = Field(default=6, ge=1, le=20)
+    worker_heartbeat_seconds: int = Field(default=10, ge=1, le=60)
+    worker_stale_seconds: int = Field(default=45, ge=5, le=600)
+    worker_shutdown_grace_seconds: int = Field(default=60, ge=5, le=600)
+    worker_succeeded_retention_days: int = Field(default=30, ge=1, le=365)
+    worker_dead_retention_days: int = Field(default=90, ge=7, le=730)
+    worker_instance_retention_days: int = Field(default=7, ge=1, le=90)
 
     # Phase 4 provider-neutral private object storage and image pipeline.
     s3_endpoint_url: AnyHttpUrl | None = None
@@ -276,6 +282,8 @@ class Settings(BaseSettings):
         self.log_level = self.log_level.upper()
         if self.log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
             raise ValueError("SMC_LOG_LEVEL must be a supported logging level")
+        if self.worker_stale_seconds < self.worker_heartbeat_seconds * 3:
+            raise ValueError("worker stale threshold must be at least three heartbeat intervals")
 
         parsed_database = urlparse(self.database_url.get_secret_value())
         if parsed_database.scheme != "postgresql+psycopg":

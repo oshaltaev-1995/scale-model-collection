@@ -294,6 +294,15 @@ See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 - Export text is written as literal strings with formula/URL auto-conversion disabled. Portable `data.json` preserves complete valid text while XLSX overflow is explicitly marked; no cell-writer truncation is accepted silently. The manifest hashes exact archived bytes for JSON, workbook, and photos. ZIPs remain private, use a fresh short read grant, and expire after 24 hours without deleting source records or photos.
 - PostgreSQL jobs are at-least-once with `FOR UPDATE SKIP LOCKED`, renewable leases, an ownership/fencing token, bounded exponential-style backoff, explicit `dead` state, and idempotent handlers.
 - A stale worker cannot acknowledge/fail work after losing its lease.
+- Lease renewal also requires an unexpired current fence. Loss cancels the local coroutine where
+  possible and its return value is discarded; deterministic external operations and database
+  fencing still provide the at-least-once boundary.
+- Worker process IDs are unique per start. Durable heartbeat rows contain only process identity,
+  timestamps, and state—no payload, user data, endpoint, or credential.
+- Operator queue commands are read-only and return aggregates or sanitised dead-job metadata; they
+  never return encrypted payloads, lease tokens, provider responses, email addresses, or secrets.
+- SIGTERM/SIGINT stops new claims and drains the active job within a bounded grace. Hard termination
+  is visible as a stale heartbeat and recovery waits for the fenced lease to expire.
 - Terminal parse, preview, or apply exhaustion synchronizes only the matching import stage and reviewed generation to a sanitized failed code. Terminal export-generation exhaustion likewise settles only the matching queued/running owner ExportJob and never overwrites READY. These transitions prevent endless polling without exposing storage/OS exception detail.
 - Job errors are sanitised; payloads contain references rather than unnecessary secrets/private content.
 - Import and export job foreign keys restrict collection deletion. Application-level conflict checks

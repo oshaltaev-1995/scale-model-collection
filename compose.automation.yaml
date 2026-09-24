@@ -124,8 +124,12 @@ services:
       <<: *backend-environment
       SMC_PROCESS_ROLE: worker
       SMC_WORKER_ID: automation-worker
+      SMC_WORKER_HEARTBEAT_SECONDS: 2
+      SMC_WORKER_STALE_SECONDS: 6
+      SMC_WORKER_SHUTDOWN_GRACE_SECONDS: 10
     command: ["uv", "run", "python", "-m", "scale_model_collection.worker"]
     init: true
+    stop_grace_period: 15s
     depends_on:
       backend:
         condition: service_healthy

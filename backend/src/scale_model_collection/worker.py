@@ -1,6 +1,8 @@
 """Separate durable-worker process entry point."""
 
 import asyncio
+import logging
+import signal
 
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Database
@@ -8,6 +10,8 @@ from scale_model_collection.email import build_email_service
 from scale_model_collection.jobs import Worker
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.storage import build_object_storage
+
+LOGGER = logging.getLogger("scale_model_collection.worker")
 
 
 async def main() -> None:
@@ -28,7 +32,39 @@ async def main() -> None:
             build_email_service(settings),
             build_object_storage(settings),
         )
-        await worker.run_forever()
+        stop_event = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        for requested_signal in (signal.SIGTERM, signal.SIGINT):
+            try:
+                loop.add_signal_handler(requested_signal, stop_event.set)
+            except NotImplementedError:  # pragma: no cover - Unix production path is supported.
+                signal.signal(
+                    requested_signal, lambda *_: loop.call_soon_threadsafe(stop_event.set)
+                )
+        worker_task = asyncio.create_task(worker.run_forever(stop_event))
+        stop_task = asyncio.create_task(stop_event.wait())
+        done, _ = await asyncio.wait({worker_task, stop_task}, return_when=asyncio.FIRST_COMPLETED)
+        if worker_task in done:
+            stop_task.cancel()
+            await asyncio.gather(stop_task, return_exceptions=True)
+            await worker_task
+        else:
+            LOGGER.info(
+                "worker shutdown requested",
+                extra={
+                    "worker_id": worker.worker_id,
+                    "grace_seconds": settings.worker_shutdown_grace_seconds,
+                },
+            )
+            try:
+                await asyncio.wait_for(worker_task, timeout=settings.worker_shutdown_grace_seconds)
+            except TimeoutError:
+                LOGGER.error(
+                    "worker shutdown grace expired",
+                    extra={"worker_id": worker.worker_id},
+                )
+                worker_task.cancel()
+                await asyncio.gather(worker_task, return_exceptions=True)
     finally:
         await database.dispose()
 

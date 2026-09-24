@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+from datetime import timedelta
 
 import pytest
 from httpx import AsyncClient
@@ -322,7 +323,7 @@ async def test_transient_provider_failure_uses_existing_retry_without_duplicate_
             )
         )
         assert job is not None
-        job.run_after = utcnow()
+        job.run_after = utcnow() - timedelta(seconds=1)
     await _drain(worker)
     assert email.attempts == 2
     assert len(email.notifications) == 1

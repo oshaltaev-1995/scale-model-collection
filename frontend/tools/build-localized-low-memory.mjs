@@ -12,11 +12,15 @@ const ng = resolve(projectDirectory, 'node_modules/.bin/ng');
 
 function runBuild(locale, outputPath) {
   return new Promise((resolveBuild, rejectBuild) => {
-    const child = spawn(ng, ['build', '--configuration', locale, '--output-path', outputPath], {
-      cwd: projectDirectory,
-      env: process.env,
-      stdio: 'inherit',
-    });
+    const child = spawn(
+      ng,
+      ['build', '--configuration', locale, '--base-href', '/', '--output-path', outputPath],
+      {
+        cwd: projectDirectory,
+        env: process.env,
+        stdio: 'inherit',
+      },
+    );
     child.once('error', rejectBuild);
     child.once('exit', (code, signal) => {
       if (code === 0) {

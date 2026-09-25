@@ -447,18 +447,24 @@ def main() -> None:
                 "smoke",
                 env=candidate_env,
             )
-            command(
-                [
-                    str(ROOT / "backend" / ".venv" / "bin" / "python"),
-                    "-m",
-                    "scale_model_collection.release_ops",
-                    "record",
-                    "--input",
-                    str(record_input),
-                    "--output",
-                    str(record_output),
-                ],
-                cwd=ROOT / "backend",
+            compose(
+                "run",
+                "--rm",
+                "--no-deps",
+                "--volume",
+                f"{temporary}:/evidence",
+                "backend",
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "scale_model_collection.release_ops",
+                "record",
+                "--input",
+                "/evidence/record-input.json",
+                "--output",
+                f"/evidence/records/{candidate}.json",
+                env=candidate_env,
             )
             assert record_output.stat().st_mode & 0o777 == 0o600
             evidence["protected_deployment_record"] = "pass"

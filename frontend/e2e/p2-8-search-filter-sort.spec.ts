@@ -183,7 +183,7 @@ test('Collection filters compose, sort direction is explicit, and filtered zero 
   await expect.poll(() => requests.at(-1)?.searchParams.get('sort_direction')).toBe('asc');
   await page.getByLabel('Direction').selectOption('desc');
   await page.getByText('Filters', { exact: true }).click();
-  await page.getByLabel('Manufacturer').fill('Minichamps');
+  await page.getByRole('textbox', { name: 'Manufacturer', exact: true }).fill('Minichamps');
   await page.getByLabel('Brand').fill('Volvo');
   await page.getByLabel('Series').fill('Heritage');
   await page.getByRole('button', { name: 'Apply filters' }).click();
@@ -357,7 +357,7 @@ test('Russian search and filter controls remain usable at 360 px without page ov
     page.getByLabel('Сортировка').getByRole('option', { name: 'Номер модели' }),
   ).toHaveCount(1);
   await page.getByText('Фильтры', { exact: true }).click();
-  await expect(page.getByLabel('Производитель')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Производитель', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Применить фильтры' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),

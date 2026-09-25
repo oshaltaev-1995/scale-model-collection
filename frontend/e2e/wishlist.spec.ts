@@ -216,7 +216,9 @@ test('phone daily home personal search keeps collection context', async ({ page 
   );
   await page.goto(`${origin}/home`);
   await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
-  await page.getByLabel('Search all your collections').fill('locomotive');
+  await page
+    .getByRole('textbox', { name: 'Search all your collections', exact: true })
+    .fill('locomotive');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const result = page.getByRole('link', { name: /Searchable locomotive/ });
   await expect(result).toContainText('Railway models');

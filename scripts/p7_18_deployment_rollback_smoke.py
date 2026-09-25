@@ -411,6 +411,7 @@ def main() -> None:
 
             record_input = temporary / "record-input.json"
             record_output = temporary / "records" / f"{candidate}.json"
+            record_output.parent.mkdir(mode=0o700)
             record_input.write_text(
                 json.dumps(
                     {
@@ -451,12 +452,12 @@ def main() -> None:
                 "run",
                 "--rm",
                 "--no-deps",
+                "--user",
+                f"{os.getuid()}:{os.getgid()}",
                 "--volume",
                 f"{temporary}:/evidence",
                 "backend",
-                "uv",
-                "run",
-                "python",
+                "/app/.venv/bin/python",
                 "-m",
                 "scale_model_collection.release_ops",
                 "record",

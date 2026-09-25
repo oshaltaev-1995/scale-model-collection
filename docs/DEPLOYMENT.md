@@ -142,9 +142,11 @@ retry remains P7.15 work. See `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
   3+2 and a 50-connection ceiling under a 1.5-GiB DB memory budget. This is not live deployment.
 - The sole migration runner uses a separately supplied `SMC_DATABASE_MIGRATION_URL`; API/worker
   receive only `SMC_DATABASE_URL`. Never run Alembic in each process startup.
-- P7.6 provides `pg_dump` custom-format backup and isolated restore verification. P7.13 must
-  implement encrypted off-host schedules, retention and drills before live use. See
-  `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md` and its activation checklist.
+- P7.6 provides `pg_dump` custom-format backup and isolated restore verification. P7.13A now
+  provides the encrypted coherent-set tool, daily timer template, 7/4/6 retention, full repository
+  verification and an isolated DB/media/application restore drill. The real independent off-host
+  repository and timer remain activation pending. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md` and
+  `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 - PostgreSQL is not public.
 - Use durable storage and capacity monitoring.
 - Run Alembic migrations as one controlled deployment step.

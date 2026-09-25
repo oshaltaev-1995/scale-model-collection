@@ -992,6 +992,18 @@ denial and preserve data through migration, backup/restore and restart. Real cre
 off-host encrypted backups, operational alerts, external exposure verification and the complete
 P7.16 review remain open. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
 
+## 17.31 Encrypted backup boundary (Platform P7.13A)
+
+Database state and referenced retained media are packaged with a versioned checksum manifest and
+encrypted client-side in a restic repository. The repository password, source read credential and
+independent destination credential follow P7.9 host-file mounts and never enter Git, image layers,
+arguments, manifests or logs. Anonymous destination list/read/write is denied. Restore requires a
+separate empty database and bucket plus an exact target-bound confirmation; it refuses same-source
+targets, wrong keys, corruption, unsupported schema/format and missing objects. Historical backups
+are sensitive user data and can retain previously deleted bytes until the documented retention
+window expires. Real off-host protection and password escrow are activation requirements, not
+claims made by the offline Garage drill. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

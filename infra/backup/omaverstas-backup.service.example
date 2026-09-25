@@ -1,0 +1,11 @@
+[Unit]
+Description=OMA VERSTAS encrypted database and media backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/omaverstas/current
+EnvironmentFile=/etc/omaverstas/backup.env
+ExecStart=/usr/bin/docker compose -f compose.secrets.contract.yaml -f compose.postgres.contract.yaml -f compose.backup.contract.yaml --profile maintenance run --rm backup backup
+TimeoutStartSec=4h

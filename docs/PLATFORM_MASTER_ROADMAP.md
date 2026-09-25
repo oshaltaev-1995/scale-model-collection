@@ -390,9 +390,10 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next local execution package:** P7.13 — Backup / restore. Platform Phases 4, 5 and 6 are
+**Next local execution package:** P7.14 — Migrations and deploy safety. Platform Phases 4, 5 and 6 are
 closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9–P7.11 are closed, while P7.8 and
-P7.12 have offline implementation ready but remain externally blocked pending activation.
+P7.12 have offline implementation ready but remain externally blocked pending activation. P7.13
+has offline implementation ready and awaits independent off-host activation.
 
 ## Goal
 
@@ -1507,7 +1508,8 @@ activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
 ## P7.12 — Observability
 
-Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 is **NEXT / NOT STARTED**.
+Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 is
+**IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**; P7.14 is the next local package.
 
 Implement minimum viable production observability:
 
@@ -1532,6 +1534,8 @@ pending. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 
 ## P7.13 — Backup / restore
 
+Status: **IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**. P7.14 is **NEXT / NOT STARTED**.
+
 Production backup requirements:
 
 - encrypted PostgreSQL backups;
@@ -1547,6 +1551,15 @@ Initial private/closed-alpha targets may remain approximately:
 - RTO <= 8h
 
 Final targets should be reviewed before broader public launch.
+
+P7.13A adds an encrypted restic repository containing one coherent PostgreSQL custom-format dump,
+manifest and all database-referenced media originals/derivatives; daily scheduling, 7 daily / 4
+weekly / 6 monthly retention, freshness status and full repository verification are activation-ready.
+An isolated two-database/three-storage Garage drill proves wrong-key and corruption failure,
+empty-target restore, database/media reconciliation, application/worker startup and representative
+derivative regeneration. The destination was a separately persisted **off-host simulation**, not a
+real off-host account: real independent storage, credentials, timer activation and post-activation
+restore evidence remain mandatory. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
 ## P7.14 — Migrations and deploy safety
 

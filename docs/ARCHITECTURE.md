@@ -1028,13 +1028,24 @@ alert-transition state machines are offline verified; no monitoring cluster, das
 new table, live checker, or alert transport exists. See
 `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 
+## 18.38 Backup and restore preparation (Platform P7.13A)
+
+The backup unit uses PostgreSQL's exported repeatable-read snapshot to pair a PG 18 custom-format
+dump with the database-referenced private/Catalogue media inventory. A versioned SHA-256 manifest
+and completion marker are encrypted client-side into a restic S3 repository; successful creation is
+followed by full repository-data checking and retention. Restore is an explicit operator-only flow
+to separately named empty database/bucket targets, followed by schema/count/object reconciliation
+and application/worker/media smoke. The real repository must be off-host and independent of both
+the production VPS and primary object-storage account. Only a three-storage Garage simulation is
+active today. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
 
 - production provisioning and provider confirmation, domain registration/control, live DNS,
   production edge activation/certificate operations, live object-storage activation, Brevo email
-  activation/authentication/bounce handling, and backup provider;
+  activation/authentication/bounce handling, and independent backup-repository activation;
 - final public/commercial legal/privacy policy.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

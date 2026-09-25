@@ -1,0 +1,63 @@
+# P7.13 encrypted backup contract, NOT an activated production schedule.
+# Combine with the future production stack after off-host storage is provisioned.
+services:
+  backup:
+    profiles: [maintenance]
+    image: scale-model-collection-backup:p7.13
+    build:
+      context: .
+      dockerfile: infra/backup/Dockerfile
+    environment:
+      SMC_DB_HOST: ${SMC_DB_HOST:?Set private database host}
+      SMC_DB_PORT: ${SMC_DB_PORT:-5432}
+      SMC_DB_NAME: ${SMC_POSTGRES_DB:?Set production database name}
+      SMC_DB_USER: smc_migration
+      SMC_DB_MIGRATION_PASSWORD_FILE: /run/secrets/migration_password
+      SMC_S3_ENDPOINT_URL: ${SMC_S3_ENDPOINT_URL:?Set primary S3 endpoint}
+      SMC_S3_REGION: ${SMC_S3_REGION:?Set primary S3 region}
+      SMC_S3_BUCKET: ${SMC_S3_BUCKET:?Set primary S3 bucket}
+      SMC_S3_ACCESS_KEY_FILE: /run/secrets/backup_source_s3_access_key
+      SMC_S3_SECRET_KEY_FILE: /run/secrets/backup_source_s3_secret_key
+      SMC_BACKUP_REPOSITORY: ${SMC_BACKUP_REPOSITORY:?Set independent restic S3 repository}
+      SMC_BACKUP_PASSWORD_FILE: /run/secrets/backup_repository_password
+      SMC_BACKUP_S3_REGION: ${SMC_BACKUP_S3_REGION:?Set backup destination region}
+      SMC_BACKUP_S3_ACCESS_KEY_FILE: /run/secrets/backup_destination_s3_access_key
+      SMC_BACKUP_S3_SECRET_KEY_FILE: /run/secrets/backup_destination_s3_secret_key
+      SMC_BACKUP_WORK_ROOT: /work
+      SMC_BACKUP_LOCK_FILE: /state/backup.lock
+      SMC_BACKUP_STATUS_FILE: /state/latest.json
+      SMC_BACKUP_COMMAND_TIMEOUT_SECONDS: "14400"
+      SMC_APPLICATION_COMMIT: ${SMC_APPLICATION_COMMIT:?Set deployed commit}
+    secrets:
+      - migration_password
+      - backup_source_s3_access_key
+      - backup_source_s3_secret_key
+      - backup_repository_password
+      - backup_destination_s3_access_key
+      - backup_destination_s3_secret_key
+    volumes:
+      - backup-work:/work
+      - backup-state:/state
+    networks: [database, backup-egress]
+    restart: "no"
+
+secrets:
+  migration_password:
+    file: ${SMC_HOST_DB_MIGRATION_PASSWORD_FILE:?Set protected migration password file}
+  backup_source_s3_access_key:
+    file: ${SMC_HOST_BACKUP_SOURCE_S3_ACCESS_KEY_FILE:?Set protected source read key file}
+  backup_source_s3_secret_key:
+    file: ${SMC_HOST_BACKUP_SOURCE_S3_SECRET_KEY_FILE:?Set protected source read secret file}
+  backup_repository_password:
+    file: ${SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE:?Set protected repository password file}
+  backup_destination_s3_access_key:
+    file: ${SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE:?Set protected destination key file}
+  backup_destination_s3_secret_key:
+    file: ${SMC_HOST_BACKUP_DESTINATION_S3_SECRET_KEY_FILE:?Set protected destination secret file}
+
+volumes:
+  backup-work:
+  backup-state:
+
+networks:
+  backup-egress:

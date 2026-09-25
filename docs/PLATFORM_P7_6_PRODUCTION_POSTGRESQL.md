@@ -129,8 +129,11 @@ P7.14 owns deployment ordering and rollback automation.
 contains private user data: never commit, publish or place it in a public CI artifact. The offline
 smoke restores into a separate, disposable DB, checks Alembic head and synthetic data. This
 proves the mechanism, **not** the P7.13 production restore drill. The test deletes its dump and
-unique Compose volume when complete. P7.13 must add encrypted off-host scheduling, retention,
-failure alerts and recurring restore drills; a volume or same-host snapshot is not a backup.
+unique Compose volume when complete. P7.13A now supplies encrypted scheduling/retention tooling and
+an actual isolated database/media/application restore drill. Its separate Garage destination was
+only an off-host simulation: independent repository activation and recurring real drills remain
+required; a volume or same-host snapshot is not a backup. See
+`PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
 `infra/postgres/size.sql` reports only aggregate DB and top relation/index bytes. P7.2 measured
 the manual DB at 31,504,063 bytes (30.0 MiB) and budgeted 15 GB host disk for PostgreSQL/WAL/growth

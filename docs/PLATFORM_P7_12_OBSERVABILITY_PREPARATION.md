@@ -201,7 +201,8 @@ No backup, deploy controller, admin UI, dashboard, alert delivery, analytics, or
 6. Select a non-circular alert transport and add only its credential through P7.9.
 7. Run warning, critical, dedupe, escalation and recovery test alerts.
 8. Verify worker/DB/disk rules and provider errors reach the selected transport.
-9. Add backup freshness only after P7.13 implements a backup source of truth.
+9. Consume P7.13's protected `status` result and alert when the last fully verified backup exceeds
+   24 hours; also observe command/check failures and destination capacity after real activation.
 
 Blocked today: a public production origin, live provider errors, an active uptime checker, selected
 alert transport/credential, delivered alert and recovery proof, and sustained production resource

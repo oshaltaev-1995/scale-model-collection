@@ -171,10 +171,12 @@ This conflicts with uncomplicated permanent privacy deletion unless an all-versi
 retention policy are added. Neither regular user media nor temporary exports use Object Lock/WORM.
 No code relies on object versions. If versioning is later approved, P7.13/P7.16 must provide a
 tested all-versions/delete-marker purge and privacy retention policy first. Versioning OFF means
-no undelete protection; provider durability is **not** independent backup. P7.13 must protect
-irreplaceable originals, relevant Catalogue originals and PostgreSQL off-host, with retention,
-restore drill and RPO/RTO. Reproducible derivatives can be lower backup priority only when their
-source survives. Provider KMS server-side encryption is supported but has separate key/cost/restore
+no undelete protection; provider durability is **not** independent backup. P7.13A now includes
+irreplaceable originals, relevant Catalogue originals, current derivatives and PostgreSQL in an
+encrypted coherent set and proves isolated restore. Its Garage destination was explicitly only an
+off-host simulation; independent repository activation remains required. Reproducible derivatives
+can be lower backup priority only when their source survives. Provider KMS server-side encryption is
+supported but has separate key/cost/restore
 considerations; activation must explicitly choose and test it. Do not falsely claim encryption at
 rest is active now; HTTPS transport is mandatory in production.
 

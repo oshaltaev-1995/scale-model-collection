@@ -1,0 +1,259 @@
+name: scale-model-collection-backup-test
+
+x-garage: &garage
+  image: dxflrs/garage:v2.3.0
+  command: ["/garage", "server", "--single-node", "--default-bucket"]
+  healthcheck:
+    test: ["CMD", "/garage", "status"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+    start_period: 3s
+  networks: [backup-test]
+
+x-postgres: &postgres
+  image: postgres:18.6-alpine
+  environment:
+    POSTGRES_USER: smc_migration
+    POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+  secrets: [db_password]
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U smc_migration -d $${POSTGRES_DB}"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+    start_period: 3s
+  networks: [backup-test]
+
+x-app-environment: &app-environment
+  UV_OFFLINE: "1"
+  SMC_ENVIRONMENT: test
+  SMC_PUBLIC_APP_URL: http://127.0.0.1:18113
+  SMC_PUBLIC_APP_LOCALE_PATH_EN: /en
+  SMC_PUBLIC_APP_LOCALE_PATH_RU: /ru
+  SMC_SESSION_COOKIE_NAME: smc-p713-session
+  SMC_CSRF_SIGNING_SECRET: p713-test-only-csrf-secret
+  SMC_EMAIL_PROVIDER: file
+  SMC_EMAIL_FILE_DIR: /tmp/p713-mail
+  SMC_EMAIL_PAYLOAD_KEY: cDcxMy10ZXN0LW9ubHktMzItYnl0ZS1rZXkhISEhISE=
+  SMC_EMAIL_SENDER_ADDRESS: no-reply@p713.invalid
+  SMC_EMAIL_SENDER_NAME: OMA VERSTAS
+  SMC_S3_ENDPOINT_URL: http://restore-storage:3900
+  SMC_S3_PUBLIC_ENDPOINT_URL: http://restore-storage:3900
+  SMC_S3_REGION: garage
+  SMC_S3_BUCKET: p713-restore
+  SMC_S3_ACCESS_KEY: GKrestore1234567890abcdef123456789
+  SMC_S3_SECRET_KEY: "3333333333333333333333333333333333333333333333333333333333333333"
+  SMC_S3_MANAGE_BUCKET: "false"
+
+services:
+  source-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: smc_migration
+      POSTGRES_DB: smc_p713_source_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes: [source-db-data:/var/lib/postgresql]
+
+  restore-db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: smc_migration
+      POSTGRES_DB: smc_p713_restore_test
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes: [restore-db-data:/var/lib/postgresql]
+
+  source-storage:
+    <<: *garage
+    environment:
+      GARAGE_DEFAULT_ACCESS_KEY: GKsource1234567890abcdef1234567890a
+      GARAGE_DEFAULT_SECRET_KEY: "1111111111111111111111111111111111111111111111111111111111111111"
+      GARAGE_DEFAULT_BUCKET: p713-source
+    volumes:
+      - ./infra/backup/garage.toml:/etc/garage.toml:ro
+      - source-storage-data:/var/lib/garage
+
+  backup-storage:
+    <<: *garage
+    environment:
+      GARAGE_DEFAULT_ACCESS_KEY: GKbackup1234567890abcdef1234567890a
+      GARAGE_DEFAULT_SECRET_KEY: "2222222222222222222222222222222222222222222222222222222222222222"
+      GARAGE_DEFAULT_BUCKET: p713-backup
+    volumes:
+      - ./infra/backup/garage.toml:/etc/garage.toml:ro
+      - backup-storage-data:/var/lib/garage
+
+  restore-storage:
+    <<: *garage
+    environment:
+      GARAGE_DEFAULT_ACCESS_KEY: GKrestore1234567890abcdef123456789
+      GARAGE_DEFAULT_SECRET_KEY: "3333333333333333333333333333333333333333333333333333333333333333"
+      GARAGE_DEFAULT_BUCKET: p713-restore
+    volumes:
+      - ./infra/backup/garage.toml:/etc/garage.toml:ro
+      - restore-storage-data:/var/lib/garage
+
+  migrate-source:
+    profiles: [verify]
+    image: scale-model-collection-backend:backup-test
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    environment:
+      SMC_ENVIRONMENT: test
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@source-db:5432/smc_p713_source_test
+    command: ["uv", "run", "--no-sync", "alembic", "upgrade", "head"]
+    depends_on:
+      source-db: {condition: service_healthy}
+    networks: [backup-test]
+
+  fixture:
+    profiles: [verify]
+    image: scale-model-collection-backend:backup-test
+    environment:
+      <<: *app-environment
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@source-db:5432/smc_p713_source_test
+      SMC_S3_ENDPOINT_URL: http://source-storage:3900
+      SMC_S3_PUBLIC_ENDPOINT_URL: http://source-storage:3900
+      SMC_S3_BUCKET: p713-source
+      SMC_S3_ACCESS_KEY: GKsource1234567890abcdef1234567890a
+      SMC_S3_SECRET_KEY: "1111111111111111111111111111111111111111111111111111111111111111"
+    command: ["uv", "run", "--no-sync", "python", "scripts/p7_13_fixture.py", "seed"]
+    depends_on:
+      source-db: {condition: service_healthy}
+      source-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+  backup-tool:
+    profiles: [verify]
+    image: scale-model-collection-backup:test
+    build:
+      context: .
+      dockerfile: infra/backup/Dockerfile
+    environment:
+      SMC_DB_HOST: source-db
+      SMC_DB_NAME: smc_p713_source_test
+      SMC_DB_USER: smc_migration
+      SMC_DB_MIGRATION_PASSWORD_FILE: /run/secrets/db_password
+      SMC_S3_ENDPOINT_URL: http://source-storage:3900
+      SMC_S3_REGION: garage
+      SMC_S3_BUCKET: p713-source
+      SMC_S3_ACCESS_KEY_FILE: /run/secrets/source_access_key
+      SMC_S3_SECRET_KEY_FILE: /run/secrets/source_secret_key
+      SMC_BACKUP_REPOSITORY: s3:http://backup-storage:3900/p713-backup/restic
+      SMC_BACKUP_PASSWORD_FILE: /run/secrets/backup_password
+      SMC_BACKUP_S3_REGION: garage
+      SMC_BACKUP_S3_ACCESS_KEY_FILE: /run/secrets/backup_access_key
+      SMC_BACKUP_S3_SECRET_KEY_FILE: /run/secrets/backup_secret_key
+      SMC_BACKUP_WORK_ROOT: /work
+      SMC_BACKUP_LOCK_FILE: /state/backup.lock
+      SMC_BACKUP_STATUS_FILE: /state/latest.json
+      SMC_APPLICATION_COMMIT: ${SMC_APPLICATION_COMMIT:-offline-test-commit}
+      SMC_RESTORE_CONFIRM: RESTORE:smc_p713_restore_test:p713-restore
+      SMC_RESTORE_DB_HOST: restore-db
+      SMC_RESTORE_DB_NAME: smc_p713_restore_test
+      SMC_RESTORE_DB_USER: smc_migration
+      SMC_RESTORE_DB_PASSWORD_FILE: /run/secrets/db_password
+      SMC_RESTORE_S3_ENDPOINT_URL: http://restore-storage:3900
+      SMC_RESTORE_S3_REGION: garage
+      SMC_RESTORE_S3_BUCKET: p713-restore
+      SMC_RESTORE_S3_ACCESS_KEY_FILE: /run/secrets/restore_access_key
+      SMC_RESTORE_S3_SECRET_KEY_FILE: /run/secrets/restore_secret_key
+      SMC_EXPECTED_ALEMBIC_REVISION: "20261004_0041"
+    secrets:
+      - db_password
+      - source_access_key
+      - source_secret_key
+      - backup_password
+      - backup_access_key
+      - backup_secret_key
+      - restore_access_key
+      - restore_secret_key
+    volumes:
+      - backup-work:/work
+      - backup-state:/state
+    depends_on:
+      source-db: {condition: service_healthy}
+      source-storage: {condition: service_healthy}
+      backup-storage: {condition: service_healthy}
+      restore-db: {condition: service_healthy}
+      restore-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+  restore-backend:
+    profiles: [restore]
+    image: scale-model-collection-backend:backup-test
+    environment:
+      <<: *app-environment
+      SMC_PROCESS_ROLE: api
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@restore-db:5432/smc_p713_restore_test
+    command: ["uv", "run", "--no-sync", "uvicorn", "scale_model_collection.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=3)"]
+      interval: 2s
+      timeout: 4s
+      retries: 20
+    depends_on:
+      restore-db: {condition: service_healthy}
+      restore-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+  restore-worker:
+    profiles: [restore]
+    image: scale-model-collection-backend:backup-test
+    environment:
+      <<: *app-environment
+      SMC_PROCESS_ROLE: worker
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@restore-db:5432/smc_p713_restore_test
+      SMC_WORKER_ID: p713-restore-worker
+      SMC_WORKER_HEARTBEAT_SECONDS: 2
+      SMC_WORKER_STALE_SECONDS: 8
+    command: ["uv", "run", "--no-sync", "python", "-m", "scale_model_collection.worker"]
+    depends_on:
+      restore-db: {condition: service_healthy}
+      restore-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+  restore-smoke:
+    profiles: [verify]
+    image: scale-model-collection-backend:backup-test
+    environment:
+      <<: *app-environment
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@restore-db:5432/smc_p713_restore_test
+      SMC_P713_API_URL: http://restore-backend:8000
+    command: ["uv", "run", "--no-sync", "python", "scripts/p7_13_fixture.py", "smoke"]
+    depends_on:
+      restore-db: {condition: service_healthy}
+      restore-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+secrets:
+  db_password:
+    file: ${P713_DB_PASSWORD_FILE:?Set isolated DB password file}
+  source_access_key:
+    file: ${P713_SOURCE_ACCESS_KEY_FILE:?Set isolated source access file}
+  source_secret_key:
+    file: ${P713_SOURCE_SECRET_KEY_FILE:?Set isolated source secret file}
+  backup_password:
+    file: ${P713_BACKUP_PASSWORD_FILE:?Set disposable backup encryption password file}
+  backup_access_key:
+    file: ${P713_BACKUP_ACCESS_KEY_FILE:?Set isolated backup access file}
+  backup_secret_key:
+    file: ${P713_BACKUP_SECRET_KEY_FILE:?Set isolated backup secret file}
+  restore_access_key:
+    file: ${P713_RESTORE_ACCESS_KEY_FILE:?Set isolated restore access file}
+  restore_secret_key:
+    file: ${P713_RESTORE_SECRET_KEY_FILE:?Set isolated restore secret file}
+
+volumes:
+  source-db-data:
+  restore-db-data:
+  source-storage-data:
+  backup-storage-data:
+  restore-storage-data:
+  backup-work:
+  backup-state:
+
+networks:
+  backup-test:
+    driver: bridge

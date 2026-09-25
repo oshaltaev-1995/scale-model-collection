@@ -24,3 +24,5 @@ frontend/node_modules
 frontend/playwright-report
 frontend/test-results
 reference/private
+**/*.dump
+**/*.dump.partial

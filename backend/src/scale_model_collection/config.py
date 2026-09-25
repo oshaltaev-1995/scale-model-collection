@@ -91,6 +91,7 @@ class Settings(BaseSettings):
     db_pool_size: int | None = Field(default=None, ge=1, le=10)
     db_max_overflow: int | None = Field(default=None, ge=0, le=10)
     db_pool_timeout_seconds: int = Field(default=5, ge=1, le=30)
+    health_readiness_timeout_seconds: float = Field(default=2.0, ge=0.25, le=10)
     public_app_url: AnyHttpUrl = AnyHttpUrl("http://localhost:4200")
     public_app_locale_path_en: str | None = None
     public_app_locale_path_ru: str | None = None
@@ -141,6 +142,7 @@ class Settings(BaseSettings):
     worker_succeeded_retention_days: int = Field(default=30, ge=1, le=365)
     worker_dead_retention_days: int = Field(default=90, ge=7, le=730)
     worker_instance_retention_days: int = Field(default=7, ge=1, le=90)
+    worker_instance_file: str = "/tmp/smc-worker-instance-id"  # noqa: S108
 
     # Phase 4 provider-neutral private object storage and image pipeline.
     s3_endpoint_url: AnyHttpUrl | None = None

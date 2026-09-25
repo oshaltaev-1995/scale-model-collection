@@ -57,6 +57,7 @@ from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.request_id import RequestIdMiddleware
+from scale_model_collection.schema import supported_schema_revision
 from scale_model_collection.storage import ObjectStorage, build_object_storage
 
 
@@ -86,7 +87,7 @@ def create_app(
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         logger.info("application started")
         try:
-            if resolved_settings.storage_configured:
+            if resolved_settings.storage_configured and resolved_settings.s3_manage_bucket:
                 await resolved_storage.ensure_bucket(
                     allowed_origin=str(resolved_settings.public_app_url).rstrip("/")
                 )
@@ -105,6 +106,7 @@ def create_app(
     app.state.database = resolved_database
     app.state.storage = resolved_storage
     app.state.logger = logger
+    app.state.supported_schema_revision = supported_schema_revision()
     app.add_middleware(RequestIdMiddleware)
 
     @app.exception_handler(RequestValidationError)

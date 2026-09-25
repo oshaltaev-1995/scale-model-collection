@@ -39,6 +39,7 @@ frontend/test-results/
 *.dump
 *.dump.partial
 .local/
+.artifacts/
 
 # P3.6A experimental reference downloads, generated illustrations, and review bundles
 artifacts/catalogue-illustration-poc/

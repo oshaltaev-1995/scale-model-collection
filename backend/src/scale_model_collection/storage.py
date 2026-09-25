@@ -43,6 +43,8 @@ class ReadGrant:
 class ObjectStorage(Protocol):
     async def ensure_bucket(self, *, allowed_origin: str) -> None: ...
 
+    async def check_readiness(self, *, timeout_seconds: float) -> None: ...
+
     async def create_upload_grant(
         self, *, key: str, max_bytes: int, expires_seconds: int
     ) -> UploadGrant: ...
@@ -72,6 +74,10 @@ class UnavailableStorage:
         return StorageError("private object storage is not configured")
 
     async def ensure_bucket(self, *, allowed_origin: str) -> None:
+        raise self._unavailable()
+
+    async def check_readiness(self, *, timeout_seconds: float) -> None:
+        del timeout_seconds
         raise self._unavailable()
 
     async def create_upload_grant(
@@ -183,6 +189,12 @@ class S3ObjectStorage:
                 ]
             },
         )
+
+    async def check_readiness(self, *, timeout_seconds: float) -> None:
+        """Perform an exact, read-only bucket metadata request; never enumerate objects."""
+
+        async with asyncio.timeout(timeout_seconds):
+            await self._call("head_bucket", Bucket=self._bucket)
 
     async def create_upload_grant(
         self, *, key: str, max_bytes: int, expires_seconds: int

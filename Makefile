@@ -1,5 +1,6 @@
 AUTOMATION_COMPOSE = docker compose -f compose.automation.yaml
 HERMETIC_TEST_ENV = env -u SMC_PUBLIC_APP_LOCALE_PATH_EN -u SMC_PUBLIC_APP_LOCALE_PATH_RU -u SMC_SESSION_COOKIE_NAME -u SMC_CSRF_SIGNING_SECRET -u SMC_EMAIL_PROVIDER -u SMC_EMAIL_PAYLOAD_KEY -u SMC_EMAIL_SENDER_ADDRESS -u SMC_EMAIL_SENDER_NAME -u SMC_EMAIL_SMTP_HOST -u SMC_EMAIL_SMTP_PORT -u SMC_EMAIL_SMTP_TIMEOUT_SECONDS -u SMC_S3_MANAGE_BUCKET
+BACKEND_TEST_REPO_MOUNTS = -v ./scripts:/scripts:ro -v ./infra:/infra:ro
 VISUAL_ENV = SMC_AUTOMATION_POSTGRES_DB=smc_visual_test SMC_AUTOMATION_S3_BUCKET=smc-visual-private-media-test SMC_AUTOMATION_POSTGRES_PORT=55433 SMC_AUTOMATION_GARAGE_PORT=23900 SMC_AUTOMATION_BACKEND_PORT=28100 SMC_AUTOMATION_MAILPIT_SMTP_PORT=21025 SMC_AUTOMATION_MAILPIT_UI_PORT=28025 SMC_AUTOMATION_PUBLIC_APP_URL=http://127.0.0.1:24300
 VISUAL_COMPOSE = $(VISUAL_ENV) docker compose -p scale-model-collection-visual -f compose.automation.yaml
 
@@ -67,14 +68,14 @@ automation-reset:
 
 backend-test: automation-migrate
 	$(AUTOMATION_COMPOSE) stop backend worker
-	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
+	$(AUTOMATION_COMPOSE) run --rm $(BACKEND_TEST_REPO_MOUNTS) -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
 
 backend-check: automation-migrate
 	$(AUTOMATION_COMPOSE) run --rm backend uv run ruff format --check .
 	$(AUTOMATION_COMPOSE) run --rm backend uv run ruff check .
 	$(AUTOMATION_COMPOSE) run --rm backend uv run mypy
 	$(AUTOMATION_COMPOSE) stop backend worker
-	$(AUTOMATION_COMPOSE) run --rm -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
+	$(AUTOMATION_COMPOSE) run --rm $(BACKEND_TEST_REPO_MOUNTS) -e SMC_RUN_DATABASE_TESTS=1 -e SMC_RUN_S3_TESTS=1 -e SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900 backend $(HERMETIC_TEST_ENV) uv run pytest
 
 mail-test: automation-migrate
 	$(AUTOMATION_COMPOSE) stop backend worker

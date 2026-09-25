@@ -53,8 +53,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff format --check .
       - run: uv run ruff check .
-      - run: uv run ruff format --check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/check_secret_hygiene.py
-      - run: uv run ruff check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/check_secret_hygiene.py
+      - run: uv run ruff format --check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/check_secret_hygiene.py
+      - run: uv run ruff check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/check_secret_hygiene.py
       - run: uv run mypy
       - run: uv run alembic current
       - run: uv run alembic upgrade head
@@ -98,3 +98,5 @@ jobs:
         run: python3 scripts/p7_6_postgres_smoke.py
       - name: Offline production secrets contract
         run: python3 scripts/p7_9_secrets_smoke.py
+      - name: Offline health/readiness contract
+        run: python3 scripts/p7_11_health_smoke.py

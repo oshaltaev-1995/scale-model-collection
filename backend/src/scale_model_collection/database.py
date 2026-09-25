@@ -1,5 +1,6 @@
 """SQLAlchemy and PostgreSQL foundation."""
 
+import asyncio
 from collections.abc import AsyncIterator
 from typing import Protocol
 
@@ -20,6 +21,8 @@ class Base(DeclarativeBase):
 
 class DatabaseHealth(Protocol):
     """Small application lifecycle/health boundary used by the FastAPI shell."""
+
+    async def check_readiness(self, *, expected_revision: str, timeout_seconds: float) -> None: ...
 
     async def check_connection(self) -> None: ...
 
@@ -51,8 +54,22 @@ class Database:
             expire_on_commit=False,
         )
 
+    async def check_readiness(self, *, expected_revision: str, timeout_seconds: float) -> None:
+        """Bound pool acquisition, query, schema check, and connection cleanup."""
+
+        async with asyncio.timeout(timeout_seconds):
+            async with self.engine.connect() as connection:
+                await connection.execute(text("SELECT 1"))
+                revisions = list(
+                    (await connection.execute(text("SELECT version_num FROM alembic_version")))
+                    .scalars()
+                    .all()
+                )
+                if revisions != [expected_revision]:
+                    raise SchemaNotReadyError("database schema is not supported")
+
     async def check_connection(self) -> None:
-        """Verify that PostgreSQL accepts a simple query."""
+        """Preserve the provider-neutral PostgreSQL connectivity probe used by P7.6 tooling."""
 
         async with self.engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
@@ -61,6 +78,10 @@ class Database:
         """Release pooled database resources."""
 
         await self.engine.dispose()
+
+
+class SchemaNotReadyError(RuntimeError):
+    """The runtime database is reachable but not at the supported application revision."""
 
 
 async def database_session(request: Request) -> AsyncIterator[AsyncSession]:

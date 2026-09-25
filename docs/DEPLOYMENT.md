@@ -243,7 +243,12 @@ Rollback must distinguish application rollback from non-reversible schema/data r
 
 ## 12. Health, Logging, and Monitoring
 
-- Liveness proves a process can respond; readiness proves required dependencies/configuration are usable.
+- `/health/live` proves only that FastAPI responds. `/health/ready` uses the runtime pool and exact
+  supported schema under a two-second total deadline. Both return minimal uncached JSON.
+- Worker accepting availability is separate and consumes P7.10 database-time heartbeat state;
+  each worker container checks its own process identity rather than another replica.
+- `python -m scale_model_collection.health_ops --strict` is an explicit operator fan-out check;
+  routine public readiness does not contact S3 or email. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 - Worker heartbeat and queue age/dead-job counts are monitored separately.
 - Structured logs include timestamp, service, severity, request/job correlation, route/job kind, and safe error summary.
 - Alerts cover application error rate, latency, resource saturation, database availability/storage, queue age/dead jobs, backup failure/staleness, object-storage/email failures, TLS expiry, and disk pressure.

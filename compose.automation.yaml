@@ -1,6 +1,7 @@
 name: scale-model-collection-automation
 
 x-backend-environment: &backend-environment
+  UV_OFFLINE: "1"
   SMC_ENVIRONMENT: test
   SMC_DATABASE_URL: postgresql+psycopg://smc_test:test-only-password@postgres:5432/${SMC_AUTOMATION_POSTGRES_DB:-smc_automation_test}
   SMC_PUBLIC_APP_URL: ${SMC_AUTOMATION_PUBLIC_APP_URL:-http://127.0.0.1:14300}
@@ -111,7 +112,7 @@ services:
         - CMD
         - python
         - -c
-        - "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=2)"
+        - "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=3)"
       interval: 3s
       timeout: 5s
       retries: 20
@@ -130,6 +131,12 @@ services:
     command: ["uv", "run", "python", "-m", "scale_model_collection.worker"]
     init: true
     stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-m", "scale_model_collection.worker_ops", "health"]
+      interval: 3s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       backend:
         condition: service_healthy

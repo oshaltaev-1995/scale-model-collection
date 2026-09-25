@@ -1107,6 +1107,7 @@ async def test_real_s3_presigned_post_head_get_and_delete_contract(
         s3_manage_bucket=True,
     )
     storage = S3ObjectStorage(settings)
+    await storage.check_readiness(timeout_seconds=2)
     await storage.ensure_bucket(allowed_origin=ORIGIN)
     cors = await storage._call("get_bucket_cors", Bucket=bucket)  # noqa: SLF001
     assert cors["CORSRules"] == [

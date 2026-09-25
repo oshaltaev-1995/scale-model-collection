@@ -17,6 +17,11 @@ class StubDatabase:
         self.failure = failure
         self.disposed = False
 
+    async def check_readiness(self, *, expected_revision: str, timeout_seconds: float) -> None:
+        del expected_revision, timeout_seconds
+        if self.failure is not None:
+            raise self.failure
+
     async def check_connection(self) -> None:
         if self.failure is not None:
             raise self.failure

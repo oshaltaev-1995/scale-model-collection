@@ -30,7 +30,7 @@ from scale_model_collection.jobs import (
 )
 from scale_model_collection.models import BackgroundJob, JobStatus, WorkerInstance, WorkerState
 from scale_model_collection.security import encrypt_job_payload, utcnow
-from scale_model_collection.worker_ops import failed_jobs, queue_status
+from scale_model_collection.worker_ops import failed_jobs, queue_status, worker_availability
 
 
 class RecordingEmailService:
@@ -326,6 +326,68 @@ async def test_worker_heartbeat_status_and_graceful_drain(
     assert heartbeat is not None and heartbeat.state == WorkerState.STOPPED
     assert heartbeat.stopped_at is not None
     assert remaining == 1
+
+
+@pytest.mark.integration
+async def test_worker_availability_distinguishes_aggregate_and_instance_state(
+    worker_context: tuple[Database, Settings],
+) -> None:
+    database, settings = worker_context
+    none = await worker_availability(database.sessions, stale_seconds=settings.worker_stale_seconds)
+    stale_at = utcnow() - timedelta(seconds=settings.worker_stale_seconds + 1)
+    async with database.sessions.begin() as session:
+        session.add_all(
+            [
+                WorkerInstance(
+                    worker_id="stale-a",
+                    state=WorkerState.RUNNING,
+                    started_at=stale_at,
+                    last_heartbeat_at=stale_at,
+                ),
+                WorkerInstance(
+                    worker_id="fresh-b",
+                    state=WorkerState.RUNNING,
+                    started_at=utcnow(),
+                    last_heartbeat_at=utcnow(),
+                ),
+                WorkerInstance(
+                    worker_id="stopped-d",
+                    state=WorkerState.STOPPED,
+                    started_at=utcnow(),
+                    last_heartbeat_at=utcnow(),
+                    stopped_at=utcnow(),
+                ),
+                WorkerInstance(
+                    worker_id="draining-c",
+                    state=WorkerState.DRAINING,
+                    started_at=utcnow(),
+                    last_heartbeat_at=utcnow(),
+                ),
+            ]
+        )
+
+    aggregate = await worker_availability(
+        database.sessions, stale_seconds=settings.worker_stale_seconds
+    )
+    stale = await worker_availability(
+        database.sessions, stale_seconds=settings.worker_stale_seconds, worker_id="stale-a"
+    )
+    draining = await worker_availability(
+        database.sessions, stale_seconds=settings.worker_stale_seconds, worker_id="draining-c"
+    )
+    replacement = await worker_availability(
+        database.sessions, stale_seconds=settings.worker_stale_seconds, worker_id="fresh-b"
+    )
+    stopped = await worker_availability(
+        database.sessions, stale_seconds=settings.worker_stale_seconds, worker_id="stopped-d"
+    )
+
+    assert none == {"scope": "aggregate", "status": "unavailable"}
+    assert aggregate == {"scope": "aggregate", "status": "available"}
+    assert stale == {"scope": "instance", "status": "unavailable"}
+    assert draining == {"scope": "instance", "status": "unavailable"}
+    assert replacement == {"scope": "instance", "status": "available"}
+    assert stopped == {"scope": "instance", "status": "unavailable"}
 
 
 @pytest.mark.integration

@@ -348,6 +348,10 @@ class BrevoEmailService:
         if domain is None:
             raise PermanentEmailError("sender domain is not configured")
         response = await self._request(client, "GET", f"/senders/domains/{domain}")
+        self._require_verified_sender(response)
+
+    @staticmethod
+    def _require_verified_sender(response: httpx.Response) -> None:
         try:
             state = response.json()
         except ValueError as exc:
@@ -356,6 +360,18 @@ class BrevoEmailService:
             state.get("verified") is True and state.get("authenticated") is True
         ):
             raise PermanentEmailError("sender domain is not verified and authenticated")
+
+    async def check_readiness(self) -> None:
+        """Read provider sender state without sending a message."""
+
+        domain = self.settings.email_sending_domain
+        if domain is None:
+            raise PermanentEmailError("sender domain is not configured")
+        async with httpx.AsyncClient(
+            timeout=5, transport=self.transport, follow_redirects=False
+        ) as client:
+            response = await self._request(client, "GET", f"/senders/domains/{domain}")
+            self._require_verified_sender(response)
 
     async def _send(
         self, rendered: RenderedEmail, command: EmailCommand | NotificationEmailCommand

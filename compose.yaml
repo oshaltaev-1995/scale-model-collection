@@ -110,7 +110,7 @@ services:
         - CMD
         - python
         - -c
-        - "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=2)"
+        - "from urllib.request import urlopen; urlopen('http://localhost:8000/health/ready', timeout=3)"
       interval: 5s
       timeout: 3s
       retries: 10
@@ -169,6 +169,12 @@ services:
       SMC_EXPORT_MAX_ORIGINAL_BYTES: ${SMC_EXPORT_MAX_ORIGINAL_BYTES:-5368709120}
     command: ["uv", "run", "python", "-m", "scale_model_collection.worker"]
     init: true
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-m", "scale_model_collection.worker_ops", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
     stop_grace_period: 70s
     volumes:
       - ./backend:/app

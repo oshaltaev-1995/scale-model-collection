@@ -1010,6 +1010,15 @@ worker drains on SIGTERM/SIGINT within the Compose grace, while hard crashes bec
 are reclaimed after lease expiry. Read-only CLI output is redacted. No broker, public endpoint, UI,
 or monitoring system was introduced. See `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
 
+## 18.36 Health and readiness (Platform P7.11)
+
+`/health/live` is dependency-free process liveness. `/health/ready` uses the normal runtime pool
+under one two-second deadline and requires both a trivial query and the Alembic-supported schema
+head; it never migrates or repairs. Worker availability remains a separate P7.10 database-time
+heartbeat signal, with aggregate accepting-worker and exact-process container checks. S3 and email
+are opt-in operator diagnostics rather than core API readiness. Public responses are minimal,
+uncached and topology-free. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

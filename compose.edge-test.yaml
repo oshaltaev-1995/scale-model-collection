@@ -6,6 +6,8 @@ services:
     build:
       context: .
       dockerfile: infra/docker/backend.Dockerfile
+    environment:
+      UV_OFFLINE: "1"
     command:
       - uv
       - run

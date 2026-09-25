@@ -169,6 +169,20 @@ async def test_brevo_never_sends_when_sender_domain_is_not_verified() -> None:
 
 
 @pytest.mark.asyncio
+async def test_brevo_health_check_is_read_only_and_requires_verified_domain() -> None:
+    def unexpected_send(_request: httpx.Request) -> httpx.Response:
+        raise AssertionError("health check attempted to send email")
+
+    await BrevoEmailService(
+        _production_settings(), transport=_transport(unexpected_send)
+    ).check_readiness()
+    with pytest.raises(PermanentEmailError, match="not verified"):
+        await BrevoEmailService(
+            _production_settings(), transport=_transport(unexpected_send, verified=False)
+        ).check_readiness()
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("status", [400, 401, 403, 422])
 async def test_brevo_permanent_rejection_does_not_retry(status: int) -> None:
     service = BrevoEmailService(

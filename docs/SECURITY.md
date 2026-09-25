@@ -336,6 +336,14 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
 
 ## 13. Secrets, Logging, and Audit
 
+- Public liveness/readiness responses are fixed minimal JSON with `Cache-Control: no-store`; they
+  disclose no database/schema revision, provider, endpoint, worker identity/count, exception,
+  secret path, or build metadata. They accept no caller-supplied diagnostic target.
+- Readiness uses only the runtime database credential and is read-only. Brevo stays worker-only;
+  optional storage/email diagnostics run in the appropriately credentialed operator context and
+  never send mail, enumerate objects, or expose provider output. See
+  `PLATFORM_P7_11_HEALTH_READINESS.md`.
+
 - Deployed secrets come from owner-only host files through service-specific read-only Compose
   mounts and `SMC_*_FILE`; direct values are rejected in staging/production. Neither source control,
   image/build arguments, ordinary container environment nor frontend bundles carry their values.

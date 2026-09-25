@@ -64,6 +64,7 @@ def main() -> None:
         environment = os.environ.copy()
         environment.update(
             {
+                "UV_OFFLINE": "1",
                 "SMC_HOST_DB_ADMIN_PASSWORD_FILE": str(secret_root / "postgres_admin_password"),
                 "SMC_HOST_DB_RUNTIME_PASSWORD_FILE": str(secret_root / "runtime_password"),
                 "SMC_HOST_DB_MIGRATION_PASSWORD_FILE": str(secret_root / "migration_password"),
@@ -149,6 +150,8 @@ def main() -> None:
                     "run",
                     "--rm",
                     "--no-deps",
+                    "-e",
+                    "UV_OFFLINE=1",
                     service,
                     "uv",
                     "run",
@@ -166,7 +169,16 @@ def main() -> None:
                 ):
                     raise RuntimeError(f"invalid {service} configuration summary")
             _run(*compose, "up", "-d", "--wait", "postgres", env=environment)
-            _run(*compose, "run", "--rm", "--no-deps", "migration", env=environment)
+            _run(
+                *compose,
+                "run",
+                "--rm",
+                "--no-deps",
+                "-e",
+                "UV_OFFLINE=1",
+                "migration",
+                env=environment,
+            )
             db_probe = (
                 "import asyncio; from scale_model_collection.config import Settings; "
                 "from scale_model_collection.database import Database; "
@@ -178,6 +190,8 @@ def main() -> None:
                 "run",
                 "--rm",
                 "--no-deps",
+                "-e",
+                "UV_OFFLINE=1",
                 "backend",
                 "uv",
                 "run",

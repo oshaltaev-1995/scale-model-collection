@@ -390,8 +390,8 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next local execution package:** P7.11 — Health and readiness. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9–P7.10 are closed, while P7.8 remains
+**Next local execution package:** P7.12 — Observability. Platform Phases 4, 5 and 6 are
+closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9–P7.11 are closed, while P7.8 remains
 implementation-ready but externally blocked pending live domain/provider activation.
 
 ## Goal
@@ -1214,9 +1214,9 @@ unchanged, and no Phase 7 production work was started. See
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
-and P7.7 — Production object storage are closed; P7.9 — Secrets and P7.10 — Worker reliability are
-closed. P7.8 — Transactional email has offline implementation ready but remains externally blocked.
-P7.11 — Health and readiness is the next local execution package and is not started.
+and P7.7 — Production object storage are closed; P7.9 — Secrets, P7.10 — Worker reliability, and
+P7.11 — Health and readiness are closed. P7.8 — Transactional email has offline implementation
+ready but remains externally blocked. P7.12 — Observability is the next local execution package.
 
 ## Goal
 
@@ -1436,7 +1436,7 @@ but no real Brevo key has been installed. See
 ## P7.9 — Secrets
 
 Status: **CLOSED**. P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.10 is **CLOSED** and P7.11 is **NEXT / NOT STARTED**.
+P7.10 and P7.11 are **CLOSED** and P7.12 is **NEXT / NOT STARTED**.
 
 Move all production secrets out of repository and local defaults.
 
@@ -1461,7 +1461,7 @@ adapters without creating real secrets or provisioning a service. See
 ## P7.10 — Worker reliability
 
 Status: **CLOSED**. P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.11 is **NEXT / NOT STARTED**.
+P7.11 is **CLOSED** and P7.12 is **NEXT / NOT STARTED**.
 
 Validate:
 
@@ -1485,6 +1485,9 @@ heartbeat table and terminal lookup index. See `PLATFORM_P7_10_WORKER_RELIABILIT
 
 ## P7.11 — Health and readiness
 
+Status: **CLOSED**. P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
+P7.12 is **NEXT / NOT STARTED**.
+
 Production endpoints should distinguish:
 
 - process alive;
@@ -1493,6 +1496,13 @@ Production endpoints should distinguish:
 - worker state where appropriate.
 
 Do not leak secrets or internal topology.
+
+P7.11 preserves the minimal `/health/live` and `/health/ready` surface, makes readiness a bounded
+runtime-pool and exact-Alembic-head check, and reuses P7.10 database-time heartbeats for separate
+aggregate and per-process worker availability. Read-only opt-in storage/email diagnostics remain
+outside public API readiness and report inactive providers honestly. Real disposable PostgreSQL,
+worker and HTTPS-edge failure/recovery tests verify the contract without a migration or external
+activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
 ## P7.12 — Observability
 

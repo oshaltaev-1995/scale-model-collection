@@ -5,6 +5,7 @@ import asyncio
 import json
 import sys
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import func, select
@@ -14,6 +15,31 @@ from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.jobs import database_now
 from scale_model_collection.models import BackgroundJob, JobStatus, WorkerInstance, WorkerState
+
+
+async def worker_availability(
+    sessions: async_sessionmaker[AsyncSession],
+    *,
+    stale_seconds: int,
+    worker_id: str | None = None,
+) -> dict[str, object]:
+    """Report accepting-worker availability using the P7.10 database clock contract."""
+
+    async with sessions() as session:
+        now = await database_now(session)
+        statement = select(WorkerInstance)
+        if worker_id is not None:
+            statement = statement.where(WorkerInstance.worker_id == worker_id)
+        workers = (await session.execute(statement)).scalars().all()
+    stale_before = now - timedelta(seconds=stale_seconds)
+    accepting = sum(
+        worker.state == WorkerState.RUNNING and worker.last_heartbeat_at >= stale_before
+        for worker in workers
+    )
+    return {
+        "scope": "instance" if worker_id is not None else "aggregate",
+        "status": "available" if accepting else "unavailable",
+    }
 
 
 async def queue_status(
@@ -147,6 +173,24 @@ async def _run(args: argparse.Namespace) -> dict[str, Any] | list[dict[str, obje
             return await queue_status(
                 database.sessions, stale_seconds=settings.worker_stale_seconds
             )
+        if args.command in {"availability", "health"}:
+            worker_id = None
+            if args.command == "health":
+                try:
+                    worker_id = (
+                        await asyncio.to_thread(
+                            Path(args.instance_file).read_text, encoding="utf-8"
+                        )
+                    ).rstrip("\n")
+                except OSError:
+                    return {"scope": "instance", "status": "unavailable"}
+                if not worker_id:
+                    return {"scope": "instance", "status": "unavailable"}
+            return await worker_availability(
+                database.sessions,
+                stale_seconds=settings.worker_stale_seconds,
+                worker_id=worker_id,
+            )
         return await failed_jobs(database.sessions, limit=args.limit)
     finally:
         await database.dispose()
@@ -156,15 +200,26 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="OMA VERSTAS worker operations")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("status", help="show queue and worker heartbeat summary")
+    subparsers.add_parser("availability", help="check aggregate accepting-worker availability")
+    health = subparsers.add_parser("health", help="check this worker process heartbeat")
+    health.add_argument("--instance-file", default=None)
     failed = subparsers.add_parser("failed", help="show bounded dead-job metadata")
     failed.add_argument("--limit", type=int, default=20, choices=range(1, 101))
     args = parser.parse_args(argv)
+    if args.command == "health" and args.instance_file is None:
+        args.instance_file = Settings().worker_instance_file
     try:
         result = asyncio.run(_run(args))
     except Exception:
         print("worker operations failed: database unavailable", file=sys.stderr)
         raise SystemExit(1) from None
     print(json.dumps(result, indent=2, sort_keys=True))
+    if (
+        args.command in {"availability", "health"}
+        and isinstance(result, dict)
+        and result["status"] != "available"
+    ):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -374,9 +374,11 @@ name; manual development data is not a target.
 
 P7.14's isolated drill supplies clean first deployment, actual `0040 -> 0041` migration,
 transactional migration failure, readiness/edge/worker failures, and recovery. P7.13 supplies the
-encrypted coherent DB/media disaster restore, corruption/wrong-key detection, derivative
-regeneration, exact-original restore, and reconciliation. Focused P7.10 integration supplies real
-SIGTERM/hard-kill, expired-lease reclaim and replacement-heartbeat evidence.
+encrypted coherent DB/media disaster restore, corruption/wrong-key detection, exact-original and
+derivative restore, and reconciliation. The existing media-worker integration proves deterministic
+derivative creation and idempotent recovery after a partial derivative write. Focused P7.10
+integration supplies real SIGTERM/hard-kill, expired-lease reclaim and replacement-heartbeat
+evidence.
 
 The combined result is named **OFFLINE PRODUCTION-LIKE ROLLBACK REHEARSAL PASSED**. It is not a
 production-host rehearsal and fixture timings are not production RTO guarantees. P7.13's planning
@@ -422,6 +424,16 @@ current restricted files and are never embedded in images, argv, records, or rol
 Production configuration rejects local/test DB, Garage, Mailpit/file SMTP, HTTP/localhost identity,
 debug mode, placeholder secrets, and wrong environment identity.
 
+The 2026-09-25 point-in-time Docker Scout check successfully indexed commit-labelled local images
+but did **not** clear them for production: the backend reported 0 Critical / 5 High findings and the
+edge reported 0 Critical / 2 High findings. Several are newly published 2026 base-image advisories,
+including upstream packages without a fixed version; one edge package has a fixed version. These
+are release blockers, not a P7.16 regression claim or a reason to bypass the gate. Before any real
+cutover, rebuild the exact intended digests from refreshed pinned bases/dependencies, run the
+approved scanner again, review any remaining findings, and require the zero-open-Critical/High
+policy (or an explicit later security decision) to pass. The offline rehearsal images are not
+production release candidates.
+
 ## 17. Rehearsal scenarios and evidence
 
 | Scenario | Offline evidence |
@@ -435,7 +447,7 @@ debug mode, placeholder secrets, and wrong environment identity.
 | G destructive decision | Unit-reviewed destructive fixture selects restore, no blind downgrade |
 | H worker failure | Stopped/stale worker blocks candidate; previous worker recovers |
 | I edge failure | Invalid candidate edge fails; prior edge/backend remain healthy |
-| J media incident | P7.13 derivative regeneration and retained-original restore |
+| J media incident | Media-worker derivative retry/regeneration plus P7.13 retained-original restore |
 | K worker crash/lease | P7.10 real process kill and expired-lease replacement |
 | L disaster recovery | Encrypted DB/media restore to empty replacement plus app/worker smoke |
 
@@ -453,7 +465,8 @@ Not executed in P7.18A:
 5. Brevo account/domain/SPF/DKIM/DMARC/key/sender/webhook and live send;
 6. independent off-host repository, timer, escrow, and real restore proof;
 7. external uptime checker and alert transport/delivery drill;
-8. published digest-pinned images and exact image security scan;
+8. published digest-pinned images and a passing exact-image security scan (the 2026-09-25 local
+   candidates remain blocked by High findings);
 9. first-deploy procedure against the real host;
 10. P7.17 production smoke;
 11. rollback rehearsal against the deployed environment;

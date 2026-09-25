@@ -48,7 +48,7 @@ The official PostgreSQL container changes from root to `postgres`. Its [secret e
 | Backup source S3 read key pair | CURRENT_REQUIRED at P7.13 activation; absent until then | backup process only | Provider-issued read scope; independent of application write/delete key. |
 | Backup destination S3 key pair | CURRENT_REQUIRED at P7.13 activation; absent until then | backup/restore process only | Provider-issued repository-prefix scope in an independent failure domain. |
 | Monitoring tokens | FUTURE_P7_REQUIRED only if P7.12 selects a credentialed sink | selected observer only | No invented Grafana/Prometheus token. |
-| Admin recovery credential | FUTURE_P7_REQUIRED only if P7.15 designs one | narrow operator path only | No generic admin secret now. |
+| Admin recovery credential | NOT_A_SECRET / none added by P7.15 | host-only recovery CLI | P7.15 uses named OS/SSH operator access plus the existing runtime DB secret; production strong access/MFA activation remains required. |
 | Public URL, DB host/name, S3 endpoint/region/bucket, sender address/domain | NOT_A_SECRET | relevant process | Nonsecret configuration, though still environment-specific; no credential in these fields. |
 | Direct deployed `SMC_DATABASE_URL`, `SMC_CSRF_SIGNING_SECRET`, `SMC_EMAIL_PAYLOAD_KEY`, `SMC_S3_ACCESS_KEY`, `SMC_S3_SECRET_KEY`, `SMC_EMAIL_API_KEY` | REMOVE/REPLACE for staging/production | none | Rejected by deployed validation; local/test direct fixtures remain deliberately allowed. |
 

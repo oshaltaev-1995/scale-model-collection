@@ -1050,6 +1050,18 @@ and database restore are distinct decisions, and no downgrade is automatic. Stri
 admission remains blocked until P7.13 independent off-host protection is active. See
 `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
 
+## 18.40 Admin recovery (Platform P7.15)
+
+Exceptional recovery is a host-only, purpose-built Python CLI, not a public route or generic admin
+surface. Exact User/job/restriction identifiers, bounded operator attribution/reason, dry-run and
+deterministic confirmation gate the supported session, verification/reset, dead-email,
+posting-restriction and reviewer/moderator repairs. Normal auth token issuance, P6 moderation and
+P7.10 fencing remain authoritative. Every mutation and its safe old/new summary share one database
+transaction with the existing append-only `AuditEvent`; dead jobs remain as evidence and a fresh
+bounded job is linked by audit. No new schema or application secret is required. Host access is the
+offline boundary; strong named operator access/MFA must be activated before external alpha. See
+`PLATFORM_P7_15_ADMIN_RECOVERY.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

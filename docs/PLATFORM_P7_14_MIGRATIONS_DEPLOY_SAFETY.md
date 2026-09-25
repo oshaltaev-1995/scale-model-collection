@@ -240,7 +240,9 @@ shell fragment is accepted. Images and releases contain no `.env.production`, ba
 provider key, TLS key or DB password.
 
 P7.8 and P7.12 remain external-activation pending. P7.13 remains off-host-activation pending.
-P7.15 admin recovery, P7.17 production smoke and P7.18 final deploy/rollback were not started.
+P7.15 now supplies a separate host-only audited recovery CLI; it does not run inside deploy
+preflight or bypass the migration state machine. P7.17 production smoke and P7.18 final
+deploy/rollback were not started by P7.14.
 No production host, provider, domain, DNS, secret, database, bucket, certificate or email service
 was created or changed. No Alembic migration was added; the head remains `20261004_0041`.
 

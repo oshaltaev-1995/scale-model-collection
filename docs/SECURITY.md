@@ -1015,6 +1015,19 @@ revision, phase and safe result category and exclude secrets, private data and p
 No shell `eval`, arbitrary migration path, automatic stamp/downgrade, or production activation was
 introduced. See `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
 
+## 17.33 Admin-recovery security boundary (Platform P7.15)
+
+Recovery is available only as a trusted-host CLI using the P7.9 runtime database secret. There is
+no `/admin`, arbitrary SQL/field mutation, password setter/reveal, token reveal, impersonation,
+email replacement, broad role or payload replay. Exact targets, row locks, bounded operator/reason,
+dry-run and `RECOVER:<uuid>:<action>` confirmation fail closed. Each mutation and allowlisted
+`AuditEvent` commit atomically; outputs/logs omit tokens, payloads, lease tokens, provider errors and
+private content. Running jobs—including expired leases—remain under P7.10 reclaim/fencing; only
+dead eligible email intent is reconstructed into a new bounded job while preserving dead evidence.
+The operator label is attribution, not authentication. Production named access plus strong second
+factor remains mandatory before external alpha and is not claimed active. See
+`PLATFORM_P7_15_ADMIN_RECOVERY.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

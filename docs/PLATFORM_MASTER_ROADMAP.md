@@ -1216,9 +1216,10 @@ unchanged, and no Phase 7 production work was started. See
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
 and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.11 — Health and
-readiness, plus P7.14 — Migrations and deploy safety, are closed. P7.8 — Transactional email and
+readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
+P7.8 — Transactional email and
 P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
-independent off-host activation. P7.15 — Admin recovery is the next local execution package.
+independent off-host activation. P7.16 — Security hardening is the next local execution package.
 
 ## Goal
 
@@ -1588,6 +1589,9 @@ P7.13's independent off-host protection is active; no production deploy occurred
 
 ## P7.15 — Admin recovery
 
+Status: **CLOSED**. P7.16 is **NEXT / NOT STARTED**. Production operator MFA/strong-access
+activation remains required before external alpha.
+
 Provide narrow audited operational tools for:
 
 - account recovery;
@@ -1599,7 +1603,16 @@ Require strong authentication/MFA before external alpha where planned.
 
 Do not build a generic database admin interface.
 
+P7.15 adds a host-only, purpose-built CLI for exact account inspection, session revocation, normal
+verification/reset issuance, safe dead-email job reconstruction, posting-restriction revoke and
+independent reviewer/moderator role repair. Every mutation is confirmed, dry-runnable,
+transactional and recorded in the existing append-only audit model. No public admin route,
+password/token reveal, generic database editor or migration was added. See
+`PLATFORM_P7_15_ADMIN_RECOVERY.md`.
+
 ## P7.16 — Security hardening
+
+Status: **NEXT / NOT STARTED**.
 
 Perform focused security review:
 

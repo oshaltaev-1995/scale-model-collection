@@ -323,6 +323,16 @@ Before external beta, documented narrow operations must support:
 
 Important operations are audited. Admin MFA is mandatory. A broad dashboard and normal direct production-database editing are not required or accepted operational dependencies.
 
+P7.15 implements the bounded subset currently justified through
+`python -m scale_model_collection.admin_recovery`: exact account/job inspection, session revoke,
+normal verification/reset issuance, dead-email recovery, active restriction revoke and independent
+reviewer/moderator role repair. Use the runtime DB secret only; inspect and `--dry-run` first, record
+a bounded incident reason/operator label, then use exact `RECOVER:<target-uuid>:<action>`
+confirmation. Exit codes are 0 success/eligible, 1 refused, 2 target/state/confirmation error and 3
+system/configuration failure. No provider email is sent synchronously. See
+`PLATFORM_P7_15_ADMIN_RECOVERY.md` for commands and activation procedure. Production use remains
+blocked until named host access and MFA/strong second factor are activated before external alpha.
+
 ## 16. Provider and Domain Independence
 
 Application persistence uses provider-neutral internal keys and adapters for object storage and email. URLs, sending domains, and provider IDs are configuration, not personal-item domain fields. Final provider selection must capture geography, processor terms, durability, exit/export, pricing, and incident/support obligations.

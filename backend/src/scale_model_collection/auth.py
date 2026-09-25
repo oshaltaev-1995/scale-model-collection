@@ -300,7 +300,9 @@ def audit(
     )
 
 
-async def issue_verification(session: AsyncSession, *, user: User, settings: Settings) -> None:
+async def issue_verification(
+    session: AsyncSession, *, user: User, settings: Settings
+) -> BackgroundJob:
     now = utcnow()
     await session.execute(select(User.id).where(User.id == user.id).with_for_update())
     await session.execute(
@@ -321,7 +323,7 @@ async def issue_verification(session: AsyncSession, *, user: User, settings: Set
     )
     session.add(token)
     await session.flush()
-    enqueue_email_job(
+    return enqueue_email_job(
         session,
         kind="send_verification_email",
         recipient=user.email,
@@ -333,7 +335,9 @@ async def issue_verification(session: AsyncSession, *, user: User, settings: Set
     )
 
 
-async def issue_password_reset(session: AsyncSession, *, user: User, settings: Settings) -> None:
+async def issue_password_reset(
+    session: AsyncSession, *, user: User, settings: Settings
+) -> BackgroundJob:
     now = utcnow()
     await session.execute(select(User.id).where(User.id == user.id).with_for_update())
     await session.execute(
@@ -354,7 +358,7 @@ async def issue_password_reset(session: AsyncSession, *, user: User, settings: S
     )
     session.add(token)
     await session.flush()
-    enqueue_email_job(
+    return enqueue_email_job(
         session,
         kind="send_password_reset_email",
         recipient=user.email,

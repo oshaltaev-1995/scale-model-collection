@@ -314,7 +314,7 @@ async def revoke_posting_restriction(
     session: AsyncSession,
     *,
     restriction_id: UUID,
-    moderator_user_id: UUID,
+    moderator_user_id: UUID | None,
 ) -> CommunityRestrictionResult:
     restriction = await session.scalar(
         select(CommunityPostingRestriction)

@@ -228,7 +228,9 @@ counts are checked before and after closure.
   protection remains separate.
 - **P7.14:** now closes the deploy gate: migration `0041` precedes this worker release and changed
   workers use the existing bounded drain plus a fresh exact-process heartbeat before success.
-- **P7.15:** implement authenticated/audited dead-job recovery and operator escalation.
+- **P7.15:** now provides host-only audited recovery for dead eligible email intent. It preserves
+  the dead row, refuses running/expired-lease and corrupt jobs, reconstructs a new bounded job from
+  authoritative state and records lineage in `AuditEvent`; no generic retry mutation was added.
 - **P7.16:** review worker runtime user, database privileges, log redaction, and dependency posture.
 - **P7.17:** add production smoke for heartbeat, one controlled job, and safe termination.
 - **P7.18:** stop the worker with the 70-second container grace and rely on lease reclaim after hard

@@ -249,6 +249,12 @@ Rollback must distinguish application rollback from non-reversible schema/data r
   each worker container checks its own process identity rather than another replica.
 - `python -m scale_model_collection.health_ops --strict` is an explicit operator fan-out check;
   routine public readiness does not contact S3 or email. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
+- API/worker production logs are allowlisted JSON at INFO, edge access logs contain no query string,
+  and successful health polls are suppressed. Compose bounds `json-file` logs at 10 MiB × five.
+- `python -m scale_model_collection.ops` reports safe DB/queue/provider state; the Linux host runs
+  `python3 scripts/p7_12_host_status.py`. Strict production readiness remains non-green until live
+  providers, uptime checks and alert transport are activated. See
+  `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 - Worker heartbeat and queue age/dead-job counts are monitored separately.
 - Structured logs include timestamp, service, severity, request/job correlation, route/job kind, and safe error summary.
 - Alerts cover application error rate, latency, resource saturation, database availability/storage, queue age/dead jobs, backup failure/staleness, object-storage/email failures, TLS expiry, and disk pressure.

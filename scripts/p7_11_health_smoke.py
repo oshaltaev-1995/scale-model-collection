@@ -37,7 +37,11 @@ def run(
 
 
 def request(
-    url: str, *, cert: Path | None = None, allow_transport_failure: bool = False
+    url: str,
+    *,
+    cert: Path | None = None,
+    headers: tuple[str, ...] = (),
+    allow_transport_failure: bool = False,
 ) -> tuple[int, dict[str, str], str, float]:
     command = ["curl", "--silent", "--show-error", "--max-time", "5", "--dump-header", "-"]
     if cert is not None:
@@ -49,6 +53,8 @@ def request(
                 f"omaverstas.com:{HTTPS_PORT}:127.0.0.1",
             ]
         )
+    for header in headers:
+        command.extend(["--header", header])
     started = time.monotonic()
     result = subprocess.run([*command, url], capture_output=True, text=True, check=False)
     elapsed = time.monotonic() - started
@@ -143,6 +149,32 @@ def main() -> None:
             assert json.loads(live[2]) == {"status": "live"}
             assert json.loads(ready[2]) == {"status": "ready"}
             assert live[1].get("cache-control") == ready[1].get("cache-control") == "no-store"
+            correlation_id = "00000000-0000-4000-8000-000000000012"
+            correlated = request(
+                f"{edge}/api/v1/auth/me",
+                cert=cert,
+                headers=(f"X-Request-ID: {correlation_id}",),
+            )
+            assert correlated[0] == 401
+            assert correlated[1].get("x-request-id") == correlation_id
+            logs = run("logs", "--no-color", "edge", "backend", env=env).stdout
+            edge_seen = backend_seen = False
+            for line in logs.splitlines():
+                marker = line.find("{")
+                if marker < 0:
+                    continue
+                try:
+                    entry = json.loads(line[marker:])
+                except json.JSONDecodeError:
+                    continue
+                if entry.get("request_id") != correlation_id:
+                    continue
+                edge_seen |= entry.get("path") == "/api/v1/auth/me"
+                backend_seen |= (
+                    entry.get("event") == "http.request.completed"
+                    and entry.get("route") == "/api/v1/auth/me"
+                )
+            assert edge_seen and backend_seen
             no_worker = run(
                 "exec",
                 "-T",
@@ -197,6 +229,7 @@ def main() -> None:
                 "edge_db_outage_seconds": round(edge_failed[3], 3),
                 "db_recovery": "pass",
                 "edge_failure_preserved": str(edge_failed[0]),
+                "edge_request_correlation": "pass",
                 "edge_upstream_down": str(upstream_down[0]),
                 "worker_instance": "available",
                 "worker_missing": "unavailable",

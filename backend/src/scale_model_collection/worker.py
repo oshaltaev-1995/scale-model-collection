@@ -78,8 +78,9 @@ async def main() -> None:
             LOGGER.info(
                 "worker shutdown requested",
                 extra={
+                    "event": "worker.shutdown_requested",
                     "worker_id": worker.worker_id,
-                    "grace_seconds": settings.worker_shutdown_grace_seconds,
+                    "duration_ms": settings.worker_shutdown_grace_seconds * 1000,
                 },
             )
             try:
@@ -87,7 +88,10 @@ async def main() -> None:
             except TimeoutError:
                 LOGGER.error(
                     "worker shutdown grace expired",
-                    extra={"worker_id": worker.worker_id},
+                    extra={
+                        "event": "worker.shutdown_expired",
+                        "worker_id": worker.worker_id,
+                    },
                 )
                 worker_task.cancel()
                 await asyncio.gather(worker_task, return_exceptions=True)

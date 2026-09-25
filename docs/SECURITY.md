@@ -343,6 +343,12 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
   optional storage/email diagnostics run in the appropriately credentialed operator context and
   never send mail, enumerate objects, or expose provider output. See
   `PLATFORM_P7_11_HEALTH_READINESS.md`.
+- Structured application logs serialize only allowlisted fields. They use route templates rather
+  than raw token-bearing paths, reduce worker identity to a random suffix, JSON-escape controls,
+  omit provider bodies/payloads, and record only exception categories/types. Trusted raw IP remains
+  confined to the bounded edge access log. Observability adds no Docker socket, admin credential,
+  public diagnostic target, user tracking, or new secret; see
+  `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 
 - Deployed secrets come from owner-only host files through service-specific read-only Compose
   mounts and `SMC_*_FILE`; direct values are rejected in staging/production. Neither source control,

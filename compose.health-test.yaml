@@ -1,8 +1,16 @@
 services:
   backend:
+    environment:
+      SMC_LOG_JSON: "true"
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
     networks: [automation]
 
   edge:
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
     image: scale-model-collection-edge:health-test
     build:
       context: .

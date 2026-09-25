@@ -99,6 +99,17 @@ async def queue_status(
                 BackgroundJob.status == JobStatus.DEAD
             )
         )
+        recent_dead = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(BackgroundJob)
+                .where(
+                    BackgroundJob.status == JobStatus.DEAD,
+                    BackgroundJob.completed_at >= now - timedelta(hours=24),
+                )
+            )
+            or 0
+        )
         workers = (await session.execute(select(WorkerInstance))).scalars().all()
     stale_before = now - timedelta(seconds=stale_seconds)
     worker_counts = {"healthy": 0, "stale": 0, "stopped": 0}
@@ -123,6 +134,7 @@ async def queue_status(
             else None
         ),
         "overdue_retries": overdue_retries,
+        "recent_dead_jobs": recent_dead,
         "workers": worker_counts,
     }
 

@@ -200,7 +200,9 @@ async def test_expired_lease_reclaims_and_fences_stale_worker(
 
 @pytest.mark.integration
 async def test_retry_schedule_uses_persisted_attempt_limit(
-    worker_context: tuple[Database, Settings], monkeypatch: pytest.MonkeyPatch
+    worker_context: tuple[Database, Settings],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     database, settings = worker_context
     job = _email_job(settings, max_attempts=2)
@@ -213,6 +215,7 @@ async def test_retry_schedule_uses_persisted_attempt_limit(
         TransientEmailService(),
         worker_id="retry-worker",
     )
+    caplog.set_level("INFO", logger="scale_model_collection.worker")
     before = utcnow()
     assert await worker.run_once()
     async with database.sessions.begin() as session:
@@ -225,6 +228,12 @@ async def test_retry_schedule_uses_persisted_attempt_limit(
         row = await session.get(BackgroundJob, job.id)
     assert row is not None and row.status == JobStatus.DEAD
     assert row.attempts == 2 and row.payload_encrypted is None
+    events = [getattr(record, "event", None) for record in caplog.records]
+    assert "job.claimed" in events
+    assert "job.started" in events
+    assert "job.retry_scheduled" in events
+    assert "job.dead" in events
+    assert all("temporary provider failure" not in record.getMessage() for record in caplog.records)
 
 
 @pytest.mark.integration

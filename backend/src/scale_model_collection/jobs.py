@@ -3,6 +3,7 @@
 import asyncio
 import logging
 import random
+import time
 from collections.abc import Awaitable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -323,6 +324,16 @@ class Worker:
             )
         if job is None:
             return False
+        started = time.monotonic()
+        context = {
+            "job_id": str(job.id),
+            "job_kind": job.kind,
+            "worker_id": self.worker_id,
+            "attempt": job.attempts,
+            "max_attempts": job.max_attempts,
+        }
+        LOGGER.info("job claimed", extra={"event": "job.claimed", **context})
+        LOGGER.info("job handler started", extra={"event": "job.started", **context})
         try:
             payload = self._decrypt_payload(job)
             if job.kind == "purge_collection_item":
@@ -516,11 +527,11 @@ class Worker:
                 else:
                     raise PermanentEmailError("unsupported job kind")
         except CatalogueIngestionError as exc:
-            await self._fail(job, exc.code, permanent=True)
+            await self._fail(job, exc.code, permanent=True, error_category="catalogue_invalid")
         except CatalogueMediaError as exc:
-            await self._fail(job, exc.code, permanent=True)
+            await self._fail(job, exc.code, permanent=True, error_category="media_invalid")
         except PermanentEmailError as exc:
-            await self._fail(job, str(exc), permanent=True)
+            await self._fail(job, str(exc), permanent=True, error_category="email_permanent")
         except AmbiguousEmailError:
             # Never expose provider details or claim exactly-once delivery. A retry keeps the
             # stable intent key; exhausted/late work becomes operator-visible dead state.
@@ -531,6 +542,7 @@ class Worker:
                 job,
                 "email delivery outcome unknown",
                 permanent=outside_provider_window,
+                error_category="email_ambiguous",
             )
         except TransientEmailError as exc:
             await self._fail(
@@ -538,29 +550,54 @@ class Worker:
                 str(exc),
                 permanent=False,
                 retry_after_seconds=exc.retry_after_seconds,
+                error_category="email_transient",
             )
         except OSError as exc:
-            await self._fail(job, str(exc), permanent=False)
+            await self._fail(job, str(exc), permanent=False, error_category="network_or_io")
         except StorageError:
-            await self._fail(job, "private storage operation failed", permanent=False)
+            await self._fail(
+                job,
+                "private storage operation failed",
+                permanent=False,
+                error_category="storage_unavailable",
+            )
         except LeaseLostError:
             LOGGER.warning(
                 "worker lost job lease; stale handler result discarded",
-                extra={"job_id": str(job.id), "worker_id": self.worker_id},
+                extra={"event": "job.ownership_lost", **context},
             )
         except Exception:
-            LOGGER.exception("job handler failed", extra={"job_id": str(job.id)})
-            await self._fail(job, "unexpected handler failure", permanent=False)
+            LOGGER.exception(
+                "job handler failed",
+                extra={"event": "job.handler_failed", "error_category": "unexpected", **context},
+            )
+            await self._fail(
+                job,
+                "unexpected handler failure",
+                permanent=False,
+                error_category="unexpected",
+            )
         else:
             async with self.sessions.begin() as session:
-                if not await complete_job(
+                completed = await complete_job(
                     session,
                     job=job,
                     worker_id=self.worker_id,
                     provider_message_id=provider_id,
-                ):
+                )
+                if not completed:
                     LOGGER.warning(
-                        "stale worker could not complete job", extra={"job_id": str(job.id)}
+                        "stale worker could not complete job",
+                        extra={"event": "job.ownership_lost", **context},
+                    )
+                else:
+                    LOGGER.info(
+                        "job succeeded",
+                        extra={
+                            "event": "job.succeeded",
+                            "duration_ms": round((time.monotonic() - started) * 1000, 3),
+                            **context,
+                        },
                     )
         return True
 
@@ -1039,6 +1076,7 @@ class Worker:
         summary: str,
         *,
         permanent: bool,
+        error_category: str,
         retry_after_seconds: int | None = None,
     ) -> None:
         terminal = permanent or job.attempts >= job.max_attempts
@@ -1122,8 +1160,27 @@ class Worker:
             except Exception:
                 LOGGER.exception(
                     "terminal export artifact cleanup failed",
-                    extra={"export_id": str(export_identity[0]) if export_identity else None},
+                    extra={
+                        "event": "job.cleanup_failed",
+                        "job_id": str(job.id),
+                        "job_kind": job.kind,
+                        "error_category": "storage_unavailable",
+                    },
                 )
+        if updated:
+            log = LOGGER.error if terminal else LOGGER.warning
+            log(
+                "job reached terminal failure" if terminal else "job retry scheduled",
+                extra={
+                    "event": "job.dead" if terminal else "job.retry_scheduled",
+                    "job_id": str(job.id),
+                    "job_kind": job.kind,
+                    "worker_id": self.worker_id,
+                    "attempt": job.attempts,
+                    "max_attempts": job.max_attempts,
+                    "error_category": error_category,
+                },
+            )
 
     async def run_forever(self, stop_event: asyncio.Event | None = None) -> None:
         """Poll until asked to drain, then finish the active job and stop."""
@@ -1132,7 +1189,9 @@ class Worker:
         async with self.sessions.begin() as session:
             await prune_operational_history(session, settings=self.settings)
             await register_worker(session, worker_id=self.worker_id)
-        LOGGER.info("worker started", extra={"worker_id": self.worker_id})
+        LOGGER.info(
+            "worker started", extra={"event": "worker.started", "worker_id": self.worker_id}
+        )
 
         async def heartbeat() -> None:
             loop = asyncio.get_running_loop()
@@ -1162,6 +1221,10 @@ class Worker:
                     await update_worker_state(
                         session, worker_id=self.worker_id, state=WorkerState.DRAINING
                     )
+                LOGGER.info(
+                    "worker draining",
+                    extra={"event": "worker.draining", "worker_id": self.worker_id},
+                )
             except Exception:
                 LOGGER.exception(
                     "worker draining heartbeat failed", extra={"worker_id": self.worker_id}
@@ -1195,4 +1258,6 @@ class Worker:
                 LOGGER.exception(
                     "worker stopped heartbeat failed", extra={"worker_id": self.worker_id}
                 )
-            LOGGER.info("worker stopped", extra={"worker_id": self.worker_id})
+            LOGGER.info(
+                "worker stopped", extra={"event": "worker.stopped", "worker_id": self.worker_id}
+            )

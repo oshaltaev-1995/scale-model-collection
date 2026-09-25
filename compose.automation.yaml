@@ -1,5 +1,11 @@
 name: scale-model-collection-automation
 
+x-logging: &bounded-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 x-backend-environment: &backend-environment
   UV_OFFLINE: "1"
   SMC_ENVIRONMENT: test
@@ -29,6 +35,7 @@ x-backend-environment: &backend-environment
 
 services:
   postgres:
+    logging: *bounded-logging
     image: postgres:18.6-alpine
     environment:
       POSTGRES_DB: ${SMC_AUTOMATION_POSTGRES_DB:-smc_automation_test}
@@ -47,6 +54,7 @@ services:
     networks: [automation]
 
   garage:
+    logging: *bounded-logging
     image: dxflrs/garage:v2.3.0
     environment:
       GARAGE_DEFAULT_ACCESS_KEY: GKtest1234567890abcdef1234567890abc
@@ -67,6 +75,7 @@ services:
     networks: [automation]
 
   mailpit:
+    logging: *bounded-logging
     image: axllent/mailpit:v1.31.0
     environment:
       MP_DATABASE: /data/mailpit.db
@@ -85,6 +94,7 @@ services:
     networks: [automation]
 
   backend:
+    logging: *bounded-logging
     image: scale-model-collection-backend:automation
     build:
       context: .
@@ -120,6 +130,7 @@ services:
     networks: [automation]
 
   worker:
+    logging: *bounded-logging
     image: scale-model-collection-backend:automation
     environment:
       <<: *backend-environment

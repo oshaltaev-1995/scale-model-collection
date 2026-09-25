@@ -1019,6 +1019,15 @@ heartbeat signal, with aggregate accepting-worker and exact-process container ch
 are opt-in operator diagnostics rather than core API readiness. Public responses are minimal,
 uncached and topology-free. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
+## 18.37 Observability preparation (Platform P7.12A)
+
+The initial one-host contract uses allowlisted JSON stdout/stderr events, trusted UUID request
+correlation across Nginx and FastAPI, P7.10 queue/heartbeat state, P7.11 health, runtime-safe
+PostgreSQL aggregates, a Linux host resource checker, and bounded Docker logs. Pure uptime and
+alert-transition state machines are offline verified; no monitoring cluster, dashboard, analytics,
+new table, live checker, or alert transport exists. See
+`PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

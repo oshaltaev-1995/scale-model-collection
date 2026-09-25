@@ -7,6 +7,20 @@ from typing import Any
 
 from scale_model_collection.request_id import request_id_context
 
+SAFE_LOG_FIELDS = (
+    "event",
+    "job_id",
+    "job_kind",
+    "attempt",
+    "max_attempts",
+    "method",
+    "route",
+    "status_code",
+    "duration_ms",
+    "error_category",
+    "operation",
+)
+
 
 class RequestContextFilter(logging.Filter):
     """Attach the current request ID without copying request data."""
@@ -23,10 +37,18 @@ class JsonFormatter(logging.Formatter):
         payload: dict[str, Any] = {
             "timestamp": datetime.now(UTC).isoformat(),
             "level": record.levelname,
-            "logger": record.name,
+            "component": record.name,
             "message": record.getMessage(),
             "request_id": getattr(record, "request_id", None),
         }
+        for field in SAFE_LOG_FIELDS:
+            value = getattr(record, field, None)
+            if isinstance(value, str | int | float | bool) or value is None:
+                if value is not None:
+                    payload[field] = value
+        worker_id = getattr(record, "worker_id", None)
+        if isinstance(worker_id, str) and worker_id:
+            payload["worker_id"] = worker_id.rsplit(":", 1)[-1][-12:]
         if record.exc_info and record.exc_info[0]:
             payload["exception_type"] = record.exc_info[0].__name__
         return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

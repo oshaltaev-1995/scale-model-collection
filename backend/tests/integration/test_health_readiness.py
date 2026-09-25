@@ -12,6 +12,7 @@ from tests.integration.test_p2_3a_migration import _alembic, _migration_database
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
+from scale_model_collection.ops import collect_operational_status, database_operational_signals
 from scale_model_collection.schema import supported_schema_revision
 
 
@@ -38,6 +39,27 @@ async def test_real_database_and_supported_schema_are_ready() -> None:
     assert response.json() == {"status": "ready"}
     assert after == before
     await database.dispose()
+
+
+@pytest.mark.integration
+async def test_operator_status_exposes_only_safe_aggregate_database_and_worker_signals() -> None:
+    settings = _settings()
+    database = Database(isolated_database_url(), pool_size=1, max_overflow=0)
+    signals = await database_operational_signals(database)
+    await database.dispose()
+    result, exit_code = await collect_operational_status(settings=settings)
+
+    assert signals["connections_max"] >= signals["connections_used"] >= 1
+    assert signals["size_bytes"] > 0
+    assert 0 <= signals["connections_percent"] <= 100
+    assert exit_code in {0, 1, 2}
+    assert result["providers"] == {
+        "email": "offline_fixture",
+        "storage": "offline_fixture",
+    }
+    rendered = str(result)
+    assert "postgresql" not in rendered
+    assert "password" not in rendered
 
 
 @pytest.mark.integration

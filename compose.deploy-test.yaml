@@ -1,0 +1,9 @@
+# P7.18 disposable release-switching overlay. It is not a production manifest.
+services:
+  backend:
+    image: ${SMC_P718_BACKEND_IMAGE:?Set immutable rehearsal backend image}
+    pull_policy: never
+
+  worker:
+    image: ${SMC_P718_BACKEND_IMAGE:?Set immutable rehearsal backend image}
+    pull_policy: never

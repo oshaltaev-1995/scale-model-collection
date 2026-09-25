@@ -248,8 +248,8 @@ was created or changed. No Alembic migration was added; the head remains `202610
 
 ## 13. P7.18 handoff
 
-Before a first real deployment, P7.18 must bind these gates to exact host paths, image digests,
-registry retention, Compose files, cutover commands and protected deployment history; activate and
-prove independent off-host backup; select maintenance/traffic handling; rehearse real previous-code
-and restore-based rollback; and run the P7.17 production smoke. It must preserve the one-migrator,
-P7.9 least-secret, P7.10 drain, P7.11 readiness and P7.13 restore contracts.
+P7.18A now binds these gates to exact host paths, digest-pinned artifacts, Compose files, cutover
+commands, protected deployment history and an offline two-release rollback rehearsal while
+preserving the one-migrator, P7.9 least-secret, P7.10 drain, P7.11 readiness and P7.13 restore
+contracts. Independent backup, the public host, P7.17 and the deployed-environment rollback drill
+remain activation gates. See `PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.

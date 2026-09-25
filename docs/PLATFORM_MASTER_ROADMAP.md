@@ -1220,7 +1220,8 @@ readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recov
 P7.8 — Transactional email and
 P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
 independent off-host activation. P7.16 — Security hardening is closed. P7.17 remains deployment-
-gated; P7.18 — Deployment and rollback is the next local offline execution package.
+gated. P7.18 has completed its offline implementation/rehearsal and remains production-rehearsal
+pending. Phase 7 is paused for external infrastructure activation.
 
 ## Goal
 
@@ -1668,7 +1669,9 @@ Do not use real user private data.
 
 ## P7.18 — Deployment and rollback
 
-Status: **NEXT LOCAL PACKAGE / NOT STARTED**.
+Status: **IMPLEMENTATION READY / PRODUCTION REHEARSAL PENDING**. P7.17 remains **NOT STARTED /
+DEPLOYED ENVIRONMENT REQUIRED** and P7.19 remains **NOT STARTED**. Phase 7 is **PAUSED FOR EXTERNAL
+INFRASTRUCTURE ACTIVATION**.
 
 Document exact commands/procedure for:
 
@@ -1681,6 +1684,14 @@ Document exact commands/procedure for:
 - worker recovery.
 
 Run a real rollback rehearsal before inviting users.
+
+P7.18A binds P7.9–P7.16 controls to digest-pinned release identity, exact first/normal/failed-deploy
+commands, a protected deployment record, deterministic recovery decisions and media/worker/DB
+incident runbooks. A disposable production-like stack operated two distinct releases, injected
+startup/smoke/worker/edge failures, restored the previous release and preserved synthetic data; the
+P7.13/P7.14 drills supply coherent restore and schema-change evidence. No public host/provider
+exists, so the required deployed-environment pre-user rollback rehearsal remains pending. See
+`PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
 
 ## P7.19 — Closed-alpha readiness review
 

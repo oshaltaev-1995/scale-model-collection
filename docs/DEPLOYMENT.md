@@ -12,6 +12,9 @@ version-pinned Nginx edge artifact; domain registration, live DNS/certificate/TL
 providers, real credentials, provisioning, and public deployment remain later actions. P7.6 adds
 the offline-verified private PostgreSQL unit and controlled migration/backup contract, not a live
 DB. P7.9 now defines and tests file-backed secret delivery without injecting real provider keys.
+P7.18A now supplies the activation-ready `compose.production.yaml` overlay, exact deployment and
+rollback commands, immutable-image/protected-record contract, and a passed offline production-like
+rollback rehearsal. No deployed-environment rehearsal or public activation exists.
 
 ## 2. Environments
 
@@ -216,8 +219,10 @@ P7.9 chooses `/etc/omaverstas/secrets/` (0700; 0600 files), service-specific rea
 secret mounts, and deployed `SMC_*_FILE` settings. The [production-secrets contract](PLATFORM_P7_9_PRODUCTION_SECRETS.md)
 documents inventory, operator-only generation, activation, rotation and compromise procedures.
 `compose.secrets.contract.yaml` is an offline-verified service/mount contract, **not** a complete
-deployable production stack. Local/test direct fixtures remain separate. P7.8 still requires live
-domain/provider activation; staging/production have not been deployed.
+deployable production stack by itself. Combine the P7.6/P7.9 contracts with
+`compose.production.yaml` only under the P7.18 runbook; provider, TLS and digest variables fail
+closed. Local/test direct fixtures remain separate. P7.8 still requires live domain/provider
+activation; staging/production have not been deployed.
 
 ## 11. CI/CD and Deployment
 

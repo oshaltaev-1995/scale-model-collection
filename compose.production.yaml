@@ -1,0 +1,57 @@
+# Activation-ready P7.18 core production overlay. No live host/provider is configured by this file.
+name: omaverstas-production
+
+x-restart: &restart unless-stopped
+
+services:
+  postgres:
+    restart: *restart
+
+  backend:
+    image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    pull_policy: never
+    restart: *restart
+    init: true
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  worker:
+    image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    pull_policy: never
+    restart: *restart
+    init: true
+    depends_on:
+      postgres: {condition: service_healthy}
+      backend: {condition: service_healthy}
+
+  migration:
+    image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    pull_policy: never
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  edge:
+    image: ${SMC_EDGE_IMAGE:?Set immutable edge image by registry digest}
+    pull_policy: never
+    restart: *restart
+    environment:
+      SMC_EDGE_CANONICAL_HOST: omaverstas.com
+      SMC_EDGE_ALIAS_HOST: www.omaverstas.com
+    ports:
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - ${SMC_TLS_CERT_DIR:?Set protected host TLS directory}:/etc/nginx/tls:ro
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_period: 10s
+    networks: [application, edge-ingress]
+
+networks:
+  edge-ingress:

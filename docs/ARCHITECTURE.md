@@ -1072,6 +1072,16 @@ staging/production omit interactive API schema routes. The backend base moves to
 remediate current oldstable runtime advisories. There is no WAF, SIEM, new auth/token design,
 provider activation or schema change. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
 
+## 18.42 Deployment and rollback preparation (Platform P7.18A)
+
+The activation-ready one-host Compose contract binds immutable Git/image identities to P7.14's
+backup, migration, drain, readiness, worker and smoke gates. Deployment evidence is a protected,
+allowlisted host artifact rather than an application table. Code rollback, explicit safe schema
+downgrade and coherent DB/media restore remain distinct mechanisms. A disposable two-release
+rehearsal proves candidate failure and previous-release recovery without changing the modular
+monolith, adding an orchestrator, or claiming a production host exists. See
+`PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

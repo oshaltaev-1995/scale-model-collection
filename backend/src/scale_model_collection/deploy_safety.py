@@ -39,6 +39,24 @@ class DeployPhase(StrEnum):
     FAILED = "failed"
 
 
+class FailureClass(StrEnum):
+    PREFLIGHT = "preflight"
+    BACKUP = "backup"
+    MIGRATION_TRANSACTIONAL = "migration_transactional"
+    MIGRATION_INCOMPATIBLE = "migration_incompatible"
+    STARTUP = "startup"
+    READINESS = "readiness"
+    WORKER = "worker"
+    SMOKE = "smoke"
+    EDGE = "edge"
+    PROVIDER = "provider"
+    MEDIA_DERIVATIVE = "media_derivative"
+    MEDIA_ORIGINAL = "media_original"
+    DATABASE_UNAVAILABLE = "database_unavailable"
+    DATABASE_DATA_LOSS = "database_data_loss"
+    SECRET_COMPROMISE = "secret_compromise"  # noqa: S105 - incident class, not a credential
+
+
 @dataclass(frozen=True)
 class MigrationReview:
     path: str
@@ -86,6 +104,18 @@ class DeploySafetyError(RuntimeError):
     """A fail-closed deployment safety decision."""
 
 
+@dataclass(frozen=True)
+class RecoveryDecision:
+    action: str
+    code_rollback: bool
+    database_restore: bool
+    media_restore: bool
+    keep_previous_release: bool
+
+    def json(self) -> dict[str, Any]:
+        return asdict(self)
+
+
 _SHA = re.compile(r"[0-9a-fA-F]{7,40}\Z")
 _SAFE_OPS = {
     "add_column",
@@ -105,6 +135,51 @@ _CONDITIONAL_OPS = {
     "rename_table",
 }
 _IRREVERSIBLE_OPS = {"drop_column", "drop_table"}
+
+
+def recovery_decision(failure: FailureClass) -> RecoveryDecision:
+    """Return the bounded P7.18 operator path; this function never performs recovery."""
+
+    if failure in {FailureClass.PREFLIGHT, FailureClass.BACKUP}:
+        return RecoveryDecision("abort_before_mutation", False, False, False, True)
+    if failure == FailureClass.MIGRATION_TRANSACTIONAL:
+        return RecoveryDecision(
+            "verify_transaction_rollback_and_keep_old_release", False, False, False, True
+        )
+    if failure in {FailureClass.MIGRATION_INCOMPATIBLE, FailureClass.DATABASE_DATA_LOSS}:
+        return RecoveryDecision(
+            "stop_writes_and_restore_verified_coherent_set", True, True, True, True
+        )
+    if failure in {
+        FailureClass.STARTUP,
+        FailureClass.READINESS,
+        FailureClass.WORKER,
+        FailureClass.SMOKE,
+    }:
+        return RecoveryDecision("restore_previous_compatible_code", True, False, False, True)
+    if failure == FailureClass.EDGE:
+        return RecoveryDecision("restore_previous_edge_configuration", True, False, False, True)
+    if failure == FailureClass.PROVIDER:
+        return RecoveryDecision(
+            "hold_release_and_follow_provider_incident", False, False, False, True
+        )
+    if failure == FailureClass.MEDIA_DERIVATIVE:
+        return RecoveryDecision(
+            "regenerate_derivative_from_verified_original", False, False, False, True
+        )
+    if failure == FailureClass.MEDIA_ORIGINAL:
+        return RecoveryDecision(
+            "restore_exact_object_from_verified_backup", False, False, True, True
+        )
+    if failure == FailureClass.DATABASE_UNAVAILABLE:
+        return RecoveryDecision(
+            "restore_database_service_or_connectivity", False, False, False, True
+        )
+    if failure == FailureClass.SECRET_COMPROMISE:
+        return RecoveryDecision(
+            "rotate_compromised_credential_and_restart_consumers", False, False, False, True
+        )
+    raise DeploySafetyError("unsupported deployment failure class")
 
 
 def _revision_from_tree(tree: ast.AST) -> str | None:

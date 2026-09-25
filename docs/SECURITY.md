@@ -1044,6 +1044,17 @@ npm development-tool advisories remain explicitly non-runtime maintenance items;
 and Python dependency audits are clean. Exact immutable release images must still be rebuilt,
 pinned and rescanned at deployment. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
 
+## 17.35 Deployment and rollback security boundary (Platform P7.18A)
+
+Production candidates require an exact clean Git SHA, digest-pinned backend/edge images, green
+gates and the P7.16 exact-image scan. Host deployment records allowlist only release, schema,
+backup reference, gate outcomes and timestamps; they are mode 0600 and reject secret-like fields.
+Rollback never automatically restores the database, downgrades schema, reverts credentials or
+selects a release with a known Critical/High finding. Restore remains a high-friction P7.13 coherent
+DB/media operation, and provider/credential incidents retain their own non-destructive paths. The
+offline rehearsal creates no live secret or public infrastructure. See
+`PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

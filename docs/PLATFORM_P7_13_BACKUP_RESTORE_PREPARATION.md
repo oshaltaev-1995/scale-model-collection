@@ -271,7 +271,8 @@ those are intentionally absent from the routine production contract.
 - P7.14 now requires a verified backup for every deploy, at most one hour old for schema changes,
   and refuses strict production admission until this package has independent off-host evidence. It
   treats restore as a reviewed last resort, never an arbitrary destructive schema downgrade.
-- P7.18 owns deployment/cutover/rollback orchestration.
+- P7.18A now supplies deployment/cutover/rollback orchestration and consumes this restore drill;
+  the real off-host destination and deployed-host rollback rehearsal remain activation pending.
 - P7.12 owns activated monitoring/alert delivery.
 - P7.8 remains external-activation pending; P7.14 is now closed without activating this repository.
 

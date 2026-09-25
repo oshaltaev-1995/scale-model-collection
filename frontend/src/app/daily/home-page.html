@@ -1,25 +1,27 @@
 <section class="daily-home">
-  <header class="ui-page-header">
-    <div>
+  <header class="home-header ui-page-header">
+    <div class="home-intro">
       <p class="eyebrow ui-eyebrow" i18n="@@dailyWorkspace">Daily workspace</p>
       <h1 i18n="@@homeTitle">Home</h1>
       <p i18n="@@homeIntro">
         Find an item, continue documenting your collection, or record something you want.
       </p>
     </div>
+    <div class="quick-actions">
+      <a class="primary" routerLink="/collections" [queryParams]="{ quickAdd: 1 }" i18n="@@quickAdd"
+        >Quick Add</a
+      >
+      <a routerLink="/wishlist" i18n="@@wishlistAdd">Add wanted model</a>
+    </div>
   </header>
   @if (error()) {
     <p class="alert" role="alert">{{ error() }}</p>
   }
-  <div class="quick-actions">
-    <a class="primary" routerLink="/collections" [queryParams]="{ quickAdd: 1 }" i18n="@@quickAdd"
-      >Quick Add</a
-    >
-    <a routerLink="/wishlist" i18n="@@wishlistAdd">Add wanted model</a>
-  </div>
-  <section class="collection-summary ui-surface">
-    <div>
-      <h2 i18n="@@defaultCollection">Default collection</h2>
+  <section class="collection-summary ui-surface" aria-labelledby="default-collection-heading">
+    <div class="collection-overview">
+      <p class="collection-kicker" id="default-collection-heading" i18n="@@defaultCollection">
+        Default collection
+      </p>
       @if (collectionsLoading()) {
         <p class="operation-status" role="status" i18n="@@loadingDefaultCollection">
           Loading default collection…
@@ -30,14 +32,20 @@
           <button type="button" (click)="loadCollections()" i18n="@@retryAction">Retry</button>
         </div>
       } @else if (defaultCollection(); as collection) {
-        <a routerLink="/collections">{{ collection.name }} ★</a>
-        <p>
-          <span i18n="@@defaultCuratedCount">Collection</span>: {{ collection.item_count }} ·
-          <span i18n="@@duplicates">Duplicates</span>: {{ collection.duplicate_count }}
-        </p>
+        <a class="collection-name" routerLink="/collections">{{ collection.name }}</a>
+        <div class="collection-stats">
+          <p>
+            <strong>{{ collection.item_count }}</strong>
+            <span i18n="@@defaultCuratedCount">Collection</span>
+          </p>
+          <p>
+            <strong>{{ collection.duplicate_count }}</strong>
+            <span i18n="@@duplicates">Duplicates</span>
+          </p>
+        </div>
       }
     </div>
-    <nav aria-label="Daily views" i18n-aria-label="@@dailyViews">
+    <nav class="collection-shortcuts" aria-label="Daily views" i18n-aria-label="@@dailyViews">
       <a
         routerLink="/collections"
         [queryParams]="{ section: 'collection' }"
@@ -58,14 +66,18 @@
       >
     </nav>
   </section>
-  <section>
+  <section class="search-workspace" aria-labelledby="personal-search-heading">
     <div class="section-heading">
       <div>
-        <h2 i18n="@@personalSearchTitle">Search all your collections</h2>
-        <p i18n="@@recentItemsHelp">With no search term, recently updated items appear first.</p>
+        <p class="eyebrow" i18n="@@recentItemsHelp">
+          With no search term, recently updated items appear first.
+        </p>
+        <h2 id="personal-search-heading" i18n="@@personalSearchTitle">
+          Search all your collections
+        </h2>
       </div>
     </div>
-    <form class="search" (ngSubmit)="applySearch()">
+    <form class="search ui-surface" (ngSubmit)="applySearch()">
       <label class="sr-only" for="personal-search" i18n="@@personalSearchTitle"
         >Search all your collections</label
       >
@@ -76,8 +88,19 @@
         placeholder="Name, maker, model, article or private notes"
         i18n-placeholder="@@personalSearchPlaceholder"
       />
+      <button class="search-submit primary" type="submit" i18n="@@searchAction">Search</button>
+      @if (query || appliedQuery) {
+        <button class="clear-search" type="button" (click)="clearSearch()" i18n="@@clearSearch">
+          Clear search
+        </button>
+      }
       <details class="tag-filter">
-        <summary i18n="@@filterByTag">Filter by Tag</summary>
+        <summary>
+          <span i18n="@@filterByTag">Filter by Tag</span>
+          @if (appliedTagIds.length) {
+            <span class="active-tag-count">{{ appliedTagIds.length }}</span>
+          }
+        </summary>
         @if (tagsLoading()) {
           <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
         } @else if (tagsError()) {
@@ -106,12 +129,13 @@
           </fieldset>
         }
       </details>
-      <button type="submit" i18n="@@searchAction">Search</button>
-      @if (query || appliedQuery) {
-        <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
-      }
       @if (selectedTagIds.length || appliedTagIds.length) {
-        <button type="button" (click)="clearTagFilters()" i18n="@@clearTagFilters">
+        <button
+          class="clear-tags"
+          type="button"
+          (click)="clearTagFilters()"
+          i18n="@@clearTagFilters"
+        >
           Clear Tag filters
         </button>
       }
@@ -147,7 +171,7 @@
           @if (item.primary_thumbnail_url) {
             <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
           } @else {
-            <div class="placeholder" aria-hidden="true">◇</div>
+            <div class="placeholder" aria-hidden="true"><span></span></div>
           }
           <div>
             <h3>{{ item.name }}</h3>

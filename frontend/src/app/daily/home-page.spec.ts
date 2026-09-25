@@ -226,6 +226,9 @@ describe('HomePage personal search', () => {
 
     page.loadCollections();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Collection: 13');
+    expect(fixture.nativeElement.querySelector('.collection-stats').textContent).toContain('13');
+    expect(fixture.nativeElement.querySelector('.collection-stats').textContent).toContain(
+      'Collection',
+    );
   });
 });

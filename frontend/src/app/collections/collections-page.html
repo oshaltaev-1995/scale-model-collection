@@ -1,10 +1,23 @@
 <section class="workspace">
   <header class="workspace-header ui-page-header">
-    <div>
+    <div class="workspace-heading">
       <p class="eyebrow ui-eyebrow" i18n="@@collectionsEyebrow">Private collection workspace</p>
       <h1>{{ workspaceTitle() }}</h1>
       @if (selected()?.description) {
         <p>{{ selected()?.description }}</p>
+      }
+      @if (selected(); as collection) {
+        <div class="collection-header-meta">
+          @if (collection.is_default) {
+            <span i18n="@@defaultCollection">Default collection</span>
+          }
+          @if (collection.archived_at) {
+            <span i18n="@@archivedCollectionLabel">Archived</span>
+          }
+          <span
+            ><strong>{{ collection.item_count }}</strong> <span i18n="@@items">Items</span></span
+          >
+        </div>
       }
     </div>
     <button
@@ -551,154 +564,166 @@
     tabindex="0"
   >
     <div class="toolbar ui-surface">
-      <form class="search" (ngSubmit)="applySearch()">
-        <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
-        <input
-          id="search"
-          name="search"
-          [(ngModel)]="search"
-          placeholder="Search name, maker, model or article"
-          i18n-placeholder="@@searchPlaceholder"
-        />
-        <button type="submit" i18n="@@searchAction">Search</button>
-        @if (search || appliedSearch) {
-          <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
-        }
-      </form>
-      <label for="sort" i18n="@@sortItems">Sort</label>
-      <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
-        <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
-        <option value="name" i18n="@@sortName">Name</option>
-        <option value="production_date" i18n="@@sortProductionDate">Production date</option>
-        <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
-        <option value="model_number" i18n="@@modelNumber">Model number</option>
-      </select>
-      <label for="sort-direction" i18n="@@sortDirection">Direction</label>
-      <select
-        id="sort-direction"
-        [ngModel]="sortDirection"
-        (ngModelChange)="changeSortDirection($event)"
-      >
-        <option value="asc" i18n="@@sortAscending">Ascending</option>
-        <option value="desc" i18n="@@sortDescending">Descending</option>
-      </select>
-      <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
-        <button
-          type="button"
-          [attr.aria-pressed]="view() === 'table'"
-          (click)="view.set('table')"
-          i18n="@@tableView"
-        >
-          Table
-        </button>
-        <button
-          type="button"
-          [attr.aria-pressed]="view() === 'gallery'"
-          (click)="view.set('gallery')"
-          i18n="@@galleryView"
-        >
-          Gallery
-        </button>
-      </div>
-      <details class="filters">
-        <summary>
-          <span i18n="@@filters">Filters</span>
-          @if (activeFilterCount()) {
-            <span class="filter-count">{{ activeFilterCount() }}</span>
+      <div class="toolbar-primary">
+        <form class="search" (ngSubmit)="applySearch()">
+          <label class="sr-only" for="search" i18n="@@searchItems">Search items</label>
+          <input
+            id="search"
+            name="search"
+            [(ngModel)]="search"
+            placeholder="Search name, maker, model or article"
+            i18n-placeholder="@@searchPlaceholder"
+          />
+          <button class="primary" type="submit" i18n="@@searchAction">Search</button>
+          @if (search || appliedSearch) {
+            <button class="search-clear" type="button" (click)="clearSearch()" i18n="@@clearSearch">
+              Clear search
+            </button>
           }
-        </summary>
-        <div class="filter-grid">
-          @if (section() === 'former') {
-            <label
-              ><span i18n="@@lifecycleFilter">Lifecycle</span
-              ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
-                <option value="" i18n="@@allFormerItems">All former items</option>
-                <option value="sold" i18n="@@lifecycleSold">Sold</option>
-                <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
-                <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
-                <option value="lost" i18n="@@lifecycleLost">Lost</option>
-                <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
-              </select></label
-            >
-          }
-          <label
-            ><span i18n="@@conditionColumn">Condition</span
-            ><select name="filterCondition" [(ngModel)]="filterCondition">
-              <option value="" i18n="@@allValues">All</option>
-              <option value="mint" i18n="@@conditionMint">Mint</option>
-              <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
-              <option value="good" i18n="@@conditionGood">Good</option>
-              <option value="fair" i18n="@@conditionFair">Fair</option>
-              <option value="poor" i18n="@@conditionPoor">Poor</option>
-              <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
-              <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
-              <option value="other" i18n="@@conditionOther">Other</option>
-            </select></label
+        </form>
+        <div class="view-switch" aria-label="View" i18n-aria-label="@@viewSwitch">
+          <button
+            type="button"
+            [attr.aria-pressed]="view() === 'table'"
+            (click)="view.set('table')"
+            i18n="@@tableView"
           >
-          <label
-            ><span i18n="@@manufacturerColumn">Manufacturer</span
-            ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
-          /></label>
-          <label
-            ><span i18n="@@prototypeBrand">Brand</span
-            ><input name="filterBrand" [(ngModel)]="filterBrand"
-          /></label>
-          <label
-            ><span i18n="@@seriesLabel">Series</span
-            ><input name="filterSeries" [(ngModel)]="filterSeries"
-          /></label>
-          <label
-            ><span i18n="@@scaleColumn">Scale</span
-            ><input name="filterScale" [(ngModel)]="filterScale"
-          /></label>
-          <label
-            ><span i18n="@@vehicleType">Vehicle type</span
-            ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
-          /></label>
-          <label
-            ><span i18n="@@category">Category</span
-            ><select name="filterCategory" [(ngModel)]="filterCategoryId">
-              <option value="" i18n="@@allValues">All</option>
-              @for (category of categories(); track category.id) {
-                <option [value]="category.id">{{ category.name }}</option>
-              }
-            </select></label
-          >
-          <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
-            <legend i18n="@@filterByTag">Filter by Tag</legend>
-            @if (tagsLoading()) {
-              <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
-            } @else if (tagsError()) {
-              <div class="inline-error" role="alert">
-                <span>{{ tagsError() }}</span>
-                <button type="button" (click)="loadTags()" i18n="@@retryAction">Retry</button>
-              </div>
-            } @else if (tags().length === 0) {
-              <p class="hint" i18n="@@noTagsYet">No Tags yet.</p>
-            } @else {
-              <div class="tag-choice-list">
-                @for (tag of tags(); track tag.id) {
-                  <label>
-                    <input
-                      type="checkbox"
-                      [checked]="tagFilterChecked(tag.id)"
-                      (change)="setTagFilter(tag.id, $any($event.target).checked)"
-                    />
-                    <span>{{ tag.name }}</span>
-                  </label>
-                }
-              </div>
-              <p class="hint" i18n="@@tagFilterAndHelp">Items must have every selected Tag.</p>
-            }
-          </fieldset>
-          <button type="button" (click)="applyFilters()" i18n="@@applyFilters">
-            Apply filters
+            Table
           </button>
-          <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
-            Clear filters
+          <button
+            type="button"
+            [attr.aria-pressed]="view() === 'gallery'"
+            (click)="view.set('gallery')"
+            i18n="@@galleryView"
+          >
+            Gallery
           </button>
         </div>
-      </details>
+      </div>
+      <div class="toolbar-secondary">
+        <div class="sort-controls">
+          <label for="sort">
+            <span i18n="@@sortItems">Sort</span>
+            <select id="sort" [ngModel]="sortBy" (ngModelChange)="changeSortKey($event)">
+              <option value="created_at" i18n="@@sortRecentlyAdded">Recently added</option>
+              <option value="name" i18n="@@sortName">Name</option>
+              <option value="production_date" i18n="@@sortProductionDate">Production date</option>
+              <option value="manufacturer" i18n="@@sortManufacturer">Manufacturer</option>
+              <option value="model_number" i18n="@@modelNumber">Model number</option>
+            </select>
+          </label>
+          <label for="sort-direction">
+            <span i18n="@@sortDirection">Direction</span>
+            <select
+              id="sort-direction"
+              [ngModel]="sortDirection"
+              (ngModelChange)="changeSortDirection($event)"
+            >
+              <option value="asc" i18n="@@sortAscending">Ascending</option>
+              <option value="desc" i18n="@@sortDescending">Descending</option>
+            </select>
+          </label>
+        </div>
+        <details class="filters">
+          <summary>
+            <span i18n="@@filters">Filters</span>
+            @if (activeFilterCount()) {
+              <span class="filter-count">{{ activeFilterCount() }}</span>
+            }
+          </summary>
+          <div class="filter-grid">
+            @if (section() === 'former') {
+              <label
+                ><span i18n="@@lifecycleFilter">Lifecycle</span
+                ><select name="filterLifecycle" [(ngModel)]="filterLifecycle">
+                  <option value="" i18n="@@allFormerItems">All former items</option>
+                  <option value="sold" i18n="@@lifecycleSold">Sold</option>
+                  <option value="exchanged" i18n="@@lifecycleExchanged">Exchanged</option>
+                  <option value="gifted" i18n="@@lifecycleGifted">Gifted</option>
+                  <option value="lost" i18n="@@lifecycleLost">Lost</option>
+                  <option value="disposed" i18n="@@lifecycleDisposed">Disposed</option>
+                </select></label
+              >
+            }
+            <label
+              ><span i18n="@@conditionColumn">Condition</span
+              ><select name="filterCondition" [(ngModel)]="filterCondition">
+                <option value="" i18n="@@allValues">All</option>
+                <option value="mint" i18n="@@conditionMint">Mint</option>
+                <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
+                <option value="good" i18n="@@conditionGood">Good</option>
+                <option value="fair" i18n="@@conditionFair">Fair</option>
+                <option value="poor" i18n="@@conditionPoor">Poor</option>
+                <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
+                <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
+                <option value="other" i18n="@@conditionOther">Other</option>
+              </select></label
+            >
+            <label
+              ><span i18n="@@manufacturerColumn">Manufacturer</span
+              ><input name="filterManufacturer" [(ngModel)]="filterManufacturer"
+            /></label>
+            <label
+              ><span i18n="@@prototypeBrand">Brand</span
+              ><input name="filterBrand" [(ngModel)]="filterBrand"
+            /></label>
+            <label
+              ><span i18n="@@seriesLabel">Series</span
+              ><input name="filterSeries" [(ngModel)]="filterSeries"
+            /></label>
+            <label
+              ><span i18n="@@scaleColumn">Scale</span
+              ><input name="filterScale" [(ngModel)]="filterScale"
+            /></label>
+            <label
+              ><span i18n="@@vehicleType">Vehicle type</span
+              ><input name="filterVehicleType" [(ngModel)]="filterVehicleType"
+            /></label>
+            <label
+              ><span i18n="@@category">Category</span
+              ><select name="filterCategory" [(ngModel)]="filterCategoryId">
+                <option value="" i18n="@@allValues">All</option>
+                @for (category of categories(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              </select></label
+            >
+            <fieldset class="tag-filter" [attr.aria-busy]="tagsLoading()">
+              <legend i18n="@@filterByTag">Filter by Tag</legend>
+              @if (tagsLoading()) {
+                <p class="operation-status" role="status" i18n="@@loadingTags">Loading Tags…</p>
+              } @else if (tagsError()) {
+                <div class="inline-error" role="alert">
+                  <span>{{ tagsError() }}</span>
+                  <button type="button" (click)="loadTags()" i18n="@@retryAction">Retry</button>
+                </div>
+              } @else if (tags().length === 0) {
+                <p class="hint" i18n="@@noTagsYet">No Tags yet.</p>
+              } @else {
+                <div class="tag-choice-list">
+                  @for (tag of tags(); track tag.id) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        [checked]="tagFilterChecked(tag.id)"
+                        (change)="setTagFilter(tag.id, $any($event.target).checked)"
+                      />
+                      <span>{{ tag.name }}</span>
+                    </label>
+                  }
+                </div>
+                <p class="hint" i18n="@@tagFilterAndHelp">Items must have every selected Tag.</p>
+              }
+            </fieldset>
+            <button type="button" (click)="applyFilters()" i18n="@@applyFilters">
+              Apply filters
+            </button>
+            <button type="button" (click)="resetFilters()" i18n="@@clearFilters">
+              Clear filters
+            </button>
+          </div>
+        </details>
+      </div>
       @if (activeFilterCount()) {
         <p class="active-filter-state" role="status" aria-live="polite">
           <span i18n="@@activeFilters">Active filters</span>: {{ activeFilterCount() }}
@@ -762,6 +787,7 @@
               <th scope="col" i18n="@@colourLabel">Colour</th>
               <th scope="col" i18n="@@productionDate">Production date</th>
               <th scope="col" i18n="@@manufacturerColumn">Manufacturer</th>
+              <th scope="col" i18n="@@scaleColumn">Scale</th>
               <th scope="col" i18n="@@modelNumber">Model number</th>
               <th scope="col"><span class="sr-only" i18n="@@actionsColumn">Actions</span></th>
             </tr>
@@ -799,6 +825,7 @@
                 </td>
                 <td>{{ productionLabel(item) }}</td>
                 <td>{{ item.model_manufacturer || '—' }}</td>
+                <td>{{ item.scale || '—' }}</td>
                 <td>{{ item.model_number || item.article_number || '—' }}</td>
                 <td>
                   <details class="row-actions">
@@ -894,6 +921,9 @@
                 @if (item.production_date) {
                   <span>{{ productionLabel(item) }}</span>
                 }
+                @if (item.scale) {
+                  <span>{{ item.scale }}</span>
+                }
                 @if (section() === 'former' || section() === 'archive') {
                   <span>{{ lifecycleLabel(item.lifecycle_status) }}</span>
                 }
@@ -950,65 +980,79 @@
                 <span i18n="@@noPhoto">No photo</span>
               </div>
             }
-            <h2>
-              @if (section() === 'deleted') {
-                <span class="card-title" [title]="item.name">{{ item.name }}</span>
-              } @else {
-                <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
-                  item.name
-                }}</a>
-              }
-            </h2>
-            <div class="card-metadata">
-              @if (item.colour || item.colour_hex) {
-                <span class="colour-value">
-                  <span
-                    class="colour-swatch"
-                    [style.background-color]="colourStyle(item.colour, item.colour_hex)"
-                    aria-hidden="true"
-                  ></span>
-                  @if (item.colour) {
-                    {{ item.colour }}
+            <div class="card-content">
+              <div class="card-heading">
+                <h2>
+                  @if (section() === 'deleted') {
+                    <span class="card-title" [title]="item.name">{{ item.name }}</span>
                   } @else {
-                    <span i18n="@@customColourShade">Custom shade</span>
+                    <a class="card-title" [routerLink]="['/items', item.id]" [title]="item.name">{{
+                      item.name
+                    }}</a>
                   }
-                </span>
+                </h2>
+                <details class="card-actions row-actions">
+                  <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
+                  <div>
+                    @if (section() === 'collection' || section() === 'duplicate') {
+                      <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
+                    } @else if (section() === 'former') {
+                      <button type="button" (click)="archive(item)" i18n="@@archiveAction">
+                        Archive
+                      </button>
+                    } @else if (section() === 'archive') {
+                      <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
+                        Unarchive
+                      </button>
+                      <button
+                        class="danger"
+                        type="button"
+                        (click)="softDelete(item)"
+                        i18n="@@delete"
+                      >
+                        Delete
+                      </button>
+                    } @else {
+                      <button type="button" (click)="restore(item)" i18n="@@restore">
+                        Restore
+                      </button>
+                    }
+                  </div>
+                </details>
+              </div>
+              @if (item.model_manufacturer || item.model_number) {
+                <p class="card-identity">
+                  {{ item.model_manufacturer
+                  }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
+                  }}{{ item.model_number }}
+                </p>
               }
-              @if (item.production_date) {
-                <span>{{ productionLabel(item) }}</span>
-              }
-              @if (section() === 'former' || section() === 'archive') {
-                <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
-              }
-            </div>
-            @if (item.model_manufacturer || item.model_number) {
-              <p class="card-identity">
-                {{ item.model_manufacturer
-                }}{{ item.model_manufacturer && item.model_number ? ' · ' : ''
-                }}{{ item.model_number }}
-              </p>
-            }
-            <details class="card-actions row-actions">
-              <summary [attr.aria-label]="moreItemActionsLabel(item.name)">•••</summary>
-              <div>
-                @if (section() === 'collection' || section() === 'duplicate') {
-                  <button type="button" (click)="move(item)">{{ moveLabel() }}</button>
-                } @else if (section() === 'former') {
-                  <button type="button" (click)="archive(item)" i18n="@@archiveAction">
-                    Archive
-                  </button>
-                } @else if (section() === 'archive') {
-                  <button type="button" (click)="unarchive(item)" i18n="@@unarchiveListAction">
-                    Unarchive
-                  </button>
-                  <button class="danger" type="button" (click)="softDelete(item)" i18n="@@delete">
-                    Delete
-                  </button>
-                } @else {
-                  <button type="button" (click)="restore(item)" i18n="@@restore">Restore</button>
+              <div class="card-metadata">
+                @if (item.scale) {
+                  <span class="metadata-pill">{{ item.scale }}</span>
+                }
+                @if (item.production_date) {
+                  <span>{{ productionLabel(item) }}</span>
+                }
+                @if (item.colour || item.colour_hex) {
+                  <span class="colour-value">
+                    <span
+                      class="colour-swatch"
+                      [style.background-color]="colourStyle(item.colour, item.colour_hex)"
+                      aria-hidden="true"
+                    ></span>
+                    @if (item.colour) {
+                      {{ item.colour }}
+                    } @else {
+                      <span i18n="@@customColourShade">Custom shade</span>
+                    }
+                  </span>
+                }
+                @if (section() === 'former' || section() === 'archive') {
+                  <span class="lifecycle">{{ lifecycleLabel(item.lifecycle_status) }}</span>
                 }
               </div>
-            </details>
+            </div>
           </article>
         }
       </div>

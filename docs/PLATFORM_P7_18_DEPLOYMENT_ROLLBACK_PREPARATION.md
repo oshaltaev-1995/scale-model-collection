@@ -382,6 +382,14 @@ The combined result is named **OFFLINE PRODUCTION-LIKE ROLLBACK REHEARSAL PASSED
 production-host rehearsal and fixture timings are not production RTO guarantees. P7.13's planning
 target remains RPO <=24h and RTO <=8h pending real evidence.
 
+The 2026-09-25 local rehearsal measured 26.806 seconds for the clean first deploy, 16.937 seconds
+for the code-only candidate cutover, 14.998 seconds for code rollback, and 80.112 seconds for the
+complete two-release failure/rollback fixture. The separately rehearsed encrypted DB/media
+restore took 2.323 seconds inside its disposable fixture (68.531 seconds for the complete backup,
+negative-test, restore, reconciliation, and cleanup drill). These measurements describe this
+Mac/Docker fixture only; they are neither production SLOs nor evidence for the <=8-hour planning
+target on a future deployed host.
+
 ## 14. Release/config retention and hotfixes
 
 Retain the current known-good and immediate previous compatible backend/edge digests, their exact

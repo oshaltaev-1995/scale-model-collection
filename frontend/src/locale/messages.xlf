@@ -1060,8 +1060,32 @@
           <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="navGroupCollection" datatype="html">
+        <source>Collection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navGroupCatalogue" datatype="html">
+        <source>Catalogue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navGroupCommunity" datatype="html">
+        <source>Community</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="navGroupManage" datatype="html">
+        <source>Manage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="applicationBrand" datatype="html">
-        <source> OMA VERSTAS </source>
+        <source>OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
           <context context-type="linenumber">12,14</context>

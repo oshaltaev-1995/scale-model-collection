@@ -154,6 +154,33 @@ test('mobile drawer preserves page context and restores keyboard focus', async (
   await expect(menu).toBeFocused();
 });
 
+test('tablet shell uses the grouped drawer instead of compressing the desktop sidebar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await mockCollectionWorkspace(page);
+  await page.goto(`${origin}/collections`);
+
+  await expect(page.locator('.app-sidebar')).toBeHidden();
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await expect(menu).toBeVisible();
+  await menu.click();
+
+  const drawer = page.getByRole('dialog', { name: 'Workspace navigation' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator('.nav-group-label')).toHaveText([
+    'Collection',
+    'Catalogue',
+    'Community',
+    'Manage',
+  ]);
+  await expect(drawer.getByRole('link', { name: 'Account' })).toContainText('pilot3@example.test');
+  await expect(drawer.getByRole('link', { name: 'Collections' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
 test('Russian collection-state and no-photo strings fit the mobile workspace', async ({ page }) => {
   const ruOrigin = russianOrigin;
   await mockCollectionWorkspace(page, ruOrigin);

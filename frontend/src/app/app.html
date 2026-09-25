@@ -5,172 +5,221 @@
   i18n="@@skipToMainContent"
   >Skip to main content</a
 >
+
+<ng-template #workspaceLinks let-mobile="mobile">
+  <div class="nav-group">
+    <p class="nav-group-label" i18n="@@navGroupCollection">Collection</p>
+    <a
+      routerLink="/home"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navHome"
+      >Home</a
+    >
+    <a
+      routerLink="/collections"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navCollections"
+      >Collections</a
+    >
+    <a
+      routerLink="/wishlist"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navWishlist"
+      >Wishlist</a
+    >
+    <a
+      routerLink="/analytics"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navAnalytics"
+      >Analytics</a
+    >
+  </div>
+
+  <div class="nav-group">
+    <p class="nav-group-label" i18n="@@navGroupCatalogue">Catalogue</p>
+    <a
+      routerLink="/catalogue/contributions"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navCatalogueContributions"
+      >Catalogue contributions</a
+    >
+    <a
+      routerLink="/catalogue/media"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navCatalogueMedia"
+      >Catalogue images</a
+    >
+    @if (auth.user()?.is_catalogue_reviewer) {
+      <a
+        routerLink="/catalogue/media-review"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        i18n="@@navCatalogueMediaReview"
+        >Image review</a
+      >
+      <a
+        routerLink="/catalogue/duplicates"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        i18n="@@navCatalogueDuplicates"
+        >Duplicate review</a
+      >
+    }
+  </div>
+
+  <div class="nav-group">
+    <p class="nav-group-label" i18n="@@navGroupCommunity">Community</p>
+    <a
+      routerLink="/feed"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navFeed"
+      >Feed</a
+    >
+    <a
+      routerLink="/following"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navFollowing"
+      >Following</a
+    >
+    <a
+      routerLink="/saved"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navSaved"
+      >Saved</a
+    >
+    <a
+      routerLink="/notifications"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+    >
+      <span i18n="@@navNotifications">Notifications</span>
+      @if (notifications.unreadCount() > 0) {
+        <span
+          class="notification-badge"
+          [attr.aria-label]="unreadLabel(notifications.unreadCount())"
+          >{{ notifications.unreadCount() }}</span
+        >
+      }
+    </a>
+  </div>
+
+  <div class="nav-group">
+    <p class="nav-group-label" i18n="@@navGroupManage">Manage</p>
+    <a
+      routerLink="/transfers"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navTransfers"
+      >Import & export</a
+    >
+    <a
+      routerLink="/profile"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navPublicProfile"
+      >Public profile</a
+    >
+    <a
+      routerLink="/privacy"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@navPrivacySharing"
+      >Privacy & sharing</a
+    >
+    @if (moderation.canModerate()) {
+      <a
+        routerLink="/moderation"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        i18n="@@navModeration"
+        >Moderation</a
+      >
+    }
+  </div>
+</ng-template>
+
 @if (auth.user()) {
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a
-        class="brand"
-        routerLink="/home"
-        i18n="Application name|Brand shown in the header@@applicationBrand"
-      >
-        OMA VERSTAS
+      <a class="brand app-brand" routerLink="/home">
+        <span class="brand-wordmark" i18n="@@applicationBrand">OMA VERSTAS</span>
+        <span class="brand-rule" aria-hidden="true"></span>
       </a>
-      <nav aria-label="Workspace" i18n-aria-label="@@workspaceNavigation">
+      <nav class="shell-navigation" aria-label="Workspace" i18n-aria-label="@@workspaceNavigation">
+        <ng-container
+          [ngTemplateOutlet]="workspaceLinks"
+          [ngTemplateOutletContext]="{ mobile: false }"
+        />
+      </nav>
+      <div class="sidebar-footer shell-account-area">
         <a
-          routerLink="/home"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navHome"
-          >Home</a
-        >
-        <a
-          routerLink="/collections"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navCollections"
-          >Collections</a
-        >
-        <a
-          routerLink="/wishlist"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navWishlist"
-          >Wishlist</a
-        >
-        <a
-          routerLink="/analytics"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navAnalytics"
-          >Analytics</a
-        >
-        <a
-          routerLink="/transfers"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navTransfers"
-          >Import & export</a
-        >
-        <a
-          routerLink="/catalogue/contributions"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navCatalogueContributions"
-          >Catalogue contributions</a
-        >
-        <a
-          routerLink="/catalogue/media"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navCatalogueMedia"
-          >Catalogue images</a
-        >
-        @if (auth.user()?.is_catalogue_reviewer) {
-          <a
-            routerLink="/catalogue/media-review"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            i18n="@@navCatalogueMediaReview"
-            >Image review</a
-          >
-          <a
-            routerLink="/catalogue/duplicates"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            i18n="@@navCatalogueDuplicates"
-            >Duplicate review</a
-          >
-        }
-        <a
-          routerLink="/profile"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navPublicProfile"
-          >Public profile</a
-        >
-        <a
-          routerLink="/privacy"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navPrivacySharing"
-          >Privacy & sharing</a
-        >
-        <a
-          routerLink="/feed"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navFeed"
-          >Feed</a
-        >
-        <a
-          routerLink="/following"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navFollowing"
-          >Following</a
-        >
-        <a
-          routerLink="/saved"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          i18n="@@navSaved"
-          >Saved</a
-        >
-        <a routerLink="/notifications" routerLinkActive="active" ariaCurrentWhenActive="page"
-          ><span i18n="@@navNotifications">Notifications</span>
-          @if (notifications.unreadCount() > 0) {
-            <span
-              class="notification-badge"
-              [attr.aria-label]="unreadLabel(notifications.unreadCount())"
-              >{{ notifications.unreadCount() }}</span
-            >
-          }
-        </a>
-        @if (moderation.canModerate()) {
-          <a
-            routerLink="/moderation"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            i18n="@@navModeration"
-            >Moderation</a
-          >
-        }
-        <a
+          class="account-summary"
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
-          i18n="@@navAccount"
-          >Account</a
         >
-      </nav>
-      <div class="sidebar-footer">
-        <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
-          <a
-            [href]="locale.url('en')"
-            lang="en"
-            hreflang="en"
-            [attr.aria-current]="locale.current === 'en' ? 'true' : null"
-            (click)="changeLocale($event, 'en')"
-            >EN</a
-          >
-          <span aria-hidden="true">/</span>
-          <a
-            [href]="locale.url('ru')"
-            lang="ru"
-            hreflang="ru"
-            [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
-            (click)="changeLocale($event, 'ru')"
-            >RU</a
-          >
+          <span class="account-indicator" aria-hidden="true"></span>
+          <span class="account-copy">
+            <strong i18n="@@navAccount">Account</strong>
+            <small>{{ auth.user()?.email }}</small>
+          </span>
+        </a>
+        <div class="shell-utilities">
+          <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+            <a
+              [href]="locale.url('en')"
+              lang="en"
+              hreflang="en"
+              [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+              (click)="changeLocale($event, 'en')"
+              >EN</a
+            >
+            <span aria-hidden="true">/</span>
+            <a
+              [href]="locale.url('ru')"
+              lang="ru"
+              hreflang="ru"
+              [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+              (click)="changeLocale($event, 'ru')"
+              >RU</a
+            >
+          </div>
+          <button class="nav-action" type="button" (click)="logout()" i18n="@@navLogout">
+            Log out
+          </button>
         </div>
-        <button class="nav-action" type="button" (click)="logout()" i18n="@@navLogout">
-          Log out
-        </button>
       </div>
     </aside>
+
     <header class="mobile-header">
-      <a class="brand" routerLink="/home">
+      <a class="brand app-brand" routerLink="/home">
         <span class="mobile-brand-short" i18n="@@mobileProductName">OMA VERSTAS</span>
+        <span class="brand-rule" aria-hidden="true"></span>
       </a>
       <button
         id="mobile-menu-button"
@@ -185,6 +234,7 @@
         <span i18n="@@openNavigation">Menu</span>
       </button>
     </header>
+
     @if (mobileMenuOpen()) {
       <button
         class="mobile-scrim"
@@ -211,180 +261,53 @@
             aria-label="Close navigation"
             i18n-aria-label="@@closeNavigation"
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </div>
-        <nav>
+        <nav class="shell-navigation">
+          <ng-container
+            [ngTemplateOutlet]="workspaceLinks"
+            [ngTemplateOutletContext]="{ mobile: true }"
+          />
+        </nav>
+        <div class="mobile-drawer-footer shell-account-area">
           <a
-            routerLink="/home"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navHome"
-            >Home</a
-          >
-          <a
-            routerLink="/collections"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navCollections"
-            >Collections</a
-          >
-          <a
-            routerLink="/wishlist"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navWishlist"
-            >Wishlist</a
-          >
-          <a
-            routerLink="/analytics"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navAnalytics"
-            >Analytics</a
-          >
-          <a
-            routerLink="/transfers"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navTransfers"
-            >Import & export</a
-          >
-          <a
-            routerLink="/catalogue/contributions"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navCatalogueContributions"
-            >Catalogue contributions</a
-          >
-          <a
-            routerLink="/catalogue/media"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navCatalogueMedia"
-            >Catalogue images</a
-          >
-          @if (auth.user()?.is_catalogue_reviewer) {
-            <a
-              routerLink="/catalogue/media-review"
-              routerLinkActive="active"
-              ariaCurrentWhenActive="page"
-              (click)="closeMobileMenu(false)"
-              i18n="@@navCatalogueMediaReview"
-              >Image review</a
-            >
-            <a
-              routerLink="/catalogue/duplicates"
-              routerLinkActive="active"
-              ariaCurrentWhenActive="page"
-              (click)="closeMobileMenu(false)"
-              i18n="@@navCatalogueDuplicates"
-              >Duplicate review</a
-            >
-          }
-          <a
-            routerLink="/profile"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navPublicProfile"
-            >Public profile</a
-          >
-          <a
-            routerLink="/privacy"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navPrivacySharing"
-            >Privacy & sharing</a
-          >
-          <a
-            routerLink="/feed"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navFeed"
-            >Feed</a
-          >
-          <a
-            routerLink="/following"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navFollowing"
-            >Following</a
-          >
-          <a
-            routerLink="/saved"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            i18n="@@navSaved"
-            >Saved</a
-          >
-          <a
-            routerLink="/notifications"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (click)="closeMobileMenu(false)"
-            ><span i18n="@@navNotifications">Notifications</span>
-            @if (notifications.unreadCount() > 0) {
-              <span
-                class="notification-badge"
-                [attr.aria-label]="unreadLabel(notifications.unreadCount())"
-                >{{ notifications.unreadCount() }}</span
-              >
-            }
-          </a>
-          @if (moderation.canModerate()) {
-            <a
-              routerLink="/moderation"
-              routerLinkActive="active"
-              ariaCurrentWhenActive="page"
-              (click)="closeMobileMenu(false)"
-              i18n="@@navModeration"
-              >Moderation</a
-            >
-          }
-          <a
+            class="account-summary"
             routerLink="/account"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
-            i18n="@@navAccount"
-            >Account</a
           >
-        </nav>
-        <div class="mobile-drawer-footer">
-          <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
-            <a
-              [href]="locale.url('en')"
-              lang="en"
-              hreflang="en"
-              [attr.aria-current]="locale.current === 'en' ? 'true' : null"
-              (click)="changeLocale($event, 'en')"
-              >EN</a
-            >
-            <span aria-hidden="true">/</span>
-            <a
-              [href]="locale.url('ru')"
-              lang="ru"
-              hreflang="ru"
-              [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
-              (click)="changeLocale($event, 'ru')"
-              >RU</a
-            >
+            <span class="account-indicator" aria-hidden="true"></span>
+            <span class="account-copy">
+              <strong i18n="@@navAccount">Account</strong>
+              <small>{{ auth.user()?.email }}</small>
+            </span>
+          </a>
+          <div class="shell-utilities">
+            <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
+              <a
+                [href]="locale.url('en')"
+                lang="en"
+                hreflang="en"
+                [attr.aria-current]="locale.current === 'en' ? 'true' : null"
+                (click)="changeLocale($event, 'en')"
+                >EN</a
+              >
+              <span aria-hidden="true">/</span>
+              <a
+                [href]="locale.url('ru')"
+                lang="ru"
+                hreflang="ru"
+                [attr.aria-current]="locale.current === 'ru' ? 'true' : null"
+                (click)="changeLocale($event, 'ru')"
+                >RU</a
+              >
+            </div>
+            <button class="drawer-logout" type="button" (click)="logout()" i18n="@@navLogout">
+              Log out
+            </button>
           </div>
-          <button class="drawer-logout" type="button" (click)="logout()" i18n="@@navLogout">
-            Log out
-          </button>
         </div>
       </aside>
     }
@@ -392,13 +315,7 @@
   </div>
 } @else {
   <header class="site-header">
-    <a
-      class="brand site-brand-full"
-      routerLink="/"
-      i18n="Application name|Brand shown in the header@@applicationBrand"
-    >
-      OMA VERSTAS
-    </a>
+    <a class="brand site-brand-full" routerLink="/" i18n="@@applicationBrand">OMA VERSTAS</a>
     <a class="brand site-brand-short" routerLink="/" i18n="@@mobileProductName">OMA VERSTAS</a>
     <nav aria-label="Language" i18n-aria-label="Language switcher label">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, effect, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -9,7 +10,7 @@ import { NotificationService } from './core/notification.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 
 @Component({
-  imports: [DialogFocusDirective, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [DialogFocusDirective, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

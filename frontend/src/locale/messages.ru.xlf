@@ -4,14 +4,18 @@
     <body>
       <trans-unit id="authCabinetBrand" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
       <trans-unit id="applicationBrand" datatype="html">
-        <source> OMA VERSTAS </source>
-        <target state="final"> OMA VERSTAS </target>
+        <source>OMA VERSTAS</source>
+        <target state="final">OMA VERSTAS</target>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
         <target state="final">Язык</target>
       </trans-unit>
       <trans-unit id="navAccount" datatype="html"><source>Account</source><target state="final">Аккаунт</target></trans-unit>
+      <trans-unit id="navGroupCollection" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="navGroupCatalogue" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
+      <trans-unit id="navGroupCommunity" datatype="html"><source>Community</source><target state="final">Сообщество</target></trans-unit>
+      <trans-unit id="navGroupManage" datatype="html"><source>Manage</source><target state="final">Управление</target></trans-unit>
       <trans-unit id="navLogout" datatype="html"><source>Log out</source><target state="final">Выйти</target></trans-unit>
       <trans-unit id="navLogin" datatype="html"><source>Log in</source><target state="final">Войти</target></trans-unit>
       <trans-unit id="navRegister" datatype="html"><source>Register</source><target state="final">Регистрация</target></trans-unit>

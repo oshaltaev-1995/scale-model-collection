@@ -98,6 +98,14 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('.mobile-brand-short')?.textContent).toContain(
       'OMA VERSTAS',
     );
+    expect(
+      Array.from(fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group-label')).map(
+        (label) => (label as HTMLElement).textContent?.trim(),
+      ),
+    ).toEqual(['Collection', 'Catalogue', 'Community', 'Manage']);
+    expect(
+      fixture.nativeElement.querySelector('.app-sidebar .account-summary')?.textContent,
+    ).toContain('collector@example.test');
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

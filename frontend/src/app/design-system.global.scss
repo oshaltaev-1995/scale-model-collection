@@ -1,0 +1,317 @@
+:root {
+  /* OMA VERSTAS brand palette */
+  --ov-forest-950: #072a22;
+  --ov-forest-900: #0b352b;
+  --ov-forest-800: #16483d;
+  --ov-forest-700: #286357;
+  --ov-rust-700: #a84d3c;
+  --ov-rust-600: #c35f49;
+  --ov-rust-100: #f8e9e3;
+  --ov-ivory-100: #f7f4ed;
+  --ov-ivory-50: #fbfaf6;
+  --ov-white: #fffefa;
+  --ov-graphite-900: #1f2926;
+  --ov-graphite-700: #46514d;
+  --ov-graphite-500: #55615c;
+  --ov-border: #dce1dc;
+  --ov-border-strong: #bdc7c1;
+
+  /* Semantic colours */
+  --ov-success: #2f6b50;
+  --ov-success-surface: #e9f4ed;
+  --ov-warning: #8b5d18;
+  --ov-warning-surface: #fbf1dc;
+  --ov-error: #9c3d38;
+  --ov-error-surface: #f9e9e6;
+  --ov-info: #356777;
+  --ov-info-surface: #e7f1f4;
+
+  /* Typography */
+  --ov-font-ui:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ov-font-editorial: 'Literata Variable', 'PT Serif', Georgia, ui-serif, serif;
+  --ov-text-xs: 0.75rem;
+  --ov-text-sm: 0.875rem;
+  --ov-text-md: 1rem;
+  --ov-text-lg: 1.125rem;
+  --ov-text-xl: clamp(1.25rem, 1.2rem + 0.3vw, 1.5rem);
+  --ov-text-title: clamp(2rem, 1.65rem + 1.7vw, 3.25rem);
+  --ov-weight-regular: 450;
+  --ov-weight-medium: 600;
+  --ov-weight-semibold: 700;
+  --ov-weight-bold: 780;
+  --ov-leading-tight: 1.12;
+  --ov-leading-body: 1.55;
+
+  /* Rhythm and shape */
+  --ov-space-1: 0.25rem;
+  --ov-space-2: 0.5rem;
+  --ov-space-3: 0.75rem;
+  --ov-space-4: 1rem;
+  --ov-space-5: 1.5rem;
+  --ov-space-6: 2rem;
+  --ov-space-7: 3rem;
+  --ov-space-8: 4rem;
+  --ov-radius-sm: 0.5rem;
+  --ov-radius-md: 0.75rem;
+  --ov-radius-lg: 1rem;
+  --ov-radius-xl: 1.35rem;
+  --ov-shadow-subtle: 0 0.5rem 1.6rem rgb(20 45 38 / 6%);
+  --ov-shadow-raised: 0 1.2rem 3rem rgb(20 45 38 / 12%);
+  --ov-control-height: 2.75rem;
+  --ov-content-width: 80rem;
+  --ov-focus: #e07a60;
+  --ov-focus-edge: #173f35;
+
+  /* Compatibility aliases used by existing feature styles. */
+  --smc-green-950: var(--ov-forest-950);
+  --smc-green-900: var(--ov-forest-900);
+  --smc-green-800: var(--ov-forest-800);
+  --smc-green-700: var(--ov-forest-700);
+  --smc-walnut: var(--ov-rust-700);
+  --smc-brass: var(--ov-rust-600);
+  --smc-brass-hover: #d06c54;
+  --smc-brass-soft: var(--ov-rust-100);
+  --smc-ivory: var(--ov-ivory-100);
+  --smc-paper: var(--ov-ivory-50);
+  --smc-paper-raised: var(--ov-white);
+  --smc-graphite: var(--ov-graphite-900);
+  --smc-ink: var(--ov-graphite-900);
+  --smc-shell: var(--ov-forest-950);
+  --smc-primary: var(--ov-forest-900);
+  --smc-primary-hover: var(--ov-forest-800);
+  --smc-navy-950: var(--ov-forest-950);
+  --smc-navy-800: var(--ov-forest-800);
+  --smc-blue-700: var(--ov-forest-700);
+  --smc-blue-100: var(--ov-rust-100);
+  --smc-canvas: var(--ov-ivory-100);
+  --smc-surface: var(--ov-ivory-50);
+  --smc-surface-subtle: #f1f2ed;
+  --smc-text: var(--ov-graphite-900);
+  --smc-muted: var(--ov-graphite-500);
+  --smc-border: var(--ov-border);
+  --smc-border-strong: var(--ov-border-strong);
+  --smc-danger: var(--ov-error);
+  --smc-danger-surface: var(--ov-error-surface);
+  --smc-private-surface: var(--ov-warning-surface);
+  --smc-private-border: #dfc799;
+  --smc-focus: var(--ov-focus);
+  --smc-focus-edge: var(--ov-focus-edge);
+  --smc-radius-sm: var(--ov-radius-sm);
+  --smc-radius-md: var(--ov-radius-md);
+  --smc-radius-lg: var(--ov-radius-lg);
+  --smc-shadow: var(--ov-shadow-subtle);
+  --smc-shadow-raised: var(--ov-shadow-raised);
+  --smc-control-height: var(--ov-control-height);
+  --smc-content-width: var(--ov-content-width);
+  --smc-font-ui: var(--ov-font-ui);
+  --smc-font-display: var(--ov-font-editorial);
+  --smc-space-1: var(--ov-space-1);
+  --smc-space-2: var(--ov-space-2);
+  --smc-space-3: var(--ov-space-3);
+  --smc-space-4: var(--ov-space-4);
+  --smc-space-5: var(--ov-space-5);
+  --smc-space-6: var(--ov-space-6);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: var(--ov-text-title);
+  font-weight: var(--ov-weight-bold);
+  letter-spacing: -0.035em;
+  line-height: var(--ov-leading-tight);
+}
+
+h2 {
+  font-size: var(--ov-text-xl);
+  font-weight: var(--ov-weight-semibold);
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--ov-text-lg);
+  font-weight: var(--ov-weight-semibold);
+  line-height: 1.3;
+}
+
+small,
+.hint,
+.muted,
+.operation-status {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+  line-height: 1.45;
+}
+
+label {
+  color: var(--ov-graphite-700);
+  font-size: var(--ov-text-sm);
+  font-weight: var(--ov-weight-medium);
+}
+
+button,
+input,
+select,
+textarea {
+  border-radius: var(--ov-radius-sm);
+  font: inherit;
+}
+
+input:not([type='checkbox'], [type='radio'], [type='color']),
+select,
+textarea {
+  background: var(--ov-white);
+  border: 1px solid var(--ov-border-strong);
+  color: var(--ov-graphite-900);
+  min-height: var(--ov-control-height);
+  padding: 0.65rem 0.75rem;
+}
+
+textarea {
+  line-height: var(--ov-leading-body);
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ov-graphite-500);
+  opacity: 0.88;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--ov-forest-800);
+  min-height: 1.1rem;
+  min-width: 1.1rem;
+}
+
+button {
+  background: var(--ov-white);
+  border: 1px solid var(--ov-border-strong);
+  color: var(--ov-graphite-900);
+  cursor: pointer;
+  font-weight: var(--ov-weight-semibold);
+  min-height: var(--ov-control-height);
+  padding: 0.6rem 0.9rem;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--ov-ivory-100);
+  border-color: var(--ov-forest-700);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+button.primary,
+a.primary {
+  background: var(--ov-forest-900);
+  border-color: var(--ov-forest-900);
+  color: var(--ov-white);
+}
+
+button.primary:hover:not(:disabled),
+a.primary:hover {
+  background: var(--ov-forest-800);
+  border-color: var(--ov-forest-800);
+  color: var(--ov-white);
+}
+
+button.secondary,
+button.secondary-action {
+  background: var(--ov-white);
+  border-color: var(--ov-forest-700);
+  color: var(--ov-forest-900);
+}
+
+button.tertiary,
+button.text-action {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ov-forest-800);
+}
+
+button.danger {
+  background: var(--ov-error-surface);
+  border-color: #d9a8a3;
+  color: var(--ov-error);
+}
+
+.icon-button {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-width: var(--ov-control-height);
+  padding: 0.5rem;
+}
+
+.badge,
+.status-badge,
+.tag-chip {
+  align-items: center;
+  background: var(--ov-rust-100);
+  border: 1px solid #e8c4b9;
+  border-radius: 999px;
+  color: var(--ov-rust-700);
+  display: inline-flex;
+  font-size: var(--ov-text-xs);
+  font-weight: var(--ov-weight-semibold);
+  line-height: 1.2;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.6rem;
+}
+
+.alert,
+.workspace-message,
+.flash,
+.inline-error {
+  background: var(--ov-info-surface);
+  border: 1px solid #b9d5dd;
+  border-radius: var(--ov-radius-md);
+  color: var(--ov-info);
+  line-height: var(--ov-leading-body);
+  padding: 0.8rem 1rem;
+}
+
+.alert.error,
+.workspace-message.error,
+.flash.error,
+.inline-error,
+.dialog-error {
+  background: var(--ov-error-surface);
+  border-color: #dfb3ae;
+  color: var(--ov-error);
+}
+
+.alert.success,
+.workspace-message.success,
+.flash.success {
+  background: var(--ov-success-surface);
+  border-color: #b8d6c3;
+  color: var(--ov-success);
+}
+
+details > summary {
+  border-radius: var(--ov-radius-sm);
+  cursor: pointer;
+  font-weight: var(--ov-weight-semibold);
+}

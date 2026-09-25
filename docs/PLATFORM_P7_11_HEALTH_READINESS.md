@@ -162,3 +162,5 @@ dead jobs, storage-operation failures, and email/provider failures. It must not 
 probes into a topology dump. Domain/DNS, Yandex credentials/bucket, Brevo credentials/sender/DNS,
 and real deployment checks remain later owner-authorised activation work. No dashboard, exporter,
 alert transport, logging deployment, repair action, migration, or P7.12 implementation was added.
+P7.14 now consumes API readiness and exact worker availability as deployment success gates; it does
+not broaden the public probe contract.

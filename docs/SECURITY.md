@@ -1004,6 +1004,17 @@ are sensitive user data and can retain previously deleted bytes until the docume
 window expires. Real off-host protection and password escrow are activation requirements, not
 claims made by the offline Garage drill. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
+## 17.32 Migration/deployment security boundary (Platform P7.14)
+
+Only a clean, locally resolved Git commit is a deploy candidate. The preflight derives revisions
+from the single Alembic graph, rejects unknown/ahead/branched database state, requires verified
+backup evidence, and blocks irreversible operations without explicit approval and restore plan.
+One mode-0600 host lock excludes concurrent procedures. The sole migrator receives only the P7.9
+migration password; API/worker retain runtime credentials. Operator records allowlist release,
+revision, phase and safe result category and exclude secrets, private data and provider responses.
+No shell `eval`, arbitrary migration path, automatic stamp/downgrade, or production activation was
+introduced. See `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

@@ -1039,6 +1039,17 @@ and application/worker/media smoke. The real repository must be off-host and ind
 the production VPS and primary object-storage account. Only a three-storage Garage simulation is
 active today. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
+## 18.39 Migration and deploy safety (Platform P7.14)
+
+Deployments are identified by an immutable Git commit/image digest and admitted through a clean
+preflight, verified backup evidence, upgrade-only migration review, one dedicated migration runner,
+P7.10 drain where needed, P7.11 readiness/worker checks and bounded synthetic functional smoke.
+One host lock excludes concurrent deploys. Schema-changing releases are reviewed for old/new API,
+worker and queued-payload overlap; expand/contract is preferred. Code rollback, schema downgrade
+and database restore are distinct decisions, and no downgrade is automatic. Strict production
+admission remains blocked until P7.13 independent off-host protection is active. See
+`PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -243,6 +243,16 @@ Deployment sequence:
 
 Rollback must distinguish application rollback from non-reversible schema/data rollback. Destructive migrations require a separately approved recovery plan.
 
+P7.14 makes this sequence an offline-tested fail-closed contract. A candidate is a clean immutable
+Git SHA. Code-only releases require a verified backup within 24 hours; schema releases require a
+fresh verified backup within one hour, one migration runner, an upgrade-only risk review and the
+P7.6 migration credential. Strict production also requires independently off-host evidence, so it
+is intentionally non-ready while P7.13 activation is pending. Success is recorded only after API
+readiness, a fresh worker heartbeat when worker code changed, edge reachability and bounded
+synthetic functional smoke. Downgrade is never automatic; prefer code rollback only when the
+schema/readiness contract is explicitly compatible, otherwise use the P7.13 restore decision.
+See `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`. P7.18 still owns exact production commands.
+
 ## 12. Health, Logging, and Monitoring
 
 - `/health/live` proves only that FastAPI responds. `/health/ready` uses the runtime pool and exact

@@ -268,10 +268,11 @@ those are intentionally absent from the routine production contract.
 - No production/off-host provider, account, bucket, secret, timer or scheduler was created.
 - No schema migration was added; Alembic remains `20261004_0041`.
 - Manual development database and media storage are never referenced by the smoke harness.
-- P7.14 must require a fresh verified pre-deploy backup where risk warrants it and must not treat
-  rollback as arbitrary destructive schema downgrade.
+- P7.14 now requires a verified backup for every deploy, at most one hour old for schema changes,
+  and refuses strict production admission until this package has independent off-host evidence. It
+  treats restore as a reviewed last resort, never an arbitrary destructive schema downgrade.
 - P7.18 owns deployment/cutover/rollback orchestration.
 - P7.12 owns activated monitoring/alert delivery.
-- P7.8 remains external-activation pending and P7.14 was not started.
+- P7.8 remains external-activation pending; P7.14 is now closed without activating this repository.
 
 This package is ready for external activation; it is not evidence that independent backups are live.

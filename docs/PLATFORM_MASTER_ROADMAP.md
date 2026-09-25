@@ -390,10 +390,10 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next local execution package:** P7.14 — Migrations and deploy safety. Platform Phases 4, 5 and 6 are
+**Next local execution package:** P7.15 — Admin recovery. Platform Phases 4, 5 and 6 are
 closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9–P7.11 are closed, while P7.8 and
 P7.12 have offline implementation ready but remain externally blocked pending activation. P7.13
-has offline implementation ready and awaits independent off-host activation.
+awaits independent off-host activation and P7.14 is closed.
 
 ## Goal
 
@@ -1215,10 +1215,10 @@ unchanged, and no Phase 7 production work was started. See
 
 **Status:** **ACTIVE**. P7.1 — Production topology, P7.2 — Capacity planning, P7.3 — Environment
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
-and P7.7 — Production object storage are closed; P7.9 — Secrets, P7.10 — Worker reliability, and
-P7.11 — Health and readiness are closed. P7.8 — Transactional email and P7.12 — Observability have
-offline implementation ready but remain externally blocked. P7.13 — Backup / restore is the next
-local execution package.
+and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.11 — Health and
+readiness, plus P7.14 — Migrations and deploy safety, are closed. P7.8 — Transactional email and
+P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
+independent off-host activation. P7.15 — Admin recovery is the next local execution package.
 
 ## Goal
 
@@ -1509,7 +1509,8 @@ activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 ## P7.12 — Observability
 
 Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 is
-**IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**; P7.14 is the next local package.
+**IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**; P7.14 is closed and P7.15 is the next
+local package.
 
 Implement minimum viable production observability:
 
@@ -1534,7 +1535,8 @@ pending. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 
 ## P7.13 — Backup / restore
 
-Status: **IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**. P7.14 is **NEXT / NOT STARTED**.
+Status: **IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**. P7.14 is **CLOSED** and P7.15 is
+**NEXT / NOT STARTED**.
 
 Production backup requirements:
 
@@ -1563,6 +1565,8 @@ restore evidence remain mandatory. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATIO
 
 ## P7.14 — Migrations and deploy safety
 
+Status: **CLOSED**. P7.15 is **NEXT / NOT STARTED**.
+
 Define safe deployment procedure:
 
 1. predeploy backup;
@@ -1573,6 +1577,14 @@ Define safe deployment procedure:
 6. rollback procedure.
 
 Avoid irreversible migration patterns without explicit review.
+
+P7.14 adds a clean immutable-release preflight, upgrade-only migration risk review, fresh verified
+backup admission, explicit irreversible approval/restore-plan gate, one-migrator/least-secret
+contract, deployment lock and ordered readiness/worker/functional-smoke success gates. Disposable
+PostgreSQL/API/worker/edge rehearsal verifies previous-head upgrade, transactional migration
+failure, recovery and graceful worker replacement. Strict production remains non-ready until
+P7.13's independent off-host protection is active; no production deploy occurred. See
+`PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
 
 ## P7.15 — Admin recovery
 

@@ -226,8 +226,8 @@ counts are checked before and after closure.
   and provider/storage failure trends.
 - **P7.13:** ensure queued work and worker state follow PostgreSQL backup/restore decisions; media
   protection remains separate.
-- **P7.14:** order migration `0041` before starting this worker release and preserve bounded drain in
-  deploy/rollback commands.
+- **P7.14:** now closes the deploy gate: migration `0041` precedes this worker release and changed
+  workers use the existing bounded drain plus a fresh exact-process heartbeat before success.
 - **P7.15:** implement authenticated/audited dead-job recovery and operator escalation.
 - **P7.16:** review worker runtime user, database privileges, log redaction, and dependency posture.
 - **P7.17:** add production smoke for heartbeat, one controlled job, and safe termination.

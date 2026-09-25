@@ -53,11 +53,12 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff format --check .
       - run: uv run ruff check .
-      - run: uv run ruff format --check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/p7_12_host_status.py ../scripts/p7_12_observability_smoke.py ../scripts/p7_13_backup_restore_smoke.py ../infra/backup/backup_tool.py ../scripts/check_secret_hygiene.py
-      - run: uv run ruff check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/p7_12_host_status.py ../scripts/p7_12_observability_smoke.py ../scripts/p7_13_backup_restore_smoke.py ../infra/backup/backup_tool.py ../scripts/check_secret_hygiene.py
+      - run: uv run ruff format --check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/p7_12_host_status.py ../scripts/p7_12_observability_smoke.py ../scripts/p7_13_backup_restore_smoke.py ../scripts/p7_14_deploy_safety_smoke.py ../infra/backup/backup_tool.py ../scripts/check_secret_hygiene.py
+      - run: uv run ruff check ../scripts/p7_6_postgres_smoke.py ../scripts/p7_9_secret_file.py ../scripts/p7_9_secrets_smoke.py ../scripts/p7_11_health_smoke.py ../scripts/p7_12_host_status.py ../scripts/p7_12_observability_smoke.py ../scripts/p7_13_backup_restore_smoke.py ../scripts/p7_14_deploy_safety_smoke.py ../infra/backup/backup_tool.py ../scripts/check_secret_hygiene.py
       - run: uv run mypy
       - run: uv run alembic current
       - run: uv run alembic upgrade head
+      - run: uv run alembic check
       - run: uv run pytest
       - run: uv run pip-audit
 
@@ -104,3 +105,5 @@ jobs:
         run: python3 scripts/p7_12_observability_smoke.py
       - name: Offline encrypted backup and restore contract
         run: python3 scripts/p7_13_backup_restore_smoke.py
+      - name: Offline migration and deploy safety contract
+        run: python3 scripts/p7_14_deploy_safety_smoke.py

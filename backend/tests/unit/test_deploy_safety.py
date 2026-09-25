@@ -1,0 +1,149 @@
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from scale_model_collection.deploy_safety import (
+    BackupEvidence,
+    DeploymentLock,
+    DeploymentRun,
+    DeployPhase,
+    DeploySafetyError,
+    MigrationRisk,
+    alembic_graph,
+    classify_migration_source,
+    migration_path,
+    preflight,
+    read_backup_evidence,
+    validate_backup,
+)
+
+
+def evidence(*, age: timedelta = timedelta(minutes=5), independent: bool = False) -> BackupEvidence:
+    return BackupEvidence(
+        status="verified",
+        created_at=datetime.now(UTC) - age,
+        within_rpo=True,
+        verified=True,
+        independent=independent,
+    )
+
+
+def test_additive_and_destructive_migration_classification() -> None:
+    additive = classify_migration_source(
+        'revision = "new"\ndef upgrade():\n    op.add_column("items", sa.Column("x"))\n'
+    )
+    destructive = classify_migration_source(
+        'revision = "bad"\ndef upgrade():\n    op.drop_column("items", "private_data")\n'
+    )
+    assert additive.risk == MigrationRisk.REVERSIBLE
+    assert destructive.risk == MigrationRisk.IRREVERSIBLE
+    assert destructive.review_flags == ("destructive:drop_column",)
+
+
+def test_raw_sql_and_non_null_require_review() -> None:
+    review = classify_migration_source(
+        "def upgrade():\n"
+        "    op.execute('UPDATE items SET x = 1')\n"
+        "    op.alter_column('items', 'x', nullable=False)\n"
+    )
+    assert review.risk == MigrationRisk.CONDITIONALLY_REVERSIBLE
+    assert set(review.review_flags) == {
+        "manual_review:alter_column",
+        "manual_review:execute",
+        "non_null_transition",
+        "raw_sql",
+    }
+
+
+def test_backup_policy_is_fresh_for_migration_and_independent_in_strict_mode() -> None:
+    assert validate_backup(evidence(), migration_count=1, strict_production=False).endswith(
+        "simulation"
+    )
+    with pytest.raises(DeploySafetyError, match="stale"):
+        validate_backup(
+            evidence(age=timedelta(hours=2)), migration_count=1, strict_production=False
+        )
+    with pytest.raises(DeploySafetyError, match="independent"):
+        validate_backup(evidence(), migration_count=0, strict_production=True)
+
+
+def test_irreversible_preflight_requires_approval_and_restore_plan() -> None:
+    review = classify_migration_source("def upgrade():\n    op.drop_table('users')\n")
+    with pytest.raises(DeploySafetyError, match="explicit approval"):
+        preflight(
+            release="a" * 40,
+            current_revision="old",
+            target_revision="new",
+            reviews=[review],
+            backup=evidence(),
+            strict_production=False,
+        )
+    result = preflight(
+        release="a" * 40,
+        current_revision="old",
+        target_revision="new",
+        reviews=[review],
+        backup=evidence(),
+        strict_production=False,
+        approve_irreversible=True,
+        restore_plan="verified-backup-id",
+    )
+    assert result.rollback_class == "restore_required_if_incompatible"
+
+
+def test_deployment_sequence_requires_every_gate() -> None:
+    run = DeploymentRun(require_drain=True, require_worker=True)
+    for phase in (
+        DeployPhase.PRECHECK,
+        DeployPhase.BACKUP,
+        DeployPhase.DRAIN,
+        DeployPhase.MIGRATE,
+        DeployPhase.START,
+        DeployPhase.READINESS,
+        DeployPhase.WORKER,
+        DeployPhase.SMOKE,
+        DeployPhase.COMMITTED,
+    ):
+        run.complete(phase)
+    assert run.phase == DeployPhase.COMMITTED
+
+
+def test_health_or_smoke_failure_cannot_commit() -> None:
+    run = DeploymentRun(require_drain=False, require_worker=False)
+    run.complete(DeployPhase.PRECHECK)
+    run.complete(DeployPhase.BACKUP)
+    run.complete(DeployPhase.MIGRATE)
+    run.complete(DeployPhase.START)
+    run.fail()
+    with pytest.raises(DeploySafetyError, match="cannot advance"):
+        run.complete(DeployPhase.COMMITTED)
+
+
+def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
+    lock_path = tmp_path / "deploy.lock"
+    with DeploymentLock(lock_path):
+        with pytest.raises(DeploySafetyError, match="another deployment"):
+            with DeploymentLock(lock_path):
+                pass
+
+
+def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
+    backend_root = Path(__file__).resolve().parents[2]
+    target, scripts = alembic_graph(backend_root)
+    assert target == "20261004_0041"
+    paths = migration_path(scripts, current_revision="20261003_0040", target_revision=target)
+    assert [path.name for path in paths] == ["20261004_0041_worker_reliability.py"]
+    with pytest.raises(DeploySafetyError, match="unknown"):
+        migration_path(scripts, current_revision="unknown_revision", target_revision=target)
+
+
+def test_reads_the_p7_13_verified_at_status_contract(tmp_path: Path) -> None:
+    status = tmp_path / "latest.json"
+    status.write_text(
+        '{"status":"verified","verified_at":"2026-09-25T10:00:00+00:00","within_rpo":true}',
+        encoding="utf-8",
+    )
+    result = read_backup_evidence(status)
+    assert result.verified is True
+    assert result.independent is False

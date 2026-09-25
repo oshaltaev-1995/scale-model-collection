@@ -1,6 +1,6 @@
 # P7.18A — Deployment and Rollback Offline Preparation
 
-**Evidence date:** 2026-09-25 (Europe/Helsinki)  
+**Evidence date:** 2026-09-25 (Europe/Helsinki)
 **Status:** IMPLEMENTATION READY / PRODUCTION REHEARSAL PENDING
 
 This record describes and verifies an offline production-like rehearsal. It is not evidence of a

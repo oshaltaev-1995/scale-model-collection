@@ -93,7 +93,7 @@ def create_smoke_identity(base: str, *, env: dict[str, str]) -> object:
         f"{base}/api/v1/auth/register",
         data=json.dumps(
             {
-                "email": "p718-release-smoke@example.invalid",
+                "email": "p718-release-smoke@example.com",
                 "password": "isolated p718 release smoke password",
                 "preferred_locale": "en",
                 "preferred_currency": "EUR",
@@ -116,14 +116,14 @@ def create_smoke_identity(base: str, *, env: dict[str, str]) -> object:
         "ON_ERROR_STOP=1",
         "-c",
         "UPDATE users SET status='active', email_verified_at=clock_timestamp() "
-        "WHERE email='p718-release-smoke@example.invalid'",
+        "WHERE email='p718-release-smoke@example.com'",
         env=env,
     )
     login = Request(
         f"{base}/api/v1/auth/login",
         data=json.dumps(
             {
-                "email": "p718-release-smoke@example.invalid",
+                "email": "p718-release-smoke@example.com",
                 "password": "isolated p718 release smoke password",
             }
         ).encode(),
@@ -206,7 +206,8 @@ def worker_status(env: dict[str, str]) -> str:
 def main() -> None:
     started = time.monotonic()
     candidate = command(["git", "rev-parse", "HEAD"]).stdout.strip()
-    previous = command(["git", "rev-parse", "HEAD^"]).stdout.strip()
+    previous_ref = os.environ.get("SMC_P718_PREVIOUS_RELEASE", "HEAD^")
+    previous = command(["git", "rev-parse", f"{previous_ref}^{{commit}}"]).stdout.strip()
     if command(["git", "status", "--porcelain"]).stdout:
         raise AssertionError("P7.18 rehearsal requires a clean committed candidate")
     if previous == candidate:
@@ -301,7 +302,7 @@ def main() -> None:
             assert worker_status(base_env) == "available"
             smoke_email = temporary / "smoke-email"
             smoke_password = temporary / "smoke-password"
-            smoke_email.write_text("p718-release-smoke@example.invalid\n", encoding="utf-8")
+            smoke_email.write_text("p718-release-smoke@example.com\n", encoding="utf-8")
             smoke_password.write_text("isolated p718 release smoke password\n", encoding="utf-8")
             smoke_email.chmod(0o600)
             smoke_password.chmod(0o600)

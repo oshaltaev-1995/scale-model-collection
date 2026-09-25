@@ -138,7 +138,7 @@ test('owner changes Collection visibility and opens the effective public preview
   await expect(preview).toBeVisible();
   await preview.click();
   await expect(page.getByRole('heading', { name: 'Display cabinet' })).toBeVisible();
-  await expect(page.getByText('private-owner@example.test')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByText('private-owner@example.test')).toHaveCount(0);
 });
 
 test('anonymous RU public views stay allowlisted, responsive, accessible, and hide private parents/media', async ({

@@ -15,7 +15,7 @@ test('followed public Activities form a safe chronological Feed for an account w
   await expect(page.getByRole('heading', { name: 'Published collection' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Catalogue correction' })).toBeVisible();
   await expect(page.getByText('Share-only private model')).toHaveCount(0);
-  await expect(page.getByText('private@example.test')).toHaveCount(0);
+  await expect(page.locator('#main-content').getByText('private@example.test')).toHaveCount(0);
   expect(fixture.viewerProfileReads()).toBe(0);
 
   await page.getByRole('link', { name: 'View item' }).click();

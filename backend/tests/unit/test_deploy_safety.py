@@ -120,6 +120,23 @@ def test_health_or_smoke_failure_cannot_commit() -> None:
         run.complete(DeployPhase.COMMITTED)
 
 
+@pytest.mark.parametrize(
+    "failure_phase",
+    [DeployPhase.READINESS, DeployPhase.WORKER, DeployPhase.SMOKE],
+)
+def test_each_post_start_gate_blocks_success(failure_phase: DeployPhase) -> None:
+    run = DeploymentRun(require_drain=False, require_worker=True)
+    for phase in (DeployPhase.PRECHECK, DeployPhase.BACKUP, DeployPhase.MIGRATE, DeployPhase.START):
+        run.complete(phase)
+    for phase in (DeployPhase.READINESS, DeployPhase.WORKER, DeployPhase.SMOKE):
+        if phase == failure_phase:
+            run.fail()
+            break
+        run.complete(phase)
+    with pytest.raises(DeploySafetyError, match="cannot advance"):
+        run.complete(DeployPhase.COMMITTED)
+
+
 def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
     lock_path = tmp_path / "deploy.lock"
     with DeploymentLock(lock_path):
@@ -136,6 +153,51 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
     assert [path.name for path in paths] == ["20261004_0041_worker_reliability.py"]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)
+
+
+def test_multiple_repository_heads_fail_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+    class BranchedScripts:
+        @staticmethod
+        def get_heads() -> list[str]:
+            return ["branch_a", "branch_b"]
+
+    monkeypatch.setattr(
+        "scale_model_collection.deploy_safety.ScriptDirectory.from_config",
+        lambda _configuration: BranchedScripts(),
+    )
+    with pytest.raises(DeploySafetyError, match="exactly one Alembic head"):
+        alembic_graph(Path(__file__).resolve().parents[2])
+
+
+def test_expand_then_contract_requires_separate_destructive_approval() -> None:
+    expand = classify_migration_source(
+        "def upgrade():\n    op.add_column('items', sa.Column('replacement'))\n"
+    )
+    contract = classify_migration_source("def upgrade():\n    op.drop_column('items', 'legacy')\n")
+    assert expand.risk == MigrationRisk.REVERSIBLE
+    assert contract.risk == MigrationRisk.IRREVERSIBLE
+    with pytest.raises(DeploySafetyError, match="explicit approval"):
+        preflight(
+            release="a" * 40,
+            current_revision="expanded",
+            target_revision="contracted",
+            reviews=[contract],
+            backup=evidence(),
+            strict_production=False,
+        )
+
+
+def test_code_only_preflight_uses_previous_release_rollback() -> None:
+    result = preflight(
+        release="a" * 40,
+        current_revision="head",
+        target_revision="head",
+        reviews=[],
+        backup=evidence(),
+        strict_production=False,
+    )
+    assert result.migration_count == 0
+    assert result.rollback_class == "previous_code_release"
 
 
 def test_reads_the_p7_13_verified_at_status_contract(tmp_path: Path) -> None:

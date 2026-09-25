@@ -4,10 +4,12 @@ import base64
 from datetime import timedelta
 from pathlib import Path
 
-from fastapi import Response
+import pytest
+from fastapi import HTTPException, Request, Response
 
-from scale_model_collection.auth import set_session_cookies
+from scale_model_collection.auth import set_session_cookies, validate_origin_and_content_type
 from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.factory import create_app
 from scale_model_collection.security import (
     PasswordPolicyError,
     create_anonymous_csrf,
@@ -164,3 +166,69 @@ def test_production_session_cookie_has_approved_host_attributes(tmp_path: Path) 
     assert "SameSite=lax" in session_cookie
     assert "Path=/" in session_cookie
     assert "Domain=" not in session_cookie
+
+
+def _request_with_headers(headers: dict[str, str]) -> Request:
+    return Request(
+        {
+            "type": "http",
+            "method": "POST",
+            "path": "/api/v1/auth/logout",
+            "headers": [
+                (name.lower().encode("ascii"), value.encode("ascii"))
+                for name, value in headers.items()
+            ],
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "https://collection.example.attacker.invalid",
+        "https://attacker.invalid/?https://collection.example",
+        "null",
+        "https://collection.example/path",
+        "https://user@collection.example",
+    ],
+)
+def test_origin_validation_rejects_confusing_or_malformed_values(
+    tmp_path: Path, origin: str
+) -> None:
+    settings = _deployed_settings(tmp_path)
+    request = _request_with_headers({"Origin": origin, "Content-Type": "application/json"})
+
+    with pytest.raises(HTTPException) as caught:
+        validate_origin_and_content_type(request, settings)
+
+    assert caught.value.status_code == 403
+    assert caught.value.detail == {"code": "AUTH_ORIGIN_INVALID"}
+
+
+def test_origin_validation_accepts_only_the_exact_configured_origin(tmp_path: Path) -> None:
+    settings = _deployed_settings(tmp_path)
+    request = _request_with_headers(
+        {"Origin": "https://collection.example", "Content-Type": "application/json"}
+    )
+
+    validate_origin_and_content_type(request, settings)
+
+
+@pytest.mark.parametrize("environment", [RuntimeEnvironment.STAGING, RuntimeEnvironment.PRODUCTION])
+def test_deployed_application_does_not_publish_interactive_api_schema(
+    tmp_path: Path, environment: RuntimeEnvironment
+) -> None:
+    settings = _deployed_settings(tmp_path, environment=environment)
+    app = create_app(settings=settings)
+    paths = {getattr(route, "path", None) for route in app.routes}
+
+    assert "/docs" not in paths
+    assert "/redoc" not in paths
+    assert "/openapi.json" not in paths
+
+
+def test_local_and_test_application_keep_developer_api_schema(settings: Settings) -> None:
+    app = create_app(settings=settings)
+    paths = {getattr(route, "path", None) for route in app.routes}
+
+    assert {"/docs", "/redoc", "/openapi.json"} <= paths

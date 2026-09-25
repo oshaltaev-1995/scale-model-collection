@@ -1028,6 +1028,22 @@ The operator label is attribution, not authentication. Production named access p
 factor remains mandatory before external alpha and is not claimed active. See
 `PLATFORM_P7_15_ADMIN_RECOVERY.md`.
 
+## 17.34 Focused pre-alpha hardening boundary (Platform P7.16)
+
+The P7.16 threat and authorization review leaves no open Critical or High finding. Existing opaque
+database sessions, exact-origin/double-submit CSRF, generic authentication responses, one-time
+hashed reset/verification tokens, private object grants, explicit public projections, bounded
+upload/import parsing, role-separated moderation, P7.9 secrets and exact proxy trust remain the
+primary controls. New adversarial origin tests cover confusing suffix/query/userinfo/path forms.
+
+The production edge now enforces a self-only CSP with the selected Yandex object endpoint as the
+only external media/connect origin, no `unsafe-eval`, denied framing and denied unused browser
+capabilities. Staging/production omit interactive API docs/schema while local/test retain them. The
+backend runtime moves from Debian Bookworm to Trixie after current official advisory review. Full
+npm development-tool advisories remain explicitly non-runtime maintenance items; the shipped npm
+and Python dependency audits are clean. Exact immutable release images must still be rebuilt,
+pinned and rescanned at deployment. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

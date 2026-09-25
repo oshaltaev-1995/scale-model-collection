@@ -14,7 +14,7 @@ HTTPS_PORT = "18443"
 
 
 def run(args: list[str], *, env: dict[str, str], input_bytes: bytes | None = None) -> str:
-    result = subprocess.run(
+    result = subprocess.run(  # noqa: S603 - fixed Docker/OpenSSL commands and controlled args
         args,
         cwd=ROOT,
         env=env,
@@ -62,7 +62,9 @@ def request(
     if body is not None:
         args.extend(["--request", "POST", "--header", "Expect:", "--data-binary", "@-"])
     args.append(f"{scheme}://{host}:{port}{path}")
-    result = subprocess.run(args, cwd=ROOT, env=env, input=body, capture_output=True, check=False)
+    result = subprocess.run(  # noqa: S603 - fixed curl command and controlled fixture inputs
+        args, cwd=ROOT, env=env, input=body, capture_output=True, check=False
+    )
     if result.returncode:
         raise AssertionError(f"curl failed: {result.stderr.decode(errors='replace')}")
     raw_headers, response_body = result.stdout.split(b"\r\n\r\n", 1)
@@ -109,13 +111,36 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "global no-referrer protects ShareLinks",
     )
     check(headers.get("x-content-type-options") == "nosniff", "nosniff is present")
-    check(headers.get("x-frame-options") == "SAMEORIGIN", "framing policy is present")
+    check(headers.get("x-frame-options") == "DENY", "framing policy is present")
+    content_security_policy = headers.get("content-security-policy", "")
+    for directive in (
+        "default-src 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-ancestors 'none'",
+        "form-action 'self'",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https://storage.yandexcloud.net",
+        "connect-src 'self' https://storage.yandexcloud.net",
+    ):
+        check(directive in content_security_policy, f"CSP contains {directive}")
+    check("unsafe-eval" not in content_security_policy, "CSP forbids unsafe-eval")
+    check(
+        "https:" not in content_security_policy.replace("https://storage.yandexcloud.net", ""),
+        "CSP does not allow arbitrary HTTPS origins",
+    )
+    check(
+        headers.get("permissions-policy")
+        == "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+        "unused browser capabilities are disabled",
+    )
     check(
         "immutable" not in headers.get("cache-control", ""),
         "Angular shell is not immutable",
     )
-    obsolete_tls = subprocess.run(
-        [
+    obsolete_tls = subprocess.run(  # noqa: S603 - fixed curl command
+        [  # noqa: S607 - curl is a required local verification prerequisite
             "curl",
             "--noproxy",
             "*",
@@ -317,7 +342,7 @@ def main() -> None:
         try:
             run(COMPOSE + ["up", "--build", "--detach", "--wait"], env=env)
             run(COMPOSE + ["exec", "-T", "edge", "nginx", "-t"], env=env)
-            unsafe_start = subprocess.run(
+            unsafe_start = subprocess.run(  # noqa: S603 - fixed isolated Compose command
                 COMPOSE
                 + [
                     "run",

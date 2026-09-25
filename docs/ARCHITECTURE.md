@@ -1062,6 +1062,16 @@ bounded job is linked by audit. No new schema or application secret is required.
 offline boundary; strong named operator access/MFA must be activated before external alpha. See
 `PLATFORM_P7_15_ADMIN_RECOVERY.md`.
 
+## 18.41 Focused security hardening (Platform P7.16)
+
+P7.16 reviews the existing modular-monolith trust boundaries rather than adding a security
+subsystem. Nginx remains the sole ingress, FastAPI remains the authorization boundary, PostgreSQL
+remains the source of session/role/job truth, and private S3 access remains grant-based. The edge
+adds a tested restrictive CSP, framing/browser-capability denial and retains query-safe logging;
+staging/production omit interactive API schema routes. The backend base moves to Debian Trixie to
+remediate current oldstable runtime advisories. There is no WAF, SIEM, new auth/token design,
+provider activation or schema change. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

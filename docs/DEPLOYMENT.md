@@ -373,3 +373,15 @@ availability, activation of the selected S3 target, backup provider, Brevo sende
 authentication and live bounce handling, reverse-proxy activation, and domain registration/live
 DNS. These do not justify adding distributed
 infrastructure or changing the approved logical topology.
+
+## 19. P7.16 release security gate
+
+Before exposing an alpha release, rebuild and pin the exact backend/edge/frontend image digests,
+rerun production dependency and container scans, and require zero unresolved Critical/High
+findings. Verify the P7.16 CSP against both localized builds and the activated object-storage
+endpoint; do not broaden it to wildcard `https:`. Production must keep interactive API docs/schema
+disabled, exact Host/proxy/origin controls enabled, and service-specific P7.9 secret mounts.
+
+This gate does not activate a host or provider. Named production operator access with a strong
+second factor, P7.8/P7.12/P7.13 external activation, deployed-environment P7.17 smoke and P7.18
+rollback rehearsal remain required. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.

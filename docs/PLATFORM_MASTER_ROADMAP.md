@@ -1219,7 +1219,8 @@ and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.1
 readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
 P7.8 — Transactional email and
 P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
-independent off-host activation. P7.16 — Security hardening is the next local execution package.
+independent off-host activation. P7.16 — Security hardening is closed. P7.17 remains deployment-
+gated; P7.18 — Deployment and rollback is the next local offline execution package.
 
 ## Goal
 
@@ -1589,7 +1590,7 @@ P7.13's independent off-host protection is active; no production deploy occurred
 
 ## P7.15 — Admin recovery
 
-Status: **CLOSED**. P7.16 is **NEXT / NOT STARTED**. Production operator MFA/strong-access
+Status: **CLOSED**. Production operator MFA/strong-access
 activation remains required before external alpha.
 
 Provide narrow audited operational tools for:
@@ -1612,7 +1613,8 @@ password/token reveal, generic database editor or migration was added. See
 
 ## P7.16 — Security hardening
 
-Status: **NEXT / NOT STARTED**.
+Status: **CLOSED**. Critical findings: **0**. High findings: **0**. P7.17 remains
+**NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**. P7.18 is the **NEXT LOCAL PACKAGE / NOT STARTED**.
 
 Perform focused security review:
 
@@ -1633,7 +1635,16 @@ Perform focused security review:
 
 Fix critical/high findings before alpha.
 
+The focused pre-alpha threat/authorization review preserves existing session, CSRF, token,
+tenant/media, moderation, secret and proxy boundaries; adds a restrictive tested browser policy,
+removes interactive API schema routes from deployed environments and moves the backend off the
+advisory-affected Debian oldstable base. Offline regression and dependency evidence leaves zero
+open Critical or High findings. Live provider/host/MFA activation and exact release-image rescans
+remain deployment gates, not false completion claims. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
+
 ## P7.17 — Production smoke/E2E
+
+Status: **NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**.
 
 Create smoke coverage for deployed environment:
 
@@ -1656,6 +1667,8 @@ Use dedicated smoke accounts/data.
 Do not use real user private data.
 
 ## P7.18 — Deployment and rollback
+
+Status: **NEXT LOCAL PACKAGE / NOT STARTED**.
 
 Document exact commands/procedure for:
 

@@ -10,11 +10,37 @@ const { chromium } = require('../frontend/node_modules/playwright');
     const context = await browser.newContext({ ignoreHTTPSErrors: true });
     for (const path of ['/en/', '/ru/', '/en/feed']) {
       const page = await context.newPage();
+      const securityErrors = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error') securityErrors.push(message.text());
+      });
+      await page.addInitScript(() => {
+        window.__cspViolations = [];
+        document.addEventListener('securitypolicyviolation', (event) => {
+          window.__cspViolations.push(`${event.violatedDirective}:${event.blockedURI}`);
+        });
+      });
       const response = await page.goto(`https://omaverstas.com:18443${path}`);
       if (!response || response.status() !== 200) {
         throw new Error(`${path}: HTTPS document did not load`);
       }
       await page.locator('app-root').waitFor();
+      const violations = await page.evaluate(() =>
+        performance
+          .getEntriesByType('resource')
+          .filter((entry) => !entry.name.startsWith(window.location.origin))
+          .map((entry) => entry.name),
+      );
+      if (violations.length !== 0) {
+        throw new Error(`${path}: unexpected cross-origin resources: ${violations.join(', ')}`);
+      }
+      const cspViolations = await page.evaluate(() => window.__cspViolations);
+      if (cspViolations.length !== 0) {
+        throw new Error(`${path}: CSP violation: ${cspViolations.join(', ')}`);
+      }
+      if (securityErrors.some((message) => message.includes('Content Security Policy'))) {
+        throw new Error(`${path}: browser reported a CSP console error`);
+      }
       if (!page.url().includes(`omaverstas.com:18443${path}`)) {
         throw new Error(`${path}: unexpected browser navigation`);
       }

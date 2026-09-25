@@ -53,7 +53,7 @@ from scale_model_collection.api.share_links import public_router as share_links_
 from scale_model_collection.api.tags import router as tags_router
 from scale_model_collection.api.transfers import router as transfers_router
 from scale_model_collection.api.wishlist import router as wishlist_router
-from scale_model_collection.config import Settings, get_settings
+from scale_model_collection.config import RuntimeEnvironment, Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.request_id import RequestIdMiddleware
@@ -96,11 +96,18 @@ def create_app(
             await resolved_database.dispose()
             logger.info("application stopped")
 
+    expose_api_schema = resolved_settings.environment in {
+        RuntimeEnvironment.LOCAL,
+        RuntimeEnvironment.TEST,
+    }
     app = FastAPI(
         title="OMA VERSTAS API",
         version="0.1.0",
         debug=resolved_settings.debug,
         lifespan=lifespan,
+        docs_url="/docs" if expose_api_schema else None,
+        redoc_url="/redoc" if expose_api_schema else None,
+        openapi_url="/openapi.json" if expose_api_schema else None,
     )
     app.state.settings = resolved_settings
     app.state.database = resolved_database

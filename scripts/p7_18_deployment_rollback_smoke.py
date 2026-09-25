@@ -195,12 +195,23 @@ def worker_status(env: dict[str, str]) -> str:
         "python",
         "-m",
         "scale_model_collection.worker_ops",
-        "health",
+        "availability",
         env=env,
         check=False,
     )
     payload = json.loads(result.stdout)
     return str(payload["status"])
+
+
+def wait_worker_available(env: dict[str, str]) -> None:
+    """Wait for the P7.10 heartbeat row after the container becomes healthy."""
+
+    for _ in range(20):
+        if worker_status(env) == "available":
+            return
+        time.sleep(0.5)
+    logs = compose("logs", "--tail", "80", "worker", env=env, check=False)
+    raise AssertionError(f"worker did not become available: {logs.stdout[-2000:]}")
 
 
 def main() -> None:
@@ -299,7 +310,7 @@ def main() -> None:
             )
             wait_status(f"{base}/health/ready")
             opener = create_smoke_identity(base, env=base_env)
-            assert worker_status(base_env) == "available"
+            wait_worker_available(base_env)
             smoke_email = temporary / "smoke-email"
             smoke_password = temporary / "smoke-password"
             smoke_email.write_text("p718-release-smoke@example.com\n", encoding="utf-8")
@@ -350,7 +361,7 @@ def main() -> None:
                 env=candidate_env,
             )
             wait_status(f"{base}/health/ready")
-            assert worker_status(candidate_env) == "available"
+            wait_worker_available(candidate_env)
             existing_smoke(base, opener)
             evidence["normal_code_deploy"] = "pass"
             evidence["normal_deploy_seconds"] = round(time.monotonic() - deploy_started, 3)
@@ -376,7 +387,7 @@ def main() -> None:
                 env=base_env,
             )
             wait_status(f"{base}/health/ready")
-            assert worker_status(base_env) == "available"
+            wait_worker_available(base_env)
             existing_smoke(base, opener)
             evidence["code_rollback"] = "pass_previous_release_restored"
             evidence["code_rollback_seconds"] = round(time.monotonic() - rollback_started, 3)

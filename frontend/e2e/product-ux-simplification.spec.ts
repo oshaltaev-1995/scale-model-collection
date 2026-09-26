@@ -676,7 +676,7 @@ test('empty-gallery and sold records remain clear', async ({ page }) => {
   await mockAuthenticatedWorkspace(page);
 
   await page.goto(`${englishOrigin}/items/${noPhotoItemId}`);
-  await expect(page.getByRole('img', { name: 'No photo' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'No personal or Catalogue image' })).toBeVisible();
   await capture(page, 'item-no-photos-1440.png');
 
   await page.goto(`${englishOrigin}/items/${soldItemId}`);

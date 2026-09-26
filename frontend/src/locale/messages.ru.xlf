@@ -1938,6 +1938,7 @@
       <trans-unit id="addOrManagePhotos" datatype="html"><source>Add or manage photos</source><target state="final">Добавить фотографии или управлять ими</target></trans-unit>
       <trans-unit id="collectionItemEyebrow" datatype="html"><source>Collection item</source><target state="final">Модель в коллекции</target></trans-unit>
       <trans-unit id="aboutAnalytics" datatype="html"><source>About Analytics</source><target state="final">Об аналитике</target></trans-unit>
+      <trans-unit id="moreInformation" datatype="html"><source>More information</source><target state="final">Подробнее</target></trans-unit>
       <trans-unit id="aboutCollectionState" datatype="html"><source>About collection state</source><target state="final">О состоянии коллекции</target></trans-unit>
       <trans-unit id="aboutRecentAdditions" datatype="html"><source>About recent additions</source><target state="final">О недавних добавлениях</target></trans-unit>
       <trans-unit id="aboutMissingMetadata" datatype="html"><source>About missing metadata</source><target state="final">О неполных данных</target></trans-unit>

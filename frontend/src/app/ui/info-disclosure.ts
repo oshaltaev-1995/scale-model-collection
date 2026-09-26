@@ -20,11 +20,12 @@ let disclosureId = 0;
       #trigger
       type="button"
       class="info-trigger"
-      [attr.aria-label]="label"
+      [attr.aria-label]="accessibleLabel"
       [attr.aria-expanded]="open()"
       [attr.aria-controls]="panelId"
       (click)="toggle($event)"
     >
+      <span class="visually-hidden" i18n="@@moreInformation">More information</span>
       <span aria-hidden="true">i</span>
     </button>
     @if (open()) {
@@ -42,6 +43,10 @@ export class InfoDisclosure {
 
   protected readonly open = signal(false);
   protected readonly panelId = `info-disclosure-${++disclosureId}`;
+
+  protected get accessibleLabel(): string {
+    return this.label || this.host.nativeElement.getAttribute('label') || '';
+  }
 
   protected toggle(event: MouseEvent): void {
     event.stopPropagation();

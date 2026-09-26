@@ -21,7 +21,7 @@
   width: 1.75rem;
 }
 
-.info-trigger span {
+.info-trigger span[aria-hidden='true'] {
   align-items: center;
   border: 1.5px solid currentcolor;
   border-radius: 50%;
@@ -33,6 +33,18 @@
   height: 1.05rem;
   justify-content: center;
   width: 1.05rem;
+}
+
+.info-trigger .visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .info-trigger:hover,

@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 app-analytics-page {
   display: block;
   width: min(100%, 78rem);
@@ -336,6 +338,76 @@ app-analytics-page {
     }
     .bar-chart li {
       grid-template-columns: 4.5rem minmax(3rem, 1fr) 2rem;
+    }
+  }
+
+  /* Phase 4: quieter insight hierarchy and intentionally dense data. */
+  .analytics-header {
+    @include data.page-header;
+  }
+
+  .title-with-info,
+  .section-title-with-info {
+    @include data.title-with-info;
+  }
+
+  .section-title-with-info {
+    margin-bottom: 1rem;
+  }
+
+  .analytics-section > .section-info {
+    display: flex;
+    margin: 0.15rem 0 0.35rem auto;
+    width: fit-content;
+  }
+
+  .analytics-filters {
+    @include data.surface(true);
+    background: color-mix(in srgb, var(--smc-surface-subtle) 58%, var(--smc-surface));
+  }
+
+  .scope-note {
+    @include data.feedback(info);
+  }
+
+  .state-summary,
+  .panel {
+    @include data.surface;
+  }
+
+  .stat-grid article {
+    background: transparent;
+    border: 0;
+    border-inline-start: 1px solid var(--smc-border);
+    border-radius: 0;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .stat-grid article:first-child,
+  .stat-grid article:nth-child(2) {
+    background: var(--smc-surface-subtle);
+    border: 1px solid var(--smc-border);
+    border-radius: var(--ov-radius-md);
+    padding: 1rem;
+  }
+
+  .analytics-section > summary::after {
+    border-color: var(--smc-border-strong);
+  }
+
+  th {
+    background: var(--smc-surface-subtle);
+    color: var(--smc-muted);
+    font-size: var(--ov-text-xs);
+    font-weight: var(--ov-weight-bold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 42rem) {
+    .stat-grid article {
+      border-inline-start: 0;
+      border-top: 1px solid var(--smc-border);
     }
   }
 }

@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 :host {
   display: block;
 }
@@ -222,5 +224,104 @@ button {
   .review-list article,
   dl div {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 4: visual-first review station with compact evidence. */
+.catalogue-media-review-page {
+  @include data.page-shell(82rem);
+}
+
+.page-header {
+  @include data.page-header;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+.panel {
+  @include data.surface;
+}
+
+.review-tools {
+  @include data.toolbar;
+  position: sticky;
+  top: 0.75rem;
+  z-index: 2;
+}
+
+.review-list article {
+  box-shadow: var(--smc-shadow);
+  grid-template-columns: minmax(20rem, 1fr) minmax(22rem, 1fr);
+}
+
+.image-column img,
+.no-image {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  min-height: 20rem;
+}
+
+textarea,
+select {
+  @include data.control;
+}
+
+.duplicate,
+.merged,
+.illustration-evidence {
+  @include data.feedback(warning);
+}
+
+.qa-warnings,
+.message.error {
+  @include data.feedback(error);
+}
+
+.qa-warnings,
+.illustration-evidence {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.message.success {
+  @include data.feedback(success);
+}
+
+.candidate-summary div {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+}
+
+.actions {
+  border-top: 1px solid var(--smc-border);
+  padding-top: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .catalogue-media-review-page {
+    padding: 0;
+  }
+
+  .review-tools {
+    position: static;
+  }
+
+  .review-list article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .image-column img,
+  .no-image {
+    min-height: 14rem;
+  }
+
+  .actions button {
+    flex: 1 1 9rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

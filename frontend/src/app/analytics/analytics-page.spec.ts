@@ -272,6 +272,12 @@ describe('AnalyticsPage', () => {
       (option: HTMLOptionElement) => option.textContent,
     );
     expect(options.some((label) => label?.includes('Long archived shelf — Archived'))).toBe(true);
+    (
+      fixture.nativeElement.querySelector(
+        'button[aria-label="About Wishlist analytics"]',
+      ) as HTMLButtonElement
+    ).click();
+    fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain(
       'Wishlist entries whose preferred target is this Collection',
     );

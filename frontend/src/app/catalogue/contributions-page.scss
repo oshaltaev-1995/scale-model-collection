@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 :host {
   display: block;
 }
@@ -167,5 +169,79 @@ time {
   .field-grid,
   .changes div {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 4: shared operational-workspace hierarchy. */
+.contributions-page {
+  @include data.page-shell(74rem);
+}
+
+.page-header {
+  @include data.page-header;
+}
+
+.title-with-info {
+  @include data.title-with-info;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+.panel {
+  @include data.surface;
+}
+
+.contributions-page > .panel:first-of-type {
+  box-shadow: var(--smc-shadow);
+}
+
+input,
+textarea {
+  @include data.control;
+}
+
+.contribution-list li,
+.review-queue article {
+  background: color-mix(in srgb, var(--smc-surface-subtle) 45%, var(--smc-surface));
+  border-radius: var(--ov-radius-md);
+  padding: 1rem 1.1rem;
+}
+
+.status {
+  @include data.status-chip;
+}
+
+.status[data-status='approved'] {
+  @include data.status-chip(success);
+}
+
+.status[data-status='rejected'] {
+  @include data.status-chip(error);
+}
+
+.message.error,
+.duplicate-warning {
+  @include data.feedback(error);
+}
+
+.message.success {
+  @include data.feedback(success);
+}
+
+.changes dt {
+  color: var(--smc-muted);
+  font-size: var(--ov-text-sm);
+  font-weight: var(--ov-weight-semibold);
+}
+
+@media (max-width: 44rem) {
+  .contributions-page {
+    padding: 0;
+  }
+
+  .review-actions button {
+    flex: 1 1 9rem;
   }
 }

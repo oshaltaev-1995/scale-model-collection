@@ -12,9 +12,10 @@ import {
 } from '../core/catalogue-contribution.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogueItemReference, CollectionService } from '../core/collection.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [DatePipe, FormsModule, RouterLink],
+  imports: [DatePipe, FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-contributions-page',
   styleUrl: './contributions-page.scss',
   templateUrl: './contributions-page.html',

@@ -2,6 +2,7 @@ import { expect, Page, test } from '@playwright/test';
 
 import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
+import { capturePhase4, expectPhase4Accessible } from './phase4-review';
 
 const origin = englishOrigin;
 const userId = '11111111-1111-4111-8111-111111111111';
@@ -406,6 +407,11 @@ test('phone import maps a non-first header, previews normalized rows, and applie
     page.getByRole('heading', { name: 'Review source → normalized preview' }),
   ).toBeVisible();
   await expect(page.getByText('Physical model A').first()).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'import-export-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capturePhase4(page, 'import-export-mobile.png');
   await page
     .getByLabel('I reviewed this exact preview and want to create these physical items.')
     .check();

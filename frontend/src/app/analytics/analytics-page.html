@@ -2,10 +2,15 @@
   <header class="analytics-header ui-page-header">
     <div>
       <p class="eyebrow ui-eyebrow" i18n="@@analyticsEyebrow">Private collection insights</p>
-      <h1 i18n="@@analyticsTitle">Analytics</h1>
-      <p i18n="@@analyticsIntroduction">
-        Values come from your collection records. Monetary totals are always separated by currency.
-      </p>
+      <div class="title-with-info">
+        <h1 i18n="@@analyticsTitle">Analytics</h1>
+        <app-info-disclosure label="About Analytics" i18n-label="@@aboutAnalytics">
+          <p i18n="@@analyticsIntroduction">
+            Values come from your collection records. Monetary totals are always separated by
+            currency.
+          </p>
+        </app-info-disclosure>
+      </div>
     </div>
   </header>
 
@@ -76,7 +81,14 @@
     </p>
 
     <section class="state-summary" aria-labelledby="state-title">
-      <h2 id="state-title" i18n="@@collectionStateTitle">Collection state</h2>
+      <div class="section-title-with-info">
+        <h2 id="state-title" i18n="@@collectionStateTitle">Collection state</h2>
+        <app-info-disclosure label="About collection state" i18n-label="@@aboutCollectionState">
+          <p i18n="@@analyticsArchiveDefinition">
+            Archived items remain in their lifecycle totals. Recently deleted items are excluded.
+          </p>
+        </app-info-disclosure>
+      </div>
       <div class="stat-grid" data-testid="analytics-state-grid">
         <article>
           <strong>{{ data.overview.state.curated }}</strong
@@ -111,15 +123,18 @@
           ><span i18n="@@archivedItems">Archived</span>
         </article>
       </div>
-      <p class="definition" i18n="@@analyticsArchiveDefinition">
-        Archived items remain in their lifecycle totals. Recently deleted items are excluded.
-      </p>
     </section>
 
     <div class="section-grid">
       <section class="panel ui-surface" aria-labelledby="recent-additions-title">
         <header>
           <h2 id="recent-additions-title" i18n="@@analyticsRecentAdditions">Recent additions</h2>
+          <app-info-disclosure label="About recent additions" i18n-label="@@aboutRecentAdditions">
+            <p i18n="@@analyticsRecentAdditionsDefinition">
+              Based on when the current physical item was added to this application, not its
+              acquisition date or latest update.
+            </p>
+          </app-info-disclosure>
         </header>
         <ul class="ranked-list recent-additions">
           @for (item of data.recent_additions; track item.id) {
@@ -136,15 +151,20 @@
             <li class="muted" i18n="@@analyticsNoRecentAdditions">No current items added yet</li>
           }
         </ul>
-        <p class="definition" i18n="@@analyticsRecentAdditionsDefinition">
-          Based on when the current physical item was added to this application, not its acquisition
-          date or latest update.
-        </p>
       </section>
 
       <section class="panel ui-surface" aria-labelledby="missing-metadata-title">
         <header>
           <h2 id="missing-metadata-title" i18n="@@analyticsMissingMetadata">Missing metadata</h2>
+          <app-info-disclosure label="About missing metadata" i18n-label="@@aboutMissingMetadata">
+            <p class="definition">
+              <strong>{{ data.missing_metadata.population_count }}</strong>
+              <span i18n="@@analyticsMissingMetadataDefinition">
+                current owned items assessed, including duplicates. Counts are independent; Former
+                and recently deleted items are excluded. A usable photo is ready and not deleted.
+              </span>
+            </p>
+          </app-info-disclosure>
         </header>
         <div class="mini-stats">
           <div>
@@ -164,13 +184,6 @@
             ><span i18n="@@analyticsNoUsablePhoto">No usable photo</span>
           </div>
         </div>
-        <p class="definition">
-          <strong>{{ data.missing_metadata.population_count }}</strong>
-          <span i18n="@@analyticsMissingMetadataDefinition">
-            current owned items assessed, including duplicates. Counts are independent; Former and
-            recently deleted items are excluded. A usable photo is ready and not deleted.
-          </span>
-        </p>
       </section>
     </div>
 
@@ -180,6 +193,16 @@
           <h2 id="acquisition-title" i18n="@@acquisitionAnalytics">Acquisitions</h2>
           <strong>{{ data.acquisitions.recorded_count }}</strong>
         </summary>
+        <app-info-disclosure
+          class="section-info"
+          label="About acquisition totals"
+          i18n-label="@@aboutAcquisitionTotals"
+        >
+          <p i18n="@@spendingDefinition">
+            Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and
+            wishlist prices are excluded.
+          </p>
+        </app-info-disclosure>
         <h3 i18n="@@acquisitionTypes">Acquisition types</h3>
         <ul class="ranked-list">
           @for (row of data.acquisitions.by_type; track row.key) {
@@ -199,10 +222,6 @@
             <li class="muted" i18n="@@noRecordedSpending">No recorded purchase spending</li>
           }
         </ul>
-        <p class="definition" i18n="@@spendingDefinition">
-          Only purchase acquisitions with a recorded price are spending. Gifts, exchanges and
-          wishlist prices are excluded.
-        </p>
         @if (data.acquisitions.purchases_without_recorded_price) {
           <p>
             {{ data.acquisitions.purchases_without_recorded_price }}
@@ -216,6 +235,15 @@
           <h2 id="disposition-title" i18n="@@dispositionAnalytics">Dispositions</h2>
           <strong>{{ data.dispositions.recorded_count }}</strong>
         </summary>
+        <app-info-disclosure
+          class="section-info"
+          label="About disposition totals"
+          i18n-label="@@aboutDispositionTotals"
+        >
+          <p i18n="@@proceedsDefinition">
+            Only non-void sales with a recorded amount are sale proceeds.
+          </p>
+        </app-info-disclosure>
         <h3 i18n="@@dispositionTypes">Disposition types</h3>
         <ul class="ranked-list">
           @for (row of data.dispositions.by_type; track row.key) {
@@ -235,9 +263,6 @@
             <li class="muted" i18n="@@noRecordedProceeds">No recorded sale proceeds</li>
           }
         </ul>
-        <p class="definition" i18n="@@proceedsDefinition">
-          Only non-void sales with a recorded amount are sale proceeds.
-        </p>
       </details>
     </div>
 
@@ -389,6 +414,16 @@
           <h2 id="valuation-title" i18n="@@valuationAnalytics">Current valuation</h2>
           <strong>{{ data.valuations.current.valued_item_count }}</strong>
         </summary>
+        <app-info-disclosure
+          class="section-info"
+          label="About current valuation"
+          i18n-label="@@aboutCurrentValuation"
+        >
+          <p i18n="@@valuationDefinition">
+            The latest active valuation per item and currency is used. Currencies are never
+            converted or combined.
+          </p>
+        </app-info-disclosure>
         <ul class="valuation-total">
           @for (row of data.valuations.current.totals; track row.currency) {
             <li>{{ amount(row) }}</li>
@@ -396,10 +431,6 @@
             <li class="muted" i18n="@@noCurrentValuations">No current valuations in this scope</li>
           }
         </ul>
-        <p class="definition" i18n="@@valuationDefinition">
-          The latest active valuation per item and currency is used. Currencies are never converted
-          or combined.
-        </p>
         @if (data.valuations.current.insufficient_date_item_count) {
           <p>
             {{ data.valuations.current.insufficient_date_item_count }}
@@ -439,6 +470,15 @@
     <div class="section-grid">
       <details class="panel ui-surface analytics-section" open aria-labelledby="categories-title">
         <summary><h2 id="categories-title" i18n="@@categoriesTitle">Categories</h2></summary>
+        <app-info-disclosure
+          class="section-info"
+          label="About categories"
+          i18n-label="@@aboutCategories"
+        >
+          <p i18n="@@categoriesNotMerged">
+            Categories remain scoped to their collection; matching labels are not merged.
+          </p>
+        </app-info-disclosure>
         <ul class="ranked-list">
           @for (row of data.composition.categories; track row.category_id) {
             <li>
@@ -449,12 +489,24 @@
             <li class="muted" i18n="@@noRecordedCategories">No assigned categories</li>
           }
         </ul>
-        <p class="definition" i18n="@@categoriesNotMerged">
-          Categories remain scoped to their collection; matching labels are not merged.
-        </p>
       </details>
       <details class="panel ui-surface analytics-section" open aria-labelledby="wishlist-title">
         <summary><h2 id="wishlist-title" i18n="@@navWishlist">Wishlist</h2></summary>
+        <app-info-disclosure
+          class="section-info"
+          label="About Wishlist analytics"
+          i18n-label="@@aboutWishlistAnalytics"
+        >
+          <p i18n="@@analyticsWishlistDefinition">
+            Wishlist maximum prices are planning data, not spending.
+          </p>
+          @if (data.overview.wishlist.scope === 'target_collection') {
+            <p i18n="@@analyticsWishlistTargetCollectionDefinition">
+              In selected-collection scope, these are Wishlist entries whose preferred target is
+              this Collection. Wishlist entries do not belong to a Collection.
+            </p>
+          }
+        </app-info-disclosure>
         <div class="mini-stats">
           <div>
             <strong>{{ data.overview.wishlist.active }}</strong
@@ -473,15 +525,6 @@
             ><span i18n="@@analyticsWishlistDismissed">Dismissed</span>
           </div>
         </div>
-        <p class="definition" i18n="@@analyticsWishlistDefinition">
-          Wishlist maximum prices are planning data, not spending.
-        </p>
-        @if (data.overview.wishlist.scope === 'target_collection') {
-          <p class="definition" i18n="@@analyticsWishlistTargetCollectionDefinition">
-            In selected-collection scope, these are Wishlist entries whose preferred target is this
-            Collection. Wishlist entries do not belong to a Collection.
-          </p>
-        }
       </details>
     </div>
   }

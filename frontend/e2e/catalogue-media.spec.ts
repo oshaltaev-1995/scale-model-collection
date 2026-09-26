@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { mockP213Workspace, p213ItemId } from './api-fixtures';
 import { englishOrigin } from './environment';
+import { capturePhase4, expectPhase4Accessible } from './phase4-review';
 
 const catalogueItemId = '80000000-0000-4000-8000-000000000036';
 const collectorId = '10000000-0000-4000-8000-000000000036';
@@ -238,6 +239,9 @@ test('collector submits owned media, reviewer publishes it, and exact repeat sta
   await page.getByLabel(/I confirm that I have the right/).check();
   await page.getByRole('button', { name: 'Submit for review' }).click();
   await expect(page.getByText('Pending review')).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'catalogue-images-desktop-final.png');
   expect(primaryMediaId).toBeNull();
 
   role = 'reviewer';
@@ -389,6 +393,14 @@ test('reviewer sees the actionable prototype summary and can narrow the queue', 
   await expect(page.getByText('Other Maker · Second release')).toBeVisible();
   await expect(page.getByText(/Reference creator · CC BY 4.0/)).toBeVisible();
   expect(requests[0]?.searchParams.get('page_size')).toBe('50');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'image-review-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth + 1),
+  );
+  await capturePhase4(page, 'image-review-mobile.png');
 
   await page.getByRole('combobox', { name: 'Prototype scope' }).selectOption('base_vehicle');
   await page.getByLabel('Has QA warning').check();

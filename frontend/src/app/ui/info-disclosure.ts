@@ -1,0 +1,101 @@
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  Input,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
+
+let disclosureId = 0;
+
+@Component({
+  imports: [CommonModule],
+  selector: 'app-info-disclosure',
+  styleUrl: './info-disclosure.scss',
+  template: `
+    <button
+      #trigger
+      type="button"
+      class="info-trigger"
+      [attr.aria-label]="label"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="panelId"
+      (click)="toggle($event)"
+    >
+      <span aria-hidden="true">i</span>
+    </button>
+    @if (open()) {
+      <div #panel class="info-popover" [id]="panelId" role="note">
+        <ng-content />
+      </div>
+    }
+  `,
+})
+export class InfoDisclosure {
+  private readonly host = inject(ElementRef<HTMLElement>);
+  @ViewChild('trigger', { read: ElementRef }) private trigger?: ElementRef<HTMLButtonElement>;
+  @ViewChild('panel', { read: ElementRef }) private panel?: ElementRef<HTMLElement>;
+  @Input({ required: true }) label = '';
+
+  protected readonly open = signal(false);
+  protected readonly panelId = `info-disclosure-${++disclosureId}`;
+
+  protected toggle(event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.open()) {
+      this.close(false);
+      return;
+    }
+    this.open.set(true);
+    queueMicrotask(() => this.positionPanel());
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected closeOnOutsideClick(event: MouseEvent): void {
+    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) this.close(false);
+  }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  protected closeOnEscape(event: Event): void {
+    if (!this.open()) return;
+    event.preventDefault();
+    this.close(true);
+  }
+
+  @HostListener('window:resize')
+  @HostListener('window:scroll')
+  protected repositionForViewportChange(): void {
+    if (this.open()) queueMicrotask(() => this.positionPanel());
+  }
+
+  private close(returnFocus: boolean): void {
+    this.open.set(false);
+    if (returnFocus) queueMicrotask(() => this.trigger?.nativeElement.focus());
+  }
+
+  private positionPanel(): void {
+    const trigger = this.trigger?.nativeElement;
+    const panel = this.panel?.nativeElement;
+    if (!trigger || !panel) return;
+
+    const gutter = 16;
+    const gap = 8;
+    const triggerBox = trigger.getBoundingClientRect();
+    const panelBox = panel.getBoundingClientRect();
+    const left = Math.min(
+      Math.max(gutter, triggerBox.left),
+      window.innerWidth - panelBox.width - gutter,
+    );
+    const below = triggerBox.bottom + gap;
+    const top =
+      below + panelBox.height <= window.innerHeight - gutter
+        ? below
+        : Math.max(gutter, triggerBox.top - panelBox.height - gap);
+
+    panel.style.setProperty('--info-left', `${left}px`);
+    panel.style.setProperty('--info-top', `${top}px`);
+  }
+}

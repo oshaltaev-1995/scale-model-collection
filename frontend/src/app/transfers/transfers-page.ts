@@ -25,6 +25,7 @@ import {
   ImportTagDecisionSummary,
   TransferService,
 } from '../core/transfer.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 interface ColumnMapping {
   column: number;
@@ -33,7 +34,7 @@ interface ColumnMapping {
 }
 
 @Component({
-  imports: [FormsModule, JsonPipe],
+  imports: [FormsModule, InfoDisclosure, JsonPipe],
   selector: 'app-transfers-page',
   templateUrl: './transfers-page.html',
 })

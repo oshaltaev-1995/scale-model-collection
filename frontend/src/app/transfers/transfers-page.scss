@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 app-transfers-page {
   & {
     display: block;
@@ -467,5 +469,89 @@ app-transfers-page {
     .preview-columns dl div {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* Phase 4: workflow-first import/export hierarchy. */
+  .page-header {
+    @include data.page-header;
+  }
+
+  .title-with-info {
+    @include data.title-with-info;
+  }
+
+  .tabs {
+    @include data.toolbar;
+    align-items: center;
+    padding: 0.45rem;
+  }
+
+  .tabs button[aria-current='true'] {
+    background: var(--ov-forest-900);
+    border-color: var(--ov-forest-900);
+    color: var(--ov-white);
+  }
+
+  .panel,
+  .wizard {
+    @include data.surface;
+  }
+
+  .start-panel,
+  .wizard {
+    box-shadow: var(--smc-shadow);
+  }
+
+  .job-card,
+  .export-card,
+  .preview-row {
+    background: color-mix(in srgb, var(--smc-surface-subtle) 42%, var(--smc-surface));
+    border-radius: var(--ov-radius-md);
+  }
+
+  .job-card:hover {
+    border-color: var(--smc-border-strong);
+    box-shadow: 0 0.35rem 1rem rgb(20 45 38 / 6%);
+  }
+
+  .stepper li {
+    border: 1px solid var(--smc-border);
+    color: var(--ov-graphite-700);
+  }
+
+  .stepper li[data-state='current'] {
+    background: var(--ov-info-surface);
+    border-color: color-mix(in srgb, var(--ov-info) 42%, var(--smc-border));
+    color: var(--ov-forest-900);
+    font-weight: var(--ov-weight-semibold);
+  }
+
+  .step-state {
+    color: inherit;
+  }
+
+  .summary-grid dt {
+    color: var(--ov-graphite-700);
+  }
+
+  .status {
+    @include data.status-chip;
+  }
+
+  .status.failed {
+    @include data.status-chip(error);
+  }
+
+  .alert {
+    @include data.feedback(warning);
+  }
+
+  .alert.error,
+  .error-text {
+    @include data.feedback(error);
+  }
+
+  .completion-card {
+    @include data.feedback(success);
   }
 }

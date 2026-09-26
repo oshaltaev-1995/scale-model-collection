@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { englishOrigin } from './environment';
+import { capturePhase4, expectPhase4Accessible } from './phase4-review';
 
 const survivorId = '80000000-0000-4000-8000-000000000035';
 const duplicateId = '80000000-0000-4000-8000-000000000036';
@@ -118,6 +119,9 @@ test('reviewer previews and deliberately consolidates one duplicate Catalogue id
   await page.getByRole('button', { name: 'Preview merge' }).click();
   await expect(page.getByText('Personal Collection links')).toBeVisible();
   await expect(page.getByText('Blocking identity conflicts')).toHaveCount(0);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'duplicate-review-desktop.png');
   await page.getByLabel('Merge reason and evidence').fill('Original schedules confirm one model.');
   await page
     .getByLabel('I reviewed both records and confirm that they represent one canonical model.')

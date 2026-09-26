@@ -20,9 +20,10 @@ import {
   actualDefaultCollection,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-analytics-page',
   templateUrl: './analytics-page.html',
 })

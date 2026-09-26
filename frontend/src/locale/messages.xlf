@@ -1765,13 +1765,6 @@
           <context context-type="linenumber">4,5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="catalogueContributionsIntro" datatype="html">
-        <source> Suggest a missing entry or correction. Your proposal never changes the shared Catalogue until a reviewer approves it. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/catalogue/contributions-page.html</context>
-          <context context-type="linenumber">6,11</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="suggestCorrectionTitle" datatype="html">
         <source>Suggest a correction</source>
         <context-group purpose="location">
@@ -15481,6 +15474,20 @@
       <trans-unit id="addPhoto" datatype="html"><source> Add photo </source></trans-unit>
       <trans-unit id="addOrManagePhotos" datatype="html"><source>Add or manage photos</source></trans-unit>
       <trans-unit id="collectionItemEyebrow" datatype="html"><source>Collection item</source></trans-unit>
+      <trans-unit id="aboutAnalytics" datatype="html"><source>About Analytics</source></trans-unit>
+      <trans-unit id="aboutCollectionState" datatype="html"><source>About collection state</source></trans-unit>
+      <trans-unit id="aboutRecentAdditions" datatype="html"><source>About recent additions</source></trans-unit>
+      <trans-unit id="aboutMissingMetadata" datatype="html"><source>About missing metadata</source></trans-unit>
+      <trans-unit id="aboutAcquisitionTotals" datatype="html"><source>About acquisition totals</source></trans-unit>
+      <trans-unit id="aboutDispositionTotals" datatype="html"><source>About disposition totals</source></trans-unit>
+      <trans-unit id="aboutCurrentValuation" datatype="html"><source>About current valuation</source></trans-unit>
+      <trans-unit id="aboutCategories" datatype="html"><source>About categories</source></trans-unit>
+      <trans-unit id="aboutWishlistAnalytics" datatype="html"><source>About Wishlist analytics</source></trans-unit>
+      <trans-unit id="aboutCatalogueImages" datatype="html"><source>About Catalogue images</source></trans-unit>
+      <trans-unit id="aboutCatalogueContributions" datatype="html"><source>About Catalogue contributions</source></trans-unit>
+      <trans-unit id="catalogueContributionsReviewSemantics" datatype="html"><source> Your proposal never changes the shared Catalogue until a reviewer approves it. </source></trans-unit>
+      <trans-unit id="catalogueContributionsPurpose" datatype="html"><source>Suggest a missing entry or correction.</source></trans-unit>
+      <trans-unit id="aboutImportExport" datatype="html"><source>About import and export</source></trans-unit>
       <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source></trans-unit>
     </body>
   </file>

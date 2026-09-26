@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 :host {
   display: block;
 }
@@ -139,5 +141,65 @@ dd {
   .comparison,
   .summary-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 4: deliberate side-by-side identity comparison. */
+.duplicate-page {
+  @include data.page-shell(76rem);
+}
+
+.duplicate-page > header {
+  @include data.page-header;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+.panel {
+  @include data.surface;
+}
+
+input:not([type='radio'], [type='checkbox']),
+select,
+textarea {
+  @include data.control;
+}
+
+.comparison article {
+  background: color-mix(in srgb, var(--smc-surface-subtle) 45%, var(--smc-surface));
+  border-radius: var(--ov-radius-lg);
+  padding: clamp(1rem, 2vw, 1.35rem);
+}
+
+.comparison article.selected {
+  background: color-mix(in srgb, var(--ov-success-surface) 60%, var(--smc-surface));
+  border-color: var(--ov-success);
+  box-shadow: 0 0 0 0.18rem color-mix(in srgb, var(--ov-success) 18%, transparent);
+}
+
+.message.error,
+.conflicts {
+  @include data.feedback(error);
+}
+
+.message.success {
+  @include data.feedback(success);
+}
+
+.summary-grid div,
+.facts li {
+  border-bottom: 1px solid var(--smc-border);
+  padding-block: 0.45rem;
+}
+
+@media (max-width: 44rem) {
+  .duplicate-page {
+    padding: 0;
+  }
+
+  .panel > button {
+    width: 100%;
   }
 }

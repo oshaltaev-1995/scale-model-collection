@@ -2,10 +2,14 @@
   <header class="page-header ui-page-header">
     <div>
       <p class="eyebrow ui-eyebrow" i18n="@@transferEyebrow">Private data portability</p>
-      <h1 i18n="@@transferTitle">Import & export</h1>
-      <p i18n="@@transferPrivacy">
-        Import sources and generated archives stay private. Similar rows are never deduplicated.
-      </p>
+      <div class="title-with-info">
+        <h1 i18n="@@transferTitle">Import & export</h1>
+        <app-info-disclosure label="About import and export" i18n-label="@@aboutImportExport">
+          <p i18n="@@transferPrivacy">
+            Import sources and generated archives stay private. Similar rows are never deduplicated.
+          </p>
+        </app-info-disclosure>
+      </div>
     </div>
   </header>
 

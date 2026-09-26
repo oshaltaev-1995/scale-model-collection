@@ -2,6 +2,7 @@ import { expect, Page, test } from '@playwright/test';
 
 import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
+import { capturePhase4, expectPhase4Accessible } from './phase4-review';
 
 const origin = englishOrigin;
 const collectionId = '22222222-2222-4222-8222-222222222222';
@@ -226,6 +227,20 @@ test('phone analytics keeps currencies separate and switches to one collection',
     '4 items across other recorded values',
   );
   await expect(page.locator('[data-testid="analytics-state-grid"] article')).toHaveCount(8);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'analytics-desktop-final.png');
+  const analyticsInfo = page.getByRole('button', { name: 'About Analytics' });
+  await analyticsInfo.click();
+  await expect(page.getByRole('note')).toContainText('Monetary totals are always separated');
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'analytics-info-popover-desktop.png', {
+    preserveInteraction: true,
+    viewportOnly: true,
+  });
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('note')).toHaveCount(0);
+  await expect(analyticsInfo).toBeFocused();
   const acquisitions = page.locator('details').filter({ hasText: 'Acquisitions' }).first();
   const disclosure = acquisitions.locator('summary');
   expect((await disclosure.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -234,11 +249,28 @@ test('phone analytics keeps currencies separate and switches to one collection',
   await expect(page.getByRole('heading', { name: 'Collection state' })).toBeVisible();
   await disclosure.click();
   await expect(acquisitions).toHaveAttribute('open', '');
+  await capturePhase4(page, 'analytics-expanded-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Analytics' })).toBeVisible();
+  await capturePhase4(page, 'analytics-mobile-final.png');
+  const mobileAnalyticsInfo = page.getByRole('button', { name: 'About Analytics' });
+  await mobileAnalyticsInfo.click();
+  const mobileInfoPanel = page.getByRole('note');
+  await expect(mobileInfoPanel).toBeVisible();
+  const mobileInfoBox = await mobileInfoPanel.boundingBox();
+  expect(mobileInfoBox?.x).toBeGreaterThanOrEqual(0);
+  expect((mobileInfoBox?.x ?? 0) + (mobileInfoBox?.width ?? 0)).toBeLessThanOrEqual(391);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await capturePhase4(page, 'analytics-info-popover-mobile.png', {
+    preserveInteraction: true,
+    viewportOnly: true,
+  });
+  await page.keyboard.press('Escape');
   await page.getByLabel('Scope').selectOption('collection');
   await expect(page.getByText(/Showing:\s*My Collection/)).toBeVisible();
-  await expect(
-    page.getByText(/Wishlist entries whose preferred target is this Collection/),
-  ).toBeVisible();
   expect(requests.at(-1)?.searchParams.get('collection_id')).toBe(collectionId);
   await page.getByLabel('Collection', { exact: true }).selectOption(archivedCollectionId);
   await expect(page.getByText(/Showing:\s*Archived railway shelf/)).toBeVisible();
@@ -261,6 +293,7 @@ test('Russian phone analytics explains private currency-separated totals', async
 
   await page.goto(`${ruOrigin}/analytics`);
   await expect(page.getByRole('heading', { name: 'Аналитика' })).toBeVisible();
+  await page.getByRole('button', { name: 'Об аналитике' }).click();
   await expect(page.getByText(/Денежные итоги всегда разделены по валютам/)).toBeVisible();
   await expect(page.getByText('310 EUR')).toBeVisible();
   await expect(page.getByText(/2.400 RUB/)).toBeVisible();
@@ -283,6 +316,8 @@ test('analytics report failure retries without stale content', async ({ page }) 
   await page.goto(`${origin}/analytics`);
   await expect(page.getByRole('alert')).toContainText('Could not load analytics');
   await expect(page.getByText('Recently added articulated collector model')).toHaveCount(0);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await capturePhase4(page, 'analytics-warning-state.png');
   shouldFail = false;
   await page.getByRole('alert').getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByText('Recently added articulated collector model')).toBeVisible();

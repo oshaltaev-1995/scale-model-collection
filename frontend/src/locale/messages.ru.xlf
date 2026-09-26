@@ -1054,7 +1054,6 @@
       <trans-unit id="navCatalogueContributions" datatype="html"><source>Catalogue contributions</source><target state="final">Предложения в каталог</target></trans-unit>
       <trans-unit id="catalogueContributionsEyebrow" datatype="html"><source>Shared Catalogue</source><target state="final">Общий каталог</target></trans-unit>
       <trans-unit id="catalogueContributionsTitle" datatype="html"><source>Catalogue contributions</source><target state="final">Предложения в каталог</target></trans-unit>
-      <trans-unit id="catalogueContributionsIntro" datatype="html"><source> Suggest a missing entry or correction. Your proposal never changes the shared Catalogue until a reviewer approves it. </source><target state="final"> Предложите отсутствующую запись или исправление. Общий каталог изменится только после одобрения проверяющим. </target></trans-unit>
       <trans-unit id="suggestCorrectionTitle" datatype="html"><source>Suggest a correction</source><target state="final">Предложить исправление</target></trans-unit>
       <trans-unit id="suggestMissingTitle" datatype="html"><source>Suggest a missing entry</source><target state="final">Предложить отсутствующую запись</target></trans-unit>
       <trans-unit id="contributionCurrentEntry" datatype="html"><source>Current entry:</source><target state="final">Текущая запись:</target></trans-unit>
@@ -1938,6 +1937,20 @@
       <trans-unit id="addPhoto" datatype="html"><source> Add photo </source><target state="final"> Добавить фото </target></trans-unit>
       <trans-unit id="addOrManagePhotos" datatype="html"><source>Add or manage photos</source><target state="final">Добавить фотографии или управлять ими</target></trans-unit>
       <trans-unit id="collectionItemEyebrow" datatype="html"><source>Collection item</source><target state="final">Модель в коллекции</target></trans-unit>
+      <trans-unit id="aboutAnalytics" datatype="html"><source>About Analytics</source><target state="final">Об аналитике</target></trans-unit>
+      <trans-unit id="aboutCollectionState" datatype="html"><source>About collection state</source><target state="final">О состоянии коллекции</target></trans-unit>
+      <trans-unit id="aboutRecentAdditions" datatype="html"><source>About recent additions</source><target state="final">О недавних добавлениях</target></trans-unit>
+      <trans-unit id="aboutMissingMetadata" datatype="html"><source>About missing metadata</source><target state="final">О неполных данных</target></trans-unit>
+      <trans-unit id="aboutAcquisitionTotals" datatype="html"><source>About acquisition totals</source><target state="final">О суммах приобретений</target></trans-unit>
+      <trans-unit id="aboutDispositionTotals" datatype="html"><source>About disposition totals</source><target state="final">О суммах выбытия</target></trans-unit>
+      <trans-unit id="aboutCurrentValuation" datatype="html"><source>About current valuation</source><target state="final">О текущей оценке</target></trans-unit>
+      <trans-unit id="aboutCategories" datatype="html"><source>About categories</source><target state="final">О категориях</target></trans-unit>
+      <trans-unit id="aboutWishlistAnalytics" datatype="html"><source>About Wishlist analytics</source><target state="final">О статистике списка желаний</target></trans-unit>
+      <trans-unit id="aboutCatalogueImages" datatype="html"><source>About Catalogue images</source><target state="final">Об изображениях Каталога</target></trans-unit>
+      <trans-unit id="aboutCatalogueContributions" datatype="html"><source>About Catalogue contributions</source><target state="final">О предложениях в Каталог</target></trans-unit>
+      <trans-unit id="catalogueContributionsReviewSemantics" datatype="html"><source> Your proposal never changes the shared Catalogue until a reviewer approves it. </source><target state="final"> Ваше предложение не изменяет общий Каталог, пока его не одобрит проверяющий. </target></trans-unit>
+      <trans-unit id="catalogueContributionsPurpose" datatype="html"><source>Suggest a missing entry or correction.</source><target state="final">Предложите отсутствующую запись или исправление.</target></trans-unit>
+      <trans-unit id="aboutImportExport" datatype="html"><source>About import and export</source><target state="final">Об импорте и экспорте</target></trans-unit>
       <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source><target state="final"> Видимость и доступ </target></trans-unit>
     </body>
   </file>

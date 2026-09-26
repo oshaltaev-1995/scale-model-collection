@@ -11,9 +11,10 @@ import {
   CatalogueMediaSubmission,
 } from '../core/catalogue-media.service';
 import { CollectionService } from '../core/collection.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, InfoDisclosure],
   selector: 'app-catalogue-media-page',
   styleUrl: './media-page.scss',
   templateUrl: './media-page.html',

@@ -1,11 +1,15 @@
 <section class="catalogue-media-page">
   <header class="page-header">
     <p class="eyebrow" i18n="@@catalogueMediaEyebrow">Shared Catalogue</p>
-    <h1 i18n="@@catalogueMediaTitle">Catalogue images</h1>
-    <p i18n="@@catalogueMediaIntro">
-      Catalogue images are shared reference media. They are separate from private photos of your
-      physical collection items and require rights evidence and reviewer approval.
-    </p>
+    <div class="title-with-info">
+      <h1 i18n="@@catalogueMediaTitle">Catalogue images</h1>
+      <app-info-disclosure label="About Catalogue images" i18n-label="@@aboutCatalogueImages">
+        <p i18n="@@catalogueMediaIntro">
+          Catalogue images are shared reference media. They are separate from private photos of your
+          physical collection items and require rights evidence and reviewer approval.
+        </p>
+      </app-info-disclosure>
+    </div>
   </header>
 
   @if (error()) {

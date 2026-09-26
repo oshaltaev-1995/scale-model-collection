@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 :host {
   display: block;
 }
@@ -162,5 +164,85 @@ button {
   .field-grid,
   .submission-list li {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phase 4: shared submission and provenance workspace. */
+.catalogue-media-page {
+  @include data.page-shell(74rem);
+}
+
+.page-header {
+  @include data.page-header;
+}
+
+.title-with-info {
+  @include data.title-with-info;
+}
+
+.eyebrow {
+  @include data.eyebrow;
+}
+
+.panel {
+  @include data.surface;
+}
+
+.catalogue-media-page > .panel:first-of-type {
+  box-shadow: var(--smc-shadow);
+}
+
+input,
+select,
+textarea {
+  @include data.control;
+}
+
+.warning {
+  @include data.feedback(warning);
+}
+
+.message.error {
+  @include data.feedback(error);
+}
+
+.message.success {
+  @include data.feedback(success);
+}
+
+.preview {
+  background: var(--smc-surface-subtle);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-lg);
+  padding: 0.5rem;
+}
+
+.submission-list li {
+  background: color-mix(in srgb, var(--smc-surface-subtle) 45%, var(--smc-surface));
+  border-radius: var(--ov-radius-md);
+}
+
+.status {
+  @include data.status-chip;
+}
+
+.status[data-status='approved'] {
+  @include data.status-chip(success);
+}
+
+.status[data-status='rejected'],
+.status[data-status='failed'] {
+  @include data.status-chip(error);
+}
+
+@media (max-width: 44rem) {
+  .catalogue-media-page {
+    padding: 0;
+  }
+
+  .submission-list img,
+  .no-image {
+    height: 10rem;
+    width: 100%;
   }
 }

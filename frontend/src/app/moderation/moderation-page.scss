@@ -1,3 +1,5 @@
+@use '../data-workspace' as data;
+
 :host {
   display: block;
 }
@@ -206,5 +208,82 @@ select {
   .resolution-actions button,
   .report-card button {
     width: 100%;
+  }
+}
+
+/* Phase 4: compact safety operations without exposing extra data. */
+.moderation-page {
+  @include data.page-shell(74rem);
+}
+
+.moderation-page > header {
+  @include data.page-header;
+}
+
+.queue-tabs {
+  @include data.toolbar;
+  align-items: center;
+}
+
+.queue-tabs button.active {
+  background: var(--ov-forest-900);
+  border-color: var(--ov-forest-900);
+  color: var(--ov-white);
+}
+
+.report-card,
+.report-detail,
+.state-card {
+  @include data.surface;
+}
+
+.report-card {
+  background: color-mix(in srgb, var(--smc-surface-subtle) 38%, var(--smc-surface));
+}
+
+.report-detail {
+  box-shadow: var(--smc-shadow);
+}
+
+.status.open {
+  @include data.status-chip(warning);
+}
+
+.status.resolved {
+  @include data.status-chip(success);
+}
+
+.plain-text-block,
+.resolution-summary,
+.resolution-form,
+.restriction-form {
+  border-color: var(--smc-border);
+  border-radius: var(--ov-radius-md);
+}
+
+.plain-text-block.evidence {
+  background: var(--ov-warning-surface);
+}
+
+.plain-text-block.current {
+  background: var(--smc-surface-subtle);
+}
+
+textarea,
+select {
+  @include data.control;
+}
+
+.message.error {
+  @include data.feedback(error);
+}
+
+.message.success {
+  @include data.feedback(success);
+}
+
+@media (max-width: 44rem) {
+  .moderation-page {
+    padding: 0;
   }
 }

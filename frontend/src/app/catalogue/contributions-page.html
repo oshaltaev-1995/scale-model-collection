@@ -1,11 +1,18 @@
 <div class="contributions-page">
   <header class="page-header">
     <p class="eyebrow" i18n="@@catalogueContributionsEyebrow">Shared Catalogue</p>
-    <h1 i18n="@@catalogueContributionsTitle">Catalogue contributions</h1>
-    <p i18n="@@catalogueContributionsIntro">
-      Suggest a missing entry or correction. Your proposal never changes the shared Catalogue until
-      a reviewer approves it.
-    </p>
+    <div class="title-with-info">
+      <h1 i18n="@@catalogueContributionsTitle">Catalogue contributions</h1>
+      <app-info-disclosure
+        label="About Catalogue contributions"
+        i18n-label="@@aboutCatalogueContributions"
+      >
+        <p i18n="@@catalogueContributionsReviewSemantics">
+          Your proposal never changes the shared Catalogue until a reviewer approves it.
+        </p>
+      </app-info-disclosure>
+    </div>
+    <p i18n="@@catalogueContributionsPurpose">Suggest a missing entry or correction.</p>
   </header>
 
   @if (error()) {

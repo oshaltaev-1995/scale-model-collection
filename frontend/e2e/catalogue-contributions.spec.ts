@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { englishOrigin } from './environment';
+import { capturePhase4, expectPhase4Accessible } from './phase4-review';
 
 const collectorId = '10000000-0000-4000-8000-000000000034';
 const reviewerId = '10000000-0000-4000-8000-000000000035';
@@ -98,6 +99,9 @@ test('collector proposal stays pending until a distinct reviewer approves it', a
     .fill('Original packaging reference');
   await page.getByRole('button', { name: 'Submit for review' }).click();
   await expect(page.getByText('Pending')).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expectPhase4Accessible(page);
+  await capturePhase4(page, 'catalogue-contributions-desktop-final.png');
   expect(status).toBe('pending');
   expect(collectionItemCatalogueId).toBeNull();
 

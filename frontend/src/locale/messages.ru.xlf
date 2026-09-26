@@ -1540,7 +1540,6 @@
       <trans-unit id="exactPrototype" datatype="html"><source>Exact prototype</source><target state="final">Точный прототип</target></trans-unit>
       <trans-unit id="itemColour" datatype="html"><source>Colour</source><target state="final">Цвет</target></trans-unit>
       <trans-unit id="itemSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
-      <trans-unit id="itemVisibility" datatype="html"><source>Item visibility</source><target state="final">Видимость модели</target></trans-unit>
       <trans-unit id="itemVisibilityHelp" datatype="html"><source> Public pages use approved Catalogue imagery only. Your private photos, prices, seller data, and notes stay private. </source><target state="final"> На публичных страницах используются только одобренные изображения Каталога. Ваши личные фотографии, цены, данные продавца и заметки остаются приватными. </target></trans-unit>
       <trans-unit id="noPublicImage" datatype="html"><source>No public image</source><target state="final">Нет публичного изображения</target></trans-unit>
       <trans-unit id="prototypeIllustration" datatype="html"><source>Prototype illustration</source><target state="final">Иллюстрация прототипа</target></trans-unit>
@@ -1930,6 +1929,16 @@
       <trans-unit id="communityRestrictionConflict" datatype="html"><source>This account already has an active community posting restriction.</source><target state="final">Для этого аккаунта уже действует ограничение публикации в сообществе.</target></trans-unit>
       <trans-unit id="communityRestrictionTargetUnavailable" datatype="html"><source>The reported author account is no longer available for this action.</source><target state="final">Аккаунт автора содержимого, на которое поступила жалоба, больше недоступен для этого действия.</target></trans-unit>
       <trans-unit id="communityRestrictionInvalid" datatype="html"><source>Choose a valid duration and enter a private reason.</source><target state="final">Выберите допустимый срок и укажите закрытую причину.</target></trans-unit>
+      <trans-unit id="itemVisibility" datatype="html"><source>Item visibility</source><target state="final">Видимость модели</target></trans-unit>
+      <trans-unit id="cataloguePrototypeHeroExplanation" datatype="html"><source>Catalogue artwork — not a photo of your model</source><target state="final">Иллюстрация из Каталога — не фотография вашей модели</target></trans-unit>
+      <trans-unit id="addPhotoOfYourModel" datatype="html"><source> Add a photo of your model </source><target state="final"> Добавить фото своей модели </target></trans-unit>
+      <trans-unit id="emptyMediaAccessibleLabel" datatype="html"><source>No personal or Catalogue image</source><target state="final">Нет личной фотографии или изображения из Каталога</target></trans-unit>
+      <trans-unit id="emptyMediaTitle" datatype="html"><source>Make this item yours</source><target state="final">Покажите свою модель</target></trans-unit>
+      <trans-unit id="emptyMediaDescription" datatype="html"><source>Add a photo of your collection item.</source><target state="final">Добавьте фотографию модели из своей коллекции.</target></trans-unit>
+      <trans-unit id="addPhoto" datatype="html"><source> Add photo </source><target state="final"> Добавить фото </target></trans-unit>
+      <trans-unit id="addOrManagePhotos" datatype="html"><source>Add or manage photos</source><target state="final">Добавить фотографии или управлять ими</target></trans-unit>
+      <trans-unit id="collectionItemEyebrow" datatype="html"><source>Collection item</source><target state="final">Модель в коллекции</target></trans-unit>
+      <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source><target state="final"> Видимость и доступ </target></trans-unit>
     </body>
   </file>
 </xliff>

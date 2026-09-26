@@ -27,7 +27,7 @@
 
     <section class="item-hero" [class.editing]="editing()" aria-labelledby="item-title">
       <div class="hero-gallery">
-        <div class="media-hero">
+        <div class="media-hero" [class.prototype-fallback]="catalogueHeroImage()">
           @if (mediaLoading()) {
             <div class="media-placeholder" role="status">
               <span class="no-photo-icon" aria-hidden="true"></span>
@@ -59,15 +59,44 @@
               <span class="no-photo-icon" aria-hidden="true"></span>
               <strong i18n="@@mediaProcessing">Processing</strong>
             </div>
+          } @else if (catalogueHeroImage(); as prototype) {
+            <img class="prototype-hero-image" [src]="prototype.url" [alt]="prototype.alt_text" />
+            <div class="prototype-hero-label">
+              <span i18n="@@cataloguePrototypeIllustration">Prototype illustration</span>
+              <small i18n="@@cataloguePrototypeHeroExplanation"
+                >Catalogue artwork — not a photo of your model</small
+              >
+            </div>
+            @if (!current.deleted_at && !editing()) {
+              <button
+                class="prototype-add-photo"
+                type="button"
+                (click)="openPhotoManagement($event.currentTarget)"
+                i18n="@@addPhotoOfYourModel"
+              >
+                Add a photo of your model
+              </button>
+            }
           } @else {
             <div
-              class="media-placeholder"
-              role="img"
-              aria-label="No photo"
-              i18n-aria-label="@@noPhoto"
+              class="media-placeholder empty-media"
+              role="group"
+              aria-label="No personal or Catalogue image"
+              i18n-aria-label="@@emptyMediaAccessibleLabel"
             >
               <span class="no-photo-icon" aria-hidden="true"></span>
-              <strong i18n="@@noPhoto">No photo</strong>
+              <strong i18n="@@emptyMediaTitle">Make this item yours</strong>
+              <span i18n="@@emptyMediaDescription">Add a photo of your collection item.</span>
+              @if (!current.deleted_at && !editing()) {
+                <button
+                  class="primary"
+                  type="button"
+                  (click)="openPhotoManagement($event.currentTarget)"
+                  i18n="@@addPhoto"
+                >
+                  Add photo
+                </button>
+              }
             </div>
           }
         </div>
@@ -104,31 +133,40 @@
                 }
               </button>
             }
+            @if (!current.deleted_at && !editing()) {
+              <button
+                class="hero-thumbnail hero-add-photo"
+                type="button"
+                (click)="openPhotoManagement($event.currentTarget)"
+                aria-label="Add or manage photos"
+                i18n-aria-label="@@addOrManagePhotos"
+              >
+                <small i18n="@@managePhotos">Manage photos</small>
+              </button>
+            }
           </div>
-        }
-        @if (!current.deleted_at && !editing()) {
-          <button
-            class="hero-manage"
-            type="button"
-            (click)="openPhotoManagement($event.currentTarget)"
-            i18n="@@managePhotos"
-          >
-            Manage photos
-          </button>
         }
       </div>
 
       <div class="item-summary">
+        <p class="eyebrow" i18n="@@collectionItemEyebrow">Collection item</p>
         <h1 id="item-title">{{ current.name }}</h1>
         @if (
-          current.model_manufacturer || current.model_number || current.colour || current.colour_hex
+          current.model_manufacturer ||
+          current.scale ||
+          current.production_date ||
+          current.colour ||
+          current.colour_hex
         ) {
           <p class="identity-line">
             @if (current.model_manufacturer) {
               <span>{{ current.model_manufacturer }}</span>
             }
-            @if (current.model_number) {
-              <span>{{ current.model_number }}</span>
+            @if (current.scale) {
+              <span>{{ current.scale }}</span>
+            }
+            @if (current.production_date) {
+              <span>{{ dateLabel(current.production_date) }}</span>
             }
             @if (current.colour || current.colour_hex) {
               <span class="colour-value">
@@ -164,18 +202,6 @@
             <div>
               <dt i18n="@@modelNumber">Model number</dt>
               <dd>{{ current.model_number }}</dd>
-            </div>
-          }
-          @if (current.production_date) {
-            <div>
-              <dt i18n="@@productionDate">Production date</dt>
-              <dd>{{ dateLabel(current.production_date) }}</dd>
-            </div>
-          }
-          @if (current.scale) {
-            <div>
-              <dt i18n="@@itemScale">Scale</dt>
-              <dd>{{ current.scale }}</dd>
             </div>
           }
           @if (current.condition) {
@@ -214,7 +240,9 @@
         </dl>
         @if (!current.deleted_at) {
           <details class="visibility-control" (toggle)="loadItemSharingContext($event)">
-            <summary id="item-visibility-heading" i18n="@@itemVisibility">Item visibility</summary>
+            <summary id="item-visibility-heading" i18n="@@visibilityAndSharing">
+              Visibility & sharing
+            </summary>
             @if (visibilityState(); as visibility) {
               <label for="item-visibility" i18n="@@visibilityLabel">Visibility</label>
               <select
@@ -310,267 +338,6 @@
             </div>
           </details>
         }
-        <section class="catalogue-reference" aria-labelledby="catalogue-reference-title">
-          <h2 id="catalogue-reference-title" i18n="@@catalogueReferenceTitle">Catalogue</h2>
-          @if (catalogueLoading()) {
-            <p class="operation-status" role="status" i18n="@@catalogueReferenceLoading">
-              Loading Catalogue reference…
-            </p>
-          } @else if (catalogueReference(); as reference) {
-            <div class="catalogue-identity">
-              @if (reference.primary_image; as primary) {
-                <img [src]="primary.url" [alt]="primary.alt_text" />
-                @if (primary.content_kind === 'prototype_illustration') {
-                  <span
-                    class="prototype-image-label"
-                    i18n="@@cataloguePrototypeIllustration"
-                    title="This is an illustration of the real vehicle prototype, not a photo of the physical scale model."
-                    i18n-title="@@cataloguePrototypeExplanation"
-                    >Prototype illustration</span
-                  >
-                }
-              } @else {
-                <span class="catalogue-no-image" aria-hidden="true">◇</span>
-              }
-              <p>{{ catalogueReferenceLabel(reference) }}</p>
-            </div>
-            @if (catalogueProvenance(); as provenance) {
-              <div class="catalogue-provenance-summary" aria-live="polite">
-                @if (provenance.summary.conflicting_fact_count) {
-                  <span class="status-badge warning" i18n="@@catalogueSourcesConflicting"
-                    >Sources conflict</span
-                  >
-                } @else if (provenance.summary.unsupported_fact_count) {
-                  <span class="status-badge warning" i18n="@@catalogueSourcesIncomplete"
-                    >Some facts are not confirmed</span
-                  >
-                } @else {
-                  <span class="status-badge" i18n="@@catalogueSourcesSupported">Source-backed</span>
-                }
-                <details>
-                  <summary i18n="@@catalogueSourcesAction">Sources</summary>
-                  <ul class="catalogue-provenance-facts">
-                    @for (fact of provenance.facts; track fact.fact_key) {
-                      <li>
-                        <strong>{{ catalogueFactLabel(fact.fact_key) }}</strong>
-                        @if (fact.status === 'conflicting') {
-                          — <span i18n="@@catalogueFactConflicting">conflicting sources</span>
-                        } @else if (fact.status === 'unsupported') {
-                          — <span i18n="@@catalogueFactUnsupported">provenance unavailable</span>
-                        } @else {
-                          — {{ fact.supporting_source_count }}
-                          <span i18n="@@catalogueFactSourceCount">supporting source(s)</span>
-                        }
-                        @if (fact.evidence.length) {
-                          <ul>
-                            @for (evidence of fact.evidence; track evidence.id) {
-                              <li>
-                                @if (evidence.source_url) {
-                                  <a
-                                    [href]="evidence.source_url"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    >{{
-                                      evidence.source_title ?? catalogueOriginLabel(evidence.origin)
-                                    }}</a
-                                  >
-                                } @else {
-                                  {{
-                                    evidence.source_title ?? catalogueOriginLabel(evidence.origin)
-                                  }}
-                                }
-                                @if (!evidence.supports_current_value) {
-                                  <span i18n="@@catalogueEvidenceOlderValue">
-                                    (different value)</span
-                                  >
-                                }
-                              </li>
-                            }
-                          </ul>
-                        }
-                      </li>
-                    }
-                  </ul>
-                  @if (
-                    provenance.specialized_evidence.variants ||
-                    provenance.specialized_evidence.article_assignments ||
-                    provenance.specialized_evidence.price_evidence ||
-                    provenance.specialized_evidence.production_assignments
-                  ) {
-                    <p i18n="@@catalogueHistoricalEvidenceAvailable">
-                      Specialized historical evidence is available for this Catalogue record.
-                    </p>
-                  }
-                </details>
-              </div>
-            } @else if (catalogueProvenanceUnavailable()) {
-              <span class="status-badge warning" i18n="@@catalogueProvenanceUnavailable">
-                Provenance unavailable
-              </span>
-            }
-            @if (!current.deleted_at) {
-              <button
-                type="button"
-                (click)="unlinkCatalogue()"
-                [disabled]="cataloguePending()"
-                [attr.aria-busy]="cataloguePending()"
-                i18n="@@catalogueUnlinkAction"
-              >
-                Unlink
-              </button>
-              <a
-                [routerLink]="['/catalogue/contributions']"
-                [queryParams]="{ targetCatalogueItemId: reference.id }"
-                i18n="@@suggestCatalogueCorrectionAction"
-                >Suggest a correction</a
-              >
-              <a
-                [routerLink]="['/catalogue/media']"
-                [queryParams]="{ catalogueItemId: reference.id }"
-                i18n="@@submitCatalogueImageAction"
-                >Submit Catalogue image</a
-              >
-            }
-          } @else if (!catalogueError()) {
-            <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
-            @if (!current.archived_at && !current.deleted_at) {
-              @if (catalogueSuggestions().length) {
-                <p class="catalogue-guidance" i18n="@@catalogueSuggestionGuidance">
-                  Review a possible global reference. Linking never replaces your personal details.
-                </p>
-                <ul class="catalogue-candidates">
-                  @for (suggestion of catalogueSuggestions(); track suggestion.catalogue_item.id) {
-                    <li>
-                      @if (suggestion.catalogue_item.primary_image; as primary) {
-                        <img
-                          class="catalogue-thumbnail"
-                          [src]="primary.url"
-                          [alt]="primary.alt_text"
-                        />
-                        @if (primary.content_kind === 'prototype_illustration') {
-                          <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                            >Catalogue illustration</span
-                          >
-                        }
-                      } @else {
-                        <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
-                          >◇</span
-                        >
-                      }
-                      <strong>{{ catalogueMatchLabel(suggestion.catalogue_item) }}</strong>
-                      <span class="catalogue-evidence">
-                        @if (suggestion.strength === 'strong') {
-                          <span i18n="@@catalogueStrengthStrong">Strong match</span>
-                        } @else if (suggestion.strength === 'possible') {
-                          <span i18n="@@catalogueStrengthPossible">Possible match</span>
-                        } @else {
-                          <span i18n="@@catalogueStrengthWeak">Weak match</span>
-                        }
-                        @if (suggestion.ambiguous) {
-                          ·
-                          <span i18n="@@catalogueAmbiguous"
-                            >other candidates share this evidence</span
-                          >
-                        }
-                      </span>
-                      <span class="catalogue-reasons">
-                        @for (reason of suggestion.reasons; track reason; let last = $last) {
-                          {{ catalogueReasonLabel(reason) }}
-                          @if (!last) {
-                            ,
-                          }
-                        }
-                      </span>
-                      <span class="catalogue-actions">
-                        <button
-                          type="button"
-                          (click)="confirmCatalogue(suggestion.catalogue_item.id)"
-                          [disabled]="cataloguePending()"
-                          i18n="@@catalogueConfirmAction"
-                        >
-                          Link reference
-                        </button>
-                        <button
-                          type="button"
-                          class="secondary"
-                          (click)="dismissCatalogueSuggestion(suggestion.catalogue_item.id)"
-                          [disabled]="cataloguePending()"
-                          i18n="@@catalogueDismissAction"
-                        >
-                          Not this model
-                        </button>
-                      </span>
-                    </li>
-                  }
-                </ul>
-              } @else {
-                <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
-              }
-              <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
-                <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
-                  >Search Catalogue manually</label
-                >
-                <span class="catalogue-search-row">
-                  <input
-                    id="catalogue-search"
-                    name="catalogueSearch"
-                    [(ngModel)]="catalogueSearchQuery"
-                    type="search"
-                    maxlength="200"
-                    i18n-placeholder="@@catalogueManualSearchPlaceholder"
-                    placeholder="Model, article or alias"
-                  />
-                  <button
-                    type="submit"
-                    [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
-                    i18n="@@searchAction"
-                  >
-                    Search
-                  </button>
-                </span>
-              </form>
-              @if (catalogueSearchResults().length) {
-                <ul class="catalogue-candidates catalogue-search-results">
-                  @for (result of catalogueSearchResults(); track result.id) {
-                    <li>
-                      @if (result.primary_image; as primary) {
-                        <img
-                          class="catalogue-thumbnail"
-                          [src]="primary.url"
-                          [alt]="primary.alt_text"
-                        />
-                        @if (primary.content_kind === 'prototype_illustration') {
-                          <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
-                            >Catalogue illustration</span
-                          >
-                        }
-                      } @else {
-                        <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true"
-                          >◇</span
-                        >
-                      }
-                      <strong>{{ catalogueReferenceLabel(result) }}</strong>
-                      <button
-                        type="button"
-                        (click)="confirmCatalogue(result.id)"
-                        [disabled]="cataloguePending()"
-                        i18n="@@catalogueConfirmAction"
-                      >
-                        Link reference
-                      </button>
-                    </li>
-                  }
-                </ul>
-              }
-              <a routerLink="/catalogue/contributions" i18n="@@suggestMissingCatalogueAction"
-                >Catalogue entry missing? Suggest one</a
-              >
-            }
-          }
-          @if (catalogueError()) {
-            <p class="inline-error" role="alert">{{ catalogueError() }}</p>
-          }
-        </section>
         <section
           class="item-tags"
           aria-labelledby="item-tags-title"
@@ -767,6 +534,253 @@
           }
         </div>
       </div>
+    </section>
+
+    <section
+      class="catalogue-reference catalogue-workspace"
+      aria-labelledby="catalogue-reference-title"
+    >
+      <h2 id="catalogue-reference-title" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+      @if (catalogueLoading()) {
+        <p class="operation-status" role="status" i18n="@@catalogueReferenceLoading">
+          Loading Catalogue reference…
+        </p>
+      } @else if (catalogueReference(); as reference) {
+        <div class="catalogue-identity">
+          @if (reference.primary_image; as primary) {
+            <img [src]="primary.url" [alt]="primary.alt_text" />
+            @if (primary.content_kind === 'prototype_illustration') {
+              <span
+                class="prototype-image-label"
+                i18n="@@cataloguePrototypeIllustration"
+                title="This is an illustration of the real vehicle prototype, not a photo of the physical scale model."
+                i18n-title="@@cataloguePrototypeExplanation"
+                >Prototype illustration</span
+              >
+            }
+          } @else {
+            <span class="catalogue-no-image" aria-hidden="true">◇</span>
+          }
+          <p>{{ catalogueReferenceLabel(reference) }}</p>
+        </div>
+        @if (catalogueProvenance(); as provenance) {
+          <div class="catalogue-provenance-summary" aria-live="polite">
+            @if (provenance.summary.conflicting_fact_count) {
+              <span class="status-badge warning" i18n="@@catalogueSourcesConflicting"
+                >Sources conflict</span
+              >
+            } @else if (provenance.summary.unsupported_fact_count) {
+              <span class="status-badge warning" i18n="@@catalogueSourcesIncomplete"
+                >Some facts are not confirmed</span
+              >
+            } @else {
+              <span class="status-badge" i18n="@@catalogueSourcesSupported">Source-backed</span>
+            }
+            <details>
+              <summary i18n="@@catalogueSourcesAction">Sources</summary>
+              <ul class="catalogue-provenance-facts">
+                @for (fact of provenance.facts; track fact.fact_key) {
+                  <li>
+                    <strong>{{ catalogueFactLabel(fact.fact_key) }}</strong>
+                    @if (fact.status === 'conflicting') {
+                      — <span i18n="@@catalogueFactConflicting">conflicting sources</span>
+                    } @else if (fact.status === 'unsupported') {
+                      — <span i18n="@@catalogueFactUnsupported">provenance unavailable</span>
+                    } @else {
+                      — {{ fact.supporting_source_count }}
+                      <span i18n="@@catalogueFactSourceCount">supporting source(s)</span>
+                    }
+                    @if (fact.evidence.length) {
+                      <ul>
+                        @for (evidence of fact.evidence; track evidence.id) {
+                          <li>
+                            @if (evidence.source_url) {
+                              <a
+                                [href]="evidence.source_url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >{{
+                                  evidence.source_title ?? catalogueOriginLabel(evidence.origin)
+                                }}</a
+                              >
+                            } @else {
+                              {{ evidence.source_title ?? catalogueOriginLabel(evidence.origin) }}
+                            }
+                            @if (!evidence.supports_current_value) {
+                              <span i18n="@@catalogueEvidenceOlderValue"> (different value)</span>
+                            }
+                          </li>
+                        }
+                      </ul>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (
+                provenance.specialized_evidence.variants ||
+                provenance.specialized_evidence.article_assignments ||
+                provenance.specialized_evidence.price_evidence ||
+                provenance.specialized_evidence.production_assignments
+              ) {
+                <p i18n="@@catalogueHistoricalEvidenceAvailable">
+                  Specialized historical evidence is available for this Catalogue record.
+                </p>
+              }
+            </details>
+          </div>
+        } @else if (catalogueProvenanceUnavailable()) {
+          <span class="status-badge warning" i18n="@@catalogueProvenanceUnavailable">
+            Provenance unavailable
+          </span>
+        }
+        @if (!current.deleted_at) {
+          <button
+            type="button"
+            (click)="unlinkCatalogue()"
+            [disabled]="cataloguePending()"
+            [attr.aria-busy]="cataloguePending()"
+            i18n="@@catalogueUnlinkAction"
+          >
+            Unlink
+          </button>
+          <a
+            [routerLink]="['/catalogue/contributions']"
+            [queryParams]="{ targetCatalogueItemId: reference.id }"
+            i18n="@@suggestCatalogueCorrectionAction"
+            >Suggest a correction</a
+          >
+          <a
+            [routerLink]="['/catalogue/media']"
+            [queryParams]="{ catalogueItemId: reference.id }"
+            i18n="@@submitCatalogueImageAction"
+            >Submit Catalogue image</a
+          >
+        }
+      } @else if (!catalogueError()) {
+        <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>
+        @if (!current.archived_at && !current.deleted_at) {
+          @if (catalogueSuggestions().length) {
+            <p class="catalogue-guidance" i18n="@@catalogueSuggestionGuidance">
+              Review a possible global reference. Linking never replaces your personal details.
+            </p>
+            <ul class="catalogue-candidates">
+              @for (suggestion of catalogueSuggestions(); track suggestion.catalogue_item.id) {
+                <li>
+                  @if (suggestion.catalogue_item.primary_image; as primary) {
+                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
+                    @if (primary.content_kind === 'prototype_illustration') {
+                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                        >Catalogue illustration</span
+                      >
+                    }
+                  } @else {
+                    <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
+                  }
+                  <strong>{{ catalogueMatchLabel(suggestion.catalogue_item) }}</strong>
+                  <span class="catalogue-evidence">
+                    @if (suggestion.strength === 'strong') {
+                      <span i18n="@@catalogueStrengthStrong">Strong match</span>
+                    } @else if (suggestion.strength === 'possible') {
+                      <span i18n="@@catalogueStrengthPossible">Possible match</span>
+                    } @else {
+                      <span i18n="@@catalogueStrengthWeak">Weak match</span>
+                    }
+                    @if (suggestion.ambiguous) {
+                      ·
+                      <span i18n="@@catalogueAmbiguous">other candidates share this evidence</span>
+                    }
+                  </span>
+                  <span class="catalogue-reasons">
+                    @for (reason of suggestion.reasons; track reason; let last = $last) {
+                      {{ catalogueReasonLabel(reason) }}
+                      @if (!last) {
+                        ,
+                      }
+                    }
+                  </span>
+                  <span class="catalogue-actions">
+                    <button
+                      type="button"
+                      (click)="confirmCatalogue(suggestion.catalogue_item.id)"
+                      [disabled]="cataloguePending()"
+                      i18n="@@catalogueConfirmAction"
+                    >
+                      Link reference
+                    </button>
+                    <button
+                      type="button"
+                      class="secondary"
+                      (click)="dismissCatalogueSuggestion(suggestion.catalogue_item.id)"
+                      [disabled]="cataloguePending()"
+                      i18n="@@catalogueDismissAction"
+                    >
+                      Not this model
+                    </button>
+                  </span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="hint" i18n="@@catalogueNoSuggestions">No reliable suggestions found.</p>
+          }
+          <form class="catalogue-search" (ngSubmit)="searchCatalogue()">
+            <label for="catalogue-search" i18n="@@catalogueManualSearchLabel"
+              >Search Catalogue manually</label
+            >
+            <span class="catalogue-search-row">
+              <input
+                id="catalogue-search"
+                name="catalogueSearch"
+                [(ngModel)]="catalogueSearchQuery"
+                type="search"
+                maxlength="200"
+                i18n-placeholder="@@catalogueManualSearchPlaceholder"
+                placeholder="Model, article or alias"
+              />
+              <button
+                type="submit"
+                [disabled]="catalogueSearchLoading() || !catalogueSearchQuery.trim()"
+                i18n="@@searchAction"
+              >
+                Search
+              </button>
+            </span>
+          </form>
+          @if (catalogueSearchResults().length) {
+            <ul class="catalogue-candidates catalogue-search-results">
+              @for (result of catalogueSearchResults(); track result.id) {
+                <li>
+                  @if (result.primary_image; as primary) {
+                    <img class="catalogue-thumbnail" [src]="primary.url" [alt]="primary.alt_text" />
+                    @if (primary.content_kind === 'prototype_illustration') {
+                      <span class="prototype-image-label" i18n="@@catalogueIllustrationShort"
+                        >Catalogue illustration</span
+                      >
+                    }
+                  } @else {
+                    <span class="catalogue-thumbnail catalogue-no-image" aria-hidden="true">◇</span>
+                  }
+                  <strong>{{ catalogueReferenceLabel(result) }}</strong>
+                  <button
+                    type="button"
+                    (click)="confirmCatalogue(result.id)"
+                    [disabled]="cataloguePending()"
+                    i18n="@@catalogueConfirmAction"
+                  >
+                    Link reference
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+          <a routerLink="/catalogue/contributions" i18n="@@suggestMissingCatalogueAction"
+            >Catalogue entry missing? Suggest one</a
+          >
+        }
+      }
+      @if (catalogueError()) {
+        <p class="inline-error" role="alert">{{ catalogueError() }}</p>
+      }
     </section>
 
     @if (editing()) {

@@ -15473,6 +15473,15 @@
           <context context-type="linenumber">401</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="cataloguePrototypeHeroExplanation" datatype="html"><source>Catalogue artwork — not a photo of your model</source></trans-unit>
+      <trans-unit id="addPhotoOfYourModel" datatype="html"><source> Add a photo of your model </source></trans-unit>
+      <trans-unit id="emptyMediaAccessibleLabel" datatype="html"><source>No personal or Catalogue image</source></trans-unit>
+      <trans-unit id="emptyMediaTitle" datatype="html"><source>Make this item yours</source></trans-unit>
+      <trans-unit id="emptyMediaDescription" datatype="html"><source>Add a photo of your collection item.</source></trans-unit>
+      <trans-unit id="addPhoto" datatype="html"><source> Add photo </source></trans-unit>
+      <trans-unit id="addOrManagePhotos" datatype="html"><source>Add or manage photos</source></trans-unit>
+      <trans-unit id="collectionItemEyebrow" datatype="html"><source>Collection item</source></trans-unit>
+      <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source></trans-unit>
     </body>
   </file>
 </xliff>

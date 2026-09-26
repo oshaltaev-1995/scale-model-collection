@@ -94,6 +94,20 @@ const catalogueReference: CatalogueItemReference = {
   created_at: '2026-08-31T10:00:00Z',
   updated_at: '2026-08-31T10:00:00Z',
   aliases: ['Moskvich 407'],
+  primary_image: {
+    media_id: 'catalogue-media-a',
+    url: '/prototype-a.webp',
+    url_expires_at: '2026-09-30T10:00:00Z',
+    media_type: 'image/webp',
+    width: 1200,
+    height: 800,
+    view_type: 'front_three_quarter',
+    content_kind: 'prototype_illustration',
+    prototype_granularity: 'exact_modification',
+    alt_text: 'Illustration of Moskvich 407 prototype',
+    attribution_required: false,
+    public_attribution: null,
+  },
 };
 
 const catalogueProvenance = {
@@ -1374,6 +1388,39 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     expect(fixture.nativeElement.querySelector('.hero-thumbnails')).not.toBeNull();
   });
 
+  it('uses personal media ahead of Catalogue artwork and integrates photo management', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const { fixture } = await render(linked);
+    const hero = fixture.nativeElement.querySelector('.media-hero img') as HTMLImageElement;
+    expect(hero.getAttribute('src')).toBe('/detail-a');
+    expect(fixture.nativeElement.querySelector('.prototype-hero-label')).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.hero-add-photo[aria-label="Add or manage photos"]'),
+    ).not.toBeNull();
+  });
+
+  it('shows labelled Catalogue artwork only as a no-personal-photo fallback', async () => {
+    const linked = { ...baseItem, catalogue_item_id: catalogueReference.id };
+    const { fixture } = await render(linked, false);
+    const hero = fixture.nativeElement.querySelector('.prototype-hero-image') as HTMLImageElement;
+    expect(hero.getAttribute('src')).toBe('/prototype-a.webp');
+    expect(hero.getAttribute('alt')).toBe('Illustration of Moskvich 407 prototype');
+    expect(fixture.nativeElement.querySelector('.prototype-hero-label').textContent).toContain(
+      'not a photo of your model',
+    );
+    expect(fixture.nativeElement.querySelector('.prototype-add-photo')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hero-thumbnails')).toBeNull();
+  });
+
+  it('uses the intentional empty-media state when neither media source exists', async () => {
+    const { fixture } = await render(baseItem, false);
+    const empty = fixture.nativeElement.querySelector('.empty-media') as HTMLElement;
+    expect(empty.getAttribute('aria-label')).toBe('No personal or Catalogue image');
+    expect(empty.textContent).toContain('Make this item yours');
+    expect(empty.querySelector('button')?.textContent).toContain('Add photo');
+    expect(fixture.nativeElement.querySelector('.hero-thumbnails')).toBeNull();
+  });
+
   it('marks the selected thumbnail and recovers an expired detail grant only once', async () => {
     const { fixture, api } = await render();
     const selected = fixture.nativeElement.querySelector(
@@ -1434,7 +1481,9 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     mediaRequest.next([]);
     mediaRequest.complete();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain('No photo');
+    expect(fixture.nativeElement.querySelector('.media-hero').textContent).toContain(
+      'Make this item yours',
+    );
   });
 
   it('bounds processing polling and leaves a manual status refresh', async () => {
@@ -1590,7 +1639,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
   it('renders successful upload status and resets the native input for same-file reuse', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
     const { fixture, api } = await render(baseItem, false);
-    click(fixture, 'Manage photos');
+    click(fixture, 'Add photo');
     const input = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
     Object.defineProperty(input, 'files', {
       configurable: true,
@@ -1616,7 +1665,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     const { fixture, api } = await render(baseItem, false, true, false, null, {
       finalizeUpload: vi.fn(() => throwError(() => terminal)),
     });
-    click(fixture, 'Manage photos');
+    click(fixture, 'Add photo');
     const input = document.createElement('input');
     Object.defineProperty(input, 'files', {
       configurable: true,
@@ -1640,7 +1689,7 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(new Response(null, { status: 500 }));
     const { fixture, api } = await render(baseItem, false);
-    click(fixture, 'Manage photos');
+    click(fixture, 'Add photo');
     const files = [
       new File(['one'], 'one.jpg', { type: 'image/jpeg' }),
       new File(['two'], 'two.jpg', { type: 'image/jpeg' }),

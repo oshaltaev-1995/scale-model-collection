@@ -194,6 +194,18 @@ export class ItemPage implements OnInit, OnDestroy {
       this.media().find((row) => row.processing_status === 'ready') ??
       null,
   );
+  protected readonly catalogueHeroImage = computed(() => {
+    if (
+      this.mediaLoading() ||
+      this.mediaLoadError() ||
+      this.selectedMedia() ||
+      this.hasProcessingMedia()
+    ) {
+      return null;
+    }
+    const image = this.catalogueReference()?.primary_image;
+    return image?.content_kind === 'prototype_illustration' ? image : null;
+  });
   protected readonly currentValuations = computed(() =>
     this.valuations().filter((row) => row.is_current && !row.voided_at),
   );

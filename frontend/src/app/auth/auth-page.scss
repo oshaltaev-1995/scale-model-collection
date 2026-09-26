@@ -4,27 +4,26 @@
 }
 
 .auth-shell {
-  background: var(--smc-paper);
-  border: 1px solid var(--smc-border);
-  border-radius: 1.15rem;
+  background: var(--ov-white);
+  border: 1px solid var(--ov-border);
+  border-radius: var(--ov-radius-xl);
   box-shadow: var(--smc-shadow-raised);
   display: grid;
-  grid-template-columns: minmax(0, 54fr) minmax(26rem, 46fr);
+  grid-template-columns: minmax(0, 52fr) minmax(27rem, 48fr);
   min-height: min(40rem, calc(100dvh - 7rem));
   overflow: hidden;
 }
 
 .auth-hero {
-  background: var(--smc-green-900);
+  background: var(--ov-forest-950);
   min-height: 36rem;
   overflow: hidden;
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 4rem) clamp(6rem, 8vw, 7.5rem);
   position: relative;
 }
 
 .auth-hero::after {
-  background:
-    linear-gradient(180deg, transparent 50%, rgb(12 21 18 / 70%)),
-    linear-gradient(90deg, transparent 72%, rgb(12 21 18 / 28%));
+  background: linear-gradient(180deg, transparent 70%, rgb(7 30 25 / 48%));
   content: '';
   inset: 0;
   position: absolute;
@@ -32,9 +31,21 @@
 
 .auth-hero img {
   height: 100%;
-  object-fit: cover;
-  object-position: 10% center;
+  object-fit: contain;
+  object-position: center;
   width: 100%;
+}
+
+.auth-hero-light {
+  background: var(--ov-ivory-100);
+}
+
+.auth-hero-light::after {
+  background: linear-gradient(180deg, transparent 74%, rgb(247 244 237 / 84%));
+}
+
+.auth-hero-light .auth-hero-caption {
+  color: var(--ov-forest-950);
 }
 
 .auth-hero-caption {
@@ -42,36 +53,17 @@
   bottom: 2rem;
   color: var(--smc-ivory);
   display: flex;
-  font-family: var(--smc-font-display);
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-size: var(--ov-text-lg);
   gap: 0.85rem;
   left: 2rem;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.01em;
   position: absolute;
   z-index: 1;
 }
 
-.cabinet-mark {
-  border: 1px solid var(--smc-brass);
-  display: block;
-  height: 1.75rem;
-  position: relative;
-  width: 2.4rem;
-}
-
-.cabinet-mark::after {
-  background: var(--smc-brass);
-  bottom: 0.35rem;
-  content: '';
-  height: 1px;
-  left: 0.35rem;
-  position: absolute;
-  right: 0.35rem;
-}
-
 .auth-card {
   align-content: center;
-  background: var(--smc-paper-raised);
+  background: var(--ov-white);
   display: grid;
   padding: clamp(2rem, 5vw, 5rem);
 }
@@ -87,9 +79,9 @@
 
 h1 {
   color: var(--smc-graphite);
-  font-family: var(--smc-font-display);
+  font-family: var(--smc-font-ui);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-  font-weight: 520;
+  font-weight: 760;
   letter-spacing: -0.025em;
   line-height: 1.08;
   margin: 0;
@@ -117,9 +109,9 @@ label {
 
 input,
 select {
-  background: var(--smc-paper);
-  border: 1px solid var(--smc-border-strong);
-  border-radius: var(--smc-radius-sm);
+  background: var(--ov-ivory-50);
+  border: 1px solid var(--ov-border-strong);
+  border-radius: var(--ov-radius-md);
   color: var(--smc-text);
   font: inherit;
   min-height: 3rem;
@@ -133,9 +125,9 @@ select:focus {
 }
 
 button {
-  background: var(--smc-primary);
-  border: 1px solid #0b110f;
-  border-radius: var(--smc-radius-sm);
+  background: var(--ov-forest-900);
+  border: 1px solid var(--ov-forest-950);
+  border-radius: var(--ov-radius-md);
   color: var(--smc-ivory);
   cursor: pointer;
   font: inherit;
@@ -149,14 +141,17 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--smc-primary-hover);
+  background: var(--ov-forest-800);
   box-shadow: 0 0.45rem 1.2rem rgb(18 25 22 / 18%);
   transform: translateY(-1px);
 }
 
 button:disabled {
+  background: color-mix(in srgb, var(--ov-forest-700) 22%, var(--ov-ivory-100));
+  border-color: color-mix(in srgb, var(--ov-forest-700) 30%, var(--ov-border));
+  color: var(--ov-graphite-500);
   cursor: not-allowed;
-  opacity: 0.58;
+  opacity: 1;
 }
 
 .hint {
@@ -215,13 +210,13 @@ nav a {
   }
 
   .auth-hero {
-    height: clamp(12rem, 28vh, 16rem);
+    height: clamp(10rem, 24vh, 14rem);
     min-height: 0;
+    padding: 1.25rem 1.5rem;
   }
 
   .auth-hero img {
-    object-fit: cover;
-    object-position: center 50%;
+    object-fit: contain;
   }
 
   .auth-hero-caption {
@@ -240,16 +235,11 @@ nav a {
 
 @media (max-width: 46rem) {
   .auth-hero {
-    height: clamp(7rem, 18vh, 9.5rem);
-  }
-
-  .cabinet-mark {
-    height: 1.35rem;
-    width: 1.9rem;
+    display: none;
   }
 
   .auth-card {
-    padding: 1.35rem;
+    padding: 1.25rem;
   }
 
   h1 {

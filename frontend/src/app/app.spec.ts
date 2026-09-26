@@ -55,7 +55,12 @@ describe('App', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('.brand')?.textContent).toContain('OMA VERSTAS');
+    expect(fixture.nativeElement.querySelector('.site-brand-full')?.textContent).toContain(
+      'OMA VERSTAS',
+    );
+    expect(fixture.nativeElement.querySelector('.site-brand-full img')?.getAttribute('src')).toBe(
+      'brand/oma-verstas-wordmark-dark.svg',
+    );
     expect(fixture.nativeElement.querySelector('.site-brand-short')?.textContent).toContain(
       'OMA VERSTAS',
     );
@@ -95,8 +100,11 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.mobile-brand-short')?.textContent).toContain(
+    expect(fixture.nativeElement.querySelector('.mobile-header .app-brand')?.textContent).toContain(
       'OMA VERSTAS',
+    );
+    expect(fixture.nativeElement.querySelector('.mobile-brand-wordmark')?.getAttribute('src')).toBe(
+      'brand/oma-verstas-wordmark-light.svg',
     );
     expect(
       Array.from(fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group-label')).map(

@@ -1499,29 +1499,29 @@
           <context context-type="linenumber">85,88</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="authCabinetBrand" datatype="html">
-        <source>OMA VERSTAS</source>
+      <trans-unit id="authBrandLine" datatype="html">
+        <source>Your collection, your space.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="registerEyebrow" datatype="html">
-        <source>Create account</source>
+        <source>Collection manager</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="registerTitle" datatype="html">
-        <source>Start your private collection</source>
+        <source>Manage your collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="registerIntro" datatype="html">
-        <source> Only an email and a strong password are needed. We create your default collection automatically. </source>
+        <source> Models, photos, catalogue details and collecting history — together in your own space. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">15,17</context>
@@ -1591,24 +1591,17 @@
         </context-group>
       </trans-unit>
       <trans-unit id="loginEyebrow" datatype="html">
-        <source>Welcome back</source>
+        <source>Collection manager</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">37,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loginTitle" datatype="html">
-        <source>Sign in to your collection</source>
+        <source>Return to your collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/auth-page.html</context>
           <context context-type="linenumber">38,39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="loginIntro" datatype="html">
-        <source>Your collection and account data stay private by default.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/auth/auth-page.html</context>
-          <context context-type="linenumber">39,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="emailLabel" datatype="html">

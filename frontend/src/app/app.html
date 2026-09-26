@@ -10,73 +10,80 @@
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCollection">Collection</p>
     <a
+      data-nav-icon="home"
       routerLink="/home"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navHome"
-      >Home</a
+      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navHome">Home</span></a
     >
     <a
+      data-nav-icon="collections"
       routerLink="/collections"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navCollections"
-      >Collections</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navCollections">Collections</span></a
     >
     <a
+      data-nav-icon="wishlist"
       routerLink="/wishlist"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navWishlist"
-      >Wishlist</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navWishlist">Wishlist</span></a
     >
     <a
+      data-nav-icon="analytics"
       routerLink="/analytics"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navAnalytics"
-      >Analytics</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navAnalytics">Analytics</span></a
     >
   </div>
 
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCatalogue">Catalogue</p>
     <a
+      data-nav-icon="contribute"
       routerLink="/catalogue/contributions"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navCatalogueContributions"
-      >Catalogue contributions</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navCatalogueContributions">Catalogue contributions</span></a
     >
     <a
+      data-nav-icon="images"
       routerLink="/catalogue/media"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navCatalogueMedia"
-      >Catalogue images</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navCatalogueMedia">Catalogue images</span></a
     >
     @if (auth.user()?.is_catalogue_reviewer) {
       <a
+        data-nav-icon="review"
         routerLink="/catalogue/media-review"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
         (click)="mobile && closeMobileMenu(false)"
-        i18n="@@navCatalogueMediaReview"
-        >Image review</a
+        ><span class="nav-icon" aria-hidden="true"></span
+        ><span i18n="@@navCatalogueMediaReview">Image review</span></a
       >
       <a
+        data-nav-icon="duplicates"
         routerLink="/catalogue/duplicates"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
         (click)="mobile && closeMobileMenu(false)"
-        i18n="@@navCatalogueDuplicates"
-        >Duplicate review</a
+        ><span class="nav-icon" aria-hidden="true"></span
+        ><span i18n="@@navCatalogueDuplicates">Duplicate review</span></a
       >
     }
   </div>
@@ -84,35 +91,38 @@
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCommunity">Community</p>
     <a
+      data-nav-icon="feed"
       routerLink="/feed"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navFeed"
-      >Feed</a
+      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navFeed">Feed</span></a
     >
     <a
+      data-nav-icon="following"
       routerLink="/following"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navFollowing"
-      >Following</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navFollowing">Following</span></a
     >
     <a
+      data-nav-icon="saved"
       routerLink="/saved"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navSaved"
-      >Saved</a
+      ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navSaved">Saved</span></a
     >
     <a
+      data-nav-icon="notifications"
       routerLink="/notifications"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
     >
+      <span class="nav-icon" aria-hidden="true"></span>
       <span i18n="@@navNotifications">Notifications</span>
       @if (notifications.unreadCount() > 0) {
         <span
@@ -127,37 +137,41 @@
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupManage">Manage</p>
     <a
+      data-nav-icon="transfer"
       routerLink="/transfers"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navTransfers"
-      >Import & export</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navTransfers">Import & export</span></a
     >
     <a
+      data-nav-icon="profile"
       routerLink="/profile"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navPublicProfile"
-      >Public profile</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navPublicProfile">Public profile</span></a
     >
     <a
+      data-nav-icon="privacy"
       routerLink="/privacy"
       routerLinkActive="active"
       ariaCurrentWhenActive="page"
       (click)="mobile && closeMobileMenu(false)"
-      i18n="@@navPrivacySharing"
-      >Privacy & sharing</a
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navPrivacySharing">Privacy & sharing</span></a
     >
     @if (moderation.canModerate()) {
       <a
+        data-nav-icon="moderation"
         routerLink="/moderation"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
         (click)="mobile && closeMobileMenu(false)"
-        i18n="@@navModeration"
-        >Moderation</a
+        ><span class="nav-icon" aria-hidden="true"></span
+        ><span i18n="@@navModeration">Moderation</span></a
       >
     }
   </div>
@@ -167,7 +181,14 @@
   <div class="app-shell">
     <aside class="app-sidebar">
       <a class="brand app-brand" routerLink="/home">
-        <span class="brand-wordmark" i18n="@@applicationBrand">OMA VERSTAS</span>
+        <img
+          class="brand-wordmark-image app-brand-wordmark"
+          src="brand/oma-verstas-wordmark-light.svg"
+          width="2048"
+          height="682"
+          alt=""
+        />
+        <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
         <span class="brand-rule" aria-hidden="true"></span>
       </a>
       <nav class="shell-navigation" aria-label="Workspace" i18n-aria-label="@@workspaceNavigation">
@@ -179,11 +200,12 @@
       <div class="sidebar-footer shell-account-area">
         <a
           class="account-summary"
+          data-nav-icon="account"
           routerLink="/account"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
         >
-          <span class="account-indicator" aria-hidden="true"></span>
+          <span class="nav-icon account-nav-icon" aria-hidden="true"></span>
           <span class="account-copy">
             <strong i18n="@@navAccount">Account</strong>
             <small>{{ auth.user()?.email }}</small>
@@ -218,7 +240,14 @@
 
     <header class="mobile-header">
       <a class="brand app-brand" routerLink="/home">
-        <span class="mobile-brand-short" i18n="@@mobileProductName">OMA VERSTAS</span>
+        <img
+          class="brand-wordmark-image mobile-brand-wordmark"
+          src="brand/oma-verstas-wordmark-light.svg"
+          width="2048"
+          height="682"
+          alt=""
+        />
+        <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
         <span class="brand-rule" aria-hidden="true"></span>
       </a>
       <button
@@ -273,12 +302,13 @@
         <div class="mobile-drawer-footer shell-account-area">
           <a
             class="account-summary"
+            data-nav-icon="account"
             routerLink="/account"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
             (click)="closeMobileMenu(false)"
           >
-            <span class="account-indicator" aria-hidden="true"></span>
+            <span class="nav-icon account-nav-icon" aria-hidden="true"></span>
             <span class="account-copy">
               <strong i18n="@@navAccount">Account</strong>
               <small>{{ auth.user()?.email }}</small>
@@ -315,8 +345,26 @@
   </div>
 } @else {
   <header class="site-header">
-    <a class="brand site-brand-full" routerLink="/" i18n="@@applicationBrand">OMA VERSTAS</a>
-    <a class="brand site-brand-short" routerLink="/" i18n="@@mobileProductName">OMA VERSTAS</a>
+    <a class="brand site-brand-full" routerLink="/">
+      <img
+        class="brand-wordmark-image site-brand-wordmark"
+        src="brand/oma-verstas-wordmark-dark.svg"
+        width="2048"
+        height="682"
+        alt=""
+      />
+      <span class="sr-only" i18n="@@applicationBrand">OMA VERSTAS</span>
+    </a>
+    <a class="brand site-brand-short" routerLink="/">
+      <img
+        class="brand-wordmark-image site-brand-wordmark"
+        src="brand/oma-verstas-wordmark-dark.svg"
+        width="2048"
+        height="682"
+        alt=""
+      />
+      <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
+    </a>
     <nav aria-label="Language" i18n-aria-label="Language switcher label">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>

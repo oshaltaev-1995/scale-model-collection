@@ -36,12 +36,22 @@ app-root {
   padding: 0.45rem 0.65rem 1.15rem;
 }
 
-.brand-wordmark,
-.mobile-brand-short {
-  font-size: 1.02rem;
-  font-weight: 790;
-  letter-spacing: 0.085em;
-  line-height: 1;
+.brand-wordmark-image {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.app-brand-wordmark {
+  width: 10.75rem;
+}
+
+.mobile-brand-wordmark {
+  width: 8.5rem;
+}
+
+.site-brand-wordmark {
+  width: 9.5rem;
 }
 
 .brand-rule {
@@ -91,6 +101,7 @@ app-root {
   display: flex;
   font-size: var(--ov-text-sm);
   font-weight: 590;
+  gap: 0.65rem;
   justify-content: flex-start;
   line-height: 1.25;
   min-height: 2.45rem;
@@ -99,6 +110,78 @@ app-root {
   position: relative;
   text-align: left;
   text-decoration: none;
+}
+
+.nav-icon {
+  align-items: center;
+  color: currentColor;
+  display: inline-flex;
+  flex: 0 0 1.1rem;
+  font-family: var(--smc-font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  height: 1.1rem;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0.7;
+  width: 1.1rem;
+}
+
+.shell-navigation a.active .nav-icon,
+.shell-navigation a:hover .nav-icon,
+.account-summary:hover .nav-icon,
+.account-summary.active .nav-icon {
+  opacity: 1;
+}
+
+[data-nav-icon='home'] .nav-icon::before {
+  content: '⌂';
+}
+[data-nav-icon='collections'] .nav-icon::before {
+  content: '▦';
+}
+[data-nav-icon='wishlist'] .nav-icon::before {
+  content: '♡';
+}
+[data-nav-icon='analytics'] .nav-icon::before {
+  content: '⌁';
+}
+[data-nav-icon='contribute'] .nav-icon::before {
+  content: '＋';
+}
+[data-nav-icon='images'] .nav-icon::before,
+[data-nav-icon='review'] .nav-icon::before {
+  content: '▧';
+}
+[data-nav-icon='duplicates'] .nav-icon::before {
+  content: '⧉';
+}
+[data-nav-icon='feed'] .nav-icon::before {
+  content: '≋';
+}
+[data-nav-icon='following'] .nav-icon::before {
+  content: '◎';
+}
+[data-nav-icon='saved'] .nav-icon::before {
+  content: '◇';
+}
+[data-nav-icon='notifications'] .nav-icon::before {
+  content: '●';
+  font-size: 0.64rem;
+}
+[data-nav-icon='transfer'] .nav-icon::before {
+  content: '⇄';
+}
+[data-nav-icon='profile'] .nav-icon::before,
+[data-nav-icon='account'] .nav-icon::before {
+  content: '○';
+}
+[data-nav-icon='privacy'] .nav-icon::before {
+  content: '◆';
+  font-size: 0.75rem;
+}
+[data-nav-icon='moderation'] .nav-icon::before {
+  content: '✓';
 }
 
 .app-sidebar .shell-navigation a:hover {
@@ -153,6 +236,16 @@ app-root {
   min-height: 3.4rem;
   padding: 0.55rem 0.65rem;
   text-decoration: none;
+}
+
+.account-nav-icon {
+  background: var(--ov-rust-600);
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  color: var(--ov-white);
+  height: 1.7rem;
+  opacity: 1;
+  width: 1.7rem;
 }
 
 .account-summary:hover,
@@ -518,8 +611,12 @@ app-root:has(.site-header) main {
     padding-inline: 1rem;
   }
 
-  .mobile-brand-short {
-    font-size: 0.94rem;
+  .mobile-brand-wordmark {
+    width: 7.75rem;
+  }
+
+  .site-brand-wordmark {
+    width: 9.25rem;
   }
 
   .mobile-drawer {
@@ -529,7 +626,7 @@ app-root:has(.site-header) main {
   .site-header {
     align-items: center;
     gap: 0.75rem;
-    padding-bottom: 0.5rem;
+    padding-block: 1.15rem 0.8rem;
   }
 
   app-root:has(.site-header) .site-header .brand {

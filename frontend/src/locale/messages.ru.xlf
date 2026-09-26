@@ -2,7 +2,7 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="authCabinetBrand" datatype="html"><source>OMA VERSTAS</source><target state="final">OMA VERSTAS</target></trans-unit>
+      <trans-unit id="authBrandLine" datatype="html"><source>Your collection, your space.</source><target state="final">Своя коллекция — своё пространство</target></trans-unit>
       <trans-unit id="applicationBrand" datatype="html">
         <source>OMA VERSTAS</source>
         <target state="final">OMA VERSTAS</target>
@@ -19,9 +19,9 @@
       <trans-unit id="navLogout" datatype="html"><source>Log out</source><target state="final">Выйти</target></trans-unit>
       <trans-unit id="navLogin" datatype="html"><source>Log in</source><target state="final">Войти</target></trans-unit>
       <trans-unit id="navRegister" datatype="html"><source>Register</source><target state="final">Регистрация</target></trans-unit>
-      <trans-unit id="registerEyebrow" datatype="html"><source>Create account</source><target state="final">Создание аккаунта</target></trans-unit>
-      <trans-unit id="registerTitle" datatype="html"><source>Start your private collection</source><target state="final">Начните вести свою личную коллекцию</target></trans-unit>
-      <trans-unit id="registerIntro" datatype="html"><source>Only an email and a strong password are needed. We create your default collection automatically.</source><target state="final">Нужны только электронная почта и надёжный пароль. Коллекцию по умолчанию мы создадим автоматически.</target></trans-unit>
+      <trans-unit id="registerEyebrow" datatype="html"><source>Collection manager</source><target state="final">Менеджер коллекции</target></trans-unit>
+      <trans-unit id="registerTitle" datatype="html"><source>Manage your collection</source><target state="final">Управляйте своей коллекцией</target></trans-unit>
+      <trans-unit id="registerIntro" datatype="html"><source>Models, photos, catalogue details and collecting history — together in your own space.</source><target state="final">Модели, фотографии, данные каталога и история коллекционирования — всё в вашем пространстве.</target></trans-unit>
       <trans-unit id="verifyEyebrow" datatype="html"><source>Email verification</source><target state="final">Подтверждение почты</target></trans-unit>
       <trans-unit id="verifyTitle" datatype="html"><source>Confirm your email</source><target state="final">Подтвердите электронную почту</target></trans-unit>
       <trans-unit id="verifyIntro" datatype="html"><source>Use the secure token from your latest verification email.</source><target state="final">Используйте защищённый токен из последнего письма.</target></trans-unit>
@@ -31,9 +31,8 @@
       <trans-unit id="newPasswordEyebrow" datatype="html"><source>Account recovery</source><target state="final">Восстановление аккаунта</target></trans-unit>
       <trans-unit id="newPasswordTitle" datatype="html"><source>Choose a new password</source><target state="final">Выберите новый пароль</target></trans-unit>
       <trans-unit id="newPasswordIntro" datatype="html"><source>Use 15 to 128 characters. Your existing sessions will be revoked.</source><target state="final">Используйте от 15 до 128 символов. Все текущие сеансы будут отозваны.</target></trans-unit>
-      <trans-unit id="loginEyebrow" datatype="html"><source>Welcome back</source><target state="final">С возвращением</target></trans-unit>
-      <trans-unit id="loginTitle" datatype="html"><source>Sign in to your collection</source><target state="final">Войдите в свою коллекцию</target></trans-unit>
-      <trans-unit id="loginIntro" datatype="html"><source>Your collection and account data stay private by default.</source><target state="final">Данные аккаунта и коллекции по умолчанию остаются конфиденциальными.</target></trans-unit>
+      <trans-unit id="loginEyebrow" datatype="html"><source>Collection manager</source><target state="final">Менеджер коллекции</target></trans-unit>
+      <trans-unit id="loginTitle" datatype="html"><source>Return to your collection</source><target state="final">Вернитесь к своей коллекции</target></trans-unit>
       <trans-unit id="emailLabel" datatype="html"><source>Email</source><target state="final">Электронная почта</target></trans-unit>
       <trans-unit id="passwordLabel" datatype="html"><source>Password</source><target state="final">Пароль</target></trans-unit>
       <trans-unit id="passwordHint" datatype="html"><source>15–128 characters; no forced symbol or uppercase rules.</source><target state="final">15–128 символов; без обязательных спецсимволов и заглавных букв.</target></trans-unit>
@@ -110,7 +109,7 @@
       <trans-unit id="characteristicOptionsPlaceholder" datatype="html"><source>Options, separated by commas</source><target state="final">Варианты через запятую</target></trans-unit>
       <trans-unit id="addCharacteristic" datatype="html"><source>Add characteristic</source><target state="final">Добавить характеристику</target></trans-unit>
       <trans-unit id="currentCollection" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
-      <trans-unit id="duplicates" datatype="html"><source>Duplicates</source><target state="final">Дубликаты</target></trans-unit>
+      <trans-unit id="duplicates" datatype="html"><source>Duplicates</source><target state="final">Дубли</target></trans-unit>
       <trans-unit id="searchItems" datatype="html"><source>Search items</source><target state="final">Поиск моделей</target></trans-unit>
       <trans-unit id="searchPlaceholder" datatype="html"><source>Search name, maker, model or article</source><target state="final">Название, производитель, модель или артикул</target></trans-unit>
       <trans-unit id="searchAction" datatype="html"><source>Search</source><target state="final">Найти</target></trans-unit>
@@ -211,7 +210,7 @@
       <trans-unit id="allValues" datatype="html"><source>All</source><target state="final">Все</target></trans-unit>
       <trans-unit id="applyFilters" datatype="html"><source>Apply filters</source><target state="final">Применить фильтры</target></trans-unit>
       <trans-unit id="itemViewTabs" datatype="html"><source>Item views</source><target state="final">Разделы предметов</target></trans-unit>
-      <trans-unit id="formerItems" datatype="html"><source> Former Items </source><target state="final"> Бывшие предметы </target></trans-unit>
+      <trans-unit id="formerItems" datatype="html"><source> Former Items </source><target state="final"> Выбыли </target></trans-unit>
       <trans-unit id="archiveTab" datatype="html"><source> Archive </source><target state="final"> Архив </target></trans-unit>
       <trans-unit id="recentlyDeleted" datatype="html"><source> Recently Deleted </source><target state="final"> Недавно удалённые </target></trans-unit>
       <trans-unit id="archiveAction" datatype="html"><source>Archive</source><target state="final">Архивировать</target></trans-unit>
@@ -220,7 +219,7 @@
       <trans-unit id="unarchiveListAction" datatype="html"><source> Unarchive </source><target state="final"> Вернуть из архива </target></trans-unit>
       <trans-unit id="delete" datatype="html"><source> Delete </source><target state="final"> Удалить </target></trans-unit>
       <trans-unit id="restore" datatype="html"><source>Restore</source><target state="final">Восстановить</target></trans-unit>
-      <trans-unit id="archiveConfirm" datatype="html"><source>Archive this former item?</source><target state="final">Архивировать этот бывший предмет?</target></trans-unit>
+      <trans-unit id="archiveConfirm" datatype="html"><source>Archive this former item?</source><target state="final">Архивировать эту выбывшую модель?</target></trans-unit>
       <trans-unit id="archiveError" datatype="html"><source>Could not archive the item.</source><target state="final">Не удалось архивировать предмет.</target></trans-unit>
       <trans-unit id="unarchiveError" datatype="html"><source>Could not unarchive the item.</source><target state="final">Не удалось вернуть предмет из архива.</target></trans-unit>
       <trans-unit id="deleteRecoveryConfirm" datatype="html"><source>Delete this archived item? It will move to Recently Deleted and can be restored for 30 days. It is not permanently deleted now.</source><target state="final">Удалить этот архивный предмет? Он перейдёт в раздел «Недавно удалённые», откуда его можно восстановить в течение 30 дней. Сейчас предмет не будет удалён окончательно.</target></trans-unit>
@@ -231,7 +230,7 @@
       <trans-unit id="lifecycleExchanged" datatype="html"><source>Exchanged</source><target state="final">Обменено</target></trans-unit>
       <trans-unit id="lifecycleGifted" datatype="html"><source>Gifted</source><target state="final">Подарено</target></trans-unit>
       <trans-unit id="lifecycleLost" datatype="html"><source>Lost</source><target state="final">Утеряно</target></trans-unit>
-      <trans-unit id="emptyFormer" datatype="html"><source>No former items</source><target state="final">Бывших предметов нет</target></trans-unit>
+      <trans-unit id="emptyFormer" datatype="html"><source>No former items</source><target state="final">Выбывших моделей нет</target></trans-unit>
       <trans-unit id="emptyArchive" datatype="html"><source>Archive is empty</source><target state="final">Архив пуст</target></trans-unit>
       <trans-unit id="emptyDeleted" datatype="html"><source>Nothing recently deleted</source><target state="final">Недавно удалённых предметов нет</target></trans-unit>
       <trans-unit id="archivedBadge" datatype="html"><source>Archive</source><target state="final">В архиве</target></trans-unit>
@@ -329,7 +328,7 @@
       <trans-unit id="mediaMakePrimary" datatype="html"><source> Make primary </source><target state="final"> Сделать основной </target></trans-unit>
       <trans-unit id="mediaPrimaryBadge" datatype="html"><source>Primary</source><target state="final">Основная</target></trans-unit>
       <trans-unit id="navHome" datatype="html"><source>Home</source><target state="final">Главная</target></trans-unit>
-      <trans-unit id="navWishlist" datatype="html"><source>Wishlist</source><target state="final">Список желаний</target></trans-unit>
+      <trans-unit id="navWishlist" datatype="html"><source>Wishlist</source><target state="final">Вишлист</target></trans-unit>
       <trans-unit id="dailyWorkspace" datatype="html"><source>Daily workspace</source><target state="final">Рабочая область</target></trans-unit>
       <trans-unit id="homeTitle" datatype="html"><source>Home</source><target state="final">Главная</target></trans-unit>
       <trans-unit id="homeIntro" datatype="html"><source> Find an item, continue documenting your collection, or record something you want. </source><target state="final"> Найдите модель, продолжите описывать коллекцию или запишите желаемую модель. </target></trans-unit>
@@ -344,14 +343,14 @@
       <trans-unit id="dailyCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
       <trans-unit id="personalSearchError" datatype="html"><source>Could not search your items.</source><target state="final">Не удалось выполнить поиск по моделям.</target></trans-unit>
       <trans-unit id="wishlistEyebrow" datatype="html"><source>Pre-ownership planning</source><target state="final">Планирование до приобретения</target></trans-unit>
-      <trans-unit id="wishlistTitle" datatype="html"><source>Wishlist</source><target state="final">Список желаний</target></trans-unit>
+      <trans-unit id="wishlistTitle" datatype="html"><source>Wishlist</source><target state="final">Вишлист</target></trans-unit>
       <trans-unit id="wishlistPrivacy" datatype="html"><source>Desired models are private and separate from owned items.</source><target state="final">Желаемые модели видны только вам и отделены от принадлежащих вам предметов.</target></trans-unit>
       <trans-unit id="wishlistAdd" datatype="html"><source>Add wanted model</source><target state="final">Добавить желаемую модель</target></trans-unit>
-      <trans-unit id="wishlistStateTabs" datatype="html"><source>Wishlist states</source><target state="final">Состояния списка желаний</target></trans-unit>
+      <trans-unit id="wishlistStateTabs" datatype="html"><source>Wishlist states</source><target state="final">Состояния вишлиста</target></trans-unit>
       <trans-unit id="wishlistActive" datatype="html"><source>Active Wishlist</source><target state="final">Активные</target></trans-unit>
       <trans-unit id="wishlistFulfilled" datatype="html"><source>Fulfilled</source><target state="final">Приобретённые</target></trans-unit>
       <trans-unit id="wishlistDismissed" datatype="html"><source>Dismissed</source><target state="final">Больше не нужны</target></trans-unit>
-      <trans-unit id="wishlistSearch" datatype="html"><source>Search Wishlist</source><target state="final">Поиск в списке желаний</target></trans-unit>
+      <trans-unit id="wishlistSearch" datatype="html"><source>Search Wishlist</source><target state="final">Поиск в вишлисте</target></trans-unit>
       <trans-unit id="wishlistSearchPlaceholder" datatype="html"><source>Name, maker, article or notes</source><target state="final">Название, производитель, артикул или заметки</target></trans-unit>
       <trans-unit id="priority" datatype="html"><source>Priority</source><target state="final">Приоритет</target></trans-unit>
       <trans-unit id="allPriorities" datatype="html"><source>All priorities</source><target state="final">Все приоритеты</target></trans-unit>
@@ -372,7 +371,7 @@
       <trans-unit id="openAcquiredItem" datatype="html"><source>Open acquired item</source><target state="final">Открыть приобретённую модель</target></trans-unit>
       <trans-unit id="closeDialog" datatype="html"><source>Close</source><target state="final">Закрыть</target></trans-unit>
       <trans-unit id="wishlistEditTitle" datatype="html"><source>Edit Wishlist item</source><target state="final">Изменить желаемую модель</target></trans-unit>
-      <trans-unit id="wishlistCreateTitle" datatype="html"><source>Add to Wishlist</source><target state="final">Добавить в список желаний</target></trans-unit>
+      <trans-unit id="wishlistCreateTitle" datatype="html"><source>Add to Wishlist</source><target state="final">Добавить в вишлист</target></trans-unit>
       <trans-unit id="itemName" datatype="html"><source>Item name</source><target state="final">Название модели</target></trans-unit>
       <trans-unit id="manufacturerLabel" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
       <trans-unit id="desiredCondition" datatype="html"><source>Desired condition</source><target state="final">Желаемое состояние</target></trans-unit>
@@ -814,7 +813,7 @@
       <trans-unit id="sortAscending" datatype="html"><source>Ascending</source><target state="final">По возрастанию</target></trans-unit>
       <trans-unit id="sortDescending" datatype="html"><source>Descending</source><target state="final">По убыванию</target></trans-unit>
       <trans-unit id="lifecycleFilter" datatype="html"><source>Lifecycle</source><target state="final">Статус владения</target></trans-unit>
-      <trans-unit id="allFormerItems" datatype="html"><source>All former items</source><target state="final">Все бывшие предметы</target></trans-unit>
+      <trans-unit id="allFormerItems" datatype="html"><source>All former items</source><target state="final">Все выбывшие</target></trans-unit>
       <trans-unit id="seriesLabel" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
       <trans-unit id="loadingItems" datatype="html"><source>Loading items…</source><target state="final">Загрузка моделей…</target></trans-unit>
       <trans-unit id="retryAction" datatype="html"><source>Retry</source><target state="final">Повторить</target></trans-unit>

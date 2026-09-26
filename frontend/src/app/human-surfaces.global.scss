@@ -1,0 +1,209 @@
+/* Shared presentation for people-facing community, identity, and account workspaces. */
+
+app-feed-page,
+app-following-page,
+app-saved-page,
+app-notifications-page,
+app-public-profile-page,
+app-profile-page,
+app-account-page,
+app-privacy-page {
+  width: 100%;
+}
+
+app-feed-page .feed-page,
+app-following-page .following-page,
+app-saved-page .saved-page,
+app-notifications-page .notifications-page,
+app-profile-page .profile-workspace,
+app-account-page .account-workspace,
+app-privacy-page .privacy-workspace {
+  gap: var(--ov-space-5);
+}
+
+app-feed-page h1,
+app-following-page h1,
+app-saved-page h1,
+app-notifications-page h1,
+app-public-profile-page h1,
+app-profile-page h1,
+app-account-page h1,
+app-privacy-page h1 {
+  font-family: var(--smc-font-ui);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+app-feed-page .feed-heading,
+app-following-page .page-heading,
+app-saved-page .page-heading,
+app-notifications-page .page-heading {
+  border-bottom: 1px solid var(--ov-border);
+  padding-bottom: var(--ov-space-4);
+}
+
+app-feed-page .feed-heading > div > p:last-child,
+app-following-page .page-heading > div > p:last-child,
+app-saved-page .page-heading > div > p:last-child,
+app-notifications-page .page-heading > div > p:last-child {
+  color: var(--ov-graphite-500);
+  max-width: 42rem;
+}
+
+app-feed-page .feed-card,
+app-following-page .following-card,
+app-saved-page .saved-card,
+app-notifications-page .notification-card,
+app-account-page .account-card,
+app-privacy-page .privacy-section,
+app-profile-page .profile-form {
+  border-color: var(--ov-border);
+  border-radius: var(--ov-radius-lg);
+  box-shadow: var(--ov-shadow-subtle);
+}
+
+app-feed-page .activity-header {
+  background: var(--ov-ivory-50);
+  border-bottom-color: var(--ov-border);
+}
+
+app-feed-page .profile-initial,
+app-following-page .profile-initial,
+app-public-profile-page .profile-initial {
+  background: var(--ov-rust-100);
+  border-color: color-mix(in srgb, var(--ov-rust-600) 28%, white);
+  color: var(--ov-rust-700);
+  font-family: var(--smc-font-ui);
+}
+
+app-feed-page .activity-kind a,
+app-following-page .profile-summary h2 a,
+app-saved-page .card-copy h2 a,
+app-notifications-page .source-link {
+  color: var(--ov-forest-900);
+}
+
+app-following-page .following-card {
+  padding: var(--ov-space-4);
+}
+
+app-saved-page .filters a {
+  background: var(--ov-white);
+  border-color: var(--ov-border);
+}
+
+app-saved-page .filters a.active {
+  background: var(--ov-forest-900);
+  border-color: var(--ov-forest-900);
+  color: var(--ov-white);
+}
+
+app-notifications-page .notification-card {
+  border-inline-start: 0.25rem solid transparent;
+}
+
+app-notifications-page .notification-card.unread {
+  background: var(--ov-rust-100);
+  border-inline-start-color: var(--ov-rust-600);
+}
+
+app-notifications-page .read-state strong {
+  color: var(--ov-rust-700);
+}
+
+app-public-profile-page .profile-card {
+  background: linear-gradient(115deg, rgb(13 55 47 / 4%), transparent 48%), var(--ov-white);
+  border-color: var(--ov-border);
+  border-radius: var(--ov-radius-xl);
+  box-shadow: var(--ov-shadow-subtle);
+}
+
+app-public-profile-page .profile-identity {
+  border-bottom: 1px solid var(--ov-border);
+  padding-bottom: var(--ov-space-5);
+}
+
+app-public-profile-page .identity-copy h1 {
+  color: var(--ov-forest-950);
+}
+
+app-public-profile-page .profile-details {
+  background: var(--ov-ivory-50);
+  border: 0;
+  border-radius: var(--ov-radius-lg);
+  padding: var(--ov-space-4);
+}
+
+app-public-profile-page .collection-card,
+app-public-profile-page .item-card {
+  border-radius: var(--ov-radius-lg);
+  box-shadow: var(--ov-shadow-subtle);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+app-public-profile-page .collection-card:hover,
+app-public-profile-page .item-card:hover {
+  box-shadow: var(--ov-shadow-raised);
+  transform: translateY(-2px);
+}
+
+app-account-page .account-grid {
+  align-items: stretch;
+}
+
+app-account-page .account-card {
+  border-top: 0.2rem solid var(--ov-forest-800);
+  padding: var(--ov-space-5);
+}
+
+app-account-page .security-card {
+  border-top-color: var(--ov-rust-600);
+}
+
+app-privacy-page .privacy-section {
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+app-privacy-page .content-group,
+app-privacy-page .management-list > li,
+app-privacy-page .access-explanations div {
+  border-color: var(--ov-border);
+}
+
+app-privacy-page .important-note {
+  background: var(--ov-rust-100);
+  border-left-color: var(--ov-rust-600);
+}
+
+app-profile-page .visibility-row {
+  background: var(--ov-ivory-50);
+  border: 0;
+  border-radius: var(--ov-radius-lg);
+  margin: 0 0 var(--ov-space-5);
+  padding: var(--ov-space-4);
+}
+
+@media (max-width: 42rem) {
+  app-feed-page .feed-page {
+    padding-inline: 0;
+  }
+
+  app-feed-page .feed-heading,
+  app-following-page .page-heading,
+  app-saved-page .page-heading,
+  app-notifications-page .page-heading {
+    gap: var(--ov-space-3);
+  }
+
+  app-feed-page .feed-card,
+  app-following-page .following-card,
+  app-saved-page .saved-card,
+  app-notifications-page .notification-card,
+  app-account-page .account-card,
+  app-privacy-page .privacy-section,
+  app-profile-page .profile-form {
+    border-radius: var(--ov-radius-md);
+  }
+}

@@ -1,19 +1,21 @@
 <section class="auth-shell">
-  <div class="auth-hero" aria-hidden="true">
-    <img src="images/collector-cabinet-hero.jpeg" alt="" />
+  <div class="auth-hero" [class.auth-hero-light]="mode === 'register'" aria-hidden="true">
+    @if (mode === 'register') {
+      <img src="brand/oma-verstas-illustration-primary-light.svg" alt="" />
+    } @else {
+      <img src="brand/oma-verstas-illustration-secondary-dark.svg" alt="" />
+    }
     <div class="auth-hero-caption">
-      <span class="cabinet-mark"></span>
-      <strong i18n="@@authCabinetBrand">OMA VERSTAS</strong>
+      <strong i18n="@@authBrandLine">Your collection, your space.</strong>
     </div>
   </div>
   <section class="auth-card">
     @switch (mode) {
       @case ('register') {
-        <p class="eyebrow" i18n="@@registerEyebrow">Create account</p>
-        <h1 i18n="@@registerTitle">Start your private collection</h1>
+        <p class="eyebrow" i18n="@@registerEyebrow">Collection manager</p>
+        <h1 i18n="@@registerTitle">Manage your collection</h1>
         <p i18n="@@registerIntro">
-          Only an email and a strong password are needed. We create your default collection
-          automatically.
+          Models, photos, catalogue details and collecting history — together in your own space.
         </p>
       }
       @case ('verify') {
@@ -34,9 +36,8 @@
         </p>
       }
       @default {
-        <p class="eyebrow" i18n="@@loginEyebrow">Welcome back</p>
-        <h1 i18n="@@loginTitle">Sign in to your collection</h1>
-        <p i18n="@@loginIntro">Your collection and account data stay private by default.</p>
+        <p class="eyebrow" i18n="@@loginEyebrow">Collection manager</p>
+        <h1 i18n="@@loginTitle">Return to your collection</h1>
       }
     }
 

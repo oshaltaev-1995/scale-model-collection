@@ -98,6 +98,22 @@ More expressive automotive brand lockup for selected brand contexts.
 
 Source: approved asset **1.svg**.
 
+### Monochrome primary logos
+
+`assets/logos/oma-verstas-primary-monochrome-dark.svg` is the full monochrome primary logo for light backgrounds.
+
+`assets/logos/oma-verstas-primary-monochrome-light.svg` is the full monochrome primary logo for dark backgrounds.
+
+Use these complete logo compositions selectively in brand-led contexts. They are not default application-shell marks.
+
+### Monochrome wordmarks
+
+`assets/logos/oma-verstas-wordmark-dark.svg` is the compact wordmark for light public headers and other light surfaces.
+
+`assets/logos/oma-verstas-wordmark-light.svg` is the compact wordmark for dark navigation and shell surfaces.
+
+Wordmarks provide restrained product identification where the full logo would be visually heavy or too tall.
+
 ### Primary light illustration
 
 `assets/illustrations/oma-verstas-illustration-primary-light.svg`
@@ -125,6 +141,8 @@ Runtime PNG/ICO derivatives remain in the frontend public assets and are separat
 ## Asset policy
 
 The SVG files under `docs/branding/assets/` are canonical source assets.
+
+They are the source of truth. Copy only a canonical variant that the running product actually uses into runtime assets; do not duplicate the complete asset set in the frontend.
 
 Do not automatically regenerate, trace, simplify, restyle or optimize their artwork.
 

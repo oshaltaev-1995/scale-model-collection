@@ -27,7 +27,9 @@ for (const [locale, origin] of [
       await page.goto(`${origin}/login`);
       await expect(page).toHaveTitle('OMA VERSTAS');
       await expect(page.locator('.site-header .brand').first()).toContainText('OMA VERSTAS');
-      await expect(page.locator('.auth-hero-caption strong')).toHaveText('OMA VERSTAS');
+      await expect(page.locator('.auth-hero-caption strong')).toHaveText(
+        locale === 'en' ? 'Your collection, your space.' : 'Своя коллекция — своё пространство',
+      );
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,

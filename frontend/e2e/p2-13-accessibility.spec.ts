@@ -52,7 +52,7 @@ test.describe('P2.13 bounded accessibility smoke', () => {
     );
     await page.goto(`${p213Origin}/login`);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Sign in to your collection' }),
+      page.getByRole('heading', { level: 1, name: 'Return to your collection' }),
     ).toBeVisible();
     await expectNoSeriousAxeViolations(page);
   });
@@ -90,7 +90,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
       route.fulfill({ status: 401, contentType: 'application/json', body: '{}' }),
     );
     await page.goto(`${p213Origin}/login`);
-    await expect(page.getByRole('heading', { name: 'Sign in to your collection' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
     await expectNoDocumentOverflow(page);
 
     await page.unroute('**/api/v1/auth/me');
@@ -158,7 +158,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
     );
     await page.goto(`${p213Origin}/collections`);
     await expect(page).toHaveURL(/\/en\/(?:login)?$/);
-    await expect(page.getByRole('heading', { name: 'Sign in to your collection' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
     await expect(page.locator('.app-shell')).toHaveCount(0);
   });
 
@@ -170,7 +170,7 @@ test.describe('P2.13 responsive and keyboard boundaries', () => {
     );
     await page.goto(`${p213Origin}/items/${p213ItemId}`);
     await expect(page).toHaveURL(/\/en\/(?:login)?$/);
-    await expect(page.getByRole('heading', { name: 'Sign in to your collection' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
     await expect(page.locator('.app-shell')).toHaveCount(0);
   });
 });

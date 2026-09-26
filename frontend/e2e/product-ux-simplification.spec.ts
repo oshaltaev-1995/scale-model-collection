@@ -883,16 +883,11 @@ test('Collector Cabinet correction keeps Russian display type balanced across ke
   await page.getByLabel('Электронная почта').fill('visual-review@example.test');
   await page.getByLabel('Пароль').fill('safe-synthetic-password');
   await expect(page.locator('form button[type="submit"]')).toBeEnabled();
-  await expect
-    .poll(() =>
-      page.evaluate(() => document.fonts.check('500 48px "Literata Variable"', 'Коллекция')),
-    )
-    .toBe(true);
   expect(
     await page
       .getByRole('heading', { level: 1 })
       .evaluate((element) => getComputedStyle(element).fontFamily),
-  ).toContain('Literata Variable');
+  ).not.toContain('Literata Variable');
   expect(
     await page
       .locator('form button[type="submit"]')
@@ -1009,12 +1004,12 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
   await page.getByLabel('Пароль').fill('safe-synthetic-password');
   expect(
     await page.locator('.auth-hero img').evaluate((element) => getComputedStyle(element).objectFit),
-  ).toBe('cover');
+  ).toBe('contain');
   expect(
     await page
       .locator('.auth-hero img')
       .evaluate((element) => getComputedStyle(element).objectPosition),
-  ).toBe('10% 50%');
+  ).toBe('50% 50%');
   await expectNoHorizontalOverflow(page);
   await capture(page, 'login-ru-1440.png');
 
@@ -1177,7 +1172,7 @@ test('Collector Cabinet UI-freeze hotfix preserves the scene and consolidates se
   await capture(page, 'item-with-secondary-info-ru-mobile.png');
 
   await page.goto(`${russianOrigin}/collections`);
-  await expect(page.locator('.mobile-brand-short')).toHaveText('OMA VERSTAS');
+  await expect(page.locator('.mobile-header .app-brand')).toContainText('OMA VERSTAS');
   const mobileCardTitle = page.locator('.item-card .card-title').first();
   const mobileTitleBox = await mobileCardTitle.evaluate((element) => {
     const title = element.getBoundingClientRect();

@@ -154,7 +154,7 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   const sessionCheck = page.waitForResponse('**/api/v1/auth/me');
   await page.goto(`${origin}/login`);
   await sessionCheck;
-  await expect(page.getByRole('heading', { name: 'Sign in to your collection' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
   await page.getByLabel('Email').fill('collector@example.com');
   await page.getByLabel('Password').fill('a secure password for browser tests');
   const signIn = page.getByRole('button', { name: 'Sign in' });
@@ -370,9 +370,7 @@ test('Russian registration is localized and fits a representative phone viewport
   });
   await page.goto(`${origin}/register`);
 
-  await expect(
-    page.getByRole('heading', { name: 'Начните вести свою личную коллекцию' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Управляйте своей коллекцией' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.locator('.auth-card select')).toHaveCount(0);
   await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);

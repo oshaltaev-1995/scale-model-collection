@@ -186,7 +186,7 @@ test('Russian collection-state and no-photo strings fit the mobile workspace', a
   await mockCollectionWorkspace(page, ruOrigin);
   await page.goto(`${ruOrigin}/collections`);
   await page.getByRole('button', { name: 'Галерея' }).click();
-  await expect(page.getByRole('tab', { name: /Бывшие предметы/ })).toBeAttached();
+  await expect(page.getByRole('tab', { name: /Выбыли/ })).toBeAttached();
   await expect(page.getByRole('img', { name: 'Нет фото' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),

@@ -328,7 +328,7 @@ test('Russian phone Wishlist renders localized system states', async ({ page }) 
     }),
   );
   await page.goto(`${ruOrigin}/wishlist`);
-  await expect(page.getByRole('heading', { name: 'Список желаний', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Вишлист', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Активные' })).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Добавить желаемую модель' }).first(),

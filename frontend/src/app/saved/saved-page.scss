@@ -57,8 +57,9 @@ h1 {
 }
 
 .filters a.active {
-  border-color: var(--smc-accent);
-  background: var(--smc-accent-soft);
+  border-color: var(--ov-forest-900);
+  background: var(--ov-forest-900);
+  color: var(--ov-white);
 }
 
 .saved-grid {

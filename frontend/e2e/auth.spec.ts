@@ -1233,7 +1233,7 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   );
 
   await page.goto(`${origin}/items/${itemId}`);
-  await page.getByRole('button', { name: 'Manage photos' }).click();
+  await page.getByRole('button', { name: 'Add photo' }).click();
   await page.locator('input[type="file"]').setInputFiles({
     name: 'phone-photo.jpg',
     mimeType: 'image/jpeg',
@@ -1244,7 +1244,7 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   ).toBeVisible();
   await expect(page.locator('.media-hero img')).toBeVisible();
   expect(uploadedExactKey).toBe(true);
-  await expect(page.locator('.hero-thumbnail')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.hero-thumbnail[aria-pressed="true"]')).toHaveCount(1);
   await page.getByRole('button', { name: 'Make photo 1 primary' }).click();
   await expect(page.getByText('Primary', { exact: true })).toBeVisible();
   await page.getByLabel('Photo 1 type').selectOption('front');
@@ -1262,10 +1262,10 @@ test('private photo upload processes into a responsive item gallery', async ({ p
   await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole('button', { name: 'Delete photo' }).click();
   await page.getByRole('button', { name: 'Done managing' }).click();
-  await expect(page.getByRole('img', { name: 'No photo' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'No personal or Catalogue image' })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await page.goto(`${russianOrigin}/items/${itemId}`);
-  await page.getByRole('button', { name: 'Управлять фотографиями' }).click();
+  await page.getByRole('button', { name: 'Добавить фото' }).click();
   await expect(page.getByText('Добавить фотографии', { exact: true })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   expect(runtimeErrors).toEqual([]);

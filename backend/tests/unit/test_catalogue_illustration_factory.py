@@ -12,6 +12,11 @@ from scale_model_collection.catalogue_illustration_factory import (
     validate_correction_instructions,
     validate_reference_licence,
     validate_reference_url,
+    workload_readiness_bucket,
+)
+from scale_model_collection.catalogue_illustration_research import (
+    GenerationGateResult,
+    IllustrationGenerationMode,
 )
 from scale_model_collection.catalogue_illustration_resolution import resolve_source_title
 from scale_model_collection.catalogue_media import (
@@ -179,3 +184,44 @@ def test_retry_requires_targeted_evidence_directed_correction() -> None:
         "The verified prototype has four round headlights and the earlier horizontal grille. "
         "Preserve the body geometry and correct only the front fascia."
     ]
+
+
+@pytest.mark.parametrize(
+    ("allowed", "mode", "reasons", "dossier_present", "expected"),
+    [
+        (
+            True,
+            IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING,
+            [],
+            True,
+            "licensed_visual_conditioning_ready",
+        ),
+        (
+            True,
+            IllustrationGenerationMode.RESEARCH_GROUNDED_TEXT_ONLY,
+            [],
+            True,
+            "research_grounded_text_only_ready",
+        ),
+        (False, None, ["prototype_research_required"], False, "needs_factual_dossier"),
+        (False, None, ["variant_conflict_unresolved"], True, "genuinely_blocked"),
+    ],
+)
+def test_workload_readiness_distinguishes_generation_modes_and_blockers(
+    allowed: bool,
+    mode: IllustrationGenerationMode | None,
+    reasons: list[str],
+    dossier_present: bool,
+    expected: str,
+) -> None:
+    gate = GenerationGateResult(
+        allowed=allowed,
+        reasons=reasons,
+        missing_geometry=[],
+        missing_fact_fields=[],
+        generation_input_count=1 if mode == "licensed_visual_conditioning" else 0,
+        verification_source_count=1,
+        generation_mode=mode,
+    )
+
+    assert workload_readiness_bucket(gate, dossier_present=dossier_present) == expected

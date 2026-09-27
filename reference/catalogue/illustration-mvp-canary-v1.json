@@ -36,19 +36,18 @@
         "owner_review_required": false
       },
       "expected_generation_allowed": true,
+      "expected_generation_mode": "licensed_visual_conditioning",
       "expected_owner_review": false
     },
     {
-      "case": "opposite-angle-input",
+      "case": "text-only-common-no-input",
       "prototype_key": "gaz-24-02",
       "resolved_prototype": "ГАЗ-24-02 Волга",
-      "generation_input_sources": [
-        "https://commons.wikimedia.org/wiki/File:Wolga_(7907049306).jpg"
-      ],
+      "generation_input_sources": [],
       "dossier": {
         "dossier_version": "prototype-research-v1",
         "prototype_key": "gaz-24-02",
-        "generation_input_views": ["rear_three_quarter"],
+        "generation_input_views": [],
         "target_geometry_requirements": ["front", "left_side", "roofline", "rear"],
         "verified_geometry": ["front", "left_side", "roofline", "rear"],
         "verification_sources": [
@@ -61,10 +60,15 @@
         ],
         "facts": {
           "body": "station wagon",
+          "production_era": "1970s early-series",
           "front_lamps": "two round",
           "grille": "early horizontal grille",
+          "bumper": "slim chrome bumper with overriders",
+          "indicators": "small rectangular front indicators",
           "rear_lamps": "vertical",
           "roofline": "long wagon roof",
+          "windows": "four side doors with long rear quarter glazing",
+          "wheel_body_proportions": "compact wheels beneath a long estate body",
           "canonical_view": "front-left three-quarter",
           "identity_notes": "ГАЗ-24-02 wagon, not ГАЗ-24 sedan",
           "additional": {}
@@ -74,19 +78,18 @@
         "owner_review_required": false
       },
       "expected_generation_allowed": true,
+      "expected_generation_mode": "research_grounded_text_only",
       "expected_owner_review": false
     },
     {
       "case": "rare-soviet-magazine-assisted",
       "prototype_key": "raf-977",
       "resolved_prototype": "РАФ-977 family fallback",
-      "generation_input_sources": [
-        "https://commons.wikimedia.org/wiki/File:Chernogolovka_Military-Technical_Museum_2013.01.06_15.jpg"
-      ],
+      "generation_input_sources": [],
       "dossier": {
         "dossier_version": "prototype-research-v1",
         "prototype_key": "raf-977",
-        "generation_input_views": ["front_three_quarter"],
+        "generation_input_views": [],
         "target_geometry_requirements": ["front", "left_side", "rear", "roofline"],
         "verified_geometry": ["front", "left_side", "rear", "roofline"],
         "verification_sources": [
@@ -106,10 +109,15 @@
         ],
         "facts": {
           "body": "microbus",
+          "production_era": "late 1950s to 1970s RAF-977 family",
           "front_lamps": "two round",
           "grille": "narrow central opening",
+          "bumper": "simple narrow chrome bumper",
+          "indicators": "small separate front indicators",
           "rear_lamps": "small vertical clusters",
           "roofline": "high rounded roof",
+          "windows": "multi-window microbus glazing with rounded corners",
+          "wheel_body_proportions": "small wheels beneath a tall cab-forward body",
           "canonical_view": "front-left three-quarter",
           "identity_notes": "Vehicle-family fallback; do not claim an exact Д/ДМ modification",
           "additional": {}
@@ -125,6 +133,7 @@
         "owner_review_required": false
       },
       "expected_generation_allowed": true,
+      "expected_generation_mode": "research_grounded_text_only",
       "expected_owner_review": false
     },
     {
@@ -166,6 +175,7 @@
         "owner_review_required": true
       },
       "expected_generation_allowed": false,
+      "expected_generation_mode": "licensed_visual_conditioning",
       "expected_owner_review": true
     }
   ]

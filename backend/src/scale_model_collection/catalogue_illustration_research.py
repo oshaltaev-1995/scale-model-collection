@@ -24,6 +24,11 @@ class IllustrationSourceRole(StrEnum):
     PUBLISHABLE_ASSET = "publishable_asset"
 
 
+class IllustrationGenerationMode(StrEnum):
+    LICENSED_VISUAL_CONDITIONING = "licensed_visual_conditioning"
+    RESEARCH_GROUNDED_TEXT_ONLY = "research_grounded_text_only"
+
+
 class VerificationSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -56,12 +61,16 @@ class PrototypeFacts(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     body: str = Field(min_length=1, max_length=120)
+    production_era: str | None = Field(default=None, max_length=160)
     front_lamps: str | None = Field(default=None, max_length=200)
     grille: str | None = Field(default=None, max_length=300)
+    bumper: str | None = Field(default=None, max_length=300)
     indicators: str | None = Field(default=None, max_length=200)
     rear_lamps: str | None = Field(default=None, max_length=200)
     roofline: str | None = Field(default=None, max_length=200)
+    windows: str | None = Field(default=None, max_length=300)
     wheel_arches: str | None = Field(default=None, max_length=200)
+    wheel_body_proportions: str | None = Field(default=None, max_length=300)
     canonical_view: str = Field(min_length=1, max_length=120)
     identity_notes: str = Field(min_length=1, max_length=1000)
     additional: dict[str, str] = Field(default_factory=dict)
@@ -106,10 +115,16 @@ class PrototypeResearchDossier(BaseModel):
     verification_sources: list[VerificationSource] = Field(default_factory=list, max_length=30)
     facts: PrototypeFacts
     variant_conflicts: list[VariantConflict] = Field(default_factory=list, max_length=20)
+    unknown_visible_characteristics: list[str] = Field(default_factory=list, max_length=20)
     research_complete: bool
     owner_review_required: bool = False
 
-    @field_validator("generation_input_views", "target_geometry_requirements", "verified_geometry")
+    @field_validator(
+        "generation_input_views",
+        "target_geometry_requirements",
+        "verified_geometry",
+        "unknown_visible_characteristics",
+    )
     @classmethod
     def normalized_unique_terms(cls, value: list[str]) -> list[str]:
         cleaned = [term.strip().casefold().replace(" ", "_") for term in value]
@@ -126,8 +141,19 @@ class GenerationGateResult(BaseModel):
     allowed: bool
     reasons: list[str]
     missing_geometry: list[str]
+    missing_fact_fields: list[str]
     generation_input_count: int = Field(ge=0)
     verification_source_count: int = Field(ge=0)
+    generation_mode: IllustrationGenerationMode | None
+
+
+TEXT_ONLY_FACTS_BY_GEOMETRY: dict[str, tuple[str, ...]] = {
+    "front": ("front_lamps", "grille", "bumper", "indicators"),
+    "rear": ("rear_lamps",),
+    "roofline": ("roofline",),
+    "left_side": ("windows", "wheel_body_proportions"),
+    "right_side": ("windows", "wheel_body_proportions"),
+}
 
 
 def dossier_from_search_plan(search_plan: dict[str, object]) -> PrototypeResearchDossier | None:
@@ -145,14 +171,18 @@ def evaluate_generation_gate(
     selected_generation_inputs: int,
     generation_packet_ready: bool = True,
 ) -> GenerationGateResult:
-    """Require licensed input plus complete factual geometry; never infer missing details."""
+    """Require a complete conditioned or text-only packet; never infer missing details."""
 
     reasons: list[str] = []
     missing_geometry: list[str] = []
+    missing_fact_fields: list[str] = []
+    generation_mode = (
+        IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING
+        if selected_generation_inputs > 0
+        else IllustrationGenerationMode.RESEARCH_GROUNDED_TEXT_ONLY
+    )
     if identity_confidence == "review_required":
         reasons.append("prototype_identity_requires_review")
-    if selected_generation_inputs < 1:
-        reasons.append("generation_input_required")
     if not generation_packet_ready:
         reasons.append("generation_packet_required")
     if dossier is None:
@@ -161,8 +191,10 @@ def evaluate_generation_gate(
             allowed=False,
             reasons=reasons,
             missing_geometry=[],
+            missing_fact_fields=[],
             generation_input_count=selected_generation_inputs,
             verification_source_count=0,
+            generation_mode=None,
         )
     if dossier.prototype_key != prototype_key:
         reasons.append("research_dossier_target_mismatch")
@@ -175,12 +207,103 @@ def evaluate_generation_gate(
     )
     if missing_geometry:
         reasons.append("target_geometry_unresolved")
+    if dossier.unknown_visible_characteristics:
+        reasons.append("visible_characteristics_unresolved")
+    if generation_mode == IllustrationGenerationMode.RESEARCH_GROUNDED_TEXT_ONLY:
+        if not dossier.verification_sources:
+            reasons.append("visual_verification_source_required")
+        required_fields = {
+            field
+            for geometry in dossier.target_geometry_requirements
+            for field in TEXT_ONLY_FACTS_BY_GEOMETRY.get(geometry, ())
+        }
+        facts = dossier.facts.model_dump()
+        missing_fact_fields = sorted(
+            field for field in required_fields if not str(facts.get(field) or "").strip()
+        )
+        if missing_fact_fields:
+            reasons.append("text_only_fact_record_incomplete")
     if any(conflict.status == "unresolved" for conflict in dossier.variant_conflicts):
         reasons.append("variant_conflict_unresolved")
     return GenerationGateResult(
         allowed=not reasons,
         reasons=reasons,
         missing_geometry=missing_geometry,
+        missing_fact_fields=missing_fact_fields,
         generation_input_count=selected_generation_inputs,
         verification_source_count=len(dossier.verification_sources),
+        generation_mode=generation_mode,
     )
+
+
+def build_text_only_generation_packet(
+    *,
+    prototype_key: str,
+    canonical_name: str,
+    target_granularity: str,
+    dossier: PrototypeResearchDossier,
+    provider: str = "openai-built-in-imagegen",
+    model: str = "configured-built-in-model",
+) -> dict[str, object]:
+    """Build a pixel-free packet from verified facts; reference URLs stay provenance only."""
+
+    facts = dossier.facts.model_dump(exclude_none=True)
+    visible_facts = [
+        f"{key.replace('_', ' ')}: {value}"
+        for key, value in facts.items()
+        if key not in {"canonical_view", "identity_notes", "additional"}
+    ]
+    visible_facts.extend(
+        f"{key.replace('_', ' ')}: {value}" for key, value in dossier.facts.additional.items()
+    )
+    prompt = "\n".join(
+        [
+            "Use case: product-mockup",
+            "Asset type: proprietary OMA VERSTAS Collector Catalogue vehicle illustration",
+            f"Primary request: create a historically recognizable illustration of {canonical_name}",
+            f"Subject identity: {canonical_name}",
+            f"Canonical view: {dossier.facts.canonical_view}",
+            "Style/medium: precise premium museum-catalogue illustration with realistic proportions",
+            "Scene/backdrop: uniform museum ivory #F3EAD8; no texture, scenery, people, packaging, or stands",
+            "Composition/framing: one complete vehicle, centred, approximately 78% of canvas width, at headlamp-height camera",
+            "Lighting/mood: soft upper-left archival studio light with a restrained shadow directly below",
+            "Constraints: use only the verified textual facts below for vehicle identity and geometry; do not invent uncertain panels, lamps, trim, badges, or lettering",
+            "Constraints: no third-party image is supplied or permitted as visual conditioning",
+            "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, registration text, watermark, random text, or mirrored geometry",
+            f"Verified visual facts: {'; '.join(visible_facts)}",
+            f"Identity interpretation: {dossier.facts.identity_notes}",
+            f"Identity granularity: {target_granularity}",
+        ]
+    )
+    return {
+        "packet_version": "prototype-research-text-packet-v1",
+        "vehicle_key": prototype_key,
+        "canonical_vehicle_name": canonical_name,
+        "target_granularity": target_granularity,
+        "generation_mode": IllustrationGenerationMode.RESEARCH_GROUNDED_TEXT_ONLY,
+        "visual_conditioning_used": False,
+        "selected_references": [],
+        "generation_provider": provider,
+        "generation_model": model,
+        "generation_template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_TEXT_V1",
+        "source_roles": {
+            "generation_inputs": [],
+            "verification_sources": IllustrationSourceRole.VISUAL_VERIFICATION_ONLY,
+            "output": IllustrationSourceRole.PUBLISHABLE_ASSET,
+        },
+        "prototype_research": dossier.model_dump(mode="json"),
+        "verification_provenance": [
+            source.model_dump(mode="json") for source in dossier.verification_sources
+        ],
+        "conditioning_contract": {
+            "third_party_pixels_supplied": False,
+            "verification_sources_are_metadata_only": True,
+        },
+        "output_specification": {
+            "master": "high-quality PNG",
+            "derivative": "WebP, 960 px maximum edge",
+            "canvas": "1536×1024 landscape preferred",
+            "background": "uniform museum ivory #F3EAD8",
+        },
+        "prompt": prompt,
+    }

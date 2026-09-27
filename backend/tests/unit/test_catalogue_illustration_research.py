@@ -7,8 +7,10 @@ import pytest
 from pydantic import ValidationError
 
 from scale_model_collection.catalogue_illustration_research import (
+    IllustrationGenerationMode,
     IllustrationSourceRole,
     PrototypeResearchDossier,
+    build_text_only_generation_packet,
     evaluate_generation_gate,
 )
 
@@ -101,8 +103,97 @@ def test_opposite_angle_generation_input_is_allowed_when_geometry_is_separately_
     )
 
     assert result.allowed is True
+    assert result.generation_mode == IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING
     assert result.missing_geometry == []
     assert result.verification_source_count == 1
+
+
+def test_complete_research_can_use_text_only_generation_without_image_input() -> None:
+    research = dossier(
+        facts={
+            "body": "station wagon",
+            "production_era": "1970s early-series",
+            "front_lamps": "two round",
+            "grille": "early horizontal chrome",
+            "bumper": "slim chrome bumper with overriders",
+            "indicators": "small rectangular front indicators",
+            "rear_lamps": "vertical",
+            "roofline": "long wagon roof",
+            "windows": "four side doors with long rear quarter glazing",
+            "wheel_body_proportions": "compact 14-inch wheels beneath a long estate body",
+            "canonical_view": "front-left three-quarter",
+            "identity_notes": "early fascia; not the later facelift",
+        }
+    )
+
+    result = evaluate_generation_gate(
+        prototype_key="gaz-24-02",
+        identity_confidence="high",
+        dossier=research,
+        selected_generation_inputs=0,
+    )
+
+    assert result.allowed is True
+    assert result.generation_mode == IllustrationGenerationMode.RESEARCH_GROUNDED_TEXT_ONLY
+    assert result.missing_fact_fields == []
+
+    packet = build_text_only_generation_packet(
+        prototype_key="gaz-24-02",
+        canonical_name="ГАЗ-24-02 Волга",
+        target_granularity="exact_modification",
+        dossier=research,
+    )
+    assert packet["visual_conditioning_used"] is False
+    assert packet["selected_references"] == []
+    assert "https://example.org" not in str(packet["prompt"])
+    assert packet["verification_provenance"]
+
+
+def test_text_only_generation_blocks_when_visible_fact_record_is_incomplete() -> None:
+    result = evaluate_generation_gate(
+        prototype_key="gaz-24-02",
+        identity_confidence="high",
+        dossier=dossier(),
+        selected_generation_inputs=0,
+    )
+
+    assert result.allowed is False
+    assert "text_only_fact_record_incomplete" in result.reasons
+    assert result.missing_fact_fields == [
+        "bumper",
+        "indicators",
+        "roofline",
+        "wheel_body_proportions",
+        "windows",
+    ]
+
+
+def test_text_only_generation_requires_reproducible_verification_metadata() -> None:
+    research = dossier(
+        verification_sources=[],
+        facts={
+            "body": "station wagon",
+            "front_lamps": "two round",
+            "grille": "early horizontal chrome",
+            "bumper": "slim chrome bumper with overriders",
+            "indicators": "small rectangular front indicators",
+            "roofline": "long wagon roof",
+            "windows": "four side doors with long rear quarter glazing",
+            "wheel_body_proportions": "compact wheels beneath a long estate body",
+            "canonical_view": "front-left three-quarter",
+            "identity_notes": "early fascia; not the later facelift",
+        },
+    )
+
+    result = evaluate_generation_gate(
+        prototype_key="gaz-24-02",
+        identity_confidence="high",
+        dossier=research,
+        selected_generation_inputs=0,
+    )
+
+    assert result.allowed is False
+    assert "visual_verification_source_required" in result.reasons
 
 
 def test_unresolved_facelift_conflict_requires_review() -> None:
@@ -167,10 +258,13 @@ def test_difficult_canary_cases_prove_search_before_generation() -> None:
         )
         outcomes[case["case"]] = result.allowed
         assert result.allowed is case["expected_generation_allowed"]
+        assert (result.generation_mode.value if result.generation_mode else None) == case[
+            "expected_generation_mode"
+        ]
 
     assert outcomes == {
         "common-well-documented": True,
-        "opposite-angle-input": True,
+        "text-only-common-no-input": True,
         "rare-soviet-magazine-assisted": True,
         "facelift-conflict": False,
     }

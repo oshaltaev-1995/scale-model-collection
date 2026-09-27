@@ -24,6 +24,7 @@ from scale_model_collection.catalogue_illustration_poc import (
     download_reference,
 )
 from scale_model_collection.catalogue_illustration_research import (
+    IllustrationGenerationMode,
     dossier_from_search_plan,
     evaluate_generation_gate,
 )
@@ -440,6 +441,8 @@ async def assess_job_reference(
             model="configured-built-in-model",
         ).model_dump(mode="json")
         packet["vehicle_key"] = job.prototype_key
+        packet["generation_mode"] = IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING
+        packet["visual_conditioning_used"] = True
         job.generation_packet_json = packet
         job.target_granularity = assessment.identity_granularity
         for plan in await session.scalars(
@@ -529,11 +532,12 @@ async def reconcile_reference_review_state(
         row.selected and outcome == "pass"
         for row, outcome in zip(references, outcomes, strict=True)
     )
-    if selected_passes:
+    dossier = dossier_from_search_plan(job.search_plan_json)
+    if dossier is not None:
         gate = evaluate_generation_gate(
             prototype_key=job.prototype_key,
             identity_confidence=job.identity_confidence,
-            dossier=dossier_from_search_plan(job.search_plan_json),
+            dossier=dossier,
             selected_generation_inputs=selected_passes,
             generation_packet_ready=job.generation_packet_json is not None,
         )
@@ -543,6 +547,9 @@ async def reconcile_reference_review_state(
         else:
             job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
             job.unresolved_reason = gate.reasons[0]
+    elif selected_passes:
+        job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+        job.unresolved_reason = "prototype_research_required"
     elif any(outcome in {None, "review"} for outcome in outcomes):
         job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
         job.unresolved_reason = "semantic_reference_assessment_required"

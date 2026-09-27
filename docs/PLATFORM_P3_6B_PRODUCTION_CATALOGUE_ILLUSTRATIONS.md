@@ -45,16 +45,28 @@ and side geometry. Missing geometry, unresolved facelift/body/version conflict, 
 or an explicit owner-review flag keeps the job in `reference_review_required`. Missing visual
 information always triggers more research or review, never invention.
 
+The factory supports two legitimate generation modes:
+
+- `licensed_visual_conditioning` is preferred when an assessed PD/CC0/CC BY
+  `generation_input` exists. Its licence, checksum, provenance, and visual-QA requirements are
+  unchanged.
+- `research_grounded_text_only` is available when no acceptable generation input exists. It is
+  allowed only after the dossier resolves the target identity, target-view geometry, visible
+  body/fascia/lamp/grille/bumper/window/proportion facts, and variant conflicts. Its generated
+  packet has an empty `selected_references` list, records `visual_conditioning_used=false`, and
+  transforms only verified facts into the prompt. Verification URLs remain metadata outside the
+  prompt. No third-party reference pixel is supplied to the generator.
+
 The executable sequence is now:
 
 ```text
 CatalogueItem
   -> conservative prototype resolution and reuse planning
   -> existing approved-illustration reuse check
-  -> licence-qualified generation-input discovery/QA
+  -> licence-qualified generation-input discovery/QA when available
   -> factual verification and variant reconciliation
   -> prototype-research dossier gate
-  -> generation (maximum three attempts)
+  -> licensed-conditioned or research-grounded text-only generation (maximum three attempts)
   -> technical plus factual vehicle QA
   -> evidence-directed correction or human escalation
   -> owner review
@@ -68,22 +80,102 @@ assuming one image per Catalogue release. Verification-only sources never enter 
 licence, checksum, and visual-QA requirements. This JSON-metadata extension therefore needs no
 schema migration and remains compatible with the closed published corpus.
 
-The source-controlled difficult canary is
-`reference/catalogue/illustration-mvp-canary-v1.json`. It proves four paths without generating or
-publishing new media: a common ВАЗ-2101 passes; a rear/opposite-angle ГАЗ-24-02 input passes only
-after front/side geometry is independently verified; a rare РАФ-977 family case uses an
-`Автолегенды СССР` page only for factual verification; and a ВАЗ-2103 year/restoration conflict is
-blocked for owner review. Correction text remains bounded to verified differences, and the existing
-one-initial-plus-two-corrections ceiling remains unchanged.
+The source-controlled policy canary is
+`reference/catalogue/illustration-mvp-canary-v1.json`. It proves four gate paths without publishing
+media: a common ВАЗ-2101 uses licensed visual conditioning; ГАЗ-24-02 is text-only ready from
+complete front/side/roof/rear facts; a rare РАФ-977 family fallback is text-only ready while an
+`Автолегенды СССР` page remains verification-only; and a ВАЗ-2103 year/restoration
+conflict remains blocked for owner review. Correction text remains bounded to verified differences,
+and the existing one-initial-plus-two-corrections ceiling remains unchanged.
 
 The read-only manual-catalogue reassessment at this reconciliation found 990 active CatalogueItems,
 252 already covered, and 738 uncovered. Of the uncovered set, 199 still require identity review and
 539 map to 444 reusable visual prototypes, so grouping already avoids 95 release-specific images.
 No additional item was silently attached to a published illustration; zero advisory
 normalized-identity matches were safe to apply without variant review. The 444 unresolved targets
-therefore remain the upper bound for new illustrations, not 738. Eight targets already have an
-adequate selected generation input but still need the new factual research gate; 436 lack an
-acceptable generation input. No target is declared generation-ready until a dossier is recorded.
+therefore remain the upper bound for new illustrations, not 738. None has yet recorded the newly
+required dossier, so the truthful current classification is 0 licensed-conditioned ready, 0
+text-only ready, 444 needing factual dossiers, 0 currently recorded unresolved-geometry conflicts,
+0 currently recorded unresolved-variant conflicts, and 0 genuinely blocked. Lack of a licensed
+input is not itself a blocker.
+
+### 2026-09-27 real raster canary and owner gate
+
+The ignored review evidence is under
+`artifacts/catalogue-illustration-factory/mvp-text-only-canary/`; it is deliberately not committed,
+imported, approved, or published.
+
+- ВАЗ-2101 is the licensed-conditioning control. Its exact CC0 input checksum matched the
+  existing reference record. Attempt 1 passed technical plus recorded factual QA at 94/100.
+- ГАЗ-69 used no generation image. Public references established the base two-door body,
+  canvas top, front treatment, spare-wheel position, and proportions; only the factual dossier was
+  sent as text. Attempt 1 passed at 93/100.
+- ИЖ-14 used no generation image. Research explicitly selected the second 1972 prototype and
+  recorded the two prototypes' bumper/wheel/emblem/exhaust differences. Attempt 1 failed factual QA
+  for generic modernized proportions, oversized tires, and an invented C-pillar vent. One targeted
+  fact-based correction removed those faults, but attempt 2 still failed the existing technical
+  background/crop gate and remains prototype-identity-sensitive. It is escalated, not retried or
+  published.
+- НАТИ-2 remains a no-raster blocked control because available evidence describes multiple
+  body variants without resolving which variant the Catalogue target intends.
+
+All raster candidates remain subject to owner visual review. Passing this canary's owner review is
+a hard prerequisite for any catalogue-completion campaign.
+
+### Staged catalogue-completion handoff
+
+After explicit owner acceptance of the raster canary, use the existing transparent operator phases;
+do not run one opaque full-backlog command:
+
+1. capture `smc-illustration-factory workload` and freeze the reviewed target list;
+2. research and record dossiers in a **10-prototype pilot**; stop on any identity/variant ambiguity;
+3. generate/import candidates one prototype at a time, respecting the three-attempt ceiling, then
+   complete owner moderation for that entire pilot;
+4. if factual QA, style consistency, retry rate, and moderation are acceptable, run a
+   **25-prototype validation batch** with the same gates;
+5. only after another explicit owner checkpoint, proceed in batches of at most **50 prototypes**,
+   recalculating workload and reuse between batches;
+6. stop the campaign immediately for systematic identity drift, unexpected third-party visual
+   conditioning, unresolved geometry, high correction/exhaustion rate, or style inconsistency.
+
+Each stage keeps research, generation, candidate import, and owner publication as separate actions.
+The first next action is owner review of the three final canary rasters; no full-backlog campaign is
+authorized by this reconciliation.
+
+The repository-side commands for each later stage are deliberately explicit (replace only the
+non-secret placeholders):
+
+```bash
+# Read-only baseline before selecting a stage.
+docker compose exec backend uv run smc-illustration-factory workload
+
+# Preview, then persist one reviewed dossier. This creates either a conditioned or text-only packet.
+docker compose run --rm -v "$PWD/artifacts/catalogue-illustration-factory/operator:/operator:ro" \
+  backend uv run smc-illustration-factory \
+  record-research <prototype-key> /operator/research/<prototype-key>.json
+docker compose run --rm -v "$PWD/artifacts/catalogue-illustration-factory/operator:/operator:ro" \
+  backend uv run smc-illustration-factory \
+  record-research <prototype-key> /operator/research/<prototype-key>.json --apply
+
+# After the operator generated and factually assessed one raster: preview, then import it.
+docker compose run --rm -v "$PWD/artifacts/catalogue-illustration-factory/operator:/operator:ro" \
+  backend uv run smc-illustration-factory \
+  record-candidate <prototype-key> /operator/candidates/<candidate>.png \
+  /operator/qa/<candidate>.json --submitter <owner-user-uuid>
+docker compose run --rm -v "$PWD/artifacts/catalogue-illustration-factory/operator:/operator:ro" \
+  backend uv run smc-illustration-factory \
+  record-candidate <prototype-key> /operator/candidates/<candidate>.png \
+  /operator/qa/<candidate>.json --submitter <owner-user-uuid> --apply
+
+# Produce bounded review evidence and remeasure after the whole stage is moderated.
+docker compose exec backend uv run smc-illustration-factory review-bundle
+docker compose exec backend uv run smc-illustration-factory metrics
+docker compose exec backend uv run smc-illustration-factory workload
+```
+
+The dossier, raster, and QA paths are host-authorized operator mounts and are not repository assets.
+The generator remains an interactive operator action; no provider credential or unattended backlog
+runner was introduced.
 
 The catalogue image product contract is unchanged: a user's personal photo is first, an approved
 prototype illustration is the second-choice fallback, and the branded empty state is last.

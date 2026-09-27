@@ -451,10 +451,12 @@ An approved explicit primary Catalogue image outranks an approved reusable illus
 Private Item media always remains a separate physical-specimen record and is never copied into this
 graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
-New illustration attempts require a completed factual research dossier in addition to a selected
-generation input. The dossier adaptively records the geometry needed for the target view, verified
-geometry, compact vehicle facts, and any variant conflicts. Missing geometry or unresolved
-body/facelift/year identity remains review work; it is never inferred merely to permit generation.
+New illustration attempts require a completed factual research dossier. A selected, assessed,
+licence-qualified generation input enables `licensed_visual_conditioning`, but is preferred rather
+than mandatory. Without one, the dossier may produce a `research_grounded_text_only` packet only
+when every fact needed for the target view is explicit; the packet has no selected image references
+and records that no third-party pixels were supplied. Missing facts or geometry and unresolved
+body/facelift/year identity remain review work; they are never inferred merely to permit generation.
 
 ## 6.8 Catalogue fact provenance (Platform P3.7)
 

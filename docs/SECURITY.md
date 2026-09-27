@@ -188,8 +188,10 @@ persistence. This preserves evidence without treating scraped markup as trusted 
 Ordinary public pages may additionally be recorded as `visual_verification_only` metadata to verify
 vehicle facts. Their licence need not permit redistribution because their bytes are not retained,
 published, or supplied to a generator. The operator contract accepts only credential-free public
-HTTPS page URLs and bounded notes. A verification-only record cannot satisfy the independent
-generation-input gate, and missing geometry or a variant conflict fails closed to human review.
+HTTPS page URLs and bounded notes. A verification-only record can support factual text in a
+research-grounded packet but can never become an image-conditioning input. The packet prompt is
+constructed only from verified facts and contains no verification URL or third-party pixels;
+missing facts/geometry or a variant conflict fails closed to human review.
 
 Generated attempt objects use deterministic `catalogue-illustration/candidates/...` keys and enter
 publication only by a second P3.6 quarantine copy followed by the existing decoder, MIME/size/pixel

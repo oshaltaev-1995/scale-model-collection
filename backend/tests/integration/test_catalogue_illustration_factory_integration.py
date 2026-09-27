@@ -413,8 +413,9 @@ async def test_closed_experiment_import_flushes_media_before_attempt_and_is_idem
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("conditioned", [True, False])
 async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
-    settings: Settings, tmp_path: Path
+    settings: Settings, tmp_path: Path, conditioned: bool
 ) -> None:
     database = Database(isolated_database_url())
     async with database.engine.begin() as connection:
@@ -450,34 +451,34 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         await build_plan(session, manifest, paths, apply=True)
         job = await session.scalar(select(CatalogueIllustrationJob))
         assert job is not None
-        job.status = "generation_ready"
-        job.generation_packet_json = {"template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_V2"}
-        session.add(
-            CatalogueIllustrationReference(
-                illustration_job_id=job.id,
-                ordinal=1,
-                selected=True,
-                source_system="wikimedia_commons",
-                source_page_url="https://commons.wikimedia.org/wiki/File:Fixture.jpg",
-                original_file_url="https://upload.wikimedia.org/fixture.jpg",
-                retrieval_url="https://upload.wikimedia.org/fixture.jpg",
-                creator="Fixture creator",
-                licence_identifier="cc0",
-                licence_name="CC0 1.0",
-                licence_url="https://creativecommons.org/publicdomain/zero/1.0/",
-                attribution_text=None,
-                attribution_required=False,
-                retrieved_at=datetime.now(UTC),
-                reference_checksum=b"x" * 32,
-                width=1600,
-                height=1200,
-                mime_type="image/jpeg",
-                reference_granularity="exact_modification",
-                primary_verified=True,
-                visual_qa_json={"recommendation": "pass", "total_score": 100},
-                selection_reason="Deterministic integration fixture",
+        if conditioned:
+            job.generation_packet_json = {"template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_V2"}
+            session.add(
+                CatalogueIllustrationReference(
+                    illustration_job_id=job.id,
+                    ordinal=1,
+                    selected=True,
+                    source_system="wikimedia_commons",
+                    source_page_url="https://commons.wikimedia.org/wiki/File:Fixture.jpg",
+                    original_file_url="https://upload.wikimedia.org/fixture.jpg",
+                    retrieval_url="https://upload.wikimedia.org/fixture.jpg",
+                    creator="Fixture creator",
+                    licence_identifier="cc0",
+                    licence_name="CC0 1.0",
+                    licence_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                    attribution_text=None,
+                    attribution_required=False,
+                    retrieved_at=datetime.now(UTC),
+                    reference_checksum=b"x" * 32,
+                    width=1600,
+                    height=1200,
+                    mime_type="image/jpeg",
+                    reference_granularity="exact_modification",
+                    primary_verified=True,
+                    visual_qa_json={"recommendation": "pass", "total_score": 100},
+                    selection_reason="Deterministic integration fixture",
+                )
             )
-        )
         await session.flush()
         research = await record_research_dossier(
             session,
@@ -488,9 +489,25 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
                     "generation_input_views": ["front_left_three_quarter"],
                     "target_geometry_requirements": ["front", "left_side"],
                     "verified_geometry": ["front", "left_side"],
-                    "verification_sources": [],
+                    "verification_sources": (
+                        []
+                        if conditioned
+                        else [
+                            {
+                                "url": "https://example.test/vaz-2101-archive",
+                                "title": "VAZ-2101 archive views",
+                                "verified_characteristics": ["front fascia", "left side"],
+                            }
+                        ]
+                    ),
                     "facts": {
                         "body": "sedan",
+                        "front_lamps": "two round",
+                        "grille": "narrow horizontal grille",
+                        "bumper": "slim chrome bumper",
+                        "indicators": "small rectangular indicators below the headlights",
+                        "windows": "four-door sedan glazing",
+                        "wheel_body_proportions": "compact wheels beneath a three-box body",
                         "canonical_view": "front-left three-quarter",
                         "identity_notes": "Exact VAZ-2101 fixture identity",
                     },
@@ -501,6 +518,9 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             apply=True,
         )
         assert research.generation_allowed is True
+        assert research.generation_mode == (
+            "licensed_visual_conditioning" if conditioned else "research_grounded_text_only"
+        )
     candidate = tmp_path / "candidate.png"
     image = Image.new("RGB", (1024, 768), "ivory")
     ImageDraw.Draw(image).rectangle((120, 120, 904, 648), fill="navy")
@@ -573,6 +593,8 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         )
         source_media = await session.scalar(select(CatalogueMedia))
         source_attempt = await session.scalar(select(CatalogueIllustrationAttempt))
+        assert source_attempt is not None
+        assert source_attempt.candidate_qa_json["visual_conditioning_used"] is conditioned
         source_job = await session.scalar(select(CatalogueIllustrationJob))
         assert source_media is not None and source_attempt is not None and source_job is not None
         source_media.original_storage_key = f"catalogue-media/originals/{source_media.id}/original"

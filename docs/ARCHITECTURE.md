@@ -265,11 +265,13 @@ introduced.
 
 The post-closure MVP research gate keeps licence-qualified generation images in
 `CatalogueIllustrationReference` and stores only bounded URL/title/factual-note metadata for
-ordinary visual-verification pages in `CatalogueIllustrationJob.search_plan_json`. Generation is
-allowed only when a selected generation input has passed reference QA and the factual dossier covers
-the target-view geometry with no unresolved variant conflict. This deliberately supports a licensed
-opposite-angle input plus separate verification references without copying those ordinary web
-images into storage or conditioning.
+ordinary visual-verification pages in `CatalogueIllustrationJob.search_plan_json`. Generation has
+two explicit modes: licensed visual conditioning when a selected input passed reference QA, and a
+pixel-free research-grounded text packet when no such input exists. Both require a complete factual
+dossier covering the target-view geometry with no unresolved variant conflict. Verification-page
+URLs remain provenance metadata and their pixels never enter the text-only prompt or generator.
+This supports either a licensed opposite-angle input plus separate factual verification, or a
+fully text-only packet, without copying ordinary web images into storage or conditioning.
 
 Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
 published illustration job may provide a labelled exact/base/family fallback to several distinct

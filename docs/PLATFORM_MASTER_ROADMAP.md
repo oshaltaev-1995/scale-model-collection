@@ -569,8 +569,11 @@ Catalogue facts were repurposed. P3.7 is next but was not started by this closur
 A post-closure MVP workflow reconciliation now distinguishes licensed generation inputs from
 ordinary visual-verification-only research, requires a completed geometry/variant dossier before
 any new attempt, and reports remaining work by reusable prototype rather than Catalogue release.
-The approved corpus and personal-photo → approved-illustration → branded-empty-state product
-contract remain unchanged; no bulk generation was started.
+Licensed visual conditioning remains preferred but is no longer mandatory: a complete dossier may
+instead produce a research-grounded text-only packet that sends no third-party reference pixels to
+the generator. The bounded raster canary produced review-only candidates and did not publish or
+start the backlog. The approved corpus and personal-photo → approved-illustration →
+branded-empty-state product contract remain unchanged.
 
 ## P3.7 — Catalogue provenance
 

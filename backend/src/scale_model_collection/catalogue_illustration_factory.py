@@ -36,8 +36,10 @@ from scale_model_collection.catalogue_illustration_r4 import (
 from scale_model_collection.catalogue_illustration_research import (
     RESEARCH_DOSSIER_KEY,
     GenerationGateResult,
+    IllustrationGenerationMode,
     IllustrationSourceRole,
     PrototypeResearchDossier,
+    build_text_only_generation_packet,
     dossier_from_search_plan,
     evaluate_generation_gate,
 )
@@ -214,8 +216,10 @@ class ResearchRecordResult:
     generation_allowed: bool
     reasons: tuple[str, ...]
     missing_geometry: tuple[str, ...]
+    missing_fact_fields: tuple[str, ...]
     generation_inputs: int
     verification_sources: int
+    generation_mode: str | None
     status: str
     dry_run: bool
 
@@ -823,6 +827,31 @@ def validate_correction_instructions(
     return cleaned
 
 
+def workload_readiness_bucket(gate: GenerationGateResult, *, dossier_present: bool) -> str:
+    """Map a gate result to one mutually exclusive operator workload bucket."""
+
+    if gate.allowed:
+        return (
+            "licensed_visual_conditioning_ready"
+            if gate.generation_mode == IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING
+            else "research_grounded_text_only_ready"
+        )
+    if not dossier_present or any(
+        reason
+        in {
+            "prototype_research_required",
+            "research_not_complete",
+            "target_geometry_unresolved",
+            "visual_verification_source_required",
+            "visible_characteristics_unresolved",
+            "text_only_fact_record_incomplete",
+        }
+        for reason in gate.reasons
+    ):
+        return "needs_factual_dossier"
+    return "genuinely_blocked"
+
+
 async def _selected_generation_input_count(session: AsyncSession, job_id: UUID) -> int:
     """Count only licence-qualified, visually passed references selected for conditioning."""
 
@@ -868,12 +897,13 @@ async def record_research_dossier(
     }:
         raise FactoryError("reviewed or generated illustration evidence is immutable")
     generation_inputs = await _selected_generation_input_count(session, job.id)
+    prospective_text_packet = generation_inputs == 0
     gate = evaluate_generation_gate(
         prototype_key=job.prototype_key,
         identity_confidence=job.identity_confidence,
         dossier=dossier,
         selected_generation_inputs=generation_inputs,
-        generation_packet_ready=job.generation_packet_json is not None,
+        generation_packet_ready=job.generation_packet_json is not None or prospective_text_packet,
     )
     next_status = (
         CatalogueIllustrationStatus.GENERATION_READY
@@ -885,9 +915,20 @@ async def record_research_dossier(
             **job.search_plan_json,
             "prototype_research_v1": dossier.model_dump(mode="json"),
         }
-        if job.generation_packet_json is not None:
+        if prospective_text_packet and gate.allowed:
+            job.generation_packet_json = build_text_only_generation_packet(
+                prototype_key=job.prototype_key,
+                canonical_name=job.canonical_name,
+                target_granularity=job.target_granularity,
+                dossier=dossier,
+            )
+        elif prospective_text_packet:
+            job.generation_packet_json = None
+        elif job.generation_packet_json is not None:
             job.generation_packet_json = {
                 **job.generation_packet_json,
+                "generation_mode": IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING,
+                "visual_conditioning_used": True,
                 "source_roles": {
                     "generation_inputs": IllustrationSourceRole.GENERATION_INPUT,
                     "verification_sources": IllustrationSourceRole.VISUAL_VERIFICATION_ONLY,
@@ -903,8 +944,10 @@ async def record_research_dossier(
         generation_allowed=gate.allowed,
         reasons=tuple(gate.reasons),
         missing_geometry=tuple(gate.missing_geometry),
+        missing_fact_fields=tuple(gate.missing_fact_fields),
         generation_inputs=generation_inputs,
         verification_sources=len(dossier.verification_sources),
+        generation_mode=gate.generation_mode,
         status=next_status,
         dry_run=not apply,
     )
@@ -984,7 +1027,7 @@ async def import_generated_candidate(
     if not gate.allowed:
         raise FactoryError("generation research gate failed: " + ", ".join(gate.reasons))
     if job.generation_packet_json is None:
-        raise FactoryError("generation requires a selected, assessed reference and V2 packet")
+        raise FactoryError("generation requires a mode-specific generation packet")
     qa = evaluate_candidate(
         vehicle_key=prototype_key,
         candidate_path=candidate_path,
@@ -1013,6 +1056,13 @@ async def import_generated_candidate(
     qa_payload["verified_prototype_facts"] = dossier.facts.model_dump(mode="json")
     qa_payload["target_geometry_requirements"] = dossier.target_geometry_requirements
     qa_payload["verified_geometry"] = dossier.verified_geometry
+    qa_payload["generation_mode"] = gate.generation_mode
+    qa_payload["visual_conditioning_used"] = (
+        gate.generation_mode == IllustrationGenerationMode.LICENSED_VISUAL_CONDITIONING
+    )
+    qa_payload["verification_sources"] = [
+        source.model_dump(mode="json") for source in dossier.verification_sources
+    ]
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
     media_candidate = qa.recommendation == "pass"
     media_id = deterministic_id("media", prototype_key) if media_candidate else None
@@ -1901,10 +1951,10 @@ async def remaining_workload(session: AsyncSession) -> dict[str, object]:
     )
 
     new_target_ids = target_ids - direct_reuse_target_ids - advisory_reuse_target_ids
-    adequate_generation_input_ids: set[UUID] = set()
-    verification_needed_ids: set[UUID] = set()
-    generation_ready_ids: set[UUID] = set()
-    no_generation_input_ids: set[UUID] = set()
+    visual_conditioned_ready_ids: set[UUID] = set()
+    text_only_ready_ids: set[UUID] = set()
+    factual_dossier_needed_ids: set[UUID] = set()
+    genuinely_blocked_ids: set[UUID] = set()
     unresolved_geometry_ids: set[UUID] = set()
     variant_conflict_ids: set[UUID] = set()
     for job_id in new_target_ids:
@@ -1915,21 +1965,23 @@ async def remaining_workload(session: AsyncSession) -> dict[str, object]:
             and cast(dict[str, object], row.visual_qa_json or {}).get("recommendation") == "pass"
             for row in refs_by_job.get(job_id, [])
         )
-        if selected_inputs:
-            adequate_generation_input_ids.add(job_id)
-        else:
-            no_generation_input_ids.add(job_id)
+        dossier = dossier_from_search_plan(job.search_plan_json)
         gate = evaluate_generation_gate(
             prototype_key=job.prototype_key,
             identity_confidence=job.identity_confidence,
-            dossier=dossier_from_search_plan(job.search_plan_json),
+            dossier=dossier,
             selected_generation_inputs=selected_inputs,
-            generation_packet_ready=job.generation_packet_json is not None,
+            generation_packet_ready=(job.generation_packet_json is not None or dossier is not None),
         )
-        if gate.allowed:
-            generation_ready_ids.add(job_id)
-        elif selected_inputs:
-            verification_needed_ids.add(job_id)
+        bucket = workload_readiness_bucket(gate, dossier_present=dossier is not None)
+        if bucket == "licensed_visual_conditioning_ready":
+            visual_conditioned_ready_ids.add(job_id)
+        elif bucket == "research_grounded_text_only_ready":
+            text_only_ready_ids.add(job_id)
+        elif bucket == "needs_factual_dossier":
+            factual_dossier_needed_ids.add(job_id)
+        else:
+            genuinely_blocked_ids.add(job_id)
         if "target_geometry_unresolved" in gate.reasons:
             unresolved_geometry_ids.add(job_id)
         if "variant_conflict_unresolved" in gate.reasons:
@@ -1948,14 +2000,15 @@ async def remaining_workload(session: AsyncSession) -> dict[str, object]:
         "items_advisory_reuse_after_identity_normalization": advisory_reuse_items,
         "advisory_reuse_prototypes_require_variant_review": len(advisory_reuse_target_ids),
         "prototypes_truly_requiring_new_illustration": len(new_target_ids),
-        "prototypes_with_adequate_generation_input": len(adequate_generation_input_ids),
-        "prototypes_generation_ready_after_research_gate": len(generation_ready_ids),
-        "prototypes_mainly_needing_visual_verification": len(verification_needed_ids),
+        "prototypes_ready_for_licensed_visual_conditioning": len(visual_conditioned_ready_ids),
+        "prototypes_ready_for_research_grounded_text_only": len(text_only_ready_ids),
+        "prototypes_needing_factual_dossiers": len(factual_dossier_needed_ids),
         "prototypes_with_unresolved_target_geometry": len(unresolved_geometry_ids),
         "prototypes_with_unresolved_variant_conflicts": len(variant_conflict_ids),
-        "prototypes_without_acceptable_generation_input": len(no_generation_input_ids),
+        "prototypes_genuinely_blocked": len(genuinely_blocked_ids),
         "policy_note": (
             "Counts are grouped by prototype target. Advisory normalized-identity matches are "
-            "never applied automatically; body, facelift, and version compatibility require review."
+            "never applied automatically; a licensed visual input is preferred but not required "
+            "for a complete research-grounded text-only packet."
         ),
     }

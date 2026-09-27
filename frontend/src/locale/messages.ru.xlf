@@ -50,7 +50,7 @@
       <trans-unit id="haveAccount" datatype="html"><source>Already registered? Sign in</source><target state="final">Уже зарегистрированы? Войти</target></trans-unit>
       <trans-unit id="needAccount" datatype="html"><source>Create an account</source><target state="final">Создать аккаунт</target></trans-unit>
       <trans-unit id="forgotLink" datatype="html"><source>Forgot password?</source><target state="final">Забыли пароль?</target></trans-unit>
-      <trans-unit id="accountEyebrow" datatype="html"><source>Account ready</source><target state="final">Аккаунт готов</target></trans-unit>
+      <trans-unit id="accountEyebrow" datatype="html"><source>Your account</source><target state="final">Аккаунт</target></trans-unit>
       <trans-unit id="accountTitle" datatype="html"><source>You are securely signed in</source><target state="final">Вы вошли в защищённый аккаунт</target></trans-unit>
       <trans-unit id="accountEmail" datatype="html"><source>Email:</source><target state="final">Электронная почта:</target></trans-unit>
       <trans-unit id="defaultCollectionLabel" datatype="html"><source>Default collection</source><target state="final">Коллекция по умолчанию</target></trans-unit>
@@ -1952,6 +1952,10 @@
       <trans-unit id="catalogueContributionsPurpose" datatype="html"><source>Suggest a missing entry or correction.</source><target state="final">Предложите отсутствующую запись или исправление.</target></trans-unit>
       <trans-unit id="aboutImportExport" datatype="html"><source>About import and export</source><target state="final">Об импорте и экспорте</target></trans-unit>
       <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source><target state="final"> Видимость и доступ </target></trans-unit>
+      <trans-unit id="notFoundEyebrow" datatype="html"><source>Page not found</source><target state="final">Страница не найдена</target></trans-unit>
+      <trans-unit id="notFoundTitle" datatype="html"><source>This road ends here</source><target state="final">Здесь тупик</target></trans-unit>
+      <trans-unit id="notFoundDescription" datatype="html"><source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source><target state="final"> Страница могла переместиться, или адрес указан не полностью. С вашей коллекцией всё в порядке. </target></trans-unit>
+      <trans-unit id="notFoundAction" datatype="html"><source>Go to OMA VERSTAS</source><target state="final">Перейти в OMA VERSTAS</target></trans-unit>
     </body>
   </file>
 </xliff>

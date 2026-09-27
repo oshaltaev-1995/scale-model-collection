@@ -145,6 +145,28 @@ a {
   text-align: center;
 }
 
+.ui-empty-state > :first-child,
+.state-card > :first-child,
+.empty-card > :first-child {
+  margin-top: 0;
+}
+
+.ui-empty-state > :last-child,
+.state-card > :last-child,
+.empty-card > :last-child {
+  margin-bottom: 0;
+}
+
+.pagination a[aria-disabled='true'] {
+  background: var(--smc-surface-subtle);
+  border-color: var(--smc-border);
+  color: var(--smc-muted);
+  cursor: not-allowed;
+  opacity: 0.72;
+  pointer-events: none;
+  text-decoration: none;
+}
+
 .ui-tabs {
   display: flex;
   gap: var(--smc-space-2);

@@ -1,0 +1,97 @@
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.not-found-page {
+  align-items: center;
+  display: grid;
+  min-height: min(38rem, calc(100dvh - 8rem));
+  padding: clamp(1rem, 5vw, 4rem);
+}
+
+.not-found-copy {
+  background: linear-gradient(135deg, rgb(11 53 43 / 4%), transparent 55%), var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-xl);
+  box-shadow: var(--smc-shadow);
+  display: grid;
+  gap: var(--ov-space-3);
+  justify-items: start;
+  margin: 0 auto;
+  max-width: 42rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  position: relative;
+  width: 100%;
+}
+
+.not-found-copy::before {
+  background: var(--ov-rust-600);
+  content: '';
+  height: 0.25rem;
+  inset: 0 0 auto;
+  position: absolute;
+}
+
+.eyebrow {
+  color: var(--ov-rust-700);
+  font-size: var(--ov-text-xs);
+  font-weight: var(--ov-weight-bold);
+  letter-spacing: 0.11em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.error-code {
+  color: var(--ov-forest-700);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.86;
+  margin: var(--ov-space-3) 0 0;
+}
+
+h1 {
+  color: var(--ov-forest-950);
+  font-family: var(--smc-font-ui);
+  margin: 0;
+}
+
+h1 + p {
+  color: var(--smc-muted);
+  margin: 0;
+  max-width: 34rem;
+}
+
+.primary-action {
+  align-items: center;
+  background: var(--ov-forest-900);
+  border: 1px solid var(--ov-forest-900);
+  border-radius: var(--ov-radius-sm);
+  color: var(--ov-white);
+  display: inline-flex;
+  font-weight: var(--ov-weight-semibold);
+  margin-top: var(--ov-space-3);
+  min-height: var(--ov-control-height);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+
+.primary-action:hover {
+  background: var(--ov-forest-800);
+  border-color: var(--ov-forest-800);
+  color: var(--ov-white);
+}
+
+@media (max-width: 46rem) {
+  .not-found-page {
+    min-height: calc(100dvh - 5rem);
+    padding: 0.5rem 0;
+  }
+
+  .not-found-copy {
+    border-radius: var(--ov-radius-lg);
+  }
+}

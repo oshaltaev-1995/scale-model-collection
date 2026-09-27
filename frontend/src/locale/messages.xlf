@@ -1369,7 +1369,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="accountEyebrow" datatype="html">
-        <source>Account ready</source>
+        <source>Your account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/auth/account-page.html</context>
           <context context-type="linenumber">5,6</context>
@@ -15483,6 +15483,10 @@
       <trans-unit id="catalogueContributionsPurpose" datatype="html"><source>Suggest a missing entry or correction.</source></trans-unit>
       <trans-unit id="aboutImportExport" datatype="html"><source>About import and export</source></trans-unit>
       <trans-unit id="visibilityAndSharing" datatype="html"><source> Visibility &amp; sharing </source></trans-unit>
+      <trans-unit id="notFoundEyebrow" datatype="html"><source>Page not found</source></trans-unit>
+      <trans-unit id="notFoundTitle" datatype="html"><source>This road ends here</source></trans-unit>
+      <trans-unit id="notFoundDescription" datatype="html"><source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source></trans-unit>
+      <trans-unit id="notFoundAction" datatype="html"><source>Go to OMA VERSTAS</source></trans-unit>
     </body>
   </file>
 </xliff>

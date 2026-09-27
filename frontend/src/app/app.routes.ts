@@ -199,5 +199,8 @@ export const routes: Routes = [
     path: 'items/:itemId',
     loadComponent: () => import('./collections/item-page').then((module) => module.ItemPage),
   },
-  { path: '**', redirectTo: 'login' },
+  {
+    path: '**',
+    loadComponent: () => import('./not-found/not-found-page').then((module) => module.NotFoundPage),
+  },
 ];

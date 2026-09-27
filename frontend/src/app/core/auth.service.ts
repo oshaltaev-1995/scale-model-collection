@@ -133,13 +133,29 @@ export class AuthService {
         '/reset-password',
       ].includes(routePath) ||
         routePath.startsWith('/u/') ||
-        routePath.startsWith('/s/'))
+        routePath.startsWith('/s/') ||
+        this.isUnmatchedRoute(routePath))
     )
       return;
     this.sessionExpiryPending = true;
     this.user.set(null);
     void this.router.navigate(['/login']).finally(() => {
       this.sessionExpiryPending = false;
+    });
+  }
+
+  private isUnmatchedRoute(routePath: string): boolean {
+    if (!this.router.config) return false;
+    const segments = routePath.split('/').filter(Boolean);
+    return !this.router.config.some((route) => {
+      if (route.path === '**') return false;
+      const routeSegments = (route.path ?? '').split('/').filter(Boolean);
+      return (
+        routeSegments.length === segments.length &&
+        routeSegments.every(
+          (segment, index) => segment.startsWith(':') || segment === segments[index],
+        )
+      );
     });
   }
 

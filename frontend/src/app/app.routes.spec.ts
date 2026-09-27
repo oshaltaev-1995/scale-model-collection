@@ -71,6 +71,14 @@ describe('guestOnlyGuard', () => {
   });
 });
 
+describe('route fallbacks', () => {
+  it('renders a dedicated not-found surface instead of redirecting unknown URLs to Login', async () => {
+    const fallback = routes.find((route) => route.path === '**');
+    expect(fallback?.redirectTo).toBeUndefined();
+    expect(await fallback?.loadComponent?.()).toBeDefined();
+  });
+});
+
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 

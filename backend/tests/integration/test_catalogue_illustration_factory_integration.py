@@ -41,6 +41,7 @@ from scale_model_collection.models import (
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
     CatalogueIllustrationReference,
+    CatalogueIllustrationStatus,
     CatalogueMedia,
     CatalogueMediaDerivative,
     CatalogueMediaStatus,
@@ -597,10 +598,44 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             )
             == 1
         )
-        source_media = await session.scalar(select(CatalogueMedia))
-        source_attempt = await session.scalar(select(CatalogueIllustrationAttempt))
+
+    retry_candidate = tmp_path / "retry-candidate.png"
+    retry_image = Image.new("RGB", (1024, 768), "ivory")
+    ImageDraw.Draw(retry_image).rectangle((150, 140, 874, 628), fill="navy")
+    retry_image.save(retry_candidate)
+    async with database.sessions.begin() as session:
+        retry_job = await session.scalar(select(CatalogueIllustrationJob))
+        assert retry_job is not None
+        retry_job.status = CatalogueIllustrationStatus.RETRY_QUEUED
+    async with database.sessions.begin() as session:
+        retry = await import_generated_candidate(
+            session,
+            storage,  # type: ignore[arg-type]
+            settings,
+            prototype_key="vaz-2101",
+            candidate_path=retry_candidate,
+            submitter_user_id=user_id,
+            semantic=semantic,
+            provider="fixture",
+            model="fixture",
+            correction_instructions=("Increase the vehicle crop margin.",),
+            apply=True,
+        )
+        assert retry.attempt_number == 2
+        assert retry.media_candidate is True
+        media_ids = list(await session.scalars(select(CatalogueMedia.id)))
+        assert len(media_ids) == 2
+        assert len(set(media_ids)) == 2
+
+    async with database.sessions.begin() as session:
+        source_attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.attempt_number == 2
+            )
+        )
         assert source_attempt is not None
         assert source_attempt.candidate_qa_json["visual_conditioning_used"] is conditioned
+        source_media = await session.get(CatalogueMedia, source_attempt.catalogue_media_id)
         source_job = await session.scalar(select(CatalogueIllustrationJob))
         assert source_media is not None and source_attempt is not None and source_job is not None
         source_media.original_storage_key = f"catalogue-media/originals/{source_media.id}/original"
@@ -658,7 +693,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             model="fixture",
             apply=True,
         )
-        assert replacement.attempt_number == 2
+        assert replacement.attempt_number == 3
         assert replacement.media_candidate is True
         assert replacement.replacement_media_id != source_media_id
         old_media = await session.get(CatalogueMedia, source_media_id)
@@ -670,7 +705,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         assert old_media.reviewer_user_id == user_id
         assert new_media.processing_status == CatalogueMediaStatus.QUARANTINED
         assert new_media.reviewer_user_id is None
-        assert job.selected_attempt_number == 2
+        assert job.selected_attempt_number == 3
         assert job.status == "queued"
         assert all(
             plan.planning_status == "targeted"
@@ -690,7 +725,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             apply=True,
         )
         assert replacement_repeated.already_present is True
-        assert int(await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0) == 2
+        assert int(await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0) == 3
     async with database.sessions.begin() as session:
         old_media = await session.get(CatalogueMedia, source_media_id)
         new_media = await session.get(CatalogueMedia, replacement.replacement_media_id)

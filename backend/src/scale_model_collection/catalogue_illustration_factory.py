@@ -1085,7 +1085,10 @@ async def import_generated_candidate(
     ]
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
     media_candidate = qa.recommendation == "pass"
-    media_id = deterministic_id("media", prototype_key) if media_candidate else None
+    attempt_identity = (
+        prototype_key if attempt_number == 1 else f"{prototype_key}:attempt:{attempt_number}"
+    )
+    media_id = deterministic_id("media", attempt_identity) if media_candidate else None
     if apply:
         await storage.put_path(key=candidate_key, path=candidate_path, content_type=mime_type)
         attempt = CatalogueIllustrationAttempt(
@@ -1131,7 +1134,7 @@ async def import_generated_candidate(
                     original_target_catalogue_item_id=item_id,
                     submitter_user_id=submitter_user_id,
                     quarantine_storage_key=quarantine_key,
-                    original_filename=f"{prototype_key}.png",
+                    original_filename=f"{prototype_key}-attempt-{attempt_number}.png",
                     declared_media_type=mime_type,
                     processing_status=CatalogueMediaStatus.QUARANTINED,
                     media_type="general",
@@ -1152,7 +1155,7 @@ async def import_generated_candidate(
                     upload_expires_at=now + timedelta(days=3650),
                 )
                 session.add(media)
-                background_id = deterministic_id("background-job", prototype_key)
+                background_id = deterministic_id("background-job", attempt_identity)
                 session.add(
                     BackgroundJob(
                         id=background_id,
@@ -1165,7 +1168,7 @@ async def import_generated_candidate(
                             job_id=str(background_id),
                             settings=settings,
                         ),
-                        idempotency_key=f"catalogue-illustration-process:{prototype_key}",
+                        idempotency_key=f"catalogue-illustration-process:{attempt_identity}",
                         status=JobStatus.QUEUED,
                         attempts=0,
                         max_attempts=settings.worker_max_attempts,

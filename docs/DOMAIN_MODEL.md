@@ -442,6 +442,14 @@ generation inputs or published assets by accident.
 `CatalogueIllustrationAttempt` retains at most three provider/template/correction/candidate-QA
 attempts and links only the selected candidate to P3.6 moderation.
 
+Routine staged-campaign moderation reuses the same reviewer UUID, fingerprint, reason, timestamp,
+and publication state. Human decisions remain `owner`; delegated decisions additionally require an
+append-only `AuditEvent` carrying `reviewer_type=assistant_campaign`, a stable campaign identifier,
+prototype/attempt, decision, confidence, factual-QA summary, covered Items, and the exact evidence
+fingerprint. The event distinguishes provenance without a parallel role or publication system.
+Delegated approval is valid only when the existing identity, research, geometry, variant, retry,
+technical-QA, factual-QA, derivative, and owner-review gates all pass.
+
 A generated candidate is actionable in the normal moderation queue only while it is the selected
 QA-pass attempt of a `needs_human_review` job with at least one current targeted Item plan. A
 candidate whose plans move to a replacement target remains historical generation evidence and is

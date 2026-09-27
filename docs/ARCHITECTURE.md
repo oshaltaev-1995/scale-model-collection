@@ -276,7 +276,11 @@ fully text-only packet, without copying ordinary web images into storage or cond
 Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
 published illustration job may provide a labelled exact/base/family fallback to several distinct
 CatalogueItems. Reviewer approval/rejection remains the only publication decision, and P3.5 merge
-planning includes the Item-to-illustration mapping.
+planning includes the Item-to-illustration mapping. The staged assistant supervisor is not another
+queue: it reads deterministically prioritized pending candidates, applies the existing moderation
+transition only after strict policy validation, and appends campaign provenance to `AuditEvent`.
+Those events and current job state provide replay-safe checkpoints and a separate deep-research
+queue without changing normal reads.
 
 The pending reviewer projection correlates generated media back to the selected QA-pass attempt and
 at least one current targeted Item plan. Superseded candidate media remains in the evidence graph

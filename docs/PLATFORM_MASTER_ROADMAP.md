@@ -575,6 +575,12 @@ the generator. The bounded raster canary produced review-only candidates and did
 start the backlog. The approved corpus and personal-photo → approved-illustration →
 branded-empty-state product contract remain unchanged.
 
+The final campaign-handoff patch adds explicit `owner` versus `assistant_campaign` review
+provenance, a fail-closed delegated-approval policy, deterministic coverage-first candidate
+selection, and database-backed wave summaries/checkpoints. It does not start generation or weaken
+the existing human escalation path; ambiguous and deep-research targets remain separate while
+routine fully verified candidates can receive an auditable delegated moderation decision.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

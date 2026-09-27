@@ -21,13 +21,17 @@ from scale_model_collection.catalogue_illustration_backfill import (
     persist_job_discovery,
 )
 from scale_model_collection.catalogue_illustration_factory import (
+    CAMPAIGN_REVIEW_ACTION,
     build_plan,
+    campaign_next_candidates,
+    campaign_wave_summary,
     import_closed_experiment,
     import_generated_candidate,
     import_replacement_candidate,
     load_factory,
     metrics,
     reconcile_processing_states,
+    record_campaign_review,
     record_research_dossier,
     remaining_workload,
     sanitized_closed_evidence,
@@ -46,10 +50,12 @@ from scale_model_collection.catalogue_illustration_revision import (
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
+    AuditEvent,
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
     CatalogueIllustrationReference,
+    CatalogueMedia,
 )
 from scale_model_collection.storage import build_object_storage
 
@@ -72,6 +78,25 @@ def _uuid(value: str) -> UUID:
         return UUID(value)
     except ValueError as exc:
         raise argparse.ArgumentTypeError("expected UUID") from exc
+
+
+def _review_provenance(
+    *,
+    campaign_review: dict[str, object] | None,
+    reviewer_user_id: UUID | None,
+    reviewed_at: datetime | None,
+    review_reason: str | None,
+) -> dict[str, object] | None:
+    if campaign_review is not None:
+        return campaign_review
+    if reviewer_user_id is None:
+        return None
+    return {
+        "reviewer_type": "owner",
+        "reviewer_user_id": reviewer_user_id,
+        "timestamp": reviewed_at,
+        "reason": review_reason,
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -134,6 +159,23 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=DEFAULT_REPOSITORY / "artifacts/catalogue-illustration-factory/review.json",
     )
+    campaign_next = commands.add_parser("campaign-next")
+    campaign_next.add_argument("--limit", type=int, default=10)
+    campaign_review = commands.add_parser("campaign-review")
+    campaign_review.add_argument("prototype_key")
+    campaign_review.add_argument(
+        "decision", choices=("approved", "rejected", "retry", "deep_research_required")
+    )
+    campaign_review.add_argument("--reviewer", type=_uuid, required=True)
+    campaign_review.add_argument("--campaign", required=True)
+    campaign_review.add_argument("--confidence", choices=("high", "medium", "low"), required=True)
+    campaign_review.add_argument("--evidence-fingerprint", required=True)
+    campaign_review.add_argument("--reason", required=True)
+    campaign_review.add_argument("--apply", action="store_true")
+    campaign_summary = commands.add_parser("campaign-summary")
+    campaign_summary.add_argument("--campaign", required=True)
+    campaign_summary.add_argument("--limit", type=int, default=10)
+    campaign_summary.add_argument("--output", type=Path)
     return parser
 
 
@@ -184,12 +226,37 @@ async def _review_bundle(session: object) -> dict[str, object]:
                 CatalogueIllustrationAttempt.qa_recommendation,
                 CatalogueIllustrationAttempt.candidate_qa_json,
                 CatalogueIllustrationAttempt.catalogue_media_id,
-            ).order_by(
+                CatalogueMedia.reviewer_user_id,
+                CatalogueMedia.reviewed_at,
+                CatalogueMedia.review_reason,
+            )
+            .order_by(
                 CatalogueIllustrationAttempt.illustration_job_id,
                 CatalogueIllustrationAttempt.attempt_number,
             )
+            .outerjoin(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
+            )
         )
     ).all()
+    campaign_events = list(
+        await typed.scalars(
+            select(AuditEvent)
+            .where(AuditEvent.action == CAMPAIGN_REVIEW_ACTION)
+            .order_by(AuditEvent.created_at, AuditEvent.id)
+        )
+    )
+    campaign_review_by_media = {
+        event.resource_id: {
+            **event.metadata_json,
+            "reviewer_type": "assistant_campaign",
+            "reviewer_user_id": event.actor_user_id,
+            "timestamp": event.created_at,
+        }
+        for event in campaign_events
+        if event.resource_id is not None
+    }
     plans_by_job: dict[UUID, list[dict[str, object]]] = {}
     unresolved: list[dict[str, object]] = []
     for job_id, item_id, status, reason in plans:
@@ -212,7 +279,24 @@ async def _review_bundle(session: object) -> dict[str, object]:
             }
         )
     attempts_by_job: dict[UUID, list[dict[str, object]]] = {}
-    for job_id, number, provider, model, recommendation, qa, media_id in attempts:
+    for (
+        job_id,
+        number,
+        provider,
+        model,
+        recommendation,
+        qa,
+        media_id,
+        reviewer_user_id,
+        reviewed_at,
+        review_reason,
+    ) in attempts:
+        review = _review_provenance(
+            campaign_review=campaign_review_by_media.get(media_id),
+            reviewer_user_id=reviewer_user_id,
+            reviewed_at=reviewed_at,
+            review_reason=review_reason,
+        )
         attempts_by_job.setdefault(job_id, []).append(
             {
                 "attempt": number,
@@ -221,6 +305,7 @@ async def _review_bundle(session: object) -> dict[str, object]:
                 "qa_recommendation": recommendation,
                 "candidate_qa": qa,
                 "catalogue_media_id": media_id,
+                "review": review,
             }
         )
     return {
@@ -286,6 +371,49 @@ async def run(args: argparse.Namespace) -> int:
         if args.command == "workload":
             async with database.sessions() as session:
                 _emit(await remaining_workload(session))
+            return 0
+        if args.command == "campaign-next":
+            async with database.sessions() as session:
+                candidates = await campaign_next_candidates(session, limit=args.limit)
+            _emit({"candidates": candidates, "count": len(candidates)})
+            return 0
+        if args.command == "campaign-review":
+            async with database.sessions.begin() as session:
+                review_result = await record_campaign_review(
+                    session,
+                    settings,
+                    prototype_key=args.prototype_key,
+                    decision=args.decision,
+                    reviewer_user_id=args.reviewer,
+                    campaign_id=args.campaign,
+                    confidence=args.confidence,
+                    evidence_fingerprint=args.evidence_fingerprint,
+                    reason=args.reason,
+                    apply=args.apply,
+                )
+            _emit(asdict(review_result))
+            return 0
+        if args.command == "campaign-summary":
+            async with database.sessions() as session:
+                summary = await campaign_wave_summary(
+                    session, campaign_id=args.campaign, next_limit=args.limit
+                )
+            if args.output is not None:
+                output = args.output.resolve()
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(
+                    json.dumps(
+                        summary,
+                        ensure_ascii=False,
+                        sort_keys=True,
+                        indent=2,
+                        default=_default,
+                    ),
+                    encoding="utf-8",
+                )
+                _emit({"campaign_summary": output, "checkpoint": summary["checkpoint"]})
+            else:
+                _emit(summary)
             return 0
         if args.command == "record-research":
             dossier = PrototypeResearchDossier.model_validate_json(

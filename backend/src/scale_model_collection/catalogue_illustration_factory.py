@@ -47,9 +47,10 @@ from scale_model_collection.catalogue_illustration_resolution import (
     PrototypeResolution,
     resolve_source_title,
 )
-from scale_model_collection.catalogue_media import catalogue_media_keys
+from scale_model_collection.catalogue_media import catalogue_media_keys, review_row
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
+    AuditEvent,
     BackgroundJob,
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
@@ -61,10 +62,12 @@ from scale_model_collection.models import (
     CatalogueItemSourceLink,
     CatalogueMedia,
     CatalogueMediaContentKind,
+    CatalogueMediaDerivative,
     CatalogueMediaRightsBasis,
     CatalogueMediaStatus,
     CatalogueSource,
     JobStatus,
+    User,
 )
 from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
@@ -73,6 +76,8 @@ FACTORY_NAMESPACE = UUID("899ae699-334f-42a0-80ed-8aac074a17a7")
 FACTORY_RIGHTS_VERSION = "catalogue-prototype-illustration-v1"
 MAX_ATTEMPTS = 3
 MAX_RECORDED_ATTEMPTS = 99
+CAMPAIGN_REVIEW_ACTION = "catalogue_illustration.assistant_campaign_review"
+CAMPAIGN_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$")
 ALLOWED_REFERENCE_LICENCES = frozenset({"public-domain", "cc0", "cc-by"})
 ALLOWED_REFERENCE_HOSTS = frozenset(
     {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
@@ -176,6 +181,21 @@ class ImportResult:
     attempts: int
     media_candidates: int
     already_present: int
+    dry_run: bool
+
+
+@dataclass(frozen=True)
+class CampaignReviewResult:
+    prototype_key: str
+    attempt_number: int
+    media_id: UUID
+    decision: str
+    reviewer_type: str
+    reviewer_user_id: UUID
+    campaign_id: str
+    coverage_gain: int
+    evidence_fingerprint: str
+    already_recorded: bool
     dry_run: bool
 
 
@@ -2011,4 +2031,514 @@ async def remaining_workload(session: AsyncSession) -> dict[str, object]:
             "never applied automatically; a licensed visual input is preferred but not required "
             "for a complete research-grounded text-only packet."
         ),
+    }
+
+
+def _campaign_id(value: str) -> str:
+    cleaned = value.strip()
+    if not CAMPAIGN_ID_PATTERN.fullmatch(cleaned):
+        raise FactoryError(
+            "campaign id must be 3-80 characters using letters, digits, dot, underscore, or dash"
+        )
+    return cleaned
+
+
+def _owner_review_requested(job: CatalogueIllustrationJob) -> bool:
+    for payload in (
+        job.discovery_diagnostics_json,
+        job.generation_packet_json or {},
+        job.batch_qa_json or {},
+    ):
+        if (
+            payload.get("owner_review_required") is True
+            or payload.get("requires_owner_review") is True
+        ):
+            return True
+    return False
+
+
+def assistant_approval_blockers(
+    *,
+    job: CatalogueIllustrationJob,
+    attempt: CatalogueIllustrationAttempt,
+    selected_generation_inputs: int,
+    attempt_count: int,
+    confidence: str,
+) -> list[str]:
+    """Return stable fail-closed reasons for delegated approval."""
+
+    blockers: list[str] = []
+    dossier = dossier_from_search_plan(job.search_plan_json)
+    gate = evaluate_generation_gate(
+        prototype_key=job.prototype_key,
+        identity_confidence=job.identity_confidence,
+        dossier=dossier,
+        selected_generation_inputs=selected_generation_inputs,
+        generation_packet_ready=job.generation_packet_json is not None,
+    )
+    if confidence != "high":
+        blockers.append("delegated_approval_requires_high_confidence")
+    if job.status != CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW:
+        blockers.append("candidate_not_pending_review")
+    if job.identity_confidence not in {"exact", "high"}:
+        blockers.append("prototype_identity_unresolved")
+    if dossier is None:
+        blockers.append("prototype_research_incomplete")
+    blockers.extend(gate.reasons)
+    if (dossier is not None and dossier.owner_review_required) or _owner_review_requested(job):
+        blockers.append("explicit_owner_review_required")
+    if attempt_count > MAX_ATTEMPTS:
+        blockers.append("bounded_retry_policy_exceeded")
+    if attempt.qa_recommendation != "pass":
+        blockers.append("candidate_qa_not_passed")
+    qa = attempt.candidate_qa_json
+    if qa.get("recommendation") != "pass":
+        blockers.append("candidate_technical_or_factual_qa_not_passed")
+    categories = qa.get("categories")
+    if not isinstance(categories, list) or not categories:
+        blockers.append("candidate_qa_categories_missing")
+    elif any(
+        isinstance(category, dict) and category.get("result") != "pass" for category in categories
+    ):
+        blockers.append("candidate_qa_contains_nonpassing_category")
+    r4 = qa.get("r4")
+    if isinstance(r4, dict) and (
+        r4.get("binding_consistent") is not True
+        or r4.get("front_fascia_correct") is not True
+        or r4.get("headlight_arrangement_correct") is not True
+        or not isinstance(r4.get("orientation"), dict)
+        or cast(dict[str, object], r4["orientation"]).get("classification")
+        not in {"canonical", "exempt"}
+    ):
+        blockers.append("r4_factual_or_orientation_gate_not_passed")
+    return sorted(set(blockers))
+
+
+async def campaign_next_candidates(
+    session: AsyncSession, *, limit: int = 10
+) -> list[dict[str, object]]:
+    """Return deterministic high-value pending candidates without mutating factory state."""
+
+    if not 1 <= limit <= 100:
+        raise FactoryError("campaign candidate limit must be between 1 and 100")
+    coverage = (
+        select(
+            CatalogueIllustrationItemPlan.illustration_job_id.label("job_id"),
+            func.count(CatalogueIllustrationItemPlan.id).label("coverage_gain"),
+        )
+        .where(CatalogueIllustrationItemPlan.planning_status == "targeted")
+        .group_by(CatalogueIllustrationItemPlan.illustration_job_id)
+        .subquery()
+    )
+    rows = (
+        await session.execute(
+            select(
+                CatalogueIllustrationJob,
+                CatalogueIllustrationAttempt,
+                CatalogueMedia,
+                func.coalesce(coverage.c.coverage_gain, 0),
+            )
+            .join(
+                CatalogueIllustrationAttempt,
+                CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id,
+            )
+            .join(
+                CatalogueMedia, CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id
+            )
+            .outerjoin(coverage, coverage.c.job_id == CatalogueIllustrationJob.id)
+            .where(
+                CatalogueIllustrationJob.status == CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+                CatalogueIllustrationAttempt.attempt_number
+                == CatalogueIllustrationJob.selected_attempt_number,
+                CatalogueMedia.processing_status == CatalogueMediaStatus.PENDING_REVIEW,
+            )
+            .order_by(
+                func.coalesce(coverage.c.coverage_gain, 0).desc(),
+                CatalogueIllustrationJob.identity_confidence,
+                CatalogueIllustrationJob.prototype_key,
+            )
+            .limit(limit)
+        )
+    ).all()
+    values: list[dict[str, object]] = []
+    for job, attempt, media, coverage_gain in rows:
+        dossier = dossier_from_search_plan(job.search_plan_json)
+        selected_inputs = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueIllustrationReference)
+                .where(
+                    CatalogueIllustrationReference.illustration_job_id == job.id,
+                    CatalogueIllustrationReference.selected.is_(True),
+                )
+            )
+            or 0
+        )
+        attempt_count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueIllustrationAttempt)
+                .where(CatalogueIllustrationAttempt.illustration_job_id == job.id)
+            )
+            or 0
+        )
+        blockers = assistant_approval_blockers(
+            job=job,
+            attempt=attempt,
+            selected_generation_inputs=selected_inputs,
+            attempt_count=attempt_count,
+            confidence="high",
+        )
+        derivative_kinds = set(
+            await session.scalars(
+                select(CatalogueMediaDerivative.kind).where(
+                    CatalogueMediaDerivative.catalogue_media_id == media.id
+                )
+            )
+        )
+        if derivative_kinds != {"thumbnail", "gallery", "detail"}:
+            blockers.append("publication_derivatives_incomplete")
+        values.append(
+            {
+                "prototype_key": job.prototype_key,
+                "canonical_name": job.canonical_name,
+                "identity_confidence": job.identity_confidence,
+                "research_state": "complete" if dossier is not None else "missing",
+                "generation_mode": (job.generation_packet_json or {}).get("generation_mode"),
+                "attempt": attempt.attempt_number,
+                "candidate_id": attempt.id,
+                "catalogue_media_id": media.id,
+                "qa_recommendation": attempt.qa_recommendation,
+                "qa_score": attempt.candidate_qa_json.get("total_score"),
+                "evidence_fingerprint": (
+                    media.review_fingerprint.hex() if media.review_fingerprint else None
+                ),
+                "coverage_gain": int(coverage_gain),
+                "owner_review_required": (
+                    (dossier is not None and dossier.owner_review_required)
+                    or _owner_review_requested(job)
+                ),
+                "delegated_approval_eligible": not blockers,
+                "delegated_approval_blockers": sorted(set(blockers)),
+            }
+        )
+    return values
+
+
+async def record_campaign_review(
+    session: AsyncSession,
+    settings: Settings,
+    *,
+    prototype_key: str,
+    decision: Literal["approved", "rejected", "retry", "deep_research_required"],
+    reviewer_user_id: UUID,
+    campaign_id: str,
+    confidence: Literal["high", "medium", "low"],
+    evidence_fingerprint: str,
+    reason: str,
+    apply: bool,
+) -> CampaignReviewResult:
+    """Record one delegated decision through existing P3.6 moderation state."""
+
+    campaign_id = _campaign_id(campaign_id)
+    reason = reason.strip()
+    if not reason or len(reason) > 1000:
+        raise FactoryError("campaign review reason must contain 1-1000 characters")
+    if not re.fullmatch(r"[a-f0-9]{64}", evidence_fingerprint):
+        raise FactoryError("evidence fingerprint must be 64 lowercase hexadecimal characters")
+
+    prior_events = list(
+        await session.scalars(
+            select(AuditEvent)
+            .where(AuditEvent.action == CAMPAIGN_REVIEW_ACTION)
+            .order_by(AuditEvent.created_at, AuditEvent.id)
+        )
+    )
+    for event in prior_events:
+        metadata = event.metadata_json
+        if (
+            metadata.get("campaign_id") == campaign_id
+            and metadata.get("prototype_key") == prototype_key
+        ):
+            if (
+                metadata.get("decision") != decision
+                or event.actor_user_id != reviewer_user_id
+                or metadata.get("evidence_fingerprint") != evidence_fingerprint
+            ):
+                raise FactoryError("campaign prototype already has a different recorded decision")
+            attempt_number = metadata.get("attempt_number")
+            coverage_gain = metadata.get("coverage_gain", 0)
+            if (
+                not isinstance(attempt_number, int)
+                or not isinstance(coverage_gain, int)
+                or event.resource_id is None
+                or event.actor_user_id is None
+            ):
+                raise FactoryError("campaign review audit record is malformed")
+            return CampaignReviewResult(
+                prototype_key=prototype_key,
+                attempt_number=attempt_number,
+                media_id=event.resource_id,
+                decision=str(metadata["decision"]),
+                reviewer_type="assistant_campaign",
+                reviewer_user_id=event.actor_user_id,
+                campaign_id=campaign_id,
+                coverage_gain=coverage_gain,
+                evidence_fingerprint=str(metadata["evidence_fingerprint"]),
+                already_recorded=True,
+                dry_run=not apply,
+            )
+
+    reviewer = await session.get(User, reviewer_user_id)
+    if reviewer is None or reviewer.status != "active" or not reviewer.is_catalogue_reviewer:
+        raise FactoryError("assistant campaign reviewer must be an active Catalogue reviewer")
+    job = await session.scalar(
+        select(CatalogueIllustrationJob)
+        .where(CatalogueIllustrationJob.prototype_key == prototype_key)
+        .with_for_update()
+    )
+    if job is None or job.selected_attempt_number is None:
+        raise FactoryError("prototype has no selected candidate")
+    attempt = await session.scalar(
+        select(CatalogueIllustrationAttempt).where(
+            CatalogueIllustrationAttempt.illustration_job_id == job.id,
+            CatalogueIllustrationAttempt.attempt_number == job.selected_attempt_number,
+        )
+    )
+    if attempt is None or attempt.catalogue_media_id is None:
+        raise FactoryError("prototype selected attempt has no moderation candidate")
+    media = await session.scalar(
+        select(CatalogueMedia)
+        .where(CatalogueMedia.id == attempt.catalogue_media_id)
+        .with_for_update()
+    )
+    if media is None or media.review_fingerprint is None:
+        raise FactoryError("moderation candidate has no review fingerprint")
+    if media.submitter_user_id == reviewer_user_id:
+        raise FactoryError("assistant campaign reviewer cannot review its own submission")
+    if media.review_fingerprint.hex() != evidence_fingerprint:
+        raise FactoryError("campaign review evidence is stale")
+    if media.processing_status != CatalogueMediaStatus.PENDING_REVIEW:
+        raise FactoryError("moderation candidate is not pending review")
+
+    attempt_count = int(
+        await session.scalar(
+            select(func.count())
+            .select_from(CatalogueIllustrationAttempt)
+            .where(CatalogueIllustrationAttempt.illustration_job_id == job.id)
+        )
+        or 0
+    )
+    selected_inputs = int(
+        await session.scalar(
+            select(func.count())
+            .select_from(CatalogueIllustrationReference)
+            .where(
+                CatalogueIllustrationReference.illustration_job_id == job.id,
+                CatalogueIllustrationReference.selected.is_(True),
+            )
+        )
+        or 0
+    )
+    if decision == "approved":
+        blockers = assistant_approval_blockers(
+            job=job,
+            attempt=attempt,
+            selected_generation_inputs=selected_inputs,
+            attempt_count=attempt_count,
+            confidence=confidence,
+        )
+        if blockers:
+            raise FactoryError("delegated approval blocked: " + ", ".join(blockers))
+        derivative_kinds = set(
+            await session.scalars(
+                select(CatalogueMediaDerivative.kind).where(
+                    CatalogueMediaDerivative.catalogue_media_id == media.id
+                )
+            )
+        )
+        if derivative_kinds != {"thumbnail", "gallery", "detail"}:
+            raise FactoryError("delegated approval requires all publication derivatives")
+    elif decision == "retry" and attempt_count >= MAX_ATTEMPTS:
+        raise FactoryError("delegated retry limit exhausted")
+
+    covered_item_ids = list(
+        await session.scalars(
+            select(CatalogueIllustrationItemPlan.catalogue_item_id)
+            .where(
+                CatalogueIllustrationItemPlan.illustration_job_id == job.id,
+                CatalogueIllustrationItemPlan.planning_status == "targeted",
+            )
+            .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+        )
+    )
+    if not covered_item_ids:
+        raise FactoryError("campaign candidate no longer covers a current targeted CatalogueItem")
+    detected_problems = attempt.candidate_qa_json.get("detected_problems", [])
+    qa_summary = {
+        "recommendation": attempt.qa_recommendation,
+        "score": attempt.candidate_qa_json.get("total_score"),
+        "problems": detected_problems[:10] if isinstance(detected_problems, list) else [],
+    }
+    if apply:
+        factory_decision: Literal[
+            "approved", "rejected", "regenerate", "identity_review", "reference_review", "missing"
+        ]
+        if decision == "approved":
+            media.processing_status = CatalogueMediaStatus.APPROVED
+            media.is_primary = False
+            factory_decision = "approved"
+        else:
+            media.processing_status = CatalogueMediaStatus.REJECTED
+            media.is_primary = False
+            if decision == "rejected":
+                factory_decision = "rejected"
+            elif decision == "retry":
+                factory_decision = "regenerate"
+            else:
+                factory_decision = "reference_review"
+        review_row(media, reviewer_user_id=reviewer_user_id, reason=reason)
+        await sync_illustration_moderation(
+            session,
+            media,
+            reviewer_user_id=reviewer_user_id,
+            decision=factory_decision,
+            reason=reason,
+        )
+        if decision != "approved":
+            deletion_id = deterministic_id("campaign-delete", str(media.id))
+            session.add(
+                BackgroundJob(
+                    id=deletion_id,
+                    kind="delete_catalogue_media_objects",
+                    payload_encrypted=encrypt_job_payload(
+                        {
+                            "catalogue_media_id": str(media.id),
+                            "submitter_user_id": str(media.submitter_user_id),
+                        },
+                        job_id=str(deletion_id),
+                        settings=settings,
+                    ),
+                    idempotency_key=f"catalogue-media-delete:{media.id}",
+                    status=JobStatus.QUEUED,
+                    attempts=0,
+                    max_attempts=settings.worker_max_attempts,
+                    run_after=utcnow(),
+                )
+            )
+        session.add(
+            AuditEvent(
+                actor_user_id=reviewer_user_id,
+                target_user_id=media.submitter_user_id,
+                action=CAMPAIGN_REVIEW_ACTION,
+                resource_type="catalogue_media",
+                resource_id=media.id,
+                request_id=f"campaign:{campaign_id}",
+                metadata_json={
+                    "schema_version": "assistant-campaign-review-v1",
+                    "reviewer_type": "assistant_campaign",
+                    "reviewer_identity": f"assistant_campaign:{campaign_id}",
+                    "campaign_id": campaign_id,
+                    "prototype_key": prototype_key,
+                    "candidate_id": str(attempt.id),
+                    "attempt_number": attempt.attempt_number,
+                    "decision": decision,
+                    "confidence": confidence,
+                    "reason": reason,
+                    "factual_qa_summary": qa_summary,
+                    "evidence_fingerprint": evidence_fingerprint,
+                    "catalogue_item_ids": [str(item_id) for item_id in covered_item_ids],
+                    "coverage_gain": len(covered_item_ids),
+                },
+            )
+        )
+    return CampaignReviewResult(
+        prototype_key=prototype_key,
+        attempt_number=attempt.attempt_number,
+        media_id=media.id,
+        decision=decision,
+        reviewer_type="assistant_campaign",
+        reviewer_user_id=reviewer_user_id,
+        campaign_id=campaign_id,
+        coverage_gain=len(covered_item_ids),
+        evidence_fingerprint=evidence_fingerprint,
+        already_recorded=False,
+        dry_run=not apply,
+    )
+
+
+async def campaign_wave_summary(
+    session: AsyncSession, *, campaign_id: str, next_limit: int = 10
+) -> dict[str, object]:
+    """Return a compact resumable checkpoint backed by append-only review events."""
+
+    campaign_id = _campaign_id(campaign_id)
+    events = list(
+        await session.scalars(
+            select(AuditEvent)
+            .where(AuditEvent.action == CAMPAIGN_REVIEW_ACTION)
+            .order_by(AuditEvent.created_at, AuditEvent.id)
+        )
+    )
+    decisions = [
+        {
+            **event.metadata_json,
+            "reviewer_user_id": event.actor_user_id,
+            "media_id": event.resource_id,
+            "timestamp": event.created_at,
+        }
+        for event in events
+        if event.metadata_json.get("campaign_id") == campaign_id
+    ]
+    next_candidates = await campaign_next_candidates(session, limit=next_limit)
+    deep_research = list(
+        await session.scalars(
+            select(CatalogueIllustrationJob.prototype_key)
+            .where(
+                CatalogueIllustrationJob.status.in_(
+                    [
+                        CatalogueIllustrationStatus.IDENTITY_REVIEW_REQUIRED,
+                        CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED,
+                        CatalogueIllustrationStatus.NO_LAWFUL_REFERENCE,
+                    ]
+                )
+            )
+            .order_by(CatalogueIllustrationJob.prototype_key)
+        )
+    )
+    terminal_rows = (
+        await session.execute(
+            select(CatalogueIllustrationJob.prototype_key, CatalogueIllustrationJob.status)
+            .where(
+                CatalogueIllustrationJob.status.in_(
+                    [
+                        CatalogueIllustrationStatus.PUBLISHED,
+                        CatalogueIllustrationStatus.REJECTED,
+                        CatalogueIllustrationStatus.QA_FAILED,
+                    ]
+                )
+            )
+            .order_by(CatalogueIllustrationJob.prototype_key)
+        )
+    ).all()
+    canonical = json.dumps(decisions, sort_keys=True, default=str, separators=(",", ":"))
+    return {
+        "schema_version": "assistant-campaign-wave-v1",
+        "campaign_id": campaign_id,
+        "checkpoint": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
+        "decision_counts": {
+            decision: sum(row.get("decision") == decision for row in decisions)
+            for decision in ("approved", "rejected", "retry", "deep_research_required")
+        },
+        "decisions": decisions,
+        "completed_prototypes": [
+            prototype_key for prototype_key, status in terminal_rows if status == "published"
+        ],
+        "rejected_or_exhausted_prototypes": [
+            {"prototype_key": prototype_key, "status": status}
+            for prototype_key, status in terminal_rows
+            if status != "published"
+        ],
+        "deep_research_queue": deep_research,
+        "next_candidates": next_candidates,
     }

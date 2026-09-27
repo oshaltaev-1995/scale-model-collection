@@ -6,7 +6,7 @@ P3.6B is an owner-approved production package between the closed P3.6A-R1 revisi
 It integrates the proven illustration evidence with P3.6 shared media; it does not reopen P3.6 or
 start P3.7. The implementation, production run, two owner moderation passes, publication
 reconciliation, and closure verification are complete. P3.6B is **CLOSED**; P3.7 is the next
-execution package. Automatic approval remains forbidden.
+execution package. Unaudited or policy-bypassing automatic approval remains forbidden.
 
 ## Post-closure MVP research-gate reconciliation
 
@@ -127,8 +127,35 @@ imported, approved, or published.
 On 2026-09-27 the owner approved the ВАЗ-2101 and ГАЗ-69 pass candidates. ИЖ-14 remains a rejected
 identity/variant control rather than an approval candidate and is explicitly excluded from staged
 generation until its target variant is resolved. The raster canary therefore passes its owner gate
-for the staged 10-prototype pilot; it does not authorize an unbounded catalogue run or publication
-without the existing per-candidate owner review.
+for the staged 10-prototype pilot; it does not authorize an unbounded catalogue run. Each candidate
+still requires an explicit, auditable owner or policy-qualified delegated moderation decision.
+
+### Delegated campaign moderation and resume contract
+
+An authorized assistant campaign may moderate routine candidates without falsely attributing the
+decision to the owner. The existing `CatalogueMedia` and `CatalogueIllustrationJob` reviewer UUID,
+timestamp, reason, fingerprint, and status remain the publication authority. An append-only
+`AuditEvent` with action `catalogue_illustration.assistant_campaign_review` distinguishes the
+delegated source and records `reviewer_type=assistant_campaign`, the stable campaign identity,
+prototype and attempt, decision, confidence, bounded reason, factual-QA summary, evidence
+fingerprint, covered CatalogueItem IDs, coverage gain, and timestamp. Existing human decisions have
+no such event and are exported as `reviewer_type=owner`; their rows and history are unchanged.
+
+Delegated approval fails closed unless identity is exact/high, the research dossier and generation
+packet pass the existing geometry/fact/variant gate, technical and factual QA categories pass, the
+candidate has all three publication derivatives, the evidence fingerprint is current, the retry
+ceiling is respected, and no owner-review flag exists. Ambiguous targets remain in the identity or
+reference-review queue. The assistant may explicitly reject, request an evidence-directed retry,
+or return a target to deep research, but cannot bypass the same moderation state machine.
+
+Campaign progress is database-backed rather than a new workflow engine. The audit event is the
+machine-readable review record; published/rejected job state prevents completed targets from being
+selected again. `campaign-next` orders eligible pending candidates deterministically by descending
+uncovered CatalogueItem coverage, then identity confidence and prototype key. `campaign-summary`
+emits decisions, the separate deep-research queue, next candidates, counts, and a deterministic
+checkpoint hash; it may also write this sanitized summary under the already ignored operator
+artifact directory. Replaying the same campaign/prototype/decision is idempotent, while a conflicting
+replay fails closed. One deep-research or failed target therefore does not block the next candidate.
 
 ### Staged catalogue-completion handoff
 
@@ -138,7 +165,7 @@ do not run one opaque full-backlog command:
 1. capture `smc-illustration-factory workload` and freeze the reviewed target list;
 2. research and record dossiers in a **10-prototype pilot**; stop on any identity/variant ambiguity;
 3. generate/import candidates one prototype at a time, respecting the three-attempt ceiling, then
-   complete owner moderation for that entire pilot;
+   complete explicit owner or policy-qualified delegated moderation for that entire pilot;
 4. if factual QA, style consistency, retry rate, and moderation are acceptable, run a
    **25-prototype validation batch** with the same gates;
 5. only after another explicit owner checkpoint, proceed in batches of at most **50 prototypes**,
@@ -180,6 +207,25 @@ docker compose run --rm -v "$PWD/artifacts/catalogue-illustration-factory/operat
 docker compose exec backend uv run smc-illustration-factory review-bundle
 docker compose exec backend uv run smc-illustration-factory metrics
 docker compose exec backend uv run smc-illustration-factory workload
+
+# Delegated supervisor: list the next policy-eligible pending candidates.
+docker compose exec backend uv run smc-illustration-factory campaign-next --limit 10
+
+# Preview the exact moderation operation, then apply it explicitly. The fingerprint comes from
+# campaign-next/review-bundle; the reviewer UUID is an active Catalogue reviewer distinct from the
+# candidate submitter. Use rejected, retry, or deep_research_required instead of approved when the
+# evidence calls for it.
+docker compose exec backend uv run smc-illustration-factory campaign-review <prototype-key> \
+  approved --reviewer <reviewer-user-uuid> --campaign <wave-id> --confidence high \
+  --evidence-fingerprint <64-lowercase-hex> --reason '<bounded factual decision note>'
+docker compose exec backend uv run smc-illustration-factory campaign-review <prototype-key> \
+  approved --reviewer <reviewer-user-uuid> --campaign <wave-id> --confidence high \
+  --evidence-fingerprint <64-lowercase-hex> --reason '<bounded factual decision note>' --apply
+
+# Resume/checkpoint after every decision or interruption. The optional file is ignored evidence,
+# not a source-controlled raster archive.
+docker compose exec backend uv run smc-illustration-factory campaign-summary \
+  --campaign <wave-id> --limit 10
 ```
 
 The dossier, raster, and QA paths are host-authorized operator mounts and are not repository assets.

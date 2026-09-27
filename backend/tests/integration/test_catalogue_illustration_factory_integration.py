@@ -13,17 +13,22 @@ from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_illustration_factory import (
+    CAMPAIGN_REVIEW_ACTION,
     FactoryPaths,
     build_plan,
+    campaign_next_candidates,
+    campaign_wave_summary,
     import_closed_experiment,
     import_generated_candidate,
     import_replacement_candidate,
     load_factory,
     metrics,
     reconcile_processing_states,
+    record_campaign_review,
     record_research_dossier,
     sync_illustration_moderation,
 )
+from scale_model_collection.catalogue_illustration_factory_cli import _review_bundle
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
 from scale_model_collection.catalogue_illustration_research import PrototypeResearchDossier
@@ -31,6 +36,7 @@ from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
+    AuditEvent,
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
@@ -730,4 +736,261 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         assert new_media.processing_status == CatalogueMediaStatus.APPROVED
         assert job.status == "published"
         assert all(plan.planning_status == "covered" for plan in plans)
+    await database.dispose()
+
+
+@pytest.mark.integration
+async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_completion(
+    settings: Settings,
+) -> None:
+    database = Database(isolated_database_url())
+    async with database.engine.begin() as connection:
+        await connection.execute(
+            text(
+                "TRUNCATE background_jobs, audit_events, catalogue_illustration_jobs, "
+                "catalogue_media, users, catalogue_manufacturers RESTART IDENTITY CASCADE"
+            )
+        )
+    submitter_id, submitter_collection_id = uuid4(), uuid4()
+    reviewer_id, reviewer_collection_id = uuid4(), uuid4()
+    async with database.engine.begin() as connection:
+        await connection.execute(text("SET CONSTRAINTS ALL DEFERRED"))
+        await connection.execute(
+            text(
+                "INSERT INTO users (id, default_collection_id, email, password_hash, "
+                "preferred_locale, preferred_currency, status, is_catalogue_reviewer) VALUES "
+                "(:submitter, :submitter_collection, 'campaign-submit@example.test', 'hash', "
+                "'en', 'EUR', 'active', false), "
+                "(:reviewer, :reviewer_collection, 'campaign-review@example.test', 'hash', "
+                "'en', 'EUR', 'active', true)"
+            ),
+            {
+                "submitter": submitter_id,
+                "submitter_collection": submitter_collection_id,
+                "reviewer": reviewer_id,
+                "reviewer_collection": reviewer_collection_id,
+            },
+        )
+        await connection.execute(
+            text(
+                "INSERT INTO collections (id, owner_user_id, name, slug, is_default) VALUES "
+                "(:submitter_collection, :submitter, 'Submitter', 'campaign-submit', true), "
+                "(:reviewer_collection, :reviewer, 'Reviewer', 'campaign-review', true)"
+            ),
+            {
+                "submitter": submitter_id,
+                "submitter_collection": submitter_collection_id,
+                "reviewer": reviewer_id,
+                "reviewer_collection": reviewer_collection_id,
+            },
+        )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        maker = await mutation.create_manufacturer("Campaign maker")
+        first = await mutation.create_item(manufacturer_id=maker.id, name="Campaign vehicle A")
+        second = await mutation.create_item(manufacturer_id=maker.id, name="Campaign vehicle B")
+        dossier = {
+            "dossier_version": "prototype-research-v1",
+            "prototype_key": "campaign-vehicle",
+            "generation_input_views": [],
+            "target_geometry_requirements": ["front", "left_side"],
+            "verified_geometry": ["front", "left_side"],
+            "verification_sources": [
+                {
+                    "role": "visual_verification_only",
+                    "url": "https://example.test/campaign-vehicle",
+                    "title": "Campaign vehicle archive",
+                    "verified_characteristics": ["front fascia", "left side"],
+                }
+            ],
+            "facts": {
+                "body": "sedan",
+                "front_lamps": "two round",
+                "grille": "horizontal",
+                "bumper": "slim",
+                "indicators": "below headlights",
+                "windows": "four-door glazing",
+                "wheel_body_proportions": "compact three-box body",
+                "canonical_view": "front-left three-quarter",
+                "identity_notes": "Resolved campaign fixture",
+            },
+            "variant_conflicts": [],
+            "unknown_visible_characteristics": [],
+            "research_complete": True,
+            "owner_review_required": False,
+        }
+        job = CatalogueIllustrationJob(
+            prototype_key="campaign-vehicle",
+            canonical_name="Campaign vehicle",
+            normalized_identity="campaign vehicle",
+            identity_confidence="exact",
+            target_granularity="exact_modification",
+            status="needs_human_review",
+            manifest_version="campaign-test-v1",
+            planner_version="campaign-test-v1",
+            search_plan_json={"prototype_research_v1": dossier},
+            discovery_diagnostics_json={},
+            generation_packet_json={"generation_mode": "research_grounded_text_only"},
+            selected_attempt_number=1,
+        )
+        session.add(job)
+        await session.flush([job])
+        for item in (first, second):
+            session.add(
+                CatalogueIllustrationItemPlan(
+                    catalogue_item_id=item.id,
+                    original_catalogue_item_id=item.id,
+                    illustration_job_id=job.id,
+                    planning_status="targeted",
+                    coverage_granularity="exact_modification",
+                    planner_version="campaign-test-v1",
+                )
+            )
+        deep_job = CatalogueIllustrationJob(
+            prototype_key="campaign-deep-research",
+            canonical_name="Campaign deep research",
+            normalized_identity="campaign deep research",
+            identity_confidence="review_required",
+            target_granularity="exact_modification",
+            status="identity_review_required",
+            manifest_version="campaign-test-v1",
+            planner_version="campaign-test-v1",
+            search_plan_json={},
+            discovery_diagnostics_json={},
+        )
+        session.add(deep_job)
+        media_id = uuid4()
+        media = CatalogueMedia(
+            id=media_id,
+            catalogue_item_id=first.id,
+            original_target_catalogue_item_id=first.id,
+            submitter_user_id=submitter_id,
+            quarantine_storage_key=f"catalogue-media/quarantine/{submitter_id}/{media_id}/upload",
+            original_storage_key=f"catalogue-media/originals/{media_id}/original",
+            original_filename="campaign.png",
+            declared_media_type="image/png",
+            detected_media_type="image/png",
+            byte_size=100,
+            width=1024,
+            height=768,
+            content_sha256=b"c" * 32,
+            processing_status=CatalogueMediaStatus.PENDING_REVIEW,
+            media_type="general",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights_basis="generated",
+            rights_declaration_version="catalogue-prototype-illustration-v1",
+            rights_declared_at=utcnow(),
+            rights_confirmed=True,
+            attribution_required=False,
+            review_fingerprint=b"f" * 32,
+            sort_order=0,
+            is_primary=False,
+            upload_expires_at=utcnow() + timedelta(days=1),
+        )
+        session.add(media)
+        await session.flush([media])
+        for kind in ("thumbnail", "gallery", "detail"):
+            session.add(
+                CatalogueMediaDerivative(
+                    catalogue_media_id=media_id,
+                    kind=kind,
+                    storage_key=f"catalogue-media/derivatives/{media_id}/v1/{kind}.webp",
+                    media_type="image/webp",
+                    byte_size=50,
+                    width=80,
+                    height=64,
+                )
+            )
+        session.add(
+            CatalogueIllustrationAttempt(
+                illustration_job_id=job.id,
+                attempt_number=1,
+                provider="fixture",
+                model="fixture",
+                template_version="campaign-test-v1",
+                candidate_storage_key=f"catalogue-illustration/candidates/{job.id}/attempt-1.png",
+                candidate_checksum=b"c" * 32,
+                byte_size=100,
+                width=1024,
+                height=768,
+                mime_type="image/png",
+                correction_instructions_json=[],
+                candidate_qa_json={
+                    "recommendation": "pass",
+                    "total_score": 98,
+                    "detected_problems": [],
+                    "categories": [{"category": "technical", "result": "pass"}],
+                    "r4": {
+                        "binding_consistent": True,
+                        "front_fascia_correct": True,
+                        "headlight_arrangement_correct": True,
+                        "orientation": {"classification": "canonical"},
+                    },
+                },
+                qa_recommendation="pass",
+                catalogue_media_id=media_id,
+            )
+        )
+    async with database.sessions() as session:
+        candidates = await campaign_next_candidates(session)
+        assert [row["prototype_key"] for row in candidates] == ["campaign-vehicle"]
+        assert candidates[0]["coverage_gain"] == 2
+        assert candidates[0]["delegated_approval_eligible"] is True
+        assert candidates[0]["delegated_approval_blockers"] == []
+    async with database.sessions.begin() as session:
+        reviewed = await record_campaign_review(
+            session,
+            settings,
+            prototype_key="campaign-vehicle",
+            decision="approved",
+            reviewer_user_id=reviewer_id,
+            campaign_id="wave-001",
+            confidence="high",
+            evidence_fingerprint=(b"f" * 32).hex(),
+            reason="Routine high-confidence candidate passed factual and technical QA.",
+            apply=True,
+        )
+        assert reviewed.reviewer_type == "assistant_campaign"
+        assert reviewed.coverage_gain == 2
+    async with database.sessions.begin() as session:
+        replayed = await record_campaign_review(
+            session,
+            settings,
+            prototype_key="campaign-vehicle",
+            decision="approved",
+            reviewer_user_id=reviewer_id,
+            campaign_id="wave-001",
+            confidence="high",
+            evidence_fingerprint=(b"f" * 32).hex(),
+            reason="Routine high-confidence candidate passed factual and technical QA.",
+            apply=True,
+        )
+        assert replayed.already_recorded is True
+    async with database.sessions() as session:
+        assert await campaign_next_candidates(session) == []
+        event = await session.scalar(
+            select(AuditEvent).where(AuditEvent.action == CAMPAIGN_REVIEW_ACTION)
+        )
+        assert event is not None
+        assert event.actor_user_id == reviewer_id
+        assert event.metadata_json["reviewer_type"] == "assistant_campaign"
+        assert event.metadata_json["catalogue_item_ids"] == sorted([str(first.id), str(second.id)])
+        summary = await campaign_wave_summary(session, campaign_id="wave-001")
+        assert summary["decision_counts"] == {
+            "approved": 1,
+            "rejected": 0,
+            "retry": 0,
+            "deep_research_required": 0,
+        }
+        assert summary["deep_research_queue"] == ["campaign-deep-research"]
+        assert summary["completed_prototypes"] == ["campaign-vehicle"]
+        assert summary["next_candidates"] == []
+        bundle = await _review_bundle(session)
+        jobs = bundle["jobs"]
+        assert isinstance(jobs, list)
+        reviewed_job = next(row for row in jobs if row["prototype_key"] == "campaign-vehicle")
+        attempts = reviewed_job["attempts"]
+        assert attempts[0]["review"]["reviewer_type"] == "assistant_campaign"
+        assert attempts[0]["review"]["campaign_id"] == "wave-001"
     await database.dispose()

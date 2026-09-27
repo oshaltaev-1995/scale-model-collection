@@ -6,6 +6,7 @@ import pytest
 
 from scale_model_collection.catalogue_illustration_factory import (
     FactoryError,
+    assistant_approval_blockers,
     clean_credit,
     load_factory,
     resolve_target,
@@ -15,6 +16,7 @@ from scale_model_collection.catalogue_illustration_factory import (
     workload_readiness_bucket,
 )
 from scale_model_collection.catalogue_illustration_research import (
+    RESEARCH_DOSSIER_KEY,
     GenerationGateResult,
     IllustrationGenerationMode,
 )
@@ -23,6 +25,11 @@ from scale_model_collection.catalogue_media import (
     CatalogueMediaError,
     RightsDeclaration,
     validate_rights,
+)
+from scale_model_collection.models import (
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationJob,
+    CatalogueIllustrationStatus,
 )
 
 REPOSITORY = Path(__file__).parents[3]
@@ -225,3 +232,110 @@ def test_workload_readiness_distinguishes_generation_modes_and_blockers(
     )
 
     assert workload_readiness_bucket(gate, dossier_present=dossier_present) == expected
+
+
+def _delegated_review_fixture() -> tuple[CatalogueIllustrationJob, CatalogueIllustrationAttempt]:
+    dossier = {
+        "dossier_version": "prototype-research-v1",
+        "prototype_key": "vaz-2101",
+        "generation_input_views": ["front_left_three_quarter"],
+        "target_geometry_requirements": ["front", "left_side"],
+        "verified_geometry": ["front", "left_side"],
+        "verification_sources": [],
+        "facts": {
+            "body": "sedan",
+            "front_lamps": "two round",
+            "grille": "narrow horizontal grille",
+            "bumper": "slim chrome bumper",
+            "indicators": "small rectangular indicators",
+            "windows": "four-door glazing",
+            "wheel_body_proportions": "compact three-box body",
+            "canonical_view": "front-left three-quarter",
+            "identity_notes": "Resolved exact production variant",
+        },
+        "variant_conflicts": [],
+        "unknown_visible_characteristics": [],
+        "research_complete": True,
+        "owner_review_required": False,
+    }
+    job = CatalogueIllustrationJob(
+        prototype_key="vaz-2101",
+        identity_confidence="exact",
+        status=CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+        search_plan_json={RESEARCH_DOSSIER_KEY: dossier},
+        generation_packet_json={"generation_mode": "licensed_visual_conditioning"},
+        discovery_diagnostics_json={},
+        batch_qa_json={},
+    )
+    attempt = CatalogueIllustrationAttempt(
+        attempt_number=1,
+        qa_recommendation="pass",
+        candidate_qa_json={
+            "recommendation": "pass",
+            "categories": [{"category": "technical", "result": "pass"}],
+            "r4": {
+                "binding_consistent": True,
+                "front_fascia_correct": True,
+                "headlight_arrangement_correct": True,
+                "orientation": {"classification": "canonical"},
+            },
+        },
+    )
+    return job, attempt
+
+
+def test_assistant_campaign_approval_accepts_only_fully_verified_high_confidence_candidate() -> (
+    None
+):
+    job, attempt = _delegated_review_fixture()
+
+    assert (
+        assistant_approval_blockers(
+            job=job,
+            attempt=attempt,
+            selected_generation_inputs=1,
+            attempt_count=1,
+            confidence="high",
+        )
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        ("identity", "prototype_identity_unresolved"),
+        ("geometry", "target_geometry_unresolved"),
+        ("variant", "variant_conflict_unresolved"),
+        ("owner", "explicit_owner_review_required"),
+        ("qa", "candidate_technical_or_factual_qa_not_passed"),
+    ],
+)
+def test_assistant_campaign_approval_fails_closed_for_ambiguous_or_failed_cases(
+    mutation: str, expected: str
+) -> None:
+    job, attempt = _delegated_review_fixture()
+    dossier = job.search_plan_json[RESEARCH_DOSSIER_KEY]
+    assert isinstance(dossier, dict)
+    if mutation == "identity":
+        job.identity_confidence = "review_required"
+    elif mutation == "geometry":
+        dossier["verified_geometry"] = ["left_side"]
+    elif mutation == "variant":
+        dossier["variant_conflicts"] = [
+            {"description": "Early or facelift fascia", "status": "unresolved"}
+        ]
+    elif mutation == "owner":
+        dossier["owner_review_required"] = True
+    else:
+        attempt.candidate_qa_json["recommendation"] = "fail"
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=1,
+        attempt_count=1,
+        confidence="high",
+    )
+
+    assert expected in blockers

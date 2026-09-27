@@ -204,6 +204,14 @@ Generated-candidate moderation also locks and rechecks the selected QA-pass atte
 `needs_human_review` job, and at least one targeted Item plan. A retained candidate whose plans were
 superseded cannot be approved through a stale queue response or a direct API request.
 
+Delegated assistant-campaign moderation uses an active Catalogue reviewer identity distinct from
+the submitter and records its non-owner provenance in an append-only audit event. Approval fails
+closed on stale fingerprints, unresolved identity/geometry/variants, incomplete research or
+generation packets, non-passing technical/factual QA, missing publication derivatives, exhausted
+retry policy, or an explicit owner-review flag. Preview is the default; mutation requires
+`--apply`. Campaign replay is idempotent only for the same actor, decision, and fingerprint, and a
+conflicting replay is rejected.
+
 P3.7 Catalogue fact provenance is authenticated, read-only to collectors, bounded to 200 assertions,
 and projected from global Catalogue evidence only. It never joins or serializes CollectionItem,
 seller, acquisition, valuation, private-note, private-media, contributor-identity, reviewer-identity,

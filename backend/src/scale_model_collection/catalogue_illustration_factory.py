@@ -1009,9 +1009,10 @@ async def import_generated_candidate(
     provider: str,
     model: str,
     correction_instructions: Sequence[str] = (),
+    recovery_reason: str | None = None,
     apply: bool,
 ) -> CandidateImportResult:
-    """Record one bounded live generation attempt and queue only an automated-QA pass."""
+    """Record one bounded attempt, including explicit retry-exhaustion recovery."""
 
     job = await session.scalar(
         select(CatalogueIllustrationJob).where(
@@ -1064,8 +1065,28 @@ async def import_generated_candidate(
         )
         + 1
     )
-    if attempt_number > MAX_ATTEMPTS:
-        raise FactoryError("generation retry bound exhausted")
+    recovery_mode = attempt_number > MAX_ATTEMPTS
+    cleaned_recovery_reason = (recovery_reason or "").strip()
+    if recovery_mode:
+        if attempt_number > MAX_RECORDED_ATTEMPTS:
+            raise FactoryError("generation recovery history bound exhausted")
+        if not cleaned_recovery_reason:
+            raise FactoryError("retry-exhaustion recovery requires an explicit reason")
+        if len(cleaned_recovery_reason) > 1000:
+            raise FactoryError("retry-exhaustion recovery reason is too long")
+        prior_recommendations = list(
+            await session.scalars(
+                select(CatalogueIllustrationAttempt.qa_recommendation).where(
+                    CatalogueIllustrationAttempt.illustration_job_id == job.id
+                )
+            )
+        )
+        if len(prior_recommendations) < MAX_ATTEMPTS or any(
+            recommendation != "fail" for recommendation in prior_recommendations
+        ):
+            raise FactoryError("retry-exhaustion recovery requires only failed prior attempts")
+    elif recovery_reason is not None:
+        raise FactoryError("retry-exhaustion recovery is valid only after the normal bound")
     corrections = validate_correction_instructions(
         correction_instructions, attempt_number=attempt_number
     )
@@ -1083,6 +1104,12 @@ async def import_generated_candidate(
     qa_payload["verification_sources"] = [
         source.model_dump(mode="json") for source in dossier.verification_sources
     ]
+    if recovery_mode:
+        qa_payload["retry_exhaustion_recovery"] = {
+            "reason": cleaned_recovery_reason,
+            "normal_attempt_bound": MAX_ATTEMPTS,
+            "preserved_prior_attempts": attempt_number - 1,
+        }
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
     media_candidate = qa.recommendation == "pass"
     attempt_identity = (
@@ -1097,7 +1124,11 @@ async def import_generated_candidate(
             attempt_number=attempt_number,
             provider=provider[:100],
             model=model[:160],
-            template_version="COLLECTOR_CATALOGUE_ILLUSTRATION_V2",
+            template_version=(
+                "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_RECOVERY1"
+                if recovery_mode
+                else "COLLECTOR_CATALOGUE_ILLUSTRATION_V2"
+            ),
             candidate_storage_key=candidate_key,
             candidate_checksum=checksum,
             byte_size=byte_size,
@@ -1182,7 +1213,7 @@ async def import_generated_candidate(
         else:
             job.status = (
                 CatalogueIllustrationStatus.RETRY_QUEUED
-                if attempt_number < MAX_ATTEMPTS
+                if attempt_number < MAX_ATTEMPTS and not recovery_mode
                 else CatalogueIllustrationStatus.QA_FAILED
             )
         await session.flush()
@@ -2090,7 +2121,24 @@ def assistant_approval_blockers(
     blockers.extend(gate.reasons)
     if (dossier is not None and dossier.owner_review_required) or _owner_review_requested(job):
         blockers.append("explicit_owner_review_required")
-    if attempt_count > MAX_ATTEMPTS:
+    recovery = attempt.candidate_qa_json.get("retry_exhaustion_recovery")
+    explicit_recovery_is_audited = (
+        isinstance(recovery, dict)
+        and isinstance(recovery.get("reason"), str)
+        and bool(cast(str, recovery["reason"]).strip())
+        and recovery.get("normal_attempt_bound") == MAX_ATTEMPTS
+        and recovery.get("preserved_prior_attempts") == attempt_count - 1
+        and attempt.template_version == "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_RECOVERY1"
+    )
+    r4 = attempt.candidate_qa_json.get("r4")
+    r4_recovery_is_audited = (
+        attempt.template_version == R4_TEMPLATE_VERSION
+        and isinstance(r4, dict)
+        and isinstance(r4.get("supersedes_media_id"), str)
+        and bool(cast(str, r4["supersedes_media_id"]).strip())
+    )
+    recovery_is_audited = explicit_recovery_is_audited or r4_recovery_is_audited
+    if attempt_count > MAX_ATTEMPTS and not recovery_is_audited:
         blockers.append("bounded_retry_policy_exceeded")
     if attempt.qa_recommendation != "pass":
         blockers.append("candidate_qa_not_passed")

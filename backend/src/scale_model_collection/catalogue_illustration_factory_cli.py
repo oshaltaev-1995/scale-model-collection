@@ -136,6 +136,7 @@ def build_parser() -> argparse.ArgumentParser:
     candidate.add_argument("--provider", default="openai-built-in-imagegen")
     candidate.add_argument("--model", default="configured-built-in-model")
     candidate.add_argument("--correction", action="append", default=[])
+    candidate.add_argument("--recovery-reason")
     candidate.add_argument("--apply", action="store_true")
     replacement = commands.add_parser("record-r4-replacement")
     replacement.add_argument("prototype_key")
@@ -612,6 +613,7 @@ async def run(args: argparse.Namespace) -> int:
                     provider=args.provider,
                     model=args.model,
                     correction_instructions=args.correction,
+                    recovery_reason=args.recovery_reason,
                     apply=args.apply,
                 )
             _emit(asdict(result))

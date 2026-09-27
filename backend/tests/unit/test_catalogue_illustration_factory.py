@@ -301,6 +301,58 @@ def test_assistant_campaign_approval_accepts_only_fully_verified_high_confidence
     )
 
 
+def test_assistant_campaign_approval_accepts_audited_retry_exhaustion_recovery() -> None:
+    job, attempt = _delegated_review_fixture()
+    attempt.template_version = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_RECOVERY1"
+    attempt.candidate_qa_json["retry_exhaustion_recovery"] = {
+        "reason": "Research resolved the repeated body-topology failure.",
+        "normal_attempt_bound": 3,
+        "preserved_prior_attempts": 3,
+    }
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=1,
+        attempt_count=4,
+        confidence="high",
+    )
+
+    assert "bounded_retry_policy_exceeded" not in blockers
+
+
+def test_assistant_campaign_approval_rejects_unaudited_over_bound_attempt() -> None:
+    job, attempt = _delegated_review_fixture()
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=1,
+        attempt_count=4,
+        confidence="high",
+    )
+
+    assert "bounded_retry_policy_exceeded" in blockers
+
+
+def test_assistant_campaign_approval_accepts_reviewed_r4_over_bound_replacement() -> None:
+    job, attempt = _delegated_review_fixture()
+    attempt.template_version = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_R4"
+    r4 = attempt.candidate_qa_json["r4"]
+    assert isinstance(r4, dict)
+    r4["supersedes_media_id"] = "2f23cf4a-08ac-4f87-a834-6f19e167aa44"
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=1,
+        attempt_count=5,
+        confidence="high",
+    )
+
+    assert "bounded_retry_policy_exceeded" not in blockers
+
+
 @pytest.mark.parametrize(
     ("mutation", "expected"),
     [

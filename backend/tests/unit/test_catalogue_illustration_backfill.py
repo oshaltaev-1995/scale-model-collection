@@ -108,6 +108,20 @@ async def test_all_rejected_references_have_a_distinct_exhaustion_reason() -> No
 
 
 @pytest.mark.asyncio
+async def test_selected_generation_input_does_not_bypass_factual_research() -> None:
+    job = illustration_job()
+    job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+    references: list[object] = [
+        SimpleNamespace(selected=True, visual_qa_json={"recommendation": "pass"})
+    ]
+
+    await reconcile_reference_review_state(cast(AsyncSession, FakeSession(references)), job)
+
+    assert job.status == CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+    assert job.unresolved_reason == "prototype_research_required"
+
+
+@pytest.mark.asyncio
 async def test_generated_job_state_is_not_reopened_by_reference_reassessment() -> None:
     job = illustration_job()
     job.status = CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW

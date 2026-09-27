@@ -1,0 +1,172 @@
+{
+  "canary_version": "illustration-mvp-research-gate-v1",
+  "cases": [
+    {
+      "case": "common-well-documented",
+      "prototype_key": "vaz-2101",
+      "resolved_prototype": "ВАЗ-2101",
+      "generation_input_sources": [
+        "https://commons.wikimedia.org/wiki/File:Moscow_car_meet_2025-07-12_VAZ-2101_01.jpg"
+      ],
+      "dossier": {
+        "dossier_version": "prototype-research-v1",
+        "prototype_key": "vaz-2101",
+        "generation_input_views": ["front_left_three_quarter"],
+        "target_geometry_requirements": ["front", "left_side", "rear"],
+        "verified_geometry": ["front", "left_side", "rear"],
+        "verification_sources": [
+          {
+            "role": "visual_verification_only",
+            "url": "https://ru.wikipedia.org/wiki/%D0%92%D0%90%D0%97-2101",
+            "title": "ВАЗ-2101 overview",
+            "verified_characteristics": ["two round headlights", "sedan body", "rear lamp arrangement"]
+          }
+        ],
+        "facts": {
+          "body": "four-door sedan",
+          "front_lamps": "two round",
+          "grille": "narrow horizontal grille",
+          "rear_lamps": "horizontal rectangular clusters",
+          "canonical_view": "front-left three-quarter",
+          "identity_notes": "Base ВАЗ-2101, not ВАЗ-21011/21013",
+          "additional": {}
+        },
+        "variant_conflicts": [],
+        "research_complete": true,
+        "owner_review_required": false
+      },
+      "expected_generation_allowed": true,
+      "expected_owner_review": false
+    },
+    {
+      "case": "opposite-angle-input",
+      "prototype_key": "gaz-24-02",
+      "resolved_prototype": "ГАЗ-24-02 Волга",
+      "generation_input_sources": [
+        "https://commons.wikimedia.org/wiki/File:Wolga_(7907049306).jpg"
+      ],
+      "dossier": {
+        "dossier_version": "prototype-research-v1",
+        "prototype_key": "gaz-24-02",
+        "generation_input_views": ["rear_three_quarter"],
+        "target_geometry_requirements": ["front", "left_side", "roofline", "rear"],
+        "verified_geometry": ["front", "left_side", "roofline", "rear"],
+        "verification_sources": [
+          {
+            "role": "visual_verification_only",
+            "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%90%D0%97-24-02_%C2%AB%D0%92%D0%BE%D0%BB%D0%B3%D0%B0%C2%BB",
+            "title": "ГАЗ-24-02 overview",
+            "verified_characteristics": ["front fascia", "station-wagon roofline", "vertical rear lamps"]
+          }
+        ],
+        "facts": {
+          "body": "station wagon",
+          "front_lamps": "two round",
+          "grille": "early horizontal grille",
+          "rear_lamps": "vertical",
+          "roofline": "long wagon roof",
+          "canonical_view": "front-left three-quarter",
+          "identity_notes": "ГАЗ-24-02 wagon, not ГАЗ-24 sedan",
+          "additional": {}
+        },
+        "variant_conflicts": [],
+        "research_complete": true,
+        "owner_review_required": false
+      },
+      "expected_generation_allowed": true,
+      "expected_owner_review": false
+    },
+    {
+      "case": "rare-soviet-magazine-assisted",
+      "prototype_key": "raf-977",
+      "resolved_prototype": "РАФ-977 family fallback",
+      "generation_input_sources": [
+        "https://commons.wikimedia.org/wiki/File:Chernogolovka_Military-Technical_Museum_2013.01.06_15.jpg"
+      ],
+      "dossier": {
+        "dossier_version": "prototype-research-v1",
+        "prototype_key": "raf-977",
+        "generation_input_views": ["front_three_quarter"],
+        "target_geometry_requirements": ["front", "left_side", "rear", "roofline"],
+        "verified_geometry": ["front", "left_side", "rear", "roofline"],
+        "verification_sources": [
+          {
+            "role": "visual_verification_only",
+            "url": "https://ru.wikipedia.org/wiki/%D0%A0%D0%90%D0%A4-977",
+            "title": "РАФ-977 variant overview",
+            "verified_characteristics": ["microbus body", "front fascia", "variant distinctions"]
+          },
+          {
+            "role": "visual_verification_only",
+            "url": "https://nostalgin-ru.blogspot.com/2010/11/47-977.html",
+            "title": "Автолегенды СССР №47 — РАФ-977ДМ",
+            "verified_characteristics": ["side glazing", "rear treatment", "roofline"],
+            "notes": "Magazine imagery is consultation-only and is not a generation input or product asset."
+          }
+        ],
+        "facts": {
+          "body": "microbus",
+          "front_lamps": "two round",
+          "grille": "narrow central opening",
+          "rear_lamps": "small vertical clusters",
+          "roofline": "high rounded roof",
+          "canonical_view": "front-left three-quarter",
+          "identity_notes": "Vehicle-family fallback; do not claim an exact Д/ДМ modification",
+          "additional": {}
+        },
+        "variant_conflicts": [
+          {
+            "description": "Д, ДМ and other РАФ-977 derivatives differ in detail",
+            "status": "resolved",
+            "resolution": "Keep vehicle_family granularity and omit modification-specific claims."
+          }
+        ],
+        "research_complete": true,
+        "owner_review_required": false
+      },
+      "expected_generation_allowed": true,
+      "expected_owner_review": false
+    },
+    {
+      "case": "facelift-conflict",
+      "prototype_key": "vaz-2103",
+      "resolved_prototype": "ВАЗ-2103",
+      "generation_input_sources": [
+        "https://commons.wikimedia.org/wiki/File:Lada_VAZ-2103_in_Chemnitz_am_14.01.2023.jpg"
+      ],
+      "dossier": {
+        "dossier_version": "prototype-research-v1",
+        "prototype_key": "vaz-2103",
+        "generation_input_views": ["side_front_three_quarter"],
+        "target_geometry_requirements": ["front", "left_side", "rear"],
+        "verified_geometry": ["front", "left_side", "rear"],
+        "verification_sources": [
+          {
+            "role": "visual_verification_only",
+            "url": "https://www.kolesa.ru/article/chetyre-glaza-vaza-istoriya-razrabotki-vaz-2103",
+            "title": "Четыре глаза ВАЗа: история разработки ВАЗ-2103",
+            "verified_characteristics": ["four-headlamp front", "front-panel geometry", "period detail"]
+          }
+        ],
+        "facts": {
+          "body": "four-door sedan",
+          "front_lamps": "four round",
+          "grille": "full-width chrome grille",
+          "canonical_view": "front-left three-quarter",
+          "identity_notes": "Intended year/trim still needs resolution against restored examples",
+          "additional": {}
+        },
+        "variant_conflicts": [
+          {
+            "description": "Available references may mix production-year trim and restored non-original details",
+            "status": "unresolved"
+          }
+        ],
+        "research_complete": false,
+        "owner_review_required": true
+      },
+      "expected_generation_allowed": false,
+      "expected_owner_review": true
+    }
+  ]
+}

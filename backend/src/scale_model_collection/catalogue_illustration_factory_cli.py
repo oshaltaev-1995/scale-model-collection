@@ -28,10 +28,17 @@ from scale_model_collection.catalogue_illustration_factory import (
     load_factory,
     metrics,
     reconcile_processing_states,
+    record_research_dossier,
+    remaining_workload,
     sanitized_closed_evidence,
 )
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
+from scale_model_collection.catalogue_illustration_research import (
+    IllustrationSourceRole,
+    PrototypeResearchDossier,
+    dossier_from_search_plan,
+)
 from scale_model_collection.catalogue_illustration_revision import (
     DeepReferenceClient,
     ReferenceVisualSemanticInput,
@@ -114,6 +121,11 @@ def build_parser() -> argparse.ArgumentParser:
     replacement.add_argument("--model", default="configured-built-in-model")
     replacement.add_argument("--apply", action="store_true")
     commands.add_parser("metrics")
+    commands.add_parser("workload")
+    research = commands.add_parser("record-research")
+    research.add_argument("prototype_key")
+    research.add_argument("dossier_json", type=Path)
+    research.add_argument("--apply", action="store_true")
     exported = commands.add_parser("export-evidence")
     exported.add_argument("--output", type=Path)
     bundle = commands.add_parser("review-bundle")
@@ -190,6 +202,7 @@ async def _review_bundle(session: object) -> dict[str, object]:
     for job_id, page, creator, licence, licence_url, selected, qa in references:
         refs_by_job.setdefault(job_id, []).append(
             {
+                "source_role": IllustrationSourceRole.GENERATION_INPUT,
                 "source_page": page,
                 "creator": creator,
                 "licence": licence,
@@ -224,6 +237,12 @@ async def _review_bundle(session: object) -> dict[str, object]:
                 "status": row.status,
                 "catalogue_items": plans_by_job.get(row.id, []),
                 "references": refs_by_job.get(row.id, []),
+                "verification_sources": (
+                    [source.model_dump(mode="json") for source in dossier.verification_sources]
+                    if (dossier := dossier_from_search_plan(row.search_plan_json))
+                    else []
+                ),
+                "prototype_facts": dossier.facts.model_dump(mode="json") if dossier else None,
                 "attempts": attempts_by_job.get(row.id, []),
                 "generation_packet": row.generation_packet_json,
                 "warnings": row.discovery_diagnostics_json.get("warnings", []),
@@ -263,6 +282,23 @@ async def run(args: argparse.Namespace) -> int:
         if args.command == "metrics":
             async with database.sessions() as session:
                 _emit(await metrics(session))
+            return 0
+        if args.command == "workload":
+            async with database.sessions() as session:
+                _emit(await remaining_workload(session))
+            return 0
+        if args.command == "record-research":
+            dossier = PrototypeResearchDossier.model_validate_json(
+                args.dossier_json.read_text(encoding="utf-8")
+            )
+            async with database.sessions.begin() as session:
+                research_result = await record_research_dossier(
+                    session,
+                    prototype_key=args.prototype_key,
+                    dossier=dossier,
+                    apply=args.apply,
+                )
+            _emit(asdict(research_result))
             return 0
         if args.command == "discover":
             requested = set(args.job)

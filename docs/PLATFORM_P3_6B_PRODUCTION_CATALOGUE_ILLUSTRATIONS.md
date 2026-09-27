@@ -8,6 +8,86 @@ start P3.7. The implementation, production run, two owner moderation passes, pub
 reconciliation, and closure verification are complete. P3.6B is **CLOSED**; P3.7 is the next
 execution package. Automatic approval remains forbidden.
 
+## Post-closure MVP research-gate reconciliation
+
+The 2026-09-27 MVP reconciliation keeps P3.6B closed and preserves all 177 approved illustrations.
+It corrects the remaining operator workflow before black-box testing; it is not a regeneration
+campaign and it does not change publication or frontend behavior.
+
+The factory now distinguishes three source roles:
+
+- `generation_input` is a checksum-bound image that passed the existing image-level QA and the
+  Public Domain / CC0 / CC BY allowlist. Only this role may be supplied to image generation or
+  conditioning.
+- `visual_verification_only` is lightweight page metadata—URL, title, verified characteristics,
+  and bounded notes—used to establish real vehicle geometry. It may include ordinary public
+  museum, manufacturer, archive, magazine, auction, forum, classified, or historical-photo pages.
+  It is not downloaded into an application archive, published, or passed to img2img, ControlNet,
+  IP-adapter, or an equivalent conditioning path unless it separately qualifies as a
+  `generation_input`.
+- `publishable_asset` is the platform's own generated illustration after P3.6 processing and human
+  approval. A research reference is never promoted into this role.
+
+A visual reference does **not** need a redistributable licence merely to be consulted for factual
+vehicle verification. Licence restrictions determine what can be used as generative input or
+published, not what an operator may consult to learn the factual shape of a vehicle. In
+particular, `Автолегенды СССР` pages may be recorded as `visual_verification_only`; scans and
+photographs are not product assets and are not generation inputs without a separate compatible
+licence.
+
+Every new generation cycle now requires a small `prototype-research-v1` dossier in the existing
+job search metadata. It records target view, geometry needed for that view, geometry actually
+verified, compact prototype facts, verification-only URLs, and resolved/unresolved variant
+conflicts. There is no universal source-count quota. A common vehicle can pass with little research;
+an obscure or disputed modification needs more. A permissible rear three-quarter input can support
+a front three-quarter illustration only when separate verification establishes the needed front
+and side geometry. Missing geometry, unresolved facelift/body/version conflict, uncertain identity,
+or an explicit owner-review flag keeps the job in `reference_review_required`. Missing visual
+information always triggers more research or review, never invention.
+
+The executable sequence is now:
+
+```text
+CatalogueItem
+  -> conservative prototype resolution and reuse planning
+  -> existing approved-illustration reuse check
+  -> licence-qualified generation-input discovery/QA
+  -> factual verification and variant reconciliation
+  -> prototype-research dossier gate
+  -> generation (maximum three attempts)
+  -> technical plus factual vehicle QA
+  -> evidence-directed correction or human escalation
+  -> owner review
+  -> P3.6 publication
+```
+
+`smc-illustration-factory record-research` records or previews the dossier and derives the gate;
+`smc-illustration-factory workload` reports remaining work by reusable visual prototype rather than
+assuming one image per Catalogue release. Verification-only sources never enter the legacy
+`CatalogueIllustrationReference` table, whose rows remain generation-input evidence with strict
+licence, checksum, and visual-QA requirements. This JSON-metadata extension therefore needs no
+schema migration and remains compatible with the closed published corpus.
+
+The source-controlled difficult canary is
+`reference/catalogue/illustration-mvp-canary-v1.json`. It proves four paths without generating or
+publishing new media: a common ВАЗ-2101 passes; a rear/opposite-angle ГАЗ-24-02 input passes only
+after front/side geometry is independently verified; a rare РАФ-977 family case uses an
+`Автолегенды СССР` page only for factual verification; and a ВАЗ-2103 year/restoration conflict is
+blocked for owner review. Correction text remains bounded to verified differences, and the existing
+one-initial-plus-two-corrections ceiling remains unchanged.
+
+The read-only manual-catalogue reassessment at this reconciliation found 990 active CatalogueItems,
+252 already covered, and 738 uncovered. Of the uncovered set, 199 still require identity review and
+539 map to 444 reusable visual prototypes, so grouping already avoids 95 release-specific images.
+No additional item was silently attached to a published illustration; zero advisory
+normalized-identity matches were safe to apply without variant review. The 444 unresolved targets
+therefore remain the upper bound for new illustrations, not 738. Eight targets already have an
+adequate selected generation input but still need the new factual research gate; 436 lack an
+acceptable generation input. No target is declared generation-ready until a dossier is recorded.
+
+The catalogue image product contract is unchanged: a user's personal photo is first, an approved
+prototype illustration is the second-choice fallback, and the branded empty state is last.
+
 > A generated Catalogue illustration represents the real vehicle prototype or an explicitly
 > labelled base/family fallback. It is not a photograph of a specific scale model release and must
 > never be presented as one.

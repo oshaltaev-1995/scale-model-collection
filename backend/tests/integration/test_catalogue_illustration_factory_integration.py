@@ -21,10 +21,12 @@ from scale_model_collection.catalogue_illustration_factory import (
     load_factory,
     metrics,
     reconcile_processing_states,
+    record_research_dossier,
     sync_illustration_moderation,
 )
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
+from scale_model_collection.catalogue_illustration_research import PrototypeResearchDossier
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
@@ -476,6 +478,29 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
                 selection_reason="Deterministic integration fixture",
             )
         )
+        await session.flush()
+        research = await record_research_dossier(
+            session,
+            prototype_key="vaz-2101",
+            dossier=PrototypeResearchDossier.model_validate(
+                {
+                    "prototype_key": "vaz-2101",
+                    "generation_input_views": ["front_left_three_quarter"],
+                    "target_geometry_requirements": ["front", "left_side"],
+                    "verified_geometry": ["front", "left_side"],
+                    "verification_sources": [],
+                    "facts": {
+                        "body": "sedan",
+                        "canonical_view": "front-left three-quarter",
+                        "identity_notes": "Exact VAZ-2101 fixture identity",
+                    },
+                    "variant_conflicts": [],
+                    "research_complete": True,
+                }
+            ),
+            apply=True,
+        )
+        assert research.generation_allowed is True
     candidate = tmp_path / "candidate.png"
     image = Image.new("RGB", (1024, 768), "ivory")
     ImageDraw.Draw(image).rectangle((120, 120, 904, 648), fill="navy")

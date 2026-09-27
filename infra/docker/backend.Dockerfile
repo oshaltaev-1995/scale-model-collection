@@ -15,6 +15,7 @@ COPY backend/ .
 COPY reference/catalogue/saratov-curated-v1.json /reference/catalogue/saratov-curated-v1.json
 COPY reference/catalogue/illustration-poc-v1.json /reference/catalogue/illustration-poc-v1.json
 COPY reference/catalogue/illustration-factory-v1.json /reference/catalogue/illustration-factory-v1.json
+COPY reference/catalogue/illustration-mvp-canary-v1.json /reference/catalogue/illustration-mvp-canary-v1.json
 COPY reference/catalogue/illustration-production-evidence-v1.json /reference/catalogue/illustration-production-evidence-v1.json
 RUN uv sync --locked
 

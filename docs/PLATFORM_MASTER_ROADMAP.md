@@ -566,6 +566,12 @@ identity/reference/QA/rejected backlogs are deferred coverage opportunities; no 
 Catalogue facts were repurposed. P3.7 is next but was not started by this closure. See
 `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
 
+A post-closure MVP workflow reconciliation now distinguishes licensed generation inputs from
+ordinary visual-verification-only research, requires a completed geometry/variant dossier before
+any new attempt, and reports remaining work by reusable prototype rather than Catalogue release.
+The approved corpus and personal-photo → approved-illustration → branded-empty-state product
+contract remain unchanged; no bulk generation was started.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

@@ -434,8 +434,11 @@ not a collector-selectable upload declaration. Publication still means P3.6 `app
 `CatalogueIllustrationJob` is one curated, reusable real-vehicle visual target, not canonical
 Catalogue product identity. `CatalogueIllustrationItemPlan` maps distinct active CatalogueItems to
 that target or records identity review as an explicit non-target. Reuse never merges CatalogueItems
-or promotes a base/family fallback to exact. `CatalogueIllustrationReference` retains the lawful
-source/licence/attribution/checksum and visual-QA record without retaining third-party bytes.
+or promotes a base/family fallback to exact. `CatalogueIllustrationReference` retains only a
+licence-qualified `generation_input` source/licence/attribution/checksum and visual-QA record
+without retaining third-party bytes. Ordinary `visual_verification_only` pages are lightweight
+URL/title/factual-note metadata in the job's bounded prototype-research dossier; they cannot become
+generation inputs or published assets by accident.
 `CatalogueIllustrationAttempt` retains at most three provider/template/correction/candidate-QA
 attempts and links only the selected candidate to P3.6 moderation.
 
@@ -447,6 +450,11 @@ not deleted, rejected, or presented as a current owner decision.
 An approved explicit primary Catalogue image outranks an approved reusable illustration fallback.
 Private Item media always remains a separate physical-specimen record and is never copied into this
 graph. See `PLATFORM_P3_6B_PRODUCTION_CATALOGUE_ILLUSTRATIONS.md`.
+
+New illustration attempts require a completed factual research dossier in addition to a selected
+generation input. The dossier adaptively records the geometry needed for the target view, verified
+geometry, compact vehicle facts, and any variant conflicts. Missing geometry or unresolved
+body/facelift/year identity remains review work; it is never inferred merely to permit generation.
 
 ## 6.8 Catalogue fact provenance (Platform P3.7)
 

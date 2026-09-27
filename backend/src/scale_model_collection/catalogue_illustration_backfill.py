@@ -23,6 +23,10 @@ from scale_model_collection.catalogue_illustration_poc import (
     VehicleSpec,
     download_reference,
 )
+from scale_model_collection.catalogue_illustration_research import (
+    dossier_from_search_plan,
+    evaluate_generation_gate,
+)
 from scale_model_collection.catalogue_illustration_revision import (
     MAX_DEEP_CANDIDATES,
     DeepReferenceClient,
@@ -521,12 +525,24 @@ async def reconcile_reference_review_state(
         cast(dict[str, object], row.visual_qa_json or {}).get("recommendation")
         for row in references
     ]
-    if any(
+    selected_passes = sum(
         row.selected and outcome == "pass"
         for row, outcome in zip(references, outcomes, strict=True)
-    ):
-        job.status = CatalogueIllustrationStatus.GENERATION_READY
-        job.unresolved_reason = None
+    )
+    if selected_passes:
+        gate = evaluate_generation_gate(
+            prototype_key=job.prototype_key,
+            identity_confidence=job.identity_confidence,
+            dossier=dossier_from_search_plan(job.search_plan_json),
+            selected_generation_inputs=selected_passes,
+            generation_packet_ready=job.generation_packet_json is not None,
+        )
+        if gate.allowed:
+            job.status = CatalogueIllustrationStatus.GENERATION_READY
+            job.unresolved_reason = None
+        else:
+            job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+            job.unresolved_reason = gate.reasons[0]
     elif any(outcome in {None, "review"} for outcome in outcomes):
         job.status = CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
         job.unresolved_reason = "semantic_reference_assessment_required"

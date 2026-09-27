@@ -33,6 +33,14 @@ from scale_model_collection.catalogue_illustration_r4 import (
     r4_generation_packet,
     r4_qa_payload,
 )
+from scale_model_collection.catalogue_illustration_research import (
+    RESEARCH_DOSSIER_KEY,
+    GenerationGateResult,
+    IllustrationSourceRole,
+    PrototypeResearchDossier,
+    dossier_from_search_plan,
+    evaluate_generation_gate,
+)
 from scale_model_collection.catalogue_illustration_resolution import (
     PrototypeResolution,
     resolve_source_title,
@@ -66,6 +74,16 @@ MAX_RECORDED_ATTEMPTS = 99
 ALLOWED_REFERENCE_LICENCES = frozenset({"public-domain", "cc0", "cc-by"})
 ALLOWED_REFERENCE_HOSTS = frozenset(
     {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
+)
+GENERIC_CORRECTION_REQUESTS = frozenset(
+    {
+        "make the car more accurate",
+        "make it more accurate",
+        "improve accuracy",
+        "fix the car",
+        "сделай машину точнее",
+        "исправь машину",
+    }
 )
 
 
@@ -187,6 +205,18 @@ class ReplacementImportResult:
 class ReconcileResult:
     inspected: int
     changed: int
+    dry_run: bool
+
+
+@dataclass(frozen=True)
+class ResearchRecordResult:
+    prototype_key: str
+    generation_allowed: bool
+    reasons: tuple[str, ...]
+    missing_geometry: tuple[str, ...]
+    generation_inputs: int
+    verification_sources: int
+    status: str
     dry_run: bool
 
 
@@ -613,12 +643,36 @@ async def build_plan(
                 )[1]
                 row.identity_confidence = confidence
                 row.target_granularity = granularity
-                row.search_plan_json = search_plan
+                existing_research = row.search_plan_json.get(RESEARCH_DOSSIER_KEY)
+                row.search_plan_json = {
+                    **search_plan,
+                    **(
+                        {RESEARCH_DOSSIER_KEY: existing_research}
+                        if isinstance(existing_research, dict)
+                        else {}
+                    ),
+                }
                 if target is not None:
                     row.discovery_diagnostics_json = diagnostics
-                    row.generation_packet_json = packet
+                    existing_packet = row.generation_packet_json or {}
+                    row.generation_packet_json = {
+                        **cast(dict[str, object], packet),
+                        **(
+                            {"source_roles": existing_packet["source_roles"]}
+                            if "source_roles" in existing_packet
+                            else {}
+                        ),
+                        **(
+                            {"prototype_research": existing_packet["prototype_research"]}
+                            if "prototype_research" in existing_packet
+                            else {}
+                        ),
+                    }
                     row.selected_attempt_number = selected
-                    row.status = status
+                    if not isinstance(existing_research, dict) or row.status == (
+                        CatalogueIllustrationStatus.SUPERSEDED
+                    ):
+                        row.status = status
                 elif row.status in {
                     CatalogueIllustrationStatus.PLANNED,
                     CatalogueIllustrationStatus.SUPERSEDED,
@@ -754,6 +808,120 @@ def _candidate_metadata(path: Path) -> tuple[bytes, int, int, int, str]:
     return hashlib.sha256(body).digest(), len(body), width, height, "image/png"
 
 
+def validate_correction_instructions(
+    instructions: Sequence[str], *, attempt_number: int
+) -> list[str]:
+    """Require retries to state bounded, evidence-directed differences."""
+
+    cleaned = [" ".join(value.split()) for value in instructions]
+    if len(cleaned) > 5 or any(not value or len(value) > 500 for value in cleaned):
+        raise FactoryError("correction instructions must be nonblank and bounded")
+    if attempt_number > 1 and not cleaned:
+        raise FactoryError("a retry requires evidence-directed correction instructions")
+    if any(value.casefold().rstrip(".! ") in GENERIC_CORRECTION_REQUESTS for value in cleaned):
+        raise FactoryError("generic correction instructions are not sufficient factual evidence")
+    return cleaned
+
+
+async def _selected_generation_input_count(session: AsyncSession, job_id: UUID) -> int:
+    """Count only licence-qualified, visually passed references selected for conditioning."""
+
+    rows = list(
+        await session.scalars(
+            select(CatalogueIllustrationReference).where(
+                CatalogueIllustrationReference.illustration_job_id == job_id,
+                CatalogueIllustrationReference.selected.is_(True),
+            )
+        )
+    )
+    return sum(
+        row.licence_identifier in ALLOWED_REFERENCE_LICENCES
+        and cast(dict[str, object], row.visual_qa_json or {}).get("recommendation") == "pass"
+        for row in rows
+    )
+
+
+async def record_research_dossier(
+    session: AsyncSession,
+    *,
+    prototype_key: str,
+    dossier: PrototypeResearchDossier,
+    apply: bool,
+) -> ResearchRecordResult:
+    """Record factual research and derive the generation gate without fetching source bytes."""
+
+    job = await session.scalar(
+        select(CatalogueIllustrationJob).where(
+            CatalogueIllustrationJob.prototype_key == prototype_key
+        )
+    )
+    if job is None:
+        raise FactoryError("unknown prototype key")
+    if dossier.prototype_key != prototype_key:
+        raise FactoryError("research dossier does not match the prototype target")
+    if job.status in {
+        CatalogueIllustrationStatus.PUBLISHED,
+        CatalogueIllustrationStatus.REJECTED,
+        CatalogueIllustrationStatus.SUPERSEDED,
+        CatalogueIllustrationStatus.GENERATED,
+        CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+    }:
+        raise FactoryError("reviewed or generated illustration evidence is immutable")
+    generation_inputs = await _selected_generation_input_count(session, job.id)
+    gate = evaluate_generation_gate(
+        prototype_key=job.prototype_key,
+        identity_confidence=job.identity_confidence,
+        dossier=dossier,
+        selected_generation_inputs=generation_inputs,
+        generation_packet_ready=job.generation_packet_json is not None,
+    )
+    next_status = (
+        CatalogueIllustrationStatus.GENERATION_READY
+        if gate.allowed
+        else CatalogueIllustrationStatus.REFERENCE_REVIEW_REQUIRED
+    )
+    if apply:
+        job.search_plan_json = {
+            **job.search_plan_json,
+            "prototype_research_v1": dossier.model_dump(mode="json"),
+        }
+        if job.generation_packet_json is not None:
+            job.generation_packet_json = {
+                **job.generation_packet_json,
+                "source_roles": {
+                    "generation_inputs": IllustrationSourceRole.GENERATION_INPUT,
+                    "verification_sources": IllustrationSourceRole.VISUAL_VERIFICATION_ONLY,
+                    "output": IllustrationSourceRole.PUBLISHABLE_ASSET,
+                },
+                "prototype_research": dossier.model_dump(mode="json"),
+            }
+        job.status = next_status
+        job.unresolved_reason = None if gate.allowed else gate.reasons[0]
+        await session.flush()
+    return ResearchRecordResult(
+        prototype_key=prototype_key,
+        generation_allowed=gate.allowed,
+        reasons=tuple(gate.reasons),
+        missing_geometry=tuple(gate.missing_geometry),
+        generation_inputs=generation_inputs,
+        verification_sources=len(dossier.verification_sources),
+        status=next_status,
+        dry_run=not apply,
+    )
+
+
+async def generation_gate_for_job(
+    session: AsyncSession, job: CatalogueIllustrationJob
+) -> GenerationGateResult:
+    return evaluate_generation_gate(
+        prototype_key=job.prototype_key,
+        identity_confidence=job.identity_confidence,
+        dossier=dossier_from_search_plan(job.search_plan_json),
+        selected_generation_inputs=await _selected_generation_input_count(session, job.id),
+        generation_packet_ready=job.generation_packet_json is not None,
+    )
+
+
 def _is_horizontal_raster_mirror(candidate_path: Path, source_body: bytes) -> bool:
     """Reject the prohibited pixel-mirror shortcut regardless of PNG encoding metadata."""
 
@@ -812,13 +980,10 @@ async def import_generated_candidate(
         CatalogueIllustrationStatus.QA_FAILED,
     }:
         raise FactoryError("job is not ready for a generation attempt")
-    selected_reference = await session.scalar(
-        select(CatalogueIllustrationReference.id).where(
-            CatalogueIllustrationReference.illustration_job_id == job.id,
-            CatalogueIllustrationReference.selected.is_(True),
-        )
-    )
-    if selected_reference is None or job.generation_packet_json is None:
+    gate = await generation_gate_for_job(session, job)
+    if not gate.allowed:
+        raise FactoryError("generation research gate failed: " + ", ".join(gate.reasons))
+    if job.generation_packet_json is None:
         raise FactoryError("generation requires a selected, assessed reference and V2 packet")
     qa = evaluate_candidate(
         vehicle_key=prototype_key,
@@ -838,6 +1003,16 @@ async def import_generated_candidate(
     )
     if attempt_number > MAX_ATTEMPTS:
         raise FactoryError("generation retry bound exhausted")
+    corrections = validate_correction_instructions(
+        correction_instructions, attempt_number=attempt_number
+    )
+    dossier = dossier_from_search_plan(job.search_plan_json)
+    if dossier is None:  # Kept explicit even though the gate above already fails closed.
+        raise FactoryError("generation requires a factual prototype-research dossier")
+    qa_payload = qa.model_dump(mode="json")
+    qa_payload["verified_prototype_facts"] = dossier.facts.model_dump(mode="json")
+    qa_payload["target_geometry_requirements"] = dossier.target_geometry_requirements
+    qa_payload["verified_geometry"] = dossier.verified_geometry
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
     media_candidate = qa.recommendation == "pass"
     media_id = deterministic_id("media", prototype_key) if media_candidate else None
@@ -856,8 +1031,8 @@ async def import_generated_candidate(
             width=width,
             height=height,
             mime_type=mime_type,
-            correction_instructions_json=list(correction_instructions),
-            candidate_qa_json=qa.model_dump(mode="json"),
+            correction_instructions_json=corrections,
+            candidate_qa_json=qa_payload,
             qa_recommendation=qa.recommendation,
             catalogue_media_id=None,
         )
@@ -1660,4 +1835,127 @@ async def metrics(session: AsyncSession) -> dict[str, object]:
             else None
         ),
         "human_seconds_per_approved_asset": None,
+    }
+
+
+async def remaining_workload(session: AsyncSession) -> dict[str, object]:
+    """Report illustration work by reusable prototype, never by release count alone."""
+
+    total_items = int(
+        await session.scalar(
+            select(func.count())
+            .select_from(CatalogueItem)
+            .where(CatalogueItem.merged_into_id.is_(None))
+        )
+        or 0
+    )
+    plans = list(await session.scalars(select(CatalogueIllustrationItemPlan)))
+    jobs = list(
+        await session.scalars(
+            select(CatalogueIllustrationJob).where(
+                CatalogueIllustrationJob.status != CatalogueIllustrationStatus.SUPERSEDED
+            )
+        )
+    )
+    references = list(await session.scalars(select(CatalogueIllustrationReference)))
+    job_by_id = {job.id: job for job in jobs}
+    refs_by_job: dict[UUID, list[CatalogueIllustrationReference]] = {}
+    for reference in references:
+        refs_by_job.setdefault(reference.illustration_job_id, []).append(reference)
+
+    covered_items = sum(
+        plan.planning_status == CatalogueIllustrationPlanningStatus.COVERED for plan in plans
+    )
+    uncovered_plans = [
+        plan
+        for plan in plans
+        if plan.planning_status != CatalogueIllustrationPlanningStatus.COVERED
+    ]
+    unresolved_items = sum(
+        plan.planning_status == CatalogueIllustrationPlanningStatus.IDENTITY_REVIEW_REQUIRED
+        for plan in uncovered_plans
+    )
+    targeted_plans = [plan for plan in uncovered_plans if plan.illustration_job_id in job_by_id]
+    target_ids = {cast(UUID, plan.illustration_job_id) for plan in targeted_plans}
+    published_target_ids = {
+        job.id for job in jobs if job.status == CatalogueIllustrationStatus.PUBLISHED
+    }
+    direct_reuse_target_ids = target_ids & published_target_ids
+    direct_reuse_items = sum(
+        plan.illustration_job_id in direct_reuse_target_ids for plan in targeted_plans
+    )
+
+    # A normalized identity match is an advisory reuse candidate, not an automatic merge.
+    # Body/facelift/version conflicts still require explicit resolution before reassignment.
+    published_by_identity: dict[str, set[UUID]] = {}
+    for job in jobs:
+        if job.status == CatalogueIllustrationStatus.PUBLISHED:
+            published_by_identity.setdefault(job.normalized_identity, set()).add(job.id)
+    advisory_reuse_target_ids = {
+        job_id
+        for job_id in target_ids - direct_reuse_target_ids
+        if job_by_id[job_id].normalized_identity in published_by_identity
+    }
+    advisory_reuse_items = sum(
+        plan.illustration_job_id in advisory_reuse_target_ids for plan in targeted_plans
+    )
+
+    new_target_ids = target_ids - direct_reuse_target_ids - advisory_reuse_target_ids
+    adequate_generation_input_ids: set[UUID] = set()
+    verification_needed_ids: set[UUID] = set()
+    generation_ready_ids: set[UUID] = set()
+    no_generation_input_ids: set[UUID] = set()
+    unresolved_geometry_ids: set[UUID] = set()
+    variant_conflict_ids: set[UUID] = set()
+    for job_id in new_target_ids:
+        job = job_by_id[job_id]
+        selected_inputs = sum(
+            row.selected
+            and row.licence_identifier in ALLOWED_REFERENCE_LICENCES
+            and cast(dict[str, object], row.visual_qa_json or {}).get("recommendation") == "pass"
+            for row in refs_by_job.get(job_id, [])
+        )
+        if selected_inputs:
+            adequate_generation_input_ids.add(job_id)
+        else:
+            no_generation_input_ids.add(job_id)
+        gate = evaluate_generation_gate(
+            prototype_key=job.prototype_key,
+            identity_confidence=job.identity_confidence,
+            dossier=dossier_from_search_plan(job.search_plan_json),
+            selected_generation_inputs=selected_inputs,
+            generation_packet_ready=job.generation_packet_json is not None,
+        )
+        if gate.allowed:
+            generation_ready_ids.add(job_id)
+        elif selected_inputs:
+            verification_needed_ids.add(job_id)
+        if "target_geometry_unresolved" in gate.reasons:
+            unresolved_geometry_ids.add(job_id)
+        if "variant_conflict_unresolved" in gate.reasons:
+            variant_conflict_ids.add(job_id)
+
+    grouped_release_savings = max(0, len(targeted_plans) - len(target_ids))
+    return {
+        "catalogue_items_total": total_items,
+        "items_covered_by_approved_prototype_illustration": covered_items,
+        "catalogue_items_uncovered": total_items - covered_items,
+        "uncovered_identity_review_items": unresolved_items,
+        "uncovered_items_with_resolved_prototype": len(targeted_plans),
+        "unique_visually_relevant_prototypes_uncovered": len(target_ids),
+        "items_reusing_a_shared_uncovered_prototype": grouped_release_savings,
+        "items_can_reuse_existing_approved_illustration": direct_reuse_items,
+        "items_advisory_reuse_after_identity_normalization": advisory_reuse_items,
+        "advisory_reuse_prototypes_require_variant_review": len(advisory_reuse_target_ids),
+        "prototypes_truly_requiring_new_illustration": len(new_target_ids),
+        "prototypes_with_adequate_generation_input": len(adequate_generation_input_ids),
+        "prototypes_generation_ready_after_research_gate": len(generation_ready_ids),
+        "prototypes_mainly_needing_visual_verification": len(verification_needed_ids),
+        "prototypes_with_unresolved_target_geometry": len(unresolved_geometry_ids),
+        "prototypes_with_unresolved_variant_conflicts": len(variant_conflict_ids),
+        "prototypes_without_acceptable_generation_input": len(no_generation_input_ids),
+        "policy_note": (
+            "Counts are grouped by prototype target. Advisory normalized-identity matches are "
+            "never applied automatically; body, facelift, and version compatibility require review."
+        ),
     }

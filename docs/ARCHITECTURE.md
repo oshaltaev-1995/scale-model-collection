@@ -263,6 +263,14 @@ worker; processing-state reconciliation makes deployment interruption recoverabl
 parallel publication system, broad Prototype graph, private-photo promotion, or live-network CI is
 introduced.
 
+The post-closure MVP research gate keeps licence-qualified generation images in
+`CatalogueIllustrationReference` and stores only bounded URL/title/factual-note metadata for
+ordinary visual-verification pages in `CatalogueIllustrationJob.search_plan_json`. Generation is
+allowed only when a selected generation input has passed reference QA and the factual dossier covers
+the target-view geometry with no unresolved variant conflict. This deliberately supports a licensed
+opposite-angle input plus separate verification references without copying those ordinary web
+images into storage or conditioning.
+
 Normal projections continue to query P3.6 only. A direct approved primary wins; otherwise one
 published illustration job may provide a labelled exact/base/family fallback to several distinct
 CatalogueItems. Reviewer approval/rejection remains the only publication decision, and P3.5 merge

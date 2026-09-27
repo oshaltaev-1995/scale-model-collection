@@ -9,6 +9,7 @@ from scale_model_collection.catalogue_illustration_factory import (
     clean_credit,
     load_factory,
     resolve_target,
+    validate_correction_instructions,
     validate_reference_licence,
     validate_reference_url,
 )
@@ -160,3 +161,21 @@ def test_source_aware_resolution_does_not_use_article_or_miniature_manufacturer(
 
     assert result.prototype_key is None
     assert result.unresolved_reason == "ambiguous_chassis_or_body_designation"
+
+
+def test_retry_requires_targeted_evidence_directed_correction() -> None:
+    with pytest.raises(FactoryError, match="requires evidence-directed"):
+        validate_correction_instructions([], attempt_number=2)
+    with pytest.raises(FactoryError, match="generic correction"):
+        validate_correction_instructions(["Make the car more accurate."], attempt_number=2)
+
+    assert validate_correction_instructions(
+        [
+            "The verified prototype has four round headlights and the earlier horizontal grille. "
+            "Preserve the body geometry and correct only the front fascia."
+        ],
+        attempt_number=2,
+    ) == [
+        "The verified prototype has four round headlights and the earlier horizontal grille. "
+        "Preserve the body geometry and correct only the front fascia."
+    ]

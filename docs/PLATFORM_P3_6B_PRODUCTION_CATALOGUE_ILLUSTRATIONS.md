@@ -124,10 +124,11 @@ imported, approved, or published.
 - НАТИ-2 remains a no-raster blocked control because available evidence describes multiple
   body variants without resolving which variant the Catalogue target intends.
 
-All raster candidates remain subject to owner visual review. The ВАЗ-2101 and ГАЗ-69 pass candidates
-still require that review; ИЖ-14 is a rejected identity/variant control rather than an approval
-candidate. Passing the acceptable raster canary candidates, and resolving or deliberately deferring
-the ИЖ-14 target, are hard prerequisites for any catalogue-completion campaign.
+On 2026-09-27 the owner approved the ВАЗ-2101 and ГАЗ-69 pass candidates. ИЖ-14 remains a rejected
+identity/variant control rather than an approval candidate and is explicitly excluded from staged
+generation until its target variant is resolved. The raster canary therefore passes its owner gate
+for the staged 10-prototype pilot; it does not authorize an unbounded catalogue run or publication
+without the existing per-candidate owner review.
 
 ### Staged catalogue-completion handoff
 
@@ -146,8 +147,9 @@ do not run one opaque full-backlog command:
    conditioning, unresolved geometry, high correction/exhaustion rate, or style inconsistency.
 
 Each stage keeps research, generation, candidate import, and owner publication as separate actions.
-The first next action is owner review of the two pass candidates plus the rejected ИЖ-14 evidence;
-no full-backlog campaign is authorized by this reconciliation.
+The next authorized action is the separately initiated 10-prototype pilot described above. No
+full-backlog campaign is authorized by this reconciliation, and no pilot work was started in this
+package.
 
 The repository-side commands for each later stage are deliberately explicit (replace only the
 non-secret placeholders):

@@ -110,17 +110,24 @@ imported, approved, or published.
 - ГАЗ-69 used no generation image. Public references established the base two-door body,
   canvas top, front treatment, spare-wheel position, and proportions; only the factual dossier was
   sent as text. Attempt 1 passed at 93/100.
-- ИЖ-14 used no generation image. Research explicitly selected the second 1972 prototype and
-  recorded the two prototypes' bumper/wheel/emblem/exhaust differences. Attempt 1 failed factual QA
-  for generic modernized proportions, oversized tires, and an invented C-pillar vent. One targeted
-  fact-based correction removed those faults, but attempt 2 still failed the existing technical
-  background/crop gate and remains prototype-identity-sensitive. It is escalated, not retried or
-  published.
+- ИЖ-14 used no generation image. Attempt 1 failed factual QA for generic modernized proportions,
+  oversized tires, and an invented C-pillar vent. Attempt 2 removed those faults but used a
+  horizontal grille that an owner-supplied museum front view disproved. Two further owner-supplied
+  road views then established the compact three-door body while exposing incompatible front-fascia
+  treatments across the available cars: the museum car has a broad slotted fascia with stacked
+  amber/clear corner lamps, while the road cars have a narrower central slotted grille and simple
+  amber outer indicators. The final bounded text-only correction fixed the grille direction and
+  lamp count but invented a five-door body. It failed at 69/100. All three owner images remained
+  verification-only metadata: their pixels were not sent to the generator, copied into the
+  repository, or made publishable. The three-attempt ceiling is exhausted and the target is now
+  `NEEDS_REFERENCE_REVIEW`; no incompatible variants will be blended or guessed.
 - НАТИ-2 remains a no-raster blocked control because available evidence describes multiple
   body variants without resolving which variant the Catalogue target intends.
 
-All raster candidates remain subject to owner visual review. Passing this canary's owner review is
-a hard prerequisite for any catalogue-completion campaign.
+All raster candidates remain subject to owner visual review. The ВАЗ-2101 and ГАЗ-69 pass candidates
+still require that review; ИЖ-14 is a rejected identity/variant control rather than an approval
+candidate. Passing the acceptable raster canary candidates, and resolving or deliberately deferring
+the ИЖ-14 target, are hard prerequisites for any catalogue-completion campaign.
 
 ### Staged catalogue-completion handoff
 
@@ -139,8 +146,8 @@ do not run one opaque full-backlog command:
    conditioning, unresolved geometry, high correction/exhaustion rate, or style inconsistency.
 
 Each stage keeps research, generation, candidate import, and owner publication as separate actions.
-The first next action is owner review of the three final canary rasters; no full-backlog campaign is
-authorized by this reconciliation.
+The first next action is owner review of the two pass candidates plus the rejected ИЖ-14 evidence;
+no full-backlog campaign is authorized by this reconciliation.
 
 The repository-side commands for each later stage are deliberately explicit (replace only the
 non-secret placeholders):

@@ -29,6 +29,7 @@ from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput, evaluate_candidate
 from scale_model_collection.catalogue_illustration_r4 import (
     R4_TEMPLATE_VERSION,
+    ImmutableLegacyResearchRecovery,
     R4CandidateQaInput,
     r4_generation_packet,
     r4_qa_payload,
@@ -1304,12 +1305,6 @@ async def import_replacement_candidate(
         raise FactoryError("horizontal mirroring of a reviewed raster is prohibited")
     if job.generation_packet_json is None:
         raise FactoryError("replacement requires an existing generation packet")
-    base_qa = evaluate_candidate(
-        vehicle_key=prototype_key,
-        candidate_path=candidate_path,
-        semantic=assessment.semantic,
-    ).model_dump(mode="json")
-    qa = r4_qa_payload(prototype_key=prototype_key, assessment=assessment, base_qa=base_qa)
     attempt_number = (
         int(
             await session.scalar(
@@ -1323,6 +1318,32 @@ async def import_replacement_candidate(
     )
     if attempt_number > MAX_RECORDED_ATTEMPTS:
         raise FactoryError("human-directed correction history bound exhausted")
+    legacy_research = assessment.immutable_legacy_research
+    if legacy_research is not None:
+        if dossier_from_search_plan(job.search_plan_json) is not None:
+            raise FactoryError("immutable legacy research is valid only when no dossier exists")
+        if legacy_research.preserved_prior_attempts != attempt_number - 1:
+            raise FactoryError("immutable legacy research must preserve every prior attempt")
+        if legacy_research.dossier.prototype_key != prototype_key:
+            raise FactoryError("immutable legacy research target does not match the job")
+        recovery_gate = evaluate_generation_gate(
+            prototype_key=prototype_key,
+            identity_confidence=job.identity_confidence,
+            dossier=legacy_research.dossier,
+            selected_generation_inputs=0,
+            generation_packet_ready=True,
+        )
+        if not recovery_gate.allowed:
+            raise FactoryError(
+                "immutable legacy research does not pass the generation gate: "
+                + ", ".join(recovery_gate.reasons)
+            )
+    base_qa = evaluate_candidate(
+        vehicle_key=prototype_key,
+        candidate_path=candidate_path,
+        semantic=assessment.semantic,
+    ).model_dump(mode="json")
+    qa = r4_qa_payload(prototype_key=prototype_key, assessment=assessment, base_qa=base_qa)
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"
     media_candidate = qa["recommendation"] == "pass"
     media_id = (
@@ -2103,10 +2124,31 @@ def assistant_approval_blockers(
 
     blockers: list[str] = []
     dossier = dossier_from_search_plan(job.search_plan_json)
+    r4 = attempt.candidate_qa_json.get("r4")
+    immutable_legacy_research: ImmutableLegacyResearchRecovery | None = None
+    if attempt.template_version == R4_TEMPLATE_VERSION and isinstance(r4, dict):
+        raw_legacy_research = r4.get("immutable_legacy_research")
+        if isinstance(raw_legacy_research, dict):
+            try:
+                immutable_legacy_research = ImmutableLegacyResearchRecovery.model_validate(
+                    raw_legacy_research
+                )
+            except ValueError:
+                immutable_legacy_research = None
+    effective_dossier = (
+        dossier
+        if dossier is not None
+        else (
+            immutable_legacy_research.dossier
+            if immutable_legacy_research is not None
+            and immutable_legacy_research.preserved_prior_attempts == attempt_count - 1
+            else None
+        )
+    )
     gate = evaluate_generation_gate(
         prototype_key=job.prototype_key,
         identity_confidence=job.identity_confidence,
-        dossier=dossier,
+        dossier=effective_dossier,
         selected_generation_inputs=selected_generation_inputs,
         generation_packet_ready=job.generation_packet_json is not None,
     )
@@ -2116,10 +2158,12 @@ def assistant_approval_blockers(
         blockers.append("candidate_not_pending_review")
     if job.identity_confidence not in {"exact", "high"}:
         blockers.append("prototype_identity_unresolved")
-    if dossier is None:
+    if effective_dossier is None:
         blockers.append("prototype_research_incomplete")
     blockers.extend(gate.reasons)
-    if (dossier is not None and dossier.owner_review_required) or _owner_review_requested(job):
+    if (
+        effective_dossier is not None and effective_dossier.owner_review_required
+    ) or _owner_review_requested(job):
         blockers.append("explicit_owner_review_required")
     recovery = attempt.candidate_qa_json.get("retry_exhaustion_recovery")
     explicit_recovery_is_audited = (
@@ -2130,7 +2174,6 @@ def assistant_approval_blockers(
         and recovery.get("preserved_prior_attempts") == attempt_count - 1
         and attempt.template_version == "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_RECOVERY1"
     )
-    r4 = attempt.candidate_qa_json.get("r4")
     r4_recovery_is_audited = (
         attempt.template_version == R4_TEMPLATE_VERSION
         and isinstance(r4, dict)
@@ -2423,8 +2466,28 @@ async def record_campaign_review(
             .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
         )
     )
-    if not covered_item_ids:
+    legacy_superseded_item_ids: list[UUID] = []
+    if not covered_item_ids and decision == "rejected":
+        legacy_superseded_item_ids = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan.catalogue_item_id)
+                .join(
+                    CatalogueIllustrationJob,
+                    CatalogueIllustrationJob.id
+                    == CatalogueIllustrationItemPlan.illustration_job_id,
+                )
+                .where(
+                    CatalogueIllustrationItemPlan.catalogue_item_id == media.catalogue_item_id,
+                    CatalogueIllustrationItemPlan.illustration_job_id != job.id,
+                    CatalogueIllustrationItemPlan.planning_status == "covered",
+                    CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
+                )
+                .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+            )
+        )
+    if not covered_item_ids and not legacy_superseded_item_ids:
         raise FactoryError("campaign candidate no longer covers a current targeted CatalogueItem")
+    audit_item_ids = covered_item_ids or legacy_superseded_item_ids
     detected_problems = attempt.candidate_qa_json.get("detected_problems", [])
     qa_summary = {
         "recommendation": attempt.qa_recommendation,
@@ -2498,8 +2561,9 @@ async def record_campaign_review(
                     "reason": reason,
                     "factual_qa_summary": qa_summary,
                     "evidence_fingerprint": evidence_fingerprint,
-                    "catalogue_item_ids": [str(item_id) for item_id in covered_item_ids],
+                    "catalogue_item_ids": [str(item_id) for item_id in audit_item_ids],
                     "coverage_gain": len(covered_item_ids),
+                    "legacy_superseded_candidate": bool(legacy_superseded_item_ids),
                 },
             )
         )

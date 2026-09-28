@@ -1028,4 +1028,100 @@ async def test_assistant_campaign_review_is_auditable_resumable_and_excludes_com
         attempts = reviewed_job["attempts"]
         assert attempts[0]["review"]["reviewer_type"] == "assistant_campaign"
         assert attempts[0]["review"]["campaign_id"] == "wave-001"
+    stale_media_id = uuid4()
+    async with database.sessions.begin() as session:
+        stale_job = CatalogueIllustrationJob(
+            prototype_key="campaign-legacy-superseded",
+            canonical_name="Campaign vehicle legacy candidate",
+            normalized_identity="campaign vehicle legacy candidate",
+            identity_confidence="exact",
+            target_granularity="exact_modification",
+            status="needs_human_review",
+            manifest_version="campaign-test-v1",
+            planner_version="campaign-test-v1",
+            search_plan_json={},
+            discovery_diagnostics_json={},
+            generation_packet_json={"generation_mode": "research_grounded_text_only"},
+            selected_attempt_number=1,
+        )
+        session.add(stale_job)
+        await session.flush([stale_job])
+        stale_media = CatalogueMedia(
+            id=stale_media_id,
+            catalogue_item_id=first.id,
+            original_target_catalogue_item_id=first.id,
+            submitter_user_id=submitter_id,
+            quarantine_storage_key=(
+                f"catalogue-media/quarantine/{submitter_id}/{stale_media_id}/upload"
+            ),
+            original_storage_key=f"catalogue-media/originals/{stale_media_id}/original",
+            original_filename="legacy-campaign.png",
+            declared_media_type="image/png",
+            detected_media_type="image/png",
+            byte_size=100,
+            width=1024,
+            height=768,
+            content_sha256=b"s" * 32,
+            processing_status=CatalogueMediaStatus.PENDING_REVIEW,
+            media_type="general",
+            content_kind="prototype_illustration",
+            prototype_granularity="exact_modification",
+            rights_basis="generated",
+            rights_declaration_version="catalogue-prototype-illustration-v1",
+            rights_declared_at=utcnow(),
+            rights_confirmed=True,
+            attribution_required=False,
+            review_fingerprint=b"s" * 32,
+            sort_order=0,
+            is_primary=False,
+            upload_expires_at=utcnow() + timedelta(days=1),
+        )
+        session.add(stale_media)
+        await session.flush([stale_media])
+        session.add(
+            CatalogueIllustrationAttempt(
+                illustration_job_id=stale_job.id,
+                attempt_number=1,
+                provider="fixture",
+                model="fixture",
+                template_version="legacy-fixture-v1",
+                candidate_storage_key=(
+                    f"catalogue-illustration/candidates/{stale_job.id}/attempt-1.png"
+                ),
+                candidate_checksum=b"s" * 32,
+                byte_size=100,
+                width=1024,
+                height=768,
+                mime_type="image/png",
+                correction_instructions_json=[],
+                candidate_qa_json={"recommendation": "pass", "categories": []},
+                qa_recommendation="pass",
+                catalogue_media_id=stale_media_id,
+            )
+        )
+    async with database.sessions.begin() as session:
+        stale_review = await record_campaign_review(
+            session,
+            settings,
+            prototype_key="campaign-legacy-superseded",
+            decision="rejected",
+            reviewer_user_id=reviewer_id,
+            campaign_id="legacy-recovery-001",
+            confidence="high",
+            evidence_fingerprint=(b"s" * 32).hex(),
+            reason="Superseded legacy candidate; the same item has current published coverage.",
+            apply=True,
+        )
+        assert stale_review.coverage_gain == 0
+    async with database.sessions() as session:
+        stale_media = await session.get(CatalogueMedia, stale_media_id)
+        assert stale_media is not None
+        assert stale_media.processing_status == CatalogueMediaStatus.REJECTED
+        stale_event = await session.scalar(
+            select(AuditEvent).where(AuditEvent.request_id == "campaign:legacy-recovery-001")
+        )
+        assert stale_event is not None
+        assert stale_event.metadata_json["legacy_superseded_candidate"] is True
+        assert stale_event.metadata_json["coverage_gain"] == 0
+        assert stale_event.metadata_json["catalogue_item_ids"] == [str(first.id)]
     await database.dispose()

@@ -353,6 +353,67 @@ def test_assistant_campaign_approval_accepts_reviewed_r4_over_bound_replacement(
     assert "bounded_retry_policy_exceeded" not in blockers
 
 
+def test_assistant_campaign_approval_accepts_audited_immutable_legacy_research() -> None:
+    job, attempt = _delegated_review_fixture()
+    dossier = job.search_plan_json.pop(RESEARCH_DOSSIER_KEY)
+    dossier["verification_sources"] = [
+        {
+            "role": "visual_verification_only",
+            "url": "https://example.com/verified-vaz-2101",
+            "title": "Verified VAZ-2101 reference",
+            "verified_characteristics": ["front fascia", "four-door body"],
+        }
+    ]
+    attempt.template_version = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_R4"
+    r4 = attempt.candidate_qa_json["r4"]
+    assert isinstance(r4, dict)
+    r4["supersedes_media_id"] = "2f23cf4a-08ac-4f87-a834-6f19e167aa44"
+    r4["immutable_legacy_research"] = {
+        "recovery_version": "immutable-legacy-research-v1",
+        "recovery_reason": "The generated legacy record cannot accept a dossier in place.",
+        "source_release_context": "The source release names the exact production modification.",
+        "preserved_prior_attempts": 4,
+        "dossier": dossier,
+    }
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=0,
+        attempt_count=5,
+        confidence="high",
+    )
+
+    assert blockers == []
+
+
+def test_assistant_campaign_approval_rejects_incomplete_immutable_legacy_research() -> None:
+    job, attempt = _delegated_review_fixture()
+    dossier = job.search_plan_json.pop(RESEARCH_DOSSIER_KEY)
+    dossier["unknown_visible_characteristics"] = ["front_fascia"]
+    attempt.template_version = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_R4"
+    r4 = attempt.candidate_qa_json["r4"]
+    assert isinstance(r4, dict)
+    r4["supersedes_media_id"] = "2f23cf4a-08ac-4f87-a834-6f19e167aa44"
+    r4["immutable_legacy_research"] = {
+        "recovery_version": "immutable-legacy-research-v1",
+        "recovery_reason": "The generated legacy record cannot accept a dossier in place.",
+        "source_release_context": "The source release names the exact production modification.",
+        "preserved_prior_attempts": 4,
+        "dossier": dossier,
+    }
+
+    blockers = assistant_approval_blockers(
+        job=job,
+        attempt=attempt,
+        selected_generation_inputs=0,
+        attempt_count=5,
+        confidence="high",
+    )
+
+    assert "visible_characteristics_unresolved" in blockers
+
+
 @pytest.mark.parametrize(
     ("mutation", "expected"),
     [

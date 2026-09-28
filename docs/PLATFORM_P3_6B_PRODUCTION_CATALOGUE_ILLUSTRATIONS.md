@@ -157,6 +157,23 @@ checkpoint hash; it may also write this sanitized summary under the already igno
 artifact directory. Replaying the same campaign/prototype/decision is idempotent, while a conflicting
 replay fails closed. One deep-research or failed target therefore does not block the next candidate.
 
+Generated legacy jobs whose original search evidence is already immutable use the existing R4
+replacement command rather than rewriting that evidence. Its optional
+`immutable_legacy_research` record is append-only on the replacement attempt and must preserve the
+exact prior-attempt count, name the source-release context and recovery reason, and contain a fully
+typed `prototype-research-v1` dossier for the same prototype. The replacement import re-runs the
+normal identity, visible-geometry, text-only fact, source, owner-review, and variant-conflict gate.
+Delegated moderation accepts this evidence only on the R4 template and only when the original job
+has no dossier; malformed, incomplete, cross-target, or attempt-count-mismatched recovery evidence
+fails closed. The previously reviewed candidate must remain the selected approved/rejected source,
+so its history is retained and the replacement still requires fresh media processing and moderation.
+
+An orphaned legacy candidate with no current target plan is never approved or remapped over newer
+work. The delegated campaign may reject it only when the candidate's own Catalogue item is already
+covered by a different published illustration job. That audited decision records the covered item,
+`legacy_superseded_candidate=true`, and zero coverage gain; all attempt rows remain intact. Any
+other no-plan candidate still fails closed.
+
 ### Staged catalogue-completion handoff
 
 After explicit owner acceptance of the raster canary, use the existing transparent operator phases;

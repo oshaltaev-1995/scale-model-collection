@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from scale_model_collection.catalogue_illustration_factory import _is_horizontal_raster_mirror
 from scale_model_collection.catalogue_illustration_r4 import (
+    ImmutableLegacyResearchRecovery,
     OrientationAssessment,
     R4CandidateQaInput,
     r4_generation_packet,
@@ -65,6 +66,18 @@ def test_orientation_contract_is_explicit_and_rejects_a_reverse_claim() -> None:
         "complete_vehicle_visible": True,
         "horizontal_raster_mirroring_allowed": False,
     }
+
+
+def test_immutable_legacy_research_requires_a_complete_typed_dossier() -> None:
+    with pytest.raises(ValidationError):
+        ImmutableLegacyResearchRecovery.model_validate(
+            {
+                "recovery_reason": "Legacy job evidence is immutable.",
+                "source_release_context": "Exact source release identity was verified.",
+                "preserved_prior_attempts": 1,
+                "dossier": {"dossier_version": "prototype-research-v1"},
+            }
+        )
 
 
 def test_finished_raster_horizontal_flip_is_detected(tmp_path: Path) -> None:

@@ -8,6 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
+from scale_model_collection.catalogue_illustration_research import PrototypeResearchDossier
 from scale_model_collection.catalogue_prototype_display import prototype_display_labels
 
 R4_TEMPLATE_VERSION = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_R4"
@@ -48,6 +49,18 @@ class CorrectionBindingAssessment(BaseModel):
     media_prototype_key: str = Field(min_length=1, max_length=300)
 
 
+class ImmutableLegacyResearchRecovery(BaseModel):
+    """Append-only research evidence for jobs whose original evidence is immutable."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    recovery_version: Literal["immutable-legacy-research-v1"] = "immutable-legacy-research-v1"
+    recovery_reason: str = Field(min_length=1, max_length=1000)
+    source_release_context: str = Field(min_length=1, max_length=1000)
+    preserved_prior_attempts: int = Field(ge=1, le=9)
+    dossier: PrototypeResearchDossier
+
+
 class R4CandidateQaInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -63,6 +76,7 @@ class R4CandidateQaInput(BaseModel):
     headlight_arrangement_correct: bool
     verified_visual_traits: list[str] = Field(default_factory=list, max_length=30)
     visual_verification_sources: list[str] = Field(default_factory=list, max_length=20)
+    immutable_legacy_research: ImmutableLegacyResearchRecovery | None = None
 
 
 def r4_generation_packet(
@@ -138,6 +152,11 @@ def r4_qa_payload(
             "headlight_arrangement_correct": assessment.headlight_arrangement_correct,
             "verified_visual_traits": assessment.verified_visual_traits,
             "visual_verification_sources": assessment.visual_verification_sources,
+            "immutable_legacy_research": (
+                assessment.immutable_legacy_research.model_dump(mode="json")
+                if assessment.immutable_legacy_research is not None
+                else None
+            ),
             "visual_verification_rights_boundary": (
                 "Verification-only URLs are not generation references and confer no reuse rights."
             ),

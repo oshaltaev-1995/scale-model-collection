@@ -1,8 +1,9 @@
 """Deterministic source-aware prototype resolution for P3.6B bulk planning.
 
-Catalogue titles are curated scale-model release evidence.  This module extracts only identities
-that are explicit in those titles; it does not infer a vehicle from article numbers, colours, or
-the miniature manufacturer.  Ambiguous rows remain review work with a useful reason code.
+Catalogue titles are curated scale-model release evidence.  This module extracts identities that
+are explicit in those titles and a deliberately bounded set of independently verified source
+release/article mappings.  It never infers from colours or the miniature manufacturer.  Ambiguous
+rows remain review work with a useful reason code.
 """
 
 from __future__ import annotations
@@ -23,6 +24,30 @@ SUPPORTED_SOURCE_KEYS = frozenset(
         "nash-avtoprom.catalogue",
     }
 )
+
+# Some Nash Avtoprom source titles omit the vehicle maker even though the release article is a
+# stable, corroborated identity key.  Keep this allowlist intentionally small: every entry was
+# checked against an independent release listing and the documented MAZ-500 family chronology.
+# Values describe the represented visual prototype; colour variants intentionally reuse it.
+_VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
+    ("nash-avtoprom.catalogue", "article:500A.05"): "МАЗ-500 бортовой",
+    ("nash-avtoprom.catalogue", "article:500A.06"): "МАЗ-500 бортовой",
+    ("nash-avtoprom.catalogue", "article:H2830"): "МАЗ-500 бортовой",
+    ("nash-avtoprom.catalogue", "article:H2831"): "МАЗ-500 бортовой",
+    ("nash-avtoprom.catalogue", "article:500A.01"): "МАЗ-500А бортовой",
+    ("nash-avtoprom.catalogue", "article:500A.02"): "МАЗ-500А бортовой Автоэкспорт",
+    ("nash-avtoprom.catalogue", "article:500A.03"): "МАЗ-500А бортовой",
+    ("nash-avtoprom.catalogue", "article:500A.04"): "МАЗ-500А бортовой",
+    ("nash-avtoprom.catalogue", "article:H2841"): "МАЗ-500А бортовой Автоэкспорт",
+    ("nash-avtoprom.catalogue", "article:H2850"): "МАЗ-500А бортовой",
+    ("nash-avtoprom.catalogue", "article:H2851"): "МАЗ-500А бортовой",
+    ("nash-avtoprom.catalogue", "article:H7570"): "МАЗ-503А самосвал",
+    ("nash-avtoprom.catalogue", "article:H7571"): "МАЗ-503А самосвал",
+    ("nash-avtoprom.catalogue", "article:H7580"): "МАЗ-503А самосвал",
+    ("nash-avtoprom.catalogue", "article:H758B"): "МАЗ-503А самосвал",
+    ("nash-avtoprom.catalogue", "article:H7560"): "МАЗ-503Б самосвал",
+    ("nash-avtoprom.catalogue", "article:H7561"): "МАЗ-503Б самосвал",
+}
 
 _COUNTRY_OR_PERIOD = re.compile(
     r"(?:19|20)\d{2}|(?:19|20)\d{2}\s*[-–—]\s*(?:19|20)?\d{2}|"
@@ -255,7 +280,11 @@ def _decompose(canonical: str) -> tuple[str, str, str]:
 
 
 def resolve_source_title(
-    *, source_key: str | None, name: str, prototype_model: str | None = None
+    *,
+    source_key: str | None,
+    name: str,
+    prototype_model: str | None = None,
+    source_record_key: str | None = None,
 ) -> PrototypeResolution:
     """Resolve only an explicit vehicle identity retained by a supported source."""
 
@@ -273,6 +302,25 @@ def resolve_source_title(
             body_type=None,
             unresolved_reason="unsupported_source_family",
             parser=parser,
+        )
+    release_identity = _VERIFIED_SOURCE_RELEASE_IDENTITIES.get(
+        (source_key, source_record_key or "")
+    )
+    if release_identity is not None:
+        original = _display_text(" ".join(filter(None, [name, prototype_model])))
+        manufacturer, model, body_type = _decompose(release_identity)
+        return PrototypeResolution(
+            prototype_key=_stable_key(release_identity),
+            canonical_name=release_identity,
+            identity_confidence="high",
+            granularity="exact_modification",
+            aliases=_aliases(original, release_identity),
+            production_period=None,
+            manufacturer=manufacturer,
+            model=model,
+            body_type=body_type,
+            unresolved_reason=None,
+            parser=f"source-release-index-v1:{source_key}",
         )
     original = _display_text(" ".join(filter(None, [name, prototype_model])))
     canonical, period = _strip_context(original, source_key=source_key)

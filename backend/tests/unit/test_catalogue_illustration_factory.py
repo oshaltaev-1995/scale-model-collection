@@ -175,6 +175,43 @@ def test_source_aware_resolution_does_not_use_article_or_miniature_manufacturer(
     assert result.unresolved_reason == "ambiguous_chassis_or_body_designation"
 
 
+@pytest.mark.parametrize(
+    ("source_record_key", "name", "canonical"),
+    [
+        ("article:H2830", "500 бортовой, светло-зеленый", "МАЗ-500 бортовой"),
+        ("article:500A.01", "500А бортовой - голубой/серый", "МАЗ-500А бортовой"),
+        ("article:H2841", "500А бортовой Автоэкспорт", "МАЗ-500А бортовой Автоэкспорт"),
+        ("article:H7571", "503А самосвал - голубой/зелёный", "МАЗ-503А самосвал"),
+        ("article:H7560", "503Б самосвал - горчично-жёлтый", "МАЗ-503Б самосвал"),
+    ],
+)
+def test_verified_source_release_indices_resolve_identity_review_items(
+    source_record_key: str, name: str, canonical: str
+) -> None:
+    result = resolve_source_title(
+        source_key="nash-avtoprom.catalogue",
+        source_record_key=source_record_key,
+        name=name,
+    )
+
+    assert result.canonical_name == canonical
+    assert result.identity_confidence == "high"
+    assert result.granularity == "exact_modification"
+    assert result.unresolved_reason is None
+    assert result.parser == "source-release-index-v1:nash-avtoprom.catalogue"
+
+
+def test_unverified_article_never_infers_a_maker_from_the_release_name() -> None:
+    result = resolve_source_title(
+        source_key="nash-avtoprom.catalogue",
+        source_record_key="article:H9999",
+        name="500 бортовой, светло-зеленый",
+    )
+
+    assert result.prototype_key is None
+    assert result.unresolved_reason == "source_title_lacks_explicit_manufacturer_or_model"
+
+
 def test_retry_requires_targeted_evidence_directed_correction() -> None:
     with pytest.raises(FactoryError, match="requires evidence-directed"):
         validate_correction_instructions([], attempt_number=2)

@@ -516,6 +516,7 @@ async def build_plan(
                 source_key=source_ref[0] if source_ref else None,
                 name=item.name,
                 prototype_model=item.prototype_model,
+                source_record_key=source_ref[1] if source_ref else None,
             )
             target_key = resolution.prototype_key
             if target_key is not None:

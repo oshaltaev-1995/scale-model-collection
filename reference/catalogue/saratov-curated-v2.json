@@ -1,0 +1,2157 @@
+{
+  "schema_version": "saratov-curated-v2",
+  "source_key": "saratov.project-curated-workbook",
+  "parser_version": "saratov-curated-workbook-2",
+  "source_workbook_sha256": "1ef54aecb407e299ee22efb44632e83f195285306f0043d1c9fa8bb984bca081",
+  "source_complete": false,
+  "reserved_numbers": [
+    "A28",
+    "A29",
+    "A30",
+    "A33",
+    "A43"
+  ],
+  "planned_numbers": [
+    {
+      "number": "A28",
+      "intended_identity": "Москвич-2140",
+      "status": "planned_not_produced",
+      "later_unnumbered_identity": "Москвич-2141",
+      "evidence_ids": [
+        "ussr143-numbered-index",
+        "rcforum-reserved-summary"
+      ],
+      "note": "Do not assign A28 to the later produced unnumbered Moskvich-2141."
+    },
+    {
+      "number": "A29",
+      "intended_identity": "Москвич-401",
+      "status": "planned_not_produced",
+      "later_unnumbered_identity": null,
+      "evidence_ids": [
+        "ussr143-numbered-index",
+        "rcforum-reserved-summary"
+      ],
+      "note": "Announced/reserved, with no defensible serial A29 production evidence."
+    },
+    {
+      "number": "A30",
+      "intended_identity": "ГАЗ-А",
+      "status": "planned_number_later_unnumbered_production",
+      "later_unnumbered_identity": "ГАЗ-А",
+      "evidence_ids": [
+        "ussr143-numbered-index",
+        "postnumbered-systematization"
+      ],
+      "note": "The produced GAZ-A is retained as an unnumbered release; A30 is not synthesized."
+    },
+    {
+      "number": "A33",
+      "intended_identity": "ГАЗ-13 электрифицированная",
+      "status": "planned_not_produced",
+      "later_unnumbered_identity": null,
+      "evidence_ids": [
+        "ussr143-numbered-index"
+      ],
+      "note": "Later replicas/conversions do not establish standard serial A33 production."
+    },
+    {
+      "number": "A43",
+      "intended_identity": "ВАЗ-2108",
+      "status": "reserved_claim_conflicts_with_production_reconstruction",
+      "later_unnumbered_identity": "ВАЗ-2108",
+      "evidence_ids": [
+        "ussr143-numbered-index",
+        "postnumbered-systematization"
+      ],
+      "note": "Collector lists associate A43 with 2108, while post-numbered research found no original assigned number; the actual release remains unnumbered."
+    }
+  ],
+  "manufacturing_lineage": [
+    {
+      "name": "ПО «Тантал»",
+      "relation": "originating_design_and_pilot_production",
+      "period": "1971–1993",
+      "evidence_ids": [
+        "marks-factory-history"
+      ]
+    },
+    {
+      "name": "Радон",
+      "relation": "tantal_member_serial_producer_then_independent",
+      "period": "1975–1996",
+      "evidence_ids": [
+        "marks-factory-history",
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "name": "Агат",
+      "relation": "successor_to_radon",
+      "period": "1996–2007",
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "name": "Аргон",
+      "relation": "late_affiliated_production_unit",
+      "period": "approximately 1996–1997 onward",
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "name": "Mossar",
+      "relation": "incotex_reorganized_successor_to_agat",
+      "period": "2007–2012",
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "name": "Incotex",
+      "relation": "owner_and_brand_context_for_mossar",
+      "period": "2007–2012",
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "name": "New Tantal / SarAvto",
+      "relation": "separate_or_insufficiently_proven_late_lineage",
+      "period": "post-Soviet",
+      "evidence_ids": [],
+      "note": "Not merged into the authoritative core without product-level evidence."
+    }
+  ],
+  "lineage_uncertain_candidates": [
+    {
+      "identity": "ТАМРО-РАФ / claimed РАФ-22031-03",
+      "reason": "Full-size TAMRO-RAF is real, but a Saratov/Agat serial release and the exact 22031-03 designation were not corroborated."
+    },
+    {
+      "identity": "ГАЗ-66-02 derivatives",
+      "reason": "Known late model ecosystem overlaps Russian Miniature/Mossar; exact Saratov lineage is unresolved."
+    },
+    {
+      "identity": "КрАЗ-255",
+      "reason": "Insufficient evidence of Agat/Mossar Saratov-origin tooling and production."
+    },
+    {
+      "identity": "УАЗ-3741",
+      "reason": "Late UAZ-branded releases may belong to a separate U-Saratov/New Tantal lineage."
+    },
+    {
+      "identity": "УАЗ-3962",
+      "reason": "Late UAZ-branded releases may belong to a separate U-Saratov/New Tantal lineage."
+    },
+    {
+      "identity": "УАЗ-39094",
+      "reason": "Late UAZ-branded releases may belong to a separate U-Saratov/New Tantal lineage."
+    },
+    {
+      "identity": "УАЗ-39099",
+      "reason": "Late UAZ-branded releases may belong to a separate U-Saratov/New Tantal lineage."
+    }
+  ],
+  "rejected_candidate_identities": [
+    {
+      "identity": "A28 Москвич-2141",
+      "reason": "Conflates the planned A28 Moskvich-2140 with a later unnumbered Moskvich-2141."
+    },
+    {
+      "identity": "A30 as a proven serial marking",
+      "reason": "GAZ-A production is accepted, but serial A30 marking is not established."
+    },
+    {
+      "identity": "A33 ordinary/electrified replica",
+      "reason": "Replica or conversion evidence does not establish a serial factory A33 CatalogueItem."
+    },
+    {
+      "identity": "A43 as produced marking",
+      "reason": "VAZ-2108 production is accepted only as an unnumbered release."
+    },
+    {
+      "identity": "A20 Скиф as a separate base item",
+      "reason": "Skif is bundle/execution evidence, not an independent numbered identity."
+    },
+    {
+      "identity": "РАФ ambulance A18 as a second stable identity",
+      "reason": "The dedicated ambulance identity is A27; early erroneous bottoms are retained as execution/history evidence."
+    }
+  ],
+  "evidence_sources": [
+    {
+      "id": "marks-factory-history",
+      "url": "https://bibliomarks.edusite.ru/p36aa1.html",
+      "source_type": "regional_factory_history",
+      "quality": "specialist_historical",
+      "use": "production_lineage",
+      "note": "Dates the transfer of tooling and serial production from Tantal to Radon."
+    },
+    {
+      "id": "mossar-numbered-series-3",
+      "url": "https://mossarincotex.forumbb.ru/viewtopic.php?id=32",
+      "source_type": "collector_research",
+      "quality": "documented_collector_reconstruction",
+      "use": "numbered_identity_and_article_verification",
+      "note": "Specialist reconstruction with surviving boxes, dates and factory testimony."
+    },
+    {
+      "id": "ussr143-numbered-index",
+      "url": "https://ussr143.ru/articles",
+      "source_type": "specialist_index",
+      "quality": "specialist_historical",
+      "use": "numbered_and_reserved_sequence",
+      "note": "Independent specialist list of produced and planned A-numbers."
+    },
+    {
+      "id": "rcforum-reserved-summary",
+      "url": "https://rcforum.ru/showthread.php?p=4593142",
+      "source_type": "collector_forum",
+      "quality": "collector_reconstruction",
+      "use": "reserved_number_corroboration",
+      "note": "Explicitly distinguishes unproduced A28/A29 assignments."
+    },
+    {
+      "id": "postnumbered-systematization",
+      "url": "https://mossarincotex.forumbb.ru/viewtopic.php?id=110",
+      "source_type": "collector_research",
+      "quality": "documented_collector_reconstruction",
+      "use": "late_unnumbered_production",
+      "note": "Long-form post-numbered production study; uncertain dates remain qualified."
+    },
+    {
+      "id": "gazelle-saratov-review",
+      "url": "https://pikabu.ru/story/gaz32214_gazel_skoraya_meditsinskaya_pomoshch_obzor_saratovskoy_modeli_i_interesnyie_faktyi_9005829",
+      "source_type": "documented_model_review",
+      "quality": "collector_research_with_release_photographs",
+      "use": "gazelle_release_sequence_and_configuration",
+      "note": "Documents Agat/Mossar Gazelle release years and structural derivatives."
+    },
+    {
+      "id": "gazelle-fullsize-family",
+      "url": "https://www.zr.ru/content/articles/402891-gazel_v_detalah/",
+      "source_type": "automotive_periodical",
+      "quality": "independent_historical",
+      "use": "full_size_gazelle_corroboration",
+      "note": "Independent full-size prototype family and specialist-body corroboration."
+    },
+    {
+      "id": "bizon-fullsize-period",
+      "url": "https://ns1.booksite.ru/promych/1996/1996_6.pdf",
+      "source_type": "period_industry_publication",
+      "quality": "period_source",
+      "use": "full_size_bizon_corroboration",
+      "note": "1996 industry publication names the FVK-2302 Bizon full-size pickup."
+    }
+  ],
+  "records": [
+    {
+      "source_record_key": "saratov:numbered:A1",
+      "catalogue_key": "numbered:A1",
+      "model_number": "A1",
+      "name": "Москвич-408",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "variants": [
+        {
+          "key": "variant:taxi",
+          "designation": "Такси",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:96d-taxi",
+          "code": "С-СО-96Д",
+          "variant_key": "variant:taxi",
+          "prices": [
+            {
+              "key": "price:96d-taxi",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A2",
+      "catalogue_key": "numbered:A2",
+      "model_number": "A2",
+      "name": "Москвич-412",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "variants": [
+        {
+          "key": "variant:medical",
+          "designation": "Медпомощь",
+          "execution_type": "decoration"
+        },
+        {
+          "key": "variant:taxi",
+          "designation": "Такси",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:96d-medical",
+          "code": "С-СО-96Д",
+          "variant_key": "variant:medical",
+          "prices": [
+            {
+              "key": "price:96d-medical",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:96d-taxi",
+          "code": "С-СО-96Д",
+          "variant_key": "variant:taxi",
+          "prices": [
+            {
+              "key": "price:96d-taxi",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A3",
+      "catalogue_key": "numbered:A3",
+      "model_number": "A3",
+      "name": "Москвич-426",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A4",
+      "catalogue_key": "numbered:A4",
+      "model_number": "A4",
+      "name": "Москвич-427",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        21,
+        22,
+        23
+      ],
+      "variants": [
+        {
+          "key": "variant:rally",
+          "designation": "Ралли",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:96d-rally",
+          "code": "С-СО-96Д",
+          "variant_key": "variant:rally",
+          "prices": [
+            {
+              "key": "price:96d-rally",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A5",
+      "catalogue_key": "numbered:A5",
+      "model_number": "A5",
+      "name": "Москвич-433",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        24,
+        25,
+        26
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A6",
+      "catalogue_key": "numbered:A6",
+      "model_number": "A6",
+      "name": "Москвич-434",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        27,
+        28,
+        29
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:festival-51d",
+          "code": "Ф20%С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:festival-51d",
+              "amount": "4.20",
+              "raw_price_text": "4 р. 20 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A7",
+      "catalogue_key": "numbered:A7",
+      "model_number": "A7",
+      "name": "Москвич-403",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        30,
+        31
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A8",
+      "catalogue_key": "numbered:A8",
+      "model_number": "A8",
+      "name": "Москвич-412 ГАИ",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        32,
+        33,
+        34
+      ],
+      "variants": [
+        {
+          "key": "variant:decal",
+          "designation": "Декаль",
+          "execution_type": "decoration"
+        },
+        {
+          "key": "variant:tampo",
+          "designation": "Тампопечать",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:96d",
+          "code": "С-СО-96Д",
+          "prices": [
+            {
+              "key": "price:96d",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A9",
+      "catalogue_key": "numbered:A9",
+      "model_number": "A9",
+      "name": "ВАЗ-2101",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A10",
+      "catalogue_key": "numbered:A10",
+      "model_number": "A10",
+      "name": "Иж-Москвич-412",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        41
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A11",
+      "catalogue_key": "numbered:A11",
+      "model_number": "A11",
+      "name": "ВАЗ-2102",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "variants": [
+        {
+          "key": "variant:olympic-bos",
+          "designation": "БОС / Олимпийская тампопечать",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:96d-olympic",
+          "code": "С-СО-96Д",
+          "variant_key": "variant:olympic-bos",
+          "prices": [
+            {
+              "key": "price:96d-olympic",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A12",
+      "catalogue_key": "numbered:A12",
+      "model_number": "A12",
+      "name": "ИЖ-1500 Комби (ИЖ-2125)",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        48,
+        49,
+        50
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A13",
+      "catalogue_key": "numbered:A13",
+      "model_number": "A13",
+      "name": "ГАЗ-24-02 «Волга»",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "articles": [
+        {
+          "key": "article:119d",
+          "code": "С-СО-119Д",
+          "prices": [
+            {
+              "key": "price:119d",
+              "amount": "5.60",
+              "raw_price_text": "5 р. 60 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A14",
+      "catalogue_key": "numbered:A14",
+      "model_number": "A14",
+      "name": "ГАЗ-24 Волга",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "variants": [
+        {
+          "key": "variant:vfms",
+          "designation": "ВФМС",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:119d",
+          "code": "С-СО-119Д",
+          "prices": [
+            {
+              "key": "price:119d",
+              "amount": "5.60",
+              "raw_price_text": "5 р. 60 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:festival-119d",
+          "code": "Ф 20%С-СО-119Д",
+          "variant_key": "variant:vfms",
+          "prices": [
+            {
+              "key": "price:festival-119d",
+              "amount": "6.50",
+              "raw_price_text": "6 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A15",
+      "catalogue_key": "numbered:A15",
+      "model_number": "A15",
+      "name": "ГАЗ-13 Чайка",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "variants": [
+        {
+          "key": "variant:olympic-misha",
+          "designation": "ОЛ Мишка",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:100d",
+          "code": "С-СО-100Д",
+          "prices": [
+            {
+              "key": "price:100d",
+              "amount": "9.40",
+              "raw_price_text": "9 р. 40 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:100ol",
+          "code": "С-СО-100ОЛ",
+          "variant_key": "variant:olympic-misha",
+          "prices": [
+            {
+              "key": "price:100ol",
+              "amount": "12.20",
+              "raw_price_text": "12 р. 20 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A16",
+      "catalogue_key": "numbered:A16",
+      "model_number": "A16",
+      "name": "ЗАЗ-968 Запорожец",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        69,
+        70
+      ],
+      "articles": [
+        {
+          "key": "article:97d",
+          "code": "С-СО-97Д",
+          "prices": [
+            {
+              "key": "price:97d",
+              "amount": "2.50",
+              "raw_price_text": "2 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A17",
+      "catalogue_key": "numbered:A17",
+      "model_number": "A17",
+      "name": "ВАЗ-2101 ГАИ",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        71,
+        72
+      ],
+      "articles": [
+        {
+          "key": "article:96d",
+          "code": "С-СО-96Д",
+          "prices": [
+            {
+              "key": "price:96d",
+              "amount": "3.90",
+              "raw_price_text": "3 р. 90 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A18",
+      "catalogue_key": "numbered:A18",
+      "model_number": "A18",
+      "name": "РАФ-2203",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "articles": [
+        {
+          "key": "article:133d",
+          "code": "С-СО-133Д",
+          "prices": [
+            {
+              "key": "price:133d",
+              "amount": "6.00",
+              "raw_price_text": "6 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A19",
+      "catalogue_key": "numbered:A19",
+      "model_number": "A19",
+      "name": "Москвич-пикап",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "articles": [
+        {
+          "key": "article:51d",
+          "code": "С-СО-51Д",
+          "sequence_ordinal": 2,
+          "prices": [
+            {
+              "key": "price:51d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        },
+        {
+          "key": "article:98d",
+          "code": "С-СО-98Д",
+          "sequence_ordinal": 1,
+          "prices": [
+            {
+              "key": "price:98d",
+              "amount": "3.50",
+              "raw_price_text": "3 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A20",
+      "catalogue_key": "numbered:A20",
+      "model_number": "A20",
+      "name": "ВАЗ-2121 Нива",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "articles": [
+        {
+          "key": "article:139d",
+          "code": "С-СО-139Д",
+          "prices": [
+            {
+              "key": "price:139d",
+              "amount": "11.30",
+              "raw_price_text": "11 р. 30 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A21",
+      "catalogue_key": "numbered:A21",
+      "model_number": "A21",
+      "name": "РАФ-2907",
+      "primary_manufacturer": "ПО «Тантал»",
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "articles": [
+        {
+          "key": "article:134d-ol",
+          "code": "С-СО-134д-ОЛ",
+          "prices": [
+            {
+              "key": "price:134d-ol",
+              "amount": "8.50",
+              "raw_price_text": "8р.50к"
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal-designed",
+          "manufacturer": "ПО «Тантал»",
+          "role": "designed_by",
+          "period": {
+            "start": "1980-01-01",
+            "end": "1980-12-31",
+            "precision": "year",
+            "display_text": "1980"
+          }
+        },
+        {
+          "key": "production:tantal-produced",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "period": {
+            "start": "1980-01-01",
+            "end": "1980-12-31",
+            "precision": "year",
+            "display_text": "1980"
+          }
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A22",
+      "catalogue_key": "numbered:A22",
+      "model_number": "A22",
+      "name": "Руссо-Балт С24/40",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "articles": [
+        {
+          "key": "article:126d",
+          "code": "С-СО-126Д",
+          "prices": [
+            {
+              "key": "price:126d",
+              "amount": "8.00",
+              "raw_price_text": "8 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A23",
+      "catalogue_key": "numbered:A23",
+      "model_number": "A23",
+      "name": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        100,
+        101,
+        102,
+        103
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "variants": [
+        {
+          "key": "variant:decal",
+          "designation": "Декаль",
+          "execution_type": "decoration"
+        },
+        {
+          "key": "variant:tampo",
+          "designation": "Тампопечать",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:143d",
+          "code": "С-СО-143Д",
+          "prices": [
+            {
+              "key": "price:143d-10-50",
+              "amount": "10.50",
+              "raw_price_text": "10 р. 50 коп."
+            },
+            {
+              "key": "price:143d-15",
+              "amount": "15.00",
+              "raw_price_text": "15р."
+            }
+          ]
+        },
+        {
+          "key": "article:gaz-876d",
+          "code": "СГО-876Д",
+          "prices": [
+            {
+              "key": "price:gaz-876d",
+              "amount": "10.50",
+              "raw_price_text": "10 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:gaz",
+          "manufacturer": "ГАЗ",
+          "role": "assembled_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A24",
+      "catalogue_key": "numbered:A24",
+      "model_number": "A24",
+      "name": "ГАЗ-24-02 / 24-03 Скорая помощь",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        104,
+        105
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "variants": [
+        {
+          "key": "variant:decal",
+          "designation": "Декаль",
+          "execution_type": "decoration"
+        },
+        {
+          "key": "variant:tampo",
+          "designation": "Тампопечать",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:168d",
+          "code": "С-СО-168Д",
+          "prices": [
+            {
+              "key": "price:168d",
+              "amount": "7.50",
+              "raw_price_text": "7 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A25",
+      "catalogue_key": "numbered:A25",
+      "model_number": "A25",
+      "name": "РАФ-2203 ГАИ",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        106,
+        107,
+        108
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "variants": [
+        {
+          "key": "variant:decal",
+          "designation": "Декаль",
+          "execution_type": "decoration"
+        },
+        {
+          "key": "variant:tampo",
+          "designation": "Тампопечать",
+          "execution_type": "decoration"
+        }
+      ],
+      "articles": [
+        {
+          "key": "article:226d",
+          "code": "С-СО-226Д",
+          "prices": [
+            {
+              "key": "price:226d",
+              "amount": "8.00",
+              "raw_price_text": "8 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A26",
+      "catalogue_key": "numbered:A26",
+      "model_number": "A26",
+      "name": "ГАЗ-24 Волга ГАИ",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        109,
+        110
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "articles": [
+        {
+          "key": "article:120d",
+          "code": "С-СО-120Д",
+          "prices": [
+            {
+              "key": "price:120d",
+              "amount": "6.15",
+              "raw_price_text": "6 р. 15 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A27",
+      "catalogue_key": "numbered:A27",
+      "model_number": "A27",
+      "name": "РАФ-М-22031 Скорая помощь",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        112
+      ],
+      "articles": [
+        {
+          "key": "article:227d",
+          "code": "С-СО-227Д",
+          "prices": [
+            {
+              "key": "price:227d",
+              "amount": "8.50",
+              "raw_price_text": "8 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A31",
+      "catalogue_key": "numbered:A31",
+      "model_number": "A31",
+      "name": "ЗИЛ-117",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        117,
+        118
+      ],
+      "articles": [
+        {
+          "key": "article:214d",
+          "code": "С-СО-214Д",
+          "prices": [
+            {
+              "key": "price:214d",
+              "amount": "8.00",
+              "raw_price_text": "8 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A32",
+      "catalogue_key": "numbered:A32",
+      "model_number": "A32",
+      "name": "Руссо-Балт С24/40 Лимузин",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        119
+      ],
+      "articles": [
+        {
+          "key": "article:229d",
+          "code": "С-СО-229Д",
+          "prices": [
+            {
+              "key": "price:229d",
+              "amount": "8.50",
+              "raw_price_text": "8 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A34",
+      "catalogue_key": "numbered:A34",
+      "model_number": "A34",
+      "name": "УАЗ-469",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        121,
+        122,
+        123,
+        124,
+        7
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "articles": [
+        {
+          "key": "article:sul-545d",
+          "code": "СУЛ-545Д",
+          "prices": [
+            {
+              "key": "price:sul-545d",
+              "amount": "7.20",
+              "raw_price_text": "7 р. 20 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "designed_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:tantal-produced",
+          "manufacturer": "ПО «Тантал»",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:uaz",
+          "manufacturer": "УАЗ",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A35",
+      "catalogue_key": "numbered:A35",
+      "model_number": "A35",
+      "name": "Руссо-Балт С24/30 Ландоле",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        127
+      ],
+      "articles": [
+        {
+          "key": "article:276d",
+          "code": "С-СО-276Д",
+          "prices": [
+            {
+              "key": "price:276d",
+              "amount": "9.00",
+              "raw_price_text": "9 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A36",
+      "catalogue_key": "numbered:A36",
+      "model_number": "A36",
+      "name": "Руссо-Балт С24/30 Дубль-фаэтон",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        128,
+        129
+      ],
+      "articles": [
+        {
+          "key": "article:280d",
+          "code": "С-СО-280Д",
+          "prices": [
+            {
+              "key": "price:280d",
+              "amount": "7.00",
+              "raw_price_text": "7 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A37",
+      "catalogue_key": "numbered:A37",
+      "model_number": "A37",
+      "name": "Руссо-Балт С24/40 Лимузин-Берлин",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        130
+      ],
+      "articles": [
+        {
+          "key": "article:273d",
+          "code": "С-СО-273Д",
+          "prices": [
+            {
+              "key": "price:273d",
+              "amount": "9.50",
+              "raw_price_text": "9 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A38",
+      "catalogue_key": "numbered:A38",
+      "model_number": "A38",
+      "name": "ГАЗ-3102 Волга",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32"
+      ],
+      "articles": [
+        {
+          "key": "article:310d",
+          "code": "С-СО-310Д",
+          "prices": [
+            {
+              "key": "price:310d",
+              "amount": "6.80",
+              "raw_price_text": "6 р. 80 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:radon",
+          "manufacturer": "Радон",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:gaz",
+          "manufacturer": "ГАЗ",
+          "role": "assembled_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A39",
+      "catalogue_key": "numbered:A39",
+      "model_number": "A39",
+      "name": "ВАЗ-2105",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        135,
+        136,
+        137
+      ],
+      "articles": [
+        {
+          "key": "article:249d",
+          "code": "С-СО-249Д",
+          "prices": [
+            {
+              "key": "price:249d",
+              "amount": "6.00",
+              "raw_price_text": "6 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A40",
+      "catalogue_key": "numbered:A40",
+      "model_number": "A40",
+      "name": "ВАЗ-2107",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        138
+      ],
+      "articles": [
+        {
+          "key": "article:275d",
+          "code": "С-СО-275Д",
+          "prices": [
+            {
+              "key": "price:275d",
+              "amount": "6.00",
+              "raw_price_text": "6 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A41",
+      "catalogue_key": "numbered:A41",
+      "model_number": "A41",
+      "name": "УАЗ-452В",
+      "primary_manufacturer": "ПО «Тантал»",
+      "workbook_rows": [
+        139,
+        140,
+        141,
+        142
+      ],
+      "articles": [
+        {
+          "key": "article:s-1050038",
+          "code": "С 1050038"
+        },
+        {
+          "key": "article:sul-688a",
+          "code": "СУЛ-688А",
+          "prices": [
+            {
+              "key": "price:sul-688a",
+              "amount": "7.35",
+              "raw_price_text": "7 р. 35 коп."
+            }
+          ]
+        }
+      ],
+      "production": [
+        {
+          "key": "production:tantal",
+          "manufacturer": "ПО «Тантал»",
+          "role": "designed_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:uaz",
+          "manufacturer": "УАЗ",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A42",
+      "catalogue_key": "numbered:A42",
+      "model_number": "A42",
+      "name": "ЗИЛ-115 (ЗИЛ-4104)",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        143,
+        144
+      ],
+      "articles": [
+        {
+          "key": "article:286d",
+          "code": "С-СО-286Д",
+          "prices": [
+            {
+              "key": "price:286d",
+              "amount": "8.00",
+              "raw_price_text": "8 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "mossar-numbered-series-3",
+        "ussr143-numbered-index"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2108",
+      "catalogue_key": "unnumbered:vaz-2108",
+      "name": "ВАЗ-2108",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "articles": [
+        {
+          "key": "article:335d",
+          "code": "С-СО-335Д",
+          "prices": [
+            {
+              "key": "price:335d",
+              "amount": "6.00",
+              "raw_price_text": "6 р."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2109",
+      "catalogue_key": "unnumbered:vaz-2109",
+      "name": "ВАЗ-2109",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        150,
+        151
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-21099",
+      "catalogue_key": "unnumbered:vaz-21099",
+      "name": "ВАЗ-21099",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        152,
+        153
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2110",
+      "catalogue_key": "unnumbered:vaz-2110",
+      "name": "ВАЗ-2110",
+      "primary_manufacturer": "Аргон",
+      "workbook_rows": [
+        154
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:moskvich-2141",
+      "catalogue_key": "unnumbered:moskvich-2141",
+      "name": "Москвич-2141",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        113,
+        114,
+        115
+      ],
+      "articles": [
+        {
+          "key": "article:nhp-546-1",
+          "code": "НХП-С-СО-7582-546-1",
+          "prices": [
+            {
+              "key": "price:nhp-546-1",
+              "amount": "4.50",
+              "raw_price_text": "4 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:gaz-a",
+      "catalogue_key": "unnumbered:gaz-a",
+      "name": "ГАЗ-А",
+      "primary_manufacturer": "Радон",
+      "workbook_rows": [
+        116
+      ],
+      "articles": [
+        {
+          "key": "article:nhp-546-3",
+          "code": "НХП-С-СО-7582-546-3",
+          "prices": [
+            {
+              "key": "price:nhp-546-3",
+              "amount": "8.50",
+              "raw_price_text": "8 р. 50 коп."
+            }
+          ]
+        }
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2112",
+      "catalogue_key": "unnumbered:vaz-2112",
+      "model_number": null,
+      "name": "ВАЗ-2112 / Lada 112",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=110"
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ],
+      "production": [
+        {
+          "key": "production:argon",
+          "manufacturer": "Аргон",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-21213",
+      "catalogue_key": "unnumbered:vaz-21213",
+      "model_number": null,
+      "name": "ВАЗ-21213 Нива / Тайга",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=110"
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by"
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:fvk-2302-bizon",
+      "catalogue_key": "unnumbered:fvk-2302-bizon",
+      "model_number": null,
+      "name": "ФВК-2302 «Бизон»",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=110",
+        "https://ns1.booksite.ru/promych/1996/1996_6.pdf"
+      ],
+      "evidence_ids": [
+        "postnumbered-systematization",
+        "bizon-fullsize-period"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by"
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:gaz-32213",
+      "catalogue_key": "unnumbered:gaz-32213",
+      "model_number": null,
+      "name": "ГАЗ-32213 «ГАЗель»",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://pikabu.ru/story/gaz32214_gazel_skoraya_meditsinskaya_pomoshch_obzor_saratovskoy_modeli_i_interesnyie_faktyi_9005829",
+        "https://www.zr.ru/content/articles/402891-gazel_v_detalah/"
+      ],
+      "evidence_ids": [
+        "gazelle-saratov-review",
+        "gazelle-fullsize-family"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:mossar",
+          "manufacturer": "Mossar",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:gaz-32214-ambulance",
+      "catalogue_key": "unnumbered:gaz-32214-ambulance",
+      "model_number": null,
+      "name": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://pikabu.ru/story/gaz32214_gazel_skoraya_meditsinskaya_pomoshch_obzor_saratovskoy_modeli_i_interesnyie_faktyi_9005829",
+        "https://www.zr.ru/content/articles/402891-gazel_v_detalah/"
+      ],
+      "evidence_ids": [
+        "gazelle-saratov-review",
+        "gazelle-fullsize-family"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:mossar",
+          "manufacturer": "Mossar",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:gaz-2705-van",
+      "catalogue_key": "unnumbered:gaz-2705-van",
+      "model_number": null,
+      "name": "ГАЗ-2705 «ГАЗель» фургон",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://pikabu.ru/story/gaz32214_gazel_skoraya_meditsinskaya_pomoshch_obzor_saratovskoy_modeli_i_interesnyie_faktyi_9005829",
+        "https://www.zr.ru/content/articles/402891-gazel_v_detalah/"
+      ],
+      "evidence_ids": [
+        "gazelle-saratov-review",
+        "gazelle-fullsize-family"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:mossar",
+          "manufacturer": "Mossar",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:gaz-3302-combi",
+      "catalogue_key": "unnumbered:gaz-3302-combi",
+      "model_number": null,
+      "name": "ГАЗ-3302 «ГАЗель» Комби",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://pikabu.ru/story/gaz32214_gazel_skoraya_meditsinskaya_pomoshch_obzor_saratovskoy_modeli_i_interesnyie_faktyi_9005829",
+        "https://www.zr.ru/content/articles/402891-gazel_v_detalah/"
+      ],
+      "evidence_ids": [
+        "gazelle-saratov-review",
+        "gazelle-fullsize-family"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:mossar",
+          "manufacturer": "Mossar",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    },
+    {
+      "source_record_key": "saratov:unnumbered:disa-2952-01-bastion",
+      "catalogue_key": "unnumbered:disa-2952-01-bastion",
+      "model_number": null,
+      "name": "ДИСА-2952-01 «Бастион»",
+      "primary_manufacturer": "Агат",
+      "external_sources": [
+        "https://pikabu.ru/tag/%D0%90%D0%B3%D0%B0%D1%82%2C%D0%9C%D0%B0%D1%81%D1%88%D1%82%D0%B0%D0%B1%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C/hot?page=2",
+        "https://www.zr.ru/content/articles/402891-gazel_v_detalah/"
+      ],
+      "evidence_ids": [
+        "gazelle-saratov-review",
+        "gazelle-fullsize-family"
+      ],
+      "production": [
+        {
+          "key": "production:agat",
+          "manufacturer": "Агат",
+          "role": "produced_by",
+          "sequence_ordinal": 1
+        },
+        {
+          "key": "production:mossar",
+          "manufacturer": "Mossar",
+          "role": "produced_by",
+          "sequence_ordinal": 2
+        }
+      ]
+    }
+  ]
+}

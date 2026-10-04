@@ -44,3 +44,8 @@ frontend/test-results/
 # P3.6A experimental reference downloads, generated illustrations, and review bundles
 artifacts/catalogue-illustration-poc/
 artifacts/catalogue-illustration-factory/
+
+# Catalogue illustration factory operator/runtime work
+/backend/work/
+/outputs/
+/work/

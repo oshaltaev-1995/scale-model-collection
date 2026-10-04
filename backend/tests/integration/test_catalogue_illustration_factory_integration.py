@@ -700,15 +700,15 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         new_media = await session.get(CatalogueMedia, replacement.replacement_media_id)
         job = await session.scalar(select(CatalogueIllustrationJob))
         assert old_media is not None and new_media is not None and job is not None
-        assert old_media.processing_status == CatalogueMediaStatus.HIDDEN
+        assert old_media.processing_status == CatalogueMediaStatus.APPROVED
         assert old_media.review_reason == "Original owner decision"
         assert old_media.reviewer_user_id == user_id
         assert new_media.processing_status == CatalogueMediaStatus.QUARANTINED
         assert new_media.reviewer_user_id is None
-        assert job.selected_attempt_number == 3
-        assert job.status == "queued"
+        assert job.selected_attempt_number == 2
+        assert job.status == "published"
         assert all(
-            plan.planning_status == "targeted"
+            plan.planning_status == "covered"
             for plan in await session.scalars(select(CatalogueIllustrationItemPlan))
         )
     async with database.sessions.begin() as session:
@@ -741,7 +741,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             and new_attempt is not None
             and job is not None
         )
-        old_media.processing_status = CatalogueMediaStatus.REJECTED
+        old_media.processing_status = CatalogueMediaStatus.HIDDEN
         new_media.original_storage_key = f"catalogue-media/originals/{new_media.id}/original"
         new_media.detected_media_type = "image/png"
         new_media.byte_size = new_attempt.byte_size
@@ -753,6 +753,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         new_media.reviewer_user_id = user_id
         new_media.reviewed_at = utcnow()
         new_media.review_reason = "Final owner decision"
+        job.selected_attempt_number = 3
         job.status = "published"
         for plan in await session.scalars(select(CatalogueIllustrationItemPlan)):
             plan.planning_status = "covered"
@@ -767,7 +768,7 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         job = await session.scalar(select(CatalogueIllustrationJob))
         plans = list(await session.scalars(select(CatalogueIllustrationItemPlan)))
         assert old_media is not None and new_media is not None and job is not None
-        assert old_media.processing_status == CatalogueMediaStatus.REJECTED
+        assert old_media.processing_status == CatalogueMediaStatus.HIDDEN
         assert new_media.processing_status == CatalogueMediaStatus.APPROVED
         assert job.status == "published"
         assert all(plan.planning_status == "covered" for plan in plans)

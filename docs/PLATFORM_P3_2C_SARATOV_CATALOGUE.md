@@ -31,6 +31,27 @@ Alembic `20260901_0016` is additive. No frontend or public Catalogue browser is 
   was exercised only against isolated automation state; no Saratov rows were applied to the manual
   development database.
 
+## Curated v2 reconciliation — 2026-10-04
+
+The later source-release reconciliation keeps the original P3.2c closure history above intact but
+supersedes its v1 manifest as the runtime curation authority. The adapter now uses
+`reference/catalogue/saratov-curated-v2.json` and parser `saratov-curated-workbook-2`. The private
+workbook checksum and incomplete-source safety boundary are unchanged.
+
+The sanitized v2 manifest contains 52 approved SourceRecords, 15 Variants, 34 ArticleCodes,
+52 ArticleAssignments, 52 PriceEvidence rows, and 43 ProductionAssignments. The former six
+provisional conflict records were resolved or rejected through explicit evidence rather than
+silently inferred. A28, A29, A30, A33, and A43 remain reserved planned numbers and cannot create
+CatalogueItems; the manifest explains each one separately from the 52 produced identities. It also
+records bounded evidence-source identifiers, reviewed manufacturing lineage, seven lineage-
+uncertain candidates, and six rejected candidate identities without including private inventory
+facts or copied source material.
+
+The isolated acceptance path stages and applies all 52 approved records and closes the incomplete
+batch without creating any reserved-number Item. The verified live result is 1,042 CatalogueItems
+and 1,042 SourceLinks. The v1 manifest remains packaged only as historical evidence and rollback
+context; absence from either incomplete snapshot never implies deletion.
+
 ## Evidence hierarchy and historical rule
 
 Saratov history is preserved as evidence, including contradictions. The evidence order is:

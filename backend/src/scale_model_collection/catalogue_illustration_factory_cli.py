@@ -38,6 +38,11 @@ from scale_model_collection.catalogue_illustration_factory import (
 )
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
+from scale_model_collection.catalogue_illustration_reaudit import (
+    SourceReleaseReauditFinding,
+    record_source_release_reaudit,
+    source_release_reaudit_summary,
+)
 from scale_model_collection.catalogue_illustration_research import (
     IllustrationSourceRole,
     PrototypeResearchDossier,
@@ -177,6 +182,11 @@ def build_parser() -> argparse.ArgumentParser:
     campaign_summary.add_argument("--campaign", required=True)
     campaign_summary.add_argument("--limit", type=int, default=10)
     campaign_summary.add_argument("--output", type=Path)
+    reaudit_record = commands.add_parser("reaudit-record")
+    reaudit_record.add_argument("finding_json", type=Path)
+    reaudit_record.add_argument("--actor", type=_uuid, required=True)
+    reaudit_record.add_argument("--apply", action="store_true")
+    commands.add_parser("reaudit-summary")
     return parser
 
 
@@ -372,6 +382,33 @@ async def run(args: argparse.Namespace) -> int:
         if args.command == "workload":
             async with database.sessions() as session:
                 _emit(await remaining_workload(session))
+            return 0
+        if args.command == "reaudit-record":
+            payload = json.loads(args.finding_json.read_text(encoding="utf-8"))
+            finding_payloads = payload if isinstance(payload, list) else [payload]
+            findings = [
+                SourceReleaseReauditFinding.model_validate(finding_payload)
+                for finding_payload in finding_payloads
+            ]
+            async with database.sessions.begin() as session:
+                reaudit_results = [
+                    await record_source_release_reaudit(
+                        session,
+                        finding=finding,
+                        actor_user_id=args.actor,
+                        apply=args.apply,
+                    )
+                    for finding in findings
+                ]
+            _emit(
+                reaudit_results[0]
+                if len(reaudit_results) == 1
+                else {"count": len(reaudit_results), "results": reaudit_results}
+            )
+            return 0
+        if args.command == "reaudit-summary":
+            async with database.sessions() as session:
+                _emit(await source_release_reaudit_summary(session))
             return 0
         if args.command == "campaign-next":
             async with database.sessions() as session:

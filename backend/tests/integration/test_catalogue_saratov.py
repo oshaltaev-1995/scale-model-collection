@@ -12,7 +12,6 @@ from tests.destructive_safety import isolated_database_url
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_ingestion import (
-    CatalogueIngestionError,
     apply_catalogue_record,
     approve_catalogue_record,
     bootstrap_saratov_catalogue_source,
@@ -39,7 +38,7 @@ from scale_model_collection.models import (
     CollectionItem,
 )
 
-MANIFEST = Path(__file__).parents[3] / "reference" / "catalogue" / "saratov-curated-v1.json"
+MANIFEST = Path(__file__).parents[3] / "reference" / "catalogue" / "saratov-curated-v2.json"
 
 
 @pytest.fixture
@@ -68,7 +67,7 @@ async def saratov_context(tmp_path: Path) -> AsyncIterator[tuple[Database, Setti
 
 
 @pytest.mark.integration
-async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
+async def test_curated_saratov_batch_applies_v2_evidence_without_reserved_number_items(
     saratov_context: tuple[Database, Settings], tmp_path: Path
 ) -> None:
     database, _settings = saratov_context
@@ -104,7 +103,7 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
         staged = await session.get(CatalogueIngestionBatch, batch.id)
         assert staged is not None
         assert staged.snapshot_complete is False
-        assert staged.discovered_count == 50
+        assert staged.discovered_count == 52
         records = list(
             (
                 await session.execute(
@@ -122,8 +121,8 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
             for record in records
             if record.proposed_action == CatalogueProposedAction.CONFLICT
         ]
-        assert len(approved_candidates) == 44
-        assert len(conflicts) == 6
+        assert len(approved_candidates) == 52
+        assert len(conflicts) == 0
         assert all(record.status == CatalogueRecordStatus.NEEDS_REVIEW for record in records)
         assert all(
             "seller" not in str(record.raw_payload_json).casefold()
@@ -135,13 +134,6 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
             await approve_catalogue_record(
                 session,
                 record_id=record.id,
-                action="create",
-                operator_ref="tests/saratov",
-            )
-        with pytest.raises(CatalogueIngestionError):
-            await approve_catalogue_record(
-                session,
-                record_id=conflicts[0].id,
                 action="create",
                 operator_ref="tests/saratov",
             )
@@ -157,8 +149,8 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
         ).startswith("catalogue-record-applied:")
 
     async with database.sessions() as session:
-        assert await session.scalar(select(func.count()).select_from(CatalogueItem)) == 44
-        assert await session.scalar(select(func.count()).select_from(CatalogueItemSourceLink)) == 44
+        assert await session.scalar(select(func.count()).select_from(CatalogueItem)) == 52
+        assert await session.scalar(select(func.count()).select_from(CatalogueItemSourceLink)) == 52
         assert await session.scalar(select(func.count()).select_from(CatalogueVariant)) == 15
         assert await session.scalar(select(func.count()).select_from(CatalogueArticleCode)) == 34
         assert (
@@ -167,7 +159,7 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
         assert await session.scalar(select(func.count()).select_from(CataloguePriceEvidence)) == 52
         assert (
             await session.scalar(select(func.count()).select_from(CatalogueProductionAssignment))
-            == 29
+            == 43
         )
         assert await session.scalar(select(func.count()).select_from(CollectionItem)) == 0
 
@@ -240,7 +232,7 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
                         CatalogueArticleCode.id == CatalogueArticleAssignment.article_code_id,
                     )
                     .where(
-                        CatalogueItem.name == "ГАЗ-2402 Волга Аэрофлот",
+                        CatalogueItem.name == "ГАЗ-24-02 «Аэрофлот-Эскорт»",
                         CatalogueArticleCode.display_code == "С-СО-143Д",
                     )
                 )
@@ -281,23 +273,14 @@ async def test_curated_saratov_batch_applies_evidence_and_retains_conflicts(
             )
             == 4
         )
-        retained_conflicts = list(
-            (
-                await session.execute(
-                    select(CatalogueSourceRecord).where(
-                        CatalogueSourceRecord.batch_id == batch.id,
-                        CatalogueSourceRecord.proposed_action == CatalogueProposedAction.CONFLICT,
-                    )
-                )
-            ).scalars()
-        )
-        assert len(retained_conflicts) == 6
-        assert all(
-            record.status == CatalogueRecordStatus.NEEDS_REVIEW for record in retained_conflicts
+        assert not await session.scalar(
+            select(func.count())
+            .select_from(CatalogueItem)
+            .where(CatalogueItem.name.in_(["A28", "A29", "A30", "A33", "A43"]))
         )
         settled = await session.get(CatalogueIngestionBatch, batch.id)
         assert settled is not None
-        assert settled.status == CatalogueBatchStatus.REVIEW_READY
+        assert settled.status == CatalogueBatchStatus.CLOSED
 
     async with database.sessions.begin() as session:
         second, created = await request_ingestion_batch(

@@ -581,6 +581,13 @@ selection, and database-backed wave summaries/checkpoints. It does not start gen
 the existing human escalation path; ambiguous and deep-research targets remain separate while
 routine fully verified candidates can receive an auditable delegated moderation decision.
 
+The 2026-10-04 operational completion supersedes the historical coverage snapshot above without
+rewriting it: source-release-first reconciliation and audited atomic R4 replacements finish the
+corpus at 1,042 / 1,042 covered CatalogueItems with 798 active approved prototype illustrations.
+The source-release reaudit remains append-only and routes factual replacements through R4. A fully
+verified P7.13 checkpoint and independent database/Garage restore cover this final state. The
+factory is closed; no new generation campaign or DM / Exchange package is implied.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

@@ -705,3 +705,28 @@ remain stable.
 P3.6B is **CLOSED**. The production factory, lawful-reference and QA gates, P3.6 publication path,
 human moderation, replacement history, localization, orientation contract, and private-media
 boundary are operational. P3.7 remains not started and is the next roadmap package.
+
+## Final operational completion — 2026-10-04
+
+The later bounded completion campaign preserves the historical closure figures above while
+finishing the operational catalogue corpus. Source-release-first resolution now outranks broad
+legacy family matches, and a required `SourceReleaseAnchor` keeps catalogue-release pages and
+miniature pixels in visual-verification-only metadata. The reviewed release index contains 585
+unique source/issue or source/article identities; unknown releases still fail closed into explicit
+identity or research work.
+
+R4 replacement import is now atomic with moderation: an approved predecessor remains selected and
+published while a replacement is processed, and approval performs the predecessor hide, selected-
+attempt switch, and any reviewed split-plan remap in one transaction. Rejection leaves existing
+coverage intact. The append-only source-release reaudit records verified, non-material-difference,
+replacement-required, or identity-review-required findings without changing publication state;
+factual replacement continues through the audited R4 path and preserves prior assets.
+
+The final verified live state is 1,042 CatalogueItems, 1,042 covered illustration plans, and
+798 active approved prototype illustrations at Alembic `20261004_0041`. The coherent P7.13
+checkpoint `20261004T181009Z-db66d3f6` (restic snapshot
+`6202566934b573d19a09e3c4e3caded300909961aa7346b5e9a75ecf5be2fe37`) independently restored the
+database and all 4,556 referenced Garage objects / 2,128,470,643 bytes; every restored object size,
+SHA-256, and content type matched, and `restic check --read-data` passed. This closes the
+illustration factory corpus; it does not authorize a new generation campaign or begin later DM /
+Exchange work.

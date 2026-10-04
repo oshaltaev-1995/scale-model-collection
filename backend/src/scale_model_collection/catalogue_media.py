@@ -407,7 +407,10 @@ async def process_catalogue_media(
                 illustration = await session.get(
                     CatalogueIllustrationJob, illustration_attempt.illustration_job_id
                 )
-                if illustration is not None:
+                if (
+                    illustration is not None
+                    and illustration.selected_attempt_number == illustration_attempt.attempt_number
+                ):
                     illustration.status = CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW
             if duplicate is not None:
                 completion = "catalogue-media-exact-duplicate"

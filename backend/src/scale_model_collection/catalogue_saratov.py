@@ -28,7 +28,7 @@ from scale_model_collection.catalogue_ingestion import (
 
 SARATOV_SOURCE_KEY = "saratov.project-curated-workbook"
 SARATOV_ADAPTER_KEY = "structured-file.saratov-curated-workbook"
-SARATOV_PARSER_VERSION = "saratov-curated-workbook-1"
+SARATOV_PARSER_VERSION = "saratov-curated-workbook-2"
 SARATOV_WORKBOOK_SHA256 = "1ef54aecb407e299ee22efb44632e83f195285306f0043d1c9fa8bb984bca081"
 
 _PRIVATE_KEY_FRAGMENTS = (
@@ -85,6 +85,45 @@ class ManifestProduction(BaseModel):
     period: HistoricalPeriodInput | None = None
 
 
+class ManifestEvidenceSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1, max_length=100)
+    url: str = Field(min_length=8, max_length=2048)
+    source_type: str = Field(min_length=1, max_length=100)
+    quality: str = Field(min_length=1, max_length=100)
+    use: str = Field(min_length=1, max_length=160)
+    note: str = Field(min_length=1, max_length=1000)
+
+
+class ManifestPlannedNumber(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    number: str = Field(min_length=2, max_length=8)
+    intended_identity: str = Field(min_length=1, max_length=240)
+    status: str = Field(min_length=1, max_length=100)
+    later_unnumbered_identity: str | None = Field(default=None, max_length=240)
+    evidence_ids: list[str] = Field(min_length=1, max_length=20)
+    note: str = Field(min_length=1, max_length=1000)
+
+
+class ManifestLineageEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1, max_length=200)
+    relation: str = Field(min_length=1, max_length=160)
+    period: str = Field(min_length=1, max_length=160)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=20)
+    note: str | None = Field(default=None, max_length=1000)
+
+
+class ManifestCandidateDisposition(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    identity: str = Field(min_length=1, max_length=240)
+    reason: str = Field(min_length=1, max_length=1000)
+
+
 class ManifestRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -96,6 +135,7 @@ class ManifestRecord(BaseModel):
     curation_status: Literal["approved", "conflict"] = "approved"
     workbook_rows: list[int] = Field(default_factory=list, max_length=200)
     external_sources: list[str] = Field(default_factory=list, max_length=20)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=20)
     variants: list[ManifestVariant] = Field(default_factory=list, max_length=50)
     articles: list[ManifestArticle] = Field(default_factory=list, max_length=100)
     production: list[ManifestProduction] = Field(default_factory=list, max_length=100)
@@ -126,14 +166,19 @@ class ManifestRecord(BaseModel):
 class SaratovManifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal["saratov-curated-v1"]
+    schema_version: Literal["saratov-curated-v2"]
     source_key: Literal["saratov.project-curated-workbook"]
-    parser_version: Literal["saratov-curated-workbook-1"]
+    parser_version: Literal["saratov-curated-workbook-2"]
     source_workbook_sha256: Literal[
         "1ef54aecb407e299ee22efb44632e83f195285306f0043d1c9fa8bb984bca081"
     ]
     source_complete: Literal[False]
     reserved_numbers: list[str]
+    planned_numbers: list[ManifestPlannedNumber]
+    manufacturing_lineage: list[ManifestLineageEntry]
+    lineage_uncertain_candidates: list[ManifestCandidateDisposition]
+    rejected_candidate_identities: list[ManifestCandidateDisposition]
+    evidence_sources: list[ManifestEvidenceSource]
     records: list[ManifestRecord]
 
     @model_validator(mode="after")
@@ -152,6 +197,23 @@ class SaratovManifest(BaseModel):
             for record in self.records
         ):
             raise ValueError("reserved Saratov number cannot create a Catalogue item")
+        evidence_ids = [source.id for source in self.evidence_sources]
+        if len(evidence_ids) != len(set(evidence_ids)):
+            raise ValueError("duplicate Saratov evidence identity")
+        known_evidence = set(evidence_ids)
+        used_evidence = {
+            evidence_id
+            for values in (
+                *(record.evidence_ids for record in self.records),
+                *(number.evidence_ids for number in self.planned_numbers),
+                *(entry.evidence_ids for entry in self.manufacturing_lineage),
+            )
+            for evidence_id in values
+        }
+        if not used_evidence <= known_evidence:
+            raise ValueError("Saratov manifest references unknown evidence")
+        if {number.number for number in self.planned_numbers} != reserved:
+            raise ValueError("planned Saratov numbers must exactly explain the reserved set")
         return self
 
 
@@ -190,7 +252,7 @@ class SaratovCuratedWorkbookAdapter:
     ) -> None:
         repository_root = Path(__file__).resolve().parents[3]
         self._manifest_path = manifest_path or (
-            repository_root / "reference" / "catalogue" / "saratov-curated-v1.json"
+            repository_root / "reference" / "catalogue" / "saratov-curated-v2.json"
         )
         self._private_workbook_path = private_workbook_path or (
             repository_root / "reference" / "private" / "collection-reference.xlsx"
@@ -296,6 +358,7 @@ class SaratovCuratedWorkbookAdapter:
                             for row in record.workbook_rows
                         ],
                         "external_sources": record.external_sources,
+                        "evidence_ids": record.evidence_ids,
                         "curation_status": record.curation_status,
                     },
                     facts=SaratovCatalogueSourceFacts(

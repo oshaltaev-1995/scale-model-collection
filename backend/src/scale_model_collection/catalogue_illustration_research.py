@@ -102,6 +102,47 @@ class VariantConflict(BaseModel):
         return self
 
 
+class SourceReleaseAnchor(BaseModel):
+    """Exact catalogue-release context used to disambiguate represented geometry.
+
+    Release pages and miniature photographs remain provenance-only metadata here;
+    they are never generation inputs unless they separately pass the licensed
+    reference pipeline.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    publisher: str = Field(min_length=1, max_length=200)
+    series: str | None = Field(default=None, max_length=200)
+    issue_number: str | None = Field(default=None, max_length=100)
+    article_number: str | None = Field(default=None, max_length=100)
+    exact_release_title: str = Field(min_length=1, max_length=300)
+    catalogue_url: str = Field(min_length=1, max_length=2048)
+    release_image_url: str | None = Field(default=None, max_length=2048)
+    visible_configuration_facts: list[str] = Field(min_length=1, max_length=30)
+    full_size_prototype_identity: str = Field(min_length=1, max_length=300)
+    historical_corroboration_urls: list[str] = Field(min_length=1, max_length=20)
+    conflict_assessment: str | None = Field(default=None, max_length=1000)
+
+    @field_validator("catalogue_url", "release_image_url")
+    @classmethod
+    def public_release_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        return VerificationSource.public_https_metadata_url(value)
+
+    @field_validator("historical_corroboration_urls")
+    @classmethod
+    def public_corroboration_urls(cls, value: list[str]) -> list[str]:
+        return [VerificationSource.public_https_metadata_url(url) for url in value]
+
+    @model_validator(mode="after")
+    def exact_release_identifier_present(self) -> SourceReleaseAnchor:
+        if not (self.article_number or self.issue_number):
+            raise ValueError("source release requires an article number or issue number")
+        return self
+
+
 class PrototypeResearchDossier(BaseModel):
     """Small, adaptive factual record that gates generation without source-count quotas."""
 
@@ -113,6 +154,7 @@ class PrototypeResearchDossier(BaseModel):
     target_geometry_requirements: list[str] = Field(min_length=1, max_length=12)
     verified_geometry: list[str] = Field(min_length=1, max_length=12)
     verification_sources: list[VerificationSource] = Field(default_factory=list, max_length=30)
+    source_release: SourceReleaseAnchor | None = None
     facts: PrototypeFacts
     variant_conflicts: list[VariantConflict] = Field(default_factory=list, max_length=20)
     unknown_visible_characteristics: list[str] = Field(default_factory=list, max_length=20)
@@ -170,6 +212,7 @@ def evaluate_generation_gate(
     dossier: PrototypeResearchDossier | None,
     selected_generation_inputs: int,
     generation_packet_ready: bool = True,
+    source_release_required: bool = False,
 ) -> GenerationGateResult:
     """Require a complete conditioned or text-only packet; never infer missing details."""
 
@@ -202,6 +245,8 @@ def evaluate_generation_gate(
         reasons.append("research_not_complete")
     if dossier.owner_review_required:
         reasons.append("owner_reference_review_required")
+    if source_release_required and dossier.source_release is None:
+        reasons.append("source_release_anchor_required")
     missing_geometry = sorted(
         set(dossier.target_geometry_requirements) - set(dossier.verified_geometry)
     )
@@ -256,6 +301,17 @@ def build_text_only_generation_packet(
     visible_facts.extend(
         f"{key.replace('_', ' ')}: {value}" for key, value in dossier.facts.additional.items()
     )
+    release_lines: list[str] = []
+    if dossier.source_release is not None:
+        release = dossier.source_release
+        release_identifier = release.article_number or release.issue_number
+        release_lines = [
+            f"Exact source release: {release.publisher}; {release.series or 'series unspecified'}; {release_identifier}; {release.exact_release_title}",
+            "Release-specific visible configuration: "
+            + "; ".join(release.visible_configuration_facts),
+            f"Corroborated full-size prototype: {release.full_size_prototype_identity}",
+            "Source-release pages and miniature pixels are visual-verification-only metadata and are not generation conditioning",
+        ]
     prompt = "\n".join(
         [
             "Use case: product-mockup",
@@ -271,6 +327,7 @@ def build_text_only_generation_packet(
             "Constraints: no third-party image is supplied or permitted as visual conditioning",
             "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, registration text, watermark, random text, or mirrored geometry",
             f"Verified visual facts: {'; '.join(visible_facts)}",
+            *release_lines,
             f"Identity interpretation: {dossier.facts.identity_notes}",
             f"Identity granularity: {target_granularity}",
         ]
@@ -298,6 +355,7 @@ def build_text_only_generation_packet(
         "conditioning_contract": {
             "third_party_pixels_supplied": False,
             "verification_sources_are_metadata_only": True,
+            "source_release_pixels_are_visual_verification_only": True,
         },
         "output_specification": {
             "master": "high-quality PNG",

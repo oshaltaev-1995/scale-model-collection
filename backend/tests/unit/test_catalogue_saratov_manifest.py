@@ -23,7 +23,7 @@ from scale_model_collection.catalogue_saratov import (
     load_saratov_manifest,
 )
 
-MANIFEST = Path(__file__).parents[3] / "reference" / "catalogue" / "saratov-curated-v1.json"
+MANIFEST = Path(__file__).parents[3] / "reference" / "catalogue" / "saratov-curated-v2.json"
 
 
 def _source() -> CatalogueSourceConfig:
@@ -52,11 +52,14 @@ def test_manifest_is_sanitized_complete_for_scope_and_reserves_planned_numbers()
     assert manifest.source_workbook_sha256 == SARATOV_WORKBOOK_SHA256
     assert manifest.source_complete is False
     assert manifest.reserved_numbers == ["A28", "A29", "A30", "A33", "A43"]
-    assert len(approved) == 44
-    assert len(conflicts) == 6
+    assert len(approved) == 52
+    assert len(conflicts) == 0
     assert len(workbook_confirmed) == 35
-    assert len({record.source_record_key for record in manifest.records}) == 50
-    assert len({record.catalogue_key for record in manifest.records}) == 50
+    assert len({record.source_record_key for record in manifest.records}) == 52
+    assert len({record.catalogue_key for record in manifest.records}) == 52
+    assert {number.number for number in manifest.planned_numbers} == set(manifest.reserved_numbers)
+    assert len(manifest.lineage_uncertain_candidates) == 7
+    assert len(manifest.rejected_candidate_identities) == 6
     assert not set(manifest.reserved_numbers) & {
         record.model_number for record in approved if record.model_number
     }
@@ -88,8 +91,8 @@ async def test_adapter_falls_back_to_manifest_without_private_workbook_and_is_in
     assert snapshot.complete is False
     assert snapshot.media_type == "application/json"
     assert snapshot.warnings[0]["code"] == "SARATOV_SANITIZED_MANIFEST_FALLBACK"
-    assert len(records) == 50
-    assert len({record.source_record_key for record in records}) == 50
+    assert len(records) == 52
+    assert len({record.source_record_key for record in records}) == 52
     assert all(record.identity_stability == "stable" for record in records)
     assert all("seller" not in json.dumps(record.raw_payload).casefold() for record in records)
 
@@ -107,7 +110,7 @@ async def test_adapter_rejects_unreviewed_private_workbook_bytes(tmp_path: Path)
         await adapter.fetch(_source())
 
 
-def test_saratov_normalization_preserves_article_script_punctuation_and_conflicts() -> None:
+def test_saratov_normalization_preserves_article_script_and_planned_number_boundaries() -> None:
     adapter = SaratovCuratedWorkbookAdapter(manifest_path=MANIFEST)
     manifest = load_saratov_manifest(MANIFEST.read_bytes())
     source = _source()
@@ -120,14 +123,7 @@ def test_saratov_normalization_preserves_article_script_punctuation_and_conflict
     )
     records = adapter.parse(source, snapshot)
     a6 = next(record for record in records if record.source_record_key == "saratov:numbered:A6")
-    conflict = next(
-        record
-        for record in records
-        if record.source_record_key == "saratov:conflict:a18-a27-ambulance"
-    )
-
     candidate, issues = normalize_source_record(a6)
-    conflict_candidate, conflict_issues = normalize_source_record(conflict)
 
     assert isinstance(candidate, SaratovCatalogueCandidate)
     assert issues == []
@@ -136,9 +132,16 @@ def test_saratov_normalization_preserves_article_script_punctuation_and_conflict
         "Ф20%С-СО-51Д",
     ]
     assert "F20" not in candidate.article_assignments[1].article_code
-    assert isinstance(conflict_candidate, SaratovCatalogueCandidate)
-    assert conflict_candidate.curation_status == "conflict"
-    assert conflict_issues == [{"code": "SARATOV_CURATED_CONFLICT", "blocking": True}]
+    assert {number.number for number in manifest.planned_numbers} == {
+        "A28",
+        "A29",
+        "A30",
+        "A33",
+        "A43",
+    }
+    assert not any(
+        record.model_number in set(manifest.reserved_numbers) for record in manifest.records
+    )
     assert manifest.parser_version == SARATOV_PARSER_VERSION
 
 

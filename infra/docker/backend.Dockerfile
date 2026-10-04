@@ -13,6 +13,7 @@ RUN uv sync --locked --no-install-project
 
 COPY backend/ .
 COPY reference/catalogue/saratov-curated-v1.json /reference/catalogue/saratov-curated-v1.json
+COPY reference/catalogue/saratov-curated-v2.json /reference/catalogue/saratov-curated-v2.json
 COPY reference/catalogue/illustration-poc-v1.json /reference/catalogue/illustration-poc-v1.json
 COPY reference/catalogue/illustration-factory-v1.json /reference/catalogue/illustration-factory-v1.json
 COPY reference/catalogue/illustration-mvp-canary-v1.json /reference/catalogue/illustration-mvp-canary-v1.json

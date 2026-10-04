@@ -227,6 +227,75 @@ def test_owner_reference_review_is_an_explicit_gate() -> None:
     assert "owner_reference_review_required" in result.reasons
 
 
+def test_specific_catalogue_release_requires_exact_release_anchor() -> None:
+    result = evaluate_generation_gate(
+        prototype_key="gaz-24-02",
+        identity_confidence="high",
+        dossier=dossier(),
+        selected_generation_inputs=1,
+        source_release_required=True,
+    )
+
+    assert result.allowed is False
+    assert "source_release_anchor_required" in result.reasons
+
+
+def test_source_release_anchor_is_visual_metadata_and_geometry_outranks_family_guess() -> None:
+    research = dossier(
+        source_release={
+            "publisher": "Наш Автопром",
+            "series": "Каталог НAП",
+            "article_number": "Н908",
+            "exact_release_title": "ЗИС-5 водомаслозаправщик (ВМЗ)",
+            "catalogue_url": "https://example.org/catalogue/h908",
+            "release_image_url": "https://example.org/catalogue/h908/photo.jpg",
+            "visible_configuration_facts": [
+                "early ZIS-5 cab with curved front fenders",
+                "tall enclosed rectangular VMZ service body",
+                "roof fittings and rear ladder",
+            ],
+            "full_size_prototype_identity": "ЗИС-5 ВМЗ in the H908 enclosed-body configuration",
+            "historical_corroboration_urls": ["https://example.org/archive/zis-5-vmz"],
+        }
+    )
+
+    result = evaluate_generation_gate(
+        prototype_key="gaz-24-02",
+        identity_confidence="high",
+        dossier=research,
+        selected_generation_inputs=1,
+        source_release_required=True,
+    )
+    packet = build_text_only_generation_packet(
+        prototype_key="gaz-24-02",
+        canonical_name="ЗИС-5 ВМЗ",
+        target_granularity="exact_modification",
+        dossier=research,
+    )
+
+    assert result.allowed is True
+    assert "tall enclosed rectangular VMZ service body" in str(packet["prompt"])
+    assert "https://example.org" not in str(packet["prompt"])
+    assert (
+        packet["conditioning_contract"]["source_release_pixels_are_visual_verification_only"]
+        is True
+    )
+
+
+def test_source_release_anchor_needs_preserved_issue_or_article_identifier() -> None:
+    with pytest.raises(ValidationError):
+        dossier(
+            source_release={
+                "publisher": "Наш Автопром",
+                "exact_release_title": "ЗИС-5 водомаслозаправщик (ВМЗ)",
+                "catalogue_url": "https://example.org/catalogue/h908",
+                "visible_configuration_facts": ["enclosed rectangular body"],
+                "full_size_prototype_identity": "ЗИС-5 ВМЗ",
+                "historical_corroboration_urls": ["https://example.org/archive/zis-5-vmz"],
+            }
+        )
+
+
 def test_verification_source_must_be_public_metadata_not_a_local_archive() -> None:
     with pytest.raises(ValidationError):
         dossier(

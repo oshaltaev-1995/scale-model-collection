@@ -22,7 +22,7 @@ from uuid import UUID, uuid5
 
 from PIL import Image, ImageChops, ImageOps
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
@@ -511,14 +511,25 @@ async def build_plan(
         source_ref = source_refs.get(item.id)
         target = target_by_key.get(target_key or "")
         resolution: PrototypeResolution | None = None
-        if target_key is None:
-            resolution = resolve_source_title(
-                source_key=source_ref[0] if source_ref else None,
-                name=item.name,
-                prototype_model=item.prototype_model,
-                source_record_key=source_ref[1] if source_ref else None,
-            )
+        source_resolution = resolve_source_title(
+            source_key=source_ref[0] if source_ref else None,
+            name=item.name,
+            prototype_model=item.prototype_model,
+            source_record_key=source_ref[1] if source_ref else None,
+        )
+        if source_resolution.prototype_key is not None and source_resolution.parser.startswith(
+            "source-release-index-v1:"
+        ):
+            # Independently verified issue/article mappings outrank a broad legacy
+            # manifest family match. This is the source-release-first identity gate.
+            resolution = source_resolution
             target_key = resolution.prototype_key
+            target = None
+        elif target_key is None:
+            resolution = source_resolution
+        if target is None and resolution is not None:
+            if target_key is None:
+                target_key = resolution.prototype_key
             if target_key is not None:
                 previous_resolution = expanded.get(target_key)
                 if previous_resolution is None or (resolution.canonical_name or "") < (
@@ -548,6 +559,22 @@ async def build_plan(
                 ),
             )
         )
+    item_by_id = {item.id: item for item in items}
+    source_releases_by_target: dict[str, list[dict[str, object]]] = {}
+    for candidate in planned:
+        if not candidate.target_key or not candidate.source_key:
+            continue
+        item = item_by_id[candidate.item_id]
+        release: dict[str, object] = {
+            "source_key": candidate.source_key,
+            "source_record_key": candidate.source_record_key,
+            "article_number": item.article_number,
+            "issue_number": item.issue_number,
+            "exact_release_title": item.name,
+        }
+        bucket = source_releases_by_target.setdefault(candidate.target_key, [])
+        if release not in bucket:
+            bucket.append(release)
     target_keys = sorted({row.target_key for row in planned if row.target_key})
     existing_jobs = {
         row.prototype_key: row
@@ -629,6 +656,14 @@ async def build_plan(
                 "openverse_supplementary": False,
                 "counts": {},
                 "warnings": [],
+            }
+        source_releases = source_releases_by_target.get(key, [])
+        if source_releases:
+            search_plan = {
+                **search_plan,
+                "source_release_required": True,
+                "source_releases": source_releases,
+                "source_release_policy": "source-release-first-v1",
             }
         row = jobs.get(key)
         if row is None:
@@ -867,6 +902,7 @@ def workload_readiness_bucket(gate: GenerationGateResult, *, dossier_present: bo
             "visual_verification_source_required",
             "visible_characteristics_unresolved",
             "text_only_fact_record_incomplete",
+            "source_release_anchor_required",
         }
         for reason in gate.reasons
     ):
@@ -926,6 +962,7 @@ async def record_research_dossier(
         dossier=dossier,
         selected_generation_inputs=generation_inputs,
         generation_packet_ready=job.generation_packet_json is not None or prospective_text_packet,
+        source_release_required=bool(job.search_plan_json.get("source_release_required")),
     )
     next_status = (
         CatalogueIllustrationStatus.GENERATION_READY
@@ -984,6 +1021,7 @@ async def generation_gate_for_job(
         dossier=dossier_from_search_plan(job.search_plan_json),
         selected_generation_inputs=await _selected_generation_input_count(session, job.id),
         generation_packet_ready=job.generation_packet_json is not None,
+        source_release_required=bool(job.search_plan_json.get("source_release_required")),
     )
 
 
@@ -1258,6 +1296,22 @@ async def import_replacement_candidate(
             CatalogueIllustrationAttempt.catalogue_media_id == assessment.supersedes_media_id
         )
     )
+    source_job = (
+        await session.get(CatalogueIllustrationJob, source_attempt.illustration_job_id)
+        if source_attempt is not None
+        else None
+    )
+    split_target_ids = list(assessment.target_catalogue_item_ids)
+    is_split_replacement = bool(split_target_ids)
+    split_plans: list[CatalogueIllustrationItemPlan] = []
+    if is_split_replacement and source_attempt is not None:
+        split_plans = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan)
+                .where(CatalogueIllustrationItemPlan.catalogue_item_id.in_(split_target_ids))
+                .with_for_update()
+            )
+        )
     checksum, byte_size, width, height, mime_type = _candidate_metadata(candidate_path)
     existing = await session.scalar(
         select(CatalogueIllustrationAttempt).where(
@@ -1266,11 +1320,33 @@ async def import_replacement_candidate(
         )
     )
     if existing is not None:
+        existing_r4 = existing.candidate_qa_json.get("r4")
         if (
             source_media is None
             or source_attempt is None
-            or source_attempt.illustration_job_id != job.id
-            or job.selected_attempt_number != existing.attempt_number
+            or (
+                not is_split_replacement
+                and (
+                    source_attempt.illustration_job_id != job.id
+                    or job.selected_attempt_number != source_attempt.attempt_number
+                )
+            )
+            or (
+                is_split_replacement
+                and (
+                    source_job is None
+                    or source_job.id == job.id
+                    or source_job.selected_attempt_number != source_attempt.attempt_number
+                    or len(split_plans) != len(split_target_ids)
+                    or any(
+                        row.illustration_job_id != source_job.id
+                        or row.planning_status != CatalogueIllustrationPlanningStatus.COVERED
+                        for row in split_plans
+                    )
+                )
+            )
+            or not isinstance(existing_r4, dict)
+            or existing_r4.get("supersedes_media_id") != str(assessment.supersedes_media_id)
         ):
             raise FactoryError("idempotent replacement does not match the current target history")
         return ReplacementImportResult(
@@ -1287,12 +1363,28 @@ async def import_replacement_candidate(
     if (
         source_media is None
         or source_attempt is None
-        or source_attempt.illustration_job_id != job.id
-        or job.selected_attempt_number != source_attempt.attempt_number
         or source_media.processing_status
         not in {CatalogueMediaStatus.APPROVED, CatalogueMediaStatus.REJECTED}
     ):
         raise FactoryError("replacement source is not the selected reviewed candidate")
+    if not is_split_replacement and (
+        source_attempt.illustration_job_id != job.id
+        or job.selected_attempt_number != source_attempt.attempt_number
+    ):
+        raise FactoryError("replacement source is not the selected reviewed candidate")
+    if is_split_replacement and (
+        source_job is None
+        or source_job.id == job.id
+        or source_job.selected_attempt_number != source_attempt.attempt_number
+        or source_media.processing_status != CatalogueMediaStatus.APPROVED
+        or len(split_plans) != len(split_target_ids)
+        or any(
+            row.illustration_job_id != source_job.id
+            or row.planning_status != CatalogueIllustrationPlanningStatus.COVERED
+            for row in split_plans
+        )
+    ):
+        raise FactoryError("split replacement source does not cover every requested CatalogueItem")
     cross_target = await session.scalar(
         select(CatalogueIllustrationAttempt.id).where(
             CatalogueIllustrationAttempt.candidate_checksum == checksum,
@@ -1384,11 +1476,15 @@ async def import_replacement_candidate(
         )
         session.add(attempt)
         if media_candidate:
-            item_id = await session.scalar(
-                select(CatalogueIllustrationItemPlan.catalogue_item_id)
-                .where(CatalogueIllustrationItemPlan.illustration_job_id == job.id)
-                .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
-                .limit(1)
+            item_id = (
+                split_target_ids[0]
+                if is_split_replacement
+                else await session.scalar(
+                    select(CatalogueIllustrationItemPlan.catalogue_item_id)
+                    .where(CatalogueIllustrationItemPlan.illustration_job_id == job.id)
+                    .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+                    .limit(1)
+                )
             )
             if item_id is None or media_id is None:
                 raise FactoryError("replacement target has no representative Catalogue item")
@@ -1451,22 +1547,12 @@ async def import_replacement_candidate(
             )
             await session.flush([media])
             attempt.catalogue_media_id = media_id
-            if source_media.processing_status == CatalogueMediaStatus.APPROVED:
-                source_media.processing_status = CatalogueMediaStatus.HIDDEN
-                source_media.hidden_at = now
-                source_media.is_primary = False
-            job.generation_packet_json = packet
-            job.selected_attempt_number = attempt_number
-            job.status = CatalogueIllustrationStatus.QUEUED
-            job.reviewer_user_id = None
-            job.reviewed_at = None
-            job.review_reason = None
-            for plan in await session.scalars(
-                select(CatalogueIllustrationItemPlan).where(
-                    CatalogueIllustrationItemPlan.illustration_job_id == job.id
-                )
-            ):
-                plan.planning_status = CatalogueIllustrationPlanningStatus.TARGETED
+            if is_split_replacement:
+                job.selected_attempt_number = attempt_number
+                job.status = CatalogueIllustrationStatus.QUEUED
+            # Keep the approved predecessor selected and published while the R4 candidate is
+            # processed and moderated. Approval performs the source hide, attempt switch and
+            # plan remap in one transaction; rejection leaves live coverage untouched.
         await session.flush()
     return ReplacementImportResult(
         prototype_key=prototype_key,
@@ -2048,6 +2134,7 @@ async def remaining_workload(session: AsyncSession) -> dict[str, object]:
             dossier=dossier,
             selected_generation_inputs=selected_inputs,
             generation_packet_ready=(job.generation_packet_json is not None or dossier is not None),
+            source_release_required=bool(job.search_plan_json.get("source_release_required")),
         )
         bucket = workload_readiness_bucket(gate, dossier_present=dossier is not None)
         if bucket == "licensed_visual_conditioning_ready":
@@ -2152,10 +2239,17 @@ def assistant_approval_blockers(
         dossier=effective_dossier,
         selected_generation_inputs=selected_generation_inputs,
         generation_packet_ready=job.generation_packet_json is not None,
+        source_release_required=bool(job.search_plan_json.get("source_release_required")),
     )
     if confidence != "high":
         blockers.append("delegated_approval_requires_high_confidence")
-    if job.status != CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW:
+    pending_atomic_r4 = (
+        attempt.template_version == R4_TEMPLATE_VERSION
+        and isinstance(r4, dict)
+        and attempt.attempt_number != job.selected_attempt_number
+        and job.status == CatalogueIllustrationStatus.PUBLISHED
+    )
+    if job.status != CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW and not pending_atomic_r4:
         blockers.append("candidate_not_pending_review")
     if job.identity_confidence not in {"exact", "high"}:
         blockers.append("prototype_identity_unresolved")
@@ -2221,7 +2315,7 @@ async def campaign_next_candidates(
             CatalogueIllustrationItemPlan.illustration_job_id.label("job_id"),
             func.count(CatalogueIllustrationItemPlan.id).label("coverage_gain"),
         )
-        .where(CatalogueIllustrationItemPlan.planning_status == "targeted")
+        .where(CatalogueIllustrationItemPlan.planning_status.in_(["targeted", "covered"]))
         .group_by(CatalogueIllustrationItemPlan.illustration_job_id)
         .subquery()
     )
@@ -2242,10 +2336,21 @@ async def campaign_next_candidates(
             )
             .outerjoin(coverage, coverage.c.job_id == CatalogueIllustrationJob.id)
             .where(
-                CatalogueIllustrationJob.status == CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
-                CatalogueIllustrationAttempt.attempt_number
-                == CatalogueIllustrationJob.selected_attempt_number,
                 CatalogueMedia.processing_status == CatalogueMediaStatus.PENDING_REVIEW,
+                or_(
+                    and_(
+                        CatalogueIllustrationJob.status
+                        == CatalogueIllustrationStatus.NEEDS_HUMAN_REVIEW,
+                        CatalogueIllustrationAttempt.attempt_number
+                        == CatalogueIllustrationJob.selected_attempt_number,
+                    ),
+                    and_(
+                        CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
+                        CatalogueIllustrationAttempt.template_version == R4_TEMPLATE_VERSION,
+                        CatalogueIllustrationAttempt.attempt_number
+                        != CatalogueIllustrationJob.selected_attempt_number,
+                    ),
+                ),
             )
             .order_by(
                 func.coalesce(coverage.c.coverage_gain, 0).desc(),
@@ -2400,6 +2505,24 @@ async def record_campaign_review(
             CatalogueIllustrationAttempt.attempt_number == job.selected_attempt_number,
         )
     )
+    if job.status == CatalogueIllustrationStatus.PUBLISHED:
+        pending_r4_attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt)
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
+            )
+            .where(
+                CatalogueIllustrationAttempt.illustration_job_id == job.id,
+                CatalogueIllustrationAttempt.template_version == R4_TEMPLATE_VERSION,
+                CatalogueIllustrationAttempt.attempt_number != job.selected_attempt_number,
+                CatalogueMedia.processing_status == CatalogueMediaStatus.PENDING_REVIEW,
+            )
+            .order_by(CatalogueIllustrationAttempt.attempt_number.desc())
+            .limit(1)
+        )
+        if pending_r4_attempt is not None:
+            attempt = pending_r4_attempt
     if attempt is None or attempt.catalogue_media_id is None:
         raise FactoryError("prototype selected attempt has no moderation candidate")
     media = await session.scalar(
@@ -2457,16 +2580,76 @@ async def record_campaign_review(
     elif decision == "retry" and attempt_count >= MAX_ATTEMPTS:
         raise FactoryError("delegated retry limit exhausted")
 
-    covered_item_ids = list(
-        await session.scalars(
-            select(CatalogueIllustrationItemPlan.catalogue_item_id)
-            .where(
-                CatalogueIllustrationItemPlan.illustration_job_id == job.id,
-                CatalogueIllustrationItemPlan.planning_status == "targeted",
-            )
-            .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
-        )
+    is_atomic_r4 = (
+        attempt.template_version == R4_TEMPLATE_VERSION
+        and attempt.attempt_number != job.selected_attempt_number
+        and job.status == CatalogueIllustrationStatus.PUBLISHED
     )
+    r4_payload = attempt.candidate_qa_json.get("r4")
+    raw_split_ids = (
+        r4_payload.get("target_catalogue_item_ids", []) if isinstance(r4_payload, dict) else []
+    )
+    split_target_ids = (
+        [UUID(value) for value in raw_split_ids]
+        if isinstance(raw_split_ids, list)
+        and all(isinstance(value, str) for value in raw_split_ids)
+        else []
+    )
+    is_atomic_split = bool(split_target_ids) and attempt.template_version == R4_TEMPLATE_VERSION
+    if is_atomic_split:
+        split_r4 = cast(dict[str, object], r4_payload)
+        source_media_id = UUID(cast(str, split_r4["supersedes_media_id"]))
+        source_attempt = await session.scalar(
+            select(CatalogueIllustrationAttempt).where(
+                CatalogueIllustrationAttempt.catalogue_media_id == source_media_id
+            )
+        )
+        source_job = (
+            await session.get(CatalogueIllustrationJob, source_attempt.illustration_job_id)
+            if source_attempt is not None
+            else None
+        )
+        split_plans = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan)
+                .where(CatalogueIllustrationItemPlan.catalogue_item_id.in_(split_target_ids))
+                .with_for_update()
+            )
+        )
+        if (
+            source_attempt is None
+            or source_job is None
+            or source_job.id == job.id
+            or source_job.selected_attempt_number != source_attempt.attempt_number
+            or len(split_plans) != len(split_target_ids)
+            or any(
+                row.illustration_job_id != source_job.id
+                or row.planning_status != CatalogueIllustrationPlanningStatus.COVERED
+                for row in split_plans
+            )
+        ):
+            raise FactoryError("split replacement mapping is stale")
+        validated_source_job = source_job
+        covered_item_ids = sorted(split_target_ids)
+    else:
+        source_job = None
+        validated_source_job = None
+        split_plans = []
+        covered_item_ids = list(
+            await session.scalars(
+                select(CatalogueIllustrationItemPlan.catalogue_item_id)
+                .where(
+                    CatalogueIllustrationItemPlan.illustration_job_id == job.id,
+                    CatalogueIllustrationItemPlan.planning_status
+                    == (
+                        CatalogueIllustrationPlanningStatus.COVERED
+                        if is_atomic_r4
+                        else CatalogueIllustrationPlanningStatus.TARGETED
+                    ),
+                )
+                .order_by(CatalogueIllustrationItemPlan.catalogue_item_id)
+            )
+        )
     legacy_superseded_item_ids: list[UUID] = []
     if not covered_item_ids and decision == "rejected":
         legacy_superseded_item_ids = list(
@@ -2513,13 +2696,68 @@ async def record_campaign_review(
             else:
                 factory_decision = "reference_review"
         review_row(media, reviewer_user_id=reviewer_user_id, reason=reason)
-        await sync_illustration_moderation(
-            session,
-            media,
-            reviewer_user_id=reviewer_user_id,
-            decision=factory_decision,
-            reason=reason,
-        )
+        if (is_atomic_r4 or is_atomic_split) and decision == "approved":
+            r4 = attempt.candidate_qa_json.get("r4")
+            supersedes_media_id = (
+                UUID(cast(str, r4["supersedes_media_id"])) if isinstance(r4, dict) else None
+            )
+            source_media = (
+                await session.get(CatalogueMedia, supersedes_media_id)
+                if supersedes_media_id is not None
+                else None
+            )
+            if (
+                source_media is None
+                or source_media.processing_status != CatalogueMediaStatus.APPROVED
+            ):
+                raise FactoryError("atomic replacement predecessor is no longer approved")
+            if is_atomic_split:
+                if validated_source_job is None:
+                    raise FactoryError("split replacement source job is unavailable")
+                for plan in split_plans:
+                    plan.illustration_job_id = job.id
+                    plan.planning_status = CatalogueIllustrationPlanningStatus.COVERED
+                    plan.coverage_granularity = job.target_granularity
+                await session.flush(split_plans)
+                remaining_source_plans = int(
+                    await session.scalar(
+                        select(func.count(CatalogueIllustrationItemPlan.id)).where(
+                            CatalogueIllustrationItemPlan.illustration_job_id
+                            == validated_source_job.id,
+                            CatalogueIllustrationItemPlan.planning_status
+                            == CatalogueIllustrationPlanningStatus.COVERED,
+                        )
+                    )
+                    or 0
+                )
+                if remaining_source_plans == 0:
+                    source_media.processing_status = CatalogueMediaStatus.HIDDEN
+                    source_media.hidden_at = utcnow()
+                    source_media.is_primary = False
+                    validated_source_job.status = CatalogueIllustrationStatus.SUPERSEDED
+            else:
+                source_media.processing_status = CatalogueMediaStatus.HIDDEN
+                source_media.hidden_at = utcnow()
+                source_media.is_primary = False
+            job.selected_attempt_number = attempt.attempt_number
+            packet = attempt.candidate_qa_json.get("generation_packet")
+            if isinstance(packet, dict):
+                job.generation_packet_json = packet
+            await sync_illustration_moderation(
+                session,
+                media,
+                reviewer_user_id=reviewer_user_id,
+                decision="approved",
+                reason=reason,
+            )
+        elif not is_atomic_r4:
+            await sync_illustration_moderation(
+                session,
+                media,
+                reviewer_user_id=reviewer_user_id,
+                decision=factory_decision,
+                reason=reason,
+            )
         if decision != "approved":
             deletion_id = deterministic_id("campaign-delete", str(media.id))
             session.add(

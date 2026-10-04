@@ -70,6 +70,7 @@ class R4CandidateQaInput(BaseModel):
     ]
     correction_reason: str = Field(min_length=1, max_length=1000)
     supersedes_media_id: UUID
+    target_catalogue_item_ids: list[UUID] = Field(default_factory=list, max_length=50)
     orientation: OrientationAssessment
     bindings: CorrectionBindingAssessment
     front_fascia_correct: bool
@@ -77,6 +78,12 @@ class R4CandidateQaInput(BaseModel):
     verified_visual_traits: list[str] = Field(default_factory=list, max_length=30)
     visual_verification_sources: list[str] = Field(default_factory=list, max_length=20)
     immutable_legacy_research: ImmutableLegacyResearchRecovery | None = None
+
+    @model_validator(mode="after")
+    def unique_split_targets(self) -> R4CandidateQaInput:
+        if len(set(self.target_catalogue_item_ids)) != len(self.target_catalogue_item_ids):
+            raise ValueError("split replacement CatalogueItem targets must be unique")
+        return self
 
 
 def r4_generation_packet(
@@ -145,6 +152,9 @@ def r4_qa_payload(
             "correction_kind": assessment.correction_kind,
             "correction_reason": assessment.correction_reason,
             "supersedes_media_id": str(assessment.supersedes_media_id),
+            "target_catalogue_item_ids": [
+                str(value) for value in assessment.target_catalogue_item_ids
+            ],
             "orientation": assessment.orientation.model_dump(mode="json"),
             "bindings": assessment.bindings.model_dump(mode="json"),
             "binding_consistent": binding_consistent,

@@ -224,7 +224,7 @@ async def smoke() -> None:
                 (MEDIA,),
             )
         )[0]
-    if revision != "20261004_0041":
+    if revision != "20261005_0042":
         raise AssertionError("restored schema revision mismatch")
     private = await storage.get(key=str(private_key))
     catalogue = await storage.get(key=str(catalogue_key))

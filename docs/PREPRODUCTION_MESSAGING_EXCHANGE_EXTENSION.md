@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved scope and architecture amendment; implementation not started
+**Status:** owner-approved; M1 messaging persistence closed; M2 and later packages not started
 
 ## 1. Purpose and authority
 
@@ -232,8 +232,9 @@ small Closed Alpha activation
 Implementation must stop at every package boundary and reconcile the current code before work:
 
 1. **D0 — Scope amendment:** this documentation-only decision package.
-2. **M1 — Messaging persistence:** fixed conversation, participant slots, immutable messages,
-   sequence/read state, and additive migration.
+2. **M1 — Messaging persistence (CLOSED 2026-10-05):** fixed conversation, participant slots,
+   immutable messages, sequence/read state, and additive migration. See
+   [`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).
 3. **M2 — Block/report/abuse:** directed blocks, minimal report evidence, retention lifecycle,
    bounded abuse controls, and moderator integration.
 4. **M3 — Messaging API:** participant-scoped HTTP contracts, pagination, idempotent send, read

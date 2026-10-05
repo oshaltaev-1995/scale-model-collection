@@ -148,9 +148,9 @@ def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
 def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
     backend_root = Path(__file__).resolve().parents[2]
     target, scripts = alembic_graph(backend_root)
-    assert target == "20261004_0041"
-    paths = migration_path(scripts, current_revision="20261003_0040", target_revision=target)
-    assert [path.name for path in paths] == ["20261004_0041_worker_reliability.py"]
+    assert target == "20261005_0042"
+    paths = migration_path(scripts, current_revision="20261004_0041", target_revision=target)
+    assert [path.name for path in paths] == ["20261005_0042_direct_messaging_persistence.py"]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)
 

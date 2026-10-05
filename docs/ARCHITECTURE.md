@@ -1123,6 +1123,13 @@ configuration/restart, OFF/ON smoke, bounded P7 delta revalidation, and explicit
 approval. See
 [`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
 
+M1 implements only the two persistence tables and internal transactional helpers. User rows are
+locked in canonical order for live-pair creation/send policy, then the Conversation row is locked
+for sequence allocation; partial live-pair uniqueness remains authoritative. User FKs use
+`RESTRICT`, requiring future C1 to atomically redact a slot before account erasure, while Message
+authorship survives in `sender_slot`. PublicProfile policy remains M3 and Block remains M2. See
+[`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

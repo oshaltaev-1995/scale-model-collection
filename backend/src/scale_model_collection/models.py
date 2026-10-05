@@ -17,6 +17,7 @@ from sqlalchemy import (
     Integer,
     LargeBinary,
     Numeric,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -459,6 +460,149 @@ class PublicProfileFollow(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+
+
+class DirectConversation(TimestampMixin, Base):
+    __tablename__ = "direct_conversations"
+    __table_args__ = (
+        CheckConstraint(
+            "((participant_1_user_id IS NOT NULL AND participant_1_erased_at IS NULL) OR "
+            "(participant_1_user_id IS NULL AND participant_1_erased_at IS NOT NULL))",
+            name="ck_direct_conversations_participant_1_shape",
+        ),
+        CheckConstraint(
+            "((participant_2_user_id IS NOT NULL AND participant_2_erased_at IS NULL) OR "
+            "(participant_2_user_id IS NULL AND participant_2_erased_at IS NOT NULL))",
+            name="ck_direct_conversations_participant_2_shape",
+        ),
+        CheckConstraint(
+            "participant_1_user_id IS NULL OR participant_2_user_id IS NULL OR "
+            "participant_1_user_id < participant_2_user_id",
+            name="ck_direct_conversations_canonical_pair",
+        ),
+        CheckConstraint("last_sequence > 0", name="ck_direct_conversations_last_sequence"),
+        CheckConstraint(
+            "participant_1_last_read_sequence >= 0 AND "
+            "participant_1_last_read_sequence <= last_sequence",
+            name="ck_direct_conversations_participant_1_read_sequence",
+        ),
+        CheckConstraint(
+            "participant_2_last_read_sequence >= 0 AND "
+            "participant_2_last_read_sequence <= last_sequence",
+            name="ck_direct_conversations_participant_2_read_sequence",
+        ),
+        CheckConstraint(
+            "participant_1_last_incoming_sequence >= 0 AND "
+            "participant_1_last_incoming_sequence <= last_sequence",
+            name="ck_direct_conversations_participant_1_incoming_sequence",
+        ),
+        CheckConstraint(
+            "participant_2_last_incoming_sequence >= 0 AND "
+            "participant_2_last_incoming_sequence <= last_sequence",
+            name="ck_direct_conversations_participant_2_incoming_sequence",
+        ),
+        Index(
+            "uq_direct_conversations_live_pair",
+            "participant_1_user_id",
+            "participant_2_user_id",
+            unique=True,
+            postgresql_where=text(
+                "participant_1_user_id IS NOT NULL AND participant_2_user_id IS NOT NULL"
+            ),
+        ),
+        Index(
+            "ix_direct_conversations_participant_1_inbox",
+            "participant_1_user_id",
+            text("last_message_at DESC"),
+            text("id DESC"),
+            postgresql_where=text("participant_1_user_id IS NOT NULL"),
+        ),
+        Index(
+            "ix_direct_conversations_participant_2_inbox",
+            "participant_2_user_id",
+            text("last_message_at DESC"),
+            text("id DESC"),
+            postgresql_where=text("participant_2_user_id IS NOT NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    participant_1_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_direct_conversations_participant_1_user",
+            ondelete="RESTRICT",
+        ),
+    )
+    participant_2_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_direct_conversations_participant_2_user",
+            ondelete="RESTRICT",
+        ),
+    )
+    participant_1_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    participant_2_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    last_message_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    participant_1_last_read_sequence: Mapped[int] = mapped_column(
+        BigInteger, default=0, server_default=text("0"), nullable=False
+    )
+    participant_2_last_read_sequence: Mapped[int] = mapped_column(
+        BigInteger, default=0, server_default=text("0"), nullable=False
+    )
+    participant_1_last_incoming_sequence: Mapped[int] = mapped_column(
+        BigInteger, default=0, server_default=text("0"), nullable=False
+    )
+    participant_2_last_incoming_sequence: Mapped[int] = mapped_column(
+        BigInteger, default=0, server_default=text("0"), nullable=False
+    )
+
+
+class DirectMessage(Base):
+    __tablename__ = "direct_messages"
+    __table_args__ = (
+        CheckConstraint("sequence_no > 0", name="ck_direct_messages_sequence"),
+        CheckConstraint("sender_slot IN (1, 2)", name="ck_direct_messages_sender_slot"),
+        CheckConstraint(
+            "((moderation_removed_at IS NULL AND body IS NOT NULL "
+            "AND char_length(body) BETWEEN 1 AND 4000 AND body ~ '[^[:space:]]') OR "
+            "(moderation_removed_at IS NOT NULL AND body IS NULL))",
+            name="ck_direct_messages_body_shape",
+        ),
+        UniqueConstraint(
+            "conversation_id",
+            "sequence_no",
+            name="uq_direct_messages_conversation_sequence",
+        ),
+        UniqueConstraint(
+            "conversation_id",
+            "sender_slot",
+            "client_message_id",
+            name="uq_direct_messages_sender_client_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    conversation_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "direct_conversations.id",
+            name="fk_direct_messages_conversation",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    sequence_no: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    sender_slot: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    client_message_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    body: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Collection(TimestampMixin, Base):

@@ -1367,8 +1367,9 @@ truth. No Platform Phase 7 domain or migration was introduced. See
 
 ## 44. Approved pre-production messaging and exchange model
 
-The 2026-10-05 owner-approved extension introduces planned domain boundaries without claiming that
-their schema exists yet:
+The 2026-10-05 owner-approved extension defines the following domain boundaries. M1 now implements
+the `DirectConversation` / `DirectMessage` persistence and internal operations; Block, Report,
+ExchangeOffer, context, API and UI boundaries remain later packages:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;
@@ -1402,3 +1403,6 @@ reachable. Backups expire under P7.13 retention rather than per-object rewriting
 The complete invariants, evidence boundary, Wishlist deferral, OFF-by-default capability, and
 implementation sequence are canonical in
 [`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+The implemented M1 schema, locking, idempotency, unread, erasure-slot and body-shape decisions are
+recorded in
+[`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).

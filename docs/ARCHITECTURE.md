@@ -14,7 +14,9 @@ MVP includes private accounts, multiple collections, physical items, acquisition
 
 MVP excludes AI, billing, marketplace, private chat, native apps, automatic FX, and premature
 distributed infrastructure. Platform Phases 3–6 add the approved global Catalogue, public/social
-and community-management layers without changing the modular-monolith boundary.
+and community-management layers without changing the modular-monolith boundary. A separately
+approved 2026-10-05 pre-production extension adds bounded one-to-one messaging and exchange intent
+after the closed MVP; it preserves the same modular-monolith, PostgreSQL, HTTP, and worker topology.
 
 Use a FastAPI modular monolith, Angular frontend, PostgreSQL, and a separate worker. PostgreSQL is both record store and durable MVP queue. Do not add Redis, RabbitMQ, Kubernetes, or microservices without measured requirements and an approved architecture change.
 
@@ -1096,6 +1098,31 @@ rehearsal proves candidate failure and previous-release recovery without changin
 monolith, adding an orchestrator, or claiming a production host exists. See
 `PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
 
+## 18.43 Pre-production messaging and exchange extension
+
+The approved extension remains inside the FastAPI modular monolith, Angular application, and
+PostgreSQL. Messaging uses a fixed canonical two-slot `DirectConversation`, immutable plaintext
+`DirectMessage` rows, conversation-local sequences, monotonic per-slot read boundaries, and
+sender-scoped idempotency. Authenticated bounded HTTP pagination/polling is sufficient; no
+WebSocket, SSE, Redis, broker, messaging service, attachment storage, or generic participant model
+is authorized.
+
+A directed `UserBlock` edge in either direction blocks new conversation/send in both directions.
+Direct-message reports are a separate evidence/resolution aggregate but reuse the existing narrow
+moderator capability and audit philosophy; moderators receive only submitted minimal evidence, not
+arbitrary conversation access. Evidence has the approved 90-day post-resolution expiry lifecycle.
+
+`CollectionItemExchangeOffer` is a one-to-one owner intent row whose public projection is derived
+from current Item, Catalogue, owner, profile, visibility, archive, and deletion state. The optional
+typed message context is re-authorized on read and becomes detail-free unavailable when its source
+is no longer eligible. It is navigation context, never transaction state.
+
+One typed capability equivalent to `SMC_MESSAGING_EXCHANGE_ENABLED=false` gates backend routes and
+all Angular entry points fail closed. Additive migrations may ship OFF; activation later requires
+configuration/restart, OFF/ON smoke, bounded P7 delta revalidation, and explicit small-alpha
+approval. See
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:
@@ -1103,6 +1130,7 @@ The architecture decisions in this document are approved. Only these remain open
 - production provisioning and provider confirmation, domain registration/control, live DNS,
   production edge activation/certificate operations, live object-storage activation, Brevo email
   activation/authentication/bounce handling, and independent backup-repository activation;
-- final public/commercial legal/privacy policy.
+- final public/commercial legal/privacy policy. The extension's approved erasure and moderation
+  retention lifecycle is product policy, not a substitute for that review.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.

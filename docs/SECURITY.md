@@ -1071,6 +1071,37 @@ DB/media operation, and provider/credential incidents retain their own non-destr
 offline rehearsal creates no live secret or public infrastructure. See
 `PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
 
+## 17.36 Pre-production messaging and exchange security boundary
+
+Direct conversations and messages are participant-private resources: exact participant checks are
+required on every list/read/send/read-state operation, and identifiers confer no access. Either
+direction of a `UserBlock` fails conversation creation and send closed without erasing history.
+Messages are immutable, have bounded required plaintext bodies and sender-scoped idempotency, and
+use immutable participant/sender slots so a surviving participant can retain legitimate history
+after account erasure without retaining a live identity link.
+
+Erasure deletes the User's offers and all involving block edges, prevents further messaging,
+nullifies User/profile linkage, renders only `Deleted collector` / `Удалённый коллекционер`, and
+cannot reveal handle, display name, email, or account metadata. Exchange context is re-authorized
+from current public state and collapses to a detail-free unavailable marker. Historical backup
+bytes expire through P7.13 retention and are not rewritten item by item.
+
+A direct-message moderator sees only submitted minimal evidence: the exact reported body,
+timestamps, minimum safe sender identity evidence, constrained reason, bounded reporter details,
+and safe structured context kind/state if relevant. No whole-conversation browser, neighbouring
+bodies by default, private Item data, email, or unrelated profile/account snapshot is authorized.
+Unresolved evidence remains until resolution; 90 days after final resolution the body is purged,
+identity evidence is purged or anonymized, and unnecessary reporter details are purged unless a
+documented legal/safety hold applies. `AuditEvent` contains none of the body, reporter details,
+moderator note, or full evidence.
+
+Public offer projection requires every live eligibility predicate and never exposes personal
+`Media`, private notes, acquisition/financial data, or private Collection facts. One
+OFF-by-default typed capability gates the entire extension at backend and Angular boundaries;
+OFF/ON smoke and a focused authorization/privacy/backup/restore/deploy delta are mandatory before
+small-alpha enablement. Full controls are canonical in
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:
@@ -1082,6 +1113,14 @@ Before invite-only private beta:
 - daily backup verification and at least one isolated restore test have succeeded;
 - dead-job inspection/retry and incident runbooks exist;
 - secrets, logging, dependency, and exposure reviews pass.
+
+Before enabling the messaging/exchange capability in a small Closed Alpha:
+
+- the feature remains verified absent and fail-closed while OFF;
+- cross-user, participant, block, erasure, report-evidence, retention, and offer-visibility tests
+  pass while ON;
+- the changed release passes the bounded P7 security, backup/restore, deployment, smoke, and
+  runbook delta review.
 
 Before public/commercial launch:
 

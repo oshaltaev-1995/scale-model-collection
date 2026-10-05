@@ -184,12 +184,18 @@ separately approved post-MVP Catalogue foundation and optional physical-item lin
 what belonged to MVP; ingestion, matching, contributions, public browsing, and shared Catalogue
 media remain later Phase 3 work.
 
+The 2026-10-05 owner decision also approves a separately sequenced pre-production extension for
+bounded private one-to-one messaging and explicit exchange intent. It does not rewrite this
+historical MVP boundary. Its scope and gates are canonical in
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+
 - AI or image recognition;
 - billing/subscriptions;
 - global catalogue implementation or ingestion (historical MVP exclusion; P3.1 foundation is now
   post-MVP platform scope);
-- marketplace or trading platform;
-- community, social feed, following, chat, or public profiles;
+- marketplace, transactional trading platform, or sale/settlement workflow;
+- community, social feed, following, chat, or public profiles (historical MVP exclusion; the
+  bounded one-to-one messaging extension is separate pre-production scope);
 - native mobile applications;
 - Redis, RabbitMQ, Kafka, Kubernetes, or microservices;
 - automatic FX conversion;

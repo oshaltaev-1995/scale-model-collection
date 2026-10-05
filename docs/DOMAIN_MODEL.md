@@ -1364,3 +1364,41 @@ context. A Report preserves only its approved immutable evidence, moderator capa
 general privacy bypass, restrictions are not account bans, and delivery state is not Notification
 truth. No Platform Phase 7 domain or migration was introduced. See
 `PLATFORM_P6_11_DISCUSSIONS_NOTIFICATIONS_MODERATION_CLOSURE.md`.
+
+## 44. Approved pre-production messaging and exchange model
+
+The 2026-10-05 owner-approved extension introduces planned domain boundaries without claiming that
+their schema exists yet:
+
+- `DirectConversation` is one canonical unordered pair with exactly two immutable participant
+  slots, not a generic participant/group model;
+- `DirectMessage` is immutable required plaintext, ordered by a conversation-local sequence,
+  authored through `sender_slot`, and idempotent by sender plus `client_message_id`;
+- per-participant read-through sequence is monotonic; message/conversation edit, unsend and user
+  delete do not exist in this extension;
+- `UserBlock` is directed, but an edge in either direction prevents conversation creation and send
+  in both directions; it initially affects no Follow, public, ShareLink, comment, Notification, or
+  exchange-eligibility state;
+- `DirectMessageReport` owns only the approved minimal immutable evidence and
+  `DirectMessageReportResolution` records its separate terminal result; evidence expires 90 days
+  after resolution unless a documented legal/safety hold applies;
+- `CollectionItemExchangeOffer` is an owner-controlled one-to-one row on a physical
+  `CollectionItem`; row existence is intent and no price, status, note, reservation, transaction,
+  or duplicate Catalogue link exists;
+- public offer eligibility is derived from the live offer, owned/public/active/non-archived/
+  non-deleted Item, current active canonical Catalogue link, active/non-deleted owner, and active
+  public profile; parent Collection privacy is allowed and Follow/ShareLink never grants
+  eligibility;
+- a message has a required body and at most one optional immutable typed exchange-offer context;
+  current context projection fails closed to a detail-free unavailable marker without hiding the
+  conversation or message body.
+
+Permanent account erasure deletes owned offer rows and all involving block edges, nullifies live
+identity/profile linkage, prevents future send, and preserves surviving-participant history through
+the immutable participant/sender slots. The exact tombstones are `Deleted collector` and
+`Удалённый коллекционер`; no erased handle, display name, email, or account metadata remains
+reachable. Backups expire under P7.13 retention rather than per-object rewriting.
+
+The complete invariants, evidence boundary, Wishlist deferral, OFF-by-default capability, and
+implementation sequence are canonical in
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).

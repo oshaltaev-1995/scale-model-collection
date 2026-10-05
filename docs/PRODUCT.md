@@ -217,3 +217,18 @@ An invite-only private beta may operate before full external legal review when t
 - The assembled timeline never becomes a second business authority.
 - User originals remain portable.
 - Mobile and RU/EN are first-class MVP requirements.
+
+## 12. Approved Pre-production Extension (2026-10-05)
+
+The owner has approved a bounded post-MVP, pre-production extension for private one-to-one
+messaging and explicit exchange intent on eligible physical Items. It includes unread state,
+blocking, minimal-evidence reporting, public discovery of currently eligible offer rows, and an
+optional lifecycle-safe exchange context on a message. It is one OFF-by-default Closed-Alpha
+capability.
+
+This decision does not retroactively add chat or trading to the closed Collection MVP and does not
+authorize a marketplace, sales, payments, reservations, settlement, shipment, ratings, disputes,
+attachments, group chat, realtime transport, or Wishlist matching. Full scope, erasure policy,
+90-day post-resolution moderation-evidence retention, activation rules, and package order are
+canonical in
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).

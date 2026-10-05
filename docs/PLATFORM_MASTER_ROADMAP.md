@@ -1752,6 +1752,32 @@ Phase 7 is complete when:
 
 ---
 
+# 10A. Pre-production Product Extension — Private Messaging & Exchange Fund
+
+**Decision date:** 2026-10-05. **Status:** D0 scope amendment approved; implementation not started.
+
+This is a bounded amendment between the locally completed/offline-rehearsed Platform Phase 7 work
+and first production activation. It does not reopen Platform Phase 6 or rewrite the historical MVP.
+It adds only private one-to-one messaging, unread state, blocking/reporting/abuse controls, explicit
+exchange intent on eligible physical Items, public eligible-offer discovery, and optional
+exchange-offer message context behind one OFF-by-default Closed-Alpha capability.
+
+The extension is not a marketplace: sales, prices, checkout, payments, escrow, orders, shipping,
+auctions, settlement, reservations, ratings, disputes, realtime/group/attachment messaging, and
+Wishlist matching remain out of scope. Full trading/marketplace work remains post-alpha.
+
+Approved package order is D0, M1, M2, M3, M4, X1, X2, conditional X3a, X3b, I1, C1, then C2.
+Every package requires separate review and stops at its boundary. After implementation, the changed
+release must pass a bounded P7 security, privacy, backup/restore, deployment, smoke, and runbook
+delta before first production activation and explicit enablement for a small Closed Alpha.
+
+Canonical scope, domain/security invariants, account-erasure policy, 90-day post-resolution
+moderation-evidence retention, activation contract, Wishlist deferral, and package definitions are
+in
+[`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+
+---
+
 # 11. Closed Alpha
 
 Closed Alpha is not merely another implementation phase.
@@ -1784,6 +1810,9 @@ The following are **future directions**, not commitments to implement before clo
 Their priority should be decided from real usage.
 
 ## 12.1 — Trading / Exchange / Marketplace
+
+The bounded pre-production exchange-intent row and messaging context approved in section 10A are
+not a trading platform. Everything below remains post-alpha product direction.
 
 Potential future scope:
 
@@ -2060,6 +2089,12 @@ P6 Discussions + Notifications + Moderation
         ↓
 
 P7 Production Hardening
+        ↓
+
+Pre-production Messaging & Exchange Fund extension
+        ↓
+
+Bounded P7 delta revalidation
         ↓
 
 First real production deployment

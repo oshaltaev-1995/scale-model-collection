@@ -38,6 +38,7 @@ from scale_model_collection.api.direct_messaging import (
 )
 from scale_model_collection.api.discussion_reports import comment_router as reports_comment_router
 from scale_model_collection.api.discussion_reports import state_router as reports_state_router
+from scale_model_collection.api.exchange_offers import router as exchange_offers_router
 from scale_model_collection.api.feed import router as feed_router
 from scale_model_collection.api.follows import router as follows_router
 from scale_model_collection.api.health import router as health_router
@@ -153,6 +154,7 @@ def create_app(
     app.include_router(direct_message_router)
     app.include_router(dm_report_state_router)
     app.include_router(dm_moderation_router)
+    app.include_router(exchange_offers_router)
     app.include_router(follows_router)
     app.include_router(feed_router)
     app.include_router(history_router)

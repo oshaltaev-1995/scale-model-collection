@@ -1915,6 +1915,32 @@ class CollectionItem(TimestampMixin, Base):
     purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class CollectionItemExchangeOffer(TimestampMixin, Base):
+    __tablename__ = "collection_item_exchange_offers"
+    __table_args__ = (
+        UniqueConstraint(
+            "collection_item_id",
+            name="uq_collection_item_exchange_offers_item",
+        ),
+        ForeignKeyConstraint(
+            ["collection_item_id", "owner_user_id"],
+            ["collection_items.id", "collection_items.owner_user_id"],
+            name="fk_collection_item_exchange_offers_item_owner",
+            ondelete="CASCADE",
+        ),
+        Index(
+            "ix_collection_item_exchange_offers_owner_created",
+            "owner_user_id",
+            "created_at",
+            "id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    collection_item_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+
+
 class PublicItemComment(Base):
     __tablename__ = "public_item_comments"
     __table_args__ = (

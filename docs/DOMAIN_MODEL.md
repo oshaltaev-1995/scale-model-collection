@@ -1373,7 +1373,9 @@ The 2026-10-05 owner-approved extension defines the following domain boundaries.
 the `DirectConversation` / `DirectMessage` persistence and internal operations. M2 implements the
 messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse
 controls. M3 implements the participant-scoped HTTP and current-profile authorization boundary;
-ExchangeOffer, context and UI remain later packages:
+M4 implements the messaging UI; X1 implements ExchangeOffer persistence, owner control, and the
+effective-eligibility policy. Public Exchange projection, context, and Exchange UI remain later
+packages:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;
@@ -1416,3 +1418,6 @@ minimal audit, lifecycle-safe FK and PostgreSQL account-budget decisions are rec
 The implemented M3 endpoint, DTO, non-disclosure, profile eligibility, pagination and transactional
 rate-reservation contracts are recorded in
 [`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).
+The implemented X1 composite ownership FK, durable stored-intent lifecycle, owner-only API,
+Catalogue merge-safe behavior and canonical owner reason vocabulary are recorded in
+[`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).

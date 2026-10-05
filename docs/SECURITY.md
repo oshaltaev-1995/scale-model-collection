@@ -1126,6 +1126,13 @@ OFF/ON smoke and a focused authorization/privacy/backup/restore/deploy delta are
 small-alpha enablement. Full controls are canonical in
 [`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
 
+X1 derives offer ownership exclusively from the authenticated session plus the composite
+`CollectionItem(id, owner_user_id)` identity; no client owner identifier exists. Foreign/missing
+Items collapse to the same owner-resource 404, PUT never publishes or repairs prerequisites, and
+the canonical policy deliberately ignores parent Collection privacy, Follow, ShareLink, UserBlock,
+and messaging state. No anonymous/public Exchange route exists before X2. See
+[`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

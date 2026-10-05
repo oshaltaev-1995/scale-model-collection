@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4 closed; X1 and later packages not started
+**Status:** owner-approved; M1 through M4 and X1 closed; X2 and later packages not started
 
 ## 1. Purpose and authority
 
@@ -245,7 +245,9 @@ Implementation must stop at every package boundary and reconcile the current cod
 5. **M4 — Messaging UI (CLOSED 2026-10-05):** responsive RU/EN
    inbox/conversation/unread/block/report surfaces and evidence-only moderator integration. See
    [`PREPRODUCTION_M4_MESSAGING_FRONTEND.md`](PREPRODUCTION_M4_MESSAGING_FRONTEND.md).
-6. **X1 — ExchangeOffer domain:** owner intent row and authoritative eligibility policy.
+6. **X1 — ExchangeOffer domain (CLOSED 2026-10-05):** owner intent row, owner-only control API,
+   and authoritative eligibility policy. See
+   [`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
 7. **X2 — Public projections:** privacy-safe eligible-offer browse/read DTOs.
 8. **X3a — Minimal collector Catalogue browse/detail:** implement only if reconciliation still
    proves it necessary; existing backend reads must not be rebuilt to satisfy numbering.

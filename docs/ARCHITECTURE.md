@@ -1117,6 +1117,13 @@ from current Item, Catalogue, owner, profile, visibility, archive, and deletion 
 typed message context is re-authorized on read and becomes detail-free unavailable when its source
 is no longer eligible. It is navigation context, never transaction state.
 
+X1 implements this row with a composite owner/physical-Item foreign key and cascade, a unique
+physical-Item constraint, a focused current-state eligibility policy, and authenticated owner-only
+GET/PUT/DELETE routes. Stored intent may exist while private, unlinked, profile-ineligible, or
+temporarily non-owned; only active/non-deleted/non-archived `owned` Items accept a new row. Public
+discovery remains X2. See
+[`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
+
 One typed capability equivalent to `SMC_MESSAGING_EXCHANGE_ENABLED=false` gates backend routes and
 all Angular entry points fail closed. Additive migrations may ship OFF; activation later requires
 configuration/restart, OFF/ON smoke, bounded P7 delta revalidation, and explicit small-alpha

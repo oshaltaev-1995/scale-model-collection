@@ -135,6 +135,18 @@
   padding: 1rem 0;
 }
 
+.offer-actions {
+  align-items: flex-end;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.offer-actions button {
+  color: var(--ov-forest-800);
+}
+
 .offer-copy {
   min-width: 0;
 }

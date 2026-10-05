@@ -130,7 +130,7 @@ def _parsed_item_id(value: str) -> UUID:
         raise _not_found() from error
 
 
-async def _project(
+async def project_public_exchange_offers(
     request: Request,
     session: DBSession,
     storage: Storage,
@@ -206,7 +206,7 @@ async def get_catalogue_exchange_offers(
     )
     rows = list(page.offers)
     return PublicExchangeOfferPage(
-        items=await _project(request, session, storage, rows),
+        items=await project_public_exchange_offers(request, session, storage, rows),
         total=page.total,
         next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
     )
@@ -232,7 +232,7 @@ async def get_profile_exchange_offers(
     )
     rows = list(page.offers)
     return PublicExchangeOfferPage(
-        items=await _project(request, session, storage, rows),
+        items=await project_public_exchange_offers(request, session, storage, rows),
         total=page.total,
         next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
     )
@@ -257,4 +257,4 @@ async def get_public_item_exchange_offer(
     )
     if row is None:
         raise _not_found()
-    return (await _project(request, session, storage, [row]))[0]
+    return (await project_public_exchange_offers(request, session, storage, [row]))[0]

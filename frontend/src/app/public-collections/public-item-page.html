@@ -63,6 +63,18 @@
             <span aria-hidden="true">↔</span>
             <span i18n="@@exchangeItemAvailable">Available for exchange</span>
           </p>
+          @if (exchangeOffer(); as offer) {
+            @if (mayProposeExchange(offer)) {
+              <button
+                type="button"
+                class="exchange-propose-action"
+                (click)="exchangeComposeOffer.set(offer)"
+                i18n="@@exchangeProposeAction"
+              >
+                Propose exchange
+              </button>
+            }
+          }
         } @else if (exchangeError()) {
           <div class="exchange-status-error" role="alert">
             <span>{{ exchangeError() }}</span>
@@ -614,5 +626,8 @@
         </div>
       </form>
     </aside>
+  }
+  @if (exchangeComposeOffer(); as offer) {
+    <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
 </main>

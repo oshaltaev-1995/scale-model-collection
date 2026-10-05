@@ -194,6 +194,64 @@
                       Message removed
                     </p>
                   } @else {
+                    @if (message.context; as context) {
+                      @if (context.state === 'available') {
+                        <aside
+                          class="message-context"
+                          aria-label="About this item"
+                          i18n-aria-label="@@exchangeAboutItem"
+                        >
+                          @if (context.offer.item.catalogue.primary_image; as image) {
+                            <a
+                              class="message-context-image"
+                              [routerLink]="[
+                                '/u',
+                                context.offer.collector.handle,
+                                'items',
+                                context.offer.item.public_id,
+                              ]"
+                              tabindex="-1"
+                              aria-hidden="true"
+                            >
+                              <img [src]="image.url" [alt]="image.alt_text" />
+                            </a>
+                          } @else {
+                            <span class="message-context-placeholder" aria-hidden="true">↔</span>
+                          }
+                          <div>
+                            <p class="message-context-label" i18n="@@exchangeContextEyebrow">
+                              Exchange
+                            </p>
+                            <a
+                              class="message-context-title"
+                              [routerLink]="[
+                                '/u',
+                                context.offer.collector.handle,
+                                'items',
+                                context.offer.item.public_id,
+                              ]"
+                              >{{ context.offer.item.name }}</a
+                            >
+                            <p class="message-context-meta">
+                              {{ context.offer.item.catalogue.manufacturer }} ·
+                              <a
+                                [routerLink]="['/catalogue/items', context.offer.item.catalogue.id]"
+                                i18n="@@exchangeViewCatalogueReference"
+                                >Catalogue reference</a
+                              >
+                            </p>
+                            @if (context.offer.item.condition) {
+                              <p class="message-context-meta">{{ context.offer.item.condition }}</p>
+                            }
+                          </div>
+                        </aside>
+                      } @else {
+                        <p class="message-context unavailable" role="status">
+                          <span aria-hidden="true">↔</span>
+                          <span i18n="@@exchangeContextUnavailable">Exchange item unavailable</span>
+                        </p>
+                      }
+                    }
                     <p class="message-body">{{ message.body }}</p>
                   }
                   <footer>

@@ -1073,6 +1073,14 @@ offline rehearsal creates no live secret or public infrastructure. See
 
 ## 17.36 Pre-production messaging and exchange security boundary
 
+I1 treats the public Offer UUID as a locator, never authority. A new context is accepted only when
+X1 currently returns `public_eligible`, the Offer owner is the intended target and other immutable
+Conversation participant, and normal M3 authorization passes. Reads re-authorize current display
+set-wise through X1/X2 and collapse every failure to one detail-free unavailable state. Reports
+copy only context kind/state; moderation removal clears canonical context, and the existing purge
+clears report context evidence. See
+[`PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md`](PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md).
+
 Direct conversations and messages are participant-private resources: exact participant checks are
 required on every list/read/send/read-state operation, and identifiers confer no access. Either
 direction of a `UserBlock` fails conversation creation and send closed without erasing history.

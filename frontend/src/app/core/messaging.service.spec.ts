@@ -100,4 +100,26 @@ describe('MessagingService', () => {
     expect(queue.request.params.get('page')).toBe('2');
     queue.flush({ reports: [], page: 2, page_size: 25, total: 0 });
   });
+
+  it('adds only the typed Exchange context to start and existing-conversation sends', () => {
+    const context = { kind: 'exchange_offer' as const, offer_id: 'offer-1' };
+    service.startConversation('collector-43', 'About this one', 'client-3', context).subscribe();
+    const start = http.expectOne('/api/v1/direct-conversations');
+    expect(start.request.body).toEqual({
+      target_handle: 'collector-43',
+      body: 'About this one',
+      client_message_id: 'client-3',
+      context,
+    });
+    start.flush({});
+
+    service.sendMessage('conversation/a', 'Another one', 'client-4', context).subscribe();
+    const send = http.expectOne('/api/v1/direct-conversations/conversation%2Fa/messages');
+    expect(send.request.body).toEqual({
+      body: 'Another one',
+      client_message_id: 'client-4',
+      context,
+    });
+    send.flush({});
+  });
 });

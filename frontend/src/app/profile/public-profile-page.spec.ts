@@ -185,6 +185,51 @@ describe('PublicProfilePage', () => {
     expect(root.querySelector('img[src="https://media.invalid/catalogue.webp"]')).not.toBeNull();
     expect(root.querySelector('a[href="/u/collector-43/items/exchange-item"]')).not.toBeNull();
     expect(listProfileOffers).toHaveBeenCalledWith('collector-43');
+    expect(root.textContent).not.toContain('Propose exchange');
+  });
+
+  it('offers contextual compose to an authenticated non-owner without sending on open', async () => {
+    const startConversation = vi.fn();
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      { startConversation },
+      vi.fn(() => of({ items: [exchangeOffer], total: 1, next_cursor: null })),
+    );
+    const propose = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Propose exchange',
+    ) as HTMLButtonElement;
+    expect(propose).toBeDefined();
+    propose.click();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('About this item');
+    expect(startConversation).not.toHaveBeenCalled();
+  });
+
+  it('does not offer contextual compose on the collector own profile', async () => {
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'owner-a' },
+        state: vi.fn(() => of({ is_following: false, may_follow: false, reason: 'self' as const })),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      undefined,
+      vi.fn(() => of({ items: [exchangeOffer], total: 1, next_cursor: null })),
+    );
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Propose exchange');
   });
 
   it('appends Exchange cursor pages without repeating profile-owner identity', async () => {

@@ -181,13 +181,24 @@
                   <time [attr.datetime]="offer.offered_at">{{ offer.offered_at | date }}</time>
                 </p>
               </div>
-              <a
-                class="offer-item-link"
-                [routerLink]="['/u', offer.collector.handle, 'items', offer.item.public_id]"
-                [attr.aria-label]="offerItemLinkLabel(offer)"
-                i18n="@@exchangeViewPhysicalItem"
-                >View physical item</a
-              >
+              <div class="offer-actions">
+                <a
+                  class="offer-item-link"
+                  [routerLink]="['/u', offer.collector.handle, 'items', offer.item.public_id]"
+                  [attr.aria-label]="offerItemLinkLabel(offer)"
+                  i18n="@@exchangeViewPhysicalItem"
+                  >View physical item</a
+                >
+                @if (mayProposeExchange(offer)) {
+                  <button
+                    type="button"
+                    (click)="exchangeComposeOffer.set(offer)"
+                    i18n="@@exchangeProposeAction"
+                  >
+                    Propose exchange
+                  </button>
+                }
+              </div>
             </li>
           }
         </ul>
@@ -302,3 +313,7 @@
     </section>
   }
 </section>
+
+@if (exchangeComposeOffer(); as offer) {
+  <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
+}

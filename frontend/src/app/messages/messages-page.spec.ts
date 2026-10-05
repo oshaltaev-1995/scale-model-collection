@@ -70,6 +70,48 @@ describe('MessagesPage', () => {
       'You already reported this message',
     );
   });
+
+  it('renders available and detail-free unavailable Exchange context per message', async () => {
+    const available = {
+      ...olderMessage,
+      context: {
+        kind: 'exchange_offer' as const,
+        state: 'available' as const,
+        offer: exchangeOffer,
+      },
+    };
+    const unavailable = {
+      ...latestMessage,
+      context: { kind: 'exchange_offer' as const, state: 'unavailable' as const },
+    };
+    const { fixture } = await render({
+      getMessages: vi.fn(() =>
+        of({ messages: [unavailable, available], next_before_sequence: null }),
+      ),
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Context model');
+    expect(root.textContent).toContain('Exchange item unavailable');
+    expect(root.querySelector('a[href="/u/collector-43/items/item-1"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue/items/catalogue-1"]')).not.toBeNull();
+  });
+
+  it('suppresses Exchange context completely on a moderation tombstone', async () => {
+    const removed = {
+      ...olderMessage,
+      state: 'removed' as const,
+      body: null,
+      label_code: 'MESSAGE_REMOVED' as const,
+      context: { kind: 'exchange_offer' as const, state: 'unavailable' as const },
+    };
+    const { fixture } = await render({
+      getMessages: vi.fn(() => of({ messages: [removed], next_before_sequence: null })),
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Message removed');
+    expect(root.textContent).not.toContain('Exchange item unavailable');
+    expect(root.querySelector('.message-context')).toBeNull();
+  });
 });
 
 async function render(overrides: Record<string, unknown> = {}): Promise<{
@@ -145,6 +187,7 @@ const olderMessage = {
   body: 'Older incoming',
   label_code: null,
   created_at: '2026-10-05T10:00:00Z',
+  context: null,
 };
 
 const latestMessage = {
@@ -155,4 +198,25 @@ const latestMessage = {
   body: 'Latest reply',
   label_code: null,
   created_at: '2026-10-05T10:01:00Z',
+  context: null,
+};
+
+const exchangeOffer = {
+  offer_id: 'offer-1',
+  offered_at: '2026-10-06T10:00:00Z',
+  collector: { handle: 'collector-43', display_name: 'Collector Forty Three' },
+  item: {
+    public_id: 'item-1',
+    name: 'Context model',
+    condition: 'excellent',
+    catalogue: {
+      id: 'catalogue-1',
+      name: 'Catalogue model',
+      manufacturer: 'Maker',
+      brand: null,
+      series: null,
+      scale: '1:43',
+      primary_image: null,
+    },
+  },
 };

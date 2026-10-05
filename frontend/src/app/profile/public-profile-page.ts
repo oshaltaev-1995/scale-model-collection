@@ -27,9 +27,10 @@ import {
   PublicProfileService,
 } from '../core/public-profile.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 
 @Component({
-  imports: [DatePipe, DialogFocusDirective, FormsModule, RouterLink],
+  imports: [DatePipe, DialogFocusDirective, ExchangeMessageDialog, FormsModule, RouterLink],
   selector: 'app-public-profile-page',
   styleUrl: './public-profile-page.scss',
   templateUrl: './public-profile-page.html',
@@ -69,6 +70,7 @@ export class PublicProfilePage implements OnInit {
   protected readonly exchangeLoadingMore = signal(false);
   protected readonly exchangeError = signal('');
   protected readonly exchangePageError = signal('');
+  protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -169,6 +171,14 @@ export class PublicProfilePage implements OnInit {
 
   protected exchangeImageIsPrototype(offer: PublicExchangeOffer): boolean {
     return offer.item.catalogue.primary_image?.content_kind === 'prototype_illustration';
+  }
+
+  protected mayProposeExchange(): boolean {
+    return Boolean(this.auth.user()) && this.followState()?.reason !== 'self';
+  }
+
+  protected openExchangeCompose(offer: PublicExchangeOffer): void {
+    if (this.mayProposeExchange()) this.exchangeComposeOffer.set(offer);
   }
 
   private resetExchange(): void {

@@ -211,3 +211,41 @@ async def get_eligible_exchange_offer(
         ).one_or_none(),
     )
     return _verified(row) if row is not None else None
+
+
+async def get_eligible_exchange_offer_by_id(
+    session: AsyncSession,
+    *,
+    offer_id: UUID,
+) -> EligibleExchangeOffer | None:
+    """Resolve one opaque Offer reference through the canonical X1 policy."""
+
+    rows = await get_eligible_exchange_offers_by_ids(session, offer_ids={offer_id})
+    return rows.get(offer_id)
+
+
+async def get_eligible_exchange_offers_by_ids(
+    session: AsyncSession,
+    *,
+    offer_ids: set[UUID],
+) -> dict[UUID, EligibleExchangeOffer]:
+    """Resolve a bounded set of Offer references in one query and fail closed per row."""
+
+    if not offer_ids:
+        return {}
+    rows = cast(
+        list[ExchangeRow],
+        list(
+            (
+                await session.execute(
+                    _eligible_statement().where(
+                        *public_exchange_offer_predicates(),
+                        CollectionItemExchangeOffer.id.in_(offer_ids),
+                    )
+                )
+            ).all()
+        ),
+    )
+    return {
+        candidate.offer.id: candidate for row in rows if (candidate := _verified(row)) is not None
+    }

@@ -1369,6 +1369,14 @@ truth. No Platform Phase 7 domain or migration was introduced. See
 
 ## 44. Approved pre-production messaging and exchange model
 
+I1 implements the optional Message-level Exchange context with `DirectMessage.context_kind` and
+`DirectMessage.exchange_offer_id`. The reference uses `ON DELETE SET NULL`, so
+`exchange_offer` plus a null reference is the durable historical-unavailable state. Context is
+immutable, contains no copied Item/Catalogue/profile fields, and is projected from current X1
+eligibility through the X2 allowlist. `DirectMessageReport` retains only context kind/state and
+clears both at evidence purge; a moderation tombstone clears Message context completely. See
+[`PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md`](PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md).
+
 The 2026-10-05 owner-approved extension defines the following domain boundaries. M1 implements
 the `DirectConversation` / `DirectMessage` persistence and internal operations. M2 implements the
 messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse

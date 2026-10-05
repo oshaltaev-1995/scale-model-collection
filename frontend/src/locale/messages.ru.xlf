@@ -2127,6 +2127,18 @@
       <trans-unit id="exchangeOwnerInactiveError" datatype="html"><source>This item can no longer be marked for exchange.</source><target state="final">Этот экземпляр больше нельзя отметить для обмена.</target></trans-unit>
       <trans-unit id="exchangeOwnerMutationError" datatype="html"><source>Exchange status could not be changed. Try again.</source><target state="final">Не удалось изменить статус обмена. Повторите попытку.</target></trans-unit>
       <trans-unit id="exchangePublicLoadError" datatype="html"><source>Exchange availability could not be loaded. Try again.</source><target state="final">Не удалось загрузить данные об обмене. Повторите попытку.</target></trans-unit>
+      <trans-unit id="exchangeProposeAction" datatype="html"><source>Propose exchange</source><target state="final">Предложить обмен</target></trans-unit>
+      <trans-unit id="exchangeContextEyebrow" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
+      <trans-unit id="exchangeComposeCloseLabel" datatype="html"><source>Cancel exchange message</source><target state="final">Закрыть сообщение об обмене</target></trans-unit>
+      <trans-unit id="exchangeMessageTo" datatype="html"><source>Message to</source><target state="final">Сообщение для</target></trans-unit>
+      <trans-unit id="exchangeAboutItem" datatype="html"><source>About this item</source><target state="final">Об этом экземпляре</target></trans-unit>
+      <trans-unit id="exchangeComposePlaceholder" datatype="html"><source>Write a message to the collector</source><target state="final">Напишите сообщение коллекционеру</target></trans-unit>
+      <trans-unit id="exchangeContextUnavailable" datatype="html"><source>Exchange item unavailable</source><target state="final">Предмет обмена недоступен</target></trans-unit>
+      <trans-unit id="exchangeContextUnavailableError" datatype="html"><source>This exchange item is no longer available.</source><target state="final">Этот экземпляр больше недоступен для обмена.</target></trans-unit>
+      <trans-unit id="exchangeViewCatalogueReference" datatype="html"><source>Catalogue reference</source><target state="final">Запись Каталога</target></trans-unit>
+      <trans-unit id="moderationMessageContextEvidence" datatype="html"><source>Message context evidence</source><target state="final">Контекст сообщения</target></trans-unit>
+      <trans-unit id="moderationExchangeContextAvailable" datatype="html"><source>The reported message had available Exchange context.</source><target state="final">В сообщении был доступный контекст обмена.</target></trans-unit>
+      <trans-unit id="moderationExchangeContextUnavailable" datatype="html"><source>The reported message had unavailable Exchange context.</source><target state="final">В сообщении был недоступный контекст обмена.</target></trans-unit>
     </body>
   </file>
 </xliff>

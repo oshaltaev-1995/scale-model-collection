@@ -1,0 +1,83 @@
+<div class="exchange-compose-backdrop" role="presentation" (mousedown)="close()">
+  <section
+    appDialogFocus
+    class="exchange-compose ui-surface"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exchange-compose-heading"
+    (mousedown)="$event.stopPropagation()"
+  >
+    <header>
+      <div>
+        <p class="ui-eyebrow" i18n="@@exchangeContextEyebrow">Exchange</p>
+        <h2 id="exchange-compose-heading" i18n="@@exchangeProposeAction">Propose exchange</h2>
+      </div>
+      <button
+        type="button"
+        class="icon-button"
+        [disabled]="sending()"
+        (click)="close()"
+        aria-label="Cancel exchange message"
+        i18n-aria-label="@@exchangeComposeCloseLabel"
+      >
+        ×
+      </button>
+    </header>
+
+    <p class="recipient">
+      <span i18n="@@exchangeMessageTo">Message to</span>
+      <strong>{{ offer.collector.display_name }}</strong>
+      <span>@{{ offer.collector.handle }}</span>
+    </p>
+
+    <article
+      class="context-preview"
+      aria-label="About this item"
+      i18n-aria-label="@@exchangeAboutItem"
+    >
+      @if (offer.item.catalogue.primary_image; as image) {
+        <img [src]="image.url" [alt]="image.alt_text" />
+      } @else {
+        <span class="context-placeholder" aria-hidden="true">↔</span>
+      }
+      <div>
+        <p class="context-label" i18n="@@exchangeAboutItem">About this item</p>
+        <h3>{{ offer.item.name }}</h3>
+        <p>{{ identity() }}</p>
+        @if (offer.item.condition) {
+          <p>{{ offer.item.condition }}</p>
+        }
+      </div>
+    </article>
+
+    <form (submit)="$event.preventDefault(); send()">
+      <label for="exchange-message-body" i18n="@@messagesFirstMessageLabel">First message</label>
+      <textarea
+        id="exchange-message-body"
+        name="exchangeMessageBody"
+        [(ngModel)]="draft"
+        maxlength="4000"
+        rows="5"
+        [disabled]="sending()"
+        placeholder="Write a message to the collector"
+        i18n-placeholder="@@exchangeComposePlaceholder"
+      ></textarea>
+      <p class="character-count">{{ draft.length }} / 4000</p>
+      @if (error()) {
+        <p class="compose-error" role="alert">{{ error() }}</p>
+      }
+      <div class="compose-actions">
+        <button type="button" [disabled]="sending()" (click)="close()" i18n="@@cancelAction">
+          Cancel
+        </button>
+        <button class="primary" type="submit" [disabled]="!draft.trim() || sending()">
+          @if (sending()) {
+            <span i18n="@@messagesSending">Sending…</span>
+          } @else {
+            <span i18n="@@messagesSendAction">Send message</span>
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

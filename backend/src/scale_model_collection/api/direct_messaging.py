@@ -10,12 +10,17 @@ from typing import Annotated, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Path, Query, Request, status
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, func, or_, select
 
+from scale_model_collection.api.catalogue import Storage
 from scale_model_collection.api.moderation_auth import (
     CommunityModeratorAuth,
     CommunityModeratorUnsafeAuth,
+)
+from scale_model_collection.api.public_exchange import (
+    PublicExchangeOfferSummary,
+    project_public_exchange_offers,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, auth_error
 from scale_model_collection.direct_message_reports import (
@@ -29,6 +34,12 @@ from scale_model_collection.direct_message_reports import (
     list_direct_message_moderation_reports,
     report_direct_message,
     resolve_direct_message_report,
+)
+from scale_model_collection.message_exchange_context import (
+    EXCHANGE_CONTEXT_KIND,
+    ExchangeMessageContextUnavailableError,
+    attach_exchange_context_to_new_message,
+    load_available_message_exchange_contexts,
 )
 from scale_model_collection.messaging import (
     MessagePersistenceResult,
@@ -65,6 +76,7 @@ from scale_model_collection.models import (
     UserBlock,
     UserStatus,
 )
+from scale_model_collection.public_exchange import EligibleExchangeOffer
 from scale_model_collection.public_profiles import normalize_public_handle
 
 conversation_router = APIRouter(prefix="/api/v1/direct-conversations", tags=["messaging"])
@@ -90,6 +102,33 @@ class ParticipantResponse(BaseModel):
     label_code: Literal["COLLECTOR_UNAVAILABLE", "DELETED_COLLECTOR"] | None
 
 
+class ExchangeOfferContextRequest(StrictRequest):
+    kind: Literal["exchange_offer"]
+    offer_id: UUID
+
+
+class AvailableExchangeContextResponse(BaseModel):
+    kind: Literal["exchange_offer"] = "exchange_offer"
+    state: Literal["available"] = "available"
+    offer: PublicExchangeOfferSummary
+
+
+class UnavailableExchangeContextResponse(BaseModel):
+    kind: Literal["exchange_offer"] = "exchange_offer"
+    state: Literal["unavailable"] = "unavailable"
+
+
+class ModeratorExchangeContextEvidenceResponse(BaseModel):
+    kind: Literal["exchange_offer"] = "exchange_offer"
+    state: Literal["available", "unavailable"]
+
+
+MessageContextResponse = Annotated[
+    AvailableExchangeContextResponse | UnavailableExchangeContextResponse,
+    Field(discriminator="state"),
+]
+
+
 class MessageResponse(BaseModel):
     id: UUID
     sequence: int
@@ -98,6 +137,7 @@ class MessageResponse(BaseModel):
     body: str | None
     label_code: Literal["MESSAGE_REMOVED"] | None
     created_at: datetime
+    context: MessageContextResponse | None
 
 
 class LatestMessageResponse(MessageResponse):
@@ -134,11 +174,13 @@ class StartConversationRequest(StrictRequest):
     target_handle: str
     body: str
     client_message_id: UUID
+    context: ExchangeOfferContextRequest | None = None
 
 
 class SendMessageRequest(StrictRequest):
     body: str
     client_message_id: UUID
+    context: ExchangeOfferContextRequest | None = None
 
 
 class SendResponse(BaseModel):
@@ -217,6 +259,7 @@ class ModeratorReportDetailResponse(ModeratorReportSummaryResponse):
     evidence_message_created_at: datetime
     evidence_conversation_created_at: datetime
     sender_identity: ModeratorSenderIdentityResponse | None
+    evidence_context: ModeratorExchangeContextEvidenceResponse | None
     resolution: ModeratorResolutionResponse | None
     evidence_purge_after: datetime | None
     evidence_purged_at: datetime | None
@@ -390,6 +433,7 @@ def _message_projection(
     message: DirectMessage,
     *,
     viewer_slot: int,
+    context_offer: PublicExchangeOfferSummary | None = None,
     preview: bool = False,
 ) -> MessageResponse:
     removed = message.body is None or message.moderation_removed_at is not None
@@ -397,6 +441,13 @@ def _message_projection(
     if preview and body is not None:
         body = body[:INBOX_PREVIEW_MAX_LENGTH]
     response_type = LatestMessageResponse if preview else MessageResponse
+    context: MessageContextResponse | None = None
+    if not removed and message.context_kind == EXCHANGE_CONTEXT_KIND:
+        context = (
+            AvailableExchangeContextResponse(offer=context_offer)
+            if context_offer is not None
+            else UnavailableExchangeContextResponse()
+        )
     return response_type(
         id=message.id,
         sequence=message.sequence_no,
@@ -405,7 +456,38 @@ def _message_projection(
         body=body,
         label_code="MESSAGE_REMOVED" if removed else None,
         created_at=message.created_at,
+        context=context,
     )
+
+
+async def _message_context_projections(
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+    *,
+    messages: list[DirectMessage],
+    conversations: dict[UUID, DirectConversation],
+) -> dict[UUID, PublicExchangeOfferSummary]:
+    available = await load_available_message_exchange_contexts(
+        session,
+        messages=messages,
+        conversations=conversations,
+    )
+    if not available:
+        return {}
+    unique: dict[UUID, EligibleExchangeOffer] = {row.offer.id: row for row in available.values()}
+    projected = await project_public_exchange_offers(
+        request,
+        session,
+        storage,
+        list(unique.values()),
+    )
+    by_offer_id = {row.offer_id: row for row in projected}
+    return {
+        message_id: by_offer_id[row.offer.id]
+        for message_id, row in available.items()
+        if row.offer.id in by_offer_id
+    }
 
 
 def _conversation_projection(
@@ -504,6 +586,8 @@ def _raise_send_error(error: Exception) -> None:
         ) from error
     if isinstance(error, MessagingValidationError):
         raise auth_error("MESSAGE_BODY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from error
+    if isinstance(error, ExchangeMessageContextUnavailableError):
+        raise auth_error("EXCHANGE_CONTEXT_UNAVAILABLE", status.HTTP_409_CONFLICT) from error
     if isinstance(error, (MessagingParticipantError, MessagingConversationUnavailableError)):
         raise auth_error("CONVERSATION_NOT_FOUND", status.HTTP_404_NOT_FOUND) from error
     if isinstance(error, (MessagingParticipantsUnavailableError, MessagingBlockedError)):
@@ -513,8 +597,10 @@ def _raise_send_error(error: Exception) -> None:
 
 @conversation_router.get("", response_model=InboxResponse)
 async def get_inbox(
+    request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> InboxResponse:
@@ -574,6 +660,13 @@ async def get_inbox(
         viewer_user_id=auth.user.id,
         other_user_ids=other_ids,
     )
+    context_offers = await _message_context_projections(
+        request,
+        session,
+        storage,
+        messages=list(latest.values()),
+        conversations={row.id: row for row in conversations},
+    )
     response_rows: list[InboxConversationResponse] = []
     for conversation in conversations:
         message = latest.get(conversation.id)
@@ -592,6 +685,7 @@ async def get_inbox(
                 latest_message=_message_projection(
                     message,
                     viewer_slot=participant_slot(conversation, auth.user.id),
+                    context_offer=context_offers.get(message.id),
                     preview=True,
                 ),
             )
@@ -625,9 +719,11 @@ async def get_unread_count(auth: CurrentAuth, session: DBSession) -> UnreadCount
 
 @conversation_router.post("", response_model=SendResponse, status_code=status.HTTP_201_CREATED)
 async def start_conversation(
+    request: Request,
     payload: StartConversationRequest,
     auth: UnsafeAuth,
     session: DBSession,
+    storage: Storage,
 ) -> SendResponse:
     try:
         _, normalized_handle = normalize_public_handle(payload.target_handle)
@@ -663,6 +759,13 @@ async def start_conversation(
                 client_message_id=payload.client_message_id,
                 body=payload.body,
             )
+            await attach_exchange_context_to_new_message(
+                session,
+                result=result,
+                sender_user_id=auth.user.id,
+                intended_recipient_user_id=target.owner_user_id,
+                exchange_offer_id=payload.context.offer_id if payload.context else None,
+            )
             await _require_send_profiles(
                 session,
                 first_user_id=auth.user.id,
@@ -678,11 +781,19 @@ async def start_conversation(
         conversation=result.conversation,
         viewer_user_id=auth.user.id,
     )
+    context_offers = await _message_context_projections(
+        request,
+        session,
+        storage,
+        messages=[result.message],
+        conversations={result.conversation.id: result.conversation},
+    )
     return SendResponse(
         conversation=conversation,
         message=_message_projection(
             result.message,
             viewer_slot=participant_slot(result.conversation, auth.user.id),
+            context_offer=context_offers.get(result.message.id),
         ),
         conversation_created=result.conversation_created,
         message_created=result.message_created,
@@ -709,9 +820,11 @@ async def get_conversation(
 
 @conversation_router.get("/{conversation_id}/messages", response_model=MessageHistoryResponse)
 async def get_messages(
+    request: Request,
     conversation_id: Annotated[str, Path(min_length=1, max_length=64)],
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     before_sequence: Annotated[int | None, Query(ge=1)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> MessageHistoryResponse:
@@ -728,9 +841,20 @@ async def get_messages(
     )
     has_more = len(rows) > limit
     messages = rows[:limit]
+    context_offers = await _message_context_projections(
+        request,
+        session,
+        storage,
+        messages=messages,
+        conversations={conversation.id: conversation},
+    )
     return MessageHistoryResponse(
         messages=[
-            _message_projection(message, viewer_slot=participant_slot(conversation, auth.user.id))
+            _message_projection(
+                message,
+                viewer_slot=participant_slot(conversation, auth.user.id),
+                context_offer=context_offers.get(message.id),
+            )
             for message in messages
         ],
         next_before_sequence=messages[-1].sequence_no if has_more and messages else None,
@@ -739,10 +863,12 @@ async def get_messages(
 
 @conversation_router.post("/{conversation_id}/messages", response_model=MessageResponse)
 async def post_message(
+    request: Request,
     payload: SendMessageRequest,
     conversation_id: Annotated[str, Path(min_length=1, max_length=64)],
     auth: UnsafeAuth,
     session: DBSession,
+    storage: Storage,
 ) -> MessageResponse:
     parsed_id = _parse_uuid(conversation_id, code="CONVERSATION_NOT_FOUND")
     try:
@@ -768,6 +894,13 @@ async def post_message(
                 client_message_id=payload.client_message_id,
                 body=payload.body,
             )
+            await attach_exchange_context_to_new_message(
+                session,
+                result=result,
+                sender_user_id=auth.user.id,
+                intended_recipient_user_id=other_id,
+                exchange_offer_id=payload.context.offer_id if payload.context else None,
+            )
             await _require_send_profiles(
                 session,
                 first_user_id=auth.user.id,
@@ -778,9 +911,17 @@ async def post_message(
     except Exception as error:
         _raise_send_error(error)
         raise
+    context_offers = await _message_context_projections(
+        request,
+        session,
+        storage,
+        messages=[result.message],
+        conversations={result.conversation.id: result.conversation},
+    )
     return _message_projection(
         result.message,
         viewer_slot=participant_slot(result.conversation, auth.user.id),
+        context_offer=context_offers.get(result.message.id),
     )
 
 
@@ -974,6 +1115,14 @@ def _moderator_detail(entry: DirectMessageModerationEntry) -> ModeratorReportDet
                 display_name=entry.sender_identity.display_name,
             )
             if entry.sender_identity is not None
+            else None
+        ),
+        evidence_context=(
+            ModeratorExchangeContextEvidenceResponse(
+                state=entry.evidence_context_state,
+            )
+            if entry.evidence_context_kind == EXCHANGE_CONTEXT_KIND
+            and entry.evidence_context_state is not None
             else None
         ),
         resolution=(

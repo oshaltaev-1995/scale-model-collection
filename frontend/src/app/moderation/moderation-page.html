@@ -491,6 +491,28 @@
           </section>
         }
 
+        @if (report.evidence_state === 'available' && report.evidence_context; as context) {
+          <section
+            class="plain-text-block current"
+            aria-labelledby="message-context-evidence-heading"
+          >
+            <h3 id="message-context-evidence-heading" i18n="@@moderationMessageContextEvidence">
+              Message context evidence
+            </h3>
+            <p>
+              @if (context.state === 'available') {
+                <span i18n="@@moderationExchangeContextAvailable"
+                  >The reported message had available Exchange context.</span
+                >
+              } @else {
+                <span i18n="@@moderationExchangeContextUnavailable"
+                  >The reported message had unavailable Exchange context.</span
+                >
+              }
+            </p>
+          </section>
+        }
+
         <section
           class="plain-text-block evidence"
           aria-labelledby="direct-reported-message-heading"

@@ -12,6 +12,11 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.auth import audit
+from scale_model_collection.message_exchange_context import (
+    EXCHANGE_CONTEXT_KIND,
+    ExchangeContextState,
+    current_message_exchange_context_state,
+)
 from scale_model_collection.messaging import participant_slot
 from scale_model_collection.messaging_abuse import reserve_messaging_abuse_capacity
 from scale_model_collection.models import (
@@ -91,6 +96,8 @@ class DirectMessageModerationEntry:
     evidence_conversation_created_at: datetime
     sender_slot: int
     sender_identity: DirectMessageSenderEvidence | None
+    evidence_context_kind: Literal["exchange_offer"] | None
+    evidence_context_state: ExchangeContextState | None
     reported_at: datetime
     reporter_present: bool
     resolution: DirectMessageResolutionEvidence | None
@@ -253,6 +260,11 @@ async def report_direct_message(
         session,
         sender_user_id=_sender_user_id(conversation, message.sender_slot),
     )
+    context_state = await current_message_exchange_context_state(
+        session,
+        message=message,
+        conversation=conversation,
+    )
     report = DirectMessageReport(
         id=uuid4(),
         reporter_user_id=reporter_user_id,
@@ -266,6 +278,8 @@ async def report_direct_message(
         evidence_conversation_created_at=conversation.created_at,
         evidence_sender_handle=sender_handle,
         evidence_sender_display_name=sender_display_name,
+        evidence_context_kind=EXCHANGE_CONTEXT_KIND if context_state is not None else None,
+        evidence_context_state=context_state,
         created_at=utcnow(),
     )
     session.add(report)
@@ -299,6 +313,14 @@ def _project(
         evidence_conversation_created_at=report.evidence_conversation_created_at,
         sender_slot=report.sender_slot,
         sender_identity=sender_identity,
+        evidence_context_kind=(
+            "exchange_offer" if report.evidence_context_kind == EXCHANGE_CONTEXT_KIND else None
+        ),
+        evidence_context_state=(
+            cast(ExchangeContextState, report.evidence_context_state)
+            if report.evidence_context_state is not None
+            else None
+        ),
         reported_at=report.created_at,
         reporter_present=report.reporter_user_id is not None,
         resolution=resolution_evidence,
@@ -450,6 +472,8 @@ async def resolve_direct_message_report(
     if message is not None and message.moderation_removed_at is None:
         message.body = None
         message.moderation_removed_at = resolved_at
+        message.context_kind = None
+        message.exchange_offer_id = None
     audit(
         session,
         action="direct_message_report.resolved",
@@ -553,6 +577,8 @@ async def purge_due_direct_message_report_evidence(
         report.evidence_message_body = None
         report.evidence_sender_handle = None
         report.evidence_sender_display_name = None
+        report.evidence_context_kind = None
+        report.evidence_context_state = None
         report.reporter_details = None
         report.evidence_purged_at = current
         resolution.note = None

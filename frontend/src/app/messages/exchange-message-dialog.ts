@@ -1,0 +1,78 @@
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  inject,
+  Input,
+  Output,
+  signal,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
+
+import { PublicExchangeOffer } from '../core/exchange.service';
+import { MessagingService } from '../core/messaging.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+
+@Component({
+  imports: [DialogFocusDirective, FormsModule],
+  selector: 'app-exchange-message-dialog',
+  styleUrl: './exchange-message-dialog.scss',
+  templateUrl: './exchange-message-dialog.html',
+})
+export class ExchangeMessageDialog {
+  private readonly messaging = inject(MessagingService);
+  private readonly router = inject(Router);
+  private pendingClientMessageId: string | null = null;
+
+  @Input({ required: true }) offer!: PublicExchangeOffer;
+  @Output() readonly closed = new EventEmitter<void>();
+
+  protected readonly sending = signal(false);
+  protected readonly error = signal('');
+  protected draft = '';
+
+  protected close(): void {
+    if (!this.sending()) this.closed.emit();
+  }
+
+  protected send(): void {
+    const body = this.draft.trim();
+    if (!body || body.length > 4000 || this.sending()) return;
+    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
+    this.pendingClientMessageId = clientMessageId;
+    this.sending.set(true);
+    this.error.set('');
+    this.messaging
+      .startConversation(this.offer.collector.handle, body, clientMessageId, {
+        kind: 'exchange_offer',
+        offer_id: this.offer.offer_id,
+      })
+      .pipe(finalize(() => this.sending.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.pendingClientMessageId = null;
+          this.messaging.loadUnreadCount();
+          this.closed.emit();
+          void this.router.navigate(['/messages', result.conversation.id]);
+        },
+        error: (error) => this.error.set(this.messaging.errorMessage(error)),
+      });
+  }
+
+  protected identity(): string {
+    return [
+      this.offer.item.catalogue.manufacturer,
+      this.offer.item.catalogue.series,
+      this.offer.item.catalogue.scale,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeOnEscape(): void {
+    this.close();
+  }
+}

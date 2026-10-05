@@ -17,10 +17,11 @@ import { PublicCollectionService, PublicItem } from '../core/public-collection.s
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { MentionText } from './mention-text';
 
 @Component({
-  imports: [DatePipe, RouterLink, MentionText, DialogFocusDirective],
+  imports: [DatePipe, RouterLink, MentionText, DialogFocusDirective, ExchangeMessageDialog],
   selector: 'app-public-item-page',
   styleUrl: './public-item-page.scss',
   templateUrl: './public-item-page.html',
@@ -84,6 +85,7 @@ export class PublicItemPage implements OnInit {
   protected readonly exchangeOffer = signal<PublicExchangeOffer | null>(null);
   protected readonly exchangeLoading = signal(false);
   protected readonly exchangeError = signal('');
+  protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
 
   ngOnInit(): void {
     const routeParams = (this.route as unknown as { paramMap?: Observable<ParamMap> }).paramMap;
@@ -101,6 +103,14 @@ export class PublicItemPage implements OnInit {
 
   protected retryExchange(): void {
     this.loadExchangeOffer(this.handle, this.publicId, this.itemGeneration);
+  }
+
+  protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
+    return (
+      this.viewerAuthenticated() &&
+      this.ownProfile()?.status === 'active' &&
+      this.ownProfile()?.handle !== offer.collector.handle
+    );
   }
 
   private loadItem(handle: string, publicId: string): void {

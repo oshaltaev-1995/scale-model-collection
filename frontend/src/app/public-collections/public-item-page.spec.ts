@@ -152,6 +152,7 @@ describe('PublicItemPage', () => {
     expect(fixture.nativeElement.querySelector('.comment-body script')).toBeNull();
     expect(text).toContain('Sign in to comment');
     expect(text).toContain('Available for exchange');
+    expect(text).not.toContain('Propose exchange');
     expect(text).not.toContain('item is private');
   });
 

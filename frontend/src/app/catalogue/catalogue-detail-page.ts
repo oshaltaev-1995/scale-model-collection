@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, Subscription } from 'rxjs';
+import { catchError, finalize, of, Subscription } from 'rxjs';
 
 import {
   CatalogueFactProvenance,
@@ -14,9 +14,11 @@ import {
   PublicExchangeOffer,
   PublicExchangeOfferPage,
 } from '../core/exchange.service';
+import { PublicProfileService } from '../core/public-profile.service';
+import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, ExchangeMessageDialog, RouterLink],
   selector: 'app-catalogue-detail-page',
   styleUrl: './catalogue-detail-page.scss',
   templateUrl: './catalogue-detail-page.html',
@@ -24,12 +26,14 @@ import {
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
   private readonly exchange = inject(ExchangeService);
+  private readonly profiles = inject(PublicProfileService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private itemRequest?: Subscription;
   private provenanceRequest?: Subscription;
   private offersRequest?: Subscription;
+  private ownProfileRequest?: Subscription;
   private requestGeneration = 0;
 
   protected readonly item = signal<CatalogueItemReference | null>(null);
@@ -46,8 +50,16 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly offersLoadingMore = signal(false);
   protected readonly offersError = signal('');
   protected readonly offersPageError = signal('');
+  protected readonly ownHandle = signal<string | null>(null);
+  protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
 
   ngOnInit(): void {
+    this.ownProfileRequest = this.profiles
+      .getOwn()
+      .pipe(catchError(() => of(null)))
+      .subscribe((profile) =>
+        this.ownHandle.set(profile?.status === 'active' ? profile.handle : null),
+      );
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       const id = params.get('catalogueItemId');
       if (id) this.load(id);
@@ -60,6 +72,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.itemRequest?.unsubscribe();
     this.provenanceRequest?.unsubscribe();
     this.offersRequest?.unsubscribe();
+    this.ownProfileRequest?.unsubscribe();
   }
 
   protected retry(): void {
@@ -96,6 +109,10 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected offerItemLinkLabel(offer: PublicExchangeOffer): string {
     return $localize`:@@exchangeViewPhysicalItemLabel:View physical item: ${offer.item.name}:ITEM_NAME:`;
+  }
+
+  protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
+    return this.ownHandle() !== null && this.ownHandle() !== offer.collector.handle;
   }
 
   protected factLabel(key: string): string {

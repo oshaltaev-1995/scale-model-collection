@@ -5,6 +5,7 @@ import { catchError, Observable, of, tap } from 'rxjs';
 import { API_BASE_URL } from './api-base-url';
 import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
 import { DiscussionReportReason } from './discussion-report.service';
+import type { PublicExchangeOffer } from './exchange.service';
 
 export type MessagingParticipantState = 'available' | 'inactive' | 'deleted';
 export type MessagingParticipantLabel = 'COLLECTOR_UNAVAILABLE' | 'DELETED_COLLECTOR';
@@ -24,7 +25,17 @@ export interface DirectMessage {
   body: string | null;
   label_code: 'MESSAGE_REMOVED' | null;
   created_at: string;
+  context: DirectMessageContext | null;
 }
+
+export interface ExchangeOfferContextRequest {
+  kind: 'exchange_offer';
+  offer_id: string;
+}
+
+export type DirectMessageContext =
+  | { kind: 'exchange_offer'; state: 'available'; offer: PublicExchangeOffer }
+  | { kind: 'exchange_offer'; state: 'unavailable' };
 
 export interface DirectConversation {
   id: string;
@@ -106,6 +117,10 @@ export interface DirectMessageModerationDetail extends DirectMessageModerationSu
   evidence_message_created_at: string;
   evidence_conversation_created_at: string;
   sender_identity: { handle: string; display_name: string } | null;
+  evidence_context: {
+    kind: 'exchange_offer';
+    state: 'available' | 'unavailable';
+  } | null;
   resolution: {
     outcome: DirectMessageModerationOutcome;
     note: string | null;
@@ -162,11 +177,13 @@ export class MessagingService {
     targetHandle: string,
     body: string,
     clientMessageId: string,
+    context?: ExchangeOfferContextRequest,
   ): Observable<SendResponse> {
     return this.http.post<SendResponse>(`${this.apiBase}/direct-conversations`, {
       target_handle: targetHandle,
       body,
       client_message_id: clientMessageId,
+      ...(context ? { context } : {}),
     });
   }
 
@@ -174,10 +191,11 @@ export class MessagingService {
     conversationId: string,
     body: string,
     clientMessageId: string,
+    context?: ExchangeOfferContextRequest,
   ): Observable<DirectMessage> {
     return this.http.post<DirectMessage>(
       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
-      { body, client_message_id: clientMessageId },
+      { body, client_message_id: clientMessageId, ...(context ? { context } : {}) },
     );
   }
 
@@ -275,6 +293,7 @@ export class MessagingService {
       RATE_LIMITED: $localize`:@@messagingRateLimited:Too many recent messaging actions. Wait a little and try again.`,
       MESSAGE_REPORT_INVALID: $localize`:@@messagingReportInvalid:Check the report details and try again.`,
       MESSAGE_NOT_FOUND: $localize`:@@messagingReportUnavailable:This message is no longer available to report.`,
+      EXCHANGE_CONTEXT_UNAVAILABLE: $localize`:@@exchangeContextUnavailableError:This exchange item is no longer available.`,
     };
     return (
       messages[code] ??

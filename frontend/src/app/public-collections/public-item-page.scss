@@ -70,6 +70,11 @@ h1 {
   min-height: 2.25rem;
   padding: 0.4rem 0.7rem;
 }
+
+.exchange-propose-action {
+  justify-self: start;
+  color: var(--ov-forest-800);
+}
 .exchange-loading {
   color: var(--smc-muted);
   font-size: 0.85rem;

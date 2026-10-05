@@ -392,6 +392,16 @@
                         i18n="@@exchangeViewPhysicalItem"
                         >View physical item</a
                       >
+                      @if (mayProposeExchange()) {
+                        <button
+                          type="button"
+                          class="exchange-propose-action"
+                          (click)="openExchangeCompose(offer)"
+                          i18n="@@exchangeProposeAction"
+                        >
+                          Propose exchange
+                        </button>
+                      }
                     </div>
                   </li>
                 }
@@ -496,5 +506,9 @@
         </div>
       </section>
     </div>
+  }
+
+  @if (exchangeComposeOffer(); as offer) {
+    <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
 </section>

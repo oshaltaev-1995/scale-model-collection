@@ -6,9 +6,11 @@ from uuid import UUID, uuid4
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select
+from sqlalchemy.exc import IntegrityError
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_feed import _logout
+from tests.integration.test_public_exchange import _catalogue, _item
 from tests.integration.test_saved_content import _login
 
 from scale_model_collection.config import Settings
@@ -17,13 +19,17 @@ from scale_model_collection.direct_message_reports import (
     purge_due_direct_message_report_evidence,
 )
 from scale_model_collection.models import (
+    CollectionItem,
+    CollectionItemExchangeOffer,
     CommunityAbuseEvent,
     CommunityAbuseEventType,
     DirectConversation,
     DirectMessage,
     DirectMessageReport,
+    LifecycleStatus,
     PublicProfile,
     PublicProfileStatus,
+    ResourceVisibility,
     User,
 )
 from scale_model_collection.security import utcnow
@@ -103,6 +109,379 @@ async def _start(
             "client_message_id": str(client_message_id or uuid4()),
         },
     )
+
+
+@pytest.mark.integration
+async def test_contextual_exchange_message_is_authorized_live_retry_safe_and_set_wise(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    owner_headers, owner_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="i1-owner@example.com",
+        handle="i1-owner",
+    )
+    async with database.sessions() as session:
+        owner = await session.get(User, owner_id)
+        assert owner is not None
+        collection_id = owner.default_collection_id
+    catalogue_id = await _catalogue(database, "I1 public reference")
+    item_id, offer_id = await _item(
+        database,
+        owner_id=owner_id,
+        collection_id=collection_id,
+        catalogue_item_id=catalogue_id,
+        name="I1 physical item",
+    )
+    assert offer_id is not None
+    await _logout(client, owner_headers)
+
+    third_headers, third_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="i1-third@example.com",
+        handle="i1-third",
+    )
+    async with database.sessions() as session:
+        third = await session.get(User, third_id)
+        assert third is not None
+        third_collection_id = third.default_collection_id
+    third_item_id, third_offer_id = await _item(
+        database,
+        owner_id=third_id,
+        collection_id=third_collection_id,
+        catalogue_item_id=catalogue_id,
+        name="Third party item",
+    )
+    assert third_item_id and third_offer_id is not None
+    await _logout(client, third_headers)
+
+    sender_headers, sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="i1-sender@example.com",
+        handle="i1-sender",
+    )
+    client_message_id = uuid4()
+    request_body = {
+        "target_handle": "i1-owner",
+        "body": "Could we discuss this model?",
+        "client_message_id": str(client_message_id),
+        "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+    }
+    mismatched_start = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json={
+            **request_body,
+            "target_handle": "i1-third",
+            "client_message_id": str(uuid4()),
+        },
+    )
+    assert mismatched_start.status_code == 409
+    assert mismatched_start.json()["detail"]["code"] == "EXCHANGE_CONTEXT_UNAVAILABLE"
+    unsupported = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json={**request_body, "context": {"kind": "trade", "offer_id": str(offer_id)}},
+    )
+    assert unsupported.status_code == 422
+    created = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json=request_body,
+    )
+    assert created.status_code == 201, created.text
+    payload = created.json()
+    assert payload["message_created"] is True
+    assert payload["message"]["context"]["state"] == "available"
+    assert payload["message"]["context"]["offer"]["offer_id"] == str(offer_id)
+    assert payload["message"]["context"]["offer"]["item"]["name"] == "I1 physical item"
+    forbidden = ("owner_user_id", "email", "collection", "private_notes", "item_private")
+    assert all(value not in created.text for value in forbidden)
+    conversation_id = payload["conversation"]["id"]
+    message_id = payload["message"]["id"]
+
+    for invalid_offer_id in (third_offer_id, uuid4()):
+        rejected = await client.post(
+            f"/api/v1/direct-conversations/{conversation_id}/messages",
+            headers=sender_headers,
+            json={
+                "body": "This must not be attached",
+                "client_message_id": str(uuid4()),
+                "context": {
+                    "kind": "exchange_offer",
+                    "offer_id": str(invalid_offer_id),
+                },
+            },
+        )
+        assert rejected.status_code == 409
+        assert rejected.json()["detail"]["code"] == "EXCHANGE_CONTEXT_UNAVAILABLE"
+
+    second = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=sender_headers,
+        json={
+            "body": "A second contextual note",
+            "client_message_id": str(uuid4()),
+            "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+        },
+    )
+    assert second.status_code == 200, second.text
+    assert second.json()["context"]["state"] == "available"
+
+    exchange_selects = 0
+
+    def count_exchange_selects(
+        _connection: object,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: object,
+        _executemany: bool,
+    ) -> None:
+        nonlocal exchange_selects
+        if (
+            statement.lstrip().upper().startswith("SELECT")
+            and "collection_item_exchange_offers" in statement
+        ):
+            exchange_selects += 1
+
+    event.listen(database.engine.sync_engine, "before_cursor_execute", count_exchange_selects)
+    try:
+        history = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    finally:
+        event.remove(database.engine.sync_engine, "before_cursor_execute", count_exchange_selects)
+    assert history.status_code == 200
+    assert exchange_selects == 1
+    assert all(row["context"]["state"] == "available" for row in history.json()["messages"])
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.visibility = ResourceVisibility.PRIVATE
+    hidden = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(
+        row["context"] == {"kind": "exchange_offer", "state": "unavailable"}
+        for row in hidden.json()["messages"]
+    )
+    assert "I1 physical item" not in hidden.text
+
+    ineligible_send = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=sender_headers,
+        json={
+            "body": "Do not silently downgrade this",
+            "client_message_id": str(uuid4()),
+            "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+        },
+    )
+    assert ineligible_send.status_code == 409
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.visibility = ResourceVisibility.PUBLIC
+    restored = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(row["context"]["state"] == "available" for row in restored.json()["messages"])
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.lifecycle_status = LifecycleStatus.EXCHANGED
+    non_owned = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(row["context"]["state"] == "unavailable" for row in non_owned.json()["messages"])
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.lifecycle_status = LifecycleStatus.OWNED
+        item.catalogue_item_id = None
+    unlinked = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(row["context"]["state"] == "unavailable" for row in unlinked.json()["messages"])
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.catalogue_item_id = catalogue_id
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.INACTIVE
+    inactive_profile = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(
+        row["context"]["state"] == "unavailable" for row in inactive_profile.json()["messages"]
+    )
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == owner_id)
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.ACTIVE
+    restored_again = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert all(row["context"]["state"] == "available" for row in restored_again.json()["messages"])
+
+    async with database.sessions() as session:
+        event_count_before = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CommunityAbuseEvent)
+                .where(CommunityAbuseEvent.user_id == sender_id)
+            )
+            or 0
+        )
+    async with database.sessions.begin() as session:
+        offer = await session.get(CollectionItemExchangeOffer, offer_id)
+        assert offer is not None
+        await session.delete(offer)
+    retry = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json=request_body,
+    )
+    assert retry.status_code == 201, retry.text
+    assert retry.json()["message_created"] is False
+    assert retry.json()["message"]["id"] == message_id
+    assert retry.json()["message"]["context"] == {
+        "kind": "exchange_offer",
+        "state": "unavailable",
+    }
+    async with database.sessions.begin() as session:
+        message = await session.get(DirectMessage, UUID(message_id))
+        assert message is not None
+        assert message.context_kind == "exchange_offer"
+        assert message.exchange_offer_id is None
+        recreated = CollectionItemExchangeOffer(owner_user_id=owner_id, collection_item_id=item_id)
+        session.add(recreated)
+        await session.flush()
+        assert recreated.id != offer_id
+    after_recreation = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    original = next(row for row in after_recreation.json()["messages"] if row["id"] == message_id)
+    assert original["context"] == {"kind": "exchange_offer", "state": "unavailable"}
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 2
+        event_count_after = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CommunityAbuseEvent)
+                .where(CommunityAbuseEvent.user_id == sender_id)
+            )
+            or 0
+        )
+    assert event_count_after == event_count_before
+
+
+@pytest.mark.integration
+async def test_exchange_context_constraints_report_evidence_and_moderation_redaction(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    owner_headers, owner_id = await _register_profile(
+        client, database, settings, email="i1-report-owner@example.com", handle="i1-report-owner"
+    )
+    async with database.sessions() as session:
+        owner = await session.get(User, owner_id)
+        assert owner is not None
+        collection_id = owner.default_collection_id
+    catalogue_id = await _catalogue(database, "I1 report reference")
+    _item_id, offer_id = await _item(
+        database,
+        owner_id=owner_id,
+        collection_id=collection_id,
+        catalogue_item_id=catalogue_id,
+        name="Reported context item",
+    )
+    assert offer_id is not None
+    await _logout(client, owner_headers)
+    sender_headers, _sender_id = await _register_profile(
+        client, database, settings, email="i1-report-sender@example.com", handle="i1-report-sender"
+    )
+    sent = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json={
+            "target_handle": "i1-report-owner",
+            "body": "Contextual report evidence",
+            "client_message_id": str(uuid4()),
+            "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+        },
+    )
+    message_id = sent.json()["message"]["id"]
+    conversation_id = sent.json()["conversation"]["id"]
+    await _logout(client, sender_headers)
+    owner_headers = await _login(client, email="i1-report-owner@example.com")
+    reported = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=owner_headers,
+        json={"reason": "spam"},
+    )
+    assert reported.status_code == 201
+    async with database.sessions() as session:
+        report = await session.scalar(select(DirectMessageReport))
+        assert report is not None
+        report_id = str(report.id)
+        assert report.evidence_context_kind == "exchange_offer"
+        assert report.evidence_context_state == "available"
+        assert str(offer_id) not in str(report.__dict__)
+
+    await _logout(client, owner_headers)
+    moderator_headers, _moderator_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="i1-report-moderator@example.com",
+        handle="i1-report-moderator",
+        moderator=True,
+    )
+    detail = await client.get(f"/api/v1/moderation/direct-message-reports/{report_id}")
+    assert detail.json()["evidence_context"] == {
+        "kind": "exchange_offer",
+        "state": "available",
+    }
+    assert "offer_id" not in detail.text
+    removed = await client.post(
+        f"/api/v1/moderation/direct-message-reports/{report_id}/resolve",
+        headers=moderator_headers,
+        json={"outcome": "message_removed"},
+    )
+    assert removed.status_code == 200
+    async with database.sessions() as session:
+        message = await session.get(DirectMessage, UUID(message_id))
+        assert message is not None
+        assert message.body is None
+        assert message.context_kind is None
+        assert message.exchange_offer_id is None
+
+    await _logout(client, moderator_headers)
+    await _login(client, email="i1-report-owner@example.com")
+    history = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert history.json()["messages"][0]["context"] is None
+    assert history.json()["messages"][0]["state"] == "removed"
+
+    async with database.sessions.begin() as session:
+        report = await session.get(DirectMessageReport, UUID(report_id))
+        assert report is not None
+        assert report.evidence_purge_after is not None
+        purge_now = report.evidence_purge_after + timedelta(seconds=1)
+        assert (
+            await purge_due_direct_message_report_evidence(
+                session,
+                batch_size=10,
+                now=purge_now,
+            )
+            == 1
+        )
+        assert report.evidence_context_kind is None
+        assert report.evidence_context_state is None
+
+    async with database.sessions.begin() as session:
+        message = await session.get(DirectMessage, UUID(message_id))
+        assert message is not None
+        message.context_kind = "unsupported"
+        with pytest.raises(IntegrityError):
+            await session.flush()
 
 
 @pytest.mark.integration
@@ -515,6 +894,7 @@ async def test_report_state_moderation_tombstone_and_evidence_purge(
         "body": None,
         "label_code": "MESSAGE_REMOVED",
         "created_at": history.json()["messages"][0]["created_at"],
+        "context": None,
     }
     inbox = await client.get("/api/v1/direct-conversations")
     assert inbox.json()["conversations"][0]["latest_message"]["body"] is None

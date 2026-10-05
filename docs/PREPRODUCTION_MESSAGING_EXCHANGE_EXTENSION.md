@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4 and X1 through X3b closed; I1 next
+**Status:** owner-approved; M1 through M4, X1 through X3b, and I1 closed; C1 next
 
 ## 1. Purpose and authority
 
@@ -259,7 +259,10 @@ Implementation must stop at every package boundary and reconcile the current cod
    discovery across Item, Catalogue, PublicProfile, and PublicItem. The generic M4 Message action
    remains unchanged; contextual Exchange contact belongs to I1. See
    [`PREPRODUCTION_X3B_EXCHANGE_FRONTEND.md`](PREPRODUCTION_X3B_EXCHANGE_FRONTEND.md).
-10. **I1 — Context integration:** optional immutable typed context with fail-closed projection.
+10. **I1 — Context integration (CLOSED 2026-10-06):** optional immutable typed Message context,
+    X1-authorized new sends, X2-safe current projection, bounded moderation evidence, and
+    contextual Exchange compose/rendering. See
+    [`PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md`](PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md).
 11. **C1 — Data/privacy closure:** erasure, evidence expiry, export/deletion impact, cross-user and
     privacy-withdrawal verification.
 12. **C2 — Activation/P7 delta:** OFF/ON smoke, security/backup/restore/deploy/runbook delta,

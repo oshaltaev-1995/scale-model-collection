@@ -1,0 +1,146 @@
+:host {
+  display: contents;
+}
+
+.exchange-compose-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(7 42 34 / 54%);
+}
+
+.exchange-compose {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 36rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  box-shadow: var(--smc-shadow-raised);
+}
+
+.exchange-compose > header,
+.compose-actions,
+.recipient {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.exchange-compose > header,
+.compose-actions {
+  justify-content: space-between;
+}
+
+.exchange-compose h2,
+.exchange-compose h3,
+.exchange-compose p {
+  margin: 0;
+}
+
+.recipient {
+  flex-wrap: wrap;
+  color: var(--smc-muted);
+}
+
+.context-preview {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid var(--smc-border);
+  border-left: 0.25rem solid var(--ov-rust-600);
+  border-radius: var(--ov-radius-sm);
+  background: var(--smc-surface-subtle);
+}
+
+.context-preview img,
+.context-placeholder {
+  width: 5rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.3rem;
+  object-fit: cover;
+}
+
+.context-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--smc-surface);
+  color: var(--ov-forest-800);
+  font-size: 1.5rem;
+}
+
+.context-preview div {
+  min-width: 0;
+}
+
+.context-preview h3,
+.context-preview p {
+  overflow-wrap: anywhere;
+}
+
+.context-preview p:not(.context-label) {
+  color: var(--smc-muted);
+  font-size: 0.82rem;
+}
+
+.context-label {
+  color: var(--ov-forest-800);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.exchange-compose form,
+.exchange-compose form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.exchange-compose textarea {
+  width: 100%;
+}
+
+.character-count {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.compose-error {
+  padding: 0.7rem;
+  border-radius: var(--ov-radius-sm);
+  background: var(--ov-error-surface);
+  color: var(--ov-error);
+}
+
+.compose-actions {
+  margin-top: 0.5rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 25rem) {
+  .exchange-compose-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .exchange-compose {
+    width: 100%;
+    max-height: calc(100dvh - 0.5rem);
+    border-radius: var(--ov-radius-md) var(--ov-radius-md) 0 0;
+  }
+
+  .context-preview {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+
+  .context-preview img,
+  .context-placeholder {
+    width: 4rem;
+  }
+}

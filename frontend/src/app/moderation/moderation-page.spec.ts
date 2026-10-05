@@ -184,6 +184,7 @@ describe('ModerationPage', () => {
       evidence_message_created_at: '2026-10-05T09:59:00Z',
       evidence_conversation_created_at: '2026-10-04T09:00:00Z',
       sender_identity: { handle: 'sender', display_name: 'Sender Name' },
+      evidence_context: { kind: 'exchange_offer' as const, state: 'available' as const },
       resolution: null,
       evidence_purge_after: null,
       evidence_purged_at: null,
@@ -220,6 +221,7 @@ describe('ModerationPage', () => {
     fixture.detectChanges();
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('One reported private message');
+    expect(text).toContain('had available Exchange context');
     expect(text).toContain('The rest of the private conversation is not available here');
     expect(text).not.toContain('neighbouring private message');
 

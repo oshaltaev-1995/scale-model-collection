@@ -1100,6 +1100,13 @@ monolith, adding an orchestrator, or claiming a production host exists. See
 
 ## 18.43 Pre-production messaging and exchange extension
 
+I1 connects these modules through a typed Message-level reference rather than a Conversation or
+transaction aggregate. New sends first resolve M1 idempotency, then validate an actually new
+context through the canonical X1 policy and participant/Offer-owner match. History resolution
+collects unique references and performs one set-wise eligibility query before reusing the X2 public
+projector; unavailable rows become detail-free markers. See
+[`PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md`](PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md).
+
 The approved extension remains inside the FastAPI modular monolith, Angular application, and
 PostgreSQL. Messaging uses a fixed canonical two-slot `DirectConversation`, immutable plaintext
 `DirectMessage` rows, conversation-local sequences, monotonic per-slot read boundaries, and

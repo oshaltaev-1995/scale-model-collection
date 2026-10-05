@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { ExchangeService } from '../core/exchange.service';
+import { PublicProfileService } from '../core/public-profile.service';
 import { CatalogueDetailPage } from './catalogue-detail-page';
 
 const record: CatalogueItemReference = {
@@ -99,6 +100,13 @@ describe('CatalogueDetailPage', () => {
             publicErrorMessage: () => 'Exchange unavailable',
           },
         },
+        {
+          provide: PublicProfileService,
+          useValue: {
+            getOwn: () =>
+              of({ status: 'active', handle: 'viewer', display_name: 'Viewer', updated_at: '' }),
+          },
+        },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CatalogueDetailPage);
@@ -143,6 +151,7 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).toContain('2available for exchange');
     expect(root.querySelector('a[href="/u/collector-one"]')).not.toBeNull();
     expect(root.querySelector('a[href="/u/collector-one/items/item-a"]')).not.toBeNull();
+    expect(root.textContent).toContain('Propose exchange');
     const exchangeSection = root.querySelector('.exchange-section') as HTMLElement;
     expect(exchangeSection.textContent?.toLowerCase()).not.toContain('seller');
     expect(exchangeSection.textContent?.toLowerCase()).not.toContain('listing');

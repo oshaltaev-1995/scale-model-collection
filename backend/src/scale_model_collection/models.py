@@ -611,6 +611,15 @@ class DirectMessage(Base):
             "(moderation_removed_at IS NOT NULL AND body IS NULL))",
             name="ck_direct_messages_body_shape",
         ),
+        CheckConstraint(
+            "((context_kind IS NULL AND exchange_offer_id IS NULL) OR "
+            "context_kind = 'exchange_offer')",
+            name="ck_direct_messages_context_shape",
+        ),
+        CheckConstraint(
+            "moderation_removed_at IS NULL OR (context_kind IS NULL AND exchange_offer_id IS NULL)",
+            name="ck_direct_messages_removed_context",
+        ),
         UniqueConstraint(
             "conversation_id",
             "sequence_no",
@@ -622,6 +631,7 @@ class DirectMessage(Base):
             "client_message_id",
             name="uq_direct_messages_sender_client_id",
         ),
+        Index("ix_direct_messages_exchange_offer", "exchange_offer_id"),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -642,6 +652,15 @@ class DirectMessage(Base):
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
     moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    context_kind: Mapped[str | None] = mapped_column(String(32))
+    exchange_offer_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_item_exchange_offers.id",
+            name="fk_direct_messages_exchange_offer",
+            ondelete="SET NULL",
+        ),
+    )
 
 
 class DirectMessageReport(Base):
@@ -679,6 +698,17 @@ class DirectMessageReport(Base):
             "AND evidence_sender_handle IS NULL "
             "AND evidence_sender_display_name IS NULL AND reporter_details IS NULL))",
             name="ck_direct_message_reports_evidence_shape",
+        ),
+        CheckConstraint(
+            "((evidence_context_kind IS NULL AND evidence_context_state IS NULL) OR "
+            "(evidence_context_kind = 'exchange_offer' AND "
+            "evidence_context_state IN ('available', 'unavailable')))",
+            name="ck_direct_message_reports_context_shape",
+        ),
+        CheckConstraint(
+            "evidence_purged_at IS NULL OR "
+            "(evidence_context_kind IS NULL AND evidence_context_state IS NULL)",
+            name="ck_direct_message_reports_purged_context",
         ),
         CheckConstraint(
             "evidence_purged_at IS NULL OR evidence_purge_after IS NOT NULL",
@@ -754,6 +784,8 @@ class DirectMessageReport(Base):
     )
     evidence_sender_handle: Mapped[str | None] = mapped_column(String(32))
     evidence_sender_display_name: Mapped[str | None] = mapped_column(String(80))
+    evidence_context_kind: Mapped[str | None] = mapped_column(String(32))
+    evidence_context_state: Mapped[str | None] = mapped_column(String(16))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )

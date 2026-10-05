@@ -1130,8 +1130,18 @@ X1 derives offer ownership exclusively from the authenticated session plus the c
 `CollectionItem(id, owner_user_id)` identity; no client owner identifier exists. Foreign/missing
 Items collapse to the same owner-resource 404, PUT never publishes or repairs prerequisites, and
 the canonical policy deliberately ignores parent Collection privacy, Follow, ShareLink, UserBlock,
-and messaging state. No anonymous/public Exchange route exists before X2. See
+and messaging state. See
 [`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
+
+X2 exposes only contextual public reads. Catalogue listings retain Catalogue authentication;
+PublicProfile listings and public-Item offer reads are anonymous but require the same live public
+identity and every X1 eligibility gate. Their allowlisted DTO contains only opaque Offer/time,
+public handle/display name, minimal physical Item identity/condition, canonical Catalogue identity
+and approved Catalogue primary image. All unavailable Item/Offer/profile/account causes collapse to
+one neutral public 404 without owner reason codes. Eligible-only totals, current-state evaluation,
+private-parent omission and the absence of personal Media prevent hidden inventory disclosure.
+Offer UUID remains a reference, never authorization. See
+[`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).
 
 ## 18. Release Gates
 

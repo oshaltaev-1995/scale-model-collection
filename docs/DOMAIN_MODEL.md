@@ -1374,8 +1374,8 @@ the `DirectConversation` / `DirectMessage` persistence and internal operations. 
 messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse
 controls. M3 implements the participant-scoped HTTP and current-profile authorization boundary;
 M4 implements the messaging UI; X1 implements ExchangeOffer persistence, owner control, and the
-effective-eligibility policy. Public Exchange projection, context, and Exchange UI remain later
-packages:
+effective-eligibility policy; X2 implements contextual public Exchange projection. Message context
+and Exchange UI remain later packages:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;
@@ -1421,3 +1421,6 @@ rate-reservation contracts are recorded in
 The implemented X1 composite ownership FK, durable stored-intent lifecycle, owner-only API,
 Catalogue merge-safe behavior and canonical owner reason vocabulary are recorded in
 [`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
+The implemented X2 public Offer DTO, current-state contextual endpoints, eligible-only counts,
+approved Catalogue-image boundary, keyset pagination and measured query shape are recorded in
+[`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).

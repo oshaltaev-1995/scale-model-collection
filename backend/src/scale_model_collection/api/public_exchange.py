@@ -1,0 +1,260 @@
+"""Allowlisted contextual public projections of eligible ExchangeOffers."""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import json
+from datetime import datetime
+from typing import Annotated, cast
+from uuid import UUID
+
+from fastapi import APIRouter, Path, Query, Request, status
+from pydantic import BaseModel
+from sqlalchemy import select
+
+from scale_model_collection.api.catalogue import (
+    CataloguePrimaryImageResponse,
+    Storage,
+    primary_image_projections,
+)
+from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.catalogue_merges import resolve_catalogue_item
+from scale_model_collection.config import Settings
+from scale_model_collection.models import PublicProfile, User
+from scale_model_collection.privacy import public_identity_available
+from scale_model_collection.public_exchange import (
+    EligibleExchangeOffer,
+    get_eligible_exchange_offer,
+    list_eligible_exchange_offers,
+)
+from scale_model_collection.public_profiles import (
+    PUBLIC_PROFILE_HANDLE_MAX_LENGTH,
+    PublicProfileValidationError,
+    normalize_public_handle,
+)
+
+catalogue_router = APIRouter(prefix="/api/v1/catalogue", tags=["public-exchange"])
+public_router = APIRouter(prefix="/api/v1/public-profiles", tags=["public-exchange"])
+
+
+class PublicExchangeCollector(BaseModel):
+    handle: str
+    display_name: str
+
+
+class PublicExchangeCatalogue(BaseModel):
+    id: UUID
+    name: str
+    manufacturer: str
+    brand: str | None
+    series: str | None
+    scale: str | None
+    primary_image: CataloguePrimaryImageResponse | None
+
+
+class PublicExchangeItem(BaseModel):
+    public_id: UUID
+    name: str
+    condition: str | None
+    catalogue: PublicExchangeCatalogue
+
+
+class PublicExchangeOfferSummary(BaseModel):
+    offer_id: UUID
+    offered_at: datetime
+    collector: PublicExchangeCollector
+    item: PublicExchangeItem
+
+
+class PublicExchangeOfferPage(BaseModel):
+    items: list[PublicExchangeOfferSummary]
+    total: int
+    next_cursor: str | None
+
+
+class InvalidExchangeCursorError(ValueError):
+    """The cursor is not a timestamp/UUID ExchangeOffer key."""
+
+
+def _encode_cursor(row: EligibleExchangeOffer) -> str:
+    payload = json.dumps(
+        [row.offer.created_at.isoformat(), str(row.offer.id)], separators=(",", ":")
+    ).encode()
+    return base64.urlsafe_b64encode(payload).decode().rstrip("=")
+
+
+def _decode_cursor(value: str | None) -> tuple[datetime | None, UUID | None]:
+    if value is None:
+        return None, None
+    try:
+        padding = "=" * (-len(value) % 4)
+        decoded = base64.b64decode(value + padding, altchars=b"-_", validate=True)
+        payload = json.loads(decoded)
+        if not isinstance(payload, list) or len(payload) != 2:
+            raise InvalidExchangeCursorError
+        created_at = datetime.fromisoformat(payload[0])
+        offer_id = UUID(payload[1])
+        if created_at.tzinfo is None:
+            raise InvalidExchangeCursorError
+        return created_at, offer_id
+    except (ValueError, TypeError, json.JSONDecodeError, binascii.Error) as error:
+        raise InvalidExchangeCursorError from error
+
+
+def _not_found() -> Exception:
+    return auth_error("PUBLIC_RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+
+
+async def _public_identity(session: DBSession, handle: str) -> tuple[PublicProfile, User]:
+    try:
+        _, normalized_handle = normalize_public_handle(handle)
+    except PublicProfileValidationError as error:
+        raise _not_found() from error
+    row = (
+        await session.execute(
+            select(PublicProfile, User)
+            .join(User, User.id == PublicProfile.owner_user_id)
+            .where(PublicProfile.normalized_handle == normalized_handle)
+        )
+    ).one_or_none()
+    if row is None or not public_identity_available(row[1], row[0]):
+        raise _not_found()
+    return row[0], row[1]
+
+
+def _parsed_item_id(value: str) -> UUID:
+    try:
+        return UUID(value)
+    except ValueError as error:
+        raise _not_found() from error
+
+
+async def _project(
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+    rows: list[EligibleExchangeOffer],
+) -> list[PublicExchangeOfferSummary]:
+    catalogue_rows = {row.catalogue_item.id: (row.catalogue_item, row.manufacturer) for row in rows}
+    images = await primary_image_projections(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        list(catalogue_rows.values()),
+    )
+    return [
+        PublicExchangeOfferSummary(
+            offer_id=row.offer.id,
+            offered_at=row.offer.created_at,
+            collector=PublicExchangeCollector(
+                handle=row.profile.handle,
+                display_name=row.profile.display_name,
+            ),
+            item=PublicExchangeItem(
+                public_id=row.item.id,
+                name=row.item.name,
+                condition=row.item.condition,
+                catalogue=PublicExchangeCatalogue(
+                    id=row.catalogue_item.id,
+                    name=row.catalogue_item.name,
+                    manufacturer=row.manufacturer.name,
+                    brand=row.brand.name if row.brand else None,
+                    series=row.series.name if row.series else None,
+                    scale=row.scale.display_name if row.scale else None,
+                    primary_image=images.get(row.catalogue_item.id),
+                ),
+            ),
+        )
+        for row in rows
+    ]
+
+
+def _cursor_or_error(value: str | None) -> tuple[datetime | None, UUID | None]:
+    try:
+        return _decode_cursor(value)
+    except InvalidExchangeCursorError as error:
+        raise auth_error(
+            "EXCHANGE_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from error
+
+
+@catalogue_router.get(
+    "/items/{catalogue_item_id}/exchange-offers",
+    response_model=PublicExchangeOfferPage,
+)
+async def get_catalogue_exchange_offers(
+    catalogue_item_id: UUID,
+    request: Request,
+    _auth: CurrentAuth,
+    session: DBSession,
+    storage: Storage,
+    cursor: Annotated[str | None, Query(max_length=512)] = None,
+    limit: Annotated[int, Query(ge=1, le=48)] = 12,
+) -> PublicExchangeOfferPage:
+    resolved = await resolve_catalogue_item(session, catalogue_item_id)
+    if resolved is None:
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    catalogue_item, _path = resolved
+    before_created_at, before_id = _cursor_or_error(cursor)
+    page = await list_eligible_exchange_offers(
+        session,
+        limit=limit,
+        catalogue_item_id=catalogue_item.id,
+        before_created_at=before_created_at,
+        before_id=before_id,
+    )
+    rows = list(page.offers)
+    return PublicExchangeOfferPage(
+        items=await _project(request, session, storage, rows),
+        total=page.total,
+        next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
+    )
+
+
+@public_router.get("/{handle}/exchange-offers", response_model=PublicExchangeOfferPage)
+async def get_profile_exchange_offers(
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+    handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
+    cursor: Annotated[str | None, Query(max_length=512)] = None,
+    limit: Annotated[int, Query(ge=1, le=48)] = 12,
+) -> PublicExchangeOfferPage:
+    _profile, owner = await _public_identity(session, handle)
+    before_created_at, before_id = _cursor_or_error(cursor)
+    page = await list_eligible_exchange_offers(
+        session,
+        limit=limit,
+        owner_user_id=owner.id,
+        before_created_at=before_created_at,
+        before_id=before_id,
+    )
+    rows = list(page.offers)
+    return PublicExchangeOfferPage(
+        items=await _project(request, session, storage, rows),
+        total=page.total,
+        next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
+    )
+
+
+@public_router.get(
+    "/{handle}/items/{public_item_id}/exchange-offer",
+    response_model=PublicExchangeOfferSummary,
+)
+async def get_public_item_exchange_offer(
+    request: Request,
+    session: DBSession,
+    storage: Storage,
+    handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
+    public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
+) -> PublicExchangeOfferSummary:
+    _profile, owner = await _public_identity(session, handle)
+    row = await get_eligible_exchange_offer(
+        session,
+        owner_user_id=owner.id,
+        collection_item_id=_parsed_item_id(public_item_id),
+    )
+    if row is None:
+        raise _not_found()
+    return (await _project(request, session, storage, [row]))[0]

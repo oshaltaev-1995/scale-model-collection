@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
+from sqlalchemy.sql.elements import ColumnElement
+
 from scale_model_collection.models import (
     CatalogueItem,
     CollectionItem,
@@ -34,6 +36,26 @@ class ExchangeOfferDecision:
     stored: bool
     effectively_public: bool
     reason: ExchangeOfferReason
+
+
+def public_exchange_offer_predicates() -> tuple[ColumnElement[bool], ...]:
+    """Return the SQL form of the authoritative current-public gates.
+
+    Public readers use these predicates for set-wise narrowing and still call
+    :func:`exchange_offer_eligibility` before projecting any row.
+    """
+
+    return (
+        CollectionItem.deleted_at.is_(None),
+        CollectionItem.archived_at.is_(None),
+        CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+        CollectionItem.visibility == ResourceVisibility.PUBLIC,
+        CollectionItem.catalogue_item_id.is_not(None),
+        CatalogueItem.merged_into_id.is_(None),
+        User.status == UserStatus.ACTIVE,
+        User.deleted_at.is_(None),
+        PublicProfile.status == PublicProfileStatus.ACTIVE,
+    )
 
 
 def exchange_offer_eligibility(

@@ -1120,9 +1120,17 @@ is no longer eligible. It is navigation context, never transaction state.
 X1 implements this row with a composite owner/physical-Item foreign key and cascade, a unique
 physical-Item constraint, a focused current-state eligibility policy, and authenticated owner-only
 GET/PUT/DELETE routes. Stored intent may exist while private, unlinked, profile-ineligible, or
-temporarily non-owned; only active/non-deleted/non-archived `owned` Items accept a new row. Public
-discovery remains X2. See
+temporarily non-owned; only active/non-deleted/non-archived `owned` Items accept a new row. See
 [`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
+
+X2 adds one set-wise public Exchange loader and allowlisted projector reused by an authenticated
+CatalogueItem list and anonymous PublicProfile list/PublicItem detail. SQL candidate narrowing uses
+the X1-owned predicate helper and every row is rechecked by the X1 evaluator. Pages use bounded
+timestamp/UUID keysets and eligible-only totals. Approved Catalogue media is loaded through the
+existing batched projector; personal Item media and private parent Collection data are never
+queried. Measured 4,000-row PostgreSQL plans use the existing Catalogue-link, X1 owner/order and
+unique Item indexes, so no migration, cache or denormalized Catalogue key was added. See
+[`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).
 
 One typed capability equivalent to `SMC_MESSAGING_EXCHANGE_ENABLED=false` gates backend routes and
 all Angular entry points fail closed. Additive migrations may ship OFF; activation later requires

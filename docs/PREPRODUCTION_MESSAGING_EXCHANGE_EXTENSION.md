@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4 and X1 closed; X2 and later packages not started
+**Status:** owner-approved; M1 through M4, X1 and X2 closed; X3a and later packages not started
 
 ## 1. Purpose and authority
 
@@ -248,7 +248,9 @@ Implementation must stop at every package boundary and reconcile the current cod
 6. **X1 — ExchangeOffer domain (CLOSED 2026-10-05):** owner intent row, owner-only control API,
    and authoritative eligibility policy. See
    [`PREPRODUCTION_X1_EXCHANGE_DOMAIN.md`](PREPRODUCTION_X1_EXCHANGE_DOMAIN.md).
-7. **X2 — Public projections:** privacy-safe eligible-offer browse/read DTOs.
+7. **X2 — Public projections (CLOSED 2026-10-05):** contextual, privacy-safe eligible-offer
+   browse/read DTOs with current-state counts and approved Catalogue imagery. See
+   [`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).
 8. **X3a — Minimal collector Catalogue browse/detail:** implement only if reconciliation still
    proves it necessary; existing backend reads must not be rebuilt to satisfy numbering.
 9. **X3b — Exchange UI:** owner offer controls, public discovery, and contact CTA.

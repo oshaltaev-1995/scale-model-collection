@@ -53,6 +53,12 @@ from scale_model_collection.api.privacy import router as privacy_router
 from scale_model_collection.api.public_collection_views import (
     router as public_collection_views_router,
 )
+from scale_model_collection.api.public_exchange import (
+    catalogue_router as public_exchange_catalogue_router,
+)
+from scale_model_collection.api.public_exchange import (
+    public_router as public_exchange_public_router,
+)
 from scale_model_collection.api.public_profiles import owner_router as public_profile_owner_router
 from scale_model_collection.api.public_profiles import public_router as public_profile_public_router
 from scale_model_collection.api.reactions import router as reactions_router
@@ -155,6 +161,8 @@ def create_app(
     app.include_router(dm_report_state_router)
     app.include_router(dm_moderation_router)
     app.include_router(exchange_offers_router)
+    app.include_router(public_exchange_catalogue_router)
+    app.include_router(public_exchange_public_router)
     app.include_router(follows_router)
     app.include_router(feed_router)
     app.include_router(history_router)

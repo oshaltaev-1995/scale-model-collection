@@ -1,0 +1,702 @@
+"""M3 participant-scoped direct-messaging HTTP and security coverage."""
+
+import asyncio
+from datetime import timedelta
+from uuid import UUID, uuid4
+
+import pytest
+from httpx import AsyncClient
+from sqlalchemy import func, select
+from tests.integration.test_collections_items import _register_verify_login
+from tests.integration.test_feed import _logout
+from tests.integration.test_saved_content import _login
+
+from scale_model_collection.config import Settings
+from scale_model_collection.database import Database
+from scale_model_collection.direct_message_reports import (
+    purge_due_direct_message_report_evidence,
+)
+from scale_model_collection.models import (
+    CommunityAbuseEvent,
+    CommunityAbuseEventType,
+    DirectConversation,
+    DirectMessage,
+    DirectMessageReport,
+    PublicProfile,
+    PublicProfileStatus,
+    User,
+)
+from scale_model_collection.security import utcnow
+
+pytest_plugins = "tests.integration.test_public_collection_views"
+
+
+async def _register_profile(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    *,
+    email: str,
+    handle: str,
+    moderator: bool = False,
+) -> tuple[dict[str, str], UUID]:
+    headers = await _register_verify_login(client, database, settings, email=email)
+    response = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "handle": handle,
+            "display_name": f"Display {handle}",
+            "bio": "PRIVATE BIO",
+            "location": "PRIVATE LOCATION",
+            "interests": ["PRIVATE INTEREST"],
+            "links": [{"label": "PRIVATE LINK", "url": "https://example.test/private"}],
+        },
+    )
+    assert response.status_code == 201, response.text
+    async with database.sessions.begin() as session:
+        user = await session.scalar(select(User).where(User.email == email))
+        assert user is not None
+        user.is_community_moderator = moderator
+        return headers, user.id
+
+
+async def _two_users(
+    client: AsyncClient,
+    database: Database,
+    settings: Settings,
+    *,
+    prefix: str,
+) -> tuple[UUID, UUID, dict[str, str]]:
+    first_headers, first_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email=f"{prefix}-first@example.com",
+        handle=f"{prefix}-first",
+    )
+    await _logout(client, first_headers)
+    second_headers, second_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email=f"{prefix}-second@example.com",
+        handle=f"{prefix}-second",
+    )
+    return first_id, second_id, second_headers
+
+
+async def _start(
+    client: AsyncClient,
+    headers: dict[str, str],
+    *,
+    target_handle: str,
+    body: str,
+    client_message_id: UUID | None = None,
+):
+    return await client.post(
+        "/api/v1/direct-conversations",
+        headers=headers,
+        json={
+            "target_handle": target_handle,
+            "body": body,
+            "client_message_id": str(client_message_id or uuid4()),
+        },
+    )
+
+
+@pytest.mark.integration
+async def test_start_retry_plaintext_and_private_dto_contract(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    assert (await client.get("/api/v1/direct-conversations")).status_code == 401
+    _first_id, second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-start"
+    )
+    body = '<script>alert("x")</script>\nA & "B"\nПривет'
+    client_id = uuid4()
+    missing_csrf = await client.post(
+        "/api/v1/direct-conversations",
+        headers={"Origin": "http://testserver", "Content-Type": "application/json"},
+        json={
+            "target_handle": "dm-start-first",
+            "body": body,
+            "client_message_id": str(client_id),
+        },
+    )
+    assert missing_csrf.status_code == 403
+
+    created = await _start(
+        client,
+        second_headers,
+        target_handle="DM-START-FIRST",
+        body=body,
+        client_message_id=client_id,
+    )
+    assert created.status_code == 201, created.text
+    payload = created.json()
+    assert payload["conversation_created"] is True
+    assert payload["message_created"] is True
+    assert payload["message"]["body"] == body
+    assert payload["message"]["sender"] == "self"
+    assert payload["conversation"]["other_participant"] == {
+        "state": "available",
+        "handle": "dm-start-first",
+        "display_name": "Display dm-start-first",
+        "label_code": None,
+    }
+    forbidden = (
+        "email",
+        "owner_user_id",
+        "participant_1",
+        "participant_2",
+        "sender_slot",
+        "client_message_id",
+        "PRIVATE BIO",
+        "PRIVATE LOCATION",
+        "PRIVATE INTEREST",
+        "PRIVATE LINK",
+    )
+    assert all(value not in created.text for value in forbidden)
+
+    retry = await _start(
+        client,
+        second_headers,
+        target_handle="dm-start-first",
+        body="retry does not edit the authoritative message",
+        client_message_id=client_id,
+    )
+    assert retry.status_code == 201
+    assert retry.json()["conversation_created"] is False
+    assert retry.json()["message_created"] is False
+    assert retry.json()["message"] == payload["message"]
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 1
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 1
+        events = list(
+            await session.scalars(
+                select(CommunityAbuseEvent.event_type).where(
+                    CommunityAbuseEvent.user_id == second_id
+                )
+            )
+        )
+    assert sorted(events) == sorted(
+        [
+            CommunityAbuseEventType.DIRECT_MESSAGE_SENT.value,
+            CommunityAbuseEventType.NEW_DIRECT_CONVERSATION.value,
+        ]
+    )
+    conversation_id = payload["conversation"]["id"]
+    boundary = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=second_headers,
+        json={"body": "Ю" * 4000, "client_message_id": str(uuid4())},
+    )
+    assert boundary.status_code == 200
+    assert len(boundary.json()["body"]) == 4000
+    for invalid_body in (" \n\t ", "x" * 4001):
+        invalid = await client.post(
+            f"/api/v1/direct-conversations/{conversation_id}/messages",
+            headers=second_headers,
+            json={"body": invalid_body, "client_message_id": str(uuid4())},
+        )
+        assert invalid.status_code == 422
+        assert invalid.json()["detail"]["code"] == "MESSAGE_BODY_INVALID"
+    async with database.sessions() as session:
+        event_counts = dict(
+            (
+                await session.execute(
+                    select(
+                        CommunityAbuseEvent.event_type,
+                        func.count(),
+                    )
+                    .where(CommunityAbuseEvent.user_id == second_id)
+                    .group_by(CommunityAbuseEvent.event_type)
+                )
+            ).all()
+        )
+    assert event_counts == {
+        CommunityAbuseEventType.DIRECT_MESSAGE_SENT.value: 2,
+        CommunityAbuseEventType.NEW_DIRECT_CONVERSATION.value: 1,
+    }
+
+
+@pytest.mark.integration
+async def test_inbox_history_read_block_and_lifecycle_authorization(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-flow"
+    )
+    started = await _start(
+        client,
+        second_headers,
+        target_handle="dm-flow-first",
+        body="first incoming",
+    )
+    assert started.status_code == 201
+    conversation_id = started.json()["conversation"]["id"]
+    await _logout(client, second_headers)
+    first_headers = await _login(client, email="dm-flow-first@example.com")
+
+    inbox = await client.get("/api/v1/direct-conversations")
+    assert inbox.status_code == 200
+    assert len(inbox.json()["conversations"]) == 1
+    inbox_entry = inbox.json()["conversations"][0]
+    assert inbox_entry["unread"] is True
+    assert inbox_entry["latest_message"]["sender"] == "other"
+    assert inbox_entry["latest_message"]["body"] == "first incoming"
+    assert (await client.get("/api/v1/direct-conversations/unread-count")).json() == {
+        "unread_conversation_count": 1
+    }
+    assert (await client.get(f"/api/v1/direct-conversations/{conversation_id}")).json()[
+        "unread"
+    ] is True
+
+    history = await client.get(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        params={"limit": 1},
+    )
+    assert history.status_code == 200
+    assert history.json()["messages"][0]["sequence"] == 1
+    assert history.json()["messages"][0]["sender"] == "other"
+    too_far = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/read",
+        headers=first_headers,
+        json={"through_sequence": 2},
+    )
+    assert too_far.status_code == 422
+    read = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/read",
+        headers=first_headers,
+        json={"through_sequence": 1},
+    )
+    assert read.status_code == 200
+    assert read.json() == {
+        "last_read_sequence": 1,
+        "last_incoming_sequence": 1,
+        "unread": False,
+    }
+    repeated = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/read",
+        headers=first_headers,
+        json={"through_sequence": 0},
+    )
+    assert repeated.json()["last_read_sequence"] == 1
+
+    blocked = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=first_headers,
+        json={},
+    )
+    assert blocked.json() == {"viewer_blocked_other": True, "send_available": False}
+    duplicate_block = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=first_headers,
+        json={},
+    )
+    assert duplicate_block.json() == blocked.json()
+    assert (
+        await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    ).status_code == 200
+    rejected_send = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=first_headers,
+        json={"body": "blocked", "client_message_id": str(uuid4())},
+    )
+    assert rejected_send.status_code == 409
+    assert rejected_send.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+    unblocked = await client.delete(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=first_headers,
+    )
+    assert unblocked.json() == {"viewer_blocked_other": False, "send_available": True}
+
+    await _logout(client, first_headers)
+    second_headers = await _login(client, email="dm-flow-second@example.com")
+    opposite = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=second_headers,
+        json={},
+    )
+    assert opposite.json()["viewer_blocked_other"] is True
+    await _logout(client, second_headers)
+    first_headers = await _login(client, email="dm-flow-first@example.com")
+    own_delete_only = await client.delete(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=first_headers,
+    )
+    assert own_delete_only.json() == {
+        "viewer_blocked_other": False,
+        "send_available": False,
+    }
+
+    async with database.sessions.begin() as session:
+        profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.owner_user_id == second_id)
+        )
+        assert profile is not None
+        profile.status = PublicProfileStatus.INACTIVE
+    detail = await client.get(f"/api/v1/direct-conversations/{conversation_id}")
+    assert detail.status_code == 200
+    assert detail.json()["send_available"] is False
+    assert detail.json()["other_participant"] == {
+        "state": "inactive",
+        "handle": None,
+        "display_name": None,
+        "label_code": "COLLECTOR_UNAVAILABLE",
+    }
+    unavailable_send = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=first_headers,
+        json={"body": "profile inactive", "client_message_id": str(uuid4())},
+    )
+    assert unavailable_send.status_code == 409
+
+
+@pytest.mark.integration
+async def test_cross_user_ids_are_non_authorizing_and_start_failures_are_neutral(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, _second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-idor"
+    )
+    started = await _start(
+        client,
+        second_headers,
+        target_handle="dm-idor-first",
+        body="private",
+    )
+    conversation_id = started.json()["conversation"]["id"]
+    message_id = started.json()["message"]["id"]
+    await _logout(client, second_headers)
+    stranger_headers, _stranger_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-idor-stranger@example.com",
+        handle="dm-idor-stranger",
+    )
+    for path in (
+        f"/api/v1/direct-conversations/{conversation_id}",
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        f"/api/v1/direct-conversations/{uuid4()}",
+    ):
+        response = await client.get(path)
+        assert response.status_code == 404
+        assert response.json()["detail"]["code"] == "CONVERSATION_NOT_FOUND"
+    stranger_send = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=stranger_headers,
+        json={"body": "intrusion", "client_message_id": str(uuid4())},
+    )
+    assert stranger_send.status_code == 404
+    stranger_report = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=stranger_headers,
+        json={"reason": "spam"},
+    )
+    assert stranger_report.status_code == 404
+    assert stranger_report.json()["detail"]["code"] == "MESSAGE_NOT_FOUND"
+    for target in ("missing-target", "dm-idor-stranger", "bad handle !!!"):
+        response = await _start(
+            client,
+            stranger_headers,
+            target_handle=target,
+            body="neutral failure",
+        )
+        assert response.status_code == 409
+        assert response.json()["detail"]["code"] == "MESSAGING_UNAVAILABLE"
+
+
+@pytest.mark.integration
+async def test_report_state_moderation_tombstone_and_evidence_purge(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, _second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-report"
+    )
+    evidence = "Exact <b>private</b> evidence & details"
+    started = await _start(
+        client,
+        second_headers,
+        target_handle="dm-report-first",
+        body=evidence,
+    )
+    conversation_id = started.json()["conversation"]["id"]
+    message_id = started.json()["message"]["id"]
+    own_report = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=second_headers,
+        json={"reason": "spam"},
+    )
+    assert own_report.status_code == 404
+    await _logout(client, second_headers)
+    first_headers = await _login(client, email="dm-report-first@example.com")
+    created = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=first_headers,
+        json={"reason": "harassment_or_abuse", "details": "Private reporter details"},
+    )
+    assert created.status_code == 201
+    assert created.json()["created"] is True
+    duplicate = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=first_headers,
+        json={"reason": "other", "details": "ignored duplicate"},
+    )
+    assert duplicate.status_code == 201
+    assert duplicate.json()["created"] is False
+    state = await client.get(
+        "/api/v1/direct-message-reports/state",
+        params=[("message_ids", message_id), ("message_ids", str(uuid4()))],
+    )
+    assert state.json() == {"reported_message_ids": [message_id]}
+    async with database.sessions() as session:
+        report = await session.scalar(select(DirectMessageReport))
+        assert report is not None
+        report_id = str(report.id)
+        report_event_count = await session.scalar(
+            select(func.count())
+            .select_from(CommunityAbuseEvent)
+            .where(
+                CommunityAbuseEvent.event_type
+                == CommunityAbuseEventType.DIRECT_MESSAGE_REPORT_CREATED.value
+            )
+        )
+    assert report_event_count == 1
+    assert (await client.get("/api/v1/moderation/direct-message-reports")).status_code == 403
+
+    await _logout(client, first_headers)
+    moderator_headers, _moderator_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-report-moderator@example.com",
+        handle="dm-report-moderator",
+        moderator=True,
+    )
+    queue = await client.get("/api/v1/moderation/direct-message-reports")
+    assert queue.status_code == 200
+    assert queue.json()["total"] == 1
+    assert evidence not in queue.text
+    assert "Private reporter details" not in queue.text
+    detail = await client.get(f"/api/v1/moderation/direct-message-reports/{report_id}")
+    assert detail.status_code == 200
+    assert detail.json()["evidence_message_body"] == evidence
+    assert detail.json()["details"] == "Private reporter details"
+    assert "email" not in detail.text
+    resolved = await client.post(
+        f"/api/v1/moderation/direct-message-reports/{report_id}/resolve",
+        headers=moderator_headers,
+        json={"outcome": "message_removed", "note": "Private moderator note"},
+    )
+    assert resolved.status_code == 200
+    conflict = await client.post(
+        f"/api/v1/moderation/direct-message-reports/{report_id}/resolve",
+        headers=moderator_headers,
+        json={"outcome": "no_action"},
+    )
+    assert conflict.status_code == 409
+    assert conflict.json()["detail"]["code"] == "MODERATION_CONFLICT"
+
+    await _logout(client, moderator_headers)
+    first_headers = await _login(client, email="dm-report-first@example.com")
+    history = await client.get(f"/api/v1/direct-conversations/{conversation_id}/messages")
+    assert history.json()["messages"][0] == {
+        "id": message_id,
+        "sequence": 1,
+        "sender": "other",
+        "state": "removed",
+        "body": None,
+        "label_code": "MESSAGE_REMOVED",
+        "created_at": history.json()["messages"][0]["created_at"],
+    }
+    inbox = await client.get("/api/v1/direct-conversations")
+    assert inbox.json()["conversations"][0]["latest_message"]["body"] is None
+    assert inbox.json()["conversations"][0]["latest_message"]["label_code"] == "MESSAGE_REMOVED"
+    assert evidence not in inbox.text
+
+    async with database.sessions.begin() as session:
+        report = await session.scalar(
+            select(DirectMessageReport).where(DirectMessageReport.id == UUID(report_id))
+        )
+        assert report is not None and report.evidence_purge_after is not None
+        purged = await purge_due_direct_message_report_evidence(
+            session,
+            batch_size=10,
+            now=report.evidence_purge_after + timedelta(seconds=1),
+        )
+        assert purged == 1
+    await _logout(client, first_headers)
+    moderator_headers = await _login(client, email="dm-report-moderator@example.com")
+    purged_detail = await client.get(
+        f"/api/v1/moderation/direct-message-reports/{report_id}",
+        headers=moderator_headers,
+    )
+    assert purged_detail.json()["evidence_state"] == "purged"
+    assert purged_detail.json()["evidence_message_body"] is None
+    assert purged_detail.json()["details"] is None
+    assert purged_detail.json()["resolution"]["note"] is None
+
+
+@pytest.mark.integration
+async def test_rate_limit_rolls_back_new_conversation_and_all_requested_capacity(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-rate"
+    )
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        session.add_all(
+            [
+                CommunityAbuseEvent(
+                    id=uuid4(),
+                    user_id=second_id,
+                    event_type=CommunityAbuseEventType.NEW_DIRECT_CONVERSATION.value,
+                    created_at=now - timedelta(seconds=index),
+                )
+                for index in range(5)
+            ]
+        )
+    response = await _start(
+        client,
+        second_headers,
+        target_handle="dm-rate-first",
+        body="must roll back",
+    )
+    assert response.status_code == 429
+    assert response.json()["detail"]["code"] == "RATE_LIMITED"
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 0
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 0
+        send_events = await session.scalar(
+            select(func.count())
+            .select_from(CommunityAbuseEvent)
+            .where(
+                CommunityAbuseEvent.user_id == second_id,
+                CommunityAbuseEvent.event_type == CommunityAbuseEventType.DIRECT_MESSAGE_SENT.value,
+            )
+        )
+        assert send_events == 0
+
+
+@pytest.mark.integration
+async def test_simultaneous_start_preserves_one_conversation(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    _first_id, _second_id, second_headers = await _two_users(
+        client, database, settings, prefix="dm-race"
+    )
+    first, second = await asyncio.gather(
+        _start(
+            client,
+            second_headers,
+            target_handle="dm-race-first",
+            body="race one",
+        ),
+        _start(
+            client,
+            second_headers,
+            target_handle="dm-race-first",
+            body="race two",
+        ),
+    )
+    assert first.status_code == second.status_code == 201
+    assert first.json()["conversation"]["id"] == second.json()["conversation"]["id"]
+    assert sorted(
+        [first.json()["conversation_created"], second.json()["conversation_created"]]
+    ) == [False, True]
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(DirectConversation)) == 1
+        assert await session.scalar(select(func.count()).select_from(DirectMessage)) == 2
+
+
+@pytest.mark.integration
+async def test_inbox_and_history_keyset_pagination_are_deterministic(
+    public_views_context: tuple[AsyncClient, Database, Settings, object],
+) -> None:
+    client, database, settings, _storage = public_views_context
+    first_headers, _first_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-page-first@example.com",
+        handle="dm-page-first",
+    )
+    await _logout(client, first_headers)
+    second_headers, _second_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-page-second@example.com",
+        handle="dm-page-second",
+    )
+    first_conversation = await _start(
+        client,
+        second_headers,
+        target_handle="dm-page-first",
+        body="one",
+    )
+    conversation_id = first_conversation.json()["conversation"]["id"]
+    for body in ("two", "three"):
+        response = await client.post(
+            f"/api/v1/direct-conversations/{conversation_id}/messages",
+            headers=second_headers,
+            json={"body": body, "client_message_id": str(uuid4())},
+        )
+        assert response.status_code == 200
+    first_page = await client.get(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        params={"limit": 2},
+    )
+    assert [row["sequence"] for row in first_page.json()["messages"]] == [3, 2]
+    assert first_page.json()["next_before_sequence"] == 2
+    second_page = await client.get(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        params={"limit": 2, "before_sequence": 2},
+    )
+    assert [row["sequence"] for row in second_page.json()["messages"]] == [1]
+    assert second_page.json()["next_before_sequence"] is None
+    invalid_cursor = await client.get("/api/v1/direct-conversations", params={"cursor": "bad"})
+    assert invalid_cursor.status_code == 422
+    assert invalid_cursor.json()["detail"]["code"] == "MESSAGING_CURSOR_INVALID"
+
+    await _logout(client, second_headers)
+    third_headers, _third_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="dm-page-third@example.com",
+        handle="dm-page-third",
+    )
+    second_conversation = await _start(
+        client,
+        third_headers,
+        target_handle="dm-page-second",
+        body="newest inbox conversation",
+    )
+    assert second_conversation.status_code == 201
+    await _logout(client, third_headers)
+    await _login(client, email="dm-page-second@example.com")
+    inbox_first = await client.get("/api/v1/direct-conversations", params={"limit": 1})
+    assert inbox_first.status_code == 200
+    assert (
+        inbox_first.json()["conversations"][0]["id"]
+        == second_conversation.json()["conversation"]["id"]
+    )
+    assert inbox_first.json()["next_cursor"] is not None
+    inbox_second = await client.get(
+        "/api/v1/direct-conversations",
+        params={"limit": 1, "cursor": inbox_first.json()["next_cursor"]},
+    )
+    assert inbox_second.status_code == 200
+    assert inbox_second.json()["conversations"][0]["id"] == conversation_id
+    assert inbox_second.json()["next_cursor"] is None

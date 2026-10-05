@@ -28,6 +28,14 @@ from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.comments import comment_router
 from scale_model_collection.api.comments import item_router as comments_item_router
 from scale_model_collection.api.community_abuse import router as community_abuse_router
+from scale_model_collection.api.direct_messaging import (
+    conversation_router as direct_conversation_router,
+)
+from scale_model_collection.api.direct_messaging import message_router as direct_message_router
+from scale_model_collection.api.direct_messaging import moderation_router as dm_moderation_router
+from scale_model_collection.api.direct_messaging import (
+    report_state_router as dm_report_state_router,
+)
 from scale_model_collection.api.discussion_reports import comment_router as reports_comment_router
 from scale_model_collection.api.discussion_reports import state_router as reports_state_router
 from scale_model_collection.api.feed import router as feed_router
@@ -141,6 +149,10 @@ def create_app(
     app.include_router(community_abuse_router)
     app.include_router(reports_comment_router)
     app.include_router(reports_state_router)
+    app.include_router(direct_conversation_router)
+    app.include_router(direct_message_router)
+    app.include_router(dm_report_state_router)
+    app.include_router(dm_moderation_router)
     app.include_router(follows_router)
     app.include_router(feed_router)
     app.include_router(history_router)

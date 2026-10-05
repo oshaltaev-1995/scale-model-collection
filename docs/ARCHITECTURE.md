@@ -1142,6 +1142,17 @@ responsible for deriving send/new-conversation reservations from M1 idempotency 
 commit. No M2 API, frontend, scheduler or feature gate exists. See
 [`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
 
+M3 exposes the participant boundary as authenticated HTTP: keyset-paginated inbox, sequence-based
+history, explicit read advancement, Conversation-count unread summary, idempotent start/send,
+participant-derived block actions, recipient report state, and evidence-only moderator report
+routes. Current PublicProfile eligibility is locked and checked for start/send while history remains
+readable after block or profile/account inactivation. M1 persistence outcome is authoritative before
+M2 abuse capacity is reserved in the same transaction, so retries consume nothing and a limit
+failure rolls back the whole attempted send. DTOs contain no User UUID/email/private profile field,
+peer read receipt, raw block graph, transcript or unrelated moderation data. No schema migration,
+realtime component, Notification or feature-gate implementation is introduced. See
+[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

@@ -2,7 +2,7 @@
 
 **Implementation date:** 2026-10-05
 
-**Status:** CLOSED. M3 is the next package and has not started.
+**Status:** CLOSED. M3 subsequently closed; M4 is the next package and has not started.
 
 ## 1. Reconciliation and scope
 
@@ -167,6 +167,8 @@ terminal and concurrent resolution, atomic rollback, tombstone/unread invariants
 90-day retention, hold/release, bounded idempotent purge, lifecycle-safe FKs, all six rate windows,
 multi-event/concurrent reservation, M1 regression, and `0042 → 0043 → 0042 → head` migration.
 
-M3 is the next package. It owns participant-scoped messaging HTTP contracts, pagination,
-idempotent send/read behavior, report/block endpoints, and the default-OFF capability boundary.
-M3 was not started by M2.
+M3 subsequently added the participant-scoped messaging HTTP contracts, pagination, idempotent
+send/read behavior, report/block endpoints and moderator DM-report routes without changing M2's
+persistence or abuse policy. See
+[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md). M4 is the next package;
+the default-OFF capability implementation remains C2.

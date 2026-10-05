@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 and M2 closed; M3 and later packages not started
+**Status:** owner-approved; M1 through M3 closed; M4 and later packages not started
 
 ## 1. Purpose and authority
 
@@ -238,8 +238,10 @@ Implementation must stop at every package boundary and reconcile the current cod
 3. **M2 — Block/report/abuse (CLOSED 2026-10-05):** directed blocks, minimal report evidence,
    retention lifecycle, bounded abuse controls, and moderator integration. See
    [`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
-4. **M3 — Messaging API:** participant-scoped HTTP contracts, pagination, idempotent send, read
-   advancement, and OFF-gate enforcement.
+4. **M3 — Messaging API (CLOSED 2026-10-05):** participant-scoped HTTP contracts, pagination,
+   idempotent send, read advancement, blocks, reports and bounded moderation routes. Feature-gate
+   implementation remains C2. See
+   [`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).
 5. **M4 — Messaging UI:** responsive RU/EN inbox/conversation/unread/block/report surfaces.
 6. **X1 — ExchangeOffer domain:** owner intent row and authoritative eligibility policy.
 7. **X2 — Public projections:** privacy-safe eligible-offer browse/read DTOs.

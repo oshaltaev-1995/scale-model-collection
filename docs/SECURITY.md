@@ -1106,6 +1106,19 @@ details, and moderator note. Messaging rate reservations serialize by authentica
 only event type/time; no IP, device, body, target or reason enters the ledger. See
 [`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
 
+M3 applies the existing active session to every messaging read and mutation, plus existing
+Origin/content-type/CSRF enforcement to every mutation. Conversation and Message identifiers are
+never authorization: foreign and missing resources use the same non-browsable 404 contracts.
+Initiation resolves only an active public handle; inactive/missing/self/blocked targets collapse to
+`MESSAGING_UNAVAILABLE`, and existing sends use the same neutral result for either-direction block
+or participant/profile/account ineligibility. History remains participant-readable without turning
+GET into a read-state mutation. Participant DTOs omit User UUID, email, peer read state, private
+profile fields, block direction, abuse counters and moderation evidence. Moderator queue responses
+omit evidence; detail returns only M2's submitted snapshot and never a Conversation transcript.
+Normal request logs and ordinary messaging operations record no body, preview, report evidence,
+details or moderator note and create no new AuditEvent. See
+[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).
+
 Public offer projection requires every live eligibility predicate and never exposes personal
 `Media`, private notes, acquisition/financial data, or private Collection facts. One
 OFF-by-default typed capability gates the entire extension at backend and Angular boundaries;

@@ -1372,7 +1372,8 @@ truth. No Platform Phase 7 domain or migration was introduced. See
 The 2026-10-05 owner-approved extension defines the following domain boundaries. M1 implements
 the `DirectConversation` / `DirectMessage` persistence and internal operations. M2 implements the
 messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse
-controls; ExchangeOffer, context, API and UI boundaries remain later packages:
+controls. M3 implements the participant-scoped HTTP and current-profile authorization boundary;
+ExchangeOffer, context and UI remain later packages:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;
@@ -1412,3 +1413,6 @@ recorded in
 The implemented M2 directed-edge, recipient-only evidence, terminal moderation, 90-day purge/hold,
 minimal audit, lifecycle-safe FK and PostgreSQL account-budget decisions are recorded in
 [`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
+The implemented M3 endpoint, DTO, non-disclosure, profile eligibility, pagination and transactional
+rate-reservation contracts are recorded in
+[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).

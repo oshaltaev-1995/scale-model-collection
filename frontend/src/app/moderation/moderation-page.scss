@@ -17,6 +17,7 @@ header > p {
 }
 
 .queue-tabs,
+.target-tabs,
 .resolution-actions,
 .detail-heading,
 .report-card-heading {
@@ -33,6 +34,7 @@ header > p {
 }
 
 .queue-tabs button,
+.target-tabs button,
 button {
   min-height: 2.75rem;
   padding: 0.6rem 1rem;
@@ -194,6 +196,14 @@ select {
 
 .message.success {
   background: #edf7ee;
+}
+
+.privacy-boundary {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 0.25rem solid var(--ov-info);
+  background: var(--ov-info-surface);
+  color: var(--smc-muted);
 }
 
 @media (max-width: 44rem) {

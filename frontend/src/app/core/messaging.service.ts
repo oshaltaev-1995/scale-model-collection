@@ -1,0 +1,284 @@
+import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { catchError, Observable, of, tap } from 'rxjs';
+
+import { API_BASE_URL } from './api-base-url';
+import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
+import { DiscussionReportReason } from './discussion-report.service';
+
+export type MessagingParticipantState = 'available' | 'inactive' | 'deleted';
+export type MessagingParticipantLabel = 'COLLECTOR_UNAVAILABLE' | 'DELETED_COLLECTOR';
+
+export interface MessagingParticipant {
+  state: MessagingParticipantState;
+  handle: string | null;
+  display_name: string | null;
+  label_code: MessagingParticipantLabel | null;
+}
+
+export interface DirectMessage {
+  id: string;
+  sequence: number;
+  sender: 'self' | 'other';
+  state: 'available' | 'removed';
+  body: string | null;
+  label_code: 'MESSAGE_REMOVED' | null;
+  created_at: string;
+}
+
+export interface DirectConversation {
+  id: string;
+  other_participant: MessagingParticipant;
+  last_message_at: string;
+  last_sequence: number;
+  last_read_sequence: number;
+  last_incoming_sequence: number;
+  unread: boolean;
+  send_available: boolean;
+  viewer_blocked_other: boolean;
+}
+
+export interface InboxConversation extends DirectConversation {
+  latest_message: DirectMessage;
+}
+
+export interface InboxResponse {
+  conversations: InboxConversation[];
+  next_cursor: string | null;
+}
+
+export interface MessageHistoryResponse {
+  messages: DirectMessage[];
+  next_before_sequence: number | null;
+}
+
+export interface SendResponse {
+  conversation: DirectConversation;
+  message: DirectMessage;
+  conversation_created: boolean;
+  message_created: boolean;
+}
+
+export interface ReadResponse {
+  last_read_sequence: number;
+  last_incoming_sequence: number;
+  unread: boolean;
+}
+
+export interface BlockResponse {
+  viewer_blocked_other: boolean;
+  send_available: boolean;
+}
+
+export interface DirectMessageReportResponse {
+  message_id: string;
+  reported: true;
+  created: boolean;
+}
+
+export interface DirectMessageReportState {
+  reported_message_ids: string[];
+}
+
+export type DirectMessageModerationOutcome = 'no_action' | 'message_removed';
+
+export interface DirectMessageModerationSummary {
+  id: string;
+  reason: DiscussionReportReason;
+  reported_at: string;
+  reporter_present: boolean;
+  status: 'open' | 'resolved';
+  outcome: DirectMessageModerationOutcome | null;
+  evidence_state: 'available' | 'purged';
+  retention_hold_active: boolean;
+}
+
+export interface DirectMessageModerationPage {
+  reports: DirectMessageModerationSummary[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export interface DirectMessageModerationDetail extends DirectMessageModerationSummary {
+  details: string | null;
+  evidence_message_body: string | null;
+  evidence_message_created_at: string;
+  evidence_conversation_created_at: string;
+  sender_identity: { handle: string; display_name: string } | null;
+  resolution: {
+    outcome: DirectMessageModerationOutcome;
+    note: string | null;
+    created_at: string;
+  } | null;
+  evidence_purge_after: string | null;
+  evidence_purged_at: string | null;
+}
+
+@Injectable({ providedIn: 'root' })
+export class MessagingService {
+  private readonly apiBase = inject(API_BASE_URL);
+  private readonly http = inject(HttpClient);
+  readonly unreadConversationCount = signal(0);
+
+  listInbox(cursor?: string): Observable<InboxResponse> {
+    let params = new HttpParams().set('limit', 20);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<InboxResponse>(`${this.apiBase}/direct-conversations`, { params });
+  }
+
+  loadUnreadCount(): void {
+    this.http
+      .get<{ unread_conversation_count: number }>(
+        `${this.apiBase}/direct-conversations/unread-count`,
+        { context: new HttpContext().set(IGNORE_SESSION_EXPIRY, true) },
+      )
+      .pipe(catchError(() => of(null)))
+      .subscribe((response) => {
+        if (response) this.unreadConversationCount.set(response.unread_conversation_count);
+      });
+  }
+
+  reset(): void {
+    this.unreadConversationCount.set(0);
+  }
+
+  getConversation(conversationId: string): Observable<DirectConversation> {
+    return this.http.get<DirectConversation>(
+      `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}`,
+    );
+  }
+
+  getMessages(conversationId: string, beforeSequence?: number): Observable<MessageHistoryResponse> {
+    let params = new HttpParams().set('limit', 50);
+    if (beforeSequence) params = params.set('before_sequence', beforeSequence);
+    return this.http.get<MessageHistoryResponse>(
+      `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
+      { params },
+    );
+  }
+
+  startConversation(
+    targetHandle: string,
+    body: string,
+    clientMessageId: string,
+  ): Observable<SendResponse> {
+    return this.http.post<SendResponse>(`${this.apiBase}/direct-conversations`, {
+      target_handle: targetHandle,
+      body,
+      client_message_id: clientMessageId,
+    });
+  }
+
+  sendMessage(
+    conversationId: string,
+    body: string,
+    clientMessageId: string,
+  ): Observable<DirectMessage> {
+    return this.http.post<DirectMessage>(
+      `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/messages`,
+      { body, client_message_id: clientMessageId },
+    );
+  }
+
+  markRead(conversationId: string, throughSequence: number): Observable<ReadResponse> {
+    return this.http
+      .put<ReadResponse>(
+        `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/read`,
+        { through_sequence: throughSequence },
+      )
+      .pipe(tap(() => this.loadUnreadCount()));
+  }
+
+  blockOther(conversationId: string): Observable<BlockResponse> {
+    return this.http.put<BlockResponse>(
+      `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/block-other`,
+      {},
+    );
+  }
+
+  unblockOther(conversationId: string): Observable<BlockResponse> {
+    return this.http.delete<BlockResponse>(
+      `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/block-other`,
+    );
+  }
+
+  reportState(messageIds: string[]): Observable<DirectMessageReportState> {
+    let params = new HttpParams();
+    for (const messageId of messageIds) params = params.append('message_ids', messageId);
+    return this.http.get<DirectMessageReportState>(`${this.apiBase}/direct-message-reports/state`, {
+      params,
+    });
+  }
+
+  reportMessage(
+    messageId: string,
+    reason: DiscussionReportReason,
+    details: string | null,
+  ): Observable<DirectMessageReportResponse> {
+    return this.http.post<DirectMessageReportResponse>(
+      `${this.apiBase}/direct-messages/${encodeURIComponent(messageId)}/reports`,
+      { reason, details },
+    );
+  }
+
+  listModerationReports(
+    status: 'open' | 'resolved',
+    page = 1,
+  ): Observable<DirectMessageModerationPage> {
+    return this.http.get<DirectMessageModerationPage>(
+      `${this.apiBase}/moderation/direct-message-reports`,
+      { params: new HttpParams().set('status', status).set('page', page).set('page_size', 25) },
+    );
+  }
+
+  getModerationReport(reportId: string): Observable<DirectMessageModerationDetail> {
+    return this.http.get<DirectMessageModerationDetail>(
+      `${this.apiBase}/moderation/direct-message-reports/${encodeURIComponent(reportId)}`,
+    );
+  }
+
+  resolveModerationReport(
+    reportId: string,
+    outcome: DirectMessageModerationOutcome,
+    note: string | null,
+  ): Observable<DirectMessageModerationDetail> {
+    return this.http.post<DirectMessageModerationDetail>(
+      `${this.apiBase}/moderation/direct-message-reports/${encodeURIComponent(reportId)}/resolve`,
+      { outcome, note },
+    );
+  }
+
+  participantLabel(participant: MessagingParticipant): string {
+    if (participant.state === 'deleted') {
+      return $localize`:@@messagingDeletedCollector:Deleted collector`;
+    }
+    if (participant.state === 'inactive') {
+      return $localize`:@@messagingUnavailableCollector:Collector unavailable`;
+    }
+    return (
+      participant.display_name ??
+      participant.handle ??
+      $localize`:@@messagingUnknownCollector:Collector`
+    );
+  }
+
+  errorMessage(error: unknown): string {
+    const code =
+      error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'
+        ? error.error.detail.code
+        : '';
+    const messages: Record<string, string> = {
+      MESSAGE_BODY_INVALID: $localize`:@@messagingBodyInvalid:Enter a message between 1 and 4,000 characters.`,
+      MESSAGING_UNAVAILABLE: $localize`:@@messagingUnavailable:Messaging is unavailable for this collector.`,
+      CONVERSATION_NOT_FOUND: $localize`:@@messagingConversationUnavailable:This conversation is unavailable.`,
+      RATE_LIMITED: $localize`:@@messagingRateLimited:Too many recent messaging actions. Wait a little and try again.`,
+      MESSAGE_REPORT_INVALID: $localize`:@@messagingReportInvalid:Check the report details and try again.`,
+      MESSAGE_NOT_FOUND: $localize`:@@messagingReportUnavailable:This message is no longer available to report.`,
+    };
+    return (
+      messages[code] ??
+      $localize`:@@messagingRequestError:Unable to complete the messaging request. Try again.`
+    );
+  }
+}

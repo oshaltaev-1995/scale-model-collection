@@ -2,7 +2,7 @@
 
 **Implementation date:** 2026-10-05
 
-**Status:** CLOSED. M4 is the next package and has not started.
+**Status:** CLOSED. M4 subsequently closed; X1 is the next package and has not started.
 
 ## 1. Reconciliation and delivered scope
 
@@ -23,27 +23,27 @@ change.
 
 Participant routes:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/v1/direct-conversations` | Keyset-paginated inbox |
-| `POST` | `/api/v1/direct-conversations` | Start/find a pair and persist the submitted Message |
-| `GET` | `/api/v1/direct-conversations/unread-count` | Count unread Conversations, not Messages |
-| `GET` | `/api/v1/direct-conversations/{conversation_id}` | Participant-safe Conversation state |
-| `GET` | `/api/v1/direct-conversations/{conversation_id}/messages` | Sequence-paginated history |
-| `POST` | `/api/v1/direct-conversations/{conversation_id}/messages` | Append an idempotent Message |
-| `PUT` | `/api/v1/direct-conversations/{conversation_id}/read` | Explicit monotonic read advancement |
-| `PUT` | `/api/v1/direct-conversations/{conversation_id}/block-other` | Create the viewer's directed Block |
-| `DELETE` | `/api/v1/direct-conversations/{conversation_id}/block-other` | Remove only the viewer's Block |
-| `POST` | `/api/v1/direct-messages/{message_id}/reports` | Recipient-only report creation |
-| `GET` | `/api/v1/direct-message-reports/state` | State for at most 100 supplied Message IDs |
+| Method   | Path                                                         | Purpose                                             |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------- |
+| `GET`    | `/api/v1/direct-conversations`                               | Keyset-paginated inbox                              |
+| `POST`   | `/api/v1/direct-conversations`                               | Start/find a pair and persist the submitted Message |
+| `GET`    | `/api/v1/direct-conversations/unread-count`                  | Count unread Conversations, not Messages            |
+| `GET`    | `/api/v1/direct-conversations/{conversation_id}`             | Participant-safe Conversation state                 |
+| `GET`    | `/api/v1/direct-conversations/{conversation_id}/messages`    | Sequence-paginated history                          |
+| `POST`   | `/api/v1/direct-conversations/{conversation_id}/messages`    | Append an idempotent Message                        |
+| `PUT`    | `/api/v1/direct-conversations/{conversation_id}/read`        | Explicit monotonic read advancement                 |
+| `PUT`    | `/api/v1/direct-conversations/{conversation_id}/block-other` | Create the viewer's directed Block                  |
+| `DELETE` | `/api/v1/direct-conversations/{conversation_id}/block-other` | Remove only the viewer's Block                      |
+| `POST`   | `/api/v1/direct-messages/{message_id}/reports`               | Recipient-only report creation                      |
+| `GET`    | `/api/v1/direct-message-reports/state`                       | State for at most 100 supplied Message IDs          |
 
 Moderator routes:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/v1/moderation/direct-message-reports` | Page the DM report queue |
-| `GET` | `/api/v1/moderation/direct-message-reports/{report_id}` | Read submitted evidence |
-| `POST` | `/api/v1/moderation/direct-message-reports/{report_id}/resolve` | Terminal resolution |
+| Method | Path                                                            | Purpose                  |
+| ------ | --------------------------------------------------------------- | ------------------------ |
+| `GET`  | `/api/v1/moderation/direct-message-reports`                     | Page the DM report queue |
+| `GET`  | `/api/v1/moderation/direct-message-reports/{report_id}`         | Read submitted evidence  |
+| `POST` | `/api/v1/moderation/direct-message-reports/{report_id}/resolve` | Terminal resolution      |
 
 There is no User/message/conversation search and no arbitrary moderator Conversation reader.
 
@@ -185,7 +185,9 @@ Final isolated evidence was:
 M3 needs no migration. Every PostgreSQL test used the isolated automation database; live
 PostgreSQL, Garage, illustration/factory output and backup checkpoints were untouched.
 
-M4 is the next separately reviewed package. It owns all Angular routes, navigation, unread badge,
-inbox/conversation/composer, block/report dialogs and EN/RU rendering. M3 deliberately does not
-implement `SMC_MESSAGING_EXCHANGE_ENABLED`; C2 still owns fail-closed production activation, so
-these local/test API routes are not authorization to activate the extension in production.
+M4 subsequently added the Angular routes, navigation, unread badge, inbox/conversation/composer,
+block/report dialogs, EN/RU rendering and evidence-only moderator integration described in
+[`PREPRODUCTION_M4_MESSAGING_FRONTEND.md`](PREPRODUCTION_M4_MESSAGING_FRONTEND.md). M3 deliberately
+does not implement `SMC_MESSAGING_EXCHANGE_ENABLED`; C2 still owns fail-closed production
+activation, so these local/test API routes are not authorization to activate the extension in
+production.

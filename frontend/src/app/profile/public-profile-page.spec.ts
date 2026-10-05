@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { convertToParamMap } from '@angular/router';
@@ -6,8 +7,12 @@ import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
 import { FollowService } from '../core/follow.service';
+import { MessagingService } from '../core/messaging.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { PublicProfilePage } from './public-profile-page';
+
+@Component({ template: '<p>Conversation test page</p>' })
+class ConversationTestPage {}
 
 describe('PublicProfilePage', () => {
   afterEach(() => TestBed.resetTestingModule());
@@ -118,6 +123,46 @@ describe('PublicProfilePage', () => {
       },
     );
     expect((fixture.nativeElement as HTMLElement).querySelector('.follow-actions')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Message');
+  });
+
+  it('starts a direct conversation with a stable client id and navigates to it', async () => {
+    const startConversation = vi.fn(() =>
+      of({ conversation: { id: 'conversation-43' }, message_created: true }),
+    );
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      { startConversation },
+    );
+    const messageButton = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Message',
+    ) as HTMLButtonElement;
+    messageButton.click();
+    fixture.detectChanges();
+    const textarea = fixture.nativeElement.querySelector('#first-message') as HTMLTextAreaElement;
+    textarea.value = 'Hello collector';
+    textarea.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const send = [...fixture.nativeElement.querySelectorAll('.message-dialog-actions button')].at(
+      -1,
+    ) as HTMLButtonElement;
+    send.click();
+    await fixture.whenStable();
+    expect(startConversation).toHaveBeenCalledWith(
+      'collector-43',
+      'Hello collector',
+      expect.any(String),
+    );
   });
 });
 
@@ -131,11 +176,12 @@ async function createFixture(
     follow: ReturnType<typeof vi.fn>;
     unfollow: ReturnType<typeof vi.fn>;
   },
+  messagingFixture?: { startConversation: ReturnType<typeof vi.fn> },
 ): Promise<ComponentFixture<PublicProfilePage>> {
   await TestBed.configureTestingModule({
     imports: [PublicProfilePage],
     providers: [
-      provideRouter([]),
+      provideRouter([{ path: 'messages/:conversationId', component: ConversationTestPage }]),
       {
         provide: ActivatedRoute,
         useValue: {
@@ -156,6 +202,7 @@ async function createFixture(
         provide: AuthService,
         useValue: {
           ensureInitialized: () => of(followFixture?.user ?? null),
+          user: () => followFixture?.user ?? null,
         },
       },
       {
@@ -173,6 +220,14 @@ async function createFixture(
               unfollow: vi.fn(),
               errorMessage: () => 'Follow unavailable',
             },
+      },
+      {
+        provide: MessagingService,
+        useValue: {
+          startConversation: messagingFixture?.startConversation ?? vi.fn(),
+          loadUnreadCount: vi.fn(),
+          errorMessage: () => 'Messaging unavailable',
+        },
       },
     ],
   }).compileComponents();

@@ -1956,6 +1956,86 @@
       <trans-unit id="notFoundTitle" datatype="html"><source>This road ends here</source><target state="final">Здесь тупик</target></trans-unit>
       <trans-unit id="notFoundDescription" datatype="html"><source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source><target state="final"> Страница могла переместиться, или адрес указан не полностью. С вашей коллекцией всё в порядке. </target></trans-unit>
       <trans-unit id="notFoundAction" datatype="html"><source>Go to OMA VERSTAS</source><target state="final">Перейти в OMA VERSTAS</target></trans-unit>
+      <trans-unit id="navMessages" datatype="html"><source>Messages</source><target state="final">Сообщения</target></trans-unit>
+      <trans-unit id="messagesUnreadLabel" datatype="html"><source><x id="PH" equiv-text="count"/> unread conversations</source><target state="final"><x id="PH" equiv-text="count"/> непрочитанных диалогов</target></trans-unit>
+      <trans-unit id="messagingDeletedCollector" datatype="html"><source>Deleted collector</source><target state="final">Удалённый коллекционер</target></trans-unit>
+      <trans-unit id="messagingUnavailableCollector" datatype="html"><source>Collector unavailable</source><target state="final">Коллекционер недоступен</target></trans-unit>
+      <trans-unit id="messagingUnknownCollector" datatype="html"><source>Collector</source><target state="final">Коллекционер</target></trans-unit>
+      <trans-unit id="messagingBodyInvalid" datatype="html"><source>Enter a message between 1 and 4,000 characters.</source><target state="final">Введите сообщение длиной от 1 до 4 000 символов.</target></trans-unit>
+      <trans-unit id="messagingUnavailable" datatype="html"><source>Messaging is unavailable for this collector.</source><target state="final">Обмен сообщениями с этим коллекционером недоступен.</target></trans-unit>
+      <trans-unit id="messagingConversationUnavailable" datatype="html"><source>This conversation is unavailable.</source><target state="final">Этот диалог недоступен.</target></trans-unit>
+      <trans-unit id="messagingRateLimited" datatype="html"><source>Too many recent messaging actions. Wait a little and try again.</source><target state="final">Слишком много недавних действий с сообщениями. Немного подождите и повторите попытку.</target></trans-unit>
+      <trans-unit id="messagingReportInvalid" datatype="html"><source>Check the report details and try again.</source><target state="final">Проверьте сведения в жалобе и повторите попытку.</target></trans-unit>
+      <trans-unit id="messagingReportUnavailable" datatype="html"><source>This message is no longer available to report.</source><target state="final">На это сообщение больше нельзя пожаловаться.</target></trans-unit>
+      <trans-unit id="messagingRequestError" datatype="html"><source>Unable to complete the messaging request. Try again.</source><target state="final">Не удалось выполнить запрос к сообщениям. Повторите попытку.</target></trans-unit>
+      <trans-unit id="messagesEyebrow" datatype="html"><source>Collector conversations</source><target state="final">Диалоги коллекционеров</target></trans-unit>
+      <trans-unit id="messagesHeading" datatype="html"><source>Messages</source><target state="final">Сообщения</target></trans-unit>
+      <trans-unit id="messagesIntroduction" datatype="html"><source>Private one-to-one conversations with other collectors.</source><target state="final">Личные диалоги один на один с другими коллекционерами.</target></trans-unit>
+      <trans-unit id="messagesInboxHeading" datatype="html"><source>Inbox</source><target state="final">Входящие</target></trans-unit>
+      <trans-unit id="messagesInboxLoading" datatype="html"><source>Loading conversations…</source><target state="final">Загрузка диалогов…</target></trans-unit>
+      <trans-unit id="messagesInboxEmpty" datatype="html"><source>No conversations yet</source><target state="final">Диалогов пока нет</target></trans-unit>
+      <trans-unit id="messagesInboxEmptyBody" datatype="html"><source>Open another collector’s public profile to start a private conversation.</source><target state="final">Откройте публичный профиль другого коллекционера, чтобы начать личный диалог.</target></trans-unit>
+      <trans-unit id="messagesYouPrefix" datatype="html"><source>You:</source><target state="final">Вы:</target></trans-unit>
+      <trans-unit id="messagesUnreadConversation" datatype="html"><source>Unread conversation</source><target state="final">Непрочитанный диалог</target></trans-unit>
+      <trans-unit id="messagesLoadMoreConversations" datatype="html"><source>Load more conversations</source><target state="final">Загрузить ещё диалоги</target></trans-unit>
+      <trans-unit id="messagesConversationLoading" datatype="html"><source>Loading conversation…</source><target state="final">Загрузка диалога…</target></trans-unit>
+      <trans-unit id="messagesBackToInbox" datatype="html"><source>Back to inbox</source><target state="final">Назад к входящим</target></trans-unit>
+      <trans-unit id="messagesIdentityUnavailable" datatype="html"><source>Profile unavailable</source><target state="final">Профиль недоступен</target></trans-unit>
+      <trans-unit id="messagesUnblockAction" datatype="html"><source>Unblock</source><target state="final">Разблокировать</target></trans-unit>
+      <trans-unit id="messagesBlockAction" datatype="html"><source>Block</source><target state="final">Заблокировать</target></trans-unit>
+      <trans-unit id="messagesBlockedByYou" datatype="html"><source>You blocked this collector. Existing messages remain available.</source><target state="final">Вы заблокировали этого коллекционера. Существующие сообщения остаются доступными.</target></trans-unit>
+      <trans-unit id="messagesSendUnavailable" datatype="html"><source>Messaging is currently unavailable. Existing messages remain available.</source><target state="final">Обмен сообщениями сейчас недоступен. Существующие сообщения остаются доступными.</target></trans-unit>
+      <trans-unit id="messagesHistoryLabel" datatype="html"><source>Message history</source><target state="final">История сообщений</target></trans-unit>
+      <trans-unit id="messagesLoadOlder" datatype="html"><source>Load older messages</source><target state="final">Загрузить предыдущие сообщения</target></trans-unit>
+      <trans-unit id="messagesYou" datatype="html"><source>You</source><target state="final">Вы</target></trans-unit>
+      <trans-unit id="messagingRemovedMessage" datatype="html"><source>Message removed</source><target state="final">Сообщение удалено</target></trans-unit>
+      <trans-unit id="messagesReportedStatus" datatype="html"><source>Reported</source><target state="final">Жалоба отправлена</target></trans-unit>
+      <trans-unit id="messagesReportAction" datatype="html"><source>Report</source><target state="final">Пожаловаться</target></trans-unit>
+      <trans-unit id="messagesComposerLabel" datatype="html"><source>Message</source><target state="final">Сообщение</target></trans-unit>
+      <trans-unit id="messagesComposerPlaceholder" datatype="html"><source>Write a private message</source><target state="final">Напишите личное сообщение</target></trans-unit>
+      <trans-unit id="messagesSending" datatype="html"><source>Sending…</source><target state="final">Отправка…</target></trans-unit>
+      <trans-unit id="messagesSendAction" datatype="html"><source>Send message</source><target state="final">Отправить сообщение</target></trans-unit>
+      <trans-unit id="messagesPrivateEyebrow" datatype="html"><source>Private correspondence</source><target state="final">Личная переписка</target></trans-unit>
+      <trans-unit id="messagesSelectConversation" datatype="html"><source>Select a conversation</source><target state="final">Выберите диалог</target></trans-unit>
+      <trans-unit id="messagesSelectConversationBody" datatype="html"><source>Choose a collector from your inbox to read or continue the conversation.</source><target state="final">Выберите коллекционера во входящих, чтобы прочитать или продолжить диалог.</target></trans-unit>
+      <trans-unit id="messagesSafetyEyebrow" datatype="html"><source>Private safety report</source><target state="final">Конфиденциальная жалоба</target></trans-unit>
+      <trans-unit id="messagesReportHeading" datatype="html"><source>Report message</source><target state="final">Пожаловаться на сообщение</target></trans-unit>
+      <trans-unit id="messagesCloseReport" datatype="html"><source>Close report</source><target state="final">Закрыть форму жалобы</target></trans-unit>
+      <trans-unit id="messagesReportPrivacyNote" datatype="html"><source>Moderators receive only this message and the bounded details you submit, not the full conversation.</source><target state="final">Модераторы получат только это сообщение и указанные вами сведения, но не весь диалог.</target></trans-unit>
+      <trans-unit id="messagesReportDetailsHint" datatype="html"><source>Details are required when you choose Other. Maximum 1,000 characters.</source><target state="final">При выборе «Другое» подробности обязательны. Не более 1 000 символов.</target></trans-unit>
+      <trans-unit id="messagesSubmitReport" datatype="html"><source>Submit report</source><target state="final">Отправить жалобу</target></trans-unit>
+      <trans-unit id="messagingBlockConfirmation" datatype="html"><source>Block this collector from starting or continuing direct messages with you? Your existing history stays visible.</source><target state="final">Запретить этому коллекционеру начинать или продолжать личную переписку с вами? Существующая история останется видимой.</target></trans-unit>
+      <trans-unit id="messagingBlockedNotice" datatype="html"><source>You blocked this collector for direct messaging.</source><target state="final">Вы заблокировали личные сообщения от этого коллекционера.</target></trans-unit>
+      <trans-unit id="messagingUnblockedNotice" datatype="html"><source>You unblocked this collector. You can send messages again.</source><target state="final">Вы разблокировали этого коллекционера. Теперь снова можно отправлять сообщения.</target></trans-unit>
+      <trans-unit id="messagingUnblockedUnavailableNotice" datatype="html"><source>You unblocked this collector, but messaging is still unavailable.</source><target state="final">Вы разблокировали этого коллекционера, но обмен сообщениями по-прежнему недоступен.</target></trans-unit>
+      <trans-unit id="messagingReportSubmitted" datatype="html"><source>Report submitted for moderator review.</source><target state="final">Жалоба отправлена на рассмотрение модератору.</target></trans-unit>
+      <trans-unit id="messagingReportAlreadySubmitted" datatype="html"><source>You already reported this message.</source><target state="final">Вы уже пожаловались на это сообщение.</target></trans-unit>
+      <trans-unit id="moderationTargetFilters" datatype="html"><source>Moderation target</source><target state="final">Тип объекта модерации</target></trans-unit>
+      <trans-unit id="moderationDiscussionReports" datatype="html"><source>Discussion reports</source><target state="final">Жалобы на обсуждения</target></trans-unit>
+      <trans-unit id="moderationDirectMessageReports" datatype="html"><source>Direct-message reports</source><target state="final">Жалобы на личные сообщения</target></trans-unit>
+      <trans-unit id="moderationDirectMessageFilters" datatype="html"><source>Direct-message report status</source><target state="final">Статус жалоб на личные сообщения</target></trans-unit>
+      <trans-unit id="moderationDirectMessageLoading" datatype="html"><source>Loading direct-message reports…</source><target state="final">Загрузка жалоб на личные сообщения…</target></trans-unit>
+      <trans-unit id="moderationNoOpenDirectMessageReports" datatype="html"><source>No open direct-message reports</source><target state="final">Нет открытых жалоб на личные сообщения</target></trans-unit>
+      <trans-unit id="moderationNoResolvedDirectMessageReports" datatype="html"><source>No resolved direct-message reports</source><target state="final">Нет рассмотренных жалоб на личные сообщения</target></trans-unit>
+      <trans-unit id="moderationDirectMessageTarget" datatype="html"><source>Direct message</source><target state="final">Личное сообщение</target></trans-unit>
+      <trans-unit id="moderationEvidencePurged" datatype="html"><source>Evidence purged under the retention policy</source><target state="final">Доказательства удалены согласно правилам хранения</target></trans-unit>
+      <trans-unit id="moderationEvidenceAvailable" datatype="html"><source>Bounded report evidence available</source><target state="final">Доступны ограниченные доказательства из жалобы</target></trans-unit>
+      <trans-unit id="moderationRetentionHold" datatype="html"><source>retention hold active</source><target state="final">действует приостановка удаления</target></trans-unit>
+      <trans-unit id="moderationEvidenceOnlyEyebrow" datatype="html"><source>Evidence-only private record</source><target state="final">Закрытая запись только с доказательствами</target></trans-unit>
+      <trans-unit id="moderationDirectMessageDetail" datatype="html"><source>Direct-message report detail</source><target state="final">Сведения о жалобе на личное сообщение</target></trans-unit>
+      <trans-unit id="moderationMessageCreated" datatype="html"><source>Message created</source><target state="final">Сообщение создано</target></trans-unit>
+      <trans-unit id="moderationConversationCreated" datatype="html"><source>Conversation created</source><target state="final">Диалог создан</target></trans-unit>
+      <trans-unit id="moderationSenderEvidence" datatype="html"><source>Sender identity evidence</source><target state="final">Данные об отправителе из доказательств</target></trans-unit>
+      <trans-unit id="moderationReportedMessage" datatype="html"><source>Reported message</source><target state="final">Сообщение, на которое пожаловались</target></trans-unit>
+      <trans-unit id="moderationNoConversationAccess" datatype="html"><source>This review contains only submitted evidence. The rest of the private conversation is not available here.</source><target state="final">Здесь доступны только отправленные доказательства. Остальная личная переписка недоступна.</target></trans-unit>
+      <trans-unit id="moderationRemoveMessage" datatype="html"><source>Remove message</source><target state="final">Удалить сообщение</target></trans-unit>
+      <trans-unit id="moderationRemoveMessageConfirmation" datatype="html"><source>The reported message will become a neutral tombstone for both participants. Continue?</source><target state="final">Сообщение станет нейтральной отметкой об удалении для обоих участников. Продолжить?</target></trans-unit>
+      <trans-unit id="moderationOutcomeMessageRemoved" datatype="html"><source>Message removed</source><target state="final">Сообщение удалено</target></trans-unit>
+      <trans-unit id="messagesStartAction" datatype="html"><source>Message</source><target state="final">Написать</target></trans-unit>
+      <trans-unit id="messagesNewConversationEyebrow" datatype="html"><source>New private conversation</source><target state="final">Новый личный диалог</target></trans-unit>
+      <trans-unit id="messagesMessageCollectorPrefix" datatype="html"><source>Message</source><target state="final">Сообщение для</target></trans-unit>
+      <trans-unit id="messagesCloseStartDialog" datatype="html"><source>Close message dialog</source><target state="final">Закрыть форму сообщения</target></trans-unit>
+      <trans-unit id="messagesFirstMessageLabel" datatype="html"><source>First message</source><target state="final">Первое сообщение</target></trans-unit>
     </body>
   </file>
 </xliff>

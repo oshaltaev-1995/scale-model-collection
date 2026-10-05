@@ -22,23 +22,35 @@
           <p class="handle">&#64;{{ publicProfile.handle }}</p>
         </div>
         @if (followState(); as state) {
-          @if (state.may_follow) {
-            <div class="follow-actions">
+          @if (state.reason !== 'self') {
+            <div class="profile-actions">
+              @if (state.may_follow) {
+                <div class="follow-actions">
+                  <button
+                    type="button"
+                    [disabled]="followBusy()"
+                    [attr.aria-pressed]="state.is_following"
+                    (click)="toggleFollow()"
+                  >
+                    @if (state.is_following) {
+                      <span i18n="@@unfollowAction">Unfollow</span>
+                    } @else {
+                      <span i18n="@@followAction">Follow</span>
+                    }
+                  </button>
+                  @if (state.is_following) {
+                    <span i18n="@@followingCollectorStatus">You are following this collector</span>
+                  }
+                </div>
+              }
               <button
                 type="button"
-                [disabled]="followBusy()"
-                [attr.aria-pressed]="state.is_following"
-                (click)="toggleFollow()"
+                class="primary"
+                (click)="openMessageDialog()"
+                i18n="@@messagesStartAction"
               >
-                @if (state.is_following) {
-                  <span i18n="@@unfollowAction">Unfollow</span>
-                } @else {
-                  <span i18n="@@followAction">Follow</span>
-                }
+                Message
               </button>
-              @if (state.is_following) {
-                <span i18n="@@followingCollectorStatus">You are following this collector</span>
-              }
             </div>
           }
         }
@@ -316,5 +328,77 @@
         </section>
       </div>
     }
+  }
+
+  @if (messageDialogOpen() && profile(); as messageProfile) {
+    <div class="message-dialog-backdrop" role="presentation" (mousedown)="closeMessageDialog()">
+      <section
+        appDialogFocus
+        class="message-dialog ui-surface"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="start-message-heading"
+        (mousedown)="$event.stopPropagation()"
+      >
+        <header>
+          <div>
+            <p class="ui-eyebrow" i18n="@@messagesNewConversationEyebrow">
+              New private conversation
+            </p>
+            <h2 id="start-message-heading">
+              <span i18n="@@messagesMessageCollectorPrefix">Message</span>
+              {{ messageProfile.display_name }}
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            [disabled]="messageSending()"
+            (click)="closeMessageDialog()"
+            aria-label="Close message dialog"
+            i18n-aria-label="@@messagesCloseStartDialog"
+          >
+            ×
+          </button>
+        </header>
+        <label for="first-message" i18n="@@messagesFirstMessageLabel">First message</label>
+        <textarea
+          id="first-message"
+          name="firstMessage"
+          [(ngModel)]="messageDraft"
+          maxlength="4000"
+          rows="6"
+          [disabled]="messageSending()"
+          placeholder="Write a private message"
+          i18n-placeholder="@@messagesComposerPlaceholder"
+        ></textarea>
+        <p class="message-dialog-count">{{ messageDraft.length }} / 4000</p>
+        @if (messageError()) {
+          <p class="message-dialog-error" role="alert">{{ messageError() }}</p>
+        }
+        <div class="message-dialog-actions">
+          <button
+            type="button"
+            [disabled]="messageSending()"
+            (click)="closeMessageDialog()"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+          <button
+            class="primary"
+            type="button"
+            [disabled]="messageSending() || !messageDraft.trim()"
+            (click)="startConversation()"
+          >
+            @if (messageSending()) {
+              <span i18n="@@messagesSending">Sending…</span>
+            } @else {
+              <span i18n="@@messagesSendAction">Send message</span>
+            }
+          </button>
+        </div>
+      </section>
+    </div>
   }
 </section>

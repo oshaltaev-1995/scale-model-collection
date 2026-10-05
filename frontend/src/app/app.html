@@ -116,6 +116,23 @@
       ><span class="nav-icon" aria-hidden="true"></span><span i18n="@@navSaved">Saved</span></a
     >
     <a
+      data-nav-icon="messages"
+      routerLink="/messages"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+    >
+      <span class="nav-icon" aria-hidden="true"></span>
+      <span i18n="@@navMessages">Messages</span>
+      @if (messaging.unreadConversationCount() > 0) {
+        <span
+          class="notification-badge"
+          [attr.aria-label]="messagesUnreadLabel(messaging.unreadConversationCount())"
+          >{{ badgeCount(messaging.unreadConversationCount()) }}</span
+        >
+      }
+    </a>
+    <a
       data-nav-icon="notifications"
       routerLink="/notifications"
       routerLinkActive="active"
@@ -128,7 +145,7 @@
         <span
           class="notification-badge"
           [attr.aria-label]="unreadLabel(notifications.unreadCount())"
-          >{{ notifications.unreadCount() }}</span
+          >{{ badgeCount(notifications.unreadCount()) }}</span
         >
       }
     </a>

@@ -16,272 +16,552 @@
   }
 
   <nav
-    class="queue-tabs"
-    aria-label="Moderation report status"
-    i18n-aria-label="@@moderationFilters"
+    class="target-tabs ui-tabs"
+    aria-label="Moderation target"
+    i18n-aria-label="@@moderationTargetFilters"
   >
     <button
       type="button"
-      [class.active]="queueStatus() === 'open'"
-      [attr.aria-pressed]="queueStatus() === 'open'"
-      (click)="selectQueue('open')"
-      i18n="@@moderationOpenReports"
+      [attr.aria-pressed]="moderationTarget() === 'discussion'"
+      (click)="selectTarget('discussion')"
+      i18n="@@moderationDiscussionReports"
     >
-      Open reports
+      Discussion reports
     </button>
     <button
       type="button"
-      [class.active]="queueStatus() === 'resolved'"
-      [attr.aria-pressed]="queueStatus() === 'resolved'"
-      (click)="selectQueue('resolved')"
-      i18n="@@moderationResolvedReports"
+      [attr.aria-pressed]="moderationTarget() === 'direct_message'"
+      (click)="selectTarget('direct_message')"
+      i18n="@@moderationDirectMessageReports"
     >
-      Resolved reports
+      Direct-message reports
     </button>
   </nav>
 
-  @if (loading()) {
-    <p class="state-card" role="status" i18n="@@moderationLoading">Loading reports…</p>
-  } @else if (!reports().length) {
-    <div class="state-card">
-      @if (queueStatus() === 'open') {
-        <h2 i18n="@@moderationNoOpenReports">No open reports</h2>
-      } @else {
-        <h2 i18n="@@moderationNoResolvedReports">No resolved reports</h2>
-      }
-    </div>
-  } @else {
-    <ol class="report-list">
-      @for (report of reports(); track report.id) {
-        <li>
-          <article class="report-card">
-            <div class="report-card-heading">
-              <div>
-                <p class="reason">{{ reasonLabel(report.reason) }}</p>
-                <p class="meta">
-                  @if (report.current_target.kind === 'reply') {
-                    <span i18n="@@moderationReplyTarget">Reply</span>
-                  } @else if (report.current_target.kind === 'root') {
-                    <span i18n="@@moderationRootTarget">Root comment</span>
-                  } @else {
-                    <span i18n="@@moderationUnknownTarget">Discussion content</span>
-                  }
-                  ·
-                  <time [attr.datetime]="report.reported_at">{{
-                    report.reported_at | date: 'medium'
-                  }}</time>
-                </p>
-              </div>
-              @if (report.resolution) {
-                <span class="status resolved">{{ outcomeLabel(report.resolution.outcome) }}</span>
-              } @else {
-                <span class="status open" i18n="@@moderationOpenStatus">Open</span>
-              }
-            </div>
-            <p class="evidence-preview">{{ report.reported_body_snapshot }}</p>
-            <p class="current-state">
-              @if (report.current_target.state === 'available') {
-                <span i18n="@@moderationCurrentAvailable">Current content available</span>
-              } @else if (report.current_target.state === 'moderation_removed') {
-                <span i18n="@@moderationAlreadyRemoved">Content already removed by moderation</span>
-              } @else {
-                <span i18n="@@moderationCurrentUnavailable">Content currently unavailable</span>
-              }
-            </p>
-            <button type="button" (click)="openReport(report.id)" i18n="@@moderationReviewReport">
-              Review report
-            </button>
-          </article>
-        </li>
-      }
-    </ol>
-    @if (reports().length < total()) {
-      <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
-        @if (loadingMore()) {
-          <span i18n="@@moderationLoadingMore">Loading…</span>
-        } @else {
-          <span i18n="@@moderationLoadMore">Load more</span>
-        }
+  @if (moderationTarget() === 'discussion') {
+    <nav
+      class="queue-tabs"
+      aria-label="Moderation report status"
+      i18n-aria-label="@@moderationFilters"
+    >
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'open'"
+        [attr.aria-pressed]="queueStatus() === 'open'"
+        (click)="selectQueue('open')"
+        i18n="@@moderationOpenReports"
+      >
+        Open reports
       </button>
-    }
-  }
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'resolved'"
+        [attr.aria-pressed]="queueStatus() === 'resolved'"
+        (click)="selectQueue('resolved')"
+        i18n="@@moderationResolvedReports"
+      >
+        Resolved reports
+      </button>
+    </nav>
 
-  @if (detailLoading()) {
-    <p class="state-card" role="status" i18n="@@moderationDetailLoading">Loading report details…</p>
-  }
-  @if (selected(); as report) {
-    <section class="report-detail" aria-labelledby="moderation-detail-heading">
-      <div class="detail-heading">
-        <div>
-          <p class="ui-eyebrow" i18n="@@moderationReportDetailEyebrow">Private moderation record</p>
-          <h2 id="moderation-detail-heading" i18n="@@moderationReportDetail">Report detail</h2>
-        </div>
-        <button type="button" (click)="closeDetail()" i18n="@@moderationCloseDetail">Close</button>
+    @if (loading()) {
+      <p class="state-card" role="status" i18n="@@moderationLoading">Loading reports…</p>
+    } @else if (!reports().length) {
+      <div class="state-card">
+        @if (queueStatus() === 'open') {
+          <h2 i18n="@@moderationNoOpenReports">No open reports</h2>
+        } @else {
+          <h2 i18n="@@moderationNoResolvedReports">No resolved reports</h2>
+        }
       </div>
-      @if (resolutionError()) {
-        <p class="message error" role="alert">{{ resolutionError() }}</p>
+    } @else {
+      <ol class="report-list">
+        @for (report of reports(); track report.id) {
+          <li>
+            <article class="report-card">
+              <div class="report-card-heading">
+                <div>
+                  <p class="reason">{{ reasonLabel(report.reason) }}</p>
+                  <p class="meta">
+                    @if (report.current_target.kind === 'reply') {
+                      <span i18n="@@moderationReplyTarget">Reply</span>
+                    } @else if (report.current_target.kind === 'root') {
+                      <span i18n="@@moderationRootTarget">Root comment</span>
+                    } @else {
+                      <span i18n="@@moderationUnknownTarget">Discussion content</span>
+                    }
+                    ·
+                    <time [attr.datetime]="report.reported_at">{{
+                      report.reported_at | date: 'medium'
+                    }}</time>
+                  </p>
+                </div>
+                @if (report.resolution) {
+                  <span class="status resolved">{{ outcomeLabel(report.resolution.outcome) }}</span>
+                } @else {
+                  <span class="status open" i18n="@@moderationOpenStatus">Open</span>
+                }
+              </div>
+              <p class="evidence-preview">{{ report.reported_body_snapshot }}</p>
+              <p class="current-state">
+                @if (report.current_target.state === 'available') {
+                  <span i18n="@@moderationCurrentAvailable">Current content available</span>
+                } @else if (report.current_target.state === 'moderation_removed') {
+                  <span i18n="@@moderationAlreadyRemoved"
+                    >Content already removed by moderation</span
+                  >
+                } @else {
+                  <span i18n="@@moderationCurrentUnavailable">Content currently unavailable</span>
+                }
+              </p>
+              <button type="button" (click)="openReport(report.id)" i18n="@@moderationReviewReport">
+                Review report
+              </button>
+            </article>
+          </li>
+        }
+      </ol>
+      @if (reports().length < total()) {
+        <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+          @if (loadingMore()) {
+            <span i18n="@@moderationLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@moderationLoadMore">Load more</span>
+          }
+        </button>
       }
+    }
 
-      <dl class="facts">
-        <div>
-          <dt i18n="@@moderationReason">Reason</dt>
-          <dd>{{ reasonLabel(report.reason) }}</dd>
+    @if (detailLoading()) {
+      <p class="state-card" role="status" i18n="@@moderationDetailLoading">
+        Loading report details…
+      </p>
+    }
+    @if (selected(); as report) {
+      <section class="report-detail" aria-labelledby="moderation-detail-heading">
+        <div class="detail-heading">
+          <div>
+            <p class="ui-eyebrow" i18n="@@moderationReportDetailEyebrow">
+              Private moderation record
+            </p>
+            <h2 id="moderation-detail-heading" i18n="@@moderationReportDetail">Report detail</h2>
+          </div>
+          <button type="button" (click)="closeDetail()" i18n="@@moderationCloseDetail">
+            Close
+          </button>
         </div>
-        <div>
-          <dt i18n="@@moderationReportedAt">Reported</dt>
-          <dd>
-            <time [attr.datetime]="report.reported_at">{{
-              report.reported_at | date: 'medium'
-            }}</time>
-          </dd>
-        </div>
-      </dl>
+        @if (resolutionError()) {
+          <p class="message error" role="alert">{{ resolutionError() }}</p>
+        }
 
-      @if (report.details) {
-        <section class="plain-text-block" aria-labelledby="report-details-heading">
-          <h3 id="report-details-heading" i18n="@@moderationReportDetails">Report details</h3>
-          <p>{{ report.details }}</p>
+        <dl class="facts">
+          <div>
+            <dt i18n="@@moderationReason">Reason</dt>
+            <dd>{{ reasonLabel(report.reason) }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@moderationReportedAt">Reported</dt>
+            <dd>
+              <time [attr.datetime]="report.reported_at">{{
+                report.reported_at | date: 'medium'
+              }}</time>
+            </dd>
+          </div>
+        </dl>
+
+        @if (report.details) {
+          <section class="plain-text-block" aria-labelledby="report-details-heading">
+            <h3 id="report-details-heading" i18n="@@moderationReportDetails">Report details</h3>
+            <p>{{ report.details }}</p>
+          </section>
+        }
+
+        <section class="plain-text-block evidence" aria-labelledby="reported-content-heading">
+          <h3 id="reported-content-heading" i18n="@@moderationReportedContent">Reported content</h3>
+          <p>{{ report.reported_body_snapshot }}</p>
         </section>
-      }
 
-      <section class="plain-text-block evidence" aria-labelledby="reported-content-heading">
-        <h3 id="reported-content-heading" i18n="@@moderationReportedContent">Reported content</h3>
-        <p>{{ report.reported_body_snapshot }}</p>
-      </section>
+        <section class="plain-text-block current" aria-labelledby="current-content-heading">
+          <h3 id="current-content-heading" i18n="@@moderationCurrentContent">Current content</h3>
+          @if (report.current_target.state === 'available') {
+            @if (report.current_target.author; as author) {
+              <p class="meta">
+                <a [routerLink]="['/u', author.handle]"
+                  >{{ author.display_name }} · @{{ author.handle }}</a
+                >
+                @if (report.current_target.item_route) {
+                  ·
+                  <a [routerLink]="report.current_target.item_route">{{
+                    report.current_target.item_name
+                  }}</a>
+                }
+              </p>
+            }
+            <p>{{ report.current_target.body }}</p>
+          } @else if (report.current_target.state === 'moderation_removed') {
+            <p i18n="@@moderationAlreadyRemoved">Content already removed by moderation</p>
+          } @else {
+            <p i18n="@@moderationCurrentUnavailable">Content currently unavailable</p>
+          }
+        </section>
 
-      <section class="plain-text-block current" aria-labelledby="current-content-heading">
-        <h3 id="current-content-heading" i18n="@@moderationCurrentContent">Current content</h3>
-        @if (report.current_target.state === 'available') {
-          @if (report.current_target.author; as author) {
-            <p class="meta">
-              <a [routerLink]="['/u', author.handle]"
-                >{{ author.display_name }} · @{{ author.handle }}</a
-              >
-              @if (report.current_target.item_route) {
-                ·
-                <a [routerLink]="report.current_target.item_route">{{
-                  report.current_target.item_name
-                }}</a>
-              }
+        <section class="restriction-form" aria-labelledby="posting-restriction-heading">
+          <h3 id="posting-restriction-heading" i18n="@@communityPostingRestrictionHeading">
+            Community posting restriction
+          </h3>
+          @if (report.author_restriction; as restriction) {
+            <p>
+              <span i18n="@@communityRestrictionActiveUntil">Posting is restricted until</span>
+              <time [attr.datetime]="restriction.expires_at">{{
+                restriction.expires_at | date: 'medium'
+              }}</time
+              >.
+            </p>
+            <button
+              type="button"
+              class="danger"
+              [disabled]="restrictionPending()"
+              (click)="revokeRestriction()"
+              i18n="@@communityRestrictionRevoke"
+            >
+              Revoke restriction
+            </button>
+          } @else if (report.can_restrict_author) {
+            <label for="restriction-duration" i18n="@@communityRestrictionDuration">Duration</label>
+            <select
+              id="restriction-duration"
+              name="restrictionDuration"
+              [(ngModel)]="restrictionDuration"
+              [disabled]="restrictionPending()"
+            >
+              <option value="24h" i18n="@@communityRestriction24Hours">24 hours</option>
+              <option value="7d" i18n="@@communityRestriction7Days">7 days</option>
+              <option value="30d" i18n="@@communityRestriction30Days">30 days</option>
+            </select>
+            <label for="restriction-reason" i18n="@@communityRestrictionReason"
+              >Private reason</label
+            >
+            <textarea
+              id="restriction-reason"
+              name="restrictionReason"
+              [(ngModel)]="restrictionReason"
+              maxlength="1000"
+              [disabled]="restrictionPending()"
+            ></textarea>
+            <p class="hint" i18n="@@communityRestrictionReasonHint">
+              Visible only in moderation records. It is not shown publicly or to the affected user.
+            </p>
+            <button
+              type="button"
+              class="danger"
+              [disabled]="restrictionPending() || !restrictionReason.trim()"
+              (click)="imposeRestriction()"
+              i18n="@@communityRestrictionImpose"
+            >
+              Restrict community posting
+            </button>
+          } @else {
+            <p i18n="@@communityRestrictionUnavailable">
+              The reported author account is unavailable for this action.
             </p>
           }
-          <p>{{ report.current_target.body }}</p>
-        } @else if (report.current_target.state === 'moderation_removed') {
-          <p i18n="@@moderationAlreadyRemoved">Content already removed by moderation</p>
+        </section>
+
+        @if (report.resolution; as resolution) {
+          <section class="resolution-summary" aria-labelledby="resolution-heading">
+            <h3 id="resolution-heading" i18n="@@moderationResolution">Resolution</h3>
+            <p>
+              <strong>{{ outcomeLabel(resolution.outcome) }}</strong>
+            </p>
+            <time [attr.datetime]="resolution.created_at">{{
+              resolution.created_at | date: 'medium'
+            }}</time>
+            @if (resolution.note) {
+              <h4 i18n="@@moderationModeratorNote">Moderator note</h4>
+              <p>{{ resolution.note }}</p>
+            }
+          </section>
         } @else {
-          <p i18n="@@moderationCurrentUnavailable">Content currently unavailable</p>
+          <section class="resolution-form" aria-labelledby="resolution-heading">
+            <h3 id="resolution-heading" i18n="@@moderationResolveReport">Resolve report</h3>
+            <label for="moderator-note" i18n="@@moderationModeratorNote">Moderator note</label>
+            <textarea
+              id="moderator-note"
+              name="moderatorNote"
+              [(ngModel)]="moderatorNote"
+              maxlength="1000"
+              [disabled]="resolving()"
+            ></textarea>
+            <p class="hint" i18n="@@moderationNotePrivate">
+              Private and visible only in moderation tooling.
+            </p>
+            <div class="resolution-actions">
+              <button
+                type="button"
+                (click)="resolve('no_action')"
+                [disabled]="resolving()"
+                i18n="@@moderationNoAction"
+              >
+                No action
+              </button>
+              <button
+                class="danger"
+                type="button"
+                (click)="resolve('content_removed')"
+                [disabled]="resolving() || !report.can_remove_content"
+                i18n="@@moderationRemoveContent"
+              >
+                Remove content
+              </button>
+            </div>
+          </section>
         }
       </section>
+    }
+  } @else {
+    <nav
+      class="queue-tabs"
+      aria-label="Direct-message report status"
+      i18n-aria-label="@@moderationDirectMessageFilters"
+    >
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'open'"
+        [attr.aria-pressed]="queueStatus() === 'open'"
+        (click)="selectQueue('open')"
+        i18n="@@moderationOpenReports"
+      >
+        Open reports
+      </button>
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'resolved'"
+        [attr.aria-pressed]="queueStatus() === 'resolved'"
+        (click)="selectQueue('resolved')"
+        i18n="@@moderationResolvedReports"
+      >
+        Resolved reports
+      </button>
+    </nav>
 
-      <section class="restriction-form" aria-labelledby="posting-restriction-heading">
-        <h3 id="posting-restriction-heading" i18n="@@communityPostingRestrictionHeading">
-          Community posting restriction
-        </h3>
-        @if (report.author_restriction; as restriction) {
-          <p>
-            <span i18n="@@communityRestrictionActiveUntil">Posting is restricted until</span>
-            <time [attr.datetime]="restriction.expires_at">{{
-              restriction.expires_at | date: 'medium'
-            }}</time
-            >.
-          </p>
-          <button
-            type="button"
-            class="danger"
-            [disabled]="restrictionPending()"
-            (click)="revokeRestriction()"
-            i18n="@@communityRestrictionRevoke"
-          >
-            Revoke restriction
-          </button>
-        } @else if (report.can_restrict_author) {
-          <label for="restriction-duration" i18n="@@communityRestrictionDuration">Duration</label>
-          <select
-            id="restriction-duration"
-            name="restrictionDuration"
-            [(ngModel)]="restrictionDuration"
-            [disabled]="restrictionPending()"
-          >
-            <option value="24h" i18n="@@communityRestriction24Hours">24 hours</option>
-            <option value="7d" i18n="@@communityRestriction7Days">7 days</option>
-            <option value="30d" i18n="@@communityRestriction30Days">30 days</option>
-          </select>
-          <label for="restriction-reason" i18n="@@communityRestrictionReason">Private reason</label>
-          <textarea
-            id="restriction-reason"
-            name="restrictionReason"
-            [(ngModel)]="restrictionReason"
-            maxlength="1000"
-            [disabled]="restrictionPending()"
-          ></textarea>
-          <p class="hint" i18n="@@communityRestrictionReasonHint">
-            Visible only in moderation records. It is not shown publicly or to the affected user.
-          </p>
-          <button
-            type="button"
-            class="danger"
-            [disabled]="restrictionPending() || !restrictionReason.trim()"
-            (click)="imposeRestriction()"
-            i18n="@@communityRestrictionImpose"
-          >
-            Restrict community posting
-          </button>
+    @if (loading()) {
+      <p class="state-card" role="status" i18n="@@moderationDirectMessageLoading">
+        Loading direct-message reports…
+      </p>
+    } @else if (!directMessageReports().length) {
+      <div class="state-card">
+        @if (queueStatus() === 'open') {
+          <h2 i18n="@@moderationNoOpenDirectMessageReports">No open direct-message reports</h2>
         } @else {
-          <p i18n="@@communityRestrictionUnavailable">
-            The reported author account is unavailable for this action.
-          </p>
+          <h2 i18n="@@moderationNoResolvedDirectMessageReports">
+            No resolved direct-message reports
+          </h2>
         }
-      </section>
+      </div>
+    } @else {
+      <ol class="report-list">
+        @for (report of directMessageReports(); track report.id) {
+          <li>
+            <article class="report-card">
+              <div class="report-card-heading">
+                <div>
+                  <p class="reason">{{ reasonLabel(report.reason) }}</p>
+                  <p class="meta">
+                    <span i18n="@@moderationDirectMessageTarget">Direct message</span>
+                    ·
+                    <time [attr.datetime]="report.reported_at">{{
+                      report.reported_at | date: 'medium'
+                    }}</time>
+                  </p>
+                </div>
+                @if (report.outcome) {
+                  <span class="status resolved">{{
+                    directMessageOutcomeLabel(report.outcome)
+                  }}</span>
+                } @else {
+                  <span class="status open" i18n="@@moderationOpenStatus">Open</span>
+                }
+              </div>
+              <p class="current-state">
+                @if (report.evidence_state === 'purged') {
+                  <span i18n="@@moderationEvidencePurged"
+                    >Evidence purged under the retention policy</span
+                  >
+                } @else {
+                  <span i18n="@@moderationEvidenceAvailable"
+                    >Bounded report evidence available</span
+                  >
+                }
+                @if (report.retention_hold_active) {
+                  · <span i18n="@@moderationRetentionHold">retention hold active</span>
+                }
+              </p>
+              <button
+                type="button"
+                (click)="openDirectMessageReport(report.id)"
+                i18n="@@moderationReviewReport"
+              >
+                Review report
+              </button>
+            </article>
+          </li>
+        }
+      </ol>
+      @if (directMessageReports().length < total()) {
+        <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+          @if (loadingMore()) {
+            <span i18n="@@moderationLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@moderationLoadMore">Load more</span>
+          }
+        </button>
+      }
+    }
 
-      @if (report.resolution; as resolution) {
-        <section class="resolution-summary" aria-labelledby="resolution-heading">
-          <h3 id="resolution-heading" i18n="@@moderationResolution">Resolution</h3>
-          <p>
-            <strong>{{ outcomeLabel(resolution.outcome) }}</strong>
-          </p>
-          <time [attr.datetime]="resolution.created_at">{{
-            resolution.created_at | date: 'medium'
-          }}</time>
-          @if (resolution.note) {
-            <h4 i18n="@@moderationModeratorNote">Moderator note</h4>
-            <p>{{ resolution.note }}</p>
+    @if (detailLoading()) {
+      <p class="state-card" role="status" i18n="@@moderationDetailLoading">
+        Loading report details…
+      </p>
+    }
+    @if (selectedDirectMessage(); as report) {
+      <section class="report-detail" aria-labelledby="direct-message-detail-heading">
+        <div class="detail-heading">
+          <div>
+            <p class="ui-eyebrow" i18n="@@moderationEvidenceOnlyEyebrow">
+              Evidence-only private record
+            </p>
+            <h2 id="direct-message-detail-heading" i18n="@@moderationDirectMessageDetail">
+              Direct-message report detail
+            </h2>
+          </div>
+          <button type="button" (click)="closeDirectMessageDetail()" i18n="@@moderationCloseDetail">
+            Close
+          </button>
+        </div>
+        @if (resolutionError()) {
+          <p class="message error" role="alert">{{ resolutionError() }}</p>
+        }
+
+        <dl class="facts">
+          <div>
+            <dt i18n="@@moderationReason">Reason</dt>
+            <dd>{{ reasonLabel(report.reason) }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@moderationReportedAt">Reported</dt>
+            <dd>
+              <time [attr.datetime]="report.reported_at">{{
+                report.reported_at | date: 'medium'
+              }}</time>
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@moderationMessageCreated">Message created</dt>
+            <dd>
+              <time [attr.datetime]="report.evidence_message_created_at">{{
+                report.evidence_message_created_at | date: 'medium'
+              }}</time>
+            </dd>
+          </div>
+          <div>
+            <dt i18n="@@moderationConversationCreated">Conversation created</dt>
+            <dd>
+              <time [attr.datetime]="report.evidence_conversation_created_at">{{
+                report.evidence_conversation_created_at | date: 'medium'
+              }}</time>
+            </dd>
+          </div>
+        </dl>
+
+        @if (report.sender_identity; as identity) {
+          <section class="plain-text-block current" aria-labelledby="sender-evidence-heading">
+            <h3 id="sender-evidence-heading" i18n="@@moderationSenderEvidence">
+              Sender identity evidence
+            </h3>
+            <p>{{ identity.display_name }} · @{{ identity.handle }}</p>
+          </section>
+        }
+
+        @if (report.details) {
+          <section class="plain-text-block" aria-labelledby="direct-report-details-heading">
+            <h3 id="direct-report-details-heading" i18n="@@moderationReportDetails">
+              Report details
+            </h3>
+            <p>{{ report.details }}</p>
+          </section>
+        }
+
+        <section
+          class="plain-text-block evidence"
+          aria-labelledby="direct-reported-message-heading"
+        >
+          <h3 id="direct-reported-message-heading" i18n="@@moderationReportedMessage">
+            Reported message
+          </h3>
+          @if (report.evidence_state === 'available' && report.evidence_message_body) {
+            <p>{{ report.evidence_message_body }}</p>
+          } @else {
+            <p i18n="@@moderationEvidencePurged">Evidence purged under the retention policy</p>
           }
         </section>
-      } @else {
-        <section class="resolution-form" aria-labelledby="resolution-heading">
-          <h3 id="resolution-heading" i18n="@@moderationResolveReport">Resolve report</h3>
-          <label for="moderator-note" i18n="@@moderationModeratorNote">Moderator note</label>
-          <textarea
-            id="moderator-note"
-            name="moderatorNote"
-            [(ngModel)]="moderatorNote"
-            maxlength="1000"
-            [disabled]="resolving()"
-          ></textarea>
-          <p class="hint" i18n="@@moderationNotePrivate">
-            Private and visible only in moderation tooling.
-          </p>
-          <div class="resolution-actions">
-            <button
-              type="button"
-              (click)="resolve('no_action')"
+
+        <p class="privacy-boundary" i18n="@@moderationNoConversationAccess">
+          This review contains only submitted evidence. The rest of the private conversation is not
+          available here.
+        </p>
+
+        @if (report.resolution; as resolution) {
+          <section class="resolution-summary" aria-labelledby="direct-resolution-heading">
+            <h3 id="direct-resolution-heading" i18n="@@moderationResolution">Resolution</h3>
+            <p>
+              <strong>{{ directMessageOutcomeLabel(resolution.outcome) }}</strong>
+            </p>
+            <time [attr.datetime]="resolution.created_at">{{
+              resolution.created_at | date: 'medium'
+            }}</time>
+            @if (resolution.note) {
+              <h4 i18n="@@moderationModeratorNote">Moderator note</h4>
+              <p>{{ resolution.note }}</p>
+            }
+          </section>
+        } @else {
+          <section class="resolution-form" aria-labelledby="direct-resolution-heading">
+            <h3 id="direct-resolution-heading" i18n="@@moderationResolveReport">Resolve report</h3>
+            <label for="direct-moderator-note" i18n="@@moderationModeratorNote"
+              >Moderator note</label
+            >
+            <textarea
+              id="direct-moderator-note"
+              name="directModeratorNote"
+              [(ngModel)]="moderatorNote"
+              maxlength="1000"
               [disabled]="resolving()"
-              i18n="@@moderationNoAction"
-            >
-              No action
-            </button>
-            <button
-              class="danger"
-              type="button"
-              (click)="resolve('content_removed')"
-              [disabled]="resolving() || !report.can_remove_content"
-              i18n="@@moderationRemoveContent"
-            >
-              Remove content
-            </button>
-          </div>
-        </section>
-      }
-    </section>
+            ></textarea>
+            <p class="hint" i18n="@@moderationNotePrivate">
+              Private and visible only in moderation tooling.
+            </p>
+            <div class="resolution-actions">
+              <button
+                type="button"
+                (click)="resolveDirectMessage('no_action')"
+                [disabled]="resolving()"
+                i18n="@@moderationNoAction"
+              >
+                No action
+              </button>
+              <button
+                class="danger"
+                type="button"
+                (click)="resolveDirectMessage('message_removed')"
+                [disabled]="resolving() || report.evidence_state === 'purged'"
+                i18n="@@moderationRemoveMessage"
+              >
+                Remove message
+              </button>
+            </div>
+          </section>
+        }
+      </section>
+    }
   }
 </section>

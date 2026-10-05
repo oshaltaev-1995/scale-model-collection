@@ -2,7 +2,7 @@
 
 **Implementation date:** 2026-10-05
 
-**Status:** CLOSED. M3 subsequently closed; M4 is the next package and has not started.
+**Status:** CLOSED. M3 and M4 subsequently closed; X1 is the next package and has not started.
 
 ## 1. Reconciliation and scope
 
@@ -129,11 +129,11 @@ C1/C2 may operationalize the tested primitive.
 The existing `community_abuse_events` ledger remains the single minimal User/type/time operational
 table and now accepts three additional values. Exact per-User windows are:
 
-| Event | 10 minutes | 24 hours |
-| --- | ---: | ---: |
-| `direct_message_sent` | 30 | 200 |
-| `new_direct_conversation` | 5 | 20 |
-| `direct_message_report_created` | 10 | 50 |
+| Event                           | 10 minutes | 24 hours |
+| ------------------------------- | ---------: | -------: |
+| `direct_message_sent`           |         30 |      200 |
+| `new_direct_conversation`       |          5 |       20 |
+| `direct_message_report_created` |         10 |       50 |
 
 Reservations serialize on the User row, preflight every requested event/window before inserting
 any event, and share the caller transaction. The ledger stores no body, target, reason, identity
@@ -170,5 +170,6 @@ multi-event/concurrent reservation, M1 regression, and `0042 → 0043 → 0042 �
 M3 subsequently added the participant-scoped messaging HTTP contracts, pagination, idempotent
 send/read behavior, report/block endpoints and moderator DM-report routes without changing M2's
 persistence or abuse policy. See
-[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md). M4 is the next package;
-the default-OFF capability implementation remains C2.
+[`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md). M4 subsequently added
+the responsive messaging frontend and evidence-only moderator integration; the default-OFF
+capability implementation remains C2.

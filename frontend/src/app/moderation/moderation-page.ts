@@ -6,6 +6,12 @@ import { finalize } from 'rxjs';
 
 import { DiscussionReportReason } from '../core/discussion-report.service';
 import {
+  DirectMessageModerationDetail,
+  DirectMessageModerationOutcome,
+  DirectMessageModerationSummary,
+  MessagingService,
+} from '../core/messaging.service';
+import {
   CommunityRestrictionDuration,
   ModerationOutcome,
   ModerationQueueStatus,
@@ -21,10 +27,14 @@ import {
 })
 export class ModerationPage implements OnInit {
   private readonly moderation = inject(ModerationService);
+  private readonly messaging = inject(MessagingService);
 
   protected readonly reports = signal<ModerationReport[]>([]);
   protected readonly selected = signal<ModerationReport | null>(null);
   protected readonly queueStatus = signal<ModerationQueueStatus>('open');
+  protected readonly moderationTarget = signal<'discussion' | 'direct_message'>('discussion');
+  protected readonly directMessageReports = signal<DirectMessageModerationSummary[]>([]);
+  protected readonly selectedDirectMessage = signal<DirectMessageModerationDetail | null>(null);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly loading = signal(true);
@@ -39,6 +49,16 @@ export class ModerationPage implements OnInit {
   protected restrictionDuration: CommunityRestrictionDuration = '24h';
   protected restrictionReason = '';
 
+  protected selectTarget(target: 'discussion' | 'direct_message'): void {
+    if (this.moderationTarget() === target) return;
+    this.moderationTarget.set(target);
+    this.selected.set(null);
+    this.selectedDirectMessage.set(null);
+    this.notice.set('');
+    this.error.set('');
+    this.loadCurrentTarget();
+  }
+
   ngOnInit(): void {
     this.load();
   }
@@ -47,7 +67,8 @@ export class ModerationPage implements OnInit {
     if (this.queueStatus() === status) return;
     this.queueStatus.set(status);
     this.selected.set(null);
-    this.load();
+    this.selectedDirectMessage.set(null);
+    this.loadCurrentTarget();
   }
 
   protected load(): void {
@@ -68,6 +89,10 @@ export class ModerationPage implements OnInit {
   }
 
   protected loadMore(): void {
+    if (this.moderationTarget() === 'direct_message') {
+      this.loadMoreDirectMessages();
+      return;
+    }
     if (this.loadingMore() || this.reports().length >= this.total()) return;
     const nextPage = this.page() + 1;
     this.loadingMore.set(true);
@@ -106,6 +131,63 @@ export class ModerationPage implements OnInit {
     this.selected.set(null);
     this.moderatorNote = '';
     this.resolutionError.set('');
+  }
+
+  protected openDirectMessageReport(reportId: string): void {
+    this.detailLoading.set(true);
+    this.resolutionError.set('');
+    this.notice.set('');
+    this.messaging
+      .getModerationReport(reportId)
+      .pipe(finalize(() => this.detailLoading.set(false)))
+      .subscribe({
+        next: (report) => {
+          this.selectedDirectMessage.set(report);
+          this.moderatorNote = report.resolution?.note ?? '';
+        },
+        error: (error) => this.resolutionError.set(this.messaging.errorMessage(error)),
+      });
+  }
+
+  protected closeDirectMessageDetail(): void {
+    this.selectedDirectMessage.set(null);
+    this.moderatorNote = '';
+    this.resolutionError.set('');
+  }
+
+  protected resolveDirectMessage(outcome: DirectMessageModerationOutcome): void {
+    const report = this.selectedDirectMessage();
+    if (!report || report.resolution || this.resolving()) return;
+    if (
+      outcome === 'message_removed' &&
+      !globalThis.confirm(
+        $localize`:@@moderationRemoveMessageConfirmation:The reported message will become a neutral tombstone for both participants. Continue?`,
+      )
+    ) {
+      return;
+    }
+    this.resolving.set(true);
+    this.resolutionError.set('');
+    this.messaging
+      .resolveModerationReport(report.id, outcome, this.moderatorNote.trim() || null)
+      .pipe(finalize(() => this.resolving.set(false)))
+      .subscribe({
+        next: (resolved) => {
+          this.selectedDirectMessage.set(resolved);
+          this.notice.set($localize`:@@moderationResolutionSaved:The report decision was saved.`);
+          if (this.queueStatus() === 'open') {
+            this.directMessageReports.update((rows) =>
+              rows.filter((row) => row.id !== resolved.id),
+            );
+            this.total.update((total) => Math.max(0, total - 1));
+          } else {
+            this.directMessageReports.update((rows) =>
+              rows.map((row) => (row.id === resolved.id ? resolved : row)),
+            );
+          }
+        },
+        error: (error) => this.resolutionError.set(this.messaging.errorMessage(error)),
+      });
   }
 
   protected resolve(outcome: ModerationOutcome): void {
@@ -206,5 +288,51 @@ export class ModerationPage implements OnInit {
     return outcome === 'no_action'
       ? $localize`:@@moderationOutcomeNoAction:No action`
       : $localize`:@@moderationOutcomeContentRemoved:Content removed`;
+  }
+
+  protected directMessageOutcomeLabel(outcome: DirectMessageModerationOutcome): string {
+    return outcome === 'no_action'
+      ? $localize`:@@moderationOutcomeNoAction:No action`
+      : $localize`:@@moderationOutcomeMessageRemoved:Message removed`;
+  }
+
+  private loadCurrentTarget(): void {
+    if (this.moderationTarget() === 'direct_message') this.loadDirectMessages();
+    else this.load();
+  }
+
+  private loadDirectMessages(): void {
+    this.loading.set(true);
+    this.error.set('');
+    this.notice.set('');
+    this.messaging
+      .listModerationReports(this.queueStatus() as 'open' | 'resolved', 1)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.directMessageReports.set(result.reports);
+          this.total.set(result.total);
+          this.page.set(1);
+        },
+        error: (error) => this.error.set(this.messaging.errorMessage(error)),
+      });
+  }
+
+  private loadMoreDirectMessages(): void {
+    if (this.loadingMore() || this.directMessageReports().length >= this.total()) return;
+    const nextPage = this.page() + 1;
+    this.loadingMore.set(true);
+    this.error.set('');
+    this.messaging
+      .listModerationReports(this.queueStatus() as 'open' | 'resolved', nextPage)
+      .pipe(finalize(() => this.loadingMore.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.directMessageReports.update((rows) => [...rows, ...result.reports]);
+          this.total.set(result.total);
+          this.page.set(nextPage);
+        },
+        error: (error) => this.error.set(this.messaging.errorMessage(error)),
+      });
   }
 }

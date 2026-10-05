@@ -7,6 +7,7 @@ import { vi } from 'vitest';
 import { App } from './app';
 import { AuthService, AuthUser } from './core/auth.service';
 import { LocaleService } from './core/locale.service';
+import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 
@@ -18,9 +19,11 @@ class CollectionsTestPage {}
 
 describe('App', () => {
   const user = signal<AuthUser | null>(null);
+  const unreadConversations = signal(0);
 
   beforeEach(async () => {
     user.set(null);
+    unreadConversations.set(0);
     const auth = {
       initialize: vi.fn(),
       logout: () => of({ code: 'AUTH_LOGGED_OUT' }),
@@ -41,6 +44,14 @@ describe('App', () => {
         {
           provide: NotificationService,
           useValue: { unreadCount: signal(0), loadUnreadCount: vi.fn(), reset: vi.fn() },
+        },
+        {
+          provide: MessagingService,
+          useValue: {
+            unreadConversationCount: unreadConversations,
+            loadUnreadCount: vi.fn(),
+            reset: vi.fn(),
+          },
         },
         {
           provide: ModerationService,
@@ -114,6 +125,27 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('.app-sidebar .account-summary')?.textContent,
     ).toContain('collector@example.test');
+  });
+
+  it('places Messages before Notifications and caps its unread badge visibly at 99+', () => {
+    user.set({
+      id: 'owner-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
+    });
+    unreadConversations.set(127);
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const community = [...fixture.nativeElement.querySelectorAll('.app-sidebar .nav-group')].at(2);
+    const communityLinks = [...(community?.querySelectorAll('a') ?? [])].map((link: Element) =>
+      link.textContent?.replace(/\s+/gu, ' ').trim(),
+    );
+    expect(communityLinks).toEqual(['Feed', 'Following', 'Saved', 'Messages99+', 'Notifications']);
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

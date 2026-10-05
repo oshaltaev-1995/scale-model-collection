@@ -15487,6 +15487,86 @@
       <trans-unit id="notFoundTitle" datatype="html"><source>This road ends here</source></trans-unit>
       <trans-unit id="notFoundDescription" datatype="html"><source> The page may have moved, or the address may be incomplete. Your collection is unchanged. </source></trans-unit>
       <trans-unit id="notFoundAction" datatype="html"><source>Go to OMA VERSTAS</source></trans-unit>
+      <trans-unit id="navMessages" datatype="html"><source>Messages</source></trans-unit>
+      <trans-unit id="messagesUnreadLabel" datatype="html"><source><x id="PH" equiv-text="count"/> unread conversations</source></trans-unit>
+      <trans-unit id="messagingDeletedCollector" datatype="html"><source>Deleted collector</source></trans-unit>
+      <trans-unit id="messagingUnavailableCollector" datatype="html"><source>Collector unavailable</source></trans-unit>
+      <trans-unit id="messagingUnknownCollector" datatype="html"><source>Collector</source></trans-unit>
+      <trans-unit id="messagingBodyInvalid" datatype="html"><source>Enter a message between 1 and 4,000 characters.</source></trans-unit>
+      <trans-unit id="messagingUnavailable" datatype="html"><source>Messaging is unavailable for this collector.</source></trans-unit>
+      <trans-unit id="messagingConversationUnavailable" datatype="html"><source>This conversation is unavailable.</source></trans-unit>
+      <trans-unit id="messagingRateLimited" datatype="html"><source>Too many recent messaging actions. Wait a little and try again.</source></trans-unit>
+      <trans-unit id="messagingReportInvalid" datatype="html"><source>Check the report details and try again.</source></trans-unit>
+      <trans-unit id="messagingReportUnavailable" datatype="html"><source>This message is no longer available to report.</source></trans-unit>
+      <trans-unit id="messagingRequestError" datatype="html"><source>Unable to complete the messaging request. Try again.</source></trans-unit>
+      <trans-unit id="messagesEyebrow" datatype="html"><source>Collector conversations</source></trans-unit>
+      <trans-unit id="messagesHeading" datatype="html"><source>Messages</source></trans-unit>
+      <trans-unit id="messagesIntroduction" datatype="html"><source>Private one-to-one conversations with other collectors.</source></trans-unit>
+      <trans-unit id="messagesInboxHeading" datatype="html"><source>Inbox</source></trans-unit>
+      <trans-unit id="messagesInboxLoading" datatype="html"><source>Loading conversations…</source></trans-unit>
+      <trans-unit id="messagesInboxEmpty" datatype="html"><source>No conversations yet</source></trans-unit>
+      <trans-unit id="messagesInboxEmptyBody" datatype="html"><source>Open another collector’s public profile to start a private conversation.</source></trans-unit>
+      <trans-unit id="messagesYouPrefix" datatype="html"><source>You:</source></trans-unit>
+      <trans-unit id="messagesUnreadConversation" datatype="html"><source>Unread conversation</source></trans-unit>
+      <trans-unit id="messagesLoadMoreConversations" datatype="html"><source>Load more conversations</source></trans-unit>
+      <trans-unit id="messagesConversationLoading" datatype="html"><source>Loading conversation…</source></trans-unit>
+      <trans-unit id="messagesBackToInbox" datatype="html"><source>Back to inbox</source></trans-unit>
+      <trans-unit id="messagesIdentityUnavailable" datatype="html"><source>Profile unavailable</source></trans-unit>
+      <trans-unit id="messagesUnblockAction" datatype="html"><source>Unblock</source></trans-unit>
+      <trans-unit id="messagesBlockAction" datatype="html"><source>Block</source></trans-unit>
+      <trans-unit id="messagesBlockedByYou" datatype="html"><source>You blocked this collector. Existing messages remain available.</source></trans-unit>
+      <trans-unit id="messagesSendUnavailable" datatype="html"><source>Messaging is currently unavailable. Existing messages remain available.</source></trans-unit>
+      <trans-unit id="messagesHistoryLabel" datatype="html"><source>Message history</source></trans-unit>
+      <trans-unit id="messagesLoadOlder" datatype="html"><source>Load older messages</source></trans-unit>
+      <trans-unit id="messagesYou" datatype="html"><source>You</source></trans-unit>
+      <trans-unit id="messagingRemovedMessage" datatype="html"><source>Message removed</source></trans-unit>
+      <trans-unit id="messagesReportedStatus" datatype="html"><source>Reported</source></trans-unit>
+      <trans-unit id="messagesReportAction" datatype="html"><source>Report</source></trans-unit>
+      <trans-unit id="messagesComposerLabel" datatype="html"><source>Message</source></trans-unit>
+      <trans-unit id="messagesComposerPlaceholder" datatype="html"><source>Write a private message</source></trans-unit>
+      <trans-unit id="messagesSending" datatype="html"><source>Sending…</source></trans-unit>
+      <trans-unit id="messagesSendAction" datatype="html"><source>Send message</source></trans-unit>
+      <trans-unit id="messagesPrivateEyebrow" datatype="html"><source>Private correspondence</source></trans-unit>
+      <trans-unit id="messagesSelectConversation" datatype="html"><source>Select a conversation</source></trans-unit>
+      <trans-unit id="messagesSelectConversationBody" datatype="html"><source>Choose a collector from your inbox to read or continue the conversation.</source></trans-unit>
+      <trans-unit id="messagesSafetyEyebrow" datatype="html"><source>Private safety report</source></trans-unit>
+      <trans-unit id="messagesReportHeading" datatype="html"><source>Report message</source></trans-unit>
+      <trans-unit id="messagesCloseReport" datatype="html"><source>Close report</source></trans-unit>
+      <trans-unit id="messagesReportPrivacyNote" datatype="html"><source>Moderators receive only this message and the bounded details you submit, not the full conversation.</source></trans-unit>
+      <trans-unit id="messagesReportDetailsHint" datatype="html"><source>Details are required when you choose Other. Maximum 1,000 characters.</source></trans-unit>
+      <trans-unit id="messagesSubmitReport" datatype="html"><source>Submit report</source></trans-unit>
+      <trans-unit id="messagingBlockConfirmation" datatype="html"><source>Block this collector from starting or continuing direct messages with you? Your existing history stays visible.</source></trans-unit>
+      <trans-unit id="messagingBlockedNotice" datatype="html"><source>You blocked this collector for direct messaging.</source></trans-unit>
+      <trans-unit id="messagingUnblockedNotice" datatype="html"><source>You unblocked this collector. You can send messages again.</source></trans-unit>
+      <trans-unit id="messagingUnblockedUnavailableNotice" datatype="html"><source>You unblocked this collector, but messaging is still unavailable.</source></trans-unit>
+      <trans-unit id="messagingReportSubmitted" datatype="html"><source>Report submitted for moderator review.</source></trans-unit>
+      <trans-unit id="messagingReportAlreadySubmitted" datatype="html"><source>You already reported this message.</source></trans-unit>
+      <trans-unit id="moderationTargetFilters" datatype="html"><source>Moderation target</source></trans-unit>
+      <trans-unit id="moderationDiscussionReports" datatype="html"><source>Discussion reports</source></trans-unit>
+      <trans-unit id="moderationDirectMessageReports" datatype="html"><source>Direct-message reports</source></trans-unit>
+      <trans-unit id="moderationDirectMessageFilters" datatype="html"><source>Direct-message report status</source></trans-unit>
+      <trans-unit id="moderationDirectMessageLoading" datatype="html"><source>Loading direct-message reports…</source></trans-unit>
+      <trans-unit id="moderationNoOpenDirectMessageReports" datatype="html"><source>No open direct-message reports</source></trans-unit>
+      <trans-unit id="moderationNoResolvedDirectMessageReports" datatype="html"><source>No resolved direct-message reports</source></trans-unit>
+      <trans-unit id="moderationDirectMessageTarget" datatype="html"><source>Direct message</source></trans-unit>
+      <trans-unit id="moderationEvidencePurged" datatype="html"><source>Evidence purged under the retention policy</source></trans-unit>
+      <trans-unit id="moderationEvidenceAvailable" datatype="html"><source>Bounded report evidence available</source></trans-unit>
+      <trans-unit id="moderationRetentionHold" datatype="html"><source>retention hold active</source></trans-unit>
+      <trans-unit id="moderationEvidenceOnlyEyebrow" datatype="html"><source>Evidence-only private record</source></trans-unit>
+      <trans-unit id="moderationDirectMessageDetail" datatype="html"><source>Direct-message report detail</source></trans-unit>
+      <trans-unit id="moderationMessageCreated" datatype="html"><source>Message created</source></trans-unit>
+      <trans-unit id="moderationConversationCreated" datatype="html"><source>Conversation created</source></trans-unit>
+      <trans-unit id="moderationSenderEvidence" datatype="html"><source>Sender identity evidence</source></trans-unit>
+      <trans-unit id="moderationReportedMessage" datatype="html"><source>Reported message</source></trans-unit>
+      <trans-unit id="moderationNoConversationAccess" datatype="html"><source>This review contains only submitted evidence. The rest of the private conversation is not available here.</source></trans-unit>
+      <trans-unit id="moderationRemoveMessage" datatype="html"><source>Remove message</source></trans-unit>
+      <trans-unit id="moderationRemoveMessageConfirmation" datatype="html"><source>The reported message will become a neutral tombstone for both participants. Continue?</source></trans-unit>
+      <trans-unit id="moderationOutcomeMessageRemoved" datatype="html"><source>Message removed</source></trans-unit>
+      <trans-unit id="messagesStartAction" datatype="html"><source>Message</source></trans-unit>
+      <trans-unit id="messagesNewConversationEyebrow" datatype="html"><source>New private conversation</source></trans-unit>
+      <trans-unit id="messagesMessageCollectorPrefix" datatype="html"><source>Message</source></trans-unit>
+      <trans-unit id="messagesCloseStartDialog" datatype="html"><source>Close message dialog</source></trans-unit>
+      <trans-unit id="messagesFirstMessageLabel" datatype="html"><source>First message</source></trans-unit>
     </body>
   </file>
 </xliff>

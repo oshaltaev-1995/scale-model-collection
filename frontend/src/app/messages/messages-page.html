@@ -1,0 +1,346 @@
+<section class="messages-page" [class.has-selection]="conversation() || conversationLoading()">
+  <header class="messages-heading ui-page-header">
+    <div>
+      <p class="ui-eyebrow" i18n="@@messagesEyebrow">Collector conversations</p>
+      <h1 i18n="@@messagesHeading">Messages</h1>
+      <p i18n="@@messagesIntroduction">Private one-to-one conversations with other collectors.</p>
+    </div>
+  </header>
+
+  <div class="messages-workspace ui-surface">
+    <aside class="inbox-pane" aria-labelledby="inbox-heading">
+      <div class="pane-heading">
+        <h2 id="inbox-heading" i18n="@@messagesInboxHeading">Inbox</h2>
+        <button type="button" class="text-action" (click)="loadInbox()" i18n="@@refreshAction">
+          Refresh
+        </button>
+      </div>
+
+      @if (inboxError()) {
+        <div class="pane-state error" role="alert">
+          <p>{{ inboxError() }}</p>
+          <button type="button" (click)="loadInbox()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else if (inboxLoading()) {
+        <p class="pane-state" role="status" i18n="@@messagesInboxLoading">Loading conversations…</p>
+      } @else if (!inbox().length) {
+        <div class="pane-state empty">
+          <h3 i18n="@@messagesInboxEmpty">No conversations yet</h3>
+          <p i18n="@@messagesInboxEmptyBody">
+            Open another collector’s public profile to start a private conversation.
+          </p>
+        </div>
+      } @else {
+        <ol class="conversation-list">
+          @for (row of inbox(); track row.id) {
+            <li>
+              <button
+                type="button"
+                class="conversation-row"
+                [class.unread]="row.unread"
+                [class.selected]="conversation()?.id === row.id"
+                [attr.aria-current]="conversation()?.id === row.id ? 'true' : null"
+                (click)="openConversation(row.id)"
+              >
+                <span class="conversation-avatar" aria-hidden="true">{{
+                  participantLabel(row.other_participant).charAt(0)
+                }}</span>
+                <span class="conversation-summary">
+                  <span class="conversation-name">{{
+                    participantLabel(row.other_participant)
+                  }}</span>
+                  <span class="conversation-preview">
+                    @if (row.latest_message.sender === 'self') {
+                      <span i18n="@@messagesYouPrefix">You:</span>
+                    }
+                    {{ latestPreview(row.latest_message) }}
+                  </span>
+                </span>
+                <time [attr.datetime]="row.last_message_at">{{
+                  row.last_message_at | date: 'short'
+                }}</time>
+                @if (row.unread) {
+                  <span
+                    class="unread-dot"
+                    aria-label="Unread conversation"
+                    i18n-aria-label="@@messagesUnreadConversation"
+                  ></span>
+                }
+              </button>
+            </li>
+          }
+        </ol>
+        @if (nextCursor()) {
+          <button
+            type="button"
+            class="load-more"
+            [disabled]="inboxMoreLoading()"
+            (click)="loadMoreInbox()"
+          >
+            @if (inboxMoreLoading()) {
+              <span i18n="@@moderationLoadingMore">Loading…</span>
+            } @else {
+              <span i18n="@@messagesLoadMoreConversations">Load more conversations</span>
+            }
+          </button>
+        }
+      }
+    </aside>
+
+    <section class="conversation-pane" aria-labelledby="conversation-heading">
+      @if (conversationLoading()) {
+        <p class="pane-state" role="status" i18n="@@messagesConversationLoading">
+          Loading conversation…
+        </p>
+      } @else if (conversationError()) {
+        <div class="pane-state error" role="alert">
+          <p>{{ conversationError() }}</p>
+          <button type="button" (click)="backToInbox()" i18n="@@messagesBackToInbox">
+            Back to inbox
+          </button>
+        </div>
+      } @else if (conversation(); as current) {
+        <header class="conversation-header">
+          <button
+            type="button"
+            class="mobile-back"
+            (click)="backToInbox()"
+            i18n="@@messagesBackToInbox"
+          >
+            Back to inbox
+          </button>
+          <div class="conversation-identity">
+            <div>
+              <h2 id="conversation-heading">{{ participantLabel(current.other_participant) }}</h2>
+              @if (
+                current.other_participant.state === 'available' && current.other_participant.handle
+              ) {
+                <a [routerLink]="['/u', current.other_participant.handle]"
+                  >@{{ current.other_participant.handle }}</a
+                >
+              } @else {
+                <span class="muted" i18n="@@messagesIdentityUnavailable">Profile unavailable</span>
+              }
+            </div>
+            <button
+              type="button"
+              [class.danger]="!current.viewer_blocked_other"
+              (click)="toggleBlock()"
+            >
+              @if (current.viewer_blocked_other) {
+                <span i18n="@@messagesUnblockAction">Unblock</span>
+              } @else {
+                <span i18n="@@messagesBlockAction">Block</span>
+              }
+            </button>
+          </div>
+          @if (actionError()) {
+            <p class="inline-message error" role="alert">{{ actionError() }}</p>
+          }
+          @if (actionNotice()) {
+            <p class="inline-message success" role="status" aria-live="polite">
+              {{ actionNotice() }}
+            </p>
+          }
+          @if (!current.send_available) {
+            <p class="send-unavailable" role="status">
+              @if (current.viewer_blocked_other) {
+                <span i18n="@@messagesBlockedByYou"
+                  >You blocked this collector. Existing messages remain available.</span
+                >
+              } @else {
+                <span i18n="@@messagesSendUnavailable"
+                  >Messaging is currently unavailable. Existing messages remain available.</span
+                >
+              }
+            </p>
+          }
+        </header>
+
+        <div
+          #messageHistory
+          class="message-history"
+          tabindex="0"
+          aria-label="Message history"
+          i18n-aria-label="@@messagesHistoryLabel"
+        >
+          @if (nextBeforeSequence()) {
+            <button
+              type="button"
+              class="load-older"
+              [disabled]="olderLoading()"
+              (click)="loadOlder()"
+            >
+              @if (olderLoading()) {
+                <span i18n="@@moderationLoadingMore">Loading…</span>
+              } @else {
+                <span i18n="@@messagesLoadOlder">Load older messages</span>
+              }
+            </button>
+          }
+          <ol>
+            @for (message of messages(); track message.id) {
+              <li [class.own-message]="message.sender === 'self'">
+                <article class="message-bubble" [class.removed]="message.state === 'removed'">
+                  <p class="message-author">
+                    @if (message.sender === 'self') {
+                      <span i18n="@@messagesYou">You</span>
+                    } @else {
+                      {{ participantLabel(current.other_participant) }}
+                    }
+                  </p>
+                  @if (message.state === 'removed') {
+                    <p class="message-body tombstone" i18n="@@messagingRemovedMessage">
+                      Message removed
+                    </p>
+                  } @else {
+                    <p class="message-body">{{ message.body }}</p>
+                  }
+                  <footer>
+                    <time [attr.datetime]="message.created_at">{{
+                      message.created_at | date: 'short'
+                    }}</time>
+                    @if (message.sender === 'other' && message.state === 'available') {
+                      @if (reportedMessageIds().has(message.id)) {
+                        <span i18n="@@messagesReportedStatus">Reported</span>
+                      } @else {
+                        <button
+                          type="button"
+                          class="report-action"
+                          (click)="openReport(message)"
+                          i18n="@@messagesReportAction"
+                        >
+                          Report
+                        </button>
+                      }
+                    }
+                  </footer>
+                </article>
+              </li>
+            }
+          </ol>
+        </div>
+
+        <form class="composer" (submit)="$event.preventDefault(); send()">
+          <label for="message-draft" i18n="@@messagesComposerLabel">Message</label>
+          <textarea
+            id="message-draft"
+            name="messageDraft"
+            [(ngModel)]="draft"
+            maxlength="4000"
+            rows="3"
+            [disabled]="!current.send_available || sending()"
+            placeholder="Write a private message"
+            i18n-placeholder="@@messagesComposerPlaceholder"
+          ></textarea>
+          <div class="composer-footer">
+            <span class="character-count">{{ draft.length }} / 4000</span>
+            <button
+              class="primary"
+              type="submit"
+              [disabled]="!current.send_available || !draft.trim() || sending()"
+            >
+              @if (sending()) {
+                <span i18n="@@messagesSending">Sending…</span>
+              } @else {
+                <span i18n="@@messagesSendAction">Send message</span>
+              }
+            </button>
+          </div>
+          @if (sendError()) {
+            <p class="inline-message error" role="alert">{{ sendError() }}</p>
+          }
+        </form>
+      } @else {
+        <div class="conversation-empty">
+          <p class="ui-eyebrow" i18n="@@messagesPrivateEyebrow">Private correspondence</p>
+          <h2 id="conversation-heading" i18n="@@messagesSelectConversation">
+            Select a conversation
+          </h2>
+          <p i18n="@@messagesSelectConversationBody">
+            Choose a collector from your inbox to read or continue the conversation.
+          </p>
+        </div>
+      }
+    </section>
+  </div>
+
+  @if (reportMessage()) {
+    <div class="dialog-backdrop" role="presentation" (mousedown)="closeReport()">
+      <section
+        appDialogFocus
+        class="report-dialog ui-surface"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="message-report-heading"
+        (mousedown)="$event.stopPropagation()"
+      >
+        <header>
+          <div>
+            <p class="ui-eyebrow" i18n="@@messagesSafetyEyebrow">Private safety report</p>
+            <h2 id="message-report-heading" i18n="@@messagesReportHeading">Report message</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            [disabled]="reporting()"
+            (click)="closeReport()"
+            aria-label="Close report"
+            i18n-aria-label="@@messagesCloseReport"
+          >
+            ×
+          </button>
+        </header>
+        <p i18n="@@messagesReportPrivacyNote">
+          Moderators receive only this message and the bounded details you submit, not the full
+          conversation.
+        </p>
+        <label for="message-report-reason" i18n="@@moderationReason">Reason</label>
+        <select id="message-report-reason" [(ngModel)]="reportReason" [disabled]="reporting()">
+          <option value="spam">{{ reasonLabel('spam') }}</option>
+          <option value="harassment_or_abuse">{{ reasonLabel('harassment_or_abuse') }}</option>
+          <option value="hate_or_discrimination">
+            {{ reasonLabel('hate_or_discrimination') }}
+          </option>
+          <option value="privacy_or_personal_information">
+            {{ reasonLabel('privacy_or_personal_information') }}
+          </option>
+          <option value="other">{{ reasonLabel('other') }}</option>
+        </select>
+        <label for="message-report-details" i18n="@@moderationReportDetails">Report details</label>
+        <textarea
+          id="message-report-details"
+          [(ngModel)]="reportDetails"
+          maxlength="1000"
+          rows="5"
+          [disabled]="reporting()"
+        ></textarea>
+        <p class="hint" i18n="@@messagesReportDetailsHint">
+          Details are required when you choose Other. Maximum 1,000 characters.
+        </p>
+        @if (reportError()) {
+          <p class="inline-message error" role="alert">{{ reportError() }}</p>
+        }
+        <div class="dialog-actions">
+          <button
+            type="button"
+            [disabled]="reporting()"
+            (click)="closeReport()"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+          <button
+            class="danger"
+            type="button"
+            [disabled]="reporting() || (reportReason === 'other' && !reportDetails.trim())"
+            (click)="submitReport()"
+            i18n="@@messagesSubmitReport"
+          >
+            Submit report
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</section>

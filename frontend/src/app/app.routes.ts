@@ -109,6 +109,16 @@ export const routes: Routes = [
     loadComponent: () => import('./saved/saved-page').then((module) => module.SavedPage),
   },
   {
+    path: 'messages',
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
+  },
+  {
+    path: 'messages/:conversationId',
+    canActivate: [authenticatedGuard],
+    loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
+  },
+  {
     path: 'notifications/preferences',
     canActivate: [authenticatedGuard],
     loadComponent: () =>

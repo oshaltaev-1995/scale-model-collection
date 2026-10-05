@@ -165,6 +165,10 @@ app-root {
 [data-nav-icon='saved'] .nav-icon::before {
   content: '◇';
 }
+[data-nav-icon='messages'] .nav-icon::before {
+  content: '✉';
+  font-size: 0.85rem;
+}
 [data-nav-icon='notifications'] .nav-icon::before {
   content: '●';
   font-size: 0.64rem;

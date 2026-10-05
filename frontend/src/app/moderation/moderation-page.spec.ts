@@ -11,6 +11,7 @@ import {
   ModerationReportPage,
   ModerationService,
 } from '../core/moderation.service';
+import { MessagingService } from '../core/messaging.service';
 import { ModerationPage } from './moderation-page';
 
 interface ModerationServiceMock {
@@ -167,11 +168,72 @@ describe('ModerationPage', () => {
     revokeButton.click();
     expect(revoke).toHaveBeenCalledWith('restriction-1');
   });
+
+  it('reviews only bounded direct-message evidence and records a terminal decision', async () => {
+    const directReport = {
+      id: 'direct-report-1',
+      reason: 'harassment_or_abuse' as const,
+      reported_at: '2026-10-05T10:00:00Z',
+      reporter_present: true,
+      status: 'open' as const,
+      outcome: null,
+      evidence_state: 'available' as const,
+      retention_hold_active: false,
+      details: 'Bounded reporter details',
+      evidence_message_body: 'One reported private message',
+      evidence_message_created_at: '2026-10-05T09:59:00Z',
+      evidence_conversation_created_at: '2026-10-04T09:00:00Z',
+      sender_identity: { handle: 'sender', display_name: 'Sender Name' },
+      resolution: null,
+      evidence_purge_after: null,
+      evidence_purged_at: null,
+    };
+    const resolveModerationReport = vi.fn(() =>
+      of({
+        ...directReport,
+        status: 'resolved' as const,
+        outcome: 'no_action' as const,
+        resolution: {
+          outcome: 'no_action' as const,
+          note: null,
+          created_at: '2026-10-05T11:00:00Z',
+        },
+      }),
+    );
+    const { fixture } = await render(
+      makeReport(),
+      {},
+      {
+        listModerationReports: vi.fn(() =>
+          of({ reports: [directReport], page: 1, page_size: 25, total: 1 }),
+        ),
+        getModerationReport: vi.fn(() => of(directReport)),
+        resolveModerationReport,
+      },
+    );
+    const directTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
+      1,
+    ) as HTMLButtonElement;
+    directTab.click();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('One reported private message');
+    expect(text).toContain('The rest of the private conversation is not available here');
+    expect(text).not.toContain('neighbouring private message');
+
+    (
+      fixture.nativeElement.querySelector('.resolution-actions button') as HTMLButtonElement
+    ).click();
+    expect(resolveModerationReport).toHaveBeenCalledWith('direct-report-1', 'no_action', null);
+  });
 });
 
 async function render(
   report: ModerationReport,
   overrides: Partial<ModerationServiceMock> = {},
+  messagingOverrides: Record<string, unknown> = {},
 ): Promise<{ fixture: ComponentFixture<ModerationPage>; service: ModerationServiceMock }> {
   const service: ModerationServiceMock = {
     list: vi.fn(() =>
@@ -192,9 +254,23 @@ async function render(
     errorMessage: vi.fn(() => 'Unable to load or update moderation reports.'),
     ...overrides,
   };
+  const messaging = {
+    listModerationReports: vi.fn(() => of({ reports: [], page: 1, page_size: 25, total: 0 })),
+    getModerationReport: vi.fn(),
+    resolveModerationReport: vi.fn(),
+    errorMessage: vi.fn(() => 'Unable to load direct-message reports.'),
+    ...messagingOverrides,
+  };
   await TestBed.configureTestingModule({
     imports: [ModerationPage],
-    providers: [provideRouter([]), { provide: ModerationService, useValue: service }],
+    providers: [
+      provideRouter([]),
+      { provide: ModerationService, useValue: service },
+      {
+        provide: MessagingService,
+        useValue: messaging,
+      },
+    ],
   }).compileComponents();
   const fixture = TestBed.createComponent(ModerationPage);
   fixture.detectChanges();

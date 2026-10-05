@@ -1,21 +1,24 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, combineLatest, forkJoin, map, of, switchMap, tap } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { catchError, combineLatest, finalize, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { FollowService, FollowState } from '../core/follow.service';
+import { MessagingService } from '../core/messaging.service';
 import {
   PublicProfile,
   PublicProfileContent,
   PublicProfileItemSummary,
   PublicProfileService,
 } from '../core/public-profile.service';
+import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, DialogFocusDirective, FormsModule, RouterLink],
   selector: 'app-public-profile-page',
   styleUrl: './public-profile-page.scss',
   templateUrl: './public-profile-page.html',
@@ -24,7 +27,9 @@ export class PublicProfilePage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
   private readonly follows = inject(FollowService);
   private readonly auth = inject(AuthService);
+  private readonly messaging = inject(MessagingService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly title = inject(Title);
 
@@ -37,6 +42,11 @@ export class PublicProfilePage implements OnInit {
   protected readonly followBusy = signal(false);
   protected readonly followError = signal('');
   protected readonly followStatus = signal('');
+  protected readonly messageDialogOpen = signal(false);
+  protected readonly messageSending = signal(false);
+  protected readonly messageError = signal('');
+  protected messageDraft = '';
+  private pendingClientMessageId: string | null = null;
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -110,6 +120,46 @@ export class PublicProfilePage implements OnInit {
         this.followError.set(this.follows.errorMessage(error));
       },
     });
+  }
+
+  protected openMessageDialog(): void {
+    if (!this.auth.user() || this.followState()?.reason === 'self') return;
+    this.messageError.set('');
+    this.messageDialogOpen.set(true);
+  }
+
+  protected closeMessageDialog(): void {
+    if (this.messageSending()) return;
+    this.messageDialogOpen.set(false);
+    this.messageError.set('');
+  }
+
+  protected startConversation(): void {
+    const profile = this.profile();
+    const body = this.messageDraft.trim();
+    if (!profile || !body || body.length > 4000 || this.messageSending()) return;
+    const clientMessageId = this.pendingClientMessageId ?? crypto.randomUUID();
+    this.pendingClientMessageId = clientMessageId;
+    this.messageSending.set(true);
+    this.messageError.set('');
+    this.messaging
+      .startConversation(profile.handle, body, clientMessageId)
+      .pipe(finalize(() => this.messageSending.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.pendingClientMessageId = null;
+          this.messageDraft = '';
+          this.messageDialogOpen.set(false);
+          this.messaging.loadUnreadCount();
+          void this.router.navigate(['/messages', result.conversation.id]);
+        },
+        error: (error) => this.messageError.set(this.messaging.errorMessage(error)),
+      });
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closeMessageDialogOnEscape(): void {
+    if (this.messageDialogOpen()) this.closeMessageDialog();
   }
 
   protected initial(): string {

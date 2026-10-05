@@ -5,6 +5,7 @@ import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
 import { AppLocale, LocaleService } from './core/locale.service';
+import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
@@ -19,6 +20,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
   protected readonly moderation = inject(ModerationService);
+  protected readonly messaging = inject(MessagingService);
   protected readonly notifications = inject(NotificationService);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
@@ -34,9 +36,11 @@ export class App implements OnInit, OnDestroy {
       notificationUserId = userId;
       if (userId) {
         this.notifications.loadUnreadCount();
+        this.messaging.loadUnreadCount();
         this.moderation.refreshCapabilities();
       } else {
         this.notifications.reset();
+        this.messaging.reset();
         this.moderation.reset();
       }
     });
@@ -80,6 +84,14 @@ export class App implements OnInit, OnDestroy {
 
   protected unreadLabel(count: number): string {
     return $localize`:@@notificationsUnreadLabel:${count} unread notifications`;
+  }
+
+  protected messagesUnreadLabel(count: number): string {
+    return $localize`:@@messagesUnreadLabel:${count} unread conversations`;
+  }
+
+  protected badgeCount(count: number): string {
+    return count > 99 ? '99+' : String(count);
   }
 
   protected openMobileMenu(): void {

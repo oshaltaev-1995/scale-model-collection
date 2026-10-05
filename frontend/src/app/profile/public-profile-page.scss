@@ -198,6 +198,67 @@
   text-align: right;
 }
 
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.message-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(7 42 34 / 54%);
+}
+
+.message-dialog {
+  display: grid;
+  gap: 0.8rem;
+  width: min(100%, 35rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  box-shadow: var(--smc-shadow-raised);
+}
+
+.message-dialog header,
+.message-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.message-dialog h2,
+.message-dialog p {
+  margin: 0;
+}
+
+.message-dialog textarea {
+  width: 100%;
+}
+
+.message-dialog-count {
+  color: var(--smc-muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.message-dialog-error {
+  padding: 0.75rem;
+  border-radius: var(--ov-radius-sm);
+  background: var(--ov-error-surface);
+  color: var(--ov-error);
+}
+
+.message-dialog-actions {
+  justify-content: flex-end;
+}
+
 .follow-actions button {
   min-width: 7rem;
 }
@@ -325,6 +386,13 @@ h1 {
     width: 100%;
     margin-left: 0;
     text-align: left;
+  }
+
+  .profile-actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
   }
 
   .profile-details {

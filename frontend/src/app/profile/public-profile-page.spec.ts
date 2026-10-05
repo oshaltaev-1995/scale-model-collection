@@ -6,6 +6,7 @@ import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
+import { ExchangeService } from '../core/exchange.service';
 import { FollowService } from '../core/follow.service';
 import { MessagingService } from '../core/messaging.service';
 import { PublicProfileService } from '../core/public-profile.service';
@@ -164,6 +165,63 @@ describe('PublicProfilePage', () => {
       expect.any(String),
     );
   });
+
+  it('shows eligible Exchange items with approved Catalogue media and omits a misleading zero section', async () => {
+    const listProfileOffers = vi.fn(() =>
+      of({ items: [exchangeOffer], total: 1, next_cursor: null }),
+    );
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      undefined,
+      undefined,
+      listProfileOffers,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Available for exchange');
+    expect(root.textContent).toContain('Exchange physical item');
+    expect(root.textContent?.match(/Collector One/g)).toBeNull();
+    expect(root.querySelector('img[src="https://media.invalid/catalogue.webp"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/u/collector-43/items/exchange-item"]')).not.toBeNull();
+    expect(listProfileOffers).toHaveBeenCalledWith('collector-43');
+  });
+
+  it('appends Exchange cursor pages without repeating profile-owner identity', async () => {
+    const secondOffer = {
+      ...exchangeOffer,
+      offer_id: 'exchange-offer-2',
+      item: {
+        ...exchangeOffer.item,
+        public_id: 'exchange-item-2',
+        name: 'Second exchange item',
+      },
+    };
+    const listProfileOffers = vi
+      .fn()
+      .mockReturnValueOnce(of({ items: [exchangeOffer], total: 2, next_cursor: 'opaque-next' }))
+      .mockReturnValueOnce(of({ items: [secondOffer], total: 2, next_cursor: null }));
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      undefined,
+      undefined,
+      listProfileOffers,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    const loadMore = Array.from(root.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('Load more'),
+    );
+    expect(loadMore).toBeDefined();
+    loadMore?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(listProfileOffers).toHaveBeenNthCalledWith(2, 'collector-43', 'opaque-next');
+    expect(root.textContent).toContain('Exchange physical item');
+    expect(root.textContent).toContain('Second exchange item');
+    expect(root.textContent?.match(/Collector One/g)).toBeNull();
+  });
 });
 
 async function createFixture(
@@ -177,6 +235,9 @@ async function createFixture(
     unfollow: ReturnType<typeof vi.fn>;
   },
   messagingFixture?: { startConversation: ReturnType<typeof vi.fn> },
+  listProfileOffers: ReturnType<typeof vi.fn> = vi.fn(() =>
+    of({ items: [], total: 0, next_cursor: null }),
+  ),
 ): Promise<ComponentFixture<PublicProfilePage>> {
   await TestBed.configureTestingModule({
     imports: [PublicProfilePage],
@@ -196,6 +257,13 @@ async function createFixture(
           getPublicContent,
           isNotFound: () => notFound,
           errorMessage: () => 'Profile unavailable',
+        },
+      },
+      {
+        provide: ExchangeService,
+        useValue: {
+          listProfileOffers,
+          publicErrorMessage: () => 'Exchange unavailable',
         },
       },
       {
@@ -305,4 +373,27 @@ const profileContent = {
   items_page: 1,
   items_page_size: 12,
   items_total: 1,
+};
+
+const exchangeOffer = {
+  offer_id: 'exchange-offer',
+  offered_at: '2026-10-05T10:00:00Z',
+  collector: { handle: 'collector-43', display_name: 'Collector One' },
+  item: {
+    public_id: 'exchange-item',
+    name: 'Exchange physical item',
+    condition: 'excellent',
+    catalogue: {
+      id: 'catalogue-a',
+      name: 'Catalogue model',
+      manufacturer: 'Тантал',
+      brand: null,
+      series: 'Numbered',
+      scale: '1:43',
+      primary_image: {
+        ...safeItem.catalogue.primary_image,
+        url: 'https://media.invalid/catalogue.webp',
+      },
+    },
+  },
 };

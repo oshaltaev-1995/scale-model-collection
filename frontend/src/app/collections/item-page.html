@@ -338,6 +338,89 @@
             </div>
           </details>
         }
+        @if (!current.deleted_at) {
+          <section
+            class="exchange-control"
+            aria-labelledby="item-exchange-heading"
+            [attr.aria-busy]="exchangeLoading() || exchangePending()"
+          >
+            <div class="exchange-control-heading">
+              <div>
+                <p class="eyebrow" i18n="@@exchangeFundEyebrow">Exchange fund</p>
+                <h2 id="item-exchange-heading" i18n="@@exchangeOwnerTitle">Exchange</h2>
+              </div>
+              @if (exchangeState(); as state) {
+                <label class="exchange-switch" for="item-exchange-toggle">
+                  <input
+                    id="item-exchange-toggle"
+                    type="checkbox"
+                    [checked]="state.offered"
+                    [disabled]="exchangePending() || (!state.offered && !mayCreateExchangeOffer())"
+                    aria-describedby="item-exchange-status item-exchange-feedback"
+                    (change)="setExchangeOffered($any($event.target).checked, $any($event.target))"
+                  />
+                  <span i18n="@@exchangeOwnerToggle">Available for exchange</span>
+                </label>
+              }
+            </div>
+
+            @if (exchangeLoading()) {
+              <p class="operation-status" role="status" i18n="@@exchangeOwnerLoading">
+                Loading exchange status…
+              </p>
+            } @else if (exchangeLoadError()) {
+              <div class="inline-error exchange-feedback" role="alert">
+                <span>{{ exchangeLoadError() }}</span>
+                <button type="button" (click)="retryExchangeState()" i18n="@@retryAction">
+                  Retry
+                </button>
+              </div>
+            } @else if (exchangeState(); as state) {
+              <div
+                id="item-exchange-status"
+                class="exchange-status-row"
+                [class.public]="state.effectively_public"
+                [class.suppressed]="state.offered && !state.effectively_public"
+              >
+                <span class="exchange-status-mark" aria-hidden="true"></span>
+                <div>
+                  <strong>{{ exchangeStatusTitle() }}</strong>
+                  @if (exchangeStatusHelper()) {
+                    <p>{{ exchangeStatusHelper() }}</p>
+                  }
+                  @if (state.reason === 'item_private') {
+                    <a href="#item-visibility-heading" i18n="@@exchangeReviewPrivacy">
+                      Review visibility
+                    </a>
+                  } @else if (state.reason === 'public_profile_unavailable') {
+                    <a routerLink="/profile" i18n="@@exchangeReviewProfile">
+                      Review public profile
+                    </a>
+                  } @else if (state.reason === 'catalogue_link_missing') {
+                    <a href="#catalogue-reference-title" i18n="@@exchangeLinkCatalogue">
+                      Link a Catalogue record
+                    </a>
+                  }
+                </div>
+              </div>
+              @if (!state.offered && !mayCreateExchangeOffer()) {
+                <p class="exchange-lifecycle-note" i18n="@@exchangeOwnerLifecycleUnavailable">
+                  Only an active owned item can be newly marked for exchange.
+                </p>
+              }
+            }
+            <div id="item-exchange-feedback" aria-live="polite">
+              @if (exchangePending()) {
+                <p class="operation-status" role="status" i18n="@@exchangeOwnerSaving">
+                  Saving exchange status…
+                </p>
+              }
+              @if (exchangeMutationError()) {
+                <p class="error" role="alert">{{ exchangeMutationError() }}</p>
+              }
+            </div>
+          </section>
+        }
         <section
           class="item-tags"
           aria-labelledby="item-tags-title"

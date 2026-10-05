@@ -7,6 +7,7 @@ import { AuthService } from '../core/auth.service';
 import { CommunityAbuseService } from '../core/community-abuse.service';
 import { DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService } from '../core/discussion.service';
+import { ExchangeService } from '../core/exchange.service';
 import { PublicCollectionService } from '../core/public-collection.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService } from '../core/saved-content.service';
@@ -16,6 +17,13 @@ describe('PublicItemPage', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: ExchangeService,
+          useValue: {
+            getPublicItemOffer: vi.fn(() => of(null)),
+            publicErrorMessage: () => 'Exchange unavailable',
+          },
+        },
         {
           provide: CommunityAbuseService,
           useValue: {
@@ -60,6 +68,33 @@ describe('PublicItemPage', () => {
       imports: [PublicItemPage],
       providers: [
         provideRouter([]),
+        {
+          provide: ExchangeService,
+          useValue: {
+            getPublicItemOffer: vi.fn(() =>
+              of({
+                offer_id: 'offer-a',
+                offered_at: '2026-10-05T10:00:00Z',
+                collector: item.owner,
+                item: {
+                  public_id: item.public_id,
+                  name: item.name,
+                  condition: item.condition,
+                  catalogue: {
+                    id: 'catalogue-a',
+                    name: 'Москвич-408',
+                    manufacturer: 'Тантал',
+                    brand: null,
+                    series: 'Numbered',
+                    scale: '1:43',
+                    primary_image: null,
+                  },
+                },
+              }),
+            ),
+            publicErrorMessage: () => 'Exchange unavailable',
+          },
+        },
         { provide: PublicCollectionService, useValue: api },
         { provide: AuthService, useValue: { ensureInitialized: vi.fn(() => of(null)) } },
         {
@@ -116,6 +151,8 @@ describe('PublicItemPage', () => {
     expect(text).toContain('<script>alert("x")</script> & plain text');
     expect(fixture.nativeElement.querySelector('.comment-body script')).toBeNull();
     expect(text).toContain('Sign in to comment');
+    expect(text).toContain('Available for exchange');
+    expect(text).not.toContain('item is private');
   });
 
   it('does not offer self-save when the owner state forbids it', async () => {
@@ -194,6 +231,8 @@ describe('PublicItemPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.save-action')).toBeNull();
     expect(fixture.nativeElement.querySelector('.comment-composer')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.exchange-status')).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('item is private');
   });
 
   it('shows private expiry guidance while preserving read and delete controls', async () => {

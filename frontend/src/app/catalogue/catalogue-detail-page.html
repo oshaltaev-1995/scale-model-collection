@@ -130,6 +130,91 @@
       </aside>
     </div>
 
+    <section class="exchange-section ui-surface" aria-labelledby="catalogue-exchange-title">
+      <div class="section-heading">
+        <div>
+          <p class="ui-eyebrow" i18n="@@exchangeFundEyebrow">Exchange fund</p>
+          <h2 id="catalogue-exchange-title" i18n="@@exchangeAvailableTitle">
+            Available for exchange
+          </h2>
+        </div>
+        @if (!offersLoading() && !offersError()) {
+          <p class="exchange-count" aria-live="polite">
+            <strong>{{ offersTotal() }}</strong>
+            <span i18n="@@exchangeAvailableCount">available for exchange</span>
+          </p>
+        }
+      </div>
+
+      @if (offersLoading()) {
+        <p class="exchange-state" role="status" i18n="@@exchangeLoading">
+          Loading exchange availability…
+        </p>
+      } @else if (offersError()) {
+        <div class="exchange-state exchange-error" role="alert">
+          <p>{{ offersError() }}</p>
+          <button type="button" (click)="retryOffers()" i18n="@@retryAction">Retry</button>
+        </div>
+      } @else if (!offers().length) {
+        <p class="exchange-state" i18n="@@exchangeCatalogueEmpty">
+          No collectors have marked this model for exchange yet.
+        </p>
+      } @else {
+        <ul class="exchange-list">
+          @for (offer of offers(); track offer.offer_id) {
+            <li>
+              <div class="offer-copy">
+                <p class="collector-name">
+                  <a [routerLink]="['/u', offer.collector.handle]">
+                    {{ offer.collector.display_name }}
+                  </a>
+                  <span>&#64;{{ offer.collector.handle }}</span>
+                </p>
+                <h3>{{ offer.item.name }}</h3>
+                <p class="offer-meta">
+                  @if (offer.item.condition) {
+                    <span>{{ offer.item.condition }}</span>
+                  }
+                  @if (offerIdentity(offer)) {
+                    <span>{{ offerIdentity(offer) }}</span>
+                  }
+                  <time [attr.datetime]="offer.offered_at">{{ offer.offered_at | date }}</time>
+                </p>
+              </div>
+              <a
+                class="offer-item-link"
+                [routerLink]="['/u', offer.collector.handle, 'items', offer.item.public_id]"
+                [attr.aria-label]="offerItemLinkLabel(offer)"
+                i18n="@@exchangeViewPhysicalItem"
+                >View physical item</a
+              >
+            </li>
+          }
+        </ul>
+        @if (offersCursor()) {
+          <button
+            type="button"
+            class="load-more"
+            [disabled]="offersLoadingMore()"
+            [attr.aria-busy]="offersLoadingMore()"
+            (click)="loadMoreOffers()"
+          >
+            @if (offersLoadingMore()) {
+              <span i18n="@@exchangeLoadingMore">Loading…</span>
+            } @else {
+              <span i18n="@@loadMore">Load more</span>
+            }
+          </button>
+        }
+        @if (offersPageError()) {
+          <div class="exchange-page-error" role="alert">
+            <p>{{ offersPageError() }}</p>
+            <button type="button" (click)="loadMoreOffers()" i18n="@@retryAction">Retry</button>
+          </div>
+        }
+      }
+    </section>
+
     <section class="provenance ui-surface" aria-labelledby="catalogue-provenance-title">
       <div class="section-heading">
         <div>

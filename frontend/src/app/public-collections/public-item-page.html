@@ -54,6 +54,28 @@
           <span i18n="@@collectedBy">Collected by</span>
           <a [routerLink]="['/u', current.owner.handle]">{{ current.owner.display_name }}</a>
         </p>
+        @if (exchangeLoading()) {
+          <p class="exchange-loading" role="status" i18n="@@exchangeStatusLoading">
+            Checking exchange availability…
+          </p>
+        } @else if (exchangeOffer()) {
+          <p class="exchange-status">
+            <span aria-hidden="true">↔</span>
+            <span i18n="@@exchangeItemAvailable">Available for exchange</span>
+          </p>
+        } @else if (exchangeError()) {
+          <div class="exchange-status-error" role="alert">
+            <span>{{ exchangeError() }}</span>
+            <button
+              type="button"
+              class="text-action"
+              (click)="retryExchange()"
+              i18n="@@retryAction"
+            >
+              Retry
+            </button>
+          </div>
+        }
         @if (savedState(); as state) {
           @if (state.can_save) {
             <button

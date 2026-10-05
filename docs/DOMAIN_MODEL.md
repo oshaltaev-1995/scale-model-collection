@@ -1374,8 +1374,9 @@ the `DirectConversation` / `DirectMessage` persistence and internal operations. 
 messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse
 controls. M3 implements the participant-scoped HTTP and current-profile authorization boundary;
 M4 implements the messaging UI; X1 implements ExchangeOffer persistence, owner control, and the
-effective-eligibility policy; X2 implements contextual public Exchange projection. Message context
-and Exchange UI remain later packages:
+effective-eligibility policy; X2 implements contextual public Exchange projection; X3b implements
+the contextual owner/Catalogue/PublicProfile/PublicItem Exchange UI. Typed message context remains
+a later package:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;

@@ -69,6 +69,92 @@
   gap: 1rem;
 }
 
+.profile-exchange-list {
+  display: grid;
+  gap: 0.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-exchange-card {
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.exchange-image {
+  background: var(--smc-surface-subtle);
+  display: grid;
+  min-height: 7rem;
+  place-items: center;
+  position: relative;
+}
+
+.exchange-image img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.exchange-image .media-kind {
+  background: rgb(255 255 255 / 92%);
+  bottom: 0.35rem;
+  left: 0.35rem;
+  padding: 0.25rem 0.35rem;
+  position: absolute;
+  right: 0.35rem;
+}
+
+.exchange-copy {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.exchange-copy h3,
+.exchange-copy p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exchange-copy > p:first-child,
+.exchange-meta {
+  color: var(--smc-muted);
+  font-size: 0.82rem;
+}
+
+.exchange-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+}
+
+.exchange-load-more {
+  display: block;
+  margin: 1rem auto 0;
+}
+
+.exchange-error,
+.exchange-page-error {
+  padding: 1rem;
+}
+
+.exchange-page-error {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.exchange-page-error p {
+  margin: 0;
+}
+
 .collection-card,
 .item-card {
   min-width: 0;
@@ -407,5 +493,9 @@ h1 {
     border-left: 0;
     border-top: 1px solid var(--smc-border);
     padding: 0.75rem 0 0;
+  }
+
+  .profile-exchange-card {
+    grid-template-columns: minmax(6.5rem, 32%) minmax(0, 1fr);
   }
 }

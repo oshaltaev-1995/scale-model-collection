@@ -1,7 +1,9 @@
 app-item-page {
+  box-sizing: border-box;
   display: block;
+  max-width: 84rem;
   min-width: 0;
-  width: min(100%, 84rem);
+  width: 100%;
   .share-control {
     display: grid;
     gap: 0.65rem;
@@ -20,7 +22,13 @@ app-item-page {
   .photo-management {
     display: grid;
     gap: 1.25rem;
+    max-width: 100%;
     min-width: 0;
+    width: 100%;
+  }
+
+  .item-workspace {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .back {
@@ -53,6 +61,9 @@ app-item-page {
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.85fr);
     padding: clamp(0.8rem, 2vw, 1.4rem);
     box-shadow: var(--smc-shadow);
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
   }
 
   .item-hero.compact {
@@ -177,6 +188,7 @@ app-item-page {
     left: 1rem;
     max-width: calc(100% - 2rem);
     position: absolute;
+    overflow-wrap: anywhere;
     z-index: 1;
   }
 
@@ -335,10 +347,103 @@ app-item-page {
     order: 4;
   }
 
+  .item-summary > .exchange-control {
+    order: 5;
+  }
+
   .item-summary > .item-tags,
   .item-summary > .operation-status,
   .item-summary > .inline-error {
-    order: 5;
+    order: 6;
+  }
+
+  .exchange-control {
+    border-block: 1px solid var(--smc-border);
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 0;
+  }
+
+  .exchange-control-heading {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .exchange-control-heading h2,
+  .exchange-control-heading p,
+  .exchange-status-row p,
+  .exchange-lifecycle-note,
+  .exchange-feedback p {
+    margin: 0;
+  }
+
+  .exchange-control-heading h2 {
+    font-family: var(--smc-font-ui);
+    font-size: 1.05rem;
+  }
+
+  .exchange-switch {
+    align-items: center;
+    color: var(--smc-text);
+    cursor: pointer;
+    display: inline-flex;
+    font-weight: 750;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+  }
+
+  .exchange-switch input {
+    height: 1.2rem;
+    width: 1.2rem;
+  }
+
+  .exchange-status-row {
+    align-items: flex-start;
+    background: var(--smc-surface-subtle);
+    border-radius: var(--smc-radius-md);
+    display: flex;
+    gap: 0.7rem;
+    padding: 0.85rem;
+  }
+
+  .exchange-status-row.public {
+    background: var(--ov-success-surface);
+  }
+
+  .exchange-status-row.suppressed {
+    background: var(--ov-warning-surface);
+  }
+
+  .exchange-status-mark {
+    background: var(--smc-muted);
+    border-radius: 50%;
+    flex: 0 0 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.35rem;
+    width: 0.65rem;
+  }
+
+  .exchange-status-row.public .exchange-status-mark {
+    background: var(--ov-success);
+  }
+
+  .exchange-status-row.suppressed .exchange-status-mark {
+    background: var(--ov-warning);
+  }
+
+  .exchange-status-row > div {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .exchange-status-row p,
+  .exchange-lifecycle-note {
+    color: var(--smc-muted);
+    font-size: 0.86rem;
   }
 
   .colour-value {
@@ -1015,10 +1120,14 @@ app-item-page {
     background: color-mix(in srgb, var(--smc-surface-subtle) 72%, var(--smc-surface));
     border: 1px solid var(--smc-border);
     border-radius: 0.85rem;
+    box-sizing: border-box;
     display: grid;
     gap: 0.65rem;
     margin-block: 0.5rem 0;
+    max-width: 100%;
+    min-width: 0;
     padding: 1rem;
+    width: 100%;
   }
 
   .catalogue-workspace {
@@ -1031,8 +1140,18 @@ app-item-page {
   }
   .catalogue-identity {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
     align-items: center;
+    min-width: 0;
+  }
+  .catalogue-identity p {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .catalogue-identity a {
+    overflow-wrap: anywhere;
   }
   .catalogue-identity img,
   .catalogue-thumbnail,
@@ -1066,6 +1185,13 @@ app-item-page {
   .catalogue-provenance-summary {
     display: grid;
     gap: 0.5rem;
+    min-width: 0;
+  }
+  .catalogue-provenance-summary details,
+  .catalogue-provenance-summary summary {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .catalogue-provenance-summary .status-badge {
     background: #e4f3e9;
@@ -1217,6 +1343,10 @@ app-item-page {
     .item-actions > button {
       flex: 1;
     }
+    .exchange-control-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
     .collector-record,
     .collector-section,
     .edit-workspace {
@@ -1244,6 +1374,9 @@ app-item-page {
       right: 0.75rem;
       transform: none;
       width: calc(100% - 1.5rem);
+      box-sizing: border-box;
+      min-width: 0;
+      white-space: normal;
     }
     .prototype-hero-label {
       background: color-mix(in srgb, var(--smc-primary) 86%, transparent);

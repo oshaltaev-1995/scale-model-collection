@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4 and X1 through X3a closed; X3b next
+**Status:** owner-approved; M1 through M4 and X1 through X3b closed; I1 next
 
 ## 1. Purpose and authority
 
@@ -255,7 +255,10 @@ Implementation must stop at every package boundary and reconcile the current cod
    server search/filter/pagination, canonical detail and progressive provenance using the existing
    backend reads. See
    [`PREPRODUCTION_X3A_COLLECTOR_CATALOGUE.md`](PREPRODUCTION_X3A_COLLECTOR_CATALOGUE.md).
-9. **X3b — Exchange UI:** owner offer controls, public discovery, and contact CTA.
+9. **X3b — Exchange UI (CLOSED 2026-10-05):** owner offer controls and contextual public
+   discovery across Item, Catalogue, PublicProfile, and PublicItem. The generic M4 Message action
+   remains unchanged; contextual Exchange contact belongs to I1. See
+   [`PREPRODUCTION_X3B_EXCHANGE_FRONTEND.md`](PREPRODUCTION_X3B_EXCHANGE_FRONTEND.md).
 10. **I1 — Context integration:** optional immutable typed context with fail-closed projection.
 11. **C1 — Data/privacy closure:** erasure, evidence expiry, export/deletion impact, cross-user and
     privacy-withdrawal verification.

@@ -326,6 +326,102 @@
             </nav>
           }
         </section>
+
+        @if (exchangeOffers().length || exchangeError()) {
+          <section
+            class="content-section exchange-section"
+            aria-labelledby="profile-exchange-heading"
+          >
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow ui-eyebrow" i18n="@@exchangeFundEyebrow">Exchange fund</p>
+                <h2 id="profile-exchange-heading" i18n="@@exchangeProfileTitle">
+                  Available for exchange
+                </h2>
+              </div>
+              @if (!exchangeError()) {
+                <p class="public-count">
+                  <strong>{{ exchangeTotal() }}</strong>
+                  <span i18n="@@exchangeAvailableCount">available for exchange</span>
+                </p>
+              }
+            </header>
+
+            @if (exchangeError()) {
+              <p class="exchange-error ui-surface" role="alert">{{ exchangeError() }}</p>
+            } @else {
+              <ul class="profile-exchange-list">
+                @for (offer of exchangeOffers(); track offer.offer_id) {
+                  <li class="profile-exchange-card ui-surface">
+                    <a
+                      class="exchange-image"
+                      [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
+                    >
+                      @if (offer.item.catalogue.primary_image; as image) {
+                        <img [src]="image.url" [alt]="image.alt_text" />
+                        @if (exchangeImageIsPrototype(offer)) {
+                          <span class="media-kind" i18n="@@catalogueDetailIllustration"
+                            >Catalogue illustration</span
+                          >
+                        }
+                      } @else {
+                        <span
+                          class="placeholder"
+                          role="img"
+                          aria-label="No approved Catalogue image"
+                          i18n-aria-label="@@exchangeNoApprovedImage"
+                          i18n="@@catalogueNoApprovedImage"
+                          >No approved image</span
+                        >
+                      }
+                    </a>
+                    <div class="exchange-copy">
+                      <p>{{ exchangeIdentity(offer) }}</p>
+                      <h3>{{ offer.item.name }}</h3>
+                      <p class="exchange-meta">
+                        @if (offer.item.condition) {
+                          <span>{{ offer.item.condition }}</span>
+                        }
+                        <time [attr.datetime]="offer.offered_at">{{
+                          offer.offered_at | date
+                        }}</time>
+                      </p>
+                      <a
+                        class="card-action"
+                        [routerLink]="['/u', publicProfile.handle, 'items', offer.item.public_id]"
+                        i18n="@@exchangeViewPhysicalItem"
+                        >View physical item</a
+                      >
+                    </div>
+                  </li>
+                }
+              </ul>
+              @if (exchangeCursor()) {
+                <button
+                  type="button"
+                  class="exchange-load-more"
+                  [disabled]="exchangeLoadingMore()"
+                  [attr.aria-busy]="exchangeLoadingMore()"
+                  (click)="loadMoreExchange()"
+                >
+                  @if (exchangeLoadingMore()) {
+                    <span i18n="@@exchangeLoadingMore">Loading…</span>
+                  } @else {
+                    <span i18n="@@loadMore">Load more</span>
+                  }
+                </button>
+              }
+              @if (exchangePageError()) {
+                <div class="exchange-page-error" role="alert">
+                  <p>{{ exchangePageError() }}</p>
+                  <button type="button" (click)="loadMoreExchange()" i18n="@@retryAction">
+                    Retry
+                  </button>
+                </div>
+              }
+            }
+          </section>
+        }
       </div>
     }
   }

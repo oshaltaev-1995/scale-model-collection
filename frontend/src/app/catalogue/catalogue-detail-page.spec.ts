@@ -4,6 +4,7 @@ import { BehaviorSubject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import { ExchangeService } from '../core/exchange.service';
 import { CatalogueDetailPage } from './catalogue-detail-page';
 
 const record: CatalogueItemReference = {
@@ -61,11 +62,16 @@ describe('CatalogueDetailPage', () => {
   let params: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   let getItem: ReturnType<typeof vi.fn>;
   let isNotFound: ReturnType<typeof vi.fn>;
+  let listCatalogueOffers: ReturnType<typeof vi.fn>;
 
-  async function configure(item: CatalogueItemReference = record): Promise<void> {
+  async function configure(
+    item: CatalogueItemReference = record,
+    exchangeResult = of({ items: [], total: 0, next_cursor: null }),
+  ): Promise<void> {
     params = new BehaviorSubject(convertToParamMap({ catalogueItemId: item.id }));
     getItem = vi.fn(() => of(item));
     isNotFound = vi.fn(() => false);
+    listCatalogueOffers = vi.fn(() => exchangeResult);
     await TestBed.configureTestingModule({
       imports: [CatalogueDetailPage],
       providers: [
@@ -84,6 +90,13 @@ describe('CatalogueDetailPage', () => {
             getProvenance: () => of(provenance),
             isNotFound,
             errorMessage: () => 'Catalogue unavailable',
+          },
+        },
+        {
+          provide: ExchangeService,
+          useValue: {
+            listCatalogueOffers,
+            publicErrorMessage: () => 'Exchange unavailable',
           },
         },
       ],
@@ -106,6 +119,43 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).toContain('Supported');
     expect(root.querySelector('details:not([open])')).not.toBeNull();
     expect(root.querySelector('a[href*="targetCatalogueItemId=catalogue-a"]')).not.toBeNull();
+    expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
+    expect(listCatalogueOffers).toHaveBeenCalledWith('catalogue-a', undefined);
+  });
+
+  it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {
+    const list = vi
+      .fn()
+      .mockReturnValueOnce(
+        of({ items: [offer('offer-a', 'item-a')], total: 2, next_cursor: 'next' }),
+      )
+      .mockReturnValueOnce(
+        of({ items: [offer('offer-b', 'item-b')], total: 2, next_cursor: null }),
+      );
+    await configure(record);
+    listCatalogueOffers.mockImplementation(list);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Collector One');
+    expect(root.textContent).toContain('@collector-one');
+    expect(root.textContent).toContain('2available for exchange');
+    expect(root.querySelector('a[href="/u/collector-one"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/u/collector-one/items/item-a"]')).not.toBeNull();
+    const exchangeSection = root.querySelector('.exchange-section') as HTMLElement;
+    expect(exchangeSection.textContent?.toLowerCase()).not.toContain('seller');
+    expect(exchangeSection.textContent?.toLowerCase()).not.toContain('listing');
+
+    const loadMore = [...root.querySelectorAll('button')].find((button) =>
+      button.textContent?.includes('Load more'),
+    ) as HTMLButtonElement;
+    loadMore.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(listCatalogueOffers).toHaveBeenLastCalledWith('catalogue-a', 'next');
+    expect(root.textContent).toContain('Physical item-b');
   });
 
   it('adopts the backend-provided canonical identity for a merged record', async () => {
@@ -117,6 +167,7 @@ describe('CatalogueDetailPage', () => {
     expect(navigate).toHaveBeenCalledWith(['/catalogue/items', 'canonical-b'], {
       replaceUrl: true,
     });
+    expect(listCatalogueOffers).not.toHaveBeenCalled();
   });
 
   it('renders a safe not-found state without leaking a record', async () => {
@@ -131,3 +182,25 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).not.toContain('Москвич-426');
   });
 });
+
+function offer(offerId: string, itemId: string) {
+  return {
+    offer_id: offerId,
+    offered_at: '2026-10-05T10:00:00Z',
+    collector: { handle: 'collector-one', display_name: 'Collector One' },
+    item: {
+      public_id: itemId,
+      name: `Physical ${itemId}`,
+      condition: 'excellent',
+      catalogue: {
+        id: 'catalogue-a',
+        name: 'Москвич-426',
+        manufacturer: 'Тантал',
+        brand: 'Москвич',
+        series: 'Numbered',
+        scale: '1:43',
+        primary_image: null,
+      },
+    },
+  };
+}

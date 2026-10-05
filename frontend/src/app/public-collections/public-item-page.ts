@@ -2,8 +2,8 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { catchError, finalize, forkJoin, map, Observable, of, switchMap } from 'rxjs';
+import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
+import { catchError, finalize, forkJoin, map, Observable, of, Subscription, switchMap } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
@@ -12,6 +12,7 @@ import {
 } from '../core/community-abuse.service';
 import { DiscussionReportReason, DiscussionReportService } from '../core/discussion-report.service';
 import { DiscussionService, PublicItemComment, PublicItemThread } from '../core/discussion.service';
+import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
@@ -32,6 +33,7 @@ export class PublicItemPage implements OnInit {
   private readonly communityAbuse = inject(CommunityAbuseService);
   private readonly saved = inject(SavedContentService);
   private readonly discussion = inject(DiscussionService);
+  private readonly exchange = inject(ExchangeService);
   private readonly reports = inject(DiscussionReportService);
   private readonly profiles = inject(PublicProfileService);
   private readonly destroyRef = inject(DestroyRef);
@@ -39,6 +41,8 @@ export class PublicItemPage implements OnInit {
   private publicId = '';
   private commentsPage = 0;
   private readonly replyPages = new Map<string, number>();
+  private itemGeneration = 0;
+  private exchangeRequest?: Subscription;
 
   protected readonly item = signal<PublicItem | null>(null);
   protected readonly loading = signal(true);
@@ -77,25 +81,98 @@ export class PublicItemPage implements OnInit {
   protected readonly reportPending = signal(false);
   protected readonly reportError = signal('');
   protected readonly reportStatus = signal('');
+  protected readonly exchangeOffer = signal<PublicExchangeOffer | null>(null);
+  protected readonly exchangeLoading = signal(false);
+  protected readonly exchangeError = signal('');
 
   ngOnInit(): void {
-    this.handle = this.route.snapshot.paramMap.get('handle') ?? '';
-    this.publicId = this.route.snapshot.paramMap.get('publicItemId') ?? '';
+    const routeParams = (this.route as unknown as { paramMap?: Observable<ParamMap> }).paramMap;
+    if (routeParams) {
+      routeParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+        this.loadItem(params.get('handle') ?? '', params.get('publicItemId') ?? '');
+      });
+      return;
+    }
+    this.loadItem(
+      this.route.snapshot.paramMap.get('handle') ?? '',
+      this.route.snapshot.paramMap.get('publicItemId') ?? '',
+    );
+  }
+
+  protected retryExchange(): void {
+    this.loadExchangeOffer(this.handle, this.publicId, this.itemGeneration);
+  }
+
+  private loadItem(handle: string, publicId: string): void {
+    const generation = ++this.itemGeneration;
+    this.exchangeRequest?.unsubscribe();
+    this.handle = handle;
+    this.publicId = publicId;
+    this.item.set(null);
+    this.loading.set(true);
+    this.notFound.set(false);
+    this.error.set('');
+    this.exchangeOffer.set(null);
+    this.exchangeLoading.set(false);
+    this.exchangeError.set('');
     this.api
-      .getItem(this.handle, this.publicId)
-      .pipe(finalize(() => this.loading.set(false)))
+      .getItem(handle, publicId)
+      .pipe(
+        finalize(() => {
+          if (generation === this.itemGeneration) this.loading.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: (item) => {
+          if (generation !== this.itemGeneration) return;
           this.item.set(item);
           this.title.setTitle(`${item.name} — ${item.owner.display_name}`);
           this.loadSavedState(item);
           this.loadCommentCapability();
           this.loadComments(true);
+          this.loadExchangeOffer(handle, publicId, generation);
         },
         error: (reason) => {
+          if (generation !== this.itemGeneration) return;
           if (this.api.isNotFound(reason)) this.notFound.set(true);
           else
             this.error.set($localize`:@@publicItemLoadError:This public item could not be loaded.`);
+        },
+      });
+  }
+
+  private loadExchangeOffer(handle: string, publicId: string, generation: number): void {
+    this.exchangeRequest?.unsubscribe();
+    this.exchangeLoading.set(true);
+    this.exchangeError.set('');
+    this.exchangeRequest = this.exchange
+      .getPublicItemOffer(handle, publicId)
+      .pipe(
+        finalize(() => {
+          if (generation === this.itemGeneration) this.exchangeLoading.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (offer) => {
+          if (
+            generation === this.itemGeneration &&
+            handle === this.handle &&
+            publicId === this.publicId
+          ) {
+            this.exchangeOffer.set(offer);
+          }
+        },
+        error: () => {
+          if (
+            generation === this.itemGeneration &&
+            handle === this.handle &&
+            publicId === this.publicId
+          ) {
+            this.exchangeOffer.set(null);
+            this.exchangeError.set(this.exchange.publicErrorMessage());
+          }
         },
       });
   }

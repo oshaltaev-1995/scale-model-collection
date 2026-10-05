@@ -9,6 +9,11 @@ import {
   CatalogueItemReference,
   CatalogueService,
 } from '../core/catalogue.service';
+import {
+  ExchangeService,
+  PublicExchangeOffer,
+  PublicExchangeOfferPage,
+} from '../core/exchange.service';
 
 @Component({
   imports: [DatePipe, RouterLink],
@@ -18,11 +23,13 @@ import {
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  private readonly exchange = inject(ExchangeService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
   private itemRequest?: Subscription;
   private provenanceRequest?: Subscription;
+  private offersRequest?: Subscription;
   private requestGeneration = 0;
 
   protected readonly item = signal<CatalogueItemReference | null>(null);
@@ -32,6 +39,13 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly notFound = signal(false);
   protected readonly error = signal('');
   protected readonly provenanceError = signal('');
+  protected readonly offers = signal<PublicExchangeOffer[]>([]);
+  protected readonly offersTotal = signal(0);
+  protected readonly offersCursor = signal<string | null>(null);
+  protected readonly offersLoading = signal(false);
+  protected readonly offersLoadingMore = signal(false);
+  protected readonly offersError = signal('');
+  protected readonly offersPageError = signal('');
 
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
@@ -45,6 +59,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     this.routeSubscription?.unsubscribe();
     this.itemRequest?.unsubscribe();
     this.provenanceRequest?.unsubscribe();
+    this.offersRequest?.unsubscribe();
   }
 
   protected retry(): void {
@@ -55,6 +70,32 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected retryProvenance(): void {
     const current = this.item();
     if (current) this.loadProvenance(current.id, this.requestGeneration);
+  }
+
+  protected retryOffers(): void {
+    const current = this.item();
+    if (current) this.loadOffers(current.id, this.requestGeneration, false);
+  }
+
+  protected loadMoreOffers(): void {
+    const current = this.item();
+    if (current && this.offersCursor() && !this.offersLoadingMore()) {
+      this.loadOffers(current.id, this.requestGeneration, true);
+    }
+  }
+
+  protected offerIdentity(offer: PublicExchangeOffer): string {
+    return [
+      offer.item.catalogue.manufacturer,
+      offer.item.catalogue.series,
+      offer.item.catalogue.scale,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected offerItemLinkLabel(offer: PublicExchangeOffer): string {
+    return $localize`:@@exchangeViewPhysicalItemLabel:View physical item: ${offer.item.name}:ITEM_NAME:`;
   }
 
   protected factLabel(key: string): string {
@@ -113,10 +154,12 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
     const generation = ++this.requestGeneration;
     this.itemRequest?.unsubscribe();
     this.provenanceRequest?.unsubscribe();
+    this.offersRequest?.unsubscribe();
     this.item.set(null);
     this.provenance.set(null);
     this.error.set('');
     this.provenanceError.set('');
+    this.resetOffers();
     this.notFound.set(false);
     this.loading.set(true);
     this.itemRequest = this.api
@@ -137,11 +180,57 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
           }
           this.item.set(item);
           this.loadProvenance(item.id, generation);
+          this.loadOffers(item.id, generation, false);
         },
         error: (error) => {
           if (generation !== this.requestGeneration) return;
           if (this.api.isNotFound(error)) this.notFound.set(true);
           else this.error.set(this.api.errorMessage(error));
+        },
+      });
+  }
+
+  private resetOffers(): void {
+    this.offers.set([]);
+    this.offersTotal.set(0);
+    this.offersCursor.set(null);
+    this.offersLoading.set(false);
+    this.offersLoadingMore.set(false);
+    this.offersError.set('');
+    this.offersPageError.set('');
+  }
+
+  private loadOffers(id: string, generation: number, append: boolean): void {
+    this.offersRequest?.unsubscribe();
+    const cursor = append ? (this.offersCursor() ?? undefined) : undefined;
+    if (append) {
+      this.offersLoadingMore.set(true);
+      this.offersPageError.set('');
+    } else {
+      this.offersLoading.set(true);
+      this.offersError.set('');
+    }
+    this.offersRequest = this.exchange
+      .listCatalogueOffers(id, cursor)
+      .pipe(
+        finalize(() => {
+          if (generation !== this.requestGeneration) return;
+          this.offersLoading.set(false);
+          this.offersLoadingMore.set(false);
+        }),
+      )
+      .subscribe({
+        next: (page: PublicExchangeOfferPage) => {
+          if (generation !== this.requestGeneration || this.item()?.id !== id) return;
+          this.offers.set(append ? [...this.offers(), ...page.items] : page.items);
+          this.offersTotal.set(page.total);
+          this.offersCursor.set(page.next_cursor);
+        },
+        error: () => {
+          if (generation !== this.requestGeneration || this.item()?.id !== id) return;
+          const message = this.exchange.publicErrorMessage();
+          if (append) this.offersPageError.set(message);
+          else this.offersError.set(message);
         },
       });
   }

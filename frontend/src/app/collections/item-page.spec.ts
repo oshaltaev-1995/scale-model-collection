@@ -19,6 +19,7 @@ import {
   Valuation,
 } from '../core/collection.service';
 import { CatalogueService } from '../core/catalogue.service';
+import { ExchangeService } from '../core/exchange.service';
 import { ItemPage } from './item-page';
 
 const baseItem: CollectionItem = {
@@ -660,9 +661,19 @@ async function render(
   withHistory = false,
   acquisition: AcquisitionRecord | null = null,
   overrides: Record<string, ReturnType<typeof vi.fn>> = {},
+  exchangeOverrides: Record<string, ReturnType<typeof vi.fn>> = {},
 ) {
   const api = makeApi(item, withMedia, withCharacteristics, withHistory, acquisition);
   Object.assign(api, overrides);
+  const exchangeApi = {
+    getOwnerState: vi.fn(() =>
+      of({ offered: false, effectively_public: false, reason: 'no_offer', offer: null }),
+    ),
+    offer: vi.fn(),
+    withdraw: vi.fn(),
+    ownerErrorMessage: () => 'Exchange unavailable',
+    ...exchangeOverrides,
+  };
   await TestBed.configureTestingModule({
     imports: [ItemPage],
     providers: [
@@ -677,6 +688,10 @@ async function render(
         },
       },
       {
+        provide: ExchangeService,
+        useValue: exchangeApi,
+      },
+      {
         provide: ActivatedRoute,
         useValue: {
           snapshot: {
@@ -689,7 +704,7 @@ async function render(
   }).compileComponents();
   const fixture = TestBed.createComponent(ItemPage);
   fixture.detectChanges();
-  return { fixture, api };
+  return { fixture, api, exchangeApi };
 }
 
 function click(fixture: ComponentFixture<ItemPage>, text: string): void {
@@ -784,6 +799,116 @@ function history(fixture: ComponentFixture<ItemPage>): HistoryHarness {
 
 describe('ItemPage collector view and edit modes', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('adopts authoritative private Exchange intent without auto-publishing or auto-linking', async () => {
+    const created = {
+      offered: true,
+      effectively_public: false,
+      reason: 'item_private' as const,
+      offer: {
+        id: 'offer-a',
+        created_at: '2026-10-05T10:00:00Z',
+        updated_at: '2026-10-05T10:00:00Z',
+      },
+    };
+    const offer = vi.fn(() => of(created));
+    const { fixture, api } = await render(baseItem, false, false, false, null, {}, { offer });
+    const toggle = fixture.nativeElement.querySelector('#item-exchange-toggle') as HTMLInputElement;
+    toggle.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(offer).toHaveBeenCalledWith('item-a');
+    expect(fixture.nativeElement.textContent).toContain(
+      'Marked for exchange, but the item is private.',
+    );
+    expect(toggle.checked).toBe(true);
+    expect(api.setItemVisibility).not.toHaveBeenCalled();
+    expect(api.setCatalogueLink).not.toHaveBeenCalled();
+  });
+
+  it('serializes owner mutation and keeps the previous authoritative state after failure', async () => {
+    const pending = new Subject<never>();
+    const offer = vi.fn(() => pending);
+    const { fixture } = await render(baseItem, false, false, false, null, {}, { offer });
+    const toggle = fixture.nativeElement.querySelector('#item-exchange-toggle') as HTMLInputElement;
+    toggle.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(toggle.disabled).toBe(true);
+    toggle.click();
+    expect(offer).toHaveBeenCalledTimes(1);
+
+    pending.error(new Error('synthetic mutation failure'));
+    fixture.detectChanges();
+    expect(toggle.checked).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('Exchange unavailable');
+  });
+
+  it('shows stored non-owned intent as hidden while preserving withdrawal control', async () => {
+    const state = {
+      offered: true,
+      effectively_public: false,
+      reason: 'item_not_owned' as const,
+      offer: {
+        id: 'offer-a',
+        created_at: '2026-10-05T10:00:00Z',
+        updated_at: '2026-10-05T10:00:00Z',
+      },
+    };
+    const withdraw = vi.fn(() =>
+      of({ offered: false, effectively_public: false, reason: 'no_offer', offer: null }),
+    );
+    const { fixture } = await render(
+      { ...baseItem, lifecycle_status: 'sold' },
+      false,
+      false,
+      false,
+      null,
+      {},
+      { getOwnerState: vi.fn(() => of(state)), withdraw },
+    );
+    const toggle = fixture.nativeElement.querySelector('#item-exchange-toggle') as HTMLInputElement;
+    expect(toggle.checked).toBe(true);
+    expect(toggle.disabled).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('no longer owned');
+    toggle.click();
+    expect(withdraw).toHaveBeenCalledWith('item-a');
+  });
+
+  it('translates authoritative effective-state reasons without exposing reason codes', async () => {
+    const { fixture } = await render(baseItem, false, false);
+    const page = fixture.componentInstance as unknown as {
+      exchangeState: {
+        set(value: {
+          offered: boolean;
+          effectively_public: boolean;
+          reason: string;
+          offer: null;
+        }): void;
+      };
+      exchangeStatusTitle(): string;
+      exchangeStatusHelper(): string;
+    };
+    const state = (reason: string, effectivelyPublic = false) => ({
+      offered: true,
+      effectively_public: effectivelyPublic,
+      reason,
+      offer: null,
+    });
+
+    page.exchangeState.set(state('public_eligible', true));
+    expect(page.exchangeStatusTitle()).toBe('Visible in the exchange fund');
+    page.exchangeState.set(state('public_profile_unavailable'));
+    expect(page.exchangeStatusHelper()).toContain('public profile is not active');
+    page.exchangeState.set(state('catalogue_link_missing'));
+    expect(page.exchangeStatusHelper()).toContain('not linked to the Catalogue');
+    page.exchangeState.set(state('catalogue_item_unavailable'));
+    expect(page.exchangeStatusHelper()).toContain('Catalogue record is unavailable');
+    expect(page.exchangeStatusHelper()).not.toContain('catalogue_item_unavailable');
+  });
 
   it('changes Item visibility stale-safely and shows the effective public preview', async () => {
     const { fixture, api } = await render();

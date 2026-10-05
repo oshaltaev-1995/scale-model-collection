@@ -46,6 +46,11 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import {
+  ExchangeOfferReason,
+  ExchangeService,
+  OwnerExchangeOfferState,
+} from '../core/exchange.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
@@ -75,6 +80,7 @@ const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly catalogueApi = inject(CatalogueService);
+  private readonly exchangeApi = inject(ExchangeService);
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -115,6 +121,11 @@ export class ItemPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly visibilityState = signal<VisibilityState | null>(null);
   protected readonly visibilityPending = signal(false);
+  protected readonly exchangeState = signal<OwnerExchangeOfferState | null>(null);
+  protected readonly exchangeLoading = signal(true);
+  protected readonly exchangePending = signal(false);
+  protected readonly exchangeLoadError = signal('');
+  protected readonly exchangeMutationError = signal('');
   protected readonly ownProfile = signal<OwnerPublicProfile | null>(null);
   protected readonly shareState = signal<ShareLinkState | null>(null);
   protected readonly sharePending = signal(false);
@@ -284,6 +295,7 @@ export class ItemPage implements OnInit, OnDestroy {
   protected customEventEditId = '';
   private messageTimer: ReturnType<typeof setTimeout> | undefined;
   private dialogReturnFocus: HTMLElement | null = null;
+  private exchangeGeneration = 0;
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('itemId');
@@ -300,6 +312,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.productionEnd = item.production_date?.end ?? '';
           this.productionDisplay = item.production_date?.display_text ?? '';
           this.loadCatalogueReference(item);
+          this.loadExchangeState(item.id);
           this.loadCollectionContext(item);
           this.loadCollectionData(item);
           this.loadHistory(item.id);
@@ -476,6 +489,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.visibilityState.set(state);
           this.item.update((item) => (item ? { ...item, visibility } : item));
           this.draft.update((item) => (item ? { ...item, visibility } : item));
+          this.loadExchangeState(currentItem.id);
           this.saved.set($localize`:@@visibilitySaved:Visibility saved.`);
         },
         error: () => {
@@ -505,6 +519,112 @@ export class ItemPage implements OnInit, OnDestroy {
     if (state.reason === 'resource_archived' || state.reason === 'resource_deleted')
       return $localize`:@@publicResourceArchivedReason:Marked public, but archived content is unavailable publicly.`;
     return $localize`:@@publicResourceUnavailableReason:Marked public, but currently unavailable.`;
+  }
+
+  protected setExchangeOffered(offered: boolean, control?: HTMLInputElement): void {
+    const currentItem = this.item();
+    const currentState = this.exchangeState();
+    if (
+      !currentItem ||
+      !currentState ||
+      currentState.offered === offered ||
+      this.exchangePending()
+    ) {
+      return;
+    }
+    if (control) control.checked = currentState.offered;
+    const generation = ++this.exchangeGeneration;
+    this.exchangePending.set(true);
+    this.exchangeMutationError.set('');
+    const mutation = offered
+      ? this.exchangeApi.offer(currentItem.id)
+      : this.exchangeApi.withdraw(currentItem.id);
+    mutation
+      .pipe(
+        finalize(() => {
+          if (generation === this.exchangeGeneration) this.exchangePending.set(false);
+        }),
+      )
+      .subscribe({
+        next: (state) => {
+          if (generation !== this.exchangeGeneration || this.item()?.id !== currentItem.id) return;
+          this.exchangeState.set(state);
+        },
+        error: (error: unknown) => {
+          if (generation !== this.exchangeGeneration || this.item()?.id !== currentItem.id) return;
+          this.exchangeMutationError.set(this.exchangeApi.ownerErrorMessage(error));
+        },
+      });
+  }
+
+  protected retryExchangeState(): void {
+    const current = this.item();
+    if (current) this.loadExchangeState(current.id);
+  }
+
+  protected exchangeStatusTitle(): string {
+    const state = this.exchangeState();
+    if (!state?.offered) return $localize`:@@exchangeOwnerNotOffered:Not available for exchange`;
+    if (state.effectively_public) {
+      return $localize`:@@exchangeOwnerVisible:Visible in the exchange fund`;
+    }
+    return $localize`:@@exchangeOwnerHidden:Marked for exchange, but not publicly visible`;
+  }
+
+  protected exchangeStatusHelper(): string {
+    const state = this.exchangeState();
+    if (!state?.offered || state.effectively_public) return '';
+    const helpers: Record<ExchangeOfferReason, string> = {
+      no_offer: '',
+      public_eligible: '',
+      item_private: $localize`:@@exchangeOwnerPrivate:Marked for exchange, but the item is private.`,
+      public_profile_unavailable: $localize`:@@exchangeOwnerProfileUnavailable:Marked for exchange, but your public profile is not active.`,
+      catalogue_link_missing: $localize`:@@exchangeOwnerCatalogueMissing:Marked for exchange, but the item is not linked to the Catalogue.`,
+      item_not_owned: $localize`:@@exchangeOwnerNotOwned:Exchange offer is hidden because this item is no longer owned.`,
+      item_archived: $localize`:@@exchangeOwnerArchived:Exchange offer is hidden while this item is archived.`,
+      item_deleted: $localize`:@@exchangeOwnerDeleted:Exchange offer is hidden because this item was deleted.`,
+      catalogue_item_unavailable: $localize`:@@exchangeOwnerCatalogueUnavailable:Exchange offer is hidden because the Catalogue record is unavailable.`,
+      owner_unavailable: $localize`:@@exchangeOwnerAccountUnavailable:Exchange offer is hidden because the owner account is unavailable.`,
+    };
+    return helpers[state.reason];
+  }
+
+  protected mayCreateExchangeOffer(): boolean {
+    const current = this.item();
+    return Boolean(
+      current &&
+      !current.archived_at &&
+      !current.deleted_at &&
+      current.lifecycle_status === 'owned',
+    );
+  }
+
+  private loadExchangeState(itemId: string): void {
+    const generation = ++this.exchangeGeneration;
+    this.exchangeLoading.set(true);
+    this.exchangeLoadError.set('');
+    this.exchangeMutationError.set('');
+    this.exchangeApi
+      .getOwnerState(itemId)
+      .pipe(
+        finalize(() => {
+          if (generation === this.exchangeGeneration) this.exchangeLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (state) => {
+          if (generation === this.exchangeGeneration && this.item()?.id === itemId) {
+            this.exchangeState.set(state);
+          }
+        },
+        error: () => {
+          if (generation === this.exchangeGeneration && this.item()?.id === itemId) {
+            this.exchangeLoadError.set(
+              $localize`:@@exchangeOwnerLoadError:Exchange status could not be loaded. Try again.`,
+            );
+          }
+        },
+      });
   }
 
   private loadCatalogueReference(item: CollectionItem): void {
@@ -641,6 +761,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.catalogueSearchResults.set([]);
           this.saved.set($localize`:@@catalogueLinked:Catalogue reference linked.`);
           this.loadCatalogueReference(updated);
+          this.loadExchangeState(updated.id);
         },
         error: () =>
           this.catalogueError.set(
@@ -699,6 +820,7 @@ export class ItemPage implements OnInit, OnDestroy {
           this.catalogueReference.set(null);
           this.saved.set($localize`:@@catalogueUnlinked:Catalogue reference unlinked.`);
           this.loadCatalogueReference(updated);
+          this.loadExchangeState(updated.id);
         },
         error: () =>
           this.catalogueError.set(

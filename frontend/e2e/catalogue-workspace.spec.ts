@@ -172,6 +172,9 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
   await page.route(`**/api/v1/catalogue/items/${catalogueId}`, (route) =>
     route.fulfill(json(catalogueItem)),
   );
+  await page.route('**/api/v1/catalogue/items/*/exchange-offers**', (route) =>
+    route.fulfill(json({ items: [], total: 0, next_cursor: null })),
+  );
   await page.route('**/api/v1/catalogue/items?**', (route) => {
     const url = new URL(route.request().url());
     const matches = !url.searchParams.get('q') || url.searchParams.get('q') === 'Москвич';
@@ -220,7 +223,6 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
   await expect(page.getByText('Москвич-426')).toBeVisible();
   await expect(page.getByText('not a shop or marketplace')).toBeVisible();
-  await expect(page.getByText(/Exchange offer|Available for exchange/)).toHaveCount(0);
   await capture(page, 'catalogue-browse-desktop.png');
   await page.getByLabel('Search Catalogue').fill('Москвич');
   await page.getByLabel('Manufacturer').selectOption('93000000-0000-4000-8000-000000000010');
@@ -229,7 +231,10 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
   await expect(page.getByText('not a sale listing')).toBeVisible();
-  await expect(page.getByText(/Exchange offer|Available for exchange/)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Available for exchange' })).toBeVisible();
+  await expect(
+    page.getByText('No collectors have marked this model for exchange yet.'),
+  ).toBeVisible();
   await page.getByText('Name', { exact: true }).click();
   await expect(page.getByRole('link', { name: 'Factory register' })).toBeVisible();
   await expectAccessible(page);

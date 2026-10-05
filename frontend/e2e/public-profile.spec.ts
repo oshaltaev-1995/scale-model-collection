@@ -74,6 +74,9 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
   await page.route('**/api/v1/public-profiles/collector-43/content*', (route) =>
     route.fulfill(json(publicContent)),
   );
+  await page.route('**/api/v1/public-profiles/collector-43/exchange-offers*', (route) =>
+    route.fulfill(json({ items: [], total: 0, next_cursor: null })),
+  );
   await page.route('**/api/v1/public-profiles/collector-43', (route) =>
     route.fulfill(
       json({
@@ -112,6 +115,10 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
           owner: { handle: profile.handle, display_name: profile.display_name },
         }),
       ),
+  );
+  await page.route(
+    `**/api/v1/public-profiles/collector-43/items/${publicItem.public_id}/exchange-offer`,
+    (route) => route.fulfill({ status: 404, contentType: 'application/json', body: '{}' }),
   );
 
   await page.goto(`${russianOrigin}/u/collector-43`);

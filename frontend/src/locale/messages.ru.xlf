@@ -2092,6 +2092,41 @@
       <trans-unit id="cataloguePageFailureTitle" datatype="html"><source>Catalogue page unavailable</source><target state="final">Страница Каталога недоступна</target></trans-unit>
       <trans-unit id="cataloguePageFailureBody" datatype="html"><source> This page could not be loaded. Return to the previous page or retry. </source><target state="final"> Не удалось загрузить эту страницу. Вернитесь на предыдущую страницу или повторите попытку. </target></trans-unit>
       <trans-unit id="catalogueReturnPreviousPage" datatype="html"><source> Previous page </source><target state="final"> Предыдущая страница </target></trans-unit>
+      <trans-unit id="exchangeFundEyebrow" datatype="html"><source>Exchange fund</source><target state="final">Обменный фонд</target></trans-unit>
+      <trans-unit id="exchangeAvailableTitle" datatype="html"><source> Available for exchange </source><target state="final"> Доступно для обмена </target></trans-unit>
+      <trans-unit id="exchangeAvailableCount" datatype="html"><source>available for exchange</source><target state="final">в обменном фонде</target></trans-unit>
+      <trans-unit id="exchangeLoading" datatype="html"><source> Loading exchange availability… </source><target state="final"> Загружаем данные об обмене… </target></trans-unit>
+      <trans-unit id="exchangeCatalogueEmpty" datatype="html"><source> No collectors have marked this model for exchange yet. </source><target state="final"> Пока никто не отметил эту модель для обмена. </target></trans-unit>
+      <trans-unit id="exchangeViewPhysicalItem" datatype="html"><source>View physical item</source><target state="final">Открыть экземпляр</target></trans-unit>
+      <trans-unit id="exchangeViewPhysicalItemLabel" datatype="html"><source>View physical item: <x id="ITEM_NAME" equiv-text="offer.item.name"/></source><target state="final">Открыть экземпляр: <x id="ITEM_NAME" equiv-text="offer.item.name"/></target></trans-unit>
+      <trans-unit id="exchangeLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загружаем…</target></trans-unit>
+      <trans-unit id="exchangeProfileTitle" datatype="html"><source> Available for exchange </source><target state="final"> Для обмена </target></trans-unit>
+      <trans-unit id="exchangeNoApprovedImage" datatype="html"><source>No approved Catalogue image</source><target state="final">Нет утверждённого изображения Каталога</target></trans-unit>
+      <trans-unit id="exchangeStatusLoading" datatype="html"><source> Checking exchange availability… </source><target state="final"> Проверяем доступность для обмена… </target></trans-unit>
+      <trans-unit id="exchangeItemAvailable" datatype="html"><source>Available for exchange</source><target state="final">Доступен для обмена</target></trans-unit>
+      <trans-unit id="exchangeOwnerTitle" datatype="html"><source>Exchange</source><target state="final">Обмен</target></trans-unit>
+      <trans-unit id="exchangeOwnerToggle" datatype="html"><source>Available for exchange</source><target state="final">Готов к обмену</target></trans-unit>
+      <trans-unit id="exchangeOwnerLoading" datatype="html"><source> Loading exchange status… </source><target state="final"> Загружаем статус обмена… </target></trans-unit>
+      <trans-unit id="exchangeReviewPrivacy" datatype="html"><source> Review visibility </source><target state="final"> Проверить видимость </target></trans-unit>
+      <trans-unit id="exchangeReviewProfile" datatype="html"><source> Review public profile </source><target state="final"> Проверить публичный профиль </target></trans-unit>
+      <trans-unit id="exchangeLinkCatalogue" datatype="html"><source> Link a Catalogue record </source><target state="final"> Связать с записью Каталога </target></trans-unit>
+      <trans-unit id="exchangeOwnerLifecycleUnavailable" datatype="html"><source> Only an active owned item can be newly marked for exchange. </source><target state="final"> Отметить для обмена можно только активный экземпляр в коллекции. </target></trans-unit>
+      <trans-unit id="exchangeOwnerSaving" datatype="html"><source> Saving exchange status… </source><target state="final"> Сохраняем статус обмена… </target></trans-unit>
+      <trans-unit id="exchangeOwnerNotOffered" datatype="html"><source>Not available for exchange</source><target state="final">Не выставлен на обмен</target></trans-unit>
+      <trans-unit id="exchangeOwnerVisible" datatype="html"><source>Visible in the exchange fund</source><target state="final">Виден в обменном фонде</target></trans-unit>
+      <trans-unit id="exchangeOwnerHidden" datatype="html"><source>Marked for exchange, but not publicly visible</source><target state="final">Отмечен для обмена, но пока не виден публично</target></trans-unit>
+      <trans-unit id="exchangeOwnerPrivate" datatype="html"><source>Marked for exchange, but the item is private.</source><target state="final">Отмечен для обмена, но экземпляр скрыт.</target></trans-unit>
+      <trans-unit id="exchangeOwnerProfileUnavailable" datatype="html"><source>Marked for exchange, but your public profile is not active.</source><target state="final">Отмечен для обмена, но публичный профиль не активен.</target></trans-unit>
+      <trans-unit id="exchangeOwnerCatalogueMissing" datatype="html"><source>Marked for exchange, but the item is not linked to the Catalogue.</source><target state="final">Отмечен для обмена, но экземпляр не связан с Каталогом.</target></trans-unit>
+      <trans-unit id="exchangeOwnerNotOwned" datatype="html"><source>Exchange offer is hidden because this item is no longer owned.</source><target state="final">Экземпляр скрыт из обменного фонда, поскольку больше не находится в коллекции.</target></trans-unit>
+      <trans-unit id="exchangeOwnerArchived" datatype="html"><source>Exchange offer is hidden while this item is archived.</source><target state="final">Экземпляр скрыт из обменного фонда, пока находится в архиве.</target></trans-unit>
+      <trans-unit id="exchangeOwnerDeleted" datatype="html"><source>Exchange offer is hidden because this item was deleted.</source><target state="final">Экземпляр скрыт из обменного фонда, поскольку был удалён.</target></trans-unit>
+      <trans-unit id="exchangeOwnerCatalogueUnavailable" datatype="html"><source>Exchange offer is hidden because the Catalogue record is unavailable.</source><target state="final">Экземпляр скрыт из обменного фонда, поскольку запись Каталога недоступна.</target></trans-unit>
+      <trans-unit id="exchangeOwnerAccountUnavailable" datatype="html"><source>Exchange offer is hidden because the owner account is unavailable.</source><target state="final">Экземпляр скрыт из обменного фонда, поскольку аккаунт владельца недоступен.</target></trans-unit>
+      <trans-unit id="exchangeOwnerLoadError" datatype="html"><source>Exchange status could not be loaded. Try again.</source><target state="final">Не удалось загрузить статус обмена. Повторите попытку.</target></trans-unit>
+      <trans-unit id="exchangeOwnerInactiveError" datatype="html"><source>This item can no longer be marked for exchange.</source><target state="final">Этот экземпляр больше нельзя отметить для обмена.</target></trans-unit>
+      <trans-unit id="exchangeOwnerMutationError" datatype="html"><source>Exchange status could not be changed. Try again.</source><target state="final">Не удалось изменить статус обмена. Повторите попытку.</target></trans-unit>
+      <trans-unit id="exchangePublicLoadError" datatype="html"><source>Exchange availability could not be loaded. Try again.</source><target state="final">Не удалось загрузить данные об обмене. Повторите попытку.</target></trans-unit>
     </body>
   </file>
 </xliff>

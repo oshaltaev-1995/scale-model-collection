@@ -136,6 +136,9 @@ async function installMessagingApi(page: Page, state: MockState): Promise<void> 
     if (path.endsWith('/public-profiles/collector-b/content')) {
       return route.fulfill(json(emptyPublicContent()));
     }
+    if (path.endsWith('/public-profiles/collector-b/exchange-offers')) {
+      return route.fulfill(json({ items: [], total: 0, next_cursor: null }));
+    }
     if (path.endsWith('/follows/profiles/collector-b/state')) {
       return route.fulfill(json({ is_following: false, may_follow: true, reason: 'available' }));
     }

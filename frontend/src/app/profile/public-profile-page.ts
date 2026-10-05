@@ -4,10 +4,21 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, combineLatest, finalize, forkJoin, map, of, switchMap, tap } from 'rxjs';
+import {
+  catchError,
+  combineLatest,
+  finalize,
+  forkJoin,
+  map,
+  of,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { FollowService, FollowState } from '../core/follow.service';
+import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { MessagingService } from '../core/messaging.service';
 import {
   PublicProfile,
@@ -26,6 +37,7 @@ import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 export class PublicProfilePage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
   private readonly follows = inject(FollowService);
+  private readonly exchange = inject(ExchangeService);
   private readonly auth = inject(AuthService);
   private readonly messaging = inject(MessagingService);
   private readonly route = inject(ActivatedRoute);
@@ -47,14 +59,28 @@ export class PublicProfilePage implements OnInit {
   protected readonly messageError = signal('');
   protected messageDraft = '';
   private pendingClientMessageId: string | null = null;
+  private exchangeRequest?: Subscription;
+  private requestGeneration = 0;
+  private currentHandle = '';
+
+  protected readonly exchangeOffers = signal<PublicExchangeOffer[]>([]);
+  protected readonly exchangeTotal = signal(0);
+  protected readonly exchangeCursor = signal<string | null>(null);
+  protected readonly exchangeLoadingMore = signal(false);
+  protected readonly exchangeError = signal('');
+  protected readonly exchangePageError = signal('');
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
       .pipe(
-        tap(() => {
+        tap(([path]) => {
+          this.requestGeneration += 1;
+          this.exchangeRequest?.unsubscribe();
+          this.currentHandle = path.get('handle') ?? '';
           this.loading.set(true);
           this.notFound.set(false);
           this.error.set('');
+          this.resetExchange();
         }),
         switchMap(([path, query]) => {
           const handle = path.get('handle') ?? '';
@@ -68,6 +94,12 @@ export class PublicProfilePage implements OnInit {
                 followState: user
                   ? this.follows.state(handle).pipe(catchError(() => of(null)))
                   : of(null),
+                exchange: this.exchange.listProfileOffers(handle).pipe(
+                  catchError(() => {
+                    this.exchangeError.set(this.exchange.publicErrorMessage());
+                    return of(null);
+                  }),
+                ),
               }),
             ),
             map((result) => ({ result, error: null as unknown })),
@@ -83,6 +115,7 @@ export class PublicProfilePage implements OnInit {
             this.profile.set(result.profile);
             this.content.set(result.content);
             this.followState.set(result.followState);
+            if (result.exchange) this.adoptExchangePage(result.exchange, false);
             this.title.setTitle(`${result.profile.display_name} — OMA VERSTAS`);
             return;
           }
@@ -93,6 +126,67 @@ export class PublicProfilePage implements OnInit {
           else this.error.set(this.profiles.errorMessage(error));
         },
       });
+  }
+
+  protected loadMoreExchange(): void {
+    const cursor = this.exchangeCursor();
+    if (!cursor || !this.currentHandle || this.exchangeLoadingMore()) return;
+    const generation = this.requestGeneration;
+    const handle = this.currentHandle;
+    this.exchangeLoadingMore.set(true);
+    this.exchangePageError.set('');
+    this.exchangeRequest = this.exchange
+      .listProfileOffers(handle, cursor)
+      .pipe(
+        finalize(() => {
+          if (generation === this.requestGeneration) this.exchangeLoadingMore.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (page) => {
+          if (generation === this.requestGeneration && handle === this.currentHandle) {
+            this.adoptExchangePage(page, true);
+          }
+        },
+        error: () => {
+          if (generation === this.requestGeneration && handle === this.currentHandle) {
+            this.exchangePageError.set(this.exchange.publicErrorMessage());
+          }
+        },
+      });
+  }
+
+  protected exchangeIdentity(offer: PublicExchangeOffer): string {
+    return [
+      offer.item.catalogue.manufacturer,
+      offer.item.catalogue.series,
+      offer.item.catalogue.scale,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected exchangeImageIsPrototype(offer: PublicExchangeOffer): boolean {
+    return offer.item.catalogue.primary_image?.content_kind === 'prototype_illustration';
+  }
+
+  private resetExchange(): void {
+    this.exchangeOffers.set([]);
+    this.exchangeTotal.set(0);
+    this.exchangeCursor.set(null);
+    this.exchangeLoadingMore.set(false);
+    this.exchangeError.set('');
+    this.exchangePageError.set('');
+  }
+
+  private adoptExchangePage(
+    page: { items: PublicExchangeOffer[]; total: number; next_cursor: string | null },
+    append: boolean,
+  ): void {
+    this.exchangeOffers.set(append ? [...this.exchangeOffers(), ...page.items] : page.items);
+    this.exchangeTotal.set(page.total);
+    this.exchangeCursor.set(page.next_cursor);
   }
 
   protected toggleFollow(): void {

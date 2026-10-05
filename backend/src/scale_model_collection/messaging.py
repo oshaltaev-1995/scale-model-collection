@@ -1,8 +1,8 @@
 """M1 persistence rules for fixed one-to-one direct messaging.
 
 These helpers are internal transaction participants, not authorization APIs. Callers own the
-surrounding transaction. M1 enforces live account rows and participant-slot identity; M2 adds
-blocking and M3 adds active-profile and request authorization policy.
+surrounding transaction. M1 enforces live account rows and participant-slot identity; M2 enforces
+the messaging-only effect of UserBlock and M3 adds active-profile and request authorization policy.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.messaging_blocks import messaging_block_exists_between
 from scale_model_collection.models import DirectConversation, DirectMessage, User, UserStatus
 from scale_model_collection.security import utcnow
 
@@ -32,6 +33,10 @@ class MessagingParticipantError(ValueError):
 
 class MessagingParticipantsUnavailableError(ValueError):
     """A requested participant account is unavailable for a new send."""
+
+
+class MessagingBlockedError(ValueError):
+    """A directed UserBlock in either direction disables sends for the pair."""
 
 
 class MessagingConversationUnavailableError(ValueError):
@@ -117,6 +122,18 @@ async def _lock_live_users(
         raise MessagingParticipantsUnavailableError("direct message participants are unavailable")
 
 
+async def _require_unblocked_pair(
+    session: AsyncSession,
+    participant_pair: tuple[UUID, UUID],
+) -> None:
+    if await messaging_block_exists_between(
+        session,
+        first_user_id=participant_pair[0],
+        second_user_id=participant_pair[1],
+    ):
+        raise MessagingBlockedError("direct messaging is unavailable for this pair")
+
+
 async def _append_to_locked_conversation(
     session: AsyncSession,
     *,
@@ -184,6 +201,7 @@ async def create_conversation_with_first_message(
     cleaned_body = normalize_message_body(body)
     participant_pair = canonicalize_participant_pair(sender_user_id, recipient_user_id)
     await _lock_live_users(session, participant_pair)
+    await _require_unblocked_pair(session, participant_pair)
     conversation = cast(
         DirectConversation | None,
         await session.scalar(
@@ -264,6 +282,7 @@ async def append_message(
         raise MessagingParticipantsUnavailableError("direct message participants are unavailable")
     participant_pair = (snapshot.participant_1_user_id, snapshot.participant_2_user_id)
     await _lock_live_users(session, participant_pair)
+    await _require_unblocked_pair(session, participant_pair)
     conversation = cast(
         DirectConversation | None,
         await session.scalar(

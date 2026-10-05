@@ -1345,11 +1345,13 @@ The restriction affects only public Item root/reply creation and editing. It is 
 status nor authorization, and it leaves reading, author deletion, reporting and every Phase 4/5
 domain unchanged.
 
-`CommunityAbuseEvent` is a narrow operational ledger owned by one `User`, with exactly three event
-types: `discussion_post_created`, `discussion_comment_edited` and
-`discussion_report_created`. Same-User checks serialize on the User row and event insertion shares
-the authoritative mutation transaction. It stores no body, target, IP, device, report reason or
-identity snapshot. See `PLATFORM_P6_9_ABUSE_CONTROLS.md`.
+`CommunityAbuseEvent` is a narrow operational ledger owned by one `User`. P6.9 introduced
+`discussion_post_created`, `discussion_comment_edited` and `discussion_report_created`; M2 extends
+the same privacy-safe ledger with `direct_message_sent`, `new_direct_conversation` and
+`direct_message_report_created`. Same-User checks serialize on the User row and event insertion
+shares the authoritative mutation transaction. It stores no body, target, IP, device, report reason
+or identity snapshot. See `PLATFORM_P6_9_ABUSE_CONTROLS.md` and
+`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`.
 
 ## 43. Platform P6.11 community-management closure
 
@@ -1367,9 +1369,10 @@ truth. No Platform Phase 7 domain or migration was introduced. See
 
 ## 44. Approved pre-production messaging and exchange model
 
-The 2026-10-05 owner-approved extension defines the following domain boundaries. M1 now implements
-the `DirectConversation` / `DirectMessage` persistence and internal operations; Block, Report,
-ExchangeOffer, context, API and UI boundaries remain later packages:
+The 2026-10-05 owner-approved extension defines the following domain boundaries. M1 implements
+the `DirectConversation` / `DirectMessage` persistence and internal operations. M2 implements the
+messaging-only Block, dedicated Report/Resolution, bounded evidence-retention and account abuse
+controls; ExchangeOffer, context, API and UI boundaries remain later packages:
 
 - `DirectConversation` is one canonical unordered pair with exactly two immutable participant
   slots, not a generic participant/group model;
@@ -1406,3 +1409,6 @@ implementation sequence are canonical in
 The implemented M1 schema, locking, idempotency, unread, erasure-slot and body-shape decisions are
 recorded in
 [`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).
+The implemented M2 directed-edge, recipient-only evidence, terminal moderation, 90-day purge/hold,
+minimal audit, lifecycle-safe FK and PostgreSQL account-budget decisions are recorded in
+[`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).

@@ -214,10 +214,18 @@ class DiscussionReportResolutionOutcome(StrEnum):
     CONTENT_REMOVED = "content_removed"
 
 
+class DirectMessageReportResolutionOutcome(StrEnum):
+    NO_ACTION = "no_action"
+    MESSAGE_REMOVED = "message_removed"
+
+
 class CommunityAbuseEventType(StrEnum):
     DISCUSSION_POST_CREATED = "discussion_post_created"
     DISCUSSION_COMMENT_EDITED = "discussion_comment_edited"
     DISCUSSION_REPORT_CREATED = "discussion_report_created"
+    DIRECT_MESSAGE_SENT = "direct_message_sent"
+    NEW_DIRECT_CONVERSATION = "new_direct_conversation"
+    DIRECT_MESSAGE_REPORT_CREATED = "direct_message_report_created"
 
 
 class CatalogueProvenanceOrigin(StrEnum):
@@ -462,6 +470,37 @@ class PublicProfileFollow(Base):
     )
 
 
+class UserBlock(Base):
+    __tablename__ = "user_blocks"
+    __table_args__ = (
+        CheckConstraint(
+            "blocker_user_id <> blocked_user_id",
+            name="ck_user_blocks_distinct_users",
+        ),
+        UniqueConstraint(
+            "blocker_user_id",
+            "blocked_user_id",
+            name="uq_user_blocks_blocker_blocked",
+        ),
+        Index("ix_user_blocks_blocked", "blocked_user_id", "blocker_user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    blocker_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_user_blocks_blocker", ondelete="CASCADE"),
+        nullable=False,
+    )
+    blocked_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_user_blocks_blocked", ondelete="CASCADE"),
+        nullable=False,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class DirectConversation(TimestampMixin, Base):
     __tablename__ = "direct_conversations"
     __table_args__ = (
@@ -603,6 +642,170 @@ class DirectMessage(Base):
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
     moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DirectMessageReport(Base):
+    __tablename__ = "direct_message_reports"
+    __table_args__ = (
+        CheckConstraint(
+            "reason IN ('spam', 'harassment_or_abuse', 'hate_or_discrimination', "
+            "'privacy_or_personal_information', 'other')",
+            name="ck_direct_message_reports_reason",
+        ),
+        CheckConstraint(
+            "reporter_slot IN (1, 2) AND sender_slot IN (1, 2) AND reporter_slot <> sender_slot",
+            name="ck_direct_message_reports_slots",
+        ),
+        CheckConstraint(
+            "reporter_details IS NULL OR char_length(reporter_details) BETWEEN 1 AND 1000",
+            name="ck_direct_message_reports_details",
+        ),
+        CheckConstraint(
+            "reason <> 'other' OR reporter_details IS NOT NULL OR evidence_purged_at IS NOT NULL",
+            name="ck_direct_message_reports_other_details",
+        ),
+        CheckConstraint(
+            "((evidence_sender_handle IS NULL AND evidence_sender_display_name IS NULL) OR "
+            "(evidence_sender_handle IS NOT NULL AND evidence_sender_display_name IS NOT NULL "
+            "AND char_length(evidence_sender_handle) BETWEEN 3 AND 32 "
+            "AND char_length(btrim(evidence_sender_display_name)) BETWEEN 1 AND 80))",
+            name="ck_direct_message_reports_sender_identity",
+        ),
+        CheckConstraint(
+            "((evidence_purged_at IS NULL AND evidence_message_body IS NOT NULL "
+            "AND char_length(evidence_message_body) BETWEEN 1 AND 4000 "
+            "AND evidence_message_body ~ '[^[:space:]]') OR "
+            "(evidence_purged_at IS NOT NULL AND evidence_message_body IS NULL "
+            "AND evidence_sender_handle IS NULL "
+            "AND evidence_sender_display_name IS NULL AND reporter_details IS NULL))",
+            name="ck_direct_message_reports_evidence_shape",
+        ),
+        CheckConstraint(
+            "evidence_purged_at IS NULL OR evidence_purge_after IS NOT NULL",
+            name="ck_direct_message_reports_purge_state",
+        ),
+        CheckConstraint(
+            "evidence_conversation_created_at <= evidence_message_created_at "
+            "AND evidence_message_created_at <= created_at",
+            name="ck_direct_message_reports_evidence_chronology",
+        ),
+        CheckConstraint(
+            "(evidence_purge_after IS NULL OR evidence_purge_after >= created_at) "
+            "AND (evidence_purged_at IS NULL OR evidence_purged_at >= evidence_purge_after)",
+            name="ck_direct_message_reports_purge_chronology",
+        ),
+        CheckConstraint(
+            "((retention_hold_at IS NULL AND retention_hold_reason IS NULL "
+            "AND retention_hold_released_at IS NULL) OR "
+            "(retention_hold_at IS NOT NULL AND retention_hold_reason IS NOT NULL "
+            "AND char_length(retention_hold_reason) BETWEEN 1 AND 1000 "
+            "AND retention_hold_at >= created_at "
+            "AND (retention_hold_released_at IS NULL "
+            "OR retention_hold_released_at >= retention_hold_at)))",
+            name="ck_direct_message_reports_hold_shape",
+        ),
+        Index(
+            "uq_direct_message_reports_reporter_message",
+            "reporter_user_id",
+            "direct_message_id",
+            unique=True,
+            postgresql_where=text("reporter_user_id IS NOT NULL AND direct_message_id IS NOT NULL"),
+        ),
+        Index("ix_direct_message_reports_reporter", "reporter_user_id"),
+        Index("ix_direct_message_reports_message", "direct_message_id"),
+        Index("ix_direct_message_reports_created", "created_at", "id"),
+        Index(
+            "ix_direct_message_reports_purge_due",
+            "evidence_purge_after",
+            "id",
+            postgresql_where=text(
+                "evidence_purge_after IS NOT NULL AND evidence_purged_at IS NULL"
+            ),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    reporter_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_direct_message_reports_reporter",
+            ondelete="SET NULL",
+        ),
+    )
+    direct_message_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "direct_messages.id",
+            name="fk_direct_message_reports_message",
+            ondelete="SET NULL",
+        ),
+    )
+    reporter_slot: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    sender_slot: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    reason: Mapped[str] = mapped_column(String(40), nullable=False)
+    reporter_details: Mapped[str | None] = mapped_column(Text)
+    evidence_message_body: Mapped[str | None] = mapped_column(Text)
+    evidence_message_created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    evidence_conversation_created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    evidence_sender_handle: Mapped[str | None] = mapped_column(String(32))
+    evidence_sender_display_name: Mapped[str | None] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+    evidence_purge_after: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    evidence_purged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retention_hold_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retention_hold_reason: Mapped[str | None] = mapped_column(Text)
+    retention_hold_released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DirectMessageReportResolution(Base):
+    __tablename__ = "direct_message_report_resolutions"
+    __table_args__ = (
+        UniqueConstraint(
+            "direct_message_report_id",
+            name="uq_direct_message_report_resolutions_report",
+        ),
+        CheckConstraint(
+            "outcome IN ('no_action', 'message_removed')",
+            name="ck_direct_message_report_resolutions_outcome",
+        ),
+        CheckConstraint(
+            "note IS NULL OR char_length(note) BETWEEN 1 AND 1000",
+            name="ck_direct_message_report_resolutions_note",
+        ),
+        Index("ix_direct_message_report_resolutions_created", "created_at", "id"),
+        Index("ix_direct_message_report_resolutions_moderator", "moderator_user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    direct_message_report_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "direct_message_reports.id",
+            name="fk_direct_message_report_resolutions_report",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    moderator_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_direct_message_report_resolutions_moderator",
+            ondelete="SET NULL",
+        ),
+    )
+    outcome: Mapped[str] = mapped_column(String(32), nullable=False)
+    note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class Collection(TimestampMixin, Base):
@@ -2015,7 +2218,8 @@ class CommunityAbuseEvent(Base):
     __table_args__ = (
         CheckConstraint(
             "event_type IN ('discussion_post_created', 'discussion_comment_edited', "
-            "'discussion_report_created')",
+            "'discussion_report_created', 'direct_message_sent', "
+            "'new_direct_conversation', 'direct_message_report_created')",
             name="ck_community_abuse_events_type",
         ),
         Index(

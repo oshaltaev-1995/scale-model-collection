@@ -1095,6 +1095,17 @@ identity evidence is purged or anonymized, and unnecessary reporter details are 
 documented legal/safety hold applies. `AuditEvent` contains none of the body, reporter details,
 moderator note, or full evidence.
 
+M2 enforces Block/send serialization by locking the canonical User pair before querying either
+directed edge. Report creation locks the source Message, derives recipient and sender slots from its
+Conversation, and captures only the submitted Message plus approved public identity fields. Its
+moderator list/detail service selects Report/Resolution evidence only and exposes no Conversation
+reader. Resolution row-locks the Report, atomically tombstones the source Message when selected,
+sets the exact 90-day deadline, and appends outcome-only audit. The bounded purge uses row locks,
+skips unresolved and actively held Reports, and removes body, public identity snapshot, reporter
+details, and moderator note. Messaging rate reservations serialize by authenticated User and store
+only event type/time; no IP, device, body, target or reason enters the ledger. See
+[`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
+
 Public offer projection requires every live eligibility predicate and never exposes personal
 `Media`, private notes, acquisition/financial data, or private Collection facts. One
 OFF-by-default typed capability gates the entire extension at backend and Angular boundaries;

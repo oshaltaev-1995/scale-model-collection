@@ -1127,8 +1127,20 @@ M1 implements only the two persistence tables and internal transactional helpers
 locked in canonical order for live-pair creation/send policy, then the Conversation row is locked
 for sequence allocation; partial live-pair uniqueness remains authoritative. User FKs use
 `RESTRICT`, requiring future C1 to atomically redact a slot before account erasure, while Message
-authorship survives in `sender_slot`. PublicProfile policy remains M3 and Block remains M2. See
+authorship survives in `sender_slot`. PublicProfile and request authorization policy remain M3;
+Block enforcement is supplied by M2. See
 [`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).
+
+M2 adds a separate directed `UserBlock` aggregate whose either-direction messaging effect is
+checked under the same canonical User-pair locks as sends. Dedicated direct-message Report and
+Resolution tables retain only submitted recipient-authorized evidence; the internal moderator
+projection reads those tables, never arbitrary Conversations. Terminal resolution, optional
+canonical Message tombstoning, the exact 90-day deadline and minimized AuditEvent are one
+transaction. A bounded `SKIP LOCKED` primitive purges due evidence unless an explicit legal/safety
+hold is active. Three new event types reuse the User-serialized PostgreSQL abuse ledger, with M3
+responsible for deriving send/new-conversation reservations from M1 idempotency outcomes before
+commit. No M2 API, frontend, scheduler or feature gate exists. See
+[`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
 
 ## 19. Current and Open Decisions
 

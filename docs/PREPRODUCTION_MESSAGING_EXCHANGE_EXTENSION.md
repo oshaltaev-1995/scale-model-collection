@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 messaging persistence closed; M2 and later packages not started
+**Status:** owner-approved; M1 and M2 closed; M3 and later packages not started
 
 ## 1. Purpose and authority
 
@@ -235,8 +235,9 @@ Implementation must stop at every package boundary and reconcile the current cod
 2. **M1 — Messaging persistence (CLOSED 2026-10-05):** fixed conversation, participant slots,
    immutable messages, sequence/read state, and additive migration. See
    [`PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md`](PREPRODUCTION_M1_MESSAGING_PERSISTENCE.md).
-3. **M2 — Block/report/abuse:** directed blocks, minimal report evidence, retention lifecycle,
-   bounded abuse controls, and moderator integration.
+3. **M2 — Block/report/abuse (CLOSED 2026-10-05):** directed blocks, minimal report evidence,
+   retention lifecycle, bounded abuse controls, and moderator integration. See
+   [`PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md`](PREPRODUCTION_M2_MESSAGING_ABUSE_MODERATION.md).
 4. **M3 — Messaging API:** participant-scoped HTTP contracts, pagination, idempotent send, read
    advancement, and OFF-gate enforcement.
 5. **M4 — Messaging UI:** responsive RU/EN inbox/conversation/unread/block/report surfaces.

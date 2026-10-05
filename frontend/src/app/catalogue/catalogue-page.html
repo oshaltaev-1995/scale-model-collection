@@ -1,0 +1,183 @@
+<section class="catalogue-page">
+  <header class="catalogue-header ui-page-header">
+    <div>
+      <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
+      <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
+      <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+        Explore the shared scale-model reference catalogue. Records describe models and their
+        provenance; this is not a shop or marketplace.
+      </p>
+    </div>
+  </header>
+
+  <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
+    <div class="search-field">
+      <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>
+      <input
+        id="catalogue-query"
+        name="catalogueQuery"
+        type="search"
+        [(ngModel)]="search"
+        autocomplete="off"
+        placeholder="Model, article or issue number"
+        i18n-placeholder="@@catalogueSearchPlaceholder"
+      />
+    </div>
+    <div class="filter-grid">
+      <label for="catalogue-manufacturer">
+        <span i18n="@@catalogueManufacturerFilter">Manufacturer</span>
+        <select
+          id="catalogue-manufacturer"
+          name="catalogueManufacturer"
+          [(ngModel)]="manufacturerId"
+          (ngModelChange)="manufacturerChanged()"
+          [disabled]="filtersLoading()"
+        >
+          <option value="" i18n="@@catalogueAllManufacturers">All manufacturers</option>
+          @for (manufacturer of manufacturers(); track manufacturer.id) {
+            <option [value]="manufacturer.id">{{ manufacturer.name }}</option>
+          }
+        </select>
+      </label>
+      <label for="catalogue-series">
+        <span i18n="@@catalogueSeriesFilter">Series</span>
+        <select
+          id="catalogue-series"
+          name="catalogueSeries"
+          [(ngModel)]="seriesId"
+          [disabled]="filtersLoading()"
+        >
+          <option value="" i18n="@@catalogueAllSeries">All series</option>
+          @for (row of series(); track row.id) {
+            <option [value]="row.id">{{ row.name }}</option>
+          }
+        </select>
+      </label>
+      <label for="catalogue-scale">
+        <span i18n="@@catalogueScaleFilter">Scale</span>
+        <select
+          id="catalogue-scale"
+          name="catalogueScale"
+          [(ngModel)]="scaleId"
+          [disabled]="filtersLoading()"
+        >
+          <option value="" i18n="@@catalogueAllScales">All scales</option>
+          @for (scale of scales(); track scale.id) {
+            <option [value]="scale.id">{{ scale.display_name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="filter-actions">
+      <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+      @if (hasFilters()) {
+        <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+          Clear filters
+        </button>
+      }
+    </div>
+    @if (filtersError()) {
+      <p class="inline-error" role="alert">{{ filtersError() }}</p>
+    }
+  </form>
+
+  <div class="catalogue-results-heading">
+    <p aria-live="polite">{{ resultSummary() }}</p>
+  </div>
+
+  @if (loading()) {
+    <div class="catalogue-state" role="status">
+      <span class="catalogue-state-mark" aria-hidden="true">◇</span>
+      <p i18n="@@catalogueLoading">Loading Catalogue records…</p>
+    </div>
+  } @else if (error()) {
+    <div class="catalogue-state" role="alert">
+      <span class="catalogue-state-mark" aria-hidden="true">!</span>
+      @if (paginationFailure()) {
+        <h2 i18n="@@cataloguePageFailureTitle">Catalogue page unavailable</h2>
+        <p i18n="@@cataloguePageFailureBody">
+          This page could not be loaded. Return to the previous page or retry.
+        </p>
+        <button type="button" (click)="goToPage(page() - 1)" i18n="@@catalogueReturnPreviousPage">
+          Previous page
+        </button>
+      } @else {
+        <p>{{ error() }}</p>
+      }
+      <button type="button" (click)="retry()" i18n="@@retryAction">Retry</button>
+    </div>
+  } @else if (!items().length) {
+    <div class="catalogue-state">
+      <span class="catalogue-state-mark" aria-hidden="true">◇</span>
+      @if (hasFilters()) {
+        <h2 i18n="@@catalogueNoResultsTitle">No matching records</h2>
+        <p i18n="@@catalogueNoResultsBody">Try a broader search or clear one of the filters.</p>
+        <button type="button" (click)="clearFilters()" i18n="@@catalogueClearFilters">
+          Clear filters
+        </button>
+      } @else {
+        <h2 i18n="@@catalogueEmptyTitle">The Catalogue is empty</h2>
+        <p i18n="@@catalogueEmptyBody">Reference records will appear here when available.</p>
+      }
+    </div>
+  } @else {
+    <ul
+      class="catalogue-grid"
+      aria-label="Catalogue records"
+      i18n-aria-label="@@catalogueGridLabel"
+    >
+      @for (item of items(); track item.id) {
+        <li>
+          <a class="catalogue-card" [routerLink]="['/catalogue/items', item.id]">
+            <span class="card-image">
+              @if (item.primary_image; as image) {
+                <img [src]="image.url" [alt]="image.alt_text" loading="lazy" />
+                @if (image.content_kind === 'prototype_illustration') {
+                  <span class="image-kind" i18n="@@catalogueIllustrationShort"
+                    >Catalogue illustration</span
+                  >
+                }
+              } @else {
+                <span class="image-placeholder" aria-hidden="true">◇</span>
+                <span class="visually-hidden" i18n="@@catalogueNoApprovedImage"
+                  >No approved image</span
+                >
+              }
+            </span>
+            <span class="card-body">
+              <span class="card-maker">{{ item.manufacturer.name }}</span>
+              <strong>{{ item.name }}</strong>
+              <span class="card-meta">{{ itemMeta(item) }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (pageCount() > 1) {
+      <nav
+        class="catalogue-pagination"
+        aria-label="Catalogue pages"
+        i18n-aria-label="@@cataloguePagesLabel"
+      >
+        <button
+          type="button"
+          [disabled]="page() === 1"
+          (click)="goToPage(page() - 1)"
+          i18n="@@previousPage"
+        >
+          Previous
+        </button>
+        <span i18n="@@cataloguePageStatus">Page {{ page() }} of {{ pageCount() }}</span>
+        <button
+          type="button"
+          [disabled]="page() === pageCount()"
+          (click)="goToPage(page() + 1)"
+          i18n="@@nextPage"
+        >
+          Next
+        </button>
+      </nav>
+    }
+  }
+</section>

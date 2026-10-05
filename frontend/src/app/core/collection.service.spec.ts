@@ -172,17 +172,7 @@ describe('CollectionService', () => {
     request.flush({});
   });
 
-  it('uses separate Catalogue reference read and explicit link endpoints', () => {
-    service.getCatalogueItem('catalogue-a').subscribe();
-    const reference = http.expectOne('/api/v1/catalogue/items/catalogue-a');
-    expect(reference.request.method).toBe('GET');
-    reference.flush({});
-
-    service.getCatalogueItemProvenance('catalogue-a').subscribe();
-    const provenance = http.expectOne('/api/v1/catalogue/items/catalogue-a/provenance');
-    expect(provenance.request.method).toBe('GET');
-    provenance.flush({});
-
+  it('uses explicit Catalogue link endpoints for physical items', () => {
     service.setCatalogueLink('item-a', 'catalogue-a').subscribe();
     const linked = http.expectOne('/api/v1/items/item-a/catalogue-link');
     expect(linked.request.method).toBe('PUT');
@@ -205,16 +195,6 @@ describe('CollectionService', () => {
     );
     expect(dismissed.request.method).toBe('PUT');
     dismissed.flush(null);
-
-    service.searchCatalogueItems('A11').subscribe();
-    const search = http.expectOne(
-      (request) =>
-        request.url === '/api/v1/catalogue/items' &&
-        request.params.get('q') === 'A11' &&
-        request.params.get('page_size') === '8',
-    );
-    expect(search.request.method).toBe('GET');
-    search.flush({ items: [], page: 1, page_size: 8, total: 0 });
   });
 
   it('uses append, correction, and explicit void endpoints for valuations', () => {

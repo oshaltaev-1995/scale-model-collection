@@ -561,7 +561,11 @@
           } @else {
             <span class="catalogue-no-image" aria-hidden="true">◇</span>
           }
-          <p>{{ catalogueReferenceLabel(reference) }}</p>
+          <p>
+            <a [routerLink]="['/catalogue/items', reference.id]">{{
+              catalogueReferenceLabel(reference)
+            }}</a>
+          </p>
         </div>
         @if (catalogueProvenance(); as provenance) {
           <div class="catalogue-provenance-summary" aria-live="polite">

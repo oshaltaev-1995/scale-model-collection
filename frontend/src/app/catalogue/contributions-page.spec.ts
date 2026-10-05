@@ -10,7 +10,7 @@ import {
   CatalogueContributionService,
 } from '../core/catalogue-contribution.service';
 import { AuthService, AuthUser } from '../core/auth.service';
-import { CatalogueItemReference, CollectionService } from '../core/collection.service';
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 
 const target: CatalogueItemReference = {
   id: 'catalogue-a',
@@ -107,7 +107,7 @@ describe('ContributionsPage', () => {
         provideRouter([]),
         { provide: CatalogueContributionService, useValue: api },
         { provide: AuthService, useValue: { user } },
-        { provide: CollectionService, useValue: { getCatalogueItem: () => of(target) } },
+        { provide: CatalogueService, useValue: { getItem: () => of(target) } },
         {
           provide: ActivatedRoute,
           useValue: {

@@ -18,6 +18,7 @@ import {
   TimelineEntry,
   Valuation,
 } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { ItemPage } from './item-page';
 
 const baseItem: CollectionItem = {
@@ -350,9 +351,10 @@ function makeApi(
     getCatalogueItemProvenance: vi.fn(() => of(catalogueProvenance)),
     getCatalogueSuggestions: vi.fn(() => of({ state: 'unlinked', suggestions: [] })),
     dismissCatalogueSuggestion: vi.fn(() => of(undefined)),
-    searchCatalogueItems: vi.fn(() =>
-      of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 }),
-    ),
+    searchCatalogueItems: vi.fn((query?: string) => {
+      void query;
+      return of({ items: [catalogueReference], page: 1, page_size: 8, total: 1 });
+    }),
     setCatalogueLink: vi.fn(() => of({ ...item, catalogue_item_id: null })),
     listCollections: vi.fn(() => of([collectionSummary])),
     listCategories: vi.fn(() =>
@@ -667,6 +669,14 @@ async function render(
       provideRouter([]),
       { provide: CollectionService, useValue: api },
       {
+        provide: CatalogueService,
+        useValue: {
+          getItem: api.getCatalogueItem,
+          getProvenance: api.getCatalogueItemProvenance,
+          listItems: (query: { q?: string }) => api.searchCatalogueItems(query.q ?? ''),
+        },
+      },
+      {
         provide: ActivatedRoute,
         useValue: {
           snapshot: {
@@ -928,6 +938,9 @@ describe('ItemPage collector view and edit modes', () => {
     expect(api.getCatalogueItem).toHaveBeenCalledWith(catalogueReference.id);
     expect(api.getCatalogueItemProvenance).toHaveBeenCalledWith(catalogueReference.id);
     expect(fixture.nativeElement.textContent).toContain('Автолегенды СССР #1 — Москвич-407');
+    expect(
+      fixture.nativeElement.querySelector(`a[href="/catalogue/items/${catalogueReference.id}"]`),
+    ).not.toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Some facts are not confirmed');
     expect(fixture.nativeElement.textContent).toContain('Sources');
     click(fixture, 'Unlink');

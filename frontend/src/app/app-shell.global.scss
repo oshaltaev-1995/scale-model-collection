@@ -146,6 +146,9 @@ app-root {
 [data-nav-icon='analytics'] .nav-icon::before {
   content: '⌁';
 }
+[data-nav-icon='catalogue'] .nav-icon::before {
+  content: '▤';
+}
 [data-nav-icon='contribute'] .nav-icon::before {
   content: '＋';
 }

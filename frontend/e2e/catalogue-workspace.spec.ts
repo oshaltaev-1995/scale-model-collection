@@ -1,0 +1,298 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, Page, test } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+import { mockSharedAuthenticatedApis } from './api-fixtures';
+import { englishOrigin, russianOrigin } from './environment';
+
+const catalogueId = '93000000-0000-4000-8000-000000000001';
+const canonicalId = '93000000-0000-4000-8000-000000000002';
+const reviewDirectory = resolve('..', 'artifacts', 'ui-review', 'x3a-catalogue');
+
+const json = (body: unknown) => ({
+  status: 200,
+  contentType: 'application/json',
+  body: JSON.stringify(body),
+});
+
+const catalogueItem = {
+  id: catalogueId,
+  manufacturer: {
+    id: '93000000-0000-4000-8000-000000000010',
+    name: 'Тантал',
+    created_at: '2026-01-01T00:00:00Z',
+    updated_at: '2026-01-01T00:00:00Z',
+  },
+  brand: { id: '93000000-0000-4000-8000-000000000011', name: 'Москвич' },
+  series: {
+    id: '93000000-0000-4000-8000-000000000012',
+    manufacturer_id: '93000000-0000-4000-8000-000000000010',
+    name: 'Саратовская серия',
+    created_at: '2026-01-01T00:00:00Z',
+    updated_at: '2026-01-01T00:00:00Z',
+  },
+  scale: {
+    id: '93000000-0000-4000-8000-000000000013',
+    denominator: 43,
+    display_name: '1:43',
+    created_at: '2026-01-01T00:00:00Z',
+    updated_at: '2026-01-01T00:00:00Z',
+  },
+  name: 'Москвич-426',
+  article_number: 'A1',
+  issue_number: '27',
+  prototype_model: '426',
+  colour_name: 'Зелёный',
+  release_date: '1972-01-01',
+  created_at: '2026-01-01T00:00:00Z',
+  updated_at: '2026-01-01T00:00:00Z',
+  aliases: ['Moskvich 426'],
+  merged_into_id: null,
+  merged_at: null,
+  primary_image: {
+    media_id: '93000000-0000-4000-8000-000000000020',
+    url: `${new URL(englishOrigin).origin}/x3a-assets/moskvich.svg`,
+    url_expires_at: '2026-10-06T00:00:00Z',
+    media_type: 'image/svg+xml',
+    width: 960,
+    height: 720,
+    view_type: 'front_three_quarter',
+    content_kind: 'prototype_illustration',
+    prototype_granularity: 'exact_modification',
+    alt_text: 'Green Moskvich 426 prototype illustration',
+    attribution_required: false,
+    public_attribution: null,
+  },
+};
+
+async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<void> {
+  const origin = locale === 'ru' ? russianOrigin : englishOrigin;
+  await page.route('**/api/v1/**', (route) => route.fulfill(json([])));
+  await mockSharedAuthenticatedApis(page);
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'x3a-csrf', url: origin }]);
+  await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill(
+      json({
+        id: '93000000-0000-4000-8000-000000000030',
+        email: 'collector@example.test',
+        preferred_locale: locale,
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: '93000000-0000-4000-8000-000000000031',
+        default_collection_name: 'My Collection',
+        is_catalogue_reviewer: false,
+      }),
+    ),
+  );
+  await page.route('**/x3a-assets/moskvich.svg', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720"><rect width="960" height="720" fill="#eee9df"/><path d="M120 470h720l-70-155-165-70H350l-150 90z" fill="#315b52"/><circle cx="300" cy="490" r="70"/><circle cx="690" cy="490" r="70"/></svg>',
+    }),
+  );
+  await page.route('**/api/v1/catalogue/manufacturers**', (route) =>
+    route.fulfill(json({ items: [catalogueItem.manufacturer], page: 1, page_size: 100, total: 1 })),
+  );
+  await page.route('**/api/v1/catalogue/series**', (route) =>
+    route.fulfill(json({ items: [catalogueItem.series], page: 1, page_size: 100, total: 1 })),
+  );
+  await page.route('**/api/v1/catalogue/scales**', (route) =>
+    route.fulfill(json({ items: [catalogueItem.scale], page: 1, page_size: 100, total: 1 })),
+  );
+  await page.route('**/api/v1/catalogue/items/retired-record', (route) =>
+    route.fulfill(
+      json({
+        ...catalogueItem,
+        id: 'retired-record',
+        merged_into_id: canonicalId,
+        merged_at: '2026-09-01T00:00:00Z',
+      }),
+    ),
+  );
+  await page.route('**/api/v1/catalogue/items/missing-record', (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: 'application/json',
+      body: JSON.stringify({ detail: { code: 'CATALOGUE_ITEM_NOT_FOUND' } }),
+    }),
+  );
+  await page.route(`**/api/v1/catalogue/items/${canonicalId}`, (route) =>
+    route.fulfill(json({ ...catalogueItem, id: canonicalId })),
+  );
+  await page.route('**/api/v1/catalogue/items/*/provenance', (route) =>
+    route.fulfill(
+      json({
+        requested_catalogue_item_id: catalogueId,
+        catalogue_item_id: catalogueId,
+        summary: {
+          fact_count: 1,
+          supported_fact_count: 1,
+          unsupported_fact_count: 0,
+          conflicting_fact_count: 0,
+          multiple_source_fact_count: 0,
+          assertion_count: 1,
+          truncated: false,
+        },
+        facts: [
+          {
+            fact_key: 'name',
+            current_value: 'Москвич-426',
+            status: 'supported',
+            supporting_source_count: 1,
+            evidence: [
+              {
+                id: 'evidence-a',
+                value: 'Москвич-426',
+                supports_current_value: true,
+                origin: 'manufacturer_documentation',
+                status: 'supported',
+                source_title: 'Factory register',
+                source_reference: 'A1',
+                source_url: 'https://example.test/factory-register',
+                source_record_id: null,
+                contribution_id: null,
+                created_at: '2026-01-01T00:00:00Z',
+              },
+            ],
+          },
+        ],
+        specialized_evidence: {
+          variants: 0,
+          article_assignments: 0,
+          price_evidence: 0,
+          production_assignments: 0,
+        },
+        media_provenance_separate: true,
+      }),
+    ),
+  );
+  await page.route(`**/api/v1/catalogue/items/${catalogueId}`, (route) =>
+    route.fulfill(json(catalogueItem)),
+  );
+  await page.route('**/api/v1/catalogue/items?**', (route) => {
+    const url = new URL(route.request().url());
+    const matches = !url.searchParams.get('q') || url.searchParams.get('q') === 'Москвич';
+    return route.fulfill(
+      json({
+        items: matches ? [catalogueItem] : [],
+        page: 1,
+        page_size: 24,
+        total: matches ? 1 : 0,
+      }),
+    );
+  });
+}
+
+async function expectAccessible(page: Page): Promise<void> {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    result.violations
+      .filter(({ impact }) => impact === 'serious' || impact === 'critical')
+      .map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })),
+  ).toEqual([]);
+}
+
+async function expectNoOverflow(page: Page): Promise<void> {
+  const width = await page.evaluate(() => ({
+    client: document.documentElement.clientWidth,
+    scroll: document.documentElement.scrollWidth,
+  }));
+  expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
+}
+
+async function capture(page: Page, name: string): Promise<void> {
+  if (process.env['SMC_CAPTURE_X3A'] !== '1') return;
+  await mkdir(reviewDirectory, { recursive: true });
+  await page.screenshot({ path: resolve(reviewDirectory, name), fullPage: true });
+}
+
+test('collector browses, filters, opens detail, and expands provenance accessibly', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
+  await expect(page.getByText('Москвич-426')).toBeVisible();
+  await expect(page.getByText('not a shop or marketplace')).toBeVisible();
+  await expect(page.getByText(/Exchange offer|Available for exchange/)).toHaveCount(0);
+  await capture(page, 'catalogue-browse-desktop.png');
+  await page.getByLabel('Search Catalogue').fill('Москвич');
+  await page.getByLabel('Manufacturer').selectOption('93000000-0000-4000-8000-000000000010');
+  await page.getByRole('button', { name: 'Show records' }).click();
+  await expect(page).toHaveURL(/\/catalogue\?q=.*manufacturer=/);
+  await page.getByRole('link', { name: /Москвич-426/ }).click();
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
+  await expect(page.getByText('not a sale listing')).toBeVisible();
+  await expect(page.getByText(/Exchange offer|Available for exchange/)).toHaveCount(0);
+  await page.getByText('Name', { exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Factory register' })).toBeVisible();
+  await expectAccessible(page);
+  await capture(page, 'catalogue-detail-desktop.png');
+  await page.getByRole('link', { name: '← Catalogue' }).click();
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+});
+
+test('merged URLs adopt the backend canonical Catalogue identity', async ({ page }) => {
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue/items/retired-record`);
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${canonicalId}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+});
+
+test('invalid Catalogue identity fails safely without rendering record detail', async ({
+  page,
+}) => {
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue/items/missing-record`);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Catalogue record not found' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toHaveCount(0);
+});
+
+test('mobile drawer, filters, detail, and back navigation form one bounded flow', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue`);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const drawer = page.locator('#mobile-navigation');
+  await drawer.getByRole('link', { name: 'Catalogue', exact: true }).click();
+  await page.getByLabel('Search Catalogue').fill('Москвич');
+  await page.getByRole('button', { name: 'Show records' }).click();
+  await page.getByRole('link', { name: /Москвич-426/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+  await expectNoOverflow(page);
+  await page.getByRole('link', { name: '← Catalogue' }).click();
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+});
+
+test('Catalogue browse and detail remain bounded at required viewport widths', async ({ page }) => {
+  await mockCatalogue(page);
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+    await page.goto(`${englishOrigin}/catalogue`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
+    await expectNoOverflow(page);
+    await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+    await expectNoOverflow(page);
+    if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
+  }
+});
+
+test('Russian Catalogue route is translated and functional', async ({ page }) => {
+  await mockCatalogue(page, 'ru');
+  await page.goto(`${russianOrigin}/catalogue`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
+  await expect(page.getByLabel('Поиск по Каталогу')).toBeVisible();
+  await expect(page.getByText('Записей в Каталоге: 1')).toBeVisible();
+  await capture(page, 'catalogue-browse-ru.png');
+});

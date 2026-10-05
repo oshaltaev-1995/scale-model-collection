@@ -374,6 +374,14 @@ test('Phase 3 distinguishes personal, prototype, and empty media accessibly', as
   await page.getByText('Sources', { exact: true }).click();
   await expect(page.getByRole('link', { name: 'Factory model register' })).toBeVisible();
   await capture(page, 'item-catalogue-details-desktop.png');
+  const catalogueLink = page.locator('.catalogue-identity a');
+  await expect(catalogueLink).toHaveAttribute(
+    'href',
+    new RegExp(`/catalogue/items/${catalogueId}$`),
+  );
+  await catalogueLink.click();
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Moskvich 426' })).toBeVisible();
 
   workspace.setState('empty');
   await openState(page, 'empty');

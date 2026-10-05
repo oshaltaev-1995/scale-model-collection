@@ -11,7 +11,7 @@ import {
   MissingItemContributionInput,
 } from '../core/catalogue-contribution.service';
 import { AuthService } from '../core/auth.service';
-import { CatalogueItemReference, CollectionService } from '../core/collection.service';
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
@@ -23,7 +23,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 export class ContributionsPage implements OnInit {
   protected readonly auth = inject(AuthService);
   private readonly api = inject(CatalogueContributionService);
-  private readonly catalogue = inject(CollectionService);
+  private readonly catalogue = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly contributions = signal<CatalogueContribution[]>([]);
@@ -58,7 +58,7 @@ export class ContributionsPage implements OnInit {
     if (targetId) {
       this.mode = 'correction';
       this.scaleDenominator = '';
-      this.catalogue.getCatalogueItem(targetId).subscribe({
+      this.catalogue.getItem(targetId).subscribe({
         next: (target) => this.target.set(target),
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });

@@ -1927,7 +1927,6 @@
       <trans-unit id="communityRestrictionConflict" datatype="html"><source>This account already has an active community posting restriction.</source><target state="final">Для этого аккаунта уже действует ограничение публикации в сообществе.</target></trans-unit>
       <trans-unit id="communityRestrictionTargetUnavailable" datatype="html"><source>The reported author account is no longer available for this action.</source><target state="final">Аккаунт автора содержимого, на которое поступила жалоба, больше недоступен для этого действия.</target></trans-unit>
       <trans-unit id="communityRestrictionInvalid" datatype="html"><source>Choose a valid duration and enter a private reason.</source><target state="final">Выберите допустимый срок и укажите закрытую причину.</target></trans-unit>
-      <trans-unit id="itemVisibility" datatype="html"><source>Item visibility</source><target state="final">Видимость модели</target></trans-unit>
       <trans-unit id="cataloguePrototypeHeroExplanation" datatype="html"><source>Catalogue artwork — not a photo of your model</source><target state="final">Иллюстрация из Каталога — не фотография вашей модели</target></trans-unit>
       <trans-unit id="addPhotoOfYourModel" datatype="html"><source> Add a photo of your model </source><target state="final"> Добавить фото своей модели </target></trans-unit>
       <trans-unit id="emptyMediaAccessibleLabel" datatype="html"><source>No personal or Catalogue image</source><target state="final">Нет личной фотографии или изображения из Каталога</target></trans-unit>
@@ -2036,6 +2035,63 @@
       <trans-unit id="messagesMessageCollectorPrefix" datatype="html"><source>Message</source><target state="final">Сообщение для</target></trans-unit>
       <trans-unit id="messagesCloseStartDialog" datatype="html"><source>Close message dialog</source><target state="final">Закрыть форму сообщения</target></trans-unit>
       <trans-unit id="messagesFirstMessageLabel" datatype="html"><source>First message</source><target state="final">Первое сообщение</target></trans-unit>
+      <trans-unit id="navCatalogueBrowse" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
+      <trans-unit id="catalogueBackToBrowse" datatype="html"><source>← Catalogue</source><target state="final">← Каталог</target></trans-unit>
+      <trans-unit id="catalogueRecordLoading" datatype="html"><source>Loading Catalogue record…</source><target state="final">Загрузка записи Каталога…</target></trans-unit>
+      <trans-unit id="catalogueRecordNotFoundTitle" datatype="html"><source>Catalogue record not found</source><target state="final">Запись Каталога не найдена</target></trans-unit>
+      <trans-unit id="catalogueRecordNotFoundBody" datatype="html"><source>It may have been removed or is not available.</source><target state="final">Возможно, она удалена или недоступна.</target></trans-unit>
+      <trans-unit id="catalogueBrowseAction" datatype="html"><source>Browse Catalogue</source><target state="final">Открыть Каталог</target></trans-unit>
+      <trans-unit id="catalogueNoApprovedImage" datatype="html"><source>No approved image</source><target state="final">Нет одобренного изображения</target></trans-unit>
+      <trans-unit id="catalogueReferenceEntity" datatype="html"><source>Catalogue reference record</source><target state="final">Справочная запись Каталога</target></trans-unit>
+      <trans-unit id="catalogueReferenceNote" datatype="html"><source> This shared record describes the scale model. It is not a sale listing or a collector’s physical item. </source><target state="final"> Эта общая запись описывает масштабную модель. Это не объявление о продаже и не физический экземпляр коллекционера. </target></trans-unit>
+      <trans-unit id="catalogueFactsTitle" datatype="html"><source>Reference facts</source><target state="final">Справочные сведения</target></trans-unit>
+      <trans-unit id="catalogueFactAliases" datatype="html"><source>Aliases</source><target state="final">Другие названия</target></trans-unit>
+      <trans-unit id="catalogueCorrectionTitle" datatype="html"><source>Know something we should correct?</source><target state="final">Знаете, что нужно исправить?</target></trans-unit>
+      <trans-unit id="catalogueCorrectionBody" datatype="html"><source>Suggest a sourced correction for review. The published record changes only after approval.</source><target state="final">Предложите исправление с источником. Опубликованная запись изменится только после проверки.</target></trans-unit>
+      <trans-unit id="catalogueEvidenceEyebrow" datatype="html"><source>Evidence</source><target state="final">Свидетельства</target></trans-unit>
+      <trans-unit id="catalogueProvenanceTitle" datatype="html"><source>Sources and provenance</source><target state="final">Источники и происхождение данных</target></trans-unit>
+      <trans-unit id="catalogueAssertionCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ evidence.summary.assertion_count }}"/> assertions</source><target state="final"><x id="INTERPOLATION" equiv-text="{{ evidence.summary.assertion_count }}"/> утверждений</target></trans-unit>
+      <trans-unit id="catalogueProvenanceLoading" datatype="html"><source>Loading source evidence…</source><target state="final">Загрузка сведений об источниках…</target></trans-unit>
+      <trans-unit id="catalogueNoProvenance" datatype="html"><source>No source assertions are attached to this record yet.</source><target state="final">К этой записи пока не привязаны подтверждения из источников.</target></trans-unit>
+      <trans-unit id="catalogueFactNoSources" datatype="html"><source>No source details are available for this fact.</source><target state="final">Для этого факта нет сведений об источнике.</target></trans-unit>
+      <trans-unit id="catalogueEvidenceDifferentValue" datatype="html"><source>Different value in this source</source><target state="final">В этом источнике указано другое значение</target></trans-unit>
+      <trans-unit id="catalogueEvidenceTruncated" datatype="html"><source>Only the first available source assertions are shown.</source><target state="final">Показаны только первые доступные подтверждения из источников.</target></trans-unit>
+      <trans-unit id="catalogueStatusVerified" datatype="html"><source>Verified</source><target state="final">Проверено</target></trans-unit>
+      <trans-unit id="catalogueStatusStrong" datatype="html"><source>Strong evidence</source><target state="final">Весомое подтверждение</target></trans-unit>
+      <trans-unit id="catalogueStatusSupported" datatype="html"><source>Supported</source><target state="final">Подтверждено</target></trans-unit>
+      <trans-unit id="catalogueStatusUncertain" datatype="html"><source>Uncertain</source><target state="final">Неопределённо</target></trans-unit>
+      <trans-unit id="catalogueStatusConflicting" datatype="html"><source>Conflicting</source><target state="final">Есть противоречия</target></trans-unit>
+      <trans-unit id="catalogueStatusUnsupported" datatype="html"><source>No source attached</source><target state="final">Источник не указан</target></trans-unit>
+      <trans-unit id="catalogueDetailProvenanceUnavailable" datatype="html"><source>Provenance unavailable</source><target state="final">Сведения об источниках недоступны</target></trans-unit>
+      <trans-unit id="catalogueBrowseEyebrow" datatype="html"><source>OMA VERSTAS reference library</source><target state="final">Справочная библиотека OMA VERSTAS</target></trans-unit>
+      <trans-unit id="catalogueBrowseTitle" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
+      <trans-unit id="catalogueBrowseIntro" datatype="html"><source> Explore the shared scale-model reference catalogue. Records describe models and their provenance; this is not a shop or marketplace. </source><target state="final"> Изучайте общий справочный каталог масштабных моделей. Записи описывают модели и происхождение данных; это не магазин и не торговая площадка. </target></trans-unit>
+      <trans-unit id="catalogueSearchLabel" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
+      <trans-unit id="catalogueSearchPlaceholder" datatype="html"><source>Model, article or issue number</source><target state="final">Модель, артикул или номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueManufacturerFilter" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
+      <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все производители</target></trans-unit>
+      <trans-unit id="catalogueSeriesFilter" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
+      <trans-unit id="catalogueAllSeries" datatype="html"><source>All series</source><target state="final">Все серии</target></trans-unit>
+      <trans-unit id="catalogueScaleFilter" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>
+      <trans-unit id="catalogueAllScales" datatype="html"><source>All scales</source><target state="final">Все масштабы</target></trans-unit>
+      <trans-unit id="catalogueApplyFilters" datatype="html"><source>Show records</source><target state="final">Показать записи</target></trans-unit>
+      <trans-unit id="catalogueClearFilters" datatype="html"><source> Clear filters </source><target state="final"> Сбросить фильтры </target></trans-unit>
+      <trans-unit id="catalogueLoading" datatype="html"><source>Loading Catalogue records…</source><target state="final">Загрузка записей Каталога…</target></trans-unit>
+      <trans-unit id="catalogueNoResultsTitle" datatype="html"><source>No matching records</source><target state="final">Подходящих записей нет</target></trans-unit>
+      <trans-unit id="catalogueNoResultsBody" datatype="html"><source>Try a broader search or clear one of the filters.</source><target state="final">Расширьте условия поиска или сбросьте один из фильтров.</target></trans-unit>
+      <trans-unit id="catalogueEmptyTitle" datatype="html"><source>The Catalogue is empty</source><target state="final">Каталог пуст</target></trans-unit>
+      <trans-unit id="catalogueEmptyBody" datatype="html"><source>Reference records will appear here when available.</source><target state="final">Справочные записи появятся здесь, когда будут доступны.</target></trans-unit>
+      <trans-unit id="catalogueGridLabel" datatype="html"><source>Catalogue records</source><target state="final">Записи Каталога</target></trans-unit>
+      <trans-unit id="catalogueIllustrationShort" datatype="html"><source>Catalogue illustration</source><target state="final">Каталожная иллюстрация</target></trans-unit>
+      <trans-unit id="catalogueDetailIllustration" datatype="html"><source>Catalogue illustration</source><target state="final">Каталожная иллюстрация</target></trans-unit>
+      <trans-unit id="cataloguePagesLabel" datatype="html"><source>Catalogue pages</source><target state="final">Страницы Каталога</target></trans-unit>
+      <trans-unit id="cataloguePageStatus" datatype="html"><source>Page <x id="INTERPOLATION" equiv-text="{{ page() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></source><target state="final">Страница <x id="INTERPOLATION" equiv-text="{{ page() }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></target></trans-unit>
+      <trans-unit id="catalogueResultCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="count"/> Catalogue records</source><target state="final">Записей в Каталоге: <x id="INTERPOLATION" equiv-text="count"/></target></trans-unit>
+      <trans-unit id="catalogueErrorNotFound" datatype="html"><source>This Catalogue record is unavailable.</source><target state="final">Эта запись Каталога недоступна.</target></trans-unit>
+      <trans-unit id="catalogueErrorUnavailable" datatype="html"><source>We could not load the Catalogue. Try again.</source><target state="final">Не удалось загрузить Каталог. Повторите попытку.</target></trans-unit>
+      <trans-unit id="cataloguePageFailureTitle" datatype="html"><source>Catalogue page unavailable</source><target state="final">Страница Каталога недоступна</target></trans-unit>
+      <trans-unit id="cataloguePageFailureBody" datatype="html"><source> This page could not be loaded. Return to the previous page or retry. </source><target state="final"> Не удалось загрузить эту страницу. Вернитесь на предыдущую страницу или повторите попытку. </target></trans-unit>
+      <trans-unit id="catalogueReturnPreviousPage" datatype="html"><source> Previous page </source><target state="final"> Предыдущая страница </target></trans-unit>
     </body>
   </file>
 </xliff>

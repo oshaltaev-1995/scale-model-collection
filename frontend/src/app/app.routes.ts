@@ -184,6 +184,18 @@ export const routes: Routes = [
       import('./analytics/analytics-page').then((module) => module.AnalyticsPage),
   },
   {
+    path: 'catalogue',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
+  },
+  {
+    path: 'catalogue/items/:catalogueItemId',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),
+  },
+  {
     path: 'catalogue/contributions',
     loadComponent: () =>
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),

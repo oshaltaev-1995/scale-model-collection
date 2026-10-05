@@ -1,0 +1,245 @@
+:host {
+  display: block;
+  width: min(100%, 76rem);
+}
+
+.catalogue-page {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.catalogue-header h1 {
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 540;
+  margin: 0.2rem 0 0.55rem;
+}
+
+.catalogue-intro {
+  color: var(--smc-muted);
+  margin: 0;
+  max-width: 46rem;
+}
+
+.catalogue-filters {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: 1rem;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.search-field,
+.filter-grid label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+label > span,
+.search-field label {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+input,
+select,
+button {
+  border: 1px solid var(--smc-border);
+  border-radius: 0.65rem;
+  box-sizing: border-box;
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+}
+
+input,
+select {
+  background: var(--smc-canvas);
+  min-width: 0;
+  width: 100%;
+}
+
+button {
+  background: var(--smc-surface);
+  color: var(--smc-graphite);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+button.primary {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-ivory);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.filter-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.catalogue-results-heading p {
+  color: var(--smc-muted);
+  font-weight: 750;
+  margin: 0;
+}
+
+.catalogue-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalogue-grid li {
+  min-width: 0;
+}
+
+.catalogue-card {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: 1rem;
+  color: inherit;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+
+.catalogue-card:hover,
+.catalogue-card:focus-visible {
+  border-color: var(--smc-brass);
+  transform: translateY(-2px);
+}
+
+.card-image {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--smc-canvas);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.image-kind {
+  background: rgb(255 255 255 / 88%);
+  border-radius: 999px;
+  bottom: 0.55rem;
+  color: var(--smc-green-900);
+  font-size: 0.68rem;
+  font-weight: 800;
+  left: 0.55rem;
+  padding: 0.28rem 0.5rem;
+  position: absolute;
+}
+
+.image-placeholder,
+.catalogue-state-mark {
+  color: var(--smc-brass);
+  font-family: var(--smc-font-display);
+  font-size: 3rem;
+}
+
+.card-body {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem;
+}
+
+.card-maker,
+.card-meta {
+  color: var(--smc-muted);
+  font-size: 0.78rem;
+}
+
+.card-maker {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.catalogue-state {
+  align-items: center;
+  background: var(--smc-surface);
+  border: 1px dashed var(--smc-border);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.catalogue-state h2,
+.catalogue-state p {
+  margin: 0.35rem 0;
+}
+
+.catalogue-pagination {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.inline-error {
+  color: var(--smc-danger, #9b2d20);
+  margin: 0;
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 44rem) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 24rem) {
+  .catalogue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogue-pagination {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+}

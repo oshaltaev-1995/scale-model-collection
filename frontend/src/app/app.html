@@ -49,6 +49,16 @@
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCatalogue">Catalogue</p>
     <a
+      data-nav-icon="catalogue"
+      routerLink="/catalogue"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      (click)="mobile && closeMobileMenu(false)"
+      ><span class="nav-icon" aria-hidden="true"></span
+      ><span i18n="@@navCatalogueBrowse">Catalogue</span></a
+    >
+    <a
       data-nav-icon="contribute"
       routerLink="/catalogue/contributions"
       routerLinkActive="active"

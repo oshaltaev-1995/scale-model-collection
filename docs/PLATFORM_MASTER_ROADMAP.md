@@ -1754,7 +1754,7 @@ Phase 7 is complete when:
 
 # 10A. Pre-production Product Extension — Private Messaging & Exchange Fund
 
-**Decision date:** 2026-10-05. **Status:** D0 and M1–M4 closed; X1 and X2 closed; X3a next.
+**Decision date:** 2026-10-05. **Status:** D0, M1–M4, and X1–X3a closed; X3b next.
 
 This is a bounded amendment between the locally completed/offline-rehearsed Platform Phase 7 work
 and first production activation. It does not reopen Platform Phase 6 or rewrite the historical MVP.

@@ -1,0 +1,176 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
+import { vi } from 'vitest';
+
+import { CatalogueItemPage, CatalogueService } from '../core/catalogue.service';
+import { CataloguePage } from './catalogue-page';
+
+const item = {
+  id: 'catalogue-a',
+  manufacturer: { id: 'maker-a', name: 'Тантал', created_at: '', updated_at: '' },
+  brand: null,
+  series: {
+    id: 'series-a',
+    manufacturer_id: 'maker-a',
+    name: 'Саратов',
+    created_at: '',
+    updated_at: '',
+  },
+  scale: { id: 'scale-a', denominator: 43, display_name: '1:43', created_at: '', updated_at: '' },
+  name: 'Москвич-426',
+  article_number: 'A1',
+  issue_number: null,
+  prototype_model: '426',
+  colour_name: 'Green',
+  release_date: null,
+  created_at: '',
+  updated_at: '',
+  aliases: [],
+  merged_into_id: null,
+  merged_at: null,
+  primary_image: null,
+};
+
+describe('CataloguePage', () => {
+  let fixture: ComponentFixture<CataloguePage>;
+  let queryParams: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+  let listItems: ReturnType<typeof vi.fn>;
+
+  beforeEach(async () => {
+    queryParams = new BehaviorSubject(convertToParamMap({ q: 'Москвич', page: '2' }));
+    listItems = vi.fn(() =>
+      of({ items: [item], page: 2, page_size: 24, total: 25 } as CatalogueItemPage),
+    );
+    await TestBed.configureTestingModule({
+      imports: [CataloguePage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            queryParamMap: queryParams,
+            snapshot: { queryParamMap: convertToParamMap({ q: 'Москвич', page: '2' }) },
+          },
+        },
+        {
+          provide: CatalogueService,
+          useValue: {
+            listItems,
+            listManufacturers: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            listSeries: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            listScales: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            errorMessage: () => 'Catalogue unavailable',
+          },
+        },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(CataloguePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  });
+
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('renders reference records and uses URL-backed server pagination', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Москвич-426');
+    expect(root.textContent).toContain('Page 2 of 2');
+    expect(listItems).toHaveBeenCalledWith(
+      expect.objectContaining({ q: 'Москвич', page: 2, pageSize: 24 }),
+    );
+    expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
+    expect(root.textContent).toContain('No approved image');
+  });
+
+  it('suppresses a superseded response after a query change', () => {
+    const first = new Subject<CatalogueItemPage>();
+    const second = new Subject<CatalogueItemPage>();
+    listItems.mockReset();
+    listItems.mockReturnValueOnce(first).mockReturnValueOnce(second);
+
+    queryParams.next(convertToParamMap({ q: 'first' }));
+    queryParams.next(convertToParamMap({ q: 'second' }));
+    second.next({ items: [item], page: 1, page_size: 24, total: 1 });
+    second.complete();
+    first.next({
+      items: [{ ...item, id: 'stale', name: 'Stale record' }],
+      page: 1,
+      page_size: 24,
+      total: 1,
+    });
+    first.complete();
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Москвич-426');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Stale record');
+  });
+
+  it('distinguishes loading, no-result, and failure/retry states', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const pending = new Subject<CatalogueItemPage>();
+    listItems.mockReset();
+    listItems.mockReturnValueOnce(pending);
+    queryParams.next(convertToParamMap({ q: 'unknown' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Loading Catalogue records',
+    );
+
+    pending.next({ items: [], page: 1, page_size: 24, total: 0 });
+    pending.complete();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('No matching records');
+    const clear = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Clear filters',
+    ) as HTMLButtonElement;
+    clear.click();
+    expect(navigate).toHaveBeenCalledWith(['/catalogue']);
+
+    listItems.mockReturnValueOnce(throwError(() => new Error('synthetic failure')));
+    queryParams.next(convertToParamMap({ q: 'failure' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Catalogue unavailable');
+
+    listItems.mockReturnValueOnce(
+      of({ items: [item], page: 1, page_size: 24, total: 1 } as CatalogueItemPage),
+    );
+    const retry = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Retry',
+    ) as HTMLButtonElement;
+    retry.click();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Москвич-426');
+
+    listItems.mockReturnValueOnce(throwError(() => new Error('synthetic page failure')));
+    queryParams.next(convertToParamMap({ page: '2' }));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'Catalogue page unavailable',
+    );
+
+    listItems.mockReturnValueOnce(
+      of({ items: [], page: 1, page_size: 24, total: 0 } as CatalogueItemPage),
+    );
+    queryParams.next(convertToParamMap({}));
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('The Catalogue is empty');
+  });
+
+  it('keeps filter state in the URL when applying filters', () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    input.value = '  Volga  ';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(
+      new Event('submit'),
+    );
+    expect(navigate).toHaveBeenCalledWith(
+      ['/catalogue'],
+      expect.objectContaining({ queryParams: expect.objectContaining({ q: 'Volga' }) }),
+    );
+  });
+});

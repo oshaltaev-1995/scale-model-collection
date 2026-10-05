@@ -1,0 +1,191 @@
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { API_BASE_URL } from './api-base-url';
+
+export interface CatalogueManufacturer {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CatalogueSeries {
+  id: string;
+  manufacturer_id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CatalogueScale {
+  id: string;
+  denominator: number;
+  display_name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CataloguePrimaryImage {
+  media_id: string;
+  url: string;
+  url_expires_at: string;
+  media_type: string;
+  width: number;
+  height: number;
+  view_type: string | null;
+  content_kind: 'photograph' | 'prototype_illustration';
+  prototype_granularity: 'exact_modification' | 'base_vehicle' | 'vehicle_family' | null;
+  alt_text: string;
+  attribution_required: boolean;
+  public_attribution: string | null;
+}
+
+export interface CatalogueItemReference {
+  id: string;
+  manufacturer: CatalogueManufacturer;
+  brand: { id: string; name: string } | null;
+  series: CatalogueSeries | null;
+  scale: CatalogueScale | null;
+  name: string;
+  article_number: string | null;
+  issue_number: string | null;
+  prototype_model: string | null;
+  colour_name: string | null;
+  release_date: string | null;
+  created_at: string;
+  updated_at: string;
+  aliases: string[];
+  merged_into_id?: string | null;
+  merged_at?: string | null;
+  primary_image?: CataloguePrimaryImage | null;
+}
+
+export interface CataloguePage<T> {
+  items: T[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export type CatalogueItemPage = CataloguePage<CatalogueItemReference>;
+export type CatalogueManufacturerPage = CataloguePage<CatalogueManufacturer>;
+export type CatalogueSeriesPage = CataloguePage<CatalogueSeries>;
+export type CatalogueScalePage = CataloguePage<CatalogueScale>;
+
+export interface CatalogueItemQuery {
+  q?: string;
+  manufacturerId?: string;
+  seriesId?: string;
+  scaleId?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export type CatalogueEvidenceStatus =
+  'verified' | 'strong' | 'supported' | 'uncertain' | 'conflicting' | 'unsupported';
+
+export interface CatalogueProvenanceEvidence {
+  id: string;
+  value: unknown;
+  supports_current_value: boolean;
+  origin: string;
+  status: Exclude<CatalogueEvidenceStatus, 'unsupported'>;
+  source_title: string | null;
+  source_reference: string | null;
+  source_url: string | null;
+  source_record_id: string | null;
+  contribution_id: string | null;
+  created_at: string;
+}
+
+export interface CatalogueFactProvenance {
+  fact_key: string;
+  current_value: unknown;
+  status: CatalogueEvidenceStatus;
+  supporting_source_count: number;
+  evidence: CatalogueProvenanceEvidence[];
+}
+
+export interface CatalogueItemProvenance {
+  requested_catalogue_item_id: string;
+  catalogue_item_id: string;
+  summary: {
+    fact_count: number;
+    supported_fact_count: number;
+    unsupported_fact_count: number;
+    conflicting_fact_count: number;
+    multiple_source_fact_count: number;
+    assertion_count: number;
+    truncated: boolean;
+  };
+  facts: CatalogueFactProvenance[];
+  specialized_evidence: {
+    variants: number;
+    article_assignments: number;
+    price_evidence: number;
+    production_assignments: number;
+  };
+  media_provenance_separate: boolean;
+}
+
+@Injectable({ providedIn: 'root' })
+export class CatalogueService {
+  private readonly apiBase = inject(API_BASE_URL);
+  private readonly http = inject(HttpClient);
+
+  listItems(query: CatalogueItemQuery = {}): Observable<CatalogueItemPage> {
+    let params = new HttpParams()
+      .set('page', query.page ?? 1)
+      .set('page_size', query.pageSize ?? 24);
+    for (const [key, value] of [
+      ['q', query.q?.trim()],
+      ['manufacturer_id', query.manufacturerId],
+      ['series_id', query.seriesId],
+      ['scale_id', query.scaleId],
+    ] as const) {
+      if (value) params = params.set(key, value);
+    }
+    return this.http.get<CatalogueItemPage>(`${this.apiBase}/catalogue/items`, { params });
+  }
+
+  getItem(id: string): Observable<CatalogueItemReference> {
+    return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
+  }
+
+  getProvenance(id: string): Observable<CatalogueItemProvenance> {
+    return this.http.get<CatalogueItemProvenance>(
+      `${this.apiBase}/catalogue/items/${id}/provenance`,
+    );
+  }
+
+  listManufacturers(): Observable<CatalogueManufacturerPage> {
+    return this.http.get<CatalogueManufacturerPage>(`${this.apiBase}/catalogue/manufacturers`, {
+      params: new HttpParams().set('page_size', 100),
+    });
+  }
+
+  listSeries(manufacturerId?: string): Observable<CatalogueSeriesPage> {
+    let params = new HttpParams().set('page_size', 100);
+    if (manufacturerId) params = params.set('manufacturer_id', manufacturerId);
+    return this.http.get<CatalogueSeriesPage>(`${this.apiBase}/catalogue/series`, { params });
+  }
+
+  listScales(): Observable<CatalogueScalePage> {
+    return this.http.get<CatalogueScalePage>(`${this.apiBase}/catalogue/scales`, {
+      params: new HttpParams().set('page_size', 100),
+    });
+  }
+
+  isNotFound(error: unknown): boolean {
+    return error instanceof HttpErrorResponse && error.status === 404;
+  }
+
+  errorMessage(error: unknown): string {
+    if (this.isNotFound(error)) {
+      return $localize`:@@catalogueErrorNotFound:This Catalogue record is unavailable.`;
+    }
+    return $localize`:@@catalogueErrorUnavailable:We could not load the Catalogue. Try again.`;
+  }
+}

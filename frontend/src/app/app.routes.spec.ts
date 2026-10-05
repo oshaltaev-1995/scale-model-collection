@@ -82,7 +82,7 @@ describe('route fallbacks', () => {
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('protects profile, privacy, Feed, Following, Saved, Notifications, and settings', async () => {
+  it('protects private community and collector Catalogue routes', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -111,6 +111,12 @@ describe('authenticatedGuard', () => {
     );
     expect(
       routes.find((route) => route.path === 'notifications/preferences')?.canActivate,
+    ).toContain(authenticatedGuard);
+    expect(routes.find((route) => route.path === 'catalogue')?.canActivate).toContain(
+      authenticatedGuard,
+    );
+    expect(
+      routes.find((route) => route.path === 'catalogue/items/:catalogueItemId')?.canActivate,
     ).toContain(authenticatedGuard);
     expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();
     expect(

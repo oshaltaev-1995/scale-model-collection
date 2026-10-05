@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 
 import { CatalogueMediaPage } from './media-page';
 import { CatalogueMediaService } from '../core/catalogue-media.service';
-import { CollectionService } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 
 describe('CatalogueMediaPage', () => {
   let fixture: ComponentFixture<CatalogueMediaPage>;
@@ -30,9 +30,9 @@ describe('CatalogueMediaPage', () => {
       providers: [
         { provide: CatalogueMediaService, useValue: api },
         {
-          provide: CollectionService,
+          provide: CatalogueService,
           useValue: {
-            getCatalogueItem: () => of({ manufacturer: { name: 'Тантал' }, name: 'ВАЗ-2102' }),
+            getItem: () => of({ manufacturer: { name: 'Тантал' }, name: 'ВАЗ-2102' }),
           },
         },
         {

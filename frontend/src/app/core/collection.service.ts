@@ -3,8 +3,16 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import type { CataloguePrimaryImage } from './catalogue.service';
 import type { ShareLinkCreated, ShareLinkState, ShareTarget } from './share-link.service';
 import type { OwnerPublicProfile } from './public-profile.service';
+
+export type {
+  CatalogueItemPage,
+  CatalogueItemProvenance,
+  CatalogueItemReference,
+  CataloguePrimaryImage,
+} from './catalogue.service';
 
 export type Visibility = 'private' | 'public';
 
@@ -94,53 +102,6 @@ export interface CollectionItem {
   primary_thumbnail_expires_at: string | null;
 }
 
-export interface CatalogueItemReference {
-  id: string;
-  manufacturer: { id: string; name: string; created_at: string; updated_at: string };
-  brand: { id: string; name: string } | null;
-  series: {
-    id: string;
-    manufacturer_id: string;
-    name: string;
-    created_at: string;
-    updated_at: string;
-  } | null;
-  scale: {
-    id: string;
-    denominator: number;
-    display_name: string;
-    created_at: string;
-    updated_at: string;
-  } | null;
-  name: string;
-  article_number: string | null;
-  issue_number: string | null;
-  prototype_model: string | null;
-  colour_name: string | null;
-  release_date: string | null;
-  created_at: string;
-  updated_at: string;
-  aliases: string[];
-  merged_into_id?: string | null;
-  merged_at?: string | null;
-  primary_image?: CataloguePrimaryImage | null;
-}
-
-export interface CataloguePrimaryImage {
-  media_id: string;
-  url: string;
-  url_expires_at: string;
-  media_type: string;
-  width: number;
-  height: number;
-  view_type: string | null;
-  content_kind: 'photograph' | 'prototype_illustration';
-  prototype_granularity: 'exact_modification' | 'base_vehicle' | 'vehicle_family' | null;
-  alt_text: string;
-  attribution_required: boolean;
-  public_attribution: string | null;
-}
-
 export type CatalogueMatchStrength = 'strong' | 'possible' | 'weak';
 export type CatalogueMatchReason =
   | 'exact_saratov_number'
@@ -182,60 +143,6 @@ export interface CatalogueMatchSuggestion {
 export interface CatalogueMatchResponse {
   state: 'unlinked' | 'linked' | 'archived';
   suggestions: CatalogueMatchSuggestion[];
-}
-
-export interface CatalogueItemPage {
-  items: CatalogueItemReference[];
-  page: number;
-  page_size: number;
-  total: number;
-}
-
-export type CatalogueEvidenceStatus =
-  'verified' | 'strong' | 'supported' | 'uncertain' | 'conflicting' | 'unsupported';
-
-export interface CatalogueProvenanceEvidence {
-  id: string;
-  value: unknown;
-  supports_current_value: boolean;
-  origin: string;
-  status: Exclude<CatalogueEvidenceStatus, 'unsupported'>;
-  source_title: string | null;
-  source_reference: string | null;
-  source_url: string | null;
-  source_record_id: string | null;
-  contribution_id: string | null;
-  created_at: string;
-}
-
-export interface CatalogueFactProvenance {
-  fact_key: string;
-  current_value: unknown;
-  status: CatalogueEvidenceStatus;
-  supporting_source_count: number;
-  evidence: CatalogueProvenanceEvidence[];
-}
-
-export interface CatalogueItemProvenance {
-  requested_catalogue_item_id: string;
-  catalogue_item_id: string;
-  summary: {
-    fact_count: number;
-    supported_fact_count: number;
-    unsupported_fact_count: number;
-    conflicting_fact_count: number;
-    multiple_source_fact_count: number;
-    assertion_count: number;
-    truncated: boolean;
-  };
-  facts: CatalogueFactProvenance[];
-  specialized_evidence: {
-    variants: number;
-    article_assignments: number;
-    price_evidence: number;
-    production_assignments: number;
-  };
-  media_provenance_separate: boolean;
 }
 
 export type PhotoType =
@@ -678,16 +585,6 @@ export class CollectionService {
     return this.http.get<CollectionItem>(`${this.apiBase}/items/${id}`);
   }
 
-  getCatalogueItem(id: string): Observable<CatalogueItemReference> {
-    return this.http.get<CatalogueItemReference>(`${this.apiBase}/catalogue/items/${id}`);
-  }
-
-  getCatalogueItemProvenance(id: string): Observable<CatalogueItemProvenance> {
-    return this.http.get<CatalogueItemProvenance>(
-      `${this.apiBase}/catalogue/items/${id}/provenance`,
-    );
-  }
-
   setCatalogueLink(id: string, catalogueItemId: string | null): Observable<CollectionItem> {
     return this.http.put<CollectionItem>(`${this.apiBase}/items/${id}/catalogue-link`, {
       catalogue_item_id: catalogueItemId,
@@ -705,12 +602,6 @@ export class CollectionService {
       `${this.apiBase}/items/${id}/catalogue-suggestions/${catalogueItemId}/dismiss`,
       {},
     );
-  }
-
-  searchCatalogueItems(query: string, pageSize = 8): Observable<CatalogueItemPage> {
-    return this.http.get<CatalogueItemPage>(`${this.apiBase}/catalogue/items`, {
-      params: new HttpParams().set('q', query).set('page_size', pageSize),
-    });
   }
 
   listTags(): Observable<TagResponse[]> {

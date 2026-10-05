@@ -18,8 +18,6 @@ import {
   AcquisitionType,
   CharacteristicDefinition,
   CharacteristicValue,
-  CatalogueItemReference,
-  CatalogueItemProvenance,
   CatalogueMatchItem,
   CatalogueMatchReason,
   CatalogueMatchSuggestion,
@@ -42,6 +40,11 @@ import {
   Visibility,
   VisibilityState,
 } from '../core/collection.service';
+import {
+  CatalogueItemProvenance,
+  CatalogueItemReference,
+  CatalogueService,
+} from '../core/catalogue.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
@@ -71,6 +74,7 @@ const MEDIA_POLL_DELAYS_MS = [1500, 2500, 4000, 6000, 8000, 10_000] as const;
 })
 export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
+  private readonly catalogueApi = inject(CatalogueService);
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -529,13 +533,13 @@ export class ItemPage implements OnInit, OnDestroy {
       return;
     }
     this.catalogueLoading.set(true);
-    this.api
-      .getCatalogueItem(item.catalogue_item_id)
+    this.catalogueApi
+      .getItem(item.catalogue_item_id)
       .pipe(finalize(() => this.catalogueLoading.set(false)))
       .subscribe({
         next: (reference) => {
           this.catalogueReference.set(reference);
-          this.api.getCatalogueItemProvenance(reference.id).subscribe({
+          this.catalogueApi.getProvenance(reference.id).subscribe({
             next: (provenance) => this.catalogueProvenance.set(provenance),
             error: () => {
               this.catalogueProvenance.set(null);
@@ -670,8 +674,8 @@ export class ItemPage implements OnInit, OnDestroy {
     if (!query || this.catalogueSearchLoading()) return;
     this.catalogueSearchLoading.set(true);
     this.catalogueError.set('');
-    this.api
-      .searchCatalogueItems(query)
+    this.catalogueApi
+      .listItems({ q: query, pageSize: 8 })
       .pipe(finalize(() => this.catalogueSearchLoading.set(false)))
       .subscribe({
         next: (response) => this.catalogueSearchResults.set(response.items),

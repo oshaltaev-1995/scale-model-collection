@@ -3,7 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
-import type { CataloguePrimaryImage, HistoricalDate } from './collection.service';
+import type { CataloguePrimaryImage } from './catalogue.service';
+import type { HistoricalDate } from './collection.service';
 
 export interface PublicOwnerSummary {
   handle: string;

@@ -1,0 +1,253 @@
+:host {
+  display: block;
+  width: min(100%, 76rem);
+}
+
+.catalogue-detail {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.back-link {
+  color: var(--smc-green-700);
+  font-weight: 800;
+  width: fit-content;
+}
+
+.detail-header {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 1fr);
+}
+
+.detail-image {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.detail-image img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.detail-image small {
+  background: rgb(255 255 255 / 90%);
+  bottom: 0;
+  left: 0;
+  padding: 0.4rem 0.6rem;
+  position: absolute;
+  right: 0;
+}
+
+.image-kind {
+  background: rgb(255 255 255 / 90%);
+  border-radius: 999px;
+  left: 0.7rem;
+  padding: 0.35rem 0.6rem;
+  position: absolute;
+  top: 0.7rem;
+}
+
+.image-placeholder,
+.detail-state > span {
+  color: var(--smc-brass);
+  font-family: var(--smc-font-display);
+  font-size: 4rem;
+}
+
+.detail-heading h1 {
+  font-family: var(--smc-font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 540;
+  line-height: 1.05;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.record-maker {
+  color: var(--smc-green-700);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.reference-note {
+  color: var(--smc-muted);
+  max-width: 35rem;
+}
+
+.detail-columns {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+}
+
+.facts,
+.contribution-callout,
+.provenance {
+  background: var(--smc-surface);
+  border: 1px solid var(--smc-border);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+h2 {
+  font-family: var(--smc-font-display);
+  font-weight: 560;
+  margin: 0 0 1rem;
+}
+
+.facts dl {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.facts dl div {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.2fr);
+  padding: 0.65rem 0;
+}
+
+.facts dl div + div {
+  border-top: 1px solid var(--smc-border);
+}
+
+dt {
+  color: var(--smc-muted);
+}
+
+dd {
+  font-weight: 750;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.button-link,
+button {
+  background: var(--smc-primary);
+  border: 1px solid var(--smc-primary);
+  border-radius: 0.65rem;
+  color: var(--smc-ivory);
+  display: inline-flex;
+  font: inherit;
+  font-weight: 800;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.8rem;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.section-heading {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.section-heading h2 {
+  margin-top: 0.2rem;
+}
+
+.source-count,
+.fact-status {
+  background: var(--smc-brass-soft);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.35rem 0.55rem;
+  white-space: nowrap;
+}
+
+.fact-status.warning {
+  background: var(--smc-warning-soft, #f6dfc5);
+}
+
+.fact-row {
+  border-top: 1px solid var(--smc-border);
+  padding: 0.25rem 0;
+}
+
+.fact-row summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.fact-row summary > span:first-child {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.fact-row summary small {
+  color: var(--smc-muted);
+  overflow-wrap: anywhere;
+}
+
+.fact-row li + li {
+  margin-top: 0.6rem;
+}
+
+.fact-row p,
+.evidence-note {
+  color: var(--smc-muted);
+}
+
+.detail-state {
+  align-items: center;
+  background: var(--smc-surface);
+  border: 1px dashed var(--smc-border);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.detail-state h1,
+.detail-state p {
+  margin: 0.35rem 0;
+}
+
+@media (max-width: 50rem) {
+  .detail-header,
+  .detail-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-image {
+    max-height: 32rem;
+  }
+}
+
+@media (max-width: 28rem) {
+  .facts dl div {
+    gap: 0.2rem;
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .fact-row summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

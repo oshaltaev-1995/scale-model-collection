@@ -10,7 +10,7 @@ import {
   CatalogueMediaService,
   CatalogueMediaSubmission,
 } from '../core/catalogue-media.service';
-import { CollectionService } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
@@ -21,7 +21,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 })
 export class CatalogueMediaPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueMediaService);
-  private readonly catalogue = inject(CollectionService);
+  private readonly catalogue = inject(CatalogueService);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly submissions = signal<CatalogueMediaSubmission[]>([]);
@@ -48,7 +48,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.catalogueItemId = this.route.snapshot.queryParamMap.get('catalogueItemId') ?? '';
     if (this.catalogueItemId) {
-      this.catalogue.getCatalogueItem(this.catalogueItemId).subscribe({
+      this.catalogue.getItem(this.catalogueItemId).subscribe({
         next: (item) => this.targetLabel.set(`${item.manufacturer.name} · ${item.name}`),
         error: () =>
           this.error.set(

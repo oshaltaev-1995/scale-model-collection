@@ -1199,3 +1199,18 @@ Before public/commercial launch:
 Only physical placement/capacity, provider/geography choices, concrete production controls and
 final public-launch legal/privacy policy remain open. The P7.1 logical topology and approved
 controls above are not optional implementation suggestions.
+
+## 20. C2 activation and recovery delta
+
+Interactive Messaging and Exchange are protected by one OFF-by-default typed runtime gate. OFF
+returns neutral 404 from user routes and removes frontend entry points, but never disables
+moderation resolution, evidence purge, Account Data Export, erasure, backup/restore or admin
+recovery. The anonymous capability response contains one boolean and no environment detail.
+
+Angular 22.2.1 resolves the prior Router advisory; current Python and npm dependency audits are
+clean. The fresh edge image scan is clean. The fresh backend/worker scan still has three real
+unfixed Debian High findings and therefore blocks future cutover under the existing policy; five
+additional High records are inherited base-SBOM packages absent from the runtime interpreter/app
+environment and remain documented rather than hidden. A post-erasure restore also requires an
+independent minimal UUID/timestamp/operation journal and privacy quarantine before exposure. See
+`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.

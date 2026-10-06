@@ -6,7 +6,9 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-FROM nginx:1.30.5-alpine
+FROM nginx:1.30.5-alpine-slim
+
+RUN apk upgrade --no-cache
 
 COPY infra/proxy/nginx.conf /etc/nginx/nginx.conf
 COPY infra/proxy/default.conf.template /etc/nginx/templates/default.conf.template

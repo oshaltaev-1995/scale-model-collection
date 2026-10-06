@@ -10,6 +10,7 @@ import { LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
+import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
 @Component({ template: '<h1>Home test page</h1>' })
 class HomeTestPage {}
@@ -20,10 +21,12 @@ class CollectionsTestPage {}
 describe('App', () => {
   const user = signal<AuthUser | null>(null);
   const unreadConversations = signal(0);
+  const extensionEnabled = signal(true);
 
   beforeEach(async () => {
     user.set(null);
     unreadConversations.set(0);
+    extensionEnabled.set(true);
     const auth = {
       initialize: vi.fn(),
       logout: () => of({ code: 'AUTH_LOGGED_OUT' }),
@@ -56,6 +59,13 @@ describe('App', () => {
         {
           provide: ModerationService,
           useValue: { canModerate: signal(false), refreshCapabilities: vi.fn(), reset: vi.fn() },
+        },
+        {
+          provide: RuntimeCapabilityService,
+          useValue: {
+            messagingExchangeEnabled: extensionEnabled,
+            load: () => of(extensionEnabled()),
+          },
         },
       ],
     }).compileComponents();
@@ -146,6 +156,23 @@ describe('App', () => {
       link.textContent?.replace(/\s+/gu, ' ').trim(),
     );
     expect(communityLinks).toEqual(['Feed', 'Following', 'Saved', 'Messages99+', 'Notifications']);
+  });
+
+  it('omits Messages navigation and unread work when the capability is off', () => {
+    extensionEnabled.set(false);
+    user.set({
+      id: 'owner-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
+    });
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
   it('exposes the current page in authenticated mobile navigation', async () => {

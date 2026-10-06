@@ -244,3 +244,10 @@ email, object-storage, domain, DNS, secret, or production infrastructure was act
 No broker, scheduler, distributed lock service, generic workflow engine, public health endpoint,
 admin UI, dead-job mutation command, monitoring stack, provider activation, or P7.11 work is part of
 P7.10.
+
+## C2 delta
+
+The activation flag does not stop worker retention, evidence purge, export cleanup or erasure-
+related maintenance. Exact production-image smoke found and fixed the worker's undeclared
+`defusedxml` runtime dependency; the image now installs runtime dependencies only and refuses
+startup-time dependency synchronization.

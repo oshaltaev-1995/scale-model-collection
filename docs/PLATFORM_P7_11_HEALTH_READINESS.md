@@ -164,3 +164,9 @@ and real deployment checks remain later owner-authorised activation work. No das
 alert transport, logging deployment, repair action, migration, or P7.12 implementation was added.
 P7.14 now consumes API readiness and exact worker availability as deployment success gates; it does
 not broaden the public probe contract.
+
+## C2 delta
+
+Feature OFF is a healthy operating mode. The capability adds no dependency and does not alter
+`/health/live`, `/health/ready` or worker availability. Exact backend/worker/edge image smoke proved
+readiness and worker health with the feature OFF and ON.

@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
@@ -11,12 +12,17 @@ import { ExchangeService } from '../core/exchange.service';
 import { PublicCollectionService } from '../core/public-collection.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService } from '../core/saved-content.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { PublicItemPage } from './public-item-page';
 
 describe('PublicItemPage', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: RuntimeCapabilityService,
+          useValue: { messagingExchangeEnabled: signal(true), load: () => of(true) },
+        },
         {
           provide: ExchangeService,
           useValue: {

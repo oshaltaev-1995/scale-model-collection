@@ -485,3 +485,16 @@ Phase 7 pauses for external infrastructure activation.
 No public deployment, domain purchase, DNS/TLS/provider/alert/off-host activation, production
 credential, staging host, status page, Kubernetes, registry purchase, automatic repair, schema
 migration, product feature, or P7.17/P7.19/P7.20 work was introduced.
+
+## 20. C2 activation and erasure-aware rollback delta (2026-10-06)
+
+Initial deployment now starts current code/schema with `SMC_MESSAGING_EXCHANGE_ENABLED=false`.
+Feature OFF is the first incident brake and preserves Conversations, Messages, unread state,
+contexts, Offers, Reports and exports. Code rollback keeps schema 0046; no routine downgrade or
+older-DB restore is allowed after activation. A local OFF -> ON exact-image rehearsal preserved
+251 Conversations, 10,252 Messages, one Offer and 1,001 reports without migration or duplication.
+
+After permanent erasure, pre-erasure backup restore is disaster recovery only. Production
+activation requires an independent append-only erasure journal, tested replay and a restore privacy
+quarantine with public traffic, feature, jobs and email disabled until replay/expired-export/privacy
+checks pass. The real deployed rollback rehearsal and P7.17 remain pending.

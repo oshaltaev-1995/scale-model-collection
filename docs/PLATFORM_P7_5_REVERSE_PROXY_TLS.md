@@ -188,3 +188,9 @@ Live DNS/registration, certificate issuance, production database, S3/email provi
 monitoring/alerting and public deployment did **not** happen in P7.5. P7.6 owns production
 PostgreSQL. P7.10 owns worker reliability; P7.12 owns operational log/metric/alert collection;
 P7.16 owns broader CSP and application hardening. The Alembic head remains `20261003_0040`.
+
+## C2 delta
+
+Fresh exact-image edge smoke after Angular 22.2.1 revalidated localized EN/RU content, HSTS, CSP,
+frame denial, health proxying and the runtime capability. No CSP source, Host/proxy trust or TLS
+boundary was broadened.

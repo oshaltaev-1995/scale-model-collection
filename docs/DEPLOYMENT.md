@@ -390,3 +390,20 @@ disabled, exact Host/proxy/origin controls enabled, and service-specific P7.9 se
 This gate does not activate a host or provider. Named production operator access with a strong
 second factor, P7.8/P7.12/P7.13 external activation, deployed-environment P7.17 smoke and P7.18
 rollback rehearsal remain required. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
+
+## C2 messaging/exchange activation sequence
+
+The current schema is `20261006_0046`; `SMC_MESSAGING_EXCHANGE_ENABLED` defaults to `false` and
+must be explicitly present as `false` in the first deployment. The future sequence is: verify a
+fresh fixed/scanned backend and edge digest; create a verified DB/media backup; run one migrator
+through 0042–0046; start backend/worker/edge with the feature OFF; verify health, core product,
+runtime capability false and neutral Messaging/Exchange routes; activate the independent backup,
+monitoring and provider gates; rehearse rollback and run P7.17; then obtain explicit approval,
+change the setting to `true`, restart, and run the bounded ON smoke. Toggling never runs a migration.
+
+Incident response starts by setting the flag OFF while retaining forward schema/data. Do not use a
+migration downgrade or older database restore as ordinary code rollback. After any permanent
+erasure, a disaster-restored environment remains quarantined until the independent append-only
+erasure journal has been replayed and expired exports/privacy state have been reconciled. The
+journal is not deployed yet and is a hard activation gate. See
+`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.

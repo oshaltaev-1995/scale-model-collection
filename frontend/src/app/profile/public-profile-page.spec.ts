@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { convertToParamMap } from '@angular/router';
@@ -10,6 +10,7 @@ import { ExchangeService } from '../core/exchange.service';
 import { FollowService } from '../core/follow.service';
 import { MessagingService } from '../core/messaging.service';
 import { PublicProfileService } from '../core/public-profile.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { PublicProfilePage } from './public-profile-page';
 
 @Component({ template: '<p>Conversation test page</p>' })
@@ -341,6 +342,10 @@ async function createFixture(
           loadUnreadCount: vi.fn(),
           errorMessage: () => 'Messaging unavailable',
         },
+      },
+      {
+        provide: RuntimeCapabilityService,
+        useValue: { messagingExchangeEnabled: signal(true), load: () => of(true) },
       },
     ],
   }).compileComponents();

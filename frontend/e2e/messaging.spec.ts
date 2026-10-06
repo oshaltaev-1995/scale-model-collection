@@ -120,6 +120,9 @@ async function installMessagingApi(page: Page, state: MockState): Promise<void> 
     const path = url.pathname;
     const method = request.method();
 
+    if (path.endsWith('/runtime-capabilities'))
+      return route.fulfill(json({ messaging_exchange_enabled: true }));
+
     if (path.endsWith('/auth/csrf')) return route.fulfill(json({ code: 'ready' }));
     if (path.endsWith('/auth/me')) return route.fulfill(json(authUser(state.persona)));
     if (path.endsWith('/notifications/unread-count'))

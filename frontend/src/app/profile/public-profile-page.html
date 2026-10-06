@@ -43,14 +43,16 @@
                   }
                 </div>
               }
-              <button
-                type="button"
-                class="primary"
-                (click)="openMessageDialog()"
-                i18n="@@messagesStartAction"
-              >
-                Message
-              </button>
+              @if (capabilities.messagingExchangeEnabled()) {
+                <button
+                  type="button"
+                  class="primary"
+                  (click)="openMessageDialog()"
+                  i18n="@@messagesStartAction"
+                >
+                  Message
+                </button>
+              }
             </div>
           }
         }
@@ -327,7 +329,9 @@
           }
         </section>
 
-        @if (exchangeOffers().length || exchangeError()) {
+        @if (
+          capabilities.messagingExchangeEnabled() && (exchangeOffers().length || exchangeError())
+        ) {
           <section
             class="content-section exchange-section"
             aria-labelledby="profile-exchange-heading"
@@ -436,7 +440,10 @@
     }
   }
 
-  @if (messageDialogOpen() && profile(); as messageProfile) {
+  @if (
+    capabilities.messagingExchangeEnabled() && messageDialogOpen() && profile();
+    as messageProfile
+  ) {
     <div class="message-dialog-backdrop" role="presentation" (mousedown)="closeMessageDialog()">
       <section
         appDialogFocus
@@ -508,7 +515,7 @@
     </div>
   }
 
-  @if (exchangeComposeOffer(); as offer) {
+  @if (capabilities.messagingExchangeEnabled() && exchangeComposeOffer(); as offer) {
     <app-exchange-message-dialog [offer]="offer" (closed)="exchangeComposeOffer.set(null)" />
   }
 </section>

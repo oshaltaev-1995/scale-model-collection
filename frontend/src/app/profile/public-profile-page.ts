@@ -20,6 +20,7 @@ import { AuthService } from '../core/auth.service';
 import { FollowService, FollowState } from '../core/follow.service';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { MessagingService } from '../core/messaging.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import {
   PublicProfile,
   PublicProfileContent,
@@ -41,6 +42,7 @@ export class PublicProfilePage implements OnInit {
   private readonly exchange = inject(ExchangeService);
   private readonly auth = inject(AuthService);
   private readonly messaging = inject(MessagingService);
+  protected readonly capabilities = inject(RuntimeCapabilityService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);

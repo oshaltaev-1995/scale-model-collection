@@ -3,7 +3,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request, status
+from fastapi import Depends, FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -62,6 +62,7 @@ from scale_model_collection.api.public_exchange import (
 from scale_model_collection.api.public_profiles import owner_router as public_profile_owner_router
 from scale_model_collection.api.public_profiles import public_router as public_profile_public_router
 from scale_model_collection.api.reactions import router as reactions_router
+from scale_model_collection.api.runtime_capabilities import router as runtime_capabilities_router
 from scale_model_collection.api.saved_content import router as saved_content_router
 from scale_model_collection.api.share_links import owner_router as share_links_owner_router
 from scale_model_collection.api.share_links import public_router as share_links_public_router
@@ -70,6 +71,7 @@ from scale_model_collection.api.transfers import router as transfers_router
 from scale_model_collection.api.wishlist import router as wishlist_router
 from scale_model_collection.config import RuntimeEnvironment, Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
+from scale_model_collection.feature_gate import require_messaging_exchange_enabled
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.request_id import RequestIdMiddleware
 from scale_model_collection.schema import supported_schema_revision
@@ -141,6 +143,7 @@ def create_app(
         )
 
     app.include_router(health_router)
+    app.include_router(runtime_capabilities_router)
     app.include_router(auth_router)
     app.include_router(catalogue_router)
     app.include_router(catalogue_contributor_router)
@@ -156,13 +159,14 @@ def create_app(
     app.include_router(community_abuse_router)
     app.include_router(reports_comment_router)
     app.include_router(reports_state_router)
-    app.include_router(direct_conversation_router)
-    app.include_router(direct_message_router)
-    app.include_router(dm_report_state_router)
+    interactive_extension = [Depends(require_messaging_exchange_enabled)]
+    app.include_router(direct_conversation_router, dependencies=interactive_extension)
+    app.include_router(direct_message_router, dependencies=interactive_extension)
+    app.include_router(dm_report_state_router, dependencies=interactive_extension)
     app.include_router(dm_moderation_router)
-    app.include_router(exchange_offers_router)
-    app.include_router(public_exchange_catalogue_router)
-    app.include_router(public_exchange_public_router)
+    app.include_router(exchange_offers_router, dependencies=interactive_extension)
+    app.include_router(public_exchange_catalogue_router, dependencies=interactive_extension)
+    app.include_router(public_exchange_public_router, dependencies=interactive_extension)
     app.include_router(follows_router)
     app.include_router(feed_router)
     app.include_router(history_router)

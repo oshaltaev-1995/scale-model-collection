@@ -98,6 +98,7 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
     log_json: bool | None = None
+    messaging_exchange_enabled: bool = False
 
     # Approved Phase 1 identity and security controls.
     session_cookie_name: str = "smc-session"
@@ -264,6 +265,21 @@ class Settings(BaseSettings):
         ):
             raise ValueError("public app locale paths must be empty or absolute URL paths")
         return "/" + parsed.path.strip("/")
+
+    @field_validator("messaging_exchange_enabled", mode="before")
+    @classmethod
+    def validate_messaging_exchange_enabled(cls, value: object) -> bool:
+        """Accept only explicit true/false values; ambiguous spellings must fail closed."""
+
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            normalized = value.strip().casefold()
+            if normalized == "true":
+                return True
+            if normalized == "false":
+                return False
+        raise ValueError("SMC_MESSAGING_EXCHANGE_ENABLED must be true or false")
 
     @field_validator("email_sending_domain")
     @classmethod
@@ -496,6 +512,7 @@ def safe_configuration_summary(settings: Settings) -> dict[str, object]:
         "email_provider": settings.email_provider,
         "environment": settings.environment.value,
         "log_json": bool(settings.log_json),
+        "messaging_exchange_enabled": settings.messaging_exchange_enabled,
         "process_role": settings.process_role,
         "public_url_scheme": settings.public_app_url.scheme,
         "storage": "s3" if settings.storage_configured else "unavailable",

@@ -25,6 +25,7 @@ describe('ExchangeService', () => {
 
   it('wraps owner GET, PUT, and DELETE without sending owner identity', () => {
     service.getOwnerState('item/a').subscribe();
+    enableCapability(http);
     const get = http.expectOne('/api/v1/items/item%2Fa/exchange-offer');
     expect(get.request.method).toBe('GET');
     get.flush(ownerState(false));
@@ -43,6 +44,7 @@ describe('ExchangeService', () => {
 
   it('loads Catalogue and profile pages with bounded opaque cursor pagination', () => {
     service.listCatalogueOffers('catalogue/a').subscribe();
+    enableCapability(http);
     const catalogue = http.expectOne(
       (request) => request.url === '/api/v1/catalogue/items/catalogue%2Fa/exchange-offers',
     );
@@ -61,6 +63,7 @@ describe('ExchangeService', () => {
   it('maps only public Item 404 to a neutral no-offer result', () => {
     let result: unknown = 'pending';
     service.getPublicItemOffer('collector', 'item').subscribe((value) => (result = value));
+    enableCapability(http);
     http
       .expectOne('/api/v1/public-profiles/collector/items/item/exchange-offer')
       .flush(
@@ -75,6 +78,7 @@ describe('ExchangeService', () => {
     service.getPublicItemOffer('collector', 'item').subscribe({
       error: (error: HttpErrorResponse) => (status = error.status),
     });
+    enableCapability(http);
     http
       .expectOne('/api/v1/public-profiles/collector/items/item/exchange-offer')
       .flush({}, { status: 503, statusText: 'Unavailable' });
@@ -91,7 +95,19 @@ describe('ExchangeService', () => {
       ),
     ).toContain('can no longer');
   });
+
+  it('fails closed without calling Exchange endpoints when capability is off', () => {
+    let result: unknown;
+    service.listCatalogueOffers('catalogue').subscribe((value) => (result = value));
+    http.expectOne('/api/v1/runtime-capabilities').flush({ messaging_exchange_enabled: false });
+    expect(result).toEqual({ items: [], total: 0, next_cursor: null });
+    http.expectNone('/api/v1/catalogue/items/catalogue/exchange-offers');
+  });
 });
+
+function enableCapability(http: HttpTestingController): void {
+  http.expectOne('/api/v1/runtime-capabilities').flush({ messaging_exchange_enabled: true });
+}
 
 function ownerState(offered: boolean) {
   return {

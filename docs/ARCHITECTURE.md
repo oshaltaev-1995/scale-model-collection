@@ -1200,3 +1200,16 @@ The architecture decisions in this document are approved. Only these remain open
   retention lifecycle is product policy, not a substitute for that review.
 
 See `OPEN_QUESTIONS.md`; implementation must not decide them implicitly.
+
+## 18.51 Runtime Messaging/Exchange activation
+
+The modular monolith exposes one anonymous, non-secret runtime capability and applies one reusable
+FastAPI dependency to the interactive Messaging/Exchange routers. Angular caches that capability,
+guards Messages routes and suppresses gated compositions; it does not compile deployment state into
+the bundle. Moderation, retention, exports, erasure and recovery remain ungated lifecycle paths.
+No new service, cache, broker, WebSocket or readiness dependency exists.
+
+Rollback preserves schema 0046 and durable extension data. OFF is the first safety brake; only
+code proven compatible with the forward schema may replace the current release. Disaster restore
+is a separate quarantined workflow with post-snapshot erasure replay. See
+`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.

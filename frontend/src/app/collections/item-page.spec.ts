@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
@@ -20,6 +21,7 @@ import {
 } from '../core/collection.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { ExchangeService } from '../core/exchange.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ItemPage } from './item-page';
 
 const baseItem: CollectionItem = {
@@ -662,6 +664,7 @@ async function render(
   acquisition: AcquisitionRecord | null = null,
   overrides: Record<string, ReturnType<typeof vi.fn>> = {},
   exchangeOverrides: Record<string, ReturnType<typeof vi.fn>> = {},
+  capabilityEnabled = true,
 ) {
   const api = makeApi(item, withMedia, withCharacteristics, withHistory, acquisition);
   Object.assign(api, overrides);
@@ -690,6 +693,13 @@ async function render(
       {
         provide: ExchangeService,
         useValue: exchangeApi,
+      },
+      {
+        provide: RuntimeCapabilityService,
+        useValue: {
+          messagingExchangeEnabled: signal(capabilityEnabled),
+          load: () => of(capabilityEnabled),
+        },
       },
       {
         provide: ActivatedRoute,
@@ -799,6 +809,13 @@ function history(fixture: ComponentFixture<ItemPage>): HistoryHarness {
 
 describe('ItemPage collector view and edit modes', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('hides only Exchange while preserving owner visibility and sharing controls when off', async () => {
+    const { fixture } = await render(baseItem, false, false, false, null, {}, {}, false);
+
+    expect(fixture.nativeElement.querySelector('.visibility-control')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.exchange-control')).toBeNull();
+  });
 
   it('adopts authoritative private Exchange intent without auto-publishing or auto-linking', async () => {
     const created = {

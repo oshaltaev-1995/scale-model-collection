@@ -36,6 +36,7 @@ def settings() -> Settings:
         environment=RuntimeEnvironment.TEST,
         database_url=SecretStr("postgresql+psycopg://test:test@localhost/test"),
         log_json=False,
+        messaging_exchange_enabled=True,
     )
 
 

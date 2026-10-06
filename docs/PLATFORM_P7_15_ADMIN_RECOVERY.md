@@ -223,3 +223,9 @@ CatalogueItems, 9 private Media, 260 CatalogueMedia, 311 succeeded BackgroundJob
 states, zero NotificationEmailDeliveries, zero posting restrictions, one catalogue reviewer and
 zero community moderators. Its deliberately untouched revision remains `20261003_0040`; isolated
 automation uses the repository head `20261004_0041`.
+
+## C2 delta
+
+Interactive feature OFF does not gate host-only admin recovery or permanent account erasure. After
+real erasure, any disaster restore requires independent erasure-journal replay in privacy
+quarantine before public cutover; admin recovery must not reactivate an erased identity.

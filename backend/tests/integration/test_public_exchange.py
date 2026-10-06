@@ -44,6 +44,7 @@ async def public_exchange_context() -> AsyncIterator[
 ]:
     database_url = isolated_database_url()
     settings = Settings(
+        messaging_exchange_enabled=True,
         environment=RuntimeEnvironment.TEST,
         database_url=SecretStr(database_url),
         public_app_url=AnyHttpUrl(ORIGIN),

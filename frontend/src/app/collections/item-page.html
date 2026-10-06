@@ -338,7 +338,7 @@
             </div>
           </details>
         }
-        @if (!current.deleted_at) {
+        @if (capabilities.messagingExchangeEnabled() && !current.deleted_at) {
           <section
             class="exchange-control"
             aria-labelledby="item-exchange-heading"

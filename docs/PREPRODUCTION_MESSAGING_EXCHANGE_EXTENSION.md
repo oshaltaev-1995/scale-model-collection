@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4, X1 through X3b, I1, and C1 closed; C2 next
+**Status:** CLOSED / implementation complete / production activation pending (C2 closed 2026-10-06)
 
 ## 1. Purpose and authority
 
@@ -267,8 +267,11 @@ Implementation must stop at every package boundary and reconcile the current cod
     Account Data Export 1.0, portable Collection 1.3 Exchange intent, operational evidence expiry,
     and integrated cross-user/privacy verification. See
     [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
-12. **C2 — Activation/P7 delta:** OFF/ON smoke, security/backup/restore/deploy/runbook delta,
-    production readiness review, then explicit small-alpha enablement.
+12. **C2 — Activation/P7 delta (CLOSED 2026-10-06):** typed OFF-by-default gate, dynamic runtime
+    capability, Angular/dependency remediation, OFF/ON and exact-image smoke, restored 0041-to-0046
+    migration, backup/restore/capacity/rollback/runbook delta. Production enablement remains gated;
+    see
+    [`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`](PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md).
 
 No package after D0 is authorized by this document alone. Each requires its own reviewed request;
 D0 itself contains no application code, schema migration, API, UI, factory, or generated artifact.

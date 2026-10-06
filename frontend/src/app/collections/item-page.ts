@@ -52,6 +52,7 @@ import {
   OwnerExchangeOfferState,
 } from '../core/exchange.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
@@ -81,6 +82,7 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly catalogueApi = inject(CatalogueService);
   private readonly exchangeApi = inject(ExchangeService);
+  protected readonly capabilities = inject(RuntimeCapabilityService);
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

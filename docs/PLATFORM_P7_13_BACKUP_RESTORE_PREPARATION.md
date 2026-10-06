@@ -277,3 +277,17 @@ those are intentionally absent from the routine production contract.
 - P7.8 remains external-activation pending; P7.14 is now closed without activating this repository.
 
 This package is ready for external activation; it is not evidence that independent backups are live.
+
+## C2 schema/privacy delta (2026-10-06)
+
+A representative 0046 dataset was dumped and independently restored with identical Conversation,
+Message/context, Block, DM Report/Resolution, ExchangeOffer and export-job counts; Alembic remained
+0046 and the I1/C1 checks/FKs survived. Account Data Export bundles under `exports/...` are
+regenerable 24-hour artifacts and are intentionally outside durable object inventory; PostgreSQL
+job metadata, owner authorization, READY/storage-key and expiry checks remain authoritative, so an
+old byte cannot become newly downloadable after restore.
+
+Because no independent post-snapshot erasure record exists, off-host activation now also requires
+an append-only separate-failure-domain journal containing only erased User UUID, time and operation
+ID. Any historical restore stays non-public with feature/email/jobs OFF until journal replay,
+expired-export cleanup and privacy validation complete. This local delta does not mark P7.13 live.

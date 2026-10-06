@@ -1241,9 +1241,11 @@ and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.1
 readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
 P7.8 — Transactional email and
 P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
-independent off-host activation. P7.16 — Security hardening is closed. P7.17 remains deployment-
-gated. P7.18 has completed its offline implementation/rehearsal and remains production-rehearsal
-pending. Phase 7 is paused for external infrastructure activation.
+independent off-host activation. P7.16 — Security hardening is closed. C2's current-image rescan
+leaves backend/worker cutover blocked by three unfixed Debian High findings while application
+dependencies and edge are clean. P7.17 remains deployment-gated. P7.18 has completed its offline
+implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
+Phase 7 is paused for external infrastructure activation.
 
 ## Goal
 
@@ -1636,8 +1638,10 @@ password/token reveal, generic database editor or migration was added. See
 
 ## P7.16 — Security hardening
 
-Status: **CLOSED**. Critical findings: **0**. High findings: **0**. P7.17 remains
-**NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**. P7.18 is the **NEXT LOCAL PACKAGE / NOT STARTED**.
+Status: **CLOSED** for the P7.16 application review. C2's 2026-10-06 exact-image rescan is a later
+release gate: application dependencies are 0 Critical/High and edge is clean, but backend/worker
+remain blocked before cutover by current upstream base-image High findings. P7.17 remains
+**NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**.
 
 Perform focused security review:
 
@@ -1688,6 +1692,11 @@ Create smoke coverage for deployed environment:
 Use dedicated smoke accounts/data.
 
 Do not use real user private data.
+
+C2 prepares, but does not execute in production, an additional OFF/ON matrix: runtime capability,
+absent/present Messaging and Exchange surfaces, two-user DM/unread/read, Block, Report/moderation,
+Exchange intent and projections, contextual proposal/privacy suppression, Account Data Export and
+controlled erasure. The first deploy must prove OFF before any explicit activation.
 
 ## P7.18 — Deployment and rollback
 
@@ -1754,7 +1763,8 @@ Phase 7 is complete when:
 
 # 10A. Pre-production Product Extension — Private Messaging & Exchange Fund
 
-**Decision date:** 2026-10-05. **Status:** D0, M1–M4, X1–X3b, I1, and C1 closed; C2 next.
+**Decision date:** 2026-10-05. **Status:** **CLOSED / IMPLEMENTATION COMPLETE / PRODUCTION
+ACTIVATION PENDING**; D0, M1–M4, X1–X3b, I1, C1 and C2 closed.
 
 This is a bounded amendment between the locally completed/offline-rehearsed Platform Phase 7 work
 and first production activation. It does not reopen Platform Phase 6 or rewrite the historical MVP.
@@ -1766,10 +1776,11 @@ The extension is not a marketplace: sales, prices, checkout, payments, escrow, o
 auctions, settlement, reservations, ratings, disputes, realtime/group/attachment messaging, and
 Wishlist matching remain out of scope. Full trading/marketplace work remains post-alpha.
 
-Approved package order is D0, M1, M2, M3, M4, X1, X2, conditional X3a, X3b, I1, C1, then C2.
-Every package requires separate review and stops at its boundary. After implementation, the changed
-release must pass a bounded P7 security, privacy, backup/restore, deployment, smoke, and runbook
-delta before first production activation and explicit enablement for a small Closed Alpha.
+Approved package order D0, M1, M2, M3, M4, X1, X2, conditional X3a, X3b, I1, C1 and C2 is complete.
+C2 passed the bounded local P7 delta and left external infrastructure, a fixed/clean backend image,
+real feature-OFF deployment, P7.17, deployed rollback, P7.19/P7.20 and explicit enablement pending.
+See
+[`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`](PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md).
 
 Canonical scope, domain/security invariants, account-erasure policy, 90-day post-resolution
 moderation-evidence retention, activation contract, Wishlist deferral, and package definitions are

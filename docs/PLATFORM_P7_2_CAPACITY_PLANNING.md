@@ -373,3 +373,13 @@ P7.2 purchased nothing, created no provider account/resource, configured no prod
 changed no application behavior and added no migration. The single Alembic head remains
 `20261003_0040`. P7.3 environment separation and all later production implementation remain
 deferred.
+
+## C2 bounded Messaging/Exchange delta (2026-10-06)
+
+An isolated PostgreSQL 18 fixture with 251 Conversations, 10,252 Messages and 1,001 DM Reports
+measured inbox 0.210 ms, unread 0.053 ms, a 51-message history page 0.564 ms, a 50-report queue
+0.357 ms, send DB primitives about 1.8 ms and a 10,002-message Account Data Export query 14.319 ms
+with about 3 MB sort memory. Composite history/idempotency indexes were used; small all-matching
+inbox/unread sets rationally used a five-page sequential scan. Messages occupied 5,176 KiB and
+reports 400 KiB including indexes. X2's existing 4,000-Offer evidence remains authoritative. No
+new index, migration, host class, Redis or broker is justified.

@@ -303,3 +303,8 @@ Any request to add an excluded capability requires an explicit owner-approved sc
 change. Legacy Phases 0–7 are complete. Legacy Phase 8 is no longer the immediate execution plan;
 forward packages follow `PLATFORM_MASTER_ROADMAP.md` and each still requires explicit review and
 approval.
+
+The separately approved pre-production Messaging & Exchange extension is now locally complete
+through C2 but remains OFF by default and production-activation pending. It does not alter the
+historical Collection MVP acceptance boundary and does not authorize marketplace, Wishlist matching
+or other excluded product scope. See `PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.

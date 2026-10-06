@@ -94,6 +94,8 @@ async function installApi(page: Page): Promise<State> {
     const request = route.request();
     const path = new URL(request.url()).pathname;
     const method = request.method();
+    if (path.endsWith('/runtime-capabilities'))
+      return route.fulfill(json({ messaging_exchange_enabled: true }));
     if (path.endsWith('/auth/csrf')) return route.fulfill(json({ code: 'ready' }));
     if (path.endsWith('/auth/me')) return route.fulfill(json(authUser()));
     if (path.endsWith('/notifications/unread-count'))

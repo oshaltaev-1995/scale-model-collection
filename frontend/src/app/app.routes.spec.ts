@@ -8,10 +8,12 @@ import {
   catalogueReviewerGuard,
   communityModeratorGuard,
   guestOnlyGuard,
+  messagingExchangeGuard,
   routes,
 } from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
+import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
 describe('guestOnlyGuard', () => {
   const user: AuthUser = {
@@ -127,6 +129,51 @@ describe('authenticatedGuard', () => {
       ),
     ).toBe(tree);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
+  });
+});
+
+describe('messagingExchangeGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('protects both direct messaging routes and permits explicit enablement', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: RuntimeCapabilityService, useValue: { load: () => of(true) } },
+        { provide: Router, useValue: { createUrlTree: vi.fn() } },
+      ],
+    });
+    expect(routes.find((route) => route.path === 'messages')?.canActivate).toContain(
+      messagingExchangeGuard,
+    );
+    expect(
+      routes.find((route) => route.path === 'messages/:conversationId')?.canActivate,
+    ).toContain(messagingExchangeGuard);
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          messagingExchangeGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+  });
+
+  it('redirects fail-closed capability state to home', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: RuntimeCapabilityService, useValue: { load: () => of(false) } },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          messagingExchangeGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
   });
 });
 

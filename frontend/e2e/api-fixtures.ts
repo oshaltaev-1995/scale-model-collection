@@ -12,6 +12,9 @@ const json = (body: unknown) => ({
 
 /** Current owner-scoped APIs loaded by authenticated shell pages in unrelated mocked scenarios. */
 export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
+  await page.route('**/api/v1/runtime-capabilities', (route) =>
+    route.fulfill(json({ messaging_exchange_enabled: true })),
+  );
   await page.route('**/api/v1/notifications/unread-count', (route) =>
     route.fulfill(json({ unread_count: 0 })),
   );
@@ -111,6 +114,9 @@ export async function mockP213Workspace(page: Page): Promise<void> {
   );
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'p213-csrf', url: p213Origin }]);
   await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
+  await page.route('**/api/v1/runtime-capabilities', (route) =>
+    route.fulfill(json({ messaging_exchange_enabled: true })),
+  );
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill(
       json({

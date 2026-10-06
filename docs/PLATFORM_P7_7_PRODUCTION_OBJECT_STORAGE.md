@@ -246,3 +246,10 @@ before and after; only the named disposable P7.7 test volumes were deleted.
 
 No database migration, public bucket, credentials, provider account, CDN, new queue, monitoring
 stack, email integration or P7.8 work belongs to this package. Alembic remains `20261003_0040`.
+
+## C2 export-artifact delta
+
+Account Data Export bundles remain private `exports/...` objects with 24-hour expiry and are
+regenerable, not durable recovery media. P7.13 inventory still includes durable Collection/
+Catalogue originals and derivatives. Restored bytes cannot bypass owner/status/storage-key/expiry
+authorization, and cleanup clears expired keys.

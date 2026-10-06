@@ -101,3 +101,10 @@ both localized production builds passed. Ruff format/check, strict MyPy, one Ale
 `alembic check`, Markdown links, `git diff --check`, production npm/Python audits and Compose
 parsing passed. The local manual baseline remained 311 BackgroundJobs, 0 email deliveries,
 2 Users, 9 private Media and 260 CatalogueMedia. No real provider or domain was activated.
+
+## C2 delta
+
+`SMC_MESSAGING_EXCHANGE_ENABLED` is a non-secret typed boolean and belongs in ordinary environment
+configuration, explicitly false for first deployment. The anonymous capability returns only that
+boolean; it never exposes secret/config inventory. An erasure journal is operational protected
+state, not a place for erased email/profile snapshots.

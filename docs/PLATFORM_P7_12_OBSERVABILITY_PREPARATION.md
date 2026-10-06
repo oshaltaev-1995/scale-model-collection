@@ -217,3 +217,12 @@ disk/memory/CPU thresholds; uptime success/503/timeout/debounce/recovery; alert 
 recovery; rotation configuration; and the real isolated Nginx→API correlation path. Sanitized smoke
 evidence is written under ignored `.artifacts/`. Full regression remains the repository closure
 gate. There is no migration; Alembic remains `20261004_0041`.
+
+## C2 observability delta (2026-10-06)
+
+Messaging send/projection failures remain visible through aggregate route/status telemetry;
+rate-limit events keep the existing bounded abuse vocabulary; worker maintenance surfaces evidence
+purge/export failures; C1 operational paths surface erasure failure. Message bodies/previews, report
+evidence/details, moderator notes and export content remain prohibited from logs. The runtime flag
+adds no dependency and does not change liveness/readiness. External transport and delivery proof
+remain activation pending.

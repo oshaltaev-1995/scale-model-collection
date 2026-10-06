@@ -15,6 +15,7 @@ import {
   PublicExchangeOfferPage,
 } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 
 @Component({
@@ -27,6 +28,7 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
   private readonly exchange = inject(ExchangeService);
   private readonly profiles = inject(PublicProfileService);
+  protected readonly capabilities = inject(RuntimeCapabilityService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;

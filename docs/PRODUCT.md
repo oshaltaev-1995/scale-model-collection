@@ -234,3 +234,9 @@ in [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_P
 90-day post-resolution moderation-evidence retention, activation rules, and package order are
 canonical in
 [`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).
+
+C2 closes this extension as **implementation complete / production activation pending**. The
+feature remains OFF by default and contextual to the physical collection; disabling it hides and
+blocks interaction without deleting user data or removing privacy/safety access. Production and
+Closed Alpha have not started. See
+[`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`](PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md).

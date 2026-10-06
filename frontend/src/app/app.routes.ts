@@ -5,6 +5,7 @@ import { catchError, map, of, switchMap } from 'rxjs';
 import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
+import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -49,6 +50,14 @@ export const communityModeratorGuard: CanActivateFn = () => {
       );
     }),
   );
+};
+
+export const messagingExchangeGuard: CanActivateFn = () => {
+  const capabilities = inject(RuntimeCapabilityService);
+  const router = inject(Router);
+  return capabilities
+    .load()
+    .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
 };
 
 export const routes: Routes = [
@@ -110,12 +119,12 @@ export const routes: Routes = [
   },
   {
     path: 'messages',
-    canActivate: [authenticatedGuard],
+    canActivate: [authenticatedGuard, messagingExchangeGuard],
     loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
   },
   {
     path: 'messages/:conversationId',
-    canActivate: [authenticatedGuard],
+    canActivate: [authenticatedGuard, messagingExchangeGuard],
     loadComponent: () => import('./messages/messages-page').then((module) => module.MessagesPage),
   },
   {

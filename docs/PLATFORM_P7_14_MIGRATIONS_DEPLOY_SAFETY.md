@@ -253,3 +253,12 @@ commands, protected deployment history and an offline two-release rollback rehea
 preserving the one-migrator, P7.9 least-secret, P7.10 drain, P7.11 readiness and P7.13 restore
 contracts. Independent backup, the public host, P7.17 and the deployed-environment rollback drill
 remain activation gates. See `PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
+
+## 14. C2 real historical path (2026-10-06)
+
+The read-only 0041 final-1042 checkpoint was restored to an isolated database and migrated through
+0042, 0043, 0044, 0045 and 0046 in 1.71 seconds with transactional DDL and no observed competing
+blocker. CatalogueItems stayed 1,042, illustration-plan coverage 1,042/1,042 and active approved
+prototype illustrations 798; new feature tables were empty and `alembic check` was clean. Future
+deployment is backup -> one migrator -> current code/schema with the feature OFF -> smoke -> later
+explicit activation. Downgrade remains a development test, not routine post-activation rollback.

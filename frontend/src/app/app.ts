@@ -8,6 +8,7 @@ import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
+import { RuntimeCapabilityService } from './core/runtime-capability.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 
 @Component({
@@ -22,6 +23,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly moderation = inject(ModerationService);
   protected readonly messaging = inject(MessagingService);
   protected readonly notifications = inject(NotificationService);
+  protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;
@@ -30,23 +32,34 @@ export class App implements OnInit, OnDestroy {
 
   constructor() {
     let notificationUserId: string | null = null;
+    let messagingUserId: string | null = null;
     effect(() => {
       const userId = this.auth.user()?.id ?? null;
-      if (userId === notificationUserId) return;
-      notificationUserId = userId;
-      if (userId) {
-        this.notifications.loadUnreadCount();
-        this.messaging.loadUnreadCount();
-        this.moderation.refreshCapabilities();
-      } else {
-        this.notifications.reset();
+      const enabled = this.capabilities.messagingExchangeEnabled();
+      if (userId !== notificationUserId) {
+        notificationUserId = userId;
+        if (userId) {
+          this.notifications.loadUnreadCount();
+          this.moderation.refreshCapabilities();
+        } else {
+          this.notifications.reset();
+          this.moderation.reset();
+        }
+      }
+      const nextMessagingUserId = enabled ? userId : null;
+      if (nextMessagingUserId !== messagingUserId) {
+        messagingUserId = nextMessagingUserId;
+        if (nextMessagingUserId) this.messaging.loadUnreadCount();
+        else this.messaging.reset();
+      }
+      if (!userId) {
         this.messaging.reset();
-        this.moderation.reset();
       }
     });
   }
 
   ngOnInit(): void {
+    this.capabilities.load().subscribe();
     this.auth.initialize();
     this.lastRoutePath = this.router.url.split(/[?#]/u, 1)[0];
     this.routeFocusSubscription = this.router.events

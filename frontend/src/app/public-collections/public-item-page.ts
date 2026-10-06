@@ -16,6 +16,7 @@ import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { PublicCollectionService, PublicItem } from '../core/public-collection.service';
 import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile.service';
 import { SavedContentService, SavedState } from '../core/saved-content.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { MentionText } from './mention-text';
@@ -35,6 +36,7 @@ export class PublicItemPage implements OnInit {
   private readonly saved = inject(SavedContentService);
   private readonly discussion = inject(DiscussionService);
   private readonly exchange = inject(ExchangeService);
+  protected readonly capabilities = inject(RuntimeCapabilityService);
   private readonly reports = inject(DiscussionReportService);
   private readonly profiles = inject(PublicProfileService);
   private readonly destroyRef = inject(DestroyRef);

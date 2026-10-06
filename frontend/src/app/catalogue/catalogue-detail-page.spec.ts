@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of, throwError } from 'rxjs';
@@ -6,6 +7,7 @@ import { vi } from 'vitest';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { ExchangeService } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
+import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { CatalogueDetailPage } from './catalogue-detail-page';
 
 const record: CatalogueItemReference = {
@@ -106,6 +108,10 @@ describe('CatalogueDetailPage', () => {
             getOwn: () =>
               of({ status: 'active', handle: 'viewer', display_name: 'Viewer', updated_at: '' }),
           },
+        },
+        {
+          provide: RuntimeCapabilityService,
+          useValue: { messagingExchangeEnabled: signal(true), load: () => of(true) },
         },
       ],
     }).compileComponents();

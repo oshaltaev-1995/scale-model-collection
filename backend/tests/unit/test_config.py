@@ -110,6 +110,30 @@ def test_local_defaults_are_safe_and_predictable() -> None:
     assert settings.session_absolute_days == 30
     assert settings.public_app_locale_path("en") == ""
     assert settings.public_app_locale_path("ru") == ""
+    assert settings.messaging_exchange_enabled is False
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [(True, True), (False, False), ("true", True), ("TRUE", True), ("false", False)],
+)
+def test_messaging_exchange_flag_accepts_only_explicit_booleans(
+    raw: object, expected: bool
+) -> None:
+    settings = Settings(
+        database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
+        messaging_exchange_enabled=raw,  # type: ignore[arg-type]
+    )
+    assert settings.messaging_exchange_enabled is expected
+
+
+@pytest.mark.parametrize("raw", ["1", "0", "yes", "on", "", 1, 0, None])
+def test_messaging_exchange_flag_rejects_ambiguous_values(raw: object) -> None:
+    with pytest.raises(ValidationError, match="must be true or false"):
+        Settings(
+            database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
+            messaging_exchange_enabled=raw,  # type: ignore[arg-type]
+        )
 
 
 def test_intended_apex_origin_passes_production_policy_without_network_access() -> None:
@@ -431,6 +455,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "email_provider": "brevo",
         "environment": "production",
         "log_json": True,
+        "messaging_exchange_enabled": False,
         "process_role": "worker",
         "public_url_scheme": "https",
         "storage": "s3",

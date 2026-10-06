@@ -324,3 +324,10 @@ Items, 990 source links, 161 Collection Items, 260 Catalogue media rows, 750 der
 fact assertions, three Collections, two Users, and zero PublicProfiles, Comments, Notifications,
 NotificationPreferences, Mentions, or Reports. The isolated automation stack was stopped without
 deleting or mutating the persistent manual environment.
+
+## C2 delta
+
+Production/staging examples explicitly set `SMC_MESSAGING_EXCHANGE_ENABLED=false`; missing values
+also resolve false and invalid boolean spellings fail validation. Isolated automation explicitly
+sets true where extension tests require it. The value is runtime-only and never compiled into the
+Angular environment.

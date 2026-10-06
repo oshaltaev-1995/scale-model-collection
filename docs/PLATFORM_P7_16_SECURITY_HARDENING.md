@@ -288,3 +288,15 @@ P7.18 offline preparation; this document does not start it.
 No WAF/bot platform, SIEM, CSP reporting service, generic admin console, new session/token scheme,
 new queue/cache, public deployment, domain/provider activation, production credential or database
 migration was introduced. No product feature or user-facing UI was changed.
+
+## 17. C2 release-image and dependency delta (2026-10-06)
+
+Angular moved coherently to 22.2.1 and the Router advisory is resolved. Full npm audit and Python
+`pip-audit` are clean after `urllib3 2.8.0`; edge image
+`sha256:65e036c92cba2454150da13d908565f9a6714dfce83d763613f4fd07a1d6b372`
+is also clean. Backend/worker image
+`sha256:58e6f1b003a6d5d8d28aa998f24a7751f755fcf0ab33a3191c5fc6b26363ad38`
+still reports three real unfixed Debian High findings (`gcc-14` twice and `zlib`) plus five inherited
+base-SBOM High records for packages absent/fixed in the runtime environment. The application layer
+is clean under `--ignore-base`, but the exact-image zero-High cutover gate is not waived. Build a
+fresh compatible fixed base and rescan before deployment.

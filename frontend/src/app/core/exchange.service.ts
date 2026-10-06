@@ -1,9 +1,10 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, Observable, of, throwError } from 'rxjs';
+import { catchError, Observable, of, switchMap, throwError } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import type { CataloguePrimaryImage } from './catalogue.service';
+import { RuntimeCapabilityService } from './runtime-capability.service';
 
 export type ExchangeOfferReason =
   | 'no_offer'
@@ -61,23 +62,36 @@ export interface PublicExchangeOfferPage {
 export class ExchangeService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
+  private readonly capabilities = inject(RuntimeCapabilityService);
 
   getOwnerState(itemId: string): Observable<OwnerExchangeOfferState> {
-    return this.http.get<OwnerExchangeOfferState>(
-      `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+    return this.whenEnabled(
+      () =>
+        this.http.get<OwnerExchangeOfferState>(
+          `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+        ),
+      this.disabledOwnerState(),
     );
   }
 
   offer(itemId: string): Observable<OwnerExchangeOfferState> {
-    return this.http.put<OwnerExchangeOfferState>(
-      `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
-      null,
+    return this.whenEnabled(
+      () =>
+        this.http.put<OwnerExchangeOfferState>(
+          `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+          null,
+        ),
+      this.disabledOwnerState(),
     );
   }
 
   withdraw(itemId: string): Observable<OwnerExchangeOfferState> {
-    return this.http.delete<OwnerExchangeOfferState>(
-      `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+    return this.whenEnabled(
+      () =>
+        this.http.delete<OwnerExchangeOfferState>(
+          `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+        ),
+      this.disabledOwnerState(),
     );
   }
 
@@ -85,29 +99,41 @@ export class ExchangeService {
     catalogueItemId: string,
     cursor?: string,
   ): Observable<PublicExchangeOfferPage> {
-    return this.list(
-      `${this.apiBase}/catalogue/items/${encodeURIComponent(catalogueItemId)}/exchange-offers`,
-      cursor,
+    return this.whenEnabled(
+      () =>
+        this.list(
+          `${this.apiBase}/catalogue/items/${encodeURIComponent(catalogueItemId)}/exchange-offers`,
+          cursor,
+        ),
+      this.disabledPage(),
     );
   }
 
   listProfileOffers(handle: string, cursor?: string): Observable<PublicExchangeOfferPage> {
-    return this.list(
-      `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/exchange-offers`,
-      cursor,
+    return this.whenEnabled(
+      () =>
+        this.list(
+          `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/exchange-offers`,
+          cursor,
+        ),
+      this.disabledPage(),
     );
   }
 
   getPublicItemOffer(handle: string, publicItemId: string): Observable<PublicExchangeOffer | null> {
-    return this.http
-      .get<PublicExchangeOffer>(
-        `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/items/${encodeURIComponent(publicItemId)}/exchange-offer`,
-      )
-      .pipe(
-        catchError((error: unknown) =>
-          this.isNeutralNotFound(error) ? of(null) : throwError(() => error),
-        ),
-      );
+    return this.whenEnabled(
+      () =>
+        this.http
+          .get<PublicExchangeOffer>(
+            `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/items/${encodeURIComponent(publicItemId)}/exchange-offer`,
+          )
+          .pipe(
+            catchError((error: unknown) =>
+              this.isNeutralNotFound(error) ? of(null) : throwError(() => error),
+            ),
+          ),
+      null,
+    );
   }
 
   isNeutralNotFound(error: unknown): boolean {
@@ -136,5 +162,19 @@ export class ExchangeService {
     return error instanceof HttpErrorResponse && typeof error.error?.detail?.code === 'string'
       ? error.error.detail.code
       : '';
+  }
+
+  private whenEnabled<T>(request: () => Observable<T>, disabled: T): Observable<T> {
+    return this.capabilities
+      .load()
+      .pipe(switchMap((enabled) => (enabled ? request() : of(disabled))));
+  }
+
+  private disabledOwnerState(): OwnerExchangeOfferState {
+    return { offered: false, effectively_public: false, reason: 'no_offer', offer: null };
+  }
+
+  private disabledPage(): PublicExchangeOfferPage {
+    return { items: [], total: 0, next_cursor: null };
   }
 }

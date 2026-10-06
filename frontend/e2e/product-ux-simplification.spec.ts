@@ -711,7 +711,7 @@ test('collection gallery prioritises identity and settings progressively disclos
   await capture(page, 'collection-settings-1440.png');
 });
 
-test('human export and portable backup are distinct choices', async ({ page }) => {
+test('collection and account exports are distinct choices', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockAuthenticatedWorkspace(page);
   await page.goto(`${englishOrigin}/transfers`);
@@ -719,6 +719,7 @@ test('human export and portable backup are distinct choices', async ({ page }) =
 
   await expect(page.getByText('Human-readable XLSX', { exact: true })).toBeVisible();
   await expect(page.getByText('Full backup / portable backup ZIP', { exact: true })).toBeVisible();
+  await expect(page.getByText('Account data ZIP', { exact: true })).toBeVisible();
   await expect(page.getByRole('radio', { name: /Human-readable XLSX/ })).toBeChecked();
   await capture(page, 'export-1440.png');
 });

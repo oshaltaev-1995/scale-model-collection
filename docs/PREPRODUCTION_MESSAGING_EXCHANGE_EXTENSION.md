@@ -2,7 +2,7 @@
 
 **Decision date:** 2026-10-05
 
-**Status:** owner-approved; M1 through M4, X1 through X3b, and I1 closed; C1 next
+**Status:** owner-approved; M1 through M4, X1 through X3b, I1, and C1 closed; C2 next
 
 ## 1. Purpose and authority
 
@@ -263,8 +263,10 @@ Implementation must stop at every package boundary and reconcile the current cod
     X1-authorized new sends, X2-safe current projection, bounded moderation evidence, and
     contextual Exchange compose/rendering. See
     [`PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md`](PREPRODUCTION_I1_CONTEXTUAL_EXCHANGE_MESSAGING.md).
-11. **C1 — Data/privacy closure:** erasure, evidence expiry, export/deletion impact, cross-user and
-    privacy-withdrawal verification.
+11. **C1 — Data/privacy closure (CLOSED 2026-10-06):** host-authorized permanent erasure,
+    Account Data Export 1.0, portable Collection 1.3 Exchange intent, operational evidence expiry,
+    and integrated cross-user/privacy verification. See
+    [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
 12. **C2 — Activation/P7 delta:** OFF/ON smoke, security/backup/restore/deploy/runbook delta,
     production readiness review, then explicit small-alpha enablement.
 

@@ -31,6 +31,14 @@ original photo. Deterministic table/row/key ordering and UTF-8 serialization mak
 snapshot suitable for a separately designed future restore implementation. Formats `1.0` and `1.1`
 remain historical contracts; they are not rewritten or claimed to contain `data.json`.
 
+### C1 additive format 1.3
+
+C1 advances the current format to `1.3` by adding only a `CollectionItemExchangeOffers` intent
+table (`collection_item_id`, `created_at`, `updated_at`). No derived eligibility, public-profile
+state or transaction data is stored. The P2.11 `1.2` contract above remains historical and
+interpretable; all other archive, integrity, media and private-delivery rules are unchanged. See
+`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`.
+
 ## XLSX and readable projection
 
 All XLSX string writes are checked. A value up to 32,767 characters is written completely. A longer

@@ -81,6 +81,10 @@ interface TransfersHarness {
   exportsLoading: () => boolean;
   exportsLoadError: () => boolean;
   tab: { set(value: 'import' | 'export'): void };
+  exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data';
+  exportScope: 'all' | 'collection';
+  exportCollectionId: string;
+  createExport(): void;
   openImport(job: ImportJob): void;
   closeImport(): void;
   reloadExports(): void;
@@ -108,6 +112,7 @@ describe('TransfersPage import state', () => {
     getImport: ReturnType<typeof vi.fn>;
     previewImport: ReturnType<typeof vi.fn>;
     getExport: ReturnType<typeof vi.fn>;
+    createExport: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -119,6 +124,7 @@ describe('TransfersPage import state', () => {
       getImport: vi.fn(() => oldPoll),
       previewImport: vi.fn(() => of({ rows: [], page: 1, page_size: 50, total: 0 })),
       getExport: vi.fn(() => of(exportJob('export-default', 'ready'))),
+      createExport: vi.fn(() => of(exportJob('account-export', 'queued'))),
     };
     await TestBed.configureTestingModule({
       imports: [TransfersPage],
@@ -177,6 +183,17 @@ describe('TransfersPage import state', () => {
     expect(page.errorLabel('EXPORT_ORIGINAL_INTEGRITY')).toContain('changed');
     expect(page.errorLabel('EXPORT_GENERATION_FAILED')).toContain('safe retries');
     expect(page.errorLabel('FUTURE_UNKNOWN_CODE')).toBe('Import or export could not be completed.');
+  });
+
+  it('creates account data only with all-data scope through the existing export flow', () => {
+    page.exportKind = 'account_data';
+    page.exportScope = 'collection';
+    page.exportCollectionId = 'collection-a';
+
+    page.createExport();
+
+    expect(transfers.createExport).toHaveBeenCalledWith('all', null, 'account_data', 'en');
+    expect(page.exports().map((job) => job.id)).toContain('account-export');
   });
 
   it('offers the Tags target and renders complete existing/new Tag decisions', () => {

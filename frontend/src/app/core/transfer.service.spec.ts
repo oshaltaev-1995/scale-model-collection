@@ -83,4 +83,17 @@ describe('TransferService', () => {
     expect(preview.request.method).toBe('GET');
     preview.flush({ rows: [], page: 3, page_size: 50, total: 0 });
   });
+
+  it('requests the bounded account-data archive through the existing export API', () => {
+    service.createExport('all', null, 'account_data', 'ru').subscribe();
+    const request = http.expectOne('/api/v1/exports');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({
+      scope: 'all',
+      collection_id: null,
+      output_kind: 'account_data',
+      locale: 'ru',
+    });
+    request.flush({});
+  });
 });

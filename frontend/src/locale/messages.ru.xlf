@@ -512,8 +512,8 @@
       <trans-unit id="categoriesCreated" datatype="html"><source>Categories created</source><target state="final">Создано категорий</target></trans-unit>
       <trans-unit id="characteristicsCreated" datatype="html"><source>Custom characteristics created</source><target state="final">Создано пользовательских характеристик</target></trans-unit>
       <trans-unit id="columnsIgnored" datatype="html"><source>Columns ignored</source><target state="final">Пропущено столбцов</target></trans-unit>
-      <trans-unit id="createPortableExport" datatype="html"><source>Export your collection</source><target state="final">Экспорт коллекции</target></trans-unit>
-      <trans-unit id="createPortableExportHelp" datatype="html"><source> Choose a readable spreadsheet for everyday use or a complete portable backup with original photos. Generated files expire after 24 hours. </source><target state="final"> Выберите читаемую таблицу для повседневной работы или полную переносимую резервную копию с оригиналами фотографий. Созданные файлы удаляются через 24 часа. </target></trans-unit>
+      <trans-unit id="createPortableExport" datatype="html"><source>Export your data</source><target state="final">Экспорт данных</target></trans-unit>
+      <trans-unit id="createPortableExportHelp" datatype="html"><source> Export your collection for everyday use or portability, or request a private account archive with your messaging data. Generated files expire after 24 hours. </source><target state="final"> Экспортируйте коллекцию для повседневной работы или переноса либо запросите приватный архив аккаунта с данными переписки. Созданные файлы удаляются через 24 часа. </target></trans-unit>
       <trans-unit id="exportScope" datatype="html"><source>Export scope</source><target state="final">Объём экспорта</target></trans-unit>
       <trans-unit id="allCollectionsWishlist" datatype="html"><source>All collections and Wishlist</source><target state="final">Все коллекции и список желаний</target></trans-unit>
       <trans-unit id="oneCollection" datatype="html"><source>One collection (Wishlist excluded)</source><target state="final">Одна коллекция (без списка желаний)</target></trans-unit>
@@ -2139,6 +2139,9 @@
       <trans-unit id="moderationMessageContextEvidence" datatype="html"><source>Message context evidence</source><target state="final">Контекст сообщения</target></trans-unit>
       <trans-unit id="moderationExchangeContextAvailable" datatype="html"><source>The reported message had available Exchange context.</source><target state="final">В сообщении был доступный контекст обмена.</target></trans-unit>
       <trans-unit id="moderationExchangeContextUnavailable" datatype="html"><source>The reported message had unavailable Exchange context.</source><target state="final">В сообщении был недоступный контекст обмена.</target></trans-unit>
+      <trans-unit id="accountDataExport" datatype="html"><source>Account data ZIP</source><target state="final">ZIP-архив данных аккаунта</target></trans-unit>
+      <trans-unit id="accountDataExportHelp" datatype="html"><source> Private messages, your outgoing blocks and reports you submitted. Collection backup data remains separate. </source><target state="final"> Личные сообщения, установленные вами блокировки и отправленные жалобы. Резервная копия коллекции создаётся отдельно. </target></trans-unit>
+      <trans-unit id="downloadAccountData" datatype="html"><source>Download account data</source><target state="final">Скачать данные аккаунта</target></trans-unit>
     </body>
   </file>
 </xliff>

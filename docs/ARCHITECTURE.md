@@ -393,7 +393,7 @@ a concurrent normalized-identity winner, and assigns the resolved set to each ne
 the matching import stage/revision/hash to a sanitized failed state; stale workers cannot fail a newer
 mapping or approval.
 
-Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. Portable format `1.2` serializes canonical lossless `data.json` and a formula-safe convenience `collection.xlsx` from that same frozen table set, includes byte-for-byte original accepted photos, and records exact size/SHA-256 integrity for both structured files and every photo. XLSX cell overflow is explicit and never substitutes for the complete JSON value. Historical formats `1.0` and `1.1` remain documented rather than rewritten. Publication still occurs only after every expected original is present and stable. Exhausted generation retries settle the matching non-terminal ExportJob with a sanitized code and clean an unpublished deterministic artifact best-effort. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md`.
+Export uses a PostgreSQL `REPEATABLE READ READ ONLY` snapshot in a leased background job for all collections plus Wishlist or one selected collection without Wishlist. Portable format `1.3` serializes canonical lossless `data.json` and a formula-safe convenience `collection.xlsx` from that same frozen table set, includes byte-for-byte original accepted photos, and records exact size/SHA-256 integrity for both structured files and every photo. It additively records stored Exchange intent without derived eligibility. XLSX cell overflow is explicit and never substitutes for the complete JSON value. Historical formats `1.0`–`1.2` remain documented rather than rewritten. Publication still occurs only after every expected original is present and stable. Exhausted generation retries settle the matching non-terminal ExportJob with a sanitized code and clean an unpublished deterministic artifact best-effort. A fresh short-lived signed read grant is issued on each authorised download. The generated ZIP expires 24 hours after it becomes ready; cleanup removes only that artifact. See `PHASE6_IMPORT_EXPORT.md` and `PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`.
 
 ## 12. Analytics
 
@@ -1174,6 +1174,20 @@ failure rolls back the whole attempted send. DTOs contain no User UUID/email/pri
 peer read receipt, raw block graph, transcript or unrelated moderation data. No schema migration,
 realtime component, Notification or feature-gate implementation is introduced. See
 [`PREPRODUCTION_M3_MESSAGING_API.md`](PREPRODUCTION_M3_MESSAGING_API.md).
+
+## 18.44 C1 data/privacy closure
+
+C1 adds no service or public erasure API. A purpose-built host command performs exact-confirmed,
+two-phase account erasure: disable/session revocation and pending-job neutralization; private object
+deletion; then one locked database transaction that redacts Conversation slots, minimizes report
+identity, deletes Offers/blocks/private ownership data and deletes the User. Account Data Export 1.0
+reuses the existing private ExportJob/worker/Garage/grant/expiry architecture and takes one
+repeatable-read, read-only snapshot. Portable Collection 1.3 adds stored Exchange intent only.
+
+Daily/startup worker maintenance invokes the existing bounded M2 evidence purge with `SKIP LOCKED`.
+No broker, cache, scheduler, generalized export framework or identity tombstone service is added.
+See
+[`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
 
 ## 19. Current and Open Decisions
 

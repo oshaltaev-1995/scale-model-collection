@@ -229,6 +229,8 @@ capability.
 This decision does not retroactively add chat or trading to the closed Collection MVP and does not
 authorize a marketplace, sales, payments, reservations, settlement, shipment, ratings, disputes,
 attachments, group chat, realtime transport, or Wishlist matching. Full scope, erasure policy,
+data lifecycle closure, Account Data Export 1.0 and portable Exchange-intent behavior are recorded
+in [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
 90-day post-resolution moderation-evidence retention, activation rules, and package order are
 canonical in
 [`PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md`](PREPRODUCTION_MESSAGING_EXCHANGE_EXTENSION.md).

@@ -17,6 +17,7 @@ import xlsxwriter  # type: ignore[import-untyped]
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scale_model_collection.account_data_export import generate_account_data_export
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
@@ -31,6 +32,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    CollectionItemExchangeOffer,
     CollectionItemTag,
     CustomEvent,
     Disposition,
@@ -49,7 +51,7 @@ from scale_model_collection.models import (
 from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage, StorageNotFound
 
-EXPORT_FORMAT_VERSION = "1.2"
+EXPORT_FORMAT_VERSION = "1.3"
 XLSX_MAX_CELL_CHARACTERS = 32_767
 PORTABLE_XLSX_OVERFLOW_MARKER = " … [full value in data.json]"
 READABLE_XLSX_OVERFLOW_MARKERS = {
@@ -310,6 +312,23 @@ async def _snapshot(
             custom_events = await item_rows(
                 CustomEvent, CustomEvent.owner_user_id, CustomEvent.collection_item_id
             )
+            exchange_offers = (
+                list(
+                    await session.scalars(
+                        select(CollectionItemExchangeOffer)
+                        .where(
+                            CollectionItemExchangeOffer.owner_user_id == owner_user_id,
+                            CollectionItemExchangeOffer.collection_item_id.in_(item_ids),
+                        )
+                        .order_by(
+                            CollectionItemExchangeOffer.collection_item_id,
+                            CollectionItemExchangeOffer.created_at,
+                        )
+                    )
+                )
+                if item_ids
+                else []
+            )
             media = (
                 list(
                     (
@@ -387,7 +406,7 @@ async def _snapshot(
                 exported["status"] = value.presence
                 packaging_rows.append(exported)
 
-            tables = {
+            tables: dict[str, list[dict[str, object]]] = {
                 "Collections": [_row(value) for value in collections],
                 "CollectionItems": [_row(value) for value in items],
                 "CatalogueReferences": catalogue_references,
@@ -401,6 +420,14 @@ async def _snapshot(
                 "Valuations": [_row(value) for value in valuations],
                 "Dispositions": [_row(value) for value in dispositions],
                 "CustomEvents": [_row(value) for value in custom_events],
+                "CollectionItemExchangeOffers": [
+                    {
+                        "collection_item_id": str(value.collection_item_id),
+                        "created_at": value.created_at.isoformat(),
+                        "updated_at": value.updated_at.isoformat(),
+                    }
+                    for value in exchange_offers
+                ],
                 "Media": media_rows,
             }
             if job.scope == "all":
@@ -1154,6 +1181,15 @@ async def _generate_export_once(
             return "export-settled"
         row.status = ExportStatus.RUNNING
         row.error_code = None
+        account_data = row.output_kind == "account_data"
+    if account_data:
+        return await generate_account_data_export(
+            sessions,
+            storage,
+            settings,
+            export_id=export_id,
+            owner_user_id=owner_user_id,
+        )
     try:
         tables, photos, snapshot_at, scope, collection_id, output_kind, locale = await _snapshot(
             sessions, export_id=export_id, owner_user_id=owner_user_id

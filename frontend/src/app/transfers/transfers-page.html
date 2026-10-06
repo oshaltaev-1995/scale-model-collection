@@ -858,10 +858,10 @@
       <form class="panel" (ngSubmit)="createExport()">
         <div class="step-number">1</div>
         <div>
-          <h2 i18n="@@createPortableExport">Export your collection</h2>
+          <h2 i18n="@@createPortableExport">Export your data</h2>
           <p i18n="@@createPortableExportHelp">
-            Choose a readable spreadsheet for everyday use or a complete portable backup with
-            original photos. Generated files expire after 24 hours.
+            Export your collection for everyday use or portability, or request a private account
+            archive with your messaging data. Generated files expire after 24 hours.
           </p>
         </div>
         <fieldset>
@@ -891,6 +891,22 @@
               >
             </span>
           </label>
+          <label class="check">
+            <input
+              type="radio"
+              name="outputKind"
+              value="account_data"
+              [(ngModel)]="exportKind"
+              (change)="exportScope = 'all'"
+            />
+            <span>
+              <strong i18n="@@accountDataExport">Account data ZIP</strong><br />
+              <small i18n="@@accountDataExportHelp"
+                >Private messages, your outgoing blocks and reports you submitted. Collection backup
+                data remains separate.</small
+              >
+            </span>
+          </label>
         </fieldset>
         <fieldset>
           <legend i18n="@@exportScope">Export scope</legend>
@@ -899,7 +915,13 @@
             <span i18n="@@allCollectionsWishlist">All collections and Wishlist</span>
           </label>
           <label class="check">
-            <input type="radio" name="scope" value="collection" [(ngModel)]="exportScope" />
+            <input
+              type="radio"
+              name="scope"
+              value="collection"
+              [(ngModel)]="exportScope"
+              [disabled]="exportKind === 'account_data'"
+            />
             <span i18n="@@oneCollection">One collection (Wishlist excluded)</span>
           </label>
         </fieldset>
@@ -957,6 +979,8 @@
                 <small>
                   @if (job.output_kind === 'readable_xlsx') {
                     <span i18n="@@readableSpreadsheet">Human-readable XLSX</span>
+                  } @else if (job.output_kind === 'account_data') {
+                    <span i18n="@@accountDataExport">Account data ZIP</span>
                   } @else {
                     <span i18n="@@portableBackup">Full backup / portable backup ZIP</span>
                   }
@@ -974,6 +998,8 @@
                 <button class="primary" type="button" (click)="download(job)">
                   @if (job.output_kind === 'readable_xlsx') {
                     <span i18n="@@downloadXlsx">Download XLSX</span>
+                  } @else if (job.output_kind === 'account_data') {
+                    <span i18n="@@downloadAccountData">Download account data</span>
                   } @else {
                     <span i18n="@@downloadZip">Download backup ZIP</span>
                   }

@@ -1,4 +1,4 @@
-"""Focused lossless portable-1.2 and readable-workbook tests."""
+"""Focused lossless portable-1.3 and readable-workbook tests."""
 
 import json
 import zipfile
@@ -26,6 +26,7 @@ def _tables() -> dict[str, list[dict[str, object]]]:
     return {
         "Collections": [],
         "CollectionItems": [],
+        "CollectionItemExchangeOffers": [],
         "CatalogueReferences": [],
         "Tags": [],
         "ItemTags": [],
@@ -132,7 +133,7 @@ def test_portable_data_json_is_deterministic_lossless_utf8() -> None:
 
     assert first == second
     payload = json.loads(first.decode("utf-8"))
-    assert payload["version"] == "1.2"
+    assert payload["version"] == "1.3"
     assert payload["tables"] == tables
     assert payload["tables"]["CollectionItems"][0]["private_notes"] == long_text
     assert payload["tables"]["Wishlist"][0]["fulfilled_collection_item_id"] is None

@@ -1881,7 +1881,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">941,942</context>
+          <context context-type="linenumber">963,964</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -11610,7 +11610,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">933,934</context>
+          <context context-type="linenumber">955,956</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesInboxLoading" datatype="html">
@@ -15602,14 +15602,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="createPortableExport" datatype="html">
-        <source>Export your collection</source>
+        <source>Export your data</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">861,862</context>
         </context-group>
       </trans-unit>
       <trans-unit id="createPortableExportHelp" datatype="html">
-        <source> Choose a readable spreadsheet for everyday use or a complete portable backup with original photos. Generated files expire after 24 hours. </source>
+        <source> Export your collection for everyday use or portability, or request a private account archive with your messaging data. Generated files expire after 24 hours. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">863,866</context>
@@ -15630,7 +15630,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">959,960</context>
+          <context context-type="linenumber">981,982</context>
         </context-group>
       </trans-unit>
       <trans-unit id="readableSpreadsheetHelp" datatype="html">
@@ -15648,7 +15648,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">961,963</context>
+          <context context-type="linenumber">985,987</context>
         </context-group>
       </trans-unit>
       <trans-unit id="portableBackupHelp" datatype="html">
@@ -15658,109 +15658,134 @@
           <context context-type="linenumber">889,891</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="accountDataExport" datatype="html">
+        <source>Account data ZIP</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">903,904</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">983,984</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="accountDataExportHelp" datatype="html">
+        <source>Private messages, your outgoing blocks and reports you submitted. Collection backup data remains separate.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">905,907</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="exportScope" datatype="html">
         <source>Export scope</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">896,897</context>
+          <context context-type="linenumber">912,913</context>
         </context-group>
       </trans-unit>
       <trans-unit id="allCollectionsWishlist" datatype="html">
         <source>All collections and Wishlist</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">899,901</context>
+          <context context-type="linenumber">915,917</context>
         </context-group>
       </trans-unit>
       <trans-unit id="oneCollection" datatype="html">
         <source>One collection (Wishlist excluded)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">903,905</context>
+          <context context-type="linenumber">925,927</context>
         </context-group>
       </trans-unit>
       <trans-unit id="collectionLabel" datatype="html">
         <source>Collection</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">908,909</context>
+          <context context-type="linenumber">930,931</context>
         </context-group>
       </trans-unit>
       <trans-unit id="startExport" datatype="html">
         <source> Start background export </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">917,918</context>
+          <context context-type="linenumber">939,940</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exportJobsEyebrow" datatype="html">
         <source>Private archives</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">924,925</context>
+          <context context-type="linenumber">946,947</context>
         </context-group>
       </trans-unit>
       <trans-unit id="recentExports" datatype="html">
         <source>Recent exports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">925,927</context>
+          <context context-type="linenumber">947,949</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exportsLoading" datatype="html">
         <source>Loading export history…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">937,938</context>
+          <context context-type="linenumber">959,960</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exportsLoadError" datatype="html">
         <source>Export history could not be loaded.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">940,941</context>
+          <context context-type="linenumber">962,963</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noExports" datatype="html">
         <source>No export jobs yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">944,946</context>
+          <context context-type="linenumber">966,968</context>
         </context-group>
       </trans-unit>
       <trans-unit id="allDataExport" datatype="html">
         <source>All data</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">952,953</context>
+          <context context-type="linenumber">974,975</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expiresAt" datatype="html">
         <source>Expires <x id="INTERPOLATION" equiv-text="{{ formatDateTime(job.expires_at) }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">970,971</context>
+          <context context-type="linenumber">994,995</context>
         </context-group>
       </trans-unit>
       <trans-unit id="downloadXlsx" datatype="html">
         <source>Download XLSX</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">976,977</context>
+          <context context-type="linenumber">1000,1001</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="downloadAccountData" datatype="html">
+        <source>Download account data</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
+          <context context-type="linenumber">1002,1003</context>
         </context-group>
       </trans-unit>
       <trans-unit id="downloadZip" datatype="html">
         <source>Download backup ZIP</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">978,979</context>
+          <context context-type="linenumber">1004,1005</context>
         </context-group>
       </trans-unit>
       <trans-unit id="statusRunning" datatype="html">
         <source>Preparing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
-          <context context-type="linenumber">984,985</context>
+          <context context-type="linenumber">1010,1011</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.ts</context>

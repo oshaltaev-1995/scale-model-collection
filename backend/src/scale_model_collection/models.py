@@ -1825,7 +1825,7 @@ class CollectionItem(TimestampMixin, Base):
         ForeignKeyConstraint(
             ["collection_id", "owner_user_id"],
             ["collections.id", "collections.owner_user_id"],
-            ondelete="RESTRICT",
+            ondelete="CASCADE",
         ),
         ForeignKeyConstraint(
             ["category_id", "collection_id"],
@@ -2782,9 +2782,9 @@ class CatalogueContribution(TimestampMixin, Base):
             "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
             "(status = 'withdrawn' AND reviewer_user_id IS NULL AND reviewed_at IS NULL "
             "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
-            "(status = 'approved' AND reviewer_user_id IS NOT NULL AND reviewed_at IS NOT NULL "
+            "(status = 'approved' AND reviewed_at IS NOT NULL "
             "AND resulting_catalogue_item_id IS NOT NULL) OR "
-            "(status = 'rejected' AND reviewer_user_id IS NOT NULL AND reviewed_at IS NOT NULL "
+            "(status = 'rejected' AND reviewed_at IS NOT NULL "
             "AND review_note IS NOT NULL AND char_length(btrim(review_note)) > 0 "
             "AND resulting_catalogue_item_id IS NULL)",
             name="ck_catalogue_contributions_review_shape",
@@ -2799,10 +2799,9 @@ class CatalogueContribution(TimestampMixin, Base):
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
-    contributor_user_id: Mapped[UUID] = mapped_column(
+    contributor_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_contributions_contributor", ondelete="RESTRICT"),
-        nullable=False,
+        ForeignKey("users.id", name="fk_catalogue_contributions_contributor", ondelete="SET NULL"),
     )
     contribution_type: Mapped[str] = mapped_column(String(24), nullable=False)
     target_catalogue_item_id: Mapped[UUID | None] = mapped_column(
@@ -2823,7 +2822,7 @@ class CatalogueContribution(TimestampMixin, Base):
     )
     reviewer_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_contributions_reviewer", ondelete="RESTRICT"),
+        ForeignKey("users.id", name="fk_catalogue_contributions_reviewer", ondelete="SET NULL"),
     )
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     review_note: Mapped[str | None] = mapped_column(String(1000))
@@ -2873,10 +2872,9 @@ class CatalogueMerge(Base):
         ),
         nullable=False,
     )
-    reviewer_user_id: Mapped[UUID] = mapped_column(
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_merges_reviewer", ondelete="RESTRICT"),
-        nullable=False,
+        ForeignKey("users.id", name="fk_catalogue_merges_reviewer", ondelete="SET NULL"),
     )
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     preview_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
@@ -3017,14 +3015,13 @@ class CatalogueMedia(TimestampMixin, Base):
         ),
         nullable=False,
     )
-    submitter_user_id: Mapped[UUID] = mapped_column(
+    submitter_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_media_submitter", ondelete="RESTRICT"),
-        nullable=False,
+        ForeignKey("users.id", name="fk_catalogue_media_submitter", ondelete="SET NULL"),
     )
     reviewer_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_media_reviewer", ondelete="RESTRICT"),
+        ForeignKey("users.id", name="fk_catalogue_media_reviewer", ondelete="SET NULL"),
     )
     duplicate_of_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
@@ -3156,7 +3153,7 @@ class CatalogueIllustrationJob(TimestampMixin, Base):
     unresolved_reason: Mapped[str | None] = mapped_column(String(1000))
     reviewer_user_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
-        ForeignKey("users.id", name="fk_catalogue_illustration_jobs_reviewer", ondelete="RESTRICT"),
+        ForeignKey("users.id", name="fk_catalogue_illustration_jobs_reviewer", ondelete="SET NULL"),
     )
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     review_reason: Mapped[str | None] = mapped_column(String(1000))
@@ -3926,7 +3923,7 @@ class ImportJob(TimestampMixin, Base):
             ["target_collection_id", "owner_user_id"],
             ["collections.id", "collections.owner_user_id"],
             name="fk_import_jobs_collection_owner",
-            ondelete="RESTRICT",
+            ondelete="CASCADE",
         ),
         CheckConstraint(
             "status IN ('awaiting_upload', 'uploaded', 'parsing', 'mapping_required', "
@@ -4015,11 +4012,11 @@ class ExportJob(TimestampMixin, Base):
             ["collection_id", "owner_user_id"],
             ["collections.id", "collections.owner_user_id"],
             name="fk_export_jobs_collection_owner",
-            ondelete="RESTRICT",
+            ondelete="CASCADE",
         ),
         CheckConstraint("scope IN ('all', 'collection')", name="ck_export_jobs_scope"),
         CheckConstraint(
-            "output_kind IN ('portable_backup', 'readable_xlsx')",
+            "output_kind IN ('portable_backup', 'readable_xlsx', 'account_data')",
             name="ck_export_jobs_output_kind",
         ),
         CheckConstraint("locale IN ('en', 'ru')", name="ck_export_jobs_locale"),

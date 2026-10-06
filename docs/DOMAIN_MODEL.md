@@ -883,7 +883,7 @@ ExportJob
   completed_at
 ```
 
-Portable result `1.2` is a background-generated ZIP containing canonical lossless `data.json`, a convenience structured `collection.xlsx`, a versioned integrity manifest, and original accepted photos under `photos/`. Both structured files come from one frozen owner-scoped snapshot; the manifest hashes their exact archived bytes and every photo. Scope supports all Collections plus Wishlist or one selected Collection without Wishlist. Expiry removes only the generated package, not source data. Exhausted generation retries move only a queued/running ExportJob to a sanitized failed state; they never overwrite READY or another terminal state.
+Portable result `1.3` is a background-generated ZIP containing canonical lossless `data.json`, a convenience structured `collection.xlsx`, a versioned integrity manifest, and original accepted photos under `photos/`. Both structured files come from one frozen owner-scoped snapshot; the manifest hashes their exact archived bytes and every photo. It adds only stored `CollectionItemExchangeOffer` intent timestamps/Item linkage; public eligibility is never snapshotted. Scope supports all Collections plus Wishlist or one selected Collection without Wishlist. Expiry removes only the generated package, not source data. Exhausted generation retries move only a queued/running ExportJob to a sanitized failed state; they never overwrite READY or another terminal state.
 
 ## 19. Session and Account Tokens
 
@@ -1433,3 +1433,19 @@ Catalogue merge-safe behavior and canonical owner reason vocabulary are recorded
 The implemented X2 public Offer DTO, current-state contextual endpoints, eligible-only counts,
 approved Catalogue-image boundary, keyset pagination and measured query shape are recorded in
 [`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).
+
+## 47. C1 data lifecycle closure
+
+Permanent User erasure is a host-authorized lifecycle operation. It nulls and timestamps every
+affected `DirectConversation` participant slot before deleting the User, so immutable
+`DirectMessage.sender_slot` authorship and the surviving participant's history remain valid without
+a live identity link. Owned `CollectionItemExchangeOffer` rows and every involving `UserBlock` are
+deleted. The private collection graph and stored objects are removed; historical Catalogue
+contributor/reviewer attribution becomes nullable rather than blocking erasure. Direct-message
+report identity is minimized while bounded report evidence continues under the M2 retention policy.
+
+`ExportJob.output_kind = account_data` produces the separate private Account Data Export 1.0. It
+does not broaden the Collection portable model. Portable Collection format `1.3` additively includes
+`CollectionItemExchangeOffers` as physical Item ID plus intent timestamps only; all public
+eligibility remains derived. See
+[`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).

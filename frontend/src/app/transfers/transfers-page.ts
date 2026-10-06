@@ -90,7 +90,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly categoryChoices: Record<string, string> = {};
   protected readonly categoryNewNames: Record<string, string> = {};
   protected exportScope: 'all' | 'collection' = 'all';
-  protected exportKind: 'portable_backup' | 'readable_xlsx' = 'readable_xlsx';
+  protected exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data' = 'readable_xlsx';
   protected exportCollectionId = '';
   private importGeneration = 0;
   private importListGeneration = 0;
@@ -456,13 +456,14 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected createExport(): void {
-    const collectionId = this.exportScope === 'collection' ? this.exportCollectionId : null;
-    if (this.exportScope === 'collection' && !collectionId) return;
+    const scope = this.exportKind === 'account_data' ? 'all' : this.exportScope;
+    const collectionId = scope === 'collection' ? this.exportCollectionId : null;
+    if (scope === 'collection' && !collectionId) return;
     this.busy.set(true);
     this.error.set('');
     this.transfers
       .createExport(
-        this.exportScope,
+        scope,
         collectionId,
         this.exportKind,
         this.auth.user()?.preferred_locale ?? 'en',

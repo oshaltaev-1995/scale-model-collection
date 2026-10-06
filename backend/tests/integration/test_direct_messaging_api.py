@@ -1,18 +1,23 @@
 """M3 participant-scoped direct-messaging HTTP and security coverage."""
 
 import asyncio
+import json
+import zipfile
 from datetime import timedelta
+from io import BytesIO
 from uuid import UUID, uuid4
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import event, func, select
+from sqlalchemy import event, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_feed import _logout
+from tests.integration.test_public_collection_views import MemoryStorage
 from tests.integration.test_public_exchange import _catalogue, _item
 from tests.integration.test_saved_content import _login
 
+from scale_model_collection.account_erasure import permanently_erase_account
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.direct_message_reports import (
@@ -26,12 +31,17 @@ from scale_model_collection.models import (
     DirectConversation,
     DirectMessage,
     DirectMessageReport,
+    DirectMessageReportResolution,
+    ExportJob,
+    ExportStatus,
     LifecycleStatus,
     PublicProfile,
     PublicProfileStatus,
     ResourceVisibility,
     User,
+    UserBlock,
 )
+from scale_model_collection.portable_export import generate_export
 from scale_model_collection.security import utcnow
 
 pytest_plugins = "tests.integration.test_public_collection_views"
@@ -109,6 +119,332 @@ async def _start(
             "client_message_id": str(client_message_id or uuid4()),
         },
     )
+
+
+@pytest.mark.integration
+async def test_c1_permanent_erasure_preserves_history_and_minimizes_identity(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = public_views_context
+    owner_headers, owner_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="c1-erased-owner@example.com",
+        handle="c1-erased-owner",
+    )
+    async with database.sessions() as session:
+        owner = await session.get(User, owner_id)
+        assert owner is not None
+        collection_id = owner.default_collection_id
+    catalogue_id = await _catalogue(database, "C1 erased reference")
+    _item_id, offer_id = await _item(
+        database,
+        owner_id=owner_id,
+        collection_id=collection_id,
+        catalogue_item_id=catalogue_id,
+        name="C1 erased physical item",
+    )
+    assert offer_id is not None
+    await _logout(client, owner_headers)
+
+    sender_headers, sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="c1-survivor@example.com",
+        handle="c1-survivor",
+    )
+    sent = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json={
+            "target_handle": "c1-erased-owner",
+            "body": "Retained participant-visible history",
+            "client_message_id": str(uuid4()),
+            "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+        },
+    )
+    assert sent.status_code == 201, sent.text
+    conversation_id = sent.json()["conversation"]["id"]
+    message_id = sent.json()["message"]["id"]
+    await _logout(client, sender_headers)
+
+    owner_headers = await _login(client, email="c1-erased-owner@example.com")
+    reported = await client.post(
+        f"/api/v1/direct-messages/{message_id}/reports",
+        headers=owner_headers,
+        json={"reason": "spam", "details": "Reporter detail retained by policy"},
+    )
+    assert reported.status_code == 201, reported.text
+    blocked = await client.put(
+        f"/api/v1/direct-conversations/{conversation_id}/block-other",
+        headers=owner_headers,
+        json={},
+    )
+    assert blocked.status_code == 200
+    await _logout(client, owner_headers)
+
+    storage.objects[f"exports/{owner_id}/private.zip"] = b"private"
+    async with database.sessions.begin() as session:
+        session.add(
+            ExportJob(
+                owner_user_id=owner_id,
+                scope="all",
+                output_kind="account_data",
+                locale="en",
+                status=ExportStatus.READY,
+                storage_key=f"exports/{owner_id}/private.zip",
+                byte_size=7,
+                sha256=b"x" * 32,
+                expires_at=utcnow() + timedelta(hours=1),
+            )
+        )
+
+    erased = await permanently_erase_account(
+        database.sessions,
+        storage,
+        settings,
+        user_id=owner_id,
+        confirmation=f"ERASE:{owner_id}",
+        operator_label="c1-test",
+        reason="Owner-confirmed permanent erasure test",
+    )
+    assert erased.conversations_redacted == 1
+    assert erased.exchange_offers_deleted == 1
+    assert erased.blocks_deleted == 1
+    assert erased.private_objects_deleted == 1
+    assert f"exports/{owner_id}/private.zip" not in storage.objects
+    repeated = await permanently_erase_account(
+        database.sessions,
+        storage,
+        settings,
+        user_id=owner_id,
+        confirmation=f"ERASE:{owner_id}",
+        operator_label="c1-test",
+        reason="Idempotent retry",
+    )
+    assert repeated.already_erased is True
+
+    sender_headers = await _login(client, email="c1-survivor@example.com")
+    conversation = await client.get(
+        f"/api/v1/direct-conversations/{conversation_id}", headers=sender_headers
+    )
+    assert conversation.status_code == 200
+    assert conversation.json()["other_participant"] == {
+        "state": "deleted",
+        "handle": None,
+        "display_name": None,
+        "label_code": "DELETED_COLLECTOR",
+    }
+    assert conversation.json()["send_available"] is False
+    history = await client.get(
+        f"/api/v1/direct-conversations/{conversation_id}/messages", headers=sender_headers
+    )
+    assert history.status_code == 200
+    exported_message = history.json()["messages"][0]
+    assert exported_message["body"] == "Retained participant-visible history"
+    assert exported_message["context"] == {
+        "kind": "exchange_offer",
+        "state": "unavailable",
+    }
+    assert "C1 erased physical item" not in history.text
+
+    async with database.sessions() as session:
+        assert await session.get(User, owner_id) is None
+        assert await session.get(CollectionItemExchangeOffer, offer_id) is None
+        assert (
+            await session.scalar(
+                select(UserBlock).where(
+                    or_(
+                        UserBlock.blocker_user_id == owner_id,
+                        UserBlock.blocked_user_id == owner_id,
+                    )
+                )
+            )
+            is None
+        )
+        report = await session.scalar(select(DirectMessageReport))
+        assert report is not None
+        assert report.reporter_user_id is None
+        assert report.evidence_message_body == "Retained participant-visible history"
+        assert report.evidence_sender_handle == "c1-survivor"
+
+    await _logout(client, sender_headers)
+    erased_sender = await permanently_erase_account(
+        database.sessions,
+        storage,
+        settings,
+        user_id=sender_id,
+        confirmation=f"ERASE:{sender_id}",
+        operator_label="c1-test",
+        reason="Second participant erasure test",
+    )
+    assert erased_sender.conversations_redacted == 1
+    async with database.sessions() as session:
+        conversation_row = await session.get(DirectConversation, UUID(conversation_id))
+        assert conversation_row is not None
+        assert conversation_row.participant_1_user_id is None
+        assert conversation_row.participant_2_user_id is None
+        report = await session.scalar(select(DirectMessageReport))
+        assert report is not None
+        assert report.evidence_sender_handle is None
+        assert report.evidence_sender_display_name is None
+        assert report.evidence_message_body == "Retained participant-visible history"
+
+
+@pytest.mark.integration
+async def test_c1_account_data_export_is_private_bounded_and_context_safe(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = public_views_context
+    owner_headers, owner_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="c1-export-owner@example.com",
+        handle="c1-export-owner",
+    )
+    async with database.sessions() as session:
+        owner = await session.get(User, owner_id)
+        assert owner is not None
+        collection_id = owner.default_collection_id
+    catalogue_id = await _catalogue(database, "C1 export reference")
+    item_id, offer_id = await _item(
+        database,
+        owner_id=owner_id,
+        collection_id=collection_id,
+        catalogue_item_id=catalogue_id,
+        name="C1 stale private item name",
+    )
+    assert offer_id is not None
+    await _logout(client, owner_headers)
+
+    sender_headers, _sender_id = await _register_profile(
+        client,
+        database,
+        settings,
+        email="c1-export-other@example.com",
+        handle="c1-export-other",
+    )
+    started = await client.post(
+        "/api/v1/direct-conversations",
+        headers=sender_headers,
+        json={
+            "target_handle": "c1-export-owner",
+            "body": "Incoming contextual body <script>inert()</script>",
+            "client_message_id": str(uuid4()),
+            "context": {"kind": "exchange_offer", "offer_id": str(offer_id)},
+        },
+    )
+    assert started.status_code == 201, started.text
+    conversation_id = started.json()["conversation"]["id"]
+    incoming_message_id = started.json()["message"]["id"]
+    await _logout(client, sender_headers)
+
+    owner_headers = await _login(client, email="c1-export-owner@example.com")
+    reply = await client.post(
+        f"/api/v1/direct-conversations/{conversation_id}/messages",
+        headers=owner_headers,
+        json={"body": "Generic owner reply", "client_message_id": str(uuid4())},
+    )
+    assert reply.status_code == 200
+    reported = await client.post(
+        f"/api/v1/direct-messages/{incoming_message_id}/reports",
+        headers=owner_headers,
+        json={"reason": "other", "details": "My submitted report details"},
+    )
+    assert reported.status_code == 201
+    assert (
+        await client.put(
+            f"/api/v1/direct-conversations/{conversation_id}/block-other",
+            headers=owner_headers,
+            json={},
+        )
+    ).status_code == 200
+
+    async with database.sessions.begin() as session:
+        item = await session.get(CollectionItem, item_id)
+        assert item is not None
+        item.visibility = ResourceVisibility.PRIVATE
+        report = await session.scalar(
+            select(DirectMessageReport).where(DirectMessageReport.reporter_user_id == owner_id)
+        )
+        assert report is not None
+        session.add(
+            DirectMessageReportResolution(
+                direct_message_report_id=report.id,
+                moderator_user_id=None,
+                outcome="no_action",
+                note="SECRET MODERATOR NOTE MUST NOT EXPORT",
+            )
+        )
+
+    created = await client.post(
+        "/api/v1/exports",
+        headers=owner_headers,
+        json={
+            "scope": "all",
+            "collection_id": None,
+            "output_kind": "account_data",
+            "locale": "en",
+        },
+    )
+    assert created.status_code == 201, created.text
+    export_id = UUID(created.json()["id"])
+    outcome = await generate_export(
+        database.sessions,
+        storage,
+        settings,
+        export_id=export_id,
+        owner_user_id=owner_id,
+    )
+    assert outcome == "export-created"
+    async with database.sessions() as session:
+        job = await session.get(ExportJob, export_id)
+        assert job is not None and job.storage_key is not None
+        archive_bytes = storage.objects[job.storage_key]
+        assert job.manifest_json["format"] == "account-data-export"
+        assert job.manifest_json["version"] == "1.0"
+    with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
+        payload = json.loads(archive.read("account-data.json"))
+        assert set(archive.namelist()) == {"manifest.json", "account-data.json"}
+    assert payload["format"] == "account-data-export"
+    assert payload["version"] == "1.0"
+    assert len(payload["conversations"]) == 1
+    exported_messages = payload["conversations"][0]["messages"]
+    assert [message["sender"] for message in exported_messages] == ["other", "self"]
+    assert exported_messages[0]["body"] == "Incoming contextual body <script>inert()</script>"
+    assert exported_messages[0]["context"] == {
+        "kind": "exchange_offer",
+        "state": "unavailable",
+    }
+    assert len(payload["outgoing_blocks"]) == 1
+    assert payload["submitted_direct_message_reports"] == [
+        {
+            "id": payload["submitted_direct_message_reports"][0]["id"],
+            "created_at": payload["submitted_direct_message_reports"][0]["created_at"],
+            "reason": "other",
+            "submitted_details": "My submitted report details",
+            "reported_message_id": incoming_message_id,
+            "outcome": "no_action",
+            "resolved_at": payload["submitted_direct_message_reports"][0]["resolved_at"],
+        }
+    ]
+    serialized = json.dumps(payload)
+    assert "C1 stale private item name" not in serialized
+    assert str(offer_id) not in serialized
+    assert "SECRET MODERATOR NOTE MUST NOT EXPORT" not in serialized
+    assert "evidence_message_body" not in serialized
+
+    await _logout(client, owner_headers)
+    foreign_headers = await _login(client, email="c1-export-other@example.com")
+    forbidden = await client.post(
+        f"/api/v1/exports/{export_id}/download-grant",
+        headers=foreign_headers,
+        json={},
+    )
+    assert forbidden.status_code == 404
 
 
 @pytest.mark.integration

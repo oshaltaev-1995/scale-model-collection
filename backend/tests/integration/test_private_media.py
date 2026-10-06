@@ -88,6 +88,9 @@ class MemoryStorage:
     async def put(self, *, key: str, body: bytes, content_type: str) -> None:
         self.objects[key] = body
 
+    async def put_path(self, *, key: str, path: Path, content_type: str) -> None:
+        self.objects[key] = await asyncio.to_thread(path.read_bytes)
+
     async def copy(self, *, source_key: str, destination_key: str) -> None:
         if source_key not in self.objects:
             raise StorageNotFound("missing")

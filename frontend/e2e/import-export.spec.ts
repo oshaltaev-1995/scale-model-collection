@@ -776,6 +776,66 @@ test('phone portable export supports all-data scope and a fresh private download
   await expect.poll(() => grantRequests).toBe(1);
 });
 
+test('account data export stays private, all-scope and accessible on mobile', async ({ page }) => {
+  await mockSession(page);
+  let payload: Record<string, unknown> | null = null;
+  let ready = false;
+  const accountJob = (status: 'queued' | 'ready') => ({
+    ...exportJob(status),
+    output_kind: 'account_data',
+    manifest: status === 'ready' ? { format: 'account-data-export', version: '1.0' } : {},
+  });
+  await page.route('**/api/v1/imports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+  await page.route('**/api/v1/exports**', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === 'POST' && url.pathname.endsWith('/exports')) {
+      payload = request.postDataJSON() as Record<string, unknown>;
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify(accountJob('queued')),
+      });
+      return;
+    }
+    if (request.method() === 'GET' && url.pathname === `/api/v1/exports/${exportId}`) {
+      ready = true;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(accountJob('ready')),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(ready ? [accountJob('ready')] : []),
+    });
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${origin}/transfers`);
+  await page.getByRole('button', { name: 'Export data' }).click();
+  await page.getByRole('radio', { name: /One collection/ }).check();
+  await page.getByRole('radio', { name: /Account data ZIP/ }).check();
+  await expect(page.getByRole('radio', { name: /One collection/ })).toBeDisabled();
+  await page.getByRole('button', { name: 'Start background export' }).click();
+  await expect(page.getByRole('button', { name: 'Download account data' })).toBeVisible();
+  expect(payload).toEqual({
+    scope: 'all',
+    collection_id: null,
+    output_kind: 'account_data',
+    locale: 'en',
+  });
+  await expectPhase4Accessible(page);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true);
+});
+
 test('phone portable export supports a selected collection and safe failed/expired states', async ({
   page,
 }) => {
@@ -928,9 +988,10 @@ test('Russian phone transfer workspace localizes import and export states', asyn
   await page.getByRole('button', { name: /collection\.xlsx/ }).click();
   await expect(page.locator('option[value="tags"]').first()).toHaveText('Теги');
   await page.getByRole('button', { name: 'Экспорт данных' }).click();
-  await expect(page.getByRole('heading', { name: 'Экспорт коллекции' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Экспорт данных' })).toBeVisible();
   await expect(page.getByText('Читаемая таблица XLSX', { exact: true })).toBeVisible();
   await expect(
     page.getByText('Полная / переносимая резервная копия ZIP', { exact: true }),
   ).toBeVisible();
+  await expect(page.getByText('ZIP-архив данных аккаунта', { exact: true })).toBeVisible();
 });

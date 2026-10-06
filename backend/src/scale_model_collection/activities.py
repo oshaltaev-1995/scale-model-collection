@@ -124,6 +124,8 @@ async def record_catalogue_contribution_publication(
     existing = await _existing(session, idempotency_key=idempotency_key)
     if existing is not None:
         return existing
+    if contribution.contributor_user_id is None:
+        return None
     profile = await _active_actor_profile(session, owner_user_id=contribution.contributor_user_id)
     if profile is None:
         return None

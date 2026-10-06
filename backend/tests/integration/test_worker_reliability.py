@@ -5,7 +5,7 @@ import os
 import signal
 import sys
 from collections.abc import AsyncIterator
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -500,6 +500,34 @@ async def test_terminal_history_retention_never_prunes_active_work(
         assert await session.get(BackgroundJob, dead.id) is None
         assert await session.get(BackgroundJob, queued.id) is not None
         assert await session.get(WorkerInstance, "old-stopped-worker") is None
+
+
+@pytest.mark.integration
+async def test_operational_maintenance_invokes_bounded_message_evidence_purge(
+    worker_context: tuple[Database, Settings],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    database, settings = worker_context
+    observed: dict[str, object] = {}
+
+    async def fake_purge(
+        session: object,
+        *,
+        batch_size: int,
+        now: datetime,
+    ) -> int:
+        observed.update(session=session, batch_size=batch_size, now=now)
+        return 2
+
+    monkeypatch.setattr(
+        "scale_model_collection.jobs.purge_due_direct_message_report_evidence",
+        fake_purge,
+    )
+    async with database.sessions.begin() as session:
+        await prune_operational_history(session, settings=settings)
+
+    assert observed["batch_size"] == 500
+    assert isinstance(observed["now"], datetime)
 
 
 async def _wait_for_process_worker(database: Database, prefix: str) -> WorkerInstance:

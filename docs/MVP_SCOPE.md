@@ -117,7 +117,8 @@ MVP quality means:
 ### Portable export
 
 - asynchronous export job supporting all or selected collections;
-- portable format `1.2` with this archive structure:
+- portable format `1.3` with the established archive structure plus stored Exchange intent; formats
+  `1.0`–`1.2` remain historical and interpretable:
 
   ```text
   collection-export.zip

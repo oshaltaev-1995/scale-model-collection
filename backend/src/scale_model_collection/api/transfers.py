@@ -129,13 +129,15 @@ class PreviewApprovalRequest(StrictRequest):
 class ExportCreateRequest(StrictRequest):
     scope: Literal["all", "collection"]
     collection_id: UUID | None = None
-    output_kind: Literal["portable_backup", "readable_xlsx"] = "portable_backup"
+    output_kind: Literal["portable_backup", "readable_xlsx", "account_data"] = "portable_backup"
     locale: Literal["en", "ru"] = "en"
 
     @model_validator(mode="after")
     def collection_matches_scope(self) -> ExportCreateRequest:
         if (self.scope == "collection") != (self.collection_id is not None):
             raise ValueError("collection scope requires exactly one collection")
+        if self.output_kind == "account_data" and self.scope != "all":
+            raise ValueError("account data export requires all scope")
         return self
 
 
@@ -901,9 +903,9 @@ async def export_download_grant(
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
         )
-    filename = (
-        "collection-readable.xlsx"
-        if row.output_kind == "readable_xlsx"
-        else "collection-backup.zip"
-    )
+    filename = {
+        "readable_xlsx": "collection-readable.xlsx",
+        "portable_backup": "collection-backup.zip",
+        "account_data": "account-data-export.zip",
+    }[row.output_kind]
     return DownloadGrantResponse(url=grant.url, expires_at=grant.expires_at, filename=filename)

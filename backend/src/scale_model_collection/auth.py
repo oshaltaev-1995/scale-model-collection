@@ -280,7 +280,7 @@ def audit(
     session: AsyncSession,
     *,
     action: str,
-    target_user_id: UUID,
+    target_user_id: UUID | None,
     resource_type: str,
     resource_id: UUID | None,
     request_id: str | None,

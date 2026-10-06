@@ -28,6 +28,10 @@ from scale_model_collection.catalogue_media import (
     process_catalogue_media,
 )
 from scale_model_collection.config import Settings
+from scale_model_collection.direct_message_reports import (
+    MAX_PURGE_BATCH_SIZE,
+    purge_due_direct_message_report_evidence,
+)
 from scale_model_collection.email import (
     AmbiguousEmailError,
     EmailCommand,
@@ -151,6 +155,19 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
             < now - timedelta(days=settings.worker_instance_retention_days),
         )
     )
+    purged_evidence = await purge_due_direct_message_report_evidence(
+        session,
+        batch_size=MAX_PURGE_BATCH_SIZE,
+        now=now,
+    )
+    if purged_evidence:
+        LOGGER.info(
+            "expired direct-message report evidence purged",
+            extra={
+                "event": "maintenance.direct_message_evidence_purged",
+                "count": purged_evidence,
+            },
+        )
 
 
 async def claim_job(

@@ -34,6 +34,7 @@ from scale_model_collection.models import (
     Collection,
     CollectionCategory,
     CollectionItem,
+    CollectionItemExchangeOffer,
     CollectionItemTag,
     Disposition,
     ExportJob,
@@ -1189,6 +1190,12 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         long_private_notes = "Длинные личные заметки ж" * 4_000
         owner_item.private_notes = long_private_notes
         owner_item.colour_hex = "#1A2B3C"
+        session.add(
+            CollectionItemExchangeOffer(
+                owner_user_id=owner_item.owner_user_id,
+                collection_item_id=owner_item.id,
+            )
+        )
         photo_id = uuid4()
         original_key = f"originals/{owner_item.owner_user_id}/{photo_id}/original"
         storage.objects[original_key] = original
@@ -1304,6 +1311,12 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
     assert tables["PrivacySettings"] == [{"wishlist_visibility": "private"}]
     assert all(row["visibility"] == "private" for row in tables["Collections"])
     assert all(row["visibility"] == "private" for row in tables["CollectionItems"])
+    assert len(tables["CollectionItemExchangeOffers"]) == 1
+    assert set(tables["CollectionItemExchangeOffers"][0]) == {
+        "collection_item_id",
+        "created_at",
+        "updated_at",
+    }
     exported_packaging = [
         row for row in tables["Packaging"] if row["collection_item_id"] == str(owner_item.id)
     ]
@@ -1342,7 +1355,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
         assert {"manifest.json", "data.json", "collection.xlsx"} <= names
         portable_data = json.loads(archive.read("data.json").decode("utf-8"))
         assert portable_data["format"] == "scale-model-collection-portable-data"
-        assert portable_data["version"] == "1.2"
+        assert portable_data["version"] == "1.3"
         exported_item = next(
             row
             for row in portable_data["tables"]["CollectionItems"]
@@ -1371,7 +1384,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
             assert b"session" not in portable_metadata.lower()
             assert b"storage_key" not in portable_metadata
         manifest = json.loads(archive.read("manifest.json"))
-        assert manifest["version"] == "1.2"
+        assert manifest["version"] == "1.3"
         assert manifest["canonical_data"] == "data.json"
         assert manifest["convenience_workbook"] == "collection.xlsx"
         for path in ("data.json", "collection.xlsx", photo_name):
@@ -1380,7 +1393,7 @@ async def test_import_preview_atomic_exactly_once_export_and_tenant_isolation(
                 "byte_size": len(body),
                 "sha256": hashlib.sha256(body).hexdigest(),
             }
-    assert exported["manifest"]["version"] == "1.2"
+    assert exported["manifest"]["version"] == "1.3"
     grant = await client.post(f"/api/v1/exports/{export_id}/download-grant", headers=headers)
     assert grant.status_code == 200 and "signed=1" in grant.json()["url"]
 

@@ -1151,6 +1151,22 @@ private-parent omission and the absence of personal Media prevent hidden invento
 Offer UUID remains a reference, never authorization. See
 [`PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md`](PREPRODUCTION_X2_EXCHANGE_PUBLIC_PROJECTIONS.md).
 
+## 17.37 C1 erasure/export boundary
+
+Permanent erasure is host-authorized and exact-target confirmed. Sessions are revoked before the
+destructive phase; pending attributable job payloads are cleared; private Garage objects are
+deleted; all database changes then occur under User/Conversation locks. The resulting audit record
+contains bounded operator attribution, reason and counts but no account email/handle, message body,
+report evidence, private object key or secret. Participant history remains readable only to the
+surviving participant and exposes no erased identity.
+
+Account Data Export remains authenticated, owner-scoped, private and expiring. It excludes other
+collectors' private profile/account data, incoming block edges, moderator notes/identities, report
+evidence snapshots, holds, abuse counters, private Item media and stale unavailable Exchange
+details. Context is re-authorized set-wise at snapshot time. Cross-owner job/grant access retains
+neutral 404 behavior. See
+[`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

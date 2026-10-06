@@ -31,10 +31,11 @@ run as the normal `oleg` account:
 ./infra/production/host-preflight.sh
 ```
 
-The script is read-only, requires non-interactive sudo for protected inspection, prints OS/resource/
+The script is read-only, authenticates sudo once for protected inspection, prints OS/resource/
 listener/firewall/SSH/systemd evidence, and fails if the accepted SSH, UFW, swap, NTP, OS or
-architecture contract differs. Review `ss -ltnp` output manually before any installation. Do not
-modify SSH or UFW merely to make bootstrap pass.
+architecture contract differs. Its later protected reads are non-interactive and reuse that sudo
+credential. Review `ss -ltnp` output manually before any installation. Do not modify SSH or UFW
+merely to make bootstrap pass.
 
 ## 3. Docker installation
 

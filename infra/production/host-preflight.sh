@@ -12,11 +12,11 @@ if (($#)); then
 fi
 
 if [[ "$(id -u)" -eq 0 ]]; then
-  echo "run as the normal administrative user; this check uses sudo -n" >&2
+  echo "run as the normal administrative user; this check authenticates through sudo" >&2
   exit 2
 fi
-if ! sudo -n true; then
-  echo "passwordless/non-interactive sudo is required for this preflight" >&2
+if ! sudo -v; then
+  echo "sudo authentication is required for this preflight" >&2
   exit 2
 fi
 

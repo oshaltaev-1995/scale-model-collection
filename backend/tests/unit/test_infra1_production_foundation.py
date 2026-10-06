@@ -70,6 +70,8 @@ def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
     preflight = (PRODUCTION / "host-preflight.sh").read_text(encoding="utf-8")
     assert "usermod -aG docker" not in bootstrap
     assert '"iptables": false' not in bootstrap
+    assert "awk '/Candidate:/ && !found {print $2; found=1}'" in bootstrap
+    assert "awk '/Candidate:/ {print $2; exit}'" not in bootstrap
     assert "sudo -v" in preflight
     assert "sudo -n sshd -T" in preflight
     daemon = json.loads((PRODUCTION / "docker-daemon.json").read_text(encoding="utf-8"))

@@ -74,7 +74,7 @@ unlink "$repository_file"
 trap - EXIT
 
 apt-get update
-docker_version="$(apt-cache policy docker-ce | awk '/Candidate:/ {print $2; exit}')"
+docker_version="$(apt-cache policy docker-ce | awk '/Candidate:/ && !found {print $2; found=1}')"
 if [[ -z "$docker_version" || "$docker_version" == "(none)" ]]; then
   echo "Docker stable candidate is unavailable" >&2
   exit 2

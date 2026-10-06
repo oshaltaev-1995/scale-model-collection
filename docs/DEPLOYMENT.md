@@ -407,3 +407,15 @@ erasure, a disaster-restored environment remains quarantined until the independe
 erasure journal has been replayed and expired exports/privacy state have been reconciled. The
 journal is not deployed yet and is a hard activation gate. See
 `PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.
+
+## INFRA-1 host bootstrap
+
+The repository now contains the official-Docker-repository bootstrap, read-only host preflight,
+canonical Compose wrapper, topology validator and one focused operator runbook in
+[`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md). The established P7.18
+layout remains authoritative; no competing `/srv` tree is introduced. Edge is behind an explicit
+`public` Compose profile, and Messaging/Exchange is explicitly false in backend and worker.
+
+The current execution environment could not resolve `omaverstas-prod`, so no VPS change, Docker
+installation, reboot, listener check or host stack smoke is claimed. INFRA-1 remains blocked on that
+host execution; domain/provider/deployment work is still later scope.

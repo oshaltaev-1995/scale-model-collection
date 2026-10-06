@@ -1,4 +1,5 @@
 # Activation-ready P7.18 core production overlay. No live host/provider is configured by this file.
+# The edge remains behind the explicit `public` profile; INFRA-1 must not start that profile.
 name: omaverstas-production
 
 x-restart: &restart unless-stopped
@@ -9,6 +10,7 @@ services:
 
   backend:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    build: !reset null
     pull_policy: never
     restart: *restart
     init: true
@@ -17,6 +19,7 @@ services:
 
   worker:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    build: !reset null
     pull_policy: never
     restart: *restart
     init: true
@@ -26,6 +29,7 @@ services:
 
   migration:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    build: !reset null
     pull_policy: never
     restart: "no"
     depends_on:
@@ -34,7 +38,13 @@ services:
   edge:
     image: ${SMC_EDGE_IMAGE:?Set immutable edge image by registry digest}
     pull_policy: never
+    profiles: [public]
     restart: *restart
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     environment:
       SMC_EDGE_CANONICAL_HOST: omaverstas.com
       SMC_EDGE_ALIAS_HOST: www.omaverstas.com

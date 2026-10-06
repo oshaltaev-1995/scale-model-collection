@@ -1,0 +1,79 @@
+"""INFRA-1 host/bootstrap and production Compose safety contract."""
+
+from __future__ import annotations
+
+import copy
+import json
+import runpy
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any, cast
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+PREFLIGHT = ROOT / "scripts" / "infra1_compose_preflight.py"
+PRODUCTION = ROOT / "infra" / "production"
+
+
+def _functions() -> dict[str, Any]:
+    return runpy.run_path(str(PREFLIGHT), run_name="infra1_compose_preflight")
+
+
+def test_current_production_compose_graph_is_fail_closed_and_private() -> None:
+    functions = _functions()
+    with tempfile.TemporaryDirectory(prefix="infra1-test-") as directory:
+        environment_file = functions["_write_synthetic_environment"](Path(directory))
+        configuration = functions["_compose_configuration"](environment_file)
+        result = functions["validate_configuration"](configuration)
+
+    assert result["status"] == "pass"
+    assert result["feature_enabled"] is False
+    assert result["public_bindings_when_activated"] == [
+        "edge:443->8443/tcp",
+        "edge:80->8080/tcp",
+    ]
+
+
+def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> None:
+    functions = _functions()
+    with tempfile.TemporaryDirectory(prefix="infra1-test-") as directory:
+        environment_file = functions["_write_synthetic_environment"](Path(directory))
+        configuration = functions["_compose_configuration"](environment_file)
+
+    error = cast(type[Exception], functions["PreflightError"])
+    public_backend = copy.deepcopy(configuration)
+    public_backend["services"]["backend"]["ports"] = [
+        {"protocol": "tcp", "published": "8000", "target": 8000}
+    ]
+    with pytest.raises(error, match="internal service publishes"):
+        functions["validate_configuration"](public_backend)
+
+    enabled = copy.deepcopy(configuration)
+    enabled["services"]["backend"]["environment"]["SMC_MESSAGING_EXCHANGE_ENABLED"] = "true"
+    with pytest.raises(error, match="must remain false"):
+        functions["validate_configuration"](enabled)
+
+
+def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
+    scripts = (
+        PRODUCTION / "bootstrap-host.sh",
+        PRODUCTION / "compose.sh",
+        PRODUCTION / "host-preflight.sh",
+    )
+    for script in scripts:
+        subprocess.run(["/bin/bash", "-n", str(script)], check=True)  # noqa: S603
+        assert script.stat().st_mode & 0o111
+
+    bootstrap = (PRODUCTION / "bootstrap-host.sh").read_text(encoding="utf-8")
+    assert "usermod -aG docker" not in bootstrap
+    assert '"iptables": false' not in bootstrap
+    daemon = json.loads((PRODUCTION / "docker-daemon.json").read_text(encoding="utf-8"))
+    assert daemon == {
+        "log-driver": "json-file",
+        "log-opts": {"max-file": "5", "max-size": "10m"},
+    }
+    assert (PRODUCTION / "omaverstas-tmpfiles.conf").read_text(encoding="utf-8") == (
+        "d /run/lock/omaverstas 0750 root omaverstas -\n"
+    )

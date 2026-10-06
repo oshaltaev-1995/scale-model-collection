@@ -1247,6 +1247,11 @@ dependencies and edge are clean. P7.17 remains deployment-gated. P7.18 has compl
 implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
 Phase 7 is paused for external infrastructure activation.
 
+INFRA-1 repository-side host-bootstrap tooling is prepared, but its VPS execution is blocked because
+the current automation environment cannot resolve the configured SSH host. No production service,
+domain, provider, migration, P7.17/P7.19/P7.20 or Closed Alpha was activated. See
+[`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md).
+
 ## Goal
 
 Take the completed local alpha candidate and make it safe, observable, recoverable, and deployable as an internet service.

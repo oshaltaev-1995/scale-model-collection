@@ -1214,3 +1214,16 @@ additional High records are inherited base-SBOM packages absent from the runtime
 environment and remain documented rather than hidden. A post-erasure restore also requires an
 independent minimal UUID/timestamp/operation journal and privacy quarantine before exposure. See
 `PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.
+
+## 21. INFRA-1 host bootstrap boundary
+
+The production host contract installs Docker only from its official Ubuntu stable APT repository,
+keeps administration behind sudo rather than the root-equivalent `docker` group, exposes no Docker
+TCP socket, preserves Docker iptables integration, and bounds default/per-service JSON logs. The
+bootstrap refuses conflicting packages, existing containers and an unreviewed daemon configuration
+instead of removing or overwriting them.
+
+Only the explicitly profiled edge may eventually publish 80/443; PostgreSQL, API, worker,
+migration and verification helpers have no host ports. INFRA-1 does not start edge or weaken the
+existing SSH/UFW policy. Host execution remains pending because `omaverstas-prod` was unreachable
+from the execution environment. See `INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`.

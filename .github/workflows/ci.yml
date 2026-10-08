@@ -111,5 +111,5 @@ jobs:
         run: python3 scripts/p7_14_deploy_safety_smoke.py
       - name: Offline deployment and code rollback contract
         env:
-          SMC_P718_PREVIOUS_RELEASE: cfc6ced18f04f5561e059a2ca34e1f2e3286f517
+          SMC_P718_PREVIOUS_RELEASE: bda8ffb426e901abb0f5d4334ebe80fc7bcd0eed
         run: python3 scripts/p7_18_deployment_rollback_smoke.py

@@ -263,7 +263,9 @@ candidate migration before code cutover and records the measured schema transiti
 proved against the forward schema rather than an obsolete pre-migration database. Hermetic tests
 also clear the activation flag and mount their root-level read-only contract fixtures;
 Docker-CLI-dependent preflight remains executed on the host, not through a Docker socket mounted
-into the test container.
+into the test container. Its immutable previous-release pin is the verified INFRA-2 starting
+baseline `bda8ffb426e901abb0f5d4334ebe80fc7bcd0eed`, which is schema-0046-compatible; the obsolete
+pre-Messaging schema-0041 image is intentionally no longer used as a rollback candidate.
 
 ## 10. Explicit boundaries
 

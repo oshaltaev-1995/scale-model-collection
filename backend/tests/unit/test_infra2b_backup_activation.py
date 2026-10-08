@@ -115,6 +115,19 @@ def test_installer_writes_only_owner_protected_secrets_and_nonsecret_config(
         )
 
 
+def test_installer_accepts_provider_key_id_without_inventing_character_rules() -> None:
+    functions = _load(INSTALLER, "infra2b_installer_identifier_test")
+
+    assert functions["_assemble_access_key"]("tenant-id", "key/id+value=") == (
+        b"tenant-id:key/id+value="
+    )
+    assert functions["_assemble_access_key"]("tenant-id", "tenant-id:key/id+value=") == (
+        b"tenant-id:key/id+value="
+    )
+    with pytest.raises(ValueError, match="does not match"):
+        functions["_assemble_access_key"]("tenant-id", "another-tenant:key-id")
+
+
 def test_cloud_destination_smoke_is_private_integral_and_cleans_up() -> None:
     functions = _load(DESTINATION, "infra2b_destination_test")
     authenticated = _SmokeClient()

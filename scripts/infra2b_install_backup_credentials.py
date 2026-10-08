@@ -18,7 +18,6 @@ CONFIG_PATH = CONFIG_ROOT / "backup.env"
 ENDPOINT = "https://s3.cloud.ru"
 REGION = "ru-central-1"
 MAX_SECRET_BYTES = 4096
-IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,254}\Z")
 BUCKET = re.compile(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]\Z")
 SECRET_FILES = {
     "access": "backup_destination_s3_access_key",
@@ -39,9 +38,21 @@ def _validate_secret(value: str, *, label: str) -> bytes:
 
 
 def _validate_identifier(value: str, *, label: str) -> str:
-    if not IDENTIFIER.fullmatch(value):
-        raise ValueError(f"{label} has an unsupported format")
-    return value
+    stripped = value.strip()
+    _validate_secret(stripped, label=label)
+    return stripped
+
+
+def _assemble_access_key(tenant: str, key_id: str) -> bytes:
+    if ":" in tenant:
+        raise ValueError("Tenant ID must not contain the access-key separator")
+    if key_id.startswith(f"{tenant}:") or key_id.startswith(f"{tenant}."):
+        assembled = key_id
+    elif ":" in key_id:
+        raise ValueError("assembled Key ID does not match the entered Tenant ID")
+    else:
+        assembled = f"{tenant}:{key_id}"
+    return _validate_secret(assembled, label="assembled access key")
 
 
 def _validate_bucket(value: str) -> str:
@@ -187,7 +198,7 @@ def main() -> int:
         _install_activation(
             secret_root=SECRET_ROOT,
             config_path=CONFIG_PATH,
-            access_key=_validate_secret(f"{tenant}:{key_id}", label="assembled access key"),
+            access_key=_assemble_access_key(tenant, key_id),
             secret_key=key_secret,
             repository_password=repository_password,
             bucket=bucket,

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,22 @@ CONFIG = Path("/etc/omaverstas/backup.env")
 
 class DrillError(RuntimeError):
     """Safe operator-facing restore-drill failure."""
+
+
+def _progress(stage: str, status: str = "started") -> None:
+    """Emit a secret-free, line-buffered operator progress event."""
+    print(
+        json.dumps(
+            {
+                "event": "infra2b-restore-drill-progress",
+                "stage": stage,
+                "status": status,
+                "timestamp": datetime.now(UTC).isoformat(),
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
 
 
 def _run(
@@ -146,7 +163,9 @@ def main() -> int:
     work_root.mkdir(mode=0o700, parents=True, exist_ok=True)
     environment = os.environ.copy()
     try:
+        _progress("checkpoint-checksums")
         _verify_checkpoint(arguments.checkpoint)
+        _progress("checkpoint-checksums", "verified")
         config = _load_config()
         with tempfile.TemporaryDirectory(prefix="credentials-", dir=work_root) as temporary:
             secret_root = Path(temporary)
@@ -183,7 +202,10 @@ def main() -> int:
                 P713_EXPECTED_ALEMBIC_REVISION=HISTORICAL_REVISION,
                 SMC_APPLICATION_COMMIT=arguments.application_commit,
             )
+            _progress("compose-contract")
             _run(*compose, "config", "--quiet", environment=environment)
+            _progress("compose-contract", "verified")
+            _progress("images")
             _run(
                 *compose,
                 "--profile",
@@ -192,6 +214,7 @@ def main() -> int:
                 environment=environment,
                 capture=False,
             )
+            _progress("images", "built")
             destination_helper = ROOT / "scripts" / "infra2b_backup_destination.py"
             helper = (
                 "docker",
@@ -206,7 +229,10 @@ def main() -> int:
                 "scale-model-collection-backup:test",
                 "/opt/infra2b_backup_destination.py",
             )
+            _progress("cloud-destination-smoke")
             cloud_smoke = _json_output(_run(*helper, "smoke", environment=environment))
+            _progress("cloud-destination-smoke", "verified")
+            _progress("isolated-restore-services")
             _run(
                 *compose,
                 "up",
@@ -217,6 +243,8 @@ def main() -> int:
                 environment=environment,
                 capture=False,
             )
+            _progress("isolated-restore-services", "ready")
+            _progress("snapshot-import")
             imported = _json_output(
                 _run(
                     *compose,
@@ -238,8 +266,10 @@ def main() -> int:
                     environment=environment,
                 )
             )
+            _progress("snapshot-import", "verified")
             wrong = _write_secret(secret_root, "wrong-password", "wrong-" + secrets.token_hex(24))
             wrong_environment = environment | {"P713_BACKUP_PASSWORD_FILE": str(wrong)}
+            _progress("wrong-key-rejection")
             _run(
                 *compose,
                 "--profile",
@@ -252,6 +282,8 @@ def main() -> int:
                 environment=wrong_environment,
                 expected_failure=True,
             )
+            _progress("wrong-key-rejection", "verified")
+            _progress("independent-restore")
             restored = _json_output(
                 _run(
                     *compose,
@@ -267,6 +299,8 @@ def main() -> int:
                     environment=environment,
                 )
             )
+            _progress("independent-restore", "verified")
+            _progress("schema-migration")
             _run(
                 *compose,
                 "--profile",
@@ -292,6 +326,8 @@ def main() -> int:
             ).strip()
             if revision != CURRENT_REVISION:
                 raise DrillError("restored database did not reach current schema")
+            _progress("schema-migration", "verified")
+            _progress("application-smoke")
             _run(
                 *compose,
                 "--profile",
@@ -322,6 +358,8 @@ def main() -> int:
             )
             if '"status": "available"' not in worker.lower():
                 raise DrillError("restored worker health check failed")
+            _progress("application-smoke", "verified")
+            _progress("retention-dry-run")
             retention = _json_output(
                 _run(
                     *compose,
@@ -335,7 +373,10 @@ def main() -> int:
                     environment=environment,
                 )
             )
+            _progress("retention-dry-run", "verified")
+            _progress("corruption-detection")
             corruption = _json_output(_run(*helper, "corruption-smoke", environment=environment))
+            _progress("corruption-detection", "verified")
             evidence = {
                 "status": "verified",
                 "cloud_smoke": cloud_smoke,

@@ -416,6 +416,27 @@ canonical Compose wrapper, topology validator and one focused operator runbook i
 layout remains authoritative; no competing `/srv` tree is introduced. Edge is behind an explicit
 `public` Compose profile, and Messaging/Exchange is explicitly false in backend and worker.
 
-The current execution environment could not resolve `omaverstas-prod`, so no VPS change, Docker
-installation, reboot, listener check or host stack smoke is claimed. INFRA-1 remains blocked on that
-host execution; domain/provider/deployment work is still later scope.
+INFRA-1 is closed. The operator completed the password-protected privileged bootstrap without
+weakening sudo or granting Docker-group access. After a full reboot, Docker/containerd, swap and
+UFW were active; SSH remained key-only/root-disabled; canonical permissions survived; and only SSH
+plus loopback resolver listeners existed. Edge and all application services remained stopped. See
+[`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md).
+
+## INFRA-2 object-storage migration
+
+Production media targets the already provisioned private Yandex Object Storage bucket through the
+existing provider-neutral S3 adapter. Nonsecret endpoint/region/bucket values are tracked; runtime
+keys remain root-owned mode-0600 files mounted read-only into backend/worker. The deterministic
+migration tool inventories actual Garage bytes, copies without overwriting conflicts, independently
+re-reads every target object and compares exact key/size/SHA-256/content-type sets. It also verifies
+private access, KMS encryption, signed POST/GET and copy/delete compatibility in a temporary prefix.
+
+The live migration is verified: source and target each contain 5,978 objects / 4,504,476,548 bytes,
+the full manifest comparison has zero missing/extra/mismatched keys, and an idempotent second run
+verified all objects without copying any. The temporary Garage tunnel was removed after acceptance.
+
+Garage stays intact as rollback protection. A loopback-only SSH reverse tunnel is the approved
+temporary source path; no public Garage listener or firewall rule is permitted. This package does
+not start edge or application services. The primary Yandex bucket is not an independent backup;
+P7.13 still needs an external account/provider failure domain and a real restore drill. See
+[`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).

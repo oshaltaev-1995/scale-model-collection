@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import runpy
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -21,6 +22,7 @@ def _functions() -> dict[str, Any]:
     return runpy.run_path(str(PREFLIGHT), run_name="infra1_compose_preflight")
 
 
+@pytest.mark.skipif(shutil.which("docker") is None, reason="Docker CLI is required")
 def test_current_production_compose_graph_is_fail_closed_and_private() -> None:
     functions = _functions()
     with tempfile.TemporaryDirectory(prefix="infra1-test-") as directory:
@@ -36,6 +38,7 @@ def test_current_production_compose_graph_is_fail_closed_and_private() -> None:
     ]
 
 
+@pytest.mark.skipif(shutil.which("docker") is None, reason="Docker CLI is required")
 def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> None:
     functions = _functions()
     with tempfile.TemporaryDirectory(prefix="infra1-test-") as directory:
@@ -54,6 +57,11 @@ def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> Non
     enabled["services"]["backend"]["environment"]["SMC_MESSAGING_EXCHANGE_ENABLED"] = "true"
     with pytest.raises(error, match="must remain false"):
         functions["validate_configuration"](enabled)
+
+    bucket_management = copy.deepcopy(configuration)
+    bucket_management["services"]["worker"]["environment"]["SMC_S3_MANAGE_BUCKET"] = "true"
+    with pytest.raises(error, match="bucket management must remain false"):
+        functions["validate_configuration"](bucket_management)
 
 
 def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
@@ -82,3 +90,11 @@ def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
     assert (PRODUCTION / "omaverstas-tmpfiles.conf").read_text(encoding="utf-8") == (
         "d /run/lock/omaverstas 0750 root omaverstas -\n"
     )
+
+
+def test_automation_image_includes_checks_without_changing_runtime_default() -> None:
+    dockerfile = (ROOT / "infra" / "docker" / "backend.Dockerfile").read_text(encoding="utf-8")
+    automation = (ROOT / "compose.automation.yaml").read_text(encoding="utf-8")
+
+    assert "ARG SMC_BACKEND_INCLUDE_DEV=false" in dockerfile
+    assert 'SMC_BACKEND_INCLUDE_DEV: "true"' in automation

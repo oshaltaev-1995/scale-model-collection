@@ -1,5 +1,7 @@
 FROM python:3.14.8-slim-trixie
 
+ARG SMC_BACKEND_INCLUDE_DEV=false
+
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
@@ -14,7 +16,11 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then \
+        uv sync --locked --no-install-project; \
+    else \
+        uv sync --locked --no-dev --no-install-project; \
+    fi
 
 COPY backend/ .
 COPY reference/catalogue/saratov-curated-v1.json /reference/catalogue/saratov-curated-v1.json
@@ -23,7 +29,11 @@ COPY reference/catalogue/illustration-poc-v1.json /reference/catalogue/illustrat
 COPY reference/catalogue/illustration-factory-v1.json /reference/catalogue/illustration-factory-v1.json
 COPY reference/catalogue/illustration-mvp-canary-v1.json /reference/catalogue/illustration-mvp-canary-v1.json
 COPY reference/catalogue/illustration-production-evidence-v1.json /reference/catalogue/illustration-production-evidence-v1.json
-RUN uv sync --locked --no-dev
+RUN if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then \
+        uv sync --locked; \
+    else \
+        uv sync --locked --no-dev; \
+    fi
 
 EXPOSE 8000
 

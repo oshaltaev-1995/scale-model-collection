@@ -1247,10 +1247,15 @@ dependencies and edge are clean. P7.17 remains deployment-gated. P7.18 has compl
 implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
 Phase 7 is paused for external infrastructure activation.
 
-INFRA-1 repository-side host-bootstrap tooling is prepared, but its VPS execution is blocked because
-the current automation environment cannot resolve the configured SSH host. No production service,
-domain, provider, migration, P7.17/P7.19/P7.20 or Closed Alpha was activated. See
-[`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md).
+INFRA-1 is closed: the production VPS survived reboot with official Docker Engine/Compose/Buildx,
+the canonical protected filesystem layout, active UFW/key-only SSH/swap and no application/public
+listener. No production service, domain, migration, P7.17/P7.19/P7.20 or Closed Alpha was activated.
+INFRA-2 storage migration is verified: exact source/target manifests cover 5,978 objects /
+4,504,476,548 bytes with zero missing, extra or mismatched keys, and a second run copied nothing.
+Garage remains intact. Overall INFRA-2 remains blocked only on selection and activation of an
+independent off-host backup destination outside both Selectel and the primary Yandex account. See
+[`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md) and
+[`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
 
 ## Goal
 

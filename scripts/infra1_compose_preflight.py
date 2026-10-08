@@ -195,6 +195,8 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
         environment = services[name].get("environment", {})
         if environment.get("SMC_MESSAGING_EXCHANGE_ENABLED") not in (False, "false"):
             raise PreflightError(f"Messaging/Exchange must remain false: {name}")
+        if environment.get("SMC_S3_MANAGE_BUCKET") not in (False, "false"):
+            raise PreflightError(f"production bucket management must remain false: {name}")
 
     for name in ("application", "database"):
         if networks.get(name, {}).get("internal") is not True:

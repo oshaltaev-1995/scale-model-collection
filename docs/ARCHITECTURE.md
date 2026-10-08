@@ -1189,6 +1189,26 @@ No broker, cache, scheduler, generalized export framework or identity tombstone 
 See
 [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
 
+## 18.52 INFRA-2 object-storage migration boundary
+
+The operator-created private Yandex bucket is compatible with the existing provider-neutral
+storage shape without a schema or domain change: PostgreSQL retains exact opaque keys. A bounded,
+resumable operator tool inventories and SHA-256 hashes the complete Garage bucket, uses create-only
+target writes, re-reads copied bytes and independently compares full source/target manifests. Its
+live acceptance smoke covers SigV4/path-style SDK operations, signed POST/GET, copy/delete, KMS
+evidence and anonymous denial.
+
+Live acceptance copied and independently re-read 5,978 objects / 4,504,476,548 bytes. Exact
+source/target key, size, SHA-256 and content-type comparison found no difference; a second run
+verified every existing object without copying. This closes storage-corpus integrity, not public
+application cutover or independent backup.
+
+There is no public production writer, so later cutover uses an explicit write freeze plus final
+delta inventory rather than dual-write complexity. Garage and the durable historical checkpoint
+remain unchanged for rollback. The primary Yandex bucket is not an independent backup; external
+restic storage, the erasure journal and the production-image CVE gate remain separate blockers. See
+[`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

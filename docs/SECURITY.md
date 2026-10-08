@@ -1225,5 +1225,29 @@ instead of removing or overwriting them.
 
 Only the explicitly profiled edge may eventually publish 80/443; PostgreSQL, API, worker,
 migration and verification helpers have no host ports. INFRA-1 does not start edge or weaken the
-existing SSH/UFW policy. Host execution remains pending because `omaverstas-prod` was unreachable
-from the execution environment. See `INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`.
+existing SSH/UFW policy. Operator execution and full-reboot survival passed without changing sudo,
+adding a Docker-group member or starting the public edge. See
+`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`.
+
+## 22. INFRA-2 object-storage security boundary
+
+Production S3 credentials are accepted only through a non-echoing root/TTY helper and stored in
+root:root 0600 files under the existing root:root 0700 secret directory. The installer refuses
+replacement; credentials never belong in argv, tracked environment files, Compose renderings,
+migration output or chat. Separate temporary source credentials are migration-only.
+
+Migration evidence is root-only because object keys may identify users. Data moves from a
+loopback-only Garage endpoint through an SSH reverse tunnel to verified HTTPS; no public source
+listener or new firewall port is allowed. The tool does not trust ETag: it hashes actual source and
+target bytes, refuses mismatched target objects, uses create-only writes and independently compares
+complete manifests. Live acceptance requires anonymous denial, KMS evidence, signed POST/GET and
+SDK read/write/copy/delete proof. Garage remains unchanged for rollback.
+
+Live acceptance passed for the private KMS-backed target and exact 5,978-object corpus. Independent
+target hashing found no missing, extra or mismatched key; the temporary loopback Garage tunnel was
+removed afterward. Detailed manifests remain root-only on the VPS and are not source-controlled.
+
+The primary Yandex bucket is not a backup. Independent client-side-encrypted restic storage outside
+both the VPS and primary Yandex account, plus the independent erasure journal, remain hard external
+gates. INFRA-2 does not waive the separate backend/worker image High-CVE gate. See
+`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`.

@@ -206,7 +206,7 @@ Command:
 python3 scripts/p7_13_backup_restore_smoke.py
 ```
 
-The disposable drill migrates a source PostgreSQL 18 database to `20261004_0041`, creates synthetic
+The disposable drill migrates a source PostgreSQL 18 database to the current `20261006_0046`, creates synthetic
 private/Catalogue records and eight real PNG/WebP objects, produces an encrypted set, and restores to
 a separately named empty PostgreSQL database and empty Garage bucket. It verifies:
 
@@ -266,7 +266,7 @@ those are intentionally absent from the routine production contract.
 ## 12. Boundaries and handoff
 
 - No production/off-host provider, account, bucket, secret, timer or scheduler was created.
-- No schema migration was added; Alembic remains `20261004_0041`.
+- No schema migration was added by P7.13; the current repository Alembic head is `20261006_0046`.
 - Manual development database and media storage are never referenced by the smoke harness.
 - P7.14 now requires a verified backup for every deploy, at most one hour old for schema changes,
   and refuses strict production admission until this package has independent off-host evidence. It

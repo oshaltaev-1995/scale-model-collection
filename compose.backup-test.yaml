@@ -1,5 +1,7 @@
 name: scale-model-collection-backup-test
 
+x-current-alembic-revision: &current-alembic-revision "20261006_0046"
+
 x-garage: &garage
   image: dxflrs/garage:v2.3.0
   command: ["/garage", "server", "--single-node", "--default-bucket"]
@@ -45,6 +47,7 @@ x-app-environment: &app-environment
   SMC_S3_ACCESS_KEY: GKrestore1234567890abcdef123456789
   SMC_S3_SECRET_KEY: "3333333333333333333333333333333333333333333333333333333333333333"
   SMC_S3_MANAGE_BUCKET: "false"
+  SMC_EXPECTED_ALEMBIC_REVISION: *current-alembic-revision
 
 services:
   source-db:
@@ -159,7 +162,7 @@ services:
       SMC_RESTORE_S3_BUCKET: p713-restore
       SMC_RESTORE_S3_ACCESS_KEY_FILE: /run/secrets/restore_access_key
       SMC_RESTORE_S3_SECRET_KEY_FILE: /run/secrets/restore_secret_key
-      SMC_EXPECTED_ALEMBIC_REVISION: "20261004_0041"
+      SMC_EXPECTED_ALEMBIC_REVISION: *current-alembic-revision
     secrets:
       - db_password
       - source_access_key

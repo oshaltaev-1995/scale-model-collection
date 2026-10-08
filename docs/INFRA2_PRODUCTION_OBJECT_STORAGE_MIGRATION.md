@@ -255,11 +255,12 @@ database operation.
 Repository validation passed the focused INFRA tests, the complete isolated backend suite (1,375
 passed; four expected environment-dependent skips), Ruff format/check, strict MyPy, Alembic head
 and drift check, Python dependency audit, production Compose topology preflight, Markdown links,
-secret hygiene and `git diff --check`. The quality run exposed and fixed one repository-only test
-harness defect: the automation image now explicitly opts into dev/check dependencies while the
-default production image remains runtime-only. Hermetic tests also clear the activation flag and
-mount their root-level read-only contract fixtures; Docker-CLI-dependent preflight remains executed
-on the host, not through a Docker socket mounted into the test container.
+secret hygiene and `git diff --check`. The quality run exposed and fixed repository-only test
+harness defects: the automation image now explicitly opts into dev/check dependencies while the
+default production image remains runtime-only, and the P7.6/P7.13 isolated smoke contracts now
+expect the current Alembic head. Hermetic tests also clear the activation flag and mount their
+root-level read-only contract fixtures; Docker-CLI-dependent preflight remains executed on the
+host, not through a Docker socket mounted into the test container.
 
 ## 10. Explicit boundaries
 

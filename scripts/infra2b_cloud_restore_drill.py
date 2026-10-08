@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -129,10 +130,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--source-snapshot", required=True)
+    parser.add_argument("--application-commit", required=True)
     parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
     arguments = parser.parse_args()
     if os.geteuid() != 0:
         print("run through sudo on omaverstas-prod", file=sys.stderr)
+        return 2
+    if re.fullmatch(r"[0-9a-f]{40}", arguments.application_commit) is None:
+        print("application commit must be one full lowercase Git SHA", file=sys.stderr)
         return 2
     started = time.monotonic()
     project = "smc-infra2b-" + secrets.token_hex(4)
@@ -176,9 +181,7 @@ def main() -> int:
                 P713_BACKUP_REPOSITORY=config["SMC_BACKUP_REPOSITORY"],
                 P713_BACKUP_S3_REGION=config["SMC_BACKUP_S3_REGION"],
                 P713_EXPECTED_ALEMBIC_REVISION=HISTORICAL_REVISION,
-                SMC_APPLICATION_COMMIT=_run(
-                    "git", "rev-parse", "HEAD", environment=environment
-                ).strip(),
+                SMC_APPLICATION_COMMIT=arguments.application_commit,
             )
             _run(*compose, "config", "--quiet", environment=environment)
             _run(

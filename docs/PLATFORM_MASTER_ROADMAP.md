@@ -1252,10 +1252,12 @@ the canonical protected filesystem layout, active UFW/key-only SSH/swap and no a
 listener. No production service, domain, migration, P7.17/P7.19/P7.20 or Closed Alpha was activated.
 INFRA-2 storage migration is verified: exact source/target manifests cover 5,978 objects /
 4,504,476,548 bytes with zero missing, extra or mismatched keys, and a second run copied nothing.
-Garage remains intact. Overall INFRA-2 remains blocked only on selection and activation of an
-independent off-host backup destination outside both Selectel and the primary Yandex account. See
+Garage remains intact. Cloud.ru Evolution Object Storage is now selected as the independent
+off-host destination; INFRA-2B implementation is ready and real credential installation plus the
+Cloud.ru import/isolated-restore drill remain the only INFRA-2 activation work. See
 [`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md) and
-[`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
+[`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md),
+plus [`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
 
 ## Goal
 

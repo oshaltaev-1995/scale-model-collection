@@ -1,0 +1,143 @@
+# INFRA-2B — Independent off-host backup activation
+
+**Status:** IMPLEMENTATION READY / CLOUD.RU CREDENTIAL AND LIVE DRILL PENDING
+
+**Evidence date:** 2026-10-08 (Europe/Helsinki)
+**Scope:** activate the existing P7.13 encrypted backup/restore contract against a private Cloud.ru
+Evolution Object Storage bucket. This package does not deploy the application, start the public
+edge, or enable Messaging/Exchange.
+
+## 1. Reconciliation and failure domains
+
+The existing P7.13 backup format remains authoritative: one PostgreSQL custom dump, the complete set
+of retained objects referenced by that database snapshot, SHA-256 and content-type metadata, a
+completion marker, and a client-side-encrypted restic snapshot. INFRA-2B does not introduce a
+second backup format.
+
+The intended failure domains are now:
+
+```text
+Selectel production VPS
+    != Yandex Object Storage primary media
+    != Cloud.ru Evolution Object Storage encrypted restic backup
+```
+
+Cloud.ru recovery is tested into new local isolated PostgreSQL and Garage containers. The restore
+does not contact Yandex, the original Garage service, an original PostgreSQL service, or the
+original extracted source directory.
+
+## 2. Cloud.ru contract
+
+The official Cloud.ru documentation defines the S3 endpoint as `https://s3.cloud.ru`, the region as
+`ru-central-1`, and the API access identifier as `<tenant_id>:<key_id>` (the documented dot separator
+is also provider-supported, but this package uses the colon form). See Cloud.ru's
+[API-key contract](https://cloud.ru/docs/s3e/ug/topics/api__api-key) and
+[AWS CLI / endpoint configuration](https://cloud.ru/docs/s3e/ug/topics/tools__aws-cli).
+
+The nonsecret repository form is:
+
+```text
+s3:https://s3.cloud.ru/<private-backup-bucket>/restic
+```
+
+The actual bucket name is host configuration rather than source-controlled policy. SigV4 and
+path-style addressing are used by the connectivity verifier, matching the existing provider-neutral
+S3 posture.
+
+## 3. Secret and configuration installation
+
+`scripts/infra2b_install_backup_credentials.py` is the only credential installer for this package.
+It requires root and a real TTY, accepts Tenant ID, Key ID, Key Secret and a new restic password
+without echo, confirms both sensitive values, and never accepts them on argv. It atomically creates:
+
+```text
+/etc/omaverstas/secrets/backup_destination_s3_access_key  root:root 0600
+/etc/omaverstas/secrets/backup_destination_s3_secret_key  root:root 0600
+/etc/omaverstas/secrets/backup_repository_password        root:root 0600
+/etc/omaverstas/backup.env                                root:omaverstas 0640
+```
+
+The parent secret directory remains root:root 0700. The nonsecret configuration contains endpoint,
+region, bucket, repository URL and protected file paths only. Existing Yandex
+`s3_access_key`/`s3_secret_key` files are reused as the future P7.13 source-read mount; no duplicate
+credential copy is made. The installer refuses replacement so rotation remains a separately
+reviewed operation. A second protected copy of the restic password must be escrowed outside the VPS
+and outside Cloud.ru before production reliance.
+
+## 4. Destination and repository verification
+
+`scripts/infra2b_backup_destination.py smoke` proves authenticated bucket metadata/list, create-only
+write, full-byte read and SHA-256 equality, delete/absence, and anonymous list/read denial. Its
+unique `infra2b-smoke/` object is removed even after a failure.
+
+The existing `infra/backup/backup_tool.py` initializes restic repository version 2 idempotently. It
+now reports the exact snapshot ID after every backup, supports a bounded `import-snapshot` operation,
+and exposes a nondestructive retention dry-run. Import reads a selected, already verified local
+restic snapshot and copies it through restic into the new repository, re-encrypted by the Cloud.ru
+repository key. It does not upload a restic repository directory as opaque files and does not alter
+the source checkpoint.
+
+Intentional corruption is proved only against a unique temporary
+`restic/infra2b-corruption-*` repository. One temporary pack is changed, `restic check --read-data`
+must fail, and the exact temporary prefix is deleted. The canonical `restic/` repository is never
+corrupted for a test.
+
+## 5. Authoritative current drill source
+
+No production PostgreSQL service is deployed on the VPS, so INFRA-2B must not claim a live
+production database backup. The strongest coherent pre-production source is the durable verified
+`final-1042` P7.13 checkpoint, with Backup ID `20261004T181009Z-db66d3f6`, source snapshot
+`6202566934b573d19a09e3c4e3caded300909961aa7346b5e9a75ecf5be2fe37`, 4,556 referenced objects and
+2,128,470,643 object bytes. Before import, the drill verifies the checkpoint's full
+`CHECKSUMS.sha256`; it never modifies or deletes the checkpoint.
+
+That snapshot contains schema `20261004_0041`. The isolated drill first proves a faithful 0041
+restore and exact manifest reconciliation, then runs the current candidate's normal Alembic chain
+to `20261006_0046` before starting isolated backend and worker smoke. This preserves historical
+truth while proving current-code recovery.
+
+## 6. Restore drill and retained evidence
+
+`scripts/infra2b_cloud_restore_drill.py` performs one bounded root-run orchestration:
+
+1. full checkpoint checksum validation;
+2. Cloud.ru private read/write/list/delete smoke;
+3. idempotent import and `restic check --read-data`;
+4. wrong-repository-password rejection;
+5. restore to a fresh internal-only PostgreSQL database and Garage bucket;
+6. PostgreSQL count and referenced-object size/SHA-256/content-type reconciliation;
+7. Alembic migration from restored 0041 to current 0046;
+8. isolated backend readiness and worker availability smoke with
+   `SMC_MESSAGING_EXCHANGE_ENABLED=false`;
+9. nondestructive retention-policy dry-run;
+10. temporary-repository corruption detection and exact-prefix cleanup.
+
+The compose project publishes no ports. The drill deletes its isolated containers, networks,
+volumes and disposable secrets. A root-only aggregate result is retained under
+`/var/lib/omaverstas/backup-activation/evidence`; credentials, object keys and private rows are not
+included.
+
+## 7. Retention, privacy and production boundary
+
+The accepted retention policy remains 7 daily, 4 weekly and 6 monthly snapshots, grouped by host.
+Activation first uses a dry-run; it does not prune the only verified Cloud.ru snapshot. Normal
+scheduled backups may enable the existing post-success `forget --prune` only after the production
+database/application exists and monitoring is active.
+
+Historical snapshot bytes remain time-bounded rather than rewritten per erasure. Cloud.ru activation
+does not complete the separate append-only, integrity-authenticated, independent-failure-domain
+erasure journal. Every post-erasure restore stays privacy-quarantined with public traffic, email,
+jobs and Messaging/Exchange OFF until journal replay, expired-export cleanup and privacy validation
+have passed.
+
+The backend/worker production-image CVE gate also remains separate and uncleared. Domain, DNS, TLS,
+Brevo, public edge, Closed Alpha and Community Network work are outside INFRA-2B.
+
+## 8. Later live-production handoff
+
+After PostgreSQL and the application are deployed, the normal provider-neutral maintenance service
+will create coherent live sets directly from the private database and Yandex source using
+`compose.backup.contract.yaml`. Before relying on its schedule, operators must independently escrow
+the restic password, activate monitoring, run a fresh real backup and restore drill, and preserve
+the erasure-journal gate. The current pre-production import is real off-host disaster-recovery
+evidence; it is not a claim that a nonexistent production database is already scheduled.

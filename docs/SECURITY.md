@@ -1251,3 +1251,23 @@ The primary Yandex bucket is not a backup. Independent client-side-encrypted res
 both the VPS and primary Yandex account, plus the independent erasure journal, remain hard external
 gates. INFRA-2 does not waive the separate backend/worker image High-CVE gate. See
 `INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`.
+
+## 23. INFRA-2B independent backup security boundary
+
+The independent destination is a private Cloud.ru Evolution Object Storage bucket, separate from
+both the Selectel VPS and primary Yandex media account. Tenant ID, Key ID, Key Secret, assembled
+access identifier and restic password are accepted only through a root/TTY non-echoing installer.
+They remain root-owned mode-0600 files under the root:root 0700 secret directory and never belong in
+argv, Git, Compose output, evidence or chat. The nonsecret endpoint is `https://s3.cloud.ru` and the
+region is `ru-central-1`.
+
+The real restore drill imports the already verified P7.13 checkpoint through restic, so Cloud.ru
+stores data encrypted with an independent repository key. Recovery uses only Cloud.ru plus fresh
+internal-only PostgreSQL/Garage targets; it must not contact Yandex or the original Garage/DB.
+Wrong-key rejection, exact manifest reconciliation and `restic check --read-data` are mandatory.
+Corruption testing uses and deletes a unique disposable repository prefix rather than damaging the
+canonical repository. Messaging/Exchange, email, jobs and public traffic remain OFF throughout.
+
+Backup activation does not satisfy the separate post-erasure journal requirement and does not waive
+the backend/worker image High-CVE gate. See
+`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`.

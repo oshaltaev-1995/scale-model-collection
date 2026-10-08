@@ -299,6 +299,12 @@ A restore test must:
 
 These targets are internal, not public SLA promises. Backup retention and deletion handling must be finalised through legal/privacy review before public/commercial launch. Individual deletion does not rewrite existing backups immediately; backups expire by policy.
 
+INFRA-2B selects Cloud.ru Evolution Object Storage as the independent encrypted restic destination.
+Its endpoint/region contract, host-only secret installation, historical `final-1042` import and real
+isolated restore procedure are documented in
+[`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). Until that live drill
+passes, this section remains a required contract rather than activated production scheduling.
+
 ## 14. VPS Capacity Assessment
 
 P7.2 used isolated synthetic data and real API, image, import, export, queue and PostgreSQL paths.
@@ -440,3 +446,11 @@ temporary source path; no public Garage listener or firewall rule is permitted. 
 not start edge or application services. The primary Yandex bucket is not an independent backup;
 P7.13 still needs an external account/provider failure domain and a real restore drill. See
 [`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
+
+## INFRA-2B independent off-host backup
+
+Cloud.ru Evolution Object Storage is the selected independent P7.13 destination. Activation reuses
+the existing provider-neutral backup tool and must prove private S3 access, encrypted restic import,
+wrong-key rejection, full isolated database/media restore, current-schema migration, application and
+worker smoke, retention dry-run and corruption detection. See
+[`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).

@@ -218,6 +218,21 @@ def _restic_init(environment: dict[str, str]) -> None:
     _run(["restic", "init", "--repository-version", "2"], env=environment)
 
 
+def _restic_snapshots(environment: dict[str, str]) -> list[dict[str, Any]]:
+    value = json.loads(_run(["restic", "snapshots", "--json"], env=environment))
+    if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
+        raise BackupError("restic snapshot inventory is invalid")
+    return [dict(item) for item in value]
+
+
+def _snapshot_for_backup_id(environment: dict[str, str], backup_id: str) -> dict[str, Any]:
+    tag = f"backup-id={backup_id}"
+    matches = [item for item in _restic_snapshots(environment) if tag in item.get("tags", [])]
+    if len(matches) != 1 or not isinstance(matches[0].get("id"), str):
+        raise BackupError("backup snapshot identity is ambiguous")
+    return matches[0]
+
+
 def _download_object(client: Any, bucket: str, key: str, destination: Path) -> tuple[int, str, str]:
     destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temporary = destination.with_suffix(".partial")
@@ -390,6 +405,7 @@ def create_backup() -> dict[str, Any]:
             ],
             env=restic_env,
         )
+        restic_snapshot = _snapshot_for_backup_id(restic_env, backup_id)
         _run(["restic", "check", "--read-data"], env=restic_env)
         _run(
             [
@@ -414,6 +430,7 @@ def create_backup() -> dict[str, Any]:
         status = {
             "status": "verified",
             "backup_id": backup_id,
+            "snapshot_id": restic_snapshot["id"],
             "verified_at": datetime.now(UTC).isoformat(),
             "duration_seconds": round(time.monotonic() - started, 3),
             "database_bytes": dump.stat().st_size,
@@ -554,10 +571,13 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
         return {
             "status": "restored",
             "backup_id": manifest["backup_id"],
+            "alembic_revision": revision,
+            "database_counts": counts,
             "database_seconds": round(db_done - started, 3),
             "media_seconds": round(media_done - db_done, 3),
             "total_seconds": round(finished - started, 3),
             "object_count": len(manifest["objects"]),
+            "object_bytes": int(manifest["object_bytes"]),
         }
     except (BotoCoreError, ClientError, OSError) as exc:
         raise BackupError("restore storage operation failed") from exc
@@ -603,15 +623,105 @@ def extract_set(path: Path) -> dict[str, Any]:
 
 
 def repository_snapshots() -> list[dict[str, Any]]:
-    value = json.loads(_run(["restic", "snapshots", "--json"], env=_restic_env()))
-    if not isinstance(value, list):
-        raise BackupError("restic snapshot inventory is invalid")
-    return [dict(item) for item in value]
+    return _restic_snapshots(_restic_env())
+
+
+def import_snapshot(
+    source_repository: Path, source_password_file: Path, snapshot: str
+) -> dict[str, Any]:
+    for path, label in (
+        (source_repository, "source repository"),
+        (source_password_file, "source repository password file"),
+    ):
+        try:
+            metadata = path.stat()
+        except OSError as exc:
+            raise BackupError(f"{label} is unavailable") from exc
+        if path.is_symlink():
+            raise BackupError(f"{label} must not be a symlink")
+        if label.endswith("password file"):
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_mode & 0o077:
+                raise BackupError(f"{label} permissions are too broad")
+        elif not stat.S_ISDIR(metadata.st_mode):
+            raise BackupError(f"{label} is not a directory")
+    source_output = _run(
+        [
+            "restic",
+            "snapshots",
+            "--repo",
+            str(source_repository),
+            "--password-file",
+            str(source_password_file),
+            "--json",
+            snapshot,
+        ]
+    )
+    source_value = json.loads(source_output)
+    if (
+        not isinstance(source_value, list)
+        or len(source_value) != 1
+        or not isinstance(source_value[0], dict)
+    ):
+        raise BackupError("source snapshot identity is ambiguous")
+    source = dict(source_value[0])
+    environment = _restic_env()
+    _restic_init(environment)
+    _run(
+        [
+            "restic",
+            "copy",
+            "--from-repo",
+            str(source_repository),
+            "--from-password-file",
+            str(source_password_file),
+            snapshot,
+        ],
+        env=environment,
+    )
+    _run(["restic", "check", "--read-data"], env=environment)
+    identity = (source.get("tree"), source.get("time"), source.get("hostname"), source.get("paths"))
+    matches = [
+        item
+        for item in _restic_snapshots(environment)
+        if (item.get("tree"), item.get("time"), item.get("hostname"), item.get("paths")) == identity
+    ]
+    if len(matches) != 1 or not isinstance(matches[0].get("id"), str):
+        raise BackupError("imported snapshot identity is ambiguous")
+    return {
+        "status": "imported-verified",
+        "source_snapshot_id": source.get("id"),
+        "snapshot_id": matches[0]["id"],
+        "tree": source.get("tree"),
+    }
 
 
 def repository_check() -> dict[str, Any]:
     _run(["restic", "check", "--read-data"], env=_restic_env())
     return {"status": "verified"}
+
+
+def retention_check() -> dict[str, Any]:
+    _run(
+        [
+            "restic",
+            "forget",
+            "--host",
+            "omaverstas-production",
+            "--tag",
+            "p7.13",
+            "--group-by",
+            "host",
+            "--keep-daily",
+            "7",
+            "--keep-weekly",
+            "4",
+            "--keep-monthly",
+            "6",
+            "--dry-run",
+        ],
+        env=_restic_env(),
+    )
+    return {"status": "verified", "destructive_changes": False}
 
 
 def main() -> int:
@@ -627,6 +737,11 @@ def main() -> int:
     extract.add_argument("path", type=Path)
     subcommands.add_parser("snapshots")
     subcommands.add_parser("repository-check")
+    subcommands.add_parser("retention-check")
+    imported = subcommands.add_parser("import-snapshot")
+    imported.add_argument("--source-repository", required=True, type=Path)
+    imported.add_argument("--source-password-file", required=True, type=Path)
+    imported.add_argument("--snapshot", required=True)
     arguments = parser.parse_args()
     try:
         result: dict[str, Any] | list[dict[str, Any]]
@@ -643,6 +758,14 @@ def main() -> int:
                 result = repository_snapshots()
             elif arguments.command == "repository-check":
                 result = repository_check()
+            elif arguments.command == "retention-check":
+                result = retention_check()
+            elif arguments.command == "import-snapshot":
+                result = import_snapshot(
+                    arguments.source_repository,
+                    arguments.source_password_file,
+                    arguments.snapshot,
+                )
             else:
                 result = backup_status()
         print(json.dumps(result, sort_keys=True))

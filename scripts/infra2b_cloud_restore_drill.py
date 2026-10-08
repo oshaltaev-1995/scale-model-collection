@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Run the bounded real Cloud.ru P7.13 import and isolated restore drill."""
+
+# ruff: noqa: S101, S603, S607 - fail-fast operator assertions and fixed Docker commands
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPOSE_FILE = "compose.backup-test.yaml"
+CURRENT_REVISION = "20261006_0046"
+HISTORICAL_REVISION = "20261004_0041"
+DEFAULT_EVIDENCE = Path("/var/lib/omaverstas/backup-activation/evidence")
+CONFIG = Path("/etc/omaverstas/backup.env")
+
+
+class DrillError(RuntimeError):
+    """Safe operator-facing restore-drill failure."""
+
+
+def _run(
+    *arguments: str,
+    environment: dict[str, str],
+    expected_failure: bool = False,
+    capture: bool = True,
+    cwd: Path = ROOT,
+) -> str:
+    result = subprocess.run(
+        arguments,
+        cwd=cwd,
+        env=environment,
+        text=True,
+        capture_output=capture,
+        check=False,
+        timeout=14400,
+    )
+    if expected_failure:
+        if result.returncode == 0:
+            raise DrillError("an operation expected to fail succeeded")
+        return "expected-failure"
+    if result.returncode:
+        raise DrillError(f"{Path(arguments[0]).name} failed at {arguments[-1]}")
+    return result.stdout
+
+
+def _load_config() -> dict[str, str]:
+    values: dict[str, str] = {}
+    try:
+        for line in CONFIG.read_text(encoding="utf-8").splitlines():
+            if line and not line.startswith("#"):
+                name, separator, value = line.partition("=")
+                if not separator or not name or not value or name in values:
+                    raise DrillError("backup configuration is invalid")
+                values[name] = value
+    except OSError as exc:
+        raise DrillError("backup configuration is unavailable") from exc
+    required = {
+        "SMC_BACKUP_REPOSITORY",
+        "SMC_BACKUP_S3_REGION",
+        "SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE",
+        "SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE",
+        "SMC_HOST_BACKUP_DESTINATION_S3_SECRET_KEY_FILE",
+    }
+    if required - values.keys():
+        raise DrillError("backup configuration is incomplete")
+    return values
+
+
+def _write_secret(root: Path, name: str, value: str) -> Path:
+    path = root / name
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+        output.write(value + "\n")
+    return path
+
+
+def _json_output(output: str) -> dict[str, Any]:
+    try:
+        value = json.loads(output.strip().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError) as exc:
+        raise DrillError("operator tool did not return valid evidence") from exc
+    if not isinstance(value, dict):
+        raise DrillError("operator tool evidence has an invalid shape")
+    return dict(value)
+
+
+def _atomic_json(path: Path, value: dict[str, Any]) -> None:
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temporary = path.with_suffix(".partial")
+    descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+            json.dump(value, output, sort_keys=True, separators=(",", ":"))
+            output.write("\n")
+            output.flush()
+            os.fsync(output.fileno())
+        temporary.replace(path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def _verify_checkpoint(checkpoint: Path) -> None:
+    expected = checkpoint / "CHECKSUMS.sha256"
+    if not expected.is_file() or not (checkpoint / "repository").is_dir():
+        raise DrillError("checkpoint structure is incomplete")
+    _run(
+        "sha256sum",
+        "--check",
+        "--quiet",
+        str(expected),
+        environment=os.environ.copy(),
+        cwd=checkpoint,
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", required=True, type=Path)
+    parser.add_argument("--source-snapshot", required=True)
+    parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    arguments = parser.parse_args()
+    if os.geteuid() != 0:
+        print("run through sudo on omaverstas-prod", file=sys.stderr)
+        return 2
+    started = time.monotonic()
+    project = "smc-infra2b-" + secrets.token_hex(4)
+    compose = ("docker", "compose", "-p", project, "-f", COMPOSE_FILE)
+    work_root = arguments.evidence.parent / "work"
+    work_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    environment = os.environ.copy()
+    try:
+        _verify_checkpoint(arguments.checkpoint)
+        config = _load_config()
+        with tempfile.TemporaryDirectory(prefix="credentials-", dir=work_root) as temporary:
+            secret_root = Path(temporary)
+            secret_root.chmod(0o700)
+            environment.update(
+                P713_DB_PASSWORD_FILE=str(
+                    _write_secret(secret_root, "db-password", "p713-test-password")
+                ),
+                P713_SOURCE_ACCESS_KEY_FILE=str(
+                    _write_secret(secret_root, "source-access", "isolated-unused-source")
+                ),
+                P713_SOURCE_SECRET_KEY_FILE=str(
+                    _write_secret(secret_root, "source-secret", "isolated-unused-source-secret")
+                ),
+                P713_BACKUP_PASSWORD_FILE=config["SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE"],
+                P713_BACKUP_ACCESS_KEY_FILE=config[
+                    "SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE"
+                ],
+                P713_BACKUP_SECRET_KEY_FILE=config[
+                    "SMC_HOST_BACKUP_DESTINATION_S3_SECRET_KEY_FILE"
+                ],
+                P713_RESTORE_ACCESS_KEY_FILE=str(
+                    _write_secret(
+                        secret_root,
+                        "restore-access",
+                        "GKrestore1234567890abcdef123456789",
+                    )
+                ),
+                P713_RESTORE_SECRET_KEY_FILE=str(
+                    _write_secret(secret_root, "restore-secret", "3" * 64)
+                ),
+                P713_BACKUP_REPOSITORY=config["SMC_BACKUP_REPOSITORY"],
+                P713_BACKUP_S3_REGION=config["SMC_BACKUP_S3_REGION"],
+                P713_EXPECTED_ALEMBIC_REVISION=HISTORICAL_REVISION,
+                SMC_APPLICATION_COMMIT=_run(
+                    "git", "rev-parse", "HEAD", environment=environment
+                ).strip(),
+            )
+            _run(*compose, "config", "--quiet", environment=environment)
+            _run(
+                *compose,
+                "--profile",
+                "verify",
+                "build",
+                environment=environment,
+                capture=False,
+            )
+            destination_helper = ROOT / "scripts" / "infra2b_backup_destination.py"
+            helper = (
+                "docker",
+                "run",
+                "--rm",
+                "-v",
+                "/etc/omaverstas:/etc/omaverstas:ro",
+                "-v",
+                f"{destination_helper}:/opt/infra2b_backup_destination.py:ro",
+                "--entrypoint",
+                "/opt/backup-venv/bin/python",
+                "scale-model-collection-backup:test",
+                "/opt/infra2b_backup_destination.py",
+            )
+            cloud_smoke = _json_output(_run(*helper, "smoke", environment=environment))
+            _run(
+                *compose,
+                "up",
+                "-d",
+                "--wait",
+                "restore-db",
+                "restore-storage",
+                environment=environment,
+                capture=False,
+            )
+            imported = _json_output(
+                _run(
+                    *compose,
+                    "--profile",
+                    "verify",
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "-v",
+                    f"{arguments.checkpoint}:/checkpoint:ro",
+                    "backup-tool",
+                    "import-snapshot",
+                    "--source-repository",
+                    "/checkpoint/repository",
+                    "--source-password-file",
+                    "/checkpoint/secrets/restic-password",
+                    "--snapshot",
+                    arguments.source_snapshot,
+                    environment=environment,
+                )
+            )
+            wrong = _write_secret(secret_root, "wrong-password", "wrong-" + secrets.token_hex(24))
+            wrong_environment = environment | {"P713_BACKUP_PASSWORD_FILE": str(wrong)}
+            _run(
+                *compose,
+                "--profile",
+                "verify",
+                "run",
+                "--rm",
+                "--no-deps",
+                "backup-tool",
+                "repository-check",
+                environment=wrong_environment,
+                expected_failure=True,
+            )
+            restored = _json_output(
+                _run(
+                    *compose,
+                    "--profile",
+                    "verify",
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "backup-tool",
+                    "restore",
+                    "--snapshot",
+                    str(imported["snapshot_id"]),
+                    environment=environment,
+                )
+            )
+            _run(
+                *compose,
+                "--profile",
+                "restore",
+                "run",
+                "--rm",
+                "migrate-restore",
+                environment=environment,
+            )
+            revision = _run(
+                *compose,
+                "exec",
+                "-T",
+                "restore-db",
+                "psql",
+                "-U",
+                "smc_migration",
+                "-d",
+                "smc_p713_restore_test",
+                "-Atc",
+                "SELECT version_num FROM alembic_version",
+                environment=environment,
+            ).strip()
+            if revision != CURRENT_REVISION:
+                raise DrillError("restored database did not reach current schema")
+            _run(
+                *compose,
+                "--profile",
+                "restore",
+                "up",
+                "-d",
+                "--wait",
+                "restore-backend",
+                "restore-worker",
+                environment=environment,
+                capture=False,
+            )
+            worker = _run(
+                *compose,
+                "--profile",
+                "restore",
+                "exec",
+                "-T",
+                "restore-worker",
+                "uv",
+                "run",
+                "--no-sync",
+                "python",
+                "-m",
+                "scale_model_collection.worker_ops",
+                "health",
+                environment=environment,
+            )
+            if '"status": "available"' not in worker.lower():
+                raise DrillError("restored worker health check failed")
+            retention = _json_output(
+                _run(
+                    *compose,
+                    "--profile",
+                    "verify",
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "backup-tool",
+                    "retention-check",
+                    environment=environment,
+                )
+            )
+            corruption = _json_output(_run(*helper, "corruption-smoke", environment=environment))
+            evidence = {
+                "status": "verified",
+                "cloud_smoke": cloud_smoke,
+                "import": imported,
+                "wrong_key_rejected": True,
+                "restore": restored,
+                "current_alembic_revision": revision,
+                "backend_ready": True,
+                "worker_available": True,
+                "retention": retention,
+                "corruption": corruption,
+                "duration_seconds": round(time.monotonic() - started, 3),
+                "source_dependencies_during_restore": [],
+            }
+            _atomic_json(arguments.evidence / "infra2b-restore-drill.json", evidence)
+            print(json.dumps(evidence, sort_keys=True))
+            return 0
+    except (DrillError, OSError, ValueError) as exc:
+        print(f"INFRA-2B restore drill failed: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        try:
+            _run(
+                *compose,
+                "--profile",
+                "verify",
+                "--profile",
+                "restore",
+                "down",
+                "--volumes",
+                "--remove-orphans",
+                environment=environment,
+                capture=False,
+            )
+        except DrillError, subprocess.SubprocessError:
+            pass
+        shutil.rmtree(work_root, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

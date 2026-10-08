@@ -1,6 +1,6 @@
 # INFRA-2 — Production object storage migration and backup foundation
 
-**Status:** STORAGE MIGRATION VERIFIED / OVERALL BLOCKED — INDEPENDENT BACKUP DESTINATION REQUIRED
+**Status:** STORAGE MIGRATION VERIFIED / INFRA-2B INDEPENDENT BACKUP ACTIVATION IN PROGRESS
 
 **Evidence date:** 2026-10-08 (Europe/Helsinki)
 **Scope:** prepare and prove an exact, reversible migration from the current private Garage corpus
@@ -274,6 +274,8 @@ pre-Messaging schema-0041 image is intentionally no longer used as a rollback ca
 - Domain, DNS, TLS, Brevo, public edge and Closed Alpha are not configured or started.
 - Messaging/Exchange remains OFF.
 - Bucket versioning remains OFF; changing it is not part of this migration.
-- The independent backup destination and erasure journal remain open external gates.
+- Cloud.ru is selected as the independent backup destination; real activation and restore evidence
+  are tracked in [INFRA-2B](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). The erasure journal remains a
+  separate open external gate.
 - The separate backend/worker image gcc-14/zlib High-CVE gate is not waived or closed.
 - INFRA-2 completion does not approve production cutover.

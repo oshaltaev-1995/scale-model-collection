@@ -1,6 +1,6 @@
 # P7.13A — Backup / Restore Preparation
 
-**Status:** IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING
+**Status:** IMPLEMENTATION READY / INFRA-2B CLOUD.RU ACTIVATION IN PROGRESS
 
 **Evidence date:** 2026-09-25 (Europe/Helsinki)
 **Scope:** encrypted, coherent backup tooling and an actual isolated restore drill; no production
@@ -277,6 +277,15 @@ those are intentionally absent from the routine production contract.
 - P7.8 remains external-activation pending; P7.14 is now closed without activating this repository.
 
 This package is ready for external activation; it is not evidence that independent backups are live.
+
+## INFRA-2B activation delta (2026-10-08)
+
+Cloud.ru Evolution Object Storage is the approved independent destination. The provider contract,
+interactive host-only credential installer, private destination smoke, restic snapshot import,
+wrong-key/retention/corruption checks, and current-schema isolated restore orchestration are defined
+in [INFRA-2B — Independent off-host backup activation](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
+This status remains activation-pending until the real credential step and Cloud.ru drill produce
+host evidence; no provider result is inferred from repository tests.
 
 ## C2 schema/privacy delta (2026-10-06)
 

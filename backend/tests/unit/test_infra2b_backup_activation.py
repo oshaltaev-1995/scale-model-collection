@@ -1,0 +1,214 @@
+"""INFRA-2B independent backup activation safety contracts."""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import runpy
+from pathlib import Path
+from typing import Any
+
+import pytest
+from botocore.exceptions import ClientError
+
+ROOT = Path(__file__).resolve().parents[3]
+INSTALLER = ROOT / "scripts" / "infra2b_install_backup_credentials.py"
+DESTINATION = ROOT / "scripts" / "infra2b_backup_destination.py"
+BACKUP_TOOL = ROOT / "infra" / "backup" / "backup_tool.py"
+PRODUCTION_ENVIRONMENT = ROOT / ".env.production.example"
+
+
+def _load(path: Path, name: str) -> dict[str, Any]:
+    return runpy.run_path(str(path), run_name=name)
+
+
+def _client_error(status: int, operation: str) -> ClientError:
+    return ClientError(
+        {"Error": {"Code": "AccessDenied"}, "ResponseMetadata": {"HTTPStatusCode": status}},
+        operation,
+    )
+
+
+class _SmokeClient:
+    def __init__(self, *, anonymous: bool = False) -> None:
+        self.anonymous = anonymous
+        self.objects: dict[str, bytes] = {}
+
+    def head_bucket(self, **_: object) -> dict[str, object]:
+        return {}
+
+    def list_objects_v2(self, **_: object) -> dict[str, object]:
+        if self.anonymous:
+            raise _client_error(403, "ListObjectsV2")
+        return {"KeyCount": len(self.objects)}
+
+    def put_object(self, *, Key: str, Body: bytes, **_: object) -> dict[str, object]:  # noqa: N803
+        self.objects[Key] = Body
+        return {}
+
+    def get_object(self, *, Key: str, **_: object) -> dict[str, object]:  # noqa: N803
+        if self.anonymous:
+            raise _client_error(403, "GetObject")
+        if Key not in self.objects:
+            raise _client_error(404, "GetObject")
+        return {"Body": io.BytesIO(self.objects[Key])}
+
+    def delete_object(self, *, Key: str, **_: object) -> dict[str, object]:  # noqa: N803
+        self.objects.pop(Key, None)
+        return {}
+
+    def head_object(self, *, Key: str, **_: object) -> dict[str, object]:  # noqa: N803
+        if Key not in self.objects:
+            raise _client_error(404, "HeadObject")
+        return {}
+
+
+def test_installer_writes_only_owner_protected_secrets_and_nonsecret_config(
+    tmp_path: Path,
+) -> None:
+    functions = _load(INSTALLER, "infra2b_installer_test")
+    secret_root = tmp_path / "secrets"
+    config_root = tmp_path / "config"
+    secret_root.mkdir(mode=0o700)
+    config_root.mkdir(mode=0o750)
+    config_path = config_root / "backup.env"
+    uid = os.geteuid()
+    gid = os.getegid()
+
+    functions["_install_activation"](
+        secret_root=secret_root,
+        config_path=config_path,
+        access_key=b"tenant:key-id",
+        secret_key=b"provider-secret",
+        repository_password=b"r" * 40,
+        bucket="private-backup-bucket",
+        root_uid=uid,
+        root_gid=gid,
+        operator_gid=gid,
+    )
+
+    for name in functions["SECRET_FILES"].values():
+        assert (secret_root / name).stat().st_mode & 0o777 == 0o600
+    assert config_path.stat().st_mode & 0o777 == 0o640
+    rendered = config_path.read_text(encoding="utf-8")
+    assert "s3:https://s3.cloud.ru/private-backup-bucket/restic" in rendered
+    assert "SMC_BACKUP_S3_REGION=ru-central-1" in rendered
+    assert "tenant:key-id" not in rendered
+    assert "provider-secret" not in rendered
+    assert (
+        "SMC_HOST_BACKUP_SOURCE_S3_ACCESS_KEY_FILE=/etc/omaverstas/secrets/s3_access_key"
+        in rendered
+    )
+
+    with pytest.raises(FileExistsError, match="rotation"):
+        functions["_install_activation"](
+            secret_root=secret_root,
+            config_path=config_path,
+            access_key=b"different:key",
+            secret_key=b"different-secret",
+            repository_password=b"x" * 40,
+            bucket="private-backup-bucket",
+            root_uid=uid,
+            root_gid=gid,
+            operator_gid=gid,
+        )
+
+
+def test_cloud_destination_smoke_is_private_integral_and_cleans_up() -> None:
+    functions = _load(DESTINATION, "infra2b_destination_test")
+    authenticated = _SmokeClient()
+    anonymous = _SmokeClient(anonymous=True)
+
+    result = functions["smoke"](authenticated, anonymous, "private-backup-bucket")
+
+    assert result["status"] == "verified"
+    assert result["bucket_private"] is True
+    assert result["list_write_read_delete"] is True
+    assert result["temporary_object_deleted"] is True
+    assert authenticated.objects == {}
+
+
+def test_snapshot_identity_is_reported_and_ambiguous_identity_fails() -> None:
+    functions = _load(BACKUP_TOOL, "backup_tool_test")
+    environment: dict[str, str] = {}
+    globals_ = functions["_snapshot_for_backup_id"].__globals__
+    globals_["_restic_snapshots"] = lambda _: [
+        {"id": "a" * 64, "tags": ["p7.13", "backup-id=test"]}
+    ]
+    assert functions["_snapshot_for_backup_id"](environment, "test")["id"] == "a" * 64
+
+    globals_["_restic_snapshots"] = lambda _: [
+        {"id": "a" * 64, "tags": ["backup-id=test"]},
+        {"id": "b" * 64, "tags": ["backup-id=test"]},
+    ]
+    with pytest.raises(functions["BackupError"], match="ambiguous"):
+        functions["_snapshot_for_backup_id"](environment, "test")
+
+
+def test_import_snapshot_is_idempotent_copy_plus_full_repository_check(tmp_path: Path) -> None:
+    functions = _load(BACKUP_TOOL, "backup_tool_import_test")
+    source_repository = tmp_path / "repository"
+    source_repository.mkdir()
+    source_password = tmp_path / "password"
+    source_password.write_text("source-password", encoding="utf-8")
+    source_password.chmod(0o600)
+    snapshot = {
+        "id": "1" * 64,
+        "tree": "2" * 64,
+        "time": "2026-10-04T18:10:38Z",
+        "hostname": "omaverstas-production",
+        "paths": ["/work/backup"],
+    }
+    commands: list[list[str]] = []
+    globals_ = functions["import_snapshot"].__globals__
+
+    def fake_run(command: list[str], *, env: dict[str, str] | None = None) -> str:
+        commands.append(command)
+        if command[1] == "snapshots":
+            return json.dumps([snapshot])
+        return ""
+
+    globals_["_run"] = fake_run
+    globals_["_restic_env"] = lambda: {"RESTIC_REPOSITORY": "destination"}
+    globals_["_restic_init"] = lambda _: None
+    globals_["_restic_snapshots"] = lambda _: [{**snapshot, "id": "3" * 64}]
+
+    result = functions["import_snapshot"](source_repository, source_password, snapshot["id"])
+
+    assert result["status"] == "imported-verified"
+    assert result["source_snapshot_id"] == "1" * 64
+    assert result["snapshot_id"] == "3" * 64
+    assert any(command[1] == "copy" for command in commands)
+    assert ["restic", "check", "--read-data"] in commands
+
+
+def test_retention_check_is_nondestructive_dry_run() -> None:
+    functions = _load(BACKUP_TOOL, "backup_tool_retention_test")
+    calls: list[list[str]] = []
+    globals_ = functions["retention_check"].__globals__
+    globals_["_restic_env"] = lambda: {}
+    globals_["_run"] = lambda command, **_: calls.append(command) or ""
+
+    result = functions["retention_check"]()
+
+    assert result == {"status": "verified", "destructive_changes": False}
+    assert "--dry-run" in calls[0]
+    assert "--prune" not in calls[0]
+
+
+def test_production_template_selects_independent_cloud_ru_backup_and_keeps_feature_off() -> None:
+    values = {
+        name: value
+        for line in PRODUCTION_ENVIRONMENT.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#")
+        for name, value in [line.split("=", 1)]
+    }
+    assert values["SMC_BACKUP_REPOSITORY"] == (
+        "s3:https://s3.cloud.ru/<private-cloud-ru-backup-bucket>/restic"
+    )
+    assert values["SMC_BACKUP_S3_REGION"] == "ru-central-1"
+    assert values["SMC_HOST_BACKUP_SOURCE_S3_ACCESS_KEY_FILE"].endswith("/s3_access_key")
+    assert values["SMC_HOST_BACKUP_SOURCE_S3_SECRET_KEY_FILE"].endswith("/s3_secret_key")
+    assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "false"
+    assert "Tenant ID" not in json.dumps(values)

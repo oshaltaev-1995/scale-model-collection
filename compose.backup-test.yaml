@@ -30,6 +30,7 @@ x-postgres: &postgres
 x-app-environment: &app-environment
   UV_OFFLINE: "1"
   SMC_ENVIRONMENT: test
+  SMC_MESSAGING_EXCHANGE_ENABLED: "false"
   SMC_PUBLIC_APP_URL: http://127.0.0.1:18113
   SMC_PUBLIC_APP_LOCALE_PATH_EN: /en
   SMC_PUBLIC_APP_LOCALE_PATH_RU: /ru
@@ -143,9 +144,9 @@ services:
       SMC_S3_BUCKET: p713-source
       SMC_S3_ACCESS_KEY_FILE: /run/secrets/source_access_key
       SMC_S3_SECRET_KEY_FILE: /run/secrets/source_secret_key
-      SMC_BACKUP_REPOSITORY: s3:http://backup-storage:3900/p713-backup/restic
+      SMC_BACKUP_REPOSITORY: ${P713_BACKUP_REPOSITORY:-s3:http://backup-storage:3900/p713-backup/restic}
       SMC_BACKUP_PASSWORD_FILE: /run/secrets/backup_password
-      SMC_BACKUP_S3_REGION: garage
+      SMC_BACKUP_S3_REGION: ${P713_BACKUP_S3_REGION:-garage}
       SMC_BACKUP_S3_ACCESS_KEY_FILE: /run/secrets/backup_access_key
       SMC_BACKUP_S3_SECRET_KEY_FILE: /run/secrets/backup_secret_key
       SMC_BACKUP_WORK_ROOT: /work
@@ -162,7 +163,7 @@ services:
       SMC_RESTORE_S3_BUCKET: p713-restore
       SMC_RESTORE_S3_ACCESS_KEY_FILE: /run/secrets/restore_access_key
       SMC_RESTORE_S3_SECRET_KEY_FILE: /run/secrets/restore_secret_key
-      SMC_EXPECTED_ALEMBIC_REVISION: *current-alembic-revision
+      SMC_EXPECTED_ALEMBIC_REVISION: ${P713_EXPECTED_ALEMBIC_REVISION:-20261006_0046}
     secrets:
       - db_password
       - source_access_key
@@ -199,6 +200,17 @@ services:
     depends_on:
       restore-db: {condition: service_healthy}
       restore-storage: {condition: service_healthy}
+    networks: [backup-test]
+
+  migrate-restore:
+    profiles: [restore]
+    image: scale-model-collection-backend:backup-test
+    environment:
+      SMC_ENVIRONMENT: test
+      SMC_DATABASE_URL: postgresql+psycopg://smc_migration:p713-test-password@restore-db:5432/smc_p713_restore_test
+    command: ["uv", "run", "--no-sync", "alembic", "upgrade", "head"]
+    depends_on:
+      restore-db: {condition: service_healthy}
     networks: [backup-test]
 
   restore-worker:

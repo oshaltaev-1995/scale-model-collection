@@ -370,7 +370,9 @@ def main() -> int:
                 environment=environment,
                 capture=False,
             )
-        except DrillError, subprocess.SubprocessError:
+        except DrillError:
+            pass
+        except subprocess.SubprocessError:
             pass
         shutil.rmtree(work_root, ignore_errors=True)
 

@@ -258,9 +258,12 @@ and drift check, Python dependency audit, production Compose topology preflight,
 secret hygiene and `git diff --check`. The quality run exposed and fixed repository-only test
 harness defects: the automation image now explicitly opts into dev/check dependencies while the
 default production image remains runtime-only, and the P7.6/P7.13 isolated smoke contracts now
-expect the current Alembic head. Hermetic tests also clear the activation flag and mount their
-root-level read-only contract fixtures; Docker-CLI-dependent preflight remains executed on the
-host, not through a Docker socket mounted into the test container.
+expect the current Alembic head. The P7.18 two-release rehearsal now also performs the documented
+candidate migration before code cutover and records the measured schema transition, so rollback is
+proved against the forward schema rather than an obsolete pre-migration database. Hermetic tests
+also clear the activation flag and mount their root-level read-only contract fixtures;
+Docker-CLI-dependent preflight remains executed on the host, not through a Docker socket mounted
+into the test container.
 
 ## 10. Explicit boundaries
 

@@ -214,6 +214,26 @@ def wait_worker_available(env: dict[str, str]) -> None:
     raise AssertionError(f"worker did not become available: {logs.stdout[-2000:]}")
 
 
+def schema_revision(env: dict[str, str]) -> str:
+    """Read the isolated database revision through the selected release image."""
+
+    result = compose(
+        "run",
+        "--rm",
+        "--no-deps",
+        "backend",
+        "uv",
+        "run",
+        "alembic",
+        "current",
+        env=env,
+    )
+    lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if not lines:
+        raise AssertionError("isolated database did not report an Alembic revision")
+    return lines[-1].split()[0]
+
+
 def main() -> None:
     started = time.monotonic()
     candidate = command(["git", "rev-parse", "HEAD"]).stdout.strip()
@@ -349,6 +369,23 @@ def main() -> None:
             assert http_status(f"{base}/health/ready") == 200
             evidence["candidate_startup_failure"] = "blocked_previous_release_retained"
 
+            schema_before = schema_revision(base_env)
+            compose("stop", "worker", env=base_env)
+            compose(
+                "run",
+                "--rm",
+                "--no-deps",
+                "backend",
+                "uv",
+                "run",
+                "alembic",
+                "upgrade",
+                "head",
+                env=candidate_env,
+            )
+            schema_after = schema_revision(candidate_env)
+            evidence["candidate_migration"] = f"pass_{schema_before}_to_{schema_after}"
+
             deploy_started = time.monotonic()
             compose(
                 "up",
@@ -419,8 +456,8 @@ def main() -> None:
                         "previous_release": previous,
                         "backend_image": f"offline.invalid/backend@{candidate_id}",
                         "edge_image": f"offline.invalid/edge@sha256:{'3' * 64}",
-                        "schema_before": "20261005_0043",
-                        "schema_after": "20261005_0043",
+                        "schema_before": schema_before,
+                        "schema_after": schema_after,
                         "backup_reference": "offline-p7.13-simulation",
                         "migration_risk": "REVERSIBLE",
                         "readiness": "pass",

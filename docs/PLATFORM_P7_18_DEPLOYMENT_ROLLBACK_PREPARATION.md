@@ -367,10 +367,12 @@ P7.15 remains narrow account/moderation/email-intent recovery, not a host-deploy
 Mailpit, API, worker, edge, TLS, and volume resources. It exports two different commits without
 changing the authoritative checkout, builds and labels two backend images, starts the previous
 release with persistent synthetic data, attempts a controlled candidate startup failure, deploys
-the candidate, injects functional-smoke and worker failures, restores the previous release, and
-requires readiness/heartbeat/authenticated data reads after rollback. It also rejects an invalid
-edge candidate and writes a protected sanitized record. All resources are removed by exact project
-name; manual development data is not a target.
+the candidate after draining the previous worker and migrating the isolated database with the
+candidate image, injects functional-smoke and worker failures, restores the previous release
+without a schema downgrade, and requires readiness/heartbeat/authenticated data reads after
+rollback. It also rejects an invalid edge candidate and writes a protected sanitized record with
+the measured schema transition. All resources are removed by exact project name; manual
+development data is not a target.
 
 P7.14's isolated drill supplies clean first deployment, actual `0040 -> 0041` migration,
 transactional migration failure, readiness/edge/worker failures, and recovery. P7.13 supplies the

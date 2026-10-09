@@ -79,8 +79,11 @@ The existing `infra/backup/backup_tool.py` initializes restic repository version
 now reports the exact snapshot ID after every backup, supports a bounded `import-snapshot` operation,
 and exposes a nondestructive retention dry-run. Import reads a selected, already verified local
 restic snapshot and copies it through restic into the new repository, re-encrypted by the Cloud.ru
-repository key. It does not upload a restic repository directory as opaque files and does not alter
-the source checkpoint.
+repository key. Because restic creates repository lock files even for snapshot discovery, the
+read-only checkpoint repository is first copied to disposable local work storage. Restic locks only
+that writable staging copy; the source checkpoint remains mounted read-only and is never altered.
+The staging copy is removed after import. The operation does not upload a restic repository
+directory as opaque files.
 
 Intentional corruption is proved only against a unique temporary
 `restic/infra2b-corruption-*` repository. One temporary pack is changed, `restic check --read-data`

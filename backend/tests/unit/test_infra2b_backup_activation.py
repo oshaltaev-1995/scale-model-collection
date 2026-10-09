@@ -174,10 +174,13 @@ def test_snapshot_identity_is_reported_and_ambiguous_identity_fails() -> None:
         functions["_snapshot_for_backup_id"](environment, "test")
 
 
-def test_import_snapshot_is_idempotent_copy_plus_full_repository_check(tmp_path: Path) -> None:
+def test_import_snapshot_is_idempotent_copy_plus_full_repository_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     functions = _load(BACKUP_TOOL, "backup_tool_import_test")
     source_repository = tmp_path / "repository"
     source_repository.mkdir()
+    (source_repository / "config").write_text("encrypted repository", encoding="utf-8")
     source_password = tmp_path / "password"
     source_password.write_text("source-password", encoding="utf-8")
     source_password.chmod(0o600)
@@ -201,13 +204,18 @@ def test_import_snapshot_is_idempotent_copy_plus_full_repository_check(tmp_path:
     globals_["_restic_env"] = lambda: {"RESTIC_REPOSITORY": "destination"}
     globals_["_restic_init"] = lambda _: None
     globals_["_restic_snapshots"] = lambda _: [{**snapshot, "id": "3" * 64}]
+    work_root = tmp_path / "work"
+    monkeypatch.setenv("SMC_BACKUP_WORK_ROOT", str(work_root))
 
     result = functions["import_snapshot"](source_repository, source_password, snapshot["id"])
 
     assert result["status"] == "imported-verified"
     assert result["source_snapshot_id"] == "1" * 64
     assert result["snapshot_id"] == "3" * 64
-    assert any(command[1] == "copy" for command in commands)
+    copy_command = next(command for command in commands if command[1] == "copy")
+    staged_repository = Path(copy_command[copy_command.index("--from-repo") + 1])
+    assert staged_repository != source_repository
+    assert not staged_repository.exists()
     assert ["restic", "check", "--read-data"] in commands
 
 

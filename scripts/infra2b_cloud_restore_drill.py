@@ -276,6 +276,7 @@ def main() -> int:
                     "--snapshot",
                     arguments.source_snapshot,
                     environment=environment,
+                    surfaced_error_prefix="backup operation failed:",
                 )
             )
             _progress("snapshot-import", "verified")

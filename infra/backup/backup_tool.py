@@ -644,41 +644,61 @@ def import_snapshot(
                 raise BackupError(f"{label} permissions are too broad")
         elif not stat.S_ISDIR(metadata.st_mode):
             raise BackupError(f"{label} is not a directory")
-    source_output = _run(
-        [
-            "restic",
-            "snapshots",
-            "--repo",
-            str(source_repository),
-            "--password-file",
-            str(source_password_file),
-            "--json",
-            snapshot,
-        ]
-    )
-    source_value = json.loads(source_output)
-    if (
-        not isinstance(source_value, list)
-        or len(source_value) != 1
-        or not isinstance(source_value[0], dict)
-    ):
-        raise BackupError("source snapshot identity is ambiguous")
-    source = dict(source_value[0])
-    environment = _restic_env()
-    _restic_init(environment)
-    _run(
-        [
-            "restic",
-            "copy",
-            "--from-repo",
-            str(source_repository),
-            "--from-password-file",
-            str(source_password_file),
-            snapshot,
-        ],
-        env=environment,
-    )
-    _run(["restic", "check", "--read-data"], env=environment)
+    work_root = Path(_required("SMC_BACKUP_WORK_ROOT"))
+    work_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="import-source-", dir=work_root) as temporary:
+        writable_source = Path(temporary) / "repository"
+        try:
+            shutil.copytree(source_repository, writable_source)
+        except OSError as exc:
+            raise BackupError("read-only source repository staging failed") from exc
+        try:
+            source_output = _run(
+                [
+                    "restic",
+                    "snapshots",
+                    "--repo",
+                    str(writable_source),
+                    "--password-file",
+                    str(source_password_file),
+                    "--json",
+                    snapshot,
+                ]
+            )
+        except BackupError as exc:
+            raise BackupError("source snapshot validation failed") from exc
+        source_value = json.loads(source_output)
+        if (
+            not isinstance(source_value, list)
+            or len(source_value) != 1
+            or not isinstance(source_value[0], dict)
+        ):
+            raise BackupError("source snapshot identity is ambiguous")
+        source = dict(source_value[0])
+        environment = _restic_env()
+        try:
+            _restic_init(environment)
+        except BackupError as exc:
+            raise BackupError("destination repository initialization failed") from exc
+        try:
+            _run(
+                [
+                    "restic",
+                    "copy",
+                    "--from-repo",
+                    str(writable_source),
+                    "--from-password-file",
+                    str(source_password_file),
+                    snapshot,
+                ],
+                env=environment,
+            )
+        except BackupError as exc:
+            raise BackupError("snapshot copy to destination failed") from exc
+    try:
+        _run(["restic", "check", "--read-data"], env=environment)
+    except BackupError as exc:
+        raise BackupError("destination repository read-data check failed") from exc
     identity = (source.get("tree"), source.get("time"), source.get("hostname"), source.get("paths"))
     matches = [
         item

@@ -1,0 +1,225 @@
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { firstValueFrom, finalize, forkJoin } from 'rxjs';
+
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import { CollectionService, CollectionSummary } from '../core/collection.service';
+import {
+  CommunityPost,
+  CommunityPostLinkInput,
+  CommunityService,
+  PostAudience,
+} from '../core/community.service';
+import { PublicProfileService } from '../core/public-profile.service';
+import { CommunityPostCard } from './community-post-card';
+
+@Component({
+  imports: [CommunityPostCard, FormsModule, RouterLink],
+  selector: 'app-community-page',
+  styleUrl: './community-page.scss',
+  templateUrl: './community-page.html',
+})
+export class CommunityPage implements OnInit {
+  private readonly community = inject(CommunityService);
+  private readonly profiles = inject(PublicProfileService);
+  private readonly catalogue = inject(CatalogueService);
+  private readonly collections = inject(CollectionService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly posts = signal<CommunityPost[]>([]);
+  protected readonly nextCursor = signal<string | null>(null);
+  protected readonly profileHandle = signal('');
+  protected readonly profileMissing = signal(false);
+  protected readonly loading = signal(true);
+  protected readonly loadingMore = signal(false);
+  protected readonly publishing = signal(false);
+  protected readonly error = signal('');
+  protected readonly composeError = signal('');
+  protected readonly notice = signal('');
+  protected readonly catalogueResults = signal<CatalogueItemReference[]>([]);
+  protected readonly publicCollections = signal<CollectionSummary[]>([]);
+  protected readonly linkedObjects = signal<CommunityPostLinkInput[]>([]);
+  protected readonly linkedLabels = signal<Record<string, string>>({});
+  protected body = '';
+  protected audience: PostAudience = 'public';
+  protected catalogueQuery = '';
+  protected selectedCollectionId = '';
+  protected selectedFiles: File[] = [];
+
+  ngOnInit(): void {
+    forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
+      .subscribe({
+        next: ({ profile, collections }) => {
+          this.profileHandle.set(profile.handle);
+          this.publicCollections.set(
+            collections.filter((row) => row.visibility === 'public' && !row.archived_at),
+          );
+          this.loadPosts(null, false);
+        },
+        error: (reason) => {
+          if (this.profiles.isNotFound(reason)) this.profileMissing.set(true);
+          else this.error.set(this.community.errorMessage(reason));
+        },
+      });
+  }
+
+  protected searchCatalogue(): void {
+    const query = this.catalogueQuery.trim();
+    if (!query) {
+      this.catalogueResults.set([]);
+      return;
+    }
+    this.catalogue
+      .listItems({ q: query, pageSize: 6 })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (page) => this.catalogueResults.set(page.items),
+        error: (reason) => this.composeError.set(this.catalogue.errorMessage(reason)),
+      });
+  }
+
+  protected linkCatalogue(item: CatalogueItemReference): void {
+    this.addLink(
+      { kind: 'catalogue_item', target_id: item.id, role: 'subject' },
+      `${item.manufacturer.name} · ${item.name}`,
+    );
+    this.catalogueResults.set([]);
+    this.catalogueQuery = '';
+  }
+
+  protected linkCollection(): void {
+    const row = this.publicCollections().find((item) => item.id === this.selectedCollectionId);
+    if (!row) return;
+    this.addLink({ kind: 'collection', target_id: row.id, role: 'reference' }, row.name);
+    this.selectedCollectionId = '';
+  }
+
+  protected removeLink(link: CommunityPostLinkInput): void {
+    this.linkedObjects.update((rows) =>
+      rows.filter((row) => !(row.kind === link.kind && row.target_id === link.target_id)),
+    );
+  }
+
+  protected selectFiles(event: Event): void {
+    const files = Array.from((event.target as HTMLInputElement).files ?? []).slice(0, 4);
+    this.selectedFiles = files;
+    this.composeError.set('');
+  }
+
+  protected async publish(): Promise<void> {
+    const body = this.body.trim();
+    if (!body || this.publishing()) return;
+    this.publishing.set(true);
+    this.composeError.set('');
+    this.notice.set('');
+    try {
+      const post = await firstValueFrom(
+        this.community.create({
+          body,
+          audience: this.audience,
+          links: this.linkedObjects(),
+        }),
+      );
+      let uploadFailed = false;
+      for (const file of this.selectedFiles) {
+        try {
+          const mediaType = this.uploadMediaType(file);
+          const intent = await firstValueFrom(
+            this.community.createMediaIntent(post.id, file.name, mediaType),
+          );
+          const form = new FormData();
+          for (const [key, value] of Object.entries(intent.upload.fields)) form.append(key, value);
+          form.append('file', file, file.name);
+          const result = await fetch(intent.upload.url, {
+            method: 'POST',
+            body: form,
+            credentials: 'omit',
+          });
+          if (!result.ok) throw new Error('POST_MEDIA_DIRECT_UPLOAD_FAILED');
+          await firstValueFrom(this.community.finalizeMedia(intent.media_id));
+        } catch {
+          uploadFailed = true;
+        }
+      }
+      this.body = '';
+      this.audience = 'public';
+      this.selectedFiles = [];
+      this.linkedObjects.set([]);
+      this.linkedLabels.set({});
+      this.notice.set(
+        uploadFailed
+          ? $localize`:@@communityPublishedMediaWarning:Post published. One or more images could not be attached.`
+          : $localize`:@@communityPublished:Your post was shared.`,
+      );
+      this.loadPosts(null, false);
+    } catch (reason) {
+      this.composeError.set(this.community.errorMessage(reason));
+    } finally {
+      this.publishing.set(false);
+    }
+  }
+
+  protected loadMore(): void {
+    const cursor = this.nextCursor();
+    if (!cursor || this.loadingMore()) return;
+    this.loadingMore.set(true);
+    this.loadPosts(cursor, true);
+  }
+
+  protected labelFor(link: CommunityPostLinkInput): string {
+    return this.linkedLabels()[`${link.kind}:${link.target_id}`] ?? link.kind;
+  }
+
+  private addLink(link: CommunityPostLinkInput, label: string): void {
+    const exists = this.linkedObjects().some(
+      (row) => row.kind === link.kind && row.target_id === link.target_id,
+    );
+    if (exists) return;
+    this.linkedObjects.update((rows) => [...rows, link]);
+    this.linkedLabels.update((labels) => ({
+      ...labels,
+      [`${link.kind}:${link.target_id}`]: label,
+    }));
+  }
+
+  private loadPosts(cursor: string | null, append: boolean): void {
+    const handle = this.profileHandle();
+    if (!handle) return;
+    this.community
+      .listAuthor(handle, cursor)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.loading.set(false);
+          this.loadingMore.set(false);
+        }),
+      )
+      .subscribe({
+        next: (page) => {
+          this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.nextCursor.set(page.next_cursor);
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  private uploadMediaType(file: File): string {
+    if (file.type) return file.type;
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    const fallback: Record<string, string> = {
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+      heic: 'image/heic',
+      heif: 'image/heif',
+    };
+    return fallback[extension ?? ''] ?? 'application/octet-stream';
+  }
+}

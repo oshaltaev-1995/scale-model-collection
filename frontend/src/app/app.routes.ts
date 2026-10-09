@@ -60,6 +60,14 @@ export const messagingExchangeGuard: CanActivateFn = () => {
     .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
 };
 
+export const communityNetworkGuard: CanActivateFn = () => {
+  const capabilities = inject(RuntimeCapabilityService);
+  const router = inject(Router);
+  return capabilities
+    .loadCommunity()
+    .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
+};
+
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
@@ -100,6 +108,18 @@ export const routes: Routes = [
     path: 'privacy',
     canActivate: [authenticatedGuard],
     loadComponent: () => import('./privacy/privacy-page').then((module) => module.PrivacyPage),
+  },
+  {
+    path: 'community',
+    canActivate: [authenticatedGuard, communityNetworkGuard],
+    loadComponent: () =>
+      import('./community/community-page').then((module) => module.CommunityPage),
+  },
+  {
+    path: 'community/posts/:postId',
+    canActivate: [communityNetworkGuard],
+    loadComponent: () =>
+      import('./community/community-detail-page').then((module) => module.CommunityDetailPage),
   },
   {
     path: 'feed',

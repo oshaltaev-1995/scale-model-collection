@@ -2139,6 +2139,62 @@
       <trans-unit id="moderationMessageContextEvidence" datatype="html"><source>Message context evidence</source><target state="final">Контекст сообщения</target></trans-unit>
       <trans-unit id="moderationExchangeContextAvailable" datatype="html"><source>The reported message had available Exchange context.</source><target state="final">В сообщении был доступный контекст обмена.</target></trans-unit>
       <trans-unit id="moderationExchangeContextUnavailable" datatype="html"><source>The reported message had unavailable Exchange context.</source><target state="final">В сообщении был недоступный контекст обмена.</target></trans-unit>
+      <trans-unit id="navCommunityPosts" datatype="html"><source>Community posts</source><target state="final">Публикации сообщества</target></trans-unit>
+      <trans-unit id="communityPublishedMediaWarning" datatype="html"><source>Post published. One or more images could not be attached.</source><target state="final">Публикация размещена. Не все изображения удалось прикрепить.</target></trans-unit>
+      <trans-unit id="communityPublished" datatype="html"><source>Your post was shared.</source><target state="final">Ваша публикация размещена.</target></trans-unit>
+      <trans-unit id="communityEyebrow" datatype="html"><source>Collector notes and stories</source><target state="final">Заметки и истории коллекционеров</target></trans-unit>
+      <trans-unit id="communityHeading" datatype="html"><source>Community</source><target state="final">Сообщество</target></trans-unit>
+      <trans-unit id="communityIntroduction" datatype="html"><source> Share the objects, references and details that make a collection meaningful. </source><target state="final"> Делитесь экземплярами, источниками и деталями, которые придают коллекции смысл. </target></trans-unit>
+      <trans-unit id="communityProfileHeading" datatype="html"><source>A public profile is needed</source><target state="final">Нужен публичный профиль</target></trans-unit>
+      <trans-unit id="communityProfileBody" datatype="html"><source> Create your collector identity before sharing with the community. </source><target state="final"> Создайте профиль коллекционера, прежде чем публиковать материалы в сообществе. </target></trans-unit>
+      <trans-unit id="communityOpenProfile" datatype="html"><source>Open profile</source><target state="final">Открыть профиль</target></trans-unit>
+      <trans-unit id="communityComposerPlaceholder" datatype="html"><source>Share an observation, a story, or a collecting detail…</source><target state="final">Поделитесь наблюдением, историей или деталью коллекции…</target></trans-unit>
+      <trans-unit id="communitySelectedLinks" datatype="html"><source>Selected linked objects</source><target state="final">Выбранные связанные объекты</target></trans-unit>
+      <trans-unit id="communityComposerEyebrow" datatype="html"><source>New post</source><target state="final">Новая публикация</target></trans-unit>
+      <trans-unit id="communityComposerHeading" datatype="html"><source> Share with the community… </source><target state="final"> Поделиться с сообществом… </target></trans-unit>
+      <trans-unit id="communityAudienceLabel" datatype="html"><source>Audience</source><target state="final">Аудитория</target></trans-unit>
+      <trans-unit id="communityAudiencePublic" datatype="html"><source>Public</source><target state="final">Для всех</target></trans-unit>
+      <trans-unit id="communityAudienceFollowers" datatype="html"><source>Followers</source><target state="final">Подписчики</target></trans-unit>
+      <trans-unit id="communityPostBodyLabel" datatype="html"><source>Post text</source><target state="final">Текст публикации</target></trans-unit>
+      <trans-unit id="communityAddCollectible" datatype="html"><source>Link a collectible</source><target state="final">Связать с объектом коллекции</target></trans-unit>
+      <trans-unit id="communitySearchCatalogue" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
+      <trans-unit id="communityAddImages" datatype="html"><source>Add images</source><target state="final">Добавить изображения</target></trans-unit>
+      <trans-unit id="communityYourPosts" datatype="html"><source>Your posts</source><target state="final">Ваши публикации</target></trans-unit>
+      <trans-unit id="communityChooseCollection" datatype="html"><source>Public collection</source><target state="final">Публичная коллекция</target></trans-unit>
+      <trans-unit id="communityChooseCollectionPrompt" datatype="html"><source> Choose a collection </source><target state="final"> Выберите коллекцию </target></trans-unit>
+      <trans-unit id="communityLinkAction" datatype="html"><source> Link </source><target state="final"> Связать </target></trans-unit>
+      <trans-unit id="communityRemoveLink" datatype="html"><source>Remove linked object</source><target state="final">Убрать связанный объект</target></trans-unit>
+      <trans-unit id="communityPublishing" datatype="html"><source>Publishing…</source><target state="final">Публикуем…</target></trans-unit>
+      <trans-unit id="communityPublish" datatype="html"><source>Publish</source><target state="final">Опубликовать</target></trans-unit>
+      <trans-unit id="communityLoading" datatype="html"><source>Loading posts…</source><target state="final">Загружаем публикации…</target></trans-unit>
+      <trans-unit id="communityEmpty" datatype="html"><source>You have not shared a community post yet.</source><target state="final">Вы ещё ничего не публиковали в сообществе.</target></trans-unit>
+      <trans-unit id="communityLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загружаем…</target></trans-unit>
+      <trans-unit id="communityLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
+      <trans-unit id="communityProfileRequired" datatype="html"><source>Create and activate your public profile before sharing with the community.</source><target state="final">Создайте и активируйте публичный профиль, прежде чем публиковать материалы в сообществе.</target></trans-unit>
+      <trans-unit id="communityPostPostingRestricted" datatype="html"><source>Community posting is temporarily unavailable for this account.</source><target state="final">Публикации в сообществе временно недоступны для этого аккаунта.</target></trans-unit>
+      <trans-unit id="communityPostRateLimited" datatype="html"><source>You are sharing too quickly. Wait a moment and try again.</source><target state="final">Вы публикуете слишком часто. Немного подождите и повторите попытку.</target></trans-unit>
+      <trans-unit id="communityLinkUnavailable" datatype="html"><source>The linked collectible is no longer available to publish.</source><target state="final">Связанный объект коллекции больше нельзя опубликовать.</target></trans-unit>
+      <trans-unit id="communityPostStale" datatype="html"><source>This post changed in another session. Reload it and try again.</source><target state="final">Публикация изменилась в другой сессии. Обновите страницу и повторите попытку.</target></trans-unit>
+      <trans-unit id="communityImageLimit" datatype="html"><source>You can attach up to four images to a post.</source><target state="final">К публикации можно прикрепить не более четырёх изображений.</target></trans-unit>
+      <trans-unit id="communityImageTooLarge" datatype="html"><source>One of the selected images is too large.</source><target state="final">Одно из выбранных изображений слишком большое.</target></trans-unit>
+      <trans-unit id="communityPostUnavailable" datatype="html"><source>This post is unavailable.</source><target state="final">Эта публикация недоступна.</target></trans-unit>
+      <trans-unit id="communityInvalid" datatype="html"><source>Check the post and try again.</source><target state="final">Проверьте публикацию и повторите попытку.</target></trans-unit>
+      <trans-unit id="communityUnavailable" datatype="html"><source>Community could not be loaded. Try again.</source><target state="final">Не удалось загрузить сообщество. Повторите попытку.</target></trans-unit>
+      <trans-unit id="communityDeletedCollector" datatype="html"><source>Deleted collector</source><target state="final">Удалённый коллекционер</target></trans-unit>
+      <trans-unit id="communityImageProcessing" datatype="html"><source>Image processing</source><target state="final">Изображение обрабатывается</target></trans-unit>
+      <trans-unit id="communityImageFailed" datatype="html"><source>Image unavailable</source><target state="final">Изображение недоступно</target></trans-unit>
+      <trans-unit id="communityLinkedObjects" datatype="html"><source>Linked collectibles</source><target state="final">Связанные объекты коллекции</target></trans-unit>
+      <trans-unit id="communityOpenPost" datatype="html"><source>Open post</source><target state="final">Открыть публикацию</target></trans-unit>
+      <trans-unit id="communityEdited" datatype="html"><source>Edited</source><target state="final">Изменено</target></trans-unit>
+      <trans-unit id="communityCatalogueObject" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
+      <trans-unit id="communityCollectionItemObject" datatype="html"><source>Collection item</source><target state="final">Экземпляр коллекции</target></trans-unit>
+      <trans-unit id="communityCollectionObject" datatype="html"><source>Collection</source><target state="final">Коллекция</target></trans-unit>
+      <trans-unit id="communityObjectUnavailable" datatype="html"><source> Linked collectible unavailable </source><target state="final"> Связанный объект коллекции недоступен </target></trans-unit>
+      <trans-unit id="communityBack" datatype="html"><source>← Community</source><target state="final">← Сообщество</target></trans-unit>
+      <trans-unit id="communityPostLoading" datatype="html"><source>Loading post…</source><target state="final">Загружаем публикацию…</target></trans-unit>
+      <trans-unit id="communityDeleting" datatype="html"><source>Deleting…</source><target state="final">Удаляем…</target></trans-unit>
+      <trans-unit id="communityDeletePost" datatype="html"><source>Delete post</source><target state="final">Удалить публикацию</target></trans-unit>
+      <trans-unit id="communityDeleteConfirm" datatype="html"><source>Delete this post? Its text and images will be removed.</source><target state="final">Удалить эту публикацию? Текст и изображения будут удалены.</target></trans-unit>
       <trans-unit id="accountDataExport" datatype="html"><source>Account data ZIP</source><target state="final">ZIP-архив данных аккаунта</target></trans-unit>
       <trans-unit id="accountDataExportHelp" datatype="html"><source> Private messages, your outgoing blocks and reports you submitted. Collection backup data remains separate. </source><target state="final"> Личные сообщения, установленные вами блокировки и отправленные жалобы. Резервная копия коллекции создаётся отдельно. </target></trans-unit>
       <trans-unit id="downloadAccountData" datatype="html"><source>Download account data</source><target state="final">Скачать данные аккаунта</target></trans-unit>

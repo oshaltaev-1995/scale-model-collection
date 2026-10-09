@@ -1,0 +1,203 @@
+<section class="community-page">
+  <header class="community-heading">
+    <p class="ui-eyebrow" i18n="@@communityEyebrow">Collector notes and stories</p>
+    <h1 i18n="@@communityHeading">Community</h1>
+    <p i18n="@@communityIntroduction">
+      Share the objects, references and details that make a collection meaningful.
+    </p>
+  </header>
+
+  @if (profileMissing()) {
+    <section class="state-card ui-surface">
+      <h2 i18n="@@communityProfileHeading">A public profile is needed</h2>
+      <p i18n="@@communityProfileBody">
+        Create your collector identity before sharing with the community.
+      </p>
+      <a class="primary-action" routerLink="/profile" i18n="@@communityOpenProfile">Open profile</a>
+    </section>
+  } @else {
+    <section class="composer ui-surface" aria-labelledby="community-composer-heading">
+      <div class="composer-heading">
+        <div>
+          <p class="ui-eyebrow" i18n="@@communityComposerEyebrow">New post</p>
+          <h2 id="community-composer-heading" i18n="@@communityComposerHeading">
+            Share with the community…
+          </h2>
+        </div>
+        <label>
+          <span i18n="@@communityAudienceLabel">Audience</span>
+          <select [(ngModel)]="audience" name="audience">
+            <option value="public" i18n="@@communityAudiencePublic">Public</option>
+            <option value="followers" i18n="@@communityAudienceFollowers">Followers</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="body-field">
+        <span class="sr-only" i18n="@@communityPostBodyLabel">Post text</span>
+        <textarea
+          [(ngModel)]="body"
+          name="body"
+          maxlength="5000"
+          rows="5"
+          placeholder="Share an observation, a story, or a collecting detail…"
+          i18n-placeholder="@@communityComposerPlaceholder"
+        ></textarea>
+      </label>
+
+      <details class="attachment-panel">
+        <summary i18n="@@communityAddCollectible">Link a collectible</summary>
+        <div class="attachment-grid">
+          <div>
+            <label for="community-catalogue-search" i18n="@@communitySearchCatalogue"
+              >Search Catalogue</label
+            >
+            <div class="inline-control">
+              <input
+                id="community-catalogue-search"
+                [(ngModel)]="catalogueQuery"
+                name="catalogueQuery"
+              />
+              <button
+                type="button"
+                class="secondary-action"
+                (click)="searchCatalogue()"
+                i18n="@@searchAction"
+              >
+                Search
+              </button>
+            </div>
+            @if (catalogueResults().length) {
+              <ul class="search-results">
+                @for (item of catalogueResults(); track item.id) {
+                  <li>
+                    <button type="button" (click)="linkCatalogue(item)">
+                      <strong>{{ item.name }}</strong
+                      ><span>{{ item.manufacturer.name }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+          @if (publicCollections().length) {
+            <div>
+              <label for="community-collection" i18n="@@communityChooseCollection"
+                >Public collection</label
+              >
+              <div class="inline-control">
+                <select
+                  id="community-collection"
+                  [(ngModel)]="selectedCollectionId"
+                  name="selectedCollectionId"
+                >
+                  <option value="" i18n="@@communityChooseCollectionPrompt">
+                    Choose a collection
+                  </option>
+                  @for (collection of publicCollections(); track collection.id) {
+                    <option [value]="collection.id">{{ collection.name }}</option>
+                  }
+                </select>
+                <button
+                  type="button"
+                  class="secondary-action"
+                  [disabled]="!selectedCollectionId"
+                  (click)="linkCollection()"
+                  i18n="@@communityLinkAction"
+                >
+                  Link
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </details>
+
+      @if (linkedObjects().length) {
+        <ul
+          class="selected-links"
+          aria-label="Selected linked objects"
+          i18n-aria-label="@@communitySelectedLinks"
+        >
+          @for (link of linkedObjects(); track link.kind + link.target_id) {
+            <li>
+              <span>{{ labelFor(link) }}</span>
+              <button
+                type="button"
+                (click)="removeLink(link)"
+                i18n-aria-label="@@communityRemoveLink"
+                aria-label="Remove linked object"
+              >
+                ×
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      <div class="composer-actions">
+        <label class="file-action">
+          <span i18n="@@communityAddImages">Add images</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            multiple
+            (change)="selectFiles($event)"
+          />
+        </label>
+        @if (selectedFiles.length) {
+          <span class="file-count">{{ selectedFiles.length }} / 4</span>
+        }
+        <button
+          type="button"
+          class="primary-action"
+          [disabled]="publishing() || !body.trim()"
+          (click)="publish()"
+        >
+          @if (publishing()) {
+            <span i18n="@@communityPublishing">Publishing…</span>
+          } @else {
+            <span i18n="@@communityPublish">Publish</span>
+          }
+        </button>
+      </div>
+      @if (composeError()) {
+        <p class="workspace-message error" role="alert">{{ composeError() }}</p>
+      }
+      @if (notice()) {
+        <p class="workspace-message success" role="status">{{ notice() }}</p>
+      }
+    </section>
+
+    <section class="posts-section" aria-labelledby="community-posts-heading">
+      <h2 id="community-posts-heading" i18n="@@communityYourPosts">Your posts</h2>
+      @if (loading()) {
+        <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
+      } @else if (error()) {
+        <p class="state-card ui-surface" role="alert">{{ error() }}</p>
+      } @else if (!posts().length) {
+        <p class="quiet-state" i18n="@@communityEmpty">You have not shared a community post yet.</p>
+      } @else {
+        <ol class="post-list">
+          @for (post of posts(); track post.id) {
+            <li><app-community-post-card [post]="post" /></li>
+          }
+        </ol>
+        @if (nextCursor()) {
+          <button
+            type="button"
+            class="secondary-action load-more"
+            [disabled]="loadingMore()"
+            (click)="loadMore()"
+          >
+            @if (loadingMore()) {
+              <span i18n="@@communityLoadingMore">Loading…</span>
+            } @else {
+              <span i18n="@@communityLoadMore">Load more</span>
+            }
+          </button>
+        }
+      }
+    </section>
+  }
+</section>

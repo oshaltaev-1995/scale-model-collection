@@ -6,6 +6,7 @@ import { vi } from 'vitest';
 import {
   authenticatedGuard,
   catalogueReviewerGuard,
+  communityNetworkGuard,
   communityModeratorGuard,
   guestOnlyGuard,
   messagingExchangeGuard,
@@ -70,6 +71,35 @@ describe('guestOnlyGuard', () => {
     );
 
     expect(result).toBe(true);
+  });
+});
+
+describe('communityNetworkGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('protects Community routes and fails closed independently', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: RuntimeCapabilityService, useValue: { loadCommunity: () => of(false) } },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(routes.find((route) => route.path === 'community')?.canActivate).toContain(
+      communityNetworkGuard,
+    );
+    expect(routes.find((route) => route.path === 'community/posts/:postId')?.canActivate).toContain(
+      communityNetworkGuard,
+    );
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          communityNetworkGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
   });
 });
 

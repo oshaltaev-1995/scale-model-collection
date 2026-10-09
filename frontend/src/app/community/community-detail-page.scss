@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.community-detail {
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-weight: 750;
+}
+
+.state-card {
+  padding: 2rem;
+  text-align: center;
+}
+
+.owner-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
+.danger-action {
+  min-height: 2.75rem;
+  border: 1px solid var(--smc-danger, #8b332b);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--smc-danger, #8b332b);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.danger-action:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--smc-danger, #8b332b) 42%, transparent);
+  outline-offset: 2px;
+}

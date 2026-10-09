@@ -1,0 +1,89 @@
+<article class="community-post ui-surface">
+  <header class="post-meta">
+    <div class="author-mark" aria-hidden="true">
+      {{ authorName(post()).charAt(0).toLocaleUpperCase() || '•' }}
+    </div>
+    <div>
+      @if (post().author.handle; as handle) {
+        <a class="author" [routerLink]="['/u', handle]">{{ authorName(post()) }}</a>
+        <span class="handle">@{{ handle }}</span>
+      } @else {
+        <span class="author">{{ authorName(post()) }}</span>
+      }
+      <p>
+        <time [attr.datetime]="post().created_at">{{ post().created_at | date: 'medium' }}</time>
+        <span aria-hidden="true"> · </span><span>{{ audienceLabel(post()) }}</span>
+        @if (post().edited_at) {
+          <span aria-hidden="true"> · </span><span i18n="@@communityEdited">Edited</span>
+        }
+      </p>
+    </div>
+  </header>
+
+  <p class="post-body">{{ post().body }}</p>
+
+  @if (post().media.length) {
+    <div class="post-gallery" [class.single]="post().media.length === 1">
+      @for (media of post().media; track media.id) {
+        <figure>
+          @if (media.image; as image) {
+            <img [src]="image.url" [alt]="image.alt_text" />
+          } @else {
+            <div class="media-state" role="status">{{ mediaStateLabel(media.state) }}</div>
+          }
+        </figure>
+      }
+    </div>
+  }
+
+  @if (post().linked_objects.length) {
+    <ul
+      class="linked-objects"
+      aria-label="Linked collectibles"
+      i18n-aria-label="@@communityLinkedObjects"
+    >
+      @for (link of post().linked_objects; track $index) {
+        <li>
+          @if (link.state === 'available') {
+            <div class="linked-card">
+              @if (link.image; as image) {
+                <img [src]="image.url" [alt]="image.alt_text" />
+              }
+              <div>
+                <span class="object-kind">
+                  @switch (link.kind) {
+                    @case ('catalogue_item') {
+                      <span i18n="@@communityCatalogueObject">Catalogue</span>
+                    }
+                    @case ('collection_item') {
+                      <span i18n="@@communityCollectionItemObject">Collection item</span>
+                    }
+                    @case ('collection') {
+                      <span i18n="@@communityCollectionObject">Collection</span>
+                    }
+                  }
+                </span>
+                @if (link.route) {
+                  <a [routerLink]="link.route">{{ link.title }}</a>
+                } @else {
+                  <strong>{{ link.title }}</strong>
+                }
+                @if (link.subtitle) {
+                  <span class="subtitle">{{ link.subtitle }}</span>
+                }
+              </div>
+            </div>
+          } @else {
+            <p class="linked-unavailable" i18n="@@communityObjectUnavailable">
+              Linked collectible unavailable
+            </p>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <footer>
+    <a [routerLink]="['/community/posts', post().id]" i18n="@@communityOpenPost">Open post</a>
+  </footer>
+</article>

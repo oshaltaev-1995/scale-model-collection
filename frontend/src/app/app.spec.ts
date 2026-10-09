@@ -22,11 +22,13 @@ describe('App', () => {
   const user = signal<AuthUser | null>(null);
   const unreadConversations = signal(0);
   const extensionEnabled = signal(true);
+  const communityEnabled = signal(true);
 
   beforeEach(async () => {
     user.set(null);
     unreadConversations.set(0);
     extensionEnabled.set(true);
+    communityEnabled.set(true);
     const auth = {
       initialize: vi.fn(),
       logout: () => of({ code: 'AUTH_LOGGED_OUT' }),
@@ -64,6 +66,7 @@ describe('App', () => {
           provide: RuntimeCapabilityService,
           useValue: {
             messagingExchangeEnabled: extensionEnabled,
+            communityNetworkEnabled: communityEnabled,
             load: () => of(extensionEnabled()),
           },
         },
@@ -155,7 +158,14 @@ describe('App', () => {
     const communityLinks = [...(community?.querySelectorAll('a') ?? [])].map((link: Element) =>
       link.textContent?.replace(/\s+/gu, ' ').trim(),
     );
-    expect(communityLinks).toEqual(['Feed', 'Following', 'Saved', 'Messages99+', 'Notifications']);
+    expect(communityLinks).toEqual([
+      'Community posts',
+      'Feed',
+      'Following',
+      'Saved',
+      'Messages99+',
+      'Notifications',
+    ]);
   });
 
   it('omits Messages navigation and unread work when the capability is off', () => {

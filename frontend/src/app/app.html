@@ -100,6 +100,18 @@
 
   <div class="nav-group">
     <p class="nav-group-label" i18n="@@navGroupCommunity">Community</p>
+    @if (capabilities.communityNetworkEnabled()) {
+      <a
+        data-nav-icon="feed"
+        routerLink="/community"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        ><span class="nav-icon" aria-hidden="true"></span
+        ><span i18n="@@navCommunityPosts">Community posts</span></a
+      >
+    }
     <a
       data-nav-icon="feed"
       routerLink="/feed"

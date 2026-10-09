@@ -27,11 +27,15 @@ describe('RuntimeCapabilityService', () => {
     let first = false;
     let second = false;
     service.load().subscribe((value) => (first = value));
-    http.expectOne('/api/v1/runtime-capabilities').flush({ messaging_exchange_enabled: true });
+    http.expectOne('/api/v1/runtime-capabilities').flush({
+      messaging_exchange_enabled: true,
+      community_network_enabled: true,
+    });
     service.load().subscribe((value) => (second = value));
     expect(first).toBe(true);
     expect(second).toBe(true);
     expect(service.messagingExchangeEnabled()).toBe(true);
+    expect(service.communityNetworkEnabled()).toBe(true);
     http.expectNone('/api/v1/runtime-capabilities');
   });
 
@@ -43,9 +47,23 @@ describe('RuntimeCapabilityService', () => {
       .flush({}, { status: 503, statusText: 'Unavailable' });
     expect(enabled).toBe(false);
     expect(service.messagingExchangeEnabled()).toBe(false);
+    expect(service.communityNetworkEnabled()).toBe(false);
 
     service.reset();
     service.load().subscribe();
     http.expectOne('/api/v1/runtime-capabilities').flush({ messaging_exchange_enabled: false });
+  });
+
+  it('shares one request for the independently gated Community capability', () => {
+    let community = false;
+    service.loadCommunity().subscribe((value) => (community = value));
+    service.load().subscribe();
+    http.expectOne('/api/v1/runtime-capabilities').flush({
+      messaging_exchange_enabled: false,
+      community_network_enabled: true,
+    });
+    expect(community).toBe(true);
+    expect(service.communityNetworkEnabled()).toBe(true);
+    http.expectNone('/api/v1/runtime-capabilities');
   });
 });

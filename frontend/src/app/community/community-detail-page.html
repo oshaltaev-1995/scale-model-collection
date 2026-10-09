@@ -1,0 +1,21 @@
+<section class="community-detail">
+  <a class="back-link" routerLink="/community" i18n="@@communityBack">← Community</a>
+  @if (loading()) {
+    <p class="state-card ui-surface" role="status" i18n="@@communityPostLoading">Loading post…</p>
+  } @else if (error()) {
+    <p class="state-card ui-surface" role="alert">{{ error() }}</p>
+  } @else if (post(); as current) {
+    <app-community-post-card [post]="current" />
+    @if (current.is_owner) {
+      <div class="owner-actions">
+        <button type="button" class="danger-action" [disabled]="deleting()" (click)="remove()">
+          @if (deleting()) {
+            <span i18n="@@communityDeleting">Deleting…</span>
+          } @else {
+            <span i18n="@@communityDeletePost">Delete post</span>
+          }
+        </button>
+      </div>
+    }
+  }
+</section>

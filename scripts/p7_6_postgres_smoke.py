@@ -246,10 +246,10 @@ def main() -> None:
                 )
 
             alembic("upgrade", "head")
-            assert "20261006_0046" in alembic("current")
+            assert "20261009_0047" in alembic("current")
             assert "No new upgrade operations detected" in alembic("check")
             bootstrap("smc_p76_test")
-            assert "20261006_0046" in alembic("current")
+            assert "20261009_0047" in alembic("current")
             assert "PASS prepare" in client("prepare", "python", "scripts/p7_6_db_probe.py")
             assert "PASS role" in client("role", "python", "scripts/p7_6_db_probe.py")
             assert "PASS pool" in client("pool", "python", "scripts/p7_6_db_probe.py")
@@ -320,7 +320,7 @@ def main() -> None:
                 "sh",
                 "/opt/postgres/restore-smoke.sh",
             )
-            assert "20261006_0046" in alembic("current")
+            assert "20261009_0047" in alembic("current")
             assert "PASS verify" in client("verify", "python", "scripts/p7_6_db_probe.py")
             print("PASS backup, isolated restore, schema and data", flush=True)
 

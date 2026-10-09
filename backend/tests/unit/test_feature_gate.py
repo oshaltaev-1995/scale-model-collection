@@ -34,11 +34,17 @@ async def test_capability_is_anonymous_minimal_and_reflects_setting() -> None:
     async for off_client in _client(enabled=False):
         response = await off_client.get("/api/v1/runtime-capabilities")
         assert response.status_code == 200
-        assert response.json() == {"messaging_exchange_enabled": False}
+        assert response.json() == {
+            "messaging_exchange_enabled": False,
+            "community_network_enabled": False,
+        }
 
     async for on_client in _client(enabled=True):
         response = await on_client.get("/api/v1/runtime-capabilities")
-        assert response.json() == {"messaging_exchange_enabled": True}
+        assert response.json() == {
+            "messaging_exchange_enabled": True,
+            "community_network_enabled": False,
+        }
 
 
 @pytest.mark.asyncio

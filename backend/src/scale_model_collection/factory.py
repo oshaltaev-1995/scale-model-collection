@@ -28,6 +28,8 @@ from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.comments import comment_router
 from scale_model_collection.api.comments import item_router as comments_item_router
 from scale_model_collection.api.community_abuse import router as community_abuse_router
+from scale_model_collection.api.community_posts import author_router as community_author_router
+from scale_model_collection.api.community_posts import router as community_posts_router
 from scale_model_collection.api.direct_messaging import (
     conversation_router as direct_conversation_router,
 )
@@ -71,7 +73,10 @@ from scale_model_collection.api.transfers import router as transfers_router
 from scale_model_collection.api.wishlist import router as wishlist_router
 from scale_model_collection.config import RuntimeEnvironment, Settings, get_settings
 from scale_model_collection.database import Database, DatabaseHealth
-from scale_model_collection.feature_gate import require_messaging_exchange_enabled
+from scale_model_collection.feature_gate import (
+    require_community_network_enabled,
+    require_messaging_exchange_enabled,
+)
 from scale_model_collection.logging import configure_logging
 from scale_model_collection.request_id import RequestIdMiddleware
 from scale_model_collection.schema import supported_schema_revision
@@ -157,6 +162,9 @@ def create_app(
     app.include_router(comments_item_router)
     app.include_router(comment_router)
     app.include_router(community_abuse_router)
+    community_extension = [Depends(require_community_network_enabled)]
+    app.include_router(community_posts_router, dependencies=community_extension)
+    app.include_router(community_author_router, dependencies=community_extension)
     app.include_router(reports_comment_router)
     app.include_router(reports_state_router)
     interactive_extension = [Depends(require_messaging_exchange_enabled)]

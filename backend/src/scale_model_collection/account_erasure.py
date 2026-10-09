@@ -29,6 +29,9 @@ from scale_model_collection.models import (
     JobStatus,
     Media,
     MediaDerivative,
+    Post,
+    PostMedia,
+    PostMediaDerivative,
     Session,
     User,
     UserBlock,
@@ -51,6 +54,7 @@ class AccountErasureResult:
     report_identities_redacted: int
     jobs_cancelled: int
     private_objects_deleted: int
+    posts_anonymized: int
     already_erased: bool = False
 
 
@@ -75,6 +79,28 @@ async def _private_object_keys(session: AsyncSession, *, user_id: UUID) -> list[
             )
         )
         if key is not None
+    )
+    keys.update(
+        await session.scalars(
+            select(PostMedia.quarantine_storage_key).where(PostMedia.owner_user_id == user_id)
+        )
+    )
+    keys.update(
+        key
+        for key in await session.scalars(
+            select(PostMedia.original_storage_key).where(
+                PostMedia.owner_user_id == user_id,
+                PostMedia.original_storage_key.is_not(None),
+            )
+        )
+        if key is not None
+    )
+    keys.update(
+        await session.scalars(
+            select(PostMediaDerivative.storage_key)
+            .join(PostMedia, PostMedia.id == PostMediaDerivative.post_media_id)
+            .where(PostMedia.owner_user_id == user_id)
+        )
     )
     keys.update(
         await session.scalars(
@@ -206,6 +232,7 @@ async def _erase_database_state(
                 report_identities_redacted=0,
                 jobs_cancelled=jobs_cancelled,
                 private_objects_deleted=private_objects_deleted,
+                posts_anonymized=0,
                 already_erased=True,
             )
         if user.status != UserStatus.DISABLED or user.deleted_at is None:
@@ -269,6 +296,23 @@ async def _erase_database_state(
                 )
             ),
         )
+        posts_result = cast(
+            CursorResult[Any],
+            await session.execute(
+                update(Post)
+                .where(Post.author_user_id == user_id)
+                .values(
+                    author_user_id=None,
+                    author_public_profile_id=None,
+                    author_erased_at=erased_at,
+                )
+            ),
+        )
+        await session.execute(
+            update(PostMedia)
+            .where(PostMedia.owner_user_id == user_id)
+            .values(deleted_at=erased_at, objects_deleted_at=erased_at)
+        )
         # Delete physical items before their parent collections. PostgreSQL cannot
         # otherwise order the simultaneous user -> collection and user -> item
         # cascades around the composite ownership invariant reliably.
@@ -303,6 +347,7 @@ async def _erase_database_state(
                     "report_identities_redacted": report_identities_redacted,
                     "jobs_cancelled": jobs_cancelled,
                     "private_objects_deleted": private_objects_deleted,
+                    "posts_anonymized": int(posts_result.rowcount or 0),
                 },
             )
         )
@@ -314,6 +359,7 @@ async def _erase_database_state(
             report_identities_redacted=report_identities_redacted,
             jobs_cancelled=jobs_cancelled,
             private_objects_deleted=private_objects_deleted,
+            posts_anonymized=int(posts_result.rowcount or 0),
         )
 
 
@@ -349,6 +395,7 @@ async def permanently_erase_account(
             report_identities_redacted=0,
             jobs_cancelled=0,
             private_objects_deleted=0,
+            posts_anonymized=0,
             already_erased=True,
         )
     keys, jobs_cancelled = prepared

@@ -65,6 +65,7 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_HOST_S3_ACCESS_KEY_FILE": str(secrets_directory / "s3_access_key"),
         "SMC_HOST_S3_SECRET_KEY_FILE": str(secrets_directory / "s3_secret_key"),
         "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
+        "SMC_COMMUNITY_NETWORK_ENABLED": "false",
         "SMC_POSTGRES_DB": "omaverstas_production",
         "SMC_PUBLIC_APP_URL": "https://omaverstas.example",
         "SMC_S3_BUCKET": "omaverstas-production-placeholder",
@@ -195,6 +196,8 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
         environment = services[name].get("environment", {})
         if environment.get("SMC_MESSAGING_EXCHANGE_ENABLED") not in (False, "false"):
             raise PreflightError(f"Messaging/Exchange must remain false: {name}")
+        if environment.get("SMC_COMMUNITY_NETWORK_ENABLED") not in (False, "false"):
+            raise PreflightError(f"Community Network must remain false: {name}")
         if environment.get("SMC_S3_MANAGE_BUCKET") not in (False, "false"):
             raise PreflightError(f"production bucket management must remain false: {name}")
 

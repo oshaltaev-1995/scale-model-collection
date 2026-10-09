@@ -111,6 +111,7 @@ def test_local_defaults_are_safe_and_predictable() -> None:
     assert settings.public_app_locale_path("en") == ""
     assert settings.public_app_locale_path("ru") == ""
     assert settings.messaging_exchange_enabled is False
+    assert settings.community_network_enabled is False
 
 
 @pytest.mark.parametrize(
@@ -133,6 +134,27 @@ def test_messaging_exchange_flag_rejects_ambiguous_values(raw: object) -> None:
         Settings(
             database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
             messaging_exchange_enabled=raw,  # type: ignore[arg-type]
+        )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [(True, True), (False, False), ("true", True), ("TRUE", True), ("false", False)],
+)
+def test_community_flag_accepts_only_explicit_booleans(raw: object, expected: bool) -> None:
+    settings = Settings(
+        database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
+        community_network_enabled=raw,  # type: ignore[arg-type]
+    )
+    assert settings.community_network_enabled is expected
+
+
+@pytest.mark.parametrize("raw", ["1", "0", "yes", "on", "", 1, 0, None])
+def test_community_flag_rejects_ambiguous_values(raw: object) -> None:
+    with pytest.raises(ValidationError, match="must be true or false"):
+        Settings(
+            database_url=SecretStr("postgresql+psycopg://app:secret@postgres/app"),
+            community_network_enabled=raw,  # type: ignore[arg-type]
         )
 
 
@@ -456,6 +478,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "environment": "production",
         "log_json": True,
         "messaging_exchange_enabled": False,
+        "community_network_enabled": False,
         "process_role": "worker",
         "public_url_scheme": "https",
         "storage": "s3",

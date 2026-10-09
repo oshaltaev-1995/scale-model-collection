@@ -46,6 +46,22 @@ class ResourceVisibility(StrEnum):
     PUBLIC = "public"
 
 
+class PostAudience(StrEnum):
+    PUBLIC = "public"
+    FOLLOWERS = "followers"
+
+
+class PostLinkedObjectKind(StrEnum):
+    CATALOGUE_ITEM = "catalogue_item"
+    COLLECTION_ITEM = "collection_item"
+    COLLECTION = "collection"
+
+
+class PostLinkedObjectRole(StrEnum):
+    SUBJECT = "subject"
+    REFERENCE = "reference"
+
+
 class JobStatus(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"
@@ -226,6 +242,8 @@ class CommunityAbuseEventType(StrEnum):
     DIRECT_MESSAGE_SENT = "direct_message_sent"
     NEW_DIRECT_CONVERSATION = "new_direct_conversation"
     DIRECT_MESSAGE_REPORT_CREATED = "direct_message_report_created"
+    COMMUNITY_POST_CREATED = "community_post_created"
+    COMMUNITY_POST_EDITED = "community_post_edited"
 
 
 class CatalogueProvenanceOrigin(StrEnum):
@@ -468,6 +486,207 @@ class PublicProfileFollow(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
     )
+
+
+class Post(TimestampMixin, Base):
+    """Domain-neutral authored Community content."""
+
+    __tablename__ = "posts"
+    __table_args__ = (
+        CheckConstraint("audience IN ('public', 'followers')", name="ck_posts_audience"),
+        CheckConstraint(
+            "((deleted_at IS NULL AND moderation_removed_at IS NULL) "
+            "AND body IS NOT NULL AND char_length(btrim(body)) BETWEEN 1 AND 5000) OR "
+            "((deleted_at IS NOT NULL OR moderation_removed_at IS NOT NULL) AND body IS NULL)",
+            name="ck_posts_content_lifecycle",
+        ),
+        CheckConstraint(
+            "(author_user_id IS NOT NULL AND author_public_profile_id IS NOT NULL "
+            "AND author_erased_at IS NULL) OR "
+            "(author_user_id IS NULL AND author_public_profile_id IS NULL "
+            "AND author_erased_at IS NOT NULL)",
+            name="ck_posts_author_lifecycle",
+        ),
+        CheckConstraint(
+            "edited_at IS NULL OR (deleted_at IS NULL AND moderation_removed_at IS NULL)",
+            name="ck_posts_edited_live",
+        ),
+        Index(
+            "ix_posts_author_created",
+            "author_public_profile_id",
+            "created_at",
+            "id",
+            postgresql_where=text("deleted_at IS NULL AND moderation_removed_at IS NULL"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    author_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_posts_author_user", ondelete="SET NULL"),
+    )
+    author_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_posts_author_public_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    body: Mapped[str | None] = mapped_column(Text)
+    audience: Mapped[str] = mapped_column(String(16), default=PostAudience.PUBLIC, nullable=False)
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    author_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PostLinkedObject(Base):
+    """One strongly typed domain reference attached to a Post."""
+
+    __tablename__ = "post_linked_objects"
+    __table_args__ = (
+        CheckConstraint(
+            "link_kind IN ('catalogue_item', 'collection_item', 'collection')",
+            name="ck_post_linked_objects_kind",
+        ),
+        CheckConstraint(
+            "role IN ('subject', 'reference')",
+            name="ck_post_linked_objects_role",
+        ),
+        CheckConstraint("position >= 0 AND position < 10", name="ck_post_linked_objects_position"),
+        CheckConstraint(
+            "(link_kind = 'catalogue_item' AND catalogue_item_id IS NOT NULL "
+            "AND collection_item_id IS NULL AND collection_id IS NULL) OR "
+            "(link_kind = 'collection_item' AND catalogue_item_id IS NULL "
+            "AND collection_item_id IS NOT NULL AND collection_id IS NULL) OR "
+            "(link_kind = 'collection' AND catalogue_item_id IS NULL "
+            "AND collection_item_id IS NULL AND collection_id IS NOT NULL)",
+            name="ck_post_linked_objects_exact_target",
+        ),
+        UniqueConstraint("post_id", "position", name="uq_post_linked_objects_post_position"),
+        Index("ix_post_linked_objects_post", "post_id", "position"),
+        Index("ix_post_linked_objects_catalogue_item", "catalogue_item_id"),
+        Index("ix_post_linked_objects_collection_item", "collection_item_id"),
+        Index("ix_post_linked_objects_collection", "collection_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_linked_objects_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    link_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    position: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_post_linked_objects_catalogue_item",
+            ondelete="RESTRICT",
+        ),
+    )
+    collection_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collection_items.id",
+            name="fk_post_linked_objects_collection_item",
+            ondelete="CASCADE",
+        ),
+    )
+    collection_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "collections.id",
+            name="fk_post_linked_objects_collection",
+            ondelete="CASCADE",
+        ),
+    )
+
+
+class PostMedia(TimestampMixin, Base):
+    __tablename__ = "post_media"
+    __table_args__ = (
+        UniqueConstraint("quarantine_storage_key", name="uq_post_media_quarantine_key"),
+        UniqueConstraint("original_storage_key", name="uq_post_media_original_key"),
+        CheckConstraint(
+            "processing_status IN ('awaiting_upload', 'quarantined', 'processing', 'ready', 'failed')",
+            name="ck_post_media_processing_status",
+        ),
+        CheckConstraint("sort_order >= 0 AND sort_order < 4", name="ck_post_media_sort_order"),
+        CheckConstraint("byte_size IS NULL OR byte_size >= 0", name="ck_post_media_byte_size"),
+        CheckConstraint("width IS NULL OR width > 0", name="ck_post_media_width"),
+        CheckConstraint("height IS NULL OR height > 0", name="ck_post_media_height"),
+        CheckConstraint(
+            "processing_status <> 'ready' OR "
+            "(original_storage_key IS NOT NULL AND detected_media_type IS NOT NULL "
+            "AND byte_size IS NOT NULL AND width IS NOT NULL AND height IS NOT NULL)",
+            name="ck_post_media_ready_metadata",
+        ),
+        Index("ix_post_media_post_order", "post_id", "deleted_at", "sort_order"),
+        Index("ix_post_media_stale_upload", "processing_status", "upload_expires_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_media_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    owner_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_post_media_owner", ondelete="SET NULL"),
+    )
+    quarantine_storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    original_storage_key: Mapped[str | None] = mapped_column(String(500))
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    declared_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    detected_media_type: Mapped[str | None] = mapped_column(String(100))
+    byte_size: Mapped[int | None] = mapped_column(Integer)
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    processing_status: Mapped[str] = mapped_column(
+        String(24), default=MediaStatus.AWAITING_UPLOAD, nullable=False
+    )
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    sort_order: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    upload_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class PostMediaDerivative(TimestampMixin, Base):
+    __tablename__ = "post_media_derivatives"
+    __table_args__ = (
+        UniqueConstraint("post_media_id", "kind", name="uq_post_media_derivatives_kind"),
+        UniqueConstraint("storage_key", name="uq_post_media_derivatives_storage_key"),
+        CheckConstraint(
+            "kind IN ('thumbnail', 'gallery', 'detail')",
+            name="ck_post_media_derivatives_kind",
+        ),
+        CheckConstraint("byte_size >= 0", name="ck_post_media_derivatives_byte_size"),
+        CheckConstraint("width > 0", name="ck_post_media_derivatives_width"),
+        CheckConstraint("height > 0", name="ck_post_media_derivatives_height"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "post_media.id",
+            name="fk_post_media_derivatives_media",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
 class UserBlock(Base):
@@ -2277,7 +2496,8 @@ class CommunityAbuseEvent(Base):
         CheckConstraint(
             "event_type IN ('discussion_post_created', 'discussion_comment_edited', "
             "'discussion_report_created', 'direct_message_sent', "
-            "'new_direct_conversation', 'direct_message_report_created')",
+            "'new_direct_conversation', 'direct_message_report_created', "
+            "'community_post_created', 'community_post_edited')",
             name="ck_community_abuse_events_type",
         ),
         Index(

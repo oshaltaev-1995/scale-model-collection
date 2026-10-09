@@ -182,6 +182,25 @@ async def authenticate_request(request: Request, session: DBSession) -> Authenti
 CurrentAuth = Annotated[AuthenticatedContext, Depends(authenticate_request)]
 
 
+async def optional_authenticate_request(
+    request: Request, session: DBSession
+) -> AuthenticatedContext | None:
+    """Resolve a valid viewer when present while keeping public reads anonymous-safe."""
+
+    settings = _settings(request)
+    if not request.cookies.get(settings.session_cookie_name):
+        return None
+    try:
+        return await authenticate_request(request, session)
+    except HTTPException as exc:
+        if exc.status_code == status.HTTP_401_UNAUTHORIZED:
+            return None
+        raise
+
+
+OptionalAuth = Annotated[AuthenticatedContext | None, Depends(optional_authenticate_request)]
+
+
 async def require_authenticated_unsafe(request: Request, auth: CurrentAuth) -> AuthenticatedContext:
     settings = _settings(request)
     validate_origin_and_content_type(request, settings)

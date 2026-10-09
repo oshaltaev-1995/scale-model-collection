@@ -14,6 +14,7 @@ x-backend-environment: &backend-environment
   SMC_PUBLIC_APP_LOCALE_PATH_EN: /en
   SMC_PUBLIC_APP_LOCALE_PATH_RU: /ru
   SMC_MESSAGING_EXCHANGE_ENABLED: "true"
+  SMC_COMMUNITY_NETWORK_ENABLED: "true"
   SMC_SESSION_COOKIE_NAME: smc-test-session
   SMC_CSRF_SIGNING_SECRET: automation-only-csrf-signing-secret
   SMC_EMAIL_PROVIDER: smtp

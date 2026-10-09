@@ -1,6 +1,6 @@
 # INFRA-2B — Independent off-host backup activation
 
-**Status:** REAL CLOUD.RU DRILL VERIFIED / LIVE PRODUCTION SCHEDULING DEFERRED
+**Status:** CURRENT FULL-CORPUS CLOUD.RU DRILL VERIFIED / LIVE PRODUCTION SCHEDULING DEFERRED
 
 **Evidence date:** 2026-10-09 (Europe/Helsinki)
 **Scope:** activate the existing P7.13 encrypted backup/restore contract against a private Cloud.ru
@@ -9,10 +9,12 @@ edge, or enable Messaging/Exchange.
 
 ## 1. Reconciliation and failure domains
 
-The existing P7.13 backup format remains authoritative: one PostgreSQL custom dump, the complete set
-of retained objects referenced by that database snapshot, SHA-256 and content-type metadata, a
-completion marker, and a client-side-encrypted restic snapshot. INFRA-2B does not introduce a
-second backup format.
+The existing P7.13 backup format remains authoritative: one PostgreSQL custom dump, an explicit
+object scope, SHA-256 and content-type metadata, a completion marker, and a client-side-encrypted
+restic snapshot. The normal scope remains the complete set of retained objects referenced by the
+database snapshot. The final INFRA-2 freshness closure uses the same format with the explicit
+`full_bucket` scope so the independently recoverable set also includes every current non-DB object.
+INFRA-2B does not introduce a second backup format.
 
 The intended failure domains are now:
 
@@ -93,7 +95,7 @@ Intentional corruption is proved only against a unique temporary
 must fail, and the exact temporary prefix is deleted. The canonical `restic/` repository is never
 corrupted for a test.
 
-## 5. Authoritative current drill source
+## 5. Historical activation drill source
 
 No production PostgreSQL service is deployed on the VPS, so INFRA-2B must not claim a live
 production database backup. The strongest coherent pre-production source is the durable verified
@@ -179,6 +181,40 @@ Root-only aggregate evidence is retained at
 `/var/lib/omaverstas/backup-activation/evidence/infra2b-restore-drill.json` as root:root 0600 beneath
 a root:root 0700 directory. Post-drill cleanup left zero containers, no failed systemd units and no
 application listener; only loopback DNS and SSH 22 remained. UFW, key-only/root-disabled SSH,
-Docker/containerd and swap remained healthy. This verifies the current authoritative
-pre-production recovery set; it does not claim a scheduled backup of a production database that is
-not yet deployed.
+Docker/containerd and swap remained healthy. This verified the historical checkpoint and Cloud.ru
+mechanism; the full-corpus freshness closure below supersedes it as the current authoritative
+pre-production recovery set.
+
+## 10. Full-corpus freshness closure
+
+The final pre-deployment source is the current coherent local PostgreSQL state plus the complete
+current Garage bucket. PostgreSQL contains 1,042 CatalogueItems at schema `20261004_0041`; the
+normal recovery migration chain is expected to reach repository head `20261006_0046`. The object
+scope is explicitly `full_bucket`: **5,978 objects / 4,504,476,548 bytes**. There are no exclusions.
+In particular, all 1,349 objects beneath `catalogue-illustration/candidates/` are protected; the
+closure neither declares them rebuildable nor silently drops them.
+
+Backup ID `20261009T170459Z-3b83e150` was created in a new durable checkpoint at
+`/Users/olegshaltaev/Backups/oma-verstas/current-full-corpus/checkpoint-20261009T170441Z`. Its local
+source snapshot is
+`badcb93f4b63eb54492bc6517f8aa905a9d3507c1a9feb507864238703b58f25`. Backup creation completed
+full object size/SHA-256/content-type verification and `restic check --read-data`; the final host
+`CHECKSUMS.sha256` also passed locally and again after transfer to the VPS. The historical
+`final-1042` checkpoint was not modified or deleted.
+
+The operator-run root-only Cloud drill imported and re-encrypted that snapshot as
+`cc2acdf3897dae66e817164e8a6bdbc9f0c8f40b42ee01da573e369e16172116`. A fresh isolated restore
+recovered exactly 5,978 objects / 4,504,476,548 bytes with `object_scope=full_bucket`; exact manifest
+size, SHA-256 and content-type reconciliation passed. PostgreSQL restored at `20261004_0041` with
+1,042 CatalogueItems and then migrated through the normal chain to `20261006_0046`. Isolated backend
+readiness and worker availability passed with Messaging/Exchange OFF. The drill used no source
+dependencies, rejected the wrong repository key, performed a nondestructive retention dry-run,
+detected corruption in a disposable repository, and completed in 521.43 seconds.
+
+Cloud snapshot enumeration returned two snapshots and asserted that both the fresh snapshot and the
+previous historical snapshot
+`ee05084ba587ec5ba5e45da4e7834465a8fb43f2bbac353297f903ea1a39113f` remain present. No prune ran.
+Yandex and Garage were not modified by the closure. Root-only aggregate evidence is retained at
+`/var/lib/omaverstas/backup-activation/evidence/freshness-20261009/infra2-freshness-restore-drill.json`.
+This is current pre-production recovery evidence, not live production scheduling or permission to
+start domain, DNS, TLS, public edge, or application deployment work.

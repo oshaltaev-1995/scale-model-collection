@@ -294,6 +294,12 @@ private list/write/read/delete, encrypted snapshot import, wrong-key rejection, 
 0041→0046 migration, and isolated backend/worker smoke without Yandex or Garage. See
 [INFRA-2B — Independent off-host backup activation](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
 
+The final INFRA-2 freshness closure extends the same format with an explicit `full_bucket` scope.
+It backed up and independently restored the current 5,978-object / 4,504,476,548-byte corpus with
+no exclusions, including all illustration candidates, while retaining the historical Cloud
+snapshot. The restored 0041 data migrated to current head 0046 and passed isolated backend/worker
+smoke with Messaging/Exchange OFF.
+
 ## C2 schema/privacy delta (2026-10-06)
 
 A representative 0046 dataset was dumped and independently restored with identical Conversation,

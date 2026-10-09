@@ -230,6 +230,13 @@ All source/target evidence remains root-only on the VPS under
 reverse tunnel was removed after verification. Garage and the durable `final-1042` checkpoint
 remain unchanged.
 
+The final freshness closure subsequently protected this exact full corpus in the independent
+Cloud.ru restic repository. Its explicit `full_bucket` scope has no exclusions and includes all
+1,349 illustration candidates. Backup ID `20261009T170459Z-3b83e150` restored independently as
+5,978 objects / 4,504,476,548 bytes with exact manifest size, SHA-256 and content-type
+reconciliation. This backup read the source state only; Yandex and Garage remained unchanged. See
+[INFRA-2B — Independent off-host backup activation](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
+
 The live provider smoke uses the same pinned boto3/botocore versions, SigV4 and path-style request
 shape as the application adapter. Together with the populated-prefix inventory and exact-byte
 comparison, it proves the required object operations and privacy boundary. A complete backend API

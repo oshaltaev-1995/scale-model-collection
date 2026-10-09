@@ -107,13 +107,12 @@ def _denied(operation: Any) -> bool:
     try:
         operation()
     except ClientError as exc:
-        return int(exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode", 0)) in {
-            401,
-            403,
-            404,
-        }
-    except BotoCoreError:
-        return False
+        status = int(exc.response.get("ResponseMetadata", {}).get("HTTPStatusCode", 0))
+        if 400 <= status < 500:
+            return True
+        raise ActivationError("anonymous verification returned a service error") from exc
+    except BotoCoreError as exc:
+        raise ActivationError("anonymous verification transport failed") from exc
     return False
 
 

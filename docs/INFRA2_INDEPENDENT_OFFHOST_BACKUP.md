@@ -71,6 +71,9 @@ write to a cryptographically random temporary key, full-byte read and SHA-256 eq
 delete/absence, and anonymous list/read denial. Cloud.ru's documented `PutObject` header set does
 not include `If-None-Match`, so collision avoidance relies on the 128-bit random key rather than an
 unsupported conditional header. Its unique `infra2b-smoke/` object is removed even after a failure.
+An anonymous operation is considered denied only after a definitive HTTP 4xx response. A successful
+anonymous operation fails activation, while transport errors and 5xx responses remain inconclusive
+and also fail activation rather than being mistaken for privacy evidence.
 
 The existing `infra/backup/backup_tool.py` initializes restic repository version 2 idempotently. It
 now reports the exact snapshot ID after every backup, supports a bounded `import-snapshot` operation,

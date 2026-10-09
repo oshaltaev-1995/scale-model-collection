@@ -145,6 +145,18 @@ def test_cloud_destination_smoke_is_private_integral_and_cleans_up() -> None:
     assert authenticated.objects == {}
 
 
+def test_anonymous_denial_accepts_definitive_4xx_but_not_service_failure() -> None:
+    functions = _load(DESTINATION, "infra2b_destination_denial_test")
+
+    def denied_with(status: int) -> None:
+        raise _client_error(status, "GetObject")
+
+    assert functions["_denied"](lambda: denied_with(400)) is True
+    assert functions["_denied"](lambda: denied_with(403)) is True
+    with pytest.raises(functions["ActivationError"], match="service error"):
+        functions["_denied"](lambda: denied_with(500))
+
+
 def test_snapshot_identity_is_reported_and_ambiguous_identity_fails() -> None:
     functions = _load(BACKUP_TOOL, "backup_tool_test")
     environment: dict[str, str] = {}

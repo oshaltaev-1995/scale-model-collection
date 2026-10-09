@@ -3,7 +3,7 @@
 **Project:** Scale Model Collection / future collector platform
 **Repository:** `oshaltaev-1995/scale-model-collection`
 **Status:** Canonical forward-looking product roadmap
-**Last updated:** 2026-08-31
+**Last updated:** 2026-10-09
 
 ---
 
@@ -2127,7 +2127,19 @@ Pre-production Messaging & Exchange Fund extension
 Bounded P7 delta revalidation
         ↓
 
-First real production deployment
+INFRA-1 / INFRA-2 production foundations
+        ✅
+
+PRE-COMMUNITY GATE
+        ↓
+
+Community Network
+        ↓
+
+First-run onboarding / import UX
+        ↓
+
+Remaining production / security gates
         ↓
 
 Closed Alpha
@@ -2135,6 +2147,21 @@ Closed Alpha
 
 Roadmap reprioritization from real user evidence
 ```
+
+The accepted forward sequence is therefore:
+
+```text
+PRE-COMMUNITY GATE
+→ COMMUNITY NETWORK
+→ FIRST-RUN ONBOARDING / IMPORT UX
+→ remaining production/security gates
+→ CLOSED ALPHA
+```
+
+Community precedes the final first-run experience so onboarding can introduce Collection,
+Catalogue, Community and Exchange as one coherent product. The domain boundary and implementation
+constraints for Community are authoritative in
+[`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md).
 
 ---
 

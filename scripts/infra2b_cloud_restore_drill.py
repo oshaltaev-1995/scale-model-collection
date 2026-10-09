@@ -118,6 +118,16 @@ def _json_output(output: str) -> dict[str, Any]:
     return dict(value)
 
 
+def _json_list_output(output: str) -> list[dict[str, Any]]:
+    try:
+        value = json.loads(output.strip().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError) as exc:
+        raise DrillError("operator tool did not return valid evidence") from exc
+    if not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+        raise DrillError("operator tool evidence has an invalid shape")
+    return [dict(item) for item in value]
+
+
 def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     temporary = path.with_suffix(".partial")
@@ -154,12 +164,21 @@ def main() -> int:
     parser.add_argument("--source-snapshot", required=True)
     parser.add_argument("--application-commit", required=True)
     parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--evidence-name", default="infra2b-restore-drill.json")
+    parser.add_argument("--source-revision", default=HISTORICAL_REVISION)
+    parser.add_argument("--required-object-scope")
+    parser.add_argument("--expected-object-count", type=int)
+    parser.add_argument("--expected-object-bytes", type=int)
+    parser.add_argument("--preserved-snapshot", action="append", default=[])
     arguments = parser.parse_args()
     if os.geteuid() != 0:
         print("run through sudo on omaverstas-prod", file=sys.stderr)
         return 2
     if re.fullmatch(r"[0-9a-f]{40}", arguments.application_commit) is None:
         print("application commit must be one full lowercase Git SHA", file=sys.stderr)
+        return 2
+    if Path(arguments.evidence_name).name != arguments.evidence_name:
+        print("evidence name must be one filename", file=sys.stderr)
         return 2
     started = time.monotonic()
     project = "smc-infra2b-" + secrets.token_hex(4)
@@ -204,7 +223,7 @@ def main() -> int:
                 ),
                 P713_BACKUP_REPOSITORY=config["SMC_BACKUP_REPOSITORY"],
                 P713_BACKUP_S3_REGION=config["SMC_BACKUP_S3_REGION"],
-                P713_EXPECTED_ALEMBIC_REVISION=HISTORICAL_REVISION,
+                P713_EXPECTED_ALEMBIC_REVISION=arguments.source_revision,
                 SMC_APPLICATION_COMMIT=arguments.application_commit,
             )
             _progress("compose-contract")
@@ -280,6 +299,30 @@ def main() -> int:
                 )
             )
             _progress("snapshot-import", "verified")
+            _progress("snapshot-preservation")
+            cloud_snapshots = _json_list_output(
+                _run(
+                    *compose,
+                    "--profile",
+                    "verify",
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "backup-tool",
+                    "snapshots",
+                    environment=environment,
+                )
+            )
+            cloud_snapshot_ids = {
+                str(item["id"]) for item in cloud_snapshots if isinstance(item.get("id"), str)
+            }
+            required_snapshot_ids = {
+                str(imported["snapshot_id"]),
+                *arguments.preserved_snapshot,
+            }
+            if required_snapshot_ids - cloud_snapshot_ids:
+                raise DrillError("required Cloud snapshot preservation check failed")
+            _progress("snapshot-preservation", "verified")
             wrong = _write_secret(secret_root, "wrong-password", "wrong-" + secrets.token_hex(24))
             wrong_environment = environment | {"P713_BACKUP_PASSWORD_FILE": str(wrong)}
             _progress("wrong-key-rejection")
@@ -312,6 +355,21 @@ def main() -> int:
                     environment=environment,
                 )
             )
+            if (
+                arguments.required_object_scope is not None
+                and restored.get("object_scope") != arguments.required_object_scope
+            ):
+                raise DrillError("restored object scope does not match the required scope")
+            if (
+                arguments.expected_object_count is not None
+                and restored.get("object_count") != arguments.expected_object_count
+            ):
+                raise DrillError("restored object count does not match the required count")
+            if (
+                arguments.expected_object_bytes is not None
+                and restored.get("object_bytes") != arguments.expected_object_bytes
+            ):
+                raise DrillError("restored object bytes do not match the required total")
             _progress("independent-restore", "verified")
             _progress("schema-migration")
             _run(
@@ -401,6 +459,8 @@ def main() -> int:
                 "status": "verified",
                 "cloud_smoke": cloud_smoke,
                 "import": imported,
+                "preserved_snapshot_ids": sorted(required_snapshot_ids),
+                "cloud_snapshot_count": len(cloud_snapshot_ids),
                 "wrong_key_rejected": True,
                 "restore": restored,
                 "current_alembic_revision": revision,
@@ -411,7 +471,7 @@ def main() -> int:
                 "duration_seconds": round(time.monotonic() - started, 3),
                 "source_dependencies_during_restore": [],
             }
-            _atomic_json(arguments.evidence / "infra2b-restore-drill.json", evidence)
+            _atomic_json(arguments.evidence / arguments.evidence_name, evidence)
             print(json.dumps(evidence, sort_keys=True))
             return 0
     except (DrillError, OSError, ValueError) as exc:

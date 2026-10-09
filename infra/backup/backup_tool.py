@@ -31,6 +31,7 @@ from botocore.exceptions import BotoCoreError, ClientError  # type: ignore[impor
 FORMAT_VERSION = 1
 MAX_SECRET_BYTES = 16 * 1024
 RPO_SECONDS = 24 * 60 * 60
+OBJECT_SCOPES = {"database_references", "full_bucket"}
 OBJECT_QUERY = """
 SELECT logical_class, object_key FROM (
     SELECT 'private_original' AS logical_class, original_storage_key AS object_key
@@ -148,6 +149,13 @@ def _run(command: list[str], *, env: dict[str, str] | None = None) -> str:
     except subprocess.TimeoutExpired as exc:
         raise BackupError(f"{Path(command[0]).name} exceeded the operator timeout") from exc
     if result.returncode:
+        if os.environ.get("SMC_BACKUP_SURFACE_TOOL_ERRORS") == "1":
+            detail = " | ".join(result.stderr.strip().splitlines()[-8:])
+            if detail:
+                raise BackupError(
+                    f"{Path(command[0]).name} failed with exit code {result.returncode}: "
+                    f"{detail[:1024]}"
+                )
         raise BackupError(f"{Path(command[0]).name} failed with exit code {result.returncode}")
     return result.stdout
 
@@ -185,6 +193,30 @@ def _s3(*, restore: bool = False) -> tuple[Any, str]:
         ),
         _required(prefix + "BUCKET"),
     )
+
+
+def _object_scope() -> str:
+    scope = os.environ.get("SMC_BACKUP_OBJECT_SCOPE", "database_references")
+    if scope not in OBJECT_SCOPES:
+        raise BackupError("backup object scope is invalid")
+    return scope
+
+
+def _list_bucket_keys(client: Any, bucket: str) -> list[str]:
+    keys: list[str] = []
+    try:
+        paginator = client.get_paginator("list_objects_v2")
+        for page in paginator.paginate(Bucket=bucket):
+            for item in page.get("Contents", []):
+                key = item.get("Key")
+                if not isinstance(key, str) or not key:
+                    raise BackupError("source bucket inventory is invalid")
+                keys.append(key)
+    except (BotoCoreError, ClientError) as exc:
+        raise BackupError("source bucket listing failed") from exc
+    if len(keys) != len(set(keys)):
+        raise BackupError("source bucket inventory contains duplicate keys")
+    return sorted(keys)
 
 
 def _restic_env() -> dict[str, str]:
@@ -313,13 +345,16 @@ def create_backup() -> dict[str, Any]:
     password = _secret("SMC_DB_MIGRATION_PASSWORD_FILE")
     pg_env, pgpass = _pg_environment(password)
     client, bucket = _s3()
+    object_scope = _object_scope()
     try:
         with _db_connection() as connection:
             connection.execute("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
             snapshot = str(_one(connection.execute("SELECT pg_export_snapshot()"))[0])
             revision = str(_one(connection.execute("SELECT version_num FROM alembic_version"))[0])
             counts = dict(_one(connection.execute(COUNT_QUERY))[0])
-            rows = [(str(row[0]), str(row[1])) for row in connection.execute(OBJECT_QUERY)]
+            database_references = [
+                (str(row[0]), str(row[1])) for row in connection.execute(OBJECT_QUERY)
+            ]
             _run(
                 [
                     "pg_dump",
@@ -342,6 +377,12 @@ def create_backup() -> dict[str, Any]:
                 env=pg_env,
             )
             connection.commit()
+        if object_scope == "full_bucket":
+            source_keys = _list_bucket_keys(client, bucket)
+            rows = [("bucket_object", key) for key in source_keys]
+        else:
+            source_keys = []
+            rows = database_references
         dump.chmod(0o600)
         if dump.stat().st_size == 0:
             raise BackupError("database dump is empty")
@@ -370,12 +411,16 @@ def create_backup() -> dict[str, Any]:
                     "content_type": content_type,
                 }
             )
+        if object_scope == "full_bucket" and _list_bucket_keys(client, bucket) != source_keys:
+            raise BackupError("source bucket inventory changed while backup was running")
         manifest: dict[str, Any] = {
             "format_version": FORMAT_VERSION,
             "backup_id": backup_id,
             "created_at": now.isoformat(),
             "application_commit": _required("SMC_APPLICATION_COMMIT"),
             "alembic_revision": revision,
+            "object_scope": object_scope,
+            "database_reference_count": len(database_references),
             "database": {
                 "path": "database.dump",
                 "byte_size": dump.stat().st_size,
@@ -434,6 +479,9 @@ def create_backup() -> dict[str, Any]:
             "verified_at": datetime.now(UTC).isoformat(),
             "duration_seconds": round(time.monotonic() - started, 3),
             "database_bytes": dump.stat().st_size,
+            "alembic_revision": revision,
+            "database_counts": counts,
+            "object_scope": object_scope,
             "object_count": len(objects),
             "object_bytes": manifest["object_bytes"],
         }
@@ -453,7 +501,30 @@ def _read_manifest(root: Path) -> dict[str, Any]:
         raise BackupError("backup manifest format is unsupported")
     if not isinstance(manifest.get("objects"), list):
         raise BackupError("backup manifest object inventory is invalid")
+    scope = manifest.get("object_scope", "database_references")
+    if scope not in OBJECT_SCOPES:
+        raise BackupError("backup manifest object scope is invalid")
+    manifest["object_scope"] = scope
     return dict(manifest)
+
+
+def _reconcile_database_references(
+    manifest: dict[str, Any], references: set[tuple[str, str]]
+) -> None:
+    inventory = {(item["logical_class"], item["object_key"]) for item in manifest["objects"]}
+    if len(inventory) != len(manifest["objects"]):
+        raise BackupError("backup object inventory contains duplicate entries")
+    if manifest["object_scope"] == "database_references":
+        if references != inventory:
+            raise BackupError("restored database and object inventory do not reconcile")
+        return
+    inventory_keys = {key for _, key in inventory}
+    reference_keys = {key for _, key in references}
+    if not reference_keys.issubset(inventory_keys):
+        raise BackupError("restored database references are missing from full bucket backup")
+    expected_count = manifest.get("database_reference_count")
+    if expected_count is not None and int(expected_count) != len(references):
+        raise BackupError("restored database reference count does not match manifest")
 
 
 def _verify_files(root: Path, manifest: dict[str, Any]) -> None:
@@ -551,11 +622,9 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
             revision = str(_one(connection.execute("SELECT version_num FROM alembic_version"))[0])
             counts = dict(_one(connection.execute(COUNT_QUERY))[0])
             references = {(str(row[0]), str(row[1])) for row in connection.execute(OBJECT_QUERY)}
-        inventory = {(item["logical_class"], item["object_key"]) for item in manifest["objects"]}
         if revision != expected_revision or counts != manifest["database"]["counts"]:
             raise BackupError("restored database metadata does not match manifest")
-        if references != inventory:
-            raise BackupError("restored database and object inventory do not reconcile")
+        _reconcile_database_references(manifest, references)
         for item in manifest["objects"]:
             response = target.get_object(Bucket=bucket, Key=item["object_key"])
             digest = hashlib.sha256()
@@ -578,6 +647,7 @@ def restore_backup(snapshot: str) -> dict[str, Any]:
             "total_seconds": round(finished - started, 3),
             "object_count": len(manifest["objects"]),
             "object_bytes": int(manifest["object_bytes"]),
+            "object_scope": manifest["object_scope"],
         }
     except (BotoCoreError, ClientError, OSError) as exc:
         raise BackupError("restore storage operation failed") from exc

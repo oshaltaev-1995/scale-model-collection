@@ -79,6 +79,23 @@ class _SmokeClient:
         return {}
 
 
+class _InventoryPaginator:
+    def __init__(self, pages: list[dict[str, object]]) -> None:
+        self.pages = pages
+
+    def paginate(self, **_: object) -> list[dict[str, object]]:
+        return self.pages
+
+
+class _InventoryClient:
+    def __init__(self, pages: list[dict[str, object]]) -> None:
+        self.paginator = _InventoryPaginator(pages)
+
+    def get_paginator(self, operation: str) -> _InventoryPaginator:
+        assert operation == "list_objects_v2"
+        return self.paginator
+
+
 def test_installer_writes_only_owner_protected_secrets_and_nonsecret_config(
     tmp_path: Path,
 ) -> None:
@@ -205,6 +222,63 @@ def test_snapshot_identity_is_reported_and_ambiguous_identity_fails() -> None:
     ]
     with pytest.raises(functions["BackupError"], match="ambiguous"):
         functions["_snapshot_for_backup_id"](environment, "test")
+
+
+def test_full_bucket_scope_lists_every_key_and_reconciles_database_subset() -> None:
+    functions = _load(BACKUP_TOOL, "backup_tool_full_bucket_test")
+    client = _InventoryClient(
+        [
+            {"Contents": [{"Key": "originals/b"}]},
+            {
+                "Contents": [
+                    {"Key": "catalogue-illustration/candidates/c"},
+                    {"Key": "originals/a"},
+                ]
+            },
+        ]
+    )
+
+    assert functions["_list_bucket_keys"](client, "media") == [
+        "catalogue-illustration/candidates/c",
+        "originals/a",
+        "originals/b",
+    ]
+    manifest = {
+        "object_scope": "full_bucket",
+        "database_reference_count": 2,
+        "objects": [
+            {"logical_class": "bucket_object", "object_key": "originals/a"},
+            {"logical_class": "bucket_object", "object_key": "originals/b"},
+            {
+                "logical_class": "bucket_object",
+                "object_key": "catalogue-illustration/candidates/c",
+            },
+        ],
+    }
+    functions["_reconcile_database_references"](
+        manifest,
+        {("private_original", "originals/a"), ("private_original", "originals/b")},
+    )
+
+    manifest["objects"] = manifest["objects"][1:]
+    with pytest.raises(functions["BackupError"], match="missing from full bucket"):
+        functions["_reconcile_database_references"](
+            manifest,
+            {("private_original", "originals/a"), ("private_original", "originals/b")},
+        )
+
+
+def test_database_reference_scope_remains_exact() -> None:
+    functions = _load(BACKUP_TOOL, "backup_tool_reference_scope_test")
+    manifest = {
+        "object_scope": "database_references",
+        "objects": [{"logical_class": "catalogue_original", "object_key": "catalogue/a"}],
+    }
+    references = {("catalogue_original", "catalogue/a")}
+
+    functions["_reconcile_database_references"](manifest, references)
+    with pytest.raises(functions["BackupError"], match="do not reconcile"):
+        functions["_reconcile_database_references"](manifest, set())
 
 
 def test_import_snapshot_is_idempotent_copy_plus_full_repository_check(

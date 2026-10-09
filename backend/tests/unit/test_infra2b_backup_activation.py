@@ -34,6 +34,7 @@ class _SmokeClient:
     def __init__(self, *, anonymous: bool = False) -> None:
         self.anonymous = anonymous
         self.objects: dict[str, bytes] = {}
+        self.put_parameters: dict[str, object] = {}
 
     def head_bucket(self, **_: object) -> dict[str, object]:
         return {}
@@ -43,7 +44,8 @@ class _SmokeClient:
             raise _client_error(403, "ListObjectsV2")
         return {"KeyCount": len(self.objects)}
 
-    def put_object(self, *, Key: str, Body: bytes, **_: object) -> dict[str, object]:  # noqa: N803
+    def put_object(self, *, Key: str, Body: bytes, **parameters: object) -> dict[str, object]:  # noqa: N803
+        self.put_parameters = parameters
         self.objects[Key] = Body
         return {}
 
@@ -139,6 +141,7 @@ def test_cloud_destination_smoke_is_private_integral_and_cleans_up() -> None:
     assert result["bucket_private"] is True
     assert result["list_write_read_delete"] is True
     assert result["temporary_object_deleted"] is True
+    assert "IfNoneMatch" not in authenticated.put_parameters
     assert authenticated.objects == {}
 
 

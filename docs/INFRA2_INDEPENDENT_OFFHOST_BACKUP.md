@@ -67,8 +67,10 @@ and outside Cloud.ru before production reliance.
 ## 4. Destination and repository verification
 
 `scripts/infra2b_backup_destination.py smoke` proves authenticated bucket metadata/list, create-only
-write, full-byte read and SHA-256 equality, delete/absence, and anonymous list/read denial. Its
-unique `infra2b-smoke/` object is removed even after a failure.
+write to a cryptographically random temporary key, full-byte read and SHA-256 equality,
+delete/absence, and anonymous list/read denial. Cloud.ru's documented `PutObject` header set does
+not include `If-None-Match`, so collision avoidance relies on the 128-bit random key rather than an
+unsupported conditional header. Its unique `infra2b-smoke/` object is removed even after a failure.
 
 The existing `infra/backup/backup_tool.py` initializes restic repository version 2 idempotently. It
 now reports the exact snapshot ID after every backup, supports a bounded `import-snapshot` operation,

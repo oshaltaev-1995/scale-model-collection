@@ -52,6 +52,7 @@ def _run(
     environment: dict[str, str],
     expected_failure: bool = False,
     capture: bool = True,
+    surfaced_error_prefix: str | None = None,
     cwd: Path = ROOT,
 ) -> str:
     result = subprocess.run(
@@ -68,6 +69,10 @@ def _run(
             raise DrillError("an operation expected to fail succeeded")
         return "expected-failure"
     if result.returncode:
+        if surfaced_error_prefix:
+            detail = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else ""
+            if detail.startswith(surfaced_error_prefix):
+                raise DrillError(detail[:512])
         raise DrillError(f"{Path(arguments[0]).name} failed at {arguments[-1]}")
     return result.stdout
 
@@ -230,7 +235,14 @@ def main() -> int:
                 "/opt/infra2b_backup_destination.py",
             )
             _progress("cloud-destination-smoke")
-            cloud_smoke = _json_output(_run(*helper, "smoke", environment=environment))
+            cloud_smoke = _json_output(
+                _run(
+                    *helper,
+                    "smoke",
+                    environment=environment,
+                    surfaced_error_prefix="INFRA-2B backup destination operation failed:",
+                )
+            )
             _progress("cloud-destination-smoke", "verified")
             _progress("isolated-restore-services")
             _run(
@@ -375,7 +387,14 @@ def main() -> int:
             )
             _progress("retention-dry-run", "verified")
             _progress("corruption-detection")
-            corruption = _json_output(_run(*helper, "corruption-smoke", environment=environment))
+            corruption = _json_output(
+                _run(
+                    *helper,
+                    "corruption-smoke",
+                    environment=environment,
+                    surfaced_error_prefix="INFRA-2B backup destination operation failed:",
+                )
+            )
             _progress("corruption-detection", "verified")
             evidence = {
                 "status": "verified",

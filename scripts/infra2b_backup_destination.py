@@ -130,7 +130,6 @@ def smoke(authenticated: Any, anonymous: Any, bucket: str) -> dict[str, Any]:
             Key=key,
             Body=payload,
             ContentType="application/octet-stream",
-            IfNoneMatch="*",
         )
         created = True
         response = authenticated.get_object(Bucket=bucket, Key=key)
@@ -265,9 +264,20 @@ def main() -> int:
         print(json.dumps(result, sort_keys=True))
         return 0
     except (ActivationError, BotoCoreError, ClientError, OSError, ValueError) as exc:
-        print(
-            f"INFRA-2B backup destination operation failed: {type(exc).__name__}", file=sys.stderr
-        )
+        if isinstance(exc, ClientError):
+            response = exc.response
+            error = response.get("Error", {})
+            metadata = response.get("ResponseMetadata", {})
+            detail = (
+                f"ClientError operation={exc.operation_name} "
+                f"status={int(metadata.get('HTTPStatusCode', 0))} "
+                f"code={str(error.get('Code', 'Unknown'))[:64]}"
+            )
+        elif isinstance(exc, ActivationError):
+            detail = str(exc)
+        else:
+            detail = type(exc).__name__
+        print(f"INFRA-2B backup destination operation failed: {detail}", file=sys.stderr)
         return 1
 
 

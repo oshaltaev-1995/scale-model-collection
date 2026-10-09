@@ -25,6 +25,7 @@ from botocore.exceptions import BotoCoreError, ClientError  # type: ignore[impor
 
 CONFIG_PATH = Path("/etc/omaverstas/backup.env")
 MAX_BYTES = 16 * 1024
+SMOKE_PREFIX = "infra2b-smoke/"
 REQUIRED_CONFIG = {
     "SMC_BACKUP_REPOSITORY",
     "SMC_BACKUP_S3_ENDPOINT_URL",
@@ -117,7 +118,7 @@ def _denied(operation: Any) -> bool:
 
 
 def smoke(authenticated: Any, anonymous: Any, bucket: str) -> dict[str, Any]:
-    key = f"infra2b-smoke/{secrets.token_hex(16)}"
+    key = f"{SMOKE_PREFIX}{secrets.token_hex(16)}"
     payload = secrets.token_bytes(4096)
     expected = hashlib.sha256(payload).hexdigest()
     created = False
@@ -190,17 +191,44 @@ def _run(
         raise ActivationError(f"{Path(command[0]).name} failed with exit code {result.returncode}")
 
 
-def _delete_prefix(client: Any, bucket: str, prefix: str) -> None:
+def _delete_prefix(client: Any, bucket: str, prefix: str) -> int:
     paginator = client.get_paginator("list_objects_v2")
     pending: list[dict[str, str]] = []
+    deleted = 0
+
+    def flush() -> None:
+        nonlocal deleted
+        if not pending:
+            return
+        response = client.delete_objects(
+            Bucket=bucket,
+            Delete={"Objects": pending, "Quiet": True},
+        )
+        if response.get("Errors"):
+            raise ActivationError("temporary object cleanup was rejected")
+        deleted += len(pending)
+        pending.clear()
+
     for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
         for item in page.get("Contents", []):
             pending.append({"Key": str(item["Key"])})
             if len(pending) == 1000:
-                client.delete_objects(Bucket=bucket, Delete={"Objects": pending, "Quiet": True})
-                pending = []
-    if pending:
-        client.delete_objects(Bucket=bucket, Delete={"Objects": pending, "Quiet": True})
+                flush()
+    flush()
+    return deleted
+
+
+def cleanup_smoke_objects(config: dict[str, str], client: Any) -> dict[str, Any]:
+    bucket = config["SMC_BACKUP_BUCKET"]
+    deleted = _delete_prefix(client, bucket, SMOKE_PREFIX)
+    remaining = client.list_objects_v2(Bucket=bucket, Prefix=SMOKE_PREFIX, MaxKeys=1)
+    if remaining.get("KeyCount", 0):
+        raise ActivationError("temporary smoke object cleanup could not be verified")
+    return {
+        "status": "verified",
+        "deleted_object_count": deleted,
+        "temporary_prefix_empty": True,
+    }
 
 
 def corruption_smoke(config: dict[str, str], client: Any) -> dict[str, Any]:
@@ -247,7 +275,7 @@ def corruption_smoke(config: dict[str, str], client: Any) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("smoke", "corruption-smoke"))
+    parser.add_argument("command", choices=("smoke", "cleanup-smoke", "corruption-smoke"))
     arguments = parser.parse_args()
     try:
         config = _load_config()
@@ -258,6 +286,8 @@ def main() -> int:
                 _client(config, anonymous=True),
                 config["SMC_BACKUP_BUCKET"],
             )
+        elif arguments.command == "cleanup-smoke":
+            result = cleanup_smoke_objects(config, authenticated)
         else:
             result = corruption_smoke(config, authenticated)
         print(json.dumps(result, sort_keys=True))

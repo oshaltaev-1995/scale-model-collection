@@ -74,6 +74,9 @@ unsupported conditional header. Its unique `infra2b-smoke/` object is removed ev
 An anonymous operation is considered denied only after a definitive HTTP 4xx response. A successful
 anonymous operation fails activation, while transport errors and 5xx responses remain inconclusive
 and also fail activation rather than being mistaken for privacy evidence.
+The bounded `cleanup-smoke` operation deletes and verifies only the dedicated
+`infra2b-smoke/` prefix, allowing residue from an interrupted smoke attempt to be removed without
+touching the canonical `restic/` repository.
 
 The existing `infra/backup/backup_tool.py` initializes restic repository version 2 idempotently. It
 now reports the exact snapshot ID after every backup, supports a bounded `import-snapshot` operation,

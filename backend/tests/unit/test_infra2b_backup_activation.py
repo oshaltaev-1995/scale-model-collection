@@ -42,7 +42,20 @@ class _SmokeClient:
     def list_objects_v2(self, **_: object) -> dict[str, object]:
         if self.anonymous:
             raise _client_error(403, "ListObjectsV2")
-        return {"KeyCount": len(self.objects)}
+        prefix = str(_.get("Prefix", ""))
+        keys = [key for key in self.objects if key.startswith(prefix)]
+        return {"KeyCount": len(keys), "Contents": [{"Key": key} for key in keys]}
+
+    def get_paginator(self, _: str) -> _SmokeClient:
+        return self
+
+    def paginate(self, **parameters: object) -> list[dict[str, object]]:
+        return [self.list_objects_v2(**parameters)]
+
+    def delete_objects(self, *, Delete: dict[str, object], **_: object) -> dict[str, object]:  # noqa: N803
+        for item in Delete["Objects"]:  # type: ignore[union-attr]
+            self.objects.pop(str(item["Key"]), None)
+        return {}
 
     def put_object(self, *, Key: str, Body: bytes, **parameters: object) -> dict[str, object]:  # noqa: N803
         self.put_parameters = parameters
@@ -155,6 +168,26 @@ def test_anonymous_denial_accepts_definitive_4xx_but_not_service_failure() -> No
     assert functions["_denied"](lambda: denied_with(403)) is True
     with pytest.raises(functions["ActivationError"], match="service error"):
         functions["_denied"](lambda: denied_with(500))
+
+
+def test_cleanup_smoke_objects_is_strictly_namespaced() -> None:
+    functions = _load(DESTINATION, "infra2b_destination_cleanup_test")
+    client = _SmokeClient()
+    client.objects = {
+        "infra2b-smoke/failed-run": b"temporary",
+        "restic/config": b"preserve",
+    }
+
+    result = functions["cleanup_smoke_objects"](
+        {"SMC_BACKUP_BUCKET": "private-backup-bucket"}, client
+    )
+
+    assert result == {
+        "status": "verified",
+        "deleted_object_count": 1,
+        "temporary_prefix_empty": True,
+    }
+    assert client.objects == {"restic/config": b"preserve"}
 
 
 def test_snapshot_identity_is_reported_and_ambiguous_identity_fails() -> None:

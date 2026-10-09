@@ -1,10 +1,10 @@
 # P7.13A — Backup / Restore Preparation
 
-**Status:** IMPLEMENTATION READY / INFRA-2B CLOUD.RU ACTIVATION IN PROGRESS
+**Status:** REAL OFF-HOST PRE-PRODUCTION DRILL VERIFIED / LIVE SCHEDULE DEFERRED
 
-**Evidence date:** 2026-09-25 (Europe/Helsinki)
-**Scope:** encrypted, coherent backup tooling and an actual isolated restore drill; no production
-account, host timer, credential, or off-host repository was activated.
+**Evidence date:** 2026-10-09 (Europe/Helsinki)
+**Scope:** encrypted, coherent backup tooling plus an actual isolated restore drill against the
+independent Cloud.ru repository. No live production PostgreSQL backup or host timer is claimed.
 
 ## 1. Authoritative requirement
 
@@ -28,8 +28,9 @@ The roadmap says:
 >
 > Final targets should be reviewed before broader public launch.
 
-The offline implementation and restore drill are complete. Independent off-host activation is not:
-P7.13 therefore remains truthful about the external gate rather than claiming live closure.
+The offline implementation and a real independent Cloud.ru restore drill are complete. No
+production database exists yet, so routine live scheduling and freshness monitoring remain a later
+deployment step rather than a falsely claimed live backup.
 
 ## 2. Reconciliation
 
@@ -38,11 +39,11 @@ P7.13 therefore remains truthful about the external gate rather than claiming li
 | PostgreSQL logical dump/restore | PARTIAL (P7.6) | COMPLETE offline; PG 18 custom dump, list validation, restore |
 | Encrypted backup set | MISSING | COMPLETE offline; restic repository encryption and wrong-key test |
 | Media protection | PARTIAL (primary storage only) | COMPLETE offline contract; referenced bytes included with checksums |
-| Independent off-host storage | MISSING | BLOCKED BY ACTIVATION; separate Garage is explicitly only a simulation |
+| Independent off-host storage | MISSING | VERIFIED by INFRA-2B against a real private Cloud.ru repository |
 | Retention/scheduling | MISSING | IMPLEMENTATION READY; policy and timer template, not activated |
 | Automated verification | MISSING | COMPLETE offline; manifest, checksums, `restic check --read-data` |
 | Actual restore drill | MISSING | COMPLETE against fresh isolated DB and bucket |
-| Real post-activation restore proof | MISSING | BLOCKED BY EXTERNAL ACTIVATION |
+| Real post-activation restore proof | MISSING | COMPLETE for the authoritative pre-production checkpoint; live scheduling deferred |
 
 No conflict was found with P7.6, P7.7, P7.9, or P7.12. Their role and credential boundaries are
 preserved.
@@ -106,22 +107,25 @@ The implementation uses restic 0.19.1, pinned by image digest. Its official docu
 
 ## 5. Storage and failure domains
 
-Future production requires an S3-compatible restic repository in an account/bucket and operational
-failure domain independent of the primary Yandex Object Storage bucket and production VPS. A second
-bucket in the same primary account is not sufficient. `compose.backup.contract.yaml` accepts the
-destination endpoint/region/repository and separate credentials without vendor coupling. The
-maintenance container joins the private database network plus a dedicated egress-capable backup
-network; PostgreSQL remains only on the private database network.
+Cloud.ru Evolution Object Storage now supplies the S3-compatible restic repository in an
+account/provider and operational failure domain independent of the primary Yandex Object Storage
+bucket and production VPS. A second bucket in the same primary account would not have been
+sufficient. `compose.backup.contract.yaml` accepts the destination endpoint/region/repository and
+separate credentials without vendor coupling. The maintenance container joins the private database
+network plus a dedicated egress-capable backup network; PostgreSQL remains only on the private
+database network.
 
-The offline proof used three real Garage 2.3 HTTP/S3 servers with independent volumes:
+The original offline proof used three real Garage 2.3 HTTP/S3 servers with independent volumes:
 
 1. source primary media;
 2. backup destination (**OFF-HOST SIMULATION**, not actual off-host protection);
 3. empty restore target.
 
-The destination denied anonymous list, read, and write. Future backup-destination credentials need
-only repository-prefix read/write/list/delete required by restic retention; source credentials should
-be read-only for protected object keys. Neither credential is an application runtime/admin key.
+That simulated destination denied anonymous list, read, and write. INFRA-2B subsequently verified
+the same private-destination contract and real encrypted recovery against Cloud.ru. Production
+backup-destination credentials need only repository-prefix read/write/list/delete required by
+restic retention; source credentials should be read-only for protected object keys. Neither
+credential is an application runtime/admin key.
 Ordinary provider durability is not backup immutability. Object Lock/WORM is not selected for closed
 alpha because it complicates privacy deletion and retention; activation should instead use a separate
 account/security boundary, narrowly scoped credentials, provider deletion protection/versioning if
@@ -265,27 +269,30 @@ those are intentionally absent from the routine production contract.
 
 ## 12. Boundaries and handoff
 
-- No production/off-host provider, account, bucket, secret, timer or scheduler was created.
+- P7.13A itself created no production/off-host provider, account, bucket, secret, timer or
+  scheduler. INFRA-2B later activated the independent Cloud.ru repository for the authoritative
+  pre-production recovery set; the live-production timer remains disabled.
 - No schema migration was added by P7.13; the current repository Alembic head is `20261006_0046`.
 - Manual development database and media storage are never referenced by the smoke harness.
 - P7.14 now requires a verified backup for every deploy, at most one hour old for schema changes,
-  and refuses strict production admission until this package has independent off-host evidence. It
-  treats restore as a reviewed last resort, never an arbitrary destructive schema downgrade.
+  and requires independent off-host evidence, which INFRA-2B now supplies for the authoritative
+  pre-production set. It treats restore as a reviewed last resort, never an arbitrary destructive
+  schema downgrade.
 - P7.18A now supplies deployment/cutover/rollback orchestration and consumes this restore drill;
-  the real off-host destination and deployed-host rollback rehearsal remain activation pending.
+  only the deployed-host rollback rehearsal remains activation pending.
 - P7.12 owns activated monitoring/alert delivery.
 - P7.8 remains external-activation pending; P7.14 is now closed without activating this repository.
 
-This package is ready for external activation; it is not evidence that independent backups are live.
+This package now has real independent pre-production recovery evidence; it is not evidence that a
+nonexistent production database already has scheduled backups.
 
-## INFRA-2B activation delta (2026-10-08)
+## INFRA-2B activation delta (2026-10-09)
 
-Cloud.ru Evolution Object Storage is the approved independent destination. The provider contract,
-interactive host-only credential installer, private destination smoke, restic snapshot import,
-wrong-key/retention/corruption checks, and current-schema isolated restore orchestration are defined
-in [INFRA-2B — Independent off-host backup activation](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
-This status remains activation-pending until the real credential step and Cloud.ru drill produce
-host evidence; no provider result is inferred from repository tests.
+Cloud.ru Evolution Object Storage is the verified independent destination. Real host evidence covers
+private list/write/read/delete, encrypted snapshot import, wrong-key rejection, retention dry-run,
+`restic check --read-data`, corruption detection and deletion, exact 4,556-object restore, schema
+0041→0046 migration, and isolated backend/worker smoke without Yandex or Garage. See
+[INFRA-2B — Independent off-host backup activation](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
 
 ## C2 schema/privacy delta (2026-10-06)
 
@@ -299,4 +306,5 @@ old byte cannot become newly downloadable after restore.
 Because no independent post-snapshot erasure record exists, off-host activation now also requires
 an append-only separate-failure-domain journal containing only erased User UUID, time and operation
 ID. Any historical restore stays non-public with feature/email/jobs OFF until journal replay,
-expired-export cleanup and privacy validation complete. This local delta does not mark P7.13 live.
+expired-export cleanup and privacy validation complete. The verified Cloud.ru drill does not claim
+live production scheduling for a database that does not yet exist.

@@ -1004,9 +1004,9 @@ are externally supplied, URLs are encoded without logging passwords, and databas
 private evidence containing user data—not public artifacts or same-host disaster recovery.
 
 Offline checks reject wrong passwords, verify no trust rule or host publication, test privilege
-denial and preserve data through migration, backup/restore and restart. Real credential delivery,
-off-host encrypted backups, operational alerts, external exposure verification and the complete
-P7.16 review remain open. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
+denial and preserve data through migration, backup/restore and restart. INFRA-2B later verified the
+real off-host encrypted recovery path; live database scheduling, operational alerts and external
+exposure verification remain open. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md`.
 
 ## 17.31 Encrypted backup boundary (Platform P7.13A)
 
@@ -1017,8 +1017,9 @@ arguments, manifests or logs. Anonymous destination list/read/write is denied. R
 separate empty database and bucket plus an exact target-bound confirmation; it refuses same-source
 targets, wrong keys, corruption, unsupported schema/format and missing objects. Historical backups
 are sensitive user data and can retain previously deleted bytes until the documented retention
-window expires. Real off-host protection and password escrow are activation requirements, not
-claims made by the offline Garage drill. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
+window expires. INFRA-2B later verified real Cloud.ru off-host protection; independent password
+escrow remains mandatory before production reliance. See
+`PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
 ## 17.32 Migration/deployment security boundary (Platform P7.14)
 
@@ -1267,6 +1268,12 @@ internal-only PostgreSQL/Garage targets; it must not contact Yandex or the origi
 Wrong-key rejection, exact manifest reconciliation and `restic check --read-data` are mandatory.
 Corruption testing uses and deletes a unique disposable repository prefix rather than damaging the
 canonical repository. Messaging/Exchange, email, jobs and public traffic remain OFF throughout.
+
+The 2026-10-09 real drill verified private Cloud.ru round-trip/delete, encrypted import, wrong-key
+rejection, `restic check --read-data`, exact restoration of 4,556 objects / 2,128,470,643 bytes,
+schema 0041→0046 migration, isolated backend/worker smoke, retention dry-run and temporary
+corruption detection/cleanup without Yandex, Garage or an original PostgreSQL dependency. Root-only
+evidence remains on the VPS; no application service or public listener was left running.
 
 Backup activation does not satisfy the separate post-erasure journal requirement and does not waive
 the backend/worker image High-CVE gate. See

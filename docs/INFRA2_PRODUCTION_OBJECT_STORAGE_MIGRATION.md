@@ -1,11 +1,12 @@
 # INFRA-2 — Production object storage migration and backup foundation
 
-**Status:** STORAGE MIGRATION VERIFIED / INFRA-2B INDEPENDENT BACKUP ACTIVATION IN PROGRESS
+**Status:** STORAGE MIGRATION AND INDEPENDENT RECOVERY DRILL VERIFIED
 
-**Evidence date:** 2026-10-08 (Europe/Helsinki)
+**Evidence date:** 2026-10-09 (Europe/Helsinki)
 **Scope:** prepare and prove an exact, reversible migration from the current private Garage corpus
-to the already provisioned private Yandex Object Storage bucket. This package does not deploy the
-application publicly and does not activate an independent backup destination.
+to the already provisioned private Yandex Object Storage bucket, then verify independent recovery
+through INFRA-2B. This package does not deploy the application publicly or enable a live backup
+schedule for a nonexistent production database.
 
 ## 1. Reconciled architecture
 
@@ -179,10 +180,11 @@ destination must be in an account/provider and operational failure domain indepe
 Selectel VPS and the primary Yandex account/bucket. A second bucket in the same Yandex account is
 not accepted.
 
-No such independent destination has been selected or activated. INFRA-2 therefore preserves the
-provider-neutral restic contract and records destination selection, least-privilege credentials,
-password escrow, scheduling, monitoring and a real restore drill as a mandatory external gate. It
-does not invent a provider or claim off-host backup completion.
+Cloud.ru Evolution Object Storage is the activated independent destination for the current
+authoritative pre-production recovery set. The encrypted restic import, wrong-key rejection,
+`restic check --read-data`, isolated PostgreSQL/media restore and current-code application/worker
+smoke passed on 2026-10-09. Live production scheduling and monitoring remain deferred until a
+production database/application exists; this result does not invent a live database backup.
 
 Post-erasure restores remain privacy-quarantined. The separate append-only,
 integrity-authenticated erasure journal in an independent failure domain is also not implemented and
@@ -274,8 +276,8 @@ pre-Messaging schema-0041 image is intentionally no longer used as a rollback ca
 - Domain, DNS, TLS, Brevo, public edge and Closed Alpha are not configured or started.
 - Messaging/Exchange remains OFF.
 - Bucket versioning remains OFF; changing it is not part of this migration.
-- Cloud.ru is selected as the independent backup destination; real activation and restore evidence
-  are tracked in [INFRA-2B](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). The erasure journal remains a
+- Cloud.ru is the independently restore-drilled backup destination. Exact activation evidence is
+  tracked in [INFRA-2B](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). The erasure journal remains a
   separate open external gate.
 - The separate backend/worker image gcc-14/zlib High-CVE gate is not waived or closed.
 - INFRA-2 completion does not approve production cutover.

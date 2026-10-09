@@ -1,8 +1,8 @@
 # INFRA-2B — Independent off-host backup activation
 
-**Status:** IMPLEMENTATION READY / CLOUD.RU CREDENTIAL AND LIVE DRILL PENDING
+**Status:** REAL CLOUD.RU DRILL VERIFIED / LIVE PRODUCTION SCHEDULING DEFERRED
 
-**Evidence date:** 2026-10-08 (Europe/Helsinki)
+**Evidence date:** 2026-10-09 (Europe/Helsinki)
 **Scope:** activate the existing P7.13 encrypted backup/restore contract against a private Cloud.ru
 Evolution Object Storage bucket. This package does not deploy the application, start the public
 edge, or enable Messaging/Exchange.
@@ -152,3 +152,33 @@ will create coherent live sets directly from the private database and Yandex sou
 the restic password, activate monitoring, run a fresh real backup and restore drill, and preserve
 the erasure-journal gate. The current pre-production import is real off-host disaster-recovery
 evidence; it is not a claim that a nonexistent production database is already scheduled.
+
+## 9. Verified Cloud.ru activation evidence
+
+The operator installed the real credentials directly on `omaverstas-prod`; no credential value was
+returned to Codex. The private destination smoke passed authenticated list/write/read/delete,
+round-trip SHA-256, anonymous denial and exact temporary-object cleanup. A residue from one failed
+permission-propagation smoke was subsequently deleted by the bounded `infra2b-smoke/` cleanup, which
+reported one deletion and an empty prefix.
+
+The verified source was Backup ID `20261004T181009Z-db66d3f6`, original snapshot
+`6202566934b573d19a09e3c4e3caded300909961aa7346b5e9a75ecf5be2fe37`. Restic copied and
+re-encrypted it as Cloud.ru snapshot
+`ee05084ba587ec5ba5e45da4e7834465a8fb43f2bbac353297f903ea1a39113f`. The complete drill took
+311.457 seconds. Wrong-key access failed, the retention policy dry-run made no destructive changes,
+`restic check --read-data` passed, and corruption of a temporary repository was detected before its
+prefix was deleted.
+
+Independent restore used no source dependency and recovered schema `20261004_0041`, 1,042
+CatalogueItems, 4,556 referenced objects and 2,128,470,643 object bytes. Exact size, SHA-256 and
+content-type reconciliation passed. The normal Alembic chain reached `20261006_0046`; isolated
+backend readiness and worker availability passed with Messaging/Exchange OFF. Database restore took
+71.63 seconds, media restore 67.619 seconds and full restore verification 169.96 seconds.
+
+Root-only aggregate evidence is retained at
+`/var/lib/omaverstas/backup-activation/evidence/infra2b-restore-drill.json` as root:root 0600 beneath
+a root:root 0700 directory. Post-drill cleanup left zero containers, no failed systemd units and no
+application listener; only loopback DNS and SSH 22 remained. UFW, key-only/root-disabled SSH,
+Docker/containerd and swap remained healthy. This verifies the current authoritative
+pre-production recovery set; it does not claim a scheduled backup of a production database that is
+not yet deployed.

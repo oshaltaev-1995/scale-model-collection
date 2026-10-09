@@ -147,8 +147,9 @@ retry remains P7.15 work. See `PLATFORM_P7_10_WORKER_RELIABILITY.md`.
   receive only `SMC_DATABASE_URL`. Never run Alembic in each process startup.
 - P7.6 provides `pg_dump` custom-format backup and isolated restore verification. P7.13A now
   provides the encrypted coherent-set tool, daily timer template, 7/4/6 retention, full repository
-  verification and an isolated DB/media/application restore drill. The real independent off-host
-  repository and timer remain activation pending. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md` and
+  verification and an isolated DB/media/application restore drill. A real independent Cloud.ru
+  recovery drill has passed; the live-production timer remains deferred until production PostgreSQL
+  exists. See `PLATFORM_P7_6_PRODUCTION_POSTGRESQL.md` and
   `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 - PostgreSQL is not public.
 - Use durable storage and capacity monitoring.
@@ -172,7 +173,8 @@ Use a private S3-compatible provider through an application-owned adapter:
 - short-lived scoped upload/download grants where appropriate;
 - separate quarantine/original/derivative/import/export namespaces;
 - no permanent public media URL as canonical data;
-- deliberate encryption/versioning/protection choices, with independent off-host backup later;
+- deliberate encryption/versioning/protection choices, with independent off-host recovery verified
+  and live backup scheduling enabled only after production PostgreSQL exists;
 - lifecycle rules only for temporary quarantine/import/export objects as explicitly documented;
 - originals retained until explicit user deletion or future approved policy.
 
@@ -251,11 +253,12 @@ Rollback must distinguish application rollback from non-reversible schema/data r
 P7.14 makes this sequence an offline-tested fail-closed contract. A candidate is a clean immutable
 Git SHA. Code-only releases require a verified backup within 24 hours; schema releases require a
 fresh verified backup within one hour, one migration runner, an upgrade-only risk review and the
-P7.6 migration credential. Strict production also requires independently off-host evidence, so it
-is intentionally non-ready while P7.13 activation is pending. Success is recorded only after API
-readiness, a fresh worker heartbeat when worker code changed, edge reachability and bounded
-synthetic functional smoke. Downgrade is never automatic; prefer code rollback only when the
-schema/readiness contract is explicitly compatible, otherwise use the P7.13 restore decision.
+P7.6 migration credential. The independent P7.13 Cloud.ru recovery evidence is verified, but strict
+production remains non-ready until live backup scheduling and the other production gates are
+active. Success is recorded only after API readiness, a fresh worker heartbeat when worker code
+changed, edge reachability and bounded synthetic functional smoke. Downgrade is never automatic;
+prefer code rollback only when the schema/readiness contract is explicitly compatible, otherwise
+use the P7.13 restore decision.
 See `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`. P7.18 still owns exact production commands.
 
 ## 12. Health, Logging, and Monitoring
@@ -302,8 +305,9 @@ These targets are internal, not public SLA promises. Backup retention and deleti
 INFRA-2B selects Cloud.ru Evolution Object Storage as the independent encrypted restic destination.
 Its endpoint/region contract, host-only secret installation, historical `final-1042` import and real
 isolated restore procedure are documented in
-[`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). Until that live drill
-passes, this section remains a required contract rather than activated production scheduling.
+[`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md). The real drill
+passed on 2026-10-09. Until live PostgreSQL exists and the production schedule is enabled, this
+section remains a required contract rather than activated production scheduling.
 
 ## 14. VPS Capacity Assessment
 
@@ -394,8 +398,9 @@ endpoint; do not broaden it to wildcard `https:`. Production must keep interacti
 disabled, exact Host/proxy/origin controls enabled, and service-specific P7.9 secret mounts.
 
 This gate does not activate a host or provider. Named production operator access with a strong
-second factor, P7.8/P7.12/P7.13 external activation, deployed-environment P7.17 smoke and P7.18
-rollback rehearsal remain required. See `PLATFORM_P7_16_SECURITY_HARDENING.md`.
+second factor, P7.8/P7.12 external activation, P7.13 live scheduling, deployed-environment P7.17
+smoke and P7.18 rollback rehearsal remain required. See
+`PLATFORM_P7_16_SECURITY_HARDENING.md`.
 
 ## C2 messaging/exchange activation sequence
 
@@ -444,13 +449,14 @@ verified all objects without copying any. The temporary Garage tunnel was remove
 Garage stays intact as rollback protection. A loopback-only SSH reverse tunnel is the approved
 temporary source path; no public Garage listener or firewall rule is permitted. This package does
 not start edge or application services. The primary Yandex bucket is not an independent backup;
-P7.13 still needs an external account/provider failure domain and a real restore drill. See
+P7.13's independent Cloud.ru recovery drill has passed, while live scheduling awaits production
+PostgreSQL. See
 [`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
 
 ## INFRA-2B independent off-host backup
 
-Cloud.ru Evolution Object Storage is the selected independent P7.13 destination. Activation reuses
-the existing provider-neutral backup tool and must prove private S3 access, encrypted restic import,
+Cloud.ru Evolution Object Storage is the verified independent P7.13 destination. Activation reused
+the existing provider-neutral backup tool and proved private S3 access, encrypted restic import,
 wrong-key rejection, full isolated database/media restore, current-schema migration, application and
 worker smoke, retention dry-run and corruption detection. See
 [`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).

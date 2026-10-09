@@ -390,10 +390,10 @@ provenance are closed; see
 `PLATFORM_P3_6A_R1_REFERENCE_COVERAGE.md`. The authoritative integrated closure record is
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
-**Next local execution package:** P7.15 — Admin recovery. Platform Phases 4, 5 and 6 are
-closed/complete; Platform Phase 7 is active, P7.1–P7.7 and P7.9–P7.11 are closed, while P7.8 and
-P7.12 have offline implementation ready but remain externally blocked pending activation. P7.13
-awaits independent off-host activation and P7.14 is closed.
+**Current Phase 7 status:** Platform Phases 4, 5 and 6 are closed/complete; Platform Phase 7 is
+active, P7.1–P7.7, P7.9–P7.11 and P7.14–P7.16 are closed, while P7.8 and P7.12 have offline
+implementation ready but remain externally blocked pending activation. P7.13 has a verified
+independent Cloud.ru pre-production restore drill; live scheduling awaits production PostgreSQL.
 
 ## Goal
 
@@ -1240,8 +1240,9 @@ separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Prod
 and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.11 — Health and
 readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
 P7.8 — Transactional email and
-P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 awaits
-independent off-host activation. P7.16 — Security hardening is closed. C2's current-image rescan
+P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 has
+verified independent Cloud.ru recovery evidence while live scheduling awaits production PostgreSQL.
+P7.16 — Security hardening is closed. C2's current-image rescan
 leaves backend/worker cutover blocked by three unfixed Debian High findings while application
 dependencies and edge are clean. P7.17 remains deployment-gated. P7.18 has completed its offline
 implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
@@ -1252,9 +1253,10 @@ the canonical protected filesystem layout, active UFW/key-only SSH/swap and no a
 listener. No production service, domain, migration, P7.17/P7.19/P7.20 or Closed Alpha was activated.
 INFRA-2 storage migration is verified: exact source/target manifests cover 5,978 objects /
 4,504,476,548 bytes with zero missing, extra or mismatched keys, and a second run copied nothing.
-Garage remains intact. Cloud.ru Evolution Object Storage is now selected as the independent
-off-host destination; INFRA-2B implementation is ready and real credential installation plus the
-Cloud.ru import/isolated-restore drill remain the only INFRA-2 activation work. See
+Garage remains intact. Cloud.ru Evolution Object Storage is the verified independent off-host
+destination: real credentials, encrypted snapshot import, wrong-key/corruption checks and an exact
+isolated restore passed without source dependencies. Live production scheduling remains deferred
+until production PostgreSQL exists. See
 [`INFRA1_PRODUCTION_HOST_BOOTSTRAP.md`](INFRA1_PRODUCTION_HOST_BOOTSTRAP.md) and
 [`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md),
 plus [`INFRA2_INDEPENDENT_OFFHOST_BACKUP.md`](INFRA2_INDEPENDENT_OFFHOST_BACKUP.md).
@@ -1439,9 +1441,10 @@ provider-neutral adapter remains authoritative; one bucket with separate private
 Catalogue media, quarantine, import and export prefixes is the initial contract. Production
 privacy, SigV4 grants, narrow CORS, 24-hour application expiry and transient-prefix lifecycle
 are specified. Versioning begins OFF so permanent deletion does not silently retain old versions;
-P7.13 still owes independent off-host protection for irreplaceable originals. Real offline Garage
-verification covers HEIC/JPEG through the API and worker, scoped/expired grants and anonymous
-denial. Production activation and provider-specific acceptance remain later owner-authorized work.
+P7.13 now has independent Cloud.ru recovery evidence for the authoritative pre-production set.
+Real offline Garage verification covers HEIC/JPEG through the API and worker, scoped/expired grants
+and anonymous denial. Production activation and provider-specific acceptance remain later
+owner-authorized work.
 See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## P7.8 — Transactional email
@@ -1477,7 +1480,8 @@ but no real Brevo key has been installed. See
 ## P7.9 — Secrets
 
 Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.10 and P7.11 are **CLOSED** and P7.13 is **NEXT / NOT STARTED**.
+P7.10 and P7.11 are **CLOSED**, and P7.13 has a verified real off-host pre-production drill with
+live scheduling deferred.
 
 Move all production secrets out of repository and local defaults.
 
@@ -1502,7 +1506,8 @@ adapters without creating real secrets or provisioning a service. See
 ## P7.10 — Worker reliability
 
 Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.11 is **CLOSED** and P7.13 is **NEXT / NOT STARTED**.
+P7.11 is **CLOSED**, and P7.13 has a verified real off-host pre-production drill with live
+scheduling deferred.
 
 Validate:
 
@@ -1527,7 +1532,7 @@ heartbeat table and terminal lookup index. See `PLATFORM_P7_10_WORKER_RELIABILIT
 ## P7.11 — Health and readiness
 
 Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.13 is **NEXT / NOT STARTED**.
+P7.13 has a verified real off-host pre-production drill with live scheduling deferred.
 
 Production endpoints should distinguish:
 
@@ -1547,9 +1552,8 @@ activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
 ## P7.12 — Observability
 
-Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 is
-**IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**; P7.14 is closed and P7.15 is the next
-local package.
+Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 has a verified real off-host
+pre-production drill with live scheduling deferred; P7.14 and P7.15 are closed.
 
 Implement minimum viable production observability:
 
@@ -1574,8 +1578,8 @@ pending. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
 
 ## P7.13 — Backup / restore
 
-Status: **IMPLEMENTATION READY / OFF-HOST ACTIVATION PENDING**. P7.14 is **CLOSED** and P7.15 is
-**NEXT / NOT STARTED**.
+Status: **REAL OFF-HOST PRE-PRODUCTION DRILL VERIFIED / LIVE SCHEDULE DEFERRED**. P7.14 and P7.15
+are **CLOSED**.
 
 Production backup requirements:
 
@@ -1595,12 +1599,14 @@ Final targets should be reviewed before broader public launch.
 
 P7.13A adds an encrypted restic repository containing one coherent PostgreSQL custom-format dump,
 manifest and all database-referenced media originals/derivatives; daily scheduling, 7 daily / 4
-weekly / 6 monthly retention, freshness status and full repository verification are activation-ready.
-An isolated two-database/three-storage Garage drill proves wrong-key and corruption failure,
-empty-target restore, database/media reconciliation, application/worker startup and representative
-derivative regeneration. The destination was a separately persisted **off-host simulation**, not a
-real off-host account: real independent storage, credentials, timer activation and post-activation
-restore evidence remain mandatory. See `PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
+weekly / 6 monthly retention, freshness status and full repository verification are
+activation-ready. Its original isolated two-database/three-storage Garage drill proved wrong-key
+and corruption failure, empty-target restore, database/media reconciliation, application/worker
+startup and representative derivative regeneration. INFRA-2B then activated the independent
+Cloud.ru repository, imported the authoritative `final-1042` snapshot and passed a real isolated
+restore without Yandex, Garage or an original PostgreSQL dependency. Live scheduling remains
+deferred until production PostgreSQL exists. See
+`PLATFORM_P7_13_BACKUP_RESTORE_PREPARATION.md`.
 
 ## P7.14 — Migrations and deploy safety
 
@@ -1621,8 +1627,9 @@ P7.14 adds a clean immutable-release preflight, upgrade-only migration risk revi
 backup admission, explicit irreversible approval/restore-plan gate, one-migrator/least-secret
 contract, deployment lock and ordered readiness/worker/functional-smoke success gates. Disposable
 PostgreSQL/API/worker/edge rehearsal verifies previous-head upgrade, transactional migration
-failure, recovery and graceful worker replacement. Strict production remains non-ready until
-P7.13's independent off-host protection is active; no production deploy occurred. See
+failure, recovery and graceful worker replacement. Strict production remains non-ready until the
+live backup schedule and all other production gates are active; P7.13's independent
+pre-production off-host recovery proof is complete and no production deploy occurred. See
 `PLATFORM_P7_14_MIGRATIONS_DEPLOY_SAFETY.md`.
 
 ## P7.15 — Admin recovery

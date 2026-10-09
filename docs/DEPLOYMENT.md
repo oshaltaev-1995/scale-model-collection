@@ -404,13 +404,16 @@ smoke and P7.18 rollback rehearsal remain required. See
 
 ## C2 messaging/exchange activation sequence
 
-The current schema is `20261006_0046`; `SMC_MESSAGING_EXCHANGE_ENABLED` defaults to `false` and
-must be explicitly present as `false` in the first deployment. The future sequence is: verify a
+The current schema is `20261009_0047`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
+`SMC_COMMUNITY_NETWORK_ENABLED` both default to `false` and must be explicitly present as `false`
+in the first deployment. Migration 0047 is the additive COMMUNITY-1 Post foundation and does not
+activate Community. The future Messaging/Exchange sequence is: verify a
 fresh fixed/scanned backend and edge digest; create a verified DB/media backup; run one migrator
 through 0042–0046; start backend/worker/edge with the feature OFF; verify health, core product,
 runtime capability false and neutral Messaging/Exchange routes; activate the independent backup,
 monitoring and provider gates; rehearse rollback and run P7.17; then obtain explicit approval,
-change the setting to `true`, restart, and run the bounded ON smoke. Toggling never runs a migration.
+change the Messaging/Exchange setting to `true`, restart, and run the bounded ON smoke. Community
+activation is a separate future gate; neither toggle runs a migration.
 
 Incident response starts by setting the flag OFF while retaining forward schema/data. Do not use a
 migration downgrade or older database restore as ordinary code rollback. After any permanent

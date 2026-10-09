@@ -1168,6 +1168,25 @@ details. Context is re-authorized set-wise at snapshot time. Cross-owner job/gra
 neutral 404 behavior. See
 [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
 
+## 17.38 COMMUNITY-1 security boundary
+
+Community mutations use the normal active session, exact Origin/content-type and session-bound CSRF
+checks; target UUIDs are identifiers, not authorization. A user may link only an active Catalogue
+reference or their own currently public active Collection/CollectionItem. Reads re-evaluate current
+P4 identity/privacy set-wise and return one detail-free unavailable object instead of stale private
+facts. Safe projections omit User IDs/email, private parent Collection membership, personal Item
+media, notes, money, storage keys and provider URLs. Only approved Catalogue illustration media may
+represent a linked physical Item.
+
+Post images remain in the private bucket under server-selected keys. Signed upload grants are
+bounded by key, time and size; the worker revalidates decoded content and serves only short-lived
+derivative grants. Delete and erasure remove object keys without publishing the bucket. Public
+erased-author Posts retain only the neutral author tombstone; follower-only Posts become
+unavailable. The separate default-false Community capability fails closed at API, route and
+navigation boundaries without deleting content. Create/edit limits reuse the existing serialized
+abuse ledger. Post reports and moderator evidence remain deferred to COMMUNITY-2. See
+[`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

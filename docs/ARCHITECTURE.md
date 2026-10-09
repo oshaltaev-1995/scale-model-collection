@@ -1209,6 +1209,25 @@ remain unchanged for rollback. The primary Yandex bucket is not an independent b
 restic storage, the erasure journal and the production-image CVE gate remain separate blockers. See
 [`INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md`](INFRA2_PRODUCTION_OBJECT_STORAGE_MIGRATION.md).
 
+## 18.53 COMMUNITY-1 Post and linked-object boundary
+
+COMMUNITY-1 adds a dedicated `Post` aggregate without reusing legacy `SocialActivity`. Plain-text
+Posts carry only public/follower audience and lifecycle identity. Separate private `PostMedia` and
+derivative rows reuse the existing storage grants, image processor and PostgreSQL worker; provider
+identity never enters the model.
+
+`PostLinkedObject` implements the pre-Community hybrid decision: exactly one real typed FK per row
+for CatalogueItem, CollectionItem or Collection, enforced by PostgreSQL. Create validation and
+read projection are grouped/set-wise behind an explicit resolver registry. Community core receives
+only neutral safe display fields; current domain privacy is re-evaluated at read time and collapses
+to a detail-free unavailable state. ExchangeOffer is excluded because its identity is transient
+stored intent. A future domain extends typed schema/resolvers rather than adding automotive fields,
+generic JSON, or an opaque object registry.
+
+The only list is an author's keyset chronology. `/community` does not rank content and Posts do not
+enter legacy `/feed`. The independent `SMC_COMMUNITY_NETWORK_ENABLED` gate is strict, defaults OFF,
+and preserves data while OFF. See [`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

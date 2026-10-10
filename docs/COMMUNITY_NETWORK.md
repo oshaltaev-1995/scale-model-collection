@@ -1,8 +1,8 @@
 # Community Network
 
-**Status:** COMMUNITY-4 Interest Graph and For You v1 complete; production capability remains OFF
+**Status:** COMMUNITY-5 feedback loop and For You v2 complete; production capability remains OFF
 
-**Schema:** `20261010_0049`
+**Schema:** `20261010_0050`
 **Authority:** this document applies the boundaries approved in
 [`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md).
 
@@ -11,8 +11,9 @@
 Community is an editorial collector layer joining Collection and Catalogue. It is not a generic
 forum, a marketplace, or a renamed legacy activity Feed. COMMUNITY-1 introduced durable authored
 Posts and safe structured references. COMMUNITY-2 added calm social interaction and safety,
-COMMUNITY-3 added chronological distribution, and COMMUNITY-4 adds private normalized interests
-and deterministic personalized ranking. Groups, hashtags, reputation scores and transaction
+COMMUNITY-3 added chronological distribution, COMMUNITY-4 added private normalized interests and
+deterministic personalized ranking, and COMMUNITY-5 adds rendered impressions, explicit feedback,
+fatigue, diversity, and bounded exploration. Groups, hashtags, reputation scores and transaction
 behavior remain absent.
 
 The physical collection remains authoritative for personal objects. A Post never copies private
@@ -88,6 +89,9 @@ The gated API surface is:
 - `GET /api/v1/community/feed/latest`
 - `GET /api/v1/community/feed/following`
 - `GET /api/v1/community/feed/for-you`
+- `POST /api/v1/community/feed/impressions`
+- `PUT|DELETE /api/v1/community/feed/preferences/posts/{post_id}`
+- `PUT|DELETE /api/v1/community/feed/preferences/authors/{handle}`
 - `POST /api/v1/community/posts/{post_id}/media/upload-intent`
 - `POST /api/v1/community/posts/media/{media_id}/finalize`
 - `DELETE /api/v1/community/posts/media/{media_id}`
@@ -104,7 +108,7 @@ The gated API surface is:
 Author, Latest and Following listings are ordered by `(created_at DESC, id DESC)` with opaque
 keyset cursors. `latest` is optional-auth chronological discovery; `following` and `for-you` are
 authenticated. For You uses a signed, viewer-bound ranked cursor described in
-[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md). Detail/list media and links are
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md). Detail/list media and links are
 loaded in bounded set-wise queries. No ranking metadata is returned.
 
 Post list projections compute reaction/comment totals and the current viewer's reacted/saved state
@@ -222,7 +226,7 @@ the bounded Following/profile paths. At current Closed Alpha scale, Latest is bo
 candidates and does not justify a new write-amplifying index; its query plan and row growth must be
 revisited before broad activation. COMMUNITY-3 therefore adds no migration or materialized feed.
 
-## Interest Graph and For You v1
+## Interest Graph and For You v2
 
 Migration `20261010_0049` adds neutral `InterestTerm`, derived `PostInterestTerm`, and private
 source-attributed `UserInterestSignal` rows. Current Catalogue/Collection knowledge is isolated in
@@ -234,9 +238,12 @@ saves, reactions/comments, and deliberately weak authored-content evidence.
 candidate sets, deduplicates by Post, applies current safety/privacy before ranking, and uses the
 same Post projector as the chronological sources. `ForYouRankerV1` combines capped affinity,
 14-day half-life freshness, a small social feature, saturated engagement, and structured richness.
-The HMAC cursor freezes ranking time and records delivered IDs without exposing scores. Rebuild,
-privacy, export, performance, and COMMUNITY-5 seams are authoritative in
-[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
+The V2 HMAC cursor freezes ranking time, records delivered IDs and a deterministic exploration
+seed, and rejects V1 cursors without exposing scores. A rendered Post is acknowledged only after
+50% viewport visibility for one second; signed viewer-bound tokens are batched and idempotent.
+Private reversible Post/author preferences, seven-day seen suppression, bounded 30-day fatigue,
+domain-neutral author/topic diversity, and roughly one-in-twelve exploration are authoritative in
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
 
 ## Feature gate and operations
 
@@ -247,7 +254,7 @@ interactive backend/frontend entry points but never deletes Post data; OFF→ON�
 forward schema.
 
 Messaging/Exchange remains independently controlled and explicitly OFF in production. Migrations
-0047–0049 are additive and may ship while Community remains OFF. COMMUNITY-4 performs no production
+0047–0050 are additive and may ship while Community remains OFF. COMMUNITY-5 performs no production
 deployment, storage migration, DNS/TLS/provider change, or Closed Alpha activation.
 
 ## Legacy Feed coexistence and future phases
@@ -261,15 +268,17 @@ explicit deprecation package must inventory unique legacy Like/save behavior, de
 transition, remove the route only with compatibility evidence, and must not rewrite historical
 Activities implicitly.
 
-COMMUNITY-4 now owns the first Interest Graph and deterministic For You candidate/ranking pipeline.
-The complete contract, privacy model and deferred boundaries are in
-[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md). COMMUNITY-5+ owns real rendered
-impressions, negative feedback, deeper quality/trust, diversity and exploration. Latest remains
-explicitly chronological and is never labeled For You.
+COMMUNITY-4 remains the first Interest Graph and base-ranking foundation. COMMUNITY-5 owns real
+rendered impressions, negative feedback, fatigue, diversity, and bounded exploration. The complete
+V2 contract, privacy model, and deferred boundaries are in
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md). Latest remains explicitly
+chronological and is never labeled For You.
 
-Account Data Export 1.2 includes the requester's Posts, comments, reactions, private saved Post
+Account Data Export 1.3 includes the requester's Posts, comments, reactions, private saved Post
 references, and submitted Community report reason/outcome without evidence snapshots, moderator
 notes, or stale target content. It also includes private source-attributed recommendation terms and
-evidence counts, but never internal strength or rank scores. Permanent erasure anonymizes Posts and
-comments, cascades private reactions/saves/interest signals, removes object media through the
+evidence counts and explicit recommendation preferences, plus a bounded retained-impression
+summary, but never raw impression rows, internal strength, or rank scores. Permanent erasure
+anonymizes Posts and comments, cascades private reactions/saves/interest signals/impressions/
+preferences, removes object media through the
 existing boundary, and retains only bounded report evidence until its ordinary purge deadline.

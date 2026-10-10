@@ -2194,6 +2194,15 @@ retains accurate rendered impressions, negative feedback, diversity/exploration,
 and deeper trust/reach work. See
 [`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
 
+COMMUNITY-5 is complete. It adds signed viewer-bound rendered-impression acknowledgement,
+90-day bounded telemetry retention, reversible Post and author recommendation preferences,
+seven-day repeat suppression, bounded negative-term and author fatigue, domain-neutral
+author/topic diversity, deterministic seeded exploration, `ForYouRankerV2`, V2 cursors, Account
+Data Export 1.3, and private erasure-safe operator summaries. Community and Messaging/Exchange
+remain OFF in production. Learned ranking, embeddings, semantic NLP, trending, fine-grained dwell,
+groups, AI moderation, and onboarding remain deferred. See
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
+
 ---
 
 # 16. Explicit non-goals before Closed Alpha

@@ -6,6 +6,11 @@
 
 **Ranker:** `for-you-v1`
 
+**Historical note:** COMMUNITY-5 supersedes live For You delivery with `for-you-v2`. This document
+remains the authoritative V1 base-ranking and Interest Graph record; feedback, impressions,
+diversity, exploration, retention, and V2 cursor behavior are defined in
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
+
 This document defines the first personalized `For You / Для вас` feed. It applies the neutral
 boundary accepted in
 [`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md). It does
@@ -149,7 +154,7 @@ limited to measured retrieval needs; source tables and Catalogue schema are unch
 ## Privacy, export, and erasure
 
 Interest profiles are private derived personal data. No public/profile API exposes them and normal
-logs do not print them. Account Data Export 1.2 includes source-attributed term identities,
+logs do not print them. Account Data Export 1.2 originally added source-attributed term identities,
 evidence counts, and profile version under `community.recommendation_profile`; it deliberately
 omits internal strength and ranker scores. User erasure cascades all `UserInterestSignal` rows.
 Shared normalized term identities may remain only while referenced by other derived rows; they do
@@ -166,8 +171,8 @@ fallback still available. It uses the shared Post card and ordinary loading, emp
 pagination, interaction, responsive, localization, and accessibility behavior. The UI never shows
 ranking explanations, scores, percentages, source labels, or algorithm language.
 
-COMMUNITY-5 may attach accurate telemetry after the renderer confirms an item was actually shown.
-It must distinguish candidate, ranked, delivered, and rendered/viewed states; this package does not
-fake an impression from an API response. Negative feedback, hide/show-less, dwell, sophisticated
-exploration, diversity reranking, author-frequency controls, learned ranking, embeddings, vector
-storage, trending, groups, AI moderation, and onboarding remain deferred.
+COMMUNITY-5 now attaches accurate telemetry only after the renderer confirms meaningful card
+visibility and adds explicit feedback, fatigue, diversity, and bounded exploration. See
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md). Fine-grained dwell, learned
+ranking, embeddings, vector storage, trending, groups, AI moderation, and onboarding remain
+deferred.

@@ -1243,6 +1243,20 @@ delivered identities. It exposes no score and requires neither cache nor persist
 materialization at Closed Alpha scale. Exact weights, rebuild, privacy and future telemetry seams
 are in [`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
 
+## 18.55 COMMUNITY-5 feedback and reranking boundary
+
+Migration `20261010_0050` adds private rendered `PostImpression`, reversible per-Post feedback, and
+recommendation-only author suppression. Signed viewer-bound delivery claims let the browser
+acknowledge meaningful rendering without storing a delivery event at API response time. Retention
+uses the existing bounded worker loop; PostgreSQL remains the only runtime dependency.
+
+`ForYouRankerV2` preserves bounded affinity/social/recent retrieval, then applies current explicit
+preferences, seven-day same-Post fatigue, bounded 30-day impression evidence, author/topic marginal
+diversity, and deterministic seeded exploration. All enrichment is set-wise over the candidate
+window. The V2 cursor freezes time and seed and rejects V1 versions. No domain-specific branch,
+score, feature vector, or exploration label reaches the Post DTO. Exact behavior is in
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

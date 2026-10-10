@@ -1204,6 +1204,22 @@ viewer or delivered-ID history. `SMC_COMMUNITY_NETWORK_ENABLED=false` remains th
 production state. See
 [`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
 
+## 17.40 COMMUNITY-5 recommendation telemetry boundary
+
+A For You API response does not create an impression. The client receives a short-lived signed
+delivery claim bound to its authenticated viewer and acknowledges it only after the card remains at
+least half visible for one continuous second. The backend rechecks signature, age, ranker version,
+position, viewer and current PUBLIC eligibility; a uniqueness constraint makes replay idempotent.
+Claims and rows contain no score or feature vector.
+
+Impressions are private transient data retained for 90 days and purged in bounded worker batches.
+Post hides, Not interested, and author recommendation suppressions are explicit reversible private
+preferences; they do not become reports, blocks, moderation evidence, notifications, or public
+quality labels. Account Data Export 1.3 exports exact preferences and only an aggregate retained
+impression summary. User erasure cascades impressions and preferences. The API and UI expose no
+InterestTerms, penalties, diversity/exploration decisions, or scores. See
+[`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

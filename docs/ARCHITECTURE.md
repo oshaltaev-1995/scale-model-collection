@@ -1257,6 +1257,22 @@ window. The V2 cursor freezes time and seed and rejects V1 versions. No domain-s
 score, feature vector, or exploration label reaches the Post DTO. Exact behavior is in
 [`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
 
+## 18.56 COMMUNITY-7 trust and acceptance boundary
+
+Migration `20261010_0051` distinguishes collector reports from bounded automated review signals
+and extends the existing abuse ledger with successful Post/comment deletion evidence. A central,
+domain-neutral evaluator runs after structural/rate checks and returns only allow, review, or
+obvious-spam rejection. Review does not quarantine content or alter recommendation reach; only the
+existing explicit moderator action can remove it. An optional vendor-neutral provider can request
+review but cannot punish an account, and provider failure preserves the deterministic result.
+
+The queue loads report targets, profiles, and evidence set-wise and exposes only a bounded human
+reason. Content fingerprints are ephemeral, bodies are not duplicated into logs or a new profile,
+and the existing 90-day evidence retention, export exclusions and erasure behavior remain
+authoritative. Cross-browser/mobile/theme and final product/security acceptance are documented in
+[`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md). No new service, cache, broker, external AI,
+quarantine aggregate, onboarding flow, or production activation is introduced.
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

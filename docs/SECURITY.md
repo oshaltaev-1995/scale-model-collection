@@ -1220,6 +1220,23 @@ impression summary. User erasure cascades impressions and preferences. The API a
 InterestTerms, penalties, diversity/exploration decisions, or scores. See
 [`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
 
+## 17.41 COMMUNITY-7 automated review boundary
+
+Community authorship uses typed validation, the existing per-user serialized quotas, and then a
+bounded domain-neutral deterministic evaluator. It rejects only exact recent duplicates, explicit
+executable schemes and excessive link floods; lower-confidence repetition/link/delete-loop signals
+create a private moderator review record without hiding content or changing recommendation reach.
+Legitimate Catalogue-linked series Posts bypass textual-similarity review, and comments compare
+only within the same Post. The client receives no internal rule or score.
+
+Automated reports carry no reporter identity and expose only target, source, bounded rule, copied
+target body under existing 90-day evidence retention, and eventual explicit moderator outcome.
+Automation cannot remove content, permanently ban, shadow-ban, or sanction an account. The
+provider-neutral interface can only allow or request review; provider failure fails back to the
+deterministic decision without logging content. Stored text remains escaped plain text, media keeps
+the existing private decoded-image validation pipeline, and no external classifier was added. See
+[`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

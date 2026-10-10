@@ -2213,6 +2213,14 @@ wordmarks were deferred, and no unused runtime or raster assets were introduced.
 Messaging/Exchange remain OFF in production. Onboarding remains deferred. See
 [`DARK_MODE_AND_THEME_SYSTEM.md`](DARK_MODE_AND_THEME_SYSTEM.md).
 
+COMMUNITY-7 is complete. It adds centralized deterministic abuse evaluation, privacy-conscious
+ephemeral content fingerprints, conservative automated review provenance, deletion-loop evidence,
+a moderator-visible user-versus-system source, final privacy/export/erasure reconciliation, and a
+Chromium/Firefox/WebKit plus Android/iPhone-class acceptance matrix. Review content is not
+quarantined or reach-reduced; automation cannot sanction accounts. Both product feature gates
+remain OFF, no production deployment occurred, and onboarding remains the next package. See
+[`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md).
+
 ---
 
 # 16. Explicit non-goals before Closed Alpha

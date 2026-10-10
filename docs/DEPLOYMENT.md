@@ -404,10 +404,10 @@ smoke and P7.18 rollback rehearsal remain required. See
 
 ## C2 messaging/exchange activation sequence
 
-The current schema is `20261010_0050`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
+The current schema is `20261010_0051`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
 `SMC_COMMUNITY_NETWORK_ENABLED` both default to `false` and must be explicitly present as `false`
-in the first deployment. Migrations 0047–0050 are the additive Community Post, interaction,
-Interest Graph, and recommendation-feedback foundation and do not activate Community. The future
+in the first deployment. Migrations 0047–0051 are the additive Community Post, interaction,
+Interest Graph, recommendation-feedback, and trust-safety foundation and do not activate Community. The future
 Messaging/Exchange sequence is: verify a
 fresh fixed/scanned backend and edge digest; create a verified DB/media backup; run one migrator
 through 0042–0046; start backend/worker/edge with the feature OFF; verify health, core product,

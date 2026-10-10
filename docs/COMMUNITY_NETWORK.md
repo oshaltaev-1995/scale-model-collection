@@ -1,8 +1,8 @@
 # Community Network
 
-**Status:** COMMUNITY-5 behavior and COMMUNITY-6 dual-theme presentation complete; production capability remains OFF
+**Status:** COMMUNITY-7 implementation acceptance complete; production capability remains OFF
 
-**Schema:** `20261010_0050`
+**Schema:** `20261010_0051`
 **Authority:** this document applies the boundaries approved in
 [`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md).
 
@@ -12,9 +12,10 @@ Community is an editorial collector layer joining Collection and Catalogue. It i
 forum, a marketplace, or a renamed legacy activity Feed. COMMUNITY-1 introduced durable authored
 Posts and safe structured references. COMMUNITY-2 added calm social interaction and safety,
 COMMUNITY-3 added chronological distribution, COMMUNITY-4 added private normalized interests and
-deterministic personalized ranking, and COMMUNITY-5 adds rendered impressions, explicit feedback,
-fatigue, diversity, and bounded exploration. Groups, hashtags, reputation scores and transaction
-behavior remain absent.
+deterministic personalized ranking, COMMUNITY-5 adds rendered impressions, explicit feedback,
+fatigue, diversity, and bounded exploration, COMMUNITY-6 adds the platform theme system, and
+COMMUNITY-7 closes conservative trust/abuse and cross-browser acceptance. Groups, hashtags,
+reputation scores and transaction behavior remain absent.
 
 The physical collection remains authoritative for personal objects. A Post never copies private
 object facts into its body or link row. Vehicle-specific fields stay in Catalogue/Collection domain
@@ -170,16 +171,23 @@ notifies the root-comment author. Current Post privacy, block, author, and comme
 rechecked before content is projected. Unavailable sources become detail-free notification rows.
 No notification or email is generated for reactions, saves, reports, or moderator actions.
 
-## Abuse baseline
+## Trust and abuse boundary
 
-The existing User-serialized `CommunityAbuseEvent` ledger adds `community_post_created` and
-`community_post_edited`, reaction changes, comment creates/edits/deletes, save changes, and reports.
+The User-serialized `CommunityAbuseEvent` ledger covers Post create/edit, reaction and save changes,
+comment create/edit, reports, and COMMUNITY-7 derived Post/comment deletion evidence.
 Post creates remain 10/10 minutes and 50/day; Post edits 30/10 minutes; reactions and saves 60/10
 minutes; comments 20/10 minutes and 100/day; comment edits/deletes 30/10 minutes; reports 10/10
-minutes and 50/day. Identical recent comments are rejected. Idempotent reactions, saves, and
-duplicate reports do not consume another event. Existing posting restrictions govern authored
-Post/comment mutations. No engagement penalty, reach control, automated moderator, or
-recommendation signal is added.
+minutes and 50/day. Idempotent reactions, saves, and duplicate reports do not consume another
+event. Existing posting restrictions govern authored Post/comment mutations.
+
+`community_trust.py` adds deterministic domain-neutral exact-duplicate, executable-scheme, link,
+low-information, similar-unlinked-content, and delete/recreate checks. Obvious spam is rejected with
+a neutral collector-facing error; lower-confidence signals create a distinct automated review
+record while the content remains normally audience-visible. No quarantine, reach penalty,
+recommendation signal, shadow ban, or autonomous account sanction exists. The optional
+provider-neutral assessment seam may only allow or request review and fails back to the
+deterministic result. Full behavior, privacy inventory and acceptance evidence are in
+[`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md).
 
 ## Frontend foundation
 
@@ -260,7 +268,7 @@ interactive backend/frontend entry points but never deletes Post data; OFF→ON�
 forward schema.
 
 Messaging/Exchange remains independently controlled and explicitly OFF in production. Migrations
-0047–0050 are additive and may ship while Community remains OFF. COMMUNITY-5 performs no production
+0047–0051 are additive and may ship while Community remains OFF. COMMUNITY-7 performs no production
 deployment, storage migration, DNS/TLS/provider change, or Closed Alpha activation.
 
 ## Legacy Feed coexistence and future phases

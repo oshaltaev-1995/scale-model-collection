@@ -822,6 +822,97 @@ class SavedPost(Base):
     )
 
 
+class InterestTerm(TimestampMixin, Base):
+    """Domain-neutral normalized affinity identity."""
+
+    __tablename__ = "interest_terms"
+    __table_args__ = (
+        UniqueConstraint("namespace", "kind", "stable_key", name="uq_interest_terms_identity"),
+        CheckConstraint(
+            "namespace ~ '^[a-z][a-z0-9-]{0,47}$'",
+            name="ck_interest_terms_namespace",
+        ),
+        CheckConstraint(
+            "kind ~ '^[a-z][a-z0-9-]{0,47}$'",
+            name="ck_interest_terms_kind",
+        ),
+        CheckConstraint(
+            "char_length(btrim(stable_key)) BETWEEN 1 AND 200",
+            name="ck_interest_terms_stable_key",
+        ),
+        Index("ix_interest_terms_namespace_kind", "namespace", "kind", "id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    namespace: Mapped[str] = mapped_column(String(48), nullable=False)
+    kind: Mapped[str] = mapped_column(String(48), nullable=False)
+    stable_key: Mapped[str] = mapped_column(String(200), nullable=False)
+
+
+class PostInterestTerm(Base):
+    """Derived normalized terms assigned to one Post by a versioned domain adapter."""
+
+    __tablename__ = "post_interest_terms"
+    __table_args__ = (
+        UniqueConstraint("post_id", "term_id", name="uq_post_interest_terms_post_term"),
+        CheckConstraint("extractor_version > 0", name="ck_post_interest_terms_version"),
+        Index("ix_post_interest_terms_term_post", "term_id", "post_id"),
+        Index("ix_post_interest_terms_post", "post_id", "term_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_interest_terms_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    term_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("interest_terms.id", name="fk_post_interest_terms_term", ondelete="CASCADE"),
+        nullable=False,
+    )
+    extractor_version: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class UserInterestSignal(TimestampMixin, Base):
+    """Rebuildable source-attributed affinity evidence; never a public profile field."""
+
+    __tablename__ = "user_interest_signals"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id", "term_id", "source_kind", name="uq_user_interest_signals_source"
+        ),
+        CheckConstraint(
+            "source_kind IN ('collection', 'saved_post', 'reaction', 'comment', 'authored_post')",
+            name="ck_user_interest_signals_source_kind",
+        ),
+        CheckConstraint("evidence_count > 0", name="ck_user_interest_signals_evidence_count"),
+        CheckConstraint("strength > 0", name="ck_user_interest_signals_strength"),
+        CheckConstraint("profile_version > 0", name="ck_user_interest_signals_version"),
+        Index("ix_user_interest_signals_user_term", "user_id", "term_id"),
+        Index("ix_user_interest_signals_term_user", "term_id", "user_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_user_interest_signals_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    term_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("interest_terms.id", name="fk_user_interest_signals_term", ondelete="CASCADE"),
+        nullable=False,
+    )
+    source_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    evidence_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    strength: Mapped[Decimal] = mapped_column(Numeric(8, 3), nullable=False)
+    profile_version: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+
+
 class CommunityContentReport(TimestampMixin, Base):
     __tablename__ = "community_content_reports"
     __table_args__ = (

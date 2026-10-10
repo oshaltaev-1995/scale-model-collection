@@ -4,6 +4,7 @@ import asyncio
 import json
 import zipfile
 from datetime import timedelta
+from decimal import Decimal
 from io import BytesIO
 from uuid import UUID, uuid4
 
@@ -34,12 +35,14 @@ from scale_model_collection.models import (
     DirectMessageReportResolution,
     ExportJob,
     ExportStatus,
+    InterestTerm,
     LifecycleStatus,
     PublicProfile,
     PublicProfileStatus,
     ResourceVisibility,
     User,
     UserBlock,
+    UserInterestSignal,
 )
 from scale_model_collection.portable_export import generate_export
 from scale_model_collection.security import utcnow
@@ -367,6 +370,27 @@ async def test_c1_account_data_export_is_private_bounded_and_context_safe(
         item = await session.get(CollectionItem, item_id)
         assert item is not None
         item.visibility = ResourceVisibility.PRIVATE
+        term = await session.scalar(
+            select(InterestTerm).where(
+                InterestTerm.namespace == "scale-model",
+                InterestTerm.kind == "scale",
+                InterestTerm.stable_key == "1:43",
+            )
+        )
+        if term is None:
+            term = InterestTerm(namespace="scale-model", kind="scale", stable_key="1:43")
+            session.add(term)
+            await session.flush()
+        session.add(
+            UserInterestSignal(
+                user_id=owner_id,
+                term_id=term.id,
+                source_kind="collection",
+                evidence_count=2,
+                strength=Decimal("7.500"),
+                profile_version=1,
+            )
+        )
         report = await session.scalar(
             select(DirectMessageReport).where(DirectMessageReport.reporter_user_id == owner_id)
         )
@@ -405,12 +429,12 @@ async def test_c1_account_data_export_is_private_bounded_and_context_safe(
         assert job is not None and job.storage_key is not None
         archive_bytes = storage.objects[job.storage_key]
         assert job.manifest_json["format"] == "account-data-export"
-        assert job.manifest_json["version"] == "1.1"
+        assert job.manifest_json["version"] == "1.2"
     with zipfile.ZipFile(BytesIO(archive_bytes)) as archive:
         payload = json.loads(archive.read("account-data.json"))
         assert set(archive.namelist()) == {"manifest.json", "account-data.json"}
     assert payload["format"] == "account-data-export"
-    assert payload["version"] == "1.1"
+    assert payload["version"] == "1.2"
     assert len(payload["conversations"]) == 1
     exported_messages = payload["conversations"][0]["messages"]
     assert [message["sender"] for message in exported_messages] == ["other", "self"]
@@ -420,6 +444,15 @@ async def test_c1_account_data_export_is_private_bounded_and_context_safe(
         "state": "unavailable",
     }
     assert len(payload["outgoing_blocks"]) == 1
+    assert payload["community"]["recommendation_profile"] == [
+        {
+            "term": {"namespace": "scale-model", "kind": "scale", "stable_key": "1:43"},
+            "source": "collection",
+            "evidence_count": 2,
+            "profile_version": 1,
+        }
+    ]
+    assert "strength" not in payload["community"]["recommendation_profile"][0]
     assert payload["submitted_direct_message_reports"] == [
         {
             "id": payload["submitted_direct_message_reports"][0]["id"],

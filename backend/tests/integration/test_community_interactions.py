@@ -3,6 +3,7 @@
 import json
 import zipfile
 from collections.abc import AsyncIterator
+from decimal import Decimal
 from io import BytesIO
 from uuid import UUID, uuid4
 
@@ -22,8 +23,10 @@ from scale_model_collection.models import (
     CommunityAbuseEvent,
     CommunityAbuseEventType,
     ExportJob,
+    InterestTerm,
     User,
     UserBlock,
+    UserInterestSignal,
 )
 from scale_model_collection.portable_export import generate_export
 from scale_model_collection.security import utcnow
@@ -340,12 +343,33 @@ async def test_community_account_export_and_erasure_are_current_safe(
     )
     assert report.status_code == 201, report.text
 
-    async with database.sessions() as session:
+    async with database.sessions.begin() as session:
         visitor_user = await session.scalar(
             select(User).where(User.email == "interaction-visitor@example.com")
         )
         assert visitor_user is not None
         visitor_user_id = visitor_user.id
+        term = await session.scalar(
+            select(InterestTerm).where(
+                InterestTerm.namespace == "scale-model",
+                InterestTerm.kind == "scale",
+                InterestTerm.stable_key == "1:87",
+            )
+        )
+        if term is None:
+            term = InterestTerm(namespace="scale-model", kind="scale", stable_key="1:87")
+            session.add(term)
+            await session.flush()
+        session.add(
+            UserInterestSignal(
+                user_id=visitor_user_id,
+                term_id=term.id,
+                source_kind="collection",
+                evidence_count=1,
+                strength=Decimal("5.000"),
+                profile_version=1,
+            )
+        )
     created = await visitor.post(
         "/api/v1/exports",
         headers=visitor_headers,
@@ -404,6 +428,13 @@ async def test_community_account_export_and_erasure_are_current_safe(
     refreshed = await owner.get(f"/api/v1/community/posts/{post_id}", headers=owner_headers)
     assert refreshed.status_code == 200
     assert refreshed.json()["reaction_count"] == 0
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(UserInterestSignal).where(UserInterestSignal.user_id == visitor_user_id)
+            )
+            is None
+        )
 
 
 @pytest.mark.integration

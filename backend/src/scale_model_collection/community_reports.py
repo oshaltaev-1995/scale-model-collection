@@ -21,6 +21,7 @@ from scale_model_collection.models import (
     JobStatus,
     Post,
     PostComment,
+    PostInterestTerm,
     PostLinkedObject,
     PostMedia,
     PostMediaDerivative,
@@ -176,6 +177,9 @@ async def remove_report_target(
             post.edited_at = None
             await session.execute(
                 delete(PostLinkedObject).where(PostLinkedObject.post_id == post.id)
+            )
+            await session.execute(
+                delete(PostInterestTerm).where(PostInterestTerm.post_id == post.id)
             )
             media = list(
                 await session.scalars(

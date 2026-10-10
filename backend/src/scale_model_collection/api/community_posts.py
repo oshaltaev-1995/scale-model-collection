@@ -22,6 +22,7 @@ from scale_model_collection.community_abuse import (
     CommunityRateLimitedError,
     enforce_community_post_mutation,
 )
+from scale_model_collection.community_interests import rebuild_post_interests
 from scale_model_collection.community_links import (
     CommunityLinkError,
     LinkKind,
@@ -41,6 +42,7 @@ from scale_model_collection.models import (
     Post,
     PostAudience,
     PostComment,
+    PostInterestTerm,
     PostLinkedObject,
     PostMedia,
     PostMediaDerivative,
@@ -601,6 +603,8 @@ async def create_post(
                     for index, link in enumerate(validated)
                 ]
             )
+            await session.flush()
+            await rebuild_post_interests(session, [row.id])
             audit(
                 session,
                 action="community.post_created",
@@ -683,6 +687,8 @@ async def update_post(
                         for index, link in enumerate(validated)
                     ]
                 )
+                await session.flush()
+                await rebuild_post_interests(session, [row.id])
             row.edited_at = utcnow()
             await session.flush()
             profile = await session.get(PublicProfile, row.author_public_profile_id)
@@ -727,6 +733,7 @@ async def delete_post(
         row.deleted_at = now
         row.edited_at = None
         await session.execute(delete(PostLinkedObject).where(PostLinkedObject.post_id == row.id))
+        await session.execute(delete(PostInterestTerm).where(PostInterestTerm.post_id == row.id))
         media = list(
             await session.scalars(
                 select(PostMedia)

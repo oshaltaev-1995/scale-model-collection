@@ -1,4 +1,4 @@
-"""Versioned private Account Data Export 1.0 generation."""
+"""Versioned private Account Data Export generation."""
 
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ from scale_model_collection.models import (
     DirectMessageReportResolution,
     ExportJob,
     ExportStatus,
+    InterestTerm,
     JobStatus,
     Post,
     PostComment,
@@ -37,6 +38,7 @@ from scale_model_collection.models import (
     SavedPost,
     User,
     UserBlock,
+    UserInterestSignal,
     UserStatus,
 )
 from scale_model_collection.public_exchange import EligibleExchangeOffer
@@ -44,7 +46,7 @@ from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage
 
 ACCOUNT_DATA_EXPORT_FORMAT = "account-data-export"
-ACCOUNT_DATA_EXPORT_VERSION = "1.1"
+ACCOUNT_DATA_EXPORT_VERSION = "1.2"
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -323,6 +325,21 @@ async def _snapshot(
                     .order_by(CommunityContentReport.created_at, CommunityContentReport.id)
                 )
             )
+            interest_signals = list(
+                (
+                    await session.execute(
+                        select(UserInterestSignal, InterestTerm)
+                        .join(InterestTerm, InterestTerm.id == UserInterestSignal.term_id)
+                        .where(UserInterestSignal.user_id == owner_user_id)
+                        .order_by(
+                            InterestTerm.namespace,
+                            InterestTerm.kind,
+                            InterestTerm.stable_key,
+                            UserInterestSignal.source_kind,
+                        )
+                    )
+                ).all()
+            )
 
             return (
                 {
@@ -406,6 +423,19 @@ async def _snapshot(
                                 ),
                             }
                             for row in community_reports
+                        ],
+                        "recommendation_profile": [
+                            {
+                                "term": {
+                                    "namespace": term.namespace,
+                                    "kind": term.kind,
+                                    "stable_key": term.stable_key,
+                                },
+                                "source": signal.source_kind,
+                                "evidence_count": signal.evidence_count,
+                                "profile_version": signal.profile_version,
+                            }
+                            for signal, term in interest_signals
                         ],
                     },
                 },

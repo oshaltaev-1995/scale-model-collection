@@ -6,11 +6,12 @@ import os
 import signal
 from pathlib import Path
 
-from scale_model_collection.config import get_settings
+from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database
 from scale_model_collection.email import build_email_service
 from scale_model_collection.jobs import Worker
 from scale_model_collection.logging import configure_logging
+from scale_model_collection.privacy_quarantine import privacy_quarantine_active
 from scale_model_collection.storage import build_object_storage
 
 LOGGER = logging.getLogger("scale_model_collection.worker")
@@ -38,11 +39,27 @@ def _remove_instance_file(path: str, worker_id: str) -> None:
         pass
 
 
+async def _watch_privacy_quarantine(settings: Settings, stop_event: asyncio.Event) -> None:
+    marker = settings.privacy_quarantine_marker
+    if marker is None:
+        await asyncio.Future()
+    while not stop_event.is_set():
+        if privacy_quarantine_active(marker):
+            LOGGER.error(
+                "worker stopped by privacy quarantine", extra={"event": "privacy.quarantine"}
+            )
+            stop_event.set()
+            return
+        await asyncio.sleep(1)
+
+
 async def main() -> None:
     settings = get_settings()
     if settings.process_role != "worker":
         raise RuntimeError("SMC_PROCESS_ROLE=worker is required for the worker process")
     configure_logging(level=settings.log_level, use_json=bool(settings.log_json))
+    if privacy_quarantine_active(settings.privacy_quarantine_marker):
+        raise RuntimeError("worker is disabled by privacy quarantine")
     database = Database(
         settings.database_url.get_secret_value(),
         pool_size=settings.db_pool_size or 3,
@@ -68,11 +85,15 @@ async def main() -> None:
                     requested_signal, lambda *_: loop.call_soon_threadsafe(stop_event.set)
                 )
         worker_task = asyncio.create_task(worker.run_forever(stop_event))
+        quarantine_task = asyncio.create_task(_watch_privacy_quarantine(settings, stop_event))
         stop_task = asyncio.create_task(stop_event.wait())
-        done, _ = await asyncio.wait({worker_task, stop_task}, return_when=asyncio.FIRST_COMPLETED)
+        done, _ = await asyncio.wait(
+            {worker_task, stop_task, quarantine_task}, return_when=asyncio.FIRST_COMPLETED
+        )
         if worker_task in done:
             stop_task.cancel()
-            await asyncio.gather(stop_task, return_exceptions=True)
+            quarantine_task.cancel()
+            await asyncio.gather(stop_task, quarantine_task, return_exceptions=True)
             await worker_task
         else:
             LOGGER.info(
@@ -95,6 +116,8 @@ async def main() -> None:
                 )
                 worker_task.cancel()
                 await asyncio.gather(worker_task, return_exceptions=True)
+            quarantine_task.cancel()
+            await asyncio.gather(quarantine_task, return_exceptions=True)
     finally:
         if worker is not None:
             await asyncio.to_thread(

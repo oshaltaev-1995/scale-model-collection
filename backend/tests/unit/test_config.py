@@ -23,6 +23,7 @@ DEPLOYED_SETTINGS: dict[str, object] = {
     "public_app_locale_path_en": "/en",
     "public_app_locale_path_ru": "/ru",
     "session_cookie_name": "__Host-smc-session",
+    "privacy_quarantine_marker": "/run/omaverstas-privacy-quarantine/active",
     "csrf_signing_secret": SecretStr("synthetic-only-csrf-material-32-characters"),
     "email_provider": "brevo",
     "email_payload_key": SecretStr(DEPLOYED_PAYLOAD_KEY),

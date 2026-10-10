@@ -83,6 +83,7 @@ from scale_model_collection.feature_gate import (
     require_messaging_exchange_enabled,
 )
 from scale_model_collection.logging import configure_logging
+from scale_model_collection.privacy_quarantine import PrivacyQuarantineMiddleware
 from scale_model_collection.request_id import RequestIdMiddleware
 from scale_model_collection.schema import supported_schema_revision
 from scale_model_collection.storage import ObjectStorage, build_object_storage
@@ -141,6 +142,10 @@ def create_app(
     app.state.storage = resolved_storage
     app.state.logger = logger
     app.state.supported_schema_revision = supported_schema_revision()
+    app.add_middleware(
+        PrivacyQuarantineMiddleware,
+        marker=resolved_settings.privacy_quarantine_marker,
+    )
     app.add_middleware(RequestIdMiddleware)
 
     @app.exception_handler(RequestValidationError)

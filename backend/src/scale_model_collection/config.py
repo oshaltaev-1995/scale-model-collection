@@ -100,6 +100,7 @@ class Settings(BaseSettings):
     log_json: bool | None = None
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
+    privacy_quarantine_marker: str = "/run/omaverstas-privacy-quarantine/active"
 
     # Approved Phase 1 identity and security controls.
     session_cookie_name: str = "smc-session"
@@ -225,6 +226,12 @@ class Settings(BaseSettings):
                     raise ValueError(f"deployed {name.upper()} is required")
             if values.get("database_url") is not None:
                 raise ValueError("deployed SMC_DATABASE_URL must be built from password file")
+            marker = values.get(
+                "privacy_quarantine_marker",
+                "/run/omaverstas-privacy-quarantine/active",
+            )
+            if not isinstance(marker, str) or not marker.startswith("/"):
+                raise ValueError("deployed SMC_PRIVACY_QUARANTINE_MARKER must be an absolute path")
             host = values.get("db_host")
             database = values.get("postgres_db")
             if not isinstance(host, str) or not re.fullmatch(r"[a-zA-Z0-9.-]+", host):

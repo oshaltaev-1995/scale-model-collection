@@ -20,7 +20,7 @@ COMPOSE_FILES = (
     ROOT / "compose.production.yaml",
 )
 CORE_SERVICES = {"postgres", "backend", "worker", "edge"}
-PROFILE_SERVICES = {"migration", "db-client", "dbtools"}
+PROFILE_SERVICES = {"migration", "db-client", "dbtools", "privacy-recovery"}
 IMAGE_DIGEST_PATTERN = re.compile(r"^[^\s@]+@sha256:[0-9a-f]{64}$")
 
 
@@ -45,6 +45,9 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "brevo_api_key",
         "s3_access_key",
         "s3_secret_key",
+        "erasure_journal_s3_access_key",
+        "erasure_journal_s3_secret_key",
+        "erasure_journal_integrity_key_v1",
     )
     for name in secret_names:
         destination = secrets_directory / name
@@ -64,6 +67,20 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_HOST_EMAIL_PAYLOAD_KEY_FILE": str(secrets_directory / "email_payload_key"),
         "SMC_HOST_S3_ACCESS_KEY_FILE": str(secrets_directory / "s3_access_key"),
         "SMC_HOST_S3_SECRET_KEY_FILE": str(secrets_directory / "s3_secret_key"),
+        "SMC_ERASURE_JOURNAL_ENDPOINT_URL": "https://s3.cloud.ru",
+        "SMC_ERASURE_JOURNAL_REGION": "ru-central-1",
+        "SMC_ERASURE_JOURNAL_BUCKET": "omaverstas-production-erasure-journal",
+        "SMC_ERASURE_JOURNAL_ACCESS_KEY_FILE": str(
+            secrets_directory / "erasure_journal_s3_access_key"
+        ),
+        "SMC_ERASURE_JOURNAL_SECRET_KEY_FILE": str(
+            secrets_directory / "erasure_journal_s3_secret_key"
+        ),
+        "SMC_ERASURE_JOURNAL_INTEGRITY_KEY_FILE": str(
+            secrets_directory / "erasure_journal_integrity_key_v1"
+        ),
+        "SMC_PRIVACY_STATE_DIR": str(directory / "privacy-state"),
+        "SMC_PRIVACY_EVIDENCE_DIR": str(directory / "privacy-evidence"),
         "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
         "SMC_COMMUNITY_NETWORK_ENABLED": "false",
         "SMC_POSTGRES_DB": "omaverstas_production",
@@ -141,6 +158,7 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
         "backend": {"database", "application"},
         "worker": {"database", "application"},
         "migration": {"database"},
+        "privacy-recovery": {"database", "application", "recovery-egress"},
         "db-client": {"database"},
         "dbtools": {"database"},
         "edge": {"application", "edge-ingress"},
@@ -182,7 +200,7 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
     edge_profiles = services["edge"].get("profiles", [])
     if edge_profiles != ["public"]:
         raise PreflightError("edge must remain behind the explicit public profile")
-    for name in ("backend", "worker", "migration"):
+    for name in ("backend", "worker", "migration", "privacy-recovery"):
         service = services[name]
         if service.get("build") is not None:
             raise PreflightError(f"production service may not build locally: {name}")
@@ -206,10 +224,16 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
             raise PreflightError(f"network must be internal: {name}")
     if networks.get("edge-ingress", {}).get("internal") is True:
         raise PreflightError("edge ingress network must permit eventual public egress/ingress")
+    if networks.get("recovery-egress", {}).get("internal") is True:
+        raise PreflightError("recovery egress network must reach the immutable journal")
 
     return {
         "feature_enabled": False,
-        "profiles": {"edge": "public", "migration": "maintenance"},
+        "profiles": {
+            "edge": "public",
+            "migration": "maintenance",
+            "privacy-recovery": "maintenance",
+        },
         "public_bindings_when_activated": sorted(public_bindings),
         "services": sorted(service_names),
         "status": "pass",

@@ -35,6 +35,14 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
 
+  privacy-recovery:
+    image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
+    build: !reset null
+    pull_policy: never
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+
   edge:
     image: ${SMC_EDGE_IMAGE:?Set immutable edge image by registry digest}
     pull_policy: never

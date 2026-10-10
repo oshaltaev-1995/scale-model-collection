@@ -58,6 +58,11 @@ def main() -> None:
             "s3_access_key": "synthetic-s3-id-" + sentinel,
             "s3_secret_key": "synthetic-s3-secret-" + sentinel,
             "brevo_api_key": "synthetic-brevo-" + sentinel,
+            "erasure_journal_s3_access_key": "synthetic-journal-id-" + sentinel,
+            "erasure_journal_s3_secret_key": "synthetic-journal-secret-" + sentinel,
+            "erasure_journal_integrity_key": base64.urlsafe_b64encode(
+                secrets.token_bytes(32)
+            ).decode(),
         }
         for name, value in values.items():
             _write_new(secret_root, name, value.encode("utf-8"))
@@ -73,6 +78,20 @@ def main() -> None:
                 "SMC_HOST_S3_ACCESS_KEY_FILE": str(secret_root / "s3_access_key"),
                 "SMC_HOST_S3_SECRET_KEY_FILE": str(secret_root / "s3_secret_key"),
                 "SMC_HOST_EMAIL_API_KEY_FILE": str(secret_root / "brevo_api_key"),
+                "SMC_ERASURE_JOURNAL_ENDPOINT_URL": "https://s3.cloud.ru",
+                "SMC_ERASURE_JOURNAL_REGION": "ru-central-1",
+                "SMC_ERASURE_JOURNAL_BUCKET": "omaverstas-production-erasure-journal",
+                "SMC_ERASURE_JOURNAL_ACCESS_KEY_FILE": str(
+                    secret_root / "erasure_journal_s3_access_key"
+                ),
+                "SMC_ERASURE_JOURNAL_SECRET_KEY_FILE": str(
+                    secret_root / "erasure_journal_s3_secret_key"
+                ),
+                "SMC_ERASURE_JOURNAL_INTEGRITY_KEY_FILE": str(
+                    secret_root / "erasure_journal_integrity_key"
+                ),
+                "SMC_PRIVACY_STATE_DIR": str(root / "privacy-state"),
+                "SMC_PRIVACY_EVIDENCE_DIR": str(root / "privacy-evidence"),
                 "SMC_DB_BACKUP_DIR": str(backup_root),
                 "SMC_POSTGRES_DB": "collector",
                 "SMC_PUBLIC_APP_URL": "https://collector.example.invalid",
@@ -104,6 +123,16 @@ def main() -> None:
                     "s3_secret_key",
                 },
                 "migration": {"migration_password"},
+                "privacy-recovery": {
+                    "runtime_password",
+                    "csrf_signing_secret",
+                    "email_payload_key",
+                    "s3_access_key",
+                    "s3_secret_key",
+                    "erasure_journal_s3_access_key",
+                    "erasure_journal_s3_secret_key",
+                    "erasure_journal_integrity_key",
+                },
                 "postgres": {"postgres_admin_password", "runtime_password", "migration_password"},
             }
             for service, required in expected.items():
@@ -209,9 +238,26 @@ def main() -> None:
                 if sentinel in inspected:
                     raise RuntimeError("sentinel appeared in docker inspect")
                 data = json.loads(inspected)[0]
-                mounts = {Path(mount["Destination"]).name: mount for mount in data["Mounts"]}
-                if set(mounts) != expected["backend"] or any(
-                    mount["RW"] for mount in mounts.values()
+                secret_mounts = {
+                    Path(mount["Destination"]).name: mount
+                    for mount in data["Mounts"]
+                    if str(mount["Destination"]).startswith("/run/secrets/")
+                }
+                privacy_mounts = [
+                    mount
+                    for mount in data["Mounts"]
+                    if mount["Destination"] == "/run/omaverstas-privacy-quarantine"
+                ]
+                expected_destinations = {
+                    *(f"/run/secrets/{name}" for name in expected["backend"]),
+                    "/run/omaverstas-privacy-quarantine",
+                }
+                if (
+                    set(secret_mounts) != expected["backend"]
+                    or any(mount["RW"] for mount in secret_mounts.values())
+                    or len(privacy_mounts) != 1
+                    or privacy_mounts[0]["RW"]
+                    or {mount["Destination"] for mount in data["Mounts"]} != expected_destinations
                 ):
                     raise RuntimeError("backend mounts are not least-secret and read-only")
                 write_probe = subprocess.run(

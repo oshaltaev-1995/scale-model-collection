@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Any, cast
@@ -16,6 +17,12 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from scale_model_collection.config import Settings, get_settings
 from scale_model_collection.database import Database
+from scale_model_collection.erasure_journal import (
+    ErasureJournal,
+    ErasureJournalError,
+    JournalConfiguration,
+    S3ErasureJournal,
+)
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
@@ -58,6 +65,13 @@ class AccountErasureResult:
     posts_anonymized: int
     comments_anonymized: int
     already_erased: bool = False
+
+
+@dataclass(frozen=True)
+class JournaledAccountErasureResult:
+    operation_id: UUID
+    mandate_at: datetime
+    erasure: AccountErasureResult
 
 
 def require_erasure_confirmation(*, user_id: UUID, supplied: str) -> None:
@@ -430,18 +444,71 @@ async def permanently_erase_account(
     )
 
 
+async def journaled_permanently_erase_account(
+    sessions: async_sessionmaker[AsyncSession],
+    storage: ObjectStorage,
+    settings: Settings,
+    journal: ErasureJournal,
+    *,
+    user_id: UUID,
+    confirmation: str,
+    operator_label: str,
+    reason: str,
+    operation_id: UUID,
+    now: datetime | None = None,
+) -> JournaledAccountErasureResult:
+    """Persist and verify the independent mandate before any local destructive work."""
+
+    require_erasure_confirmation(user_id=user_id, supplied=confirmation)
+    if not operator_label.strip() or not reason.strip():
+        raise AccountErasureRefusedError("operator and reason are required")
+    mandate_at = now or utcnow()
+    existing_mandate = await journal.get(operation_id=operation_id)
+    async with sessions() as session:
+        target_exists = await session.scalar(select(User.id).where(User.id == user_id)) is not None
+    if existing_mandate is None and not target_exists:
+        raise AccountErasureRefusedError("account does not exist and no matching mandate exists")
+    mandate = await journal.append(
+        operation_id=operation_id,
+        user_id=user_id,
+        mandated_at=existing_mandate.mandated_at if existing_mandate is not None else mandate_at,
+    )
+    if mandate.user_id != user_id:
+        raise AccountErasureRefusedError("journal operation targets a different account")
+    erasure = await permanently_erase_account(
+        sessions,
+        storage,
+        settings,
+        user_id=user_id,
+        confirmation=confirmation,
+        operator_label=operator_label,
+        reason=reason,
+        now=mandate.mandated_at,
+    )
+    return JournaledAccountErasureResult(
+        operation_id=operation_id,
+        mandate_at=mandate.mandated_at,
+        erasure=erasure,
+    )
+
+
 async def _main_async(arguments: argparse.Namespace) -> int:
     settings = get_settings()
     database = Database(settings.database_url.get_secret_value())
     try:
-        result = await permanently_erase_account(
+        journal = S3ErasureJournal(JournalConfiguration.from_environment())
+        await journal.verify_bucket_contract()
+        operation_id = UUID(arguments.operation_id)
+        result = await journaled_permanently_erase_account(
             database.sessions,
             build_object_storage(settings),
             settings,
+            journal,
             user_id=UUID(arguments.user_id),
             confirmation=arguments.confirm,
             operator_label=arguments.operator,
             reason=arguments.reason,
+            operation_id=operation_id,
         )
         print(json.dumps(asdict(result), default=str, sort_keys=True))
         return 0
@@ -455,7 +522,16 @@ def main() -> int:
     parser.add_argument("--confirm", required=True)
     parser.add_argument("--operator", required=True)
     parser.add_argument("--reason", required=True)
-    return asyncio.run(_main_async(parser.parse_args()))
+    parser.add_argument(
+        "--operation-id",
+        required=True,
+        help="stable operator-generated UUID reused for every retry",
+    )
+    try:
+        return asyncio.run(_main_async(parser.parse_args()))
+    except (AccountErasureRefusedError, ErasureJournalError, ValueError) as exc:
+        print(f"account erasure failed: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ const post: CommunityPost = {
   edited_at: null,
   linked_objects: [],
   media: [],
-  is_owner: true,
+  is_owner: false,
   reaction_count: 0,
   comment_count: 0,
   viewer_reacted: false,
@@ -29,13 +29,32 @@ const post: CommunityPost = {
 describe('CommunityPage', () => {
   let fixture: ComponentFixture<CommunityPage>;
   const create = vi.fn(() => of(post));
+  const acknowledgeImpressions = vi.fn(() => of({ accepted: 1 }));
+  const setPostRecommendationPreference = vi.fn(() =>
+    of({ id: 'preference-a', kind: 'not_interested' as const }),
+  );
+  const clearPostRecommendationPreference = vi.fn(() => of(undefined));
+  const suppressRecommendationAuthor = vi.fn(() =>
+    of({ id: 'author-preference-a', kind: 'suppress' as const }),
+  );
+  const clearRecommendationAuthor = vi.fn(() => of(undefined));
   const listFeed = vi.fn(() =>
-    of<CommunityFeedPage>({ source: 'for_you', items: [post], next_cursor: null }),
+    of<CommunityFeedPage>({
+      source: 'for_you',
+      items: [post],
+      next_cursor: null,
+      impression_tokens: { 'post-a': 'signed-token-a' },
+    }),
   );
 
   beforeEach(async () => {
     create.mockClear();
     listFeed.mockClear();
+    acknowledgeImpressions.mockClear();
+    setPostRecommendationPreference.mockClear();
+    clearPostRecommendationPreference.mockClear();
+    suppressRecommendationAuthor.mockClear();
+    clearRecommendationAuthor.mockClear();
     await TestBed.configureTestingModule({
       imports: [CommunityPage],
       providers: [
@@ -45,6 +64,11 @@ describe('CommunityPage', () => {
           useValue: {
             create,
             listFeed,
+            acknowledgeImpressions,
+            setPostRecommendationPreference,
+            clearPostRecommendationPreference,
+            suppressRecommendationAuthor,
+            clearRecommendationAuthor,
             listSaved: () => of({ items: [], next_cursor: null }),
             errorMessage: () => 'Community unavailable',
           },
@@ -103,7 +127,12 @@ describe('CommunityPage', () => {
 
   it('switches to Following and explains its empty state', async () => {
     listFeed.mockReturnValueOnce(
-      of<CommunityFeedPage>({ source: 'following', items: [], next_cursor: null }),
+      of<CommunityFeedPage>({
+        source: 'following',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
     );
     const following = [...fixture.nativeElement.querySelectorAll('[role="tab"]')].find(
       (button: Element) => button.textContent?.includes('Following'),
@@ -118,7 +147,12 @@ describe('CommunityPage', () => {
 
   it('keeps the For You empty and request-failure states calm and score-free', async () => {
     listFeed.mockReturnValueOnce(
-      of<CommunityFeedPage>({ source: 'latest', items: [], next_cursor: null }),
+      of<CommunityFeedPage>({
+        source: 'latest',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
     );
     const tabs = [...fixture.nativeElement.querySelectorAll('[role="tab"]')] as HTMLButtonElement[];
     tabs.find((button) => button.textContent?.includes('Latest'))?.click();
@@ -126,7 +160,12 @@ describe('CommunityPage', () => {
     fixture.detectChanges();
 
     listFeed.mockReturnValueOnce(
-      of<CommunityFeedPage>({ source: 'for_you', items: [], next_cursor: null }),
+      of<CommunityFeedPage>({
+        source: 'for_you',
+        items: [],
+        next_cursor: null,
+        impression_tokens: {},
+      }),
     );
     tabs.find((button) => button.textContent?.includes('For You'))?.click();
     await fixture.whenStable();
@@ -139,5 +178,62 @@ describe('CommunityPage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Community unavailable');
+  });
+
+  it('removes feedback from For You, offers undo, and restores via the server', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const menu = fixture.nativeElement.querySelector('.recommendation-menu');
+    const notInterested = menu.querySelector('button') as HTMLButtonElement;
+    notInterested.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(setPostRecommendationPreference).toHaveBeenCalledWith('post-a', 'not_interested');
+    expect(fixture.nativeElement.textContent).not.toContain('A first community note.');
+    expect(fixture.nativeElement.textContent).toContain('recommendations have been adjusted');
+
+    const undo = Array.from(
+      fixture.nativeElement.querySelectorAll('.workspace-message button'),
+    )[0] as HTMLButtonElement;
+    undo.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(clearPostRecommendationPreference).toHaveBeenCalledWith('post-a');
+    expect(listFeed).toHaveBeenLastCalledWith('for_you', null);
+  });
+
+  it('batches rendered impression tokens without showing ranking metadata', () => {
+    vi.useFakeTimers();
+    const page = fixture.componentInstance as unknown as {
+      observeRecommendation(token: string): void;
+    };
+    page.observeRecommendation('signed-token-a');
+    page.observeRecommendation('signed-token-a');
+    vi.advanceTimersByTime(600);
+    expect(acknowledgeImpressions).toHaveBeenCalledOnce();
+    expect(acknowledgeImpressions).toHaveBeenCalledWith(['signed-token-a']);
+    expect(fixture.nativeElement.textContent).not.toMatch(/ranking version|score|affinity/i);
+    vi.useRealTimers();
+  });
+
+  it('drops a queued impression when feedback removes that recommendation', async () => {
+    vi.useFakeTimers();
+    const page = fixture.componentInstance as unknown as {
+      observeRecommendation(token: string): void;
+    };
+    page.observeRecommendation('signed-token-a');
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const notInterested = fixture.nativeElement.querySelector(
+      '.recommendation-menu button',
+    ) as HTMLButtonElement;
+    notInterested.click();
+    fixture.detectChanges();
+    vi.advanceTimersByTime(600);
+
+    expect(acknowledgeImpressions).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 });

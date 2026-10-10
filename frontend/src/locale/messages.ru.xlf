@@ -2264,6 +2264,14 @@
       <trans-unit id="publicProfilePostsHeading" datatype="html"><source>Posts</source><target state="final">Публикации</target></trans-unit>
       <trans-unit id="publicProfilePostsEmpty" datatype="html"><source>No posts to show</source><target state="final">Нет доступных публикаций</target></trans-unit>
       <trans-unit id="publicProfilePostsEmptyBody" datatype="html"><source>This collector has no posts available to you right now.</source><target state="final">Сейчас у этого коллекционера нет доступных вам публикаций.</target></trans-unit>
+      <trans-unit id="communityRecommendationOptions" datatype="html"><source>Recommendation options</source><target state="final">Параметры рекомендаций</target></trans-unit>
+      <trans-unit id="communityNotInterested" datatype="html"><source>Not interested</source><target state="final">Не интересно</target></trans-unit>
+      <trans-unit id="communityHidePost" datatype="html"><source>Hide post</source><target state="final">Скрыть публикацию</target></trans-unit>
+      <trans-unit id="communitySuppressAuthor" datatype="html"><source>Don’t recommend this collector</source><target state="final">Не рекомендовать этого коллекционера</target></trans-unit>
+      <trans-unit id="communityPostHidden" datatype="html"><source>Post hidden from For You.</source><target state="final">Публикация скрыта из раздела «Для вас».</target></trans-unit>
+      <trans-unit id="communityInterestAdjusted" datatype="html"><source>Your recommendations have been adjusted.</source><target state="final">Мы учли это в рекомендациях.</target></trans-unit>
+      <trans-unit id="communityAuthorSuppressed" datatype="html"><source>This collector will no longer be recommended in For You.</source><target state="final">Этот коллекционер больше не будет появляться в рекомендациях «Для вас».</target></trans-unit>
+      <trans-unit id="communityRecommendationUndo" datatype="html"><source>Undo</source><target state="final">Отменить</target></trans-unit>
     </body>
   </file>
 </xliff>

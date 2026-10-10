@@ -213,6 +213,20 @@
           </button>
         </div>
       </div>
+      @if (recommendationUndo(); as undo) {
+        <div class="workspace-message" role="status">
+          <span>{{ undo.message }}</span>
+          <button
+            type="button"
+            class="secondary-action"
+            [disabled]="recommendationPending()"
+            (click)="undoRecommendation()"
+            i18n="@@communityRecommendationUndo"
+          >
+            Undo
+          </button>
+        </div>
+      }
       @if (loading()) {
         <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
       } @else if (error()) {
@@ -247,8 +261,15 @@
             <li>
               <app-community-post-card
                 [post]="post"
+                [recommendationMode]="activeFeed() === 'for_you'"
+                [recommendationActionsPending]="recommendationPending()"
+                [impressionToken]="impressionTokens()[post.id] ?? null"
                 (reactionRequested)="toggleReaction(post)"
                 (saveRequested)="toggleSave(post)"
+                (impressionObserved)="observeRecommendation($event)"
+                (notInterestedRequested)="setPostRecommendation(post, 'not_interested')"
+                (hideRequested)="setPostRecommendation(post, 'hide')"
+                (suppressAuthorRequested)="suppressRecommendationAuthor(post)"
               />
             </li>
           }

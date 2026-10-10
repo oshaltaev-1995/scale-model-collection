@@ -95,4 +95,79 @@ describe('CommunityPostCard', () => {
     expect(save).toHaveBeenCalledOnce();
     expect(report).toHaveBeenCalledOnce();
   });
+
+  it('shows distinct recommendation controls only in For You and emits their actions', () => {
+    const fixture = TestBed.createComponent(CommunityPostCard);
+    fixture.componentRef.setInput('post', post());
+    fixture.componentRef.setInput('recommendationMode', true);
+    const notInterested = vi.fn();
+    const hide = vi.fn();
+    const suppressAuthor = vi.fn();
+    fixture.componentInstance.notInterestedRequested.subscribe(notInterested);
+    fixture.componentInstance.hideRequested.subscribe(hide);
+    fixture.componentInstance.suppressAuthorRequested.subscribe(suppressAuthor);
+    fixture.detectChanges();
+
+    const menu = fixture.nativeElement.querySelector('.recommendation-menu');
+    expect(menu).not.toBeNull();
+    const buttons = menu.querySelectorAll('button') as NodeListOf<HTMLButtonElement>;
+    buttons[0].click();
+    buttons[1].click();
+    buttons[2].click();
+    expect(notInterested).toHaveBeenCalledOnce();
+    expect(hide).toHaveBeenCalledOnce();
+    expect(suppressAuthor).toHaveBeenCalledOnce();
+    expect(menu.textContent).not.toContain('Report');
+    expect(menu.textContent).not.toContain('Block');
+  });
+
+  it('acknowledges a recommendation only after half-visible for one continuous second', () => {
+    vi.useFakeTimers();
+    let observerCallback: IntersectionObserverCallback | undefined;
+    const disconnect = vi.fn();
+    class MockIntersectionObserver {
+      constructor(callback: IntersectionObserverCallback) {
+        observerCallback = callback;
+      }
+      observe = vi.fn();
+      disconnect = disconnect;
+      unobserve = vi.fn();
+      takeRecords = vi.fn(() => []);
+      root = null;
+      rootMargin = '';
+      thresholds = [0.5];
+    }
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    const fixture = TestBed.createComponent(CommunityPostCard);
+    fixture.componentRef.setInput('post', post());
+    fixture.componentRef.setInput('recommendationMode', true);
+    fixture.componentRef.setInput('impressionToken', 'signed-delivery');
+    const observed = vi.fn();
+    fixture.componentInstance.impressionObserved.subscribe(observed);
+    fixture.detectChanges();
+
+    observerCallback?.(
+      [{ isIntersecting: true, intersectionRatio: 0.5 } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    );
+    vi.advanceTimersByTime(999);
+    expect(observed).not.toHaveBeenCalled();
+    observerCallback?.(
+      [{ isIntersecting: false, intersectionRatio: 0.49 } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    );
+    vi.advanceTimersByTime(1);
+    expect(observed).not.toHaveBeenCalled();
+    observerCallback?.(
+      [{ isIntersecting: true, intersectionRatio: 0.75 } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    );
+    vi.advanceTimersByTime(1_000);
+    expect(observed).toHaveBeenCalledOnce();
+    expect(observed).toHaveBeenCalledWith('signed-delivery');
+    expect(disconnect).toHaveBeenCalled();
+    fixture.destroy();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 });

@@ -3,7 +3,7 @@
     <div class="author-mark" aria-hidden="true">
       {{ authorName(post()).charAt(0).toLocaleUpperCase() || '•' }}
     </div>
-    <div>
+    <div class="author-copy">
       @if (post().author.handle; as handle) {
         <a class="author" [routerLink]="['/u', handle]">{{ authorName(post()) }}</a>
         <span class="handle">@{{ handle }}</span>
@@ -18,6 +18,41 @@
         }
       </p>
     </div>
+    @if (recommendationMode() && !post().is_owner) {
+      <details class="recommendation-menu">
+        <summary
+          aria-label="Recommendation options"
+          i18n-aria-label="@@communityRecommendationOptions"
+        >
+          <span aria-hidden="true">•••</span>
+        </summary>
+        <div class="recommendation-menu-panel">
+          <button
+            type="button"
+            [disabled]="recommendationActionsPending()"
+            (click)="notInterestedRequested.emit()"
+          >
+            <span i18n="@@communityNotInterested">Not interested</span>
+          </button>
+          <button
+            type="button"
+            [disabled]="recommendationActionsPending()"
+            (click)="hideRequested.emit()"
+          >
+            <span i18n="@@communityHidePost">Hide post</span>
+          </button>
+          @if (post().author.handle) {
+            <button
+              type="button"
+              [disabled]="recommendationActionsPending()"
+              (click)="suppressAuthorRequested.emit()"
+            >
+              <span i18n="@@communitySuppressAuthor">Don’t recommend this collector</span>
+            </button>
+          }
+        </div>
+      </details>
+    }
   </header>
 
   <p class="post-body">{{ post().body }}</p>

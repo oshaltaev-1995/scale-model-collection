@@ -14,7 +14,7 @@ const json = (body: unknown, status = 200) => ({
 test('Community composer publishes a plain-text Post and opens its safe structured detail', async ({
   page,
 }) => {
-  const fixture = await mockCommunity(page);
+  const fixture = await mockCommunity(page, { isOwner: false });
   await page.goto(`${englishOrigin}/community`);
   await expect(page.getByRole('heading', { level: 1, name: 'Community' })).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
@@ -43,12 +43,13 @@ test('Community composer publishes a plain-text Post and opens its safe structur
 test('Community is localized, responsive, accessible, and fails closed while OFF', async ({
   page,
 }) => {
-  const fixture = await mockCommunity(page);
+  const fixture = await mockCommunity(page, { isOwner: false });
   for (const width of [320, 390, 768, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto(`${russianOrigin}/community`);
     await expect(page.getByRole('heading', { level: 1, name: 'Сообщество' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Опубликовать' })).toBeVisible();
+    await expect(page.getByLabel('Параметры рекомендаций')).toBeVisible();
     await expectNoOverflow(page);
   }
   await expectNoSeriousAxeViolations(page);
@@ -92,6 +93,51 @@ test('Community detail supports calm reactions, saves, discussion, reporting, mo
   await expectNoSeriousAxeViolations(page);
 });
 
+test('For You records rendered impressions and keeps reversible feedback separate from safety', async ({
+  page,
+}) => {
+  const fixture = await mockCommunity(page, { isOwner: false });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${englishOrigin}/community`);
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  await page.locator('app-community-post-card').scrollIntoViewIfNeeded();
+  await expect.poll(() => fixture.impressionBatches().length).toBe(1);
+  expect(fixture.impressionBatches()[0]).toEqual(['signed-delivery-a']);
+
+  await page.getByLabel('Recommendation options').click();
+  await expect(page.getByRole('button', { name: 'Not interested' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hide post' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Don’t recommend this collector' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Report' })).toBeVisible();
+  await page.getByRole('button', { name: 'Not interested' }).click();
+  await expect(page.getByText('Your recommendations have been adjusted.')).toBeVisible();
+  await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
+  expect(fixture.feedbackKinds()).toEqual(['not_interested']);
+
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+  expect(fixture.feedbackClears()).toBe(1);
+
+  await page.getByLabel('Recommendation options').click();
+  await page.getByRole('button', { name: 'Hide post' }).click();
+  await expect(page.getByText('Post hidden from For You.')).toBeVisible();
+  await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+
+  await page.getByLabel('Recommendation options').click();
+  await page.getByRole('button', { name: 'Don’t recommend this collector' }).click();
+  await expect(page.getByText('This collector will no longer be recommended')).toBeVisible();
+  await expect(page.getByText('An editorial collector observation.')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+
+  expect(fixture.feedbackKinds()).toEqual(['not_interested', 'hide', 'suppress']);
+  expect(fixture.feedbackClears()).toBe(3);
+  await expectNoOverflow(page);
+  await expectNoSeriousAxeViolations(page);
+});
+
 async function mockCommunity(
   page: Page,
   options: { isOwner?: boolean } = {},
@@ -102,12 +148,18 @@ async function mockCommunity(
   reactionMutations: () => number;
   saveMutations: () => number;
   reports: () => number;
+  impressionBatches: () => string[][];
+  feedbackKinds: () => string[];
+  feedbackClears: () => number;
   disable: () => void;
 }> {
   let enabled = true;
   let reactionMutations = 0;
   let saveMutations = 0;
   let reports = 0;
+  let feedbackClears = 0;
+  const impressionBatches: string[][] = [];
+  const feedbackKinds: string[] = [];
   const createdBodies: string[] = [];
   const createdAudiences: string[] = [];
   const createdComments: string[] = [];
@@ -205,16 +257,49 @@ async function mockCommunity(
     }
     if (path === '/api/v1/collections') return route.fulfill(json([]));
     if (path === '/api/v1/community/feed/latest') {
-      return route.fulfill(json({ source: 'latest', items: [post], next_cursor: null }));
+      return route.fulfill(
+        json({ source: 'latest', items: [post], next_cursor: null, impression_tokens: {} }),
+      );
     }
     if (path === '/api/v1/community/feed/for-you') {
-      return route.fulfill(json({ source: 'for_you', items: [post], next_cursor: null }));
+      return route.fulfill(
+        json({
+          source: 'for_you',
+          items: [post],
+          next_cursor: null,
+          impression_tokens: { [post.id]: 'signed-delivery-a' },
+        }),
+      );
     }
     if (path === '/api/v1/community/feed/following') {
-      return route.fulfill(json({ source: 'following', items: [], next_cursor: null }));
+      return route.fulfill(
+        json({ source: 'following', items: [], next_cursor: null, impression_tokens: {} }),
+      );
     }
     if (path === '/api/v1/community/saved') {
       return route.fulfill(json({ items: [], next_cursor: null }));
+    }
+    if (path === '/api/v1/community/feed/impressions') {
+      const payload = route.request().postDataJSON() as { tokens: string[] };
+      impressionBatches.push(payload.tokens);
+      return route.fulfill(json({ accepted: payload.tokens.length }));
+    }
+    if (path === `/api/v1/community/feed/preferences/posts/${postId}`) {
+      if (route.request().method() === 'DELETE') {
+        feedbackClears += 1;
+        return route.fulfill({ status: 204 });
+      }
+      const payload = route.request().postDataJSON() as { kind: string };
+      feedbackKinds.push(payload.kind);
+      return route.fulfill(json({ id: 'preference-a', kind: payload.kind }));
+    }
+    if (path === '/api/v1/community/feed/preferences/authors/editorial-collector') {
+      if (route.request().method() === 'DELETE') {
+        feedbackClears += 1;
+        return route.fulfill({ status: 204 });
+      }
+      feedbackKinds.push('suppress');
+      return route.fulfill(json({ id: 'author-preference-a', kind: 'suppress' }));
     }
     if (path === '/api/v1/community/posts' && route.request().method() === 'POST') {
       const payload = route.request().postDataJSON() as { body: string; audience: string };
@@ -277,6 +362,9 @@ async function mockCommunity(
     reactionMutations: () => reactionMutations,
     saveMutations: () => saveMutations,
     reports: () => reports,
+    impressionBatches: () => impressionBatches,
+    feedbackKinds: () => feedbackKinds,
+    feedbackClears: () => feedbackClears,
     disable: () => {
       enabled = false;
     },

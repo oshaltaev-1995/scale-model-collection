@@ -62,7 +62,7 @@ describe('CommunityService', () => {
         candidate.params.get('limit') === '12',
     );
     expect(request.request.method).toBe('GET');
-    request.flush({ source: 'following', items: [], next_cursor: null });
+    request.flush({ source: 'following', items: [], next_cursor: null, impression_tokens: {} });
 
     service.listFeed('for_you').subscribe();
     const personalized = http.expectOne(
@@ -71,7 +71,44 @@ describe('CommunityService', () => {
         candidate.params.get('limit') === '12',
     );
     expect(personalized.request.method).toBe('GET');
-    personalized.flush({ source: 'for_you', items: [], next_cursor: null });
+    personalized.flush({
+      source: 'for_you',
+      items: [],
+      next_cursor: null,
+      impression_tokens: {},
+    });
+  });
+
+  it('uses typed private recommendation impression and preference endpoints', () => {
+    service.acknowledgeImpressions(['signed-a', 'signed-b']).subscribe();
+    const impressions = http.expectOne('/api/v1/community/feed/impressions');
+    expect(impressions.request.method).toBe('POST');
+    expect(impressions.request.body).toEqual({ tokens: ['signed-a', 'signed-b'] });
+    impressions.flush({ accepted: 2 });
+
+    service.setPostRecommendationPreference('post-a', 'not_interested').subscribe();
+    const postPreference = http.expectOne('/api/v1/community/feed/preferences/posts/post-a');
+    expect(postPreference.request.method).toBe('PUT');
+    expect(postPreference.request.body).toEqual({ kind: 'not_interested' });
+    postPreference.flush({ id: 'preference-a', kind: 'not_interested' });
+
+    service.clearPostRecommendationPreference('post-a').subscribe();
+    expect(http.expectOne('/api/v1/community/feed/preferences/posts/post-a').request.method).toBe(
+      'DELETE',
+    );
+
+    service.suppressRecommendationAuthor('collector name').subscribe();
+    const authorPreference = http.expectOne(
+      '/api/v1/community/feed/preferences/authors/collector%20name',
+    );
+    expect(authorPreference.request.method).toBe('PUT');
+    expect(authorPreference.request.body).toEqual({});
+    authorPreference.flush({ id: 'preference-b', kind: 'suppress' });
+
+    service.clearRecommendationAuthor('collector name').subscribe();
+    expect(
+      http.expectOne('/api/v1/community/feed/preferences/authors/collector%20name').request.method,
+    ).toBe('DELETE');
   });
 
   it('keeps Post media behind the mediated upload-intent/finalize workflow', () => {

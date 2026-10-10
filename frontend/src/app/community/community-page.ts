@@ -12,10 +12,15 @@ import {
   CommunityPostLinkInput,
   CommunityService,
   PostAudience,
+  RecommendationPostPreferenceKind,
   SavedCommunityPost,
 } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { CommunityPostCard } from './community-post-card';
+
+type RecommendationUndo =
+  | { kind: 'post'; postId: string; message: string }
+  | { kind: 'author'; handle: string; message: string };
 
 @Component({
   imports: [CommunityPostCard, FormsModule, RouterLink],
@@ -31,6 +36,7 @@ export class CommunityPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly posts = signal<CommunityPost[]>([]);
+  protected readonly impressionTokens = signal<Record<string, string>>({});
   protected readonly savedPosts = signal<SavedCommunityPost[]>([]);
   protected readonly savedCursor = signal<string | null>(null);
   protected readonly interactionPending = signal<string | null>(null);
@@ -43,6 +49,8 @@ export class CommunityPage implements OnInit {
   protected readonly error = signal('');
   protected readonly composeError = signal('');
   protected readonly notice = signal('');
+  protected readonly recommendationUndo = signal<RecommendationUndo | null>(null);
+  protected readonly recommendationPending = signal(false);
   protected readonly catalogueResults = signal<CatalogueItemReference[]>([]);
   protected readonly publicCollections = signal<CollectionSummary[]>([]);
   protected readonly linkedObjects = signal<CommunityPostLinkInput[]>([]);
@@ -54,8 +62,15 @@ export class CommunityPage implements OnInit {
   protected selectedFiles: File[] = [];
   private feedRequest?: Subscription;
   private feedGeneration = 0;
+  private readonly impressionQueue = new Set<string>();
+  private impressionFlushTimer?: ReturnType<typeof setTimeout>;
+  private recommendationUndoTimer?: ReturnType<typeof setTimeout>;
 
   ngOnInit(): void {
+    this.destroyRef.onDestroy(() => {
+      if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
+      if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
+    });
     forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
@@ -181,6 +196,10 @@ export class CommunityPage implements OnInit {
     if (source === this.activeFeed() && !this.error()) return;
     this.activeFeed.set(source);
     this.posts.set([]);
+    this.impressionTokens.set({});
+    this.impressionQueue.clear();
+    if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
+    this.impressionFlushTimer = undefined;
     this.nextCursor.set(null);
     this.error.set('');
     this.loading.set(true);
@@ -219,6 +238,93 @@ export class CommunityPage implements OnInit {
         next: (state) => {
           this.patchPost(post.id, { viewer_saved: state.viewer_saved });
           this.loadSaved(null, false);
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected observeRecommendation(token: string): void {
+    if (this.activeFeed() !== 'for_you' || !token) return;
+    this.impressionQueue.add(token);
+    if (this.impressionQueue.size >= 48) {
+      this.flushImpressions();
+      return;
+    }
+    if (!this.impressionFlushTimer) {
+      this.impressionFlushTimer = setTimeout(() => this.flushImpressions(), 600);
+    }
+  }
+
+  protected setPostRecommendation(
+    post: CommunityPost,
+    kind: RecommendationPostPreferenceKind,
+  ): void {
+    if (this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    this.recommendationPending.set(true);
+    this.community
+      .setPostRecommendationPreference(post.id, kind)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.recommendationPending.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.removeRecommendedPosts((row) => row.id === post.id);
+          this.setRecommendationUndo({
+            kind: 'post',
+            postId: post.id,
+            message:
+              kind === 'hide'
+                ? $localize`:@@communityPostHidden:Post hidden from For You.`
+                : $localize`:@@communityInterestAdjusted:Your recommendations have been adjusted.`,
+          });
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected suppressRecommendationAuthor(post: CommunityPost): void {
+    const handle = post.author.handle;
+    if (!handle || this.recommendationPending() || this.activeFeed() !== 'for_you') return;
+    this.recommendationPending.set(true);
+    this.community
+      .suppressRecommendationAuthor(handle)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.recommendationPending.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.removeRecommendedPosts((row) => row.author.handle === handle);
+          this.setRecommendationUndo({
+            kind: 'author',
+            handle,
+            message: $localize`:@@communityAuthorSuppressed:This collector will no longer be recommended in For You.`,
+          });
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected undoRecommendation(): void {
+    const undo = this.recommendationUndo();
+    if (!undo || this.recommendationPending()) return;
+    this.recommendationPending.set(true);
+    const request =
+      undo.kind === 'post'
+        ? this.community.clearPostRecommendationPreference(undo.postId)
+        : this.community.clearRecommendationAuthor(undo.handle);
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.recommendationPending.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
+          this.recommendationUndo.set(null);
+          this.loading.set(true);
+          this.loadPosts(null, false);
         },
         error: (reason) => this.error.set(this.community.errorMessage(reason)),
       });
@@ -280,6 +386,9 @@ export class CommunityPage implements OnInit {
         next: (page) => {
           if (generation !== this.feedGeneration || source !== this.activeFeed()) return;
           this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.impressionTokens.update((tokens) =>
+            append ? { ...tokens, ...page.impression_tokens } : page.impression_tokens,
+          );
           this.nextCursor.set(page.next_cursor);
         },
         error: (reason) => {
@@ -312,6 +421,47 @@ export class CommunityPage implements OnInit {
         row.post?.id === postId ? { ...row, post: { ...row.post, ...patch } } : row,
       ),
     );
+  }
+
+  private removeRecommendedPosts(predicate: (post: CommunityPost) => boolean): void {
+    const removedIds = new Set(
+      this.posts()
+        .filter(predicate)
+        .map((post) => post.id),
+    );
+    const currentTokens = this.impressionTokens();
+    for (const postId of removedIds) {
+      const token = currentTokens[postId];
+      if (token) this.impressionQueue.delete(token);
+    }
+    this.posts.update((rows) => rows.filter((post) => !removedIds.has(post.id)));
+    this.impressionTokens.update((tokens) =>
+      Object.fromEntries(Object.entries(tokens).filter(([postId]) => !removedIds.has(postId))),
+    );
+  }
+
+  private setRecommendationUndo(undo: RecommendationUndo): void {
+    if (this.recommendationUndoTimer) clearTimeout(this.recommendationUndoTimer);
+    this.recommendationUndo.set(undo);
+    this.recommendationUndoTimer = setTimeout(() => {
+      this.recommendationUndo.set(null);
+      this.recommendationUndoTimer = undefined;
+    }, 8_000);
+  }
+
+  private flushImpressions(): void {
+    if (this.impressionFlushTimer) clearTimeout(this.impressionFlushTimer);
+    this.impressionFlushTimer = undefined;
+    const tokens = Array.from(this.impressionQueue).slice(0, 48);
+    for (const token of tokens) this.impressionQueue.delete(token);
+    if (!tokens.length) return;
+    this.community
+      .acknowledgeImpressions(tokens)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ error: () => undefined });
+    if (this.impressionQueue.size) {
+      this.impressionFlushTimer = setTimeout(() => this.flushImpressions(), 600);
+    }
   }
 
   private uploadMediaType(file: File): string {

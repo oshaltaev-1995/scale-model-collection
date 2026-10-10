@@ -63,7 +63,10 @@ export type CommunityFeedSource = 'for_you' | 'latest' | 'following';
 
 export interface CommunityFeedPage extends CommunityPostPage {
   source: CommunityFeedSource;
+  impression_tokens: Record<string, string>;
 }
+
+export type RecommendationPostPreferenceKind = 'hide' | 'not_interested';
 
 export interface CommunityPostLinkInput {
   kind: CommunityLinkKind;
@@ -265,6 +268,41 @@ export class CommunityService {
     return this.http.get<CommunityFeedPage>(`${this.apiBase}/community/feed/${endpoint}`, {
       params,
     });
+  }
+
+  acknowledgeImpressions(tokens: string[]): Observable<{ accepted: number }> {
+    return this.http.post<{ accepted: number }>(`${this.apiBase}/community/feed/impressions`, {
+      tokens,
+    });
+  }
+
+  setPostRecommendationPreference(
+    postId: string,
+    kind: RecommendationPostPreferenceKind,
+  ): Observable<{ id: string; kind: RecommendationPostPreferenceKind }> {
+    return this.http.put<{ id: string; kind: RecommendationPostPreferenceKind }>(
+      `${this.apiBase}/community/feed/preferences/posts/${encodeURIComponent(postId)}`,
+      { kind },
+    );
+  }
+
+  clearPostRecommendationPreference(postId: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiBase}/community/feed/preferences/posts/${encodeURIComponent(postId)}`,
+    );
+  }
+
+  suppressRecommendationAuthor(handle: string): Observable<{ id: string; kind: 'suppress' }> {
+    return this.http.put<{ id: string; kind: 'suppress' }>(
+      `${this.apiBase}/community/feed/preferences/authors/${encodeURIComponent(handle)}`,
+      {},
+    );
+  }
+
+  clearRecommendationAuthor(handle: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiBase}/community/feed/preferences/authors/${encodeURIComponent(handle)}`,
+    );
   }
 
   createMediaIntent(

@@ -62,6 +62,20 @@ class PostLinkedObjectRole(StrEnum):
     REFERENCE = "reference"
 
 
+class PostReactionKind(StrEnum):
+    APPRECIATION = "appreciation"
+
+
+class CommunityReportTargetKind(StrEnum):
+    POST = "post"
+    COMMENT = "comment"
+
+
+class CommunityReportOutcome(StrEnum):
+    NO_ACTION = "no_action"
+    CONTENT_REMOVED = "content_removed"
+
+
 class JobStatus(StrEnum):
     QUEUED = "queued"
     RUNNING = "running"
@@ -215,6 +229,8 @@ class NotificationType(StrEnum):
     ITEM_COMMENT_CREATED = "item_comment_created"
     COMMENT_REPLY_CREATED = "comment_reply_created"
     MENTION_CREATED = "mention_created"
+    COMMUNITY_POST_COMMENT_CREATED = "community_post_comment_created"
+    COMMUNITY_COMMENT_REPLY_CREATED = "community_comment_reply_created"
 
 
 class DiscussionReportReason(StrEnum):
@@ -244,6 +260,11 @@ class CommunityAbuseEventType(StrEnum):
     DIRECT_MESSAGE_REPORT_CREATED = "direct_message_report_created"
     COMMUNITY_POST_CREATED = "community_post_created"
     COMMUNITY_POST_EDITED = "community_post_edited"
+    COMMUNITY_REACTION_CHANGED = "community_reaction_changed"
+    COMMUNITY_COMMENT_CREATED = "community_comment_created"
+    COMMUNITY_COMMENT_EDITED = "community_comment_edited"
+    COMMUNITY_SAVE_CHANGED = "community_save_changed"
+    COMMUNITY_CONTENT_REPORT_CREATED = "community_content_report_created"
 
 
 class CatalogueProvenanceOrigin(StrEnum):
@@ -687,6 +708,241 @@ class PostMediaDerivative(TimestampMixin, Base):
     byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
     width: Mapped[int] = mapped_column(Integer, nullable=False)
     height: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class PostReaction(Base):
+    __tablename__ = "post_reactions"
+    __table_args__ = (
+        CheckConstraint("kind = 'appreciation'", name="ck_post_reactions_kind"),
+        UniqueConstraint("post_id", "user_id", name="uq_post_reactions_post_user"),
+        Index("ix_post_reactions_post", "post_id", "created_at", "id"),
+        Index("ix_post_reactions_user", "user_id", "created_at", "id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_reactions_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_post_reactions_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    kind: Mapped[str] = mapped_column(
+        String(24), default=PostReactionKind.APPRECIATION, nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class PostComment(TimestampMixin, Base):
+    __tablename__ = "post_comments"
+    __table_args__ = (
+        CheckConstraint(
+            "((deleted_at IS NULL AND moderation_removed_at IS NULL) "
+            "AND body IS NOT NULL AND char_length(btrim(body)) BETWEEN 1 AND 2000) OR "
+            "((deleted_at IS NOT NULL OR moderation_removed_at IS NOT NULL) AND body IS NULL)",
+            name="ck_post_comments_content_lifecycle",
+        ),
+        CheckConstraint(
+            "(author_user_id IS NOT NULL AND author_public_profile_id IS NOT NULL "
+            "AND author_erased_at IS NULL) OR "
+            "(author_user_id IS NULL AND author_public_profile_id IS NULL "
+            "AND author_erased_at IS NOT NULL)",
+            name="ck_post_comments_author_lifecycle",
+        ),
+        CheckConstraint(
+            "edited_at IS NULL OR (deleted_at IS NULL AND moderation_removed_at IS NULL)",
+            name="ck_post_comments_edited_live",
+        ),
+        UniqueConstraint("id", "post_id", name="uq_post_comments_id_post"),
+        ForeignKeyConstraint(
+            ["parent_comment_id", "post_id"],
+            ["post_comments.id", "post_comments.post_id"],
+            name="fk_post_comments_parent_same_post",
+            ondelete="NO ACTION",
+            deferrable=True,
+            initially="DEFERRED",
+        ),
+        Index("ix_post_comments_post_created", "post_id", "created_at", "id"),
+        Index("ix_post_comments_parent_created", "parent_comment_id", "created_at", "id"),
+        Index("ix_post_comments_author", "author_user_id", "created_at", "id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_comments_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    parent_comment_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    author_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_post_comments_author_user", ondelete="SET NULL"),
+    )
+    author_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_post_comments_author_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    body: Mapped[str | None] = mapped_column(Text)
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    moderation_removed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    author_erased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class SavedPost(Base):
+    __tablename__ = "saved_posts"
+    __table_args__ = (
+        UniqueConstraint("user_id", "post_id", name="uq_saved_posts_user_post"),
+        Index("ix_saved_posts_user_created", "user_id", "created_at", "id"),
+        Index("ix_saved_posts_post", "post_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_saved_posts_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_saved_posts_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class CommunityContentReport(TimestampMixin, Base):
+    __tablename__ = "community_content_reports"
+    __table_args__ = (
+        CheckConstraint("target_kind IN ('post', 'comment')", name="ck_community_reports_kind"),
+        CheckConstraint(
+            "(target_kind = 'post' AND post_id IS NOT NULL AND comment_id IS NULL) OR "
+            "(target_kind = 'comment' AND post_id IS NULL AND comment_id IS NOT NULL) OR "
+            "(post_id IS NULL AND comment_id IS NULL)",
+            name="ck_community_reports_target_shape",
+        ),
+        CheckConstraint(
+            "reason IN ('spam', 'harassment_or_abuse', 'hate_or_discrimination', "
+            "'privacy_or_personal_information', 'other')",
+            name="ck_community_reports_reason",
+        ),
+        CheckConstraint(
+            "details IS NULL OR char_length(details) BETWEEN 1 AND 1000",
+            name="ck_community_reports_details",
+        ),
+        CheckConstraint(
+            "reason <> 'other' OR details IS NOT NULL", name="ck_community_reports_other"
+        ),
+        CheckConstraint(
+            "evidence_body IS NULL OR char_length(evidence_body) BETWEEN 1 AND 5000",
+            name="ck_community_reports_evidence_body",
+        ),
+        CheckConstraint(
+            "outcome IS NULL OR outcome IN ('no_action', 'content_removed')",
+            name="ck_community_reports_outcome",
+        ),
+        CheckConstraint(
+            "(resolved_at IS NULL AND outcome IS NULL AND moderator_user_id IS NULL) OR "
+            "(resolved_at IS NOT NULL AND outcome IS NOT NULL)",
+            name="ck_community_reports_resolution_shape",
+        ),
+        Index(
+            "uq_community_reports_reporter_post",
+            "reporter_user_id",
+            "post_id",
+            unique=True,
+            postgresql_where=text("reporter_user_id IS NOT NULL AND post_id IS NOT NULL"),
+        ),
+        Index(
+            "uq_community_reports_reporter_comment",
+            "reporter_user_id",
+            "comment_id",
+            unique=True,
+            postgresql_where=text("reporter_user_id IS NOT NULL AND comment_id IS NOT NULL"),
+        ),
+        Index("ix_community_reports_queue", "resolved_at", "created_at", "id"),
+        Index("ix_community_reports_post", "post_id"),
+        Index("ix_community_reports_comment", "comment_id"),
+        Index("ix_community_reports_purge", "evidence_purged_at", "evidence_purge_after"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    reporter_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_community_reports_reporter", ondelete="SET NULL"),
+    )
+    target_kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    post_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_community_reports_post", ondelete="SET NULL"),
+    )
+    comment_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("post_comments.id", name="fk_community_reports_comment", ondelete="SET NULL"),
+    )
+    reported_author_public_profile_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_community_reports_author_profile",
+            ondelete="SET NULL",
+        ),
+    )
+    reason: Mapped[str] = mapped_column(String(40), nullable=False)
+    details: Mapped[str | None] = mapped_column(Text)
+    evidence_body: Mapped[str | None] = mapped_column(Text)
+    evidence_created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    evidence_purge_after: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    evidence_purged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retention_hold_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    retention_hold_reason: Mapped[str | None] = mapped_column(Text)
+    retention_hold_released_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    outcome: Mapped[str | None] = mapped_column(String(24))
+    moderator_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_community_reports_moderator", ondelete="SET NULL"),
+    )
+    moderator_note: Mapped[str | None] = mapped_column(Text)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CommunityReportMediaEvidence(Base):
+    __tablename__ = "community_report_media_evidence"
+    __table_args__ = (
+        UniqueConstraint("storage_key", name="uq_community_report_media_evidence_key"),
+        Index("ix_community_report_media_evidence_report", "report_id", "position"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    report_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "community_content_reports.id",
+            name="fk_community_report_media_evidence_report",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    width: Mapped[int] = mapped_column(Integer, nullable=False)
+    height: Mapped[int] = mapped_column(Integer, nullable=False)
+    position: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
 
 
 class UserBlock(Base):
@@ -2497,7 +2753,10 @@ class CommunityAbuseEvent(Base):
             "event_type IN ('discussion_post_created', 'discussion_comment_edited', "
             "'discussion_report_created', 'direct_message_sent', "
             "'new_direct_conversation', 'direct_message_report_created', "
-            "'community_post_created', 'community_post_edited')",
+            "'community_post_created', 'community_post_edited', "
+            "'community_reaction_changed', 'community_comment_created', "
+            "'community_comment_edited', 'community_save_changed', "
+            "'community_content_report_created')",
             name="ck_community_abuse_events_type",
         ),
         Index(
@@ -2526,13 +2785,24 @@ class Notification(Base):
     __table_args__ = (
         CheckConstraint(
             "notification_type IN "
-            "('item_comment_created', 'comment_reply_created', 'mention_created')",
+            "('item_comment_created', 'comment_reply_created', 'mention_created', "
+            "'community_post_comment_created', 'community_comment_reply_created')",
             name="ck_notifications_type",
         ),
         CheckConstraint(
             "(notification_type = 'mention_created' AND comment_mention_id IS NOT NULL) OR "
             "(notification_type <> 'mention_created' AND comment_mention_id IS NULL)",
             name="ck_notifications_mention_shape",
+        ),
+        CheckConstraint(
+            "(notification_type IN ('item_comment_created', 'comment_reply_created', "
+            "'mention_created') AND collection_item_id IS NOT NULL AND source_comment_id IS NOT "
+            "NULL AND community_post_id IS NULL AND community_comment_id IS NULL) OR "
+            "(notification_type IN ('community_post_comment_created', "
+            "'community_comment_reply_created') AND collection_item_id IS NULL AND "
+            "source_comment_id IS NULL AND comment_mention_id IS NULL AND community_post_id IS "
+            "NOT NULL AND community_comment_id IS NOT NULL)",
+            name="ck_notifications_target_shape",
         ),
         UniqueConstraint("idempotency_key", name="uq_notifications_idempotency_key"),
         Index(
@@ -2550,6 +2820,8 @@ class Notification(Base):
         Index("ix_notifications_item", "collection_item_id"),
         Index("ix_notifications_source_comment", "source_comment_id"),
         Index("ix_notifications_comment_mention", "comment_mention_id"),
+        Index("ix_notifications_community_post", "community_post_id"),
+        Index("ix_notifications_community_comment", "community_comment_id"),
         ForeignKeyConstraint(
             ["source_comment_id", "collection_item_id"],
             ["public_item_comments.id", "public_item_comments.collection_item_id"],
@@ -2579,17 +2851,28 @@ class Notification(Base):
             ondelete="SET NULL",
         ),
     )
-    collection_item_id: Mapped[UUID] = mapped_column(
+    collection_item_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
         ForeignKey(
             "collection_items.id",
             name="fk_notifications_item",
             ondelete="CASCADE",
         ),
-        nullable=False,
     )
-    source_comment_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    source_comment_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
     comment_mention_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))
+    community_post_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_notifications_community_post", ondelete="CASCADE"),
+    )
+    community_comment_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "post_comments.id",
+            name="fk_notifications_community_comment",
+            ondelete="CASCADE",
+        ),
+    )
     idempotency_key: Mapped[str] = mapped_column(String(200), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False

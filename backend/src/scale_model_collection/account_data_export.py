@@ -21,6 +21,7 @@ from scale_model_collection.message_exchange_context import (
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
+    CommunityContentReport,
     DirectConversation,
     DirectMessage,
     DirectMessageReport,
@@ -28,8 +29,12 @@ from scale_model_collection.models import (
     ExportJob,
     ExportStatus,
     JobStatus,
+    Post,
+    PostComment,
+    PostReaction,
     PublicProfile,
     PublicProfileStatus,
+    SavedPost,
     User,
     UserBlock,
     UserStatus,
@@ -39,7 +44,7 @@ from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage
 
 ACCOUNT_DATA_EXPORT_FORMAT = "account-data-export"
-ACCOUNT_DATA_EXPORT_VERSION = "1.0"
+ACCOUNT_DATA_EXPORT_VERSION = "1.1"
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -283,6 +288,42 @@ async def _snapshot(
                 for report, resolution in report_rows
             ]
 
+            posts = list(
+                await session.scalars(
+                    select(Post)
+                    .where(Post.author_user_id == owner_user_id)
+                    .order_by(Post.created_at, Post.id)
+                )
+            )
+            comments = list(
+                await session.scalars(
+                    select(PostComment)
+                    .where(PostComment.author_user_id == owner_user_id)
+                    .order_by(PostComment.created_at, PostComment.id)
+                )
+            )
+            reactions = list(
+                await session.scalars(
+                    select(PostReaction)
+                    .where(PostReaction.user_id == owner_user_id)
+                    .order_by(PostReaction.created_at, PostReaction.id)
+                )
+            )
+            saves = list(
+                await session.scalars(
+                    select(SavedPost)
+                    .where(SavedPost.user_id == owner_user_id)
+                    .order_by(SavedPost.created_at, SavedPost.id)
+                )
+            )
+            community_reports = list(
+                await session.scalars(
+                    select(CommunityContentReport)
+                    .where(CommunityContentReport.reporter_user_id == owner_user_id)
+                    .order_by(CommunityContentReport.created_at, CommunityContentReport.id)
+                )
+            )
+
             return (
                 {
                     "format": ACCOUNT_DATA_EXPORT_FORMAT,
@@ -291,6 +332,82 @@ async def _snapshot(
                     "conversations": conversation_rows,
                     "outgoing_blocks": block_rows,
                     "submitted_direct_message_reports": reports,
+                    "community": {
+                        "posts": [
+                            {
+                                "id": str(row.id),
+                                "audience": str(row.audience),
+                                "state": (
+                                    "moderation_removed"
+                                    if row.moderation_removed_at is not None
+                                    else "deleted"
+                                    if row.deleted_at is not None
+                                    else "available"
+                                ),
+                                "body": (
+                                    row.body
+                                    if row.deleted_at is None and row.moderation_removed_at is None
+                                    else None
+                                ),
+                                "created_at": row.created_at.isoformat(),
+                                "updated_at": row.updated_at.isoformat(),
+                            }
+                            for row in posts
+                        ],
+                        "comments": [
+                            {
+                                "id": str(row.id),
+                                "post_id": str(row.post_id),
+                                "parent_comment_id": (
+                                    str(row.parent_comment_id) if row.parent_comment_id else None
+                                ),
+                                "state": (
+                                    "moderation_removed"
+                                    if row.moderation_removed_at is not None
+                                    else "deleted"
+                                    if row.deleted_at is not None
+                                    else "available"
+                                ),
+                                "body": (
+                                    row.body
+                                    if row.deleted_at is None and row.moderation_removed_at is None
+                                    else None
+                                ),
+                                "created_at": row.created_at.isoformat(),
+                                "updated_at": row.updated_at.isoformat(),
+                            }
+                            for row in comments
+                        ],
+                        "reactions": [
+                            {
+                                "post_id": str(row.post_id),
+                                "kind": str(row.kind),
+                                "created_at": row.created_at.isoformat(),
+                            }
+                            for row in reactions
+                        ],
+                        "saved_posts": [
+                            {
+                                "post_id": str(row.post_id),
+                                "saved_at": row.created_at.isoformat(),
+                            }
+                            for row in saves
+                        ],
+                        "submitted_reports": [
+                            {
+                                "id": str(row.id),
+                                "target_kind": row.target_kind,
+                                "reason": row.reason,
+                                "submitted_details": row.details,
+                                "created_at": row.created_at.isoformat(),
+                                "outcome": row.outcome,
+                                "resolved_at": (
+                                    row.resolved_at.isoformat() if row.resolved_at else None
+                                ),
+                            }
+                            for row in community_reports
+                        ],
+                    },
                 },
                 snapshot_at,
             )

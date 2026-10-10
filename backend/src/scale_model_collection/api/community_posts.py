@@ -13,7 +13,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Path, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.auth import DBSession, OptionalAuth, UnsafeAuth, audit, auth_error
@@ -32,6 +32,7 @@ from scale_model_collection.community_links import (
 )
 from scale_model_collection.community_media import post_media_keys
 from scale_model_collection.config import Settings
+from scale_model_collection.messaging_blocks import messaging_block_exists_between
 from scale_model_collection.models import (
     BackgroundJob,
     CommunityAbuseEventType,
@@ -39,12 +40,15 @@ from scale_model_collection.models import (
     MediaStatus,
     Post,
     PostAudience,
+    PostComment,
     PostLinkedObject,
     PostMedia,
     PostMediaDerivative,
+    PostReaction,
     PublicProfile,
     PublicProfileFollow,
     PublicProfileStatus,
+    SavedPost,
     User,
     UserStatus,
 )
@@ -157,6 +161,10 @@ class PostResponse(BaseModel):
     edited_at: datetime | None
     linked_objects: list[LinkedObjectResponse]
     media: list[PostMediaResponse]
+    reaction_count: int
+    comment_count: int
+    viewer_reacted: bool
+    viewer_saved: bool
     is_owner: bool
 
 
@@ -318,6 +326,16 @@ async def _can_read_post(
         return False
     if viewer_user_id is not None and post.author_user_id == viewer_user_id:
         return True
+    if (
+        viewer_user_id is not None
+        and post.author_user_id is not None
+        and await messaging_block_exists_between(
+            session,
+            first_user_id=viewer_user_id,
+            second_user_id=post.author_user_id,
+        )
+    ):
+        return False
     if post.author_erased_at is not None:
         return post.audience == PostAudience.PUBLIC
     if (
@@ -392,6 +410,49 @@ async def _project_posts(
             .order_by(PostMedia.post_id, PostMedia.sort_order, PostMedia.id)
         )
     ).all()
+    reaction_counts = {
+        post_id: int(count)
+        for post_id, count in (
+            await session.execute(
+                select(PostReaction.post_id, func.count(PostReaction.id))
+                .where(PostReaction.post_id.in_(post_ids))
+                .group_by(PostReaction.post_id)
+            )
+        ).all()
+    }
+    comment_counts = {
+        post_id: int(count)
+        for post_id, count in (
+            await session.execute(
+                select(PostComment.post_id, func.count(PostComment.id))
+                .where(
+                    PostComment.post_id.in_(post_ids),
+                    PostComment.deleted_at.is_(None),
+                    PostComment.moderation_removed_at.is_(None),
+                )
+                .group_by(PostComment.post_id)
+            )
+        ).all()
+    }
+    reacted: set[UUID] = set()
+    saved: set[UUID] = set()
+    if viewer_user_id is not None:
+        reacted = set(
+            await session.scalars(
+                select(PostReaction.post_id).where(
+                    PostReaction.post_id.in_(post_ids),
+                    PostReaction.user_id == viewer_user_id,
+                )
+            )
+        )
+        saved = set(
+            await session.scalars(
+                select(SavedPost.post_id).where(
+                    SavedPost.post_id.in_(post_ids),
+                    SavedPost.user_id == viewer_user_id,
+                )
+            )
+        )
     grant_rows = [
         (media, derivative)
         for media, derivative in media_rows
@@ -492,6 +553,10 @@ async def _project_posts(
                 edited_at=post.edited_at,
                 linked_objects=projected_links,
                 media=projected_media,
+                reaction_count=reaction_counts.get(post.id, 0),
+                comment_count=comment_counts.get(post.id, 0),
+                viewer_reacted=post.id in reacted,
+                viewer_saved=post.id in saved,
                 is_owner=owner,
             )
         )
@@ -722,6 +787,16 @@ async def list_author_posts(
         or author.status != UserStatus.ACTIVE
         or author.deleted_at is not None
         or profile.status != PublicProfileStatus.ACTIVE
+    ):
+        raise _neutral_not_found()
+    if (
+        viewer_id is not None
+        and not is_owner
+        and await messaging_block_exists_between(
+            session,
+            first_user_id=viewer_id,
+            second_user_id=profile.owner_user_id,
+        )
     ):
         raise _neutral_not_found()
     follows = False

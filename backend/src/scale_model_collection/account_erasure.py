@@ -30,6 +30,7 @@ from scale_model_collection.models import (
     Media,
     MediaDerivative,
     Post,
+    PostComment,
     PostMedia,
     PostMediaDerivative,
     Session,
@@ -55,6 +56,7 @@ class AccountErasureResult:
     jobs_cancelled: int
     private_objects_deleted: int
     posts_anonymized: int
+    comments_anonymized: int
     already_erased: bool = False
 
 
@@ -233,6 +235,7 @@ async def _erase_database_state(
                 jobs_cancelled=jobs_cancelled,
                 private_objects_deleted=private_objects_deleted,
                 posts_anonymized=0,
+                comments_anonymized=0,
                 already_erased=True,
             )
         if user.status != UserStatus.DISABLED or user.deleted_at is None:
@@ -308,6 +311,18 @@ async def _erase_database_state(
                 )
             ),
         )
+        comments_result = cast(
+            CursorResult[Any],
+            await session.execute(
+                update(PostComment)
+                .where(PostComment.author_user_id == user_id)
+                .values(
+                    author_user_id=None,
+                    author_public_profile_id=None,
+                    author_erased_at=erased_at,
+                )
+            ),
+        )
         await session.execute(
             update(PostMedia)
             .where(PostMedia.owner_user_id == user_id)
@@ -348,6 +363,7 @@ async def _erase_database_state(
                     "jobs_cancelled": jobs_cancelled,
                     "private_objects_deleted": private_objects_deleted,
                     "posts_anonymized": int(posts_result.rowcount or 0),
+                    "comments_anonymized": int(comments_result.rowcount or 0),
                 },
             )
         )
@@ -360,6 +376,7 @@ async def _erase_database_state(
             jobs_cancelled=jobs_cancelled,
             private_objects_deleted=private_objects_deleted,
             posts_anonymized=int(posts_result.rowcount or 0),
+            comments_anonymized=int(comments_result.rowcount or 0),
         )
 
 
@@ -396,6 +413,7 @@ async def permanently_erase_account(
             jobs_cancelled=0,
             private_objects_deleted=0,
             posts_anonymized=0,
+            comments_anonymized=0,
             already_erased=True,
         )
     keys, jobs_cancelled = prepared

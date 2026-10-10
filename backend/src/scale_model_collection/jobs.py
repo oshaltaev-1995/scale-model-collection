@@ -33,6 +33,10 @@ from scale_model_collection.community_media import (
     expire_post_media_upload,
     process_post_media,
 )
+from scale_model_collection.community_reports import (
+    CommunityReportError,
+    purge_community_report_evidence,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.direct_message_reports import (
     MAX_PURGE_BATCH_SIZE,
@@ -410,6 +414,25 @@ class Worker:
                     owner_user_id=owner_user_id,
                     expected_deleted_at=expected_deleted_at,
                 )
+            elif job.kind == "purge_community_report_evidence":
+                try:
+                    report_id = UUID(str(payload["community_report_id"]))
+                    expected_purge_after = datetime.fromisoformat(str(payload["purge_after"]))
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise PermanentEmailError("invalid Community report purge payload") from exc
+                if expected_purge_after.tzinfo is None:
+                    raise PermanentEmailError("invalid Community report purge timestamp")
+                try:
+                    provider_id = await purge_community_report_evidence(
+                        self.sessions,
+                        self.storage,
+                        report_id=report_id,
+                        expected_purge_after=expected_purge_after,
+                    )
+                except CommunityReportError as exc:
+                    if exc.code == "COMMUNITY_REPORT_PURGE_NOT_DUE":
+                        raise TransientEmailError(exc.code) from exc
+                    raise PermanentEmailError(exc.code) from exc
             elif job.kind == "process_catalogue_media":
                 media_id, submitter_user_id = self._catalogue_media_payload(payload)
                 provider_id = await self._with_lease_renewal(

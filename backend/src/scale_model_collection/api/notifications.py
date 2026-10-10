@@ -25,14 +25,21 @@ class NotificationActorResponse(BaseModel):
 
 
 class NotificationSourceResponse(BaseModel):
-    item_name: str
+    item_name: str | None
+    post_id: UUID | None
     route: str
 
 
 class AvailableNotificationResponse(BaseModel):
     kind: Literal["notification"] = "notification"
     id: UUID
-    notification_type: Literal["item_comment_created", "comment_reply_created", "mention_created"]
+    notification_type: Literal[
+        "item_comment_created",
+        "comment_reply_created",
+        "mention_created",
+        "community_post_comment_created",
+        "community_comment_reply_created",
+    ]
     actor: NotificationActorResponse
     source: NotificationSourceResponse
     created_at: datetime
@@ -81,14 +88,27 @@ def _response(entry: NotificationEntry) -> NotificationResponse:
     if (
         not entry.available
         or entry.actor is None
-        or entry.item is None
-        or entry.item_owner_profile is None
+        or (entry.post is None and (entry.item is None or entry.item_owner_profile is None))
     ):
         return UnavailableNotificationResponse(
             id=notification.id,
             created_at=notification.created_at,
             read_at=notification.read_at,
             is_read=notification.read_at is not None,
+        )
+    if entry.post is not None:
+        source = NotificationSourceResponse(
+            item_name=None,
+            post_id=entry.post.id,
+            route=f"/community/posts/{entry.post.id}",
+        )
+    else:
+        if entry.item is None or entry.item_owner_profile is None:
+            raise RuntimeError("available notification source is incomplete")
+        source = NotificationSourceResponse(
+            item_name=entry.item.name,
+            post_id=None,
+            route=f"/u/{entry.item_owner_profile.handle}/items/{entry.item.id}",
         )
     return AvailableNotificationResponse(
         id=notification.id,
@@ -97,10 +117,7 @@ def _response(entry: NotificationEntry) -> NotificationResponse:
             handle=entry.actor.handle,
             display_name=entry.actor.display_name,
         ),
-        source=NotificationSourceResponse(
-            item_name=entry.item.name,
-            route=f"/u/{entry.item_owner_profile.handle}/items/{entry.item.id}",
-        ),
+        source=source,
         created_at=notification.created_at,
         read_at=notification.read_at,
         is_read=notification.read_at is not None,

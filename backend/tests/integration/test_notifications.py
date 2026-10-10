@@ -173,6 +173,7 @@ async def test_inbox_projection_read_state_and_tenant_isolation(
     }
     assert entry["source"] == {
         "item_name": "Discussion model",
+        "post_id": None,
         "route": f"/u/inbox-owner/items/{item['id']}",
     }
     forbidden = (

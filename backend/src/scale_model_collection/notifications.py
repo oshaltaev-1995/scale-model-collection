@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any, cast
 from uuid import UUID, uuid4
 
-from sqlalchemy import and_, func, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
@@ -20,11 +20,16 @@ from scale_model_collection.models import (
     CommentMention,
     Notification,
     NotificationType,
+    Post,
+    PostAudience,
+    PostComment,
     PublicItemComment,
     PublicProfile,
+    PublicProfileFollow,
     PublicProfileStatus,
     ResourceVisibility,
     User,
+    UserBlock,
     UserStatus,
 )
 from scale_model_collection.notification_preferences import notification_enabled
@@ -38,6 +43,7 @@ class NotificationEntry:
     actor: PublicProfile | None
     item: CollectionItem | None
     item_owner_profile: PublicProfile | None
+    post: Post | None
     available: bool
 
 
@@ -372,6 +378,138 @@ def _row_available(
     )
 
 
+async def _community_notification_contexts(
+    session: AsyncSession,
+    *,
+    notifications: list[Notification],
+    recipient_user_id: UUID,
+) -> dict[UUID, tuple[PublicProfile, Post]]:
+    """Resolve Community notification sources set-wise and fail closed on privacy changes."""
+
+    community = [
+        row
+        for row in notifications
+        if row.notification_type
+        in {
+            NotificationType.COMMUNITY_POST_COMMENT_CREATED,
+            NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
+        }
+        and row.community_post_id is not None
+        and row.community_comment_id is not None
+        and row.actor_public_profile_id is not None
+    ]
+    if not community:
+        return {}
+    post_ids = {row.community_post_id for row in community}
+    comment_ids = {row.community_comment_id for row in community}
+    actor_profile_ids = {row.actor_public_profile_id for row in community}
+    posts = {
+        row.id: row for row in await session.scalars(select(Post).where(Post.id.in_(post_ids)))
+    }
+    comments = {
+        row.id: row
+        for row in await session.scalars(select(PostComment).where(PostComment.id.in_(comment_ids)))
+    }
+    actors = {
+        profile.id: (profile, user)
+        for profile, user in (
+            await session.execute(
+                select(PublicProfile, User)
+                .join(User, User.id == PublicProfile.owner_user_id)
+                .where(PublicProfile.id.in_(actor_profile_ids))
+            )
+        ).all()
+    }
+    author_ids = {row.author_user_id for row in posts.values() if row.author_user_id is not None}
+    author_profile_ids = {
+        row.author_public_profile_id
+        for row in posts.values()
+        if row.author_public_profile_id is not None
+    }
+    author_profiles = {
+        row.id: row
+        for row in await session.scalars(
+            select(PublicProfile).where(PublicProfile.id.in_(author_profile_ids))
+        )
+    }
+    author_users = {
+        row.id: row for row in await session.scalars(select(User).where(User.id.in_(author_ids)))
+    }
+    follows = set(
+        await session.scalars(
+            select(PublicProfileFollow.followed_public_profile_id).where(
+                PublicProfileFollow.follower_user_id == recipient_user_id,
+                PublicProfileFollow.followed_public_profile_id.in_(author_profile_ids),
+            )
+        )
+    )
+    blocked_ids = set(
+        await session.scalars(
+            select(UserBlock.blocked_user_id).where(
+                UserBlock.blocker_user_id == recipient_user_id,
+                UserBlock.blocked_user_id.in_(author_ids),
+            )
+        )
+    ) | set(
+        await session.scalars(
+            select(UserBlock.blocker_user_id).where(
+                UserBlock.blocked_user_id == recipient_user_id,
+                UserBlock.blocker_user_id.in_(author_ids),
+            )
+        )
+    )
+    result: dict[UUID, tuple[PublicProfile, Post]] = {}
+    for notification in community:
+        if (
+            notification.community_post_id is None
+            or notification.community_comment_id is None
+            or notification.actor_public_profile_id is None
+        ):
+            continue
+        post = posts.get(notification.community_post_id)
+        comment = comments.get(notification.community_comment_id)
+        actor_pair = actors.get(notification.actor_public_profile_id)
+        if post is None or comment is None or actor_pair is None:
+            continue
+        actor, actor_user = actor_pair
+        if (
+            comment.post_id != post.id
+            or comment.author_public_profile_id != actor.id
+            or comment.deleted_at is not None
+            or comment.moderation_removed_at is not None
+            or comment.body is None
+            or actor.status != PublicProfileStatus.ACTIVE
+            or actor_user.status != UserStatus.ACTIVE
+            or actor_user.deleted_at is not None
+            or post.deleted_at is not None
+            or post.moderation_removed_at is not None
+            or post.body is None
+            or post.author_user_id in blocked_ids
+        ):
+            continue
+        owner_access = post.author_user_id == recipient_user_id
+        erased_public = post.author_erased_at is not None and post.audience == PostAudience.PUBLIC
+        profile = (
+            author_profiles.get(post.author_public_profile_id)
+            if post.author_public_profile_id is not None
+            else None
+        )
+        author_user = (
+            author_users.get(post.author_user_id) if post.author_user_id is not None else None
+        )
+        visible_active = (
+            profile is not None
+            and author_user is not None
+            and profile.status == PublicProfileStatus.ACTIVE
+            and author_user.status == UserStatus.ACTIVE
+            and author_user.deleted_at is None
+            and (post.audience == PostAudience.PUBLIC or profile.id in follows)
+        )
+        if owner_access or erased_public or visible_active:
+            result[notification.id] = (actor, post)
+    return result
+
+
 async def list_notifications(
     session: AsyncSession,
     *,
@@ -427,15 +565,28 @@ async def list_notifications(
             .limit(page_size)
         )
     ).all()
+    community_contexts = await _community_notification_contexts(
+        session,
+        notifications=[row[0] for row in rows],
+        recipient_user_id=recipient_user_id,
+    )
     entries = []
     for row in rows:
-        available = _row_available(*row[:9])
+        community_context = community_contexts.get(row[0].id)
+        available = community_context is not None or _row_available(*row[:9])
         entries.append(
             NotificationEntry(
                 notification=row[0],
-                actor=row[1] if available else None,
-                item=row[4] if available else None,
-                item_owner_profile=row[6] if available else None,
+                actor=(
+                    community_context[0]
+                    if community_context is not None
+                    else row[1]
+                    if available
+                    else None
+                ),
+                item=row[4] if available and community_context is None else None,
+                item_owner_profile=row[6] if available and community_context is None else None,
+                post=community_context[1] if community_context is not None else None,
                 available=available,
             )
         )
@@ -490,12 +641,22 @@ async def get_notification_entry(
     ).one_or_none()
     if row is None:
         return None
-    available = _row_available(*row[:9])
+    community_context = (
+        await _community_notification_contexts(
+            session,
+            notifications=[row[0]],
+            recipient_user_id=recipient_user_id,
+        )
+    ).get(row[0].id)
+    available = community_context is not None or _row_available(*row[:9])
     return NotificationEntry(
         notification=row[0],
-        actor=row[1] if available else None,
-        item=row[4] if available else None,
-        item_owner_profile=row[6] if available else None,
+        actor=(
+            community_context[0] if community_context is not None else row[1] if available else None
+        ),
+        item=row[4] if available and community_context is None else None,
+        item_owner_profile=row[6] if available and community_context is None else None,
+        post=community_context[1] if community_context is not None else None,
         available=available,
     )
 
@@ -505,7 +666,27 @@ async def unread_notification_count(session: AsyncSession, *, recipient_user_id:
         recipient_user_id=recipient_user_id,
         unread_only=True,
     ).subquery()
-    return int((await session.scalar(select(func.count()).select_from(effective))) or 0)
+    legacy = int((await session.scalar(select(func.count()).select_from(effective))) or 0)
+    community = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(Notification)
+                .where(
+                    Notification.recipient_user_id == recipient_user_id,
+                    Notification.read_at.is_(None),
+                    Notification.notification_type.in_(
+                        [
+                            NotificationType.COMMUNITY_POST_COMMENT_CREATED,
+                            NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
+                        ]
+                    ),
+                )
+            )
+        )
+        or 0
+    )
+    return legacy + community
 
 
 async def mark_notification_read(
@@ -536,6 +717,20 @@ async def mark_all_notifications_read(session: AsyncSession, *, recipient_user_i
         unread_only=True,
     )
     result = await session.execute(
-        update(Notification).where(Notification.id.in_(effective_unread)).values(read_at=utcnow())
+        update(Notification)
+        .where(
+            Notification.recipient_user_id == recipient_user_id,
+            Notification.read_at.is_(None),
+            or_(
+                Notification.id.in_(effective_unread),
+                Notification.notification_type.in_(
+                    [
+                        NotificationType.COMMUNITY_POST_COMMENT_CREATED,
+                        NotificationType.COMMUNITY_COMMENT_REPLY_CREATED,
+                    ]
+                ),
+            ),
+        )
+        .values(read_at=utcnow())
     )
     return int(getattr(result, "rowcount", 0) or 0)

@@ -91,6 +91,17 @@ _RATE_WINDOWS: dict[CommunityAbuseEventType, tuple[_RateWindow, ...]] = {
         _RateWindow(50, timedelta(hours=24)),
     ),
     CommunityAbuseEventType.COMMUNITY_POST_EDITED: (_RateWindow(30, timedelta(minutes=10)),),
+    CommunityAbuseEventType.COMMUNITY_REACTION_CHANGED: (_RateWindow(60, timedelta(minutes=10)),),
+    CommunityAbuseEventType.COMMUNITY_COMMENT_CREATED: (
+        _RateWindow(20, timedelta(minutes=10)),
+        _RateWindow(100, timedelta(hours=24)),
+    ),
+    CommunityAbuseEventType.COMMUNITY_COMMENT_EDITED: (_RateWindow(30, timedelta(minutes=10)),),
+    CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED: (_RateWindow(60, timedelta(minutes=10)),),
+    CommunityAbuseEventType.COMMUNITY_CONTENT_REPORT_CREATED: (
+        _RateWindow(10, timedelta(minutes=10)),
+        _RateWindow(50, timedelta(hours=24)),
+    ),
 }
 
 
@@ -267,6 +278,32 @@ async def enforce_community_post_mutation(
         event_type=event_type,
         now=now,
     )
+
+
+async def enforce_community_interaction(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    event_type: CommunityAbuseEventType,
+    apply_posting_restriction: bool = False,
+) -> None:
+    allowed = {
+        CommunityAbuseEventType.COMMUNITY_REACTION_CHANGED,
+        CommunityAbuseEventType.COMMUNITY_COMMENT_CREATED,
+        CommunityAbuseEventType.COMMUNITY_COMMENT_EDITED,
+        CommunityAbuseEventType.COMMUNITY_SAVE_CHANGED,
+        CommunityAbuseEventType.COMMUNITY_CONTENT_REPORT_CREATED,
+    }
+    if event_type not in allowed:
+        raise ValueError("unsupported Community interaction event type")
+    if await _lock_user(session, user_id) is None:
+        raise CommunityPostingRestrictedError(utcnow())
+    now = utcnow()
+    if apply_posting_restriction:
+        restriction = await active_posting_restriction(session, user_id=user_id, now=now)
+        if restriction is not None:
+            raise CommunityPostingRestrictedError(restriction.expires_at)
+    await _consume_rate_event_locked(session, user_id=user_id, event_type=event_type, now=now)
 
 
 async def consume_report_rate_event(

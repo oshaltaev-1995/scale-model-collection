@@ -1228,6 +1228,21 @@ The only list is an author's keyset chronology. `/community` does not rank conte
 enter legacy `/feed`. The independent `SMC_COMMUNITY_NETWORK_ENABLED` gate is strict, defaults OFF,
 and preserves data while OFF. See [`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md).
 
+## 18.54 COMMUNITY-4 interest and ranked-feed boundary
+
+COMMUNITY-4 adds three rebuildable neutral structures: global `InterestTerm` identities,
+versioned Post-to-term assignments, and private user/term/source evidence. The scale-model adapter
+may inspect Catalogue structure; candidate retrieval and `ForYouRankerV1` consume only normalized
+terms and a platform-neutral feature vector. Collection ownership provides immediate cold start
+without copying Collection data into Community tables.
+
+For You bounds affinity, social and recent retrieval before deduplication/ranking, reapplies current
+PUBLIC/audience/profile/account/block eligibility, and hydrates through the existing set-wise Post
+projector. A viewer-bound HMAC cursor fixes ranking time and carries only ranker version plus
+delivered identities. It exposes no score and requires neither cache nor persistent feed
+materialization at Closed Alpha scale. Exact weights, rebuild, privacy and future telemetry seams
+are in [`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

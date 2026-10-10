@@ -2181,8 +2181,18 @@ set-wise fully hydrated Post cards, viewer-authorized Public Profile Posts, imme
 follow/unfollow and block/audience transitions, notification discussion deep links, and a clear
 legacy `SocialActivity` Feed coexistence/deprecation boundary. No schema migration, ranking,
 Interest Graph, impressions, cache, or recommendation infrastructure was introduced. Community
-and Messaging/Exchange remain OFF in production. COMMUNITY-4+ owns the candidate source that may
-replace `Latest` with `For You` without changing the shared Post projection or card.
+and Messaging/Exchange remain OFF in production. The shared projection/card seam is the boundary
+used by COMMUNITY-4 for ranked retrieval without a presentation redesign.
+
+COMMUNITY-4 is complete. It adds the neutral InterestTerm boundary, versioned scale-model domain
+extractor, source-attributed private user interests, Collection-backed cold start, bounded
+affinity/social/recent candidates, deterministic `ForYouRankerV1`, signed ranked pagination, and a
+default `For You / Для вас` Community tab while retaining Following and Latest. Account Data Export
+1.2 contains bounded recommendation-profile provenance without internal weights; account erasure
+cascades derived signals. Community and Messaging/Exchange remain OFF in production. COMMUNITY-5+
+retains accurate rendered impressions, negative feedback, diversity/exploration, learned ranking,
+and deeper trust/reach work. See
+[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
 
 ---
 

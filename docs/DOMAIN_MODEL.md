@@ -1449,3 +1449,18 @@ does not broaden the Collection portable model. Portable Collection format `1.3`
 `CollectionItemExchangeOffers` as physical Item ID plus intent timestamps only; all public
 eligibility remains derived. See
 [`PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md`](PREPRODUCTION_C1_DATA_PRIVACY_SECURITY_CLOSURE.md).
+
+## 48. COMMUNITY-4 derived Interest Graph
+
+`InterestTerm` is a neutral stable identity `(namespace, kind, stable_key)`. `PostInterestTerm`
+assigns versioned derived terms to one Post; `UserInterestSignal` assigns source-attributed derived
+evidence to one User and term. Valid sources are current Collection ownership, private saved Posts,
+positive reaction, authored comment/reply, and authored Post. The stored strength is an internal
+bounded aggregate and is never Post/user-owned source truth.
+
+The scale-model extractor owns Catalogue manufacturer/series/scale and prototype marque/model
+knowledge, emitting only normalized terms. Community core, candidate retrieval and ranking contain
+no Catalogue or vehicle fields. All derived rows may be deleted and deterministically rebuilt;
+Collection/Post source data never depends on them. User erasure cascades private signals, while
+Post deletion cascades Post terms. See
+[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).

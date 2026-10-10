@@ -404,7 +404,7 @@ smoke and P7.18 rollback rehearsal remain required. See
 
 ## C2 messaging/exchange activation sequence
 
-The current schema is `20261010_0048`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
+The current schema is `20261010_0049`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
 `SMC_COMMUNITY_NETWORK_ENABLED` both default to `false` and must be explicitly present as `false`
 in the first deployment. Migrations 0047–0048 are the additive Community Post and interaction
 foundation and do not activate Community. The future Messaging/Exchange sequence is: verify a

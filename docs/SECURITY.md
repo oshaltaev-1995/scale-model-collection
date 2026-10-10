@@ -1187,6 +1187,23 @@ navigation boundaries without deleting content. Create/edit limits reuse the exi
 abuse ledger. Post reports and moderator evidence remain deferred to COMMUNITY-2. See
 [`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md).
 
+## 17.39 COMMUNITY-4 recommendation privacy boundary
+
+Interest profiles are private derived personal data. Their tables are never joined into public
+profile/Post DTOs, normal logs do not serialize them, and the For You API returns only the existing
+Post projection. Internal affinity, rank features, source labels and scores are absent from the
+wire response and UI. Account Data Export 1.2 discloses the requester's source-attributed term
+identity/evidence count for portability but omits internal strength and ranking scores; permanent
+User erasure removes every user-interest row by cascade.
+
+Global For You admits only currently eligible PUBLIC Posts. Current delete/moderation,
+author/profile/account state, linked-object privacy, and blocks in either direction fail closed
+before ranking and again during hydration. FOLLOWERS content stays in Following. The ranked cursor
+is HMAC-authenticated, viewer-bound, versioned and bounded, so mutation cannot silently change its
+viewer or delivered-ID history. `SMC_COMMUNITY_NETWORK_ENABLED=false` remains the fail-closed
+production state. See
+[`COMMUNITY_RECOMMENDATION_V1.md`](COMMUNITY_RECOMMENDATION_V1.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

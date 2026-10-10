@@ -2176,6 +2176,14 @@ integration. Counts/viewer state are set-wise and never rank content. Community 
 production. COMMUNITY-3+ retains global/following retrieval, Interest Graph, impressions, ranking,
 quality/trust reach controls and onboarding; none began in COMMUNITY-2.
 
+COMMUNITY-3 is complete. It adds deterministic keyset `Latest` and `Following` Community sources,
+set-wise fully hydrated Post cards, viewer-authorized Public Profile Posts, immediate
+follow/unfollow and block/audience transitions, notification discussion deep links, and a clear
+legacy `SocialActivity` Feed coexistence/deprecation boundary. No schema migration, ranking,
+Interest Graph, impressions, cache, or recommendation infrastructure was introduced. Community
+and Messaging/Exchange remain OFF in production. COMMUNITY-4+ owns the candidate source that may
+replace `Latest` with `For You` without changing the shared Post projection or card.
+
 ---
 
 # 16. Explicit non-goals before Closed Alpha

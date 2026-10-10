@@ -83,6 +83,8 @@ The gated API surface is:
 - `PATCH /api/v1/community/posts/{post_id}`
 - `DELETE /api/v1/community/posts/{post_id}`
 - `GET /api/v1/public-profiles/{handle}/posts`
+- `GET /api/v1/community/feed/latest`
+- `GET /api/v1/community/feed/following`
 - `POST /api/v1/community/posts/{post_id}/media/upload-intent`
 - `POST /api/v1/community/posts/media/{media_id}/finalize`
 - `DELETE /api/v1/community/posts/media/{media_id}`
@@ -96,9 +98,9 @@ The gated API surface is:
 - `POST /api/v1/community/comments/{comment_id}/reports`
 - `GET|POST /api/v1/moderation/community-reports[...]`
 
-Author listing is ordered by `(created_at DESC, id DESC)` with an opaque keyset cursor and a
-matching partial index. Detail/list media and links are loaded in bounded set-wise queries. No
-global or ranked feed endpoint exists.
+Author and feed listings are ordered by `(created_at DESC, id DESC)` with opaque keyset cursors.
+`latest` is optional-auth chronological discovery; `following` is authenticated. Detail/list
+media and links are loaded in bounded set-wise queries. No ranked feed endpoint exists.
 
 Post list projections compute reaction/comment totals and the current viewer's reacted/saved state
 set-wise. Reaction, comment-root, saved-Post and moderation-report lists use opaque keyset cursors.
@@ -172,18 +174,47 @@ recommendation signal is added.
 
 ## Frontend foundation
 
-`/community` is an authenticated, gated editorial workspace containing the v1 composer and the
-current author's chronological Posts. It supports plain text, public/follower audience, up to four
-images, Catalogue search links, and existing public Collection links. `/community/posts/:postId`
-is a gated public-detail route; server projection remains the authority for audience access.
+`/community` is an authenticated, gated editorial home with `Latest` and `Following` tabs and a
+compact composer. It supports plain text, public/follower audience, up to four images, Catalogue
+search links, and existing public Collection links. `/community/posts/:postId` is a gated
+public-detail route; server projection remains the authority for audience access.
 
 Cards show author, timestamp, audience, body, imagery, structured collectible cards and quiet
 reaction/comment/save/report affordances. Detail adds an editorial discussion surface, one-level
 replies, own edit/delete, neutral tombstones and a discreet bounded report dialog. The Community
-workspace contains a private Saved section, including removable detail-free stale rows. Existing
+workspace contains a private Saved section, including removable detail-free stale rows. Public
+Profiles reuse the same card for the viewer-authorized Post chronology, without a total that could
+leak follower-only existence. Follow/unfollow refreshes that chronology immediately. Existing
 moderation and notification workspaces handle the new types. The navigation entry and direct
 routes disappear or redirect safely while the feature is OFF. EN/RU strings, 320–1920px layouts,
 visible focus/touch targets and serious/critical accessibility smoke are part of acceptance.
+
+## Network distribution
+
+`GET /api/v1/community/feed/latest` selects only live `public` Posts. A live active author and
+PublicProfile are required, except for the established anonymized public-Post state after account
+erasure. An authenticated viewer's bidirectional blocks are applied in the candidate query.
+Follower-only Posts never enter Latest.
+
+`GET /api/v1/community/feed/following` selects live `public|followers` Posts whose active author
+profile is currently followed by the authenticated viewer. The timeline deliberately excludes the
+viewer's own Posts: its meaning remains a pure view of current follows. Unfollow, audience change,
+profile suppression, account lifecycle, moderation removal, or either-direction block affects the
+next read immediately. Erased authors cannot remain in Following because the effective Follow
+target no longer exists.
+
+Both sources use strict `(created_at DESC, id DESC)` keyset selection and return the common
+`{source, items, next_cursor}` envelope. Candidate retrieval is the only source-specific layer.
+The shared Post projector then resolves authors, typed links, bounded media, reaction/comment
+counts and viewer reacted/saved state set-wise; comments are not expanded into cards. This keeps
+the Post card unaware of selection rationale and gives COMMUNITY-4 a seam for a future `for_you`
+candidate source without changing the card or interaction contract. No score or ranking metadata
+exists in COMMUNITY-3.
+
+The existing author index `(author_public_profile_id, created_at, id)` and Follow indexes support
+the bounded Following/profile paths. At current Closed Alpha scale, Latest is bounded to at most 48
+candidates and does not justify a new write-amplifying index; its query plan and row growth must be
+revisited before broad activation. COMMUNITY-3 therefore adds no migration or materialized feed.
 
 ## Feature gate and operations
 
@@ -199,12 +230,17 @@ deployment, storage migration, DNS/TLS/provider change, or Closed Alpha activati
 
 ## Legacy Feed coexistence and future phases
 
-The existing `/feed` remains the chronological projection of legacy `SocialActivity` publication
-events and keeps its Follow/Like behavior. New Posts do not appear there. `/community` is separate
-and intentionally author-scoped; COMMUNITY-1 does not pretend this is a temporary For You feed.
-Future Community packages may define following/global retrieval, Interest Graph, impressions,
-ranking, quality/trust and exploration. Any Feed migration
-requires an explicit compatibility package; no legacy rows were deleted or rewritten here.
+The existing `/feed` and `SocialActivity` rows remain intact as the compatibility view of legacy
+Collection/Item/Catalogue publication events. New Posts do not appear there and legacy Activities
+do not enter Community timelines. When Community is enabled, the shell exposes `Community` as the
+publication destination and hides the competing legacy `Feed` navigation link; `/feed` itself
+remains reachable for compatibility. When Community is disabled, the legacy link remains. A later
+explicit deprecation package must inventory unique legacy Like/save behavior, decide any data
+transition, remove the route only with compatibility evidence, and must not rewrite historical
+Activities implicitly.
+
+COMMUNITY-4+ owns For You candidates, Interest Graph, impressions, ranking, quality/trust and
+exploration. Latest is explicitly chronological and transitional; it is never labeled For You.
 
 Account Data Export 1.1 includes the requester's Posts, comments, reactions, private saved Post
 references, and submitted Community report reason/outcome without evidence snapshots, moderator

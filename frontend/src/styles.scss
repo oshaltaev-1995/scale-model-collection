@@ -63,11 +63,25 @@ html[data-theme='dark'] {
 }
 
 body {
-  background: var(--smc-canvas);
+  /* Direct semantic token avoids a WebKit stale-alias paint during startup. */
+  background: var(--surface-canvas);
   color: var(--smc-text);
   font-size: var(--ov-text-md);
   line-height: var(--ov-leading-body);
   margin: 0;
+}
+
+/*
+ * WebKit can retain a computed custom-property background across repeated
+ * viewport changes and same-route navigations. Theme-qualified literals make
+ * the canvas repaint deterministic while the rest of the palette stays tokenized.
+ */
+html[data-theme='light'] body {
+  background: #f7f4ed;
+}
+
+html[data-theme='dark'] body {
+  background: #0c211d;
 }
 
 ::selection {

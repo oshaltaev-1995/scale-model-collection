@@ -401,12 +401,12 @@ main {
 }
 
 .app-shell main {
-  background: var(--smc-canvas);
+  background: var(--surface-canvas);
   min-width: 0;
 }
 
 app-root:has(.site-header) {
-  background: var(--smc-canvas);
+  background: var(--surface-canvas);
 }
 
 app-root:has(.site-header) .site-header {

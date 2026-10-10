@@ -1,9 +1,12 @@
 :host {
   display: block;
   min-width: 0;
+  width: 100%;
 }
 
 .community-post {
+  min-width: 0;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -52,7 +55,7 @@
   position: absolute;
   z-index: 3;
   top: calc(100% + 0.25rem);
-  right: 0;
+  right: -1.15rem;
   display: grid;
   width: min(18rem, calc(100vw - 3rem));
   padding: 0.35rem;

@@ -137,6 +137,38 @@ footer {
   border-top: 1px solid var(--smc-border);
 }
 
+.interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.quiet-action {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--smc-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  text-decoration: none;
+}
+
+.quiet-action:hover,
+.quiet-action:focus-visible,
+.quiet-action.active {
+  border-color: var(--smc-border);
+  color: var(--smc-forest);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
 footer a {
   font-weight: 750;
 }

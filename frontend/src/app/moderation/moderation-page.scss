@@ -292,6 +292,19 @@ select {
   @include data.feedback(success);
 }
 
+.evidence-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 0.5rem;
+}
+
+.evidence-media img {
+  width: 100%;
+  max-height: 24rem;
+  border-radius: var(--ov-radius-md);
+  object-fit: contain;
+}
+
 @media (max-width: 44rem) {
   .moderation-page {
     padding: 0;

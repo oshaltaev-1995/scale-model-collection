@@ -2196,8 +2196,60 @@
       <trans-unit id="communityDeletePost" datatype="html"><source>Delete post</source><target state="final">Удалить публикацию</target></trans-unit>
       <trans-unit id="communityDeleteConfirm" datatype="html"><source>Delete this post? Its text and images will be removed.</source><target state="final">Удалить эту публикацию? Текст и изображения будут удалены.</target></trans-unit>
       <trans-unit id="accountDataExport" datatype="html"><source>Account data ZIP</source><target state="final">ZIP-архив данных аккаунта</target></trans-unit>
-      <trans-unit id="accountDataExportHelp" datatype="html"><source> Private messages, your outgoing blocks and reports you submitted. Collection backup data remains separate. </source><target state="final"> Личные сообщения, установленные вами блокировки и отправленные жалобы. Резервная копия коллекции создаётся отдельно. </target></trans-unit>
+      <trans-unit id="accountDataExportHelp" datatype="html"><source> Private messages, Community activity, your outgoing blocks and reports you submitted. Collection backup data remains separate. </source><target state="final"> Личные сообщения, активность в Сообществе, установленные вами блокировки и отправленные жалобы. Резервная копия коллекции создаётся отдельно. </target></trans-unit>
       <trans-unit id="downloadAccountData" datatype="html"><source>Download account data</source><target state="final">Скачать данные аккаунта</target></trans-unit>
+      <trans-unit id="communityDiscussionEyebrow" datatype="html"><source>Conversation</source><target state="final">Разговор</target></trans-unit>
+      <trans-unit id="communityDiscussionHeading" datatype="html"><source>Discussion</source><target state="final">Обсуждение</target></trans-unit>
+      <trans-unit id="communityReplyingTo" datatype="html"><source>Replying to</source><target state="final">Ответ для</target></trans-unit>
+      <trans-unit id="communityCommentLabel" datatype="html"><source>Comment</source><target state="final">Комментарий</target></trans-unit>
+      <trans-unit id="communityCommentPlaceholder" datatype="html"><source>Add a thoughtful comment…</source><target state="final">Добавьте содержательный комментарий…</target></trans-unit>
+      <trans-unit id="communityCommentSending" datatype="html"><source>Sending…</source><target state="final">Отправляем…</target></trans-unit>
+      <trans-unit id="communityCommentSend" datatype="html"><source>Add comment</source><target state="final">Добавить комментарий</target></trans-unit>
+      <trans-unit id="communityCommentsLoading" datatype="html"><source>Loading discussion…</source><target state="final">Загружаем обсуждение…</target></trans-unit>
+      <trans-unit id="communityCommentsEmpty" datatype="html"><source>No comments yet. Begin a thoughtful conversation.</source><target state="final">Комментариев пока нет. Начните содержательный разговор.</target></trans-unit>
+      <trans-unit id="communityReply" datatype="html"><source>Reply</source><target state="final">Ответить</target></trans-unit>
+      <trans-unit id="deleteAction" datatype="html"><source>Delete</source><target state="final">Удалить</target></trans-unit>
+      <trans-unit id="communityReportAction" datatype="html"><source>Report</source><target state="final">Пожаловаться</target></trans-unit>
+      <trans-unit id="communityLoadMoreComments" datatype="html"><source>Load more comments</source><target state="final">Показать ещё комментарии</target></trans-unit>
+      <trans-unit id="communityReportHeading" datatype="html"><source>Report content</source><target state="final">Пожаловаться на материал</target></trans-unit>
+      <trans-unit id="communityReportIntro" datatype="html"><source>Tell the moderation team what needs attention.</source><target state="final">Сообщите команде модерации, на что обратить внимание.</target></trans-unit>
+      <trans-unit id="communityReportReason" datatype="html"><source>Reason</source><target state="final">Причина</target></trans-unit>
+      <trans-unit id="communityReportSpam" datatype="html"><source>Spam</source><target state="final">Спам</target></trans-unit>
+      <trans-unit id="communityReportAbuse" datatype="html"><source>Harassment or abuse</source><target state="final">Травля или оскорбления</target></trans-unit>
+      <trans-unit id="communityReportHate" datatype="html"><source>Hate or discrimination</source><target state="final">Ненависть или дискриминация</target></trans-unit>
+      <trans-unit id="communityReportPrivacy" datatype="html"><source>Privacy or personal information</source><target state="final">Приватность или личные данные</target></trans-unit>
+      <trans-unit id="communityReportOther" datatype="html"><source>Other</source><target state="final">Другое</target></trans-unit>
+      <trans-unit id="communityReportDetails" datatype="html"><source>Details</source><target state="final">Подробности</target></trans-unit>
+      <trans-unit id="communitySubmitReport" datatype="html"><source>Submit report</source><target state="final">Отправить жалобу</target></trans-unit>
+      <trans-unit id="communityReportReceived" datatype="html"><source>Report received. Thank you.</source><target state="final">Жалоба получена. Спасибо.</target></trans-unit>
+      <trans-unit id="communityCommentRemoved" datatype="html"><source>Comment removed by moderation</source><target state="final">Комментарий удалён модерацией</target></trans-unit>
+      <trans-unit id="communityCommentDeleted" datatype="html"><source>Comment deleted</source><target state="final">Комментарий удалён</target></trans-unit>
+      <trans-unit id="communitySavedEyebrow" datatype="html"><source>Private to you</source><target state="final">Видно только вам</target></trans-unit>
+      <trans-unit id="communitySavedHeading" datatype="html"><source>Saved posts</source><target state="final">Сохранённые публикации</target></trans-unit>
+      <trans-unit id="communitySavedEmpty" datatype="html"><source>Posts you save will appear here.</source><target state="final">Здесь появятся сохранённые вами публикации.</target></trans-unit>
+      <trans-unit id="communitySavedUnavailable" datatype="html"><source>Saved post unavailable</source><target state="final">Сохранённая публикация недоступна</target></trans-unit>
+      <trans-unit id="communityRemoveSaved" datatype="html"><source>Remove from saved</source><target state="final">Убрать из сохранённых</target></trans-unit>
+      <trans-unit id="communityPostActions" datatype="html"><source>Post actions</source><target state="final">Действия с публикацией</target></trans-unit>
+      <trans-unit id="communityAppreciate" datatype="html"><source>Appreciate</source><target state="final">Нравится</target></trans-unit>
+      <trans-unit id="communityDiscuss" datatype="html"><source>Discuss</source><target state="final">Обсудить</target></trans-unit>
+      <trans-unit id="communitySavePost" datatype="html"><source>Save</source><target state="final">Сохранить</target></trans-unit>
+      <trans-unit id="communityCommentStale" datatype="html"><source>This comment changed in another session. Reload and try again.</source><target state="final">Комментарий изменён в другой сессии. Обновите страницу и повторите.</target></trans-unit>
+      <trans-unit id="communityCommentDuplicate" datatype="html"><source>That comment was already added.</source><target state="final">Такой комментарий уже добавлен.</target></trans-unit>
+      <trans-unit id="communityReplyInvalid" datatype="html"><source>Replies can be added one level deep.</source><target state="final">Ответы поддерживаются только на одном уровне.</target></trans-unit>
+      <trans-unit id="communityReportForbidden" datatype="html"><source>You cannot report your own content.</source><target state="final">Нельзя пожаловаться на собственный материал.</target></trans-unit>
+      <trans-unit id="communityReportUnavailable" datatype="html"><source>This content is no longer available to report.</source><target state="final">Этот материал больше недоступен для жалобы.</target></trans-unit>
+      <trans-unit id="moderationCommunityReports" datatype="html"><source>Community posts and comments</source><target state="final">Публикации и комментарии сообщества</target></trans-unit>
+      <trans-unit id="moderationCommunityFilters" datatype="html"><source>Community report status</source><target state="final">Статус жалоб сообщества</target></trans-unit>
+      <trans-unit id="moderationCommunityLoading" datatype="html"><source>Loading Community reports…</source><target state="final">Загружаем жалобы сообщества…</target></trans-unit>
+      <trans-unit id="moderationNoCommunityReports" datatype="html"><source>No Community reports in this queue</source><target state="final">В этой очереди нет жалоб сообщества</target></trans-unit>
+      <trans-unit id="moderationCommunityPostTarget" datatype="html"><source>Community post</source><target state="final">Публикация сообщества</target></trans-unit>
+      <trans-unit id="moderationCommunityCommentTarget" datatype="html"><source>Community comment</source><target state="final">Комментарий сообщества</target></trans-unit>
+      <trans-unit id="moderationCommunityEvidenceEyebrow" datatype="html"><source>Bounded Community evidence</source><target state="final">Ограниченные данные для модерации</target></trans-unit>
+      <trans-unit id="moderationCommunityEvidenceImage" datatype="html"><source>Reported post image evidence</source><target state="final">Изображение из жалобы на публикацию</target></trans-unit>
+      <trans-unit id="moderationRemoveCommunityConfirmation" datatype="html"><source>The reported community content will become a neutral tombstone. Continue?</source><target state="final">Материал сообщества будет заменён нейтральной заглушкой. Продолжить?</target></trans-unit>
+      <trans-unit id="notificationCommunityComment" datatype="html"><source>New comment on your Community post from</source><target state="final">Новый комментарий к вашей публикации от</target></trans-unit>
+      <trans-unit id="notificationCommunityReply" datatype="html"><source>New reply to your Community comment from</source><target state="final">Новый ответ на ваш комментарий от</target></trans-unit>
+      <trans-unit id="notificationOpenCommunityPost" datatype="html"><source>Open Community post</source><target state="final">Открыть публикацию сообщества</target></trans-unit>
     </body>
   </file>
 </xliff>

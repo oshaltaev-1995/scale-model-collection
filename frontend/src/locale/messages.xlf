@@ -4766,6 +4766,22 @@
           <context context-type="linenumber">195,196</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">43,45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">145</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">246,247</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/messages/exchange-message-dialog.html</context>
           <context context-type="linenumber">71,72</context>
         </context-group>
@@ -10216,32 +10232,294 @@
         <source>Deleting…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
-          <context context-type="linenumber">13,15</context>
+          <context context-type="linenumber">24,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityDeletePost" datatype="html">
         <source>Delete post</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityDiscussionEyebrow" datatype="html">
+        <source>Conversation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">34,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityDiscussionHeading" datatype="html">
+        <source>Discussion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">35,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReplyingTo" datatype="html">
+        <source>Replying to</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentLabel" datatype="html">
+        <source>Comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentPlaceholder" datatype="html">
+        <source>Add a thoughtful comment…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">53,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentSending" datatype="html">
+        <source>Sending…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">63,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentSend" datatype="html">
+        <source>Add comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">65,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentsLoading" datatype="html">
+        <source>Loading discussion…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">71,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentsEmpty" datatype="html">
+        <source> No comments yet. Begin a thoughtful conversation. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">74,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="saveAction" datatype="html">
+        <source>Save</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">89,90</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feed/feed-page.html</context>
+          <context context-type="linenumber">139,140</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
+          <context context-type="linenumber">46,48</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
+          <context context-type="linenumber">105,107</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">365,367</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityEdited" datatype="html">
+        <source>Edited</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">97,99</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">151,152</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">17,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReply" datatype="html">
+        <source> Reply </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">105,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editAction" datatype="html">
+        <source> Edit </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
+          <context context-type="linenumber">194,195</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteAction" datatype="html">
+        <source> Delete </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">112,113</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportAction" datatype="html">
+        <source> Report </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">120,121</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">175,176</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">118,121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityLoadMoreComments" datatype="html">
+        <source> Load more comments </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">195,197</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportHeading" datatype="html">
+        <source>Report content</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">208,209</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportIntro" datatype="html">
+        <source>Tell the moderation team what needs attention.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">209,211</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportReason" datatype="html">
+        <source>Reason</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">211,212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportSpam" datatype="html">
+        <source>Spam</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">213,214</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportAbuse" datatype="html">
+        <source> Harassment or abuse </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">215,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportHate" datatype="html">
+        <source> Hate or discrimination </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">218,219</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportPrivacy" datatype="html">
+        <source> Privacy or personal information </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">221,223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportOther" datatype="html">
+        <source>Other</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">223,225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportDetails" datatype="html">
+        <source>Details</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">227,228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySubmitReport" datatype="html">
+        <source> Submit report </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.html</context>
+          <context context-type="linenumber">238,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostUnavailable" datatype="html">
         <source>This post is unavailable.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">54</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportReceived" datatype="html">
+        <source>Report received. Thank you.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityDeletedCollector" datatype="html">
+        <source>Deleted collector</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
+          <context context-type="linenumber">226</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentRemoved" datatype="html">
+        <source>Comment removed by moderation</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
+          <context context-type="linenumber">232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentDeleted" datatype="html">
+        <source>Comment deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
+          <context context-type="linenumber">233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityDeleteConfirm" datatype="html">
         <source>Delete this post? Its text and images will be removed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-detail-page.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">264</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityEyebrow" datatype="html">
@@ -10315,7 +10593,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityAudienceFollowers" datatype="html">
@@ -10326,7 +10604,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostBodyLabel" datatype="html">
@@ -10438,35 +10716,67 @@
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">194,196</context>
+          <context context-type="linenumber">200,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">196,198</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySavedEyebrow" datatype="html">
+        <source>Private to you</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">211,212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySavedHeading" datatype="html">
+        <source>Saved posts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">212,214</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySavedEmpty" datatype="html">
+        <source>Posts you save will appear here.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">215,217</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySavedUnavailable" datatype="html">
+        <source>Saved post unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">228,230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityRemoveSaved" datatype="html">
+        <source> Remove from saved </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">235,236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPublishedMediaWarning" datatype="html">
         <source>Post published. One or more images could not be attached.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.ts</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPublished" datatype="html">
         <source>Your post was shared.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.ts</context>
-          <context context-type="linenumber">158</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="communityEdited" datatype="html">
-        <source>Edited</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">17,20</context>
+          <context context-type="linenumber">163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLinkedObjects" datatype="html">
@@ -10504,32 +10814,53 @@
           <context context-type="linenumber">78,80</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="communityPostActions" datatype="html">
+        <source>Post actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">89,90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityAppreciate" datatype="html">
+        <source>Appreciate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">100,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityDiscuss" datatype="html">
+        <source>Discuss</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">104,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communitySavePost" datatype="html">
+        <source>Save</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">114,116</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="communityOpenPost" datatype="html">
         <source>Open post</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">87,90</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="communityDeletedCollector" datatype="html">
-        <source>Deleted collector</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">122,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageProcessing" datatype="html">
         <source>Image processing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageFailed" datatype="html">
         <source>Image unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorInvalidCredentials" datatype="html">
@@ -10824,63 +11155,98 @@
         <source>Create and activate your public profile before sharing with the community.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostPostingRestricted" datatype="html">
         <source>Community posting is temporarily unavailable for this account.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostRateLimited" datatype="html">
         <source>You are sharing too quickly. Wait a moment and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLinkUnavailable" datatype="html">
         <source>The linked collectible is no longer available to publish.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">148</context>
+          <context context-type="linenumber">282</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostStale" datatype="html">
         <source>This post changed in another session. Reload it and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentStale" datatype="html">
+        <source>This comment changed in another session. Reload and try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/community.service.ts</context>
+          <context context-type="linenumber">284</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityCommentDuplicate" datatype="html">
+        <source>That comment was already added.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/community.service.ts</context>
+          <context context-type="linenumber">285</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReplyInvalid" datatype="html">
+        <source>Replies can be added one level deep.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/community.service.ts</context>
+          <context context-type="linenumber">286</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportForbidden" datatype="html">
+        <source>You cannot report your own content.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/community.service.ts</context>
+          <context context-type="linenumber">287</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityReportUnavailable" datatype="html">
+        <source>This content is no longer available to report.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/community.service.ts</context>
+          <context context-type="linenumber">288</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageLimit" datatype="html">
         <source>You can attach up to four images to a post.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageTooLarge" datatype="html">
         <source>One of the selected images is too large.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityInvalid" datatype="html">
         <source>Check the post and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityUnavailable" datatype="html">
         <source>Community could not be loaded. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">154</context>
+          <context context-type="linenumber">293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reportInvalid" datatype="html">
@@ -11164,42 +11530,42 @@
         <source>The current content is no longer available for removal. Refresh the report and choose No action.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">205</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationForbidden" datatype="html">
         <source>Moderation access is unavailable.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">144</context>
+          <context context-type="linenumber">208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionConflict" datatype="html">
         <source>This account already has an active community posting restriction.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionTargetUnavailable" datatype="html">
         <source>The reported author account is no longer available for this action.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionInvalid" datatype="html">
         <source>Choose a valid duration and enter a private reason.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRequestError" datatype="html">
         <source>Unable to load or update moderation reports.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/moderation.service.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationPreferencesSessionExpired" datatype="html">
@@ -11227,21 +11593,21 @@
         <source>Sign in again to view notifications.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification.service.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsLoadError" datatype="html">
         <source>Unable to load notifications.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification.service.ts</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsUpdateError" datatype="html">
         <source>Unable to update notifications. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/notification.service.ts</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileErrorHandleInvalid" datatype="html">
@@ -11693,25 +12059,6 @@
           <context context-type="linenumber">137,138</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="saveAction" datatype="html">
-        <source>Save</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/feed/feed-page.html</context>
-          <context context-type="linenumber">139,140</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
-          <context context-type="linenumber">46,48</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
-          <context context-type="linenumber">105,107</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
-          <context context-type="linenumber">365,367</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="feedLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
@@ -12068,11 +12415,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">127,129</context>
+          <context context-type="linenumber">135,137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">413,415</context>
+          <context context-type="linenumber">410,412</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">628,630</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesLoadMoreConversations" datatype="html">
@@ -12270,11 +12621,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">159,160</context>
+          <context context-type="linenumber">167,168</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">447,448</context>
+          <context context-type="linenumber">438,439</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">662,663</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportDetails" datatype="html">
@@ -12285,11 +12640,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">174,175</context>
+          <context context-type="linenumber">182,183</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">488,490</context>
+          <context context-type="linenumber">452,453</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">703,705</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesReportDetailsHint" datatype="html">
@@ -12356,7 +12715,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">344</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -12371,7 +12730,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">279</context>
+          <context context-type="linenumber">345</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -12386,7 +12745,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">346</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -12401,7 +12760,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">281</context>
+          <context context-type="linenumber">347</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -12416,7 +12775,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">348</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -12462,549 +12821,692 @@
         <source> Direct-message reports </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">37,41</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityReports" datatype="html">
+        <source> Community posts and comments </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">45,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationFilters" datatype="html">
         <source>Moderation report status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationOpenReports" datatype="html">
         <source> Open reports </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">54,56</context>
+          <context context-type="linenumber">62,64</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">334,336</context>
+          <context context-type="linenumber">342,344</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">549,551</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationResolvedReports" datatype="html">
         <source> Resolved reports </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">63,67</context>
+          <context context-type="linenumber">71,75</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">343,347</context>
+          <context context-type="linenumber">351,355</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">558,562</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationLoading" datatype="html">
         <source>Loading reports…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">76,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoOpenReports" datatype="html">
         <source>No open reports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">72,74</context>
+          <context context-type="linenumber">80,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoResolvedReports" datatype="html">
         <source>No resolved reports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">74,77</context>
+          <context context-type="linenumber">82,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReplyTarget" datatype="html">
         <source>Reply</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">87,88</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRootTarget" datatype="html">
         <source>Root comment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">89,90</context>
+          <context context-type="linenumber">97,98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationUnknownTarget" datatype="html">
         <source>Discussion content</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">91,93</context>
+          <context context-type="linenumber">99,101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationOpenStatus" datatype="html">
         <source>Open</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">102,104</context>
+          <context context-type="linenumber">110,112</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">382,384</context>
+          <context context-type="linenumber">386,388</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">597,599</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationCurrentAvailable" datatype="html">
         <source>Current content available</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">108,109</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationAlreadyRemoved" datatype="html">
         <source>Content already removed by moderation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">111,113</context>
+          <context context-type="linenumber">119,121</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">202,204</context>
+          <context context-type="linenumber">210,212</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">487,489</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationCurrentUnavailable" datatype="html">
         <source>Content currently unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">114,116</context>
+          <context context-type="linenumber">122,124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">204,208</context>
+          <context context-type="linenumber">212,216</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">489,492</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReviewReport" datatype="html">
         <source> Review report </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">118,119</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">404,405</context>
+          <context context-type="linenumber">401,402</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">619,620</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationLoadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">129,131</context>
+          <context context-type="linenumber">137,139</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">415,417</context>
+          <context context-type="linenumber">412,414</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">630,632</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationDetailLoading" datatype="html">
         <source> Loading report details… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">137,140</context>
+          <context context-type="linenumber">145,148</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">423,426</context>
+          <context context-type="linenumber">638,641</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportDetailEyebrow" datatype="html">
         <source> Private moderation record </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">145,147</context>
+          <context context-type="linenumber">153,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportDetail" datatype="html">
         <source>Report detail</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">147,149</context>
+          <context context-type="linenumber">155,157</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">426,428</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationCloseDetail" datatype="html">
         <source> Close </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">150,152</context>
+          <context context-type="linenumber">158,160</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">438,440</context>
+          <context context-type="linenumber">430,432</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">653,655</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportedAt" datatype="html">
         <source>Reported</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">163,165</context>
+          <context context-type="linenumber">171,173</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">451,453</context>
+          <context context-type="linenumber">442,444</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">666,668</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportedContent" datatype="html">
         <source>Reported content</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">188,189</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">457,458</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationCurrentContent" datatype="html">
         <source>Current content</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">185,186</context>
+          <context context-type="linenumber">193,194</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">476,477</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostingRestrictionHeading" datatype="html">
         <source> Community posting restriction </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">210,212</context>
+          <context context-type="linenumber">218,220</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionActiveUntil" datatype="html">
         <source>Posting is restricted until</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">214,215</context>
+          <context context-type="linenumber">222,223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionRevoke" datatype="html">
         <source> Revoke restriction </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">227,229</context>
+          <context context-type="linenumber">235,237</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionDuration" datatype="html">
         <source>Duration</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">230,232</context>
+          <context context-type="linenumber">238,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestriction24Hours" datatype="html">
         <source>24 hours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">237,238</context>
+          <context context-type="linenumber">245,246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestriction7Days" datatype="html">
         <source>7 days</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">238,239</context>
+          <context context-type="linenumber">246,247</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestriction30Days" datatype="html">
         <source>30 days</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">239,241</context>
+          <context context-type="linenumber">247,249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionReason" datatype="html">
         <source>Private reason</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">242,244</context>
+          <context context-type="linenumber">250,252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionReasonHint" datatype="html">
         <source> Visible only in moderation records. It is not shown publicly or to the affected user. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">252,254</context>
+          <context context-type="linenumber">260,262</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionImpose" datatype="html">
         <source> Restrict community posting </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">261,263</context>
+          <context context-type="linenumber">269,271</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionUnavailable" datatype="html">
         <source> The reported author account is unavailable for this action. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">265,268</context>
+          <context context-type="linenumber">273,276</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationResolution" datatype="html">
         <source>Resolution</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">272,274</context>
+          <context context-type="linenumber">280,282</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">537,539</context>
+          <context context-type="linenumber">494,496</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">752,754</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationModeratorNote" datatype="html">
         <source>Moderator note</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">280,281</context>
+          <context context-type="linenumber">288,289</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">287,289</context>
+          <context context-type="linenumber">295,297</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">545,546</context>
+          <context context-type="linenumber">506,508</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">553,555</context>
+          <context context-type="linenumber">760,761</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">768,770</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationResolveReport" datatype="html">
         <source>Resolve report</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">294,295</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">551,552</context>
+          <context context-type="linenumber">504,505</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">766,767</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNotePrivate" datatype="html">
         <source> Private and visible only in moderation tooling. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">296,298</context>
+          <context context-type="linenumber">304,306</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">563,565</context>
+          <context context-type="linenumber">778,780</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoAction" datatype="html">
         <source> No action </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">305,306</context>
+          <context context-type="linenumber">313,314</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">572,573</context>
+          <context context-type="linenumber">520,521</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">787,788</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRemoveContent" datatype="html">
         <source> Remove content </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">314,315</context>
+          <context context-type="linenumber">322,323</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">529,530</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityFilters" datatype="html">
+        <source>Community report status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">332,333</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityLoading" datatype="html">
+        <source> Loading Community reports… </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">357,359</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationNoCommunityReports" datatype="html">
+        <source>No Community reports in this queue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">361,364</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityPostTarget" datatype="html">
+        <source>Community post</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">373,375</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityCommentTarget" datatype="html">
+        <source>Community comment</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">375,377</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationEvidencePurged" datatype="html">
+        <source> Evidence purged under the retention policy </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">393,395</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">461,463</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">603,605</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">741,745</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityEvidenceEyebrow" datatype="html">
+        <source> Bounded Community evidence </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">423,425</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationCommunityEvidenceImage" datatype="html">
+        <source>Reported post image evidence</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
+          <context context-type="linenumber">468,469</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationDirectMessageFilters" datatype="html">
         <source>Direct-message report status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">324,325</context>
+          <context context-type="linenumber">539,540</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationDirectMessageLoading" datatype="html">
         <source> Loading direct-message reports… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">349,351</context>
+          <context context-type="linenumber">564,566</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoOpenDirectMessageReports" datatype="html">
         <source>No open direct-message reports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">354,356</context>
+          <context context-type="linenumber">569,571</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoResolvedDirectMessageReports" datatype="html">
         <source> No resolved direct-message reports </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">357,361</context>
+          <context context-type="linenumber">572,576</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationDirectMessageTarget" datatype="html">
         <source>Direct message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">370,372</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="moderationEvidencePurged" datatype="html">
-        <source>Evidence purged under the retention policy</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">388,390</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">526,530</context>
+          <context context-type="linenumber">585,587</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationEvidenceAvailable" datatype="html">
         <source>Bounded report evidence available</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">392,394</context>
+          <context context-type="linenumber">607,609</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRetentionHold" datatype="html">
         <source>retention hold active</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">396,398</context>
+          <context context-type="linenumber">611,613</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationEvidenceOnlyEyebrow" datatype="html">
         <source> Evidence-only private record </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">431,433</context>
+          <context context-type="linenumber">646,648</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationDirectMessageDetail" datatype="html">
         <source> Direct-message report detail </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">434,436</context>
+          <context context-type="linenumber">649,651</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationMessageCreated" datatype="html">
         <source>Message created</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">459,461</context>
+          <context context-type="linenumber">674,676</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationConversationCreated" datatype="html">
         <source>Conversation created</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">467,469</context>
+          <context context-type="linenumber">682,684</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationSenderEvidence" datatype="html">
         <source> Sender identity evidence </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">479,481</context>
+          <context context-type="linenumber">694,696</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationMessageContextEvidence" datatype="html">
         <source> Message context evidence </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">500,502</context>
+          <context context-type="linenumber">715,717</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationExchangeContextAvailable" datatype="html">
         <source>The reported message had available Exchange context.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">505,508</context>
+          <context context-type="linenumber">720,723</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationExchangeContextUnavailable" datatype="html">
         <source>The reported message had unavailable Exchange context.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">509,512</context>
+          <context context-type="linenumber">724,727</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationReportedMessage" datatype="html">
         <source> Reported message </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">521,523</context>
+          <context context-type="linenumber">736,738</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationNoConversationAccess" datatype="html">
         <source> This review contains only submitted evidence. The rest of the private conversation is not available here. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">531,535</context>
+          <context context-type="linenumber">746,750</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRemoveMessage" datatype="html">
         <source> Remove message </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.html</context>
-          <context context-type="linenumber">581,582</context>
+          <context context-type="linenumber">796,797</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="moderationRemoveMessageConfirmation" datatype="html">
-        <source>The reported message will become a neutral tombstone for both participants. Continue?</source>
+      <trans-unit id="moderationRemoveCommunityConfirmation" datatype="html">
+        <source>The reported community content will become a neutral tombstone. Continue?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">164</context>
+          <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationResolutionSaved" datatype="html">
         <source>The report decision was saved.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">165</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">243</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
+          <context context-type="linenumber">278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="moderationRemoveMessageConfirmation" datatype="html">
+        <source>The reported message will become a neutral tombstone for both participants. Continue?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
+          <context context-type="linenumber">230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationRemoveConfirmation" datatype="html">
         <source>The reported comment or reply will no longer be publicly visible. Existing replies to a removed root will remain behind a neutral placeholder. Continue?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">199</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionImposed" datatype="html">
         <source>Community posting restriction imposed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">233</context>
+          <context context-type="linenumber">299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRestrictionRevoked" datatype="html">
         <source>Community posting restriction revoked.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">255</context>
+          <context context-type="linenumber">321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationOutcomeNoAction" datatype="html">
         <source>No action</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">289</context>
+          <context context-type="linenumber">355</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">295</context>
+          <context context-type="linenumber">361</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationOutcomeContentRemoved" datatype="html">
         <source>Content removed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">290</context>
+          <context context-type="linenumber">356</context>
         </context-group>
       </trans-unit>
       <trans-unit id="moderationOutcomeMessageRemoved" datatype="html">
         <source>Message removed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/moderation/moderation-page.ts</context>
-          <context context-type="linenumber">296</context>
+          <context context-type="linenumber">362</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFoundEyebrow" datatype="html">
@@ -13155,108 +13657,129 @@
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsIntroduction" datatype="html">
-        <source>New public Item comments and replies appear here.</source>
+        <source> New public Item and Community conversations appear here. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">6,8</context>
+          <context context-type="linenumber">7,10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationSettingsLink" datatype="html">
         <source>Notification settings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">10,13</context>
+          <context context-type="linenumber">12,15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsMarkAllRead" datatype="html">
         <source> Mark all as read </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">18,21</context>
+          <context context-type="linenumber">20,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsLoading" datatype="html">
         <source> Loading notifications… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">32,34</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsEmpty" datatype="html">
         <source>No notifications yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">36,39</context>
+          <context context-type="linenumber">38,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationList" datatype="html">
         <source>Notifications</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationRead" datatype="html">
         <source>Read</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">46,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationUnread" datatype="html">
         <source>Unread</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">46,48</context>
+          <context context-type="linenumber">48,50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationItemComment" datatype="html">
         <source>New comment on your item from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">53,54</context>
+          <context context-type="linenumber">55,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationCommentReply" datatype="html">
         <source>New reply to your comment from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">57,58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationMention" datatype="html">
         <source>New mention from</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationCommunityComment" datatype="html">
+        <source>New comment on your Community post from</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">62,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationCommunityReply" datatype="html">
+        <source>New reply to your Community comment from</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">66,68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notificationOpenCommunityPost" datatype="html">
+        <source>Open Community post</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
+          <context context-type="linenumber">77,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationUnavailable" datatype="html">
         <source>Notification unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">74,75</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationMarkRead" datatype="html">
         <source> Mark as read </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">88,89</context>
+          <context context-type="linenumber">102,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">98,100</context>
+          <context context-type="linenumber">112,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsLoadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/notifications/notifications-page.html</context>
-          <context context-type="linenumber">100,102</context>
+          <context context-type="linenumber">114,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsMarkedAll" datatype="html">
@@ -16078,7 +16601,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="accountDataExportHelp" datatype="html">
-        <source>Private messages, your outgoing blocks and reports you submitted. Collection backup data remains separate.</source>
+        <source>Private messages, Community activity, your outgoing blocks and reports you submitted. Collection backup data remains separate.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/transfers/transfers-page.html</context>
           <context context-type="linenumber">905,907</context>
@@ -17333,13 +17856,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
           <context context-type="linenumber">182,183</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="editAction" datatype="html">
-        <source> Edit </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
-          <context context-type="linenumber">194,195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noLongerWanted" datatype="html">

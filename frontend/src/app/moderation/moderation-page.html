@@ -36,6 +36,14 @@
     >
       Direct-message reports
     </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="moderationTarget() === 'community'"
+      (click)="selectTarget('community')"
+      i18n="@@moderationCommunityReports"
+    >
+      Community posts and comments
+    </button>
   </nav>
 
   @if (moderationTarget() === 'discussion') {
@@ -309,6 +317,213 @@
                 type="button"
                 (click)="resolve('content_removed')"
                 [disabled]="resolving() || !report.can_remove_content"
+                i18n="@@moderationRemoveContent"
+              >
+                Remove content
+              </button>
+            </div>
+          </section>
+        }
+      </section>
+    }
+  } @else if (moderationTarget() === 'community') {
+    <nav
+      class="queue-tabs"
+      aria-label="Community report status"
+      i18n-aria-label="@@moderationCommunityFilters"
+    >
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'open'"
+        [attr.aria-pressed]="queueStatus() === 'open'"
+        (click)="selectQueue('open')"
+        i18n="@@moderationOpenReports"
+      >
+        Open reports
+      </button>
+      <button
+        type="button"
+        [class.active]="queueStatus() === 'resolved'"
+        [attr.aria-pressed]="queueStatus() === 'resolved'"
+        (click)="selectQueue('resolved')"
+        i18n="@@moderationResolvedReports"
+      >
+        Resolved reports
+      </button>
+    </nav>
+
+    @if (loading()) {
+      <p class="state-card" role="status" i18n="@@moderationCommunityLoading">
+        Loading Community reports…
+      </p>
+    } @else if (!communityReports().length) {
+      <div class="state-card">
+        <h2 i18n="@@moderationNoCommunityReports">No Community reports in this queue</h2>
+      </div>
+    } @else {
+      <ol class="report-list">
+        @for (report of communityReports(); track report.id) {
+          <li>
+            <article class="report-card">
+              <div class="report-card-heading">
+                <div>
+                  <p class="reason">{{ reasonLabel(report.reason) }}</p>
+                  <p class="meta">
+                    @if (report.target_kind === 'post') {
+                      <span i18n="@@moderationCommunityPostTarget">Community post</span>
+                    } @else {
+                      <span i18n="@@moderationCommunityCommentTarget">Community comment</span>
+                    }
+                    ·
+                    <time [attr.datetime]="report.reported_at">{{
+                      report.reported_at | date: 'medium'
+                    }}</time>
+                  </p>
+                </div>
+                @if (report.outcome) {
+                  <span class="status resolved">{{ outcomeLabel(report.outcome) }}</span>
+                } @else {
+                  <span class="status open" i18n="@@moderationOpenStatus">Open</span>
+                }
+              </div>
+              @if (report.evidence_body) {
+                <p class="evidence-preview">{{ report.evidence_body }}</p>
+              } @else {
+                <p class="current-state" i18n="@@moderationEvidencePurged">
+                  Evidence purged under the retention policy
+                </p>
+              }
+              <button
+                type="button"
+                (click)="openCommunityReport(report.id)"
+                i18n="@@moderationReviewReport"
+              >
+                Review report
+              </button>
+            </article>
+          </li>
+        }
+      </ol>
+      @if (communityCursor()) {
+        <button type="button" (click)="loadMore()" [disabled]="loadingMore()">
+          @if (loadingMore()) {
+            <span i18n="@@moderationLoadingMore">Loading…</span>
+          } @else {
+            <span i18n="@@moderationLoadMore">Load more</span>
+          }
+        </button>
+      }
+    }
+
+    @if (selectedCommunity(); as report) {
+      <section class="report-detail" aria-labelledby="community-moderation-detail-heading">
+        <div class="detail-heading">
+          <div>
+            <p class="ui-eyebrow" i18n="@@moderationCommunityEvidenceEyebrow">
+              Bounded Community evidence
+            </p>
+            <h2 id="community-moderation-detail-heading" i18n="@@moderationReportDetail">
+              Report detail
+            </h2>
+          </div>
+          <button type="button" (click)="closeCommunityDetail()" i18n="@@moderationCloseDetail">
+            Close
+          </button>
+        </div>
+        @if (resolutionError()) {
+          <p class="message error" role="alert">{{ resolutionError() }}</p>
+        }
+        <dl class="facts">
+          <div>
+            <dt i18n="@@moderationReason">Reason</dt>
+            <dd>{{ reasonLabel(report.reason) }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@moderationReportedAt">Reported</dt>
+            <dd>
+              <time [attr.datetime]="report.reported_at">{{
+                report.reported_at | date: 'medium'
+              }}</time>
+            </dd>
+          </div>
+        </dl>
+        @if (report.details) {
+          <section class="plain-text-block">
+            <h3 i18n="@@moderationReportDetails">Report details</h3>
+            <p>{{ report.details }}</p>
+          </section>
+        }
+        <section class="plain-text-block evidence">
+          <h3 i18n="@@moderationReportedContent">Reported content</h3>
+          @if (report.evidence_body) {
+            <p>{{ report.evidence_body }}</p>
+          } @else {
+            <p i18n="@@moderationEvidencePurged">Evidence purged under the retention policy</p>
+          }
+          @if (report.evidence_media.length) {
+            <div class="evidence-media">
+              @for (media of report.evidence_media; track media.position) {
+                <img
+                  [src]="media.url"
+                  alt="Reported post image evidence"
+                  i18n-alt="@@moderationCommunityEvidenceImage"
+                />
+              }
+            </div>
+          }
+        </section>
+        <section class="plain-text-block current">
+          <h3 i18n="@@moderationCurrentContent">Current content</h3>
+          @if (report.current_target.state === 'available') {
+            @if (report.current_target.author_handle) {
+              <p class="meta">
+                {{ report.current_target.author_display_name }} · @{{
+                  report.current_target.author_handle
+                }}
+              </p>
+            }
+            <p>{{ report.current_target.body }}</p>
+          } @else if (report.current_target.state === 'moderation_removed') {
+            <p i18n="@@moderationAlreadyRemoved">Content already removed by moderation</p>
+          } @else {
+            <p i18n="@@moderationCurrentUnavailable">Content currently unavailable</p>
+          }
+        </section>
+        @if (report.outcome) {
+          <section class="resolution-summary">
+            <h3 i18n="@@moderationResolution">Resolution</h3>
+            <p>
+              <strong>{{ outcomeLabel(report.outcome) }}</strong>
+            </p>
+            @if (report.moderator_note) {
+              <p>{{ report.moderator_note }}</p>
+            }
+          </section>
+        } @else {
+          <section class="resolution-form">
+            <h3 i18n="@@moderationResolveReport">Resolve report</h3>
+            <label for="community-moderator-note" i18n="@@moderationModeratorNote"
+              >Moderator note</label
+            >
+            <textarea
+              id="community-moderator-note"
+              [(ngModel)]="moderatorNote"
+              maxlength="1000"
+            ></textarea>
+            <div class="resolution-actions">
+              <button
+                type="button"
+                (click)="resolveCommunity('no_action')"
+                [disabled]="resolving()"
+                i18n="@@moderationNoAction"
+              >
+                No action
+              </button>
+              <button
+                class="danger"
+                type="button"
+                (click)="resolveCommunity('content_removed')"
+                [disabled]="resolving() || report.current_target.state !== 'available'"
                 i18n="@@moderationRemoveContent"
               >
                 Remove content

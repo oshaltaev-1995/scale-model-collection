@@ -5,7 +5,18 @@
   } @else if (error()) {
     <p class="state-card ui-surface" role="alert">{{ error() }}</p>
   } @else if (post(); as current) {
-    <app-community-post-card [post]="current" />
+    <app-community-post-card
+      [post]="current"
+      (reactionRequested)="toggleReaction()"
+      (saveRequested)="toggleSave()"
+      (reportRequested)="openReport('post', current.id)"
+    />
+    @if (interactionError()) {
+      <p class="workspace-message error" role="alert">{{ interactionError() }}</p>
+    }
+    @if (notice()) {
+      <p class="workspace-message success" role="status">{{ notice() }}</p>
+    }
     @if (current.is_owner) {
       <div class="owner-actions">
         <button type="button" class="danger-action" [disabled]="deleting()" (click)="remove()">
@@ -16,6 +27,226 @@
           }
         </button>
       </div>
+    }
+
+    <section id="discussion" class="discussion ui-surface" aria-labelledby="discussion-heading">
+      <header>
+        <p class="ui-eyebrow" i18n="@@communityDiscussionEyebrow">Conversation</p>
+        <h2 id="discussion-heading" i18n="@@communityDiscussionHeading">Discussion</h2>
+      </header>
+
+      <form (ngSubmit)="submitComment()">
+        @if (replyTo(); as parent) {
+          <p class="reply-context">
+            <span i18n="@@communityReplyingTo">Replying to</span>
+            {{ commentAuthor(parent) }}
+            <button type="button" (click)="replyTo.set(null)" i18n="@@cancelAction">Cancel</button>
+          </p>
+        }
+        <label>
+          <span class="sr-only" i18n="@@communityCommentLabel">Comment</span>
+          <textarea
+            [(ngModel)]="commentBody"
+            name="commentBody"
+            rows="3"
+            maxlength="2000"
+            placeholder="Add a thoughtful comment…"
+            i18n-placeholder="@@communityCommentPlaceholder"
+          ></textarea>
+        </label>
+        <button
+          type="submit"
+          class="primary-action"
+          [disabled]="commentPending() || !commentBody.trim()"
+        >
+          @if (commentPending()) {
+            <span i18n="@@communityCommentSending">Sending…</span>
+          } @else {
+            <span i18n="@@communityCommentSend">Add comment</span>
+          }
+        </button>
+      </form>
+
+      @if (commentsLoading() && !comments().length) {
+        <p role="status" i18n="@@communityCommentsLoading">Loading discussion…</p>
+      } @else if (!comments().length) {
+        <p class="quiet-state" i18n="@@communityCommentsEmpty">
+          No comments yet. Begin a thoughtful conversation.
+        </p>
+      } @else {
+        <ol class="comment-list">
+          @for (comment of topLevelComments(); track comment.id) {
+            <li>
+              <article class="comment" [attr.aria-label]="commentAuthor(comment)">
+                <header>
+                  <strong>{{ commentAuthor(comment) }}</strong>
+                  <time [attr.datetime]="comment.created_at">{{ comment.created_at }}</time>
+                </header>
+                @if (comment.state === 'available') {
+                  @if (editing()?.id === comment.id) {
+                    <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                    <div class="comment-actions">
+                      <button type="button" (click)="submitEdit()" i18n="@@saveAction">Save</button>
+                      <button type="button" (click)="editing.set(null)" i18n="@@cancelAction">
+                        Cancel
+                      </button>
+                    </div>
+                  } @else {
+                    <p>{{ comment.body }}</p>
+                    @if (comment.edited_at) {
+                      <span class="edited" i18n="@@communityEdited">Edited</span>
+                    }
+                  }
+                } @else {
+                  <p class="comment-tombstone">{{ commentState(comment) }}</p>
+                }
+                <div class="comment-actions">
+                  <button type="button" (click)="replyTo.set(comment)" i18n="@@communityReply">
+                    Reply
+                  </button>
+                  @if (comment.is_owner && comment.state === 'available') {
+                    <button type="button" (click)="startEdit(comment)" i18n="@@editAction">
+                      Edit
+                    </button>
+                    <button type="button" (click)="removeComment(comment)" i18n="@@deleteAction">
+                      Delete
+                    </button>
+                  } @else if (comment.state === 'available') {
+                    <button
+                      type="button"
+                      (click)="openReport('comment', comment.id)"
+                      i18n="@@communityReportAction"
+                    >
+                      Report
+                    </button>
+                  }
+                </div>
+              </article>
+              @if (replies(comment.id).length) {
+                <ol class="reply-list">
+                  @for (reply of replies(comment.id); track reply.id) {
+                    <li>
+                      <article class="comment reply" [attr.aria-label]="commentAuthor(reply)">
+                        <header>
+                          <strong>{{ commentAuthor(reply) }}</strong>
+                        </header>
+                        @if (reply.state === 'available') {
+                          @if (editing()?.id === reply.id) {
+                            <textarea [(ngModel)]="editBody" maxlength="2000" rows="3"></textarea>
+                            <div class="comment-actions">
+                              <button type="button" (click)="submitEdit()" i18n="@@saveAction">
+                                Save
+                              </button>
+                              <button
+                                type="button"
+                                (click)="editing.set(null)"
+                                i18n="@@cancelAction"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          } @else {
+                            <p>{{ reply.body }}</p>
+                            @if (reply.edited_at) {
+                              <span class="edited" i18n="@@communityEdited">Edited</span>
+                            }
+                          }
+                        } @else {
+                          <p class="comment-tombstone">{{ commentState(reply) }}</p>
+                        }
+                        <div class="comment-actions">
+                          @if (reply.is_owner && reply.state === 'available') {
+                            <button type="button" (click)="startEdit(reply)" i18n="@@editAction">
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              (click)="removeComment(reply)"
+                              i18n="@@deleteAction"
+                            >
+                              Delete
+                            </button>
+                          } @else if (reply.state === 'available') {
+                            <button
+                              type="button"
+                              (click)="openReport('comment', reply.id)"
+                              i18n="@@communityReportAction"
+                            >
+                              Report
+                            </button>
+                          }
+                        </div>
+                      </article>
+                    </li>
+                  }
+                </ol>
+              }
+            </li>
+          }
+        </ol>
+        @if (commentsCursor()) {
+          <button
+            type="button"
+            class="secondary-action"
+            (click)="loadMoreComments()"
+            [disabled]="commentsLoading()"
+            i18n="@@communityLoadMoreComments"
+          >
+            Load more comments
+          </button>
+        }
+      }
+    </section>
+
+    @if (reportTarget()) {
+      <section
+        class="report-panel ui-surface"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="community-report-heading"
+      >
+        <h2 id="community-report-heading" i18n="@@communityReportHeading">Report content</h2>
+        <p i18n="@@communityReportIntro">Tell the moderation team what needs attention.</p>
+        <label>
+          <span i18n="@@communityReportReason">Reason</span>
+          <select [(ngModel)]="reportReason">
+            <option value="spam" i18n="@@communityReportSpam">Spam</option>
+            <option value="harassment_or_abuse" i18n="@@communityReportAbuse">
+              Harassment or abuse
+            </option>
+            <option value="hate_or_discrimination" i18n="@@communityReportHate">
+              Hate or discrimination
+            </option>
+            <option value="privacy_or_personal_information" i18n="@@communityReportPrivacy">
+              Privacy or personal information
+            </option>
+            <option value="other" i18n="@@communityReportOther">Other</option>
+          </select>
+        </label>
+        <label>
+          <span i18n="@@communityReportDetails">Details</span>
+          <textarea [(ngModel)]="reportDetails" maxlength="1000" rows="4"></textarea>
+        </label>
+        <div class="report-actions">
+          <button
+            type="button"
+            class="primary-action"
+            (click)="submitReport()"
+            [disabled]="interactionPending() || (reportReason === 'other' && !reportDetails.trim())"
+            i18n="@@communitySubmitReport"
+          >
+            Submit report
+          </button>
+          <button
+            type="button"
+            class="secondary-action"
+            (click)="reportTarget.set(null)"
+            i18n="@@cancelAction"
+          >
+            Cancel
+          </button>
+        </div>
+      </section>
     }
   }
 </section>

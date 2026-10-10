@@ -5,7 +5,12 @@ import { catchError, Observable, of, tap } from 'rxjs';
 import { API_BASE_URL } from './api-base-url';
 import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
 
-export type NotificationType = 'item_comment_created' | 'comment_reply_created' | 'mention_created';
+export type NotificationType =
+  | 'item_comment_created'
+  | 'comment_reply_created'
+  | 'mention_created'
+  | 'community_post_comment_created'
+  | 'community_comment_reply_created';
 
 export interface NotificationActor {
   handle: string;
@@ -13,7 +18,8 @@ export interface NotificationActor {
 }
 
 export interface NotificationSource {
-  item_name: string;
+  item_name: string | null;
+  post_id: string | null;
   route: string;
 }
 

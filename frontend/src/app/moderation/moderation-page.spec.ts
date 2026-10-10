@@ -4,6 +4,8 @@ import { Observable, of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import {
+  CommunityContentReport,
+  CommunityContentReportPage,
   CommunityRestrictionDuration,
   ModerationOutcome,
   ModerationQueueStatus,
@@ -34,6 +36,13 @@ interface ModerationServiceMock {
     active: boolean;
     revoked_at: string | null;
   }>;
+  listCommunity: () => Observable<CommunityContentReportPage>;
+  communityDetail: (id: string) => Observable<CommunityContentReport>;
+  resolveCommunity: (
+    id: string,
+    outcome: ModerationOutcome,
+    note: string | null,
+  ) => Observable<CommunityContentReport>;
   errorMessage: (error: unknown) => string;
 }
 
@@ -230,6 +239,49 @@ describe('ModerationPage', () => {
     ).click();
     expect(resolveModerationReport).toHaveBeenCalledWith('direct-report-1', 'no_action', null);
   });
+
+  it('reviews bounded Community evidence and resolves it without unrelated private data', async () => {
+    const communityReport = makeCommunityReport();
+    const resolveCommunity = vi.fn(() =>
+      of({
+        ...communityReport,
+        outcome: 'no_action' as const,
+        moderator_note: 'Bounded decision',
+        resolved_at: '2026-10-10T10:00:00Z',
+      }),
+    );
+    const { fixture } = await render(makeReport(), {
+      listCommunity: vi.fn(() => of({ reports: [communityReport], next_cursor: null, total: 1 })),
+      communityDetail: vi.fn(() => of(communityReport)),
+      resolveCommunity,
+    });
+    const communityTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
+      2,
+    ) as HTMLButtonElement;
+    communityTab.click();
+    fixture.detectChanges();
+    (fixture.nativeElement.querySelector('.report-card button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Community evidence body');
+    expect(text).toContain('Current public body');
+    expect(text).not.toContain('reporter@example.test');
+
+    const note = fixture.nativeElement.querySelector(
+      '#community-moderator-note',
+    ) as HTMLTextAreaElement;
+    note.value = '  Bounded decision  ';
+    note.dispatchEvent(new Event('input'));
+    (
+      fixture.nativeElement.querySelector('.report-detail .resolution-actions button') as
+        HTMLButtonElement | undefined
+    )?.click();
+    expect(resolveCommunity).toHaveBeenCalledWith(
+      communityReport.id,
+      'no_action',
+      'Bounded decision',
+    );
+  });
 });
 
 async function render(
@@ -253,6 +305,9 @@ async function render(
         revoked_at: '2026-10-01T11:00:00Z',
       }),
     ),
+    listCommunity: vi.fn(() => of({ reports: [], next_cursor: null, total: 0 })),
+    communityDetail: vi.fn(() => of(makeCommunityReport())),
+    resolveCommunity: vi.fn(() => of(makeCommunityReport())),
     errorMessage: vi.fn(() => 'Unable to load or update moderation reports.'),
     ...overrides,
   };
@@ -279,6 +334,30 @@ async function render(
   await fixture.whenStable();
   fixture.detectChanges();
   return { fixture, service };
+}
+
+function makeCommunityReport(): CommunityContentReport {
+  return {
+    id: 'community-report-1',
+    target_kind: 'post',
+    reason: 'harassment_or_abuse',
+    details: 'Bounded reporter context',
+    reported_at: '2026-10-10T09:00:00Z',
+    reporter_present: true,
+    evidence_body: 'Community evidence body',
+    evidence_media: [],
+    evidence_purge_after: '2027-01-08T09:00:00Z',
+    evidence_purged_at: null,
+    current_target: {
+      state: 'available',
+      body: 'Current public body',
+      author_handle: 'public-author',
+      author_display_name: 'Public Author',
+    },
+    outcome: null,
+    moderator_note: null,
+    resolved_at: null,
+  };
 }
 
 function makeReport(overrides: Partial<ModerationReport> = {}): ModerationReport {

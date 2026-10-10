@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CommunityPost } from '../core/community.service';
@@ -12,6 +12,9 @@ import { CommunityPost } from '../core/community.service';
 })
 export class CommunityPostCard {
   readonly post = input.required<CommunityPost>();
+  readonly reactionRequested = output<void>();
+  readonly saveRequested = output<void>();
+  readonly reportRequested = output<void>();
 
   protected authorName(post: CommunityPost): string {
     return post.author.state === 'erased'

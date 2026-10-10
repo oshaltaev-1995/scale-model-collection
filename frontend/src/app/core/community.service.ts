@@ -48,6 +48,10 @@ export interface CommunityPost {
   linked_objects: CommunityLinkedObject[];
   media: CommunityPostMedia[];
   is_owner: boolean;
+  reaction_count: number;
+  comment_count: number;
+  viewer_reacted: boolean;
+  viewer_saved: boolean;
 }
 
 export interface CommunityPostPage {
@@ -70,6 +74,43 @@ export interface PostMediaUploadIntent {
     maximum_bytes: number;
   };
 }
+
+export interface CommunityComment {
+  id: string;
+  post_id: string;
+  parent_comment_id: string | null;
+  author: CommunityPost['author'];
+  state: 'available' | 'deleted' | 'moderation_removed';
+  body: string | null;
+  created_at: string;
+  updated_at: string;
+  edited_at: string | null;
+  is_owner: boolean;
+}
+
+export interface CommunityCommentPage {
+  items: CommunityComment[];
+  next_cursor: string | null;
+}
+
+export interface SavedCommunityPost {
+  saved_id: string;
+  saved_at: string;
+  available: boolean;
+  post: CommunityPost | null;
+}
+
+export interface SavedCommunityPostPage {
+  items: SavedCommunityPost[];
+  next_cursor: string | null;
+}
+
+export type CommunityReportReason =
+  | 'spam'
+  | 'harassment_or_abuse'
+  | 'hate_or_discrimination'
+  | 'privacy_or_personal_information'
+  | 'other';
 
 @Injectable({ providedIn: 'root' })
 export class CommunityService {
@@ -107,6 +148,99 @@ export class CommunityService {
 
   remove(postId: string): Observable<void> {
     return this.http.delete<void>(`${this.apiBase}/community/posts/${encodeURIComponent(postId)}`);
+  }
+
+  react(postId: string): Observable<{ viewer_reacted: boolean; reaction_count: number }> {
+    return this.http.put<{ viewer_reacted: boolean; reaction_count: number }>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/reaction`,
+      {},
+    );
+  }
+
+  unreact(postId: string): Observable<{ viewer_reacted: boolean; reaction_count: number }> {
+    return this.http.delete<{ viewer_reacted: boolean; reaction_count: number }>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/reaction`,
+    );
+  }
+
+  save(postId: string): Observable<{ viewer_saved: boolean; saved_id: string | null }> {
+    return this.http.put<{ viewer_saved: boolean; saved_id: string | null }>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/save`,
+      {},
+    );
+  }
+
+  unsave(postId: string): Observable<{ viewer_saved: boolean; saved_id: string | null }> {
+    return this.http.delete<{ viewer_saved: boolean; saved_id: string | null }>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/save`,
+    );
+  }
+
+  listSaved(cursor?: string | null): Observable<SavedCommunityPostPage> {
+    let params = new HttpParams().set('limit', 12);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<SavedCommunityPostPage>(`${this.apiBase}/community/saved`, { params });
+  }
+
+  removeSaved(savedId: string): Observable<{ viewer_saved: boolean; saved_id: string | null }> {
+    return this.http.delete<{ viewer_saved: boolean; saved_id: string | null }>(
+      `${this.apiBase}/community/saved/${encodeURIComponent(savedId)}`,
+    );
+  }
+
+  listComments(postId: string, cursor?: string | null): Observable<CommunityCommentPage> {
+    let params = new HttpParams().set('limit', 20);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<CommunityCommentPage>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/comments`,
+      { params },
+    );
+  }
+
+  createComment(
+    postId: string,
+    body: string,
+    parentCommentId: string | null = null,
+  ): Observable<CommunityComment> {
+    return this.http.post<CommunityComment>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/comments`,
+      { body, parent_comment_id: parentCommentId },
+    );
+  }
+
+  updateComment(comment: CommunityComment, body: string): Observable<CommunityComment> {
+    return this.http.patch<CommunityComment>(
+      `${this.apiBase}/community/comments/${encodeURIComponent(comment.id)}`,
+      { body, expected_updated_at: comment.updated_at },
+    );
+  }
+
+  removeComment(commentId: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiBase}/community/comments/${encodeURIComponent(commentId)}`,
+    );
+  }
+
+  reportPost(
+    postId: string,
+    reason: CommunityReportReason,
+    details: string | null,
+  ): Observable<{ report_id: string; created: boolean }> {
+    return this.http.post<{ report_id: string; created: boolean }>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/reports`,
+      { reason, details },
+    );
+  }
+
+  reportComment(
+    commentId: string,
+    reason: CommunityReportReason,
+    details: string | null,
+  ): Observable<{ report_id: string; created: boolean }> {
+    return this.http.post<{ report_id: string; created: boolean }>(
+      `${this.apiBase}/community/comments/${encodeURIComponent(commentId)}/reports`,
+      { reason, details },
+    );
   }
 
   listAuthor(handle: string, cursor?: string | null): Observable<CommunityPostPage> {
@@ -147,6 +281,11 @@ export class CommunityService {
       COMMUNITY_RATE_LIMITED: $localize`:@@communityPostRateLimited:You are sharing too quickly. Wait a moment and try again.`,
       COMMUNITY_LINK_UNAVAILABLE: $localize`:@@communityLinkUnavailable:The linked collectible is no longer available to publish.`,
       COMMUNITY_POST_STALE: $localize`:@@communityPostStale:This post changed in another session. Reload it and try again.`,
+      COMMUNITY_COMMENT_STALE: $localize`:@@communityCommentStale:This comment changed in another session. Reload and try again.`,
+      COMMUNITY_COMMENT_DUPLICATE: $localize`:@@communityCommentDuplicate:That comment was already added.`,
+      COMMUNITY_REPLY_INVALID: $localize`:@@communityReplyInvalid:Replies can be added one level deep.`,
+      COMMUNITY_REPORT_FORBIDDEN: $localize`:@@communityReportForbidden:You cannot report your own content.`,
+      COMMUNITY_REPORT_TARGET_UNAVAILABLE: $localize`:@@communityReportUnavailable:This content is no longer available to report.`,
       POST_MEDIA_LIMIT_REACHED: $localize`:@@communityImageLimit:You can attach up to four images to a post.`,
       MEDIA_FILE_TOO_LARGE: $localize`:@@communityImageTooLarge:One of the selected images is too large.`,
       COMMUNITY_POST_NOT_FOUND: $localize`:@@communityPostUnavailable:This post is unavailable.`,

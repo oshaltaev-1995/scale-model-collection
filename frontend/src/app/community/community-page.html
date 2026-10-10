@@ -180,7 +180,13 @@
       } @else {
         <ol class="post-list">
           @for (post of posts(); track post.id) {
-            <li><app-community-post-card [post]="post" /></li>
+            <li>
+              <app-community-post-card
+                [post]="post"
+                (reactionRequested)="toggleReaction(post)"
+                (saveRequested)="toggleSave(post)"
+              />
+            </li>
           }
         </ol>
         @if (nextCursor()) {
@@ -195,6 +201,52 @@
             } @else {
               <span i18n="@@communityLoadMore">Load more</span>
             }
+          </button>
+        }
+      }
+    </section>
+
+    <section class="posts-section saved-section" aria-labelledby="community-saved-heading">
+      <div>
+        <p class="ui-eyebrow" i18n="@@communitySavedEyebrow">Private to you</p>
+        <h2 id="community-saved-heading" i18n="@@communitySavedHeading">Saved posts</h2>
+      </div>
+      @if (!savedPosts().length) {
+        <p class="quiet-state" i18n="@@communitySavedEmpty">Posts you save will appear here.</p>
+      } @else {
+        <ol class="post-list">
+          @for (saved of savedPosts(); track saved.saved_id) {
+            <li>
+              @if (saved.post; as post) {
+                <app-community-post-card
+                  [post]="post"
+                  (reactionRequested)="toggleReaction(post)"
+                  (saveRequested)="toggleSave(post)"
+                />
+              } @else {
+                <div class="state-card ui-surface saved-unavailable">
+                  <p i18n="@@communitySavedUnavailable">Saved post unavailable</p>
+                  <button
+                    type="button"
+                    class="secondary-action"
+                    (click)="removeUnavailableSave(saved)"
+                    i18n="@@communityRemoveSaved"
+                  >
+                    Remove from saved
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+        @if (savedCursor()) {
+          <button
+            type="button"
+            class="secondary-action load-more"
+            (click)="loadMoreSaved()"
+            i18n="@@communityLoadMore"
+          >
+            Load more
           </button>
         }
       }

@@ -1,5 +1,6 @@
 import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 
 import { CommunityPost } from '../core/community.service';
 import { CommunityPostCard } from './community-post-card';
@@ -35,6 +36,10 @@ function post(): CommunityPost {
     ],
     media: [],
     is_owner: false,
+    reaction_count: 2,
+    comment_count: 1,
+    viewer_reacted: false,
+    viewer_saved: false,
   };
 }
 
@@ -66,5 +71,28 @@ describe('CommunityPostCard', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Deleted collector');
     expect(fixture.nativeElement.querySelector('.author').tagName).toBe('SPAN');
+  });
+
+  it('keeps quiet interaction counts secondary and emits explicit actions', () => {
+    const fixture = TestBed.createComponent(CommunityPostCard);
+    fixture.componentRef.setInput('post', post());
+    const reaction = vi.fn();
+    const save = vi.fn();
+    const report = vi.fn();
+    fixture.componentInstance.reactionRequested.subscribe(reaction);
+    fixture.componentInstance.saveRequested.subscribe(save);
+    fixture.componentInstance.reportRequested.subscribe(report);
+    fixture.detectChanges();
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('.quiet-action'),
+    ) as HTMLButtonElement[];
+    buttons[0].click();
+    buttons[2].click();
+    buttons[3].click();
+    expect(fixture.nativeElement.textContent).toContain('2');
+    expect(fixture.nativeElement.textContent).toContain('1');
+    expect(reaction).toHaveBeenCalledOnce();
+    expect(save).toHaveBeenCalledOnce();
+    expect(report).toHaveBeenCalledOnce();
   });
 });

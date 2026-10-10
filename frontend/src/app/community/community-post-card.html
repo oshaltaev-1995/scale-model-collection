@@ -84,6 +84,41 @@
   }
 
   <footer>
+    <div
+      class="interaction-actions"
+      aria-label="Post actions"
+      i18n-aria-label="@@communityPostActions"
+    >
+      <button
+        type="button"
+        class="quiet-action"
+        [class.active]="post().viewer_reacted"
+        [attr.aria-pressed]="post().viewer_reacted"
+        (click)="reactionRequested.emit()"
+      >
+        <span aria-hidden="true">♡</span>
+        <span i18n="@@communityAppreciate">Appreciate</span>
+        <span class="count">{{ post().reaction_count }}</span>
+      </button>
+      <a class="quiet-action" [routerLink]="['/community/posts', post().id]" fragment="discussion">
+        <span i18n="@@communityDiscuss">Discuss</span>
+        <span class="count">{{ post().comment_count }}</span>
+      </a>
+      <button
+        type="button"
+        class="quiet-action"
+        [class.active]="post().viewer_saved"
+        [attr.aria-pressed]="post().viewer_saved"
+        (click)="saveRequested.emit()"
+      >
+        <span i18n="@@communitySavePost">Save</span>
+      </button>
+      @if (!post().is_owner) {
+        <button type="button" class="quiet-action" (click)="reportRequested.emit()">
+          <span i18n="@@communityReportAction">Report</span>
+        </button>
+      }
+    </div>
     <a [routerLink]="['/community/posts', post().id]" i18n="@@communityOpenPost">Open post</a>
   </footer>
 </article>

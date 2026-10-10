@@ -64,4 +64,68 @@ describe('CommunityService', () => {
     expect(finalize.request.method).toBe('POST');
     finalize.flush({});
   });
+
+  it('uses idempotent typed reaction/save endpoints and private keyset saves', () => {
+    service.react('post-a').subscribe();
+    const react = http.expectOne('/api/v1/community/posts/post-a/reaction');
+    expect(react.request.method).toBe('PUT');
+    react.flush({ viewer_reacted: true, reaction_count: 1 });
+
+    service.unsave('post-a').subscribe();
+    const unsave = http.expectOne('/api/v1/community/posts/post-a/save');
+    expect(unsave.request.method).toBe('DELETE');
+    unsave.flush({ viewer_saved: false, saved_id: null });
+
+    service.listSaved('save-cursor').subscribe();
+    const saved = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/community/saved' &&
+        candidate.params.get('cursor') === 'save-cursor' &&
+        candidate.params.get('limit') === '12',
+    );
+    expect(saved.request.method).toBe('GET');
+    saved.flush({ items: [], next_cursor: null });
+  });
+
+  it('sends bounded comments, replies, edits, and typed reports', () => {
+    service.createComment('post-a', 'Collector observation', 'comment-root').subscribe();
+    const comment = http.expectOne('/api/v1/community/posts/post-a/comments');
+    expect(comment.request.body).toEqual({
+      body: 'Collector observation',
+      parent_comment_id: 'comment-root',
+    });
+    comment.flush({});
+
+    service
+      .updateComment(
+        {
+          id: 'comment-a',
+          post_id: 'post-a',
+          parent_comment_id: null,
+          author: { state: 'active', handle: 'collector', display_name: 'Collector' },
+          state: 'available',
+          body: 'Old',
+          created_at: '2026-10-10T00:00:00Z',
+          updated_at: '2026-10-10T00:00:00Z',
+          edited_at: null,
+          is_owner: true,
+        },
+        'Edited',
+      )
+      .subscribe();
+    const edit = http.expectOne('/api/v1/community/comments/comment-a');
+    expect(edit.request.body).toEqual({
+      body: 'Edited',
+      expected_updated_at: '2026-10-10T00:00:00Z',
+    });
+    edit.flush({});
+
+    service.reportPost('post-a', 'privacy_or_personal_information', 'Private data').subscribe();
+    const report = http.expectOne('/api/v1/community/posts/post-a/reports');
+    expect(report.request.body).toEqual({
+      reason: 'privacy_or_personal_information',
+      details: 'Private data',
+    });
+    report.flush({ report_id: 'report-a', created: true });
+  });
 });

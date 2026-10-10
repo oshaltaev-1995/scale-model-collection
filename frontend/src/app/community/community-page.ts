@@ -11,6 +11,7 @@ import {
   CommunityPostLinkInput,
   CommunityService,
   PostAudience,
+  SavedCommunityPost,
 } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { CommunityPostCard } from './community-post-card';
@@ -29,6 +30,9 @@ export class CommunityPage implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly posts = signal<CommunityPost[]>([]);
+  protected readonly savedPosts = signal<SavedCommunityPost[]>([]);
+  protected readonly savedCursor = signal<string | null>(null);
+  protected readonly interactionPending = signal<string | null>(null);
   protected readonly nextCursor = signal<string | null>(null);
   protected readonly profileHandle = signal('');
   protected readonly profileMissing = signal(false);
@@ -61,6 +65,7 @@ export class CommunityPage implements OnInit {
             collections.filter((row) => row.visibility === 'public' && !row.archived_at),
           );
           this.loadPosts(null, false);
+          this.loadSaved(null, false);
         },
         error: (reason) => {
           if (this.profiles.isNotFound(reason)) this.profileMissing.set(true);
@@ -172,6 +177,64 @@ export class CommunityPage implements OnInit {
     this.loadPosts(cursor, true);
   }
 
+  protected toggleReaction(post: CommunityPost): void {
+    if (this.interactionPending()) return;
+    this.interactionPending.set(post.id);
+    const request = post.viewer_reacted
+      ? this.community.unreact(post.id)
+      : this.community.react(post.id);
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.interactionPending.set(null)),
+      )
+      .subscribe({
+        next: (state) => this.patchPost(post.id, state),
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected toggleSave(post: CommunityPost): void {
+    if (this.interactionPending()) return;
+    this.interactionPending.set(post.id);
+    const request = post.viewer_saved
+      ? this.community.unsave(post.id)
+      : this.community.save(post.id);
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.interactionPending.set(null)),
+      )
+      .subscribe({
+        next: (state) => {
+          this.patchPost(post.id, { viewer_saved: state.viewer_saved });
+          this.loadSaved(null, false);
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected removeUnavailableSave(row: SavedCommunityPost): void {
+    if (this.interactionPending()) return;
+    this.interactionPending.set(row.saved_id);
+    this.community
+      .removeSaved(row.saved_id)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.interactionPending.set(null)),
+      )
+      .subscribe({
+        next: () =>
+          this.savedPosts.update((rows) => rows.filter((item) => item.saved_id !== row.saved_id)),
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  protected loadMoreSaved(): void {
+    const cursor = this.savedCursor();
+    if (cursor) this.loadSaved(cursor, true);
+  }
+
   protected labelFor(link: CommunityPostLinkInput): string {
     return this.linkedLabels()[`${link.kind}:${link.target_id}`] ?? link.kind;
   }
@@ -207,6 +270,30 @@ export class CommunityPage implements OnInit {
         },
         error: (reason) => this.error.set(this.community.errorMessage(reason)),
       });
+  }
+
+  private loadSaved(cursor: string | null, append: boolean): void {
+    this.community
+      .listSaved(cursor)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (page) => {
+          this.savedPosts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.savedCursor.set(page.next_cursor);
+        },
+        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+      });
+  }
+
+  private patchPost(postId: string, patch: Partial<CommunityPost>): void {
+    this.posts.update((rows) =>
+      rows.map((row) => (row.id === postId ? { ...row, ...patch } : row)),
+    );
+    this.savedPosts.update((rows) =>
+      rows.map((row) =>
+        row.post?.id === postId ? { ...row, post: { ...row.post, ...patch } } : row,
+      ),
+    );
   }
 
   private uploadMediaType(file: File): string {

@@ -53,15 +53,71 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
   await expect(page.getByRole('link', { name: 'Community posts' })).toHaveCount(0);
 });
 
-async function mockCommunity(page: Page): Promise<{
+test('Community detail supports calm reactions, saves, discussion, reporting, mobile, and Axe', async ({
+  page,
+}) => {
+  const fixture = await mockCommunity(page, { isOwner: false });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${englishOrigin}/community/posts/${postId}`);
+
+  const appreciate = page.getByRole('button', { name: /Appreciate/u });
+  await appreciate.click();
+  await expect(appreciate).toHaveAttribute('aria-pressed', 'true');
+  await expect(appreciate).toContainText('1');
+
+  const save = page.getByRole('button', { name: 'Save' });
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByLabel('Comment').fill('A thoughtful public reply.');
+  await page.getByRole('button', { name: 'Add comment' }).click();
+  await expect(page.getByText('A thoughtful public reply.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Report' }).first().click();
+  await expect(page.getByRole('dialog', { name: 'Report content' })).toBeVisible();
+  await page.getByRole('button', { name: 'Submit report' }).click();
+  await expect(page.getByText('Report received. Thank you.')).toBeVisible();
+
+  expect(fixture.reactionMutations()).toBe(1);
+  expect(fixture.saveMutations()).toBe(1);
+  expect(fixture.createdComments()).toEqual(['A thoughtful public reply.']);
+  expect(fixture.reports()).toBe(1);
+  await expectNoOverflow(page);
+  await expectNoSeriousAxeViolations(page);
+});
+
+async function mockCommunity(
+  page: Page,
+  options: { isOwner?: boolean } = {},
+): Promise<{
   createdBodies: () => string[];
   createdAudiences: () => string[];
+  createdComments: () => string[];
+  reactionMutations: () => number;
+  saveMutations: () => number;
+  reports: () => number;
   disable: () => void;
 }> {
   let enabled = true;
+  let reactionMutations = 0;
+  let saveMutations = 0;
+  let reports = 0;
   const createdBodies: string[] = [];
   const createdAudiences: string[] = [];
-  const post: CommunityPost = {
+  const createdComments: string[] = [];
+  const comments: Array<{
+    id: string;
+    post_id: string;
+    parent_comment_id: string | null;
+    author: CommunityPost['author'];
+    state: 'available';
+    body: string;
+    created_at: string;
+    updated_at: string;
+    edited_at: null;
+    is_owner: boolean;
+  }> = [];
+  let post: CommunityPost = {
     id: postId,
     author: { state: 'active', handle: 'editorial-collector', display_name: 'Editorial Collector' },
     body: 'An editorial collector observation.',
@@ -90,7 +146,11 @@ async function mockCommunity(page: Page): Promise<{
       },
     ],
     media: [],
-    is_owner: true,
+    is_owner: options.isOwner ?? true,
+    reaction_count: 0,
+    comment_count: 0,
+    viewer_reacted: false,
+    viewer_saved: false,
   };
   await page
     .context()
@@ -141,11 +201,59 @@ async function mockCommunity(page: Page): Promise<{
     if (path === '/api/v1/public-profiles/editorial-collector/posts') {
       return route.fulfill(json({ items: [post], next_cursor: null }));
     }
+    if (path === '/api/v1/community/saved') {
+      return route.fulfill(json({ items: [], next_cursor: null }));
+    }
     if (path === '/api/v1/community/posts' && route.request().method() === 'POST') {
       const payload = route.request().postDataJSON() as { body: string; audience: string };
       createdBodies.push(payload.body);
       createdAudiences.push(payload.audience);
       return route.fulfill(json({ ...post, body: payload.body, audience: payload.audience }, 201));
+    }
+    if (
+      path === `/api/v1/community/posts/${postId}/reaction` &&
+      route.request().method() === 'PUT'
+    ) {
+      reactionMutations += 1;
+      post = { ...post, reaction_count: 1, viewer_reacted: true };
+      return route.fulfill(json({ reaction_count: 1, viewer_reacted: true }));
+    }
+    if (path === `/api/v1/community/posts/${postId}/save` && route.request().method() === 'PUT') {
+      saveMutations += 1;
+      post = { ...post, viewer_saved: true };
+      return route.fulfill(
+        json({ viewer_saved: true, saved_id: '97000000-0000-4000-8000-000000000005' }),
+      );
+    }
+    if (path === `/api/v1/community/posts/${postId}/comments`) {
+      if (route.request().method() === 'GET') {
+        return route.fulfill(json({ items: comments, next_cursor: null }));
+      }
+      const payload = route.request().postDataJSON() as {
+        body: string;
+        parent_comment_id: string | null;
+      };
+      createdComments.push(payload.body);
+      const comment = {
+        id: '97000000-0000-4000-8000-000000000006',
+        post_id: postId,
+        parent_comment_id: payload.parent_comment_id,
+        author: post.author,
+        state: 'available' as const,
+        body: payload.body,
+        created_at: '2026-10-10T08:00:00Z',
+        updated_at: '2026-10-10T08:00:00Z',
+        edited_at: null,
+        is_owner: true,
+      };
+      comments.unshift(comment);
+      return route.fulfill(json(comment, 201));
+    }
+    if (path === `/api/v1/community/posts/${postId}/reports`) {
+      reports += 1;
+      return route.fulfill(
+        json({ report_id: '97000000-0000-4000-8000-000000000007', created: true }, 201),
+      );
     }
     if (path === `/api/v1/community/posts/${postId}`) return route.fulfill(json(post));
     return route.fulfill(json({ detail: { code: 'UNMOCKED' } }, 501));
@@ -153,6 +261,10 @@ async function mockCommunity(page: Page): Promise<{
   return {
     createdBodies: () => createdBodies,
     createdAudiences: () => createdAudiences,
+    createdComments: () => createdComments,
+    reactionMutations: () => reactionMutations,
+    saveMutations: () => saveMutations,
+    reports: () => reports,
     disable: () => {
       enabled = false;
     },

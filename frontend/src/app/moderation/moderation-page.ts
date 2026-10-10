@@ -13,6 +13,7 @@ import {
 } from '../core/messaging.service';
 import {
   CommunityRestrictionDuration,
+  CommunityContentReport,
   ModerationOutcome,
   ModerationQueueStatus,
   ModerationReport,
@@ -32,7 +33,12 @@ export class ModerationPage implements OnInit {
   protected readonly reports = signal<ModerationReport[]>([]);
   protected readonly selected = signal<ModerationReport | null>(null);
   protected readonly queueStatus = signal<ModerationQueueStatus>('open');
-  protected readonly moderationTarget = signal<'discussion' | 'direct_message'>('discussion');
+  protected readonly moderationTarget = signal<'discussion' | 'community' | 'direct_message'>(
+    'discussion',
+  );
+  protected readonly communityReports = signal<CommunityContentReport[]>([]);
+  protected readonly selectedCommunity = signal<CommunityContentReport | null>(null);
+  protected readonly communityCursor = signal<string | null>(null);
   protected readonly directMessageReports = signal<DirectMessageModerationSummary[]>([]);
   protected readonly selectedDirectMessage = signal<DirectMessageModerationDetail | null>(null);
   protected readonly total = signal(0);
@@ -49,11 +55,12 @@ export class ModerationPage implements OnInit {
   protected restrictionDuration: CommunityRestrictionDuration = '24h';
   protected restrictionReason = '';
 
-  protected selectTarget(target: 'discussion' | 'direct_message'): void {
+  protected selectTarget(target: 'discussion' | 'community' | 'direct_message'): void {
     if (this.moderationTarget() === target) return;
     this.moderationTarget.set(target);
     this.selected.set(null);
     this.selectedDirectMessage.set(null);
+    this.selectedCommunity.set(null);
     this.notice.set('');
     this.error.set('');
     this.loadCurrentTarget();
@@ -68,6 +75,7 @@ export class ModerationPage implements OnInit {
     this.queueStatus.set(status);
     this.selected.set(null);
     this.selectedDirectMessage.set(null);
+    this.selectedCommunity.set(null);
     this.loadCurrentTarget();
   }
 
@@ -89,6 +97,10 @@ export class ModerationPage implements OnInit {
   }
 
   protected loadMore(): void {
+    if (this.moderationTarget() === 'community') {
+      this.loadMoreCommunity();
+      return;
+    }
     if (this.moderationTarget() === 'direct_message') {
       this.loadMoreDirectMessages();
       return;
@@ -107,6 +119,60 @@ export class ModerationPage implements OnInit {
           this.page.set(nextPage);
         },
         error: (error) => this.error.set(this.moderation.errorMessage(error)),
+      });
+  }
+
+  protected openCommunityReport(reportId: string): void {
+    this.detailLoading.set(true);
+    this.resolutionError.set('');
+    this.notice.set('');
+    this.moderation
+      .communityDetail(reportId)
+      .pipe(finalize(() => this.detailLoading.set(false)))
+      .subscribe({
+        next: (report) => {
+          this.selectedCommunity.set(report);
+          this.moderatorNote = report.moderator_note ?? '';
+        },
+        error: (error) => this.resolutionError.set(this.moderation.errorMessage(error)),
+      });
+  }
+
+  protected closeCommunityDetail(): void {
+    this.selectedCommunity.set(null);
+    this.moderatorNote = '';
+    this.resolutionError.set('');
+  }
+
+  protected resolveCommunity(outcome: ModerationOutcome): void {
+    const report = this.selectedCommunity();
+    if (!report || report.outcome || this.resolving()) return;
+    if (
+      outcome === 'content_removed' &&
+      !globalThis.confirm(
+        $localize`:@@moderationRemoveCommunityConfirmation:The reported community content will become a neutral tombstone. Continue?`,
+      )
+    )
+      return;
+    this.resolving.set(true);
+    this.resolutionError.set('');
+    this.moderation
+      .resolveCommunity(report.id, outcome, this.moderatorNote.trim() || null)
+      .pipe(finalize(() => this.resolving.set(false)))
+      .subscribe({
+        next: (resolved) => {
+          this.selectedCommunity.set(resolved);
+          this.notice.set($localize`:@@moderationResolutionSaved:The report decision was saved.`);
+          if (this.queueStatus() === 'open') {
+            this.communityReports.update((rows) => rows.filter((row) => row.id !== resolved.id));
+            this.total.update((value) => Math.max(0, value - 1));
+          } else {
+            this.communityReports.update((rows) =>
+              rows.map((row) => (row.id === resolved.id ? resolved : row)),
+            );
+          }
+        },
+        error: (error) => this.resolutionError.set(this.moderation.errorMessage(error)),
       });
   }
 
@@ -298,7 +364,41 @@ export class ModerationPage implements OnInit {
 
   private loadCurrentTarget(): void {
     if (this.moderationTarget() === 'direct_message') this.loadDirectMessages();
+    else if (this.moderationTarget() === 'community') this.loadCommunity();
     else this.load();
+  }
+
+  private loadCommunity(): void {
+    this.loading.set(true);
+    this.error.set('');
+    this.moderation
+      .listCommunity(this.queueStatus())
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.communityReports.set(result.reports);
+          this.communityCursor.set(result.next_cursor);
+          this.total.set(result.total);
+        },
+        error: (error) => this.error.set(this.moderation.errorMessage(error)),
+      });
+  }
+
+  private loadMoreCommunity(): void {
+    const cursor = this.communityCursor();
+    if (!cursor || this.loadingMore()) return;
+    this.loadingMore.set(true);
+    this.moderation
+      .listCommunity(this.queueStatus(), cursor)
+      .pipe(finalize(() => this.loadingMore.set(false)))
+      .subscribe({
+        next: (result) => {
+          this.communityReports.update((rows) => [...rows, ...result.reports]);
+          this.communityCursor.set(result.next_cursor);
+          this.total.set(result.total);
+        },
+        error: (error) => this.error.set(this.moderation.errorMessage(error)),
+      });
   }
 
   private loadDirectMessages(): void {

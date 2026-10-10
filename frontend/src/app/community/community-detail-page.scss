@@ -43,3 +43,114 @@
   outline: 3px solid color-mix(in srgb, var(--smc-danger, #8b332b) 42%, transparent);
   outline-offset: 2px;
 }
+
+.discussion {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.discussion h2,
+.discussion p {
+  margin: 0;
+}
+
+.discussion form,
+.report-panel,
+.report-panel label {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.discussion textarea,
+.report-panel textarea,
+.report-panel select {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--smc-border);
+  border-radius: 0.65rem;
+  background: var(--smc-surface);
+  color: var(--smc-text);
+  font: inherit;
+  padding: 0.75rem;
+  resize: vertical;
+}
+
+.comment-list,
+.reply-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reply-list {
+  margin-left: clamp(0.8rem, 5vw, 2.75rem);
+  padding-top: 0.65rem;
+  border-left: 2px solid var(--smc-border);
+}
+
+.comment {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border-top: 1px solid var(--smc-border);
+}
+
+.comment header,
+.comment-actions,
+.report-actions,
+.reply-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.comment time,
+.edited,
+.comment-tombstone {
+  color: var(--smc-muted);
+  font-size: 0.9rem;
+}
+
+.comment p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.comment-actions button,
+.reply-context button {
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--smc-forest);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.report-panel {
+  position: fixed;
+  z-index: 30;
+  inset: 50% auto auto 50%;
+  width: min(calc(100vw - 2rem), 32rem);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  padding: 1.25rem;
+  box-shadow: 0 1.2rem 4rem rgb(26 39 34 / 24%);
+}
+
+@media (max-width: 26rem) {
+  .community-detail {
+    padding-inline: 0.75rem;
+  }
+
+  .reply-list {
+    margin-left: 0.5rem;
+  }
+}

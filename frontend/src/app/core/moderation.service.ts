@@ -67,6 +67,41 @@ export interface ModerationReportPage {
   total: number;
 }
 
+export interface CommunityContentReport {
+  id: string;
+  target_kind: 'post' | 'comment';
+  reason: DiscussionReportReason;
+  details: string | null;
+  reported_at: string;
+  reporter_present: boolean;
+  evidence_body: string | null;
+  evidence_media: {
+    url: string;
+    media_type: string;
+    width: number;
+    height: number;
+    position: number;
+    expires_at: string;
+  }[];
+  evidence_purge_after: string;
+  evidence_purged_at: string | null;
+  current_target: {
+    state: 'available' | 'deleted' | 'moderation_removed' | 'unavailable';
+    body: string | null;
+    author_handle: string | null;
+    author_display_name: string | null;
+  };
+  outcome: ModerationOutcome | null;
+  moderator_note: string | null;
+  resolved_at: string | null;
+}
+
+export interface CommunityContentReportPage {
+  reports: CommunityContentReport[];
+  next_cursor: string | null;
+  total: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ModerationService {
   private readonly apiBase = inject(API_BASE_URL);
@@ -110,6 +145,35 @@ export class ModerationService {
   ): Observable<ModerationReport> {
     return this.http.post<ModerationReport>(
       `${this.apiBase}/moderation/reports/${encodeURIComponent(reportId)}/resolve`,
+      { outcome, note },
+    );
+  }
+
+  listCommunity(
+    status: ModerationQueueStatus,
+    cursor?: string | null,
+  ): Observable<CommunityContentReportPage> {
+    let params = new HttpParams().set('status', status).set('limit', 25);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<CommunityContentReportPage>(
+      `${this.apiBase}/moderation/community-reports`,
+      { params },
+    );
+  }
+
+  communityDetail(reportId: string): Observable<CommunityContentReport> {
+    return this.http.get<CommunityContentReport>(
+      `${this.apiBase}/moderation/community-reports/${encodeURIComponent(reportId)}`,
+    );
+  }
+
+  resolveCommunity(
+    reportId: string,
+    outcome: ModerationOutcome,
+    note: string | null,
+  ): Observable<CommunityContentReport> {
+    return this.http.post<CommunityContentReport>(
+      `${this.apiBase}/moderation/community-reports/${encodeURIComponent(reportId)}/resolve`,
       { outcome, note },
     );
   }

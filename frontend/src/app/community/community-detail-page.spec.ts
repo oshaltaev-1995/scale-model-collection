@@ -17,6 +17,10 @@ const post: CommunityPost = {
   linked_objects: [],
   media: [],
   is_owner: true,
+  reaction_count: 0,
+  comment_count: 0,
+  viewer_reacted: false,
+  viewer_saved: false,
 };
 
 describe('CommunityDetailPage', () => {
@@ -35,7 +39,12 @@ describe('CommunityDetailPage', () => {
         },
         {
           provide: CommunityService,
-          useValue: { get, remove, errorMessage: () => 'Community unavailable' },
+          useValue: {
+            get,
+            remove,
+            listComments: () => of({ items: [], next_cursor: null }),
+            errorMessage: () => 'Community unavailable',
+          },
         },
       ],
     })

@@ -3,7 +3,9 @@
     <div>
       <p class="ui-eyebrow" i18n="@@notificationsEyebrow">Your private inbox</p>
       <h1 i18n="@@notificationsHeading">Notifications</h1>
-      <p i18n="@@notificationsIntroduction">New public Item comments and replies appear here.</p>
+      <p i18n="@@notificationsIntroduction">
+        New public Item and Community conversations appear here.
+      </p>
     </div>
     <div class="heading-actions">
       <a routerLink="/notifications/preferences" i18n="@@notificationSettingsLink"
@@ -53,8 +55,16 @@
                   <span i18n="@@notificationItemComment">New comment on your item from</span>
                 } @else if (entry.notification_type === 'comment_reply_created') {
                   <span i18n="@@notificationCommentReply">New reply to your comment from</span>
-                } @else {
+                } @else if (entry.notification_type === 'mention_created') {
                   <span i18n="@@notificationMention">New mention from</span>
+                } @else if (entry.notification_type === 'community_post_comment_created') {
+                  <span i18n="@@notificationCommunityComment"
+                    >New comment on your Community post from</span
+                  >
+                } @else {
+                  <span i18n="@@notificationCommunityReply"
+                    >New reply to your Community comment from</span
+                  >
                 }
                 <a [routerLink]="['/u', entry.actor.handle]">{{ entry.actor.display_name }}</a>
               </p>
@@ -63,7 +73,11 @@
                 [routerLink]="entry.source.route"
                 (click)="open($event, entry)"
               >
-                {{ entry.source.item_name }}
+                @if (entry.source.post_id) {
+                  <span i18n="@@notificationOpenCommunityPost">Open Community post</span>
+                } @else {
+                  {{ entry.source.item_name }}
+                }
               </a>
               <time [attr.datetime]="entry.created_at">{{
                 entry.created_at | date: 'medium'

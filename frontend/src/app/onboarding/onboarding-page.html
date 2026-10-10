@@ -1,0 +1,209 @@
+<section class="onboarding" [attr.aria-label]="progressLabel()">
+  <header class="onboarding-topbar">
+    <a
+      class="onboarding-brand"
+      routerLink="/home"
+      aria-label="OMA VERSTAS"
+      i18n-aria-label="@@applicationBrand"
+    >
+      <img
+        [src]="
+          theme.effective() === 'dark'
+            ? 'brand/oma-verstas-wordmark-light.svg'
+            : 'brand/oma-verstas-wordmark-dark.svg'
+        "
+        width="2048"
+        height="682"
+        alt="OMA VERSTAS"
+        i18n-alt="@@applicationBrand"
+      />
+    </a>
+    <button type="button" class="skip" (click)="skip()" i18n="@@onboardingSkip">Skip</button>
+  </header>
+
+  <div class="progress-context">
+    <p aria-live="polite">{{ stepLabel() }}</p>
+    <ol class="progress-list" [attr.aria-label]="progressLabel()">
+      @for (step of steps(); track step; let index = $index) {
+        <li [class.current]="index === stepIndex()" [class.complete]="index < stepIndex()">
+          <span aria-hidden="true">{{ index + 1 }}</span>
+          <span class="sr-only">{{ stepTitle(step) }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="onboarding-stage">
+    @switch (currentStep()) {
+      @case ('welcome') {
+        <div class="moment welcome-moment">
+          <div class="moment-copy">
+            <p class="eyebrow" i18n="@@onboardingWelcomeEyebrow">A collector's workspace</p>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingWelcomeTitle">
+              Your collection, understood.
+            </h1>
+            <p class="lead" i18n="@@onboardingWelcomeBody">
+              Keep the objects you own, the knowledge behind them and the collectors around them in
+              one considered place.
+            </p>
+          </div>
+          <div class="brand-art" aria-hidden="true">
+            <img
+              [src]="
+                theme.effective() === 'dark'
+                  ? 'brand/oma-verstas-illustration-secondary-dark.svg'
+                  : 'brand/oma-verstas-illustration-primary-light.svg'
+              "
+              alt=""
+            />
+          </div>
+        </div>
+      }
+      @case ('collection') {
+        <div class="moment collection-moment">
+          <div class="moment-copy">
+            <p class="eyebrow" i18n="@@onboardingCollectionEyebrow">Collection</p>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingCollectionTitle">
+              A living record of what is yours.
+            </h1>
+            <p class="lead" i18n="@@onboardingCollectionBody">
+              Bring models, photos, condition and collecting history together. Start with only a
+              name; add the details when they matter.
+            </p>
+          </div>
+          <div class="editorial-diagram" aria-hidden="true">
+            <span class="shelf-line"></span><span class="model-block large"></span
+            ><span class="model-block small"></span><span class="model-block medium"></span>
+          </div>
+        </div>
+      }
+      @case ('catalogue') {
+        <div class="moment catalogue-moment">
+          <div class="moment-copy">
+            <p class="eyebrow" i18n="@@onboardingCatalogueEyebrow">Catalogue</p>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingCatalogueTitle">
+              Your item stays personal. Its reference becomes shared knowledge.
+            </h1>
+            <p class="lead" i18n="@@onboardingCatalogueBody">
+              Connect an owned item to a Catalogue reference for structured model information and
+              approved illustration, while your private details remain yours.
+            </p>
+          </div>
+          <div class="catalogue-link-visual" aria-hidden="true">
+            <span class="personal-card"></span><span class="link-line"></span
+            ><span class="reference-card"></span>
+          </div>
+        </div>
+      }
+      @case ('community') {
+        <div class="moment community-moment">
+          <div class="moment-copy">
+            <p class="eyebrow" i18n="@@onboardingCommunityEyebrow">Community</p>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingCommunityTitle">
+              Discover collectors and stories close to your interests.
+            </h1>
+            <p class="lead" i18n="@@onboardingCommunityBody">
+              Your Collection helps For You feel relevant from the beginning. Follow collectors and
+              share Posts linked to real collectible objects.
+            </p>
+          </div>
+          <div class="community-visual" aria-hidden="true">
+            <span></span><span></span><span></span><i></i><i></i>
+          </div>
+        </div>
+      }
+      @case ('exchange') {
+        <div class="moment exchange-moment">
+          <div class="moment-copy">
+            <p class="eyebrow" i18n="@@onboardingExchangeEyebrow">Exchange</p>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingExchangeTitle">
+              Connect around a specific collectible.
+            </h1>
+            <p class="lead" i18n="@@onboardingExchangeBody">
+              Find publicly available items and write directly to their collectors. Your privacy
+              choices remain explicit.
+            </p>
+          </div>
+          <div class="exchange-visual" aria-hidden="true"><span>↔</span></div>
+        </div>
+      }
+      @case ('start') {
+        <div class="moment start-moment">
+          @if (!choosingPath()) {
+            <div class="moment-copy centered">
+              <p class="eyebrow" i18n="@@onboardingReadyEyebrow">Your space is ready</p>
+              <h1 #stepHeading tabindex="-1" i18n="@@onboardingReadyTitle">
+                Make the first object part of it.
+              </h1>
+              <p class="lead" i18n="@@onboardingReadyBody">
+                Bring an existing list or begin with one model. Nothing is published unless you
+                choose it later.
+              </p>
+              <button
+                class="start-button"
+                type="button"
+                (click)="showPaths()"
+                i18n="@@startYourCollection"
+              >
+                Start your collection
+              </button>
+            </div>
+          } @else {
+            <div class="path-choice">
+              <div class="moment-copy centered">
+                <p class="eyebrow" i18n="@@onboardingChoosePathEyebrow">Choose how to begin</p>
+                <h1 #stepHeading tabindex="-1" i18n="@@onboardingChoosePathTitle">
+                  Start with what you already have.
+                </h1>
+              </div>
+              <div class="path-grid">
+                <a
+                  class="path-card import-path"
+                  routerLink="/transfers"
+                  [queryParams]="{ gettingStarted: 1 }"
+                >
+                  <span class="path-number" aria-hidden="true">01</span>
+                  <h2 i18n="@@onboardingImportTitle">Upload an existing collection</h2>
+                  <p i18n="@@onboardingImportBody">
+                    Use an Excel .xlsx or UTF-8 .csv file, up to 20 MiB. Map its columns and review
+                    every result before any items are created.
+                  </p>
+                  <strong i18n="@@onboardingImportAction">Open private import</strong>
+                </a>
+                <a
+                  class="path-card manual-path"
+                  routerLink="/collections"
+                  [queryParams]="{ quickAdd: 1, gettingStarted: 1 }"
+                >
+                  <span class="path-number" aria-hidden="true">02</span>
+                  <h2 i18n="@@onboardingManualTitle">Create a collection from scratch</h2>
+                  <p i18n="@@onboardingManualBody">
+                    Your private default collection is ready. Add the first model with only its
+                    name, then continue with photos and details.
+                  </p>
+                  <strong i18n="@@onboardingManualAction">Add your first item</strong>
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+
+  <footer class="onboarding-actions">
+    <button
+      type="button"
+      (click)="previous()"
+      [disabled]="stepIndex() === 0 && !choosingPath()"
+      i18n="@@previous"
+    >
+      Previous
+    </button>
+    @if (currentStep() !== 'start') {
+      <button class="primary" type="button" (click)="next()" i18n="@@continueAction">
+        Continue
+      </button>
+    }
+  </footer>
+</section>

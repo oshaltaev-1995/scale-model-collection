@@ -1,6 +1,6 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import {
@@ -10,6 +10,8 @@ import {
   TagResponse,
   actualDefaultCollection,
 } from '../core/collection.service';
+import { AuthService } from '../core/auth.service';
+import { OnboardingService } from '../core/onboarding.service';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -19,8 +21,12 @@ import {
 })
 export class HomePage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
+  private readonly auth = inject(AuthService);
+  private readonly onboarding = inject(OnboardingService);
+  private readonly router = inject(Router);
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
+  private automaticOnboardingChecked = false;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly collectionsLoading = signal(true);
   protected readonly collectionsError = signal('');
@@ -55,7 +61,23 @@ export class HomePage implements OnInit, OnDestroy {
       .subscribe({
         next: (rows) => {
           this.collections.set(rows);
-          if (!actualDefaultCollection(rows)) {
+          const defaultCollection = actualDefaultCollection(rows);
+          if (!this.automaticOnboardingChecked) {
+            this.automaticOnboardingChecked = true;
+            const userId = this.auth.user()?.id;
+            const itemCount = rows.reduce(
+              (total, collection) => total + collection.item_count + collection.duplicate_count,
+              0,
+            );
+            if (
+              userId &&
+              defaultCollection &&
+              this.onboarding.shouldStartAutomatically(userId, itemCount)
+            ) {
+              void this.router.navigate(['/getting-started'], { queryParams: { auto: 1 } });
+            }
+          }
+          if (!defaultCollection) {
             this.error.set(
               $localize`:@@defaultCollectionInvariantError:No valid default collection is configured. Collection targets are unavailable until this is corrected.`,
             );
@@ -168,6 +190,12 @@ export class HomePage implements OnInit, OnDestroy {
 
   protected defaultCollection(): CollectionSummary | undefined {
     return actualDefaultCollection(this.collections());
+  }
+
+  protected hasMeaningfulCollection(): boolean {
+    return this.collections().some(
+      (collection) => collection.item_count > 0 || collection.duplicate_count > 0,
+    );
   }
 
   protected context(result: PersonalSearchResult): string {

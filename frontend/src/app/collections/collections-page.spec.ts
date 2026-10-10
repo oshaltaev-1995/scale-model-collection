@@ -5,6 +5,8 @@ import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionItem, CollectionService, CollectionSummary } from '../core/collection.service';
+import { AuthService } from '../core/auth.service';
+import { OnboardingService } from '../core/onboarding.service';
 import { CollectionsPage } from './collections-page';
 
 const timestamps = {
@@ -77,6 +79,7 @@ interface PageHarness {
   quickAddError: () => string;
   quickAddPending: () => boolean;
   showQuickAdd: () => boolean;
+  gettingStarted: { set(value: boolean): void };
   showCollectionForm: () => boolean;
   showSettings: () => boolean;
   newCollectionName: string;
@@ -134,6 +137,9 @@ describe('CollectionsPage collection management', () => {
   let fixture: ComponentFixture<CollectionsPage>;
   let page: PageHarness;
   let rows: CollectionSummary[];
+  let routeStub: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
+  let gettingStarted: boolean;
+  let onboardingStub: { complete: ReturnType<typeof vi.fn> };
   let api: {
     listCollections: ReturnType<typeof vi.fn>;
     listItems: ReturnType<typeof vi.fn>;
@@ -157,6 +163,15 @@ describe('CollectionsPage collection management', () => {
   };
 
   beforeEach(async () => {
+    gettingStarted = false;
+    routeStub = {
+      snapshot: {
+        get queryParamMap() {
+          return convertToParamMap(gettingStarted ? { gettingStarted: 1 } : {});
+        },
+      },
+    };
+    onboardingStub = { complete: vi.fn() };
     rows = [
       collection('default', 'My Collection', { is_default: true }),
       collection('second', 'Railway models', { description: 'Rail transport' }),
@@ -246,8 +261,10 @@ describe('CollectionsPage collection management', () => {
         { provide: CollectionService, useValue: api },
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { queryParamMap: convertToParamMap({}) } },
+          useValue: routeStub,
         },
+        { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
+        { provide: OnboardingService, useValue: onboardingStub },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(CollectionsPage);
@@ -509,6 +526,21 @@ describe('CollectionsPage collection management', () => {
     expect(page.newItemName).toBe('');
     expect(page.showQuickAdd()).toBe(false);
     expect(navigate).toHaveBeenCalledWith(['/items', 'authoritative-id']);
+  });
+
+  it('completes onboarding only after an authoritative first-item success', () => {
+    gettingStarted = true;
+    page.gettingStarted.set(true);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    api.createItem.mockReturnValueOnce(of(createdItem('first-item')));
+    page.newItemName = 'First model';
+
+    page.createItem();
+
+    expect(onboardingStub.complete).toHaveBeenCalledWith('collector-a', 'manual');
+    expect(navigate).toHaveBeenCalledWith(['/items', 'first-item'], {
+      queryParams: { firstSuccess: 1 },
+    });
   });
 
   it('keeps a failed Quick Add draft and visible dialog error, then clears it for a successful retry', () => {

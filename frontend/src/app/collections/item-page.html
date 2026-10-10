@@ -2,6 +2,23 @@
   <a routerLink="/collections" class="back" i18n="@@backCollections">← Collections</a>
 
   @if (item(); as current) {
+    @if (firstSuccess()) {
+      <section
+        class="flash success first-success"
+        role="status"
+        aria-labelledby="first-success-title"
+      >
+        <div>
+          <strong id="first-success-title" i18n="@@firstItemSuccessTitle"
+            >Your collection has started.</strong
+          >
+          <span i18n="@@firstItemSuccessBody"
+            >This item is private. Add details now or return whenever you are ready.</span
+          >
+        </div>
+        <a routerLink="/catalogue" i18n="@@browseCatalogue">Browse Catalogue</a>
+      </section>
+    }
     @if (saved()) {
       <p class="flash success" role="status">{{ saved() }}</p>
     }

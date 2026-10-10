@@ -56,7 +56,8 @@ p {
 }
 
 .quick-actions a,
-.collection-shortcuts a {
+.collection-shortcuts a,
+.empty-actions a {
   align-items: center;
   border: 1px solid var(--ov-border-strong);
   border-radius: var(--ov-radius-sm);
@@ -69,12 +70,27 @@ p {
 }
 
 .quick-actions a:hover,
-.collection-shortcuts a:hover {
+.collection-shortcuts a:hover,
+.empty-actions a:hover {
   background: var(--smc-control-hover);
   border-color: var(--brand-link);
 }
 
 .quick-actions .primary {
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-3);
+  justify-content: center;
+  margin-top: var(--ov-space-4);
+}
+
+.empty-actions a.primary {
   background: var(--smc-primary);
   border-color: var(--smc-primary);
   color: var(--smc-text-inverse);

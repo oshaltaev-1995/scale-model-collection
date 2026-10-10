@@ -147,6 +147,9 @@ describe('authenticatedGuard', () => {
     expect(routes.find((route) => route.path === 'catalogue')?.canActivate).toContain(
       authenticatedGuard,
     );
+    expect(routes.find((route) => route.path === 'getting-started')?.canActivate).toContain(
+      authenticatedGuard,
+    );
     expect(
       routes.find((route) => route.path === 'catalogue/items/:catalogueItemId')?.canActivate,
     ).toContain(authenticatedGuard);

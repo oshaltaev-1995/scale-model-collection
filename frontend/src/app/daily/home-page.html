@@ -154,7 +154,29 @@
     }
     @if (!searchLoading() && !searchError() && results().length === 0) {
       <div class="empty ui-empty-state">
-        <p i18n="@@personalSearchEmpty">No matching items in your collections.</p>
+        @if (!hasMeaningfulCollection() && !appliedQuery && !appliedTagIds.length) {
+          <h2 i18n="@@homeFirstItemTitle">Your collection is ready for its first item</h2>
+          <p i18n="@@homeFirstItemBody">
+            Add one model now, or bring in an existing Excel or CSV list through the private import.
+          </p>
+          <div class="empty-actions">
+            <a
+              class="primary"
+              routerLink="/collections"
+              [queryParams]="{ quickAdd: 1, gettingStarted: 1 }"
+              i18n="@@addFirstItem"
+              >Add an item</a
+            >
+            <a
+              routerLink="/transfers"
+              [queryParams]="{ gettingStarted: 1 }"
+              i18n="@@importExistingCollection"
+              >Import existing collection</a
+            >
+          </div>
+        } @else {
+          <p i18n="@@personalSearchEmpty">No matching items in your collections.</p>
+        }
         @if (appliedQuery) {
           <button type="button" (click)="clearSearch()" i18n="@@clearSearch">Clear search</button>
         }

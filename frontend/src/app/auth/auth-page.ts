@@ -85,7 +85,7 @@ export class AuthPage {
           .pipe(finalize(() => this.busy.set(false)))
           .subscribe({
             next: (user) => {
-              const navigate = () => void this.router.navigate(['/collections']);
+              const navigate = () => void this.router.navigate(['/home']);
               if (user.preferred_locale === this.locale.current) navigate();
               else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
             },

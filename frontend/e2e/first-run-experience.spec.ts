@@ -1,0 +1,153 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, Page, test } from '@playwright/test';
+
+const origin = process.env['SMC_E2E_ORIGIN'] ?? 'http://127.0.0.1:14300/en';
+const userId = '10000000-0000-4000-8000-0000000000f1';
+const collectionId = '20000000-0000-4000-8000-0000000000f1';
+
+function json(body: unknown, status = 200) {
+  return { status, contentType: 'application/json', body: JSON.stringify(body) };
+}
+
+async function mockFirstRun(
+  page: Page,
+  options: { items?: number; community?: boolean; exchange?: boolean } = {},
+): Promise<void> {
+  const items = options.items ?? 0;
+  await page.route('**/api/v1/**', async (route) => {
+    const url = new URL(route.request().url());
+    const path = url.pathname;
+    if (path.endsWith('/auth/csrf')) return route.fulfill(json({ code: 'ready' }));
+    if (path.endsWith('/auth/me')) {
+      return route.fulfill(
+        json({
+          id: userId,
+          email: 'new-collector@example.test',
+          preferred_locale: 'en',
+          preferred_currency: 'EUR',
+          status: 'active',
+          default_collection_id: collectionId,
+          default_collection_name: 'My Collection',
+          is_catalogue_reviewer: false,
+        }),
+      );
+    }
+    if (path.endsWith('/runtime-capabilities')) {
+      return route.fulfill(
+        json({
+          community_network_enabled: options.community ?? false,
+          messaging_exchange_enabled: options.exchange ?? false,
+        }),
+      );
+    }
+    if (path.endsWith('/notifications/unread-count'))
+      return route.fulfill(json({ unread_count: 0 }));
+    if (path.endsWith('/direct-conversations/unread-count'))
+      return route.fulfill(json({ unread_conversation_count: 0 }));
+    if (path.endsWith('/moderation/capabilities'))
+      return route.fulfill(json({ can_moderate_community: false }));
+    if (path.endsWith('/collections')) {
+      return route.fulfill(
+        json([
+          {
+            id: collectionId,
+            name: 'My Collection',
+            description: null,
+            is_default: true,
+            slug: 'my-collection',
+            archived_at: null,
+            item_count: items,
+            duplicate_count: 0,
+            created_at: '2026-10-10T10:00:00Z',
+            updated_at: '2026-10-10T10:00:00Z',
+          },
+        ]),
+      );
+    }
+    if (path.endsWith('/tags')) return route.fulfill(json([]));
+    if (path.endsWith('/search/items'))
+      return route.fulfill(json({ items: [], page: 1, page_size: 12, total: items }));
+    if (path.endsWith('/imports') || path.endsWith('/exports')) return route.fulfill(json([]));
+    if (path.includes('/categories') || path.includes('/characteristics'))
+      return route.fulfill(json([]));
+    if (path.includes('/collections/') && path.endsWith('/items'))
+      return route.fulfill(json({ items: [], page: 1, page_size: 24, total: 0 }));
+    return route.fulfill(json({ detail: 'unmocked first-run fixture' }, 501));
+  });
+}
+
+async function advanceToStart(page: Page): Promise<void> {
+  while (!(await page.getByRole('button', { name: 'Start your collection' }).isVisible())) {
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+}
+
+test.describe('first-run experience', () => {
+  test('empty collector is welcomed, can skip, reload normally and reopen from Account', async ({
+    page,
+  }) => {
+    await mockFirstRun(page);
+    await page.goto(`${origin}/home`);
+    await expect(page).toHaveURL(/\/getting-started\?auto=1$/u);
+    await expect(page.getByRole('heading', { name: 'Your collection, understood.' })).toBeVisible();
+
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(
+      axe.violations.filter((violation) =>
+        ['serious', 'critical'].includes(violation.impact ?? ''),
+      ),
+    ).toEqual([]);
+
+    await page.getByRole('button', { name: 'Skip' }).click();
+    await expect(page).toHaveURL(/\/home$/u);
+    await page.reload();
+    await expect(page).toHaveURL(/\/home$/u);
+
+    await page.goto(`${origin}/account`);
+    await page.getByRole('link', { name: 'Open introduction' }).click();
+    await expect(page).toHaveURL(/\/getting-started$/u);
+  });
+
+  test('populated collector is never forced into onboarding', async ({ page }) => {
+    await mockFirstRun(page, { items: 7 });
+    await page.goto(`${origin}/home`);
+    await expect(page).toHaveURL(/\/home$/u);
+    await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
+  });
+
+  test('capability-aware steps and both working start paths stay honest', async ({ page }) => {
+    await mockFirstRun(page, { community: true, exchange: false });
+    await page.goto(`${origin}/home`);
+    const onboarding = page.locator('.onboarding');
+    await expect(onboarding.getByText('Community', { exact: true })).toBeAttached();
+    await expect(onboarding.getByText('Exchange', { exact: true })).toHaveCount(0);
+
+    await advanceToStart(page);
+    await page.getByRole('button', { name: 'Start your collection' }).click();
+    await expect(page.getByRole('link', { name: /Upload an existing collection/u })).toBeVisible();
+    await page.getByRole('link', { name: /Upload an existing collection/u }).click();
+    await expect(page).toHaveURL(/\/transfers\?gettingStarted=1$/u);
+    await expect(page.getByRole('heading', { name: 'Upload tabular source' })).toBeVisible();
+    await expect(page.getByText(/Excel \.xlsx or UTF-8 \.csv, up to 20 MiB/u)).toBeVisible();
+
+    await page.goto(`${origin}/getting-started`);
+    await advanceToStart(page);
+    await page.getByRole('button', { name: 'Start your collection' }).click();
+    await page.getByRole('link', { name: /Create a collection from scratch/u }).click();
+    await expect(page).toHaveURL(/\/collections\?quickAdd=1&gettingStarted=1$/u);
+    await expect(page.getByRole('dialog', { name: 'Add an item' })).toBeVisible();
+  });
+
+  test('320 px dark onboarding keeps actions visible and has no horizontal overflow', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await mockFirstRun(page);
+    await page.goto(`${origin}/home`);
+    await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+  });
+});

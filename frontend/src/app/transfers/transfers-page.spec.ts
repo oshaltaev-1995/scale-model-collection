@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
+import { OnboardingService } from '../core/onboarding.service';
 import { ExportJob, ImportJob, TransferService } from '../core/transfer.service';
 import { TransfersPage } from './transfers-page';
 
@@ -69,6 +71,8 @@ function exportJob(id: string, status: ExportJob['status']): ExportJob {
 
 interface TransfersHarness {
   activeImport: () => ImportJob | null;
+  firstImportSuccess: () => boolean;
+  gettingStarted: { set(value: boolean): void };
   error: () => string;
   importsLoading: () => boolean;
   importsLoadError: () => boolean;
@@ -106,6 +110,9 @@ describe('TransfersPage import state', () => {
   let fixture: ComponentFixture<TransfersPage>;
   let page: TransfersHarness;
   let oldPoll: Subject<ImportJob>;
+  let routeStub: { snapshot: { queryParamMap: ReturnType<typeof convertToParamMap> } };
+  let gettingStarted: boolean;
+  let onboardingStub: { complete: ReturnType<typeof vi.fn> };
   let transfers: {
     listImports: ReturnType<typeof vi.fn>;
     listExports: ReturnType<typeof vi.fn>;
@@ -118,6 +125,15 @@ describe('TransfersPage import state', () => {
   beforeEach(async () => {
     vi.useFakeTimers();
     oldPoll = new Subject<ImportJob>();
+    gettingStarted = false;
+    routeStub = {
+      snapshot: {
+        get queryParamMap() {
+          return convertToParamMap(gettingStarted ? { gettingStarted: 1 } : {});
+        },
+      },
+    };
+    onboardingStub = { complete: vi.fn() };
     transfers = {
       listImports: vi.fn(() => of([])),
       listExports: vi.fn(() => of([])),
@@ -141,9 +157,18 @@ describe('TransfersPage import state', () => {
         {
           provide: AuthService,
           useValue: {
-            user: vi.fn(() => ({ preferred_currency: 'EUR', preferred_locale: 'en' })),
+            user: vi.fn(() => ({
+              id: 'collector-a',
+              preferred_currency: 'EUR',
+              preferred_locale: 'en',
+            })),
           },
         },
+        {
+          provide: ActivatedRoute,
+          useValue: routeStub,
+        },
+        { provide: OnboardingService, useValue: onboardingStub },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(TransfersPage);
@@ -170,6 +195,22 @@ describe('TransfersPage import state', () => {
     page.closeImport();
     oldPoll.next(importJob('old-job', 'completed'));
     expect(page.activeImport()).toBeNull();
+  });
+
+  it('recognizes onboarding success only for a completed import with applied rows', () => {
+    gettingStarted = true;
+    page.gettingStarted.set(true);
+    const completed = {
+      ...importJob('completed-first-import', 'completed'),
+      summary: { applied: 3 },
+    };
+
+    page.openImport(completed);
+    fixture.detectChanges();
+
+    expect(onboardingStub.complete).toHaveBeenCalledWith('collector-a', 'import');
+    expect(page.firstImportSuccess()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Your collection has started.');
   });
 
   it('renders stable issue and terminal worker codes without raw backend detail', () => {

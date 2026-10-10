@@ -29,6 +29,8 @@ import {
   actualDefaultCollection,
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { AuthService } from '../core/auth.service';
+import { OnboardingService } from '../core/onboarding.service';
 import { OwnerPublicProfile } from '../core/public-profile.service';
 import { ShareLinkCreated, ShareLinkState } from '../core/share-link.service';
 import { colourSwatch } from '../ui/colour-swatch';
@@ -51,6 +53,8 @@ export class CollectionsPage implements OnInit, OnDestroy {
     'deleted',
   ] as const;
   private readonly api = inject(CollectionService);
+  private readonly auth = inject(AuthService);
+  private readonly onboarding = inject(OnboardingService);
   private readonly display = inject(DisplayFormatService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -88,6 +92,9 @@ export class CollectionsPage implements OnInit, OnDestroy {
   protected readonly shareError = signal('');
   protected readonly defaultInvariantViolation = signal(false);
   protected readonly showQuickAdd = signal(false);
+  protected readonly gettingStarted = signal(
+    this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
+  );
   protected readonly quickAddPending = signal(false);
   protected readonly quickAddError = signal('');
   protected readonly showCollectionForm = signal(false);
@@ -547,7 +554,16 @@ export class CollectionsPage implements OnInit, OnDestroy {
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
           this.loadCollections(target.id);
-          void this.router.navigate(['/items', item.id]);
+          const firstRun = this.gettingStarted();
+          const userId = this.auth.user()?.id;
+          if (firstRun && userId) this.onboarding.complete(userId, 'manual');
+          if (firstRun) {
+            void this.router.navigate(['/items', item.id], {
+              queryParams: { firstSuccess: 1 },
+            });
+          } else {
+            void this.router.navigate(['/items', item.id]);
+          }
         },
         error: () => this.quickAddError.set($localize`:@@itemCreateError:Could not save the item.`),
       });

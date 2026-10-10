@@ -56,7 +56,7 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
 
   fixture.disable();
   await page.goto(`${englishOrigin}/community`);
-  await expect(page).toHaveURL(`${englishOrigin}/home`);
+  await expect(page).toHaveURL(/\/home$/u);
   await expect(page.getByRole('link', { name: 'Community', exact: true })).toHaveCount(0);
 });
 

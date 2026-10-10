@@ -87,6 +87,9 @@ export class ItemPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   protected readonly item = signal<EditorItem | null>(null);
+  protected readonly firstSuccess = signal(
+    this.route.snapshot.queryParamMap.get('firstSuccess') === '1',
+  );
   protected readonly catalogueReference = signal<CatalogueItemReference | null>(null);
   protected readonly catalogueProvenance = signal<CatalogueItemProvenance | null>(null);
   protected readonly catalogueProvenanceUnavailable = signal(false);

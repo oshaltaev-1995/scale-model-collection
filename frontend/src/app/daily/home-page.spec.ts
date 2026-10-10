@@ -10,6 +10,8 @@ import {
   PersonalSearchResult,
 } from '../core/collection.service';
 import { HomePage } from './home-page';
+import { AuthService } from '../core/auth.service';
+import { OnboardingService } from '../core/onboarding.service';
 
 const defaultCollection: CollectionSummary = {
   id: 'collection-a',
@@ -99,7 +101,15 @@ describe('HomePage personal search', () => {
     };
     await TestBed.configureTestingModule({
       imports: [HomePage],
-      providers: [provideRouter([]), { provide: CollectionService, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: CollectionService, useValue: api },
+        { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
+        {
+          provide: OnboardingService,
+          useValue: { shouldStartAutomatically: vi.fn(() => false) },
+        },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(HomePage);
     page = fixture.componentInstance as unknown as HomeHarness;

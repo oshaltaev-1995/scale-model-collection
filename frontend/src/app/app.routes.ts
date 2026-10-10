@@ -194,6 +194,12 @@ export const routes: Routes = [
     loadComponent: () => import('./daily/home-page').then((module) => module.HomePage),
   },
   {
+    path: 'getting-started',
+    canActivate: [authenticatedGuard],
+    loadComponent: () =>
+      import('./onboarding/onboarding-page').then((module) => module.OnboardingPage),
+  },
+  {
     path: 'collections',
     loadComponent: () =>
       import('./collections/collections-page').then((module) => module.CollectionsPage),

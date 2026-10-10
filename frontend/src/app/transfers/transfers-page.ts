@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, Subscription, switchMap, takeWhile, timer } from 'rxjs';
 
 import {
@@ -14,6 +15,7 @@ import {
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { OnboardingService } from '../core/onboarding.service';
 import {
   CsvDelimiterMode,
   ExportJob,
@@ -34,7 +36,7 @@ interface ColumnMapping {
 }
 
 @Component({
-  imports: [FormsModule, InfoDisclosure, JsonPipe],
+  imports: [FormsModule, InfoDisclosure, JsonPipe, RouterLink],
   selector: 'app-transfers-page',
   templateUrl: './transfers-page.html',
 })
@@ -42,6 +44,8 @@ export class TransfersPage implements OnInit, OnDestroy {
   private readonly transfers = inject(TransferService);
   private readonly collectionsApi = inject(CollectionService);
   private readonly auth = inject(AuthService);
+  private readonly onboarding = inject(OnboardingService);
+  private readonly route = inject(ActivatedRoute);
   private readonly display = inject(DisplayFormatService);
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly categories = signal<Category[]>([]);
@@ -69,6 +73,10 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
+  protected readonly firstImportSuccess = signal(false);
+  protected readonly gettingStarted = signal(
+    this.route.snapshot.queryParamMap.get('gettingStarted') === '1',
+  );
   protected readonly tab = signal<'import' | 'export'>('import');
   protected readonly currentSheet = computed<ImportSheet | null>(() => {
     const job = this.activeImport();
@@ -273,6 +281,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.busy.set(false);
     this.error.set('');
     this.activeImport.set(job);
+    this.recognizeImportSuccess(job);
     this.reviewed = false;
     this.previewRows.set([]);
     this.prepareMapping(job);
@@ -729,6 +738,7 @@ export class TransfersPage implements OnInit, OnDestroy {
           }
           const previous = this.activeImport();
           this.activeImport.set(job);
+          this.recognizeImportSuccess(job);
           if (!this.processingImport(job.status)) {
             const preservesCurrentMapping =
               previous?.id === job.id &&
@@ -806,6 +816,19 @@ export class TransfersPage implements OnInit, OnDestroy {
     poll.add(() => {
       if (this.exportPolls.get(id) === poll) this.exportPolls.delete(id);
     });
+  }
+
+  private recognizeImportSuccess(job: ImportJob): void {
+    if (
+      !this.gettingStarted() ||
+      job.status !== 'completed' ||
+      Number(job.summary['applied'] ?? 0) < 1
+    ) {
+      return;
+    }
+    const userId = this.auth.user()?.id;
+    if (userId) this.onboarding.complete(userId, 'import');
+    this.firstImportSuccess.set(true);
   }
 
   private mergeExports(incoming: ExportJob[]): void {

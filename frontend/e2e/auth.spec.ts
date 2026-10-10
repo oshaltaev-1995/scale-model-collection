@@ -161,8 +161,8 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   await expect(signIn).toBeEnabled();
   await signIn.click();
   await expect.poll(() => csrfHeader).toBe('browser-csrf');
-  await expect(page).toHaveURL(/\/collections$/);
-  await expect(page.getByRole('heading', { name: 'My Collection' })).toBeVisible();
+  await expect(page).toHaveURL(/\/getting-started\?auto=1$/);
+  await expect(page.getByRole('heading', { name: 'Your collection, understood.' })).toBeVisible();
   const mobileMenu = page.getByRole('button', { name: 'Menu' });
   await expect(mobileMenu).toBeVisible();
   await mobileMenu.click();

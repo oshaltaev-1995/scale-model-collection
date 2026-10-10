@@ -849,6 +849,29 @@
                 </dl>
               </div>
             </section>
+            @if (firstImportSuccess()) {
+              <section
+                class="completion-card first-run-completion"
+                role="status"
+                aria-labelledby="import-first-success-title"
+              >
+                <span aria-hidden="true">✓</span>
+                <div>
+                  <h3 id="import-first-success-title" i18n="@@firstImportSuccessTitle">
+                    Your collection has started.
+                  </h3>
+                  <p i18n="@@firstImportSuccessBody">
+                    Your reviewed items are now in the selected private Collection.
+                  </p>
+                  <a
+                    routerLink="/collections"
+                    [queryParams]="{ collectionId: job.target_collection_id }"
+                    i18n="@@openImportedCollection"
+                    >Open imported collection</a
+                  >
+                </div>
+              </section>
+            }
           }
         }
       </section>

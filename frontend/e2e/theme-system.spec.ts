@@ -63,6 +63,13 @@ async function mockAuthenticated(page: Page): Promise<void> {
 }
 
 async function expectNoSeriousAxeViolations(page: Page): Promise<void> {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
@@ -85,6 +92,9 @@ test('blocking bootstrap applies and persists an explicit theme before Angular s
   await page.goto(`${englishOrigin}/login`, { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect
+    .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
+    .toBe('rgb(12, 33, 29)');
   await expect(page.getByLabel('Appearance', { exact: true })).toHaveValue('dark');
   await expect(page.locator('.site-brand-wordmark').first()).toHaveAttribute(
     'src',
@@ -151,7 +161,11 @@ for (const [locale, origin, appearance] of [
     for (const width of [320, 390, 768, 1440, 1920]) {
       await page.setViewportSize({ width, height: width < 700 ? 844 : 1000 });
       await page.goto(`${origin}/register`);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       await expect(page.getByLabel(appearance, { exact: true })).toHaveValue('dark');
+      await expect
+        .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
+        .toBe('rgb(12, 33, 29)');
       const overflow = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,

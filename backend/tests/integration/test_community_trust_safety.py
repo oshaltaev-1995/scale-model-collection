@@ -1,0 +1,235 @@
+"""COMMUNITY-7 conservative automation and activation-cycle acceptance."""
+
+from collections.abc import AsyncIterator
+from uuid import UUID
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+from pydantic import AnyHttpUrl, SecretStr
+from sqlalchemy import select, text
+from tests.destructive_safety import isolated_database_url
+from tests.integration.test_community_posts import _create_profile
+from tests.integration.test_private_media import MemoryStorage
+
+from scale_model_collection.config import RuntimeEnvironment, Settings
+from scale_model_collection.database import Database
+from scale_model_collection.factory import create_app
+from scale_model_collection.models import CommunityContentReport, User
+
+ORIGIN = "http://testserver"
+pytestmark = pytest.mark.integration
+
+
+@pytest.fixture
+async def trust_context() -> AsyncIterator[
+    tuple[
+        AsyncClient,
+        AsyncClient,
+        AsyncClient,
+        Database,
+        Settings,
+        dict[str, str],
+        dict[str, str],
+        MemoryStorage,
+    ]
+]:
+    database_url = isolated_database_url()
+    settings = Settings(
+        community_network_enabled=True,
+        environment=RuntimeEnvironment.TEST,
+        database_url=SecretStr(database_url),
+        public_app_url=AnyHttpUrl(ORIGIN),
+        argon2_memory_kib=19_456,
+        argon2_time_cost=2,
+        argon2_parallelism=1,
+        auth_rate_limit_count=100,
+    )
+    database = Database(database_url)
+    async with database.engine.begin() as connection:
+        await connection.execute(text("TRUNCATE users RESTART IDENTITY CASCADE"))
+        await connection.execute(text("TRUNCATE catalogue_manufacturers RESTART IDENTITY CASCADE"))
+    storage = MemoryStorage()
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with (
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as owner,
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as visitor,
+        AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as anonymous,
+    ):
+        owner_headers = await _create_profile(
+            owner,
+            database,
+            settings,
+            email="trust-owner@example.com",
+            handle="trust-owner",
+        )
+        visitor_headers = await _create_profile(
+            visitor,
+            database,
+            settings,
+            email="trust-visitor@example.com",
+            handle="trust-visitor",
+        )
+        yield owner, visitor, anonymous, database, settings, owner_headers, visitor_headers, storage
+    await database.dispose()
+
+
+async def _create_post(
+    client: AsyncClient,
+    headers: dict[str, str],
+    body: str,
+) -> dict[str, object]:
+    response = await client.post(
+        "/api/v1/community/posts",
+        headers=headers,
+        json={"body": body, "audience": "public", "links": []},
+    )
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+async def _make_moderator(database: Database, email: str) -> None:
+    async with database.sessions.begin() as session:
+        moderator = await session.scalar(select(User).where(User.email == email))
+        assert moderator is not None
+        moderator.is_community_moderator = True
+
+
+async def test_obvious_spam_rejects_neutrally_and_duplicate_comments_remain_scoped(
+    trust_context,
+) -> None:
+    owner, visitor, _anonymous, _database, _settings, owner_headers, visitor_headers, _storage = (
+        trust_context
+    )
+    first = await _create_post(owner, owner_headers, "A distinctive collector observation.")
+    duplicate = await owner.post(
+        "/api/v1/community/posts",
+        headers=owner_headers,
+        json={
+            "body": "A distinctive collector observation.",
+            "audience": "public",
+            "links": [],
+        },
+    )
+    assert duplicate.status_code == 422
+    assert duplicate.json()["detail"]["code"] == "COMMUNITY_CONTENT_REJECTED"
+
+    unsafe = await owner.post(
+        "/api/v1/community/posts",
+        headers=owner_headers,
+        json={"body": "javascript:alert(1)", "audience": "public", "links": []},
+    )
+    assert unsafe.status_code == 422
+    assert unsafe.json()["detail"]["code"] == "COMMUNITY_CONTENT_REJECTED"
+
+    comment = {
+        "body": "A thoughtful note on this model.",
+        "parent_comment_id": None,
+    }
+    assert (
+        await visitor.post(
+            f"/api/v1/community/posts/{first['id']}/comments",
+            headers=visitor_headers,
+            json=comment,
+        )
+    ).status_code == 201
+    duplicate_comment = await visitor.post(
+        f"/api/v1/community/posts/{first['id']}/comments",
+        headers=visitor_headers,
+        json=comment,
+    )
+    assert duplicate_comment.status_code == 409
+    assert duplicate_comment.json()["detail"]["code"] == "COMMUNITY_COMMENT_DUPLICATE"
+
+    second = await _create_post(owner, owner_headers, "A second, unrelated collector subject.")
+    cross_post_comment = await visitor.post(
+        f"/api/v1/community/posts/{second['id']}/comments",
+        headers=visitor_headers,
+        json=comment,
+    )
+    assert cross_post_comment.status_code == 201, cross_post_comment.text
+
+
+async def test_review_signal_is_distinct_visible_and_requires_human_action(
+    trust_context,
+) -> None:
+    owner, visitor, _anonymous, database, _settings, owner_headers, visitor_headers, _storage = (
+        trust_context
+    )
+    post = await _create_post(
+        owner,
+        owner_headers,
+        "Four references https://a.test/1 https://b.test/2 https://c.test/3 https://d.test/4",
+    )
+    await _make_moderator(database, "trust-visitor@example.com")
+
+    queue = await visitor.get(
+        "/api/v1/moderation/community-reports?status=open",
+        headers=visitor_headers,
+    )
+    assert queue.status_code == 200, queue.text
+    report = queue.json()["reports"][0]
+    assert report["source"] == "automated"
+    assert report["automated_rule"] == "link_flood"
+    assert report["reporter_present"] is False
+    assert report["current_target"]["state"] == "available"
+    assert "reporter_user_id" not in report
+    assert (await visitor.get(f"/api/v1/community/posts/{post['id']}")).status_code == 200
+
+    resolved = await visitor.post(
+        f"/api/v1/moderation/community-reports/{report['id']}/resolve",
+        headers=visitor_headers,
+        json={"outcome": "no_action", "note": "Benign collector references."},
+    )
+    assert resolved.status_code == 200, resolved.text
+    assert resolved.json()["outcome"] == "no_action"
+    assert (await visitor.get(f"/api/v1/community/posts/{post['id']}")).status_code == 200
+
+
+async def test_delete_recreate_loop_routes_to_review_without_blocking_deletion(
+    trust_context,
+) -> None:
+    owner, _visitor, _anonymous, database, _settings, owner_headers, _visitor_headers, _storage = (
+        trust_context
+    )
+    for index in range(5):
+        post = await _create_post(owner, owner_headers, f"Temporary collector post number {index}.")
+        deleted = await owner.delete(f"/api/v1/community/posts/{post['id']}", headers=owner_headers)
+        assert deleted.status_code == 204
+
+    reviewed = await _create_post(owner, owner_headers, "A new post after several clean deletions.")
+    async with database.sessions() as session:
+        report = await session.scalar(
+            select(CommunityContentReport).where(
+                CommunityContentReport.post_id == UUID(str(reviewed["id"])),
+                CommunityContentReport.source == "automated",
+            )
+        )
+        assert report is not None
+        assert report.automated_rule == "delete_recreate_loop"
+    assert (await owner.get(f"/api/v1/community/posts/{reviewed['id']}")).status_code == 200
+
+
+async def test_feature_off_on_cycle_preserves_existing_community_data(
+    trust_context,
+) -> None:
+    owner, _visitor, _anonymous, database, settings, owner_headers, _visitor_headers, storage = (
+        trust_context
+    )
+    post = await _create_post(
+        owner, owner_headers, "Persistent content across an activation cycle."
+    )
+
+    disabled_app = create_app(
+        settings=settings.model_copy(update={"community_network_enabled": False}),
+        database=database,
+        storage=storage,
+    )
+    async with AsyncClient(transport=ASGITransport(app=disabled_app), base_url=ORIGIN) as client:
+        disabled = await client.get(f"/api/v1/community/posts/{post['id']}")
+        assert disabled.status_code == 404
+
+    enabled_app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=enabled_app), base_url=ORIGIN) as client:
+        restored = await client.get(f"/api/v1/community/posts/{post['id']}")
+        assert restored.status_code == 200
+        assert restored.json()["body"] == "Persistent content across an activation cycle."

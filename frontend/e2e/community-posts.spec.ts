@@ -50,7 +50,7 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
     await expect(page.getByRole('heading', { level: 1, name: 'Сообщество' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Опубликовать' })).toBeVisible();
     await expect(page.getByLabel('Параметры рекомендаций')).toBeVisible();
-    await expectNoOverflow(page);
+    await expectNoOverflow(page, width);
   }
   await expectNoSeriousAxeViolations(page);
 
@@ -89,7 +89,7 @@ test('Community detail supports calm reactions, saves, discussion, reporting, mo
   expect(fixture.saveMutations()).toBe(1);
   expect(fixture.createdComments()).toEqual(['A thoughtful public reply.']);
   expect(fixture.reports()).toBe(1);
-  await expectNoOverflow(page);
+  await expectNoOverflow(page, 390);
   await expectNoSeriousAxeViolations(page);
 });
 
@@ -134,7 +134,7 @@ test('For You records rendered impressions and keeps reversible feedback separat
 
   expect(fixture.feedbackKinds()).toEqual(['not_interested', 'hide', 'suppress']);
   expect(fixture.feedbackClears()).toBe(3);
-  await expectNoOverflow(page);
+  await expectNoOverflow(page, 390);
   await expectNoSeriousAxeViolations(page);
 });
 
@@ -371,10 +371,26 @@ async function mockCommunity(
   };
 }
 
-async function expectNoOverflow(page: Page): Promise<void> {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
-    true,
-  );
+async function expectNoOverflow(page: Page, expectedWidth: number): Promise<void> {
+  const overflow = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    offenders: [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1;
+      })
+      .slice(0, 8)
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return `${element.tagName.toLowerCase()}.${element.className}[${rect.left},${rect.right};${rect.width}]`;
+      }),
+  }));
+  expect(overflow, `viewport ${expectedWidth}px`).toEqual({
+    clientWidth: expectedWidth,
+    scrollWidth: expectedWidth,
+    offenders: [],
+  });
 }
 
 async function expectNoSeriousAxeViolations(page: Page): Promise<void> {

@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
@@ -185,5 +185,15 @@ describe('CommunityService', () => {
       details: 'Private data',
     });
     report.flush({ report_id: 'report-a', created: true });
+  });
+
+  it('maps an obvious-spam rejection to a neutral collector-facing message', () => {
+    const message = service.errorMessage(
+      new HttpErrorResponse({
+        status: 422,
+        error: { detail: { code: 'COMMUNITY_CONTENT_REJECTED' } },
+      }),
+    );
+    expect(message).toBe('This content could not be published. Review it and try again.');
   });
 });

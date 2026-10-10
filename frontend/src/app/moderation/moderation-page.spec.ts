@@ -282,6 +282,28 @@ describe('ModerationPage', () => {
       'Bounded decision',
     );
   });
+
+  it('distinguishes automated review signals from collector reports', async () => {
+    const automated = makeCommunityReport({
+      source: 'automated',
+      automated_rule: 'link_flood',
+      reporter_present: false,
+      details: null,
+    });
+    const { fixture } = await render(makeReport(), {
+      listCommunity: vi.fn(() => of({ reports: [automated], next_cursor: null, total: 1 })),
+      communityDetail: vi.fn(() => of(automated)),
+    });
+    const communityTab = [...fixture.nativeElement.querySelectorAll('.target-tabs button')].at(
+      2,
+    ) as HTMLButtonElement;
+    communityTab.click();
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Automated review');
+    expect(text).toContain('Unusually many links');
+    expect(text).not.toContain('link_flood');
+  });
 });
 
 async function render(
@@ -336,9 +358,13 @@ async function render(
   return { fixture, service };
 }
 
-function makeCommunityReport(): CommunityContentReport {
+function makeCommunityReport(
+  overrides: Partial<CommunityContentReport> = {},
+): CommunityContentReport {
   return {
     id: 'community-report-1',
+    source: 'user_report',
+    automated_rule: null,
     target_kind: 'post',
     reason: 'harassment_or_abuse',
     details: 'Bounded reporter context',
@@ -357,6 +383,7 @@ function makeCommunityReport(): CommunityContentReport {
     outcome: null,
     moderator_note: null,
     resolved_at: null,
+    ...overrides,
   };
 }
 

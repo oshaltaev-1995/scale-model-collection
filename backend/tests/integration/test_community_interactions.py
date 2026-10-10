@@ -24,6 +24,7 @@ from scale_model_collection.models import (
     AuthorRecommendationPreferenceKind,
     CommunityAbuseEvent,
     CommunityAbuseEventType,
+    CommunityContentReport,
     ExportJob,
     InterestTerm,
     PostImpression,
@@ -342,6 +343,16 @@ async def test_community_account_export_and_erasure_are_current_safe(
         json={"body": "Exported Community comment.", "parent_comment_id": None},
     )
     assert comment.status_code == 201, comment.text
+    automated_comment = await visitor.post(
+        f"/api/v1/community/posts/{post_id}/comments",
+        headers=visitor_headers,
+        json={
+            "body": "Collector references https://one.test/model https://two.test/model",
+            "parent_comment_id": None,
+        },
+    )
+    assert automated_comment.status_code == 201, automated_comment.text
+    automated_comment_id = UUID(automated_comment.json()["id"])
     report = await visitor.post(
         f"/api/v1/community/posts/{post_id}/reports",
         headers=visitor_headers,
@@ -355,6 +366,16 @@ async def test_community_account_export_and_erasure_are_current_safe(
         )
         assert visitor_user is not None
         visitor_user_id = visitor_user.id
+        automated_report = await session.scalar(
+            select(CommunityContentReport).where(
+                CommunityContentReport.comment_id == automated_comment_id,
+                CommunityContentReport.source == "automated",
+            )
+        )
+        assert automated_report is not None
+        assert automated_report.reporter_user_id is None
+        assert automated_report.automated_rule == "link_flood"
+        automated_report_id = automated_report.id
         term = await session.scalar(
             select(InterestTerm).where(
                 InterestTerm.namespace == "scale-model",
@@ -433,10 +454,14 @@ async def test_community_account_export_and_erasure_are_current_safe(
         payload = json.loads(archive.read("account-data.json"))
     community = payload["community"]
     assert community["posts"] == []
-    assert community["comments"][0]["body"] == "Exported Community comment."
+    assert {row["body"] for row in community["comments"]} == {
+        "Exported Community comment.",
+        "Collector references https://one.test/model https://two.test/model",
+    }
     assert community["reactions"][0]["post_id"] == post_id
     assert community["saved_posts"][0]["post_id"] == post_id
     assert community["submitted_reports"][0]["reason"] == "spam"
+    assert len(community["submitted_reports"]) == 1
     assert community["recommendation_preferences"]["posts"][0]["kind"] == "not_interested"
     assert community["recommendation_preferences"]["authors"][0] == {
         "handle": "interaction-owner",
@@ -459,18 +484,31 @@ async def test_community_account_export_and_erasure_are_current_safe(
         operator_label="community-2-test",
         reason="Community erasure integration test",
     )
-    assert erased.comments_anonymized == 1
+    assert erased.comments_anonymized == 2
     comments = await owner.get(f"/api/v1/community/posts/{post_id}/comments", headers=owner_headers)
     assert comments.status_code == 200, comments.text
-    assert comments.json()["items"][0]["author"] == {
-        "state": "erased",
-        "handle": None,
-        "display_name": None,
-    }
+    assert all(
+        row["author"]
+        == {
+            "state": "erased",
+            "handle": None,
+            "display_name": None,
+        }
+        for row in comments.json()["items"]
+    )
     refreshed = await owner.get(f"/api/v1/community/posts/{post_id}", headers=owner_headers)
     assert refreshed.status_code == 200
     assert refreshed.json()["reaction_count"] == 0
     async with database.sessions() as session:
+        retained_automated_report = await session.get(CommunityContentReport, automated_report_id)
+        assert retained_automated_report is not None
+        assert retained_automated_report.reporter_user_id is None
+        assert retained_automated_report.reported_author_public_profile_id is None
+        assert retained_automated_report.source == "automated"
+        assert retained_automated_report.automated_rule == "link_flood"
+        assert retained_automated_report.evidence_body == (
+            "Collector references https://one.test/model https://two.test/model"
+        )
         assert (
             await session.scalar(
                 select(UserInterestSignal).where(UserInterestSignal.user_id == visitor_user_id)

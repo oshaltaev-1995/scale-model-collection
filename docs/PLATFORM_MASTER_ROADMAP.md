@@ -2137,6 +2137,7 @@ Community Network
         ↓
 
 First-run onboarding / import UX
+        ✅
         ↓
 
 Remaining production / security gates

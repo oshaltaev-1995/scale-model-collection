@@ -35,7 +35,7 @@ export class CommunityPage implements OnInit {
   protected readonly savedCursor = signal<string | null>(null);
   protected readonly interactionPending = signal<string | null>(null);
   protected readonly nextCursor = signal<string | null>(null);
-  protected readonly activeFeed = signal<CommunityFeedSource>('latest');
+  protected readonly activeFeed = signal<CommunityFeedSource>('for_you');
   protected readonly profileMissing = signal(false);
   protected readonly loading = signal(true);
   protected readonly loadingMore = signal(false);

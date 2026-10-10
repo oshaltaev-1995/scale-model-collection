@@ -10480,7 +10480,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">303</context>
+          <context context-type="linenumber">304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportReceived" datatype="html">
@@ -10712,25 +10712,32 @@
           <context context-type="linenumber">181,182</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="communityForYouTab" datatype="html">
+        <source> For You </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">192,194</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="communityLatestTab" datatype="html">
         <source> Latest </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">192,194</context>
+          <context context-type="linenumber">202,204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityFollowingTab" datatype="html">
         <source> Following </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">202,204</context>
+          <context context-type="linenumber">212,214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoading" datatype="html">
         <source>Loading posts…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">207,208</context>
+          <context context-type="linenumber">217,218</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
@@ -10741,35 +10748,42 @@
         <source>Your Following timeline is quiet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">213,214</context>
+          <context context-type="linenumber">223,224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityFollowingEmptyBody" datatype="html">
         <source> Follow collectors to see their public and followers-only posts here. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">215,217</context>
+          <context context-type="linenumber">225,227</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityExploreLatest" datatype="html">
         <source> Explore Latest </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">223,225</context>
+          <context context-type="linenumber">233,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityForYouEmpty" datatype="html">
+        <source> No recommendations are available yet. Recent community posts will appear here as they are shared. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">238,240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLatestEmpty" datatype="html">
         <source>No public posts yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">227,230</context>
+          <context context-type="linenumber">242,245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">249,251</context>
+          <context context-type="linenumber">264,266</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
@@ -10780,11 +10794,11 @@
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">251,253</context>
+          <context context-type="linenumber">266,268</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">298,300</context>
+          <context context-type="linenumber">313,315</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
@@ -10795,35 +10809,35 @@
         <source>Private to you</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">260,261</context>
+          <context context-type="linenumber">275,276</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedHeading" datatype="html">
         <source>Saved posts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">261,263</context>
+          <context context-type="linenumber">276,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedEmpty" datatype="html">
         <source>Posts you save will appear here.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">264,266</context>
+          <context context-type="linenumber">279,281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedUnavailable" datatype="html">
         <source>Saved post unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">277,279</context>
+          <context context-type="linenumber">292,294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRemoveSaved" datatype="html">
         <source> Remove from saved </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">284,285</context>
+          <context context-type="linenumber">299,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPublishedMediaWarning" datatype="html">
@@ -11223,98 +11237,98 @@
         <source>Create and activate your public profile before sharing with the community.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">291</context>
+          <context context-type="linenumber">292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostPostingRestricted" datatype="html">
         <source>Community posting is temporarily unavailable for this account.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">292</context>
+          <context context-type="linenumber">293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostRateLimited" datatype="html">
         <source>You are sharing too quickly. Wait a moment and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">293</context>
+          <context context-type="linenumber">294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLinkUnavailable" datatype="html">
         <source>The linked collectible is no longer available to publish.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">294</context>
+          <context context-type="linenumber">295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostStale" datatype="html">
         <source>This post changed in another session. Reload it and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">295</context>
+          <context context-type="linenumber">296</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityCommentStale" datatype="html">
         <source>This comment changed in another session. Reload and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">296</context>
+          <context context-type="linenumber">297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityCommentDuplicate" datatype="html">
         <source>That comment was already added.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">297</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReplyInvalid" datatype="html">
         <source>Replies can be added one level deep.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">298</context>
+          <context context-type="linenumber">299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportForbidden" datatype="html">
         <source>You cannot report your own content.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">299</context>
+          <context context-type="linenumber">300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportUnavailable" datatype="html">
         <source>This content is no longer available to report.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">300</context>
+          <context context-type="linenumber">301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageLimit" datatype="html">
         <source>You can attach up to four images to a post.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">301</context>
+          <context context-type="linenumber">302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageTooLarge" datatype="html">
         <source>One of the selected images is too large.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">302</context>
+          <context context-type="linenumber">303</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityInvalid" datatype="html">
         <source>Check the post and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">304</context>
+          <context context-type="linenumber">305</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityUnavailable" datatype="html">
         <source>Community could not be loaded. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">305</context>
+          <context context-type="linenumber">306</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reportInvalid" datatype="html">

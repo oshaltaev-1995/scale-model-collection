@@ -184,6 +184,16 @@
           <button
             type="button"
             role="tab"
+            [attr.aria-selected]="activeFeed() === 'for_you'"
+            [class.active]="activeFeed() === 'for_you'"
+            (click)="selectFeed('for_you')"
+            i18n="@@communityForYouTab"
+          >
+            For You
+          </button>
+          <button
+            type="button"
+            role="tab"
             [attr.aria-selected]="activeFeed() === 'latest'"
             [class.active]="activeFeed() === 'latest'"
             (click)="selectFeed('latest')"
@@ -223,6 +233,11 @@
               Explore Latest
             </button>
           </div>
+        } @else if (activeFeed() === 'for_you') {
+          <p class="quiet-state" i18n="@@communityForYouEmpty">
+            No recommendations are available yet. Recent community posts will appear here as they
+            are shared.
+          </p>
         } @else {
           <p class="quiet-state" i18n="@@communityLatestEmpty">No public posts yet.</p>
         }

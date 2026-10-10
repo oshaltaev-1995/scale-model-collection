@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
 import { CollectionService } from '../core/collection.service';
-import { CommunityPost, CommunityService } from '../core/community.service';
+import { CommunityFeedPage, CommunityPost, CommunityService } from '../core/community.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { CommunityPage } from './community-page';
 
@@ -30,7 +30,7 @@ describe('CommunityPage', () => {
   let fixture: ComponentFixture<CommunityPage>;
   const create = vi.fn(() => of(post));
   const listFeed = vi.fn(() =>
-    of({ source: 'latest' as 'latest' | 'following', items: [post], next_cursor: null }),
+    of<CommunityFeedPage>({ source: 'for_you', items: [post], next_cursor: null }),
   );
 
   beforeEach(async () => {
@@ -64,10 +64,10 @@ describe('CommunityPage', () => {
     fixture.detectChanges();
   });
 
-  it('loads Latest and publishes required plain text with audience', async () => {
+  it('loads For You by default and publishes required plain text with audience', async () => {
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(listFeed).toHaveBeenCalledWith('latest', null);
+    expect(listFeed).toHaveBeenCalledWith('for_you', null);
     expect(fixture.nativeElement.textContent).toContain('A first community note.');
 
     const textarea: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
@@ -103,7 +103,7 @@ describe('CommunityPage', () => {
 
   it('switches to Following and explains its empty state', async () => {
     listFeed.mockReturnValueOnce(
-      of({ source: 'following' as const, items: [], next_cursor: null }),
+      of<CommunityFeedPage>({ source: 'following', items: [], next_cursor: null }),
     );
     const following = [...fixture.nativeElement.querySelectorAll('[role="tab"]')].find(
       (button: Element) => button.textContent?.includes('Following'),
@@ -114,5 +114,30 @@ describe('CommunityPage', () => {
     expect(listFeed).toHaveBeenLastCalledWith('following', null);
     expect(fixture.nativeElement.textContent).toContain('Follow collectors');
     expect(fixture.nativeElement.textContent).toContain('Explore Latest');
+  });
+
+  it('keeps the For You empty and request-failure states calm and score-free', async () => {
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({ source: 'latest', items: [], next_cursor: null }),
+    );
+    const tabs = [...fixture.nativeElement.querySelectorAll('[role="tab"]')] as HTMLButtonElement[];
+    tabs.find((button) => button.textContent?.includes('Latest'))?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    listFeed.mockReturnValueOnce(
+      of<CommunityFeedPage>({ source: 'for_you', items: [], next_cursor: null }),
+    );
+    tabs.find((button) => button.textContent?.includes('For You'))?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('No recommendations are available yet');
+    expect(fixture.nativeElement.textContent).not.toMatch(/score|match percentage|affinity/i);
+
+    listFeed.mockReturnValueOnce(throwError(() => new Error('network')));
+    tabs.find((button) => button.textContent?.includes('Latest'))?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Community unavailable');
   });
 });

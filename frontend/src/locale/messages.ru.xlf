@@ -2251,12 +2251,14 @@
       <trans-unit id="communityFeedEyebrow" datatype="html"><source>Collector publication</source><target state="final">Коллекционное издание</target></trans-unit>
       <trans-unit id="communityFeedHeading" datatype="html"><source>Community posts</source><target state="final">Публикации сообщества</target></trans-unit>
       <trans-unit id="communityFeedTabsLabel" datatype="html"><source>Community feed</source><target state="final">Лента сообщества</target></trans-unit>
+      <trans-unit id="communityForYouTab" datatype="html"><source>For You</source><target state="final">Для вас</target></trans-unit>
       <trans-unit id="communityLatestTab" datatype="html"><source>Latest</source><target state="final">Новое</target></trans-unit>
       <trans-unit id="communityFollowingTab" datatype="html"><source>Following</source><target state="final">Подписки</target></trans-unit>
       <trans-unit id="communityFollowingEmptyHeading" datatype="html"><source>Your Following timeline is quiet</source><target state="final">В ленте подписок пока тихо</target></trans-unit>
       <trans-unit id="communityFollowingEmptyBody" datatype="html"><source>Follow collectors to see their public and followers-only posts here.</source><target state="final">Подпишитесь на коллекционеров, чтобы видеть здесь их общедоступные публикации и публикации для подписчиков.</target></trans-unit>
       <trans-unit id="communityExploreLatest" datatype="html"><source>Explore Latest</source><target state="final">Посмотреть новое</target></trans-unit>
       <trans-unit id="communityLatestEmpty" datatype="html"><source>No public posts yet.</source><target state="final">Общедоступных публикаций пока нет.</target></trans-unit>
+      <trans-unit id="communityForYouEmpty" datatype="html"><source>No recommendations are available yet. Recent community posts will appear here as they are shared.</source><target state="final">Пока нет подходящих публикаций. Здесь появятся новые записи сообщества.</target></trans-unit>
       <trans-unit id="communityAppreciationCount" datatype="html"><source>Appreciations</source><target state="final">Отметки «Нравится»</target></trans-unit>
       <trans-unit id="publicProfilePostsEyebrow" datatype="html"><source>Collector publication</source><target state="final">Коллекционное издание</target></trans-unit>
       <trans-unit id="publicProfilePostsHeading" datatype="html"><source>Posts</source><target state="final">Публикации</target></trans-unit>

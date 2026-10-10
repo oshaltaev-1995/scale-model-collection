@@ -19,6 +19,7 @@ test('Community composer publishes a plain-text Post and opens its safe structur
   await expect(page.getByRole('heading', { level: 1, name: 'Community' })).toBeVisible();
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Neutral catalogue model' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'For You' })).toHaveAttribute('aria-selected', 'true');
 
   await page.getByRole('tab', { name: 'Following' }).click();
   await expect(page.getByText('Follow collectors to see their public')).toBeVisible();
@@ -205,6 +206,9 @@ async function mockCommunity(
     if (path === '/api/v1/collections') return route.fulfill(json([]));
     if (path === '/api/v1/community/feed/latest') {
       return route.fulfill(json({ source: 'latest', items: [post], next_cursor: null }));
+    }
+    if (path === '/api/v1/community/feed/for-you') {
+      return route.fulfill(json({ source: 'for_you', items: [post], next_cursor: null }));
     }
     if (path === '/api/v1/community/feed/following') {
       return route.fulfill(json({ source: 'following', items: [], next_cursor: null }));

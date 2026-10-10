@@ -63,6 +63,15 @@ describe('CommunityService', () => {
     );
     expect(request.request.method).toBe('GET');
     request.flush({ source: 'following', items: [], next_cursor: null });
+
+    service.listFeed('for_you').subscribe();
+    const personalized = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/community/feed/for-you' &&
+        candidate.params.get('limit') === '12',
+    );
+    expect(personalized.request.method).toBe('GET');
+    personalized.flush({ source: 'for_you', items: [], next_cursor: null });
   });
 
   it('keeps Post media behind the mediated upload-intent/finalize workflow', () => {

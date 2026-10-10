@@ -72,7 +72,7 @@ app-transfers-page {
 
   .panel,
   .wizard {
-    box-shadow: 0 8px 24px rgb(36 35 33 / 5%);
+    box-shadow: var(--smc-shadow-subtle);
   }
 
   .start-panel {
@@ -129,15 +129,15 @@ app-transfers-page {
   }
 
   .alert {
-    background: #fff3d8;
+    background: var(--smc-warning-surface);
     border-radius: 0.55rem;
     padding: 0.8rem;
   }
 
   .alert.error,
   .error-text {
-    background: #ffe8e8;
-    color: #8d2731;
+    background: var(--smc-danger-surface);
+    color: var(--smc-danger);
   }
 
   .import-list-error {
@@ -149,7 +149,7 @@ app-transfers-page {
 
   .job-card {
     align-items: center;
-    background: white;
+    background: var(--smc-surface-raised);
     border: 1px solid var(--smc-border);
     border-radius: 0.65rem;
     display: flex;
@@ -171,7 +171,7 @@ app-transfers-page {
   .formula {
     background: var(--smc-surface-subtle);
     border-radius: 999px;
-    color: #24456f;
+    color: var(--smc-info);
     display: inline-block;
     font-size: 0.74rem;
     font-weight: 800;
@@ -181,7 +181,7 @@ app-transfers-page {
 
   .status.failed,
   .blocking {
-    color: #a02935;
+    color: var(--smc-danger);
   }
 
   .wizard {
@@ -245,7 +245,7 @@ app-transfers-page {
   }
 
   .mapping-row.unresolved {
-    border-inline-start: 0.25rem solid #a02935;
+    border-inline-start: 0.25rem solid var(--smc-danger);
     padding-inline-start: 0.75rem;
   }
 
@@ -267,7 +267,7 @@ app-transfers-page {
   }
 
   .preview-row.blocked {
-    border-color: #e8aeb4;
+    border-color: var(--smc-danger-border);
   }
 
   .preview-row header {
@@ -331,14 +331,14 @@ app-transfers-page {
   }
 
   .completion-card {
-    background: #e5f4e9;
+    background: var(--smc-success-surface);
     border-radius: 0.75rem;
     justify-content: flex-start;
     padding: 1rem;
   }
 
   .completion-card > span {
-    color: #1d7044;
+    color: var(--smc-success);
     font-size: 2rem;
   }
 
@@ -487,9 +487,9 @@ app-transfers-page {
   }
 
   .tabs button[aria-current='true'] {
-    background: var(--ov-forest-900);
-    border-color: var(--ov-forest-900);
-    color: var(--ov-white);
+    background: var(--smc-primary);
+    border-color: var(--smc-primary);
+    color: var(--smc-text-inverse);
   }
 
   .panel,
@@ -511,18 +511,18 @@ app-transfers-page {
 
   .job-card:hover {
     border-color: var(--smc-border-strong);
-    box-shadow: 0 0.35rem 1rem rgb(20 45 38 / 6%);
+    box-shadow: var(--smc-shadow-subtle);
   }
 
   .stepper li {
     border: 1px solid var(--smc-border);
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
   }
 
   .stepper li[data-state='current'] {
     background: var(--ov-info-surface);
     border-color: color-mix(in srgb, var(--ov-info) 42%, var(--smc-border));
-    color: var(--ov-forest-900);
+    color: var(--brand-link);
     font-weight: var(--ov-weight-semibold);
   }
 
@@ -531,7 +531,7 @@ app-transfers-page {
   }
 
   .summary-grid dt {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
   }
 
   .status {

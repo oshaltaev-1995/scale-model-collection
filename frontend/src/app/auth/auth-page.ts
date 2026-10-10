@@ -5,6 +5,7 @@ import { finalize } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import { LocaleService } from '../core/locale.service';
+import { ThemeService } from '../core/theme.service';
 
 type AuthMode = 'login' | 'register' | 'verify' | 'forgot' | 'reset';
 
@@ -19,6 +20,7 @@ export class AuthPage {
   private readonly locale = inject(LocaleService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  protected readonly theme = inject(ThemeService);
   protected readonly mode = this.route.snapshot.data['mode'] as AuthMode;
   protected readonly busy = signal(false);
   protected readonly error = signal('');

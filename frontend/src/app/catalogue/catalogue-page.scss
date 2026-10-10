@@ -149,7 +149,7 @@ button:disabled {
 }
 
 .image-kind {
-  background: rgb(255 255 255 / 88%);
+  background: var(--media-label-background);
   border-radius: 999px;
   bottom: 0.55rem;
   color: var(--smc-green-900);

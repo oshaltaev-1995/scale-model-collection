@@ -1,0 +1,28 @@
+import { TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
+
+import { ThemeService } from '../core/theme.service';
+import { ThemeSelector } from './theme-selector';
+
+describe('ThemeSelector', () => {
+  it('exposes all three preferences and delegates an explicit choice', () => {
+    const setPreference = vi.fn();
+    const fixture = TestBed.configureTestingModule({
+      imports: [ThemeSelector],
+      providers: [
+        {
+          provide: ThemeService,
+          useValue: { preference: () => 'system', setPreference },
+        },
+      ],
+    }).createComponent(ThemeSelector);
+    fixture.detectChanges();
+
+    const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+    expect([...select.options].map((option) => option.value)).toEqual(['system', 'light', 'dark']);
+
+    select.value = 'dark';
+    select.dispatchEvent(new Event('change'));
+    expect(setPreference).toHaveBeenCalledWith('dark');
+  });
+});

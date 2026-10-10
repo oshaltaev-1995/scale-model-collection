@@ -83,7 +83,7 @@ label {
   width: 100%;
   max-height: 28rem;
   border-radius: 0.55rem;
-  background: #eef0ed;
+  background: var(--smc-surface-subtle);
   object-fit: contain;
 }
 
@@ -116,7 +116,7 @@ select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.65rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   font: inherit;
 }
@@ -138,8 +138,8 @@ button {
 }
 
 .danger {
-  border-color: #8a2d24;
-  color: #8a2d24;
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 .duplicate,
@@ -151,19 +151,19 @@ button {
 
 .duplicate,
 .merged {
-  background: #fff7df;
+  background: var(--smc-warning-surface);
 }
 
 .prototype-notice {
   margin: 0;
-  color: #6f4d16;
+  color: var(--smc-warning);
 }
 
 .illustration-evidence {
   padding: 0.75rem;
-  border: 1px solid #d4c39e;
+  border: 1px solid var(--smc-warning-border);
   border-radius: 0.45rem;
-  background: #fffaf0;
+  background: var(--smc-warning-surface);
 }
 
 .candidate-summary {
@@ -177,7 +177,7 @@ button {
   min-width: 8rem;
   padding: 0.65rem;
   border-radius: 0.45rem;
-  background: #f4f6f2;
+  background: var(--smc-surface-subtle);
 }
 
 .candidate-summary strong {
@@ -187,7 +187,7 @@ button {
 .qa-warnings {
   padding: 0.75rem;
   border-radius: 0.45rem;
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .qa-warnings ul,
@@ -209,11 +209,11 @@ button {
 }
 
 .message.error {
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .message.success {
-  background: #edf7ee;
+  background: var(--smc-success-surface);
 }
 
 @media (max-width: 48rem) {

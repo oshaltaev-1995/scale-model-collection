@@ -109,8 +109,8 @@ time,
 .image-labels span {
   padding: 0.3rem 0.45rem;
   border-radius: 0.3rem;
-  background: rgb(255 255 255 / 92%);
-  color: #2a2119;
+  background: var(--media-label-background);
+  color: var(--media-label-text);
   font-size: 0.68rem;
   font-weight: 750;
 }

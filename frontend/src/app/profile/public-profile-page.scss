@@ -115,7 +115,7 @@
 }
 
 .exchange-image .media-kind {
-  background: rgb(255 255 255 / 92%);
+  background: var(--media-label-background);
   bottom: 0.35rem;
   left: 0.35rem;
   padding: 0.25rem 0.35rem;
@@ -243,8 +243,8 @@
   inset: auto 0.6rem 0.6rem;
   padding: 0.3rem 0.45rem;
   border-radius: 0.3rem;
-  background: rgb(255 255 255 / 92%);
-  color: #2a2119;
+  background: var(--media-label-background);
+  color: var(--media-label-text);
 }
 
 .card-action {
@@ -256,7 +256,7 @@
 .exchange-propose-action {
   justify-self: start;
   margin-top: 0.35rem;
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 
 .empty-card {
@@ -319,7 +319,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgb(7 42 34 / 54%);
+  background: var(--smc-surface-overlay);
 }
 
 .message-dialog {

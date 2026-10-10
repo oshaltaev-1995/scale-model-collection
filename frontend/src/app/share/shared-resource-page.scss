@@ -140,8 +140,8 @@ h1 {
 .image-labels span {
   padding: 0.35rem 0.55rem;
   border-radius: 0.35rem;
-  background: rgb(255 255 255 / 92%);
-  color: #2a2119;
+  background: var(--media-label-background);
+  color: var(--media-label-text);
   font-size: 0.72rem;
   font-weight: 750;
 }

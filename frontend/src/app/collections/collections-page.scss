@@ -404,7 +404,7 @@ app-collections-page {
     width: fit-content;
   }
   .empty {
-    background: rgba(255, 255, 255, 0.75);
+    background: color-mix(in srgb, var(--smc-surface-raised) 75%, transparent);
     border: 1px dashed var(--smc-border);
     border-radius: 1rem;
     padding: 3rem 1rem;
@@ -440,12 +440,12 @@ app-collections-page {
     padding-top: 1rem;
   }
   .danger-zone {
-    border-top: 1px solid #e3c4c0;
+    border-top: 1px solid var(--smc-danger-border);
     max-width: 42rem;
     padding-top: 1rem;
   }
   .danger-zone h2 {
-    color: #7f2f29;
+    color: var(--smc-danger);
     font-size: 1rem;
     margin-bottom: 0.3rem;
   }
@@ -456,7 +456,7 @@ app-collections-page {
     min-width: 0;
   }
   .colour-swatch {
-    border: 1px solid rgba(26, 37, 52, 0.24);
+    border: 1px solid var(--smc-border-strong);
     border-radius: 50%;
     flex: 0 0 auto;
     height: 0.9rem;
@@ -498,7 +498,7 @@ app-collections-page {
     width: 5rem;
   }
   .scrim {
-    background: rgba(15, 25, 42, 0.52);
+    background: var(--smc-surface-overlay);
     inset: 0;
     position: fixed;
     z-index: 10;
@@ -506,7 +506,7 @@ app-collections-page {
   .quick-add {
     background: var(--smc-surface);
     bottom: 0;
-    box-shadow: 0 -1rem 3rem rgba(0, 0, 0, 0.2);
+    box-shadow: var(--smc-shadow-raised);
     padding: 1.5rem;
     position: fixed;
     right: 0;
@@ -519,14 +519,14 @@ app-collections-page {
     font-size: 1.5rem;
   }
   .alert {
-    background: #ffe4e1;
+    background: var(--smc-danger-surface);
     border-radius: 0.6rem;
-    color: #7e1c19;
+    color: var(--smc-danger);
     padding: 0.75rem;
   }
   .danger {
-    border-color: #b83a32;
-    color: #8b211b;
+    border-color: var(--smc-danger-border);
+    color: var(--smc-danger);
     margin-left: 0.35rem;
   }
   .lifecycle {
@@ -704,7 +704,7 @@ app-collections-page {
   }
 
   .workspace-heading > p:not(.eyebrow) {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
     font-size: var(--ov-text-lg);
     line-height: 1.5;
     margin-bottom: var(--ov-space-3);
@@ -726,10 +726,10 @@ app-collections-page {
   }
 
   .collection-header-meta > span {
-    background: var(--ov-rust-100);
-    border: 1px solid #e8c4b9;
+    background: var(--smc-accent-soft);
+    border: 1px solid var(--smc-warning-border);
     border-radius: 999px;
-    color: var(--ov-rust-700);
+    color: var(--smc-accent-strong);
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
     padding: 0.3rem 0.65rem;
@@ -754,13 +754,13 @@ app-collections-page {
   }
 
   .collection-selector span {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
     font-size: var(--ov-text-sm);
     font-weight: var(--ov-weight-semibold);
   }
 
   .collection-selector select {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-color: var(--ov-border-strong);
     font-weight: var(--ov-weight-semibold);
   }
@@ -786,15 +786,15 @@ app-collections-page {
     border: 0;
     border-bottom: 2px solid transparent;
     border-radius: 0;
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     min-height: 3.25rem;
     padding: 0.7rem 0.05rem;
   }
 
   .role-tabs button strong {
-    background: var(--ov-ivory-100);
+    background: var(--smc-surface-subtle);
     border-radius: 999px;
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
     font-size: var(--ov-text-xs);
     min-width: 1.6rem;
     padding: 0.18rem 0.45rem;
@@ -803,13 +803,13 @@ app-collections-page {
 
   .role-tabs button[aria-selected='true'] {
     background: transparent;
-    border-color: var(--ov-rust-600);
-    color: var(--ov-forest-900);
+    border-color: var(--smc-accent);
+    color: var(--brand-link);
   }
 
   .role-tabs button[aria-selected='true'] strong {
-    background: var(--ov-rust-100);
-    color: var(--ov-rust-700);
+    background: var(--smc-accent-soft);
+    color: var(--smc-accent-strong);
   }
 
   .state-panel {
@@ -819,7 +819,7 @@ app-collections-page {
 
   .toolbar {
     align-items: stretch;
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-color: var(--ov-border);
     border-radius: var(--ov-radius-lg);
     box-shadow: var(--ov-shadow-subtle);
@@ -858,11 +858,11 @@ app-collections-page {
   .search-clear {
     background: transparent;
     border-color: transparent;
-    color: var(--ov-forest-800);
+    color: var(--brand-link);
   }
 
   .view-switch {
-    background: var(--ov-ivory-100);
+    background: var(--smc-surface-subtle);
     border: 1px solid var(--ov-border);
     border-radius: var(--ov-radius-sm);
     flex: 0 0 auto;
@@ -879,10 +879,10 @@ app-collections-page {
   }
 
   .view-switch button[aria-pressed='true'] {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-color: var(--ov-border);
-    box-shadow: 0 0.2rem 0.6rem rgb(20 45 38 / 7%);
-    color: var(--ov-forest-900);
+    box-shadow: var(--smc-shadow-subtle);
+    color: var(--brand-link);
   }
 
   .sort-controls {
@@ -915,7 +915,7 @@ app-collections-page {
     align-items: center;
     border: 1px solid var(--ov-border-strong);
     border-radius: var(--ov-radius-sm);
-    color: var(--ov-forest-900);
+    color: var(--brand-link);
     display: flex;
     gap: var(--ov-space-2);
     justify-content: center;
@@ -930,7 +930,7 @@ app-collections-page {
   }
 
   .filters > summary::after {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     content: '+';
   }
 
@@ -939,13 +939,13 @@ app-collections-page {
   }
 
   .filter-count {
-    background: var(--ov-rust-100);
-    color: var(--ov-rust-700);
+    background: var(--smc-accent-soft);
+    color: var(--smc-accent-strong);
     margin-left: 0;
   }
 
   .filter-grid {
-    background: var(--ov-ivory-50);
+    background: var(--smc-surface);
     border: 1px solid var(--ov-border);
     border-radius: var(--ov-radius-md);
     gap: var(--ov-space-3);
@@ -968,7 +968,7 @@ app-collections-page {
 
   .filter-grid label > span,
   .filter-grid legend {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
   }
@@ -985,16 +985,16 @@ app-collections-page {
   }
 
   .tag-choice-list label {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-radius: 999px;
     min-height: 2.35rem;
   }
 
   .active-filter-state {
     align-items: center;
-    background: var(--ov-rust-100);
+    background: var(--smc-accent-soft);
     border-radius: 999px;
-    color: var(--ov-rust-700);
+    color: var(--smc-accent-strong);
     display: inline-flex;
     flex-basis: auto;
     font-size: var(--ov-text-xs);
@@ -1016,10 +1016,10 @@ app-collections-page {
   }
 
   .item-card {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-color: var(--ov-border);
     border-radius: var(--ov-radius-lg);
-    box-shadow: 0 0.45rem 1.4rem rgb(20 45 38 / 5%);
+    box-shadow: var(--smc-shadow-subtle);
     display: flex;
     flex-direction: column;
     padding: 0;
@@ -1052,14 +1052,19 @@ app-collections-page {
 
   .photo-placeholder {
     background:
-      linear-gradient(145deg, rgb(11 53 43 / 3%), rgb(195 95 73 / 7%)), var(--ov-ivory-100);
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--brand-primary) 3%, transparent),
+        color-mix(in srgb, var(--brand-accent) 7%, transparent)
+      ),
+      var(--smc-surface-subtle);
     border-bottom: 1px solid var(--ov-border);
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
   }
 
   .no-photo-placeholder > span:last-child,
   .no-photo-placeholder small {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     font-weight: var(--ov-weight-medium);
   }
 
@@ -1082,7 +1087,7 @@ app-collections-page {
   }
 
   .card-title {
-    color: var(--ov-graphite-900);
+    color: var(--smc-text);
     font-size: var(--ov-text-lg);
     font-weight: var(--ov-weight-semibold);
     line-height: 1.25;
@@ -1091,14 +1096,14 @@ app-collections-page {
   }
 
   .card-identity {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     font-size: var(--ov-text-sm);
     margin: 0;
   }
 
   .card-metadata {
     border-top: 1px solid var(--ov-border);
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     font-size: var(--ov-text-xs);
     gap: var(--ov-space-2) var(--ov-space-3);
     margin-top: var(--ov-space-2);
@@ -1107,9 +1112,9 @@ app-collections-page {
   }
 
   .metadata-pill {
-    background: var(--ov-rust-100);
+    background: var(--smc-accent-soft);
     border-radius: 999px;
-    color: var(--ov-rust-700);
+    color: var(--smc-accent-strong);
     font-weight: var(--ov-weight-semibold);
     padding: 0.22rem 0.5rem;
   }
@@ -1122,24 +1127,24 @@ app-collections-page {
     align-content: center;
     background: transparent;
     border-color: transparent;
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     height: 2.35rem;
     min-width: 2.35rem;
   }
 
   .row-actions summary:hover {
-    background: var(--ov-ivory-100);
-    color: var(--ov-forest-900);
+    background: var(--smc-surface-subtle);
+    color: var(--brand-link);
   }
 
   .row-actions > div {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border-color: var(--ov-border);
     box-shadow: var(--ov-shadow-raised);
   }
 
   .table-wrap {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     border: 1px solid var(--ov-border);
     border-radius: var(--ov-radius-lg);
     box-shadow: var(--ov-shadow-subtle);
@@ -1151,11 +1156,11 @@ app-collections-page {
   }
 
   thead {
-    background: var(--ov-ivory-50);
+    background: var(--smc-surface);
   }
 
   th {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
     font-size: var(--ov-text-xs);
     font-weight: var(--ov-weight-semibold);
     letter-spacing: 0.04em;
@@ -1164,13 +1169,13 @@ app-collections-page {
   }
 
   td {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
     font-size: var(--ov-text-sm);
     padding-block: 0.9rem;
   }
 
   tbody tr:hover {
-    background: var(--ov-ivory-50);
+    background: var(--smc-surface);
   }
 
   tbody tr:last-child td {
@@ -1179,7 +1184,7 @@ app-collections-page {
 
   td:first-child a,
   td:first-child strong {
-    color: var(--ov-graphite-900);
+    color: var(--smc-text);
     font-size: var(--ov-text-md);
   }
 
@@ -1229,19 +1234,19 @@ app-collections-page {
       margin-inline: 0;
       overscroll-behavior-inline: contain;
       padding-inline: 0 3rem;
-      scrollbar-color: var(--ov-rust-600) transparent;
+      scrollbar-color: var(--smc-accent) transparent;
       scrollbar-width: thin;
       -webkit-overflow-scrolling: touch;
     }
 
     .state-navigation::after {
       align-items: center;
-      background: var(--ov-white);
+      background: var(--smc-surface-raised);
       border: 1px solid var(--ov-border-strong);
       border-radius: 999px;
       bottom: auto;
       box-shadow: var(--ov-shadow-subtle);
-      color: var(--ov-rust-700);
+      color: var(--smc-accent-strong);
       content: '→';
       display: flex;
       font-size: var(--ov-text-md);
@@ -1320,7 +1325,7 @@ app-collections-page {
     }
 
     .mobile-item-row {
-      background: var(--ov-white);
+      background: var(--smc-surface-raised);
       border-color: var(--ov-border);
       border-radius: var(--ov-radius-md);
       box-shadow: none;
@@ -1328,8 +1333,8 @@ app-collections-page {
     }
 
     .mobile-item-meta span {
-      background: var(--ov-rust-100);
-      color: var(--ov-rust-700);
+      background: var(--smc-accent-soft);
+      color: var(--smc-accent-strong);
     }
   }
 }

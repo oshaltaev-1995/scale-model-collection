@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.theme-selector {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--smc-text-secondary);
+  font-size: var(--ov-text-xs);
+  font-weight: 700;
+}
+
+select {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.5rem;
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
+  color: var(--smc-text);
+}
+
+.compact {
+  grid-template-columns: auto minmax(6.5rem, 1fr);
+  align-items: center;
+}
+
+.compact select {
+  min-height: 2.35rem;
+  padding-block: 0.4rem;
+}

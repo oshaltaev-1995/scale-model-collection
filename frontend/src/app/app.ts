@@ -9,10 +9,19 @@ import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
+import { ThemeSelector } from './ui/theme-selector';
 
 @Component({
-  imports: [DialogFocusDirective, NgTemplateOutlet, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [
+    DialogFocusDirective,
+    NgTemplateOutlet,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    ThemeSelector,
+  ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -24,6 +33,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly messaging = inject(MessagingService);
   protected readonly notifications = inject(NotificationService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
+  protected readonly theme = inject(ThemeService);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;

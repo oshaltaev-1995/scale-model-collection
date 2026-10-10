@@ -1,0 +1,13 @@
+<label class="theme-selector" [class.compact]="compact()">
+  <span i18n="@@themeAppearance">Appearance</span>
+  <select
+    [value]="theme.preference()"
+    (change)="selectTheme($event)"
+    aria-label="Appearance"
+    i18n-aria-label="@@themeAppearance"
+  >
+    <option value="system" i18n="@@themeSystem">System</option>
+    <option value="light" i18n="@@themeLight">Light</option>
+    <option value="dark" i18n="@@themeDark">Dark</option>
+  </select>
+</label>

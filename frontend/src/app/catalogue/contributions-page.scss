@@ -55,7 +55,7 @@ textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   font: inherit;
 }
@@ -84,11 +84,11 @@ time {
 
 .message.error,
 .duplicate-warning {
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .message.success {
-  background: #edf7ee;
+  background: var(--smc-success-surface);
 }
 
 .contribution-list {
@@ -120,11 +120,11 @@ time {
 }
 
 .status[data-status='approved'] {
-  color: #21652c;
+  color: var(--smc-success);
 }
 
 .status[data-status='rejected'] {
-  color: #8a2d24;
+  color: var(--smc-danger);
 }
 
 .review-queue {
@@ -157,8 +157,8 @@ time {
 }
 
 .danger {
-  border-color: #8a2d24;
-  color: #8a2d24;
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 @media (max-width: 44rem) {

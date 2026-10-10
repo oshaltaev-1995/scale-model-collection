@@ -43,15 +43,15 @@
   display: grid;
   gap: 0.35rem;
   margin-bottom: 1rem;
-  background: #fff7df;
+  background: var(--smc-warning-surface);
 }
 
 .message.error {
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .message.success {
-  background: #edf7ee;
+  background: var(--smc-success-surface);
 }
 
 form,
@@ -77,7 +77,7 @@ textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   font: inherit;
 }
@@ -131,7 +131,7 @@ button {
   width: 7rem;
   height: 5rem;
   border-radius: 0.4rem;
-  background: #eef0ed;
+  background: var(--smc-surface-subtle);
   object-fit: contain;
 }
 
@@ -148,12 +148,12 @@ button {
 }
 
 .status[data-status='approved'] {
-  color: #21652c;
+  color: var(--smc-success);
 }
 
 .status[data-status='rejected'],
 .status[data-status='failed'] {
-  color: #8a2d24;
+  color: var(--smc-danger);
 }
 
 @media (max-width: 44rem) {

@@ -38,8 +38,8 @@
 .image-labels span {
   padding: 0.35rem 0.55rem;
   border-radius: 0.35rem;
-  background: rgb(255 255 255 / 92%);
-  color: #2a2119;
+  background: var(--media-label-background);
+  color: var(--media-label-text);
   font-size: 0.72rem;
   font-weight: 750;
 }
@@ -60,7 +60,7 @@ h1 {
 .exchange-status {
   align-items: center;
   background: var(--ov-success-surface);
-  border: 1px solid color-mix(in srgb, var(--ov-success) 28%, white);
+  border: 1px solid var(--smc-success-border);
   border-radius: 999px;
   color: var(--ov-success);
   display: inline-flex;
@@ -73,7 +73,7 @@ h1 {
 
 .exchange-propose-action {
   justify-self: start;
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 .exchange-loading {
   color: var(--smc-muted);
@@ -339,7 +339,7 @@ h1 {
   inset: 0;
   width: 100%;
   border: 0;
-  background: rgb(20 16 12 / 58%);
+  background: var(--smc-surface-overlay);
 }
 .report-dialog {
   position: fixed;

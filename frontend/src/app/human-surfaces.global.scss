@@ -38,7 +38,7 @@ app-feed-page .feed-heading,
 app-following-page .page-heading,
 app-saved-page .page-heading,
 app-notifications-page .page-heading {
-  border-bottom: 1px solid var(--ov-border);
+  border-bottom: 1px solid var(--smc-border);
   padding-bottom: var(--ov-space-4);
 }
 
@@ -46,7 +46,7 @@ app-feed-page .feed-heading > div > p:last-child,
 app-following-page .page-heading > div > p:last-child,
 app-saved-page .page-heading > div > p:last-child,
 app-notifications-page .page-heading > div > p:last-child {
-  color: var(--ov-graphite-500);
+  color: var(--smc-muted);
   max-width: 42rem;
 }
 
@@ -57,22 +57,22 @@ app-notifications-page .notification-card,
 app-account-page .account-card,
 app-privacy-page .privacy-section,
 app-profile-page .profile-form {
-  border-color: var(--ov-border);
+  border-color: var(--smc-border);
   border-radius: var(--ov-radius-lg);
   box-shadow: var(--ov-shadow-subtle);
 }
 
 app-feed-page .activity-header {
-  background: var(--ov-ivory-50);
-  border-bottom-color: var(--ov-border);
+  background: var(--smc-surface);
+  border-bottom-color: var(--smc-border);
 }
 
 app-feed-page .profile-initial,
 app-following-page .profile-initial,
 app-public-profile-page .profile-initial {
-  background: var(--ov-rust-100);
-  border-color: color-mix(in srgb, var(--ov-rust-600) 28%, white);
-  color: var(--ov-rust-700);
+  background: var(--smc-accent-soft);
+  border-color: color-mix(in srgb, var(--smc-brass) 28%, var(--smc-surface-raised));
+  color: var(--smc-walnut);
   font-family: var(--smc-font-ui);
 }
 
@@ -80,7 +80,7 @@ app-feed-page .activity-kind a,
 app-following-page .profile-summary h2 a,
 app-saved-page .card-copy h2 a,
 app-notifications-page .source-link {
-  color: var(--ov-forest-900);
+  color: var(--brand-link);
 }
 
 app-following-page .following-card {
@@ -88,14 +88,14 @@ app-following-page .following-card {
 }
 
 app-saved-page .filters a {
-  background: var(--ov-white);
-  border-color: var(--ov-border);
+  background: var(--smc-control-background);
+  border-color: var(--smc-border);
 }
 
 app-saved-page .filters a.active {
-  background: var(--ov-forest-900);
-  border-color: var(--ov-forest-900);
-  color: var(--ov-white);
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
 }
 
 app-notifications-page .notification-card {
@@ -103,32 +103,38 @@ app-notifications-page .notification-card {
 }
 
 app-notifications-page .notification-card.unread {
-  background: var(--ov-rust-100);
-  border-inline-start-color: var(--ov-rust-600);
+  background: var(--smc-brass-soft);
+  border-inline-start-color: var(--smc-brass);
 }
 
 app-notifications-page .read-state strong {
-  color: var(--ov-rust-700);
+  color: var(--smc-walnut);
 }
 
 app-public-profile-page .profile-card {
-  background: linear-gradient(115deg, rgb(13 55 47 / 4%), transparent 48%), var(--ov-white);
-  border-color: var(--ov-border);
+  background:
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--smc-primary) 8%, transparent),
+      transparent 48%
+    ),
+    var(--smc-surface-raised);
+  border-color: var(--smc-border);
   border-radius: var(--ov-radius-xl);
   box-shadow: var(--ov-shadow-subtle);
 }
 
 app-public-profile-page .profile-identity {
-  border-bottom: 1px solid var(--ov-border);
+  border-bottom: 1px solid var(--smc-border);
   padding-bottom: var(--ov-space-5);
 }
 
 app-public-profile-page .identity-copy h1 {
-  color: var(--ov-forest-950);
+  color: var(--smc-text);
 }
 
 app-public-profile-page .profile-details {
-  background: var(--ov-ivory-50);
+  background: var(--smc-surface-subtle);
   border: 0;
   border-radius: var(--ov-radius-lg);
   padding: var(--ov-space-4);
@@ -154,12 +160,12 @@ app-account-page .account-grid {
 }
 
 app-account-page .account-card {
-  border-top: 0.2rem solid var(--ov-forest-800);
+  border-top: 0.2rem solid var(--smc-primary);
   padding: var(--ov-space-5);
 }
 
 app-account-page .security-card {
-  border-top-color: var(--ov-rust-600);
+  border-top-color: var(--smc-brass);
 }
 
 app-privacy-page .privacy-section {
@@ -169,16 +175,16 @@ app-privacy-page .privacy-section {
 app-privacy-page .content-group,
 app-privacy-page .management-list > li,
 app-privacy-page .access-explanations div {
-  border-color: var(--ov-border);
+  border-color: var(--smc-border);
 }
 
 app-privacy-page .important-note {
-  background: var(--ov-rust-100);
-  border-left-color: var(--ov-rust-600);
+  background: var(--smc-brass-soft);
+  border-left-color: var(--smc-brass);
 }
 
 app-profile-page .visibility-row {
-  background: var(--ov-ivory-50);
+  background: var(--smc-surface-subtle);
   border: 0;
   border-radius: var(--ov-radius-lg);
   margin: 0 0 var(--ov-space-5);

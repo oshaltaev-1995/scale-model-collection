@@ -10,7 +10,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 50%;
-  color: var(--ov-graphite-500);
+  color: var(--smc-muted);
   cursor: pointer;
   display: inline-flex;
   height: 1.75rem;
@@ -51,7 +51,7 @@
 .info-trigger[aria-expanded='true'] {
   background: var(--smc-surface-subtle);
   border-color: var(--smc-border);
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 
 .info-trigger:focus-visible {
@@ -60,7 +60,7 @@
 }
 
 .info-popover {
-  background: var(--ov-white);
+  background: var(--smc-surface-raised);
   border: 1px solid var(--smc-border-strong);
   border-radius: var(--ov-radius-md);
   box-shadow: var(--ov-shadow-raised);

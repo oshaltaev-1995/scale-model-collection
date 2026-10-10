@@ -254,6 +254,7 @@
             <small>{{ auth.user()?.email }}</small>
           </span>
         </a>
+        <app-theme-selector />
         <div class="shell-utilities">
           <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
             <a
@@ -357,6 +358,7 @@
               <small>{{ auth.user()?.email }}</small>
             </span>
           </a>
+          <app-theme-selector />
           <div class="shell-utilities">
             <div class="languages" aria-label="Language" i18n-aria-label="Language switcher label">
               <a
@@ -391,7 +393,11 @@
     <a class="brand site-brand-full" routerLink="/">
       <img
         class="brand-wordmark-image site-brand-wordmark"
-        src="brand/oma-verstas-wordmark-dark.svg"
+        [src]="
+          theme.effective() === 'dark'
+            ? 'brand/oma-verstas-wordmark-light.svg'
+            : 'brand/oma-verstas-wordmark-dark.svg'
+        "
         width="2048"
         height="682"
         alt=""
@@ -401,14 +407,18 @@
     <a class="brand site-brand-short" routerLink="/">
       <img
         class="brand-wordmark-image site-brand-wordmark"
-        src="brand/oma-verstas-wordmark-dark.svg"
+        [src]="
+          theme.effective() === 'dark'
+            ? 'brand/oma-verstas-wordmark-light.svg'
+            : 'brand/oma-verstas-wordmark-dark.svg'
+        "
         width="2048"
         height="682"
         alt=""
       />
       <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
     </a>
-    <nav aria-label="Language" i18n-aria-label="Language switcher label">
+    <nav aria-label="Language and appearance" i18n-aria-label="@@publicUtilitiesLabel">
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>
       <a
@@ -428,6 +438,7 @@
         (click)="changeLocale($event, 'ru')"
         >RU</a
       >
+      <app-theme-selector [compact]="true" />
     </nav>
   </header>
   <main id="main-content" tabindex="-1"><router-outlet /></main>

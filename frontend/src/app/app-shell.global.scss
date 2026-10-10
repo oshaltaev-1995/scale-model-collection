@@ -232,6 +232,16 @@ app-root {
   padding: 1rem 0.35rem 0;
 }
 
+.app-sidebar app-theme-selector select {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 18%);
+  color: var(--ov-ivory-100);
+}
+
+.app-sidebar app-theme-selector label {
+  color: rgb(255 254 250 / 68%);
+}
+
 .account-summary {
   align-items: center;
   border: 1px solid transparent;
@@ -343,6 +353,11 @@ app-root {
   padding: 1rem clamp(1rem, 4vw, 3rem);
 }
 
+.site-header nav app-theme-selector {
+  margin-inline-start: 0.35rem;
+  min-width: 10.5rem;
+}
+
 .brand {
   color: inherit;
   font-size: 1rem;
@@ -368,7 +383,7 @@ nav {
 }
 
 nav a {
-  color: var(--smc-graphite);
+  color: var(--smc-text);
   font-size: var(--ov-text-sm);
   font-weight: 680;
   min-height: var(--ov-control-height);
@@ -391,7 +406,7 @@ main {
 }
 
 app-root:has(.site-header) {
-  background: var(--smc-ivory);
+  background: var(--smc-canvas);
 }
 
 app-root:has(.site-header) .site-header {
@@ -400,7 +415,7 @@ app-root:has(.site-header) .site-header {
 }
 
 app-root:has(.site-header) .site-header .brand {
-  color: var(--smc-graphite);
+  color: var(--smc-text);
   font-size: 1.05rem;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -496,7 +511,7 @@ app-root:has(.site-header) main {
   }
 
   .mobile-drawer {
-    background: var(--ov-white);
+    background: var(--smc-surface-raised);
     bottom: 0;
     box-shadow: var(--ov-shadow-raised);
     display: flex;
@@ -511,8 +526,8 @@ app-root:has(.site-header) main {
 
   .mobile-drawer-header {
     align-items: center;
-    border-bottom: 1px solid var(--ov-border);
-    color: var(--ov-graphite-900);
+    border-bottom: 1px solid var(--smc-border);
+    color: var(--smc-text);
     display: flex;
     justify-content: space-between;
     padding: 0 0.15rem 0.75rem 0.7rem;
@@ -539,63 +554,67 @@ app-root:has(.site-header) main {
   }
 
   .mobile-drawer .nav-group-label {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
   }
 
   .mobile-drawer .shell-navigation a {
-    color: var(--ov-graphite-700);
+    color: var(--smc-text-secondary);
   }
 
   .mobile-drawer .shell-navigation a:hover {
-    background: var(--ov-ivory-100);
-    color: var(--ov-forest-900);
+    background: var(--smc-control-hover);
+    color: var(--smc-text);
   }
 
   .mobile-drawer .shell-navigation a.active {
-    background: var(--ov-rust-100);
-    box-shadow: inset 3px 0 var(--ov-rust-600);
-    color: var(--ov-forest-900);
+    background: var(--smc-brass-soft);
+    box-shadow: inset 3px 0 var(--smc-brass);
+    color: var(--smc-text);
     font-weight: 720;
   }
 
   .mobile-drawer .shell-account-area {
-    border-color: var(--ov-border);
-    background: var(--ov-ivory-50);
+    border-color: var(--smc-border);
+    background: var(--smc-surface-subtle);
     border-radius: var(--ov-radius-lg);
     margin-top: 0;
     padding: 0.6rem;
   }
 
+  .mobile-drawer app-theme-selector {
+    margin-inline: 0.25rem;
+  }
+
   .mobile-drawer .account-summary {
-    color: var(--ov-graphite-900);
+    color: var(--smc-text);
   }
 
   .mobile-drawer .account-summary:hover,
   .mobile-drawer .account-summary.active {
-    background: var(--ov-rust-100);
-    color: var(--ov-forest-900);
+    background: var(--smc-brass-soft);
+    color: var(--smc-text);
   }
 
   .mobile-drawer .account-copy small {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
   }
 
   .mobile-drawer .languages {
-    background: var(--ov-white);
-    border-color: var(--ov-border);
+    background: var(--smc-control-background);
+    border-color: var(--smc-border);
   }
 
   .mobile-drawer .languages span {
-    color: var(--ov-border-strong);
+    color: var(--smc-border-strong);
   }
 
   .mobile-drawer .languages a {
-    color: var(--ov-graphite-500);
+    color: var(--smc-muted);
   }
 
   .mobile-drawer .languages a[aria-current='true'] {
-    background: var(--ov-forest-900);
-    color: var(--ov-white);
+    background: var(--smc-primary);
+    color: var(--smc-text-inverse);
   }
 
   .drawer-logout {
@@ -623,7 +642,7 @@ app-root:has(.site-header) main {
   }
 
   .site-brand-wordmark {
-    width: 9.25rem;
+    width: 5.75rem;
   }
 
   .mobile-drawer {
@@ -632,7 +651,8 @@ app-root:has(.site-header) main {
 
   .site-header {
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.35rem;
+    padding-inline: 0.75rem;
     padding-block: 1.15rem 0.8rem;
   }
 
@@ -656,9 +676,20 @@ app-root:has(.site-header) main {
     gap: 0.2rem;
   }
 
+  app-root:has(.site-header) .site-header nav app-theme-selector {
+    flex: 0 1 7rem;
+    max-width: 7rem;
+    min-width: 7rem;
+    width: 7rem;
+  }
+
+  app-root:has(.site-header) .site-header nav app-theme-selector label > span {
+    display: none;
+  }
+
   app-root:has(.site-header) .site-header nav a {
-    min-width: 2rem;
-    padding-inline: 0.25rem;
+    min-width: 1.6rem;
+    padding-inline: 0.1rem;
   }
 
   app-root:has(.site-header) .site-header nav > a:first-child,

@@ -47,7 +47,7 @@ textarea {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   font: inherit;
 }
@@ -75,8 +75,8 @@ button {
 }
 
 .comparison article.selected {
-  border-color: #315f3a;
-  box-shadow: 0 0 0 2px #dcebdc;
+  border-color: var(--smc-success);
+  box-shadow: 0 0 0 2px var(--smc-success-border);
 }
 
 .survivor-choice,
@@ -117,11 +117,11 @@ dd {
 
 .message.error,
 .conflicts {
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .message.success {
-  background: #edf7ee;
+  background: var(--smc-success-surface);
 }
 
 .hint {
@@ -129,8 +129,8 @@ dd {
 }
 
 .danger {
-  border-color: #8a2d24;
-  color: #8a2d24;
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 @media (max-width: 44rem) {

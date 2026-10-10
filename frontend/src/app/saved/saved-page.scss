@@ -57,9 +57,9 @@ h1 {
 }
 
 .filters a.active {
-  border-color: var(--ov-forest-900);
-  background: var(--ov-forest-900);
-  color: var(--ov-white);
+  border-color: var(--smc-primary);
+  background: var(--smc-primary);
+  color: var(--smc-text-inverse);
 }
 
 .saved-grid {
@@ -98,7 +98,7 @@ h1 {
   inset: auto 0.65rem 0.65rem;
   padding: 0.3rem 0.45rem;
   border-radius: 0.3rem;
-  background: rgb(255 255 255 / 92%);
+  background: var(--media-label-background);
   font-size: 0.68rem;
   font-weight: 750;
 }
@@ -154,8 +154,8 @@ time,
 }
 
 .workspace-message.success {
-  background: #edf8f1;
-  color: #176537;
+  background: var(--smc-success-surface);
+  color: var(--smc-success);
 }
 
 .pagination {

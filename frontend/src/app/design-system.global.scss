@@ -13,18 +13,6 @@
   --ov-graphite-900: #1f2926;
   --ov-graphite-700: #46514d;
   --ov-graphite-500: #55615c;
-  --ov-border: #dce1dc;
-  --ov-border-strong: #bdc7c1;
-
-  /* Semantic colours */
-  --ov-success: #2f6b50;
-  --ov-success-surface: #e9f4ed;
-  --ov-warning: #8b5d18;
-  --ov-warning-surface: #fbf1dc;
-  --ov-error: #9c3d38;
-  --ov-error-surface: #f9e9e6;
-  --ov-info: #356777;
-  --ov-info-surface: #e7f1f4;
 
   /* Typography */
   --ov-font-ui:
@@ -56,47 +44,119 @@
   --ov-radius-md: 0.75rem;
   --ov-radius-lg: 1rem;
   --ov-radius-xl: 1.35rem;
-  --ov-shadow-subtle: 0 0.5rem 1.6rem rgb(20 45 38 / 6%);
-  --ov-shadow-raised: 0 1.2rem 3rem rgb(20 45 38 / 12%);
   --ov-control-height: 2.75rem;
   --ov-content-width: 80rem;
-  --ov-focus: #e07a60;
-  --ov-focus-edge: #173f35;
+
+  /* Semantic light-theme contract. Raw brand colours above remain stable. */
+  --surface-canvas: var(--ov-ivory-100);
+  --surface-primary: var(--ov-ivory-50);
+  --surface-subtle: #f1f2ed;
+  --surface-raised: var(--ov-white);
+  --surface-overlay: rgb(16 26 23 / 72%);
+  --text-primary: var(--ov-graphite-900);
+  --text-secondary: var(--ov-graphite-700);
+  --text-muted: var(--ov-graphite-500);
+  --text-inverse: var(--ov-white);
+  --border-subtle: #dce1dc;
+  --border-strong: #87938d;
+  --control-background: var(--ov-white);
+  --control-hover: var(--ov-ivory-100);
+  --control-active: var(--ov-rust-100);
+  --brand-primary: var(--ov-forest-900);
+  --brand-primary-hover: var(--ov-forest-800);
+  --brand-link: var(--ov-forest-800);
+  --brand-accent: var(--ov-rust-600);
+  --brand-accent-strong: var(--ov-rust-700);
+  --brand-accent-surface: var(--ov-rust-100);
+  --focus: #c35f49;
+  --focus-edge: rgb(23 63 53 / 32%);
+  --shadow-subtle: 0 0.5rem 1.6rem rgb(20 45 38 / 6%);
+  --shadow-raised: 0 1.2rem 3rem rgb(20 45 38 / 12%);
+  --success: #2f6b50;
+  --success-surface: #e9f4ed;
+  --success-border: #b8d6c3;
+  --warning: #8b5d18;
+  --warning-surface: #fbf1dc;
+  --warning-border: #dfc799;
+  --error: #9c3d38;
+  --error-surface: #f9e9e6;
+  --error-border: #dfb3ae;
+  --info: #356777;
+  --info-surface: #e7f1f4;
+  --info-border: #b9d5dd;
+  --media-label-background: rgb(255 255 255 / 92%);
+  --media-label-text: #2a2119;
+
+  /* Earlier semantic names remain supported while features migrate. */
+  --ov-border: var(--border-subtle);
+  --ov-border-strong: var(--border-strong);
+  --ov-shadow-subtle: var(--shadow-subtle);
+  --ov-shadow-raised: var(--shadow-raised);
+  --ov-focus: var(--focus);
+  --ov-focus-edge: var(--focus-edge);
+  --ov-success: var(--success);
+  --ov-success-surface: var(--success-surface);
+  --ov-warning: var(--warning);
+  --ov-warning-surface: var(--warning-surface);
+  --ov-error: var(--error);
+  --ov-error-surface: var(--error-surface);
+  --ov-info: var(--info);
+  --ov-info-surface: var(--info-surface);
 
   /* Compatibility aliases used by existing feature styles. */
   --smc-green-950: var(--ov-forest-950);
   --smc-green-900: var(--ov-forest-900);
   --smc-green-800: var(--ov-forest-800);
   --smc-green-700: var(--ov-forest-700);
-  --smc-walnut: var(--ov-rust-700);
-  --smc-brass: var(--ov-rust-600);
-  --smc-brass-hover: #d06c54;
-  --smc-brass-soft: var(--ov-rust-100);
+  --smc-walnut: var(--brand-accent-strong);
+  --smc-brass: var(--brand-accent);
+  --smc-brass-hover: var(--brand-accent-strong);
+  --smc-brass-soft: var(--brand-accent-surface);
+  --smc-accent: var(--brand-accent);
+  --smc-accent-strong: var(--brand-accent-strong);
+  --smc-accent-soft: var(--brand-accent-surface);
   --smc-ivory: var(--ov-ivory-100);
-  --smc-paper: var(--ov-ivory-50);
-  --smc-paper-raised: var(--ov-white);
-  --smc-graphite: var(--ov-graphite-900);
-  --smc-ink: var(--ov-graphite-900);
+  --smc-paper: var(--surface-primary);
+  --smc-paper-raised: var(--surface-raised);
+  --smc-graphite: var(--text-primary);
+  --smc-ink: var(--text-primary);
   --smc-shell: var(--ov-forest-950);
-  --smc-primary: var(--ov-forest-900);
-  --smc-primary-hover: var(--ov-forest-800);
+  --smc-primary: var(--brand-primary);
+  --smc-primary-hover: var(--brand-primary-hover);
   --smc-navy-950: var(--ov-forest-950);
   --smc-navy-800: var(--ov-forest-800);
   --smc-blue-700: var(--ov-forest-700);
-  --smc-blue-100: var(--ov-rust-100);
-  --smc-canvas: var(--ov-ivory-100);
-  --smc-surface: var(--ov-ivory-50);
-  --smc-surface-subtle: #f1f2ed;
-  --smc-text: var(--ov-graphite-900);
-  --smc-muted: var(--ov-graphite-500);
-  --smc-border: var(--ov-border);
-  --smc-border-strong: var(--ov-border-strong);
-  --smc-danger: var(--ov-error);
-  --smc-danger-surface: var(--ov-error-surface);
-  --smc-private-surface: var(--ov-warning-surface);
-  --smc-private-border: #dfc799;
-  --smc-focus: var(--ov-focus);
-  --smc-focus-edge: var(--ov-focus-edge);
+  --smc-blue-100: var(--brand-accent-surface);
+  --smc-canvas: var(--surface-canvas);
+  --smc-surface: var(--surface-primary);
+  --smc-surface-subtle: var(--surface-subtle);
+  --smc-surface-raised: var(--surface-raised);
+  --smc-surface-overlay: var(--surface-overlay);
+  --smc-control-background: var(--control-background);
+  --smc-control-hover: var(--control-hover);
+  --smc-control-active: var(--control-active);
+  --smc-text: var(--text-primary);
+  --smc-text-secondary: var(--text-secondary);
+  --smc-text-inverse: var(--text-inverse);
+  --smc-muted: var(--text-muted);
+  --smc-border: var(--border-subtle);
+  --smc-border-strong: var(--border-strong);
+  --smc-danger: var(--error);
+  --smc-danger-surface: var(--error-surface);
+  --smc-danger-border: var(--error-border);
+  --smc-success: var(--success);
+  --smc-success-surface: var(--success-surface);
+  --smc-success-border: var(--success-border);
+  --smc-warning: var(--warning);
+  --smc-warning-surface: var(--warning-surface);
+  --smc-warning-border: var(--warning-border);
+  --smc-info: var(--info);
+  --smc-info-surface: var(--info-surface);
+  --smc-info-border: var(--info-border);
+  --smc-private-surface: var(--warning-surface);
+  --smc-private-border: var(--warning-border);
+  --smc-focus: var(--focus);
+  --smc-focus-edge: var(--focus-edge);
   --smc-radius-sm: var(--ov-radius-sm);
   --smc-radius-md: var(--ov-radius-md);
   --smc-radius-lg: var(--ov-radius-lg);
@@ -112,6 +172,53 @@
   --smc-space-4: var(--ov-space-4);
   --smc-space-5: var(--ov-space-5);
   --smc-space-6: var(--ov-space-6);
+
+  /* Compatibility for older bounded workspaces. */
+  --surface: var(--surface-primary);
+  --line: var(--border-subtle);
+  --muted-text: var(--text-muted);
+  --danger-color: var(--error);
+  --danger-soft-color: var(--error-surface);
+  --smc-warning-soft: var(--warning-surface);
+}
+
+html[data-theme='dark'] {
+  --surface-canvas: #0c211d;
+  --surface-primary: #122923;
+  --surface-subtle: #182f29;
+  --surface-raised: #1e3730;
+  --surface-overlay: rgb(3 12 10 / 78%);
+  --text-primary: #f3efe5;
+  --text-secondary: #d2d7d0;
+  --text-muted: #a7b3ad;
+  --text-inverse: #10241f;
+  --border-subtle: #304941;
+  --border-strong: #6d837b;
+  --control-background: #18332c;
+  --control-hover: #214139;
+  --control-active: #2a4d43;
+  --brand-primary: #5b9886;
+  --brand-primary-hover: #6aa28f;
+  --brand-link: #9bcab8;
+  --brand-accent: #e1846f;
+  --brand-accent-strong: #efa08d;
+  --brand-accent-surface: #3a2824;
+  --focus: #f09a82;
+  --focus-edge: rgb(240 154 130 / 30%);
+  --shadow-subtle: 0 0.65rem 1.7rem rgb(0 0 0 / 18%);
+  --shadow-raised: 0 1.25rem 3rem rgb(0 0 0 / 34%);
+  --success: #9bd5b0;
+  --success-surface: #16392b;
+  --success-border: #3b6e52;
+  --warning: #f0ca7f;
+  --warning-surface: #3a2d18;
+  --warning-border: #715d31;
+  --error: #ffd0cb;
+  --error-surface: #321817;
+  --error-border: #8f5c57;
+  --info: #a3d0dd;
+  --info-surface: #18343c;
+  --info-border: #3c6370;
 }
 
 h1,
@@ -152,7 +259,7 @@ small,
 }
 
 label {
-  color: var(--ov-graphite-700);
+  color: var(--smc-text-secondary);
   font-size: var(--ov-text-sm);
   font-weight: var(--ov-weight-medium);
 }
@@ -168,9 +275,9 @@ textarea {
 input:not([type='checkbox'], [type='radio'], [type='color']),
 select,
 textarea {
-  background: var(--ov-white);
-  border: 1px solid var(--ov-border-strong);
-  color: var(--ov-graphite-900);
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
+  color: var(--smc-text);
   min-height: var(--ov-control-height);
   padding: 0.65rem 0.75rem;
 }
@@ -182,21 +289,31 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--ov-graphite-500);
+  color: var(--smc-muted);
   opacity: 0.88;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--smc-text);
+  box-shadow: 0 0 0 1000px var(--smc-control-background) inset;
+  caret-color: var(--smc-text);
 }
 
 input[type='checkbox'],
 input[type='radio'] {
-  accent-color: var(--ov-forest-800);
+  accent-color: var(--smc-primary);
   min-height: 1.1rem;
   min-width: 1.1rem;
 }
 
 button {
-  background: var(--ov-white);
-  border: 1px solid var(--ov-border-strong);
-  color: var(--ov-graphite-900);
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
+  color: var(--smc-text);
   cursor: pointer;
   font-weight: var(--ov-weight-semibold);
   min-height: var(--ov-control-height);
@@ -209,8 +326,8 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--ov-ivory-100);
-  border-color: var(--ov-forest-700);
+  background: var(--smc-control-hover);
+  border-color: var(--smc-brass);
 }
 
 button:active:not(:disabled) {
@@ -224,36 +341,36 @@ button:disabled {
 
 button.primary,
 a.primary {
-  background: var(--ov-forest-900);
-  border-color: var(--ov-forest-900);
-  color: var(--ov-white);
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
 }
 
 button.primary:hover:not(:disabled),
 a.primary:hover {
-  background: var(--ov-forest-800);
-  border-color: var(--ov-forest-800);
-  color: var(--ov-white);
+  background: var(--smc-primary-hover);
+  border-color: var(--smc-primary-hover);
+  color: var(--smc-text-inverse);
 }
 
 button.secondary,
 button.secondary-action {
-  background: var(--ov-white);
-  border-color: var(--ov-forest-700);
-  color: var(--ov-forest-900);
+  background: var(--smc-control-background);
+  border-color: var(--smc-brass);
+  color: var(--smc-text);
 }
 
 button.tertiary,
 button.text-action {
   background: transparent;
   border-color: transparent;
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 
 button.danger {
-  background: var(--ov-error-surface);
-  border-color: #d9a8a3;
-  color: var(--ov-error);
+  background: var(--smc-danger-surface);
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 .icon-button {
@@ -268,10 +385,10 @@ button.danger {
 .status-badge,
 .tag-chip {
   align-items: center;
-  background: var(--ov-rust-100);
-  border: 1px solid #e8c4b9;
+  background: var(--smc-brass-soft);
+  border: 1px solid var(--smc-warning-border);
   border-radius: 999px;
-  color: var(--ov-rust-700);
+  color: var(--smc-walnut);
   display: inline-flex;
   font-size: var(--ov-text-xs);
   font-weight: var(--ov-weight-semibold);
@@ -284,10 +401,10 @@ button.danger {
 .workspace-message,
 .flash,
 .inline-error {
-  background: var(--ov-info-surface);
-  border: 1px solid #b9d5dd;
+  background: var(--smc-info-surface);
+  border: 1px solid var(--smc-info-border);
   border-radius: var(--ov-radius-md);
-  color: var(--ov-info);
+  color: var(--smc-info);
   line-height: var(--ov-leading-body);
   padding: 0.8rem 1rem;
 }
@@ -297,17 +414,17 @@ button.danger {
 .flash.error,
 .inline-error,
 .dialog-error {
-  background: var(--ov-error-surface);
-  border-color: #dfb3ae;
-  color: var(--ov-error);
+  background: var(--smc-danger-surface);
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 .alert.success,
 .workspace-message.success,
 .flash.success {
-  background: var(--ov-success-surface);
-  border-color: #b8d6c3;
-  color: var(--ov-success);
+  background: var(--smc-success-surface);
+  border-color: var(--smc-success-border);
+  color: var(--smc-success);
 }
 
 details > summary {

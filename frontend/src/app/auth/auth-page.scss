@@ -4,8 +4,8 @@
 }
 
 .auth-shell {
-  background: var(--ov-white);
-  border: 1px solid var(--ov-border);
+  background: var(--smc-surface-raised);
+  border: 1px solid var(--smc-border);
   border-radius: var(--ov-radius-xl);
   box-shadow: var(--smc-shadow-raised);
   display: grid;
@@ -63,7 +63,7 @@
 
 .auth-card {
   align-content: center;
-  background: var(--ov-white);
+  background: var(--smc-surface-raised);
   display: grid;
   padding: clamp(2rem, 5vw, 5rem);
 }
@@ -78,7 +78,7 @@
 }
 
 h1 {
-  color: var(--smc-graphite);
+  color: var(--smc-text);
   font-family: var(--smc-font-ui);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
   font-weight: 760;
@@ -101,7 +101,7 @@ form,
 }
 
 label {
-  color: var(--smc-graphite);
+  color: var(--smc-text-secondary);
   font-size: 0.88rem;
   font-weight: 750;
   margin-top: 0.35rem;
@@ -109,8 +109,8 @@ label {
 
 input,
 select {
-  background: var(--ov-ivory-50);
-  border: 1px solid var(--ov-border-strong);
+  background: var(--smc-control-background);
+  border: 1px solid var(--smc-border-strong);
   border-radius: var(--ov-radius-md);
   color: var(--smc-text);
   font: inherit;
@@ -125,10 +125,10 @@ select:focus {
 }
 
 button {
-  background: var(--ov-forest-900);
-  border: 1px solid var(--ov-forest-950);
+  background: var(--smc-primary);
+  border: 1px solid var(--smc-primary);
   border-radius: var(--ov-radius-md);
-  color: var(--smc-ivory);
+  color: var(--smc-text-inverse);
   cursor: pointer;
   font: inherit;
   font-weight: 750;
@@ -141,15 +141,15 @@ button {
 }
 
 button:hover:not(:disabled) {
-  background: var(--ov-forest-800);
-  box-shadow: 0 0.45rem 1.2rem rgb(18 25 22 / 18%);
+  background: var(--smc-primary-hover);
+  box-shadow: var(--smc-shadow);
   transform: translateY(-1px);
 }
 
 button:disabled {
-  background: color-mix(in srgb, var(--ov-forest-700) 22%, var(--ov-ivory-100));
-  border-color: color-mix(in srgb, var(--ov-forest-700) 30%, var(--ov-border));
-  color: var(--ov-graphite-500);
+  background: color-mix(in srgb, var(--smc-primary) 22%, var(--smc-surface));
+  border-color: color-mix(in srgb, var(--smc-primary) 30%, var(--smc-border));
+  color: var(--smc-muted);
   cursor: not-allowed;
   opacity: 1;
 }
@@ -173,8 +173,8 @@ button:disabled {
 }
 
 .success {
-  background: #e5f0e7;
-  color: #285f42;
+  background: var(--smc-success-surface);
+  color: var(--smc-success);
 }
 
 .secondary {
@@ -183,9 +183,9 @@ button:disabled {
 }
 
 .secondary-action {
-  background: var(--smc-paper);
+  background: var(--smc-control-background);
   border-color: var(--smc-border-strong);
-  color: var(--smc-graphite);
+  color: var(--smc-text);
 }
 
 nav {
@@ -196,7 +196,7 @@ nav {
 }
 
 nav a {
-  color: var(--smc-graphite);
+  color: var(--brand-link);
   font-weight: 700;
   min-height: 2.75rem;
   place-content: center;

@@ -42,7 +42,7 @@
 }
 
 .detail-image small {
-  background: rgb(255 255 255 / 90%);
+  background: var(--media-label-background);
   bottom: 0;
   left: 0;
   padding: 0.4rem 0.6rem;
@@ -51,7 +51,7 @@
 }
 
 .image-kind {
-  background: rgb(255 255 255 / 90%);
+  background: var(--media-label-background);
   border-radius: 999px;
   left: 0.7rem;
   padding: 0.35rem 0.6rem;
@@ -144,7 +144,7 @@
 }
 
 .offer-actions button {
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 
 .offer-copy {

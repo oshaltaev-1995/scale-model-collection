@@ -1,6 +1,12 @@
 <section class="auth-shell">
-  <div class="auth-hero" [class.auth-hero-light]="mode === 'register'" aria-hidden="true">
-    @if (mode === 'register') {
+  <div
+    class="auth-hero"
+    [class.auth-hero-light]="mode === 'register' && theme.effective() === 'light'"
+    aria-hidden="true"
+  >
+    @if (theme.effective() === 'dark') {
+      <img src="brand/oma-verstas-illustration-secondary-dark.svg" alt="" />
+    } @else if (mode === 'register') {
       <img src="brand/oma-verstas-illustration-primary-light.svg" alt="" />
     } @else {
       <img src="brand/oma-verstas-illustration-secondary-dark.svg" alt="" />

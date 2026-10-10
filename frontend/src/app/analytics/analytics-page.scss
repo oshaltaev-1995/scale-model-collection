@@ -115,7 +115,7 @@ app-analytics-page {
     background: var(--smc-surface);
     border: 1px solid var(--smc-border);
     border-radius: 1rem;
-    box-shadow: 0 0.35rem 1rem rgb(36 35 33 / 5%);
+    box-shadow: var(--smc-shadow-subtle);
     min-width: 0;
     padding: clamp(1rem, 3vw, 1.5rem);
   }
@@ -282,10 +282,10 @@ app-analytics-page {
   }
   .alert {
     align-items: center;
-    background: #fff1f0;
-    border: 1px solid #e6aaa5;
+    background: var(--smc-danger-surface);
+    border: 1px solid var(--smc-danger-border);
     border-radius: 0.7rem;
-    color: #7b211b;
+    color: var(--smc-danger);
     display: flex;
     gap: 1rem;
     justify-content: space-between;

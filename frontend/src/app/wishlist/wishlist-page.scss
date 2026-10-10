@@ -90,7 +90,7 @@ textarea {
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);
   border-radius: 0.8rem;
-  box-shadow: 0 7px 20px rgb(36 35 33 / 5%);
+  box-shadow: var(--smc-shadow);
   padding: 1rem;
   position: relative;
 }
@@ -106,12 +106,12 @@ textarea {
   padding: 0.35rem 0.55rem;
 }
 .priority.high {
-  background: #ffe3cd;
-  color: #8b3d00;
+  background: var(--smc-warning-surface);
+  color: var(--smc-warning);
 }
 .priority.low {
   background: var(--smc-surface-subtle);
-  color: #586578;
+  color: var(--smc-muted);
 }
 dl {
   display: grid;
@@ -150,7 +150,7 @@ dd {
   align-content: center;
   border: 1px solid var(--smc-border);
   border-radius: var(--smc-radius-sm);
-  color: var(--smc-graphite);
+  color: var(--smc-text);
   cursor: pointer;
   font-weight: 800;
   height: 2.75rem;
@@ -180,15 +180,15 @@ dd {
 }
 .actions a {
   align-content: center;
-  color: var(--smc-graphite);
+  color: var(--brand-link);
   font-weight: 700;
 }
 .danger {
-  color: #9b2833;
+  color: var(--smc-danger);
 }
 .alert,
 .notice {
-  background: #fff3d8;
+  background: var(--smc-warning-surface);
   border-radius: 0.5rem;
   padding: 0.75rem;
 }
@@ -200,7 +200,7 @@ dd {
 }
 .modal-backdrop {
   align-items: center;
-  background: rgb(16 26 23 / 72%);
+  background: var(--smc-surface-overlay);
   display: flex;
   inset: 0;
   justify-content: center;

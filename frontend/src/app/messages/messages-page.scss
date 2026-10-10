@@ -100,7 +100,7 @@
 }
 
 .conversation-row.unread {
-  background: color-mix(in srgb, var(--ov-rust-100) 55%, var(--smc-surface));
+  background: color-mix(in srgb, var(--smc-accent-soft) 55%, var(--smc-surface));
 }
 
 .conversation-avatar {
@@ -109,8 +109,8 @@
   width: 2.65rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--ov-forest-900);
-  color: var(--ov-white);
+  background: var(--smc-primary);
+  color: var(--smc-text-inverse);
   font-family: var(--smc-font-display);
   font-size: 1.2rem;
 }
@@ -146,7 +146,7 @@
   height: 0.55rem;
   margin-left: auto;
   border-radius: 50%;
-  background: var(--ov-rust-600);
+  background: var(--smc-accent);
 }
 
 .load-more,
@@ -247,7 +247,7 @@
 }
 
 .own-message .message-bubble {
-  border-color: color-mix(in srgb, var(--ov-forest-700) 30%, var(--smc-border));
+  border-color: color-mix(in srgb, var(--brand-primary) 30%, var(--smc-border));
   border-radius: 0.85rem 0.85rem 0.2rem;
   background: color-mix(in srgb, var(--ov-success-surface) 52%, var(--smc-surface));
 }
@@ -285,7 +285,7 @@
   margin: 0.45rem 0 0.6rem;
   padding: 0.6rem;
   border: 1px solid var(--smc-border);
-  border-left: 0.2rem solid var(--ov-rust-600);
+  border-left: 0.2rem solid var(--smc-accent);
   border-radius: var(--ov-radius-sm);
   background: var(--smc-surface-subtle);
 }
@@ -314,7 +314,7 @@
   display: grid;
   place-items: center;
   background: var(--smc-surface);
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
 }
 
 .message-context > div {
@@ -327,7 +327,7 @@
 }
 
 .message-context-label {
-  color: var(--ov-forest-800);
+  color: var(--brand-link);
   font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.05em;
@@ -390,7 +390,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgb(7 42 34 / 54%);
+  background: var(--smc-surface-overlay);
 }
 
 .report-dialog {

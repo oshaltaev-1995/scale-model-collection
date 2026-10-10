@@ -61,7 +61,7 @@
 }
 .danger-action {
   background: var(--smc-danger-surface);
-  border: 1px solid #d58a91;
+  border: 1px solid var(--smc-danger-border);
   border-radius: var(--smc-radius-sm);
   color: var(--smc-danger);
   font: inherit;

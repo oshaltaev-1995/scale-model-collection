@@ -174,8 +174,8 @@
 }
 
 .workspace-message.success {
-  background: #edf8f1;
-  color: #176537;
+  background: var(--smc-success-surface);
+  color: var(--smc-success);
 }
 
 @media (max-width: 720px) {

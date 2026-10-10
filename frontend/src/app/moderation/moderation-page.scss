@@ -41,8 +41,8 @@ button {
 }
 
 .queue-tabs button.active {
-  border-color: #315f3a;
-  background: #edf7ee;
+  border-color: var(--smc-success);
+  background: var(--smc-success-surface);
   font-weight: 700;
 }
 
@@ -110,11 +110,11 @@ button {
 }
 
 .status.open {
-  color: #76540d;
+  color: var(--smc-warning);
 }
 
 .status.resolved {
-  color: #315f3a;
+  color: var(--smc-success);
 }
 
 .facts {
@@ -147,11 +147,11 @@ button {
 }
 
 .plain-text-block.evidence {
-  background: #fff9e9;
+  background: var(--smc-warning-surface);
 }
 
 .plain-text-block.current {
-  background: #f5f7f5;
+  background: var(--smc-surface-subtle);
 }
 
 .resolution-form,
@@ -165,7 +165,7 @@ textarea {
   width: 100%;
   min-height: 7rem;
   padding: 0.7rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   font: inherit;
 }
@@ -174,15 +174,15 @@ select {
   box-sizing: border-box;
   min-height: 2.75rem;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #aeb6ae;
+  border: 1px solid var(--smc-border-strong);
   border-radius: 0.45rem;
   background: var(--surface, #fff);
   font: inherit;
 }
 
 .danger {
-  border-color: #8a2d24;
-  color: #8a2d24;
+  border-color: var(--smc-danger-border);
+  color: var(--smc-danger);
 }
 
 .message {
@@ -191,11 +191,11 @@ select {
 }
 
 .message.error {
-  background: #fff1e8;
+  background: var(--smc-danger-surface);
 }
 
 .message.success {
-  background: #edf7ee;
+  background: var(--smc-success-surface);
 }
 
 .privacy-boundary {
@@ -236,9 +236,9 @@ select {
 }
 
 .queue-tabs button.active {
-  background: var(--ov-forest-900);
-  border-color: var(--ov-forest-900);
-  color: var(--ov-white);
+  background: var(--smc-primary);
+  border-color: var(--smc-primary);
+  color: var(--smc-text-inverse);
 }
 
 .report-card,

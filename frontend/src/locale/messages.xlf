@@ -18338,6 +18338,12 @@
       <trans-unit id="communityInterestAdjusted" datatype="html"><source>Your recommendations have been adjusted.</source></trans-unit>
       <trans-unit id="communityAuthorSuppressed" datatype="html"><source>This collector will no longer be recommended in For You.</source></trans-unit>
       <trans-unit id="communityRecommendationUndo" datatype="html"><source>Undo</source></trans-unit>
+      <trans-unit id="themeAppearance" datatype="html"><source>Appearance</source></trans-unit>
+      <trans-unit id="themeAppearanceHelp" datatype="html"><source> Follow your device theme or choose a light or dark appearance for this browser. </source></trans-unit>
+      <trans-unit id="themeSystem" datatype="html"><source>System</source></trans-unit>
+      <trans-unit id="themeLight" datatype="html"><source>Light</source></trans-unit>
+      <trans-unit id="themeDark" datatype="html"><source>Dark</source></trans-unit>
+      <trans-unit id="publicUtilitiesLabel" datatype="html"><source>Language and appearance</source></trans-unit>
     </body>
   </file>
 </xliff>

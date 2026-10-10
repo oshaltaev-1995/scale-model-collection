@@ -3,9 +3,10 @@ import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
 import { AppLocale, LocaleService } from '../core/locale.service';
+import { ThemeSelector } from '../ui/theme-selector';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, ThemeSelector],
   selector: 'app-account-page',
   styleUrl: './account-page.scss',
   templateUrl: './account-page.html',

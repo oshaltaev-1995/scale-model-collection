@@ -21,6 +21,7 @@ from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
     enforce_community_post_mutation,
+    record_community_delete_event,
 )
 from scale_model_collection.community_interests import rebuild_post_interests
 from scale_model_collection.community_links import (
@@ -32,6 +33,11 @@ from scale_model_collection.community_links import (
     linked_object_row,
 )
 from scale_model_collection.community_media import post_media_keys
+from scale_model_collection.community_trust import (
+    CommunityContentKind,
+    CommunityModerationDecision,
+    assess_community_submission,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.messaging_blocks import messaging_block_exists_between
 from scale_model_collection.models import (
@@ -257,6 +263,18 @@ def _write_error(error: Exception) -> Exception:
     if isinstance(error, CommunityLinkError):
         return auth_error(error.code, status.HTTP_422_UNPROCESSABLE_CONTENT)
     return error
+
+
+def _reject_unsafe_submission(request: Request, *, content_kind: str, rule: str) -> Exception:
+    request.app.state.logger.warning(
+        "community submission rejected",
+        extra={
+            "event": "community_submission_rejected",
+            "operation": content_kind,
+            "error_category": rule,
+        },
+    )
+    return auth_error("COMMUNITY_CONTENT_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
 def _enqueue_job(
@@ -580,6 +598,19 @@ async def create_post(
                 user_id=auth.user.id,
                 event_type=CommunityAbuseEventType.COMMUNITY_POST_CREATED,
             )
+            assessment = await assess_community_submission(
+                session,
+                user_id=auth.user.id,
+                content_kind=CommunityContentKind.POST,
+                body=payload.body,
+                linked_object_count=len(payload.links),
+            )
+            if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                raise _reject_unsafe_submission(
+                    request,
+                    content_kind="post",
+                    rule=assessment.rule or "obvious_spam",
+                )
             profile = await _active_profile(session, auth.user.id)
             validated = await community_link_resolvers.validate_links(
                 session,
@@ -605,6 +636,26 @@ async def create_post(
             )
             await session.flush()
             await rebuild_post_interests(session, [row.id])
+            if assessment.decision == CommunityModerationDecision.REVIEW:
+                from scale_model_collection.community_reports import create_automated_review
+
+                automated = await create_automated_review(
+                    session,
+                    _settings(request),
+                    target_kind="post",
+                    post=row,
+                    comment=None,
+                    rule=assessment.rule or "low_information",
+                )
+                audit(
+                    session,
+                    action="community.automated_review_created",
+                    target_user_id=auth.user.id,
+                    resource_type="community_content_report",
+                    resource_id=automated.report.id,
+                    request_id=_request_id(request),
+                    metadata={"rule": assessment.rule or "review", "target_kind": "post"},
+                )
             audit(
                 session,
                 action="community.post_created",
@@ -665,6 +716,36 @@ async def update_post(
                 user_id=auth.user.id,
                 event_type=CommunityAbuseEventType.COMMUNITY_POST_EDITED,
             )
+            assessment = None
+            if "body" in payload.model_fields_set and payload.body is not None:
+                linked_object_count = (
+                    len(payload.links or [])
+                    if "links" in payload.model_fields_set
+                    else int(
+                        (
+                            await session.scalar(
+                                select(func.count())
+                                .select_from(PostLinkedObject)
+                                .where(PostLinkedObject.post_id == row.id)
+                            )
+                        )
+                        or 0
+                    )
+                )
+                assessment = await assess_community_submission(
+                    session,
+                    user_id=auth.user.id,
+                    content_kind=CommunityContentKind.POST,
+                    body=payload.body,
+                    linked_object_count=linked_object_count,
+                    exclude_content_id=row.id,
+                )
+                if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                    raise _reject_unsafe_submission(
+                        request,
+                        content_kind="post",
+                        rule=assessment.rule or "obvious_spam",
+                    )
             if "body" in payload.model_fields_set:
                 row.body = payload.body
             if "audience" in payload.model_fields_set:
@@ -691,6 +772,26 @@ async def update_post(
                 await rebuild_post_interests(session, [row.id])
             row.edited_at = utcnow()
             await session.flush()
+            if assessment is not None and assessment.decision == CommunityModerationDecision.REVIEW:
+                from scale_model_collection.community_reports import create_automated_review
+
+                automated = await create_automated_review(
+                    session,
+                    _settings(request),
+                    target_kind="post",
+                    post=row,
+                    comment=None,
+                    rule=assessment.rule or "low_information",
+                )
+                audit(
+                    session,
+                    action="community.automated_review_created",
+                    target_user_id=auth.user.id,
+                    resource_type="community_content_report",
+                    resource_id=automated.report.id,
+                    request_id=_request_id(request),
+                    metadata={"rule": assessment.rule or "review", "target_kind": "post"},
+                )
             profile = await session.get(PublicProfile, row.author_public_profile_id)
             audit(
                 session,
@@ -764,6 +865,11 @@ async def delete_post(
             resource_id=row.id,
             request_id=_request_id(request),
             actor_user_id=auth.user.id,
+        )
+        await record_community_delete_event(
+            session,
+            user_id=auth.user.id,
+            event_type=CommunityAbuseEventType.COMMUNITY_POST_DELETED,
         )
 
 

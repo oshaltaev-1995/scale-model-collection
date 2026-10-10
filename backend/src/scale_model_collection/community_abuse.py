@@ -306,6 +306,30 @@ async def enforce_community_interaction(
     await _consume_rate_event_locked(session, user_id=user_id, event_type=event_type, now=now)
 
 
+async def record_community_delete_event(
+    session: AsyncSession,
+    *,
+    user_id: UUID,
+    event_type: CommunityAbuseEventType,
+) -> None:
+    """Record successful delete-loop evidence without ever preventing user deletion."""
+
+    if event_type not in {
+        CommunityAbuseEventType.COMMUNITY_POST_DELETED,
+        CommunityAbuseEventType.COMMUNITY_COMMENT_DELETED,
+    }:
+        raise ValueError("unsupported Community delete event type")
+    session.add(
+        CommunityAbuseEvent(
+            id=uuid4(),
+            user_id=user_id,
+            event_type=event_type.value,
+            created_at=utcnow(),
+        )
+    )
+    await session.flush()
+
+
 async def consume_report_rate_event(
     session: AsyncSession,
     *,

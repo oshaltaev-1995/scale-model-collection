@@ -74,6 +74,8 @@ class CurrentTargetResponse(BaseModel):
 
 class CommunityReportResponse(BaseModel):
     id: UUID
+    source: Literal["user_report", "automated"]
+    automated_rule: str | None
     target_kind: Literal["post", "comment"]
     reason: str
     details: str | None
@@ -167,6 +169,8 @@ async def _response(
         body = target.body
     return CommunityReportResponse(
         id=report.id,
+        source=report.source,
+        automated_rule=report.automated_rule,
         target_kind=report.target_kind,
         reason=report.reason,
         details=report.details,
@@ -400,7 +404,7 @@ async def resolve_community_report(
             resource_type="community_content_report",
             resource_id=report.id,
             request_id=getattr(request.state, "request_id", None),
-            metadata={"outcome": report.outcome},
+            metadata={"outcome": report.outcome, "source": report.source},
         )
     reports, _total, _has_more = await _load_reports(
         session,

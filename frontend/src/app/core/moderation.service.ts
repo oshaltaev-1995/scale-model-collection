@@ -69,6 +69,8 @@ export interface ModerationReportPage {
 
 export interface CommunityContentReport {
   id: string;
+  source: 'user_report' | 'automated';
+  automated_rule: string | null;
   target_kind: 'post' | 'comment';
   reason: DiscussionReportReason;
   details: string | null;

@@ -21,7 +21,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
-CURRENT_REVISION = "20261010_0050"
+CURRENT_REVISION = "20261010_0051"
 HISTORICAL_REVISION = "20261004_0041"
 DEFAULT_EVIDENCE = Path("/var/lib/omaverstas/backup-activation/evidence")
 CONFIG = Path("/etc/omaverstas/backup.env")

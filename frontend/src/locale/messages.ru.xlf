@@ -2278,6 +2278,17 @@
       <trans-unit id="themeLight" datatype="html"><source>Light</source><target state="final">Светлая</target></trans-unit>
       <trans-unit id="themeDark" datatype="html"><source>Dark</source><target state="final">Тёмная</target></trans-unit>
       <trans-unit id="publicUtilitiesLabel" datatype="html"><source>Language and appearance</source><target state="final">Язык и оформление</target></trans-unit>
+      <trans-unit id="communityContentRejected" datatype="html"><source>This content could not be published. Review it and try again.</source><target state="final">Не удалось опубликовать материал. Проверьте его и попробуйте ещё раз.</target></trans-unit>
+      <trans-unit id="moderationReviewSource" datatype="html"><source>Review source</source><target state="final">Источник проверки</target></trans-unit>
+      <trans-unit id="moderationReviewSignal" datatype="html"><source>Review signal</source><target state="final">Причина проверки</target></trans-unit>
+      <trans-unit id="moderationAutomatedReview" datatype="html"><source>Automated review</source><target state="final">Автоматическая проверка</target></trans-unit>
+      <trans-unit id="moderationCollectorReport" datatype="html"><source>Collector report</source><target state="final">Жалоба коллекционера</target></trans-unit>
+      <trans-unit id="moderationRuleDeleteLoop" datatype="html"><source>Repeated create and delete activity</source><target state="final">Повторяющееся создание и удаление</target></trans-unit>
+      <trans-unit id="moderationRuleLinkFlood" datatype="html"><source>Unusually many links</source><target state="final">Необычно много ссылок</target></trans-unit>
+      <trans-unit id="moderationRuleLowInformation" datatype="html"><source>Repetitive low-information content</source><target state="final">Повторяющийся малосодержательный материал</target></trans-unit>
+      <trans-unit id="moderationRuleProviderReview" datatype="html"><source>Additional safety review</source><target state="final">Дополнительная проверка безопасности</target></trans-unit>
+      <trans-unit id="moderationRuleSimilarContent" datatype="html"><source>Repeated highly similar content</source><target state="final">Повторяющиеся похожие материалы</target></trans-unit>
+      <trans-unit id="moderationRuleSafetySignal" datatype="html"><source>Automated safety signal</source><target state="final">Автоматический сигнал безопасности</target></trans-unit>
     </body>
   </file>
 </xliff>

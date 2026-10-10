@@ -78,6 +78,12 @@ button {
   margin: 0;
 }
 
+.source-label {
+  margin: 0 0 0.25rem;
+  color: var(--muted-text, #5f665f);
+  font-size: 0.85rem;
+}
+
 .reason {
   font-weight: 700;
 }

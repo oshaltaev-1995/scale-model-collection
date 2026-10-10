@@ -336,6 +336,7 @@ export class CommunityService {
       COMMUNITY_POST_STALE: $localize`:@@communityPostStale:This post changed in another session. Reload it and try again.`,
       COMMUNITY_COMMENT_STALE: $localize`:@@communityCommentStale:This comment changed in another session. Reload and try again.`,
       COMMUNITY_COMMENT_DUPLICATE: $localize`:@@communityCommentDuplicate:That comment was already added.`,
+      COMMUNITY_CONTENT_REJECTED: $localize`:@@communityContentRejected:This content could not be published. Review it and try again.`,
       COMMUNITY_REPLY_INVALID: $localize`:@@communityReplyInvalid:Replies can be added one level deep.`,
       COMMUNITY_REPORT_FORBIDDEN: $localize`:@@communityReportForbidden:You cannot report your own content.`,
       COMMUNITY_REPORT_TARGET_UNAVAILABLE: $localize`:@@communityReportUnavailable:This content is no longer available to report.`,

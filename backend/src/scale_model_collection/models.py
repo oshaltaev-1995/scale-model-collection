@@ -80,6 +80,11 @@ class CommunityReportTargetKind(StrEnum):
     COMMENT = "comment"
 
 
+class CommunityReportSource(StrEnum):
+    USER_REPORT = "user_report"
+    AUTOMATED = "automated"
+
+
 class CommunityReportOutcome(StrEnum):
     NO_ACTION = "no_action"
     CONTENT_REMOVED = "content_removed"
@@ -269,9 +274,11 @@ class CommunityAbuseEventType(StrEnum):
     DIRECT_MESSAGE_REPORT_CREATED = "direct_message_report_created"
     COMMUNITY_POST_CREATED = "community_post_created"
     COMMUNITY_POST_EDITED = "community_post_edited"
+    COMMUNITY_POST_DELETED = "community_post_deleted"
     COMMUNITY_REACTION_CHANGED = "community_reaction_changed"
     COMMUNITY_COMMENT_CREATED = "community_comment_created"
     COMMUNITY_COMMENT_EDITED = "community_comment_edited"
+    COMMUNITY_COMMENT_DELETED = "community_comment_deleted"
     COMMUNITY_SAVE_CHANGED = "community_save_changed"
     COMMUNITY_CONTENT_REPORT_CREATED = "community_content_report_created"
 
@@ -1076,6 +1083,16 @@ class CommunityContentReport(TimestampMixin, Base):
             "(resolved_at IS NOT NULL AND outcome IS NOT NULL)",
             name="ck_community_reports_resolution_shape",
         ),
+        CheckConstraint(
+            "source IN ('user_report', 'automated')",
+            name="ck_community_reports_source",
+        ),
+        CheckConstraint(
+            "(source = 'user_report' AND automated_rule IS NULL) OR "
+            "(source = 'automated' AND reporter_user_id IS NULL "
+            "AND automated_rule IS NOT NULL)",
+            name="ck_community_reports_automated_shape",
+        ),
         Index(
             "uq_community_reports_reporter_post",
             "reporter_user_id",
@@ -1094,6 +1111,22 @@ class CommunityContentReport(TimestampMixin, Base):
         Index("ix_community_reports_post", "post_id"),
         Index("ix_community_reports_comment", "comment_id"),
         Index("ix_community_reports_purge", "evidence_purged_at", "evidence_purge_after"),
+        Index(
+            "uq_community_reports_open_automated_post",
+            "post_id",
+            unique=True,
+            postgresql_where=text(
+                "source = 'automated' AND post_id IS NOT NULL AND resolved_at IS NULL"
+            ),
+        ),
+        Index(
+            "uq_community_reports_open_automated_comment",
+            "comment_id",
+            unique=True,
+            postgresql_where=text(
+                "source = 'automated' AND comment_id IS NOT NULL AND resolved_at IS NULL"
+            ),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -1101,6 +1134,10 @@ class CommunityContentReport(TimestampMixin, Base):
         PGUUID(as_uuid=True),
         ForeignKey("users.id", name="fk_community_reports_reporter", ondelete="SET NULL"),
     )
+    source: Mapped[str] = mapped_column(
+        String(20), default=CommunityReportSource.USER_REPORT, nullable=False
+    )
+    automated_rule: Mapped[str | None] = mapped_column(String(64))
     target_kind: Mapped[str] = mapped_column(String(16), nullable=False)
     post_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True),
@@ -2972,9 +3009,10 @@ class CommunityAbuseEvent(Base):
             "event_type IN ('discussion_post_created', 'discussion_comment_edited', "
             "'discussion_report_created', 'direct_message_sent', "
             "'new_direct_conversation', 'direct_message_report_created', "
-            "'community_post_created', 'community_post_edited', "
+            "'community_post_created', 'community_post_edited', 'community_post_deleted', "
             "'community_reaction_changed', 'community_comment_created', "
-            "'community_comment_edited', 'community_save_changed', "
+            "'community_comment_edited', 'community_comment_deleted', "
+            "'community_save_changed', "
             "'community_content_report_created')",
             name="ck_community_abuse_events_type",
         ),

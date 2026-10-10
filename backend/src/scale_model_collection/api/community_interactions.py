@@ -6,7 +6,7 @@ import base64
 import binascii
 import json
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -39,8 +39,18 @@ from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
     enforce_community_interaction,
+    record_community_delete_event,
 )
-from scale_model_collection.community_reports import CommunityReportError, create_community_report
+from scale_model_collection.community_reports import (
+    CommunityReportError,
+    create_automated_review,
+    create_community_report,
+)
+from scale_model_collection.community_trust import (
+    CommunityContentKind,
+    CommunityModerationDecision,
+    assess_community_submission,
+)
 from scale_model_collection.models import (
     CommunityAbuseEventType,
     CommunityReportTargetKind,
@@ -188,6 +198,20 @@ def _decode_cursor(value: str | None) -> tuple[datetime | None, UUID | None]:
         return created_at, row_id
     except (ValueError, TypeError, IndexError, json.JSONDecodeError, binascii.Error) as exc:
         raise auth_error("COMMUNITY_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from exc
+
+
+def _reject_unsafe_comment(request: Request, *, rule: str) -> Exception:
+    request.app.state.logger.warning(
+        "community submission rejected",
+        extra={
+            "event": "community_submission_rejected",
+            "operation": "comment",
+            "error_category": rule,
+        },
+    )
+    if rule == "duplicate_content":
+        return auth_error("COMMUNITY_COMMENT_DUPLICATE", status.HTTP_409_CONFLICT)
+    return auth_error("COMMUNITY_CONTENT_REJECTED", status.HTTP_422_UNPROCESSABLE_CONTENT)
 
 
 async def _readable_post(
@@ -397,18 +421,18 @@ async def create_comment(
                 event_type=CommunityAbuseEventType.COMMUNITY_COMMENT_CREATED,
                 apply_posting_restriction=True,
             )
-            duplicate = await session.scalar(
-                select(PostComment.id).where(
-                    PostComment.post_id == post.id,
-                    PostComment.author_user_id == auth.user.id,
-                    PostComment.body == payload.body,
-                    PostComment.created_at > utcnow() - timedelta(minutes=10),
-                    PostComment.deleted_at.is_(None),
-                    PostComment.moderation_removed_at.is_(None),
-                )
+            assessment = await assess_community_submission(
+                session,
+                user_id=auth.user.id,
+                content_kind=CommunityContentKind.COMMENT,
+                body=payload.body,
+                target_post_id=post.id,
             )
-            if duplicate is not None:
-                raise auth_error("COMMUNITY_COMMENT_DUPLICATE", status.HTTP_409_CONFLICT)
+            if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                raise _reject_unsafe_comment(
+                    request,
+                    rule=assessment.rule or "obvious_spam",
+                )
             row = PostComment(
                 post_id=post.id,
                 parent_comment_id=parent.id if parent is not None else None,
@@ -418,6 +442,25 @@ async def create_comment(
             )
             session.add(row)
             await session.flush()
+            if assessment.decision == CommunityModerationDecision.REVIEW:
+                automated = await create_automated_review(
+                    session,
+                    _settings(request),
+                    target_kind="comment",
+                    post=post,
+                    comment=row,
+                    rule=assessment.rule or "low_information",
+                )
+                audit(
+                    session,
+                    action="community.automated_review_created",
+                    actor_user_id=None,
+                    target_user_id=auth.user.id,
+                    resource_type="community_content_report",
+                    resource_id=automated.report.id,
+                    request_id=getattr(request.state, "request_id", None),
+                    metadata={"rule": assessment.rule or "review", "target_kind": "comment"},
+                )
             await _emit_comment_notification(
                 session, post=post, comment=row, actor_profile=profile, parent=parent
             )
@@ -503,6 +546,7 @@ async def list_comments(
 async def update_comment(
     comment_id: UUID,
     payload: CommentUpdate,
+    request: Request,
     auth: UnsafeAuth,
     session: DBSession,
 ) -> CommentResponse:
@@ -529,10 +573,47 @@ async def update_comment(
                 event_type=CommunityAbuseEventType.COMMUNITY_COMMENT_EDITED,
                 apply_posting_restriction=True,
             )
+            assessment = await assess_community_submission(
+                session,
+                user_id=auth.user.id,
+                content_kind=CommunityContentKind.COMMENT,
+                body=payload.body,
+                target_post_id=row.post_id,
+                exclude_content_id=row.id,
+            )
+            if assessment.decision == CommunityModerationDecision.REJECT_OBVIOUS_SPAM:
+                raise _reject_unsafe_comment(
+                    request,
+                    rule=assessment.rule or "obvious_spam",
+                )
             row.body = payload.body
             row.edited_at = utcnow()
             await session.flush()
             profile = await session.get(PublicProfile, row.author_public_profile_id)
+            if assessment.decision == CommunityModerationDecision.REVIEW:
+                post = await session.get(Post, row.post_id)
+                if post is not None:
+                    automated = await create_automated_review(
+                        session,
+                        _settings(request),
+                        target_kind="comment",
+                        post=post,
+                        comment=row,
+                        rule=assessment.rule or "low_information",
+                    )
+                    audit(
+                        session,
+                        action="community.automated_review_created",
+                        actor_user_id=None,
+                        target_user_id=auth.user.id,
+                        resource_type="community_content_report",
+                        resource_id=automated.report.id,
+                        request_id=getattr(request.state, "request_id", None),
+                        metadata={
+                            "rule": assessment.rule or "review",
+                            "target_kind": "comment",
+                        },
+                    )
         return _comment_response(row, profile, viewer_user_id=auth.user.id)
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc
@@ -559,6 +640,11 @@ async def delete_comment(comment_id: UUID, auth: UnsafeAuth, session: DBSession)
                 row.body = None
                 row.deleted_at = utcnow()
                 row.edited_at = None
+                await record_community_delete_event(
+                    session,
+                    user_id=auth.user.id,
+                    event_type=CommunityAbuseEventType.COMMUNITY_COMMENT_DELETED,
+                )
     except (CommunityPostingRestrictedError, CommunityRateLimitedError) as exc:
         raise _interaction_error(exc) from exc
 

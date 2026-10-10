@@ -18,6 +18,7 @@ from scale_model_collection.models import (
     CommunityContentReport,
     CommunityReportMediaEvidence,
     CommunityReportOutcome,
+    CommunityReportSource,
     JobStatus,
     Post,
     PostComment,
@@ -30,6 +31,15 @@ from scale_model_collection.security import encrypt_job_payload, utcnow
 from scale_model_collection.storage import ObjectStorage
 
 EVIDENCE_RETENTION = timedelta(days=90)
+AUTOMATED_REVIEW_RULES = frozenset(
+    {
+        "delete_recreate_loop",
+        "link_flood",
+        "low_information",
+        "provider_review",
+        "similar_content_flood",
+    }
+)
 
 
 class CommunityReportError(ValueError):
@@ -42,6 +52,90 @@ class CommunityReportError(ValueError):
 class ReportCreationResult:
     report: CommunityContentReport
     created: bool
+
+
+def _schedule_evidence_purge(
+    session: AsyncSession,
+    *,
+    report: CommunityContentReport,
+    settings: Settings,
+) -> None:
+    job_id = uuid4()
+    session.add(
+        BackgroundJob(
+            id=job_id,
+            kind="purge_community_report_evidence",
+            payload_encrypted=encrypt_job_payload(
+                {
+                    "community_report_id": str(report.id),
+                    "purge_after": report.evidence_purge_after.isoformat(),
+                },
+                job_id=str(job_id),
+                settings=settings,
+            ),
+            idempotency_key=f"community-report-evidence-purge:{report.id}",
+            status=JobStatus.QUEUED,
+            attempts=0,
+            max_attempts=settings.worker_max_attempts,
+            run_after=report.evidence_purge_after,
+        )
+    )
+
+
+async def create_automated_review(
+    session: AsyncSession,
+    settings: Settings,
+    *,
+    target_kind: str,
+    post: Post,
+    comment: PostComment | None,
+    rule: str,
+) -> ReportCreationResult:
+    """Queue bounded deterministic evidence without implying a policy violation."""
+
+    if rule not in AUTOMATED_REVIEW_RULES:
+        raise ValueError("unsupported automated Community review rule")
+    target_id = comment.id if comment is not None else post.id
+    existing = await session.scalar(
+        select(CommunityContentReport).where(
+            CommunityContentReport.source == CommunityReportSource.AUTOMATED.value,
+            CommunityContentReport.resolved_at.is_(None),
+            (
+                CommunityContentReport.comment_id == target_id
+                if comment is not None
+                else CommunityContentReport.post_id == target_id
+            ),
+        )
+    )
+    if existing is not None:
+        return ReportCreationResult(existing, False)
+    evidence_body = comment.body if comment is not None else post.body
+    if evidence_body is None:
+        raise CommunityReportError("COMMUNITY_REPORT_TARGET_UNAVAILABLE")
+    now = utcnow()
+    report = CommunityContentReport(
+        id=uuid4(),
+        reporter_user_id=None,
+        source=CommunityReportSource.AUTOMATED.value,
+        automated_rule=rule,
+        target_kind=target_kind,
+        post_id=post.id if comment is None else None,
+        comment_id=comment.id if comment is not None else None,
+        reported_author_public_profile_id=(
+            comment.author_public_profile_id
+            if comment is not None
+            else post.author_public_profile_id
+        ),
+        reason="spam",
+        details=None,
+        evidence_body=evidence_body,
+        evidence_created_at=now,
+        evidence_purge_after=now + EVIDENCE_RETENTION,
+    )
+    session.add(report)
+    await session.flush()
+    _schedule_evidence_purge(session, report=report, settings=settings)
+    return ReportCreationResult(report, True)
 
 
 async def create_community_report(
@@ -137,26 +231,7 @@ async def create_community_report(
             for key in copied:
                 await storage.delete(key=key)
             raise
-    job_id = uuid4()
-    session.add(
-        BackgroundJob(
-            id=job_id,
-            kind="purge_community_report_evidence",
-            payload_encrypted=encrypt_job_payload(
-                {
-                    "community_report_id": str(report.id),
-                    "purge_after": report.evidence_purge_after.isoformat(),
-                },
-                job_id=str(job_id),
-                settings=settings,
-            ),
-            idempotency_key=f"community-report-evidence-purge:{report.id}",
-            status=JobStatus.QUEUED,
-            attempts=0,
-            max_attempts=settings.worker_max_attempts,
-            run_after=report.evidence_purge_after,
-        )
-    )
+    _schedule_evidence_purge(session, report=report, settings=settings)
     return ReportCreationResult(report, True)
 
 

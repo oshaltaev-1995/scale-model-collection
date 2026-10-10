@@ -350,6 +350,25 @@ export class ModerationPage implements OnInit {
     return labels[reason];
   }
 
+  protected communityReportSourceLabel(source: CommunityContentReport['source']): string {
+    return source === 'automated'
+      ? $localize`:@@moderationAutomatedReview:Automated review`
+      : $localize`:@@moderationCollectorReport:Collector report`;
+  }
+
+  protected automatedRuleLabel(rule: string | null): string {
+    const labels: Record<string, string> = {
+      delete_recreate_loop: $localize`:@@moderationRuleDeleteLoop:Repeated create and delete activity`,
+      link_flood: $localize`:@@moderationRuleLinkFlood:Unusually many links`,
+      low_information: $localize`:@@moderationRuleLowInformation:Repetitive low-information content`,
+      provider_review: $localize`:@@moderationRuleProviderReview:Additional safety review`,
+      similar_content_flood: $localize`:@@moderationRuleSimilarContent:Repeated highly similar content`,
+    };
+    return rule && labels[rule]
+      ? labels[rule]
+      : $localize`:@@moderationRuleSafetySignal:Automated safety signal`;
+  }
+
   protected outcomeLabel(outcome: ModerationOutcome): string {
     return outcome === 'no_action'
       ? $localize`:@@moderationOutcomeNoAction:No action`

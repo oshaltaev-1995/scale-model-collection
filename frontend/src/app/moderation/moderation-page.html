@@ -367,6 +367,12 @@
             <article class="report-card">
               <div class="report-card-heading">
                 <div>
+                  <p class="source-label">
+                    {{ communityReportSourceLabel(report.source) }}
+                    @if (report.source === 'automated') {
+                      · {{ automatedRuleLabel(report.automated_rule) }}
+                    }
+                  </p>
                   <p class="reason">{{ reasonLabel(report.reason) }}</p>
                   <p class="meta">
                     @if (report.target_kind === 'post') {
@@ -434,6 +440,16 @@
           <p class="message error" role="alert">{{ resolutionError() }}</p>
         }
         <dl class="facts">
+          <div>
+            <dt i18n="@@moderationReviewSource">Review source</dt>
+            <dd>{{ communityReportSourceLabel(report.source) }}</dd>
+          </div>
+          @if (report.source === 'automated') {
+            <div>
+              <dt i18n="@@moderationReviewSignal">Review signal</dt>
+              <dd>{{ automatedRuleLabel(report.automated_rule) }}</dd>
+            </div>
+          }
           <div>
             <dt i18n="@@moderationReason">Reason</dt>
             <dd>{{ reasonLabel(report.reason) }}</dd>

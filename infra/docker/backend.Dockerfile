@@ -1,10 +1,9 @@
-FROM python:3.14.8-slim-trixie
+FROM python:3.14.8-alpine3.23
 
 ARG SMC_BACKEND_INCLUDE_DEV=false
 
-RUN apt-get update \
-    && apt-get upgrade -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk upgrade --no-cache && \
+    if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then apk add --no-cache bash; fi
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.5 /uv /uvx /bin/
 
@@ -33,7 +32,12 @@ RUN if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then \
         uv sync --locked; \
     else \
         uv sync --locked --no-dev; \
-    fi
+    fi && \
+    rm -rf /usr/local/lib/python3.14/site-packages/pip \
+        /usr/local/lib/python3.14/site-packages/pip-*.dist-info \
+        /usr/local/bin/pip \
+        /usr/local/bin/pip3 \
+        /usr/local/bin/pip3.14
 
 EXPOSE 8000
 

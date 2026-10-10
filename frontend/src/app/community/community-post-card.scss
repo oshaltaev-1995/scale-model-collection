@@ -158,6 +158,10 @@ footer {
   text-decoration: none;
 }
 
+.static-action {
+  cursor: default;
+}
+
 .quiet-action:hover,
 .quiet-action:focus-visible,
 .quiet-action.active {

@@ -1205,128 +1205,128 @@
         </context-group>
       </trans-unit>
       <trans-unit id="navCommunityPosts" datatype="html">
-        <source>Community posts</source>
+        <source>Community</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">112,116</context>
+          <context context-type="linenumber">112,115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFeed" datatype="html">
         <source>Feed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">121,123</context>
+          <context context-type="linenumber">122,124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navFollowing" datatype="html">
         <source>Following</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">130,133</context>
+          <context context-type="linenumber">132,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navSaved" datatype="html">
         <source>Saved</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">138,140</context>
+          <context context-type="linenumber">140,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navMessages" datatype="html">
         <source>Messages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">149,150</context>
+          <context context-type="linenumber">151,152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navNotifications" datatype="html">
         <source>Notifications</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">167,168</context>
+          <context context-type="linenumber">169,170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navGroupManage" datatype="html">
         <source>Manage</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">179,181</context>
+          <context context-type="linenumber">181,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navTransfers" datatype="html">
         <source>Import &amp; export</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">187,190</context>
+          <context context-type="linenumber">189,192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navPublicProfile" datatype="html">
         <source>Public profile</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">196,199</context>
+          <context context-type="linenumber">198,201</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navPrivacySharing" datatype="html">
         <source>Privacy &amp; sharing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">205,207</context>
+          <context context-type="linenumber">207,209</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navModeration" datatype="html">
         <source>Moderation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">215,218</context>
+          <context context-type="linenumber">217,220</context>
         </context-group>
       </trans-unit>
       <trans-unit id="applicationBrand" datatype="html">
         <source>OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">232,233</context>
+          <context context-type="linenumber">234,235</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">397,399</context>
+          <context context-type="linenumber">399,401</context>
         </context-group>
       </trans-unit>
       <trans-unit id="workspaceNavigation" datatype="html">
         <source>Workspace</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">235</context>
+          <context context-type="linenumber">237</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">322,323</context>
+          <context context-type="linenumber">324,325</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navAccount" datatype="html">
         <source>Account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">251,252</context>
+          <context context-type="linenumber">253,254</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">354,355</context>
+          <context context-type="linenumber">356,357</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2826581353496868063" datatype="html">
         <source>Language</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">258</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">359</context>
+          <context context-type="linenumber">361</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">409</context>
+          <context context-type="linenumber">411</context>
         </context-group>
         <note priority="1" from="description">Language switcher label</note>
       </trans-unit>
@@ -1334,61 +1334,61 @@
         <source> Log out </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">276,277</context>
+          <context context-type="linenumber">278,279</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">379,380</context>
+          <context context-type="linenumber">381,382</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mobileProductName" datatype="html">
         <source>OMA VERSTAS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">291,292</context>
+          <context context-type="linenumber">293,294</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">407,409</context>
+          <context context-type="linenumber">409,411</context>
         </context-group>
       </trans-unit>
       <trans-unit id="openNavigation" datatype="html">
         <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">304,306</context>
+          <context context-type="linenumber">306,308</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeNavigation" datatype="html">
         <source>Close navigation</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">313,314</context>
+          <context context-type="linenumber">315,316</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">331,332</context>
+          <context context-type="linenumber">333,334</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navigationTitle" datatype="html">
         <source>Navigate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">326,328</context>
+          <context context-type="linenumber">328,330</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navLogin" datatype="html">
         <source>Log in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">410,411</context>
+          <context context-type="linenumber">412,413</context>
         </context-group>
       </trans-unit>
       <trans-unit id="navRegister" datatype="html">
         <source>Register</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">411,413</context>
+          <context context-type="linenumber">413,415</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notificationsUnreadLabel" datatype="html">
@@ -1876,7 +1876,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">432,433</context>
+          <context context-type="linenumber">487,488</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -1903,7 +1903,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">368,370</context>
+          <context context-type="linenumber">423,425</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueNoApprovedImage" datatype="html">
@@ -1918,7 +1918,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">378,380</context>
+          <context context-type="linenumber">433,435</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueReferenceEntity" datatype="html">
@@ -2121,7 +2121,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">341,342</context>
+          <context context-type="linenumber">396,397</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeAvailableTitle" datatype="html">
@@ -2139,7 +2139,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">349,351</context>
+          <context context-type="linenumber">404,406</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeLoading" datatype="html">
@@ -2164,7 +2164,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">397,399</context>
+          <context context-type="linenumber">452,454</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeProposeAction" datatype="html">
@@ -2179,7 +2179,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">406,407</context>
+          <context context-type="linenumber">461,462</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -2194,7 +2194,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">422,423</context>
+          <context context-type="linenumber">477,478</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadMore" datatype="html">
@@ -2205,7 +2205,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">424,425</context>
+          <context context-type="linenumber">479,480</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-item-page.html</context>
@@ -2653,11 +2653,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">193,195</context>
+          <context context-type="linenumber">248,250</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">302,304</context>
+          <context context-type="linenumber">357,359</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
@@ -2711,11 +2711,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">218,219</context>
+          <context context-type="linenumber">273,274</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">327,328</context>
+          <context context-type="linenumber">382,383</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
@@ -4795,7 +4795,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">499,500</context>
+          <context context-type="linenumber">554,555</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/wishlist/wishlist-page.html</context>
@@ -10392,7 +10392,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">118,121</context>
+          <context context-type="linenumber">128,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoadMoreComments" datatype="html">
@@ -10480,7 +10480,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">291</context>
+          <context context-type="linenumber">303</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportReceived" datatype="html">
@@ -10498,7 +10498,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityCommentRemoved" datatype="html">
@@ -10593,7 +10593,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityAudienceFollowers" datatype="html">
@@ -10604,7 +10604,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostBodyLabel" datatype="html">
@@ -10691,78 +10691,139 @@
           <context context-type="linenumber">160,162</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="communityYourPosts" datatype="html">
-        <source>Your posts</source>
+      <trans-unit id="communityFeedEyebrow" datatype="html">
+        <source>Collector publication</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">173,175</context>
+          <context context-type="linenumber">175,176</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityFeedHeading" datatype="html">
+        <source>Community posts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">176,179</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityFeedTabsLabel" datatype="html">
+        <source>Community feed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">181,182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityLatestTab" datatype="html">
+        <source> Latest </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">192,194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityFollowingTab" datatype="html">
+        <source> Following </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">202,204</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoading" datatype="html">
         <source>Loading posts…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">175,176</context>
+          <context context-type="linenumber">207,208</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">127,128</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="communityEmpty" datatype="html">
-        <source>You have not shared a community post yet.</source>
+      <trans-unit id="communityFollowingEmptyHeading" datatype="html">
+        <source>Your Following timeline is quiet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">179,181</context>
+          <context context-type="linenumber">213,214</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityFollowingEmptyBody" datatype="html">
+        <source> Follow collectors to see their public and followers-only posts here. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">215,217</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityExploreLatest" datatype="html">
+        <source> Explore Latest </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">223,225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityLatestEmpty" datatype="html">
+        <source>No public posts yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-page.html</context>
+          <context context-type="linenumber">227,230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">200,202</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLoadMore" datatype="html">
         <source>Load more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">202,204</context>
+          <context context-type="linenumber">251,253</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">249,251</context>
+          <context context-type="linenumber">298,300</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">161,163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedEyebrow" datatype="html">
         <source>Private to you</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">211,212</context>
+          <context context-type="linenumber">260,261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedHeading" datatype="html">
         <source>Saved posts</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">212,214</context>
+          <context context-type="linenumber">261,263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedEmpty" datatype="html">
         <source>Posts you save will appear here.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">215,217</context>
+          <context context-type="linenumber">264,266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavedUnavailable" datatype="html">
         <source>Saved post unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">228,230</context>
+          <context context-type="linenumber">277,279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityRemoveSaved" datatype="html">
         <source> Remove from saved </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-page.html</context>
-          <context context-type="linenumber">235,236</context>
+          <context context-type="linenumber">284,285</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPublishedMediaWarning" datatype="html">
@@ -10825,42 +10886,49 @@
         <source>Appreciate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="communityAppreciationCount" datatype="html">
+        <source>Appreciations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/community/community-post-card.html</context>
+          <context context-type="linenumber">107,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityDiscuss" datatype="html">
         <source>Discuss</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">104,105</context>
+          <context context-type="linenumber">112,113</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communitySavePost" datatype="html">
         <source>Save</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">114,116</context>
+          <context context-type="linenumber">123,125</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityOpenPost" datatype="html">
         <source>Open post</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.html</context>
-          <context context-type="linenumber">122,125</context>
+          <context context-type="linenumber">132,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageProcessing" datatype="html">
         <source>Image processing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageFailed" datatype="html">
         <source>Image unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/community/community-post-card.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="errorInvalidCredentials" datatype="html">
@@ -11155,98 +11223,98 @@
         <source>Create and activate your public profile before sharing with the community.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">279</context>
+          <context context-type="linenumber">291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostPostingRestricted" datatype="html">
         <source>Community posting is temporarily unavailable for this account.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostRateLimited" datatype="html">
         <source>You are sharing too quickly. Wait a moment and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">281</context>
+          <context context-type="linenumber">293</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityLinkUnavailable" datatype="html">
         <source>The linked collectible is no longer available to publish.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">294</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityPostStale" datatype="html">
         <source>This post changed in another session. Reload it and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">283</context>
+          <context context-type="linenumber">295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityCommentStale" datatype="html">
         <source>This comment changed in another session. Reload and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">284</context>
+          <context context-type="linenumber">296</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityCommentDuplicate" datatype="html">
         <source>That comment was already added.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">285</context>
+          <context context-type="linenumber">297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReplyInvalid" datatype="html">
         <source>Replies can be added one level deep.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">286</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportForbidden" datatype="html">
         <source>You cannot report your own content.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">287</context>
+          <context context-type="linenumber">299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityReportUnavailable" datatype="html">
         <source>This content is no longer available to report.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">288</context>
+          <context context-type="linenumber">300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageLimit" datatype="html">
         <source>You can attach up to four images to a post.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">289</context>
+          <context context-type="linenumber">301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityImageTooLarge" datatype="html">
         <source>One of the selected images is too large.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">290</context>
+          <context context-type="linenumber">302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityInvalid" datatype="html">
         <source>Check the post and try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">292</context>
+          <context context-type="linenumber">304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="communityUnavailable" datatype="html">
         <source>Community could not be loaded. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/community.service.ts</context>
-          <context context-type="linenumber">293</context>
+          <context context-type="linenumber">305</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reportInvalid" datatype="html">
@@ -11935,11 +12003,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">147,149</context>
+          <context context-type="linenumber">202,204</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">266,268</context>
+          <context context-type="linenumber">321,323</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
@@ -11974,19 +12042,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">154,155</context>
+          <context context-type="linenumber">209,210</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">157,158</context>
+          <context context-type="linenumber">212,213</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">256,257</context>
+          <context context-type="linenumber">311,312</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">259,260</context>
+          <context context-type="linenumber">314,315</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
@@ -12017,7 +12085,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">225,226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="viewItem" datatype="html">
@@ -12028,7 +12096,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">279,280</context>
+          <context context-type="linenumber">334,335</context>
         </context-group>
       </trans-unit>
       <trans-unit id="feedCatalogueNoRoute" datatype="html">
@@ -12088,7 +12156,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
-          <context context-type="linenumber">285</context>
+          <context context-type="linenumber">343</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
@@ -12111,7 +12179,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
-          <context context-type="linenumber">286</context>
+          <context context-type="linenumber">344</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
@@ -12134,7 +12202,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
-          <context context-type="linenumber">287</context>
+          <context context-type="linenumber">345</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.ts</context>
@@ -12285,7 +12353,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">477,479</context>
+          <context context-type="linenumber">532,534</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeComposePlaceholder" datatype="html">
@@ -12307,7 +12375,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">508,510</context>
+          <context context-type="linenumber">563,565</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesSendAction" datatype="html">
@@ -12322,7 +12390,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">510,512</context>
+          <context context-type="linenumber">565,567</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesEyebrow" datatype="html">
@@ -12561,7 +12629,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">485,486</context>
+          <context context-type="linenumber">540,541</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesPrivateEyebrow" datatype="html">
@@ -14598,50 +14666,78 @@
           <context context-type="linenumber">80,81</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="publicProfilePostsEyebrow" datatype="html">
+        <source> Collector publication </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">119,121</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfilePostsHeading" datatype="html">
+        <source>Posts</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfilePostsEmpty" datatype="html">
+        <source>No posts to show</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">133,134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="publicProfilePostsEmptyBody" datatype="html">
+        <source> This collector has no posts available to you right now. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
+          <context context-type="linenumber">135,137</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="publicProfileCollectionEyebrow" datatype="html">
         <source> Public shelves </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicCollections" datatype="html">
         <source>Public collections</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">120,122</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicCollectionsCount" datatype="html">
         <source>public collections</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">124,126</context>
+          <context context-type="linenumber">179,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noPublicCollectionsYet" datatype="html">
         <source>No public collections yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">185,186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noPublicCollectionsBody" datatype="html">
         <source> This collector has not published any collections. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">132,134</context>
+          <context context-type="linenumber">187,189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicItemsCount" datatype="html">
         <source>public items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">168,169</context>
+          <context context-type="linenumber">223,224</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">233,235</context>
+          <context context-type="linenumber">288,290</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/public-collections/public-collection-page.html</context>
@@ -14656,91 +14752,91 @@
         <source>Public collection pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">235,236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicProfileItemsEyebrow" datatype="html">
         <source> Selected for public view </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">227,229</context>
+          <context context-type="linenumber">282,284</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicItems" datatype="html">
         <source>Public items</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">229,231</context>
+          <context context-type="linenumber">284,286</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noPublicItemsYet" datatype="html">
         <source>No public items yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">239,240</context>
+          <context context-type="linenumber">294,295</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noPublicItemsBody" datatype="html">
         <source>This collector has not published any items.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">240,242</context>
+          <context context-type="linenumber">295,297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicItemPages" datatype="html">
         <source>Public item pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">289,290</context>
+          <context context-type="linenumber">344,345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeProfileTitle" datatype="html">
         <source> Available for exchange </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">343,344</context>
+          <context context-type="linenumber">398,399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeNoApprovedImage" datatype="html">
         <source>No approved Catalogue image</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">375,376</context>
+          <context context-type="linenumber">430,431</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesNewConversationEyebrow" datatype="html">
         <source> New private conversation </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">459,461</context>
+          <context context-type="linenumber">514,516</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesMessageCollectorPrefix" datatype="html">
         <source>Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">462,463</context>
+          <context context-type="linenumber">517,518</context>
         </context-group>
       </trans-unit>
       <trans-unit id="messagesCloseStartDialog" datatype="html">
         <source>Close message dialog</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.html</context>
-          <context context-type="linenumber">471,472</context>
+          <context context-type="linenumber">526,527</context>
         </context-group>
       </trans-unit>
       <trans-unit id="followSuccess" datatype="html">
         <source>You are now following this collector.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
-          <context context-type="linenumber">220</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="unfollowSuccess" datatype="html">
         <source>You are no longer following this collector.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/profile/public-profile-page.ts</context>
-          <context context-type="linenumber">221</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="publicCollectionLoading" datatype="html">

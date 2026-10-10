@@ -2139,7 +2139,7 @@
       <trans-unit id="moderationMessageContextEvidence" datatype="html"><source>Message context evidence</source><target state="final">Контекст сообщения</target></trans-unit>
       <trans-unit id="moderationExchangeContextAvailable" datatype="html"><source>The reported message had available Exchange context.</source><target state="final">В сообщении был доступный контекст обмена.</target></trans-unit>
       <trans-unit id="moderationExchangeContextUnavailable" datatype="html"><source>The reported message had unavailable Exchange context.</source><target state="final">В сообщении был недоступный контекст обмена.</target></trans-unit>
-      <trans-unit id="navCommunityPosts" datatype="html"><source>Community posts</source><target state="final">Публикации сообщества</target></trans-unit>
+      <trans-unit id="navCommunityPosts" datatype="html"><source>Community</source><target state="final">Сообщество</target></trans-unit>
       <trans-unit id="communityPublishedMediaWarning" datatype="html"><source>Post published. One or more images could not be attached.</source><target state="final">Публикация размещена. Не все изображения удалось прикрепить.</target></trans-unit>
       <trans-unit id="communityPublished" datatype="html"><source>Your post was shared.</source><target state="final">Ваша публикация размещена.</target></trans-unit>
       <trans-unit id="communityEyebrow" datatype="html"><source>Collector notes and stories</source><target state="final">Заметки и истории коллекционеров</target></trans-unit>
@@ -2159,7 +2159,6 @@
       <trans-unit id="communityAddCollectible" datatype="html"><source>Link a collectible</source><target state="final">Связать с объектом коллекции</target></trans-unit>
       <trans-unit id="communitySearchCatalogue" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
       <trans-unit id="communityAddImages" datatype="html"><source>Add images</source><target state="final">Добавить изображения</target></trans-unit>
-      <trans-unit id="communityYourPosts" datatype="html"><source>Your posts</source><target state="final">Ваши публикации</target></trans-unit>
       <trans-unit id="communityChooseCollection" datatype="html"><source>Public collection</source><target state="final">Публичная коллекция</target></trans-unit>
       <trans-unit id="communityChooseCollectionPrompt" datatype="html"><source> Choose a collection </source><target state="final"> Выберите коллекцию </target></trans-unit>
       <trans-unit id="communityLinkAction" datatype="html"><source> Link </source><target state="final"> Связать </target></trans-unit>
@@ -2167,7 +2166,6 @@
       <trans-unit id="communityPublishing" datatype="html"><source>Publishing…</source><target state="final">Публикуем…</target></trans-unit>
       <trans-unit id="communityPublish" datatype="html"><source>Publish</source><target state="final">Опубликовать</target></trans-unit>
       <trans-unit id="communityLoading" datatype="html"><source>Loading posts…</source><target state="final">Загружаем публикации…</target></trans-unit>
-      <trans-unit id="communityEmpty" datatype="html"><source>You have not shared a community post yet.</source><target state="final">Вы ещё ничего не публиковали в сообществе.</target></trans-unit>
       <trans-unit id="communityLoadingMore" datatype="html"><source>Loading…</source><target state="final">Загружаем…</target></trans-unit>
       <trans-unit id="communityLoadMore" datatype="html"><source>Load more</source><target state="final">Показать ещё</target></trans-unit>
       <trans-unit id="communityProfileRequired" datatype="html"><source>Create and activate your public profile before sharing with the community.</source><target state="final">Создайте и активируйте публичный профиль, прежде чем публиковать материалы в сообществе.</target></trans-unit>
@@ -2250,6 +2248,20 @@
       <trans-unit id="notificationCommunityComment" datatype="html"><source>New comment on your Community post from</source><target state="final">Новый комментарий к вашей публикации от</target></trans-unit>
       <trans-unit id="notificationCommunityReply" datatype="html"><source>New reply to your Community comment from</source><target state="final">Новый ответ на ваш комментарий от</target></trans-unit>
       <trans-unit id="notificationOpenCommunityPost" datatype="html"><source>Open Community post</source><target state="final">Открыть публикацию сообщества</target></trans-unit>
+      <trans-unit id="communityFeedEyebrow" datatype="html"><source>Collector publication</source><target state="final">Коллекционное издание</target></trans-unit>
+      <trans-unit id="communityFeedHeading" datatype="html"><source>Community posts</source><target state="final">Публикации сообщества</target></trans-unit>
+      <trans-unit id="communityFeedTabsLabel" datatype="html"><source>Community feed</source><target state="final">Лента сообщества</target></trans-unit>
+      <trans-unit id="communityLatestTab" datatype="html"><source>Latest</source><target state="final">Новое</target></trans-unit>
+      <trans-unit id="communityFollowingTab" datatype="html"><source>Following</source><target state="final">Подписки</target></trans-unit>
+      <trans-unit id="communityFollowingEmptyHeading" datatype="html"><source>Your Following timeline is quiet</source><target state="final">В ленте подписок пока тихо</target></trans-unit>
+      <trans-unit id="communityFollowingEmptyBody" datatype="html"><source>Follow collectors to see their public and followers-only posts here.</source><target state="final">Подпишитесь на коллекционеров, чтобы видеть здесь их общедоступные публикации и публикации для подписчиков.</target></trans-unit>
+      <trans-unit id="communityExploreLatest" datatype="html"><source>Explore Latest</source><target state="final">Посмотреть новое</target></trans-unit>
+      <trans-unit id="communityLatestEmpty" datatype="html"><source>No public posts yet.</source><target state="final">Общедоступных публикаций пока нет.</target></trans-unit>
+      <trans-unit id="communityAppreciationCount" datatype="html"><source>Appreciations</source><target state="final">Отметки «Нравится»</target></trans-unit>
+      <trans-unit id="publicProfilePostsEyebrow" datatype="html"><source>Collector publication</source><target state="final">Коллекционное издание</target></trans-unit>
+      <trans-unit id="publicProfilePostsHeading" datatype="html"><source>Posts</source><target state="final">Публикации</target></trans-unit>
+      <trans-unit id="publicProfilePostsEmpty" datatype="html"><source>No posts to show</source><target state="final">Нет доступных публикаций</target></trans-unit>
+      <trans-unit id="publicProfilePostsEmptyBody" datatype="html"><source>This collector has no posts available to you right now.</source><target state="final">Сейчас у этого коллекционера нет доступных вам публикаций.</target></trans-unit>
     </body>
   </file>
 </xliff>

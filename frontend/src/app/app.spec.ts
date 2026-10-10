@@ -159,8 +159,7 @@ describe('App', () => {
       link.textContent?.replace(/\s+/gu, ' ').trim(),
     );
     expect(communityLinks).toEqual([
-      'Community posts',
-      'Feed',
+      'Community',
       'Following',
       'Saved',
       'Messages99+',

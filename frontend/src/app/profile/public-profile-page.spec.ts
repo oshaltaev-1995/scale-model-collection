@@ -6,6 +6,7 @@ import { of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
+import { CommunityService } from '../core/community.service';
 import { ExchangeService } from '../core/exchange.service';
 import { FollowService } from '../core/follow.service';
 import { MessagingService } from '../core/messaging.service';
@@ -86,6 +87,7 @@ describe('PublicProfilePage', () => {
     const follow = vi.fn(() =>
       of({ is_following: true, may_follow: true, reason: 'available' as const }),
     );
+    const listAuthor = vi.fn(() => of({ items: [profilePost], next_cursor: null }));
     const fixture = await createFixture(
       vi.fn(() => of(publicProfile)),
       vi.fn(() => of(profileContent)),
@@ -98,6 +100,9 @@ describe('PublicProfilePage', () => {
         follow,
         unfollow: vi.fn(),
       },
+      undefined,
+      undefined,
+      listAuthor,
     );
     const root = fixture.nativeElement as HTMLElement;
     const button = Array.from(root.querySelectorAll('button')).find((candidate) =>
@@ -109,6 +114,7 @@ describe('PublicProfilePage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(follow).toHaveBeenCalledWith('collector-43');
+    expect(listAuthor).toHaveBeenCalledTimes(2);
     expect(root.textContent).toContain('You are following this collector');
   });
 
@@ -268,6 +274,26 @@ describe('PublicProfilePage', () => {
     expect(root.textContent).toContain('Second exchange item');
     expect(root.textContent?.match(/Collector One/g)).toBeNull();
   });
+
+  it('integrates viewer-authorized Community posts without exposing a total count', async () => {
+    const listAuthor = vi.fn(() =>
+      of({ items: [profilePost], next_cursor: 'profile-post-cursor' }),
+    );
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      undefined,
+      undefined,
+      vi.fn(() => of({ items: [], total: 0, next_cursor: null })),
+      listAuthor,
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    expect(listAuthor).toHaveBeenCalledWith('collector-43', null);
+    expect(root.textContent).toContain('A profile community note');
+    expect(root.textContent).toContain('Posts');
+    expect(root.querySelector('.public-count')?.textContent).not.toContain('posts');
+  });
 });
 
 async function createFixture(
@@ -284,6 +310,7 @@ async function createFixture(
   listProfileOffers: ReturnType<typeof vi.fn> = vi.fn(() =>
     of({ items: [], total: 0, next_cursor: null }),
   ),
+  listAuthor: ReturnType<typeof vi.fn> = vi.fn(() => of({ items: [], next_cursor: null })),
 ): Promise<ComponentFixture<PublicProfilePage>> {
   await TestBed.configureTestingModule({
     imports: [PublicProfilePage],
@@ -310,6 +337,17 @@ async function createFixture(
         useValue: {
           listProfileOffers,
           publicErrorMessage: () => 'Exchange unavailable',
+        },
+      },
+      {
+        provide: CommunityService,
+        useValue: {
+          listAuthor,
+          react: vi.fn(),
+          unreact: vi.fn(),
+          save: vi.fn(),
+          unsave: vi.fn(),
+          errorMessage: () => 'Community unavailable',
         },
       },
       {
@@ -345,7 +383,12 @@ async function createFixture(
       },
       {
         provide: RuntimeCapabilityService,
-        useValue: { messagingExchangeEnabled: signal(true), load: () => of(true) },
+        useValue: {
+          messagingExchangeEnabled: signal(true),
+          communityNetworkEnabled: signal(true),
+          load: () => of(true),
+          loadCommunity: () => of(true),
+        },
       },
     ],
   }).compileComponents();
@@ -423,6 +466,23 @@ const profileContent = {
   items_page: 1,
   items_page_size: 12,
   items_total: 1,
+};
+
+const profilePost = {
+  id: 'profile-post-a',
+  author: { state: 'active' as const, handle: 'collector-43', display_name: 'Коллекционер 43' },
+  body: 'A profile community note',
+  audience: 'public' as const,
+  created_at: '2026-10-10T10:00:00Z',
+  updated_at: '2026-10-10T10:00:00Z',
+  edited_at: null,
+  linked_objects: [],
+  media: [],
+  is_owner: false,
+  reaction_count: 2,
+  comment_count: 1,
+  viewer_reacted: false,
+  viewer_saved: false,
 };
 
 const exchangeOffer = {

@@ -39,7 +39,7 @@
           [(ngModel)]="body"
           name="body"
           maxlength="5000"
-          rows="5"
+          rows="3"
           placeholder="Share an observation, a story, or a collecting detail…"
           i18n-placeholder="@@communityComposerPlaceholder"
         ></textarea>
@@ -169,14 +169,63 @@
       }
     </section>
 
-    <section class="posts-section" aria-labelledby="community-posts-heading">
-      <h2 id="community-posts-heading" i18n="@@communityYourPosts">Your posts</h2>
+    <section class="posts-section feed-section" aria-labelledby="community-posts-heading">
+      <div class="feed-heading">
+        <div>
+          <p class="ui-eyebrow" i18n="@@communityFeedEyebrow">Collector publication</p>
+          <h2 id="community-posts-heading" i18n="@@communityFeedHeading">Community posts</h2>
+        </div>
+        <div
+          class="feed-tabs"
+          role="tablist"
+          aria-label="Community feed"
+          i18n-aria-label="@@communityFeedTabsLabel"
+        >
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeFeed() === 'latest'"
+            [class.active]="activeFeed() === 'latest'"
+            (click)="selectFeed('latest')"
+            i18n="@@communityLatestTab"
+          >
+            Latest
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeFeed() === 'following'"
+            [class.active]="activeFeed() === 'following'"
+            (click)="selectFeed('following')"
+            i18n="@@communityFollowingTab"
+          >
+            Following
+          </button>
+        </div>
+      </div>
       @if (loading()) {
         <p class="state-card ui-surface" role="status" i18n="@@communityLoading">Loading posts…</p>
       } @else if (error()) {
         <p class="state-card ui-surface" role="alert">{{ error() }}</p>
       } @else if (!posts().length) {
-        <p class="quiet-state" i18n="@@communityEmpty">You have not shared a community post yet.</p>
+        @if (activeFeed() === 'following') {
+          <div class="quiet-state ui-surface">
+            <h3 i18n="@@communityFollowingEmptyHeading">Your Following timeline is quiet</h3>
+            <p i18n="@@communityFollowingEmptyBody">
+              Follow collectors to see their public and followers-only posts here.
+            </p>
+            <button
+              type="button"
+              class="secondary-action"
+              (click)="selectFeed('latest')"
+              i18n="@@communityExploreLatest"
+            >
+              Explore Latest
+            </button>
+          </div>
+        } @else {
+          <p class="quiet-state" i18n="@@communityLatestEmpty">No public posts yet.</p>
+        }
       } @else {
         <ol class="post-list">
           @for (post of posts(); track post.id) {

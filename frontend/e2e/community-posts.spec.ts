@@ -20,6 +20,11 @@ test('Community composer publishes a plain-text Post and opens its safe structur
   await expect(page.getByText('An editorial collector observation.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Neutral catalogue model' })).toBeVisible();
 
+  await page.getByRole('tab', { name: 'Following' }).click();
+  await expect(page.getByText('Follow collectors to see their public')).toBeVisible();
+  await page.getByRole('button', { name: 'Explore Latest' }).click();
+  await expect(page.getByText('An editorial collector observation.')).toBeVisible();
+
   await page.getByLabel('Post text').fill('A newly shared plain-text note.');
   await page.getByLabel('Audience').selectOption('followers');
   await page.getByRole('button', { name: 'Publish' }).click();
@@ -50,7 +55,7 @@ test('Community is localized, responsive, accessible, and fails closed while OFF
   fixture.disable();
   await page.goto(`${englishOrigin}/community`);
   await expect(page).toHaveURL(`${englishOrigin}/home`);
-  await expect(page.getByRole('link', { name: 'Community posts' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Community', exact: true })).toHaveCount(0);
 });
 
 test('Community detail supports calm reactions, saves, discussion, reporting, mobile, and Axe', async ({
@@ -198,8 +203,11 @@ async function mockCommunity(
       );
     }
     if (path === '/api/v1/collections') return route.fulfill(json([]));
-    if (path === '/api/v1/public-profiles/editorial-collector/posts') {
-      return route.fulfill(json({ items: [post], next_cursor: null }));
+    if (path === '/api/v1/community/feed/latest') {
+      return route.fulfill(json({ source: 'latest', items: [post], next_cursor: null }));
+    }
+    if (path === '/api/v1/community/feed/following') {
+      return route.fulfill(json({ source: 'following', items: [], next_cursor: null }));
     }
     if (path === '/api/v1/community/saved') {
       return route.fulfill(json({ items: [], next_cursor: null }));

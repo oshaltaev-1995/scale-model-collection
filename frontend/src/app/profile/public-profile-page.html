@@ -111,6 +111,61 @@
 
     @if (content(); as publicContent) {
       <div class="public-content">
+        @if (capabilities.communityNetworkEnabled()) {
+          <section class="content-section profile-posts" aria-labelledby="profile-posts-heading">
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow ui-eyebrow" i18n="@@publicProfilePostsEyebrow">
+                  Collector publication
+                </p>
+                <h2 id="profile-posts-heading" i18n="@@publicProfilePostsHeading">Posts</h2>
+              </div>
+            </header>
+
+            @if (postsLoading()) {
+              <p class="empty-card ui-surface" role="status" i18n="@@communityLoading">
+                Loading posts…
+              </p>
+            } @else if (postsError()) {
+              <p class="empty-card ui-surface error" role="alert">{{ postsError() }}</p>
+            } @else if (!profilePosts().length) {
+              <div class="empty-card ui-surface">
+                <h3 i18n="@@publicProfilePostsEmpty">No posts to show</h3>
+                <p i18n="@@publicProfilePostsEmptyBody">
+                  This collector has no posts available to you right now.
+                </p>
+              </div>
+            } @else {
+              <ol class="profile-post-list">
+                @for (post of profilePosts(); track post.id) {
+                  <li>
+                    <app-community-post-card
+                      [post]="post"
+                      [interactionsEnabled]="viewerAuthenticated()"
+                      (reactionRequested)="togglePostReaction(post)"
+                      (saveRequested)="togglePostSave(post)"
+                    />
+                  </li>
+                }
+              </ol>
+              @if (postsCursor()) {
+                <button
+                  type="button"
+                  class="profile-post-load-more"
+                  [disabled]="postsLoadingMore()"
+                  (click)="loadMorePosts()"
+                >
+                  @if (postsLoadingMore()) {
+                    <span i18n="@@communityLoadingMore">Loading…</span>
+                  } @else {
+                    <span i18n="@@communityLoadMore">Load more</span>
+                  }
+                </button>
+              }
+            }
+          </section>
+        }
+
         <section class="content-section" aria-labelledby="public-collections-heading">
           <header class="section-heading">
             <div>

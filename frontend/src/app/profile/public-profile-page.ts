@@ -17,6 +17,7 @@ import {
 } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
+import { CommunityPost, CommunityService } from '../core/community.service';
 import { FollowService, FollowState } from '../core/follow.service';
 import { ExchangeService, PublicExchangeOffer } from '../core/exchange.service';
 import { MessagingService } from '../core/messaging.service';
@@ -29,9 +30,17 @@ import {
 } from '../core/public-profile.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
+import { CommunityPostCard } from '../community/community-post-card';
 
 @Component({
-  imports: [DatePipe, DialogFocusDirective, ExchangeMessageDialog, FormsModule, RouterLink],
+  imports: [
+    CommunityPostCard,
+    DatePipe,
+    DialogFocusDirective,
+    ExchangeMessageDialog,
+    FormsModule,
+    RouterLink,
+  ],
   selector: 'app-public-profile-page',
   styleUrl: './public-profile-page.scss',
   templateUrl: './public-profile-page.html',
@@ -39,6 +48,7 @@ import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 export class PublicProfilePage implements OnInit {
   private readonly profiles = inject(PublicProfileService);
   private readonly follows = inject(FollowService);
+  private readonly community = inject(CommunityService);
   private readonly exchange = inject(ExchangeService);
   private readonly auth = inject(AuthService);
   private readonly messaging = inject(MessagingService);
@@ -73,6 +83,14 @@ export class PublicProfilePage implements OnInit {
   protected readonly exchangeError = signal('');
   protected readonly exchangePageError = signal('');
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
+  protected readonly profilePosts = signal<CommunityPost[]>([]);
+  protected readonly postsCursor = signal<string | null>(null);
+  protected readonly postsLoading = signal(false);
+  protected readonly postsLoadingMore = signal(false);
+  protected readonly postsError = signal('');
+  protected readonly postInteractionPending = signal<string | null>(null);
+  protected readonly viewerAuthenticated = signal(false);
+  private postsRequest?: Subscription;
 
   ngOnInit(): void {
     combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -80,19 +98,24 @@ export class PublicProfilePage implements OnInit {
         tap(([path]) => {
           this.requestGeneration += 1;
           this.exchangeRequest?.unsubscribe();
+          this.postsRequest?.unsubscribe();
           this.currentHandle = path.get('handle') ?? '';
           this.loading.set(true);
           this.notFound.set(false);
           this.error.set('');
           this.resetExchange();
+          this.profilePosts.set([]);
+          this.postsCursor.set(null);
+          this.postsError.set('');
         }),
         switchMap(([path, query]) => {
           const handle = path.get('handle') ?? '';
           const collectionsPage = this.page(query.get('collectionsPage'));
           const itemsPage = this.page(query.get('itemsPage'));
           return this.auth.ensureInitialized().pipe(
-            switchMap((user) =>
-              forkJoin({
+            switchMap((user) => {
+              this.viewerAuthenticated.set(Boolean(user));
+              return forkJoin({
                 profile: this.profiles.getPublic(handle),
                 content: this.profiles.getPublicContent(handle, collectionsPage, itemsPage),
                 followState: user
@@ -104,8 +127,9 @@ export class PublicProfilePage implements OnInit {
                     return of(null);
                   }),
                 ),
-              }),
-            ),
+                communityEnabled: this.capabilities.loadCommunity(),
+              });
+            }),
             map((result) => ({ result, error: null as unknown })),
             catchError((error: unknown) => of({ result: null, error })),
           );
@@ -120,6 +144,7 @@ export class PublicProfilePage implements OnInit {
             this.content.set(result.content);
             this.followState.set(result.followState);
             if (result.exchange) this.adoptExchangePage(result.exchange, false);
+            if (result.communityEnabled) this.loadProfilePosts(result.profile.handle, null, false);
             this.title.setTitle(`${result.profile.display_name} — OMA VERSTAS`);
             return;
           }
@@ -220,6 +245,7 @@ export class PublicProfilePage implements OnInit {
             ? $localize`:@@followSuccess:You are now following this collector.`
             : $localize`:@@unfollowSuccess:You are no longer following this collector.`,
         );
+        this.loadProfilePosts(profile.handle, null, false);
       },
       error: (error: unknown) => {
         this.followBusy.set(false);
@@ -232,6 +258,38 @@ export class PublicProfilePage implements OnInit {
     if (!this.auth.user() || this.followState()?.reason === 'self') return;
     this.messageError.set('');
     this.messageDialogOpen.set(true);
+  }
+
+  protected loadMorePosts(): void {
+    const profile = this.profile();
+    const cursor = this.postsCursor();
+    if (!profile || !cursor || this.postsLoadingMore()) return;
+    this.postsLoadingMore.set(true);
+    this.loadProfilePosts(profile.handle, cursor, true);
+  }
+
+  protected togglePostReaction(post: CommunityPost): void {
+    if (!this.viewerAuthenticated() || this.postInteractionPending()) return;
+    this.postInteractionPending.set(post.id);
+    const operation = post.viewer_reacted
+      ? this.community.unreact(post.id)
+      : this.community.react(post.id);
+    operation.pipe(finalize(() => this.postInteractionPending.set(null))).subscribe({
+      next: (state) => this.patchProfilePost(post.id, state),
+      error: (reason) => this.postsError.set(this.community.errorMessage(reason)),
+    });
+  }
+
+  protected togglePostSave(post: CommunityPost): void {
+    if (!this.viewerAuthenticated() || this.postInteractionPending()) return;
+    this.postInteractionPending.set(post.id);
+    const operation = post.viewer_saved
+      ? this.community.unsave(post.id)
+      : this.community.save(post.id);
+    operation.pipe(finalize(() => this.postInteractionPending.set(null))).subscribe({
+      next: (state) => this.patchProfilePost(post.id, { viewer_saved: state.viewer_saved }),
+      error: (reason) => this.postsError.set(this.community.errorMessage(reason)),
+    });
   }
 
   protected closeMessageDialog(): void {
@@ -291,5 +349,45 @@ export class PublicProfilePage implements OnInit {
   private page(value: string | null): number {
     const page = Number(value ?? '1');
     return Number.isInteger(page) && page > 0 ? page : 1;
+  }
+
+  private loadProfilePosts(handle: string, cursor: string | null, append: boolean): void {
+    const generation = this.requestGeneration;
+    if (!append) {
+      this.postsRequest?.unsubscribe();
+      this.profilePosts.set([]);
+      this.postsCursor.set(null);
+      this.postsLoading.set(true);
+      this.postsError.set('');
+    }
+    this.postsRequest = this.community
+      .listAuthor(handle, cursor)
+      .pipe(
+        finalize(() => {
+          if (generation === this.requestGeneration && handle === this.currentHandle) {
+            this.postsLoading.set(false);
+            this.postsLoadingMore.set(false);
+          }
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (page) => {
+          if (generation !== this.requestGeneration || handle !== this.currentHandle) return;
+          this.profilePosts.update((rows) => (append ? [...rows, ...page.items] : page.items));
+          this.postsCursor.set(page.next_cursor);
+        },
+        error: (reason) => {
+          if (generation === this.requestGeneration && handle === this.currentHandle) {
+            this.postsError.set(this.community.errorMessage(reason));
+          }
+        },
+      });
+  }
+
+  private patchProfilePost(postId: string, patch: Partial<CommunityPost>): void {
+    this.profilePosts.update((rows) =>
+      rows.map((post) => (post.id === postId ? { ...post, ...patch } : post)),
+    );
   }
 }

@@ -59,6 +59,12 @@ export interface CommunityPostPage {
   next_cursor: string | null;
 }
 
+export type CommunityFeedSource = 'latest' | 'following';
+
+export interface CommunityFeedPage extends CommunityPostPage {
+  source: CommunityFeedSource;
+}
+
 export interface CommunityPostLinkInput {
   kind: CommunityLinkKind;
   target_id: string;
@@ -250,6 +256,12 @@ export class CommunityService {
       `${this.apiBase}/public-profiles/${encodeURIComponent(handle)}/posts`,
       { params },
     );
+  }
+
+  listFeed(source: CommunityFeedSource, cursor?: string | null): Observable<CommunityFeedPage> {
+    let params = new HttpParams().set('limit', 12);
+    if (cursor) params = params.set('cursor', cursor);
+    return this.http.get<CommunityFeedPage>(`${this.apiBase}/community/feed/${source}`, { params });
   }
 
   createMediaIntent(

@@ -29,11 +29,13 @@ const post: CommunityPost = {
 describe('CommunityPage', () => {
   let fixture: ComponentFixture<CommunityPage>;
   const create = vi.fn(() => of(post));
-  const listAuthor = vi.fn(() => of({ items: [post], next_cursor: null }));
+  const listFeed = vi.fn(() =>
+    of({ source: 'latest' as 'latest' | 'following', items: [post], next_cursor: null }),
+  );
 
   beforeEach(async () => {
     create.mockClear();
-    listAuthor.mockClear();
+    listFeed.mockClear();
     await TestBed.configureTestingModule({
       imports: [CommunityPage],
       providers: [
@@ -42,7 +44,7 @@ describe('CommunityPage', () => {
           provide: CommunityService,
           useValue: {
             create,
-            listAuthor,
+            listFeed,
             listSaved: () => of({ items: [], next_cursor: null }),
             errorMessage: () => 'Community unavailable',
           },
@@ -62,10 +64,10 @@ describe('CommunityPage', () => {
     fixture.detectChanges();
   });
 
-  it('loads the author chronology and publishes required plain text with audience', async () => {
+  it('loads Latest and publishes required plain text with audience', async () => {
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(listAuthor).toHaveBeenCalledWith('collector', null);
+    expect(listFeed).toHaveBeenCalledWith('latest', null);
     expect(fixture.nativeElement.textContent).toContain('A first community note.');
 
     const textarea: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
@@ -97,5 +99,20 @@ describe('CommunityPage', () => {
       button.textContent?.includes('Publish'),
     ) as HTMLButtonElement;
     expect(publish.disabled).toBe(true);
+  });
+
+  it('switches to Following and explains its empty state', async () => {
+    listFeed.mockReturnValueOnce(
+      of({ source: 'following' as const, items: [], next_cursor: null }),
+    );
+    const following = [...fixture.nativeElement.querySelectorAll('[role="tab"]')].find(
+      (button: Element) => button.textContent?.includes('Following'),
+    ) as HTMLButtonElement;
+    following.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(listFeed).toHaveBeenLastCalledWith('following', null);
+    expect(fixture.nativeElement.textContent).toContain('Follow collectors');
+    expect(fixture.nativeElement.textContent).toContain('Explore Latest');
   });
 });

@@ -12,6 +12,7 @@ import { CommunityPost } from '../core/community.service';
 })
 export class CommunityPostCard {
   readonly post = input.required<CommunityPost>();
+  readonly interactionsEnabled = input(true);
   readonly reactionRequested = output<void>();
   readonly saveRequested = output<void>();
   readonly reportRequested = output<void>();

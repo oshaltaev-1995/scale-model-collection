@@ -77,6 +77,9 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
   await page.route('**/api/v1/public-profiles/collector-43/exchange-offers*', (route) =>
     route.fulfill(json({ items: [], total: 0, next_cursor: null })),
   );
+  await page.route('**/api/v1/public-profiles/collector-43/posts*', (route) =>
+    route.fulfill(json({ items: [publicProfilePost], next_cursor: null })),
+  );
   await page.route('**/api/v1/public-profiles/collector-43', (route) =>
     route.fulfill(
       json({
@@ -124,11 +127,13 @@ test('anonymous RU route exposes public identity only and remains phone-safe', a
   await page.goto(`${russianOrigin}/u/collector-43`);
   await expect(page.getByRole('heading', { name: profile.display_name })).toBeVisible();
   await expect(page.getByText('Профиль коллекционера')).toBeVisible();
-  await expect(page.getByText('@collector-43')).toBeVisible();
+  await expect(page.getByText('@collector-43').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Интересы в коллекционировании' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Публичные коллекции' })).toBeVisible();
   await expect(page.getByText('Public Numbered Models')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Публичные модели' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Публикации' })).toBeVisible();
+  await expect(page.getByText('A public collector journal entry.')).toBeVisible();
   await expect(page.getByText('Standalone public model')).toBeVisible();
   await expect(page.getByText('private-owner@example.com')).toHaveCount(0);
   await expect(page.getByText('Secret model')).toHaveCount(0);
@@ -170,6 +175,23 @@ const publicItem = {
   condition: null,
   catalogue: null,
   collection: null,
+};
+
+const publicProfilePost = {
+  id: '97000000-0000-4000-8000-000000000041',
+  author: { state: 'active', handle: profile.handle, display_name: profile.display_name },
+  body: 'A public collector journal entry.',
+  audience: 'public',
+  created_at: '2026-10-10T08:00:00Z',
+  updated_at: '2026-10-10T08:00:00Z',
+  edited_at: null,
+  linked_objects: [],
+  media: [],
+  reaction_count: 1,
+  comment_count: 0,
+  viewer_reacted: false,
+  viewer_saved: false,
+  is_owner: false,
 };
 
 const publicContent = {
@@ -220,6 +242,9 @@ async function mockAnonymousSession(page: Page): Promise<void> {
       contentType: 'application/json',
       body: error('AUTH_SESSION_EXPIRED'),
     }),
+  );
+  await page.route('**/api/v1/runtime-capabilities', (route) =>
+    route.fulfill(json({ messaging_exchange_enabled: false, community_network_enabled: true })),
   );
 }
 

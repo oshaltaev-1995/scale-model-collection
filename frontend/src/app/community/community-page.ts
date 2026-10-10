@@ -2,12 +2,13 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { firstValueFrom, finalize, forkJoin } from 'rxjs';
+import { firstValueFrom, finalize, forkJoin, Subscription } from 'rxjs';
 
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { CollectionService, CollectionSummary } from '../core/collection.service';
 import {
   CommunityPost,
+  CommunityFeedSource,
   CommunityPostLinkInput,
   CommunityService,
   PostAudience,
@@ -34,7 +35,7 @@ export class CommunityPage implements OnInit {
   protected readonly savedCursor = signal<string | null>(null);
   protected readonly interactionPending = signal<string | null>(null);
   protected readonly nextCursor = signal<string | null>(null);
-  protected readonly profileHandle = signal('');
+  protected readonly activeFeed = signal<CommunityFeedSource>('latest');
   protected readonly profileMissing = signal(false);
   protected readonly loading = signal(true);
   protected readonly loadingMore = signal(false);
@@ -51,16 +52,14 @@ export class CommunityPage implements OnInit {
   protected catalogueQuery = '';
   protected selectedCollectionId = '';
   protected selectedFiles: File[] = [];
+  private feedRequest?: Subscription;
+  private feedGeneration = 0;
 
   ngOnInit(): void {
     forkJoin({ profile: this.profiles.getOwn(), collections: this.collections.listCollections() })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.loading.set(false)),
-      )
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ profile, collections }) => {
-          this.profileHandle.set(profile.handle);
+        next: ({ collections }) => {
           this.publicCollections.set(
             collections.filter((row) => row.visibility === 'public' && !row.archived_at),
           );
@@ -68,6 +67,7 @@ export class CommunityPage implements OnInit {
           this.loadSaved(null, false);
         },
         error: (reason) => {
+          this.loading.set(false);
           if (this.profiles.isNotFound(reason)) this.profileMissing.set(true);
           else this.error.set(this.community.errorMessage(reason));
         },
@@ -177,6 +177,16 @@ export class CommunityPage implements OnInit {
     this.loadPosts(cursor, true);
   }
 
+  protected selectFeed(source: CommunityFeedSource): void {
+    if (source === this.activeFeed() && !this.error()) return;
+    this.activeFeed.set(source);
+    this.posts.set([]);
+    this.nextCursor.set(null);
+    this.error.set('');
+    this.loading.set(true);
+    this.loadPosts(null, false);
+  }
+
   protected toggleReaction(post: CommunityPost): void {
     if (this.interactionPending()) return;
     this.interactionPending.set(post.id);
@@ -252,23 +262,31 @@ export class CommunityPage implements OnInit {
   }
 
   private loadPosts(cursor: string | null, append: boolean): void {
-    const handle = this.profileHandle();
-    if (!handle) return;
-    this.community
-      .listAuthor(handle, cursor)
+    const source = this.activeFeed();
+    const generation = append ? this.feedGeneration : ++this.feedGeneration;
+    if (!append) this.feedRequest?.unsubscribe();
+    this.feedRequest = this.community
+      .listFeed(source, cursor)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
-          this.loading.set(false);
-          this.loadingMore.set(false);
+          if (generation === this.feedGeneration && source === this.activeFeed()) {
+            this.loading.set(false);
+            this.loadingMore.set(false);
+          }
         }),
       )
       .subscribe({
         next: (page) => {
+          if (generation !== this.feedGeneration || source !== this.activeFeed()) return;
           this.posts.update((rows) => (append ? [...rows, ...page.items] : page.items));
           this.nextCursor.set(page.next_cursor);
         },
-        error: (reason) => this.error.set(this.community.errorMessage(reason)),
+        error: (reason) => {
+          if (generation === this.feedGeneration && source === this.activeFeed()) {
+            this.error.set(this.community.errorMessage(reason));
+          }
+        },
       });
   }
 

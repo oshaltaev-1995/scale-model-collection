@@ -53,6 +53,18 @@ describe('CommunityService', () => {
     request.flush({ items: [], next_cursor: null });
   });
 
+  it('keeps feed candidate sources behind one stable page contract', () => {
+    service.listFeed('following', 'feed-cursor').subscribe();
+    const request = http.expectOne(
+      (candidate) =>
+        candidate.url === '/api/v1/community/feed/following' &&
+        candidate.params.get('cursor') === 'feed-cursor' &&
+        candidate.params.get('limit') === '12',
+    );
+    expect(request.request.method).toBe('GET');
+    request.flush({ source: 'following', items: [], next_cursor: null });
+  });
+
   it('keeps Post media behind the mediated upload-intent/finalize workflow', () => {
     service.createMediaIntent('post-a', 'image.jpg', 'image/jpeg').subscribe();
     const intent = http.expectOne('/api/v1/community/posts/post-a/media/upload-intent');

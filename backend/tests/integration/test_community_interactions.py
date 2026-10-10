@@ -20,10 +20,16 @@ from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
+    AuthorRecommendationPreference,
+    AuthorRecommendationPreferenceKind,
     CommunityAbuseEvent,
     CommunityAbuseEventType,
     ExportJob,
     InterestTerm,
+    PostImpression,
+    PostViewerPreference,
+    PostViewerPreferenceKind,
+    PublicProfile,
     User,
     UserBlock,
     UserInterestSignal,
@@ -370,6 +376,33 @@ async def test_community_account_export_and_erasure_are_current_safe(
                 profile_version=1,
             )
         )
+        owner_profile = await session.scalar(
+            select(PublicProfile).where(PublicProfile.handle == "interaction-owner")
+        )
+        assert owner_profile is not None
+        session.add_all(
+            [
+                PostViewerPreference(
+                    viewer_user_id=visitor_user_id,
+                    post_id=UUID(post_id),
+                    kind=PostViewerPreferenceKind.NOT_INTERESTED,
+                ),
+                AuthorRecommendationPreference(
+                    viewer_user_id=visitor_user_id,
+                    author_public_profile_id=owner_profile.id,
+                    kind=AuthorRecommendationPreferenceKind.SUPPRESS,
+                ),
+                PostImpression(
+                    viewer_user_id=visitor_user_id,
+                    post_id=UUID(post_id),
+                    delivery_id=uuid4(),
+                    feed_source="for_you",
+                    ranking_version="for-you-v2",
+                    delivered_position=1,
+                    observed_at=utcnow(),
+                ),
+            ]
+        )
     created = await visitor.post(
         "/api/v1/exports",
         headers=visitor_headers,
@@ -404,6 +437,15 @@ async def test_community_account_export_and_erasure_are_current_safe(
     assert community["reactions"][0]["post_id"] == post_id
     assert community["saved_posts"][0]["post_id"] == post_id
     assert community["submitted_reports"][0]["reason"] == "spam"
+    assert community["recommendation_preferences"]["posts"][0]["kind"] == "not_interested"
+    assert community["recommendation_preferences"]["authors"][0] == {
+        "handle": "interaction-owner",
+        "kind": "suppress",
+        "created_at": community["recommendation_preferences"]["authors"][0]["created_at"],
+        "updated_at": community["recommendation_preferences"]["authors"][0]["updated_at"],
+    }
+    assert community["recommendation_impressions"]["retained_count"] == 1
+    assert community["recommendation_impressions"]["raw_events_included"] is False
     serialized = json.dumps(community)
     assert "evidence_body" not in serialized
     assert "moderator_note" not in serialized
@@ -432,6 +474,28 @@ async def test_community_account_export_and_erasure_are_current_safe(
         assert (
             await session.scalar(
                 select(UserInterestSignal).where(UserInterestSignal.user_id == visitor_user_id)
+            )
+            is None
+        )
+        assert (
+            await session.scalar(
+                select(PostImpression).where(PostImpression.viewer_user_id == visitor_user_id)
+            )
+            is None
+        )
+        assert (
+            await session.scalar(
+                select(PostViewerPreference).where(
+                    PostViewerPreference.viewer_user_id == visitor_user_id
+                )
+            )
+            is None
+        )
+        assert (
+            await session.scalar(
+                select(AuthorRecommendationPreference).where(
+                    AuthorRecommendationPreference.viewer_user_id == visitor_user_id
+                )
             )
             is None
         )

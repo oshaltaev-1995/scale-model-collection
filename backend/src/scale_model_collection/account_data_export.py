@@ -13,6 +13,7 @@ from uuid import UUID
 from sqlalchemy import func, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scale_model_collection.community_recommendations import IMPRESSION_RETENTION_DAYS
 from scale_model_collection.config import Settings
 from scale_model_collection.message_exchange_context import (
     EXCHANGE_CONTEXT_KIND,
@@ -20,6 +21,7 @@ from scale_model_collection.message_exchange_context import (
 )
 from scale_model_collection.models import (
     AuditEvent,
+    AuthorRecommendationPreference,
     BackgroundJob,
     CommunityContentReport,
     DirectConversation,
@@ -32,7 +34,9 @@ from scale_model_collection.models import (
     JobStatus,
     Post,
     PostComment,
+    PostImpression,
     PostReaction,
+    PostViewerPreference,
     PublicProfile,
     PublicProfileStatus,
     SavedPost,
@@ -46,7 +50,7 @@ from scale_model_collection.security import encrypt_job_payload
 from scale_model_collection.storage import ObjectStorage
 
 ACCOUNT_DATA_EXPORT_FORMAT = "account-data-export"
-ACCOUNT_DATA_EXPORT_VERSION = "1.2"
+ACCOUNT_DATA_EXPORT_VERSION = "1.3"
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -340,6 +344,39 @@ async def _snapshot(
                     )
                 ).all()
             )
+            post_preferences = list(
+                await session.scalars(
+                    select(PostViewerPreference)
+                    .where(PostViewerPreference.viewer_user_id == owner_user_id)
+                    .order_by(PostViewerPreference.created_at, PostViewerPreference.id)
+                )
+            )
+            author_preferences = list(
+                (
+                    await session.execute(
+                        select(AuthorRecommendationPreference, PublicProfile.handle)
+                        .join(
+                            PublicProfile,
+                            PublicProfile.id
+                            == AuthorRecommendationPreference.author_public_profile_id,
+                        )
+                        .where(AuthorRecommendationPreference.viewer_user_id == owner_user_id)
+                        .order_by(
+                            AuthorRecommendationPreference.created_at,
+                            AuthorRecommendationPreference.id,
+                        )
+                    )
+                ).all()
+            )
+            retained_impressions = (
+                await session.execute(
+                    select(
+                        func.count(PostImpression.id),
+                        func.min(PostImpression.observed_at),
+                        func.max(PostImpression.observed_at),
+                    ).where(PostImpression.viewer_user_id == owner_user_id)
+                )
+            ).one()
 
             return (
                 {
@@ -437,6 +474,41 @@ async def _snapshot(
                             }
                             for signal, term in interest_signals
                         ],
+                        "recommendation_preferences": {
+                            "posts": [
+                                {
+                                    "post_id": str(row.post_id),
+                                    "kind": str(row.kind),
+                                    "created_at": row.created_at.isoformat(),
+                                    "updated_at": row.updated_at.isoformat(),
+                                }
+                                for row in post_preferences
+                            ],
+                            "authors": [
+                                {
+                                    "handle": handle,
+                                    "kind": str(row.kind),
+                                    "created_at": row.created_at.isoformat(),
+                                    "updated_at": row.updated_at.isoformat(),
+                                }
+                                for row, handle in author_preferences
+                            ],
+                        },
+                        "recommendation_impressions": {
+                            "retained_count": int(retained_impressions[0]),
+                            "first_observed_at": (
+                                retained_impressions[1].isoformat()
+                                if retained_impressions[1]
+                                else None
+                            ),
+                            "last_observed_at": (
+                                retained_impressions[2].isoformat()
+                                if retained_impressions[2]
+                                else None
+                            ),
+                            "retention_days": IMPRESSION_RETENTION_DAYS,
+                            "raw_events_included": False,
+                        },
                     },
                 },
                 snapshot_at,

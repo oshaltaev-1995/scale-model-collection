@@ -1,4 +1,4 @@
-"""COMMUNITY-3 chronological Community distribution endpoints."""
+"""Community chronological and personalized distribution endpoints."""
 
 from __future__ import annotations
 
@@ -7,14 +7,15 @@ import binascii
 import hashlib
 import hmac
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal
 from typing import Annotated, Literal, cast
-from uuid import UUID
+from uuid import UUID, uuid4, uuid5
 
-from fastapi import APIRouter, Depends, Query, Request, status
-from pydantic import BaseModel
-from sqlalchemy import and_, exists, func, or_, select, true
+from fastapi import APIRouter, Depends, Path, Query, Request, Response, status
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import and_, delete, exists, func, or_, select, true
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.sql import ColumnElement, Select
 
 from scale_model_collection.api.community_posts import (
@@ -23,23 +24,36 @@ from scale_model_collection.api.community_posts import (
     _encode_cursor,
     _project_posts,
 )
-from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, auth_error
+from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, audit, auth_error
 from scale_model_collection.community_interests import (
     rebuild_post_interests,
     rebuild_user_interests,
 )
 from scale_model_collection.community_ranking import (
-    RANKER_VERSION,
+    RANKER_V2_VERSION,
+    ForYouCandidateV2,
     ForYouFeatures,
-    for_you_ranker_v1,
+    for_you_ranker_v2,
+)
+from scale_model_collection.community_recommendations import (
+    FATIGUE_LOOKBACK_DAYS,
+    NEGATIVE_TERM_INFLUENCE_DAYS,
+    DeliveryClaim,
+    issue_delivery_token,
+    read_delivery_token,
 )
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
+    AuthorRecommendationPreference,
+    AuthorRecommendationPreferenceKind,
     Post,
     PostAudience,
     PostComment,
+    PostImpression,
     PostInterestTerm,
     PostReaction,
+    PostViewerPreference,
+    PostViewerPreferenceKind,
     PublicProfile,
     PublicProfileFollow,
     PublicProfileStatus,
@@ -60,6 +74,28 @@ class CommunityFeedPage(BaseModel):
     source: Literal["for_you", "latest", "following"]
     items: list[PostResponse]
     next_cursor: str | None
+    impression_tokens: dict[UUID, str] = Field(default_factory=dict)
+
+
+class StrictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ImpressionBatchRequest(StrictRequest):
+    tokens: list[str] = Field(min_length=1, max_length=48)
+
+
+class ImpressionBatchResponse(BaseModel):
+    accepted: int
+
+
+class PostPreferenceRequest(StrictRequest):
+    kind: Literal["hide", "not_interested"]
+
+
+class RecommendationPreferenceResponse(BaseModel):
+    id: UUID
+    kind: Literal["hide", "not_interested", "suppress"]
 
 
 def _storage(request: Request) -> ObjectStorage:
@@ -131,15 +167,21 @@ async def _page(
 
 
 def _for_you_cursor(
-    *, settings: Settings, viewer_user_id: UUID, as_of: datetime, seen_ids: list[UUID]
+    *,
+    settings: Settings,
+    viewer_user_id: UUID,
+    as_of: datetime,
+    seed: UUID,
+    seen_ids: list[UUID],
 ) -> str:
     payload = (
         base64.urlsafe_b64encode(
             json.dumps(
                 {
-                    "v": 1,
-                    "r": RANKER_VERSION,
+                    "v": 2,
+                    "r": RANKER_V2_VERSION,
                     "a": as_of.isoformat(),
+                    "e": str(seed),
                     "s": [str(item) for item in seen_ids],
                 },
                 separators=(",", ":"),
@@ -159,9 +201,9 @@ def _for_you_cursor(
 
 def _read_for_you_cursor(
     value: str | None, *, settings: Settings, viewer_user_id: UUID
-) -> tuple[datetime, list[UUID]]:
+) -> tuple[datetime, UUID, list[UUID]]:
     if value is None:
-        return utcnow(), []
+        return utcnow(), uuid4(), []
     try:
         payload_text, signature = value.rsplit(".", 1)
         expected = hmac.new(
@@ -176,13 +218,14 @@ def _read_for_you_cursor(
                 payload_text + "=" * (-len(payload_text) % 4), altchars=b"-_", validate=True
             )
         )
-        if payload.get("v") != 1 or payload.get("r") != RANKER_VERSION:
+        if payload.get("v") != 2 or payload.get("r") != RANKER_V2_VERSION:
             raise ValueError
         as_of = datetime.fromisoformat(payload["a"])
+        seed = UUID(payload["e"])
         seen = [UUID(item) for item in payload["s"]]
         if as_of.tzinfo is None or len(seen) > 256 or len(set(seen)) != len(seen):
             raise ValueError
-        return as_of, seen
+        return as_of, seed, seen
     except (
         ValueError,
         TypeError,
@@ -194,7 +237,9 @@ def _read_for_you_cursor(
         raise auth_error("COMMUNITY_CURSOR_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT) from exc
 
 
-def _for_you_eligible(viewer_user_id: UUID, as_of: datetime) -> tuple[ColumnElement[bool], ...]:
+def _for_you_base_eligible(
+    viewer_user_id: UUID, as_of: datetime
+) -> tuple[ColumnElement[bool], ...]:
     return (
         Post.audience == PostAudience.PUBLIC,
         Post.body.is_not(None),
@@ -211,6 +256,25 @@ def _for_you_eligible(viewer_user_id: UUID, as_of: datetime) -> tuple[ColumnElem
     )
 
 
+def _for_you_eligible(viewer_user_id: UUID, as_of: datetime) -> tuple[ColumnElement[bool], ...]:
+    return (
+        *_for_you_base_eligible(viewer_user_id, as_of),
+        ~exists(
+            select(PostViewerPreference.id).where(
+                PostViewerPreference.viewer_user_id == viewer_user_id,
+                PostViewerPreference.post_id == Post.id,
+            )
+        ),
+        ~exists(
+            select(AuthorRecommendationPreference.id).where(
+                AuthorRecommendationPreference.viewer_user_id == viewer_user_id,
+                AuthorRecommendationPreference.author_public_profile_id
+                == Post.author_public_profile_id,
+            )
+        ),
+    )
+
+
 @router.get("/for-you", response_model=CommunityFeedPage)
 async def for_you_posts(
     request: Request,
@@ -224,7 +288,9 @@ async def for_you_posts(
 
     viewer_id = auth.user.id
     settings = _settings(request)
-    as_of, seen_ids = _read_for_you_cursor(cursor, settings=settings, viewer_user_id=viewer_id)
+    as_of, seed, seen_ids = _read_for_you_cursor(
+        cursor, settings=settings, viewer_user_id=viewer_id
+    )
     async with session.begin():
         await rebuild_user_interests(session, viewer_id)
         potential_affinity_ids = list(
@@ -337,14 +403,32 @@ async def for_you_posts(
     affinity: dict[UUID, Decimal] = {
         post_id: strength for post_id, strength in affinity_rows_with_strength
     }
-    term_count_rows = (
+    term_rows = (
         await session.execute(
-            select(PostInterestTerm.post_id, func.count())
-            .where(PostInterestTerm.post_id.in_(active_ids))
-            .group_by(PostInterestTerm.post_id)
+            select(PostInterestTerm.post_id, PostInterestTerm.term_id).where(
+                PostInterestTerm.post_id.in_(active_ids)
+            )
         )
     ).all()
-    term_counts: dict[UUID, int] = {post_id: count for post_id, count in term_count_rows}
+    terms_by_post: dict[UUID, set[UUID]] = {post_id: set() for post_id in active_ids}
+    for post_id, term_id in term_rows:
+        terms_by_post[post_id].add(term_id)
+    negative_terms = set(
+        await session.scalars(
+            select(PostInterestTerm.term_id)
+            .join(
+                PostViewerPreference,
+                PostViewerPreference.post_id == PostInterestTerm.post_id,
+            )
+            .where(
+                PostViewerPreference.viewer_user_id == viewer_id,
+                PostViewerPreference.kind == PostViewerPreferenceKind.NOT_INTERESTED,
+                PostViewerPreference.updated_at
+                >= as_of - timedelta(days=NEGATIVE_TERM_INFLUENCE_DAYS),
+            )
+            .distinct()
+        )
+    )
     reaction_count_rows = (
         await session.execute(
             select(PostReaction.post_id, func.count())
@@ -375,20 +459,71 @@ async def for_you_posts(
             )
         )
     )
-    features = [
-        ForYouFeatures(
-            post_id=post.id,
-            published_at=post.created_at,
-            interest_strength=float(cast(Decimal | int, affinity.get(post.id, 0))),
-            followed_author=profile.id in followed_profiles,
-            reaction_count=int(reaction_counts.get(post.id, 0)),
-            comment_count=int(comment_counts.get(post.id, 0)),
-            structured_term_count=int(term_counts.get(post.id, 0)),
+    impression_rows = (
+        await session.execute(
+            select(
+                PostImpression.post_id,
+                func.count(PostImpression.id),
+                func.max(PostImpression.observed_at),
+            )
+            .where(
+                PostImpression.viewer_user_id == viewer_id,
+                PostImpression.post_id.in_(active_ids),
+                PostImpression.observed_at >= as_of - timedelta(days=FATIGUE_LOOKBACK_DAYS),
+                PostImpression.observed_at <= as_of,
+            )
+            .group_by(PostImpression.post_id)
         )
-        for post, profile, _user in contexts
-    ]
+    ).all()
+    impression_state = {
+        post_id: (int(count), last_observed) for post_id, count, last_observed in impression_rows
+    }
+    profile_ids = [profile.id for _post, profile, _user in contexts]
+    author_impression_rows = (
+        await session.execute(
+            select(Post.author_public_profile_id, func.count(PostImpression.id))
+            .join(Post, Post.id == PostImpression.post_id)
+            .where(
+                PostImpression.viewer_user_id == viewer_id,
+                Post.author_public_profile_id.in_(profile_ids),
+                PostImpression.observed_at >= as_of - timedelta(days=FATIGUE_LOOKBACK_DAYS),
+                PostImpression.observed_at <= as_of,
+            )
+            .group_by(Post.author_public_profile_id)
+        )
+    ).all()
+    author_impressions = {profile_id: int(count) for profile_id, count in author_impression_rows}
+    affinity_ids = {row.id for row in affinity_rows}
+    social_ids = {row.id for row in social_rows}
+    recent_only_ids = {row.id for row in recent_rows} - affinity_ids - social_ids
+    candidates = []
+    for post, profile, _user in contexts:
+        impression_count, last_impression = impression_state.get(post.id, (0, None))
+        terms = frozenset(terms_by_post.get(post.id, set()))
+        candidates.append(
+            ForYouCandidateV2(
+                features=ForYouFeatures(
+                    post_id=post.id,
+                    published_at=post.created_at,
+                    interest_strength=float(cast(Decimal | int, affinity.get(post.id, 0))),
+                    followed_author=profile.id in followed_profiles,
+                    reaction_count=int(reaction_counts.get(post.id, 0)),
+                    comment_count=int(comment_counts.get(post.id, 0)),
+                    structured_term_count=len(terms),
+                ),
+                author_id=profile.id,
+                term_ids=terms,
+                negative_term_overlap=len(terms & negative_terms),
+                impression_count=impression_count,
+                last_impression_at=last_impression,
+                author_recent_impressions=author_impressions.get(profile.id, 0),
+                exploration_eligible=post.id in recent_only_ids,
+            )
+        )
     ranked = [
-        row for row in for_you_ranker_v1.rank(features, as_of=as_of) if row.post_id not in seen_ids
+        row
+        for row in for_you_ranker_v2.rank(candidates, as_of=as_of, seed=seed)
+        if row.post_id not in seen_ids
     ]
     page_ids = [row.post_id for row in ranked[:limit]]
     context_by_id = {post.id: (post, profile, user) for post, profile, user in contexts}
@@ -399,16 +534,255 @@ async def for_you_posts(
             settings=settings,
             viewer_user_id=viewer_id,
             as_of=as_of,
+            seed=seed,
             seen_ids=next_seen,
         )
         if len(ranked) > limit
         else None
     )
+    issued_at = utcnow()
+    impression_tokens = {
+        post_id: issue_delivery_token(
+            settings=settings,
+            viewer_user_id=viewer_id,
+            claim=DeliveryClaim(
+                delivery_id=uuid5(seed, f"{post_id}:{len(seen_ids) + index}"),
+                post_id=post_id,
+                ranking_version=RANKER_V2_VERSION,
+                position=len(seen_ids) + index,
+                issued_at=issued_at,
+            ),
+        )
+        for index, post_id in enumerate(page_ids, start=1)
+    }
     return CommunityFeedPage(
         source="for_you",
         items=await _project_posts(request, session, storage, page_contexts, viewer_id),
         next_cursor=next_cursor,
+        impression_tokens=impression_tokens,
     )
+
+
+@router.post("/impressions", response_model=ImpressionBatchResponse)
+async def acknowledge_impressions(
+    payload: ImpressionBatchRequest,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> ImpressionBatchResponse:
+    """Persist only signed, currently eligible recommendations observed by the renderer."""
+
+    now = utcnow()
+    try:
+        claims = {
+            claim.delivery_id: claim
+            for claim in (
+                read_delivery_token(
+                    token,
+                    settings=_settings(request),
+                    viewer_user_id=auth.user.id,
+                    expected_ranking_version=RANKER_V2_VERSION,
+                    now=now,
+                )
+                for token in payload.tokens
+            )
+        }
+    except ValueError as exc:
+        raise auth_error(
+            "COMMUNITY_IMPRESSION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        ) from exc
+    post_ids = {claim.post_id for claim in claims.values()}
+    async with session.begin():
+        eligible_ids = set(
+            await session.scalars(
+                select(Post.id)
+                .join(PublicProfile, PublicProfile.id == Post.author_public_profile_id)
+                .join(User, User.id == Post.author_user_id)
+                .where(Post.id.in_(post_ids), *_for_you_eligible(auth.user.id, now))
+            )
+        )
+        if eligible_ids != post_ids:
+            raise auth_error("COMMUNITY_IMPRESSION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
+        result = await session.execute(
+            pg_insert(PostImpression)
+            .values(
+                [
+                    {
+                        "id": uuid4(),
+                        "viewer_user_id": auth.user.id,
+                        "post_id": claim.post_id,
+                        "delivery_id": claim.delivery_id,
+                        "feed_source": "for_you",
+                        "ranking_version": claim.ranking_version,
+                        "delivered_position": claim.position,
+                        "observed_at": now,
+                    }
+                    for claim in claims.values()
+                ]
+            )
+            .on_conflict_do_nothing(constraint="uq_post_impressions_viewer_delivery")
+            .returning(PostImpression.id)
+        )
+    return ImpressionBatchResponse(accepted=len(result.scalars().all()))
+
+
+async def _feedback_post(session: DBSession, *, viewer_user_id: UUID, post_id: UUID) -> Post:
+    row = await session.scalar(
+        select(Post)
+        .join(PublicProfile, PublicProfile.id == Post.author_public_profile_id)
+        .join(User, User.id == Post.author_user_id)
+        .where(Post.id == post_id, *_for_you_base_eligible(viewer_user_id, utcnow()))
+    )
+    if row is None:
+        raise auth_error("COMMUNITY_POST_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return row
+
+
+@router.put("/preferences/posts/{post_id}", response_model=RecommendationPreferenceResponse)
+async def set_post_preference(
+    payload: PostPreferenceRequest,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    post_id: Annotated[UUID, Path()],
+) -> RecommendationPreferenceResponse:
+    kind = PostViewerPreferenceKind(payload.kind)
+    now = utcnow()
+    async with session.begin():
+        post = await _feedback_post(session, viewer_user_id=auth.user.id, post_id=post_id)
+        preference_id = await session.scalar(
+            pg_insert(PostViewerPreference)
+            .values(
+                id=uuid4(),
+                viewer_user_id=auth.user.id,
+                post_id=post.id,
+                kind=kind,
+                created_at=now,
+                updated_at=now,
+            )
+            .on_conflict_do_update(
+                constraint="uq_post_viewer_preferences_viewer_post",
+                set_={"kind": kind, "updated_at": now},
+            )
+            .returning(PostViewerPreference.id)
+        )
+        if preference_id is None:
+            raise RuntimeError("post recommendation preference was not persisted")
+        audit(
+            session,
+            action="community.recommendation_preference_set",
+            actor_user_id=auth.user.id,
+            target_user_id=auth.user.id,
+            resource_type="post",
+            resource_id=post.id,
+            request_id=getattr(request.state, "request_id", None),
+            metadata={"kind": kind.value},
+        )
+    return RecommendationPreferenceResponse(id=preference_id, kind=kind.value)
+
+
+@router.delete("/preferences/posts/{post_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def clear_post_preference(
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    post_id: Annotated[UUID, Path()],
+) -> Response:
+    async with session.begin():
+        await session.execute(
+            delete(PostViewerPreference).where(
+                PostViewerPreference.viewer_user_id == auth.user.id,
+                PostViewerPreference.post_id == post_id,
+            )
+        )
+        audit(
+            session,
+            action="community.recommendation_preference_cleared",
+            actor_user_id=auth.user.id,
+            target_user_id=auth.user.id,
+            resource_type="post",
+            resource_id=post_id,
+            request_id=getattr(request.state, "request_id", None),
+        )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.put("/preferences/authors/{handle}", response_model=RecommendationPreferenceResponse)
+async def suppress_recommendation_author(
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    handle: Annotated[str, Path(min_length=1, max_length=64)],
+) -> RecommendationPreferenceResponse:
+    now = utcnow()
+    async with session.begin():
+        profile = await session.scalar(
+            select(PublicProfile).where(
+                PublicProfile.handle == handle.casefold(),
+                PublicProfile.status == PublicProfileStatus.ACTIVE,
+                PublicProfile.owner_user_id != auth.user.id,
+            )
+        )
+        if profile is None:
+            raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        preference_id = await session.scalar(
+            pg_insert(AuthorRecommendationPreference)
+            .values(
+                id=uuid4(),
+                viewer_user_id=auth.user.id,
+                author_public_profile_id=profile.id,
+                kind=AuthorRecommendationPreferenceKind.SUPPRESS,
+                created_at=now,
+                updated_at=now,
+            )
+            .on_conflict_do_update(
+                constraint="uq_author_recommendation_preferences_viewer_author",
+                set_={"updated_at": now},
+            )
+            .returning(AuthorRecommendationPreference.id)
+        )
+        if preference_id is None:
+            raise RuntimeError("author recommendation preference was not persisted")
+        audit(
+            session,
+            action="community.recommendation_author_suppressed",
+            actor_user_id=auth.user.id,
+            target_user_id=auth.user.id,
+            resource_type="public_profile",
+            resource_id=profile.id,
+            request_id=getattr(request.state, "request_id", None),
+        )
+    return RecommendationPreferenceResponse(id=preference_id, kind="suppress")
+
+
+@router.delete("/preferences/authors/{handle}", status_code=status.HTTP_204_NO_CONTENT)
+async def clear_recommendation_author(
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+    handle: Annotated[str, Path(min_length=1, max_length=64)],
+) -> Response:
+    async with session.begin():
+        profile_id = await session.scalar(
+            select(PublicProfile.id).where(PublicProfile.handle == handle.casefold())
+        )
+        if profile_id is not None:
+            await session.execute(
+                delete(AuthorRecommendationPreference).where(
+                    AuthorRecommendationPreference.viewer_user_id == auth.user.id,
+                    AuthorRecommendationPreference.author_public_profile_id == profile_id,
+                )
+            )
+            audit(
+                session,
+                action="community.recommendation_author_restored",
+                actor_user_id=auth.user.id,
+                target_user_id=auth.user.id,
+                resource_type="public_profile",
+                resource_id=profile_id,
+                request_id=getattr(request.state, "request_id", None),
+            )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/latest", response_model=CommunityFeedPage)

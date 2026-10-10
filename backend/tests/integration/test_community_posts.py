@@ -499,6 +499,16 @@ async def test_community_routes_fail_closed_independently() -> None:
         response = await client.get("/api/v1/community/posts/00000000-0000-0000-0000-000000000001")
         assert response.status_code == 404
         assert response.json() == {"detail": {"code": "RESOURCE_NOT_FOUND"}}
+        for method, path in (
+            ("POST", "/api/v1/community/feed/impressions"),
+            (
+                "PUT",
+                "/api/v1/community/feed/preferences/posts/00000000-0000-0000-0000-000000000001",
+            ),
+        ):
+            gated = await client.request(method, path, json={})
+            assert gated.status_code == 404
+            assert gated.json() == {"detail": {"code": "RESOURCE_NOT_FOUND"}}
         capabilities = await client.get("/api/v1/runtime-capabilities")
         assert capabilities.json() == {
             "messaging_exchange_enabled": True,

@@ -3,8 +3,9 @@
 import base64
 import json
 from collections.abc import AsyncIterator
+from datetime import timedelta
 from time import perf_counter
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from httpx import AsyncClient
@@ -15,6 +16,7 @@ from tests.integration.test_community_feeds import (
 from tests.integration.test_community_posts import MemoryStorage, _create_profile
 
 from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.community_recommendations import purge_expired_post_impressions
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
@@ -24,13 +26,17 @@ from scale_model_collection.models import (
     LifecycleStatus,
     Post,
     PostAudience,
+    PostImpression,
     PostInterestTerm,
+    PostViewerPreference,
+    PostViewerPreferenceKind,
     PublicProfile,
     ResourceVisibility,
     User,
     UserBlock,
     UserInterestSignal,
 )
+from scale_model_collection.security import utcnow
 
 
 @pytest.fixture
@@ -151,7 +157,8 @@ async def test_collection_only_cold_start_ranks_relevant_post_and_deduplicates_s
     assert cursor is not None
     payload_text = cursor.split(".", 1)[0]
     payload = json.loads(base64.urlsafe_b64decode(payload_text + "=" * (-len(payload_text) % 4)))
-    assert set(payload) == {"a", "r", "s", "v"}
+    assert set(payload) == {"a", "e", "r", "s", "v"}
+    assert payload["r"] == "for-you-v2"
 
     second = await viewer.get(
         "/api/v1/community/feed/for-you", params={"cursor": cursor, "limit": 12}
@@ -314,6 +321,202 @@ async def test_sparse_user_receives_recent_feed_and_cursor_rejects_tampering(
     )
     assert tampered.status_code == 422
     assert tampered.json()["detail"]["code"] == "COMMUNITY_CURSOR_INVALID"
+
+
+@pytest.mark.integration
+async def test_rendered_impressions_and_reversible_feedback_are_private_and_authoritative(
+    for_you_context: tuple[
+        AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
+    ],
+) -> None:
+    author, viewer, _anonymous, database, settings, _storage = for_you_context
+    author_headers = await _create_profile(
+        author, database, settings, email="feedback-author@example.com", handle="feedback-author"
+    )
+    viewer_headers = await _create_profile(
+        viewer, database, settings, email="feedback-viewer@example.com", handle="feedback-viewer"
+    )
+    post = await author.post(
+        "/api/v1/community/posts",
+        headers=author_headers,
+        json={"body": "Feedback fixture", "audience": "public", "links": []},
+    )
+    assert post.status_code == 201, post.text
+    post_id = post.json()["id"]
+
+    initial = await viewer.get("/api/v1/community/feed/for-you", headers=viewer_headers)
+    assert initial.status_code == 200, initial.text
+    token = initial.json()["impression_tokens"][post_id]
+    assert "ranking_version" not in initial.text and "delivered_position" not in initial.text
+
+    not_interested = await viewer.put(
+        f"/api/v1/community/feed/preferences/posts/{post_id}",
+        headers=viewer_headers,
+        json={"kind": "not_interested"},
+    )
+    assert not_interested.status_code == 200, not_interested.text
+    assert not_interested.json()["kind"] == "not_interested"
+    assert (await viewer.get("/api/v1/community/feed/for-you", headers=viewer_headers)).json()[
+        "items"
+    ] == []
+    assert (
+        await viewer.delete(
+            f"/api/v1/community/feed/preferences/posts/{post_id}", headers=viewer_headers
+        )
+    ).status_code == 204
+
+    hidden = await viewer.put(
+        f"/api/v1/community/feed/preferences/posts/{post_id}",
+        headers=viewer_headers,
+        json={"kind": "hide"},
+    )
+    assert hidden.status_code == 200, hidden.text
+    assert (
+        await viewer.delete(
+            f"/api/v1/community/feed/preferences/posts/{post_id}", headers=viewer_headers
+        )
+    ).status_code == 204
+
+    assert (
+        await viewer.post(
+            "/api/v1/follows/profiles/feedback-author", headers=viewer_headers, json={}
+        )
+    ).status_code == 200
+    suppressed = await viewer.put(
+        "/api/v1/community/feed/preferences/authors/feedback-author",
+        headers=viewer_headers,
+        json={},
+    )
+    assert suppressed.status_code == 200, suppressed.text
+    assert suppressed.json()["kind"] == "suppress"
+    assert (await viewer.get("/api/v1/community/feed/for-you", headers=viewer_headers)).json()[
+        "items"
+    ] == []
+    following = await viewer.get("/api/v1/community/feed/following", headers=viewer_headers)
+    assert [row["id"] for row in following.json()["items"]] == [post_id]
+    assert (
+        await viewer.delete(
+            "/api/v1/community/feed/preferences/authors/feedback-author",
+            headers=viewer_headers,
+        )
+    ).status_code == 204
+
+    acknowledged = await viewer.post(
+        "/api/v1/community/feed/impressions",
+        headers=viewer_headers,
+        json={"tokens": [token]},
+    )
+    replay = await viewer.post(
+        "/api/v1/community/feed/impressions",
+        headers=viewer_headers,
+        json={"tokens": [token]},
+    )
+    wrong_viewer = await author.post(
+        "/api/v1/community/feed/impressions",
+        headers=author_headers,
+        json={"tokens": [token]},
+    )
+    assert acknowledged.status_code == 200 and acknowledged.json() == {"accepted": 1}
+    assert replay.status_code == 200 and replay.json() == {"accepted": 0}
+    assert wrong_viewer.status_code == 422
+    assert (await viewer.get("/api/v1/community/feed/for-you", headers=viewer_headers)).json()[
+        "items"
+    ] == []
+
+    async with database.sessions() as session:
+        viewer_user = await session.scalar(
+            select(User).where(User.email == "feedback-viewer@example.com")
+        )
+        assert viewer_user is not None
+        impressions = list(
+            await session.scalars(
+                select(PostImpression).where(PostImpression.viewer_user_id == viewer_user.id)
+            )
+        )
+        preferences = list(
+            await session.scalars(
+                select(PostViewerPreference).where(
+                    PostViewerPreference.viewer_user_id == viewer_user.id
+                )
+            )
+        )
+    assert len(impressions) == 1
+    assert preferences == []
+
+
+@pytest.mark.integration
+async def test_impression_retention_is_bounded_without_removing_explicit_preferences(
+    for_you_context: tuple[
+        AsyncClient, AsyncClient, AsyncClient, Database, Settings, MemoryStorage
+    ],
+) -> None:
+    author, viewer, _anonymous, database, settings, _storage = for_you_context
+    author_headers = await _create_profile(
+        author, database, settings, email="retention-author@example.com", handle="retention-author"
+    )
+    await _create_profile(
+        viewer, database, settings, email="retention-viewer@example.com", handle="retention-viewer"
+    )
+    post = await author.post(
+        "/api/v1/community/posts",
+        headers=author_headers,
+        json={"body": "Retention fixture", "audience": "public", "links": []},
+    )
+    assert post.status_code == 201
+    post_id = UUID(post.json()["id"])
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        viewer_user = await session.scalar(
+            select(User).where(User.email == "retention-viewer@example.com")
+        )
+        assert viewer_user is not None
+        session.add_all(
+            [
+                PostImpression(
+                    viewer_user_id=viewer_user.id,
+                    post_id=post_id,
+                    delivery_id=uuid4(),
+                    feed_source="for_you",
+                    ranking_version="for-you-v2",
+                    delivered_position=1,
+                    observed_at=now - timedelta(days=91),
+                ),
+                PostImpression(
+                    viewer_user_id=viewer_user.id,
+                    post_id=post_id,
+                    delivery_id=uuid4(),
+                    feed_source="for_you",
+                    ranking_version="for-you-v2",
+                    delivered_position=2,
+                    observed_at=now,
+                ),
+                PostViewerPreference(
+                    viewer_user_id=viewer_user.id,
+                    post_id=post_id,
+                    kind=PostViewerPreferenceKind.HIDE,
+                ),
+            ]
+        )
+        viewer_id = viewer_user.id
+    async with database.sessions.begin() as session:
+        assert await purge_expired_post_impressions(session, now=now) == 1
+    async with database.sessions() as session:
+        assert (
+            len(
+                list(
+                    await session.scalars(
+                        select(PostImpression).where(PostImpression.viewer_user_id == viewer_id)
+                    )
+                )
+            )
+            == 1
+        )
+        assert (
+            await session.scalar(
+                select(PostViewerPreference).where(PostViewerPreference.viewer_user_id == viewer_id)
+            )
+            is not None
+        )
 
 
 @pytest.mark.integration
@@ -498,7 +701,7 @@ async def test_for_you_candidate_and_hydration_queries_stay_bounded(
         print(
             json.dumps(
                 {
-                    "community4_performance": {
+                    "community5_performance": {
                         "one_candidate_queries": one_queries,
                         "one_candidate_ms": round(one_latency_ms, 2),
                         "ninety_six_candidate_queries": statements,

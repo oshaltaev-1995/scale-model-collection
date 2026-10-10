@@ -28,6 +28,7 @@ smc-catalogue = "scale_model_collection.catalogue_cli:main"
 smc-illustration-poc = "scale_model_collection.catalogue_illustration_cli:main"
 smc-illustration-poc-r1 = "scale_model_collection.catalogue_illustration_revision_cli:main"
 smc-illustration-factory = "scale_model_collection.catalogue_illustration_factory_cli:main"
+smc-community-recommendation = "scale_model_collection.community_recommendation_cli:main"
 
 [dependency-groups]
 dev = [

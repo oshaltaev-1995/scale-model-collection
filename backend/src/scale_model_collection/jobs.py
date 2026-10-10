@@ -33,6 +33,7 @@ from scale_model_collection.community_media import (
     expire_post_media_upload,
     process_post_media,
 )
+from scale_model_collection.community_recommendations import purge_expired_post_impressions
 from scale_model_collection.community_reports import (
     CommunityReportError,
     purge_community_report_evidence,
@@ -176,6 +177,19 @@ async def prune_operational_history(session: AsyncSession, *, settings: Settings
             extra={
                 "event": "maintenance.direct_message_evidence_purged",
                 "count": purged_evidence,
+            },
+        )
+    purged_impressions = await purge_expired_post_impressions(
+        session,
+        batch_size=MAX_PURGE_BATCH_SIZE,
+        now=now,
+    )
+    if purged_impressions:
+        LOGGER.info(
+            "expired Community recommendation impressions purged",
+            extra={
+                "event": "maintenance.community_impressions_purged",
+                "count": purged_impressions,
             },
         )
 

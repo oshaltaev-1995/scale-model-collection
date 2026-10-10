@@ -66,6 +66,15 @@ class PostReactionKind(StrEnum):
     APPRECIATION = "appreciation"
 
 
+class PostViewerPreferenceKind(StrEnum):
+    HIDE = "hide"
+    NOT_INTERESTED = "not_interested"
+
+
+class AuthorRecommendationPreferenceKind(StrEnum):
+    SUPPRESS = "suppress"
+
+
 class CommunityReportTargetKind(StrEnum):
     POST = "post"
     COMMENT = "comment"
@@ -911,6 +920,125 @@ class UserInterestSignal(TimestampMixin, Base):
     evidence_count: Mapped[int] = mapped_column(Integer, nullable=False)
     strength: Mapped[Decimal] = mapped_column(Numeric(8, 3), nullable=False)
     profile_version: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+
+
+class PostImpression(Base):
+    """Private acknowledgement that one delivered recommendation was meaningfully rendered."""
+
+    __tablename__ = "post_impressions"
+    __table_args__ = (
+        UniqueConstraint(
+            "viewer_user_id", "delivery_id", name="uq_post_impressions_viewer_delivery"
+        ),
+        CheckConstraint("feed_source = 'for_you'", name="ck_post_impressions_feed_source"),
+        CheckConstraint(
+            "char_length(ranking_version) BETWEEN 1 AND 32",
+            name="ck_post_impressions_ranking_version",
+        ),
+        CheckConstraint(
+            "delivered_position BETWEEN 1 AND 256",
+            name="ck_post_impressions_position",
+        ),
+        Index(
+            "ix_post_impressions_viewer_observed",
+            "viewer_user_id",
+            "observed_at",
+            "post_id",
+        ),
+        Index("ix_post_impressions_post_observed", "post_id", "observed_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    viewer_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_post_impressions_viewer", ondelete="CASCADE"),
+        nullable=False,
+    )
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_impressions_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    delivery_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), nullable=False)
+    feed_source: Mapped[str] = mapped_column(String(24), nullable=False)
+    ranking_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    delivered_position: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class PostViewerPreference(TimestampMixin, Base):
+    """Private, reversible recommendation feedback for one Post."""
+
+    __tablename__ = "post_viewer_preferences"
+    __table_args__ = (
+        UniqueConstraint(
+            "viewer_user_id", "post_id", name="uq_post_viewer_preferences_viewer_post"
+        ),
+        CheckConstraint(
+            "kind IN ('hide', 'not_interested')",
+            name="ck_post_viewer_preferences_kind",
+        ),
+        Index(
+            "ix_post_viewer_preferences_viewer_kind_updated",
+            "viewer_user_id",
+            "kind",
+            "updated_at",
+            "post_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    viewer_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_post_viewer_preferences_viewer", ondelete="CASCADE"),
+        nullable=False,
+    )
+    post_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("posts.id", name="fk_post_viewer_preferences_post", ondelete="CASCADE"),
+        nullable=False,
+    )
+    kind: Mapped[PostViewerPreferenceKind] = mapped_column(String(24), nullable=False)
+
+
+class AuthorRecommendationPreference(TimestampMixin, Base):
+    """Recommendation-only author suppression; independent of follow, block, and messaging."""
+
+    __tablename__ = "author_recommendation_preferences"
+    __table_args__ = (
+        UniqueConstraint(
+            "viewer_user_id",
+            "author_public_profile_id",
+            name="uq_author_recommendation_preferences_viewer_author",
+        ),
+        CheckConstraint("kind = 'suppress'", name="ck_author_recommendation_preferences_kind"),
+        Index(
+            "ix_author_recommendation_preferences_viewer",
+            "viewer_user_id",
+            "author_public_profile_id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    viewer_user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id", name="fk_author_recommendation_preferences_viewer", ondelete="CASCADE"
+        ),
+        nullable=False,
+    )
+    author_public_profile_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "public_profiles.id",
+            name="fk_author_recommendation_preferences_author",
+            ondelete="CASCADE",
+        ),
+        nullable=False,
+    )
+    kind: Mapped[AuthorRecommendationPreferenceKind] = mapped_column(String(24), nullable=False)
 
 
 class CommunityContentReport(TimestampMixin, Base):

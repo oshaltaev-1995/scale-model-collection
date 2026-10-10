@@ -1,6 +1,6 @@
 # Community Network
 
-**Status:** COMMUNITY-5 feedback loop and For You v2 complete; production capability remains OFF
+**Status:** COMMUNITY-5 behavior and COMMUNITY-6 dual-theme presentation complete; production capability remains OFF
 
 **Schema:** `20261010_0050`
 **Authority:** this document applies the boundaries approved in
@@ -198,6 +198,12 @@ leak follower-only existence. Follow/unfollow refreshes that chronology immediat
 moderation and notification workspaces handle the new types. The navigation entry and direct
 routes disappear or redirect safely while the feature is OFF. EN/RU strings, 320–1920px layouts,
 visible focus/touch targets and serious/critical accessibility smoke are part of acceptance.
+
+COMMUNITY-6 changes presentation only. Community composer, ranked tabs, Post cards, linked-object
+references, discussions, feedback menus and state surfaces use the platform semantic theme tokens
+in Light and Dark. Scores, candidate sources, interest terms, exploration labels and other ranking
+mechanics remain invisible. User media and Catalogue art are never theme-filtered. No feed,
+moderation, privacy, recommendation or API semantics changed.
 
 ## Network distribution
 

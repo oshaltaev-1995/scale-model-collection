@@ -16,7 +16,7 @@ The product combines two layers:
 
 The application interface should remain:
 
-- light;
+- calm in both its warm light and deep petrol-dark environments;
 - modern;
 - spacious;
 - functional;
@@ -68,7 +68,20 @@ Primary brand colours:
 - warm ivory / off-white;
 - muted terracotta / rust.
 
-The main product interface should primarily use a light ivory/off-white environment.
+The light theme uses the warm ivory/off-white environment as its canvas. The dark theme uses deep
+graphite-petrol surfaces with warm off-white text. Forest and terracotta remain identity accents in
+both themes; their accessible semantic values may differ by theme without changing the raw brand
+palette.
+
+### First-class theme expressions
+
+The light theme is warm, editorial and spacious. Ivory canvas, light paper surfaces and graphite
+type remain the default brand expression when the device has no dark preference.
+
+The dark theme is equally canonical: a quiet petrol-black canvas, subtly lifted green-graphite
+surfaces, warm text and restrained terracotta detail. It must not look mechanically inverted,
+neon, glassy or like a generic developer theme. See
+[`DARK_MODE_AND_THEME_SYSTEM.md`](../DARK_MODE_AND_THEME_SYSTEM.md) for the runtime contract.
 
 ## Approved canonical assets
 
@@ -138,6 +151,17 @@ Canonical vector master for the approved OMA VERSTAS app icon / favicon.
 
 Runtime PNG/ICO derivatives remain in the frontend public assets and are separate from this source master.
 
+### Dark brand compositions
+
+`assets/compositions/oma-verstas-dark-brand-composition-accent.svg` is the complete dark-green,
+warm-light and terracotta composition for occasional brand-led dark surfaces.
+
+`assets/compositions/oma-verstas-dark-brand-composition-muted.svg` is the quieter dark-green and
+muted-light composition for restrained editorial use.
+
+Both are unmodified canonical source artwork. They prepare auth, welcome and future onboarding
+work but are not copied into the runtime until a concrete surface uses the complete composition.
+
 ## Asset policy
 
 The SVG files under `docs/branding/assets/` are canonical source assets.
@@ -149,6 +173,10 @@ Do not automatically regenerate, trace, simplify, restyle or optimize their artw
 Raster runtime derivatives should be produced from canonical masters only when required by the application or platform.
 
 Do not add duplicate PNG exports to the canonical source-assets directory unless there is a specific product need.
+
+A hard-coded rectangular wordmark variant is not needed when a transparent canonical wordmark on
+a semantic theme surface produces the same result. Runtime brand marks must select the approved
+dark-on-light or light-on-dark file directly; CSS inversion and recolouring are prohibited.
 
 ## UI principle
 

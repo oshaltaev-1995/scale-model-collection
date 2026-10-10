@@ -2203,6 +2203,16 @@ remain OFF in production. Learned ranking, embeddings, semantic NLP, trending, f
 groups, AI moderation, and onboarding remain deferred. See
 [`COMMUNITY_RECOMMENDATION_V2.md`](COMMUNITY_RECOMMENDATION_V2.md).
 
+COMMUNITY-6 is complete. It establishes a platform-wide semantic Light/Dark token layer, a
+flash-free local `System | Light | Dark` preference, theme-aware native controls and browser chrome,
+responsive shell/account controls, a full hard-coded-colour reconciliation, and a dual-theme
+visual pass across existing product surfaces without changing product behavior. The operator
+monochrome archive was checksum-audited: two distinct full dark compositions were preserved as
+canonical source artwork, four exact duplicates were not re-added, three redundant boxed
+wordmarks were deferred, and no unused runtime or raster assets were introduced. Community and
+Messaging/Exchange remain OFF in production. Onboarding remains deferred. See
+[`DARK_MODE_AND_THEME_SYSTEM.md`](DARK_MODE_AND_THEME_SYSTEM.md).
+
 ---
 
 # 16. Explicit non-goals before Closed Alpha

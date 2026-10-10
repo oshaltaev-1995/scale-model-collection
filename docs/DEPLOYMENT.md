@@ -400,7 +400,8 @@ disabled, exact Host/proxy/origin controls enabled, and service-specific P7.9 se
 This gate does not activate a host or provider. Named production operator access with a strong
 second factor, P7.8/P7.12 external activation, P7.13 live scheduling, deployed-environment P7.17
 smoke and P7.18 rollback rehearsal remain required. See
-`PLATFORM_P7_16_SECURITY_HARDENING.md`.
+[`PLATFORM_P7_16_SECURITY_HARDENING.md`](PLATFORM_P7_16_SECURITY_HARDENING.md) and the exact
+RELEASE-CLOSURE-1 evidence in [`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GATES.md).
 
 ## C2 messaging/exchange activation sequence
 
@@ -420,8 +421,11 @@ Incident response starts by setting the flag OFF while retaining forward schema/
 migration downgrade or older database restore as ordinary code rollback. After any permanent
 erasure, a disaster-restored environment remains quarantined until the independent append-only
 erasure journal has been replayed and expired exports/privacy state have been reconciled. The
-journal is not deployed yet and is a hard activation gate. See
-`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.
+journal-first erasure path, maintenance-only replay service and quarantine release check are now
+implemented, and the isolated live provider drill passed on 2026-10-10. Never start edge or a
+worker against restored state before completing the ordered procedure in
+[`ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md`](ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md). See also
+[`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`](PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md).
 
 ## INFRA-1 host bootstrap
 

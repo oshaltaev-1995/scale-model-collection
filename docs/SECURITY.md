@@ -1278,12 +1278,20 @@ moderation resolution, evidence purge, Account Data Export, erasure, backup/rest
 recovery. The anonymous capability response contains one boolean and no environment detail.
 
 Angular 22.2.1 resolves the prior Router advisory; current Python and npm dependency audits are
-clean. The fresh edge image scan is clean. The fresh backend/worker scan still has three real
-unfixed Debian High findings and therefore blocks future cutover under the existing policy; five
-additional High records are inherited base-SBOM packages absent from the runtime interpreter/app
-environment and remain documented rather than hidden. A post-erasure restore also requires an
-independent minimal UUID/timestamp/operation journal and privacy quarantine before exposure. See
-`PREPRODUCTION_C2_ACTIVATION_P7_REVALIDATION.md`.
+clean. RELEASE-CLOSURE-1 replaced the blocked Debian backend runtime with the exact published
+linux/amd64 Alpine artifact and scanned that artifact at 0 Critical / 0 High without ignoring base
+findings. The unchanged exact edge artifact is also 0 Critical / 0 High. Immutable identities and
+the prior gcc-14/zlib disposition are recorded in
+[`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GATES.md).
+
+The independent minimal UUID/timestamp/operation erasure journal and fail-closed privacy quarantine
+are implemented. Permanent erasure is journal-first; restored state cannot serve normal traffic or
+run workers until signed immutable mandates and expired exports have been reconciled and the
+separate release check succeeds. Provider architecture, retention and operator recovery are in
+[`ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md`](ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md). Live provider
+drill evidence passed on 2026-10-10 using synthetic identities only: immutable retention, writer
+delete denial, anonymous denial, restore quarantine, authoritative replay and explicit release were
+all verified.
 
 ## 21. INFRA-1 host bootstrap boundary
 

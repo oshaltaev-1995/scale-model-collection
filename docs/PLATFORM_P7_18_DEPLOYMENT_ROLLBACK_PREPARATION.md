@@ -467,8 +467,8 @@ Not executed in P7.18A:
 5. Brevo account/domain/SPF/DKIM/DMARC/key/sender/webhook and live send;
 6. independent off-host repository, timer, escrow, and real restore proof;
 7. external uptime checker and alert transport/delivery drill;
-8. published digest-pinned images and a passing exact-image security scan (the 2026-09-25 local
-   candidates remain blocked by High findings);
+8. bind the deployment record to the published RELEASE-CLOSURE-1 digests (the exact backend/worker
+   and edge image security gate now passes; any rebuild requires a new scan);
 9. first-deploy procedure against the real host;
 10. P7.17 production smoke;
 11. rollback rehearsal against the deployed environment;
@@ -497,6 +497,8 @@ older-DB restore is allowed after activation. A local OFF -> ON exact-image rehe
 251 Conversations, 10,252 Messages, one Offer and 1,001 reports without migration or duplication.
 
 After permanent erasure, pre-erasure backup restore is disaster recovery only. Production
-activation requires an independent append-only erasure journal, tested replay and a restore privacy
-quarantine with public traffic, feature, jobs and email disabled until replay/expired-export/privacy
-checks pass. The real deployed rollback rehearsal and P7.17 remain pending.
+activation requires the independent append-only erasure journal, tested replay and restore privacy
+quarantine implemented by RELEASE-CLOSURE-1. Public traffic, feature surfaces, jobs and email stay
+disabled until replay/expired-export/privacy checks and the separate release command pass. Follow
+[`ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md`](ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md); the real
+deployed rollback rehearsal and P7.17 remain pending.

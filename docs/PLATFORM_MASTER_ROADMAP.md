@@ -1657,10 +1657,11 @@ password/token reveal, generic database editor or migration was added. See
 
 ## P7.16 — Security hardening
 
-Status: **CLOSED** for the P7.16 application review. C2's 2026-10-06 exact-image rescan is a later
-release gate: application dependencies are 0 Critical/High and edge is clean, but backend/worker
-remain blocked before cutover by current upstream base-image High findings. P7.17 remains
-**NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**.
+Status: **CLOSED** for the P7.16 application review. RELEASE-CLOSURE-1 rebuilt the exact
+linux/amd64 backend/worker runtime on the current Alpine base, published immutable GHCR artifacts
+and obtained 0 Critical / 0 High exact-image evidence without ignoring base findings. The unchanged
+edge artifact remains clean. See [`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GATES.md). P7.17
+remains **NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**.
 
 Perform focused security review:
 
@@ -2221,6 +2222,16 @@ Chromium/Firefox/WebKit plus Android/iPhone-class acceptance matrix. Review cont
 quarantined or reach-reduced; automation cannot sanction accounts. Both product feature gates
 remain OFF, no production deployment occurred, and onboarding remains the next package. See
 [`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md).
+
+RELEASE-CLOSURE-1 has completed its repository implementation and exact-image gate. The accepted
+linux/amd64 backend/worker and edge artifacts are published by immutable GHCR digest and scan at
+0 Critical / 0 High without excluding base findings. Journal-first permanent erasure, the dedicated
+immutable Cloud.ru journal contract, fail-closed restore quarantine, authoritative replay and
+explicit quarantine release are implemented. The 2026-10-10 live synthetic journal-backed
+erase/old-backup-restore/replay drill produced verified root-only evidence and closed both mandatory
+RELEASE-CLOSURE-1 gates. P7.17, the real P7.18 rehearsal, P7.19 and P7.20 remain open. See
+[`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GATES.md) and
+[`ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md`](ERASURE_JOURNAL_AND_PRIVACY_RESTORE.md).
 
 ---
 

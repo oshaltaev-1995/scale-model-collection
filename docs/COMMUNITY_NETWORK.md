@@ -1,17 +1,17 @@
 # Community Network
 
-**Status:** COMMUNITY-1 foundation complete; production capability remains OFF
+**Status:** COMMUNITY-2 interactions and moderation complete; production capability remains OFF
 
-**Schema:** `20261009_0047`
+**Schema:** `20261010_0048`
 **Authority:** this document applies the boundaries approved in
 [`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md).
 
 ## Product principles
 
 Community is an editorial collector layer joining Collection and Catalogue. It is not a generic
-forum, a marketplace, or a renamed legacy activity Feed. COMMUNITY-1 introduces durable authored
-Posts and safe structured references; it introduces no recommendation, reaction, comment, save,
-report, group, hashtag, or transaction behavior.
+forum, a marketplace, or a renamed legacy activity Feed. COMMUNITY-1 introduced durable authored
+Posts and safe structured references. COMMUNITY-2 adds calm social interaction and safety without
+recommendation, ranking, groups, hashtags, reputation scores, or transaction behavior.
 
 The physical collection remains authoritative for personal objects. A Post never copies private
 object facts into its body or link row. Vehicle-specific fields stay in Catalogue/Collection domain
@@ -23,7 +23,8 @@ resolvers, while Post core sees only typed identities and neutral display projec
 characters while live), `public|followers` audience, edit timestamp, lifecycle timestamps, and
 normal created/updated timestamps. A user delete is a durable tombstone: body, links, and visible
 media are removed while Post identity survives. The schema also reserves
-`moderation_removed_at` so COMMUNITY-2 can remove content without replacing the Post aggregate.
+`moderation_removed_at`; COMMUNITY-2 uses it to replace removed public content with no ordinary
+projection while retaining the aggregate and bounded moderation evidence.
 
 Post media is provider-neutral and private:
 
@@ -85,22 +86,89 @@ The gated API surface is:
 - `POST /api/v1/community/posts/{post_id}/media/upload-intent`
 - `POST /api/v1/community/posts/media/{media_id}/finalize`
 - `DELETE /api/v1/community/posts/media/{media_id}`
+- `PUT|DELETE /api/v1/community/posts/{post_id}/reaction`
+- `POST|GET /api/v1/community/posts/{post_id}/comments`
+- `PATCH|DELETE /api/v1/community/comments/{comment_id}`
+- `PUT|DELETE /api/v1/community/posts/{post_id}/save`
+- `GET /api/v1/community/saved`
+- `DELETE /api/v1/community/saved/{saved_id}`
+- `POST /api/v1/community/posts/{post_id}/reports`
+- `POST /api/v1/community/comments/{comment_id}/reports`
+- `GET|POST /api/v1/moderation/community-reports[...]`
 
 Author listing is ordered by `(created_at DESC, id DESC)` with an opaque keyset cursor and a
 matching partial index. Detail/list media and links are loaded in bounded set-wise queries. No
 global or ranked feed endpoint exists.
+
+Post list projections compute reaction/comment totals and the current viewer's reacted/saved state
+set-wise. Reaction, comment-root, saved-Post and moderation-report lists use opaque keyset cursors.
+Comment pages contain a bounded set of top-level comments plus their one-level replies; recursive
+thread traversal and per-Post viewer-state queries are deliberately absent.
 
 Mutations require the normal authenticated session, exact-origin/content-type and session-bound
 CSRF controls. Foreign owner IDs are never accepted. Update uses an expected `updated_at` value and
 row lock; stale edits fail rather than overwrite. Missing, private, or foreign resources use neutral
 responses.
 
+## Interactions, discussion, and saves
+
+`PostReaction` exposes one `appreciation` state per user/Post. Its unique constraint makes add and
+remove idempotent. Counts are live derived, never ranking inputs, and reacting creates no
+notification. Deleted users lose their reaction by FK cascade.
+
+`PostComment` is owned by Community, not legacy Feed. A comment has a real Post FK, nullable
+self-FK constrained to the same Post, plain text up to 2,000 characters, and one logical reply
+level. Editing uses the current timestamp as an optimistic concurrency token. User deletion and
+moderator removal clear the body but keep a neutral tombstone so valid replies remain. Account
+erasure clears author identity and shows `Deleted collector`. Every read and mutation reuses the
+authoritative current Post audience and bidirectional block policy.
+
+`SavedPost` is a private user/Post relationship. Save/unsave is idempotent, no public count or
+notification exists, and listing rechecks current Post access. An inaccessible row projects only
+its opaque saved-row identity and time so the user can remove it without learning stale Post data.
+
+## Reports, evidence, and moderation
+
+`CommunityContentReport` has a typed `post|comment` discriminator backed by one real FK, reporter,
+bounded reason/details, resolution, and minimum evidence. Duplicate reporter/target reports return
+the existing report without another quota event. Reports never become public and ordinary APIs do
+not expose reporter identity.
+
+At report creation, the exact plain-text target and only the Post's ready gallery derivatives are
+copied to a private `community/moderation-evidence/...` namespace. No collection, private profile,
+personal Item photo, unrelated Post, or provider URL is copied. Evidence is scheduled for purge at
+90 days. An active legal/safety hold prevents purge without extending ordinary retention policy.
+Account erasure removes identities but does not prematurely destroy still-retained safety evidence.
+
+The existing moderator workspace lists the keyset-paginated queue and uses short-lived grants for
+private image evidence. `no_action` dismisses a report. `content_removed` clears Post text/links and
+queues media deletion, or clears a Comment body, leaving the public neutral lifecycle state.
+Restoration is intentionally absent: redaction and object deletion are destructive, so a false
+promise of safe restore would be misleading. Moderator notes are private.
+
+## Blocks and notifications
+
+An active `UserBlock` in either direction makes the other collector's live Community Post,
+comments and interaction endpoints neutral-unavailable. It cannot be bypassed by reaction, reply,
+save, follow, or report requests. Historical report evidence remains available only to authorized
+moderators under retention policy.
+
+The existing Notifications aggregate now supports `community_post_comment_created` and
+`community_comment_reply_created`. A foreign top-level comment notifies the Post author; a reply
+notifies the root-comment author. Current Post privacy, block, author, and comment state is
+rechecked before content is projected. Unavailable sources become detail-free notification rows.
+No notification or email is generated for reactions, saves, reports, or moderator actions.
+
 ## Abuse baseline
 
 The existing User-serialized `CommunityAbuseEvent` ledger adds `community_post_created` and
-`community_post_edited`. Creates are limited to 10 per 10 minutes and 50 per day; edits to 30 per
-10 minutes. Existing account posting restrictions remain authoritative. No engagement penalty,
-reach control, automated moderator, or recommendation signal is added.
+`community_post_edited`, reaction changes, comment creates/edits/deletes, save changes, and reports.
+Post creates remain 10/10 minutes and 50/day; Post edits 30/10 minutes; reactions and saves 60/10
+minutes; comments 20/10 minutes and 100/day; comment edits/deletes 30/10 minutes; reports 10/10
+minutes and 50/day. Identical recent comments are rejected. Idempotent reactions, saves, and
+duplicate reports do not consume another event. Existing posting restrictions govern authored
+Post/comment mutations. No engagement penalty, reach control, automated moderator, or
+recommendation signal is added.
 
 ## Frontend foundation
 
@@ -109,10 +177,13 @@ current author's chronological Posts. It supports plain text, public/follower au
 images, Catalogue search links, and existing public Collection links. `/community/posts/:postId`
 is a gated public-detail route; server projection remains the authority for audience access.
 
-Cards show author, timestamp, audience, body, imagery, and native structured collectible cards.
-Unavailable links disclose no former details. The navigation entry and direct routes disappear or
-redirect safely while the feature is OFF. EN/RU strings, mobile wrapping/focus/touch behavior, and
-serious/critical accessibility smoke are part of the package acceptance.
+Cards show author, timestamp, audience, body, imagery, structured collectible cards and quiet
+reaction/comment/save/report affordances. Detail adds an editorial discussion surface, one-level
+replies, own edit/delete, neutral tombstones and a discreet bounded report dialog. The Community
+workspace contains a private Saved section, including removable detail-free stale rows. Existing
+moderation and notification workspaces handle the new types. The navigation entry and direct
+routes disappear or redirect safely while the feature is OFF. EN/RU strings, 320–1920px layouts,
+visible focus/touch targets and serious/critical accessibility smoke are part of acceptance.
 
 ## Feature gate and operations
 
@@ -122,8 +193,8 @@ exposed only as a boolean runtime capability. Invalid values fail configuration.
 interactive backend/frontend entry points but never deletes Post data; OFF→ON→OFF→ON preserves the
 forward schema.
 
-Messaging/Exchange remains independently controlled and explicitly OFF in production. Migration
-0047 is additive and may ship while Community remains OFF. COMMUNITY-1 performs no production
+Messaging/Exchange remains independently controlled and explicitly OFF in production. Migrations
+0047–0048 are additive and may ship while Community remains OFF. COMMUNITY-2 performs no production
 deployment, storage migration, DNS/TLS/provider change, or Closed Alpha activation.
 
 ## Legacy Feed coexistence and future phases
@@ -131,9 +202,12 @@ deployment, storage migration, DNS/TLS/provider change, or Closed Alpha activati
 The existing `/feed` remains the chronological projection of legacy `SocialActivity` publication
 events and keeps its Follow/Like behavior. New Posts do not appear there. `/community` is separate
 and intentionally author-scoped; COMMUNITY-1 does not pretend this is a temporary For You feed.
-Future Community packages may define Post moderation/reports, interactions, following/global
-retrieval, Interest Graph, impressions, ranking, quality/trust and exploration. Any Feed migration
+Future Community packages may define following/global retrieval, Interest Graph, impressions,
+ranking, quality/trust and exploration. Any Feed migration
 requires an explicit compatibility package; no legacy rows were deleted or rewritten here.
 
-Account Data Export does not yet include Posts; its policy and safe linked-object semantics require
-a later reviewed extension. COMMUNITY-2+ also owns Post report UI/evidence and moderation actions.
+Account Data Export 1.1 includes the requester's Posts, comments, reactions, private saved Post
+references, and submitted Community report reason/outcome without evidence snapshots, moderator
+notes, or stale target content. Permanent erasure anonymizes Posts and comments, cascades private
+reactions/saves, removes object media through the existing boundary, and retains only bounded
+report evidence until its ordinary purge deadline. This closes the COMMUNITY-1 export deferral.

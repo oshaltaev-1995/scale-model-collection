@@ -2163,12 +2163,18 @@ Catalogue, Community and Exchange as one coherent product. The domain boundary a
 constraints for Community are authoritative in
 [`PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md`](PRE_COMMUNITY_DOMAIN_NEUTRALITY_AUDIT.md).
 
-COMMUNITY-1 is complete. It establishes the independently gated Post aggregate, private validated
+COMMUNITY-1 is complete. It established the independently gated Post aggregate, private validated
 Post media, public/follower audiences, typed-FK CatalogueItem/CollectionItem/Collection links,
 set-wise neutral resolvers, author chronology, and the `/community` compose/detail foundation.
 There is no global/For You feed and legacy `SocialActivity` Feed remains unchanged. See
-[`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md). COMMUNITY-2+ retains reports/moderation,
-interactions, retrieval, Interest Graph, impressions and ranking.
+[`COMMUNITY_NETWORK.md`](COMMUNITY_NETWORK.md).
+
+COMMUNITY-2 is complete. It adds one positive Post reaction, one-level Post discussion, private
+saves, typed Post/comment reports, 90-day bounded evidence, moderator removal/dismissal, block and
+abuse enforcement, safe comment/reply notifications, Account Data Export 1.1 and erasure
+integration. Counts/viewer state are set-wise and never rank content. Community remains OFF in
+production. COMMUNITY-3+ retains global/following retrieval, Interest Graph, impressions, ranking,
+quality/trust reach controls and onboarding; none began in COMMUNITY-2.
 
 ---
 

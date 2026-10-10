@@ -100,7 +100,7 @@ def _response(entry: NotificationEntry) -> NotificationResponse:
         source = NotificationSourceResponse(
             item_name=None,
             post_id=entry.post.id,
-            route=f"/community/posts/{entry.post.id}",
+            route=f"/community/posts/{entry.post.id}#discussion",
         )
     else:
         if entry.item is None or entry.item_owner_profile is None:

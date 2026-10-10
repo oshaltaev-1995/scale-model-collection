@@ -28,6 +28,7 @@ from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.comments import comment_router
 from scale_model_collection.api.comments import item_router as comments_item_router
 from scale_model_collection.api.community_abuse import router as community_abuse_router
+from scale_model_collection.api.community_feeds import router as community_feeds_router
 from scale_model_collection.api.community_interactions import (
     router as community_interactions_router,
 )
@@ -169,6 +170,7 @@ def create_app(
     community_extension = [Depends(require_community_network_enabled)]
     app.include_router(community_posts_router, dependencies=community_extension)
     app.include_router(community_author_router, dependencies=community_extension)
+    app.include_router(community_feeds_router, dependencies=community_extension)
     app.include_router(community_interactions_router, dependencies=community_extension)
     app.include_router(community_moderation_router, dependencies=community_extension)
     app.include_router(reports_comment_router)

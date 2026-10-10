@@ -240,6 +240,9 @@ async def test_reports_moderation_evidence_and_notifications(
         "community_post_comment_created"
     )
     assert notifications.json()["notifications"][0]["source"]["post_id"] == post_id
+    assert notifications.json()["notifications"][0]["source"]["route"] == (
+        f"/community/posts/{post_id}#discussion"
+    )
 
     own_report = await owner.post(
         f"/api/v1/community/posts/{post_id}/reports",

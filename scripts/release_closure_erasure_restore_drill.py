@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -110,9 +111,12 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--application-commit", required=True)
     arguments = parser.parse_args()
     if os.geteuid() != 0:
         raise SystemExit("run through sudo on the production host")
+    if re.fullmatch(r"[0-9a-f]{40}", arguments.application_commit) is None:
+        raise SystemExit("--application-commit must be one exact lowercase Git SHA")
     journal = _read_journal_environment()
     token = secrets.token_hex(4)
     project = f"smc-release-closure-{token}"
@@ -352,9 +356,11 @@ def main() -> int:
                 environment=environment,
             )
             quarantine_probe = (
-                "import asyncio; from httpx import ASGITransport,AsyncClient; "
-                "from scale_model_collection.config import get_settings; "
-                "from scale_model_collection.factory import create_app; "
+                "import asyncio\n"
+                "from httpx import ASGITransport, AsyncClient\n"
+                "from scale_model_collection.config import get_settings\n"
+                "from scale_model_collection.factory import create_app\n"
+                "\n"
                 "async def p():\n"
                 " app=create_app(get_settings());\n"
                 " async with AsyncClient(transport=ASGITransport(app=app),base_url='http://x') as c:\n"
@@ -441,9 +447,7 @@ def main() -> int:
                 raise DrillError("restored database is not at the expected Alembic head")
             result = {
                 "status": "verified",
-                "application_commit": _run(["git", "rev-parse", "HEAD"], environment=environment)
-                .stdout.decode()
-                .strip(),
+                "application_commit": arguments.application_commit,
                 "alembic_revision": "20261010_0051",
                 "operation_id": str(operation_id),
                 "pre_erasure_backup_bytes": len(dump),

@@ -86,9 +86,7 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as output:
-            json.dump(
-                value, output, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-            )
+            json.dump(value, output, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
             output.write("\n")
             output.flush()
             os.fsync(output.fileno())
@@ -110,7 +108,7 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 def _run_pg_restore(pg_restore: Path, dump: Path, table: str) -> str:
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # noqa: S603 - argv-only operator-selected executable
             [
                 str(pg_restore),
                 "--data-only",
@@ -125,9 +123,7 @@ def _run_pg_restore(pg_restore: Path, dump: Path, table: str) -> str:
             timeout=120,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
-        raise CatalogueImportError(
-            "pg_restore could not read the source archive"
-        ) from exc
+        raise CatalogueImportError("pg_restore could not read the source archive") from exc
     if result.returncode:
         raise CatalogueImportError(f"pg_restore failed for allowlisted table {table}")
     return result.stdout
@@ -148,9 +144,7 @@ def _extract_copy(sql: str, table: str) -> tuple[list[str], list[str]]:
     try:
         end = lines.index(r"\.", start + 1)
     except ValueError as exc:
-        raise CatalogueImportError(
-            f"source COPY body is incomplete for {table}"
-        ) from exc
+        raise CatalogueImportError(f"source COPY body is incomplete for {table}") from exc
     rows = lines[start + 1 : end]
     if any(len(row.split("\t")) != len(columns) for row in rows):
         raise CatalogueImportError(f"source COPY row shape is invalid for {table}")
@@ -165,9 +159,7 @@ def _scrub_rows(
         try:
             indexes[column] = columns.index(column)
         except ValueError as exc:
-            raise CatalogueImportError(
-                f"required privacy column is missing: {column}"
-            ) from exc
+            raise CatalogueImportError(f"required privacy column is missing: {column}") from exc
     scrubbed = {column: 0 for column in scrub_columns}
     output: list[str] = []
     for row in rows:
@@ -208,14 +200,10 @@ def export_bundle(
             "source checkpoint schema is not the approved canonical revision"
         )
     if int(database.get("byte_size", -1)) != dump.stat().st_size:
-        raise CatalogueImportError(
-            "source database size does not match its backup manifest"
-        )
+        raise CatalogueImportError("source database size does not match its backup manifest")
     source_sha256 = _sha256(dump)
     if database.get("sha256") != source_sha256:
-        raise CatalogueImportError(
-            "source database checksum does not match its backup manifest"
-        )
+        raise CatalogueImportError("source database checksum does not match its backup manifest")
 
     destination.mkdir(mode=0o700, parents=True)
     table_manifest: list[dict[str, Any]] = []
@@ -224,17 +212,11 @@ def export_bundle(
         revision_columns, revision_rows = _extract_copy(
             _run_pg_restore(pg_restore, dump, "alembic_version"), "alembic_version"
         )
-        if revision_columns != ["version_num"] or revision_rows != [
-            EXPECTED_SOURCE_REVISION
-        ]:
-            raise CatalogueImportError(
-                "source archive revision does not match the manifest"
-            )
+        if revision_columns != ["version_num"] or revision_rows != [EXPECTED_SOURCE_REVISION]:
+            raise CatalogueImportError("source archive revision does not match the manifest")
 
         for spec in TABLES:
-            columns, rows = _extract_copy(
-                _run_pg_restore(pg_restore, dump, spec.name), spec.name
-            )
+            columns, rows = _extract_copy(_run_pg_restore(pg_restore, dump, spec.name), spec.name)
             rows, scrubbed = _scrub_rows(columns, rows, spec.scrub_columns)
             extracted[spec.name] = (columns, rows)
             path = destination / f"{spec.name}.copy"
@@ -260,17 +242,13 @@ def export_bundle(
             "catalogue_media_derivatives",
         ):
             if counts[table] != int(expected_counts.get(table, -1)):
-                raise CatalogueImportError(
-                    f"source logical count does not reconcile for {table}"
-                )
+                raise CatalogueImportError(f"source logical count does not reconcile for {table}")
 
         media_columns, media_rows = extracted["catalogue_media"]
         media = _row_dicts(media_columns, media_rows)
         plans_columns, plans_rows = extracted["catalogue_illustration_item_plans"]
         plans = _row_dicts(plans_columns, plans_rows)
-        active_media_ids = {
-            row["id"] for row in media if row["objects_deleted_at"] == r"\N"
-        }
+        active_media_ids = {row["id"] for row in media if row["objects_deleted_at"] == r"\N"}
         required_keys = {
             row["original_storage_key"]
             for row in media
@@ -295,9 +273,7 @@ def export_bundle(
                 "canonical Catalogue is not fully covered by illustration plans"
             )
         if not required_keys:
-            raise CatalogueImportError(
-                "canonical Catalogue has no active media object references"
-            )
+            raise CatalogueImportError("canonical Catalogue has no active media object references")
 
         bundle = {
             "format_version": FORMAT_VERSION,
@@ -350,10 +326,7 @@ def load_bundle(path: Path) -> dict[str, Any]:
     if manifest.get("format_version") != FORMAT_VERSION:
         raise CatalogueImportError("bundle format is unsupported")
     source = manifest.get("source")
-    if (
-        not isinstance(source, dict)
-        or source.get("alembic_revision") != EXPECTED_SOURCE_REVISION
-    ):
+    if not isinstance(source, dict) or source.get("alembic_revision") != EXPECTED_SOURCE_REVISION:
         raise CatalogueImportError("bundle source revision is not approved")
     entries = manifest.get("tables")
     if not isinstance(entries, list) or [entry.get("table") for entry in entries] != [
@@ -379,9 +352,7 @@ def load_bundle(path: Path) -> dict[str, Any]:
     return manifest
 
 
-def verify_storage_manifest(
-    bundle_path: Path, storage_manifest_path: Path
-) -> dict[str, Any]:
+def verify_storage_manifest(bundle_path: Path, storage_manifest_path: Path) -> dict[str, Any]:
     bundle = load_bundle(bundle_path)
     storage = _load_json(storage_manifest_path)
     objects = storage.get("objects")
@@ -396,9 +367,7 @@ def verify_storage_manifest(
     missing = sorted(required - inventory)
     if missing:
         identifiers = [hashlib.sha256(key.encode()).hexdigest()[:16] for key in missing]
-        raise CatalogueImportError(
-            f"storage inventory misses required key ids: {identifiers[:10]}"
-        )
+        raise CatalogueImportError(f"storage inventory misses required key ids: {identifiers[:10]}")
     return {
         "status": "verified",
         "required_object_key_count": len(required),
@@ -429,7 +398,8 @@ def _one(cursor: Any) -> Any:
 
 def _counts(connection: Any, tables: tuple[str, ...]) -> dict[str, int]:
     return {
-        table: int(_one(connection.execute(f'SELECT count(*) FROM "{table}"')))
+        # The only callers pass the immutable TABLES/UNRELATED_TABLES allowlists above.
+        table: int(_one(connection.execute(f'SELECT count(*) FROM "{table}"')))  # noqa: S608
         for table in tables
     }
 
@@ -440,9 +410,7 @@ def import_bundle(
     bundle = load_bundle(bundle_path)
     source = bundle["source"]
     if source.get("backup_id") != expected_backup_id:
-        raise CatalogueImportError(
-            "bundle backup identity is not the approved checkpoint"
-        )
+        raise CatalogueImportError("bundle backup identity is not the approved checkpoint")
     try:
         import psycopg
     except ImportError as exc:  # pragma: no cover - operator image contract
@@ -463,20 +431,14 @@ def import_bundle(
             connection.execute("SET LOCAL lock_timeout = '10s'")
             connection.execute("SET LOCAL statement_timeout = '15min'")
             connection.execute("SELECT pg_advisory_xact_lock(741704042051)")
-            revision = str(
-                _one(connection.execute("SELECT version_num FROM alembic_version"))
-            )
+            revision = str(_one(connection.execute("SELECT version_num FROM alembic_version")))
             if revision != EXPECTED_TARGET_REVISION:
-                raise CatalogueImportError(
-                    "target database is not at the approved schema revision"
-                )
+                raise CatalogueImportError("target database is not at the approved schema revision")
 
             target_before = _counts(connection, tuple(spec.name for spec in TABLES))
             occupied = {name: count for name, count in target_before.items() if count}
             if occupied:
-                raise CatalogueImportError(
-                    f"target Catalogue is not empty: {sorted(occupied)}"
-                )
+                raise CatalogueImportError(f"target Catalogue is not empty: {sorted(occupied)}")
             unrelated_before = _counts(connection, UNRELATED_TABLES)
 
             for entry in bundle["tables"]:
@@ -493,16 +455,13 @@ def import_bundle(
                 missing_columns = sorted(set(columns) - target_columns)
                 if missing_columns:
                     raise CatalogueImportError(
-                        f"target schema is missing source columns for {table}: "
-                        f"{missing_columns}"
+                        f"target schema is missing source columns for {table}: {missing_columns}"
                     )
                 names = ",".join(f'"{column}"' for column in columns)
                 copy_sql = f'COPY "{table}" ({names}) FROM STDIN'
                 with (
                     connection.cursor().copy(copy_sql) as copy,
-                    (bundle_path / str(entry["file"])).open(
-                        encoding="utf-8"
-                    ) as source_file,
+                    (bundle_path / str(entry["file"])).open(encoding="utf-8") as source_file,
                 ):
                     source_file.readline()
                     for row in source_file:
@@ -510,19 +469,12 @@ def import_bundle(
 
             connection.execute("SET CONSTRAINTS ALL IMMEDIATE")
             target_after = _counts(connection, tuple(spec.name for spec in TABLES))
-            expected = {
-                str(entry["table"]): int(entry["row_count"])
-                for entry in bundle["tables"]
-            }
+            expected = {str(entry["table"]): int(entry["row_count"]) for entry in bundle["tables"]}
             if target_after != expected:
-                raise CatalogueImportError(
-                    "target Catalogue counts do not match the bundle"
-                )
+                raise CatalogueImportError("target Catalogue counts do not match the bundle")
             unrelated_after = _counts(connection, UNRELATED_TABLES)
             if unrelated_after != unrelated_before:
-                raise CatalogueImportError(
-                    "unrelated production data changed during import"
-                )
+                raise CatalogueImportError("unrelated production data changed during import")
 
             approved = int(
                 _one(
@@ -543,13 +495,9 @@ def import_bundle(
             )
             catalogue = bundle["catalogue"]
             if approved != int(catalogue["active_approved_prototype_illustrations"]):
-                raise CatalogueImportError(
-                    "approved illustration count does not reconcile"
-                )
+                raise CatalogueImportError("approved illustration count does not reconcile")
             if covered != int(catalogue["covered_illustration_plans"]):
-                raise CatalogueImportError(
-                    "illustration coverage count does not reconcile"
-                )
+                raise CatalogueImportError("illustration coverage count does not reconcile")
             linked_items = int(
                 _one(
                     connection.execute(
@@ -558,9 +506,7 @@ def import_bundle(
                 )
             )
             if linked_items != int(catalogue["item_count"]):
-                raise CatalogueImportError(
-                    "canonical source identities do not cover every item"
-                )
+                raise CatalogueImportError("canonical source identities do not cover every item")
             duplicate_source_identities = int(
                 _one(
                     connection.execute(
@@ -571,9 +517,7 @@ def import_bundle(
                 )
             )
             if duplicate_source_identities:
-                raise CatalogueImportError(
-                    "duplicate canonical source identities were imported"
-                )
+                raise CatalogueImportError("duplicate canonical source identities were imported")
 
         result = {
             "status": "imported-verified",
@@ -599,9 +543,7 @@ def import_bundle(
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    export = commands.add_parser(
-        "export", help="project a verified dump to a Catalogue bundle"
-    )
+    export = commands.add_parser("export", help="project a verified dump to a Catalogue bundle")
     export.add_argument("--dump", type=Path, required=True)
     export.add_argument("--source-manifest", type=Path, required=True)
     export.add_argument("--destination", type=Path, required=True)
@@ -611,9 +553,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     verify.add_argument("--bundle", type=Path, required=True)
     verify.add_argument("--storage-manifest", type=Path, required=True)
-    import_ = commands.add_parser(
-        "import", help="atomically import a Catalogue-only bundle"
-    )
+    import_ = commands.add_parser("import", help="atomically import a Catalogue-only bundle")
     import_.add_argument("--bundle", type=Path, required=True)
     import_.add_argument("--expected-backup-id", required=True)
     import_.add_argument("--evidence", type=Path)
@@ -638,9 +578,7 @@ def main() -> None:
                 "table_count": len(result["tables"]),
             }
         elif arguments.command == "verify-storage":
-            output = verify_storage_manifest(
-                arguments.bundle, arguments.storage_manifest
-            )
+            output = verify_storage_manifest(arguments.bundle, arguments.storage_manifest)
         else:
             output = import_bundle(
                 bundle_path=arguments.bundle,

@@ -157,8 +157,8 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
 
     expected_networks = {
         "postgres": {"database"},
-        "backend": {"database", "application"},
-        "worker": {"database", "application"},
+        "backend": {"database", "application", "provider-egress"},
+        "worker": {"database", "application", "provider-egress"},
         "migration": {"database"},
         "privacy-recovery": {"database", "application", "recovery-egress"},
         "db-client": {"database"},
@@ -261,6 +261,8 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
         raise PreflightError("edge ingress network must permit eventual public egress/ingress")
     if networks.get("recovery-egress", {}).get("internal") is True:
         raise PreflightError("recovery egress network must reach the immutable journal")
+    if networks.get("provider-egress", {}).get("internal") is True:
+        raise PreflightError("provider egress network must reach production providers")
 
     return {
         "feature_enabled": False,

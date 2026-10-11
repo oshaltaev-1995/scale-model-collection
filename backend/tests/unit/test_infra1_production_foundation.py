@@ -78,6 +78,16 @@ def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> Non
     with pytest.raises(error, match="trusted-proxy launcher"):
         functions["validate_configuration"](unsafe_launcher)
 
+    missing_provider_egress = copy.deepcopy(configuration)
+    del missing_provider_egress["services"]["worker"]["networks"]["provider-egress"]
+    with pytest.raises(error, match="unexpected networks for worker"):
+        functions["validate_configuration"](missing_provider_egress)
+
+    internal_provider_egress = copy.deepcopy(configuration)
+    internal_provider_egress["networks"]["provider-egress"]["internal"] = True
+    with pytest.raises(error, match="provider egress network must reach"):
+        functions["validate_configuration"](internal_provider_egress)
+
 
 def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
     scripts = (

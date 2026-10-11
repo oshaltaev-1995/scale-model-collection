@@ -23,6 +23,8 @@ at the accepted immutable digests below.
 
 The production Compose override starts the API through `scripts/run_behind_proxy.py`; its exact
 trusted peer must equal the static edge address. PostgreSQL, API and worker publish no host ports.
+Backend and worker attach to a dedicated unprivileged `provider-egress` bridge for Yandex Object
+Storage and Mailganer access; the internal database/application networks remain non-routable.
 
 ## 2. Stop conditions
 
@@ -64,7 +66,22 @@ sudo install -d -o root -g omaverstas -m 0750 "$target"
 sudo tar -C "$stage" -cf - . | sudo tar -C "$target" --no-same-owner -xf -
 sudo chown -R root:omaverstas "$target"
 sudo find "$target" -type d -exec chmod 0750 {} +
-sudo find "$target" -type f -exec chmod 0640 {} +
+sudo find "$target" -type f -perm /111 -exec chmod 0750 {} +
+sudo find "$target" -type f ! -perm /111 -exec chmod 0640 {} +
+
+# These repository-owned files are bind-mounted into PostgreSQL/dbtools containers whose
+# unprivileged postgres user is intentionally not a member of the host omaverstas group. The
+# containing release remains non-traversable to unrelated host users; only these non-secret
+# container contract files need their Git-equivalent read/execute bits inside the bind mount.
+sudo chmod 0755 "$target/infra/postgres"
+sudo chmod 0755 \
+  "$target/infra/postgres/010-bootstrap.sh" \
+  "$target/infra/postgres/backup.sh" \
+  "$target/infra/postgres/restore-smoke.sh"
+sudo chmod 0644 \
+  "$target/infra/postgres/pg_hba.conf" \
+  "$target/infra/postgres/secret-entrypoint.sh" \
+  "$target/infra/postgres/size.sql"
 ```
 
 Do not change `/opt/omaverstas/current` yet.
@@ -130,7 +147,7 @@ fi
 
 "${compose[@]}" up -d --no-build --wait postgres
 
-tables="$("${compose[@]}" exec -T postgres \
+tables="$("${compose[@]}" exec -T -u postgres postgres \
   psql -U postgres -d omaverstas_production -Atqc \
   "select count(*) from pg_catalog.pg_tables where schemaname='public'")"
 test "$tables" = 0

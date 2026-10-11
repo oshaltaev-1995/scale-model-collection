@@ -150,6 +150,7 @@ def _render_environment(
         "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
         "SMC_COMMUNITY_NETWORK_ENABLED": "false",
         "SMC_TRUSTED_PROXY_IP": "172.29.77.2",
+        "SMC_DB_HOST": "postgres",
         "SMC_POSTGRES_DB": "omaverstas_production",
         "SMC_DB_BACKUP_DIR": "/var/lib/omaverstas/backup",
         "SMC_PUBLIC_APP_URL": "https://omaverstas.com",

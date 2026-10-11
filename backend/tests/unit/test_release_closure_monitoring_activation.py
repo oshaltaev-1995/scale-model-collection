@@ -155,6 +155,8 @@ def test_install_contract_activates_only_host_timer_and_keeps_backup_disabled() 
     assert '"enable", "--now", "omaverstas-host-monitor.timer"' in source
     assert '"start", "omaverstas-host-monitor.service"' in source
     assert '"disable", "omaverstas-backup.timer"' in source
+    assert "Monitoring heartbeat URL:" in source
+    assert "UptimeRobot heartbeat URL:" not in source
     assert "SuccessExitStatus=2" in service
     assert "ReadWritePaths=/var/lib/omaverstas/monitoring" in service
     assert "SMC_BACKUP_OBJECT_SCOPE=full_bucket" in backup

@@ -193,8 +193,9 @@ No backup, deploy controller, admin UI, dashboard, alert delivery, analytics, or
 
 ## RELEASE-CLOSURE-2 activation delta (2026-10-11)
 
-UptimeRobot was selected as the minimal external checker and the operator account is ready. The
-provider receives only public health URLs and one opaque heartbeat URL; it receives no user content,
+UptimeRobot was selected for external public health checks, while Better Stack supplies the host
+heartbeat because UptimeRobot's current free plan does not include cron/heartbeat monitoring. The
+providers receive only public health URLs or one opaque heartbeat URL; they receive no user content,
 identifiers, credentials, logs or application payloads. The host activation wrapper reuses this
 document's resource collector, verifies Docker/containerd, failed systemd units and TLS lifetime,
 then sends a success heartbeat only when required host checks pass. It retains root-only structured
@@ -213,7 +214,8 @@ non-circular operator channel.
 2. Install the Linux host checker and confirm all distinct filesystem paths.
 3. Verify effective Docker log rotation and the privacy retention target.
 4. Configure both exact HTTPS health URLs in UptimeRobot and keep them paused until deployment.
-5. Use the free plan's five-minute interval and provider-side outage/recovery confirmation.
+5. Configure the Better Stack heartbeat for a five-minute period and five-minute grace window, then
+   prove provider-side outage/recovery delivery.
 6. Confirm the operator email alert contact and host-heartbeat outage/recovery delivery.
 7. Run warning, critical, dedupe, escalation and recovery test alerts.
 8. Verify worker/DB/disk rules and provider errors reach the selected transport.

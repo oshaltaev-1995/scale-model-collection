@@ -67,12 +67,15 @@ def main() -> int:
         return 2
     target = SECRET_ROOT / HEARTBEAT_SECRET
     if target.exists() or target.is_symlink():
-        print("monitoring heartbeat secret already exists; use reviewed rotation", file=sys.stderr)
+        print(
+            "monitoring heartbeat secret already exists; use reviewed rotation",
+            file=sys.stderr,
+        )
         return 1
     try:
         _assert_secret_root()
-        heartbeat = _heartbeat_value("UptimeRobot heartbeat URL: ")
-        repeated = _heartbeat_value("Repeat UptimeRobot heartbeat URL: ")
+        heartbeat = _heartbeat_value("Monitoring heartbeat URL: ")
+        repeated = _heartbeat_value("Repeat monitoring heartbeat URL: ")
         if heartbeat != repeated:
             raise ValueError("heartbeat URLs do not match")
         _write_new(SECRET_ROOT, HEARTBEAT_SECRET, heartbeat)
@@ -116,7 +119,8 @@ def main() -> int:
             check=False,
         )
         subprocess.run(
-            ["/usr/bin/systemctl", "start", "omaverstas-host-monitor.service"], check=True
+            ["/usr/bin/systemctl", "start", "omaverstas-host-monitor.service"],
+            check=True,
         )
         subprocess.run(
             ["/usr/bin/systemctl", "enable", "--now", "omaverstas-host-monitor.timer"],

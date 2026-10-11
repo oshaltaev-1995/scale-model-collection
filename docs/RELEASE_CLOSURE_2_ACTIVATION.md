@@ -117,9 +117,10 @@ P7.8 is therefore closed for the amended Mailganer provider.
 
 ## 6. Observability and backup activation design
 
-UptimeRobot is the selected minimal external checker. Its free commercial plan provides five-minute
-external checks and email alerts without sending application content. The operator account exists.
-`scripts/install_release_closure_monitoring.py` accepts the unique heartbeat URL through two hidden
+UptimeRobot supplies the paused external HTTP health checks. Better Stack supplies the host
+heartbeat because UptimeRobot's current free plan does not include cron/heartbeat monitoring;
+Better Stack's free allowance covers this single heartbeat and email alerts. The operator accounts
+exist. `scripts/install_release_closure_monitoring.py` accepts the provider-neutral heartbeat URL through two hidden
 prompts, stores it only as root:root mode 0600, installs the existing P7.12 resource checker plus a
 bounded host orchestrator, and enables a five-minute systemd timer. Healthy runs check sustained
 disk/RAM/load evidence, meaningful swap pressure, Docker/containerd enabled and active state,
@@ -138,8 +139,8 @@ only after the production database and application are healthy, then proves the 
 
 ## 7. Remaining package work
 
-RELEASE-CLOSURE-2 still owns activation and delivery proof for the UptimeRobot heartbeat, creation
-of paused external liveness/readiness monitors, a non-destructive Cloud.ru repository reachability
+RELEASE-CLOSURE-2 still owns activation and delivery proof for the Better Stack heartbeat, creation
+of paused UptimeRobot liveness/readiness monitors, a non-destructive Cloud.ru repository reachability
 check, a non-destructive Yandex application-credential smoke, final host configuration validation
 and the RELEASE-CLOSURE-3 first-deploy runbook. GHCR read-only pull and exact digest/platform proof
 already passed. P7.12 remains partially open until the real heartbeat reaches the operator alert

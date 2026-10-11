@@ -25,6 +25,24 @@ const { chromium } = require('../frontend/node_modules/playwright');
         throw new Error(`${path}: HTTPS document did not load`);
       }
       await page.locator('app-root').waitFor();
+      const shell = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        deferredStylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')]
+          .filter((link) => link.media === 'print' || link.hasAttribute('data-beasties-media'))
+          .map((link) => link.getAttribute('href')),
+      }));
+      if (shell.deferredStylesheets.length !== 0) {
+        throw new Error(
+          `${path}: production stylesheet depends on blocked inline script: ` +
+            shell.deferredStylesheets.join(', '),
+        );
+      }
+      if (shell.scrollWidth > shell.clientWidth + 1) {
+        throw new Error(
+          `${path}: document overflows viewport (${shell.scrollWidth} > ${shell.clientWidth})`,
+        );
+      }
       const violations = await page.evaluate(() =>
         performance
           .getEntriesByType('resource')

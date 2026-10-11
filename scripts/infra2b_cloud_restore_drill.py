@@ -53,6 +53,7 @@ def _run(
     environment: dict[str, str],
     expected_failure: bool = False,
     capture: bool = True,
+    input_text: str | None = None,
     surfaced_error_prefix: str | None = None,
     cwd: Path = ROOT,
 ) -> str:
@@ -61,6 +62,7 @@ def _run(
         cwd=cwd,
         env=environment,
         text=True,
+        input=input_text,
         capture_output=capture,
         check=False,
         timeout=14400,
@@ -445,9 +447,14 @@ def main() -> int:
                     "smc_p713_restore_test",
                     "-v",
                     f"expected_item_id={expected_item_id}",
-                    "-Atc",
-                    "SELECT count(*) FROM collection_items WHERE id = :'expected_item_id'::uuid",
+                    "-At",
+                    "-f",
+                    "-",
                     environment=environment,
+                    input_text=(
+                        "SELECT count(*) FROM collection_items "
+                        "WHERE id = :'expected_item_id'::uuid;\n"
+                    ),
                 ).strip()
                 sentinel_present = sentinel_count == "1"
                 if not sentinel_present:

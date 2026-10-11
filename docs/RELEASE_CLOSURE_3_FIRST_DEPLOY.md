@@ -14,12 +14,12 @@ rollback evidence remains on the production host.
 - backend/worker:
   `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;
 - edge:
-  `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e`;
+  `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847`;
 - `SMC_COMMUNITY_NETWORK_ENABLED=false`;
 - `SMC_MESSAGING_EXCHANGE_ENABLED=false`;
 - trusted edge peer `172.29.77.2` on the private `172.29.77.0/28` application network;
 - current independent Cloud.ru pre-production snapshot remains protected;
-- UptimeRobot liveness/readiness monitors stay paused until post-deploy smoke;
+- free UptimeRobot HEAD liveness/readiness monitors are enabled only after post-deploy smoke;
 - Better Stack host heartbeat stays active throughout.
 
 The production Compose override starts the API through `scripts/run_behind_proxy.py`; its exact
@@ -100,11 +100,11 @@ sudo grep -qx 'SMC_MESSAGING_EXCHANGE_ENABLED=false' /etc/omaverstas/env/product
 sudo grep -qx "SMC_APPLICATION_COMMIT=$release" /etc/omaverstas/env/production.env
 
 sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d'
-sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e'
+sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847'
 
 sudo docker image inspect \
   'ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d' \
-  'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e' \
+  'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847' \
   --format 'arch={{.Architecture}} os={{.Os}} id={{.Id}} digests={{json .RepoDigests}}'
 
 sudo systemctl is-active omaverstas-host-monitor.timer
@@ -265,7 +265,8 @@ explicit decision.
 ## 13. Execution record — 2026-10-11
 
 The first production deployment completed against the DNS-only Cloudflare origin. The final
-deployed application release is `a8d8ed52d5efcb237904b50aefa527cf7f5aab50`; backend and worker use
+deployed application release, including the health-probe edge correction, is
+`2d4aa4fdec501c967c12215a8d980d8eb1cada2f`; backend and worker use
 the accepted immutable backend digest above, while the edge uses the CSP-safe immutable digest
 listed in section 1. Exact-image CI retained SBOM/provenance evidence and reported zero Critical
 and zero High findings for the deployed edge.
@@ -301,6 +302,18 @@ rejected a wrong key, detected a disposable corruption probe, preserved all thre
 snapshots, and did not touch live production. The daily timer is enabled and active with the
 existing `7 daily / 4 weekly / 6 monthly` retention contract. Host monitoring reports application,
 backup, TLS, Docker and containerd healthy and delivers the Better Stack heartbeat.
+
+The two existing free UptimeRobot monitors exposed an edge-only compatibility defect after the
+first deployment: real five-minute checks sent `HEAD` to `/health/live` and `/health/ready`, while
+ordinary GETs returned 200, and edge logs recorded HEAD 405 with zero response bytes. Release
+`2d4aa4fdec501c967c12215a8d980d8eb1cada2f` replaced only the edge with immutable digest
+`sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847`. Exact health routes now
+use the same authoritative status semantics for GET and HEAD; HEAD returns no body. External GET
+and HEAD probes both returned 200 for liveness and readiness, redirects and security headers were
+unchanged, and both existing monitors recovered to Up without a paid GET check. PostgreSQL,
+backend and worker container identities did not change. Root-only evidence is retained as
+`health-head-hotfix-2d4aa4fdec501c967c12215a8d980d8eb1cada2f.json`; CI run `38156521395` passed
+and exact-image workflow run `38156278944` reported zero Critical/High findings.
 
 The real P7.18 rehearsal switched only the edge to release
 `53b634c153ff11bb5ba4394ff08366305ba75c84` in seven seconds, verified liveness/readiness, then

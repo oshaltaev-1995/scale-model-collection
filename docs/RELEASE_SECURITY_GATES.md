@@ -51,19 +51,28 @@ no Scout Critical/High result. This is remediation and revalidation, not suppres
 
 | Evidence | Accepted value |
 | --- | --- |
-| Source Git commit | `20e8bbd7ccd28402511e58cb2a7dd96d2c770887` |
-| GHCR OCI index | `sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e` |
-| Linux/amd64 runtime manifest | `sha256:12da94d3acd55fd3c3b50b4deb2de97413e3ac8cc8dfdad010a5e150309212d3` |
-| Runtime config | `sha256:30b1c61570e04b750bf90ad68595279b5b20a137302bed8b90550939e5814513` |
-| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-edge:release-closure-20e8bbd7ccd28402511e58cb2a7dd96d2c770887` |
-| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e` |
+| Source Git commit | `141bd1dce9f259a98d9a482e3c46913625b26b5a` |
+| GHCR OCI index | `sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847` |
+| Linux/amd64 runtime manifest | `sha256:4db70a2d81316e2ca2bf06bb5035df2951476c5c0ab16892f6bb8da7680ab5f5` |
+| Runtime config | `sha256:72818c4088ac08af06c4a8609827e089100a09ed0a81949de3ce2709412f0ecd` |
+| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-edge:release-closure-141bd1dce9f259a98d9a482e3c46913625b26b5a` |
+| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847` |
 
-The edge artifact was rebuilt for `linux/amd64` after disabling Angular's deferred inline
-stylesheet activation so the production CSP no longer blocks the application stylesheet. GitHub
-Actions run `38146621337` built with `--pull --no-cache`, attached provenance and an SBOM, resolved
-the immutable GHCR digest, and scanned that exact reference with Trivy. The enforced result was
-**0 Critical / 0 High**; sanitized scan evidence is retained by the workflow for 30 days. Registry
-reads independently resolved the linux/amd64 runtime manifest and config digests above.
+The predecessor edge artifact was rebuilt for `linux/amd64` after disabling Angular's deferred
+inline stylesheet activation so the production CSP no longer blocked the application stylesheet.
+GitHub Actions run `38146621337` built it with `--pull --no-cache`, attached provenance and an SBOM,
+and enforced **0 Critical / 0 High** on its immutable digest. It was valid deployment authority
+until the health-probe correction below superseded it.
+
+The edge was rebuilt once more after production monitoring proved that the free UptimeRobot
+contract uses `HEAD`: the original exact edge forwarded that method to GET-only FastAPI health
+routes and returned 405. The replacement changes only exact `/health/live` and `/health/ready`
+proxying so the upstream authoritative GET determines the status while Nginx preserves normal
+HEAD response semantics. GitHub Actions run `38156278944` built the immutable artifact above with
+`--pull --no-cache`, provenance and SBOM, then scanned that exact digest with Trivy and enforced
+**0 Critical / 0 High**. The superseded edge digest
+`sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e` remains historical
+deployment evidence and is no longer deployment authority.
 
 ### Supporting dependency checks
 

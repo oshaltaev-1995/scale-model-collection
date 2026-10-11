@@ -391,9 +391,9 @@ provenance are closed; see
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
 **Current Phase 7 status:** Platform Phases 4, 5 and 6 are closed/complete; Platform Phase 7 is
-active, P7.1–P7.11 and P7.14–P7.16 are closed. P7.12 is activated at the host/alert layer while its
-public application checks wait for the first deployment. P7.13 has a verified independent Cloud.ru
-pre-production restore drill; live scheduling awaits production PostgreSQL.
+active, P7.1–P7.11 and P7.14–P7.16 are closed. P7.12 is active across host alerts, Better Stack and
+external liveness/readiness monitoring. P7.13 has verified independent Cloud.ru recovery evidence
+and an active production backup schedule.
 
 ## Goal
 
@@ -1239,13 +1239,13 @@ unchanged, and no Phase 7 production work was started. See
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
 and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.11 — Health and
 readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
-P7.8 — Transactional email is closed. P7.12 — Observability is activated at the host/alert layer;
-public application checks wait for the first deployment. P7.13 has verified independent Cloud.ru
-recovery evidence while live scheduling awaits production PostgreSQL. P7.16 — Security hardening is
+P7.8 — Transactional email is closed. P7.12 — Observability is active across host alerts, Better
+Stack and external liveness/readiness monitoring. P7.13 has verified independent Cloud.ru recovery
+evidence and an active production backup schedule. P7.16 — Security hardening is
 closed. The accepted backend/worker and edge artifacts both have zero Critical and zero High exact-
-image findings. P7.17 remains deployment-gated. P7.18 has completed its offline
-implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
-Phase 7 is waiting for the explicitly authorized first production deployment.
+image findings. P7.17 live smoke has substantially passed with only its legitimate
+Catalogue-content tail open. P7.18 has passed its production rollback rehearsal. The first
+production deployment is complete; P7.19/P7.20 and Closed Alpha activation remain open.
 
 INFRA-1 is closed: the production VPS survived reboot with official Docker Engine/Compose/Buildx,
 the canonical protected filesystem layout, active UFW/key-only SSH/swap and no application/public
@@ -1551,8 +1551,8 @@ activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
 ## P7.12 — Observability
 
-Status: **ACTIVATED / APPLICATION ENDPOINTS WAITING FOR FIRST DEPLOYMENT**. P7.13 has a verified
-real off-host pre-production drill with live scheduling deferred; P7.14 and P7.15 are closed.
+Status: **ACTIVE / EXTERNAL HEALTH MONITORS VERIFIED**. P7.13 has verified off-host recovery and an
+active live schedule; P7.14 and P7.15 are closed.
 
 Implement minimum viable production observability:
 
@@ -1573,10 +1573,12 @@ token-safe edge logs, reuses P7.10/P7.11 worker/health state, adds safe PostgreS
 signals, Linux host resource checks, bounded Docker log rotation, and offline-tested uptime/alert
 dedupe state machines. The five-minute VPS host timer is active, its provider-neutral Better Stack
 heartbeat is delivered, and a controlled failure plus recovery produced real operator emails. The
-external UptimeRobot liveness/readiness checks are configured but deliberately paused until the
-public application exists. Application/worker/database/provider and backup-freshness observation
-therefore remain deployment-gated. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md` and
-`RELEASE_CLOSURE_2_ACTIVATION.md`.
+external UptimeRobot liveness/readiness checks are active. Production evidence on 2026-10-11
+showed that the free monitors use HEAD; an exact-route edge correction aligned HEAD with the
+authoritative GET status contract without changing other routes. Both five-minute monitors are Up,
+while the host monitor reports application, worker/database, TLS and backup freshness healthy.
+See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`, `RELEASE_CLOSURE_2_ACTIVATION.md` and
+`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`.
 
 ## P7.13 — Backup / restore
 
@@ -1698,7 +1700,9 @@ production deployment passed public/browser, account lifecycle, collection, medi
 privacy, worker, email-authentication and feature-OFF checks. Production Catalogue browse correctly
 returned its empty state, but the database contains no legitimate Catalogue item, so detail and
 Catalogue-linked quick-add remain unexecuted rather than being masked with an invented production
-row. See [`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
+row. Liveness and readiness now pass both external GET and the free UptimeRobot HEAD contract; both
+monitors recovered to Up. See
+[`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
 
 Create smoke coverage for deployed environment:
 

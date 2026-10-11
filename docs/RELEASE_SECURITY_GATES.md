@@ -17,29 +17,32 @@ authority.
 
 | Evidence | Accepted value |
 | --- | --- |
-| Source Git commit | `030871166a74dd420cb4393df83c24fb24926b64` |
+| Source Git commit | `0bb1a70a261a0d6cad1b3a38aae4efed8212ece6` |
 | Dockerfile base | `python:3.14.8-alpine3.23` |
 | Resolved base digest | `sha256:e7cff362a12454395f8dc99607c21a602ea880cdce03538877b90c2ba932b16f` |
-| GHCR OCI index | `sha256:1745266f794afb71a51905e051c77269aa95844b10489466beb7294b20965dc3` |
-| Linux/amd64 runtime manifest | `sha256:0a67891587f3a88b9241d8417b355a33504cbc565c9477ec76f818d9d207caf1` |
-| Runtime config | `sha256:eb233232f8d73724dee6ebf1b783239edd357286c3d72899d0c94d3a9d60d83c` |
-| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-0308711` |
-| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:1745266f794afb71a51905e051c77269aa95844b10489466beb7294b20965dc3` |
-| OCI index size | 171,332,403 bytes |
+| GHCR OCI index | `sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e` |
+| Linux/amd64 runtime manifest | `sha256:1434161143fdc9da1fb3e993a308af09157f7fe9b77c7e1099373f9db9362b51` |
+| Runtime config | `sha256:c01d401128f0d25851629977d2805ebc4c78b86c5d6e38b10afd58cc2a4a4232` |
+| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-0bb1a70` |
+| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e` |
+| Compressed runtime layers | 171,324,795 bytes |
 
-The release image was built for `linux/amd64` with `--pull --no-cache`. Its build provenance names
-the exact source commit above. A direct GHCR Registry API read independently returned the accepted
-OCI index and the accepted linux/amd64 runtime-manifest identity.
+The release image was built for `linux/amd64` with `--pull --no-cache` after the approved Yandex
+Cloud Postbox backend change. Its build provenance names the exact source commit above. A direct
+GHCR read returned the accepted OCI index, linux/amd64 runtime manifest and runtime config. The
+registry index bytes hashed to the same digest reported by the push; the image was not rebuilt
+between scanning and publication.
 
 Docker Scout CLI `v1.18.3` indexed 635 packages in the exact locally accepted image and reported
-**0 Critical / 0 High** without `--ignore-base`. The scan was completed on 2026-10-10. The image
-was then pushed without rebuilding; GHCR returned the same OCI index digest.
+**0 Critical / 0 High** without `--ignore-base`. After publication on 2026-10-11, a second scan by
+the immutable GHCR index digest again reported **0 Critical / 0 High** and the same provenance.
 
-The earlier Debian `python:3.14.7-slim-trixie` candidate and its real gcc-14/zlib High findings are
-not accepted release artifacts. Commit `eaa0559aeeb57a763ae178d7205d79dc19e8389e` replaced that
-runtime base with Alpine. The fresh build upgraded Alpine zlib from `1.3.2-r0` to `1.3.2-r1`; the
-exact accepted runtime has no Scout Critical/High result. This is remediation, not suppression or
-a risk waiver.
+The earlier backend OCI index
+`sha256:1745266f794afb71a51905e051c77269aa95844b10489466beb7294b20965dc3`
+remains historical evidence and is no longer deployment authority because backend source changed.
+The earlier Debian `python:3.14.7-slim-trixie` candidate and its real gcc-14/zlib High findings were
+never accepted. The current Alpine build includes zlib `1.3.2-r1`; the exact accepted runtime has
+no Scout Critical/High result. This is remediation and revalidation, not suppression or a waiver.
 
 ### Edge
 
@@ -105,3 +108,5 @@ This package does not start or close P7.17 production smoke, the real P7.18 depl
 rehearsal, P7.19 Closed-Alpha review or P7.20 phase exit. It does not configure a domain, DNS, TLS,
 Brevo, monitoring activation or public edge. Both
 `SMC_COMMUNITY_NETWORK_ENABLED=false` and `SMC_MESSAGING_EXCHANGE_ENABLED=false` remain explicit.
+Yandex Cloud Postbox identity/DNS/live delivery and the remaining RELEASE-CLOSURE-2 monitoring and
+backup-schedule work are still activation gates; this image evidence alone does not close them.

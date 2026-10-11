@@ -160,8 +160,9 @@ def _verify_checkpoint(checkpoint: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", required=True, type=Path)
-    parser.add_argument("--source-snapshot", required=True)
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--source-snapshot")
+    parser.add_argument("--existing-cloud-snapshot")
     parser.add_argument("--application-commit", required=True)
     parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
     parser.add_argument("--evidence-name", default="infra2b-restore-drill.json")
@@ -180,6 +181,20 @@ def main() -> int:
     if Path(arguments.evidence_name).name != arguments.evidence_name:
         print("evidence name must be one filename", file=sys.stderr)
         return 2
+    checkpoint_source = arguments.checkpoint is not None or arguments.source_snapshot is not None
+    cloud_source = arguments.existing_cloud_snapshot is not None
+    if checkpoint_source == cloud_source or (
+        checkpoint_source and (arguments.checkpoint is None or arguments.source_snapshot is None)
+    ):
+        print(
+            "provide either --checkpoint with --source-snapshot, or --existing-cloud-snapshot",
+            file=sys.stderr,
+        )
+        return 2
+    selected_snapshot = arguments.existing_cloud_snapshot or arguments.source_snapshot
+    if selected_snapshot is None or re.fullmatch(r"[0-9a-f]{64}", selected_snapshot) is None:
+        print("snapshot must be one full lowercase restic snapshot ID", file=sys.stderr)
+        return 2
     started = time.monotonic()
     project = "smc-infra2b-" + secrets.token_hex(4)
     compose = ("docker", "compose", "-p", project, "-f", COMPOSE_FILE)
@@ -187,9 +202,10 @@ def main() -> int:
     work_root.mkdir(mode=0o700, parents=True, exist_ok=True)
     environment = os.environ.copy()
     try:
-        _progress("checkpoint-checksums")
-        _verify_checkpoint(arguments.checkpoint)
-        _progress("checkpoint-checksums", "verified")
+        if arguments.checkpoint is not None:
+            _progress("checkpoint-checksums")
+            _verify_checkpoint(arguments.checkpoint)
+            _progress("checkpoint-checksums", "verified")
         config = _load_config()
         with tempfile.TemporaryDirectory(prefix="credentials-", dir=work_root) as temporary:
             secret_root = Path(temporary)
@@ -275,30 +291,36 @@ def main() -> int:
                 capture=False,
             )
             _progress("isolated-restore-services", "ready")
-            _progress("snapshot-import")
-            imported = _json_output(
-                _run(
-                    *compose,
-                    "--profile",
-                    "verify",
-                    "run",
-                    "--rm",
-                    "--no-deps",
-                    "-v",
-                    f"{arguments.checkpoint}:/checkpoint:ro",
-                    "backup-tool",
-                    "import-snapshot",
-                    "--source-repository",
-                    "/checkpoint/repository",
-                    "--source-password-file",
-                    "/checkpoint/secrets/restic-password",
-                    "--snapshot",
-                    arguments.source_snapshot,
-                    environment=environment,
-                    surfaced_error_prefix="backup operation failed:",
+            if arguments.checkpoint is not None:
+                _progress("snapshot-import")
+                imported = _json_output(
+                    _run(
+                        *compose,
+                        "--profile",
+                        "verify",
+                        "run",
+                        "--rm",
+                        "--no-deps",
+                        "-v",
+                        f"{arguments.checkpoint}:/checkpoint:ro",
+                        "backup-tool",
+                        "import-snapshot",
+                        "--source-repository",
+                        "/checkpoint/repository",
+                        "--source-password-file",
+                        "/checkpoint/secrets/restic-password",
+                        "--snapshot",
+                        selected_snapshot,
+                        environment=environment,
+                        surfaced_error_prefix="backup operation failed:",
+                    )
                 )
-            )
-            _progress("snapshot-import", "verified")
+                _progress("snapshot-import", "verified")
+            else:
+                imported = {
+                    "snapshot_id": selected_snapshot,
+                    "status": "existing-cloud-snapshot",
+                }
             _progress("snapshot-preservation")
             cloud_snapshots = _json_list_output(
                 _run(
@@ -457,6 +479,9 @@ def main() -> int:
             _progress("corruption-detection", "verified")
             evidence = {
                 "status": "verified",
+                "snapshot_source": (
+                    "checkpoint_import" if arguments.checkpoint is not None else "cloud_repository"
+                ),
                 "cloud_smoke": cloud_smoke,
                 "import": imported,
                 "preserved_snapshot_ids": sorted(required_snapshot_ids),

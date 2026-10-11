@@ -223,8 +223,17 @@ sudo grep -q '"status":"healthy"' /var/lib/omaverstas/monitoring/latest.json
 ```
 
 Perform an isolated restore and exact database/object manifest reconciliation for the first live
-snapshot before relying on the schedule. Then unpause the two UptimeRobot monitors, verify
-liveness/readiness externally, and retain outage/recovery alert evidence.
+snapshot before relying on the schedule. For a snapshot already written to the configured Cloud.ru
+repository, run `scripts/infra2b_cloud_restore_drill.py` with `--existing-cloud-snapshot` and the
+full 64-character restic snapshot ID. The drill remains isolated: it restores to disposable
+PostgreSQL and object-storage containers, verifies the declared object scope/count/bytes, migrates
+to the current Alembic head, and never imports into or writes to live production. The historical
+checkpoint path remains available through the mutually exclusive `--checkpoint` plus
+`--source-snapshot` arguments.
+
+Only after that restore succeeds should the backup timer be enabled. Then unpause the two
+UptimeRobot monitors, verify liveness/readiness externally, and retain outage/recovery alert
+evidence.
 
 ## 11. Protected deployment record and rollback rehearsal
 

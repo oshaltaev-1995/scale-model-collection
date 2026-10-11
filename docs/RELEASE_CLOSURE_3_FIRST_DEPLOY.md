@@ -1,10 +1,11 @@
 # RELEASE-CLOSURE-3 First Production Deployment
 
-Status: **PREPARED — DO NOT EXECUTE BEFORE EXPLICIT RELEASE-CLOSURE-3 AUTHORIZATION**.
+Status: **EXECUTED 2026-10-11 — PRODUCTION DEPLOYED; CATALOGUE-CONTENT SMOKE TAIL OPEN**.
 
-This runbook is the exact handoff from RELEASE-CLOSURE-2. It does not authorize a deployment.
-The operator must substitute the reviewed full release SHA only where shown; image references stay
-at the accepted immutable digests below.
+This runbook was the exact handoff from RELEASE-CLOSURE-2 and is retained as the reproducible
+operator procedure. RELEASE-CLOSURE-3 was explicitly authorized and executed on 2026-10-11. The
+actual sanitized result is recorded in section 13; root-only provider, backup, restore, smoke and
+rollback evidence remains on the production host.
 
 ## 1. Fixed release inputs
 
@@ -260,3 +261,55 @@ a healthy database to respond to a code/edge failure.
 RELEASE-CLOSURE-3 ends only after P7.17, the first live backup/restore, external checks, protected
 deployment evidence and the real rollback rehearsal pass. Closed Alpha invitations remain a later
 explicit decision.
+
+## 13. Execution record — 2026-10-11
+
+The first production deployment completed against the DNS-only Cloudflare origin. The final
+deployed application release is `a8d8ed52d5efcb237904b50aefa527cf7f5aab50`; backend and worker use
+the accepted immutable backend digest above, while the edge uses the CSP-safe immutable digest
+listed in section 1. Exact-image CI retained SBOM/provenance evidence and reported zero Critical
+and zero High findings for the deployed edge.
+
+Production PostgreSQL is healthy on its private Docker network with no published host port. The
+initial empty cluster was migrated to the single Alembic head `20261010_0051`; `alembic check`
+reported no drift, 89 public tables survived a PostgreSQL restart, and no automatic downgrade was
+used. Backend and worker are healthy on internal port 8000 only. The public edge alone publishes
+80/443. Runtime settings are `SMC_ENVIRONMENT=production`, `SMC_DEBUG=false`,
+`SMC_COMMUNITY_NETWORK_ENABLED=false` and `SMC_MESSAGING_EXCHANGE_ENABLED=false`.
+
+The mandatory Yandex production-bucket gate passed three consecutive authenticated
+write/read/checksum/delete cycles with anonymous access denied and KMS-backed private behavior.
+The production browser matrix passed EN/RU at 320, 390, 768, 1440 and 1920 pixels in light, dark
+and system themes, with no horizontal overflow, no CSP violations, and zero serious/critical Axe
+findings. HTTP redirects to HTTPS, `www` redirects to the apex, unknown SNI is rejected, the
+certificate covers the apex and `www`, directory listing is absent, and external probes found only
+22, 80 and 443 reachable; 5432 and 8000 were closed or filtered.
+
+The controlled production account smoke verified registration, verification, login, password
+reset, logout/re-login, default collection access, manual item create/read/edit, media upload and
+derivatives, Account Data Export, privacy transitions and cleanup. Mailganer verification and
+password-reset delivery reached the controlled recipient with SPF, DKIM and DMARC all passing.
+The production Catalogue contained zero rows, so its empty browse state passed but no real
+Catalogue detail or Catalogue-linked quick-add path existed to exercise. No synthetic Catalogue
+row was inserted merely to hide that content-state gap.
+
+The first live Cloud.ru backup is `20261011T135309Z-44e76383`, restic snapshot
+`75f133e912bd0638701b491018808601d4c8b1c53767c120331a7ae644d7cfbc`, covering the full 5,983-object,
+4,504,524,462-byte bucket plus the production database at schema `20261010_0051`. An isolated
+restore reconciled that exact count and byte total, verified the controlled private sentinel,
+rejected a wrong key, detected a disposable corruption probe, preserved all three Cloud.ru
+snapshots, and did not touch live production. The daily timer is enabled and active with the
+existing `7 daily / 4 weekly / 6 monthly` retention contract. Host monitoring reports application,
+backup, TLS, Docker and containerd healthy and delivers the Better Stack heartbeat.
+
+The real P7.18 rehearsal switched only the edge to release
+`53b634c153ff11bb5ba4394ff08366305ba75c84` in seven seconds, verified liveness/readiness, then
+restored the current edge in six seconds. PostgreSQL, backend and worker container identities did
+not change, the database was not restored, and the schema was not downgraded. The protected
+allowlisted deployment record and rollback timings are retained mode 0600 under
+`/var/lib/omaverstas/deployments/release-closure-3/`.
+
+P7.18 is complete and the P7.13 live schedule is active. P7.17 is otherwise verified but cannot be
+closed strictly until a legitimate Catalogue item exists and its detail/Catalogue-linked quick-add
+path is exercised. P7.19, P7.20, RELEASE-LEGAL, external registrations/invitations and both
+Community and Messaging/Exchange activation remain explicitly outside this package.

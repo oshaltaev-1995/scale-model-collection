@@ -116,3 +116,9 @@ monitoring or the public edge. Both
 `SMC_COMMUNITY_NETWORK_ENABLED=false` and `SMC_MESSAGING_EXCHANGE_ENABLED=false` remain explicit.
 Mailganer identity/DNS/live delivery, replacement backend image security evidence and the remaining RELEASE-CLOSURE-2 monitoring and
 backup-schedule work are still activation gates; this image evidence alone does not close them.
+
+Follow-up status (2026-10-11): RELEASE-CLOSURE-2 subsequently activated TLS, Mailganer and
+monitoring, and RELEASE-CLOSURE-3 deployed the public edge, activated the verified live backup
+schedule and passed the real P7.18 rollback rehearsal. This section remains the historical boundary
+of RELEASE-CLOSURE-1 rather than retroactively claiming those later actions. P7.19/P7.20,
+RELEASE-LEGAL and the P7.17 Catalogue-content tail remain open; both feature flags remain false.

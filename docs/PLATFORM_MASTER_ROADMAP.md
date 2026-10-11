@@ -1693,7 +1693,12 @@ remain deployment gates, not false completion claims. See `PLATFORM_P7_16_SECURI
 
 ## P7.17 — Production smoke/E2E
 
-Status: **NOT STARTED / DEPLOYED ENVIRONMENT REQUIRED**.
+Status: **LIVE SMOKE SUBSTANTIALLY PASSED / CATALOGUE-CONTENT TAIL OPEN**. The 2026-10-11 first
+production deployment passed public/browser, account lifecycle, collection, media, export,
+privacy, worker, email-authentication and feature-OFF checks. Production Catalogue browse correctly
+returned its empty state, but the database contains no legitimate Catalogue item, so detail and
+Catalogue-linked quick-add remain unexecuted rather than being masked with an invented production
+row. See [`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
 
 Create smoke coverage for deployed environment:
 
@@ -1722,9 +1727,11 @@ controlled erasure. The first deploy must prove OFF before any explicit activati
 
 ## P7.18 — Deployment and rollback
 
-Status: **IMPLEMENTATION READY / PRODUCTION REHEARSAL PENDING**. P7.17 remains **NOT STARTED /
-DEPLOYED ENVIRONMENT REQUIRED** and P7.19 remains **NOT STARTED**. Phase 7 is **PAUSED FOR EXTERNAL
-INFRASTRUCTURE ACTIVATION**.
+Status: **PRODUCTION REHEARSAL PASSED**. The 2026-10-11 edge-only rehearsal rolled back to the
+previous schema-compatible release in seven seconds and restored the current release in six
+seconds. PostgreSQL, backend and worker were preserved, liveness/readiness passed in both
+directions, and no schema downgrade or database restore occurred. P7.19 remains **NOT STARTED** and
+the P7.17 Catalogue-content tail remains open.
 
 Document exact commands/procedure for:
 
@@ -1742,9 +1749,10 @@ P7.18A binds P7.9–P7.16 controls to digest-pinned release identity, exact firs
 commands, a protected deployment record, deterministic recovery decisions and media/worker/DB
 incident runbooks. A disposable production-like stack operated two distinct releases, injected
 startup/smoke/worker/edge failures, restored the previous release and preserved synthetic data; the
-P7.13/P7.14 drills supply coherent restore and schema-change evidence. No public host/provider
-exists, so the required deployed-environment pre-user rollback rehearsal remains pending. See
-`PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
+P7.13/P7.14 drills supply coherent restore and schema-change evidence. The real production
+rehearsal is now retained as root-only evidence alongside the protected deployment record. See
+`PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md` and
+`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`.
 
 ## P7.19 — Closed-alpha readiness review
 

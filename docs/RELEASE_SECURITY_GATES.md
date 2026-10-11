@@ -1,7 +1,6 @@
 # Release Security Gates
 
-Status: **PARTIAL — erasure-aware recovery remains PASS; backend exact-image gate reopened by the
-Mailganer source change on 2026-10-11**.
+Status: **PASS — Mailganer backend exact image and live erasure-aware recovery verified**.
 
 This document records the two security gates that must pass before OMA VERSTAS may proceed to a
 public deployment: the exact production-image gate and the erasure-aware disaster-recovery gate.
@@ -18,31 +17,32 @@ authority.
 
 | Evidence | Accepted value |
 | --- | --- |
-| Source Git commit | `0bb1a70a261a0d6cad1b3a38aae4efed8212ece6` |
+| Source Git commit | `4279b9dc9754da971ba9945255ba8552eb897494` |
 | Dockerfile base | `python:3.14.8-alpine3.23` |
 | Resolved base digest | `sha256:e7cff362a12454395f8dc99607c21a602ea880cdce03538877b90c2ba932b16f` |
-| GHCR OCI index | `sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e` |
-| Linux/amd64 runtime manifest | `sha256:1434161143fdc9da1fb3e993a308af09157f7fe9b77c7e1099373f9db9362b51` |
-| Runtime config | `sha256:c01d401128f0d25851629977d2805ebc4c78b86c5d6e38b10afd58cc2a4a4232` |
-| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-0bb1a70` |
-| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e` |
-| Compressed runtime layers | 171,324,795 bytes |
+| GHCR OCI index | `sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7` |
+| Linux/amd64 runtime manifest | `sha256:b4b3937973ebc980ff93b0f91ee2ef91887c7568c58dcc9ae7e36ce3a0111097` |
+| Runtime config | `sha256:e2c144bb5f9dc8341b35c5bbfa113edd22869317ad5d1b3a75d47cb34080201f` |
+| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-4279b9d` |
+| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7` |
+| Indexed runtime size | 171 MB |
 
-This image was built for `linux/amd64` with `--pull --no-cache` for the now-retired Postbox source
-commit. It remains historical evidence and is **not deployment authority** after the Mailganer
-adapter change. A replacement image must be built, published by immutable digest and scanned with
-zero Critical/High findings before this subsection can return to PASS. The historical direct
-GHCR read returned the accepted OCI index, linux/amd64 runtime manifest and runtime config. The
+The release image was built for `linux/amd64` with `--pull --no-cache` after the final Mailganer
+adapter change. Its provenance names the exact source commit above. A direct GHCR read returned
+the accepted OCI index, linux/amd64 runtime manifest and runtime config. The
 registry index bytes hashed to the same digest reported by the push; the image was not rebuilt
 between scanning and publication.
 
 Docker Scout CLI `v1.18.3` indexed 635 packages in the exact locally accepted image and reported
 **0 Critical / 0 High** without `--ignore-base`. After publication on 2026-10-11, a second scan by
-the immutable GHCR index digest again reported **0 Critical / 0 High** and the same provenance.
+the immutable GHCR index digest again reported **0 Critical / 0 High** (and zero Medium/Low) with
+the same provenance.
 
-The earlier backend OCI index
+The Postbox-era OCI index
+`sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e`
+and the earlier backend OCI index
 `sha256:1745266f794afb71a51905e051c77269aa95844b10489466beb7294b20965dc3`
-remains historical evidence and is no longer deployment authority because backend source changed.
+remain historical evidence and are no longer deployment authority because backend source changed.
 The earlier Debian `python:3.14.7-slim-trixie` candidate and its real gcc-14/zlib High findings were
 never accepted. The current Alpine build includes zlib `1.3.2-r1`; the exact accepted runtime has
 no Scout Critical/High result. This is remediation and revalidation, not suppression or a waiver.

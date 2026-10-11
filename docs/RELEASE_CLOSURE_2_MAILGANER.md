@@ -1,6 +1,7 @@
 # RELEASE-CLOSURE-2 Mailganer transactional email
 
-Status: **implementation ready; live account/domain/DNS/send and replacement exact-image gate pending**.
+Status: **implementation and replacement exact-image gate ready; live account/domain/DNS/send
+pending**.
 
 On 2026-10-11 the owner stopped the unactivated Yandex Cloud Postbox path and selected Mailganer
 for production transactional email. Brevo and Postbox are retired production candidates. No new
@@ -79,6 +80,11 @@ P7.8 remains open until all of these are retained as non-secret evidence:
 6. Controlled rejection/throttle evidence proves permanent/transient/ambiguous queue behavior.
 7. The final backend/worker image built from the Mailganer source commit passes the exact-image
    Critical/High gate and is referenced by immutable digest.
+
+Item 7 passed for source commit `4279b9dc9754da971ba9945255ba8552eb897494`. The accepted
+deployment authority is
+`ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7`;
+the immutable registry scan reported 0 Critical / 0 High. Items 1–6 remain live activation gates.
 
 No public deployment, edge start or feature activation is part of this work.
 

@@ -326,3 +326,8 @@ P7.18 is complete and the P7.13 live schedule is active. P7.17 is otherwise veri
 closed strictly until a legitimate Catalogue item exists and its detail/Catalogue-linked quick-add
 path is exercised. P7.19, P7.20, RELEASE-LEGAL, external registrations/invitations and both
 Community and Messaging/Exchange activation remain explicitly outside this package.
+
+The bounded procedure for importing the verified prepared Catalogue without replacing unrelated
+production data is defined in
+[`RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md`](RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md). Its execution
+record is appended there only after the production transaction and live P7.17 checks complete.

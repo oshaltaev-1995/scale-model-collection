@@ -71,6 +71,10 @@ def request(
     if result.returncode:
         raise AssertionError(f"curl failed: {result.stderr.decode(errors='replace')}")
     raw_headers, response_body = result.stdout.split(b"\r\n\r\n", 1)
+    if method == "HEAD":
+        # curl --head prints the response headers as its normal output as well
+        # as through --dump-header. They are not an HTTP response body.
+        response_body = b""
     lines = raw_headers.decode("latin1").split("\r\n")
     status = int(lines[0].split()[1])
     response_headers = {

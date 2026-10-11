@@ -66,6 +66,10 @@ def request(
             return 0, {}, "", elapsed
         raise AssertionError(result.stderr)
     raw_headers, body = result.stdout.split("\n\n", 1)
+    if method == "HEAD":
+        # curl --head repeats headers in normal output when --dump-header is
+        # also active; the wire-level HEAD response still has no body.
+        body = ""
     lines = raw_headers.splitlines()
     headers = {
         key.lower(): value.strip()

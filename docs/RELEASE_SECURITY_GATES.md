@@ -104,9 +104,9 @@ mandates, and the successful inventory/replay treated their absent synthetic use
 
 ## 3. Gates deliberately still open
 
-This package does not start or close P7.17 production smoke, the real P7.18 deployment/rollback
-rehearsal, P7.19 Closed-Alpha review or P7.20 phase exit. It does not configure a domain, DNS, TLS,
-Brevo, monitoring activation or public edge. Both
+This gate does not start or close P7.17 production smoke, the real P7.18 deployment/rollback
+rehearsal, P7.19 Closed-Alpha review or P7.20 phase exit. It does not activate transactional email,
+monitoring or the public edge. Both
 `SMC_COMMUNITY_NETWORK_ENABLED=false` and `SMC_MESSAGING_EXCHANGE_ENABLED=false` remain explicit.
 Yandex Cloud Postbox identity/DNS/live delivery and the remaining RELEASE-CLOSURE-2 monitoring and
 backup-schedule work are still activation gates; this image evidence alone does not close them.

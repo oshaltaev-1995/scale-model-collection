@@ -191,17 +191,17 @@ Phase 6 adds `imports/{owner}/{job}/source.xlsx` and `exports/{owner}/{job}/coll
 
 ## 9. Transactional Email
 
-P7.8A completed the offline EN/RU account/Notification adapter contract against Brevo. The
-2026-10-11 RELEASE-CLOSURE-2 amendment replaces that never-activated target with Yandex Cloud
-Postbox's SES-compatible HTTPS API. The intended, not-yet-verified visible sender is OMA VERSTAS
+P7.8A established the provider-neutral EN/RU account/Notification contract. The final
+2026-10-11 RELEASE-CLOSURE-2 amendment retires Brevo/Postbox and selects Mailganer's direct
+transactional HTTPS API. The intended, not-yet-verified visible sender is OMA VERSTAS
 `<noreply@omaverstas.com>`; `mail.omaverstas.com` is a possible technical return-path/branding
 namespace, not a replacement for authenticating the From domain. The worker calls an
 application-owned adapter; PostgreSQL job/idempotency state remains authoritative. No live
 domain/DNS/account/key/send exists. SPF, DKIM, DMARC, tracking/return-path inspection, bounce
 handling and safe staging recipients remain activation requirements. P7.9 supplies the file-backed
-credential injection contract, but no live Postbox key has been installed. See
+credential injection contract, but no live Mailganer key has been installed. See
 `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
-`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
+`RELEASE_CLOSURE_2_MAILGANER.md`.
 
 Mailpit v1.31.0 is pinned only in local/automation Compose. Its UI and SMTP ports bind to host
 loopback; non-local typed configuration rejects local SMTP/file providers. Mailpit is not part of
@@ -388,7 +388,7 @@ Before public/commercial launch:
 ## 18. Open Deployment Decisions
 
 The remaining choices are listed in `OPEN_QUESTIONS.md`: actual compute provisioning/order-time
-availability, activation of the selected S3 target, backup provider, Postbox sender/domain
+availability, activation of the selected S3 target, backup provider, Mailganer sender/domain
 authentication and live bounce handling, reverse-proxy activation, and domain registration/live
 DNS. These do not justify adding distributed
 infrastructure or changing the approved logical topology.

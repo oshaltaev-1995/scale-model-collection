@@ -57,7 +57,7 @@ def _deployed_settings(
         "db_runtime_password_file": mounted("runtime-password", "synthetic-secure-password-long"),
         "public_app_url": "https://collection.example",
         "session_cookie_name": "__Host-smc-session",
-        "email_provider": "yandex_postbox",
+        "email_provider": "mailganer",
         "email_payload_key_file": mounted(
             "payload-key", base64.urlsafe_b64encode(b"x" * 32).decode()
         ),
@@ -124,7 +124,7 @@ def test_provider_credentials_can_remain_worker_only(tmp_path: Path) -> None:
     try:
         _deployed_settings(tmp_path, process_role="worker")
     except ValueError as exc:
-        assert "EMAIL_POSTBOX_ACCESS_KEY_ID_FILE" in str(exc)
+        assert "EMAIL_API_KEY_FILE" in str(exc)
     else:
         raise AssertionError("production worker accepted incomplete provider configuration")
 

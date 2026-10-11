@@ -48,7 +48,7 @@ host paths, commands, operator decisions, and rehearsal evidence.
 
 The rehearsal uses the approved one-host Compose modular monolith: Nginx plus compiled EN/RU
 Angular assets, FastAPI, one durable worker, PostgreSQL, private S3-compatible storage, and an
-offline mail sink. Production replaces Garage/Mailpit with Yandex storage/Postbox and uses an independent
+offline mail sink. Production replaces Garage/Mailpit with Yandex storage/Mailganer and uses an independent
 off-host restic destination. No Kubernetes, registry, public host, domain, or provider was added.
 
 A release is one exact lowercase 40-character Git commit plus:
@@ -173,7 +173,7 @@ python3 scripts/p7_12_host_status.py --strict
 ```
 
 The first live procedure must additionally prove DNS/TLS, unknown Host/SNI rejection, Yandex
-privacy/grants, Postbox authentication/domain, independent backup, external uptime/alert delivery,
+privacy/grants, Mailganer authentication/domain, independent backup, external uptime/alert delivery,
 and P7.17. A successful offline Mailpit/Garage check cannot substitute.
 
 ## 7. Normal deployment — exact procedure
@@ -255,7 +255,7 @@ uv run python -m scale_model_collection.release_ops decision --failure readiness
 | Worker heartbeat | Candidate failed; restore prior compatible worker; preserve queue/leases |
 | Functional smoke | Candidate failed even if health is green; code rollback when schema-compatible |
 | Edge validation/routing | Restore prior edge image/config; do not restore DB |
-| Yandex storage/Postbox outage | Provider incident; retain healthy DB/code unless the release caused the configuration fault |
+| Yandex storage/Mailganer outage | Provider incident; retain healthy DB/code unless the release caused the configuration fault |
 | Secret compromise | Rotate/revoke through P7.9; restart affected consumers; code rollback is not the default |
 | DB unavailable | Restore service/connectivity first |
 | DB corruption/volume loss | Stop writes and perform coherent P7.13 restore |
@@ -464,7 +464,7 @@ Not executed in P7.18A:
 2. controlled `omaverstas.com`, DNS, public TLS, and Host/SNI validation;
 3. real P7.9 secrets and PostgreSQL initialization;
 4. Yandex private bucket/credentials/lifecycle/CORS and provider smoke;
-5. Postbox address/domain/SPF/DKIM/DMARC/static keys/sender and live send;
+5. Mailganer account/domain/SPF/DKIM/DMARC/API key/sender and live send;
 6. independent off-host repository, timer, escrow, and real restore proof;
 7. external uptime checker and alert transport/delivery drill;
 8. bind the deployment record to the published RELEASE-CLOSURE-1 digests (the exact backend/worker

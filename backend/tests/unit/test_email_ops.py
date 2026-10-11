@@ -10,8 +10,7 @@ from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.email import EmailCommand
 from scale_model_collection.email_ops import _controlled_recipient
 
-_ACCESS_KEY_ID = "YC" + "A" * 23
-_SECRET_ACCESS_KEY = "YC" + "S" * 38
+_API_KEY = "synthetic-mailganer-api-key-" + "A" * 32
 
 
 def _production_worker_settings(tmp_path: Path) -> Settings:
@@ -36,10 +35,9 @@ def _production_worker_settings(tmp_path: Path) -> Settings:
         public_app_locale_path_en="/en",
         public_app_locale_path_ru="/ru",
         session_cookie_name="__Host-smc-session",
-        email_provider="yandex_postbox",
+        email_provider="mailganer",
         email_payload_key_file=secret("payload", base64.urlsafe_b64encode(b"p" * 32).decode()),
-        email_postbox_access_key_id_file=secret("postbox-id", _ACCESS_KEY_ID),
-        email_postbox_secret_access_key_file=secret("postbox-secret", _SECRET_ACCESS_KEY),
+        email_api_key_file=secret("mailganer-key", _API_KEY),
         email_sender_address="noreply@omaverstas.com",
         email_sending_domain="omaverstas.com",
         s3_endpoint_url="https://storage.yandexcloud.net",  # type: ignore[arg-type]

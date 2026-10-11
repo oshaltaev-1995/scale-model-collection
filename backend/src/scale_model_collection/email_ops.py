@@ -12,7 +12,8 @@ from email_validator import EmailNotValidError, validate_email
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.email import (
     EmailCommand,
-    YandexPostboxEmailService,
+    MailganerEmailService,
+    NotificationEmailCommand,
     build_email_service,
 )
 from scale_model_collection.secret_files import read_secret_file
@@ -30,18 +31,18 @@ async def _run(action: str, *, recipient_file: Path | None) -> dict[str, object]
     settings = Settings()
     if (
         settings.environment is not RuntimeEnvironment.PRODUCTION
-        or settings.email_provider != "yandex_postbox"
+        or settings.email_provider != "mailganer"
     ):
-        raise ValueError("email operations require the production Yandex Cloud Postbox contract")
+        raise ValueError("email operations require the production Mailganer contract")
     service = build_email_service(settings)
-    if not isinstance(service, YandexPostboxEmailService):
-        raise ValueError("email operations require Yandex Cloud Postbox")
+    if not isinstance(service, MailganerEmailService):
+        raise ValueError("email operations require Mailganer")
     await service.check_readiness()
     if action == "readiness":
         return {
-            "provider": "yandex_postbox",
-            "provider_probe": "separate_operator_identity_verification",
-            "runtime_iam": "sender_only",
+            "provider": "mailganer",
+            "provider_probe": "controlled_live_send_after_domain_verification",
+            "runtime_credential": "worker_only_api_key",
             "status": "configured",
         }
     if recipient_file is None:
@@ -61,17 +62,42 @@ async def _run(action: str, *, recipient_file: Path | None) -> dict[str, object]
             else:
                 await service.send_password_reset_email(command)
             accepted += 1
+    for notification_type in (
+        "item_comment_created",
+        "comment_reply_created",
+        "mention_created",
+    ):
+        for locale in ("en", "ru"):
+            await service.send_notification_email(
+                NotificationEmailCommand(
+                    intent_id=uuid4(),
+                    recipient=recipient,
+                    locale=locale,
+                    notification_type=notification_type,
+                    actor_display_name="OMA VERSTAS Test Collector",
+                    actor_handle="transactional-smoke",
+                    item_name="Transactional email smoke model",
+                    link=f"{str(settings.public_app_url).rstrip('/')}/{locale}/",
+                )
+            )
+            accepted += 1
     return {
         "accepted_messages": accepted,
         "locales": ["en", "ru"],
-        "provider": "yandex_postbox",
+        "provider": "mailganer",
         "status": "accepted",
-        "types": ["verification", "password_reset"],
+        "types": [
+            "verification",
+            "password_reset",
+            "item_comment_created",
+            "comment_reply_created",
+            "mention_created",
+        ],
     }
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="OMA VERSTAS Postbox operator diagnostics")
+    parser = argparse.ArgumentParser(description="OMA VERSTAS Mailganer operator diagnostics")
     parser.add_argument("action", choices=("readiness", "live-smoke"))
     parser.add_argument("--recipient-file", type=Path)
     parser.add_argument("--confirm-live-send", action="store_true")

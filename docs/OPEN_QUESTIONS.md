@@ -18,7 +18,7 @@ implementation decisions; they do not reopen that logical boundary.
 - activation/contract acceptance of the P7.7-selected Yandex Object Storage `ru-central1`
   target (no account, bucket or credentials are active yet);
 - encrypted off-server backup-storage provider;
-- live activation of the owner-selected Yandex Cloud Postbox transactional adapter: authenticate
+- live activation of the owner-selected Mailganer transactional adapter: authenticate
   `omaverstas.com`, publish the account-generated Easy DKIM plus reviewed SPF/DMARC records,
   install a dedicated worker-only static key via P7.9, and verify controlled delivery/error handling;
 - live certificate issuance/renewal and deployment of the P7.5-selected Nginx edge (the proxy

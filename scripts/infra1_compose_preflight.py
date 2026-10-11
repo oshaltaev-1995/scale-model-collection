@@ -42,8 +42,7 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "migration_password",
         "csrf_signing_secret",
         "email_payload_key",
-        "yandex_postbox_access_key_id",
-        "yandex_postbox_secret_access_key",
+        "mailganer_api_key",
         "s3_access_key",
         "s3_secret_key",
         "erasure_journal_s3_access_key",
@@ -64,12 +63,7 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_HOST_DB_ADMIN_PASSWORD_FILE": str(secrets_directory / "postgres_admin_password"),
         "SMC_HOST_DB_MIGRATION_PASSWORD_FILE": str(secrets_directory / "migration_password"),
         "SMC_HOST_DB_RUNTIME_PASSWORD_FILE": str(secrets_directory / "runtime_password"),
-        "SMC_HOST_EMAIL_POSTBOX_ACCESS_KEY_ID_FILE": str(
-            secrets_directory / "yandex_postbox_access_key_id"
-        ),
-        "SMC_HOST_EMAIL_POSTBOX_SECRET_ACCESS_KEY_FILE": str(
-            secrets_directory / "yandex_postbox_secret_access_key"
-        ),
+        "SMC_HOST_EMAIL_API_KEY_FILE": str(secrets_directory / "mailganer_api_key"),
         "SMC_HOST_EMAIL_PAYLOAD_KEY_FILE": str(secrets_directory / "email_payload_key"),
         "SMC_HOST_S3_ACCESS_KEY_FILE": str(secrets_directory / "s3_access_key"),
         "SMC_HOST_S3_SECRET_KEY_FILE": str(secrets_directory / "s3_secret_key"),
@@ -224,6 +218,19 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
             raise PreflightError(f"Community Network must remain false: {name}")
         if environment.get("SMC_S3_MANAGE_BUCKET") not in (False, "false"):
             raise PreflightError(f"production bucket management must remain false: {name}")
+        if environment.get("SMC_EMAIL_PROVIDER") != "mailganer":
+            raise PreflightError(f"production Mailganer provider is required: {name}")
+
+    backend_environment = services["backend"].get("environment", {})
+    worker_environment = services["worker"].get("environment", {})
+    if "SMC_EMAIL_API_KEY_FILE" in backend_environment:
+        raise PreflightError("backend API must not receive the Mailganer credential")
+    if worker_environment.get("SMC_EMAIL_API_KEY_FILE") != "/run/secrets/mailganer_api_key":
+        raise PreflightError("worker Mailganer credential file contract is missing")
+    backend_secrets = {secret["source"] for secret in services["backend"].get("secrets", [])}
+    worker_secrets = {secret["source"] for secret in services["worker"].get("secrets", [])}
+    if "mailganer_api_key" in backend_secrets or "mailganer_api_key" not in worker_secrets:
+        raise PreflightError("Mailganer secret mount is not worker-only")
 
     for name in ("application", "database"):
         if networks.get(name, {}).get("internal") is not True:

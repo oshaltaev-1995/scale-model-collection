@@ -1468,13 +1468,12 @@ Complete:
 
 Do not use provider delivery as application idempotency truth.
 
-P7.8A selected Brevo as the original future target and completed provider-neutral EN/RU payloads.
-The explicit 2026-10-11 RELEASE-CLOSURE-2 decision replaced that never-activated target with
-Yandex Cloud Postbox. The production adapter now uses the SES-compatible HTTPS API, worker-only
-sender-only static credentials and a separate API-only Easy DKIM provisioning/verification step;
-generic SMTP remains forbidden. Live Postbox address/DNS/credentials/delivery and the replacement exact-image gate still block
+P7.8A completed provider-neutral EN/RU payloads. The final 2026-10-11 RELEASE-CLOSURE-2 decision
+retired the never-activated Brevo/Postbox candidates and selected Mailganer's direct
+transactional HTTPS API with one worker-only key; generic SMTP remains forbidden. Live Mailganer
+account/domain/DNS/credentials/delivery and the replacement exact-image gate still block
 P7.8 closure. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
-`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
+`RELEASE_CLOSURE_2_MAILGANER.md`.
 
 ## P7.9 — Secrets
 
@@ -1488,7 +1487,7 @@ Cover:
 
 - DB credentials;
 - session/security secrets where applicable;
-- Yandex Cloud Postbox static access-key pair;
+- Mailganer transactional API key;
 - object-storage credentials;
 - admin recovery secrets;
 - monitoring credentials.

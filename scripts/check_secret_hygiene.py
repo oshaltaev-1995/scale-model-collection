@@ -29,6 +29,10 @@ def main() -> None:
         if not encoded:
             continue
         relative = Path(encoded.decode())
+        path = ROOT / relative
+        if not path.is_file():
+            # `git ls-files` includes tracked paths deleted in the current change.
+            continue
         if (
             relative.name in FORBIDDEN_NAMES
             or relative.suffix in FORBIDDEN_SUFFIXES
@@ -36,7 +40,7 @@ def main() -> None:
         ):
             failures.append(f"forbidden tracked secret artifact: {relative}")
             continue
-        content = (ROOT / relative).read_bytes()
+        content = path.read_bytes()
         if any(pattern.search(content) for pattern in SENSITIVE_PATTERNS):
             failures.append(f"secret-like credential pattern in tracked file: {relative}")
     if failures:

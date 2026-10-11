@@ -87,15 +87,15 @@ drill passed. No edge or application service was started.
 
 ## 4. Transactional email amendment
 
-On 2026-10-11 the owner explicitly replaced the never-activated Brevo target with Yandex Cloud
-Postbox and authorized the necessary backend/worker rebuild plus repeat exact-image security gate.
-Brevo credentials and DNS records must not be created. The bounded SES-compatible implementation,
-worker-only static-key contract, DNS worksheet, live-smoke contract and image consequence are in
-[`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`](RELEASE_CLOSURE_2_YANDEX_POSTBOX.md).
+On 2026-10-11 the owner stopped both never-activated Brevo and Yandex Cloud Postbox paths and
+selected Mailganer. Production uses Mailganer's direct transactional HTTPS API; generic SMTP
+remains local/test-only. No Brevo or new Postbox credentials/DNS/resources are to be created. The
+worker-only key, DNS, live-smoke and replacement exact-image requirements are in
+[`RELEASE_CLOSURE_2_MAILGANER.md`](RELEASE_CLOSURE_2_MAILGANER.md).
 
 ## 5. Remaining package work
 
-After TLS passes, RELEASE-CLOSURE-2 still owns real Postbox domain/key/email evidence, external uptime
+After TLS passes, RELEASE-CLOSURE-2 still owns real Mailganer domain/key/email evidence, external uptime
 and alert transport, lightweight host checks, production-backup timer preparation, read-only GHCR
 pull proof, final host configuration validation and the RELEASE-CLOSURE-3 first-deploy runbook.
 Until those gates pass, P7.8 and P7.12 remain open and the live P7.13 schedule remains pending.

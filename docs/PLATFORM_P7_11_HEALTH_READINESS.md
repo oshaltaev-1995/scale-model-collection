@@ -99,19 +99,17 @@ or strict dependency did not pass. Output contains no identifiers, URLs, provide
 data, or secrets.
 
 Default diagnostics do not fan out: storage and email are `not_checked`. `--strict` performs a
-bounded S3 `HeadBucket` (no listing, object key, write, grant, or delete). The Postbox runtime
-account deliberately retains only `postbox.sender`, so it cannot use the identity read API without
-broadening production IAM. Strict diagnostics therefore report `configured` after validating the
-local fixed endpoint/region/sender and mounted credential contract; they do not claim provider
-availability or DKIM state and send no mail. Identity/DKIM is verified separately during activation
-with a temporary editor grant, followed by a controlled live send after that grant is removed. A
+bounded S3 `HeadBucket` (no listing, object key, write, grant, or delete). Strict email diagnostics
+report `configured` after validating the local Mailganer sender and mounted worker-only credential;
+they do not claim provider availability or DKIM state and send no mail. Domain/DKIM is verified
+separately through the provider account and public DNS, followed by a controlled live send. A
 local adapter or absent production configuration reports `not_configured`; an inaccessible bucket
-reports `unavailable`. None can become fake provider success. Postbox/Yandex storage activation remains externally gated;
+reports `unavailable`. None can become fake provider success. Mailganer/Yandex storage activation remains externally gated;
 P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**.
 
 ## Least-secret and privacy boundaries
 
-The public API never probes Postbox and therefore does not receive the worker-only static keys.
+The public API never probes Mailganer and therefore does not receive the worker-only API key.
 Runtime and migration database credentials remain separate; probes use only the runtime role. Storage uses
 the existing scoped S3 adapter. No health mode bypasses P7.3 validation or P7.9 file-backed secret
 loading. Failures log only a generic component failure and public responses contain no exception.
@@ -162,7 +160,7 @@ and removes its volumes. Sanitised evidence is written to ignored
 
 P7.12 may observe endpoint success/latency, stale/no accepting worker, queue age, expired leases,
 dead jobs, storage-operation failures, and email/provider failures. It must not turn these public
-probes into a topology dump. Domain/DNS, Yandex credentials/bucket, Postbox credentials/sender/DNS,
+probes into a topology dump. Domain/DNS, Yandex credentials/bucket, Mailganer credential/sender/DNS,
 and real deployment checks remain later owner-authorised activation work. No dashboard, exporter,
 alert transport, logging deployment, repair action, migration, or P7.12 implementation was added.
 P7.14 now consumes API readiness and exact worker availability as deployment success gates; it does

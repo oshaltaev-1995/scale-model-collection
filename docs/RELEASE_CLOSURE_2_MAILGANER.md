@@ -1,0 +1,92 @@
+# RELEASE-CLOSURE-2 Mailganer transactional email
+
+Status: **implementation ready; live account/domain/DNS/send and replacement exact-image gate pending**.
+
+On 2026-10-11 the owner stopped the unactivated Yandex Cloud Postbox path and selected Mailganer
+for production transactional email. Brevo and Postbox are retired production candidates. No new
+Postbox identity, service account, static key, DNS record or support work is permitted. Existing
+Postbox resources, if any, are cleaned up only after Mailganer is fully verified; cleanup is not an
+activation prerequisite.
+
+## Transport decision
+
+The production adapter calls Mailganer's documented direct transactional HTTPS endpoint:
+
+```text
+POST https://api.samotpravil.ru/api/v2/mail/send
+Authorization: <Mailganer SMTP API key>
+```
+
+Mailganer documents this endpoint in its current SMTP-transport API collection. HTTPS keeps the
+production prohibition on generic SMTP, while local/test continue to use Mailpit SMTP. The request
+contains inline EN/RU text and HTML, the canonical sender/recipient/subject and the existing
+logical intent UUID as `x_track_id`. Open/click tracking is disabled and `raw=true` is explicit.
+Provider `message_id` proves API acceptance, not inbox delivery. The durable PostgreSQL queue,
+logical intent uniqueness and retry state remain authoritative; `x_track_id` is correlation, not a
+claim of provider idempotency.
+
+HTTP 429/5xx and documented throttling states are transient. Connect failures are transient.
+Post-send transport uncertainty, invalid JSON and successful-looking responses without a message
+ID are ambiguous. Authentication, invalid-recipient, stop-list and unauthorized-domain failures
+are permanent. Provider response bodies and credentials are never logged.
+
+Authoritative provider references:
+
+- [Mailganer API](https://mailganer.com/documentation/api)
+- [Transactional delivery](https://mailganer.com/explanation/otpravka-tranzakcionnyh-pisem-ot-kotoryh-ne-nuzhno-otpisyvatsya)
+- [Integration options](https://mailganer.com/explanation/integraciya-s-mailganer)
+- [Current API collection](https://documentation.samotpravil.ru/)
+- [Sender-domain verification](https://mailganer.com/explanation/verifikaciya-domena-otpravitelya)
+
+## Runtime and secret boundary
+
+Production accepts only `SMC_EMAIL_PROVIDER=mailganer`. The worker alone receives
+`SMC_EMAIL_API_KEY_FILE=/run/secrets/mailganer_api_key`; API, edge, database and migration do not.
+The host source is `/etc/omaverstas/secrets/mailganer_api_key`, root-owned mode 0600, installed by
+`scripts/install_mailganer_credentials.py` through two hidden prompts. The script never prints or
+overwrites the key. The canonical visible sender is `OMA VERSTAS <noreply@omaverstas.com>`.
+
+## Account and DNS activation boundary
+
+An operator must create or use the Mailganer account, add `omaverstas.com` to the transactional
+list, request/enable SMTP transport API access if the account does not already have it, and create
+an API key. The key stays in the operator password manager and is installed on the VPS through the
+hidden-prompt installer; it is never pasted into chat or committed.
+
+Mailganer's account UI is authoritative for the actual verification and DKIM names/values. Do not
+copy example selectors. After the account exposes the real values, Cloudflare DNS must contain:
+
+- the exact Mailganer verification and DKIM records;
+- exactly one apex SPF TXT record, merged to include `include:spf.mailganer.com`;
+- `_dmarc` with the conservative initial policy `v=DMARC1; p=none` plus the reviewed reporting
+  mailbox when available.
+
+Do not enable Cloudflare Email Routing and do not add MX records unless Mailganer's actual account
+contract explicitly requires inbound routing. Preserve unrelated legitimate DNS records. Keep web
+origin records DNS-only during first-deployment acceptance.
+
+## Required live proof
+
+P7.8 remains open until all of these are retained as non-secret evidence:
+
+1. Mailganer reports the real `omaverstas.com` sender domain verified/authenticated.
+2. Public authoritative and recursive DNS return the exact DKIM, one merged SPF and DMARC records.
+3. The root-owned worker key is installed and offline production config/Compose validation passes.
+4. Controlled EN/RU verification and password-reset messages plus each enabled Notification kind
+   are accepted and delivered to operator-controlled recipients.
+5. Received headers prove the canonical From identity and DKIM/SPF/DMARC alignment; tracking and
+   return-path behavior match the declared policy.
+6. Controlled rejection/throttle evidence proves permanent/transient/ambiguous queue behavior.
+7. The final backend/worker image built from the Mailganer source commit passes the exact-image
+   Critical/High gate and is referenced by immutable digest.
+
+No public deployment, edge start or feature activation is part of this work.
+
+## Object-storage incident follow-up
+
+The failed Yandex Object Storage connectivity observed during the abandoned Postbox activation is
+an operational warning, not an email-provider defect. Before RELEASE-CLOSURE-3, rerun the full
+production Yandex S3 smoke against the application credential: private bucket, KMS-backed write,
+read, byte/SHA-256 equality and delete of a unique temporary object. This must not mutate the
+authoritative corpus. Existing Yandex storage and Cloud.ru backup/journal resources remain
+unchanged.

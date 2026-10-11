@@ -1,5 +1,7 @@
 """Validate repository-relative links in Markdown files without external dependencies."""
 
+# ruff: noqa: S603, S607 - fixed local Git executable; no shell expansion
+
 import re
 import subprocess
 from pathlib import Path
@@ -17,7 +19,7 @@ def tracked_markdown_files() -> list[Path]:
         capture_output=True,
         text=True,
     )
-    return [ROOT / line for line in result.stdout.splitlines() if line]
+    return [ROOT / line for line in result.stdout.splitlines() if line and (ROOT / line).is_file()]
 
 
 def main() -> int:

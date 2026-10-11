@@ -1,6 +1,7 @@
 # Release Security Gates
 
-Status: **PASS — exact images and live erasure-aware recovery verified on 2026-10-10**.
+Status: **PARTIAL — erasure-aware recovery remains PASS; backend exact-image gate reopened by the
+Mailganer source change on 2026-10-11**.
 
 This document records the two security gates that must pass before OMA VERSTAS may proceed to a
 public deployment: the exact production-image gate and the erasure-aware disaster-recovery gate.
@@ -27,8 +28,10 @@ authority.
 | Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e` |
 | Compressed runtime layers | 171,324,795 bytes |
 
-The release image was built for `linux/amd64` with `--pull --no-cache` after the approved Yandex
-Cloud Postbox backend change. Its build provenance names the exact source commit above. A direct
+This image was built for `linux/amd64` with `--pull --no-cache` for the now-retired Postbox source
+commit. It remains historical evidence and is **not deployment authority** after the Mailganer
+adapter change. A replacement image must be built, published by immutable digest and scanned with
+zero Critical/High findings before this subsection can return to PASS. The historical direct
 GHCR read returned the accepted OCI index, linux/amd64 runtime manifest and runtime config. The
 registry index bytes hashed to the same digest reported by the push; the image was not rebuilt
 between scanning and publication.
@@ -108,5 +111,5 @@ This gate does not start or close P7.17 production smoke, the real P7.18 deploym
 rehearsal, P7.19 Closed-Alpha review or P7.20 phase exit. It does not activate transactional email,
 monitoring or the public edge. Both
 `SMC_COMMUNITY_NETWORK_ENABLED=false` and `SMC_MESSAGING_EXCHANGE_ENABLED=false` remain explicit.
-Yandex Cloud Postbox identity/DNS/live delivery and the remaining RELEASE-CLOSURE-2 monitoring and
+Mailganer identity/DNS/live delivery, replacement backend image security evidence and the remaining RELEASE-CLOSURE-2 monitoring and
 backup-schedule work are still activation gates; this image evidence alone does not close them.

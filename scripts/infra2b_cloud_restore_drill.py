@@ -18,6 +18,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
@@ -170,6 +171,7 @@ def main() -> int:
     parser.add_argument("--required-object-scope")
     parser.add_argument("--expected-object-count", type=int)
     parser.add_argument("--expected-object-bytes", type=int)
+    parser.add_argument("--expected-collection-item-id")
     parser.add_argument("--preserved-snapshot", action="append", default=[])
     arguments = parser.parse_args()
     if os.geteuid() != 0:
@@ -195,6 +197,16 @@ def main() -> int:
     if selected_snapshot is None or re.fullmatch(r"[0-9a-f]{64}", selected_snapshot) is None:
         print("snapshot must be one full lowercase restic snapshot ID", file=sys.stderr)
         return 2
+    expected_item_id: str | None = None
+    if arguments.expected_collection_item_id is not None:
+        try:
+            expected_item_id = str(UUID(arguments.expected_collection_item_id))
+        except ValueError:
+            print("expected collection item ID must be one canonical UUID", file=sys.stderr)
+            return 2
+        if expected_item_id != arguments.expected_collection_item_id:
+            print("expected collection item ID must be one canonical UUID", file=sys.stderr)
+            return 2
     started = time.monotonic()
     project = "smc-infra2b-" + secrets.token_hex(4)
     compose = ("docker", "compose", "-p", project, "-f", COMPOSE_FILE)
@@ -419,6 +431,27 @@ def main() -> int:
             ).strip()
             if revision != CURRENT_REVISION:
                 raise DrillError("restored database did not reach current schema")
+            sentinel_present: bool | None = None
+            if expected_item_id is not None:
+                sentinel_count = _run(
+                    *compose,
+                    "exec",
+                    "-T",
+                    "restore-db",
+                    "psql",
+                    "-U",
+                    "smc_migration",
+                    "-d",
+                    "smc_p713_restore_test",
+                    "-v",
+                    f"expected_item_id={expected_item_id}",
+                    "-Atc",
+                    "SELECT count(*) FROM collection_items WHERE id = :'expected_item_id'::uuid",
+                    environment=environment,
+                ).strip()
+                sentinel_present = sentinel_count == "1"
+                if not sentinel_present:
+                    raise DrillError("expected restored collection item sentinel is absent")
             _progress("schema-migration", "verified")
             _progress("application-smoke")
             _run(
@@ -489,6 +522,7 @@ def main() -> int:
                 "wrong_key_rejected": True,
                 "restore": restored,
                 "current_alembic_revision": revision,
+                "expected_collection_item_present": sentinel_present,
                 "backend_ready": True,
                 "worker_available": True,
                 "retention": retention,

@@ -227,8 +227,9 @@ snapshot before relying on the schedule. For a snapshot already written to the c
 repository, run `scripts/infra2b_cloud_restore_drill.py` with `--existing-cloud-snapshot` and the
 full 64-character restic snapshot ID. The drill remains isolated: it restores to disposable
 PostgreSQL and object-storage containers, verifies the declared object scope/count/bytes, migrates
-to the current Alembic head, and never imports into or writes to live production. The historical
-checkpoint path remains available through the mutually exclusive `--checkpoint` plus
+to the current Alembic head, optionally verifies a controlled synthetic CollectionItem sentinel
+through `--expected-collection-item-id`, and never imports into or writes to live production. The
+historical checkpoint path remains available through the mutually exclusive `--checkpoint` plus
 `--source-snapshot` arguments.
 
 Only after that restore succeeds should the backup timer be enabled. Then unpause the two

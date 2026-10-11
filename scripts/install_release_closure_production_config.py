@@ -28,7 +28,7 @@ BACKEND_IMAGE = (
 )
 EDGE_IMAGE = (
     "ghcr.io/oshaltaev-1995/oma-verstas-edge@"
-    "sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1"
+    "sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e"
 )
 COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 COMPOSE_ERRORS = (OSError, subprocess.CalledProcessError)

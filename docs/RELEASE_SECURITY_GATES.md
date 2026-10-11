@@ -51,16 +51,19 @@ no Scout Critical/High result. This is remediation and revalidation, not suppres
 
 | Evidence | Accepted value |
 | --- | --- |
-| Source Git commit | `eaa0559aeeb57a763ae178d7205d79dc19e8389e` (frontend/edge inputs unchanged at `0308711`) |
-| GHCR OCI index | `sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1` |
-| Linux/amd64 runtime manifest | `sha256:2f586a52793f22ac7b5d1bd9538332482f06da345fb5ff3a591fd56e8b192107` |
-| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-edge:release-closure-0308711` |
-| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1` |
+| Source Git commit | `20e8bbd7ccd28402511e58cb2a7dd96d2c770887` |
+| GHCR OCI index | `sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e` |
+| Linux/amd64 runtime manifest | `sha256:12da94d3acd55fd3c3b50b4deb2de97413e3ac8cc8dfdad010a5e150309212d3` |
+| Runtime config | `sha256:30b1c61570e04b750bf90ad68595279b5b20a137302bed8b90550939e5814513` |
+| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-edge:release-closure-20e8bbd7ccd28402511e58cb2a7dd96d2c770887` |
+| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e` |
 
-The already accepted edge artifact was not rebuilt because its inputs did not change. Docker Scout
-CLI `v1.18.3` reported **0 Critical / 0 High**. The exact OCI index bytes were copied inside GHCR
-from the prior release tag to the `0308711` discovery tag. Registry reads proved that both the index
-and its linux/amd64 child digest remained unchanged.
+The edge artifact was rebuilt for `linux/amd64` after disabling Angular's deferred inline
+stylesheet activation so the production CSP no longer blocks the application stylesheet. GitHub
+Actions run `38146621337` built with `--pull --no-cache`, attached provenance and an SBOM, resolved
+the immutable GHCR digest, and scanned that exact reference with Trivy. The enforced result was
+**0 Critical / 0 High**; sanitized scan evidence is retained by the workflow for 30 days. Registry
+reads independently resolved the linux/amd64 runtime manifest and config digests above.
 
 ### Supporting dependency checks
 

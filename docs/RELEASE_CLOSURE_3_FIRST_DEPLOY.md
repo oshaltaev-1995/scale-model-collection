@@ -13,7 +13,7 @@ at the accepted immutable digests below.
 - backend/worker:
   `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;
 - edge:
-  `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1`;
+  `ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e`;
 - `SMC_COMMUNITY_NETWORK_ENABLED=false`;
 - `SMC_MESSAGING_EXCHANGE_ENABLED=false`;
 - trusted edge peer `172.29.77.2` on the private `172.29.77.0/28` application network;
@@ -99,11 +99,11 @@ sudo grep -qx 'SMC_MESSAGING_EXCHANGE_ENABLED=false' /etc/omaverstas/env/product
 sudo grep -qx "SMC_APPLICATION_COMMIT=$release" /etc/omaverstas/env/production.env
 
 sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d'
-sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1'
+sudo docker pull 'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e'
 
 sudo docker image inspect \
   'ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d' \
-  'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:17b326afdaa92c7dc7d28d8d4d61637214da6f8da05ccd064c3f968389eb60c1' \
+  'ghcr.io/oshaltaev-1995/oma-verstas-edge@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e' \
   --format 'arch={{.Architecture}} os={{.Os}} id={{.Id}} digests={{json .RepoDigests}}'
 
 sudo systemctl is-active omaverstas-host-monitor.timer

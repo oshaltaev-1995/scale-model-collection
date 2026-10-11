@@ -32,29 +32,30 @@ def _mounted(name: str, value: str) -> str:
 
 def _production_settings() -> Settings:
     return Settings(
-        environment=RuntimeEnvironment.PRODUCTION,
+        # Historical adapter remains covered in staging; production now fails closed on Postbox.
+        environment=RuntimeEnvironment.STAGING,
         process_role="worker",
         database_url=None,  # type: ignore[arg-type] - file-derived before model validation
         s3_access_key=None,
         s3_secret_key=None,
         db_host="db.example.invalid",
-        postgres_db="collector",
+        postgres_db="collector_staging",
         db_runtime_password_file=_mounted("runtime-password", "synthetic-secure-password-long"),
-        public_app_url="https://omaverstas.com",  # type: ignore[arg-type]
+        public_app_url="https://staging.example.invalid",  # type: ignore[arg-type]
         public_app_locale_path_en="/en",
         public_app_locale_path_ru="/ru",
         session_cookie_name="__Host-smc-session",
         email_provider="brevo",
         email_api_key_file=_mounted("brevo-key", "xkeysib-" + "a" * 40),
-        email_sender_address="noreply@omaverstas.com",
-        email_sending_domain="omaverstas.com",
+        email_sender_address="sender@staging.example.invalid",
+        email_sending_domain="staging.example.invalid",
         email_payload_key_file=_mounted(
             "payload-key", base64.urlsafe_b64encode(b"x" * 32).decode()
         ),
         s3_endpoint_url="https://s3.example.invalid",  # type: ignore[arg-type]
         s3_public_endpoint_url="https://s3-public.example.invalid",  # type: ignore[arg-type]
         s3_region="ru-central1",
-        s3_bucket="omaverstas-production-media-synthetic",
+        s3_bucket="omaverstas-staging-media-synthetic",
         s3_access_key_file=_mounted("s3-access", "synthetic-s3-access"),
         s3_secret_key_file=_mounted("s3-secret", "synthetic-s3-secret"),
     )
@@ -69,7 +70,7 @@ def _transport(
         assert request.url.host == "api.brevo.com"
         assert request.headers["api-key"] == "xkeysib-" + "a" * 40
         if request.method == "GET":
-            assert request.url.path == "/v3/senders/domains/omaverstas.com"
+            assert request.url.path == "/v3/senders/domains/staging.example.invalid"
             return httpx.Response(200, json={"verified": verified, "authenticated": verified})
         assert request.method == "POST"
         assert request.url.path == "/v3/smtp/email"
@@ -105,7 +106,10 @@ async def test_brevo_account_mail_is_branded_localized_multipart_and_scoped(
     assert result == "provider-message-id"
     assert len(seen) == 1
     payload = seen[0]
-    assert payload["sender"] == {"email": "noreply@omaverstas.com", "name": "OMA VERSTAS"}
+    assert payload["sender"] == {
+        "email": "sender@staging.example.invalid",
+        "name": "OMA VERSTAS",
+    }
     assert payload["to"] == [{"email": "collector@example.invalid"}]
     assert payload["headers"] == {"idempotencyKey": str(command.intent_id)}
     assert "templateId" not in payload and "replyTo" not in payload

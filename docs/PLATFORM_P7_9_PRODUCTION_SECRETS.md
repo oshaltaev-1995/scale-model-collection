@@ -12,7 +12,7 @@ Status: **CLOSED**. Phase 7 remains active. P7.8 is **IMPLEMENTATION READY / EXT
 >
 > - DB credentials;
 > - session/security secrets where applicable;
-> - Brevo key;
+> - production transactional-email provider credentials;
 > - object-storage credentials;
 > - admin recovery secrets;
 > - monitoring credentials.
@@ -41,7 +41,8 @@ The official PostgreSQL container changes from root to `postgres`. Its [secret e
 | `SMC_EMAIL_PAYLOAD_PREVIOUS_KEY_FILE` / `email_payload_previous_key` | CURRENT_OPTIONAL during controlled job-key rotation; read-only old AES key | API/worker if mounted during rotation | Operator-managed; one previous read key supported, active key writes. Never remove while old encrypted rows remain. |
 | `SMC_S3_ACCESS_KEY_FILE` / `s3_access_key` | CURRENT_REQUIRED configuration contract; production key absent until Yandex activation | API, worker | Provider-issued scoped ID, treated as credential material; restart both; overlap only if provider permits. |
 | `SMC_S3_SECRET_KEY_FILE` / `s3_secret_key` | CURRENT_REQUIRED configuration contract; production key absent until activation | API, worker | Provider-issued paired secret; restart both; validate Head/Get and signed PUT/GET before revocation. |
-| `SMC_EMAIL_API_KEY_FILE` / `brevo_api_key` | CURRENT_REQUIRED *for deployed worker with Brevo*; live key absent | worker only | Provider-issued; worker restart; controlled send before old-key revocation. API never receives it. |
+| `SMC_EMAIL_POSTBOX_ACCESS_KEY_ID_FILE` / `yandex_postbox_access_key_id` | CURRENT_REQUIRED for deployed worker; live key absent | worker only | Dedicated Postbox service-account static key; rotate as a pair. API never receives it. |
+| `SMC_EMAIL_POSTBOX_SECRET_ACCESS_KEY_FILE` / `yandex_postbox_secret_access_key` | CURRENT_REQUIRED for deployed worker; live key absent | worker only | Provider-issued secret; worker restart and controlled send before old-pair revocation. |
 | Future Brevo webhook authentication token | FUTURE_P7_REQUIRED only if authenticated bounce webhook is activated | future narrow webhook handler | Provider/operator-issued then; not generated or mounted now. |
 | TLS private key and ACME account state | FUTURE_P7_REQUIRED at P7.5 live TLS activation | edge/ACME only | Outside Git, restricted host state; never API/worker/DB. No certificate issued now. |
 | Restic backup repository password | CURRENT_REQUIRED at P7.13 activation; absent until then | backup/restore process only | Locally generated; independently escrowed; rotate with verified restic key transition. |
@@ -50,25 +51,47 @@ The official PostgreSQL container changes from root to `postgres`. Its [secret e
 | Monitoring tokens | FUTURE_P7_REQUIRED only if P7.12 selects a credentialed sink | selected observer only | No invented Grafana/Prometheus token. |
 | Admin recovery credential | NOT_A_SECRET / none added by P7.15 | host-only recovery CLI | P7.15 uses named OS/SSH operator access plus the existing runtime DB secret; production strong access/MFA activation remains required. |
 | Public URL, DB host/name, S3 endpoint/region/bucket, sender address/domain | NOT_A_SECRET | relevant process | Nonsecret configuration, though still environment-specific; no credential in these fields. |
-| Direct deployed `SMC_DATABASE_URL`, `SMC_CSRF_SIGNING_SECRET`, `SMC_EMAIL_PAYLOAD_KEY`, `SMC_S3_ACCESS_KEY`, `SMC_S3_SECRET_KEY`, `SMC_EMAIL_API_KEY` | REMOVE/REPLACE for staging/production | none | Rejected by deployed validation; local/test direct fixtures remain deliberately allowed. |
+| Direct deployed `SMC_DATABASE_URL`, `SMC_CSRF_SIGNING_SECRET`, `SMC_EMAIL_PAYLOAD_KEY`, `SMC_S3_ACCESS_KEY`, `SMC_S3_SECRET_KEY`, `SMC_EMAIL_POSTBOX_ACCESS_KEY_ID`, `SMC_EMAIL_POSTBOX_SECRET_ACCESS_KEY` | REMOVE/REPLACE for staging/production | none | Rejected by deployed validation; local/test direct fixtures remain deliberately allowed. |
 
 The real production provider-issued values do **not** exist in this repository. The S3 access ID is less sensitive than its secret but follows the same operational path. Job payloads contain no provider key. `SMC_EMAIL_PAYLOAD_PREVIOUS_KEY_FILE` is an opt-in rotation mount, not a default Compose mount. There is no session-signing key, password pepper, reset/verification pepper, or standalone CSRF key beyond the anonymous HMAC above. Password hashes and token digests are database data, not secret files.
 
 ## Resolution, validation and redaction
 
-`Settings` is the shared API/worker gate. In staging/production, explicit secret files are mandatory for runtime DB, job key and S3 pair; API additionally needs the CSRF file, worker with Brevo additionally needs its API-key file. A direct value or simultaneous direct + `_FILE` setting fails. Alembic uses **only** the migration file and constructs a role-specific URL from nonsecret `SMC_DB_HOST`/`SMC_POSTGRES_DB`; API/worker cannot receive the migration password through the service-specific Compose contract. `python -m scale_model_collection.config validate` performs offline policy validation without a provider call and emits only allowlisted, nonsecret metadata. Unknown environment still fails closed.
+`Settings` is the shared API/worker gate. In staging/production, explicit secret files are mandatory
+for runtime DB, job key and S3 pair; API additionally needs the CSRF file, while the Postbox worker
+needs both static-key files. A direct value or simultaneous direct + `_FILE` setting fails. Alembic
+uses **only** the migration file and constructs a role-specific URL from nonsecret
+`SMC_DB_HOST`/`SMC_POSTGRES_DB`; API/worker cannot receive the migration password through the
+service-specific Compose contract. `python -m scale_model_collection.config validate` performs
+offline policy validation without a provider call and emits only allowlisted, nonsecret metadata.
+Unknown environment still fails closed.
 
 The shared reader requires an absolute, regular, owner-readable file with no group/world bits, at most 4096 bytes, UTF-8, one nonempty line. It refuses a final symlink, blank/placeholder values, internal newline/NUL and surrounding whitespace. Exactly one terminal LF or CRLF is removed; other whitespace is not silently changed. Errors identify the setting, never its value or filesystem path. Crypto-key format/length is checked. `SecretStr`, Pydantic hidden inputs, and allowlisted summaries prevent routine repr/startup disclosure. Production files are not build arguments, image inputs, normal environment values or command arguments. Local/test direct defaults remain isolated and are rejected in deployed mode.
 
-The [Compose contract](../compose.secrets.contract.yaml) is intentionally not a complete public deployment. Compose reads host-only `SMC_HOST_*_FILE` path variables pointing to `/etc/omaverstas/secrets/...`; container `SMC_*_FILE` values point instead to `/run/secrets/...`. Never feed a container path to a host-side Compose `file:` source. API mounts runtime/CSRF/job/S3; worker mounts runtime/job/S3/Brevo; migration mounts migration only; PostgreSQL mounts admin/runtime/migration; edge mounts none of these. P7.13's backup unit alone mounts migration, source-read, independent destination and restic-password files; its PostgreSQL commands use a temporary mode-0600 passfile. Future TLS state belongs solely to the edge. The P7.6 `db-client` verify profile has both DB role files only for the isolated test harness and is **not** a deployed application service. The `p7_6_db_exec.py` URL-to-environment compatibility wrapper is now limited to `SMC_ENVIRONMENT=test` and `smc_p76_*_test` databases; deployed migration and API never use it.
+The [Compose contract](../compose.secrets.contract.yaml) is intentionally not a complete public
+deployment. Compose reads host-only `SMC_HOST_*_FILE` path variables pointing to
+`/etc/omaverstas/secrets/...`; container `SMC_*_FILE` values point instead to `/run/secrets/...`.
+Never feed a container path to a host-side Compose `file:` source. API mounts runtime/CSRF/job/S3;
+worker mounts runtime/job/S3/Postbox; migration mounts migration only; PostgreSQL mounts
+admin/runtime/migration; edge mounts none of these. P7.13's backup unit alone mounts migration,
+source-read, independent destination and restic-password files; its PostgreSQL commands use a
+temporary mode-0600 passfile. TLS state belongs solely to the edge. The P7.6 `db-client` verify
+profile has both DB role files only for the isolated test harness and is **not** a deployed
+application service. The `p7_6_db_exec.py` URL-to-environment compatibility wrapper is limited to
+`SMC_ENVIRONMENT=test` and `smc_p76_*_test` databases; deployed migration and API never use it.
 
 ## Host initialization and activation — NOT executed
 
 1. Prepare a trusted Linux host and create `/etc/omaverstas/secrets/` as root/operator with mode 0700; do not use a repository or home checkout as the authority.
 2. Use `python3 scripts/p7_9_secret_file.py generate NAME` for locally owned DB passwords, CSRF and active 32-byte AES job key. It writes mode 0600 atomically, never prints a value, and refuses overwrite. The script's root defaults to `/etc/omaverstas/secrets`; `--root` exists for isolated fixtures.
-3. After authorized provider activation, supply Yandex and Brevo keys via `install NAME --root ...` on stdin, not argv. Never generate imaginary provider keys. Do not place values in Compose, `.env`, shell history, images or CI.
+3. After authorized provider activation, supply Yandex storage and Postbox keys through the
+   dedicated hidden-prompt installer or `install NAME --root ...` on stdin, never argv. Never
+   generate imaginary provider keys. Do not place values in Compose, `.env`, shell history, images
+   or CI.
 4. Set nonsecret host-side `SMC_HOST_*_FILE` Compose path variables to protected `/etc/omaverstas/secrets/...` files; container `SMC_*_FILE` values resolve to `/run/secrets/...`. File paths are absolute. Supply separate runtime/migration/admin files.
-5. Check owner/mode and service mount sets; run offline configuration validation and then controlled DB/S3/mail smoke as each real provider becomes available. Do not run a worker with a fake Brevo key. Domain/DNS and P7.8 live activation still require owner authorization.
+5. Check owner/mode and service mount sets; run offline configuration validation and then
+   controlled DB/S3/mail smoke as each real provider becomes available. Do not run a worker with a
+   fake Postbox key. Domain/DNS and P7.8 live activation still require owner authorization.
 
 ## Rotation and compromise
 
@@ -76,7 +99,10 @@ All loaded settings are process-cached. Ordinary rotation means protected new te
 
 - **Runtime DB:** maintenance window. Change `smc_runtime` password using a privileged operator path, atomically replace file, restart API/worker, verify new connections, then verify old password is unusable. PostgreSQL allows only one password per role, so a brief coordinated interruption is possible. Migration password rotates independently; restart/reinvoke migration tools only. Admin password is operator-only, changed and verified separately. P7.6 role grants remain unchanged.
 - **S3:** if Yandex supports overlapping scoped keys at activation, create a second key, replace both files together in maintenance, restart API/worker, test exact-key Head/Get and presigned PUT/GET, then revoke old key. If no overlap, plan a bounded upload/media interruption. An emergency revoke can temporarily break media; do not leave a compromised key active for availability.
-- **Brevo:** if the provider supports a second API key, stage it in the worker-only file, restart worker, send one controlled test message after live P7.8 activation, revoke old key. Durable queued jobs stay in PostgreSQL; never regenerate them merely because the provider key changes. No live send was performed here.
+- **Postbox:** create a replacement static key pair for the dedicated service account, atomically
+  replace both worker-only files in maintenance, restart and pass readiness plus one controlled
+  send, then revoke the old pair. Durable queued jobs remain in PostgreSQL; never regenerate them
+  merely because provider credentials change.
 - **CSRF:** replacing the API key and restarting invalidates already-issued anonymous CSRF tokens (up to one hour); existing opaque sessions and their DB-backed tokens remain valid.
 - **Encrypted jobs:** one active AES key encrypts; an optional previous key decrypts old payloads. Stop API/worker; mount old active key as the previous read key, install new active key, restart both, then verify old pending jobs decrypt and new jobs use the active key. The current `BackgroundJob` wire format has no key ID, so decryption tries active then one previous key. Old encrypted rows may persist after completion; **do not discard the previous key or perform a second rotation until all rows encrypted under it have been safely re-encrypted or purged under an approved data-retention procedure**. Wrong key fails authentication, never yields plaintext. P7.10 job reliability does not remove this crypto-retention constraint. A suspected key compromise requires incident handling and possible payload/token invalidation, not a blind replacement.
 - **Emergency:** revoke compromised provider credential if possible; install replacement; restart its consumers; validate; inspect logs/jobs and any abuse; handle anonymous CSRF or encrypted job consequences as above. A host/Docker-admin compromise requires broader host and credential recovery, not just one file replacement.

@@ -24,6 +24,8 @@ NAMES = {
     "s3_access_key",
     "s3_secret_key",
     "brevo_api_key",
+    "yandex_postbox_access_key_id",
+    "yandex_postbox_secret_access_key",
     "erasure_journal_s3_access_key",
     "erasure_journal_s3_secret_key",
     "erasure_journal_integrity_key",

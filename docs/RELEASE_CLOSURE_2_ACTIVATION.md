@@ -1,6 +1,6 @@
 # RELEASE-CLOSURE-2 External Activation
 
-Status: **IN PROGRESS — DNS VERIFIED; TLS CREDENTIAL/ISSUANCE PENDING OPERATOR ACTION**.
+Status: **IN PROGRESS — DNS AND TLS VERIFIED; POSTBOX/OBSERVABILITY ACTIVATION PENDING**.
 
 This package prepares the external production dependencies immediately before the first OMA
 VERSTAS deployment. It does not start PostgreSQL, backend, worker or edge; run Alembic against a
@@ -80,9 +80,22 @@ Enter the token only at the hidden prompt. The operational email is used for ACM
 expiry notices and is not an application sender. After the command succeeds, retain the complete
 non-secret output for closure evidence. Do not start Compose or edge.
 
-## 4. Remaining package work
+The operator completed this procedure on 2026-10-11. Let's Encrypt issued one certificate for
+`omaverstas.com` and `www.omaverstas.com`, valid until 2027-01-09. The deployment files have the
+canonical root ownership/modes, `certbot.timer` is enabled and active, and the staging renewal
+drill passed. No edge or application service was started.
 
-After TLS passes, RELEASE-CLOSURE-2 still owns real Brevo domain/key/email evidence, external uptime
+## 4. Transactional email amendment
+
+On 2026-10-11 the owner explicitly replaced the never-activated Brevo target with Yandex Cloud
+Postbox and authorized the necessary backend/worker rebuild plus repeat exact-image security gate.
+Brevo credentials and DNS records must not be created. The bounded SES-compatible implementation,
+worker-only static-key contract, DNS worksheet, live-smoke contract and image consequence are in
+[`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`](RELEASE_CLOSURE_2_YANDEX_POSTBOX.md).
+
+## 5. Remaining package work
+
+After TLS passes, RELEASE-CLOSURE-2 still owns real Postbox domain/key/email evidence, external uptime
 and alert transport, lightweight host checks, production-backup timer preparation, read-only GHCR
 pull proof, final host configuration validation and the RELEASE-CLOSURE-3 first-deploy runbook.
 Until those gates pass, P7.8 and P7.12 remain open and the live P7.13 schedule remains pending.

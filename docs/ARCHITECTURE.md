@@ -436,11 +436,15 @@ another broker only if measurement proves PostgreSQL insufficient. See
 
 ## 14. Email, Admin, and Audit
 
-The worker sends transactional email through an application-owned adapter. P7.8A selects Brevo as
-the future target and implements the offline account/Notification payload contract. The intended
-sender/domain remain unverified and no live provider is active. Application job/idempotency state
-is authoritative, not provider idempotency TTL. A later bounce webhook, if activated, must be
-authenticated and replay-safe. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+The worker sends transactional email through an application-owned adapter. P7.8A implemented the
+offline account/Notification payload contract against Brevo; the 2026-10-11 RELEASE-CLOSURE-2
+amendment replaced that unactivated target with Yandex Cloud Postbox. Production uses its
+SES-compatible HTTPS API with worker-only, sender-only static credentials; generic SMTP remains
+local/test-only. Easy DKIM identity creation and verification are separate bounded operator
+operations because the runtime role intentionally cannot manage identities. Application
+job/idempotency state is authoritative, not provider acceptance. See
+`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
+`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
 
 MVP has narrow admin operations for account disable, session revocation, failed/dead job inspection and eligible retry, and documented recovery/support. Admin MFA is mandatory before external beta. Important actions are audited. A broad admin dashboard and routine direct production-database editing are excluded.
 
@@ -876,10 +880,10 @@ suppression; transient adapter errors use existing retry/backoff. Sent/suppresse
 idempotent, while the established provider-send/process-crash ambiguity remains a P7.10 reliability
 review boundary.
 
-SMTP/File adapters support local delivery; P7.8A adds the same EN/RU content through the Brevo
-adapter offline. Live sending domain, SPF/DKIM/DMARC and bounce handling remain P7.8 activation
-work. Angular extends the existing
-preferences page with one accessible default-off channel switch and exposes no job/delivery state.
+SMTP/File adapters support local delivery; production sends the same EN/RU content through the
+Yandex Cloud Postbox adapter. Live sending domain, SPF/DKIM/DMARC and error handling remain P7.8
+activation work. Angular extends the existing preferences page with one accessible default-off
+channel switch and exposes no job/delivery state.
 See `PLATFORM_P6_10_NOTIFICATIONS_WORKER_INTEGRATION.md`.
 
 ## 18.25 Discussions, notifications and moderation closure boundary (Platform P6.11)
@@ -995,19 +999,21 @@ compatibility. See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 ## 18.33 Transactional email preparation (Platform P7.8A)
 
 The provider-neutral `EmailService` now renders account verification, password reset and P6.10
-Notification copies once for both local SMTP and Brevo. The Brevo adapter sends inline EN/RU
-text/HTML, checks non-local sender-domain verification/authentication before posting, and maps
+Notification copies once for both local SMTP and Postbox. The Postbox adapter sends inline EN/RU
+text/HTML, checks non-local sender-domain identity and DKIM state before posting, and maps
 provider failures into existing durable worker outcomes. Production intends OMA VERSTAS
 `<noreply@omaverstas.com>`; `mail.omaverstas.com` remains a candidate technical return-path
-namespace. No domain, DNS, account, key, external send or webhook is active. P7.8 remains open
-pending those live requirements; see `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+namespace. The web domain and TLS are active, but no Postbox address, key, email DNS or external
+send is active. P7.8 remains open pending those live requirements; see
+`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
+`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
 
 ## 18.34 Production secret delivery (Platform P7.9)
 
 The approved initial single-host Compose architecture uses owner-restricted host files and
 service-specific read-only `/run/secrets/` mounts. API and worker share runtime DB, job-payload and
 scoped S3 credentials; only API receives the anonymous-CSRF key, only worker receives the future
-Brevo key, and only the migration runner receives the migration DB password. PostgreSQL's
+Postbox static keys, and only the migration runner receives the migration DB password. PostgreSQL's
 root-stage entrypoint transfers its owner-only files into container-only postgres-owned tmpfs
 before privilege drop. Deployed settings build role-specific URLs from files and reject direct
 secret values; local/test fixtures remain isolated. One optional previous AES job-payload key can
@@ -1278,7 +1284,7 @@ quarantine aggregate, onboarding flow, or production activation is introduced.
 The architecture decisions in this document are approved. Only these remain open:
 
 - production provisioning and provider confirmation, domain registration/control, live DNS,
-  production edge activation/certificate operations, live object-storage activation, Brevo email
+  production edge activation/certificate operations, live object-storage activation, Postbox email
   activation/authentication/bounce handling, and independent backup-repository activation;
 - final public/commercial legal/privacy policy. The extension's approved erasure and moderation
   retention lifecycle is product policy, not a substitute for that review.

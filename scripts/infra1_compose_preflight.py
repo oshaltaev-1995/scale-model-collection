@@ -42,7 +42,8 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "migration_password",
         "csrf_signing_secret",
         "email_payload_key",
-        "brevo_api_key",
+        "yandex_postbox_access_key_id",
+        "yandex_postbox_secret_access_key",
         "s3_access_key",
         "s3_secret_key",
         "erasure_journal_s3_access_key",
@@ -63,7 +64,12 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_HOST_DB_ADMIN_PASSWORD_FILE": str(secrets_directory / "postgres_admin_password"),
         "SMC_HOST_DB_MIGRATION_PASSWORD_FILE": str(secrets_directory / "migration_password"),
         "SMC_HOST_DB_RUNTIME_PASSWORD_FILE": str(secrets_directory / "runtime_password"),
-        "SMC_HOST_EMAIL_API_KEY_FILE": str(secrets_directory / "brevo_api_key"),
+        "SMC_HOST_EMAIL_POSTBOX_ACCESS_KEY_ID_FILE": str(
+            secrets_directory / "yandex_postbox_access_key_id"
+        ),
+        "SMC_HOST_EMAIL_POSTBOX_SECRET_ACCESS_KEY_FILE": str(
+            secrets_directory / "yandex_postbox_secret_access_key"
+        ),
         "SMC_HOST_EMAIL_PAYLOAD_KEY_FILE": str(secrets_directory / "email_payload_key"),
         "SMC_HOST_S3_ACCESS_KEY_FILE": str(secrets_directory / "s3_access_key"),
         "SMC_HOST_S3_SECRET_KEY_FILE": str(secrets_directory / "s3_secret_key"),

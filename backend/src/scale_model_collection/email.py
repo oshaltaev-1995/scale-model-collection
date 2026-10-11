@@ -9,10 +9,22 @@ from dataclasses import dataclass
 from email.message import EmailMessage
 from email.utils import formataddr
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, cast
 from uuid import UUID
 
+import boto3  # type: ignore[import-untyped]
 import httpx
+from botocore.config import Config as BotoConfig  # type: ignore[import-untyped]
+from botocore.exceptions import (  # type: ignore[import-untyped]
+    BotoCoreError,
+    ClientError,
+    ConnectTimeoutError,
+    EndpointConnectionError,
+    NoCredentialsError,
+    ParamValidationError,
+    PartialCredentialsError,
+    ReadTimeoutError,
+)
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
 
@@ -57,6 +69,10 @@ class EmailService(Protocol):
     async def send_password_reset_email(self, command: EmailCommand) -> str: ...
 
     async def send_notification_email(self, command: NotificationEmailCommand) -> str: ...
+
+
+class PostboxClient(Protocol):
+    def send_email(self, **kwargs: object) -> dict[str, object]: ...
 
 
 @dataclass(frozen=True)
@@ -412,6 +428,125 @@ class BrevoEmailService:
         return await self._send(render_notification_email(command), command)
 
 
+class YandexPostboxEmailService:
+    """Production Postbox adapter using the SES-compatible signed HTTPS API."""
+
+    _transient_codes = {
+        "LimitExceededException",
+        "SendingPausedException",
+        "TooManyRequestsException",
+    }
+
+    def __init__(self, settings: Settings, *, client: PostboxClient | None = None) -> None:
+        self.settings = settings
+        if client is not None:
+            self.client = client
+            return
+        if (
+            settings.email_postbox_access_key_id is None
+            or settings.email_postbox_secret_access_key is None
+        ):
+            raise ValueError("Yandex Cloud Postbox static credentials are required")
+        self.client = cast(
+            PostboxClient,
+            boto3.client(
+                "sesv2",
+                region_name=settings.email_postbox_region,
+                endpoint_url=str(settings.email_postbox_endpoint_url).rstrip("/"),
+                aws_access_key_id=settings.email_postbox_access_key_id.get_secret_value(),
+                aws_secret_access_key=settings.email_postbox_secret_access_key.get_secret_value(),
+                config=BotoConfig(
+                    connect_timeout=5,
+                    read_timeout=15,
+                    retries={"max_attempts": 0},
+                    user_agent_extra="oma-verstas-transactional-email/1",
+                ),
+            ),
+        )
+
+    @staticmethod
+    def _client_error_metadata(error: ClientError) -> tuple[str, int]:
+        response = error.response
+        error_data = response.get("Error", {})
+        response_metadata = response.get("ResponseMetadata", {})
+        code = error_data.get("Code", "") if isinstance(error_data, dict) else ""
+        status = (
+            response_metadata.get("HTTPStatusCode", 0) if isinstance(response_metadata, dict) else 0
+        )
+        return str(code), int(status) if isinstance(status, int) else 0
+
+    @classmethod
+    def _raise_client_error(cls, error: ClientError) -> None:
+        code, status = cls._client_error_metadata(error)
+        if code in cls._transient_codes or status == 429 or status >= 500:
+            raise TransientEmailError("provider temporarily unavailable") from error
+        raise PermanentEmailError("provider rejected the email operation") from error
+
+    async def check_readiness(self) -> None:
+        """Validate the sender-only runtime contract without broadening its IAM role.
+
+        The production service account intentionally has only ``postbox.sender``. Identity
+        inspection belongs to the one-time provisioning command, whose temporary editor role is
+        removed before activation. The authoritative runtime provider check is therefore the
+        controlled live send, not an unavailable read API hidden behind a misleading health probe.
+        """
+
+        if self.settings.email_sending_domain != "omaverstas.com":
+            raise PermanentEmailError("sender domain is not configured")
+
+    async def _send(
+        self, rendered: RenderedEmail, command: EmailCommand | NotificationEmailCommand
+    ) -> str:
+        sender = self.settings.email_sender_address
+        if sender is None:
+            raise PermanentEmailError("email provider sender is not configured")
+        try:
+            response = await asyncio.to_thread(
+                self.client.send_email,
+                FromEmailAddress=formataddr((self.settings.email_sender_name, sender)),
+                Destination={"ToAddresses": [command.recipient]},
+                Content={
+                    "Simple": {
+                        "Subject": {"Data": rendered.subject, "Charset": "UTF-8"},
+                        "Body": {
+                            "Text": {"Data": rendered.text, "Charset": "UTF-8"},
+                            "Html": {"Data": rendered.html, "Charset": "UTF-8"},
+                        },
+                        "Headers": [
+                            {
+                                "Name": "X-OMA-VERSTAS-Intent-ID",
+                                "Value": str(command.intent_id),
+                            }
+                        ],
+                    }
+                },
+            )
+        except ClientError as exc:
+            self._raise_client_error(exc)
+            raise AssertionError("unreachable") from exc
+        except (NoCredentialsError, PartialCredentialsError, ParamValidationError) as exc:
+            raise PermanentEmailError("email provider request is invalid") from exc
+        except (EndpointConnectionError, ConnectTimeoutError) as exc:
+            raise TransientEmailError("provider connection failed") from exc
+        except ReadTimeoutError as exc:
+            raise AmbiguousEmailError("provider outcome is unknown") from exc
+        except BotoCoreError as exc:
+            raise AmbiguousEmailError("provider outcome is unknown") from exc
+        message_id = response.get("MessageId")
+        if not isinstance(message_id, str) or not message_id:
+            raise AmbiguousEmailError("provider acceptance response missing message ID")
+        return message_id
+
+    async def send_verification_email(self, command: EmailCommand) -> str:
+        return await self._send(render_account_email("verification", command), command)
+
+    async def send_password_reset_email(self, command: EmailCommand) -> str:
+        return await self._send(render_account_email("password_reset", command), command)
+
+    async def send_notification_email(self, command: NotificationEmailCommand) -> str:
+        return await self._send(render_notification_email(command), command)
+
+
 def build_email_service(settings: Settings) -> EmailService:
     if settings.email_provider == "file":
         return FileEmailService(settings.email_file_directory)
@@ -419,4 +554,6 @@ def build_email_service(settings: Settings) -> EmailService:
         return SMTPEmailService(settings)
     if settings.email_provider == "brevo":
         return BrevoEmailService(settings)
+    if settings.email_provider == "yandex_postbox":
+        return YandexPostboxEmailService(settings)
     raise ValueError("unsupported email provider")

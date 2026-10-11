@@ -338,15 +338,17 @@ bulk disclosure path and remains owner-authorised and private.
 
 ## 12. Transactional Email
 
-P7.8A selects Brevo as the future target, without activating a live sender or domain. Email is
-sent by the worker through an application-owned adapter. Deployed workers require a configured
-sender/key and check Brevo's verified/authenticated sender-domain state before each send; the
-provider key stays worker-only. Application job/idempotency state is authoritative; provider
-idempotency TTL alone is insufficient. Inline EN/RU HTML escapes user-controlled context; Brevo
-errors do not expose response bodies or credentials. Do not place secrets or unnecessary private
-data in provider metadata. A future bounce webhook must use dedicated bearer authentication,
-bounded payloads and replay-safe processing; none is public yet. P7.8 is not live-closed. See
-`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+P7.8A originally implemented Brevo as an unactivated target. The explicit 2026-10-11 production
+decision replaces it with Yandex Cloud Postbox behind the same application-owned adapter. Only the
+worker receives the Postbox static-key pair, whose final IAM role is only `postbox.sender`.
+Identity creation/verification uses a bounded temporary editor grant that is removed before live
+sending; runtime does not retain identity-management/read privileges. Production rejects Brevo,
+generic SMTP/file, alternate endpoint/region, placeholder credentials and a non-canonical sender.
+Application job/idempotency state remains authoritative.
+Inline EN/RU HTML escapes user-controlled context; errors expose neither provider bodies nor
+credentials. P7.8 remains open until live DNS, readiness and controlled delivery pass. See
+`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
+`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
 
 Local development uses a loopback-only Mailpit SMTP catcher through a local-only adapter. Staging and production configuration rejects Mailpit/local SMTP and the file adapter. Raw verification/reset tokens remain confined to encrypted queued payloads and the intended local inbox message; they are not logged.
 
@@ -355,9 +357,10 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
 - Public liveness/readiness responses are fixed minimal JSON with `Cache-Control: no-store`; they
   disclose no database/schema revision, provider, endpoint, worker identity/count, exception,
   secret path, or build metadata. They accept no caller-supplied diagnostic target.
-- Readiness uses only the runtime database credential and is read-only. Brevo stays worker-only;
-  optional storage/email diagnostics run in the appropriately credentialed operator context and
-  never send mail, enumerate objects, or expose provider output. See
+- Readiness uses only the runtime database credential and is read-only. Postbox stays worker-only;
+  strict runtime diagnostics report its local sender-only configuration without pretending to read
+  the identity. A separate privileged operator command verifies Easy DKIM before its temporary
+  editor grant is removed, and a controlled live send proves the final sender-only path. See
   `PLATFORM_P7_11_HEALTH_READINESS.md`.
 - Structured application logs serialize only allowlisted fields. They use route templates rather
   than raw token-bearing paths, reduce worker identity to a random suffix, JSON-escape controls,
@@ -370,7 +373,7 @@ Local development uses a loopback-only Mailpit SMTP catcher through a local-only
   mounts and `SMC_*_FILE`; direct values are rejected in staging/production. Neither source control,
   image/build arguments, ordinary container environment nor frontend bundles carry their values.
 - Runtime, migration and PostgreSQL-admin passwords are distinct. API/worker receive only the
-  runtime DB credential; Brevo is worker-only; TLS is edge-only when activated. See
+  runtime DB credential; Postbox credentials are worker-only; TLS is edge-only. See
   `PLATFORM_P7_9_PRODUCTION_SECRETS.md` for the actual inventory and rotation/compromise contract.
 - Logs are structured and correlated but never contain passwords, session/CSRF/reset/verification tokens, signed URLs, object credentials, full sensitive payloads, or unnecessary notes/financial data.
 - Wishlist maximum price and conversion acquisition data are private; conversion audits store identifiers/action only, never desired/actual prices, notes, seller, or source.

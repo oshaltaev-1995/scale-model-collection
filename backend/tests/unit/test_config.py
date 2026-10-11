@@ -15,6 +15,8 @@ from scale_model_collection.config import (
 )
 
 DEPLOYED_PAYLOAD_KEY = base64.urlsafe_b64encode(b"p" * 32).decode()
+POSTBOX_ACCESS_KEY_ID = "YC" + "A" * 23
+POSTBOX_SECRET_ACCESS_KEY = "YC" + "S" * 38
 DEPLOYED_SETTINGS: dict[str, object] = {
     "database_url": SecretStr(
         "postgresql+psycopg://collector:synthetic-long-enough-password@db.internal.invalid/collector"
@@ -25,7 +27,7 @@ DEPLOYED_SETTINGS: dict[str, object] = {
     "session_cookie_name": "__Host-smc-session",
     "privacy_quarantine_marker": "/run/omaverstas-privacy-quarantine/active",
     "csrf_signing_secret": SecretStr("synthetic-only-csrf-material-32-characters"),
-    "email_provider": "brevo",
+    "email_provider": "yandex_postbox",
     "email_payload_key": SecretStr(DEPLOYED_PAYLOAD_KEY),
     "s3_endpoint_url": "https://s3.internal.example.invalid",
     "s3_public_endpoint_url": "https://s3.example.invalid",
@@ -45,7 +47,8 @@ def deployed_settings(
     values = {**DEPLOYED_SETTINGS, "environment": environment, "process_role": process_role}
     if process_role == "worker":
         values.update(
-            email_api_key=SecretStr("xkeysib-" + "a" * 40),
+            email_postbox_access_key_id=SecretStr(POSTBOX_ACCESS_KEY_ID),
+            email_postbox_secret_access_key=SecretStr(POSTBOX_SECRET_ACCESS_KEY),
             email_sender_address=(
                 "sender@staging.example.invalid"
                 if environment is RuntimeEnvironment.STAGING
@@ -86,6 +89,11 @@ def deployed_settings(
             ("s3_access_key", "s3_access_key_file"),
             ("s3_secret_key", "s3_secret_key_file"),
             ("email_api_key", "email_api_key_file"),
+            ("email_postbox_access_key_id", "email_postbox_access_key_id_file"),
+            (
+                "email_postbox_secret_access_key",
+                "email_postbox_secret_access_key_file",
+            ),
         ):
             direct = values.pop(name, None)
             if direct is not None and (process_role == "api" or name != "csrf_signing_secret"):
@@ -303,6 +311,11 @@ def test_deployed_environments_reject_local_email_adapters(provider: str) -> Non
         deployed_settings(email_provider=provider)
 
 
+def test_production_rejects_retired_brevo_transport() -> None:
+    with pytest.raises(ValidationError, match="must be yandex_postbox"):
+        deployed_settings(email_provider="brevo")
+
+
 def test_deployed_environments_reject_mailpit_even_when_adapter_does_not_use_smtp() -> None:
     with pytest.raises(ValidationError, match="SMTP host configuration"):
         deployed_settings(email_smtp_host="mailpit")
@@ -386,15 +399,21 @@ def test_worker_uses_the_same_deployed_environment_validation() -> None:
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [
-        ({"email_api_key": None}, "EMAIL_API_KEY_FILE is required"),
-        ({"email_api_key": SecretStr("placeholder-provider-key")}, "placeholder"),
-        ({"email_sender_address": None}, "API key and sender"),
+        (
+            {"email_postbox_access_key_id": None},
+            "EMAIL_POSTBOX_ACCESS_KEY_ID_FILE is required",
+        ),
+        (
+            {"email_postbox_secret_access_key": SecretStr("YC" + "x" * 37)},
+            "valid static-key pair",
+        ),
+        ({"email_sender_address": None}, "static credentials and sender"),
         ({"email_sender_address": "noreply@other.example"}, "sending domain"),
         ({"email_sending_domain": None}, "sending domain"),
         ({"email_sender_name": "Development Sender"}, "approved identity"),
     ],
 )
-def test_production_worker_rejects_unsafe_brevo_configuration(
+def test_production_worker_rejects_unsafe_postbox_configuration(
     overrides: dict[str, object], message: str
 ) -> None:
     with pytest.raises(ValidationError, match=message):
@@ -475,7 +494,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
 
     assert summary == {
         "debug": False,
-        "email_provider": "brevo",
+        "email_provider": "yandex_postbox",
         "environment": "production",
         "log_json": True,
         "messaging_exchange_enabled": False,
@@ -487,4 +506,4 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
     }
     encoded = str(summary)
     assert "synthetic-long-enough-password" not in encoded
-    assert "xkeysib-" not in encoded
+    assert "synthetic-postbox" not in encoded

@@ -93,23 +93,26 @@ docker compose exec worker uv run python -m scale_model_collection.health_ops --
 
 Worker checks return `available` or `unavailable`; exit 0 means available and exit 1 means not.
 `health_ops` reports `database`, `worker`, `storage`, and `email` using only `ready`, `available`,
-`unavailable`, `incompatible_schema`, `not_configured`, `unverified`, and `not_checked`. Exit 0 means the requested
+`configured`, `unavailable`, `incompatible_schema`, `not_configured`, `unverified`, and `not_checked`. Exit 0 means the requested
 policy passed, exit 1 means database/schema diagnostic failure, and exit 2 means a required worker
 or strict dependency did not pass. Output contains no identifiers, URLs, provider responses, user
 data, or secrets.
 
 Default diagnostics do not fan out: storage and email are `not_checked`. `--strict` performs a
-bounded S3 `HeadBucket` (no listing, object key, write, grant, or delete) and, only for the Brevo
-adapter in its worker context, the existing read-only sender-domain verification request. It sends
-no mail. A local adapter or absent production configuration reports `not_configured`; an
-inaccessible bucket reports `unavailable`; an unverified sender reports `unverified`. None can
-become fake success. Brevo/Yandex remain unactivated;
+bounded S3 `HeadBucket` (no listing, object key, write, grant, or delete). The Postbox runtime
+account deliberately retains only `postbox.sender`, so it cannot use the identity read API without
+broadening production IAM. Strict diagnostics therefore report `configured` after validating the
+local fixed endpoint/region/sender and mounted credential contract; they do not claim provider
+availability or DKIM state and send no mail. Identity/DKIM is verified separately during activation
+with a temporary editor grant, followed by a controlled live send after that grant is removed. A
+local adapter or absent production configuration reports `not_configured`; an inaccessible bucket
+reports `unavailable`. None can become fake provider success. Postbox/Yandex storage activation remains externally gated;
 P7.8 remains **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**.
 
 ## Least-secret and privacy boundaries
 
-The public API never probes Brevo and therefore does not receive the worker-only Brevo key. Runtime
-and migration database credentials remain separate; probes use only the runtime role. Storage uses
+The public API never probes Postbox and therefore does not receive the worker-only static keys.
+Runtime and migration database credentials remain separate; probes use only the runtime role. Storage uses
 the existing scoped S3 adapter. No health mode bypasses P7.3 validation or P7.9 file-backed secret
 loading. Failures log only a generic component failure and public responses contain no exception.
 No request accepts a URL, credential, object key, user/job/worker ID, or arbitrary target.
@@ -159,7 +162,7 @@ and removes its volumes. Sanitised evidence is written to ignored
 
 P7.12 may observe endpoint success/latency, stale/no accepting worker, queue age, expired leases,
 dead jobs, storage-operation failures, and email/provider failures. It must not turn these public
-probes into a topology dump. Domain/DNS, Yandex credentials/bucket, Brevo credentials/sender/DNS,
+probes into a topology dump. Domain/DNS, Yandex credentials/bucket, Postbox credentials/sender/DNS,
 and real deployment checks remain later owner-authorised activation work. No dashboard, exporter,
 alert transport, logging deployment, repair action, migration, or P7.12 implementation was added.
 P7.14 now consumes API readiness and exact worker availability as deployment success gates; it does

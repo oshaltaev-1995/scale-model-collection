@@ -7,7 +7,11 @@ import sys
 
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database, SchemaNotReadyError
-from scale_model_collection.email import BrevoEmailService, build_email_service
+from scale_model_collection.email import (
+    BrevoEmailService,
+    YandexPostboxEmailService,
+    build_email_service,
+)
 from scale_model_collection.schema import supported_schema_revision
 from scale_model_collection.storage import build_object_storage
 from scale_model_collection.worker_ops import worker_availability
@@ -57,12 +61,18 @@ async def collect_health(*, strict: bool) -> tuple[dict[str, str], int]:
                     statuses["email"] = "ready"
                 except Exception:
                     statuses["email"] = "unverified"
+            elif isinstance(email, YandexPostboxEmailService):
+                try:
+                    await email.check_readiness()
+                    statuses["email"] = "configured"
+                except Exception:
+                    statuses["email"] = "unverified"
             else:
                 statuses["email"] = "not_configured"
         required = {statuses["database"], statuses["worker"]}
         if strict:
             required.update({statuses["storage"], statuses["email"]})
-        return statuses, 0 if required <= {"ready", "available"} else 2
+        return statuses, 0 if required <= {"ready", "available", "configured"} else 2
     finally:
         await database.dispose()
 

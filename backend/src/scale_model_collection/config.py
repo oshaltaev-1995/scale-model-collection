@@ -121,9 +121,15 @@ class Settings(BaseSettings):
 
     # Auth-email queue and provider-neutral adapter.
     process_role: Literal["api", "worker"] = "api"
-    email_provider: Literal["file", "smtp", "brevo"] = "file"
+    email_provider: Literal["file", "smtp", "brevo", "yandex_postbox"] = "file"
     email_api_key: SecretStr | None = None
     email_api_key_file: str | None = None
+    email_postbox_access_key_id: SecretStr | None = None
+    email_postbox_access_key_id_file: str | None = None
+    email_postbox_secret_access_key: SecretStr | None = None
+    email_postbox_secret_access_key_file: str | None = None
+    email_postbox_endpoint_url: AnyHttpUrl = AnyHttpUrl("https://postbox.cloud.yandex.net")
+    email_postbox_region: str = "ru-central1"
     email_sender_address: str | None = None
     email_sender_name: str = "OMA VERSTAS"
     email_sending_domain: str | None = None
@@ -196,6 +202,8 @@ class Settings(BaseSettings):
             "s3_access_key": "s3_access_key_file",
             "s3_secret_key": "s3_secret_key_file",
             "email_api_key": "email_api_key_file",
+            "email_postbox_access_key_id": "email_postbox_access_key_id_file",
+            "email_postbox_secret_access_key": "email_postbox_secret_access_key_file",
         }
         for value_name, path_name in file_fields.items():
             path = values.get(path_name)
@@ -217,10 +225,22 @@ class Settings(BaseSettings):
             ]
             if role == "api":
                 required.append("csrf_signing_secret_file")
-                if values.get("email_api_key_file") is not None:
-                    raise ValueError("API process must not receive email_api_key_file")
+                forbidden_email_files = (
+                    "email_api_key_file",
+                    "email_postbox_access_key_id_file",
+                    "email_postbox_secret_access_key_file",
+                )
+                if any(values.get(name) is not None for name in forbidden_email_files):
+                    raise ValueError("API process must not receive email provider credentials")
             elif values.get("email_provider") == "brevo":
                 required.append("email_api_key_file")
+            elif values.get("email_provider") == "yandex_postbox":
+                required.extend(
+                    (
+                        "email_postbox_access_key_id_file",
+                        "email_postbox_secret_access_key_file",
+                    )
+                )
             for name in required:
                 if values.get(name) is None:
                     raise ValueError(f"deployed {name.upper()} is required")
@@ -386,6 +406,11 @@ class Settings(BaseSettings):
                 raise ValueError("local email adapters are forbidden outside local/test")
             if self.email_smtp_host is not None:
                 raise ValueError("SMTP host configuration is local/test only")
+            if (
+                self.environment is RuntimeEnvironment.PRODUCTION
+                and self.email_provider != "yandex_postbox"
+            ):
+                raise ValueError("production email provider must be yandex_postbox")
             if self.process_role == "worker" and self.email_provider == "brevo":
                 if self.email_api_key is None or self.email_sender_address is None:
                     raise ValueError("deployed Brevo worker requires an API key and sender")
@@ -413,6 +438,57 @@ class Settings(BaseSettings):
                     or self.email_sender_address == "noreply@omaverstas.com"
                 ):
                     raise ValueError("staging Brevo sender must be separate from production")
+            if self.process_role == "worker" and self.email_provider == "yandex_postbox":
+                if (
+                    self.email_postbox_access_key_id is None
+                    or self.email_postbox_secret_access_key is None
+                    or self.email_sender_address is None
+                ):
+                    raise ValueError(
+                        "deployed Yandex Cloud Postbox worker requires static credentials and sender"
+                    )
+                credentials = (
+                    self.email_postbox_access_key_id.get_secret_value(),
+                    self.email_postbox_secret_access_key.get_secret_value(),
+                )
+                if (
+                    re.fullmatch(r"YC[a-zA-Z0-9_-]{23}", credentials[0]) is None
+                    or re.fullmatch(r"YC[a-zA-Z0-9_-]{38}", credentials[1]) is None
+                ):
+                    raise ValueError(
+                        "deployed Yandex Cloud Postbox worker requires a valid static-key pair"
+                    )
+                if (
+                    not self.email_sending_domain
+                    or self.email_sender_address.count("@") != 1
+                    or not self.email_sender_address.split("@", 1)[0]
+                    or self.email_sender_address.rsplit("@", 1)[-1].casefold()
+                    != self.email_sending_domain.casefold()
+                ):
+                    raise ValueError(
+                        "Yandex Cloud Postbox sender must match the configured sending domain"
+                    )
+                if str(self.email_postbox_endpoint_url).rstrip("/") != (
+                    "https://postbox.cloud.yandex.net"
+                ):
+                    raise ValueError("deployed Yandex Cloud Postbox endpoint is fixed")
+                if self.email_postbox_region != "ru-central1":
+                    raise ValueError("deployed Yandex Cloud Postbox region must be ru-central1")
+                if self.environment is RuntimeEnvironment.PRODUCTION and (
+                    self.email_sender_address != "noreply@omaverstas.com"
+                    or self.email_sending_domain != "omaverstas.com"
+                    or self.email_sender_name != "OMA VERSTAS"
+                ):
+                    raise ValueError(
+                        "production Yandex Cloud Postbox sender must use the approved identity"
+                    )
+                if self.environment is RuntimeEnvironment.STAGING and (
+                    self.email_sending_domain == "omaverstas.com"
+                    or self.email_sender_address == "noreply@omaverstas.com"
+                ):
+                    raise ValueError(
+                        "staging Yandex Cloud Postbox sender must be separate from production"
+                    )
 
             if not storage_configured:
                 raise ValueError("private S3-compatible storage settings are required")

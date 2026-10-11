@@ -4,8 +4,6 @@ No PostgreSQL, S3, Brevo, domain, or production host is contacted. The image is
 built from the tracked tree; every secret exists only under a temporary root.
 """
 
-# ruff: noqa: S603, S607 - fixed local Docker commands, isolated disposable project
-
 import base64
 import json
 import os
@@ -18,7 +16,12 @@ from pathlib import Path
 from p7_9_secret_file import _write_new
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPOSE = ("-f", "compose.postgres.contract.yaml", "-f", "compose.secrets.contract.yaml")
+COMPOSE = (
+    "-f",
+    "compose.postgres.contract.yaml",
+    "-f",
+    "compose.secrets.contract.yaml",
+)
 
 
 def _run(*args: str, env: dict[str, str], input_text: str | None = None) -> str:
@@ -54,10 +57,13 @@ def main() -> None:
             "runtime_password": "synthetic-runtime-" + sentinel,
             "migration_password": "synthetic-migration-" + sentinel,
             "csrf_signing_secret": "synthetic-csrf-" + sentinel,
-            "email_payload_key": base64.urlsafe_b64encode(secrets.token_bytes(32)).decode(),
+            "email_payload_key": base64.urlsafe_b64encode(
+                secrets.token_bytes(32)
+            ).decode(),
             "s3_access_key": "synthetic-s3-id-" + sentinel,
             "s3_secret_key": "synthetic-s3-secret-" + sentinel,
-            "brevo_api_key": "synthetic-brevo-" + sentinel,
+            "yandex_postbox_access_key_id": "YC" + "A" * 23,
+            "yandex_postbox_secret_access_key": "YC" + "S" * 38,
             "erasure_journal_s3_access_key": "synthetic-journal-id-" + sentinel,
             "erasure_journal_s3_secret_key": "synthetic-journal-secret-" + sentinel,
             "erasure_journal_integrity_key": base64.urlsafe_b64encode(
@@ -70,14 +76,29 @@ def main() -> None:
         environment.update(
             {
                 "UV_OFFLINE": "1",
-                "SMC_HOST_DB_ADMIN_PASSWORD_FILE": str(secret_root / "postgres_admin_password"),
-                "SMC_HOST_DB_RUNTIME_PASSWORD_FILE": str(secret_root / "runtime_password"),
-                "SMC_HOST_DB_MIGRATION_PASSWORD_FILE": str(secret_root / "migration_password"),
-                "SMC_HOST_CSRF_SIGNING_SECRET_FILE": str(secret_root / "csrf_signing_secret"),
-                "SMC_HOST_EMAIL_PAYLOAD_KEY_FILE": str(secret_root / "email_payload_key"),
+                "SMC_HOST_DB_ADMIN_PASSWORD_FILE": str(
+                    secret_root / "postgres_admin_password"
+                ),
+                "SMC_HOST_DB_RUNTIME_PASSWORD_FILE": str(
+                    secret_root / "runtime_password"
+                ),
+                "SMC_HOST_DB_MIGRATION_PASSWORD_FILE": str(
+                    secret_root / "migration_password"
+                ),
+                "SMC_HOST_CSRF_SIGNING_SECRET_FILE": str(
+                    secret_root / "csrf_signing_secret"
+                ),
+                "SMC_HOST_EMAIL_PAYLOAD_KEY_FILE": str(
+                    secret_root / "email_payload_key"
+                ),
                 "SMC_HOST_S3_ACCESS_KEY_FILE": str(secret_root / "s3_access_key"),
                 "SMC_HOST_S3_SECRET_KEY_FILE": str(secret_root / "s3_secret_key"),
-                "SMC_HOST_EMAIL_API_KEY_FILE": str(secret_root / "brevo_api_key"),
+                "SMC_HOST_EMAIL_POSTBOX_ACCESS_KEY_ID_FILE": str(
+                    secret_root / "yandex_postbox_access_key_id"
+                ),
+                "SMC_HOST_EMAIL_POSTBOX_SECRET_ACCESS_KEY_FILE": str(
+                    secret_root / "yandex_postbox_secret_access_key"
+                ),
                 "SMC_ERASURE_JOURNAL_ENDPOINT_URL": "https://s3.cloud.ru",
                 "SMC_ERASURE_JOURNAL_REGION": "ru-central-1",
                 "SMC_ERASURE_JOURNAL_BUCKET": "omaverstas-production-erasure-journal",
@@ -102,7 +123,15 @@ def main() -> None:
             }
         )
         project = "smc-p7-9-" + secrets.token_hex(4)
-        compose = ("docker", "compose", "-p", project, *COMPOSE, "--profile", "maintenance")
+        compose = (
+            "docker",
+            "compose",
+            "-p",
+            project,
+            *COMPOSE,
+            "--profile",
+            "maintenance",
+        )
         try:
             configuration = json.loads(
                 _run(*compose, "config", "--format", "json", env=environment)
@@ -118,7 +147,8 @@ def main() -> None:
                 "worker": {
                     "runtime_password",
                     "email_payload_key",
-                    "brevo_api_key",
+                    "yandex_postbox_access_key_id",
+                    "yandex_postbox_secret_access_key",
                     "s3_access_key",
                     "s3_secret_key",
                 },
@@ -133,20 +163,29 @@ def main() -> None:
                     "erasure_journal_s3_secret_key",
                     "erasure_journal_integrity_key",
                 },
-                "postgres": {"postgres_admin_password", "runtime_password", "migration_password"},
+                "postgres": {
+                    "postgres_admin_password",
+                    "runtime_password",
+                    "migration_password",
+                },
             }
             for service, required in expected.items():
                 actual = {
-                    entry["source"] for entry in configuration["services"][service]["secrets"]
+                    entry["source"]
+                    for entry in configuration["services"][service]["secrets"]
                 }
                 if actual != required:
                     raise RuntimeError(f"incorrect secret mount set for {service}")
             for service in ("backend", "worker", "migration"):
-                configured_env = configuration["services"][service].get("environment", {})
+                configured_env = configuration["services"][service].get(
+                    "environment", {}
+                )
                 if sentinel in json.dumps(configured_env):
                     raise RuntimeError(f"secret leaked into {service} environment")
                 if service != "migration" and "SMC_DATABASE_URL" in configured_env:
-                    raise RuntimeError("secret-bearing database URL entered container environment")
+                    raise RuntimeError(
+                        "secret-bearing database URL entered container environment"
+                    )
             _run(*compose, "build", "backend", env=environment)
             image = "scale-model-collection-backend:secrets-contract"
             metadata = _run("docker", "image", "inspect", image, env=environment)
@@ -231,7 +270,14 @@ def main() -> None:
             ):
                 raise RuntimeError("runtime database role could not connect")
             container = _run(
-                *compose, "run", "-d", "--no-deps", "backend", "sleep", "30", env=environment
+                *compose,
+                "run",
+                "-d",
+                "--no-deps",
+                "backend",
+                "sleep",
+                "30",
+                env=environment,
             ).strip()
             try:
                 inspected = _run("docker", "inspect", container, env=environment)
@@ -257,9 +303,12 @@ def main() -> None:
                     or any(mount["RW"] for mount in secret_mounts.values())
                     or len(privacy_mounts) != 1
                     or privacy_mounts[0]["RW"]
-                    or {mount["Destination"] for mount in data["Mounts"]} != expected_destinations
+                    or {mount["Destination"] for mount in data["Mounts"]}
+                    != expected_destinations
                 ):
-                    raise RuntimeError("backend mounts are not least-secret and read-only")
+                    raise RuntimeError(
+                        "backend mounts are not least-secret and read-only"
+                    )
                 write_probe = subprocess.run(
                     (
                         "docker",

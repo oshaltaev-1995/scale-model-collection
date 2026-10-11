@@ -38,9 +38,11 @@ def test_generated_secrets_are_owner_only_and_not_printed(tmp_path: Path) -> Non
 def test_provider_secret_uses_stdin_not_argv_or_logs(tmp_path: Path) -> None:
     root = tmp_path / "secrets"
     synthetic = "synthetic-provider-credential-for-test"
-    installed = _invoke(root, "install", "brevo_api_key", supplied=synthetic + "\n")
+    installed = _invoke(
+        root, "install", "yandex_postbox_secret_access_key", supplied=synthetic + "\n"
+    )
     assert installed.returncode == 0
-    assert (root / "brevo_api_key").read_text() == synthetic
+    assert (root / "yandex_postbox_secret_access_key").read_text() == synthetic
     assert synthetic not in installed.stdout + installed.stderr
     assert synthetic not in " ".join(installed.args)
-    assert _invoke(root, "generate", "brevo_api_key").returncode != 0
+    assert _invoke(root, "generate", "yandex_postbox_secret_access_key").returncode != 0

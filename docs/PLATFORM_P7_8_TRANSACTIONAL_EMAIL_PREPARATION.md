@@ -5,6 +5,13 @@ closure**. `omaverstas.com` is not controlled, Brevo is not activated, and no re
 key, external send or webhook exists. P7.9 subsequently established the worker-only file-backed
 key contract, but no real Brevo key was installed; see `PLATFORM_P7_9_PRODUCTION_SECRETS.md`.
 
+> **RELEASE-CLOSURE-2 amendment (2026-10-11):** the owner explicitly replaced this historical,
+> never-activated Brevo target with Yandex Cloud Postbox. The Brevo analysis below remains
+> implementation history; it is not the production activation plan. The current provider/API,
+> credentials, DNS, smoke and exact-image requirements are authoritative in
+> [`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`](RELEASE_CLOSURE_2_YANDEX_POSTBOX.md). No Brevo
+> credentials or DNS records are to be created.
+
 ## Roadmap authority and reconciliation
 
 The [master roadmap](PLATFORM_MASTER_ROADMAP.md) states:

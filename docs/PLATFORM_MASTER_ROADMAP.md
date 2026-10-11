@@ -1468,14 +1468,13 @@ Complete:
 
 Do not use provider delivery as application idempotency truth.
 
-P7.8A selected Brevo as the future transactional adapter target and completed the provider-neutral
-EN/RU verification, reset and Notification email payloads, offline HTTP/error contract and
-fail-closed deployed sender-domain check. It prepared the sender, SPF/DKIM/DMARC, technical
-return-path and authenticated bounce-webhook contracts without registering the domain, publishing
-DNS, creating an account, injecting a real API key or sending live mail. These external activation
-requirements still block P7.8 closure; P7.9's offline file-backed secret contract is now closed,
-but no real Brevo key has been installed. See
-`PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`.
+P7.8A selected Brevo as the original future target and completed provider-neutral EN/RU payloads.
+The explicit 2026-10-11 RELEASE-CLOSURE-2 decision replaced that never-activated target with
+Yandex Cloud Postbox. The production adapter now uses the SES-compatible HTTPS API, worker-only
+sender-only static credentials and a separate API-only Easy DKIM provisioning/verification step;
+generic SMTP remains forbidden. Live Postbox address/DNS/credentials/delivery and the replacement exact-image gate still block
+P7.8 closure. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
+`RELEASE_CLOSURE_2_YANDEX_POSTBOX.md`.
 
 ## P7.9 — Secrets
 
@@ -1489,7 +1488,7 @@ Cover:
 
 - DB credentials;
 - session/security secrets where applicable;
-- Brevo key;
+- Yandex Cloud Postbox static access-key pair;
 - object-storage credentials;
 - admin recovery secrets;
 - monitoring credentials.

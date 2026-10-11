@@ -8,7 +8,7 @@ Next local package: **P7.13 — Backup / restore**
 
 This package provides a small, offline-verified observability contract for one Linux Docker
 Compose host. It does not claim a deployed monitor, public uptime checker, alert transport, live
-Brevo/Yandex observation, or production telemetry. The roadmap says:
+Postbox/Yandex storage observation, or production telemetry. The roadmap says:
 
 > P7.12 — Observability
 >
@@ -100,7 +100,7 @@ acknowledged limitation does not reopen every poll. There is no recovery or requ
 Storage failures are categorized as storage unavailable; email is categorized as transient,
 permanent, or ambiguous. Provider exception bodies and credentials are not logged. Repeated retry
 and terminal state are observable through both logs and durable queue state. A successful Garage or
-Brevo fixture means only offline implementation works: Yandex and Brevo production remain
+provider fixture means only offline implementation works: Yandex storage and Postbox production remain
 `activation_pending`, never healthy.
 
 ## Operator status and PostgreSQL signals
@@ -185,7 +185,7 @@ event becomes a P6 user Notification.
 
 ## Security and package boundaries
 
-No observer receives PostgreSQL superuser, S3 admin, Brevo admin, migration, or unrelated secrets.
+No observer receives PostgreSQL superuser, S3 admin, Postbox static keys, migration, or unrelated secrets.
 No API accepts diagnostic targets, and no Docker socket is mounted. Durable moderation/security
 audits and domain histories are not replaced by logs. P7.13 later adds backup success/freshness;
 P7.14 consumes deploy logs/health; P7.15 owns recovery; P7.16 performs the broader security review.
@@ -193,7 +193,7 @@ No backup, deploy controller, admin UI, dashboard, alert delivery, analytics, or
 
 ## External activation checklist — not executed
 
-1. Deploy the production host/domain and activate Yandex/Brevo through their existing gates.
+1. Deploy the production host/domain and activate Yandex storage/Postbox through their gates.
 2. Install the Linux host checker and confirm all distinct filesystem paths.
 3. Verify effective Docker log rotation and the privacy retention target.
 4. Select an external uptime checker and configure both exact HTTPS health URLs.

@@ -57,7 +57,7 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
           created_at: '2026-08-28T10:00:00Z',
           updated_at: '2026-08-28T10:00:00Z',
           archived_at: null,
-          item_count: 0,
+          item_count: 1,
           duplicate_count: 0,
         },
       ]),

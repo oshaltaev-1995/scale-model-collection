@@ -191,14 +191,30 @@ audits and domain histories are not replaced by logs. P7.13 later adds backup su
 P7.14 consumes deploy logs/health; P7.15 owns recovery; P7.16 performs the broader security review.
 No backup, deploy controller, admin UI, dashboard, alert delivery, analytics, or P7.13 code is here.
 
-## External activation checklist — not executed
+## RELEASE-CLOSURE-2 activation delta (2026-10-11)
+
+UptimeRobot was selected as the minimal external checker and the operator account is ready. The
+provider receives only public health URLs and one opaque heartbeat URL; it receives no user content,
+identifiers, credentials, logs or application payloads. The host activation wrapper reuses this
+document's resource collector, verifies Docker/containerd, failed systemd units and TLS lifetime,
+then sends a success heartbeat only when required host checks pass. It retains root-only structured
+evidence with no heartbeat URL. A small incidental swap allocation below 256 MiB stays recorded but
+does not create a permanent false outage.
+
+The five-minute host unit/timer is activation-ready. Application readiness and production-backup
+freshness remain explicit waiting states until RELEASE-CLOSURE-3 starts the accepted stack and
+creates the first live backup. External liveness/readiness monitors are created paused and activated
+only after public deployment. Email alerts from the independent monitoring provider are the initial
+non-circular operator channel.
+
+## External activation checklist
 
 1. Deploy the production host/domain and activate Yandex storage/Mailganer through their gates.
 2. Install the Linux host checker and confirm all distinct filesystem paths.
 3. Verify effective Docker log rotation and the privacy retention target.
-4. Select an external uptime checker and configure both exact HTTPS health URLs.
-5. Apply the 60-second/three-failure/two-recovery policy.
-6. Select a non-circular alert transport and add only its credential through P7.9.
+4. Configure both exact HTTPS health URLs in UptimeRobot and keep them paused until deployment.
+5. Use the free plan's five-minute interval and provider-side outage/recovery confirmation.
+6. Confirm the operator email alert contact and host-heartbeat outage/recovery delivery.
 7. Run warning, critical, dedupe, escalation and recovery test alerts.
 8. Verify worker/DB/disk rules and provider errors reach the selected transport.
 9. Consume P7.13's protected `status` result and alert when the last fully verified backup exceeds

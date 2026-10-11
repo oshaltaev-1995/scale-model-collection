@@ -1,6 +1,6 @@
 # P7.13A — Backup / Restore Preparation
 
-**Status:** REAL OFF-HOST PRE-PRODUCTION DRILL VERIFIED / LIVE SCHEDULE DEFERRED
+**Status:** REAL OFF-HOST PRE-PRODUCTION DRILL VERIFIED / LIVE SCHEDULE PREPARED BUT DISABLED
 
 **Evidence date:** 2026-10-09 (Europe/Helsinki)
 **Scope:** encrypted, coherent backup tooling plus an actual isolated restore drill against the
@@ -29,8 +29,9 @@ The roadmap says:
 > Final targets should be reviewed before broader public launch.
 
 The offline implementation and a real independent Cloud.ru restore drill are complete. No
-production database exists yet, so routine live scheduling and freshness monitoring remain a later
-deployment step rather than a falsely claimed live backup.
+production database exists yet, so the reviewed live unit is installed only during external
+activation and remains disabled until the deployment step rather than falsely claiming a live
+backup.
 
 ## 2. Reconciliation
 

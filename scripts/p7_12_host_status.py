@@ -29,7 +29,8 @@ def main() -> None:
             if index + 1 < args.samples:
                 time.sleep(max(0.0, args.interval))
         result = evaluate_resources(samples)
-    except OSError, RuntimeError, ValueError:
+    except (OSError, RuntimeError, ValueError) as exc:
+        del exc
         print(json.dumps({"status": "unavailable", "reason": "resource_check_failed"}))
         raise SystemExit(3) from None
     print(json.dumps(result, indent=2, sort_keys=True))

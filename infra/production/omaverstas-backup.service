@@ -1,0 +1,16 @@
+[Unit]
+Description=OMA VERSTAS encrypted database and full-bucket media backup
+Requires=docker.service
+After=docker.service
+ConditionPathExists=/opt/omaverstas/current/compose.production.yaml
+ConditionPathExists=/etc/omaverstas/env/production.env
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/omaverstas/current
+Environment=SMC_BACKUP_OBJECT_SCOPE=full_bucket
+ExecStart=/usr/bin/docker compose --project-name omaverstas-production --env-file /etc/omaverstas/env/production.env --file compose.postgres.contract.yaml --file compose.secrets.contract.yaml --file compose.production.yaml --file compose.backup.contract.yaml --profile maintenance run --rm backup backup
+TimeoutStartSec=4h
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

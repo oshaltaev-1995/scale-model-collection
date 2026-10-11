@@ -1,6 +1,6 @@
 # RELEASE-CLOSURE-2 External Activation
 
-Status: **IN PROGRESS — DNS AND TLS VERIFIED; POSTBOX/OBSERVABILITY ACTIVATION PENDING**.
+Status: **IN PROGRESS — DNS, TLS AND MAILGANER VERIFIED; OBSERVABILITY ACTIVATION PENDING**.
 
 This package prepares the external production dependencies immediately before the first OMA
 VERSTAS deployment. It does not start PostgreSQL, backend, worker or edge; run Alembic against a
@@ -21,11 +21,16 @@ the same web-origin state:
 | A | `omaverstas.com` | `161.104.32.136` | 300 | direct origin / DNS-only |
 | CNAME | `www.omaverstas.com` | `omaverstas.com.` | 300 | direct origin / DNS-only |
 
-There is no apex or `www` AAAA record. No MX, TXT or CAA record is currently published, and no
-record exists below `mail.omaverstas.com` or `_dmarc.omaverstas.com`. The parent publishes no DS and
-the Cloudflare zone publishes no DNSKEY, so DNSSEC is coherently disabled rather than broken. The
-old Domainhotelli nameservers are absent from registry and recursive answers. Domainhotelli remains
-the registrar only.
+There is no apex or `www` AAAA record. The parent publishes no DS and the Cloudflare zone publishes
+no DNSKEY, so DNSSEC is coherently disabled rather than broken. The old Domainhotelli nameservers
+are absent from registry and recursive answers. Domainhotelli remains the registrar only.
+
+Mailganer activation subsequently added the provider-issued apex verification TXT, one apex SPF
+record containing `include:spf.mailganer.com`, the provider-issued DKIM TXT at `out._domainkey`,
+and `_dmarc` with `p=quarantine`. Authoritative Cloudflare nameservers and the Cloudflare and Google
+public recursive resolvers returned the same records. No Mailganer MX record or Cloudflare Email
+Routing was added. The verification token and DKIM public key are DNS data, not repository config;
+their exact values remain provider-managed.
 
 Cloudflare proxying must remain OFF for apex and `www` through first-deployment direct-origin TLS,
 Nginx, client-IP, rate-limit, header and smoke acceptance. A later explicit review may consider the
@@ -93,9 +98,49 @@ remains local/test-only. No Brevo or new Postbox credentials/DNS/resources are t
 worker-only key, DNS, live-smoke and replacement exact-image requirements are in
 [`RELEASE_CLOSURE_2_MAILGANER.md`](RELEASE_CLOSURE_2_MAILGANER.md).
 
-## 5. Remaining package work
+## 5. Transactional email result
 
-After TLS passes, RELEASE-CLOSURE-2 still owns real Mailganer domain/key/email evidence, external uptime
-and alert transport, lightweight host checks, production-backup timer preparation, read-only GHCR
-pull proof, final host configuration validation and the RELEASE-CLOSURE-3 first-deploy runbook.
-Until those gates pass, P7.8 and P7.12 remain open and the live P7.13 schedule remains pending.
+Mailganer reports `omaverstas.com` authenticated. The dedicated provider-issued 18-character key is
+installed at `/etc/omaverstas/secrets/mailganer_api_key`, root:root mode 0600. The reviewed immutable
+backend/worker authority is
+`ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;
+its exact registry artifact passed the release gate with zero Critical and zero High findings.
+
+The bounded live smoke was accepted for ten messages covering EN/RU verification, password reset,
+item comment, reply and mention. The operator confirmed inbox delivery. Received Gmail headers
+proved the canonical `OMA VERSTAS <noreply@omaverstas.com>` identity, SPF pass, DKIM pass with
+`d=omaverstas.com` and selector `out`, DMARC pass, and TLS transport. Canonical links use
+`https://omaverstas.com`; the rendered messages contained neither an open-tracking pixel nor a
+rewritten click-tracking URL. Root-only evidence is retained at
+`/var/lib/omaverstas/email-activation/mailganer-live-smoke-20261011.json` without the recipient.
+P7.8 is therefore closed for the amended Mailganer provider.
+
+## 6. Observability and backup activation design
+
+UptimeRobot is the selected minimal external checker. Its free commercial plan provides five-minute
+external checks and email alerts without sending application content. The operator account exists.
+`scripts/install_release_closure_monitoring.py` accepts the unique heartbeat URL through two hidden
+prompts, stores it only as root:root mode 0600, installs the existing P7.12 resource checker plus a
+bounded host orchestrator, and enables a five-minute systemd timer. Healthy runs check sustained
+disk/RAM/load evidence, meaningful swap pressure, Docker/containerd enabled and active state,
+failed systemd units and at least 14 days of TLS validity before sending the heartbeat. The URL is
+never printed or written into evidence.
+
+Small incidental swap use below 256 MiB remains visible in evidence but does not manufacture a host
+outage; larger swap use or another P7.12 warning withholds the heartbeat. Local root-only evidence
+explicitly marks application checks and backup freshness as waiting for RELEASE-CLOSURE-3. The
+external `/health/live` and `/health/ready` checks must remain paused until the first deployment.
+
+The same installer places the reviewed daily backup service/timer but keeps the timer disabled. The
+unit forces `full_bucket` scope. The backup tool retains 7 daily, 4 weekly and 6 monthly snapshots
+and writes freshness state into the protected host backup directory. RELEASE-CLOSURE-3 enables it
+only after the production database and application are healthy, then proves the first live backup.
+
+## 7. Remaining package work
+
+RELEASE-CLOSURE-2 still owns activation and delivery proof for the UptimeRobot heartbeat, creation
+of paused external liveness/readiness monitors, a non-destructive Cloud.ru repository reachability
+check, a non-destructive Yandex application-credential smoke, final host configuration validation
+and the RELEASE-CLOSURE-3 first-deploy runbook. GHCR read-only pull and exact digest/platform proof
+already passed. P7.12 remains partially open until the real heartbeat reaches the operator alert
+channel; the live P7.13 schedule remains intentionally pending until the production database exists.

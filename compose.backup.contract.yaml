@@ -27,6 +27,7 @@ services:
       SMC_BACKUP_LOCK_FILE: /state/backup.lock
       SMC_BACKUP_STATUS_FILE: /state/latest.json
       SMC_BACKUP_COMMAND_TIMEOUT_SECONDS: "14400"
+      SMC_BACKUP_OBJECT_SCOPE: ${SMC_BACKUP_OBJECT_SCOPE:-full_bucket}
       SMC_APPLICATION_COMMIT: ${SMC_APPLICATION_COMMIT:?Set deployed commit}
     secrets:
       - migration_password
@@ -36,8 +37,8 @@ services:
       - backup_destination_s3_access_key
       - backup_destination_s3_secret_key
     volumes:
-      - backup-work:/work
-      - backup-state:/state
+      - ${SMC_DB_BACKUP_DIR:?Set protected host backup directory}/work:/work
+      - ${SMC_DB_BACKUP_DIR:?Set protected host backup directory}/state:/state
     networks: [database, backup-egress]
     restart: "no"
 
@@ -54,10 +55,6 @@ secrets:
     file: ${SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE:?Set protected destination key file}
   backup_destination_s3_secret_key:
     file: ${SMC_HOST_BACKUP_DESTINATION_S3_SECRET_KEY_FILE:?Set protected destination secret file}
-
-volumes:
-  backup-work:
-  backup-state:
 
 networks:
   backup-egress:

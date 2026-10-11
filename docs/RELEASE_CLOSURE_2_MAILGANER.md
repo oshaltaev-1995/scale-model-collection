@@ -1,7 +1,6 @@
 # RELEASE-CLOSURE-2 Mailganer transactional email
 
-Status: **implementation and replacement exact-image gate ready; live account/domain/DNS/send
-pending**.
+Status: **LIVE DOMAIN, DELIVERY AND REPLACEMENT EXACT-IMAGE GATES VERIFIED**.
 
 On 2026-10-11 the owner stopped the unactivated Yandex Cloud Postbox path and selected Mailganer
 for production transactional email. Brevo and Postbox are retired production candidates. No new
@@ -58,18 +57,17 @@ an API key. The key stays in the operator password manager and is installed on t
 hidden-prompt installer; it is never pasted into chat or committed.
 
 Mailganer's account UI is authoritative for the actual verification and DKIM names/values. Do not
-copy example selectors. After the account exposes the real values, Cloudflare DNS must contain:
+copy example selectors. Cloudflare DNS now contains:
 
 - the exact Mailganer verification and DKIM records;
 - exactly one apex SPF TXT record, merged to include `include:spf.mailganer.com`;
-- `_dmarc` with the conservative initial policy `v=DMARC1; p=none` plus the reviewed reporting
-  mailbox when available.
+- `_dmarc` with the provider-presented initial policy `v=DMARC1; p=quarantine`.
 
 Do not enable Cloudflare Email Routing and do not add MX records unless Mailganer's actual account
 contract explicitly requires inbound routing. Preserve unrelated legitimate DNS records. Keep web
 origin records DNS-only during first-deployment acceptance.
 
-## Required live proof
+## Live proof
 
 P7.8 remains open until all of these are retained as non-secret evidence:
 
@@ -92,7 +90,16 @@ ports, removes its work directory and retains a root-only result without the rec
 Item 7 passed for source commit `01b5c14efef606c9f52d83c0274207b362641f21`. The accepted
 deployment authority is
 `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;
-the immutable registry scan reported 0 Critical / 0 High. Items 1–6 remain live activation gates.
+the immutable registry scan reported 0 Critical / 0 High.
+
+Items 1–6 passed on 2026-10-11. Cloudflare authoritative and public recursive DNS returned the
+provider verification, single SPF, DKIM selector `out` and DMARC records. The worker key is
+root:root mode 0600. Mailganer accepted ten controlled messages covering EN/RU verification,
+password reset, item-comment, reply and mention templates, and the operator confirmed their inbox
+delivery. Received headers proved canonical From, SPF, DKIM and DMARC pass plus TLS transport.
+Rendered content used only canonical `https://omaverstas.com` links and contained no open-tracking
+pixel or rewritten click-tracking link. Isolated failure tests prove permanent, transient and
+ambiguous queue classification without deliberately breaking the live provider. P7.8 is closed.
 
 No public deployment, edge start or feature activation is part of this work.
 

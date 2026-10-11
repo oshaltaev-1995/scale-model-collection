@@ -24,6 +24,7 @@ NAMES = {
     "s3_access_key",
     "s3_secret_key",
     "mailganer_api_key",
+    "monitoring_heartbeat_url",
     "erasure_journal_s3_access_key",
     "erasure_journal_s3_secret_key",
     "erasure_journal_integrity_key",

@@ -84,9 +84,9 @@ P7.8 remains open until all of these are retained as non-secret evidence:
 7. The final backend/worker image built from the Mailganer source commit passes the exact-image
    Critical/High gate and is referenced by immutable digest.
 
-Item 7 passed for source commit `4279b9dc9754da971ba9945255ba8552eb897494`. The accepted
+Item 7 passed for source commit `01b5c14efef606c9f52d83c0274207b362641f21`. The accepted
 deployment authority is
-`ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7`;
+`ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;
 the immutable registry scan reported 0 Critical / 0 High. Items 1–6 remain live activation gates.
 
 No public deployment, edge start or feature activation is part of this work.

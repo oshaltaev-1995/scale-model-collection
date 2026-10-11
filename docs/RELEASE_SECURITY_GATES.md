@@ -17,14 +17,14 @@ authority.
 
 | Evidence | Accepted value |
 | --- | --- |
-| Source Git commit | `4279b9dc9754da971ba9945255ba8552eb897494` |
+| Source Git commit | `01b5c14efef606c9f52d83c0274207b362641f21` |
 | Dockerfile base | `python:3.14.8-alpine3.23` |
 | Resolved base digest | `sha256:e7cff362a12454395f8dc99607c21a602ea880cdce03538877b90c2ba932b16f` |
-| GHCR OCI index | `sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7` |
-| Linux/amd64 runtime manifest | `sha256:b4b3937973ebc980ff93b0f91ee2ef91887c7568c58dcc9ae7e36ce3a0111097` |
-| Runtime config | `sha256:e2c144bb5f9dc8341b35c5bbfa113edd22869317ad5d1b3a75d47cb34080201f` |
-| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-4279b9d` |
-| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7` |
+| GHCR OCI index | `sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d` |
+| Linux/amd64 runtime manifest | `sha256:0ee7a1ab99c68abe0ae95cda2bb09fef771e91ae65404a6a785a4e93fd0c2f8d` |
+| Runtime config | `sha256:773ba158204487cb71ed600137d8234b7ae78da6254390c7d9b0a708d29f9c29` |
+| Registry tag for discovery | `ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-01b5c14` |
+| Deployment authority | `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d` |
 | Indexed runtime size | 171 MB |
 
 The release image was built for `linux/amd64` with `--pull --no-cache` after the final Mailganer
@@ -33,12 +33,12 @@ the accepted OCI index, linux/amd64 runtime manifest and runtime config. The
 registry index bytes hashed to the same digest reported by the push; the image was not rebuilt
 between scanning and publication.
 
-Docker Scout CLI `v1.18.3` indexed 635 packages in the exact locally accepted image and reported
-**0 Critical / 0 High** without `--ignore-base`. After publication on 2026-10-11, a second scan by
-the immutable GHCR index digest again reported **0 Critical / 0 High** (and zero Medium/Low) with
-the same provenance.
+Docker Scout CLI `v1.18.3` indexed 655 packages from the attached SBOM and reported **0 Critical /
+0 High** without `--ignore-base`. The scan ran after publication on 2026-10-11 against the immutable
+GHCR index digest and also reported zero Medium/Low with provenance naming the exact source commit.
 
-The Postbox-era OCI index
+The superseded pre-provider-key-fix Mailganer OCI index
+`sha256:44cabdf2a7ee2e6c42202b85dbabd004361bcbd7f12325b07458d19e23ff66b7`, the Postbox-era OCI index
 `sha256:84107ae5a3d745f5f3bdb26441fd6bf12227055f51e70fd620e61c205ccc4f5e`
 and the earlier backend OCI index
 `sha256:1745266f794afb71a51905e051c77269aa95844b10489466beb7294b20965dc3`

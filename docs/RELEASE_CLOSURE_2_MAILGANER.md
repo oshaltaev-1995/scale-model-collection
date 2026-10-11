@@ -105,9 +105,9 @@ No public deployment, edge start or feature activation is part of this work.
 
 ## Object-storage incident follow-up
 
-The failed Yandex Object Storage connectivity observed during the abandoned Postbox activation is
-an operational warning, not an email-provider defect. Before RELEASE-CLOSURE-3, rerun the full
-production Yandex S3 smoke against the application credential: private bucket, KMS-backed write,
-read, byte/SHA-256 equality and delete of a unique temporary object. This must not mutate the
-authoritative corpus. Existing Yandex storage and Cloud.ru backup/journal resources remain
+The failed Yandex Object Storage connectivity observed during the abandoned Postbox activation was
+an operational warning, not an email-provider defect. The final RELEASE-CLOSURE-2 checkpoint reran
+the production application-credential smoke: private bucket, KMS-backed write, read, byte/SHA-256
+equality, signed POST/GET and deletion of the unique temporary object all passed without mutating
+the authoritative corpus. Existing Yandex storage and Cloud.ru backup/journal resources remain
 unchanged.

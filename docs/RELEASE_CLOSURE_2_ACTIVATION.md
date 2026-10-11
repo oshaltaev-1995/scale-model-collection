@@ -1,7 +1,6 @@
 # RELEASE-CLOSURE-2 External Activation
 
-Status: **IN PROGRESS — DNS, TLS, MAILGANER AND HOST OBSERVABILITY VERIFIED; FINAL CONFIGURATION
-AND PROVIDER REACHABILITY PENDING**.
+Status: **CLOSED / PASS — READY FOR THE EXPLICITLY AUTHORIZED FIRST PRODUCTION DEPLOYMENT**.
 
 This package prepares the external production dependencies immediately before the first OMA
 VERSTAS deployment. It does not start PostgreSQL, backend, worker or edge; run Alembic against a
@@ -159,11 +158,31 @@ and runs core plus backup Compose configuration preflight. It never starts a ser
 first-deployment sequence is prepared in
 [`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
 
-## 7. Remaining package work
+## 7. Package closure
 
-RELEASE-CLOSURE-2 still owns a non-destructive Cloud.ru repository reachability check, a
-non-destructive Yandex application-credential smoke, and final host-local configuration validation.
-GHCR read-only pull, exact digest/platform proof, the Better Stack heartbeat and outage/recovery
-email delivery already passed. P7.12 is activated at the host/alert layer while public application
-endpoints remain waiting for RELEASE-CLOSURE-3. The live P7.13 schedule remains intentionally
-pending until the production database exists.
+The final operator-run VPS checkpoint passed on 2026-10-11 against deployment-candidate commit
+`ce4bd9e84b2ebf4180cb918653d0a07430e64460`:
+
+- the private Cloud.ru bucket passed authenticated list/write/read/delete, anonymous denial,
+  checksum and temporary-object cleanup;
+- `restic cat config` proved the existing encrypted Cloud.ru repository reachable without printing
+  its credentials or repository data;
+- the Yandex application credential passed private-bucket, KMS-backed round-trip, checksum,
+  signed-POST/GET and temporary-object cleanup checks;
+- `/etc/omaverstas/env/production.env` was installed root:omaverstas mode 0640 with the accepted
+  image digests, canonical origin, exact private edge peer, `SMC_DB_HOST=postgres` and both feature
+  flags exactly `false`;
+- platform-owned secrets are root:root mode 0600 and provider credentials remain file references;
+- the core and backup Compose configurations plus production preflight passed without starting a
+  service;
+- Docker has no containers, only SSH and loopback DNS listen, and UFW remains active;
+- the host-monitor timer is enabled/active and healthy with heartbeat delivery; application and
+  backup checks truthfully remain waiting for RELEASE-CLOSURE-3;
+- the production backup timer is installed but disabled/inactive until the first production
+  database, verified live backup and restore exist.
+
+GHCR read-only pull and exact linux/amd64 digest/platform proof, the Better Stack heartbeat and
+outage/recovery emails already passed. P7.12 is activated at the host/alert layer while public
+application endpoints remain waiting for RELEASE-CLOSURE-3. P7.13's independent off-host recovery
+evidence remains valid; only its live production schedule is deployment-gated. No PostgreSQL,
+backend, worker, migration or public edge was started, and RELEASE-CLOSURE-3 was not begun.

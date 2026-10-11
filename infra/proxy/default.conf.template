@@ -55,6 +55,14 @@ server {
         add_header Cache-Control "no-store" always;
         include /etc/nginx/security-headers.conf;
     }
+    location ~ ^/health/(live|ready)$ {
+        gzip off;
+        proxy_method $health_upstream_method;
+        proxy_pass http://backend:8000;
+        include /etc/nginx/proxy-headers.conf;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/security-headers.conf;
+    }
     location /health/ {
         gzip off;
         proxy_pass http://backend:8000;

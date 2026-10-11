@@ -36,6 +36,7 @@ def request(
     cert: Path,
     host: str = "omaverstas.com",
     secure: bool = True,
+    method: str = "GET",
     headers: list[str] | None = None,
     body: bytes | None = None,
 ) -> tuple[int, dict[str, str], bytes]:
@@ -57,6 +58,8 @@ def request(
     ]
     if secure:
         args.extend(["--cacert", str(cert)])
+    if method == "HEAD":
+        args.append("--head")
     for header in headers or []:
         args.extend(["--header", header])
     if body is not None:
@@ -191,6 +194,33 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "API retains HTTPS security headers",
     )
     check(probe["host"] == "omaverstas.com", "backend receives canonical Host")
+
+    for health_path in ("/health/live", "/health/ready"):
+        status, headers, body = request(
+            health_path,
+            env=env,
+            cert=cert,
+            method="HEAD",
+        )
+        check(status == 200, f"HEAD {health_path} preserves healthy GET status")
+        check(body == b"", f"HEAD {health_path} returns no body")
+        check(
+            headers.get("x-probe-method") == "GET",
+            f"HEAD {health_path} uses authoritative upstream GET semantics",
+        )
+        check(
+            headers.get("cache-control") == "no-store",
+            f"HEAD {health_path} remains non-cacheable",
+        )
+    status, headers, body = request(
+        "/api/v1/auth/me",
+        env=env,
+        cert=cert,
+        method="HEAD",
+    )
+    check(status == 405, "HEAD rewrite remains scoped away from API routes")
+    check(body == b"", "non-health HEAD response also has no body")
+    check(headers.get("x-probe-method") == "HEAD", "API upstream still receives HEAD")
     status, _, _ = request("/api", env=env, cert=cert)
     check(status == 404, "bare API path is not swallowed by SPA fallback")
 

@@ -40,10 +40,13 @@ def request(
     url: str,
     *,
     cert: Path | None = None,
+    method: str = "GET",
     headers: tuple[str, ...] = (),
     allow_transport_failure: bool = False,
 ) -> tuple[int, dict[str, str], str, float]:
     command = ["curl", "--silent", "--show-error", "--max-time", "5", "--dump-header", "-"]
+    if method == "HEAD":
+        command.append("--head")
     if cert is not None:
         command.extend(
             [
@@ -149,6 +152,12 @@ def main() -> None:
             assert json.loads(live[2]) == {"status": "live"}
             assert json.loads(ready[2]) == {"status": "ready"}
             assert live[1].get("cache-control") == ready[1].get("cache-control") == "no-store"
+            head_live = request(f"{edge}/health/live", cert=cert, method="HEAD")
+            head_ready = request(f"{edge}/health/ready", cert=cert, method="HEAD")
+            assert head_live[0] == head_ready[0] == 200
+            assert head_live[2] == head_ready[2] == ""
+            assert head_live[1].get("cache-control") == "no-store"
+            assert head_ready[1].get("cache-control") == "no-store"
             correlation_id = "00000000-0000-4000-8000-000000000012"
             correlated = request(
                 f"{edge}/api/v1/auth/me",
@@ -208,7 +217,10 @@ def main() -> None:
             failed_ready = request(f"{direct}/health/ready")
             surviving_live = request(f"{direct}/health/live")
             edge_failed = request(f"{edge}/health/ready", cert=cert)
+            edge_head_failed = request(f"{edge}/health/ready", cert=cert, method="HEAD")
             assert failed_ready[0] == edge_failed[0] == 503
+            assert edge_head_failed[0] == 503
+            assert edge_head_failed[2] == ""
             assert surviving_live[0] == 200
             assert failed_ready[3] < 3 and edge_failed[3] < 3
             assert json.loads(edge_failed[2]) == {"status": "not_ready"}
@@ -223,6 +235,9 @@ def main() -> None:
             evidence = {
                 "api_live": "pass",
                 "api_ready": "pass",
+                "edge_head_live": "pass",
+                "edge_head_ready": "pass",
+                "edge_head_ready_failure": "503",
                 "db_outage_live": "pass",
                 "db_outage_ready": "503",
                 "db_outage_ready_seconds": round(failed_ready[3], 3),

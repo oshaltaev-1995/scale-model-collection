@@ -19,6 +19,8 @@ async def app(scope: Scope, receive: Receive, send: Send) -> None:
                 break
 
     headers = {key.decode(): value.decode() for key, value in scope["headers"]}
+    method = scope["method"]
+    status = 405 if method == "HEAD" else 200
     payload = {
         "client": scope["client"][0] if scope.get("client") else None,
         "scheme": scope["scheme"],
@@ -32,11 +34,12 @@ async def app(scope: Scope, receive: Receive, send: Send) -> None:
     await send(
         {
             "type": "http.response.start",
-            "status": 200,
+            "status": status,
             "headers": [
                 (b"content-type", b"application/json"),
                 (b"content-length", str(len(data)).encode()),
                 (b"x-request-id", b"00000000-0000-4000-8000-000000000001"),
+                (b"x-probe-method", method.encode()),
             ],
         }
     )

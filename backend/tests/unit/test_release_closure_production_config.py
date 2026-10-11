@@ -35,7 +35,7 @@ def test_environment_is_exact_digest_pinned_and_fail_closed() -> None:
         "@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d"
     )
     assert values["SMC_EDGE_IMAGE"].endswith(
-        "@sha256:86064e3bc81003d8017494994cbb18b1d1de74417c591cd1b0ad80d4cc0b7f7e"
+        "@sha256:8875bdf20db85ff8ce2fc850b4524c37022bff27439a56657561062d84289847"
     )
     assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "false"
     assert values["SMC_COMMUNITY_NETWORK_ENABLED"] == "false"

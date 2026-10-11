@@ -238,6 +238,12 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
     edge_application = services["edge"].get("networks", {}).get("application", {})
     if edge_application.get("ipv4_address") != str(trusted_proxy):
         raise PreflightError("edge private IP must exactly match the backend trusted proxy")
+    backend_application = services["backend"].get("networks", {}).get("application", {})
+    worker_application = services["worker"].get("networks", {}).get("application", {})
+    if backend_application.get("ipv4_address") != "172.29.77.3":
+        raise PreflightError("backend must reserve its exact private application IP")
+    if worker_application.get("ipv4_address") != "172.29.77.4":
+        raise PreflightError("worker must reserve its exact private application IP")
     ipam_configs = networks.get("application", {}).get("ipam", {}).get("config", [])
     try:
         application_subnets = [ipaddress.ip_network(str(item["subnet"])) for item in ipam_configs]

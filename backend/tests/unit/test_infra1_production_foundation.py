@@ -73,6 +73,16 @@ def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> Non
     with pytest.raises(error, match="edge private IP must exactly match"):
         functions["validate_configuration"](mismatched_proxy)
 
+    edge_collision = copy.deepcopy(configuration)
+    edge_collision["services"]["backend"]["networks"]["application"]["ipv4_address"] = "172.29.77.2"
+    with pytest.raises(error, match="backend must reserve its exact private application IP"):
+        functions["validate_configuration"](edge_collision)
+
+    dynamic_worker_ip = copy.deepcopy(configuration)
+    del dynamic_worker_ip["services"]["worker"]["networks"]["application"]["ipv4_address"]
+    with pytest.raises(error, match="worker must reserve its exact private application IP"):
+        functions["validate_configuration"](dynamic_worker_ip)
+
     unsafe_launcher = copy.deepcopy(configuration)
     unsafe_launcher["services"]["backend"]["command"] = ["uvicorn", "app:app"]
     with pytest.raises(error, match="trusted-proxy launcher"):

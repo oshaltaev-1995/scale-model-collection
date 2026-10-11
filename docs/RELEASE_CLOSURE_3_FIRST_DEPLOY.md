@@ -24,7 +24,9 @@ at the accepted immutable digests below.
 The production Compose override starts the API through `scripts/run_behind_proxy.py`; its exact
 trusted peer must equal the static edge address. PostgreSQL, API and worker publish no host ports.
 Backend and worker attach to a dedicated unprivileged `provider-egress` bridge for Yandex Object
-Storage and Mailganer access; the internal database/application networks remain non-routable.
+Storage and Mailganer access; the internal database/application networks remain non-routable. The
+application subnet reserves `.2` for the trusted edge, `.3` for backend and `.4` for worker so
+Docker cannot allocate the future edge address to an earlier-started application service.
 
 ## 2. Stop conditions
 

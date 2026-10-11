@@ -19,7 +19,11 @@ services:
     init: true
     depends_on:
       postgres: {condition: service_healthy}
-    networks: [database, application, provider-egress]
+    networks:
+      database: {}
+      application:
+        ipv4_address: 172.29.77.3
+      provider-egress: {}
 
   worker:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
@@ -30,7 +34,11 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
       backend: {condition: service_healthy}
-    networks: [database, application, provider-egress]
+    networks:
+      database: {}
+      application:
+        ipv4_address: 172.29.77.4
+      provider-egress: {}
 
   migration:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}

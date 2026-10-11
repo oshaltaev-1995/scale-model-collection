@@ -254,6 +254,12 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
     if "mailganer_api_key" in backend_secrets or "mailganer_api_key" not in worker_secrets:
         raise PreflightError("Mailganer secret mount is not worker-only")
 
+    privacy_environment = services["privacy-recovery"].get("environment", {})
+    if privacy_environment.get("SMC_PUBLIC_APP_LOCALE_PATH_EN") != "/en" or (
+        privacy_environment.get("SMC_PUBLIC_APP_LOCALE_PATH_RU") != "/ru"
+    ):
+        raise PreflightError("privacy recovery must receive both production locale paths")
+
     for name in ("application", "database"):
         if networks.get(name, {}).get("internal") is not True:
             raise PreflightError(f"network must be internal: {name}")

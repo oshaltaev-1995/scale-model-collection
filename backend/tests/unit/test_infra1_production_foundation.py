@@ -88,6 +88,13 @@ def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> Non
     with pytest.raises(error, match="provider egress network must reach"):
         functions["validate_configuration"](internal_provider_egress)
 
+    missing_recovery_locale = copy.deepcopy(configuration)
+    del missing_recovery_locale["services"]["privacy-recovery"]["environment"][
+        "SMC_PUBLIC_APP_LOCALE_PATH_RU"
+    ]
+    with pytest.raises(error, match="privacy recovery must receive both production locale paths"):
+        functions["validate_configuration"](missing_recovery_locale)
+
 
 def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
     scripts = (

@@ -198,7 +198,9 @@ does not close functional smoke.
 Run the reviewed privacy-recovery reconciliation before allowing users, retain root-only evidence,
 and require the quarantine marker to be released only after verification. Then prove both capability
 responses and EN/RU UI omit Community and Messaging/Exchange while both flags remain false. Do not
-toggle either feature in this deployment.
+toggle either feature in this deployment. The production maintenance service receives the same
+explicit `/en` and `/ru` locale-path contract required by production settings; Compose preflight
+must reject a recovery service missing either path before the quarantine workflow starts.
 
 ## 10. First live backup and monitoring activation
 

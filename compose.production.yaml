@@ -12,6 +12,9 @@ services:
     image: ${SMC_BACKEND_IMAGE:?Set immutable backend image by registry digest}
     build: !reset null
     pull_policy: never
+    command: ["uv", "run", "python", "scripts/run_behind_proxy.py"]
+    environment:
+      SMC_TRUSTED_PROXY_IP: ${SMC_TRUSTED_PROXY_IP:?Set one exact private edge peer IP}
     restart: *restart
     init: true
     depends_on:
@@ -69,7 +72,14 @@ services:
       timeout: 5s
       retries: 4
       start_period: 10s
-    networks: [application, edge-ingress]
+    networks:
+      application:
+        ipv4_address: ${SMC_TRUSTED_PROXY_IP:?Set one exact private edge peer IP}
+      edge-ingress: {}
 
 networks:
+  application:
+    ipam:
+      config:
+        - subnet: 172.29.77.0/28
   edge-ingress:

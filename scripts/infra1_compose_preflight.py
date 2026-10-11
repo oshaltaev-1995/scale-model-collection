@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import re
@@ -90,6 +91,7 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_S3_PUBLIC_ENDPOINT_URL": "https://public-s3.example",
         "SMC_S3_REGION": "production-placeholder",
         "SMC_TLS_CERT_DIR": str(tls_directory),
+        "SMC_TRUSTED_PROXY_IP": "172.29.77.2",
     }
     environment_file = directory / "production.env"
     environment_file.write_text(
@@ -223,6 +225,26 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
 
     backend_environment = services["backend"].get("environment", {})
     worker_environment = services["worker"].get("environment", {})
+    trusted_proxy_value = backend_environment.get("SMC_TRUSTED_PROXY_IP")
+    try:
+        trusted_proxy = ipaddress.ip_address(str(trusted_proxy_value))
+    except ValueError as exc:
+        raise PreflightError("backend trusted proxy must be one exact IP address") from exc
+    if not isinstance(trusted_proxy, ipaddress.IPv4Address) or not trusted_proxy.is_private:
+        raise PreflightError("backend trusted proxy must be one private IPv4 address")
+    backend_command = services["backend"].get("command", [])
+    if backend_command != ["uv", "run", "python", "scripts/run_behind_proxy.py"]:
+        raise PreflightError("backend must use the fail-closed trusted-proxy launcher")
+    edge_application = services["edge"].get("networks", {}).get("application", {})
+    if edge_application.get("ipv4_address") != str(trusted_proxy):
+        raise PreflightError("edge private IP must exactly match the backend trusted proxy")
+    ipam_configs = networks.get("application", {}).get("ipam", {}).get("config", [])
+    try:
+        application_subnets = [ipaddress.ip_network(str(item["subnet"])) for item in ipam_configs]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise PreflightError("application network IPAM is invalid") from exc
+    if len(application_subnets) != 1 or trusted_proxy not in application_subnets[0]:
+        raise PreflightError("trusted edge peer must belong to the one application subnet")
     if "SMC_EMAIL_API_KEY_FILE" in backend_environment:
         raise PreflightError("backend API must not receive the Mailganer credential")
     if worker_environment.get("SMC_EMAIL_API_KEY_FILE") != "/run/secrets/mailganer_api_key":

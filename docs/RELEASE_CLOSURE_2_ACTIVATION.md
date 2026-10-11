@@ -1,6 +1,7 @@
 # RELEASE-CLOSURE-2 External Activation
 
-Status: **IN PROGRESS — DNS, TLS AND MAILGANER VERIFIED; OBSERVABILITY ACTIVATION PENDING**.
+Status: **IN PROGRESS — DNS, TLS, MAILGANER AND HOST OBSERVABILITY VERIFIED; FINAL CONFIGURATION
+AND PROVIDER REACHABILITY PENDING**.
 
 This package prepares the external production dependencies immediately before the first OMA
 VERSTAS deployment. It does not start PostgreSQL, backend, worker or edge; run Alembic against a
@@ -137,11 +138,32 @@ unit forces `full_bucket` scope. The backup tool retains 7 daily, 4 weekly and 6
 and writes freshness state into the protected host backup directory. RELEASE-CLOSURE-3 enables it
 only after the production database and application are healthy, then proves the first live backup.
 
+The real five-minute host timer is enabled and active. Its first production check reported healthy
+Docker/containerd, no failed units, valid TLS, bounded incidental swap use, and delivered the
+Better Stack heartbeat. A controlled `/fail` signal produced a real incident and operator email;
+the next healthy host run resolved it and produced the recovery email. Secret and evidence files
+are root:root modes 0600 beneath a root:root 0700 evidence directory. The UptimeRobot liveness and
+readiness checks remain paused because the public edge is intentionally not running.
+
+Final Compose reconciliation found and repaired one hard deployment contradiction: the trusted
+proxy launcher existed in the accepted backend image but the production overlay had not selected
+it or pinned the edge peer. Production now starts the API through the fail-closed launcher, assigns
+the edge `172.29.77.2` on the private `172.29.77.0/28` application network, and requires the exact
+same peer in `SMC_TRUSTED_PROXY_IP`. This configuration-only fix does not rebuild or change either
+accepted image digest.
+
+`scripts/install_release_closure_production_config.py` generates only missing platform-owned DB,
+CSRF and encrypted-job secrets, validates all provider-owned secret files without reading them into
+output, installs the final root:omaverstas mode-0640 environment, requires both feature flags OFF,
+and runs core plus backup Compose configuration preflight. It never starts a service. The exact
+first-deployment sequence is prepared in
+[`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
+
 ## 7. Remaining package work
 
-RELEASE-CLOSURE-2 still owns activation and delivery proof for the Better Stack heartbeat, creation
-of paused UptimeRobot liveness/readiness monitors, a non-destructive Cloud.ru repository reachability
-check, a non-destructive Yandex application-credential smoke, final host configuration validation
-and the RELEASE-CLOSURE-3 first-deploy runbook. GHCR read-only pull and exact digest/platform proof
-already passed. P7.12 remains partially open until the real heartbeat reaches the operator alert
-channel; the live P7.13 schedule remains intentionally pending until the production database exists.
+RELEASE-CLOSURE-2 still owns a non-destructive Cloud.ru repository reachability check, a
+non-destructive Yandex application-credential smoke, and final host-local configuration validation.
+GHCR read-only pull, exact digest/platform proof, the Better Stack heartbeat and outage/recovery
+email delivery already passed. P7.12 is activated at the host/alert layer while public application
+endpoints remain waiting for RELEASE-CLOSURE-3. The live P7.13 schedule remains intentionally
+pending until the production database exists.

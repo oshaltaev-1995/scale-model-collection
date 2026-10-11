@@ -63,6 +63,21 @@ def test_preflight_rejects_internal_port_publish_and_feature_enablement() -> Non
     with pytest.raises(error, match="bucket management must remain false"):
         functions["validate_configuration"](bucket_management)
 
+    wildcard_proxy = copy.deepcopy(configuration)
+    wildcard_proxy["services"]["backend"]["environment"]["SMC_TRUSTED_PROXY_IP"] = "*"
+    with pytest.raises(error, match="trusted proxy must be one exact IP"):
+        functions["validate_configuration"](wildcard_proxy)
+
+    mismatched_proxy = copy.deepcopy(configuration)
+    mismatched_proxy["services"]["edge"]["networks"]["application"]["ipv4_address"] = "172.29.77.3"
+    with pytest.raises(error, match="edge private IP must exactly match"):
+        functions["validate_configuration"](mismatched_proxy)
+
+    unsafe_launcher = copy.deepcopy(configuration)
+    unsafe_launcher["services"]["backend"]["command"] = ["uvicorn", "app:app"]
+    with pytest.raises(error, match="trusted-proxy launcher"):
+        functions["validate_configuration"](unsafe_launcher)
+
 
 def test_host_scripts_are_valid_and_do_not_grant_docker_group_access() -> None:
     scripts = (

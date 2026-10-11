@@ -391,9 +391,9 @@ provenance are closed; see
 `PLATFORM_P3_8_GLOBAL_CATALOGUE_CLOSURE.md`.
 
 **Current Phase 7 status:** Platform Phases 4, 5 and 6 are closed/complete; Platform Phase 7 is
-active, P7.1–P7.7, P7.9–P7.11 and P7.14–P7.16 are closed, while P7.8 and P7.12 have offline
-implementation ready but remain externally blocked pending activation. P7.13 has a verified
-independent Cloud.ru pre-production restore drill; live scheduling awaits production PostgreSQL.
+active, P7.1–P7.11 and P7.14–P7.16 are closed. P7.12 is activated at the host/alert layer while its
+public application checks wait for the first deployment. P7.13 has a verified independent Cloud.ru
+pre-production restore drill; live scheduling awaits production PostgreSQL.
 
 ## Goal
 
@@ -1239,14 +1239,13 @@ unchanged, and no Phase 7 production work was started. See
 separation, P7.4 — Domain and DNS, P7.5 — Reverse proxy / TLS, P7.6 — Production PostgreSQL,
 and P7.7 — Production object storage are closed; P7.9 — Secrets through P7.11 — Health and
 readiness, plus P7.14 — Migrations and deploy safety and P7.15 — Admin recovery, are closed.
-P7.8 — Transactional email and
-P7.12 — Observability have offline implementation ready but remain externally blocked; P7.13 has
-verified independent Cloud.ru recovery evidence while live scheduling awaits production PostgreSQL.
-P7.16 — Security hardening is closed. C2's current-image rescan
-leaves backend/worker cutover blocked by three unfixed Debian High findings while application
-dependencies and edge are clean. P7.17 remains deployment-gated. P7.18 has completed its offline
+P7.8 — Transactional email is closed. P7.12 — Observability is activated at the host/alert layer;
+public application checks wait for the first deployment. P7.13 has verified independent Cloud.ru
+recovery evidence while live scheduling awaits production PostgreSQL. P7.16 — Security hardening is
+closed. The accepted backend/worker and edge artifacts both have zero Critical and zero High exact-
+image findings. P7.17 remains deployment-gated. P7.18 has completed its offline
 implementation/rehearsal plus the C2 erasure-aware delta and remains production-rehearsal pending.
-Phase 7 is paused for external infrastructure activation.
+Phase 7 is waiting for the explicitly authorized first production deployment.
 
 INFRA-1 is closed: the production VPS survived reboot with official Docker Engine/Compose/Buildx,
 the canonical protected filesystem layout, active UFW/key-only SSH/swap and no application/public
@@ -1449,7 +1448,7 @@ See `PLATFORM_P7_7_PRODUCTION_OBJECT_STORAGE.md`.
 
 ## P7.8 — Transactional email
 
-Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**; **NOT CLOSED**.
+Status: **CLOSED**.
 
 Configure real provider, initially Brevo unless changed by explicit decision.
 
@@ -1470,16 +1469,17 @@ Do not use provider delivery as application idempotency truth.
 
 P7.8A completed provider-neutral EN/RU payloads. The final 2026-10-11 RELEASE-CLOSURE-2 decision
 retired the never-activated Brevo/Postbox candidates and selected Mailganer's direct
-transactional HTTPS API with one worker-only key; generic SMTP remains forbidden. Live Mailganer
-account/domain/DNS/credentials/delivery and the replacement exact-image gate still block
-P7.8 closure. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md` and
-`RELEASE_CLOSURE_2_MAILGANER.md`.
+transactional HTTPS API with one worker-only key; generic SMTP remains forbidden. The real
+Mailganer account, sending domain, SPF/DKIM/DMARC, protected credential and ten-message EN/RU
+verification/reset/notification smoke all passed. The replacement exact backend image passed with
+zero Critical and zero High findings. See `PLATFORM_P7_8_TRANSACTIONAL_EMAIL_PREPARATION.md`,
+`RELEASE_CLOSURE_2_MAILGANER.md`, and `RELEASE_CLOSURE_2_ACTIVATION.md`.
 
 ## P7.9 — Secrets
 
-Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.10 and P7.11 are **CLOSED**, and P7.13 has a verified real off-host pre-production drill with
-live scheduling deferred.
+Status: **CLOSED**. P7.8 is **CLOSED**; P7.12 is **ACTIVATED / APPLICATION ENDPOINTS WAITING FOR
+FIRST DEPLOYMENT**; P7.10 and P7.11 are **CLOSED**, and P7.13 has a verified real off-host
+pre-production drill with live scheduling deferred.
 
 Move all production secrets out of repository and local defaults.
 
@@ -1503,9 +1503,9 @@ adapters without creating real secrets or provisioning a service. See
 
 ## P7.10 — Worker reliability
 
-Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.11 is **CLOSED**, and P7.13 has a verified real off-host pre-production drill with live
-scheduling deferred.
+Status: **CLOSED**. P7.8 is **CLOSED**; P7.12 is **ACTIVATED / APPLICATION ENDPOINTS WAITING FOR
+FIRST DEPLOYMENT**; P7.11 is **CLOSED**, and P7.13 has a verified real off-host pre-production drill
+with live scheduling deferred.
 
 Validate:
 
@@ -1529,8 +1529,9 @@ heartbeat table and terminal lookup index. See `PLATFORM_P7_10_WORKER_RELIABILIT
 
 ## P7.11 — Health and readiness
 
-Status: **CLOSED**. P7.8 and P7.12 remain **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**;
-P7.13 has a verified real off-host pre-production drill with live scheduling deferred.
+Status: **CLOSED**. P7.8 is **CLOSED**; P7.12 is **ACTIVATED / APPLICATION ENDPOINTS WAITING FOR
+FIRST DEPLOYMENT**; P7.13 has a verified real off-host pre-production drill with live scheduling
+deferred.
 
 Production endpoints should distinguish:
 
@@ -1550,8 +1551,8 @@ activation. See `PLATFORM_P7_11_HEALTH_READINESS.md`.
 
 ## P7.12 — Observability
 
-Status: **IMPLEMENTATION READY / EXTERNAL ACTIVATION PENDING**. P7.13 has a verified real off-host
-pre-production drill with live scheduling deferred; P7.14 and P7.15 are closed.
+Status: **ACTIVATED / APPLICATION ENDPOINTS WAITING FOR FIRST DEPLOYMENT**. P7.13 has a verified
+real off-host pre-production drill with live scheduling deferred; P7.14 and P7.15 are closed.
 
 Implement minimum viable production observability:
 
@@ -1570,9 +1571,12 @@ Avoid building an enterprise observability stack for a small closed alpha.
 P7.12A standardizes allowlisted JSON API/worker events and request correlation, preserves P7.5
 token-safe edge logs, reuses P7.10/P7.11 worker/health state, adds safe PostgreSQL/queue operator
 signals, Linux host resource checks, bounded Docker log rotation, and offline-tested uptime/alert
-dedupe state machines. No monitoring cluster or migration was added. A real public checker, alert
-transport/delivery, live provider errors, and production resource history remain activation
-pending. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md`.
+dedupe state machines. The five-minute VPS host timer is active, its provider-neutral Better Stack
+heartbeat is delivered, and a controlled failure plus recovery produced real operator emails. The
+external UptimeRobot liveness/readiness checks are configured but deliberately paused until the
+public application exists. Application/worker/database/provider and backup-freshness observation
+therefore remain deployment-gated. See `PLATFORM_P7_12_OBSERVABILITY_PREPARATION.md` and
+`RELEASE_CLOSURE_2_ACTIVATION.md`.
 
 ## P7.13 — Backup / restore
 

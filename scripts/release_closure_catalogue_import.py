@@ -420,8 +420,8 @@ def import_bundle(
     connection = psycopg.connect(
         host=os.environ["SMC_DB_HOST"],
         port=int(os.environ.get("SMC_DB_PORT", "5432")),
-        dbname=os.environ["SMC_DB_NAME"],
-        user=os.environ["SMC_DB_USER"],
+        dbname=os.environ["SMC_POSTGRES_DB"],
+        user="smc_migration",
         password=_secret(password_file),
         connect_timeout=10,
     )

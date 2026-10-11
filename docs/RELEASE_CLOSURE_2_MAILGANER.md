@@ -84,6 +84,11 @@ P7.8 remains open until all of these are retained as non-secret evidence:
 7. The final backend/worker image built from the Mailganer source commit passes the exact-image
    Critical/High gate and is referenced by immutable digest.
 
+The controlled send is executed by `scripts/release_closure_mailganer_live_smoke.py` as root on the
+production host. It requires the reviewed immutable backend digest, explicit confirmation of ten
+messages, mounts only the Mailganer credential plus ephemeral synthetic configuration, publishes no
+ports, removes its work directory and retains a root-only result without the recipient address.
+
 Item 7 passed for source commit `01b5c14efef606c9f52d83c0274207b362641f21`. The accepted
 deployment authority is
 `ghcr.io/oshaltaev-1995/oma-verstas-backend@sha256:85b2e28d80c7c4d9e7208a885c6aa701ff7a95ea6a8b4605c3969cbced78644d`;

@@ -77,9 +77,17 @@ async function mockFirstRun(
 }
 
 async function advanceToStart(page: Page): Promise<void> {
-  while (!(await page.getByRole('button', { name: 'Start your collection' }).isVisible())) {
-    await page.getByRole('button', { name: 'Continue' }).click();
+  const start = page.getByRole('button', { name: 'Start your collection' });
+  const onboarding = page.locator('.onboarding');
+  for (let step = 0; step < 8; step += 1) {
+    if (await start.isVisible()) return;
+    const continueButton = page.getByRole('button', { name: 'Continue' });
+    await expect(continueButton).toBeVisible();
+    const previousProgress = await onboarding.getAttribute('aria-label');
+    await continueButton.dispatchEvent('click');
+    await expect.poll(() => onboarding.getAttribute('aria-label')).not.toBe(previousProgress);
   }
+  await expect(start).toBeVisible();
 }
 
 test.describe('first-run experience', () => {

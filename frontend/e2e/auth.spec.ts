@@ -694,7 +694,9 @@ test('Phase 3 history and lifecycle remain explicit on a phone viewport', async 
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'browser-csrf', url: origin }]);
   page.on('dialog', (dialog) => void dialog.accept());
   page.on('console', (message) => {
-    if (message.type() === 'error') browserErrors.push(message.text());
+    if (message.type() === 'error') {
+      browserErrors.push(`${message.text()} (${message.location().url})`);
+    }
   });
   page.on('pageerror', (error) => browserErrors.push(error.message));
   await page.route('**/api/v1/auth/csrf', async (route) =>
@@ -1016,7 +1018,9 @@ test('private photo upload processes into a responsive item gallery', async ({ p
 
   page.on('pageerror', (error) => runtimeErrors.push(error.message));
   page.on('console', (message) => {
-    if (message.type() === 'error') runtimeErrors.push(message.text());
+    if (message.type() === 'error') {
+      runtimeErrors.push(`${message.text()} (${message.location().url})`);
+    }
   });
   await page.setViewportSize({ width: 360, height: 740 });
 

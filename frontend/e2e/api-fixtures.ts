@@ -13,7 +13,10 @@ const json = (body: unknown) => ({
 /** Current owner-scoped APIs loaded by authenticated shell pages in unrelated mocked scenarios. */
 export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   await page.route('**/api/v1/runtime-capabilities', (route) =>
-    route.fulfill(json({ messaging_exchange_enabled: true })),
+    route.fulfill(json({ messaging_exchange_enabled: true, community_network_enabled: false })),
+  );
+  await page.route('**/api/v1/direct-conversations/unread-count', (route) =>
+    route.fulfill(json({ unread_conversation_count: 0 })),
   );
   await page.route('**/api/v1/notifications/unread-count', (route) =>
     route.fulfill(json({ unread_count: 0 })),
@@ -62,6 +65,11 @@ export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   );
   await page.route('**/api/v1/items/*/catalogue-suggestions', (route) =>
     route.fulfill(json({ state: 'unlinked', suggestions: [] })),
+  );
+  await page.route('**/api/v1/items/*/exchange-offer', (route) =>
+    route.fulfill(
+      json({ offered: false, effectively_public: false, reason: 'no_offer', offer: null }),
+    ),
   );
 }
 

@@ -308,6 +308,13 @@ summary:focus-visible {
 
   .feed-tabs {
     align-self: flex-start;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .feed-tabs button {
+    min-width: 0;
+    padding-inline: 0.65rem;
   }
 
   .attachment-grid {

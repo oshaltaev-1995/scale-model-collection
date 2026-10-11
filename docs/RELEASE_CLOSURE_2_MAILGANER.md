@@ -45,7 +45,10 @@ Production accepts only `SMC_EMAIL_PROVIDER=mailganer`. The worker alone receive
 `SMC_EMAIL_API_KEY_FILE=/run/secrets/mailganer_api_key`; API, edge, database and migration do not.
 The host source is `/etc/omaverstas/secrets/mailganer_api_key`, root-owned mode 0600, installed by
 `scripts/install_mailganer_credentials.py` through two hidden prompts. The script never prints or
-overwrites the key. The canonical visible sender is `OMA VERSTAS <noreply@omaverstas.com>`.
+overwrites the key. Validation accepts the provider-issued 18-character SMTP key while retaining a
+bounded minimum, placeholder rejection and one-line-only storage; it does not impose password-length
+policy on an external credential format. The canonical visible sender is
+`OMA VERSTAS <noreply@omaverstas.com>`.
 
 ## Account and DNS activation boundary
 

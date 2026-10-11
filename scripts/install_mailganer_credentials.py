@@ -12,12 +12,19 @@ from p7_9_secret_file import _write_new
 
 SECRET_ROOT = Path("/etc/omaverstas/secrets")
 SECRET_NAME = "mailganer_api_key"  # noqa: S105 - filename, never credential material
+MIN_API_KEY_BYTES = 16
 
 
 def _prompt(label: str) -> bytes:
     value = getpass.getpass(label).encode()
-    if len(value) < 24 or len(value) > 4096 or any(byte in value for byte in b"\r\n\x00"):
-        raise ValueError("API key must be one bounded value of at least 24 UTF-8 bytes")
+    if (
+        len(value) < MIN_API_KEY_BYTES
+        or len(value) > 4096
+        or any(byte in value for byte in b"\r\n\x00")
+    ):
+        raise ValueError(
+            f"API key must be one bounded value of at least {MIN_API_KEY_BYTES} UTF-8 bytes"
+        )
     if any(marker in value.lower() for marker in (b"placeholder", b"change-me", b"test-only")):
         raise ValueError("API key must not be a placeholder")
     return value

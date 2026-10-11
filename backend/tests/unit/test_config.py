@@ -397,7 +397,7 @@ def test_worker_uses_the_same_deployed_environment_validation() -> None:
             {"email_api_key": None},
             "EMAIL_API_KEY_FILE is required",
         ),
-        ({"email_api_key": SecretStr("too-short")}, "non-placeholder API key"),
+        ({"email_api_key": SecretStr("x" * 15)}, "non-placeholder API key"),
         ({"email_sender_address": None}, "API key and sender"),
         ({"email_sender_address": "noreply@other.example"}, "sending domain"),
         ({"email_sending_domain": None}, "sending domain"),
@@ -409,6 +409,15 @@ def test_production_worker_rejects_unsafe_mailganer_configuration(
 ) -> None:
     with pytest.raises(ValidationError, match=message):
         deployed_settings(process_role="worker", **overrides)
+
+
+def test_production_worker_accepts_current_mailganer_key_length() -> None:
+    settings = deployed_settings(
+        process_role="worker",
+        email_api_key=SecretStr("A1b2C3d4E5f6G7h8I9"),
+    )
+
+    assert settings.email_provider == "mailganer"
 
 
 def test_staging_worker_cannot_reuse_production_sender() -> None:

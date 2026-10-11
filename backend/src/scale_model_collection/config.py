@@ -396,7 +396,7 @@ class Settings(BaseSettings):
                 if self.email_api_key is None or self.email_sender_address is None:
                     raise ValueError("deployed Mailganer worker requires an API key and sender")
                 key = self.email_api_key.get_secret_value()
-                if len(key) < 24 or any(
+                if len(key) < 16 or any(
                     marker in key.casefold() for marker in ("change-me", "placeholder", "test-only")
                 ):
                     raise ValueError("deployed Mailganer worker requires a non-placeholder API key")

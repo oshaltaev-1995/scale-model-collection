@@ -22,6 +22,7 @@ finally:
     sys.path.pop(0)
 
 API_KEY = "synthetic-mailganer-api-key-" + "A" * 32
+PROVIDER_ISSUED_KEY = "A1b2C3d4E5f6G7h8I9"
 
 
 def test_installer_writes_one_owner_only_credential(
@@ -39,6 +40,18 @@ def test_installer_writes_one_owner_only_credential(
     assert installer.main() == 1
 
 
+def test_installer_accepts_current_provider_key_length(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    supplied = iter((PROVIDER_ISSUED_KEY, PROVIDER_ISSUED_KEY))
+    monkeypatch.setattr(installer, "SECRET_ROOT", tmp_path)
+    monkeypatch.setattr(installer.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(installer.getpass, "getpass", lambda _prompt: next(supplied))
+
+    assert installer.main() == 0
+    assert (tmp_path / installer.SECRET_NAME).read_text() == PROVIDER_ISSUED_KEY
+
+
 def test_installer_rejects_mismatch_before_writing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -51,7 +64,7 @@ def test_installer_rejects_mismatch_before_writing(
     assert list(tmp_path.iterdir()) == []
 
 
-@pytest.mark.parametrize("key", ["too-short", "change-me-" + "x" * 32, "x" * 4097])
+@pytest.mark.parametrize("key", ["x" * 15, "change-me-" + "x" * 32, "x" * 4097])
 def test_installer_rejects_unsafe_keys(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, key: str
 ) -> None:

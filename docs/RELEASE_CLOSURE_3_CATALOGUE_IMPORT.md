@@ -75,3 +75,44 @@ data may be cleaned up; the shared Catalogue remains.
 P7.18 is independent of this data import. Its previously completed deployed edge rollback remains
 valid because this procedure neither changes an application image nor downgrades/restores the
 production schema.
+
+## Execution record — 2026-10-11/12
+
+The operator retained checkpoint `final-1042/checkpoint-20261004T181003Z` and exported the fixed
+allowlist from backup `20261004T181009Z-db66d3f6`. The source archive identity, schema revision,
+restic snapshot and checksum matched the values above. Export reconciliation produced 1,042
+Catalogue items, 1,271 media rows, 3,393 derivatives, 5,023 assertions, 1,042 source links, 1,042
+covered illustration plans and 798 active approved illustrations. Its 4,524 active object keys
+were all present in the current Yandex inventory; no object was copied, replaced or deleted.
+
+Production preflight found all 22 projected Catalogue tables empty at Alembic revision
+`20261010_0051`. Counts outside the projection were users 1, public profiles 0, Collections 1,
+collection items 1, sessions 5 and export jobs 1. The pre-import full backup was
+`20261011T182256Z-2c27d58d`; snapshot
+`e2690e63186b3bd559e93c495a87aad0a2e12924101889819da1bf962c69e5f1` was retained with
+`catalogue-pre-import` and `preserve-until-rc3-closure` tags. An isolated disposable-database
+rehearsal passed before the production transaction.
+
+The production import committed once and reproduced every declared source count. Stable UUIDs and
+media relationships were preserved, all constraints validated, no duplicate canonical identities
+or unexpected orphans were found, and the six item-bearing manufacturers plus the canonical 1:43
+scale corpus reconciled. Historical user attribution was scrubbed exactly as specified. Counts
+outside the projection did not change during the transaction.
+
+The fresh post-import backup `20261011T191244Z-eccaee2a`, snapshot
+`15ae97944b42da40f68a29a4013639eef42a7f4be8711a682b4fe3773ecb6884`, passed full repository data
+verification and RPO validation. It covers the database at revision `20261010_0051` and the entire
+Yandex corpus of 5,983 objects / 4,504,524,462 bytes. The historical snapshots, the independent
+freshness snapshot and the tagged pre-import snapshot all remained present.
+
+Live production acceptance passed EN/RU browse, 44-page pagination, search, manufacturer/scale
+filtering, representative AURUS Senat detail, an approved WebP illustration fetched with HTTP 200,
+Catalogue-linked Quick Add and backlink, and the existing manual-item path. The controlled test
+item remained private and was retained as a bounded smoke fixture rather than forcing a lifecycle
+transition or account-erasure mandate. Mobile 390-pixel and desktop 1440-pixel layouts had no
+horizontal overflow, the browser console was clean, and the relevant edge/backend log window had
+no 4xx/5xx or error candidates. Root-only evidence is retained under
+`/var/lib/omaverstas/catalogue-import/a73b72d/evidence/`.
+
+P7.17 is **PASS**. P7.18 remains **PASS** and was not rerun or weakened by this data-only import.
+Both Community and Messaging/Exchange production flags remain false.

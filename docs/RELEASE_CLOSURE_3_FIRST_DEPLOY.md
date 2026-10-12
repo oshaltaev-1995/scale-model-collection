@@ -1,6 +1,6 @@
 # RELEASE-CLOSURE-3 First Production Deployment
 
-Status: **EXECUTED 2026-10-11 — PRODUCTION DEPLOYED; CATALOGUE-CONTENT SMOKE TAIL OPEN**.
+Status: **PASS — EXECUTED 2026-10-11; CATALOGUE TAIL CLOSED 2026-10-12**.
 
 This runbook was the exact handoff from RELEASE-CLOSURE-2 and is retained as the reproducible
 operator procedure. RELEASE-CLOSURE-3 was explicitly authorized and executed on 2026-10-11. The
@@ -322,12 +322,20 @@ not change, the database was not restored, and the schema was not downgraded. Th
 allowlisted deployment record and rollback timings are retained mode 0600 under
 `/var/lib/omaverstas/deployments/release-closure-3/`.
 
-P7.18 is complete and the P7.13 live schedule is active. P7.17 is otherwise verified but cannot be
-closed strictly until a legitimate Catalogue item exists and its detail/Catalogue-linked quick-add
-path is exercised. P7.19, P7.20, RELEASE-LEGAL, external registrations/invitations and both
-Community and Messaging/Exchange activation remain explicitly outside this package.
+P7.18 is complete and the P7.13 live schedule is active. The canonical prepared Catalogue was then
+imported through the bounded data-only path documented below: 1,042 Catalogue items, 1,271 media
+rows and 3,393 derivatives reconciled at schema `20261010_0051`, while unrelated production state
+remained unchanged. The current Yandex corpus was reused without mutation. A fresh full Cloud.ru
+backup and repository verification passed after import.
 
-The bounded procedure for importing the verified prepared Catalogue without replacing unrelated
-production data is defined in
-[`RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md`](RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md). Its execution
-record is appended there only after the production transaction and live P7.17 checks complete.
+P7.17 live acceptance is complete. EN/RU browse, pagination, filter/search, representative detail,
+approved illustration delivery, Catalogue-linked Quick Add/backlink, the manual-item path and
+mobile/desktop rendering all passed against the real corpus. The relevant browser console and
+edge/backend log window contained no unexpected failures. P7.19, P7.20, RELEASE-LEGAL, external
+invitations and both Community and Messaging/Exchange activation remain explicitly outside this
+package.
+
+The bounded procedure and sanitized execution record for importing the verified prepared Catalogue
+without replacing unrelated production data are in
+[`RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md`](RELEASE_CLOSURE_3_CATALOGUE_IMPORT.md). RELEASE-CLOSURE-3
+is **PASS**; this does not start P7.19, P7.20 or RELEASE-LEGAL.

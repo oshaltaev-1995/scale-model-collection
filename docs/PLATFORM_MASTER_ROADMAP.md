@@ -1243,9 +1243,10 @@ P7.8 — Transactional email is closed. P7.12 — Observability is active across
 Stack and external liveness/readiness monitoring. P7.13 has verified independent Cloud.ru recovery
 evidence and an active production backup schedule. P7.16 — Security hardening is
 closed. The accepted backend/worker and edge artifacts both have zero Critical and zero High exact-
-image findings. P7.17 live smoke has substantially passed with only its legitimate
-Catalogue-content tail open. P7.18 has passed its production rollback rehearsal. The first
-production deployment is complete; P7.19/P7.20 and Closed Alpha activation remain open.
+image findings. P7.17 passed after the canonical 1,042-item Catalogue projection and live
+browse/detail/media/Quick Add acceptance. P7.18 passed its production rollback rehearsal. The
+first production deployment and RELEASE-CLOSURE-3 are complete; P7.19/P7.20 and Closed Alpha
+activation remain open.
 
 INFRA-1 is closed: the production VPS survived reboot with official Docker Engine/Compose/Buildx,
 the canonical protected filesystem layout, active UFW/key-only SSH/swap and no application/public
@@ -1695,13 +1696,14 @@ remain deployment gates, not false completion claims. See `PLATFORM_P7_16_SECURI
 
 ## P7.17 — Production smoke/E2E
 
-Status: **LIVE SMOKE SUBSTANTIALLY PASSED / CATALOGUE-CONTENT TAIL OPEN**. The 2026-10-11 first
-production deployment passed public/browser, account lifecycle, collection, media, export,
-privacy, worker, email-authentication and feature-OFF checks. Production Catalogue browse correctly
-returned its empty state, but the database contains no legitimate Catalogue item, so detail and
-Catalogue-linked quick-add remain unexecuted rather than being masked with an invented production
-row. Liveness and readiness now pass both external GET and the free UptimeRobot HEAD contract; both
-monitors recovered to Up. See
+Status: **PASS**. The 2026-10-11 first production deployment passed public/browser, account
+lifecycle, collection, media, export, privacy, worker, email-authentication and feature-OFF checks.
+On 2026-10-11/12 the bounded canonical projection added 1,042 real Catalogue items without
+replacing the production database or changing unrelated account state. EN/RU browse, pagination,
+filter/search, representative detail, approved illustration delivery, Catalogue-linked Quick Add
+and backlink, manual-item behavior and mobile/desktop rendering passed. A verified post-import
+Cloud.ru backup covers schema `20261010_0051` and all 5,983 Yandex objects. Liveness and readiness
+continue to pass both external GET and the free UptimeRobot HEAD contract. See
 [`RELEASE_CLOSURE_3_FIRST_DEPLOY.md`](RELEASE_CLOSURE_3_FIRST_DEPLOY.md).
 
 Create smoke coverage for deployed environment:
@@ -1734,8 +1736,9 @@ controlled erasure. The first deploy must prove OFF before any explicit activati
 Status: **PRODUCTION REHEARSAL PASSED**. The 2026-10-11 edge-only rehearsal rolled back to the
 previous schema-compatible release in seven seconds and restored the current release in six
 seconds. PostgreSQL, backend and worker were preserved, liveness/readiness passed in both
-directions, and no schema downgrade or database restore occurred. P7.19 remains **NOT STARTED** and
-the P7.17 Catalogue-content tail remains open.
+directions, and no schema downgrade or database restore occurred. The later Catalogue data-only
+import did not change any application image or invalidate the rehearsal. P7.19 remains **NOT
+STARTED** and P7.17 is **PASS**.
 
 Document exact commands/procedure for:
 

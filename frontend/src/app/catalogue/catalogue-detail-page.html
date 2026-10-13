@@ -35,8 +35,7 @@
             <small>{{ image.public_attribution }}</small>
           }
         } @else {
-          <span class="image-placeholder" aria-hidden="true">◇</span>
-          <p i18n="@@catalogueNoApprovedImage">No approved image</p>
+          <app-catalogue-media-placeholder variant="detail" />
         }
       </div>
       <div class="detail-heading">

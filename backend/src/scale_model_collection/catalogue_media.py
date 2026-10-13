@@ -37,6 +37,7 @@ ACTIVE_SUBMISSION_STATUSES = (
     CatalogueMediaStatus.PENDING_REVIEW,
 )
 PUBLISHED_STATUS = CatalogueMediaStatus.APPROVED
+PUBLIC_MEDIA_POLICY_VERSION = "complete-reviewed-series-v1"
 
 
 class CatalogueMediaError(RuntimeError):
@@ -162,9 +163,24 @@ def catalogue_media_keys(
     return quarantine, original, derivatives
 
 
-async def approved_primary_rows(
+def public_catalogue_media_is_eligible(*, series_id: UUID | None) -> bool:
+    """Return whether a Catalogue item belongs to a completely reviewed public cohort.
+
+    Catalogue Recovery 1 deliberately has no reviewed-cohort registry. Approval of an
+    individual asset is therefore insufficient and this boundary fails closed for every
+    item, including items without a series. Recovery 2 may replace this implementation
+    with the reviewed-cohort registry without changing public callers.
+    """
+
+    del series_id
+    return False
+
+
+async def reviewed_primary_rows(
     session: AsyncSession, item_ids: list[UUID], *, derivative_kind: str = "thumbnail"
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
+    """Resolve individually approved media for privileged review/internal workflows."""
+
     if not item_ids:
         return {}
     rows = (
@@ -224,6 +240,20 @@ async def approved_primary_rows(
     ).all()
     result.update({item_id: (media, derivative) for item_id, media, derivative in reusable})
     return result
+
+
+async def approved_primary_rows(
+    session: AsyncSession, item_ids: list[UUID], *, derivative_kind: str = "thumbnail"
+) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
+    """Resolve media permitted by the public complete-cohort policy.
+
+    The Recovery 1 policy has no verified cohorts, so no database lookup or storage grant
+    is performed. Keeping the deny at this shared projection boundary covers Catalogue,
+    matching, public collections, feeds, Community links, and Exchange consumers.
+    """
+
+    del session, item_ids, derivative_kind
+    return {}
 
 
 async def _delete_keys(storage: ObjectStorage, keys: list[str]) -> None:

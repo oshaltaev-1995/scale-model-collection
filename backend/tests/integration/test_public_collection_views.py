@@ -396,16 +396,12 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
 
     response = await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
     assert response.status_code == 200, response.text
-    image = response.json()["catalogue"]["primary_image"]
-    assert image["content_kind"] == "prototype_illustration"
-    assert image["prototype_granularity"] == "base_vehicle"
-    assert "approved-thumbnail.webp" in image["url"]
+    assert response.json()["catalogue"]["primary_image"] is None
     assert "private-owner-photo" not in response.text
     assert "private/do-not-publish" not in response.text
     profile_content = await client.get("/api/v1/public-profiles/media-owner/content")
     assert profile_content.status_code == 200, profile_content.text
-    profile_image = profile_content.json()["items"][0]["catalogue"]["primary_image"]
-    assert profile_image["media_id"] == image["media_id"]
+    assert profile_content.json()["items"][0]["catalogue"]["primary_image"] is None
     assert profile_content.json()["collections"] == []
     assert "private-owner-photo" not in profile_content.text
     assert "private/do-not-publish" not in profile_content.text

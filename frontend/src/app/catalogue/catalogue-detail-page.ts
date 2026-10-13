@@ -17,9 +17,10 @@ import {
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
-  imports: [DatePipe, ExchangeMessageDialog, RouterLink],
+  imports: [CatalogueMediaPlaceholder, DatePipe, ExchangeMessageDialog, RouterLink],
   selector: 'app-catalogue-detail-page',
   styleUrl: './catalogue-detail-page.scss',
   templateUrl: './catalogue-detail-page.html',

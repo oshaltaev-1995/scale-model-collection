@@ -29,6 +29,7 @@ from scale_model_collection.catalogue_media import (
     catalogue_media_keys,
     declarations_match,
     promote_primary_fallback,
+    public_catalogue_media_is_eligible,
     review_row,
     set_primary,
     validate_rights,
@@ -998,6 +999,12 @@ async def catalogue_media_gallery(
         item, merged_from_id = await _canonical_item(session, catalogue_item_id)
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
+    if not public_catalogue_media_is_eligible(series_id=item.series_id):
+        return CatalogueMediaGalleryResponse(
+            canonical_catalogue_item_id=item.id,
+            merged_from_id=merged_from_id,
+            items=[],
+        )
     rows = [
         (media, derivative)
         for media, derivative in (

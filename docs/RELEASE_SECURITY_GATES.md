@@ -132,3 +132,9 @@ schedule and passed the real P7.18 rollback rehearsal. This section remains the 
 of RELEASE-CLOSURE-1 rather than retroactively claiming those later actions. P7.17 subsequently
 passed against the bounded canonical 1,042-item Catalogue import and a verified fresh backup.
 P7.19/P7.20 and RELEASE-LEGAL remain open; both feature flags remain false.
+
+Legal follow-up status (2026-10-13): the operator reported submitting the OMA VERSTAS operator
+notification to Roskomnadzor through ESIA/Gosuslugi. Status is **SUBMITTED — registry inclusion
+pending**. This is not approval and does not close RELEASE-LEGAL, P7.19 or P7.20; Privacy Policy,
+Terms, lawful-basis/consent review and the remaining legal-readiness work stay open. No sensitive
+submission details are stored in the repository, and both production feature flags remain false.

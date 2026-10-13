@@ -588,6 +588,15 @@ The source-release reaudit remains append-only and routes factual replacements t
 verified P7.13 checkpoint and independent database/Garage restore cover this final state. The
 factory is closed; no new generation campaign or DM / Exchange package is implied.
 
+Catalogue Recovery 1 (2026-10-13) preserves that complete internal candidate/review corpus but
+supersedes approval-only public presentation. A centralized complete-reviewed-series gate now
+fails closed until Recovery 2 introduces the reviewed-cohort registry; therefore no existing
+Catalogue media, including media for items without a series, is returned by public primary/gallery
+projections. Catalogue browse/detail uses one branded 4:3 placeholder, while personal
+CollectionItem photographs and the privileged reviewer workspace remain unchanged. Previously
+issued signed derivative URLs may remain usable until their natural short expiry and are not
+retroactively revoked by the projection gate.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by
@@ -1762,6 +1771,14 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 `RELEASE_CLOSURE_3_FIRST_DEPLOY.md`.
 
 ## P7.19 — Closed-alpha readiness review
+
+**2026-10-13 legal milestone:** the OMA VERSTAS operator notification was submitted to
+Roskomnadzor (RKN) through ESIA/Gosuslugi. Status: **SUBMITTED — registry inclusion pending**.
+Submission is not regulatory approval and does not complete RELEASE-LEGAL or P7.19. Privacy Policy,
+Terms, lawful-basis/consent review and the other legal-readiness work remain open. No private
+notification key, passport detail or residential address is retained here. External Closed Alpha
+remains blocked, and `SMC_COMMUNITY_NETWORK_ENABLED=false` plus
+`SMC_MESSAGING_EXCHANGE_ENABLED=false` remain required.
 
 Before opening access:
 

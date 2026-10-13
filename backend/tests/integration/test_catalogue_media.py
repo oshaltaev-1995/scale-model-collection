@@ -394,11 +394,19 @@ async def test_shared_catalogue_media_requires_rights_review_and_stays_private_d
 
     catalogue = await collector.get(f"/api/v1/catalogue/items/{item_id}")
     assert catalogue.status_code == 200
-    primary = catalogue.json()["primary_image"]
-    assert primary["media_id"] == media_id
-    assert "storage_key" not in primary
+    assert catalogue.json()["primary_image"] is None
     gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
-    assert len(gallery.json()["items"]) == 1
+    assert gallery.json()["items"] == []
+    approved_queue = await reviewer.get(
+        "/api/v1/catalogue/review/media/queue", params={"view": "approved"}
+    )
+    assert approved_queue.status_code == 200
+    approved_row = next(row for row in approved_queue.json()["items"] if row["id"] == media_id)
+    assert {row["kind"] for row in approved_row["derivatives"]} == {
+        "thumbnail",
+        "gallery",
+        "detail",
+    }
     hidden = await reviewer.post(
         f"/api/v1/catalogue/review/media/{media_id}/hide",
         headers=reviewer_headers,
@@ -781,7 +789,7 @@ async def test_rights_validation_exact_duplicate_and_withdrawal(
     )
     assert withdrawn.status_code == 200 and withdrawn.json()["status"] == "withdrawn"
     gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
-    assert [row["id"] for row in gallery.json()["items"]] == [first["id"]]
+    assert gallery.json()["items"] == []
 
 
 @pytest.mark.integration

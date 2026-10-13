@@ -2042,6 +2042,7 @@
       <trans-unit id="catalogueRecordNotFoundBody" datatype="html"><source>It may have been removed or is not available.</source><target state="final">Возможно, она удалена или недоступна.</target></trans-unit>
       <trans-unit id="catalogueBrowseAction" datatype="html"><source>Browse Catalogue</source><target state="final">Открыть Каталог</target></trans-unit>
       <trans-unit id="catalogueNoApprovedImage" datatype="html"><source>No approved image</source><target state="final">Нет одобренного изображения</target></trans-unit>
+      <trans-unit id="catalogueMediaUnderReview" datatype="html"><source>Catalogue image under review</source><target state="final">Изображение Каталога на проверке</target></trans-unit>
       <trans-unit id="catalogueReferenceEntity" datatype="html"><source>Catalogue reference record</source><target state="final">Справочная запись Каталога</target></trans-unit>
       <trans-unit id="catalogueReferenceNote" datatype="html"><source> This shared record describes the scale model. It is not a sale listing or a collector’s physical item. </source><target state="final"> Эта общая запись описывает масштабную модель. Это не объявление о продаже и не физический экземпляр коллекционера. </target></trans-unit>
       <trans-unit id="catalogueFactsTitle" datatype="html"><source>Reference facts</source><target state="final">Справочные сведения</target></trans-unit>

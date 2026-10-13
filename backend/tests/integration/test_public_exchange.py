@@ -258,8 +258,7 @@ async def test_contextual_endpoints_are_allowlisted_paginated_and_use_only_catal
         "primary_image",
     }
     image = offer["item"]["catalogue"]["primary_image"]
-    assert image["content_kind"] == "prototype_illustration"
-    assert image["public_attribution"] == "OMA VERSTAS test illustration"
+    assert image is None
     forbidden = (
         "owner_user_id",
         "x2-owner@example.com",

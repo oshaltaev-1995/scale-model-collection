@@ -175,10 +175,7 @@ async def test_private_collection_share_is_live_safe_hashed_and_revocable(
     }
     assert payload["collection"]["total"] == 1
     assert payload["collection"]["items"][0]["name"] == "First shared model"
-    image = payload["collection"]["items"][0]["catalogue"]["primary_image"]
-    assert image["content_kind"] == "prototype_illustration"
-    assert image["prototype_granularity"] == "exact_modification"
-    assert "share-approved-thumbnail.webp" in image["url"]
+    assert payload["collection"]["items"][0]["catalogue"]["primary_image"] is None
     assert "public_id" not in payload["collection"]["items"][0]
     for forbidden in (
         "PRIVATE NOTE",

@@ -10,9 +10,10 @@ import {
   CatalogueSeries,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
 @Component({
-  imports: [FormsModule, RouterLink],
+  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
   selector: 'app-catalogue-page',
   styleUrl: './catalogue-page.scss',
   templateUrl: './catalogue-page.html',

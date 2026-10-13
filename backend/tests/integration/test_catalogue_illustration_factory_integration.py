@@ -32,7 +32,7 @@ from scale_model_collection.catalogue_illustration_factory_cli import _review_bu
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_r4 import R4CandidateQaInput
 from scale_model_collection.catalogue_illustration_research import PrototypeResearchDossier
-from scale_model_collection.catalogue_media import approved_primary_rows
+from scale_model_collection.catalogue_media import approved_primary_rows, reviewed_primary_rows
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
@@ -270,9 +270,10 @@ async def test_planner_is_idempotent_and_one_prototype_can_cover_multiple_releas
         )
         assert job.status == "published"
         assert all(row.planning_status == "covered" for row in targeted)
-        projections = await approved_primary_rows(session, [first.id, second.id])
-        assert projections[first.id][0].id == media_id
-        assert projections[second.id][0].id == media_id
+        reviewed = await reviewed_primary_rows(session, [first.id, second.id])
+        assert reviewed[first.id][0].id == media_id
+        assert reviewed[second.id][0].id == media_id
+        assert await approved_primary_rows(session, [first.id, second.id]) == {}
         assert int(await session.scalar(select(func.count()).select_from(CollectionItem)) or 0) == 0
         assert int(await session.scalar(select(func.count()).select_from(Media)) or 0) == 0
     await database.dispose()

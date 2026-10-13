@@ -15,7 +15,8 @@ product and does not begin P3.7, P3.8, or Phase 4.
 `CatalogueMedia` and `CatalogueMediaDerivative` form a dedicated global aggregate. They do not use
 the private `Media` table, private object-key namespace, personal export, CollectionItem deletion,
 or private-gallery authorization. The initial target is one active canonical CatalogueItem; Variant,
-Series, manufacturer, profile, discussion, marketplace, and public-site media are out of scope.
+Series, manufacturer, profile, discussion, marketplace, and public-site media were out of scope for
+the original P3.6 package. Later public consumers now share the Recovery 1 eligibility gate.
 
 ```text
 explicit shared submission
@@ -29,8 +30,12 @@ explicit shared submission
 ```
 
 The state vocabulary is `awaiting_upload`, `quarantined`, `processing`, `pending_review`,
-`approved`, `rejected`, `withdrawn`, `hidden`, `duplicate`, and `failed`. Only approved rows are
-returned by normal gallery/primary projections. Upload intent does not constitute publication.
+`approved`, `rejected`, `withdrawn`, `hidden`, `duplicate`, and `failed`. Approval remains a
+necessary review state, but Catalogue Recovery 1 supersedes the earlier approval-only public rule:
+public gallery/primary projections additionally require explicit complete-series-cohort
+verification. No reviewed-cohort registry exists until Recovery 2, so the public gate currently
+fails closed for every Catalogue item, including items without a series. Upload intent and an
+individual approval do not constitute public publication.
 The submitter may withdraw an unsettled submission but cannot approve, publish, reorder, or choose
 the primary. The narrow existing Catalogue reviewer capability controls review operations, and a
 reviewer cannot approve their own submission.
@@ -66,8 +71,13 @@ reviewer hide the asset without irreversible deletion.
 ## Storage, validation, and cleanup
 
 Catalogue media reuses the existing replaceable object-storage and image-processing components but
-uses only `catalogue-media/...` keys. Originals remain non-public. Normal views receive short-lived
-signed derivative grants; neither raw originals nor bucket keys are API fields. Generated
+uses only `catalogue-media/...` keys. Originals remain non-public. Eligible normal views receive
+short-lived signed derivative grants; neither raw originals nor bucket keys are API fields.
+Recovery 1 stops minting new public grants for all existing Catalogue media. A grant issued before
+the quarantine cannot be revoked by this application boundary and may remain usable until its
+signed expiry (the configured default is 60 seconds and the enforced range is 15–300 seconds);
+ordinary client or intermediary caching may also outlive the API response that contained it.
+Generated
 thumbnail/gallery/detail WebP derivatives have normalized orientation and no EXIF, GPS, camera, or
 source metadata.
 
@@ -112,13 +122,16 @@ bounded counts/actions and contain no object keys or private fields.
 
 ## Collector and reviewer experience
 
-The Item page displays an approved Catalogue primary independently of its private photo gallery and
-offers an explicit **Submit Catalogue image** action only for a linked Catalogue record. The form
+The Item page may display a cohort-verified Catalogue primary independently of its private photo
+gallery and offers an explicit **Submit Catalogue image** action only for a linked Catalogue record.
+With no verified cohort in Recovery 1, normal Catalogue surfaces display the branded placeholder.
+The form
 states that the image is shared, previews the selected local file, exposes conditional rights
 evidence, and leaves the rights confirmation unchecked. Collectors see their own processing/review
 history and may withdraw pending work.
 
-The capability-gated reviewer workspace shows a bounded pending/approved/hidden queue, processed
+The capability-gated reviewer workspace remains outside the public projection gate and shows a
+bounded pending/approved/hidden queue, processed
 image, technical properties, submitter, internal evidence, public-attribution preview, duplicate
 state, and explicit decision reason. It supports approve, reject, hide/unpublish, restore, and
 primary selection. Backend authorization is authoritative. EN/RU terminology intentionally says

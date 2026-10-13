@@ -24,6 +24,9 @@ from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
+    CatalogueMedia,
+    CatalogueMediaDerivative,
+    CatalogueMediaStatus,
     Collection,
     CommunityAbuseEvent,
     CommunityAbuseEventType,
@@ -119,6 +122,49 @@ async def test_post_lifecycle_audience_and_typed_link_privacy(
         catalogue = await mutation.create_item(
             manufacturer_id=maker.id,
             name="Neutral linked model",
+        )
+        submitter_id = await session.scalar(
+            select(User.id).where(User.email == "community-owner@example.com")
+        )
+        assert submitter_id is not None
+        approved = CatalogueMedia(
+            catalogue_item_id=catalogue.id,
+            original_target_catalogue_item_id=catalogue.id,
+            submitter_user_id=submitter_id,
+            quarantine_storage_key="catalogue-media/quarantine/community-approved",
+            original_storage_key="catalogue-media/original/community-approved",
+            original_filename="community-approved.webp",
+            declared_media_type="image/webp",
+            detected_media_type="image/webp",
+            byte_size=4,
+            width=640,
+            height=480,
+            content_sha256=b"c" * 32,
+            processing_status=CatalogueMediaStatus.APPROVED,
+            media_type="general",
+            content_kind="photograph",
+            rights_basis="own_work",
+            rights_declaration_version="catalogue-media-rights-v1",
+            rights_declared_at=utcnow(),
+            rights_confirmed=True,
+            review_fingerprint=b"r" * 32,
+            attribution_required=False,
+            sort_order=0,
+            is_primary=True,
+            upload_expires_at=utcnow() + timedelta(hours=1),
+        )
+        session.add(approved)
+        await session.flush()
+        session.add(
+            CatalogueMediaDerivative(
+                catalogue_media_id=approved.id,
+                kind="gallery",
+                storage_key="catalogue-media/derivatives/community-approved/gallery.webp",
+                media_type="image/webp",
+                byte_size=4,
+                width=640,
+                height=480,
+            )
         )
 
     rejected = await owner.post(

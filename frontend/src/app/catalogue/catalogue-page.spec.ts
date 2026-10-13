@@ -81,7 +81,8 @@ describe('CataloguePage', () => {
       expect.objectContaining({ q: 'Москвич', page: 2, pageSize: 24 }),
     );
     expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
-    expect(root.textContent).toContain('No approved image');
+    expect(root.textContent).toContain('Catalogue image under review');
+    expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
   });
 
   it('suppresses a superseded response after a query change', () => {

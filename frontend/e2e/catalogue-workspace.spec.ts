@@ -50,20 +50,7 @@ const catalogueItem = {
   aliases: ['Moskvich 426'],
   merged_into_id: null,
   merged_at: null,
-  primary_image: {
-    media_id: '93000000-0000-4000-8000-000000000020',
-    url: `${new URL(englishOrigin).origin}/x3a-assets/moskvich.svg`,
-    url_expires_at: '2026-10-06T00:00:00Z',
-    media_type: 'image/svg+xml',
-    width: 960,
-    height: 720,
-    view_type: 'front_three_quarter',
-    content_kind: 'prototype_illustration',
-    prototype_granularity: 'exact_modification',
-    alt_text: 'Green Moskvich 426 prototype illustration',
-    attribution_required: false,
-    public_attribution: null,
-  },
+  primary_image: null,
 };
 
 async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<void> {
@@ -85,13 +72,6 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
         is_catalogue_reviewer: false,
       }),
     ),
-  );
-  await page.route('**/x3a-assets/moskvich.svg', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720"><rect width="960" height="720" fill="#eee9df"/><path d="M120 470h720l-70-155-165-70H350l-150 90z" fill="#315b52"/><circle cx="300" cy="490" r="70"/><circle cx="690" cy="490" r="70"/></svg>',
-    }),
   );
   await page.route('**/api/v1/catalogue/manufacturers**', (route) =>
     route.fulfill(json({ items: [catalogueItem.manufacturer], page: 1, page_size: 100, total: 1 })),
@@ -214,6 +194,14 @@ async function capture(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: resolve(reviewDirectory, name), fullPage: true });
 }
 
+async function expectPlaceholderBrandAsset(page: Page): Promise<void> {
+  const wordmark = page.locator('app-catalogue-media-placeholder img');
+  await expect(wordmark).toBeVisible();
+  await expect
+    .poll(() => wordmark.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+}
+
 test('collector browses, filters, opens detail, and expands provenance accessibly', async ({
   page,
 }) => {
@@ -223,6 +211,8 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
   await expect(page.getByText('Москвич-426')).toBeVisible();
   await expect(page.getByText('not a shop or marketplace')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+  await expectPlaceholderBrandAsset(page);
   await capture(page, 'catalogue-browse-desktop.png');
   await page.getByLabel('Search Catalogue').fill('Москвич');
   await page.getByLabel('Manufacturer').selectOption('93000000-0000-4000-8000-000000000010');
@@ -231,6 +221,7 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
   await expect(page.getByText('not a sale listing')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Available for exchange' })).toBeVisible();
   await expect(
     page.getByText('No collectors have marked this model for exchange yet.'),
@@ -265,8 +256,13 @@ test('mobile drawer, filters, detail, and back navigation form one bounded flow'
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
   await mockCatalogue(page);
   await page.goto(`${englishOrigin}/catalogue`);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
+  await expectPlaceholderBrandAsset(page);
+  await capture(page, 'catalogue-browse-mobile-dark.png');
   await page.getByRole('button', { name: 'Menu' }).click();
   const drawer = page.locator('#mobile-navigation');
   await drawer.getByRole('link', { name: 'Catalogue', exact: true }).click();
@@ -285,9 +281,11 @@ test('Catalogue browse and detail remain bounded at required viewport widths', a
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await page.goto(`${englishOrigin}/catalogue`);
     await expect(page.getByRole('heading', { level: 1, name: 'Catalogue' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
     await expectNoOverflow(page);
     await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Catalogue image under review' })).toBeVisible();
     await expectNoOverflow(page);
     if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
   }
@@ -299,5 +297,6 @@ test('Russian Catalogue route is translated and functional', async ({ page }) =>
   await expect(page.getByRole('heading', { level: 1, name: 'Каталог' })).toBeVisible();
   await expect(page.getByLabel('Поиск по Каталогу')).toBeVisible();
   await expect(page.getByText('Записей в Каталоге: 1')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Изображение Каталога на проверке' })).toBeVisible();
   await capture(page, 'catalogue-browse-ru.png');
 });

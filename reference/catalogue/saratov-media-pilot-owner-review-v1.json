@@ -1,0 +1,227 @@
+{
+  "schema_version": "catalogue-media-owner-review-v1",
+  "review_version": "saratov-media-pilot-2a3",
+  "based_on_manifest": "reference/catalogue/saratov-media-pilot-v1.json",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "generation_request_limit": 3,
+  "generation_request_count": 3,
+  "automatic_retry_count": 0,
+  "owner_decisions": [
+    {
+      "source_record_key": "saratov:numbered:A8",
+      "model_number": "A8",
+      "catalogue_item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+      "selected_media_id": "9d2c7b87-0025-51b2-9c61-429a649307ed",
+      "selected_media_sha256": "138fb85ff46c506180ce37fd7cd8a40f4234532d46d460cf284e0738b67916c3",
+      "decision": "requires_correction",
+      "factual_verification": false,
+      "preserve_existing_media": true,
+      "public_eligible": false,
+      "notes": [
+        "Current asset has four round headlamps.",
+        "Owner selected the rectangular-headlamp A2 geometry for the correction candidate.",
+        "A8 production history contains multiple fascia and decoration variants, so final historical execution remains owner review work."
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A17",
+      "model_number": "A17",
+      "catalogue_item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+      "selected_media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+      "selected_media_sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+      "decision": "owner_visually_accepted",
+      "factual_verification": false,
+      "preserve_existing_media": true,
+      "public_eligible": false,
+      "notes": [
+        "Owner visually accepted the existing yellow-blue GAI illustration.",
+        "The asset must not be regenerated or overwritten.",
+        "Detailed historical execution and any ANS issue 18 reuse decision remain separate."
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A23",
+      "model_number": "A23",
+      "catalogue_item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec",
+      "selected_media_id": "c9222a13-5499-5a37-b753-defe60ecf5dd",
+      "selected_media_sha256": "06cb0622022371505a660839f873802f982a7cda09755fca22907dbbba7611a1",
+      "decision": "requires_correction",
+      "factual_verification": false,
+      "preserve_existing_media": true,
+      "public_eligible": false,
+      "notes": [
+        "Current asset has an incorrect four-headlamp front.",
+        "A13 supplies the one-round-headlamp-per-side station-wagon geometry.",
+        "Aeroflot equipment, decoration and production-period details still require variant-level review."
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A26",
+      "model_number": "A26",
+      "catalogue_item_id": "fd4d4632-062c-4d33-b85f-172013d6d452",
+      "selected_media_id": "02525e64-8f70-5697-9195-18fa33ad26db",
+      "selected_media_sha256": "fa05abf4c8a2723ed0c9db39efed1a0281f462e68df548ed4c9484bd89c731bf",
+      "decision": "requires_correction",
+      "factual_verification": false,
+      "preserve_existing_media": true,
+      "public_eligible": false,
+      "notes": [
+        "Current asset has an incorrect four-headlamp front.",
+        "A14 supplies the one-round-headlamp-per-side sedan geometry.",
+        "Beacon, loudspeaker and decal/tampo period details still require variant-level review."
+      ]
+    }
+  ],
+  "correction_candidates": [
+    {
+      "source_record_key": "saratov:numbered:A8",
+      "model_number": "A8",
+      "correction_target": "Replace the four-round-headlamp fascia with the owner-selected A2 rectangular-headlamp geometry while retaining the A8 GAI execution.",
+      "preserved_service_identity": [
+        "yellow body",
+        "dark-blue service stripe",
+        "Militsiya/GAI identity",
+        "single blue roof beacon",
+        "Soviet door insignia"
+      ],
+      "generation_inputs": [
+        {
+          "role": "current_internal_service_asset",
+          "path": "production-media://9d2c7b87-0025-51b2-9c61-429a649307ed",
+          "sha256": "138fb85ff46c506180ce37fd7cd8a40f4234532d46d460cf284e0738b67916c3",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        },
+        {
+          "role": "internal_project_geometry_anchor",
+          "path": "production-media://aa382eb1-2402-5067-bffa-e2fafef128a6",
+          "sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        }
+      ],
+      "verification_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=30",
+        "https://ru.wikipedia.org/wiki/Москвич-412"
+      ],
+      "candidate_path": "artifacts/catalogue-recovery-2a3/A8-candidate-1.png",
+      "candidate_sha256": "0d9452ff3b666c63e85e470ebe549ac71a351dc96f1364db5d36b4ae1d1347f8",
+      "generation_request_number": 1,
+      "automatic_retries": 0,
+      "status": "internal_owner_review_required",
+      "factually_verified": false,
+      "public_eligible": false,
+      "cross_series_rebindings": [],
+      "outstanding_verification": [
+        "Confirm that the selected rectangular-headlamp execution is the intended A8 production variant.",
+        "Confirm stripe, lettering, emblems, bonnet colour and beacon for the intended period.",
+        "Owner must accept or reject the generated candidate as a whole."
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A23",
+      "model_number": "A23",
+      "correction_target": "Replace the four-headlamp fascia with coherent A13 GAZ-24-02 geometry having one round headlamp per side while retaining Aeroflot Escort identity.",
+      "preserved_service_identity": [
+        "orange station-wagon body",
+        "red belt line",
+        "Aeroflot roof lightbox",
+        "single blue beacon",
+        "radio antenna"
+      ],
+      "generation_inputs": [
+        {
+          "role": "current_internal_service_asset",
+          "path": "production-media://c9222a13-5499-5a37-b753-defe60ecf5dd",
+          "sha256": "06cb0622022371505a660839f873802f982a7cda09755fca22907dbbba7611a1",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        },
+        {
+          "role": "internal_project_geometry_anchor",
+          "path": "production-media://b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+          "sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        },
+        {
+          "role": "licensed_generation_input",
+          "path": "artifacts/catalogue-illustration-poc/r1/references/gaz-24-02/reference-be96a2355ad200cd.jpg",
+          "sha256": "c5d3884af436bd44a74b146b6251e896b96cdc2221d26cb83f0d5bea35e34d60",
+          "licence": "CC BY 2.0; Torsten Maue",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wolga_(7907049306).jpg"
+        }
+      ],
+      "verification_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32",
+        "https://rudiecast.wordpress.com/2018/04/13/gaz-24-02-escort-a23/"
+      ],
+      "candidate_path": "artifacts/catalogue-recovery-2a3/A23-candidate-1.png",
+      "candidate_sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+      "generation_request_number": 2,
+      "automatic_retries": 0,
+      "status": "internal_owner_review_required",
+      "factually_verified": false,
+      "public_eligible": false,
+      "cross_series_rebindings": [],
+      "outstanding_verification": [
+        "Choose and document the intended decal or tampo production period.",
+        "Confirm lightbox colour/text, beacon, antenna, mirrors and rear-window lettering for that period.",
+        "Do not infer equivalence with DeAgostini ANS issue 21."
+      ]
+    },
+    {
+      "source_record_key": "saratov:numbered:A26",
+      "model_number": "A26",
+      "correction_target": "Replace the four-headlamp fascia with coherent A14 GAZ-24 geometry having one round headlamp per side while retaining GAI identity.",
+      "preserved_service_identity": [
+        "yellow sedan body",
+        "dark-blue service stripe",
+        "Militsiya/GAI identity",
+        "single central blue beacon",
+        "two roof loudspeakers"
+      ],
+      "generation_inputs": [
+        {
+          "role": "current_internal_service_asset",
+          "path": "production-media://02525e64-8f70-5697-9195-18fa33ad26db",
+          "sha256": "fa05abf4c8a2723ed0c9db39efed1a0281f462e68df548ed4c9484bd89c731bf",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        },
+        {
+          "role": "internal_project_geometry_anchor",
+          "path": "production-media://59caa6bc-ffea-5791-a4d2-da57fd144823",
+          "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+          "licence": "project-owned generated catalogue asset",
+          "source_url": null
+        },
+        {
+          "role": "licensed_generation_input",
+          "path": "artifacts/catalogue-illustration-poc/r1/references/gaz-24/reference-960cca44a0b08aaf.jpg",
+          "sha256": "4f37f4b79477f25c0592812d0577b17d77c2fde911c0023711e22daab015de06",
+          "licence": "CC BY 4.0; Artyom Svetlov",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Auto_GAZ-24_Moscow_Bolshaya_Ostroumovskaya_street_В508НВ97_2025-02_147.jpg"
+        }
+      ],
+      "verification_sources": [
+        "https://mossarincotex.forumbb.ru/viewtopic.php?id=32",
+        "https://model-ussr143.ru/2025/12/10/model-gaz-24-milicziya-s-katalozhnym-nomerom-a26-masshtab-1-43/"
+      ],
+      "candidate_path": "artifacts/catalogue-recovery-2a3/A26-candidate-1.png",
+      "candidate_sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+      "generation_request_number": 3,
+      "automatic_retries": 0,
+      "status": "internal_owner_review_required",
+      "factually_verified": false,
+      "public_eligible": false,
+      "cross_series_rebindings": [],
+      "outstanding_verification": [
+        "Choose and document the intended decal or tampo production period.",
+        "Confirm drop or cup beacon and whether the selected twin-loudspeaker roof configuration belongs to that period.",
+        "Do not infer equivalence with DeAgostini Police special issue 1."
+      ]
+    }
+  ]
+}

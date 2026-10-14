@@ -11,8 +11,10 @@ from scale_model_collection.catalogue_media import (
     public_catalogue_media_is_eligible,
 )
 from scale_model_collection.catalogue_media_review_manifest import (
+    SARATOV_MEDIA_CORRECTION_MODEL_NUMBERS,
     SARATOV_MEDIA_PILOT_MODEL_NUMBERS,
     CatalogueMediaReviewManifestError,
+    load_saratov_media_owner_review_manifest,
     load_saratov_media_pilot_manifest,
     validate_saratov_media_pilot_source,
 )
@@ -21,6 +23,7 @@ from scale_model_collection.catalogue_saratov import load_saratov_manifest
 REPOSITORY = Path(__file__).parents[3]
 PILOT = REPOSITORY / "reference/catalogue/saratov-media-pilot-v1.json"
 SARATOV_SOURCE = REPOSITORY / "reference/catalogue/saratov-curated-v2.json"
+OWNER_REVIEW = REPOSITORY / "reference/catalogue/saratov-media-pilot-owner-review-v1.json"
 
 
 @pytest.mark.parametrize(
@@ -165,3 +168,59 @@ def test_saratov_pilot_cannot_claim_verification_from_approval_alone() -> None:
 
     with pytest.raises(CatalogueMediaReviewManifestError):
         load_saratov_media_pilot_manifest(json.dumps(payload).encode())
+
+
+def test_owner_review_preserves_a17_and_bounds_exactly_three_corrections() -> None:
+    review = load_saratov_media_owner_review_manifest(OWNER_REVIEW.read_bytes())
+    pilot = load_saratov_media_pilot_manifest(PILOT.read_bytes())
+    decisions = {decision.model_number: decision for decision in review.owner_decisions}
+    candidates = {candidate.model_number: candidate for candidate in review.correction_candidates}
+    pilot_releases = {release.model_number: release for release in pilot.releases}
+
+    assert decisions["A17"].decision == "owner_visually_accepted"
+    assert decisions["A17"].factual_verification is False
+    assert decisions["A17"].selected_media_sha256 == (
+        "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890"
+    )
+    assert set(candidates) == SARATOV_MEDIA_CORRECTION_MODEL_NUMBERS
+    assert {candidate.generation_request_number for candidate in candidates.values()} == {1, 2, 3}
+    assert all(candidate.automatic_retries == 0 for candidate in candidates.values())
+    assert all(candidate.public_eligible is False for candidate in candidates.values())
+    assert all(candidate.factually_verified is False for candidate in candidates.values())
+    assert all(candidate.cross_series_rebindings == [] for candidate in candidates.values())
+    for model_number, decision in decisions.items():
+        pilot_release = pilot_releases[model_number]
+        assert decision.catalogue_item_id == pilot_release.catalogue_item_id
+        assert decision.selected_media_id == pilot_release.selected_media.media_id
+        assert decision.selected_media_sha256 == pilot_release.selected_media.sha256
+    for candidate in candidates.values():
+        roles = {generation_input.role for generation_input in candidate.generation_inputs}
+        assert roles >= {"current_internal_service_asset", "internal_project_geometry_anchor"}
+        assert all(
+            generation_input.licence.startswith("CC BY")
+            for generation_input in candidate.generation_inputs
+            if generation_input.role == "licensed_generation_input"
+        )
+
+
+def test_owner_review_rejects_public_promotion_retry_or_a17_regeneration() -> None:
+    payload = json.loads(OWNER_REVIEW.read_bytes())
+    payload["correction_candidates"][0]["public_eligible"] = True
+    with pytest.raises(CatalogueMediaReviewManifestError):
+        load_saratov_media_owner_review_manifest(json.dumps(payload).encode())
+
+    payload = json.loads(OWNER_REVIEW.read_bytes())
+    payload["correction_candidates"][0]["automatic_retries"] = 1
+    with pytest.raises(CatalogueMediaReviewManifestError):
+        load_saratov_media_owner_review_manifest(json.dumps(payload).encode())
+
+    payload = json.loads(OWNER_REVIEW.read_bytes())
+    payload["correction_candidates"].append(
+        {
+            **payload["correction_candidates"][0],
+            "model_number": "A17",
+            "source_record_key": "saratov:numbered:A17",
+        }
+    )
+    with pytest.raises(CatalogueMediaReviewManifestError):
+        load_saratov_media_owner_review_manifest(json.dumps(payload).encode())

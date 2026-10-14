@@ -4,6 +4,10 @@ Status: local internal-review foundation; no media published or regenerated.
 
 Date: 2026-10-14.
 
+Recovery 2A.3 owner decisions and the three bounded correction candidates are documented in
+[`CATALOGUE_RECOVERY_2A3_OWNER_REVIEW.md`](CATALOGUE_RECOVERY_2A3_OWNER_REVIEW.md). That later review
+record preserves this pilot's eight-release scope and fail-closed publication status.
+
 ## Scope and historical semantics
 
 The numbered, post-numbered and unnumbered Saratov models are production periods inside one
@@ -126,9 +130,10 @@ and must pass its own complete-cohort gate. Publishing reviewed individual relea
 would require changing `complete-reviewed-series-v1`; that alternative is not implemented and
 requires explicit owner approval.
 
-## Next owner decision
+## Original 2A.1 next-decision boundary
 
 Review the contact sheet and manifest, then select which of the four locally available candidates
 may proceed to evidence-based visual verification. Acquire the four unavailable selected binaries
 through an approved read-only evidence workflow before judging them. Do not reopen the illustration
-factory or apply the legacy planner.
+factory or apply the legacy planner. Recovery 2A.2 completed that bounded retrieval and Recovery
+2A.3 records the resulting owner decisions; this paragraph remains as historical context.

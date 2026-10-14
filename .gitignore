@@ -55,6 +55,12 @@ artifacts/catalogue-recovery-v2r4-correction/normalized/
 artifacts/catalogue-recovery-v2r4-wave2/candidates/
 artifacts/catalogue-recovery-v2r4-wave2/contact-sheet-work/
 artifacts/catalogue-recovery-v2r4-wave2/normalized/
+artifacts/catalogue-recovery-v2r4-russo-balt/candidates/
+artifacts/catalogue-recovery-v2r4-russo-balt/assessments/
+artifacts/catalogue-recovery-v2r4-russo-balt/local-catalogue/
+artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/
+artifacts/catalogue-recovery-v2r4-saratov-cohort/assessments/
+artifacts/catalogue-recovery-v2r4-saratov-cohort/local-catalogue/
 
 # Catalogue illustration factory operator/runtime work
 /backend/work/

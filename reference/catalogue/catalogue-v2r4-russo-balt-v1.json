@@ -1,0 +1,428 @@
+{
+  "schema_version": "catalogue-v2r4-russo-balt-v1",
+  "baseline_commit": "a37e58160ec1879554725e6d4b552e1d5a2d038c",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v1",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "scope": {
+    "source": "saratov-curated-v2",
+    "articles": [
+      "A22",
+      "A32",
+      "A35",
+      "A36",
+      "A37"
+    ],
+    "count": 5
+  },
+  "generation_budget": {
+    "requests_used": 10,
+    "initial_candidates": 5,
+    "owner_directed_framing_revisions": 5,
+    "automatic_retries": 0
+  },
+  "generation_contract": {
+    "provider": "OpenAI built-in ImageGen",
+    "initial_prompt_set": "Use the owner-supplied release reference for vehicle geometry and the project-owned R4 anchor for style only. Preserve the exact Russo-Balt body type and release identity. Render a complete vehicle, front-left three-quarter at headlamp height, nose left, on an opaque uniform #F3EAD8 1536x1024 canvas with restrained light and contact shadow; no scenery, text, watermark, mirror or invented equipment.",
+    "framing_revision_prompt_set": "Edit only the first generated candidate; preserve its vehicle identity and geometry, and reduce scale to balanced complete-vehicle margins on the same exact V2/R4 canvas. The R4 anchor remains style-only.",
+    "negative_constraints": [
+      "no cross-release geometry substitution",
+      "no external site image used as a generation input",
+      "no crop, mirror, text, watermark, scenery or public activation"
+    ]
+  },
+  "style_anchor": {
+    "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+    "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+    "role": "visual style, background, lighting and framing only"
+  },
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-v2r4-russo-balt/russo-balt-review-contact-sheet-v1.jpg",
+    "sha256": "998e89fde50d537735e4e8696cdaec7dcc25870cafc3fb55d72cbb60293e81e6",
+    "columns": [
+      "current Catalogue",
+      "owner reference",
+      "selected V2/R4 candidate"
+    ]
+  },
+  "input_policy": {
+    "external_site_images_used_for_generation": false,
+    "owner_supplied_references_used": true,
+    "project_style_anchor_used": true,
+    "textual_factual_sources_used_for_review": true
+  },
+  "records": [
+    {
+      "article": "A22",
+      "source_record_key": "saratov:numbered:A22",
+      "catalogue_name": "Руссо-Балт С24/40",
+      "article_codes": [
+        "С-СО-126Д"
+      ],
+      "current_media": {
+        "media_id": "a391f46a-e0e3-5d96-8e79-20e3fcd1d04f",
+        "sha256": "4b2a075f68cf7d762085d9e0664e4581d140f00d1606aa921076680ce25d57f5",
+        "storage_key": "catalogue-media/originals/a391f46a-e0e3-5d96-8e79-20e3fcd1d04f/original"
+      },
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/Р-Б/с24-40 торпедо а22.jpg",
+        "sha256": "0f38b0a8b2a268fe549a6e656c1ea5233ddc479c8f715d88683e69da2d5fd94e",
+        "role": "owner-supplied visual reference"
+      },
+      "factual_source": {
+        "url": "http://denisovets.ru/rb/rbpages/rbs2440torpedo.html",
+        "role": "specialist factual description only; no external image was submitted to generation"
+      },
+      "known_evidence_and_uncertainty": [
+        "C24/40 Torpedo identity is supported.",
+        "Early model releases with red seats are described; final release-level trim remains owner review."
+      ],
+      "initial_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A22-russo-balt-c24-40-torpedo-candidate-1.png",
+        "sha256": "3b4226c030d5ac0b035f79ef59bdaf6133f2dd5786d8a22f3dc1e5b58cc86362",
+        "preservation": "append-only internal attempt"
+      },
+      "selected_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A22-russo-balt-c24-40-torpedo-framing-revision-2.png",
+        "sha256": "7258b3d2c094485df7131d804ddf276dbc459d51e5274b0bcc1f83b9a60015c3",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v1",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 8.06,
+          "border_p95_delta": 9,
+          "corner_patch_spread": 0.09,
+          "background_compliant": true,
+          "subject_bbox": [
+            112,
+            184,
+            1416,
+            864
+          ],
+          "subject_width_ratio": 0.849,
+          "subject_height_ratio": 0.6641,
+          "margins": [
+            0.0729,
+            0.1797,
+            0.0781,
+            0.1562
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        }
+      },
+      "review_status": "pending_owner_review",
+      "factual_verification": false,
+      "local_media_id": "7c26518c-0018-57d7-8ff4-3e051fdbb1ca",
+      "binding_status": "isolated_local_pending_review",
+      "public_eligible": false
+    },
+    {
+      "article": "A32",
+      "source_record_key": "saratov:numbered:A32",
+      "catalogue_name": "Руссо-Балт С24/40 Лимузин",
+      "article_codes": [
+        "С-СО-229Д"
+      ],
+      "current_media": {
+        "media_id": "4464d185-e0d8-5559-852c-ca4ff436dfaf",
+        "sha256": "5fc05e5acb6fa2ed0e5cf000f5433f6bd3ed63ed9c7d2eff3bd436ff4efdf388",
+        "storage_key": "catalogue-media/originals/4464d185-e0d8-5559-852c-ca4ff436dfaf/original"
+      },
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/Р-Б/Russo-baltC24-40 лимузин а32.jpg",
+        "sha256": "979753be4e858d60f8b2403a9ba19622e59024642278118864d1ae3fa0d03189",
+        "role": "owner-supplied visual reference"
+      },
+      "factual_source": {
+        "url": "http://denisovets.ru/rb/rbpages/rbs2435limo.html",
+        "role": "specialist factual description only; no external image was submitted to generation"
+      },
+      "known_evidence_and_uncertainty": [
+        "The Catalogue currently names A32 as C24/40 Limousine.",
+        "The owner reference and specialist description point to a C24/35 VII-series custom limousine, while historical model naming also includes C24/30 limousine.",
+        "Taxonomy must be resolved before any binding; visual candidate follows the owner-provided geometry only."
+      ],
+      "initial_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A32-russo-balt-limousine-candidate-1.png",
+        "sha256": "91ff02e7d559a54c02f0b6f51c5a617d2f642280bd2932c9f235e2611fb935b9",
+        "preservation": "append-only internal attempt"
+      },
+      "selected_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A32-russo-balt-limousine-framing-revision-2.png",
+        "sha256": "ec71c59b60e46dc8ff16e3d96017b2cfffcc46d8db7ed42b56d96334285ae958",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v1",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 6.65,
+          "border_p95_delta": 7,
+          "corner_patch_spread": 0.47,
+          "background_compliant": true,
+          "subject_bbox": [
+            176,
+            144,
+            1376,
+            872
+          ],
+          "subject_width_ratio": 0.7812,
+          "subject_height_ratio": 0.7109,
+          "margins": [
+            0.1146,
+            0.1406,
+            0.1042,
+            0.1484
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      },
+      "review_status": "pending_owner_review",
+      "factual_verification": false,
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A35",
+      "source_record_key": "saratov:numbered:A35",
+      "catalogue_name": "Руссо-Балт С24/30 Ландоле",
+      "article_codes": [
+        "С-СО-276Д"
+      ],
+      "current_media": {
+        "media_id": "83ce35ce-964a-5867-bac3-82013b635d8b",
+        "sha256": "cbd35fd83f600c9e52f9e67c6aaa35d3f9e25f5c15911338a57051df60c5158b",
+        "storage_key": "catalogue-media/originals/83ce35ce-964a-5867-bac3-82013b635d8b/original"
+      },
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/Р-Б/с24-30 ландоле а35.jpg",
+        "sha256": "367c08272f3b8f19ae0359f0394dfa1d11b6dad5f6c5db3682da24fe55f2aa16",
+        "role": "owner-supplied visual reference"
+      },
+      "factual_source": {
+        "url": "http://denisovets.ru/rb/rbpages/rbs2430lando.html",
+        "role": "specialist factual description only; no external image was submitted to generation"
+      },
+      "known_evidence_and_uncertainty": [
+        "C24/30 Landaulet identity and 1910 execution are supported.",
+        "Release-level steering-wheel and rear-lamp details remain owner review."
+      ],
+      "initial_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A35-russo-balt-c24-30-landaulet-candidate-1.png",
+        "sha256": "38699eff3e12c5cd28180f079f71962b45bc707cbedea3005701b3794f06e213",
+        "preservation": "append-only internal attempt"
+      },
+      "selected_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A35-russo-balt-c24-30-landaulet-framing-revision-2.png",
+        "sha256": "535d30d89c9db1de6e2fbe6d09877572a44816b02e40cb856fd7f2e9d9cff77b",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v1",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 2.61,
+          "border_p95_delta": 3,
+          "corner_patch_spread": 1.01,
+          "background_compliant": true,
+          "subject_bbox": [
+            136,
+            144,
+            1408,
+            880
+          ],
+          "subject_width_ratio": 0.8281,
+          "subject_height_ratio": 0.7188,
+          "margins": [
+            0.0885,
+            0.1406,
+            0.0833,
+            0.1406
+          ],
+          "passenger_car_target": "pass",
+          "clipping": "pass",
+          "problems": []
+        }
+      },
+      "review_status": "pending_owner_review",
+      "factual_verification": false,
+      "local_media_id": "ffea2e7f-6316-5a95-8afe-030fd4f4f14d",
+      "binding_status": "isolated_local_pending_review",
+      "public_eligible": false
+    },
+    {
+      "article": "A36",
+      "source_record_key": "saratov:numbered:A36",
+      "catalogue_name": "Руссо-Балт С24/30 Дубль-фаэтон",
+      "article_codes": [
+        "С-СО-280Д"
+      ],
+      "current_media": {
+        "media_id": "fe9e386a-93ae-5a49-819a-59cfe2ed5625",
+        "sha256": "a890b990869d31fd171bbfc48009e2aac22f01e5765ce5450676996bc1e5719a",
+        "storage_key": "catalogue-media/originals/fe9e386a-93ae-5a49-819a-59cfe2ed5625/original"
+      },
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/Р-Б/с24-30 дубль фаэтон а36.jpg",
+        "sha256": "38c4a5a9ad07bfdd5b82a6ad6985aeaafbfab455bdcc31809acbee1a6d9752f3",
+        "role": "owner-supplied visual reference"
+      },
+      "factual_source": {
+        "url": "http://denisovets.ru/rb/rbpages/rbs2430df.html",
+        "role": "specialist factual description only; no external image was submitted to generation"
+      },
+      "known_evidence_and_uncertainty": [
+        "C24/30 double-phaeton identity, 1909 context and separate passenger compartments are supported.",
+        "Exact release-level upholstery and trim remain owner review."
+      ],
+      "initial_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A36-russo-balt-c24-30-double-phaeton-candidate-1.png",
+        "sha256": "b5e7cad161f10854d2842a15a631c94cd510f1efcec2d786acfabb3f8aa513dd",
+        "preservation": "append-only internal attempt"
+      },
+      "selected_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A36-russo-balt-c24-30-double-phaeton-framing-revision-2.png",
+        "sha256": "0b230c663e404c915170d56f285732cfdf2faeed25e5aacbea3be510599fef0c",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v1",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 5.64,
+          "border_p95_delta": 6,
+          "corner_patch_spread": 0.54,
+          "background_compliant": true,
+          "subject_bbox": [
+            64,
+            176,
+            1480,
+            832
+          ],
+          "subject_width_ratio": 0.9219,
+          "subject_height_ratio": 0.6406,
+          "margins": [
+            0.0417,
+            0.1719,
+            0.0365,
+            0.1875
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      },
+      "review_status": "pending_owner_review",
+      "factual_verification": false,
+      "local_media_id": "b1338abf-40aa-5f3a-abe0-0dcc8dd26b08",
+      "binding_status": "isolated_local_pending_review",
+      "public_eligible": false
+    },
+    {
+      "article": "A37",
+      "source_record_key": "saratov:numbered:A37",
+      "catalogue_name": "Руссо-Балт С24/40 Лимузин-Берлин",
+      "article_codes": [
+        "С-СО-273Д"
+      ],
+      "current_media": {
+        "media_id": "4ab05a76-ceac-57e8-829b-a5744dc79d7b",
+        "sha256": "6b00b1986ac7fa84187b1e6161999ab99fafda90bdde5a56a276a92c70779e55",
+        "storage_key": "catalogue-media/originals/4ab05a76-ceac-57e8-829b-a5744dc79d7b/original"
+      },
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/Р-Б/с24-40 лимузин берлин А37.jpg",
+        "sha256": "19e02bc7ce9826219cd39e492b894f563674dc1ff422e6c9eee7118c4906c40d",
+        "role": "owner-supplied visual reference"
+      },
+      "factual_source": {
+        "url": "http://denisovets.ru/rb/rbpages/rbs2440lb.html",
+        "role": "specialist factual description only; no external image was submitted to generation"
+      },
+      "known_evidence_and_uncertainty": [
+        "C24/40 Limousine-Berlin custom-body identity and 1913 context are supported.",
+        "Mirror, spare-wheel and rear-lamp execution remain release-level review items."
+      ],
+      "initial_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A37-russo-balt-c24-40-limousine-berlin-candidate-1.png",
+        "sha256": "ffeb39a0a5c00163625580b1cf584f2eb4825239b08881bda7417cb946fa5d8c",
+        "preservation": "append-only internal attempt"
+      },
+      "selected_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A37-russo-balt-c24-40-limousine-berlin-framing-revision-2.png",
+        "sha256": "0021ba5eb5066c6709c95bca6870d403cb8bec915dae70c65e66f8f0571935f6",
+        "raster": {
+          "standard_version": "catalogue-illustration-visual-standard-v1",
+          "width": 1536,
+          "height": 1024,
+          "exact_canvas": true,
+          "opaque_canvas": true,
+          "border_mean_delta": 6.32,
+          "border_p95_delta": 7,
+          "corner_patch_spread": 0.41,
+          "background_compliant": true,
+          "subject_bbox": [
+            80,
+            184,
+            1464,
+            856
+          ],
+          "subject_width_ratio": 0.901,
+          "subject_height_ratio": 0.6562,
+          "margins": [
+            0.0521,
+            0.1797,
+            0.0469,
+            0.1641
+          ],
+          "passenger_car_target": "review",
+          "clipping": "pass",
+          "problems": [
+            "subject framing is outside the ordinary passenger-car calibration band"
+          ]
+        }
+      },
+      "review_status": "pending_owner_review",
+      "factual_verification": false,
+      "local_media_id": "2ef23dd5-af5c-5a96-ac94-1de088fcc372",
+      "binding_status": "isolated_local_pending_review",
+      "public_eligible": false
+    }
+  ],
+  "local_integration": {
+    "environment": "isolated visual Compose project",
+    "database": "smc_visual_test",
+    "bucket": "smc-visual-private-media-test",
+    "alembic_revision": "20261010_0051",
+    "pre_import_dump_sha256": "ebec7ca4e6d78808dcecbeca29490f1ef87457570f5f468ad77ec14f0a4be068",
+    "new_media_count": 4,
+    "new_derivative_count": 12,
+    "new_media_status": "pending_review",
+    "new_media_primary": false,
+    "predecessor_media_preserved": true,
+    "blocked_article": "A32",
+    "source_database_unchanged": true,
+    "production_unchanged": true
+  },
+  "safety": {
+    "isolated_local_database_mutations": true,
+    "isolated_local_storage_mutations": true,
+    "production_database_mutations": false,
+    "production_storage_mutations": false,
+    "production_changes": false,
+    "public_media_activated": false,
+    "existing_assets_overwritten": false,
+    "cross_series_rebindings": false,
+    "unrestricted_planner_run": false
+  }
+}

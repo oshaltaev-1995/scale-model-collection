@@ -1093,6 +1093,7 @@ async def import_generated_candidate(
         vehicle_key=prototype_key,
         candidate_path=candidate_path,
         semantic=semantic,
+        enforce_visual_standard=True,
     )
     attempt_number = (
         int(
@@ -1435,6 +1436,7 @@ async def import_replacement_candidate(
         vehicle_key=prototype_key,
         candidate_path=candidate_path,
         semantic=assessment.semantic,
+        enforce_visual_standard=True,
     ).model_dump(mode="json")
     qa = r4_qa_payload(prototype_key=prototype_key, assessment=assessment, base_qa=base_qa)
     candidate_key = f"catalogue-illustration/candidates/{job.id}/attempt-{attempt_number}.png"

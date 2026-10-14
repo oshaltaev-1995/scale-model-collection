@@ -530,8 +530,8 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             "licensed_visual_conditioning" if conditioned else "research_grounded_text_only"
         )
     candidate = tmp_path / "candidate.png"
-    image = Image.new("RGB", (1024, 768), "ivory")
-    ImageDraw.Draw(image).rectangle((120, 120, 904, 648), fill="navy")
+    image = Image.new("RGB", (1536, 1024), (243, 234, 216))
+    ImageDraw.Draw(image).rectangle((125, 150, 1410, 880), fill="navy")
     image.save(candidate)
     semantic = SemanticQaInput(
         overall_vehicle_identity=98,
@@ -552,6 +552,15 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         watermarks=100,
         problems=[],
         confidence="high",
+        visual_standard={
+            "orientation": "compliant",
+            "camera_at_headlamp_height": True,
+            "complete_vehicle_visible": True,
+            "balanced_framing": True,
+            "restrained_catalogue_lighting": True,
+            "uniform_studio_background": True,
+            "calibrated_against_late_v2_r4": True,
+        },
     )
     storage = ImportStorage()
     async with database.sessions.begin() as session:
@@ -655,9 +664,9 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
             plan.planning_status = "covered"
         source_media_id = source_media.id
     replacement_path = tmp_path / "replacement.png"
-    replacement_image = Image.new("RGB", (1024, 768), "ivory")
+    replacement_image = Image.new("RGB", (1536, 1024), (243, 234, 216))
     replacement_draw = ImageDraw.Draw(replacement_image)
-    replacement_draw.polygon([(150, 620), (300, 220), (900, 350), (850, 650)], fill="navy")
+    replacement_draw.polygon([(125, 850), (300, 180), (1410, 300), (1370, 875)], fill="navy")
     replacement_image.save(replacement_path)
     assessment = R4CandidateQaInput.model_validate(
         {

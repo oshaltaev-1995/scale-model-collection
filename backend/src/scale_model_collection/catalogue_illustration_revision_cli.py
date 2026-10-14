@@ -384,6 +384,7 @@ def _qa(args: argparse.Namespace) -> int:
         vehicle_key=current.vehicle_key,
         candidate_path=artifacts / attempt.candidate_path,
         semantic=semantic,
+        enforce_visual_standard=True,
     )
     attempts = [
         row.model_copy(update={"qa": result}) if row.attempt == attempt_number else row

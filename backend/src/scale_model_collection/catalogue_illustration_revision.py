@@ -42,6 +42,11 @@ from scale_model_collection.catalogue_illustration_poc import (
     target_granularity,
     validate_remote_url,
 )
+from scale_model_collection.catalogue_illustration_visual_standard import (
+    apply_generation_instruction_block,
+    canonical_output_specification,
+    canonical_style_anchor,
+)
 
 R1_STATE_VERSION = "p3.6a-r1-state-1"
 R1_PACKET_VERSION = "p3.6a-r1-generation-packet-2"
@@ -724,31 +729,23 @@ def build_generation_packet_v2(
         "period-appropriate factory wheels and trim",
         "complete unmodified vehicle with no crop through bodywork",
     ]
-    style_anchor = {
-        "viewpoint": (
-            "three-quarter view at headlamp height; vehicle nose on canvas left, rear on canvas "
-            "right, driver's longitudinal side visible"
-        ),
-        "framing": "complete vehicle, centred, approximately 78% of canvas width",
-        "background": "uniform museum ivory #F3EAD8, no texture or checkerboard",
-        "lighting": "soft upper-left archival studio key, restrained shadow directly below",
-        "rendering": "precise museum catalogue illustration, realistic proportions, consistent detail",
-        "palette": "historically plausible muted factory colour; no decorative graphics",
-    }
-    prompt = "\n".join(
-        [
-            "Use case: product-mockup",
-            "Asset type: proprietary Collector Catalogue vehicle illustration revision",
-            f"Primary request: create a historically recognizable illustration of {vehicle.canonical_name}",
-            f"Subject: {vehicle.canonical_name}, {vehicle.body_type}, {vehicle.production_years or 'period-correct'}",
-            *(f"Style anchor {key}: {value}" for key, value in style_anchor.items()),
-            "Constraints: use the supplied lawful references only for vehicle identity and geometry; preserve exact body type and door count",
-            "Constraints: show one complete vehicle only; no registration text, logos rendered as random text, people, scenery, packaging, or stands",
-            "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, watermarks, baked transparency grids, invented panels or badges",
-            f"Critical visual characteristics: {'; '.join(critical)}",
-            f"Identity granularity: {granularity.value}",
-            f"Known ambiguity: {vehicle.ambiguity_notes or 'none recorded'}",
-        ]
+    style_anchor = canonical_style_anchor()
+    prompt = apply_generation_instruction_block(
+        "\n".join(
+            [
+                "Use case: product-mockup",
+                "Asset type: proprietary Collector Catalogue vehicle illustration revision",
+                f"Primary request: create a historically recognizable illustration of {vehicle.canonical_name}",
+                f"Subject: {vehicle.canonical_name}, {vehicle.body_type}, {vehicle.production_years or 'period-correct'}",
+                *(f"Style anchor {key}: {value}" for key, value in style_anchor.items()),
+                "Constraints: use the supplied lawful references only for vehicle identity and geometry; preserve exact body type and door count",
+                "Constraints: show one complete vehicle only; no registration text, logos rendered as random text, people, scenery, packaging, or stands",
+                "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, watermarks, baked transparency grids, invented panels or badges",
+                f"Critical visual characteristics: {'; '.join(critical)}",
+                f"Identity granularity: {granularity.value}",
+                f"Known ambiguity: {vehicle.ambiguity_notes or 'none recorded'}",
+            ]
+        )
     )
     return GenerationPacketV2(
         packet_version=R1_PACKET_VERSION,
@@ -771,12 +768,7 @@ def build_generation_packet_v2(
         generation_provider=provider,
         generation_model=model,
         style_anchor=style_anchor,
-        output_specification={
-            "master": "high-quality PNG",
-            "derivative": "WebP, 960 px maximum edge",
-            "canvas": "1536×1024 landscape preferred",
-            "background": "uniform museum ivory #F3EAD8",
-        },
+        output_specification=canonical_output_specification(),
         prompt=prompt,
     )
 

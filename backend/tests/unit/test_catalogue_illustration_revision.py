@@ -340,12 +340,11 @@ def test_packet_v2_requires_passed_reference_and_standardizes_style() -> None:
 
     assert packet.packet_version == "p3.6a-r1-generation-packet-2"
     assert packet.generation_template_version == "COLLECTOR_CATALOGUE_ILLUSTRATION_V2"
-    assert (
-        packet.style_anchor["background"]
-        == "uniform museum ivory #F3EAD8, no texture or checkerboard"
-    )
+    assert "uniform warm museum ivory #F3EAD8" in packet.style_anchor["background"]
     assert "nose on canvas left" in packet.style_anchor["viewpoint"]
     assert "driver's longitudinal side visible" in packet.style_anchor["viewpoint"]
+    assert packet.output_specification["canvas"] == "1536×1024 pixels exactly; 3:2 landscape"
+    assert "catalogue-illustration-visual-standard-v1" in packet.prompt
     assert "baked transparency grids" in packet.prompt
 
 

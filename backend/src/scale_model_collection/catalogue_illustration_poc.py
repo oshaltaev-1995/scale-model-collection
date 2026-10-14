@@ -25,6 +25,11 @@ import httpx
 from PIL import Image, ImageChops, ImageStat, UnidentifiedImageError
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from scale_model_collection.catalogue_illustration_visual_standard import (
+    ManualVisualStandardAssessment,
+    inspect_visual_standard_raster,
+)
+
 ILLUSTRATION_TEMPLATE_VERSION = "COLLECTOR_CATALOGUE_ILLUSTRATION_V1"
 POC_STATE_VERSION = "p3.6a-state-1"
 MAX_REFERENCE_BYTES = 20 * 1024 * 1024
@@ -247,6 +252,7 @@ class SemanticQaInput(BaseModel):
     watermarks: int = Field(ge=0, le=100)
     problems: list[str] = Field(default_factory=list, max_length=30)
     confidence: ResolutionConfidence
+    visual_standard: ManualVisualStandardAssessment | None = None
 
 
 class QaResult(BaseModel):
@@ -779,10 +785,105 @@ def _technical_qa(path: Path) -> tuple[list[QaCategoryResult], list[str], str]:
     return categories, problems, checksum
 
 
+def _visual_standard_categories(
+    candidate_path: Path,
+    manual: ManualVisualStandardAssessment | None,
+) -> tuple[list[QaCategoryResult], list[str]]:
+    raster = inspect_visual_standard_raster(candidate_path)
+    categories = [
+        QaCategoryResult(
+            category="canonical_canvas",
+            score=100 if raster.exact_canvas else 0,
+            result="pass" if raster.exact_canvas else "fail",
+            detail=f"{raster.width}×{raster.height}; exact 1536×1024 required",
+        ),
+        QaCategoryResult(
+            category="canonical_background",
+            score=100 if raster.background_compliant else 0,
+            result="pass" if raster.background_compliant else "fail",
+            detail=(
+                f"border mean delta {raster.border_mean_delta:.2f}; "
+                f"p95 {raster.border_p95_delta}; corner spread {raster.corner_patch_spread:.2f}"
+            ),
+        ),
+        QaCategoryResult(
+            category="canonical_subject_scale",
+            score={"pass": 100, "review": 70, "fail": 0}[raster.passenger_car_target],
+            result=raster.passenger_car_target,
+            detail=(
+                f"width ratio {raster.subject_width_ratio}; "
+                f"height ratio {raster.subject_height_ratio}; passenger-car band is advisory"
+            ),
+        ),
+        QaCategoryResult(
+            category="canonical_clipping",
+            score={"pass": 100, "review": 65, "fail": 0}[raster.clipping],
+            result=raster.clipping,
+            detail=f"margins {raster.margins}",
+        ),
+    ]
+    problems = list(raster.problems)
+    if manual is None:
+        categories.append(
+            QaCategoryResult(
+                category="canonical_visual_review",
+                score=50,
+                result="review",
+                detail="orientation, camera, lighting and late-V2/R4 calibration not recorded",
+            )
+        )
+        problems.append("canonical visual-standard review must be recorded")
+        return categories, problems
+
+    manual_flags = (
+        manual.camera_at_headlamp_height,
+        manual.complete_vehicle_visible,
+        manual.balanced_framing,
+        manual.restrained_catalogue_lighting,
+        manual.uniform_studio_background,
+        manual.calibrated_against_late_v2_r4,
+    )
+    if manual.orientation == "noncompliant" or not all(manual_flags):
+        manual_result: Literal["pass", "fail", "review"] = "fail"
+        manual_score = 0
+        problems.append("manual canonical visual-standard assessment failed")
+    elif manual.orientation == "uncertain":
+        manual_result = "review"
+        manual_score = 60
+        problems.append("canonical orientation remains uncertain")
+    else:
+        manual_result = "pass"
+        manual_score = 100
+    problems.extend(manual.notes)
+    categories.append(
+        QaCategoryResult(
+            category="canonical_visual_review",
+            score=manual_score,
+            result=manual_result,
+            detail=(
+                f"orientation={manual.orientation}; camera/framing/lighting/background/"
+                "calibration explicitly assessed"
+            ),
+        )
+    )
+    return categories, problems
+
+
 def evaluate_candidate(
-    *, vehicle_key: str, candidate_path: Path, semantic: SemanticQaInput | None
+    *,
+    vehicle_key: str,
+    candidate_path: Path,
+    semantic: SemanticQaInput | None,
+    enforce_visual_standard: bool = False,
 ) -> QaResult:
     categories, problems, checksum = _technical_qa(candidate_path)
+    if enforce_visual_standard:
+        standard_categories, standard_problems = _visual_standard_categories(
+            candidate_path,
+            semantic.visual_standard if semantic is not None else None,
+        )
+        categories.extend(standard_categories)
+        problems.extend(standard_problems)
     confidence = ResolutionConfidence.MEDIUM
     if semantic is None:
         for category in (
@@ -814,7 +915,9 @@ def evaluate_candidate(
         problems.append("semantic vehicle QA requires a recorded vision assessment")
     else:
         confidence = semantic.confidence
-        for category, score in semantic.model_dump(exclude={"problems", "confidence"}).items():
+        for category, score in semantic.model_dump(
+            exclude={"problems", "confidence", "visual_standard"}
+        ).items():
             if not isinstance(score, int):
                 raise TypeError("semantic QA scores must be integers")
             categories.append(
@@ -828,8 +931,19 @@ def evaluate_candidate(
         problems.extend(semantic.problems)
     total = round(sum(category.score for category in categories) / len(categories))
     has_failure = any(category.result == "fail" for category in categories)
+    has_required_standard_review = enforce_visual_standard and any(
+        category.result == "review"
+        and category.category in {"canonical_clipping", "canonical_visual_review"}
+        for category in categories
+    )
     recommendation: Literal["pass", "fail", "review"] = (
-        "fail" if has_failure or total < 60 else "pass" if total >= 80 and semantic else "review"
+        "fail"
+        if has_failure or total < 60
+        else "review"
+        if has_required_standard_review
+        else "pass"
+        if total >= 80 and semantic
+        else "review"
     )
     return QaResult(
         qa_version="p3.6a-qa-1",

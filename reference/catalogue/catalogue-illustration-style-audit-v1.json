@@ -1,0 +1,178 @@
+{
+  "audit_version": "catalogue-illustration-style-audit-v1",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v1",
+  "baseline_commit": "30915611313aa5f575671da5c10df08cb8e5795d",
+  "scope": "read-only local audit of the latest Saratov and related candidates",
+  "classification_values": [
+    "STYLE_PASS",
+    "TECHNICAL_NORMALIZATION_POSSIBLE",
+    "STYLE_REGEN_REQUIRED",
+    "HISTORICAL_REVIEW_REQUIRED",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "calibration_assets": [
+    {
+      "identity": "VAZ-2101",
+      "factory_index": 131,
+      "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "source": "late V2/R4 approved audit set"
+    },
+    {
+      "identity": "GAZ-24",
+      "factory_index": 146,
+      "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "source": "late V2/R4 approved audit set"
+    }
+  ],
+  "contact_sheet": {
+    "local_path": "artifacts/catalogue-recovery-saratov-continuation/visual-standard-audit-v1/catalogue-style-drift-contact-sheet-v1.jpg",
+    "sha256": "549721e0795fa6e9f22c3d83ae6f181f3db4cc85556ca2811a73f653b12623bd",
+    "tracked": false
+  },
+  "candidates": [
+    {
+      "article": "A2",
+      "identity": "Moskvich-412",
+      "asset": "artifacts/catalogue-recovery-2a4/A2-refined-candidate-4-owner-review.png",
+      "sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8177, "subject_height_ratio": 0.5547, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Owner-accepted geometry is valuable, but scale, lighting and rendering differ materially from the late V2/R4 calibration set; do not normalize destructively."
+    },
+    {
+      "article": "A8",
+      "identity": "Moskvich-412 GAI",
+      "asset": "artifacts/catalogue-recovery-2a4/A8-refined-candidate-2-owner-accepted.png",
+      "sha256": "fee0f322267db7a1a758ad77f14f091650856c7eb70ea650b14f60e5c1f9c06a",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8125, "subject_height_ratio": 0.6094, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Owner accepted the corrected fascia and wheels, but catalogue-session scale and lighting remain inconsistent with the late V2/R4 set."
+    },
+    {
+      "article": "A17",
+      "identity": "VAZ-2101 GAI",
+      "asset": "recovery-2a2:A17-original",
+      "sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.7135, "subject_height_ratio": 0.5625, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "TECHNICAL_NORMALIZATION_POSSIBLE",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Owner visually accepted the current vehicle. Its smaller scale can be normalized append-only, but factual execution and any ANS reuse remain unverified."
+    },
+    {
+      "article": "A13",
+      "identity": "GAZ-24-02",
+      "asset": "recovery-2a2:A13-original",
+      "sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+      "raster": {"width": 1672, "height": 941, "subject_width_ratio": 0.8906, "subject_height_ratio": 0.6944, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "TECHNICAL_NORMALIZATION_POSSIBLE",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Geometry and presentation are usable calibration material, but the canvas violates the exact 1536x1024 contract; any normalization must create a new append-only asset."
+    },
+    {
+      "article": "A14",
+      "identity": "GAZ-24",
+      "asset": "late-v2-r4-approved:146",
+      "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9115, "subject_height_ratio": 0.6328, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_PASS",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "This is an accepted late-campaign style anchor. Bounding-box guidance is advisory and does not justify destructive rescaling."
+    },
+    {
+      "article": "A23",
+      "identity": "GAZ-24-02 Aeroflot Escort",
+      "asset": "artifacts/catalogue-recovery-2a3/A23-candidate-1.png",
+      "sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8906, "subject_height_ratio": 0.6484, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "TECHNICAL_NORMALIZATION_POSSIBLE",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "The correction is close to the factory presentation. Only bounded append-only framing normalization is plausible; Aeroflot execution still needs independent evidence review."
+    },
+    {
+      "article": "A26",
+      "identity": "GAZ-24 GAI",
+      "asset": "artifacts/catalogue-recovery-2a3/A26-candidate-1.png",
+      "sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9115, "subject_height_ratio": 0.6875, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "TECHNICAL_NORMALIZATION_POSSIBLE",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "The correction is close to late V2/R4. Append-only framing normalization may be sufficient, but GAI equipment and cross-series reuse require independent review."
+    },
+    {
+      "article": "A3",
+      "identity": "Moskvich-426",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A3-moskvich-426-candidate-1.png",
+      "sha256": "88289dc75a1f69da6293c3a8c1a886c7d2ce4a0ca8443a4eb4cfe3f69e038a6b",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9375, "subject_height_ratio": 0.6875, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Oversized subject and glossy photographic rendering do not match the restrained late V2/R4 session; preserve the candidate as geometry evidence."
+    },
+    {
+      "article": "A4",
+      "identity": "Moskvich-427",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A4-moskvich-427-candidate-1.png",
+      "sha256": "738f76c6bd5c0dd18c73fc314a0fb0803c45e490365515b3caa55916e34c93b2",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9635, "subject_height_ratio": 0.6484, "canonical_background": true, "clipping": "review"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Vehicle nearly touches the horizontal safe area and rendering differs from calibration; simple cropping cannot restore the catalogue-session look."
+    },
+    {
+      "article": "A5",
+      "identity": "Moskvich-433",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A5-moskvich-433-candidate-1.png",
+      "sha256": "c8698c4440693b40a1e21b02a5179ffdb8c6872c38219ca1eba237d89677e9c1",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9688, "subject_height_ratio": 0.625, "canonical_background": true, "clipping": "review"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Excessive width and different surface treatment are not safely corrected by a non-destructive canvas normalization alone."
+    },
+    {
+      "article": "A6",
+      "identity": "Moskvich-434",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A6-moskvich-434-candidate-1.png",
+      "sha256": "1d79dcf372cf0e7ecd57266cc503c180d621632c760bd19359bf192c9b389be0",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9583, "subject_height_ratio": 0.7812, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "Subject scale, perspective and photographic gloss drift from the late V2/R4 calibration despite adequate canvas margins."
+    },
+    {
+      "article": "A19",
+      "identity": "Moskvich pickup",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A19-moskvich-pickup-candidate-1.png",
+      "sha256": "6a5de0fdc54cf5f5992cbac5796441b3ff4862c9b48382503a65e6de24706c2d",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9688, "subject_height_ratio": 0.7578, "canonical_background": true, "clipping": "review"},
+      "orientation": "noncompliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "The finished raster is nose-right and oversized. Mirroring is prohibited; preserve it only as identity/geometry evidence."
+    },
+    {
+      "article": "A12",
+      "identity": "IZH-2125 Kombi",
+      "asset": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A12-izh-2125-kombi-candidate-1.png",
+      "sha256": "502d2fd6da7e003e3eb4dfbf45c201bacd2273fdc6135184adc88ca47ab2faed",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.9375, "subject_height_ratio": 0.6641, "canonical_background": true, "clipping": "pass"},
+      "orientation": "compliant",
+      "style_classification": "STYLE_REGEN_REQUIRED",
+      "evidence_classification": "HISTORICAL_REVIEW_REQUIRED",
+      "reason": "The latest candidate is oversized and more photographic/glossy than the accepted factory style; retain its corrected geometry as evidence."
+    }
+  ],
+  "operational_decision": "No image was generated, rewritten, normalized, rebound, published or deleted by this audit."
+}

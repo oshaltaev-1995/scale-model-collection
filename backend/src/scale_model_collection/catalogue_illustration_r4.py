@@ -9,6 +9,13 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from scale_model_collection.catalogue_illustration_poc import SemanticQaInput
 from scale_model_collection.catalogue_illustration_research import PrototypeResearchDossier
+from scale_model_collection.catalogue_illustration_visual_standard import (
+    VISUAL_STANDARD_VERSION,
+    apply_generation_instruction_block,
+    canonical_output_specification,
+    canonical_style_anchor,
+    generation_instruction_block,
+)
 from scale_model_collection.catalogue_prototype_display import prototype_display_labels
 
 R4_TEMPLATE_VERSION = "COLLECTOR_CATALOGUE_ILLUSTRATION_V2_R4"
@@ -95,6 +102,12 @@ def r4_generation_packet(
         if isinstance(raw_aliases, list)
         else []
     )
+    raw_prompt = packet.get("prompt")
+    prompt = (
+        apply_generation_instruction_block(raw_prompt)
+        if isinstance(raw_prompt, str)
+        else generation_instruction_block()
+    )
     return {
         **packet,
         "packet_version": R4_PACKET_VERSION,
@@ -103,6 +116,10 @@ def r4_generation_packet(
         "display_names": prototype_display_labels(canonical_name, aliases),
         "aliases": aliases,
         "generation_template_version": R4_TEMPLATE_VERSION,
+        "visual_standard_version": VISUAL_STANDARD_VERSION,
+        "style_anchor": canonical_style_anchor(),
+        "output_specification": canonical_output_specification(),
+        "prompt": prompt,
         "orientation_contract": {
             "view": "three-quarter, driver side visible",
             "nose_canvas_side": "left",

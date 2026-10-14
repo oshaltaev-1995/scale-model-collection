@@ -15,6 +15,13 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from scale_model_collection.catalogue_illustration_visual_standard import (
+    VISUAL_STANDARD_VERSION,
+    apply_generation_instruction_block,
+    canonical_output_specification,
+    canonical_style_anchor,
+)
+
 RESEARCH_DOSSIER_KEY = "prototype_research_v1"
 
 
@@ -312,25 +319,28 @@ def build_text_only_generation_packet(
             f"Corroborated full-size prototype: {release.full_size_prototype_identity}",
             "Source-release pages and miniature pixels are visual-verification-only metadata and are not generation conditioning",
         ]
-    prompt = "\n".join(
-        [
-            "Use case: product-mockup",
-            "Asset type: proprietary OMA VERSTAS Collector Catalogue vehicle illustration",
-            f"Primary request: create a historically recognizable illustration of {canonical_name}",
-            f"Subject identity: {canonical_name}",
-            f"Canonical view: {dossier.facts.canonical_view}",
-            "Style/medium: precise premium museum-catalogue illustration with realistic proportions",
-            "Scene/backdrop: uniform museum ivory #F3EAD8; no texture, scenery, people, packaging, or stands",
-            "Composition/framing: one complete vehicle, centred, approximately 78% of canvas width, at headlamp-height camera",
-            "Lighting/mood: soft upper-left archival studio light with a restrained shadow directly below",
-            "Constraints: use only the verified textual facts below for vehicle identity and geometry; do not invent uncertain panels, lamps, trim, badges, or lettering",
-            "Constraints: no third-party image is supplied or permitted as visual conditioning",
-            "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, registration text, watermark, random text, or mirrored geometry",
-            f"Verified visual facts: {'; '.join(visible_facts)}",
-            *release_lines,
-            f"Identity interpretation: {dossier.facts.identity_notes}",
-            f"Identity granularity: {target_granularity}",
-        ]
+    style_anchor = canonical_style_anchor()
+    prompt = apply_generation_instruction_block(
+        "\n".join(
+            [
+                "Use case: product-mockup",
+                "Asset type: proprietary OMA VERSTAS Collector Catalogue vehicle illustration",
+                f"Primary request: create a historically recognizable illustration of {canonical_name}",
+                f"Subject identity: {canonical_name}",
+                f"Canonical view: {dossier.facts.canonical_view}",
+                f"Style/medium: {style_anchor['rendering']}",
+                f"Scene/backdrop: {style_anchor['background']}",
+                f"Composition/framing: {style_anchor['framing']}",
+                f"Lighting/mood: {style_anchor['lighting']}",
+                "Constraints: use only the verified textual facts below for vehicle identity and geometry; do not invent uncertain panels, lamps, trim, badges, or lettering",
+                "Constraints: no third-party image is supplied or permitted as visual conditioning",
+                "Avoid: toy/diecast appearance, tuning, custom wheels, special liveries, damage, registration text, watermark, random text, or mirrored geometry",
+                f"Verified visual facts: {'; '.join(visible_facts)}",
+                *release_lines,
+                f"Identity interpretation: {dossier.facts.identity_notes}",
+                f"Identity granularity: {target_granularity}",
+            ]
+        )
     )
     return {
         "packet_version": "prototype-research-text-packet-v1",
@@ -343,6 +353,7 @@ def build_text_only_generation_packet(
         "generation_provider": provider,
         "generation_model": model,
         "generation_template_version": "COLLECTOR_CATALOGUE_ILLUSTRATION_TEXT_V1",
+        "visual_standard_version": VISUAL_STANDARD_VERSION,
         "source_roles": {
             "generation_inputs": [],
             "verification_sources": IllustrationSourceRole.VISUAL_VERIFICATION_ONLY,
@@ -357,11 +368,7 @@ def build_text_only_generation_packet(
             "verification_sources_are_metadata_only": True,
             "source_release_pixels_are_visual_verification_only": True,
         },
-        "output_specification": {
-            "master": "high-quality PNG",
-            "derivative": "WebP, 960 px maximum edge",
-            "canvas": "1536×1024 landscape preferred",
-            "background": "uniform museum ivory #F3EAD8",
-        },
+        "style_anchor": style_anchor,
+        "output_specification": canonical_output_specification(),
         "prompt": prompt,
     }

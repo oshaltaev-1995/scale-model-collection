@@ -1,5 +1,10 @@
 # Platform P3.6B — Production Catalogue Illustration Factory
 
+> **Post-closure visual contract recovery (2026-10-14):** the active future-generation standard is
+> `docs/CATALOGUE_ILLUSTRATION_VISUAL_STANDARD.md`. It centralizes the accepted late V2/R4 canvas,
+> background, orientation, framing and restrained catalogue presentation without reopening this
+> closed factory, rewriting historical assets or authorizing a new generation batch.
+
 ## Status and reason for insertion
 
 P3.6B is an owner-approved production package between the closed P3.6A-R1 revision and P3.7.

@@ -70,12 +70,48 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
     ): "ВАЗ-2101 патрульный автомобиль ГАИ СССР",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A18",
+    ): "РАФ-2203 ранний дорестайлинговый пассажирский микроавтобус",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A21",
+    ): "РАФ-2907 сопровождение Олимпийского огня Москва 1980",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A23",
     ): "ГАЗ-24-02 Аэрофлот-Эскорт аэродромный",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A24",
+    ): "ГАЗ-24-03 Волга скорая медицинская помощь",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A25",
+    ): "РАФ-2203 патрульный микроавтобус ГАИ СССР",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A26",
     ): "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A27",
+    ): "РАФ-22031 скорая медицинская помощь",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A41",
+    ): "УАЗ-452В ранний гражданский пассажирский микроавтобус",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A42",
+    ): "ЗИЛ-115 (ЗИЛ-4104) серийный лимузин",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-2108",
+    ): "ВАЗ-2108 ранний трёхдверный хэтчбек с коротким крылом",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-2109",
+    ): "ВАЗ-2109 ранний пятидверный хэтчбек с коротким крылом",
     # The early RAF umbrella target was historically reused across body generations and
     # service executions. Exact issue context is structural here: 977V, early 977D, late
     # 977DM, route taxi and 977IM ambulance are not interchangeable illustrations.
@@ -2320,6 +2356,22 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "saratov.project-curated-workbook",
         "saratov:numbered:A26",
     ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+    # Preserve already materialized closed-factory targets where the legacy
+    # key is still exact for this source release. Other wave-2 identities use
+    # fresh source-release-derived keys so civilian, service and body variants
+    # cannot silently collapse back together.
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A42",
+    ): "resolved:zil-115-zil-4104-seriinyi-limuzin:ba5ad6c729",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-2108",
+    ): "vaz-2108",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-2109",
+    ): "vaz-2109",
 }
 
 _VERIFIED_SOURCE_RELEASE_GRANULARITIES: dict[tuple[str, str], str] = {

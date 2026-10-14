@@ -1,0 +1,235 @@
+{
+  "schema_version": "catalogue-v2r4-wave2-v1",
+  "baseline_commit": "e5927c8c27946a392e4d87096d0b33f01d4627ec",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v1",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "generation_budget": {
+    "requests_used": 11,
+    "staged_review_candidates": 8,
+    "identity_review_candidates": 1,
+    "owner_directed_revisions": 2,
+    "automatic_retries": 0
+  },
+  "style_anchor": {
+    "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+    "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+    "role": "visual style, lighting, background and framing only"
+  },
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-v2r4-wave2/v2r4-wave2-contact-sheet-v1.jpg",
+    "sha256": "17d3ef7742b35ef1da01d6140f40131007a42aee82bbec1b64a624b0081ae41b",
+    "columns": ["current Catalogue", "owner reference", "staged candidate"]
+  },
+  "normalization": {
+    "method": "uniform scale only; no crop, mirror, retouch or geometric distortion",
+    "canvas": "1536x1024",
+    "background": "#F3EAD8"
+  },
+  "rejected_attempts": [
+    {
+      "article": "A41",
+      "request_number": 6,
+      "path": "artifacts/catalogue-recovery-v2r4-wave2/candidates/A41-uaz-452v-rejected-roof-equipment-attempt-1.png",
+      "sha256": "68ee04693e34f0b7a5f6557991ae0bcff430a53cd9590e5e227d1e95dbfa9ea0",
+      "reason": "Owner requested the ordinary civilian execution with a bare roof; this attempt has a roof rack and searchlight.",
+      "preservation": "append-only internal attempt; never selected or published"
+    },
+    {
+      "article": "VAZ2108",
+      "request_number": 8,
+      "path": "artifacts/catalogue-recovery-v2r4-wave2/candidates/vaz-2108-early-short-wing-candidate-1.png",
+      "sha256": "347b45b4febf1932f65dbca062fe6d84f6275e6ae63954a0cf49716096d3ec07",
+      "reason": "Owner rejected the flat black grille and required the projecting body-colour early Soviet scoop/beak grille.",
+      "preservation": "append-only internal attempt; never selected or published"
+    }
+  ],
+  "candidates": [
+    {
+      "article": "A18",
+      "source_record_key": "saratov:numbered:A18",
+      "catalogue_item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa",
+      "current_media_id": "6547f8e6-5189-5006-88f6-a9472990c55d",
+      "current_sha256": "c2ee07689a90ec36b404d8706fcb26add302fca6059745de52438ea42dc49ec8",
+      "identity": "РАФ-2203 ранний дорестайлинговый пассажирский микроавтобус",
+      "request_numbers": [1],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/раф 2203 дорест А18.webp", "sha256": "1ee1c95dd1ad1f3c59782e23e2b916b1a3da988835dc4002833cb9a87ec9ab6e"}
+      ],
+      "generated_source_sha256": "630cc9efd6cc0c7ec3dccfb8860f43bd0bd00661036d5095d584a13135734a21",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A18-raf-2203-early-candidate-1-normalized.png",
+      "staged_sha256": "9aa3731f615d55f69444c2ae5e35c394b056ff927d5eb18dc415c438f0336317",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8646, "subject_height_ratio": 0.6562, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A21",
+      "source_record_key": "saratov:numbered:A21",
+      "catalogue_item_id": "260d118c-4fbb-443f-8488-a24228521e8e",
+      "current_media_id": "53aec10b-a342-5878-94f9-8c474cbf4ebf",
+      "current_sha256": "b685597f0df58d78f4d62e9441c4fab54a76aa89ecfcf841ea46832719faf501",
+      "identity": "РАФ-2907 сопровождение Олимпийского огня Москва 1980",
+      "request_numbers": [2],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/раф 2907.jpg", "sha256": "28a57de22011905b66ffa3154bcd88c73f273817675812d7ca218b58004f0491"},
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/раф 2907 два.JPG", "sha256": "d6120f7795101fda8edf89fe5502c6ea57bab6df899c4b11ec5eed90d3ea9445"}
+      ],
+      "generated_source_sha256": "e2d943e4fefed63a18af061896a918caac6878234ed33aa464deebec72f327d6",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A21-raf-2907-olympic-candidate-1-normalized.png",
+      "staged_sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.875, "subject_height_ratio": 0.6562, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A24",
+      "source_record_key": "saratov:numbered:A24",
+      "catalogue_item_id": "8e131fde-2401-4a1d-9f90-365809992471",
+      "current_media_id": "eb6ff116-f3c7-5e11-b3c0-5d0de1484f11",
+      "current_sha256": "6b2f357a472d9baed0ae73cd27ce5c0d2a2fe8300bc4aa0a7bc3a26882dbb1d9",
+      "identity": "ГАЗ-24-03 Волга скорая медицинская помощь",
+      "request_numbers": [3],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/волга 2403.jpg", "sha256": "dfeb80103b36e6389968edccd845b4a7006fa0973b05cd4c1132c7c7fef741f3"},
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/волга 2403_1.jpg", "sha256": "6288697ee1900533945f353daf4ae618499f38545dc31f0f1ff3e7a3ab0507e9"}
+      ],
+      "generated_source_sha256": "16dc5d5dea4cc7d95369cc30b10a52061b79b299f28b375f24f9bea6b8a5489a",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A24-gaz-24-03-ambulance-candidate-1-normalized.png",
+      "staged_sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8594, "subject_height_ratio": 0.6328, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A25",
+      "source_record_key": "saratov:numbered:A25",
+      "catalogue_item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a",
+      "current_media_id": "89f59a3d-7db0-51c3-96a8-3aa2590b3a3e",
+      "current_sha256": "150db66b4181c73f1755adc01447c1c19c5e62ba31c64a1727be91121c347403",
+      "identity": "РАФ-2203 патрульный микроавтобус ГАИ СССР",
+      "request_numbers": [4],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/раф гаи.webp", "sha256": "224e83cf583ade88f8696833e18f7333d9f35fd13a93675ec75ef2b63f2ecf61"}
+      ],
+      "generated_source_sha256": "c5d301585e4853206857cc459227d5906943d8dd66d7eb816259c28d8112abaa",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A25-raf-2203-gai-candidate-1-normalized.png",
+      "staged_sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8542, "subject_height_ratio": 0.6875, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A27",
+      "source_record_key": "saratov:numbered:A27",
+      "catalogue_item_id": "146c70fa-0249-4dbf-b397-39a56e52d218",
+      "current_media_id": "b03eb3ff-233a-5796-842b-c3f8575ffef9",
+      "current_sha256": "00bc1e3cff49866aea540e7e0e00064b3baeab46f2403748c54123e4165f4637",
+      "identity": "РАФ-22031 скорая медицинская помощь",
+      "request_numbers": [5],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/раф 22031 скорая.jpg", "sha256": "1b16028ad7cd91a6741d5a78aa1f6309c1750734cef10c2c98fb7aa062338e87"}
+      ],
+      "generated_source_sha256": "ca685bb3eabbe50f81f463ff0520245763a2f95fe513f3bf366e8c3654111894",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A27-raf-22031-ambulance-candidate-1-normalized.png",
+      "staged_sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8594, "subject_height_ratio": 0.7266, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A41",
+      "source_record_key": "saratov:numbered:A41",
+      "catalogue_item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7",
+      "current_media_id": "84f58899-0f31-5a4e-9eee-9aa5e6dd5a5d",
+      "current_sha256": "c116bd216f1579860c8695124fc7c564de21af8d51db49d3304287fd0bddc46e",
+      "identity": "УАЗ-452В ранний гражданский пассажирский микроавтобус",
+      "request_numbers": [6, 7],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/uaz452.JPG", "sha256": "07641566bbe02465bc72979094e529062147be62673a9fba44cffa19cc476612"},
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/uaz452_2.jpg", "sha256": "87b3ccada5721555332099aa26a37825e1155ef6bc26cd0639d26fb0388aed08"}
+      ],
+      "owner_constraint": "ordinary civilian version; completely bare roof; no beacon, rack, searchlight, rails or special equipment",
+      "generated_source_sha256": "707a7ab2ca2c97083f3aa757ffc2ea6bcc233f5f3386ad7ae23e6fb06e49f081",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A41-uaz-452v-civilian-bare-roof-candidate-2-normalized.png",
+      "staged_sha256": "707a7ab2ca2c97083f3aa757ffc2ea6bcc233f5f3386ad7ae23e6fb06e49f081",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8438, "subject_height_ratio": 0.7188, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "A42",
+      "source_record_key": "saratov:numbered:A42",
+      "catalogue_item_id": "20db1c3f-a635-4aaf-9d60-bf2c1adad322",
+      "current_media_id": "563f79be-6513-52cc-8844-4753590a5d75",
+      "current_sha256": "5f2a1a6b3cc695c4b9279b4073047129746881ae22887517d52f19d7d45c026c",
+      "canonical_identity": "ЗИЛ-115 (ЗИЛ-4104) серийный лимузин",
+      "candidate_identity": "поздний ЗИЛ-41047 по owner reference",
+      "request_numbers": [10],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/zil-41047 (115 А42).webp", "sha256": "8009c6587a65b416d8a4f8ca12be90074284dd04845d9400436c58336a614f37"}
+      ],
+      "generated_source_sha256": "2394a4da2537a43f842f7ee4e275a79ad2ed29b4dbe80492c51d9968d362fd47",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/zil-41047-owner-reference-identity-review-candidate-1-normalized.png",
+      "staged_sha256": "73046d60c56a1850bff0d2fae326ea7561d72ae8816df6dbebd9f341cb2114a2",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8594, "subject_height_ratio": 0.4453, "contract": "long-limousine-height-exemption-review"},
+      "review_status": "identity_review_required",
+      "binding_status": "blocked_identity_mismatch",
+      "public_eligible": false
+    },
+    {
+      "article": "VAZ2108",
+      "source_record_key": "saratov:unnumbered:vaz-2108",
+      "catalogue_item_id": "ba387050-31a8-4cfc-8cfa-e0f47f8bb36f",
+      "current_media_id": "42211fca-e3e2-5f91-b581-fedc64b3ab19",
+      "current_sha256": "30607c729cce2bfc9c35d0a32e3ff22c396c692cd40dd55aac44e067b6bdf7b5",
+      "identity": "ВАЗ-2108 ранний трёхдверный хэтчбек с коротким крылом",
+      "request_numbers": [8, 11],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/vaz-2108-4_73bef.jpg", "sha256": "f759076e7908170fadf2a8202b2474e95f7418a7dd94ccdf9649303e3af17a42"}
+      ],
+      "owner_constraint": "early short-wing body-colour projecting scoop/beak grille; a flat black multi-bar grille is incorrect",
+      "generated_source_sha256": "cbd4e5655dbc080314ac0b8e1dbd24d610968bd8c9dcd505920162054b91e8f2",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png",
+      "staged_sha256": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.849, "subject_height_ratio": 0.6094, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "article": "VAZ2109",
+      "source_record_key": "saratov:unnumbered:vaz-2109",
+      "catalogue_item_id": "42a408dd-d1e5-446e-b5ef-1ba124792742",
+      "current_media_id": "23f63d4d-90b6-52f5-ad44-7e68a9671327",
+      "current_sha256": "14fef0083f6008ca2b37d8db268ded28563555900f1e31ec40c688ec090e0a2c",
+      "identity": "ВАЗ-2109 ранний пятидверный хэтчбек с коротким крылом",
+      "request_numbers": [9],
+      "owner_references": [
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/vaz-2109.webp", "sha256": "d8372757d3f2bf2d0dee2d338956352c433d976955cc72b32e9931397f8ca0c6"},
+        {"path": "/Users/olegshaltaev/Desktop/каталог/2/vaz-2108-4_73bef.jpg", "sha256": "f759076e7908170fadf2a8202b2474e95f7418a7dd94ccdf9649303e3af17a42", "role": "early short-wing fascia reference only"}
+      ],
+      "generated_source_sha256": "68a9c5c2d71f1d09469445d6b5851af9d32306f37ebe5681c8e395df7390821e",
+      "staged_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2109-early-short-wing-candidate-1-normalized.png",
+      "staged_sha256": "f1d15dab251b43c316b8f50bf2ec22141ef5427bd8235231d46bcbdf05004153",
+      "raster": {"width": 1536, "height": 1024, "subject_width_ratio": 0.8594, "subject_height_ratio": 0.5859, "contract": "pass"},
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    }
+  ],
+  "safety": {
+    "database_mutations": false,
+    "storage_mutations": false,
+    "production_changes": false,
+    "public_media_activated": false,
+    "existing_assets_overwritten": false,
+    "unrestricted_planner_run": false
+  }
+}

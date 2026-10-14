@@ -1013,6 +1013,102 @@ def test_saratov_round_and_rectangular_fascia_releases_never_share_targets() -> 
 
 
 @pytest.mark.parametrize(
+    ("source_record_key", "name", "canonical"),
+    [
+        (
+            "saratov:numbered:A18",
+            "РАФ-2203",
+            "РАФ-2203 ранний дорестайлинговый пассажирский микроавтобус",
+        ),
+        (
+            "saratov:numbered:A21",
+            "РАФ-2907",
+            "РАФ-2907 сопровождение Олимпийского огня Москва 1980",
+        ),
+        (
+            "saratov:numbered:A24",
+            "ГАЗ-24-02 / 24-03 Скорая помощь",
+            "ГАЗ-24-03 Волга скорая медицинская помощь",
+        ),
+        (
+            "saratov:numbered:A25",
+            "РАФ-2203 ГАИ",
+            "РАФ-2203 патрульный микроавтобус ГАИ СССР",
+        ),
+        (
+            "saratov:numbered:A27",
+            "РАФ-М-22031 Скорая помощь",
+            "РАФ-22031 скорая медицинская помощь",
+        ),
+        (
+            "saratov:numbered:A41",
+            "УАЗ-452В",
+            "УАЗ-452В ранний гражданский пассажирский микроавтобус",
+        ),
+        (
+            "saratov:unnumbered:vaz-2108",
+            "ВАЗ-2108",
+            "ВАЗ-2108 ранний трёхдверный хэтчбек с коротким крылом",
+        ),
+        (
+            "saratov:unnumbered:vaz-2109",
+            "ВАЗ-2109",
+            "ВАЗ-2109 ранний пятидверный хэтчбек с коротким крылом",
+        ),
+    ],
+)
+def test_saratov_wave_two_releases_keep_exact_body_and_service_identity(
+    source_record_key: str, name: str, canonical: str
+) -> None:
+    result = resolve_source_title(
+        source_key="saratov.project-curated-workbook",
+        source_record_key=source_record_key,
+        name=name,
+    )
+
+    assert result.canonical_name == canonical
+    assert result.identity_confidence == "high"
+    assert result.granularity == "exact_modification"
+    assert result.unresolved_reason is None
+    assert result.parser == "source-release-index-v1:saratov.project-curated-workbook"
+
+
+def test_saratov_wave_two_service_and_body_variants_do_not_share_targets() -> None:
+    rows = {
+        "A18": ("saratov:numbered:A18", "РАФ-2203"),
+        "A21": ("saratov:numbered:A21", "РАФ-2907"),
+        "A24": ("saratov:numbered:A24", "ГАЗ-24-02 / 24-03 Скорая помощь"),
+        "A25": ("saratov:numbered:A25", "РАФ-2203 ГАИ"),
+        "A27": ("saratov:numbered:A27", "РАФ-М-22031 Скорая помощь"),
+        "A41": ("saratov:numbered:A41", "УАЗ-452В"),
+        "VAZ2108": ("saratov:unnumbered:vaz-2108", "ВАЗ-2108"),
+        "VAZ2109": ("saratov:unnumbered:vaz-2109", "ВАЗ-2109"),
+    }
+    resolved = {
+        article: resolve_source_title(
+            source_key="saratov.project-curated-workbook",
+            source_record_key=source_record_key,
+            name=name,
+        ).prototype_key
+        for article, (source_record_key, name) in rows.items()
+    }
+
+    assert len(set(resolved.values())) == len(resolved)
+
+
+def test_saratov_a42_remains_early_zil_115_4104_pending_identity_review() -> None:
+    result = resolve_source_title(
+        source_key="saratov.project-curated-workbook",
+        source_record_key="saratov:numbered:A42",
+        name="ЗИЛ-115 (ЗИЛ-4104)",
+    )
+
+    assert result.canonical_name == "ЗИЛ-115 (ЗИЛ-4104) серийный лимузин"
+    assert result.prototype_key == "resolved:zil-115-zil-4104-seriinyi-limuzin:ba5ad6c729"
+    assert "41047" not in result.canonical_name
+
+
+@pytest.mark.parametrize(
     ("source_key", "source_record_key", "name", "canonical"),
     [
         (

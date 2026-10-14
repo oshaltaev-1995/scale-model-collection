@@ -31,6 +31,35 @@ SUPPORTED_SOURCE_KEYS = frozenset(
 # checked against an independent release listing and the documented MAZ-500 family chronology.
 # Values describe the represented visual prototype; colour variants intentionally reuse it.
 _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
+    # Recovery 2A.1: the numbered Saratov releases are exact historical
+    # release identities, not broad vehicle-family matches. Keep service
+    # executions separate from their civilian counterparts.
+    ("saratov.project-curated-workbook", "saratov:numbered:A2"): "Москвич-412",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A8",
+    ): "Москвич-412 патрульный автомобиль ГАИ СССР",
+    ("saratov.project-curated-workbook", "saratov:numbered:A9"): "ВАЗ-2101",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A13",
+    ): "ГАЗ-24-02 Волга",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A14",
+    ): "ГАЗ-24 Волга",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A17",
+    ): "ВАЗ-2101 патрульный автомобиль ГАИ СССР",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A23",
+    ): "ГАЗ-24-02 Аэрофлот-Эскорт аэродромный",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A26",
+    ): "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
     # The early RAF umbrella target was historically reused across body generations and
     # service executions. Exact issue context is structural here: 977V, early 977D, late
     # 977DM, route taxi and 977IM ambulance are not interchangeable illustrations.
@@ -2251,6 +2280,32 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
     ("nash-avtoprom.catalogue", "article:H359"): "ГАЗ-61-417 без тента",
 }
 
+# These keys are the already materialized illustration targets selected by the
+# closed factory. Exact release identity now protects them from the legacy
+# title-only resolver without scheduling replacement media work.
+_VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
+    ("saratov.project-curated-workbook", "saratov:numbered:A2"): "moskvich-412",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A8",
+    ): "resolved:moskvich-412-patrulnyi-avtomobil-gai-sssr:7815ab456c",
+    ("saratov.project-curated-workbook", "saratov:numbered:A9"): "vaz-2101",
+    ("saratov.project-curated-workbook", "saratov:numbered:A13"): "gaz-24-02",
+    ("saratov.project-curated-workbook", "saratov:numbered:A14"): "gaz-24",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A17",
+    ): "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A23",
+    ): "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A26",
+    ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+}
+
 _VERIFIED_SOURCE_RELEASE_GRANULARITIES: dict[tuple[str, str], str] = {
     # Owner-authorized, historically honest fallback decisions. These values
     # are item-plan granularity, not claims that the source caption is exact.
@@ -2259,6 +2314,8 @@ _VERIFIED_SOURCE_RELEASE_GRANULARITIES: dict[tuple[str, str], str] = {
     ("nash-avtoprom.catalogue", "article:H916"): "vehicle_family",
     ("nash-avtoprom.catalogue", "article:H971"): "base_vehicle",
     ("nash-avtoprom.catalogue", "article:H986"): "vehicle_family",
+    ("saratov.project-curated-workbook", "saratov:numbered:A2"): "base_vehicle",
+    ("saratov.project-curated-workbook", "saratov:numbered:A13"): "vehicle_family",
 }
 
 _COUNTRY_OR_PERIOD = re.compile(
@@ -2525,7 +2582,9 @@ def resolve_source_title(
             (source_key, source_record_key or ""), "exact_modification"
         )
         return PrototypeResolution(
-            prototype_key=_stable_key(release_identity),
+            prototype_key=_VERIFIED_SOURCE_RELEASE_TARGET_KEYS.get(
+                (source_key, source_record_key or ""), _stable_key(release_identity)
+            ),
             canonical_name=release_identity,
             identity_confidence="high",
             granularity=release_granularity,

@@ -1,0 +1,473 @@
+{
+  "schema_version": "catalogue-media-review-manifest-v1",
+  "pilot_version": "saratov-media-pilot-2a1",
+  "source_key": "saratov.project-curated-workbook",
+  "source_manifest": "reference/catalogue/saratov-curated-v2.json",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "cohort_completeness": {
+    "cohort_key": "saratov-historical-v2",
+    "expected_release_count": 52,
+    "identity_basis": "exact-source-record-set",
+    "requirements": [
+      "all 52 curated source records retain their stable Catalogue identities and provenance",
+      "every release has a checksum-pinned selected asset or an explicit no-media decision",
+      "every selected asset is factually verified against evidence independent of generation QA",
+      "service livery, body, equipment and historical-period differences are resolved per release",
+      "rights, provenance, storage object and required derivatives are complete",
+      "no release has an open identity, wrong-binding or replacement-media finding",
+      "the owner approves one complete 52-record cohort registry entry"
+    ],
+    "cross_series_rule": "destination-release-must-pass-its-own-cohort-gate"
+  },
+  "releases": [
+    {
+      "source_record_key": "saratov:numbered:A2",
+      "catalogue_key": "numbered:A2",
+      "model_number": "A2",
+      "catalogue_item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+      "title": "Москвич-412",
+      "primary_manufacturer": "ПО «Тантал»",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "aa382eb1-2402-5067-bffa-e2fafef128a6",
+        "sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "1adf3dfc-db8f-55e6-92af-7961daafa4c5",
+        "prototype_key": "moskvich-412",
+        "canonical_name": "Москвич-412",
+        "granularity": "base_vehicle",
+        "template_version": "catalogue-illustration-v2-r4"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": [
+        "numbered release A2",
+        "produced first by PO Tantal and later by Radon",
+        "the source records medical and taxi decoration variants"
+      ],
+      "service_specific_differences": [],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "main:46",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "manual_visual_review",
+          "requirements": [
+            "verify the exact AZLK rectangular-headlamp execution independently",
+            "do not inherit publication eligibility from Saratov A2"
+          ]
+        },
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:sport:8",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires its own rally-livery image content"]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify body, grille, lamps, trim, wheels and finish against A2 evidence",
+        "normalize framing only after factual acceptance"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A8",
+      "catalogue_key": "numbered:A8",
+      "model_number": "A8",
+      "catalogue_item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2",
+      "title": "Москвич-412 ГАИ",
+      "primary_manufacturer": "ПО «Тантал»",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "9d2c7b87-0025-51b2-9c61-429a649307ed",
+        "sha256": "138fb85ff46c506180ce37fd7cd8a40f4234532d46d460cf284e0738b67916c3",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "01d8355b-ebe2-51d1-8b97-b8eafae659df",
+        "prototype_key": "resolved:moskvich-412-patrulnyi-avtomobil-gai-sssr:7815ab456c",
+        "canonical_name": "Москвич-412 патрульный автомобиль ГАИ СССР",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v2"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": [
+        "numbered release A8",
+        "produced first by PO Tantal and later by Radon",
+        "the source records decal and tampo decoration variants"
+      ],
+      "service_specific_differences": [
+        "GAI service livery and equipment distinguish A8 from civilian A2"
+      ],
+      "cross_series_candidates": [],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify livery colours, markings, beacon and equipment against A8 evidence",
+        "selected binary is not available in the local review workspace"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A9",
+      "catalogue_key": "numbered:A9",
+      "model_number": "A9",
+      "catalogue_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43",
+      "title": "ВАЗ-2101",
+      "primary_manufacturer": "ПО «Тантал»",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763",
+        "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "3dfe81d6-391d-5476-bb19-faeb72ce70a3",
+        "prototype_key": "vaz-2101",
+        "canonical_name": "ВАЗ-2101",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v1"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": [
+        "numbered civilian release A9",
+        "produced first by PO Tantal and later by Radon"
+      ],
+      "service_specific_differences": [
+        "civilian execution: no GAI or Militsiya livery, markings or service equipment"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "main:25",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "manual_visual_review",
+          "requirements": [
+            "verify exact civilian execution and colour independently",
+            "do not inherit publication eligibility from Saratov A9"
+          ]
+        },
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:police:5",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires a distinct blue Militsiya service image"]
+        },
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:18",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["must not use the civilian A9 asset; evaluate A17 only as a candidate"]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify civilian body, trim, wheels and finish against A9 evidence",
+        "older v1 presentation requires framing and quality review"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A17",
+      "catalogue_key": "numbered:A17",
+      "model_number": "A17",
+      "catalogue_item_id": "5073811c-2749-4c38-ab59-7e6561868966",
+      "title": "ВАЗ-2101 ГАИ",
+      "primary_manufacturer": "Радон",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+        "sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "3828c4f3-8c08-543c-90a2-6e2dd481705b",
+        "prototype_key": "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+        "canonical_name": "ВАЗ-2101 патрульный автомобиль ГАИ ССР",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v2"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": ["numbered Radon release A17", "GAI service execution"],
+      "service_specific_differences": [
+        "yellow-blue GAI identity is distinct from civilian A9",
+        "not interchangeable with the blue Militsiya SSSR issue"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:18",
+          "current_binding": "bound_to_other_asset",
+          "assessment": "reuse_candidate",
+          "requirements": [
+            "manually verify identical livery, equipment, body details and viewpoint-neutral execution",
+            "record a separate destination-release review decision"
+          ]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify yellow-blue livery, markings, beacon and equipment against A17 evidence",
+        "selected binary is not available in the local review workspace"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A13",
+      "catalogue_key": "numbered:A13",
+      "model_number": "A13",
+      "catalogue_item_id": "8fbb247a-0763-4d26-9591-d9e58187fba0",
+      "title": "ГАЗ-24-02 «Волга»",
+      "primary_manufacturer": "Радон",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+        "sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+        "width": 1672,
+        "height": 941,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "c3df9011-eef4-52af-b6cc-f951c5decdaa",
+        "prototype_key": "gaz-24-02",
+        "canonical_name": "ГАЗ-24-02 Волга",
+        "granularity": "vehicle_family",
+        "template_version": "catalogue-illustration-v2-r4"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": ["numbered Radon release A13", "civilian GAZ-24-02 station wagon"],
+      "service_specific_differences": [
+        "civilian execution is distinct from A23 Aeroflot Escort"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "main:71",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "manual_visual_review",
+          "requirements": ["verify exact civilian execution independently"]
+        },
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:21",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["must not use civilian A13; evaluate A23 only as a candidate"]
+        }
+      ],
+      "media_review_status": "presentation_normalization_candidate",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "vehicle-family target requires release-level factual review",
+        "non-3:2 source framing requires normalized presentation review"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A23",
+      "catalogue_key": "numbered:A23",
+      "model_number": "A23",
+      "catalogue_item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec",
+      "title": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+      "primary_manufacturer": "Радон",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "c9222a13-5499-5a37-b753-defe60ecf5dd",
+        "sha256": "06cb0622022371505a660839f873802f982a7cda09755fca22907dbbba7611a1",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "4d121d61-aae3-500e-8b57-4b1f7687de14",
+        "prototype_key": "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
+        "canonical_name": "ГАЗ-24-02 Аэрофлот-Эскорт аэродромный",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v2"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": [
+        "numbered release A23",
+        "Aeroflot Escort aerodrome service execution",
+        "the source records decal and tampo variants and Radon/GAZ production assignments"
+      ],
+      "service_specific_differences": [
+        "Aeroflot Escort livery and equipment distinguish A23 from civilian A13"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:21",
+          "current_binding": "bound_to_other_asset",
+          "assessment": "reuse_candidate",
+          "requirements": [
+            "manually verify identical livery, equipment and body execution",
+            "record a separate destination-release review decision"
+          ]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify livery, signage, beacon and aerodrome equipment against A23 evidence",
+        "selected binary is not available in the local review workspace"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A14",
+      "catalogue_key": "numbered:A14",
+      "model_number": "A14",
+      "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd",
+      "title": "ГАЗ-24 Волга",
+      "primary_manufacturer": "Радон",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+        "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "034a552b-91f6-52e5-a86d-7acc59413f6b",
+        "prototype_key": "gaz-24",
+        "canonical_name": "ГАЗ-24 Волга",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v2"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": [
+        "numbered Radon release A14",
+        "civilian sedan",
+        "the source records a VFMS decoration variant"
+      ],
+      "service_specific_differences": [
+        "civilian execution is distinct from A26 GAI and taxi/commandant releases"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "main:9",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "manual_visual_review",
+          "requirements": ["verify exact civilian execution and finish independently"]
+        },
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:police:1",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["must not use civilian A14; evaluate A26 only as a candidate"]
+        },
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:police:7",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires its own Olympics service image content"]
+        },
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:taxi:3",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires its own taxi image content or verified exact reuse"]
+        },
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:30",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires its own taxi image content or verified exact reuse"]
+        },
+        {
+          "source_key": "deagostini.car-in-service",
+          "source_record_key": "main:35",
+          "current_binding": "bound_to_this_asset",
+          "assessment": "wrong_current_binding",
+          "requirements": ["requires its own military-commandant image content"]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify civilian sedan details and finish against A14 evidence",
+        "separate all service-release bindings before any cross-series reuse"
+      ],
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A26",
+      "catalogue_key": "numbered:A26",
+      "model_number": "A26",
+      "catalogue_item_id": "fd4d4632-062c-4d33-b85f-172013d6d452",
+      "title": "ГАЗ-24 Волга ГАИ",
+      "primary_manufacturer": "Радон",
+      "identity_status": "source_verified",
+      "selected_media": {
+        "media_id": "02525e64-8f70-5697-9195-18fa33ad26db",
+        "sha256": "fa05abf4c8a2723ed0c9db39efed1a0281f462e68df548ed4c9484bd89c731bf",
+        "width": 1536,
+        "height": 1024,
+        "processing_status": "approved",
+        "approval_is_factual_verification": false
+      },
+      "illustration_target": {
+        "illustration_job_id": "67dac6e9-3d96-5ce4-a115-ea29a9606184",
+        "prototype_key": "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+        "canonical_name": "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
+        "granularity": "exact_modification",
+        "template_version": "catalogue-illustration-v2"
+      },
+      "evidence_ids": ["mossar-numbered-series-3", "ussr143-numbered-index"],
+      "known_facts": ["numbered Radon release A26", "GAI service execution"],
+      "service_specific_differences": [
+        "GAI livery and equipment distinguish A26 from civilian A14"
+      ],
+      "cross_series_candidates": [
+        {
+          "source_key": "deagostini.autolegends-ussr",
+          "source_record_key": "special:police:1",
+          "current_binding": "bound_to_other_asset",
+          "assessment": "reuse_candidate",
+          "requirements": [
+            "manually verify identical yellow-blue livery, beacon, markings and body execution",
+            "record a separate destination-release review decision"
+          ]
+        }
+      ],
+      "media_review_status": "needs_visual_review",
+      "verification_evidence": [],
+      "outstanding_verification": [
+        "verify livery, markings, beacon and equipment against A26 evidence",
+        "selected binary is not available in the local review workspace"
+      ],
+      "public_eligible": false
+    }
+  ]
+}

@@ -37,6 +37,22 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
     ("saratov.project-curated-workbook", "saratov:numbered:A2"): "Москвич-412",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A3",
+    ): "Москвич-426 ранний универсал",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A4",
+    ): "Москвич-427 универсал",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A5",
+    ): "Москвич-433 фургон",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A6",
+    ): "Москвич-434 фургон",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A8",
     ): "Москвич-412 патрульный автомобиль ГАИ СССР",
     ("saratov.project-curated-workbook", "saratov:numbered:A9"): "ВАЗ-2101",

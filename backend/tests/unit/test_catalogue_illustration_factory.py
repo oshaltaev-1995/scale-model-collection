@@ -952,6 +952,67 @@ def test_exact_deagostini_issue_separates_unrelated_nati_2_releases() -> None:
 
 
 @pytest.mark.parametrize(
+    ("source_record_key", "name", "canonical"),
+    [
+        (
+            "saratov:numbered:A3",
+            "Москвич-426",
+            "Москвич-426 ранний универсал",
+        ),
+        (
+            "saratov:numbered:A4",
+            "Москвич-427",
+            "Москвич-427 универсал",
+        ),
+        (
+            "saratov:numbered:A5",
+            "Москвич-433",
+            "Москвич-433 фургон",
+        ),
+        (
+            "saratov:numbered:A6",
+            "Москвич-434",
+            "Москвич-434 фургон",
+        ),
+    ],
+)
+def test_saratov_moskvich_releases_keep_distinct_fascia_identities(
+    source_record_key: str, name: str, canonical: str
+) -> None:
+    result = resolve_source_title(
+        source_key="saratov.project-curated-workbook",
+        source_record_key=source_record_key,
+        name=name,
+    )
+
+    assert result.canonical_name == canonical
+    assert result.identity_confidence == "high"
+    assert result.granularity == "exact_modification"
+    assert result.unresolved_reason is None
+    assert result.parser == "source-release-index-v1:saratov.project-curated-workbook"
+
+
+def test_saratov_round_and_rectangular_fascia_releases_never_share_targets() -> None:
+    resolved = {
+        article: resolve_source_title(
+            source_key="saratov.project-curated-workbook",
+            source_record_key=f"saratov:numbered:{article}",
+            name=name,
+        ).prototype_key
+        for article, name in {
+            "A3": "Москвич-426",
+            "A4": "Москвич-427",
+            "A5": "Москвич-433",
+            "A6": "Москвич-434",
+        }.items()
+    }
+
+    assert len(set(resolved.values())) == 4
+    assert resolved["A3"] != resolved["A4"]
+    assert resolved["A5"] != resolved["A6"]
+
+
+@pytest.mark.parametrize(
     ("source_key", "source_record_key", "name", "canonical"),
     [
         (

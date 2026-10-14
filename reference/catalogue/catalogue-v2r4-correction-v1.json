@@ -1,0 +1,852 @@
+{
+  "schema_version": "catalogue-v2r4-correction-v1",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v1",
+  "baseline_commit": "4ba041d8c4178e3d592e5038a95f106c8aa656e1",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "generation_budget": {
+    "maximum": 8,
+    "used": 6,
+    "automatic_retries": 0
+  },
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-v2r4-correction/v2r4-correction-contact-sheet-v1.jpg",
+    "sha256": "50a171cc3d717262972421d67d822852d7717f25dfe62d0e5fead732dbd2f0f2",
+    "columns": [
+      "previous candidate",
+      "late V2/R4 style anchor",
+      "staged candidate"
+    ]
+  },
+  "corrected_contract": {
+    "canvas": "1536x1024",
+    "background": "#F3EAD8",
+    "passenger_width": "80-88% advisory",
+    "passenger_height": "55-75% natural and advisory",
+    "small_background_rgb_variation_allowed": true
+  },
+  "recalculated_classification": {
+    "retained_no_action": [
+      "A2",
+      "A8",
+      "A14",
+      "A17",
+      "A23",
+      "A26"
+    ],
+    "technically_normalized": [
+      "A13"
+    ],
+    "regenerated": [
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A19",
+      "A12"
+    ],
+    "owner_reference_required": [],
+    "notes": [
+      "A17 remains unchanged under the owner's visual acceptance.",
+      "A2/A8 retain the latest owner-guided fascia and wheel corrections.",
+      "A23/A26 retain their owner-accepted-in-principle geometric corrections.",
+      "All staged candidates remain quarantined and pending owner review."
+    ]
+  },
+  "candidates": [
+    {
+      "article": "A3",
+      "source_record_key": "saratov:numbered:A3",
+      "catalogue_item_id": "0898b923-0941-49cf-95fe-582f4a3aac1e",
+      "prototype_key": "resolved:moskvich-426-rannii-universal:fcec8d2f78",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A3-moskvich-426-candidate-1.png",
+        "sha256": "88289dc75a1f69da6293c3a8c1a886c7d2ce4a0ca8443a4eb4cfe3f69e038a6b",
+        "media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A3-moskvich-426-v2r4-candidate-1.png",
+        "sha256": "258c58c512884a70ed9cbe60c2b05c0cf4e55123cc8665db099a0ae71e66eca4"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A3-moskvich-426-v2r4-candidate-1-normalized.png",
+        "sha256": "d1087e321be0efcc12a6ee9125f9e745f5bbaa4dc2a74470b0860616ebbe8b41"
+      },
+      "local_media_id": "380dbfef-7deb-5d9a-883b-b31838424ca1",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "identity_correction",
+        "correction_reason": "Replace oversized glossy A3 presentation while preserving the owner-verified round-headlamp Moskvich-426 wagon geometry.",
+        "supersedes_media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274",
+        "target_catalogue_item_ids": [],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "resolved:moskvich-426-rannii-universal:fcec8d2f78",
+          "reference_prototype_key": "resolved:moskvich-426-rannii-universal:fcec8d2f78",
+          "media_prototype_key": "resolved:moskvich-426-rannii-universal:fcec8d2f78"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "round-headlamp release distinction preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/москвич 426.jpg"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A3, Moskvich-426 early five-door civilian station wagon, dark teal/green. The production identity requires ROUND headlights. Preserve the long estate roof, five-door body, realistic Soviet-era trim, chrome bumpers, steel wheels and period hubcaps. Do not drift into Moskvich-427 or Moskvich-408 details.\n\nReference roles:\n1) Latest A3 candidate: body, colour and identity only; replace oversized glossy presentation.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied Moskvich-426 reference: wagon proportions, ROUND headlamps, grille, trim and wheel/hubcap character; never the photographed scene.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 1,
+          "source_sha256": "258c58c512884a70ed9cbe60c2b05c0cf4e55123cc8665db099a0ae71e66eca4",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A3-moskvich-426-candidate-1.png",
+              "sha256": "88289dc75a1f69da6293c3a8c1a886c7d2ce4a0ca8443a4eb4cfe3f69e038a6b",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/москвич 426.jpg",
+            "sha256": "46c16affd889da041a1b0f062946f9fbaed3417ede2b01c893b8a06c3e2f907d",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A4",
+      "source_record_key": "saratov:numbered:A4",
+      "catalogue_item_id": "01606bcd-5316-481c-b1f4-a6794d1d3606",
+      "prototype_key": "resolved:moskvich-427-universal:b3485c2190",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A4-moskvich-427-candidate-1.png",
+        "sha256": "738f76c6bd5c0dd18c73fc314a0fb0803c45e490365515b3caa55916e34c93b2",
+        "media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A4-moskvich-427-v2r4-candidate-1.png",
+        "sha256": "58bf7262d728bb4a4d554bf230e607e692db414e3715134c149b6765b0972eb1"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png",
+        "sha256": "d7b0d21998df07702f5f1eb1a5125fb1d66ffd33d63531674ad1370733388838"
+      },
+      "local_media_id": "cce3ba37-501f-51dc-a3ef-44618b13932a",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "binding_mismatch",
+        "correction_reason": "Split A4 from the erroneous A3 reuse and stage the rectangular-headlamp Moskvich-427 wagon identity.",
+        "supersedes_media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274",
+        "target_catalogue_item_ids": [
+          "01606bcd-5316-481c-b1f4-a6794d1d3606"
+        ],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "resolved:moskvich-427-universal:b3485c2190",
+          "reference_prototype_key": "resolved:moskvich-427-universal:b3485c2190",
+          "media_prototype_key": "resolved:moskvich-427-universal:b3485c2190"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "rectangular-headlamp or release-specific fascia preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М427.jpg"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A4, Moskvich-427 five-door civilian station wagon, pale mint green. Keep it distinct from A3: RECTANGULAR headlamps and the corresponding Moskvich-427 front fascia. Preserve the long estate roof, five-door body, chrome bumpers, steel wheels and period hubcaps. Do not drift into Moskvich-426 or Moskvich-408 appearance.\n\nReference roles:\n1) Latest A4 candidate: body, colour and identity only; replace oversized glossy presentation.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied Moskvich-427 reference: wagon proportions, RECTANGULAR lamps, grille/front face and wheel/hubcap character; never the photographed scene.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 2,
+          "source_sha256": "58bf7262d728bb4a4d554bf230e607e692db414e3715134c149b6765b0972eb1",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A4-moskvich-427-candidate-1.png",
+              "sha256": "738f76c6bd5c0dd18c73fc314a0fb0803c45e490365515b3caa55916e34c93b2",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М427.jpg",
+            "sha256": "d3e8824838dda618f4e55f0959a90ffbd653035052ca90d08aad52ca413c81d9",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A5",
+      "source_record_key": "saratov:numbered:A5",
+      "catalogue_item_id": "205c8c0b-ae8a-4574-aec4-0cc7602a7bf3",
+      "prototype_key": "resolved:moskvich-433-furgon:4d3628e421",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A5-moskvich-433-candidate-1.png",
+        "sha256": "c8698c4440693b40a1e21b02a5179ffdb8c6872c38219ca1eba237d89677e9c1",
+        "media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A5-moskvich-433-v2r4-candidate-1.png",
+        "sha256": "abea41de396dc28f020b105220c51d2474a020d248b423a536bee85c693c96fe"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A5-moskvich-433-v2r4-candidate-1-normalized.png",
+        "sha256": "2a5f6e3c8a759cc92f369594c5128c0fba768dd1f25b16888f1f1e875da0f16c"
+      },
+      "local_media_id": "8d759304-35a2-582b-83ce-5294b6145ff3",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "identity_correction",
+        "correction_reason": "Replace oversized glossy A5 presentation while preserving the round-headlamp Moskvich-433 panel-van identity.",
+        "supersedes_media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5",
+        "target_catalogue_item_ids": [],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "resolved:moskvich-433-furgon:4d3628e421",
+          "reference_prototype_key": "resolved:moskvich-433-furgon:4d3628e421",
+          "media_prototype_key": "resolved:moskvich-433-furgon:4d3628e421"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "round-headlamp release distinction preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/м433.jpg"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A5, Moskvich-433 civilian three-door panel van, pale blue. The identity requires ROUND headlamps, blank ribbed cargo sides, front doors only plus rear cargo access, and the correct Moskvich-433 fascia. Preserve period chrome trim, bumpers, steel wheels and hubcaps. Do not drift into Moskvich-434 or a glazed station wagon.\n\nReference roles:\n1) Latest A5 candidate: body, colour and identity only; replace oversized glossy presentation.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied Moskvich-433 reference: panel-van body, ROUND lamps, grille, cargo-side ribs and wheels/hubcaps; never the photographed scene.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 3,
+          "source_sha256": "abea41de396dc28f020b105220c51d2474a020d248b423a536bee85c693c96fe",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A5-moskvich-433-candidate-1.png",
+              "sha256": "c8698c4440693b40a1e21b02a5179ffdb8c6872c38219ca1eba237d89677e9c1",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/м433.jpg",
+            "sha256": "4c9b744d0ff6071092cc8390c2437133d92b29e0c1e24270b2887c5e6dbb62ba",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A6",
+      "source_record_key": "saratov:numbered:A6",
+      "catalogue_item_id": "d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7",
+      "prototype_key": "resolved:moskvich-434-furgon:052346c863",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A6-moskvich-434-candidate-1.png",
+        "sha256": "1d79dcf372cf0e7ecd57266cc503c180d621632c760bd19359bf192c9b389be0",
+        "media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A6-moskvich-434-v2r4-candidate-1.png",
+        "sha256": "649bfc994d2229a70da87d50e8f234a3373d65ae38019a2c16020dca0857dd42"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A6-moskvich-434-v2r4-candidate-1-normalized.png",
+        "sha256": "cb0afbb073f43de435c6c4d621d585ce00c33fd29be1ff7c16cb328842185061"
+      },
+      "local_media_id": "033b2af1-4f8a-5ba9-907d-6624d3128356",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [
+            "Owner review must confirm whether the generated hood-mounted mirrors belong to the intended A6 execution."
+          ],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "binding_mismatch",
+        "correction_reason": "Split A6 from erroneous A5 reuse and stage the rectangular-headlamp Moskvich-434 panel-van identity.",
+        "supersedes_media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5",
+        "target_catalogue_item_ids": [
+          "d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7"
+        ],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "resolved:moskvich-434-furgon:052346c863",
+          "reference_prototype_key": "resolved:moskvich-434-furgon:052346c863",
+          "media_prototype_key": "resolved:moskvich-434-furgon:052346c863"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "rectangular-headlamp or release-specific fascia preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М434.jpg"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A6, Moskvich-434 civilian three-door panel van, ivory white. Keep it distinct from A5: RECTANGULAR headlamps and the corresponding Moskvich-434 front fascia. Preserve blank ribbed cargo sides, front doors only plus rear cargo access, chrome trim/bumpers, steel wheels and period hubcaps. Do not drift into Moskvich-433 or a glazed station wagon.\n\nReference roles:\n1) Latest A6 candidate: body, colour and identity only; replace oversized glossy presentation.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied Moskvich-434 reference: rectangular lamps, grille, panel-van body and wheels/hubcaps; never the photographed scene.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 4,
+          "source_sha256": "649bfc994d2229a70da87d50e8f234a3373d65ae38019a2c16020dca0857dd42",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A6-moskvich-434-candidate-1.png",
+              "sha256": "1d79dcf372cf0e7ecd57266cc503c180d621632c760bd19359bf192c9b389be0",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М434.jpg",
+            "sha256": "c22809b9d918ff81f0a2b2469820baceebc0f1465c282c1f53b948cab6f9377f",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A19",
+      "source_record_key": "saratov:numbered:A19",
+      "catalogue_item_id": "e11a1fd9-c970-4bd4-8af3-9461d496f158",
+      "prototype_key": "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A19-moskvich-pickup-candidate-1.png",
+        "sha256": "6a5de0fdc54cf5f5992cbac5796441b3ff4862c9b48382503a65e6de24706c2d",
+        "media_id": "e39167ae-6017-52ee-a254-aee0f1ebe43d"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A19-moskvich-pickup-v2r4-candidate-1.png",
+        "sha256": "fabf92c3d1674f2b5988bf79ec7dacc53f16229e6e89b6d22b2cc7bc8814bdef"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A19-moskvich-pickup-v2r4-candidate-1-normalized.png",
+        "sha256": "af88f4e91d1197c559411d2467db5236b52cc8f7d490a6ea32eb89470113e84c"
+      },
+      "local_media_id": "59ec5764-5b98-5c12-bdf4-3f88665eb732",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "orientation",
+        "correction_reason": "Reconstruct A19 nose-left without mirroring the superseded nose-right raster.",
+        "supersedes_media_id": "e39167ae-6017-52ee-a254-aee0f1ebe43d",
+        "target_catalogue_item_ids": [],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825",
+          "reference_prototype_key": "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825",
+          "media_prototype_key": "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "rectangular-headlamp or release-specific fascia preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М пикап.png"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A19, civilian Moskvich pickup in white, based on the established Moskvich-412-family Saratov pickup execution. Preserve the cab, open pickup bed, wheelbase and proportions shown in the owner reference. Use the rectangular-headlamp Moskvich-412-family front fascia and period steel wheels/hubcaps. No service livery or extra equipment.\n\nThe prior finished candidate points nose RIGHT and is oversized. Do NOT mirror that raster. Reconstruct genuinely in the canonical opposite perspective.\n\nReference roles:\n1) Prior A19 candidate: identity, colour and cab/bed proportions only; not its wrong composition or gloss.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied pickup reference: cab, bed, rectangular fascia and wheels; never the scene.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 5,
+          "source_sha256": "fabf92c3d1674f2b5988bf79ec7dacc53f16229e6e89b6d22b2cc7bc8814bdef",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A19-moskvich-pickup-candidate-1.png",
+              "sha256": "6a5de0fdc54cf5f5992cbac5796441b3ff4862c9b48382503a65e6de24706c2d",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/М пикап.png",
+              "sha256": "c2f1dce67f814d07a80fb46374113c6612d834f852d896cf84fe9dbb439dbc44",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A12",
+      "source_record_key": "saratov:numbered:A12",
+      "catalogue_item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+      "prototype_key": "izh-2125-kombi",
+      "previous_candidate": {
+        "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A12-izh-2125-kombi-candidate-1.png",
+        "sha256": "502d2fd6da7e003e3eb4dfbf45c201bacd2273fdc6135184adc88ca47ab2faed",
+        "media_id": "9b426f4b-cfa8-5b34-8f45-baa0edf2131b"
+      },
+      "generated_source": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A12-izh-2125-kombi-v2r4-candidate-1.png",
+        "sha256": "4458886a029073608381b8e9d2190a3d2bdacb93ba8a85440c93c0ca4de78282"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png",
+        "sha256": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92"
+      },
+      "local_media_id": "0ee6d320-e379-5816-98fa-3e0ef7228241",
+      "classification": "REGENERATED_AND_TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "identity_correction",
+        "correction_reason": "Replace the oversized glossy A12 presentation while preserving the owner-referenced IZH-2125 Kombi fastback geometry.",
+        "supersedes_media_id": "9b426f4b-cfa8-5b34-8f45-baa0edf2131b",
+        "target_catalogue_item_ids": [],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "izh-2125-kombi",
+          "reference_prototype_key": "izh-2125-kombi",
+          "media_prototype_key": "izh-2125-kombi"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "nose-left driver-side presentation",
+          "complete vehicle on canonical ivory canvas",
+          "rectangular-headlamp or release-specific fascia preserved"
+        ],
+        "visual_verification_sources": [
+          "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/иж комби 2125.png"
+        ],
+        "generation_provenance": {
+          "method": "built_in_image_edit",
+          "prompt": "Create one corrected internal catalogue candidate for OMA VERSTAS.\n\nExact release identity: Saratov A12, civilian IZH-2125 Kombi five-door fastback/hatchback, orange. Preserve the distinctive long sloping rear roof/hatch, five-door body, rectangular headlamps, correct grille/front fascia, chrome bumpers/trim, period steel wheels and proper hubcaps. Do not turn it into a Moskvich station wagon, sedan or pickup.\n\nReference roles:\n1) Latest A12 candidate: corrected body, colour and identity only; replace oversized glossy presentation.\n2) Late accepted V2/R4 OMA VERSTAS illustration: style, framing, lighting and background only; never geometry.\n3) Owner-supplied IZH-2125 reference: fastback/hatch roofline, doors, rectangular fascia, wheels and trim; never its scene or text.\n\nCanonical output:\n- exactly 1536×1024 px, opaque 3:2 landscape;\n- uniform warm museum ivory background #F3EAD8;\n- one complete vehicle, no clipping;\n- front three-quarter view at approximately headlamp height;\n- vehicle nose on canvas LEFT, rear RIGHT, driver's side visible;\n- ordinary passenger-car width approximately 80–88% of canvas; height naturally about 55–75%, without distortion;\n- calm restrained realistic museum-catalogue lighting and one soft natural contact shadow;\n- full-size vehicle proportions, clean but not advertising-glossy or toy-like;\n- no scenery, floor line, horizon, gradient, vignette, text, plate text, watermark, invented badge or extra equipment.\n\nReconstruct the view; do not mirror any finished raster.",
+          "generation_request_number": 6,
+          "source_sha256": "4458886a029073608381b8e9d2190a3d2bdacb93ba8a85440c93c0ca4de78282",
+          "inputs": [
+            {
+              "role": "previous_candidate",
+              "path": "artifacts/catalogue-recovery-saratov-continuation/moskvich-civilian-batch-v1/A12-izh-2125-kombi-candidate-1.png",
+              "sha256": "502d2fd6da7e003e3eb4dfbf45c201bacd2273fdc6135184adc88ca47ab2faed",
+              "rights_basis": "project-owned generated Catalogue recovery candidate"
+            },
+            {
+              "role": "late_v2_r4_style_anchor",
+              "path": "artifacts/catalogue-illustration-factory/r4-audit/approved/131-3dfe81d6-391d-5476-bb19-faeb72ce70a3.png",
+              "sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+              "rights_basis": "project-owned generated Catalogue asset; style-only input"
+            },
+            {
+              "role": "owner_supplied_geometry_reference",
+              "path": "/Users/olegshaltaev/Desktop/каталог/1 - москвичи/иж комби 2125.png",
+              "sha256": "df20d1e1e7286e6bacd651ee97c745881e093a914a0704979c38ef5f05e169b6",
+              "rights_basis": "owner supplied directly for this bounded correction task; checksum/path metadata only"
+            }
+          ],
+          "normalization_steps": [
+            "uniform scale without geometry distortion",
+            "centre on 1536x1024 #F3EAD8 canvas"
+          ]
+        }
+      }
+    },
+    {
+      "article": "A13",
+      "source_record_key": "saratov:numbered:A13",
+      "catalogue_item_id": "8fbb247a-0763-4d26-9591-d9e58187fba0",
+      "prototype_key": "gaz-24-02",
+      "previous_candidate": {
+        "path": "local-media://b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+        "sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+        "media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2"
+      },
+      "staged_candidate": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png",
+        "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50"
+      },
+      "local_media_id": "1818e532-bf99-5ed4-a077-c910d10d31ba",
+      "classification": "TECHNICALLY_NORMALIZED",
+      "owner_review_status": "pending",
+      "public_eligible": false,
+      "assessment": {
+        "semantic": {
+          "overall_vehicle_identity": 92,
+          "body_type": 94,
+          "door_count": 94,
+          "body_proportions": 92,
+          "wheelbase_impression": 92,
+          "window_geometry": 92,
+          "roofline": 92,
+          "bonnet_and_boot": 92,
+          "grille": 92,
+          "headlights": 92,
+          "taillights": 90,
+          "wheels_and_hubcaps": 90,
+          "obvious_artifacts": 90,
+          "registration_plates": 100,
+          "random_text": 100,
+          "watermarks": 100,
+          "problems": [],
+          "confidence": "high",
+          "visual_standard": {
+            "orientation": "compliant",
+            "camera_at_headlamp_height": true,
+            "complete_vehicle_visible": true,
+            "balanced_framing": true,
+            "restrained_catalogue_lighting": true,
+            "uniform_studio_background": true,
+            "calibrated_against_late_v2_r4": true,
+            "notes": [
+              "Historical exactness remains pending explicit owner review."
+            ]
+          }
+        },
+        "correction_kind": "technical_normalization",
+        "correction_reason": "Preserve the accepted A13 vehicle content while normalizing the noncanonical 1672x941 source to the exact V2/R4 canvas and framing.",
+        "supersedes_media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+        "target_catalogue_item_ids": [],
+        "orientation": {
+          "classification": "canonical",
+          "nose_direction": "left",
+          "visible_side": "driver",
+          "viewpoint_compliant": true,
+          "framing_compliant": true
+        },
+        "bindings": {
+          "candidate_prototype_key": "gaz-24-02",
+          "reference_prototype_key": "gaz-24-02",
+          "media_prototype_key": "gaz-24-02"
+        },
+        "front_fascia_correct": true,
+        "headlight_arrangement_correct": true,
+        "verified_visual_traits": [
+          "vehicle pixels preserved apart from uniform resampling",
+          "exact 1536x1024 canvas",
+          "canonical ivory padding"
+        ],
+        "visual_verification_sources": [],
+        "generation_provenance": {
+          "method": "technical_normalization",
+          "prompt": null,
+          "generation_request_number": null,
+          "source_sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+          "inputs": [
+            {
+              "role": "existing_approved_source",
+              "path": "local-media://b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+              "sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+              "rights_basis": "project-owned generated Catalogue asset"
+            }
+          ],
+          "normalization_steps": [
+            "uniform Lanczos resize to 1472x828",
+            "centre on 1536x1024 #F3EAD8 canvas",
+            "no crop, mirror, repaint or geometry edit"
+          ]
+        }
+      }
+    }
+  ],
+  "local_integration": {
+    "environment": "isolated visual Compose project",
+    "database": "smc_visual_test",
+    "bucket": "smc-visual-private-media-test",
+    "alembic_revision": "20261010_0051",
+    "pre_import_dump_sha256": "969b4d420491cd53840901d1e4939f4a9c400340ff673eb06a0d1c321a68347f",
+    "new_media_count": 7,
+    "new_derivative_count": 21,
+    "new_media_status": "pending_review",
+    "new_media_primary": false,
+    "predecessor_media_preserved": true,
+    "source_database_unchanged": true,
+    "production_unchanged": true
+  }
+}

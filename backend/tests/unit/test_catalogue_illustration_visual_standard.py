@@ -87,6 +87,20 @@ def test_exact_canonical_raster_passes_reliable_checks(tmp_path: Path) -> None:
     assert result.clipping == "pass"
 
 
+def test_naturally_low_sedan_and_minor_ivory_variation_pass(tmp_path: Path) -> None:
+    candidate = tmp_path / "low-sedan.png"
+    image = Image.new("RGB", (1536, 1024), (242, 235, 215))
+    ImageDraw.Draw(image).rectangle((138, 205, 1390, 819), fill="navy")
+    image.save(candidate)
+
+    result = inspect_visual_standard_raster(candidate)
+
+    assert result.background_compliant is True
+    assert result.subject_width_ratio == 0.8177
+    assert result.subject_height_ratio == 0.6094
+    assert result.passenger_car_target == "pass"
+
+
 def test_wrong_canvas_and_transparency_fail_closed(tmp_path: Path) -> None:
     candidate = tmp_path / "candidate.png"
     Image.new("RGBA", (1024, 1024), (*BACKGROUND_RGB, 0)).save(candidate)

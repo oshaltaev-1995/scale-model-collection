@@ -15,7 +15,7 @@ CANVAS_ASPECT_RATIO = 3 / 2
 BACKGROUND_HEX = "#F3EAD8"
 BACKGROUND_RGB = (243, 234, 216)
 PASSENGER_CAR_WIDTH_TARGET = (0.80, 0.88)
-PASSENGER_CAR_HEIGHT_TARGET = (0.68, 0.78)
+PASSENGER_CAR_HEIGHT_TARGET = (0.55, 0.75)
 
 
 class ManualVisualStandardAssessment(BaseModel):
@@ -75,7 +75,8 @@ def canonical_style_anchor() -> dict[str, str]:
         ),
         "framing": (
             "one complete vehicle, visually centred; ordinary passenger-car starting target "
-            "80–88% canvas width and 68–78% canvas height; preserve all mirrors and service equipment"
+            "80–88% canvas width and naturally determined 55–75% canvas height; never distort "
+            "proportions to meet a numeric target; preserve all mirrors and service equipment"
         ),
         "background": (
             f"uniform warm museum ivory {BACKGROUND_HEX}; no gradient, vignette, horizon, floor "

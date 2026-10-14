@@ -45,6 +45,14 @@ frontend/test-results/
 artifacts/catalogue-illustration-poc/
 artifacts/catalogue-illustration-factory/
 
+# V2/R4 recovery working rasters and isolated local import evidence.
+# The owner contact sheet is force-added as the only review artifact in Git.
+artifacts/catalogue-recovery-v2r4-correction/assessments/
+artifacts/catalogue-recovery-v2r4-correction/candidates/
+artifacts/catalogue-recovery-v2r4-correction/contact-sheet-work/
+artifacts/catalogue-recovery-v2r4-correction/local-catalogue/
+artifacts/catalogue-recovery-v2r4-correction/normalized/
+
 # Catalogue illustration factory operator/runtime work
 /backend/work/
 /outputs/

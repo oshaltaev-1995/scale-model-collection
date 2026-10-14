@@ -610,8 +610,8 @@ async def test_live_candidate_import_is_idempotent_and_never_auto_approves(
         )
 
     retry_candidate = tmp_path / "retry-candidate.png"
-    retry_image = Image.new("RGB", (1024, 768), "ivory")
-    ImageDraw.Draw(retry_image).rectangle((150, 140, 874, 628), fill="navy")
+    retry_image = Image.new("RGB", (1536, 1024), (243, 234, 216))
+    ImageDraw.Draw(retry_image).rectangle((125, 160, 1410, 860), fill="navy")
     retry_image.save(retry_candidate)
     async with database.sessions.begin() as session:
         retry_job = await session.scalar(select(CatalogueIllustrationJob))

@@ -12,6 +12,7 @@ from scale_model_collection.catalogue_illustration_r4 import (
     ImmutableLegacyResearchRecovery,
     OrientationAssessment,
     R4CandidateQaInput,
+    ReplacementGenerationProvenance,
     r4_generation_packet,
     r4_qa_payload,
 )
@@ -96,6 +97,41 @@ def test_finished_raster_horizontal_flip_is_detected(tmp_path: Path) -> None:
     assert _is_horizontal_raster_mirror(regenerated_path, source_bytes.getvalue()) is False
 
 
+def test_replacement_provenance_distinguishes_generation_from_normalization() -> None:
+    shared = {
+        "source_sha256": "a" * 64,
+        "inputs": [
+            {
+                "role": "previous_candidate",
+                "path": "artifact://candidate.png",
+                "sha256": "b" * 64,
+                "rights_basis": "project-owned generated asset",
+            }
+        ],
+    }
+    generated = ReplacementGenerationProvenance.model_validate(
+        {
+            **shared,
+            "method": "built_in_image_edit",
+            "prompt": "Create a bounded corrected candidate.",
+            "generation_request_number": 1,
+        }
+    )
+    assert generated.generation_request_number == 1
+
+    normalized = ReplacementGenerationProvenance.model_validate(
+        {
+            **shared,
+            "method": "technical_normalization",
+            "normalization_steps": ["uniform scale to 90 percent", "centre on canonical canvas"],
+        }
+    )
+    assert normalized.prompt is None
+
+    with pytest.raises(ValidationError):
+        ReplacementGenerationProvenance.model_validate({**shared, "method": "built_in_image_edit"})
+
+
 def test_reverse_orientation_and_cross_target_binding_fail_structured_r4_qa() -> None:
     assessment = R4CandidateQaInput.model_validate(
         {
@@ -136,6 +172,20 @@ def test_reverse_orientation_and_cross_target_binding_fail_structured_r4_qa() ->
             },
             "front_fascia_correct": True,
             "headlight_arrangement_correct": True,
+            "generation_provenance": {
+                "method": "built_in_image_edit",
+                "prompt": "Create the corrected candidate.",
+                "generation_request_number": 1,
+                "source_sha256": "a" * 64,
+                "inputs": [
+                    {
+                        "role": "previous_candidate",
+                        "path": "artifact://candidate.png",
+                        "sha256": "b" * 64,
+                        "rights_basis": "project-owned generated asset",
+                    }
+                ],
+            },
         }
     )
     qa = r4_qa_payload(
@@ -153,3 +203,4 @@ def test_reverse_orientation_and_cross_target_binding_fail_structured_r4_qa() ->
         "candidate/reference/media prototype keys do not match the target"
         in qa["detected_problems"]
     )
+    assert qa["r4"]["generation_provenance"]["generation_request_number"] == 1

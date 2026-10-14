@@ -56,6 +56,41 @@ class CorrectionBindingAssessment(BaseModel):
     media_prototype_key: str = Field(min_length=1, max_length=300)
 
 
+class ReplacementInputProvenance(BaseModel):
+    """One immutable input used by a bounded correction attempt."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    role: str = Field(min_length=1, max_length=100)
+    path: str = Field(min_length=1, max_length=1000)
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    rights_basis: str = Field(min_length=1, max_length=500)
+
+
+class ReplacementGenerationProvenance(BaseModel):
+    """Record the actual generation or technical-normalization operation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    method: Literal["built_in_image_edit", "technical_normalization"]
+    prompt: str | None = Field(default=None, max_length=12_000)
+    generation_request_number: int | None = Field(default=None, ge=1, le=8)
+    source_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    inputs: list[ReplacementInputProvenance] = Field(min_length=1, max_length=8)
+    normalization_steps: list[str] = Field(default_factory=list, max_length=8)
+
+    @model_validator(mode="after")
+    def coherent_method(self) -> ReplacementGenerationProvenance:
+        if self.method == "built_in_image_edit":
+            if not (self.prompt or "").strip() or self.generation_request_number is None:
+                raise ValueError("image-edit provenance requires prompt and request number")
+        elif self.prompt is not None or self.generation_request_number is not None:
+            raise ValueError("technical normalization cannot claim a generation request")
+        if self.method == "technical_normalization" and not self.normalization_steps:
+            raise ValueError("technical normalization requires explicit steps")
+        return self
+
+
 class ImmutableLegacyResearchRecovery(BaseModel):
     """Append-only research evidence for jobs whose original evidence is immutable."""
 
@@ -73,7 +108,11 @@ class R4CandidateQaInput(BaseModel):
 
     semantic: SemanticQaInput
     correction_kind: Literal[
-        "binding_mismatch", "identity_correction", "front_fascia", "orientation"
+        "binding_mismatch",
+        "identity_correction",
+        "front_fascia",
+        "orientation",
+        "technical_normalization",
     ]
     correction_reason: str = Field(min_length=1, max_length=1000)
     supersedes_media_id: UUID
@@ -84,6 +123,7 @@ class R4CandidateQaInput(BaseModel):
     headlight_arrangement_correct: bool
     verified_visual_traits: list[str] = Field(default_factory=list, max_length=30)
     visual_verification_sources: list[str] = Field(default_factory=list, max_length=20)
+    generation_provenance: ReplacementGenerationProvenance | None = None
     immutable_legacy_research: ImmutableLegacyResearchRecovery | None = None
 
     @model_validator(mode="after")
@@ -179,6 +219,11 @@ def r4_qa_payload(
             "headlight_arrangement_correct": assessment.headlight_arrangement_correct,
             "verified_visual_traits": assessment.verified_visual_traits,
             "visual_verification_sources": assessment.visual_verification_sources,
+            "generation_provenance": (
+                assessment.generation_provenance.model_dump(mode="json")
+                if assessment.generation_provenance is not None
+                else None
+            ),
             "immutable_legacy_research": (
                 assessment.immutable_legacy_research.model_dump(mode="json")
                 if assessment.immutable_legacy_research is not None

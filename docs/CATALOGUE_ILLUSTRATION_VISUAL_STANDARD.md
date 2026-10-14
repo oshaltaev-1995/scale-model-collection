@@ -47,7 +47,8 @@ media.
 - One complete, visually centred vehicle with balanced breathing room.
 - All bumpers, wheels, mirrors, overhangs, roof signs, beacons, antennas and service equipment must
   remain visible.
-- For ordinary passenger cars, start at 80–88% canvas width and 68–78% canvas height.
+- For ordinary passenger cars, start at 80–88% canvas width. Height follows the vehicle's natural
+  geometry and is generally 55–75%; accepted sedans and pickups may naturally occupy only 55–65%.
 - Those percentages are calibration guidance, not blind hard-rejection thresholds. Vehicle type,
   genuine proportions and tall equipment take priority, but extreme whitespace, clipping and
   oversized subjects require review.
@@ -73,7 +74,7 @@ text-only packet. The implementation is
 Canonical visual standard: catalogue-illustration-visual-standard-v1
 Canvas: 1536×1024 pixels exactly, 3:2 landscape; no crop
 Viewpoint: front three-quarter at approximately headlamp height; vehicle nose on canvas left, rear on canvas right, driver's longitudinal side visible; never mirror a finished raster
-Framing: one complete vehicle, visually centred; ordinary passenger-car starting target 80–88% canvas width and 68–78% canvas height; preserve all mirrors and service equipment
+Framing: one complete vehicle, visually centred; ordinary passenger-car starting target 80–88% canvas width and naturally determined 55–75% canvas height; never distort proportions to meet a numeric target; preserve all mirrors and service equipment
 Background: uniform warm museum ivory #F3EAD8; no gradient, vignette, horizon, floor texture, scenery, showroom, road or coloured variation
 Lighting: neutral restrained archival studio illumination with one soft realistic contact shadow; no dramatic reflections, cinematic contrast or HDR
 Rendering: precise premium museum-catalogue illustration, realistic full-size vehicle proportions, clean paint and consistent restrained detail; never toy-like
@@ -91,7 +92,7 @@ Before this recovery, active prompt builders repeated similar but non-identical 
 | Previous active behavior | Recovered behavior |
 | --- | --- |
 | `1536×1024 landscape preferred` | exact 1536×1024 opaque 3:2 contract |
-| V2 used approximately 78% width; no common height band | shared 80–88% width / 68–78% height calibration guidance |
+| V2 used approximately 78% width; no common height band | shared 80–88% width guidance and natural 55–75% height calibration; height is never a distortion target |
 | R4 added orientation metadata but did not guarantee that the prompt contained the full style block | R4 now carries the common version, style anchor, output specification and idempotently appended prompt block |
 | Text-only research duplicated weaker scene/framing wording | text-only packets consume the same canonical style/output helpers |
 | Technical QA accepted any raster with a minimum dimension of 768 and treated transparent or broadly neutral backgrounds as acceptable | factory imports now require the exact canvas and canonical ivory border/background |
@@ -123,7 +124,7 @@ Subject segmentation is intentionally advisory: pale paint, soft shadows and roo
 fully automatic geometric verdict unreliable. The manual assessment is stored separately from
 semantic vehicle scores so visual style cannot masquerade as factual verification.
 
-## Recent-candidate audit
+## Recent-candidate audit and correction
 
 The exact checksums, raster metrics and reasons are in
 `reference/catalogue/catalogue-illustration-style-audit-v1.json`. The compact ignored owner-review
@@ -131,21 +132,25 @@ sheet is:
 
 `artifacts/catalogue-recovery-saratov-continuation/visual-standard-audit-v1/catalogue-style-drift-contact-sheet-v1.jpg`
 
-Summary:
+The original v1 classification was produced before the corrected natural-height rule. The bounded
+recalculation and local staging are recorded in
+[`CATALOGUE_RECOVERY_V2R4_CORRECTION.md`](CATALOGUE_RECOVERY_V2R4_CORRECTION.md) and
+`reference/catalogue/catalogue-v2r4-correction-v1.json`.
 
-- `STYLE_PASS`: A14 GAZ-24, retained as a late V2/R4 calibration example.
-- `TECHNICAL_NORMALIZATION_POSSIBLE`: A17 VAZ-2101 GAI, A13 GAZ-24-02, A23 GAZ-24-02
-  Aeroflot Escort and A26 GAZ-24 GAI. Any normalization must create a new append-only asset and
-  still pass identity review.
-- `STYLE_REGEN_REQUIRED`: A2/A8 Moskvich-412, A3 Moskvich-426, A4 Moskvich-427, A5
-  Moskvich-433, A6 Moskvich-434, A19 pickup and A12 IZH-2125. Their useful corrected geometry is
-  preserved as evidence; no candidate was regenerated in this package.
-- A19 also violates the nose-left orientation contract. Mirroring is not an allowed fix.
-- Every release-specific service/civilian identity remains `HISTORICAL_REVIEW_REQUIRED`; prior
-  owner visual acceptance is not promoted to `VERIFIED_EXACT`.
+Updated result:
 
-No production media, mapping, approval, checksum, derivative, storage object or database row was
-changed. Public Catalogue media remain fail-closed under the Recovery 1 policy.
+- retained without change: A2, A8, A14, A17, A23 and A26;
+- technically normalized append-only: A13;
+- regenerated once and then technically canvas-normalized: A3, A4, A5, A6, A19 and A12;
+- no automatic retries and no missing-owner-reference blocker;
+- all seven staged media remain `pending_review` in the isolated local visual Catalogue;
+- A19 was reconstructed nose-left, never mirrored;
+- A4/A6 are split candidates and cannot remap their CatalogueItems until explicit approval;
+- every release remains pending historical owner review; no candidate was promoted to
+  `VERIFIED_EXACT` or public eligibility.
+
+Production media, production mappings and public Catalogue eligibility were not changed. Public
+Catalogue media remain fail-closed under the Recovery 1 policy.
 
 ## Operational use
 

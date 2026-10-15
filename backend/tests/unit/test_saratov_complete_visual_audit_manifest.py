@@ -43,8 +43,8 @@ def test_complete_selection_matches_the_52_record_curated_scope() -> None:
         "numbered_records": 39,
         "unnumbered_records": 13,
         "reserved_unproduced_numbers": ["A28", "A29", "A30", "A33", "A43"],
-        "current_assets_selected": 20,
-        "staged_candidates_selected": 32,
+        "current_assets_selected": 19,
+        "staged_candidates_selected": 33,
     }
 
 
@@ -78,10 +78,10 @@ def test_staged_paths_are_append_only_and_only_bounded_subset_is_local() -> None
         row for row in staged if row["binding_status"] == "isolated_local_pending_review"
     ]
 
-    assert len(staged) == 32
+    assert len(staged) == 33
     assert len(locally_integrated) == 6
     assert len({row["local_media_id"] for row in locally_integrated}) == 6
-    assert sum(row["binding_status"] == "not_imported" for row in staged) == 26
+    assert sum(row["binding_status"] == "not_imported" for row in staged) == 27
     assert all(not row["selected_path"].startswith("production-media://") for row in staged)
 
 

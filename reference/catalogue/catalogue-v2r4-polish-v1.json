@@ -6,10 +6,11 @@
   "publication_status": "internal-review-only",
   "generation": {
     "provider": "OpenAI built-in ImageGen",
-    "requests_used": 3,
+    "requests_used": 4,
     "automatic_retries": 0,
     "scope": [
       "saratov:numbered:A7",
+      "saratov:numbered:A9",
       "saratov:numbered:A10",
       "saratov:unnumbered:vaz-2109"
     ]
@@ -34,6 +35,37 @@
         "subject_width_ratio": 0.9167,
         "subject_height_ratio": 0.6406,
         "passenger_car_target": "review"
+      },
+      "contact_shadow": "pass",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A9",
+      "article": "A9",
+      "catalogue_identity": "ВАЗ-2101 гражданский Saratov release in red",
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/5/2101.png",
+        "sha256": "127301d56cf95c65a6eaa92927ee51f2669045797b9b303c0b1c052823a16b19"
+      },
+      "generated_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A9-vaz-2101-red-owner-reference-candidate-1.png",
+      "generated_sha256": "2c28e9343e28a058ec5037b8bba0e7d37196a500169867f88b91b3941d7b5cd4",
+      "candidate_path": "artifacts/catalogue-recovery-v2r4-polish/normalized/A9-vaz-2101-red-owner-reference-candidate-1-normalized.png",
+      "candidate_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "normalization": [
+        "uniform scale to 91 percent",
+        "centre on 1536x1024 #F3EAD8 canvas"
+      ],
+      "raster": {
+        "width": 1536,
+        "height": 1024,
+        "opaque_canvas": true,
+        "background_compliant": true,
+        "clipping": "pass",
+        "subject_width_ratio": 0.8594,
+        "subject_height_ratio": 0.6328,
+        "passenger_car_target": "pass"
       },
       "contact_shadow": "pass",
       "review_status": "pending_owner_review",
@@ -111,9 +143,10 @@
       "late_candidate_used": false
     },
     "vaz_2101_a9": {
-      "selected_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "previous_green_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "selected_red_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
       "contact_shadow": "pass",
-      "regeneration_required": false
+      "previous_asset_retained": true
     }
   },
   "cohort_shadow_audit": {
@@ -124,8 +157,8 @@
     "method": "manual visual review of the complete contact sheet at review resolution"
   },
   "contact_sheet": {
-    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v2.jpg",
-    "sha256": "db0b6c45cf09e616550dece2c8310e38a26b1a3036543fa099c52593f15dff7d",
+    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v3.jpg",
+    "sha256": "2d5c8dba000a7bf97df765606e3686b58ed935ae66be611a7c3132800c15c5eb",
     "layout": "6 columns x 9 rows plus title band",
     "record_count": 52
   },

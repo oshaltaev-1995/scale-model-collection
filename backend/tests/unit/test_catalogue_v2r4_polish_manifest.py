@@ -32,17 +32,18 @@ def test_polish_candidates_are_checksum_pinned_and_remain_internal() -> None:
     assert manifest["publication_status"] == "internal-review-only"
     assert manifest["generation"] == {
         "provider": "OpenAI built-in ImageGen",
-        "requests_used": 3,
+        "requests_used": 4,
         "automatic_retries": 0,
         "scope": [
             "saratov:numbered:A7",
+            "saratov:numbered:A9",
             "saratov:numbered:A10",
             "saratov:unnumbered:vaz-2109",
         ],
     }
 
     candidates = manifest["candidates"]
-    assert len(candidates) == 3
+    assert len(candidates) == 4
     for candidate in candidates:
         path = REPOSITORY / candidate["candidate_path"]
         assert path.is_file()
@@ -68,7 +69,7 @@ def test_polish_mapping_findings_preserve_release_boundaries() -> None:
         "late_candidate_used": False,
     }
     assert findings["vaz_2101_a9"]["contact_shadow"] == "pass"
-    assert findings["vaz_2101_a9"]["regeneration_required"] is False
+    assert findings["vaz_2101_a9"]["previous_asset_retained"] is True
 
 
 def test_polish_contact_sheet_and_shadow_audit_are_complete() -> None:

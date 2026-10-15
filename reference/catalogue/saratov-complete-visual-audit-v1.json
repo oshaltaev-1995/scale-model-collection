@@ -17,16 +17,16 @@
       "A33",
       "A43"
     ],
-    "current_assets_selected": 20,
-    "staged_candidates_selected": 32
+    "current_assets_selected": 19,
+    "staged_candidates_selected": 33
   },
   "audit_summary": {
     "exact_canvas_pass": 52,
     "background_pass": 52,
     "opaque_canvas_pass": 52,
     "clipping_pass": 52,
-    "ordinary_framing_pass": 25,
-    "body_type_framing_review": 27,
+    "ordinary_framing_pass": 26,
+    "body_type_framing_review": 26,
     "hard_failures": 0,
     "note": "Framing review is advisory for long, tall, open and commercial body types; no hard canvas/background/opacity/clipping failure remains in this internal selection."
   },
@@ -46,8 +46,8 @@
     "automatic_retries": 0
   },
   "contact_sheet": {
-    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v2.jpg",
-    "sha256": "db0b6c45cf09e616550dece2c8310e38a26b1a3036543fa099c52593f15dff7d",
+    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v3.jpg",
+    "sha256": "2d5c8dba000a7bf97df765606e3686b58ed935ae66be611a7c3132800c15c5eb",
     "layout": "6 columns x 9 rows plus title band",
     "labels": "article or unnumbered marker plus current curated title",
     "label_status": "current, including the owner-confirmed A32 C24/35 correction"
@@ -272,9 +272,9 @@
       "source_record_key": "saratov:numbered:A9",
       "model_number": "A9",
       "catalogue_name": "ВАЗ-2101",
-      "selection_source": "current_approved_internal_asset",
-      "selected_path": "production-media://ff0a9886-eb2d-58ff-895c-df8392f8d763",
-      "selected_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "selection_source": "staged_internal_candidate",
+      "selected_path": "artifacts/catalogue-recovery-v2r4-polish/normalized/A9-vaz-2101-red-owner-reference-candidate-1-normalized.png",
+      "selected_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
       "current_media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763",
       "current_media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
       "current_asset_retained": true,
@@ -285,12 +285,12 @@
         "opaque_canvas": true,
         "background_compliant": true,
         "clipping": "pass",
-        "subject_width_ratio": 0.9323,
-        "subject_height_ratio": 0.6719,
-        "passenger_car_target": "review"
+        "subject_width_ratio": 0.8594,
+        "subject_height_ratio": 0.6328,
+        "passenger_car_target": "pass"
       },
-      "review_status": "internal_cohort_review",
-      "binding_status": "existing_binding_unchanged",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
       "public_eligible": false
     },
     {

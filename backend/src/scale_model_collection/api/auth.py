@@ -339,7 +339,9 @@ async def logout(
         actor_user_id=auth.user.id,
     )
     await session.commit()
-    clear_auth_cookies(response, request.app.state.settings)
+    settings = request.app.state.settings
+    clear_auth_cookies(response, settings)
+    set_csrf_cookie(response, create_anonymous_csrf(settings), settings)
     return StatusResponse(code="AUTH_LOGGED_OUT")
 
 
@@ -363,7 +365,9 @@ async def logout_all(
         actor_user_id=auth.user.id,
     )
     await session.commit()
-    clear_auth_cookies(response, request.app.state.settings)
+    settings = request.app.state.settings
+    clear_auth_cookies(response, settings)
+    set_csrf_cookie(response, create_anonymous_csrf(settings), settings)
     return StatusResponse(code="AUTH_LOGGED_OUT")
 
 

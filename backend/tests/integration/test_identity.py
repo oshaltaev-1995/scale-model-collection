@@ -309,6 +309,22 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     )
     assert logout.status_code == 200
     assert (await client.get("/api/v1/auth/me")).status_code == 401
+    anonymous_csrf = client.cookies.get("XSRF-TOKEN")
+    assert anonymous_csrf
+    register_after_logout = await client.post(
+        "/api/v1/auth/register",
+        headers={
+            "Origin": ORIGIN,
+            "X-XSRF-TOKEN": anonymous_csrf,
+            "Content-Type": "application/json",
+        },
+        json={
+            "email": "after-logout@example.com",
+            "password": "correct horse battery staple",
+            "preferred_locale": "en",
+        },
+    )
+    assert register_after_logout.status_code == 202
 
 
 @pytest.mark.integration
@@ -608,6 +624,22 @@ async def test_logout_all_revokes_other_sessions_and_idle_expiry_is_recorded(
         )
         assert logout_all.status_code == 200
         assert (await second.get("/api/v1/auth/me")).status_code == 401
+        anonymous_csrf = client.cookies.get("XSRF-TOKEN")
+        assert anonymous_csrf
+        register_after_logout_all = await client.post(
+            "/api/v1/auth/register",
+            headers={
+                "Origin": ORIGIN,
+                "X-XSRF-TOKEN": anonymous_csrf,
+                "Content-Type": "application/json",
+            },
+            json={
+                "email": "after-logout-all@example.com",
+                "password": "correct horse battery staple",
+                "preferred_locale": "en",
+            },
+        )
+        assert register_after_logout_all.status_code == 202
     finally:
         await second.aclose()
 

@@ -1,0 +1,1072 @@
+{
+  "schema_version": "saratov-final-cross-series-owner-review-v1",
+  "review_date": "2026-10-15",
+  "baseline_commits": [
+    "61a0676d2356c89be47c9779432898be58445015",
+    "a3abd7280fc99671a75ac856c5293f5150d3558f"
+  ],
+  "source_manifest": {
+    "path": "reference/catalogue/saratov-complete-visual-audit-v1.json",
+    "sha256": "e5f955c6e14aabac90e5857c8996f1f4dd92ff4153bd88d76db570dd3765553e"
+  },
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-owner-review-only",
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-final-owner-review/saratov-cross-series-final-owner-review-v1.jpg",
+    "sha256": "349870f48a7cd84be3b5eac8601dc7ce4d9b6421fd5cff27b68d898af441ef11",
+    "relationship_rows": 12,
+    "columns": [
+      "source_saratov",
+      "target_current",
+      "proposed_next_package"
+    ]
+  },
+  "relationships": [
+    {
+      "key": "A18_to_autolegends_26",
+      "source": {
+        "source_record_key": "saratov:numbered:A18",
+        "name": "РАФ-2203"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:26",
+        "name": "РАФ-2203 Латвия"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "c2ee07689a90ec36b404d8706fcb26add302fca6059745de52438ea42dc49ec8",
+      "proposed_asset": {
+        "sha256": "9aa3731f615d55f69444c2ae5e35c394b056ff927d5eb18dc415c438f0336317",
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A18-raf-2203-early-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "orange-white colour break",
+        "early/pre-restyle grille",
+        "rectangular headlamps",
+        "wheels",
+        "no service decals or emergency equipment"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A17_to_service_18",
+      "source": {
+        "source_record_key": "saratov:numbered:A17",
+        "name": "ВАЗ-2101 ГАИ"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:18",
+        "name": "ВАЗ-2101 «Жигули» ГАИ"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "proposed_asset": {
+        "sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+        "path": "production-media://948c0232-76c8-5d01-bb62-d2fa725a1584"
+      },
+      "visual_checks": [
+        "yellow-blue livery",
+        "militia/GAI decals and crest",
+        "roof beacon",
+        "loudspeaker/equipment",
+        "civilian target image is categorically wrong"
+      ],
+      "owner_decision": "A17_SOURCE_VISUAL_ACCEPTED_ONLY",
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A23_to_service_21",
+      "source": {
+        "source_record_key": "saratov:numbered:A23",
+        "name": "ГАЗ-24-02 «Аэрофлот-Эскорт»"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:21",
+        "name": "ГАЗ-24-02 «Эскорт» («Аэрофлот»)"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+      "proposed_asset": {
+        "sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+        "path": "artifacts/catalogue-recovery-2a3/A23-candidate-1.png"
+      },
+      "visual_checks": [
+        "orange service colour",
+        "Aeroflot markings",
+        "roof lightbox",
+        "blue beacon",
+        "antenna",
+        "civilian wagon target image is categorically wrong"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A26_to_police_1",
+      "source": {
+        "source_record_key": "saratov:numbered:A26",
+        "name": "ГАЗ-24 Волга ГАИ"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "special:police:1",
+        "name": "ГАЗ-24 «Волга» ГАИ"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "proposed_asset": {
+        "sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+        "path": "artifacts/catalogue-recovery-2a3/A26-candidate-1.png"
+      },
+      "visual_checks": [
+        "yellow-blue livery",
+        "GAI crest",
+        "roof beacon and loudspeakers",
+        "grille and lamps",
+        "wheels",
+        "civilian sedan target image is categorically wrong"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A2_to_autolegends_46",
+      "source": {
+        "source_record_key": "saratov:numbered:A2",
+        "name": "Москвич-412"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:46",
+        "name": "Москвич-412"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474",
+      "proposed_asset": {
+        "sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0",
+        "path": "artifacts/catalogue-recovery-2a4/A2-refined-candidate-4-owner-review.png"
+      },
+      "visual_checks": [
+        "civilian red finish",
+        "chrome headlamp surrounds",
+        "not-quite-rectangular lamps",
+        "grille vertical details",
+        "vented wheels and hubcaps"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A9_to_autolegends_25",
+      "source": {
+        "source_record_key": "saratov:numbered:A9",
+        "name": "ВАЗ-2101"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:25",
+        "name": "ВАЗ-2101 «Жигули»"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "proposed_asset": {
+        "sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "path": "artifacts/catalogue-recovery-v2r4-polish/normalized/A9-vaz-2101-red-owner-reference-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "new red finish versus old green",
+        "grille",
+        "round lamps and chrome",
+        "wheels and hubcaps",
+        "underbody shadow"
+      ],
+      "owner_decision": "NEW_RED_CANDIDATE_NOT_APPROVED",
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A13_to_autolegends_71",
+      "source": {
+        "source_record_key": "saratov:numbered:A13",
+        "name": "ГАЗ-24-02 «Волга»"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:71",
+        "name": "ГАЗ-24-02 «Волга»"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+      "proposed_asset": {
+        "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png"
+      },
+      "visual_checks": [
+        "white civilian finish",
+        "wagon body",
+        "grille and lamps",
+        "hubcaps",
+        "body trim"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A14_to_autolegends_9",
+      "source": {
+        "source_record_key": "saratov:numbered:A14",
+        "name": "ГАЗ-24 Волга"
+      },
+      "target": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:9",
+        "name": "ГАЗ-24 «Волга»"
+      },
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_target_media_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "proposed_asset": {
+        "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+        "path": "production-media://59caa6bc-ffea-5791-a4d2-da57fd144823"
+      },
+      "visual_checks": [
+        "same current civilian image",
+        "red finish",
+        "grille and lamps",
+        "wheels",
+        "release-specific trim still unverified"
+      ],
+      "owner_decision": null,
+      "action": "NO_REBIND"
+    },
+    {
+      "key": "A21_to_service_33",
+      "source": {
+        "source_record_key": "saratov:numbered:A21",
+        "name": "РАФ-2907"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:33",
+        "name": "РАФ-2907 Сопровождение олимпийского огня"
+      },
+      "classification": "EXACT_VISUAL_REUSE",
+      "current_target_media_sha256": "b685597f0df58d78f4d62e9441c4fab54a76aa89ecfcf841ea46832719faf501",
+      "proposed_asset": {
+        "sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A21-raf-2907-olympic-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "Olympic colour and decals",
+        "RAF-2907 body",
+        "grille and lamps",
+        "wheels",
+        "escort equipment"
+      ],
+      "owner_decision": "EVIDENCE_SUPPORTED",
+      "action": "REPLACE_BOTH_APPEND_ONLY_IN_NEXT_PACKAGE"
+    },
+    {
+      "key": "A24_to_service_15",
+      "source": {
+        "source_record_key": "saratov:numbered:A24",
+        "name": "ГАЗ-24-02 / 24-03 Скорая помощь"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:15",
+        "name": "ГАЗ-2403 Скорая помощь"
+      },
+      "classification": "EXACT_VISUAL_REUSE",
+      "current_target_media_sha256": "6b2f357a472d9baed0ae73cd27ce5c0d2a2fe8300bc4aa0a7bc3a26882dbb1d9",
+      "proposed_asset": {
+        "sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4",
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A24-gaz-24-03-ambulance-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "ambulance wagon body",
+        "red stripe and crosses",
+        "roof beacons and lamps",
+        "grille",
+        "wheels"
+      ],
+      "owner_decision": "EVIDENCE_SUPPORTED",
+      "action": "REPLACE_BOTH_APPEND_ONLY_IN_NEXT_PACKAGE"
+    },
+    {
+      "key": "A27_to_service_61",
+      "source": {
+        "source_record_key": "saratov:numbered:A27",
+        "name": "РАФ-М-22031 Скорая помощь"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:61",
+        "name": "РАФ-22031 Скорая помощь"
+      },
+      "classification": "EXACT_VISUAL_REUSE",
+      "current_target_media_sha256": "00bc1e3cff49866aea540e7e0e00064b3baeab46f2403748c54123e4165f4637",
+      "proposed_asset": {
+        "sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87",
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A27-raf-22031-ambulance-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "RAF-22031 ambulance body",
+        "red stripe and crosses",
+        "roof emergency equipment",
+        "grille and lamps",
+        "wheels"
+      ],
+      "owner_decision": "EVIDENCE_SUPPORTED",
+      "action": "REPLACE_BOTH_APPEND_ONLY_IN_NEXT_PACKAGE"
+    },
+    {
+      "key": "A25_to_service_25",
+      "source": {
+        "source_record_key": "saratov:numbered:A25",
+        "name": "РАФ-2203 ГАИ"
+      },
+      "target": {
+        "source_key": "deagostini.car-in-service",
+        "source_record_key": "main:25",
+        "name": "РАФ-2203 «Дежурная часть ГАИ»"
+      },
+      "classification": "OWNER_APPROVED_COMPATIBLE_REUSE",
+      "current_target_media_sha256": "150db66b4181c73f1755adc01447c1c19c5e62ba31c64a1727be91121c347403",
+      "proposed_asset": {
+        "sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586",
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A25-raf-2203-gai-candidate-1-normalized.png"
+      },
+      "visual_checks": [
+        "yellow-blue GAI livery",
+        "GAI and militia markings",
+        "blue roof beacon",
+        "RAF-2203 body",
+        "grille and lamps",
+        "wheels"
+      ],
+      "owner_decision": "OWNER_DIRECTED_SHARED_ASSET_SUPERSEDES_PRIOR_BLOCK",
+      "action": "REPLACE_BOTH_APPEND_ONLY_IN_NEXT_PACKAGE"
+    }
+  ],
+  "wrong_or_stale_legacy_mappings": [
+    {
+      "keys": [
+        "saratov:numbered:A25",
+        "deagostini.car-in-service/main:25"
+      ],
+      "issue": "Both still use superseded old media 150db66b…; next package replaces both with owner-selected 614219cf… without splitting them."
+    },
+    {
+      "keys": [
+        "deagostini.car-in-service/main:18"
+      ],
+      "issue": "ANS #18 currently uses civilian A9 media; quarantine until A17 reuse is decided."
+    },
+    {
+      "keys": [
+        "deagostini.autolegends-ussr/special:police:5"
+      ],
+      "issue": "Blue Militsiya VAZ-2101 currently uses civilian A9; neither civilian A9 nor yellow-blue A17 is an automatic replacement."
+    },
+    {
+      "keys": [
+        "deagostini.car-in-service/main:21"
+      ],
+      "issue": "ANS #21 Aeroflot Escort currently uses civilian A13."
+    },
+    {
+      "keys": [
+        "deagostini.autolegends-ussr/special:police:1"
+      ],
+      "issue": "Police #1 GAZ-24 GAI currently uses civilian A14."
+    },
+    {
+      "keys": [
+        "deagostini.autolegends-ussr/special:police:7",
+        "deagostini.autolegends-ussr/special:taxi:3",
+        "deagostini.car-in-service/main:30",
+        "deagostini.car-in-service/main:35"
+      ],
+      "issue": "Olympic police, taxi and commandant releases currently reuse civilian A14."
+    },
+    {
+      "keys": [
+        "deagostini.autolegends-ussr/special:sport:8"
+      ],
+      "issue": "London-Sydney rally release currently reuses civilian A2."
+    },
+    {
+      "keys": [
+        "saratov:numbered:A3",
+        "saratov:numbered:A4"
+      ],
+      "issue": "Moskvich-426 round-lamp and Moskvich-427 rectangular-lamp records still share the old target."
+    },
+    {
+      "keys": [
+        "saratov:numbered:A5",
+        "saratov:numbered:A6"
+      ],
+      "issue": "Moskvich-433 round-lamp and Moskvich-434 rectangular-lamp records still share the old target."
+    }
+  ],
+  "cohort_readiness": {
+    "total_records": 52,
+    "selected_internal_visuals": 52,
+    "current_approved_internal_assets": 19,
+    "staged_internal_candidates": 33,
+    "owner_accepted": 1,
+    "internal_cohort_review": 47,
+    "pending_owner_review": 4,
+    "public_validated": 0,
+    "placeholder_required": 52,
+    "records": [
+      {
+        "source_record_key": "saratov:numbered:A1",
+        "model_number": "A1",
+        "catalogue_name": "Москвич-408",
+        "selected_sha256": "d53c40eec7908003b571b2ad96df55bc0048018f3421c570b156c918bb4c289e",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A2",
+        "model_number": "A2",
+        "catalogue_name": "Москвич-412",
+        "selected_sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A3",
+        "model_number": "A3",
+        "catalogue_name": "Москвич-426",
+        "selected_sha256": "d1087e321be0efcc12a6ee9125f9e745f5bbaa4dc2a74470b0860616ebbe8b41",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A4",
+        "model_number": "A4",
+        "catalogue_name": "Москвич-427",
+        "selected_sha256": "d7b0d21998df07702f5f1eb1a5125fb1d66ffd33d63531674ad1370733388838",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A5",
+        "model_number": "A5",
+        "catalogue_name": "Москвич-433",
+        "selected_sha256": "2a5f6e3c8a759cc92f369594c5128c0fba768dd1f25b16888f1f1e875da0f16c",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A6",
+        "model_number": "A6",
+        "catalogue_name": "Москвич-434",
+        "selected_sha256": "cb0afbb073f43de435c6c4d621d585ce00c33fd29be1ff7c16cb328842185061",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A7",
+        "model_number": "A7",
+        "catalogue_name": "Москвич-403",
+        "selected_sha256": "aa3918a87e66afbd3895c4601328c5a648872a644ce27844e41d21d04ddd07c5",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "pending_owner_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A8",
+        "model_number": "A8",
+        "catalogue_name": "Москвич-412 ГАИ",
+        "selected_sha256": "fee0f322267db7a1a758ad77f14f091650856c7eb70ea650b14f60e5c1f9c06a",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A9",
+        "model_number": "A9",
+        "catalogue_name": "ВАЗ-2101",
+        "selected_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "pending_owner_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A10",
+        "model_number": "A10",
+        "catalogue_name": "Иж-Москвич-412",
+        "selected_sha256": "e4abadb2275f1fc3aea0b371a11bc1dae85649b98b0ed4d66803c9338383d680",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "pending_owner_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A11",
+        "model_number": "A11",
+        "catalogue_name": "ВАЗ-2102",
+        "selected_sha256": "950d1438bba5c199d11cbe306bdb0fac2b1e2f75813e7139eb3646364ee47342",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A12",
+        "model_number": "A12",
+        "catalogue_name": "ИЖ-1500 Комби (ИЖ-2125)",
+        "selected_sha256": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A13",
+        "model_number": "A13",
+        "catalogue_name": "ГАЗ-24-02 «Волга»",
+        "selected_sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A14",
+        "model_number": "A14",
+        "catalogue_name": "ГАЗ-24 Волга",
+        "selected_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A15",
+        "model_number": "A15",
+        "catalogue_name": "ГАЗ-13 Чайка",
+        "selected_sha256": "c7c944e437dbacaf9d740c9cb634395052b0d3e10fbfbf5dcc7b6a3e40f8cfc9",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A16",
+        "model_number": "A16",
+        "catalogue_name": "ЗАЗ-968 Запорожец",
+        "selected_sha256": "8ff9bff81c4afd7c19979af7bdfc1607e2499475b0d140cb0e9b3b88604480c7",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A17",
+        "model_number": "A17",
+        "catalogue_name": "ВАЗ-2101 ГАИ",
+        "selected_sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A18",
+        "model_number": "A18",
+        "catalogue_name": "РАФ-2203",
+        "selected_sha256": "9aa3731f615d55f69444c2ae5e35c394b056ff927d5eb18dc415c438f0336317",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A19",
+        "model_number": "A19",
+        "catalogue_name": "Москвич-пикап",
+        "selected_sha256": "af88f4e91d1197c559411d2467db5236b52cc8f7d490a6ea32eb89470113e84c",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A20",
+        "model_number": "A20",
+        "catalogue_name": "ВАЗ-2121 Нива",
+        "selected_sha256": "40bcc6e718a391117ae8adf19771655d88ceaa9e85924644fce4143840c23763",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A21",
+        "model_number": "A21",
+        "catalogue_name": "РАФ-2907",
+        "selected_sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A22",
+        "model_number": "A22",
+        "catalogue_name": "Руссо-Балт С24/40",
+        "selected_sha256": "7258b3d2c094485df7131d804ddf276dbc459d51e5274b0bcc1f83b9a60015c3",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A23",
+        "model_number": "A23",
+        "catalogue_name": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+        "selected_sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A24",
+        "model_number": "A24",
+        "catalogue_name": "ГАЗ-24-02 / 24-03 Скорая помощь",
+        "selected_sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A25",
+        "model_number": "A25",
+        "catalogue_name": "РАФ-2203 ГАИ",
+        "selected_sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A26",
+        "model_number": "A26",
+        "catalogue_name": "ГАЗ-24 Волга ГАИ",
+        "selected_sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A27",
+        "model_number": "A27",
+        "catalogue_name": "РАФ-М-22031 Скорая помощь",
+        "selected_sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A31",
+        "model_number": "A31",
+        "catalogue_name": "ЗИЛ-117",
+        "selected_sha256": "3205ddd4abc693a406bc97ec2a0a24121912dbf04561356cf82a47afc27e3d45",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A32",
+        "model_number": "A32",
+        "catalogue_name": "Руссо-Балт С24/35 Лимузин",
+        "selected_sha256": "ec71c59b60e46dc8ff16e3d96017b2cfffcc46d8db7ed42b56d96334285ae958",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "owner_accepted",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A34",
+        "model_number": "A34",
+        "catalogue_name": "УАЗ-469",
+        "selected_sha256": "9052c2e7cd2944dd4b53aeacc017def1878dda469ac45cdda07efef9a1faa51d",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A35",
+        "model_number": "A35",
+        "catalogue_name": "Руссо-Балт С24/30 Ландоле",
+        "selected_sha256": "535d30d89c9db1de6e2fbe6d09877572a44816b02e40cb856fd7f2e9d9cff77b",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A36",
+        "model_number": "A36",
+        "catalogue_name": "Руссо-Балт С24/30 Дубль-фаэтон",
+        "selected_sha256": "0b230c663e404c915170d56f285732cfdf2faeed25e5aacbea3be510599fef0c",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A37",
+        "model_number": "A37",
+        "catalogue_name": "Руссо-Балт С24/40 Лимузин-Берлин",
+        "selected_sha256": "0021ba5eb5066c6709c95bca6870d403cb8bec915dae70c65e66f8f0571935f6",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A38",
+        "model_number": "A38",
+        "catalogue_name": "ГАЗ-3102 Волга",
+        "selected_sha256": "b24fd4d75a5c1c119045e2ebde2bca64a553c585d031fe5e56ff1b21677b612b",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A39",
+        "model_number": "A39",
+        "catalogue_name": "ВАЗ-2105",
+        "selected_sha256": "5ec8ea128c85de6a512b721ee7a29a692089a4d5e2c92bc6145721fad99cc37f",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A40",
+        "model_number": "A40",
+        "catalogue_name": "ВАЗ-2107",
+        "selected_sha256": "3c83bb3745299ef4797f7887ca9647eb50dfe597318d8d1b82f741742dc8d1ed",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A41",
+        "model_number": "A41",
+        "catalogue_name": "УАЗ-452В",
+        "selected_sha256": "707a7ab2ca2c97083f3aa757ffc2ea6bcc233f5f3386ad7ae23e6fb06e49f081",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:numbered:A42",
+        "model_number": "A42",
+        "catalogue_name": "ЗИЛ-115 (ЗИЛ-4104)",
+        "selected_sha256": "5f2a1a6b3cc695c4b9279b4073047129746881ae22887517d52f19d7d45c026c",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-2108",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-2108",
+        "selected_sha256": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-2109",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-2109",
+        "selected_sha256": "a5647136229ad5e5a6c6004ed93331128c0ff14160d853cc7008e27955290b73",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "pending_owner_review",
+        "binding_status": "not_imported",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-21099",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-21099",
+        "selected_sha256": "6669b76a2d45963c17387661176efe206c19154b6c821f13a0dd39c4e56e666e",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-2110",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-2110",
+        "selected_sha256": "fbc8a0bec3236201383463c9ea96bb82322509b37b9c6058a97f07ccfbc77465",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:moskvich-2141",
+        "model_number": null,
+        "catalogue_name": "Москвич-2141",
+        "selected_sha256": "d396e3fb71230dcebc2a1a7f96803537e6d78499723a8c2bc498a98292bc8282",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-a",
+        "model_number": null,
+        "catalogue_name": "ГАЗ-А",
+        "selected_sha256": "b766dd5fc2887fa40b3810c45881c5ccd0ad88aaff520b55da194da4f3f17e74",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-2112",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-2112 / Lada 112",
+        "selected_sha256": "f695f7d4e2a990d34ff37d627ce9a497d436046fcc278e346f18c0e87524e5a8",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:vaz-21213",
+        "model_number": null,
+        "catalogue_name": "ВАЗ-21213 Нива / Тайга",
+        "selected_sha256": "64388c073af396cc316a7dc28a4597348fc9010f39613e8c6d28f8dfbabcb863",
+        "selection_source": "staged_internal_candidate",
+        "review_status": "internal_cohort_review",
+        "binding_status": "isolated_local_pending_review",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:fvk-2302-bizon",
+        "model_number": null,
+        "catalogue_name": "ФВК-2302 «Бизон»",
+        "selected_sha256": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-32213",
+        "model_number": null,
+        "catalogue_name": "ГАЗ-32213 «ГАЗель»",
+        "selected_sha256": "13dcaed59d4ea08f5f2ec2a86748b8ccd6f0bbf83e81bc7f822f6cdb0e415f8f",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-32214-ambulance",
+        "model_number": null,
+        "catalogue_name": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+        "selected_sha256": "d6ac5034ef2058b89161a97ea7efde4727c1ed19d8bb13f2e84ed8dcd1d43d07",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-2705-van",
+        "model_number": null,
+        "catalogue_name": "ГАЗ-2705 «ГАЗель» фургон",
+        "selected_sha256": "4cee8113f8a689819a2a847bd07324942b23a289ae64be947d6cb08b69351737",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-3302-combi",
+        "model_number": null,
+        "catalogue_name": "ГАЗ-3302 «ГАЗель» Комби",
+        "selected_sha256": "50bd81e6d7f96efa98e8662f9acc8913cebc663a1bcd3d9be075a49588f32d7a",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:disa-2952-01-bastion",
+        "model_number": null,
+        "catalogue_name": "ДИСА-2952-01 «Бастион»",
+        "selected_sha256": "1fb92f5e03d06d0af9acbd8e911f0082169d4535b6fc18a51d0a69ae58418aa9",
+        "selection_source": "current_approved_internal_asset",
+        "review_status": "internal_cohort_review",
+        "binding_status": "existing_binding_unchanged",
+        "internal_visual_available": true,
+        "public_validated": false,
+        "public_delivery": "PLACEHOLDER_REQUIRED"
+      }
+    ]
+  },
+  "owner_checklist": [
+    "A18 → Autolegends USSR #26: approve or reject use of the latest early RAF-2203 candidate for both releases.",
+    "A17 → Vehicle in Service #18: confirm exact yellow-blue GAI livery/equipment compatibility.",
+    "A23 → Vehicle in Service #21: confirm Aeroflot livery, markings, lightbox, beacon and antenna compatibility.",
+    "A26 → Police #1: confirm GAI livery, crest, roof equipment and wheel compatibility.",
+    "A2 → Autolegends USSR #46: confirm the refined Moskvich-412 is the same release execution.",
+    "A9: accept or reject the new red candidate; if accepted, confirm reuse for Autolegends USSR #25.",
+    "A13 → Autolegends USSR #71: confirm the latest civilian wagon execution.",
+    "A14 → Autolegends USSR #9: confirm the currently shared civilian image is release-exact."
+  ],
+  "safety": {
+    "database_mutations": false,
+    "storage_mutations": false,
+    "production_changes": false,
+    "public_media_activated": false,
+    "existing_assets_overwritten": false,
+    "new_images_generated": false,
+    "resolver_changes": false,
+    "unrestricted_planner_run": false
+  }
+}

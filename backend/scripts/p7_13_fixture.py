@@ -260,19 +260,13 @@ async def smoke() -> None:
             f"/api/v1/catalogue/media/items/{CATALOGUE_ITEM}/gallery"
         )
         gallery_response.raise_for_status()
-        if len(gallery_response.json()["items"]) != 1:
-            raise AssertionError("restored Catalogue media API mismatch")
+        if gallery_response.json()["items"]:
+            raise AssertionError("unverified restored Catalogue media became public")
     async with httpx.AsyncClient(timeout=10) as object_client:
         private_grant = await object_client.get(grant_response.json()["url"])
-        catalogue_grant = await object_client.get(
-            gallery_response.json()["items"][0]["derivative"]["url"]
-        )
         private_grant.raise_for_status()
-        catalogue_grant.raise_for_status()
         if private_grant.headers.get("content-type") != "image/webp":
             raise AssertionError("restored private media grant content type mismatch")
-        if catalogue_grant.headers.get("content-type") != "image/webp":
-            raise AssertionError("restored Catalogue media grant content type mismatch")
     regenerated = next(
         item
         for item in process_image(private, "image/png", settings).derivatives

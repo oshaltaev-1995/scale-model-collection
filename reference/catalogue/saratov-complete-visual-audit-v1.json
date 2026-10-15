@@ -17,16 +17,16 @@
       "A33",
       "A43"
     ],
-    "current_assets_selected": 21,
-    "staged_candidates_selected": 31
+    "current_assets_selected": 20,
+    "staged_candidates_selected": 32
   },
   "audit_summary": {
     "exact_canvas_pass": 52,
     "background_pass": 52,
     "opaque_canvas_pass": 52,
     "clipping_pass": 52,
-    "ordinary_framing_pass": 26,
-    "body_type_framing_review": 26,
+    "ordinary_framing_pass": 25,
+    "body_type_framing_review": 27,
     "hard_failures": 0,
     "note": "Framing review is advisory for long, tall, open and commercial body types; no hard canvas/background/opacity/clipping failure remains in this internal selection."
   },
@@ -46,11 +46,18 @@
     "automatic_retries": 0
   },
   "contact_sheet": {
-    "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/saratov-complete-cohort-contact-sheet-v1.jpg",
-    "sha256": "d5c64e74e7436fd48be707ba2e7bcc613d22c134ef96cd2084428df79f62dff3",
-    "layout": "6 columns x 9 rows",
-    "labels": "article or unnumbered marker plus curated title",
-    "label_status": "A32 label predates the owner-confirmed C24/35 correction; record metadata is authoritative"
+    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v2.jpg",
+    "sha256": "db0b6c45cf09e616550dece2c8310e38a26b1a3036543fa099c52593f15dff7d",
+    "layout": "6 columns x 9 rows plus title band",
+    "labels": "article or unnumbered marker plus current curated title",
+    "label_status": "current, including the owner-confirmed A32 C24/35 correction"
+  },
+  "contact_shadow_audit": {
+    "method": "manual visual review of the complete 52-record owner sheet",
+    "reviewed_records": 52,
+    "contact_shadow_present": 52,
+    "missing_contact_shadow": 0,
+    "note": "A visible grounded shadow is present under the tyres or underbody for every selected internal asset; this is a presentation review, not factual vehicle verification."
   },
   "normalization_contact_sheet": {
     "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/saratov-technical-normalizations-contact-sheet-v1.jpg",
@@ -216,11 +223,10 @@
       "model_number": "A7",
       "catalogue_name": "Москвич-403",
       "selection_source": "staged_internal_candidate",
-      "selected_path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A7-moskvich-403-v2r4-normalization-candidate-1.png",
-      "selected_sha256": "07e5b2edee6a5b409a5ce2356aefa0ddacc1ea52a602997a15d9d61d85101a45",
+      "selected_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A7-moskvich-403-owner-reference-candidate-1.png",
+      "selected_sha256": "aa3918a87e66afbd3895c4601328c5a648872a644ce27844e41d21d04ddd07c5",
       "current_media_id": "18093361-b923-5317-bacf-6f374cd62779",
       "current_media_sha256": "de7480a11cf2ab123d7c3d22dbb36e1bb3aaa58bab8b82fd8ea4abc852b73a2a",
-      "local_media_id": "2d02206a-4ce4-57bb-97c1-3cd751771b01",
       "current_asset_retained": true,
       "raster": {
         "width": 1536,
@@ -229,12 +235,12 @@
         "opaque_canvas": true,
         "background_compliant": true,
         "clipping": "pass",
-        "subject_width_ratio": 0.875,
-        "subject_height_ratio": 0.625,
-        "passenger_car_target": "pass"
+        "subject_width_ratio": 0.9167,
+        "subject_height_ratio": 0.6406,
+        "passenger_car_target": "review"
       },
-      "review_status": "internal_cohort_review",
-      "binding_status": "isolated_local_pending_review",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
       "public_eligible": false
     },
     {
@@ -291,9 +297,9 @@
       "source_record_key": "saratov:numbered:A10",
       "model_number": "A10",
       "catalogue_name": "Иж-Москвич-412",
-      "selection_source": "current_approved_internal_asset",
-      "selected_path": "production-media://99ed148b-d5f5-5ebb-b9a7-faecf5a5d7b7",
-      "selected_sha256": "94b5fe2d04b2b18974a8e71d3679eb98e8ba0d2fc1ab685eb5fe763ed2b9aaf5",
+      "selection_source": "staged_internal_candidate",
+      "selected_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A10-izh-moskvich-412-ochre-v2r4-polish-candidate-1.png",
+      "selected_sha256": "e4abadb2275f1fc3aea0b371a11bc1dae85649b98b0ed4d66803c9338383d680",
       "current_media_id": "99ed148b-d5f5-5ebb-b9a7-faecf5a5d7b7",
       "current_media_sha256": "94b5fe2d04b2b18974a8e71d3679eb98e8ba0d2fc1ab685eb5fe763ed2b9aaf5",
       "current_asset_retained": true,
@@ -304,12 +310,12 @@
         "opaque_canvas": true,
         "background_compliant": true,
         "clipping": "pass",
-        "subject_width_ratio": 0.7344,
-        "subject_height_ratio": 0.5156,
+        "subject_width_ratio": 0.8125,
+        "subject_height_ratio": 0.5391,
         "passenger_car_target": "review"
       },
-      "review_status": "internal_cohort_review",
-      "binding_status": "existing_binding_unchanged",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
       "public_eligible": false
     },
     {
@@ -1047,8 +1053,8 @@
       "model_number": null,
       "catalogue_name": "ВАЗ-2109",
       "selection_source": "staged_internal_candidate",
-      "selected_path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2109-early-short-wing-candidate-1-normalized.png",
-      "selected_sha256": "f1d15dab251b43c316b8f50bf2ec22141ef5427bd8235231d46bcbdf05004153",
+      "selected_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/vaz-2109-light-blue-v2r4-polish-candidate-1.png",
+      "selected_sha256": "a5647136229ad5e5a6c6004ed93331128c0ff14160d853cc7008e27955290b73",
       "current_media_id": "23f63d4d-90b6-52f5-ad44-7e68a9671327",
       "current_media_sha256": "14fef0083f6008ca2b37d8db268ded28563555900f1e31ec40c688ec090e0a2c",
       "current_asset_retained": true,
@@ -1063,7 +1069,7 @@
         "subject_height_ratio": 0.5859,
         "passenger_car_target": "pass"
       },
-      "review_status": "internal_cohort_review",
+      "review_status": "pending_owner_review",
       "binding_status": "not_imported",
       "public_eligible": false
     },

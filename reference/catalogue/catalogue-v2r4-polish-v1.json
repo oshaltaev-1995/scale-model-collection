@@ -1,0 +1,142 @@
+{
+  "schema_version": "catalogue-v2r4-polish-v1",
+  "baseline_commit": "3b63c929e078c0abda65768e89cba51f561d7c15",
+  "visual_standard_version": "catalogue-illustration-visual-standard-v1",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "generation": {
+    "provider": "OpenAI built-in ImageGen",
+    "requests_used": 3,
+    "automatic_retries": 0,
+    "scope": [
+      "saratov:numbered:A7",
+      "saratov:numbered:A10",
+      "saratov:unnumbered:vaz-2109"
+    ]
+  },
+  "candidates": [
+    {
+      "source_record_key": "saratov:numbered:A7",
+      "article": "A7",
+      "catalogue_identity": "Москвич-403 базовый Saratov release",
+      "owner_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/4/М403.webp",
+        "sha256": "fc0892b3d363a20e67f0854e20febbc5e9aa11a90f38bb44072528daa5684a75"
+      },
+      "candidate_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A7-moskvich-403-owner-reference-candidate-1.png",
+      "candidate_sha256": "aa3918a87e66afbd3895c4601328c5a648872a644ce27844e41d21d04ddd07c5",
+      "raster": {
+        "width": 1536,
+        "height": 1024,
+        "opaque_canvas": true,
+        "background_compliant": true,
+        "clipping": "pass",
+        "subject_width_ratio": 0.9167,
+        "subject_height_ratio": 0.6406,
+        "passenger_car_target": "review"
+      },
+      "contact_shadow": "pass",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:numbered:A10",
+      "article": "A10",
+      "catalogue_identity": "Иж-Москвич-412 Saratov release in ochre",
+      "geometry_reference": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/references/A1-moskvich-408-current-crop.png",
+        "sha256": "4ed8b7b6e0958e32a4a1d071879da1e54f014633a0a00b104a7ed5fd9c347816"
+      },
+      "colour_reference": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/references/A10-izh-moskvich-412-current-crop.png",
+        "sha256": "b3f63a3d13be71c8a4aaf9f6d9e563c84be4cada97e498f2f7179eb0223d27c7"
+      },
+      "candidate_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A10-izh-moskvich-412-ochre-v2r4-polish-candidate-1.png",
+      "candidate_sha256": "e4abadb2275f1fc3aea0b371a11bc1dae85649b98b0ed4d66803c9338383d680",
+      "raster": {
+        "width": 1536,
+        "height": 1024,
+        "opaque_canvas": true,
+        "background_compliant": true,
+        "clipping": "pass",
+        "subject_width_ratio": 0.8125,
+        "subject_height_ratio": 0.5391,
+        "passenger_car_target": "review"
+      },
+      "contact_shadow": "pass",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2109",
+      "article": null,
+      "catalogue_identity": "ВАЗ-2109 ранний пятидверный хэтчбек с коротким крылом",
+      "colour_reference": {
+        "path": "/Users/olegshaltaev/Desktop/каталог/4/2109 голубой.jpg",
+        "sha256": "3f0d00e17f13ae987e4f783ead2e7fc8c059b972e8564b764eeb483b00057519"
+      },
+      "candidate_path": "artifacts/catalogue-recovery-v2r4-polish/candidates/vaz-2109-light-blue-v2r4-polish-candidate-1.png",
+      "candidate_sha256": "a5647136229ad5e5a6c6004ed93331128c0ff14160d853cc7008e27955290b73",
+      "raster": {
+        "width": 1536,
+        "height": 1024,
+        "opaque_canvas": true,
+        "background_compliant": true,
+        "clipping": "pass",
+        "subject_width_ratio": 0.8594,
+        "subject_height_ratio": 0.5859,
+        "passenger_car_target": "pass"
+      },
+      "contact_shadow": "pass",
+      "review_status": "pending_owner_review",
+      "binding_status": "not_imported",
+      "public_eligible": false
+    }
+  ],
+  "mapping_findings": {
+    "moskvich_403": {
+      "status": "distinct_releases_preserved",
+      "releases": [
+        "Saratov A7 — base Moskvich-403",
+        "DeAgostini Autolegends USSR main:32 — base Moskvich-403",
+        "DeAgostini Autolegends USSR main:263 — export Moskvich-403IE"
+      ],
+      "decision": "Do not merge catalogue identities or bind the new A7 candidate across series."
+    },
+    "zil_115_a42": {
+      "selected_identity": "ЗИЛ-115 (ЗИЛ-4104)",
+      "late_zil_41047_candidate": "blocked_identity_mismatch",
+      "late_candidate_used": false
+    },
+    "vaz_2101_a9": {
+      "selected_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "contact_shadow": "pass",
+      "regeneration_required": false
+    }
+  },
+  "cohort_shadow_audit": {
+    "selection_manifest": "reference/catalogue/saratov-complete-visual-audit-v1.json",
+    "reviewed_records": 52,
+    "contact_shadow_present": 52,
+    "missing_contact_shadow": 0,
+    "method": "manual visual review of the complete contact sheet at review resolution"
+  },
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-v2r4-polish/saratov-complete-cohort-contact-sheet-v2.jpg",
+    "sha256": "db0b6c45cf09e616550dece2c8310e38a26b1a3036543fa099c52593f15dff7d",
+    "layout": "6 columns x 9 rows plus title band",
+    "record_count": 52
+  },
+  "safety": {
+    "database_mutations": false,
+    "storage_mutations": false,
+    "production_changes": false,
+    "public_media_activated": false,
+    "existing_assets_overwritten": false,
+    "current_media_statuses_changed": false,
+    "unrestricted_planner_run": false,
+    "cross_series_rebinding": false
+  }
+}

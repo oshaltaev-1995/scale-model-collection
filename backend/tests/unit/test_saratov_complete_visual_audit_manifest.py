@@ -43,8 +43,8 @@ def test_complete_selection_matches_the_52_record_curated_scope() -> None:
         "numbered_records": 39,
         "unnumbered_records": 13,
         "reserved_unproduced_numbers": ["A28", "A29", "A30", "A33", "A43"],
-        "current_assets_selected": 21,
-        "staged_candidates_selected": 31,
+        "current_assets_selected": 20,
+        "staged_candidates_selected": 32,
     }
 
 
@@ -78,10 +78,10 @@ def test_staged_paths_are_append_only_and_only_bounded_subset_is_local() -> None
         row for row in staged if row["binding_status"] == "isolated_local_pending_review"
     ]
 
-    assert len(staged) == 31
-    assert len(locally_integrated) == 7
-    assert len({row["local_media_id"] for row in locally_integrated}) == 7
-    assert sum(row["binding_status"] == "not_imported" for row in staged) == 24
+    assert len(staged) == 32
+    assert len(locally_integrated) == 6
+    assert len({row["local_media_id"] for row in locally_integrated}) == 6
+    assert sum(row["binding_status"] == "not_imported" for row in staged) == 26
     assert all(not row["selected_path"].startswith("production-media://") for row in staged)
 
 
@@ -107,6 +107,14 @@ def test_complete_audit_records_no_mutations_or_public_activation() -> None:
         "current_media_statuses_changed": False,
         "unrestricted_planner_run": False,
     }
+
+
+def test_complete_contact_shadow_audit_covers_the_selected_cohort() -> None:
+    audit = load(MANIFEST)["contact_shadow_audit"]
+
+    assert audit["reviewed_records"] == 52
+    assert audit["contact_shadow_present"] == 52
+    assert audit["missing_contact_shadow"] == 0
 
 
 def test_complete_audit_records_isolated_local_integration() -> None:

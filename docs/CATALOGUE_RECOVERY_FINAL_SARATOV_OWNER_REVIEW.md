@@ -1,7 +1,7 @@
 # Финальное решение владельца и локальная сверка Saratov
 
-Дата: 2026-10-15. Статус: **локальная reconciliation выполнена; публичная
-публикация заблокирована**.
+Дата: 2026-10-15. Статус: **все 52 визуала приняты владельцем; bounded public
+release подготовлен и проходит обязательные release gates**.
 
 Машинный источник решения —
 [`saratov-owner-approved-reconciliation-v1.json`](../reference/catalogue/saratov-owner-approved-reconciliation-v1.json).
@@ -64,21 +64,31 @@ variant state и прежние blockers.
 
 ## Полный cohort 52/52
 
-После принятия красного A9 состояние cohort: 49 записей имеют внутренний
-reviewed/owner-accepted визуал, три всё ещё требуют явного решения владельца:
+Владелец явно принял оставшиеся три визуала:
 
 1. `saratov:numbered:A7` — Москвич-403;
 2. `saratov:numbered:A10` — Иж-Москвич-412;
 3. `saratov:unnumbered:vaz-2109` — ВАЗ-2109.
 
-Следовательно, при `complete-reviewed-series-v1`:
+Решения сохранены append-only в
+[`saratov-complete-reviewed-cohort-v1.json`](../reference/catalogue/saratov-complete-reviewed-cohort-v1.json).
+Owner visual acceptance означает пригодность выбранного визуала для представления в каталоге, но
+не подменяет отдельную историческую или release-level экспертизу.
 
-- public-validated: **0 из 52**;
-- branded placeholder: **52 из 52**;
-- publication gate: **BLOCKED**.
+У 52 исторических Saratov records нет общего `series_id`, поэтому public registry перечисляет
+ровно 52 стабильных `CatalogueItem` и ожидаемый SHA-256 selected attempt. Публичный projector
+проверяет одновременно item membership, статус selected media, selected attempt и оба checksum.
+Общий illustration target не передаёт eligibility выпускам DeAgostini.
 
-Owner approval cross-series связей не заменяет complete-cohort verification.
-Публичный gate не менялся и не ослаблялся.
+При `complete-reviewed-series-v1` после успешной append-only reconciliation:
+
+- public-validated: **52 из 52**;
+- branded placeholder: **0 из 52**;
+- publication gate: **AUTHORIZED**, но production activation остаётся зависимой от всех release
+  gates, backup, security и post-deploy smoke.
+
+Для остальных 990 CatalogueItem gate остаётся fail-closed, даже если они используют тот же
+внутренний illustration target.
 
 ## Оставшиеся legacy-различия
 
@@ -92,8 +102,7 @@ Owner approval cross-series связей не заменяет complete-cohort v
 
 ## Release gate
 
-Условие автономного production deploy требует отсутствия blockers у всех 52
-Saratov records. Три owner-review решения отсутствуют, поэтому push, build,
-production backup, media promotion и deploy в этом проходе запрещены. Следующий
-минимальный шаг — принять или отклонить ровно A7, A10 и неномерную ВАЗ-2109,
-после чего повторить полный cohort gate.
+Условие owner review выполнено. Автономный production deploy разрешён только после локальной
+52/52 reconciliation, полного тестового и security preflight, свежего production backup и
+проверенного rollback path. Любой провал этих gates возвращает пакет в состояние STOP без
+частичной публичной активации.

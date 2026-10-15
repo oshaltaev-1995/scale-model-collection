@@ -1,7 +1,7 @@
 """Bounded, append-only reconciliation for the owner-approved Saratov cohort.
 
 This module deliberately does not call the bulk illustration planner.  Every permitted
-CatalogueItem, target, candidate checksum, and predecessor media row comes from the versioned
+CatalogueItem, target, candidate checksum, and predecessor media row comes from a versioned
 owner manifest.  Public delivery remains controlled by the independent fail-closed cohort gate.
 """
 
@@ -81,21 +81,28 @@ class ReconciliationRelationship(BaseModel):
     classification: Literal["PROTOTYPE_REPRESENTATIVE", "RELEASE_EXACT"]
     owner_visual_approval: str
     selected_asset: ReconciliationAsset
-    releases: list[ReconciliationRelease] = Field(min_length=2, max_length=2)
+    releases: list[ReconciliationRelease] = Field(min_length=1, max_length=2)
     explicit_exclusion: ReconciliationRelease | None = None
-    public_eligible: Literal[False]
+    public_eligible: bool
 
 
 class SaratovOwnerReconciliationManifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: Literal["saratov-owner-approved-reconciliation-v1"]
+    schema_version: Literal[
+        "saratov-owner-approved-reconciliation-v1",
+        "saratov-complete-reviewed-cohort-v1",
+    ]
     decision_date: str
     publication_policy_version: Literal["complete-reviewed-series-v1"]
-    publication_status: Literal["internal-reconciliation-only"]
+    publication_status: Literal[
+        "internal-reconciliation-only",
+        "public-cohort-authorized",
+    ]
     media_semantics: dict[str, object]
-    relationships: list[ReconciliationRelationship] = Field(min_length=12, max_length=12)
+    relationships: list[ReconciliationRelationship] = Field(min_length=12, max_length=52)
     cohort_readiness: dict[str, object]
+    owner_decisions: list[dict[str, object]] = Field(default_factory=list)
     unresolved_legacy_mappings: list[str]
     safety: dict[str, object]
 
@@ -134,7 +141,9 @@ def load_reconciliation_manifest(path: Path) -> SaratovOwnerReconciliationManife
         path.read_text(encoding="utf-8")
     )
     keys = [row.key for row in manifest.relationships]
-    item_ids = [release.catalogue_item_id for row in manifest.relationships for release in row.releases]
+    item_ids = [
+        release.catalogue_item_id for row in manifest.relationships for release in row.releases
+    ]
     if len(set(keys)) != len(keys):
         raise ValueError("owner reconciliation contains duplicate relationship keys")
     if len(set(item_ids)) != len(item_ids):
@@ -145,8 +154,52 @@ def load_reconciliation_manifest(path: Path) -> SaratovOwnerReconciliationManife
         raise ValueError("owner reconciliation must prohibit the unrestricted planner")
     if manifest.cohort_readiness.get("total_records") != 52:
         raise ValueError("owner reconciliation must account for all 52 Saratov records")
-    if manifest.cohort_readiness.get("publication_gate") != "BLOCKED":
-        raise ValueError("incomplete Saratov cohort must remain publication-blocked")
+    if manifest.schema_version == "saratov-owner-approved-reconciliation-v1":
+        if len(manifest.relationships) != 12:
+            raise ValueError("cross-series reconciliation must contain exactly 12 relationships")
+        if manifest.publication_status != "internal-reconciliation-only":
+            raise ValueError("cross-series reconciliation must remain internal")
+        if manifest.cohort_readiness.get("publication_gate") != "BLOCKED":
+            raise ValueError("incomplete Saratov cohort must remain publication-blocked")
+        if any(row.public_eligible for row in manifest.relationships):
+            raise ValueError("cross-series reconciliation cannot activate public media")
+    else:
+        if len(manifest.relationships) != 52:
+            raise ValueError("complete Saratov cohort must contain exactly 52 records")
+        if manifest.publication_status != "public-cohort-authorized":
+            raise ValueError("complete Saratov cohort must be explicitly authorized")
+        if manifest.cohort_readiness.get("publication_gate") != "AUTHORIZED":
+            raise ValueError("complete Saratov cohort must carry an authorized gate")
+        if any(len(row.releases) != 1 for row in manifest.relationships):
+            raise ValueError("complete Saratov cohort records must each target one Saratov item")
+        if any(
+            row.releases[0].source_key != "saratov.project-curated-workbook"
+            for row in manifest.relationships
+        ):
+            raise ValueError("complete Saratov cohort may contain only Saratov source records")
+        if not all(row.public_eligible for row in manifest.relationships):
+            raise ValueError("complete Saratov cohort must authorize every pinned record")
+        decisions = {
+            str(row.get("source_record_key")): row.get("decision")
+            for row in manifest.owner_decisions
+        }
+        if decisions != {
+            "saratov:numbered:A7": "OWNER_VISUALLY_ACCEPTED",
+            "saratov:numbered:A10": "OWNER_VISUALLY_ACCEPTED",
+            "saratov:unnumbered:vaz-2109": "OWNER_VISUALLY_ACCEPTED",
+        }:
+            raise ValueError(
+                "complete Saratov cohort must preserve the three final owner decisions"
+            )
+        if any(
+            row.owner_visual_approval
+            not in {
+                "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+                "OWNER_VISUALLY_ACCEPTED_2026-10-15",
+            }
+            for row in manifest.relationships
+        ):
+            raise ValueError("complete Saratov cohort requires owner visual acceptance")
     return manifest
 
 
@@ -319,8 +372,7 @@ async def _target_job(
         replacement_attempt = await session.scalar(
             select(CatalogueIllustrationAttempt).where(
                 CatalogueIllustrationAttempt.illustration_job_id == existing_target.id,
-                CatalogueIllustrationAttempt.candidate_checksum
-                == bytes.fromhex(asset.sha256),
+                CatalogueIllustrationAttempt.candidate_checksum == bytes.fromhex(asset.sha256),
             )
         )
         if predecessor is None or predecessor_attempt is None:
@@ -366,14 +418,17 @@ async def _stage_replacement(
     with Image.open(path) as image:
         width, height = image.size
         mime_type = Image.MIME.get(image.format or "", "image/png")
-    attempt_number = int(
-        await session.scalar(
-            select(func.max(CatalogueIllustrationAttempt.attempt_number)).where(
-                CatalogueIllustrationAttempt.illustration_job_id == job.id
+    attempt_number = (
+        int(
+            await session.scalar(
+                select(func.max(CatalogueIllustrationAttempt.attempt_number)).where(
+                    CatalogueIllustrationAttempt.illustration_job_id == job.id
+                )
             )
+            or 0
         )
-        or 0
-    ) + 1
+        + 1
+    )
     media_id = deterministic_id(
         "owner-reconciliation-media",
         f"{relationship.key}:{relationship.selected_asset.sha256}",
@@ -382,9 +437,7 @@ async def _stage_replacement(
         "owner-reconciliation-attempt",
         f"{relationship.key}:{relationship.selected_asset.sha256}",
     )
-    quarantine_key, _original, _derivatives = catalogue_media_keys(
-        media_id, submitter_user_id
-    )
+    quarantine_key, _original, _derivatives = catalogue_media_keys(media_id, submitter_user_id)
     candidate_key = (
         f"catalogue-illustration/candidates/{job.id}/owner-{attempt_number}-"
         f"{relationship.selected_asset.sha256[:12]}.png"
@@ -411,7 +464,7 @@ async def _stage_replacement(
         rights_confirmed=True,
         evidence_note=(
             "Owner-approved Saratov reconciliation; append-only candidate and predecessor "
-            "identities are pinned in saratov-owner-approved-reconciliation-v1."
+            f"identities are pinned in {relationship.key}."
         ),
         attribution_required=False,
         sort_order=0,
@@ -441,7 +494,7 @@ async def _stage_replacement(
                 "owner_visual_approval": relationship.owner_visual_approval,
                 "manifest_version": RECONCILIATION_TEMPLATE_VERSION,
                 "supersedes_media_id": str(relationship.selected_asset.supersedes_media_id),
-                "public_eligible": False,
+                "public_eligible": relationship.public_eligible,
             },
             qa_recommendation="pass",
             catalogue_media_id=media_id,
@@ -462,7 +515,7 @@ async def reconcile_saratov_owner_approved(
     reviewer_user_id: UUID,
     apply: bool,
 ) -> ReconciliationResult:
-    """Validate and optionally apply only the 12 manifest-pinned relationships."""
+    """Validate and optionally apply only the manifest-pinned Saratov relationships."""
 
     if submitter_user_id == reviewer_user_id:
         raise ValueError("submitter and reviewer must be distinct")
@@ -520,7 +573,11 @@ async def reconcile_saratov_owner_approved(
             media_id=media_id,
             submitter_user_id=owner_id,
         )
-        if result not in {"catalogue-media-pending-review", "catalogue-media-approved"}:
+        if result not in {
+            "catalogue-media-pending-review",
+            "catalogue-media-approved",
+            "catalogue-media-exact-duplicate",
+        }:
             raise ValueError(f"media processing failed safely for {media_id}: {result}")
 
     media_approved = 0
@@ -560,6 +617,24 @@ async def reconcile_saratov_owner_approved(
                 if candidate_media is None:
                     raise ValueError(f"{relationship.key}: staged media is missing")
                 selected_media = candidate_media
+                if candidate_media.processing_status == CatalogueMediaStatus.DUPLICATE:
+                    if candidate_media.duplicate_of_id is None:
+                        raise ValueError(
+                            f"{relationship.key}: exact duplicate has no canonical media"
+                        )
+                    canonical_media = await session.get(
+                        CatalogueMedia, candidate_media.duplicate_of_id
+                    )
+                    if (
+                        canonical_media is None
+                        or canonical_media.catalogue_item_id
+                        != relationship.releases[0].catalogue_item_id
+                        or canonical_media.content_sha256 != bytes.fromhex(asset.sha256)
+                    ):
+                        raise ValueError(
+                            f"{relationship.key}: exact duplicate canonical media mismatch"
+                        )
+                    selected_media = canonical_media
                 if selected_media.processing_status == CatalogueMediaStatus.PENDING_REVIEW:
                     selected_media.processing_status = CatalogueMediaStatus.APPROVED
                     selected_media.is_primary = False
@@ -568,7 +643,8 @@ async def reconcile_saratov_owner_approved(
                         reviewer_user_id=reviewer_user_id,
                         reason=(
                             f"Owner-approved {relationship.classification} decision "
-                            f"{relationship.key}; public cohort remains fail-closed."
+                            f"{relationship.key}; eligibility follows the checksum-pinned "
+                            "complete-cohort registry."
                         ),
                     )
                     media_approved += 1
@@ -583,7 +659,7 @@ async def reconcile_saratov_owner_approved(
                 target_job.reviewed_at = utcnow()
                 target_job.review_reason = (
                     f"Owner-approved {relationship.classification}; "
-                    "not independently public-eligible."
+                    f"public_eligible={relationship.public_eligible}."
                 )
             relation_changed = False
             for release in relationship.releases:
@@ -622,10 +698,9 @@ async def reconcile_saratov_owner_approved(
                             "classification": relationship.classification,
                             "candidate_sha256": asset.sha256,
                             "catalogue_item_ids": [
-                                str(release.catalogue_item_id)
-                                for release in relationship.releases
+                                str(release.catalogue_item_id) for release in relationship.releases
                             ],
-                            "public_eligible": False,
+                            "public_eligible": relationship.public_eligible,
                         },
                     )
                 )
@@ -636,15 +711,15 @@ async def reconcile_saratov_owner_approved(
             ):
                 already_reconciled += 1
 
-        a9_relationship = next(
-            row for row in manifest.relationships if row.key == "A9_to_autolegends_25"
-        )
-        if a9_relationship.explicit_exclusion is not None:
-            excluded = a9_relationship.explicit_exclusion
-            excluded_plan = await _validate_release(session, excluded)
-            a9_job_id = relation_jobs[a9_relationship.key]
-            if excluded_plan.illustration_job_id == a9_job_id:
-                raise ValueError("VAZ-21011 was incorrectly joined to the VAZ-2101 target")
+        for relationship in manifest.relationships:
+            if relationship.explicit_exclusion is None:
+                continue
+            excluded_plan = await _validate_release(session, relationship.explicit_exclusion)
+            if excluded_plan.illustration_job_id == relation_jobs[relationship.key]:
+                raise ValueError(
+                    f"{relationship.explicit_exclusion.source_record_key} was incorrectly "
+                    f"joined to {relationship.key}"
+                )
 
     return ReconciliationResult(
         relationships=len(manifest.relationships),

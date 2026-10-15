@@ -2372,6 +2372,26 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
     ): "resolved:moskvich-412-civilian-a2-al46:owner-v1",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A3",
+    ): "resolved:saratov-moskvich-426-a3:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A4",
+    ): "resolved:saratov-moskvich-427-a4:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A5",
+    ): "resolved:saratov-moskvich-433-a5:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A6",
+    ): "resolved:saratov-moskvich-434-a6:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A7",
+    ): "resolved:saratov-moskvich-403-a7:owner-v1",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A8",
     ): "resolved:moskvich-412-patrulnyi-avtomobil-gai-sssr:7815ab456c",
     (
@@ -2382,10 +2402,22 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "deagostini.autolegends-ussr",
         "main:25",
     ): "resolved:vaz-2101-civilian-a9-al25:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A11",
+    ): "resolved:saratov-vaz-2102-a11:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A12",
+    ): "resolved:saratov-izh-2125-a12:owner-v1",
     ("saratov.project-curated-workbook", "saratov:numbered:A13"): "gaz-24-02",
     ("deagostini.autolegends-ussr", "main:71"): "gaz-24-02",
     ("saratov.project-curated-workbook", "saratov:numbered:A14"): "gaz-24",
     ("deagostini.autolegends-ussr", "main:9"): "gaz-24",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A15",
+    ): "resolved:saratov-gaz-13-a15:owner-v1",
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A17",
@@ -2396,6 +2428,10 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
     ): "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
     ("saratov.project-curated-workbook", "saratov:numbered:A18"): "raf-2203",
     ("deagostini.autolegends-ussr", "main:26"): "raf-2203",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A20",
+    ): "resolved:saratov-vaz-2121-a20:owner-v1",
     # These Saratov releases and their DeAgostini Cars in Service
     # counterparts already share one exact, release-specific closed-factory
     # target. Pin the materialized identity so a future bounded planner does
@@ -2456,6 +2492,14 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "saratov.project-curated-workbook",
         "saratov:numbered:A32",
     ): "resolved:russo-balt-s24-40-limuzin:6281a1eee8",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A31",
+    ): "resolved:saratov-zil-117-a31:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A34",
+    ): "resolved:saratov-uaz-469-a34:owner-v1",
     # Preserve already materialized closed-factory targets where the legacy
     # key is still exact for this source release. Other wave-2 identities use
     # fresh source-release-derived keys so civilian, service and body variants
@@ -2467,11 +2511,92 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
     (
         "saratov.project-curated-workbook",
         "saratov:unnumbered:vaz-2108",
-    ): "vaz-2108",
+    ): "resolved:saratov-vaz-2108-unnumbered:owner-v1",
     (
         "saratov.project-curated-workbook",
         "saratov:unnumbered:vaz-2109",
-    ): "vaz-2109",
+    ): "resolved:saratov-vaz-2109-unnumbered:owner-v1",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-21213",
+    ): "resolved:saratov-vaz-21213-unnumbered:owner-v1",
+    # Remaining checksum-pinned members of the completed 52-record Saratov
+    # cohort. Keeping every source identity explicit prevents a later planner
+    # from folding the historical lineage back into generic targets.
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A1",
+    ): "resolved:moskvich-408-rannii-dvukhfarnyi-vishnevo-krasnyi-1964-1969:2ca5a8b72d",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A10",
+    ): "resolved:izh-moskvich-412-s-izhevskoi-perednei-oblitsovkoi:bc228713a1",
+    ("saratov.project-curated-workbook", "saratov:numbered:A16"): "zaz-968",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A19",
+    ): "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A22",
+    ): "resolved:russo-balt-s24-40-torpedo:c7dfe4bb8d",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A35",
+    ): "resolved:russo-balt-s24-30-landole:72b06030d8",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A36",
+    ): "resolved:russo-balt-s24-30-dubl-faeton:2da6b6406f",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A37",
+    ): "resolved:russo-balt-s24-40-limuzin-berlin:5eac9ca8ad",
+    ("saratov.project-curated-workbook", "saratov:numbered:A38"): "gaz-3102",
+    ("saratov.project-curated-workbook", "saratov:numbered:A39"): "vaz-2105",
+    ("saratov.project-curated-workbook", "saratov:numbered:A40"): "vaz-2107",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A41",
+    ): "resolved:uaz-452v-rannii-passazhirskii-mikroavtobus:eec0970539",
+    ("saratov.project-curated-workbook", "saratov:unnumbered:vaz-21099"): "vaz-21099",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:vaz-2110",
+    ): "resolved:vaz-2110-seriinyi-sedan:0236ee59d0",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:moskvich-2141",
+    ): "moskvich-2141",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:gaz-a",
+    ): "resolved:gaz-a-seriinyi-faeton:ac9e16867b",
+    ("saratov.project-curated-workbook", "saratov:unnumbered:vaz-2112"): "vaz-2112",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:fvk-2302-bizon",
+    ): "resolved:fvk-2302-bizon-pikap:96ce07b4a8",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:gaz-32213",
+    ): "resolved:gaz-32213-gazel-rannego-vypuska-passazhirskii-mikroavtobus:d98e7358ef",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:gaz-32214-ambulance",
+    ): "resolved:gaz-32214-gazel-rannego-vypuska-skoraya-pomoshch:a6b27f7d3e",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:gaz-2705-van",
+    ): "resolved:gaz-2705-gazelle:2a1bcf3788",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:gaz-3302-combi",
+    ): "resolved:gaz-3302-gazel-kombi-rannego-vypuska:b6b80959ef",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:unnumbered:disa-2952-01-bastion",
+    ): "resolved:disa-2952-01-bastion-bronirovannyi-avtomobil:6f74a11d15",
 }
 
 _VERIFIED_SOURCE_RELEASE_GRANULARITIES: dict[tuple[str, str], str] = {

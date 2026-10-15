@@ -124,14 +124,62 @@ def test_different_executions_never_resolve_to_one_target(
 @pytest.mark.parametrize(
     ("saratov_key", "saratov_name", "target_source", "target_key", "target_name"),
     [
-        ("saratov:numbered:A25", "РАФ-2203 ГАИ", "deagostini.car-in-service", "main:25", "РАФ-2203 Дежурная часть ГАИ"),
-        ("saratov:numbered:A17", "ВАЗ-2101 ГАИ", "deagostini.car-in-service", "main:18", "ВАЗ-2101 Жигули ГАИ"),
-        ("saratov:numbered:A23", "ГАЗ-24-02 Аэрофлот-Эскорт", "deagostini.car-in-service", "main:21", "ГАЗ-24-02 Эскорт Аэрофлот"),
-        ("saratov:numbered:A26", "ГАЗ-24 Волга ГАИ", "deagostini.autolegends-ussr", "special:police:1", "ГАЗ-24 Волга ГАИ"),
-        ("saratov:numbered:A18", "РАФ-2203", "deagostini.autolegends-ussr", "main:26", "РАФ-2203 Латвия"),
-        ("saratov:numbered:A2", "Москвич-412", "deagostini.autolegends-ussr", "main:46", "Москвич-412"),
-        ("saratov:numbered:A9", "ВАЗ-2101", "deagostini.autolegends-ussr", "main:25", "ВАЗ-2101 Жигули"),
-        ("saratov:numbered:A13", "ГАЗ-24-02", "deagostini.autolegends-ussr", "main:71", "ГАЗ-24-02 Волга"),
+        (
+            "saratov:numbered:A25",
+            "РАФ-2203 ГАИ",
+            "deagostini.car-in-service",
+            "main:25",
+            "РАФ-2203 Дежурная часть ГАИ",
+        ),
+        (
+            "saratov:numbered:A17",
+            "ВАЗ-2101 ГАИ",
+            "deagostini.car-in-service",
+            "main:18",
+            "ВАЗ-2101 Жигули ГАИ",
+        ),
+        (
+            "saratov:numbered:A23",
+            "ГАЗ-24-02 Аэрофлот-Эскорт",
+            "deagostini.car-in-service",
+            "main:21",
+            "ГАЗ-24-02 Эскорт Аэрофлот",
+        ),
+        (
+            "saratov:numbered:A26",
+            "ГАЗ-24 Волга ГАИ",
+            "deagostini.autolegends-ussr",
+            "special:police:1",
+            "ГАЗ-24 Волга ГАИ",
+        ),
+        (
+            "saratov:numbered:A18",
+            "РАФ-2203",
+            "deagostini.autolegends-ussr",
+            "main:26",
+            "РАФ-2203 Латвия",
+        ),
+        (
+            "saratov:numbered:A2",
+            "Москвич-412",
+            "deagostini.autolegends-ussr",
+            "main:46",
+            "Москвич-412",
+        ),
+        (
+            "saratov:numbered:A9",
+            "ВАЗ-2101",
+            "deagostini.autolegends-ussr",
+            "main:25",
+            "ВАЗ-2101 Жигули",
+        ),
+        (
+            "saratov:numbered:A13",
+            "ГАЗ-24-02",
+            "deagostini.autolegends-ussr",
+            "main:71",
+            "ГАЗ-24-02 Волга",
+        ),
         ("saratov:numbered:A14", "ГАЗ-24", "deagostini.autolegends-ussr", "main:9", "ГАЗ-24 Волга"),
     ],
 )
@@ -148,12 +196,8 @@ def test_owner_approved_prototype_reuse_is_source_identity_bounded(
 
 
 def test_vaz_2101_owner_target_never_absorbs_vaz_21011() -> None:
-    vaz_2101 = resolve(
-        "deagostini.autolegends-ussr", "main:25", "ВАЗ-2101 Жигули, белый"
-    )
-    vaz_21011 = resolve(
-        "deagostini.autolegends-ussr", "main:123", "ВАЗ-21011 Жигули"
-    )
+    vaz_2101 = resolve("deagostini.autolegends-ussr", "main:25", "ВАЗ-2101 Жигули, белый")
+    vaz_21011 = resolve("deagostini.autolegends-ussr", "main:123", "ВАЗ-21011 Жигули")
 
     assert vaz_2101 == "resolved:vaz-2101-civilian-a9-al25:owner-v1"
     assert vaz_21011 is not None

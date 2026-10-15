@@ -86,9 +86,7 @@ def test_uaz_owner_revision_is_preserved_and_only_bare_roof_candidate_survives()
 def test_vaz_2108_owner_revision_requires_the_early_scoop_grille() -> None:
     manifest = load_manifest()
     candidate = next(row for row in manifest["candidates"] if row["article"] == "VAZ2108")
-    rejected = next(
-        row for row in manifest["rejected_attempts"] if row["article"] == "VAZ2108"
-    )
+    rejected = next(row for row in manifest["rejected_attempts"] if row["article"] == "VAZ2108")
 
     assert candidate["request_numbers"] == [8, 11]
     assert "scoop/beak grille" in candidate["owner_constraint"]

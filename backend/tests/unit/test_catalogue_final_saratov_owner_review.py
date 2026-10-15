@@ -11,10 +11,7 @@ from scale_model_collection.catalogue_media import (
 )
 
 REPOSITORY = Path(__file__).parents[3]
-MANIFEST = (
-    REPOSITORY
-    / "reference/catalogue/saratov-final-cross-series-owner-review-v1.json"
-)
+MANIFEST = REPOSITORY / "reference/catalogue/saratov-final-cross-series-owner-review-v1.json"
 
 
 def load_manifest() -> dict[str, Any]:
@@ -43,9 +40,7 @@ def test_a25_owner_decision_supersedes_prior_review_without_rebinding_now() -> N
     a25 = next(row for row in manifest["relationships"] if row["key"] == "A25_to_service_25")
 
     assert a25["classification"] == "OWNER_APPROVED_COMPATIBLE_REUSE"
-    assert a25["owner_decision"] == (
-        "OWNER_DIRECTED_SHARED_ASSET_SUPERSEDES_PRIOR_BLOCK"
-    )
+    assert a25["owner_decision"] == ("OWNER_DIRECTED_SHARED_ASSET_SUPERSEDES_PRIOR_BLOCK")
     assert a25["action"] == "REPLACE_BOTH_APPEND_ONLY_IN_NEXT_PACKAGE"
     assert a25["proposed_asset"]["sha256"] == (
         "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586"

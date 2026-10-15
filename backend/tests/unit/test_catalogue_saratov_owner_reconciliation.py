@@ -5,7 +5,6 @@ from pathlib import Path
 from uuid import UUID
 
 import pytest
-from pydantic import ValidationError
 
 from scale_model_collection.catalogue_media import public_catalogue_media_is_eligible
 from scale_model_collection.catalogue_saratov_reconciliation import (
@@ -60,7 +59,9 @@ def test_owner_manifest_pins_red_a9_and_excludes_vaz_21011() -> None:
 def test_owner_manifest_rejects_tampered_candidate(tmp_path: Path) -> None:
     manifest = load_reconciliation_manifest(MANIFEST)
     candidate = next(
-        row for row in manifest.relationships if row.selected_asset.mode == "APPEND_ONLY_REPLACEMENT"
+        row
+        for row in manifest.relationships
+        if row.selected_asset.mode == "APPEND_ONLY_REPLACEMENT"
     )
     tampered = tmp_path / candidate.selected_asset.path
     tampered.parent.mkdir(parents=True)
@@ -68,19 +69,19 @@ def test_owner_manifest_rejects_tampered_candidate(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="checksum mismatch"):
         validate_candidate_files(
-            manifest.model_copy(
-                update={"relationships": [candidate.model_copy()]}
-            ),
+            manifest.model_copy(update={"relationships": [candidate.model_copy()]}),
             tmp_path,
         )
 
 
-def test_owner_manifest_schema_rejects_public_activation() -> None:
+def test_owner_manifest_schema_rejects_public_activation(tmp_path: Path) -> None:
     raw = MANIFEST.read_text(encoding="utf-8").replace(
         '"public_eligible": false', '"public_eligible": true', 1
     )
-    with pytest.raises(ValidationError):
-        type(load_reconciliation_manifest(MANIFEST)).model_validate_json(raw)
+    candidate = tmp_path / "tampered.json"
+    candidate.write_text(raw, encoding="utf-8")
+    with pytest.raises(ValueError, match="cannot activate public media"):
+        load_reconciliation_manifest(candidate)
 
 
 def test_all_append_only_candidate_hashes_match_repository_bytes() -> None:

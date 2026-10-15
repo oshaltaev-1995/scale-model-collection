@@ -1,0 +1,1155 @@
+{
+  "schema_version": "saratov-complete-reviewed-cohort-v1",
+  "decision_date": "2026-10-15",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "public-cohort-authorized",
+  "media_semantics": {
+    "owner_visual_acceptance": "The owner accepted the selected rendering for Catalogue presentation; this is not a claim of independently proven exact miniature execution.",
+    "PROTOTYPE_REPRESENTATIVE": "The image is approved as a bounded prototype representation; ordinary miniature paint or manufacturer differences are not exact-release claims.",
+    "RELEASE_EXACT": "Existing independent project evidence supports the same visible service execution; this remains scoped to the cited relationship evidence.",
+    "public_boundary": "Only the 52 checksum-pinned Saratov CatalogueItem identities in this manifest are eligible. Cross-series destinations remain fail-closed until their own cohort review."
+  },
+  "relationships": [
+    {
+      "key": "saratov_numbered_A1",
+      "prototype_key": "resolved:moskvich-408-rannii-dvukhfarnyi-vishnevo-krasnyi-1964-1969:2ca5a8b72d",
+      "canonical_name": "Москвич-408",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://42a12a9a-3b11-54d2-814d-2cda2938c828",
+        "sha256": "d53c40eec7908003b571b2ad96df55bc0048018f3421c570b156c918bb4c289e",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "42a12a9a-3b11-54d2-814d-2cda2938c828"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A1",
+          "catalogue_item_id": "b5cab3c2-412e-460e-accf-e8378aa629f2"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A2",
+      "prototype_key": "resolved:moskvich-412-civilian-a2-al46:owner-v1",
+      "canonical_name": "Москвич-412",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-2a4/A2-refined-candidate-4-owner-review.png",
+        "sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "aa382eb1-2402-5067-bffa-e2fafef128a6"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A2",
+          "catalogue_item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A3",
+      "prototype_key": "resolved:saratov-moskvich-426-a3:owner-v1",
+      "canonical_name": "Москвич-426",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A3-moskvich-426-v2r4-candidate-1-normalized.png",
+        "sha256": "d1087e321be0efcc12a6ee9125f9e745f5bbaa4dc2a74470b0860616ebbe8b41",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A3",
+          "catalogue_item_id": "0898b923-0941-49cf-95fe-582f4a3aac1e"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A4",
+      "prototype_key": "resolved:saratov-moskvich-427-a4:owner-v1",
+      "canonical_name": "Москвич-427",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A4-moskvich-427-v2r4-candidate-1-normalized.png",
+        "sha256": "d7b0d21998df07702f5f1eb1a5125fb1d66ffd33d63531674ad1370733388838",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A4",
+          "catalogue_item_id": "01606bcd-5316-481c-b1f4-a6794d1d3606"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A5",
+      "prototype_key": "resolved:saratov-moskvich-433-a5:owner-v1",
+      "canonical_name": "Москвич-433",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A5-moskvich-433-v2r4-candidate-1-normalized.png",
+        "sha256": "2a5f6e3c8a759cc92f369594c5128c0fba768dd1f25b16888f1f1e875da0f16c",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A5",
+          "catalogue_item_id": "205c8c0b-ae8a-4574-aec4-0cc7602a7bf3"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A6",
+      "prototype_key": "resolved:saratov-moskvich-434-a6:owner-v1",
+      "canonical_name": "Москвич-434",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A6-moskvich-434-v2r4-candidate-1-normalized.png",
+        "sha256": "cb0afbb073f43de435c6c4d621d585ce00c33fd29be1ff7c16cb328842185061",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A6",
+          "catalogue_item_id": "d1ebc6f4-8cd8-40e5-b7f5-6f77130c26d7"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A7",
+      "prototype_key": "resolved:saratov-moskvich-403-a7:owner-v1",
+      "canonical_name": "Москвич-403",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_2026-10-15",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A7-moskvich-403-owner-reference-candidate-1.png",
+        "sha256": "aa3918a87e66afbd3895c4601328c5a648872a644ce27844e41d21d04ddd07c5",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "18093361-b923-5317-bacf-6f374cd62779"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A7",
+          "catalogue_item_id": "cbffb2b6-feed-4a0a-8eca-b218b0460dca"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A8",
+      "prototype_key": "resolved:moskvich-412-patrulnyi-avtomobil-gai-sssr:7815ab456c",
+      "canonical_name": "Москвич-412 ГАИ",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-2a4/A8-refined-candidate-2-owner-accepted.png",
+        "sha256": "fee0f322267db7a1a758ad77f14f091650856c7eb70ea650b14f60e5c1f9c06a",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "9d2c7b87-0025-51b2-9c61-429a649307ed"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A8",
+          "catalogue_item_id": "a349bb9a-6491-406f-b91e-a7ffb6778fd2"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A9",
+      "prototype_key": "resolved:vaz-2101-civilian-a9-al25:owner-v1",
+      "canonical_name": "ВАЗ-2101",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/normalized/A9-vaz-2101-red-owner-reference-candidate-1-normalized.png",
+        "sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A9",
+          "catalogue_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43"
+        }
+      ],
+      "public_eligible": true,
+      "explicit_exclusion": {
+        "source_key": "deagostini.autolegends-ussr",
+        "source_record_key": "main:123",
+        "catalogue_item_id": "80a52e44-dee1-40cd-b477-03ed2bbb095b",
+        "identity": "VAZ-21011"
+      }
+    },
+    {
+      "key": "saratov_numbered_A10",
+      "prototype_key": "resolved:izh-moskvich-412-s-izhevskoi-perednei-oblitsovkoi:bc228713a1",
+      "canonical_name": "Иж-Москвич-412",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_2026-10-15",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/candidates/A10-izh-moskvich-412-ochre-v2r4-polish-candidate-1.png",
+        "sha256": "e4abadb2275f1fc3aea0b371a11bc1dae85649b98b0ed4d66803c9338383d680",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "99ed148b-d5f5-5ebb-b9a7-faecf5a5d7b7"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A10",
+          "catalogue_item_id": "cfe445d8-a363-4d3f-b363-08e891fec263"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A11",
+      "prototype_key": "resolved:saratov-vaz-2102-a11:owner-v1",
+      "canonical_name": "ВАЗ-2102",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A11-vaz-2102-v2r4-normalization-candidate-1.png",
+        "sha256": "950d1438bba5c199d11cbe306bdb0fac2b1e2f75813e7139eb3646364ee47342",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "ad53b0e0-aedf-547b-bd78-d5cec8357134"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A11",
+          "catalogue_item_id": "ab201d06-1a4d-4232-9360-4e37ef4a3646"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A12",
+      "prototype_key": "resolved:saratov-izh-2125-a12:owner-v1",
+      "canonical_name": "ИЖ-1500 Комби (ИЖ-2125)",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A12-izh-2125-kombi-v2r4-candidate-1-normalized.png",
+        "sha256": "bf919f50f403892bb13fb80368be2c61957b7a7632603f60187b86346fe36c92",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "9b426f4b-cfa8-5b34-8f45-baa0edf2131b"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A12",
+          "catalogue_item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A13",
+      "prototype_key": "gaz-24-02",
+      "canonical_name": "ГАЗ-24-02 «Волга»",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png",
+        "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A13",
+          "catalogue_item_id": "8fbb247a-0763-4d26-9591-d9e58187fba0"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A14",
+      "prototype_key": "gaz-24",
+      "canonical_name": "ГАЗ-24 Волга",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://59caa6bc-ffea-5791-a4d2-da57fd144823",
+        "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A14",
+          "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A15",
+      "prototype_key": "resolved:saratov-gaz-13-a15:owner-v1",
+      "canonical_name": "ГАЗ-13 Чайка",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A15-gaz-13-v2r4-normalization-candidate-1.png",
+        "sha256": "c7c944e437dbacaf9d740c9cb634395052b0d3e10fbfbf5dcc7b6a3e40f8cfc9",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "cb86bf1d-46db-594a-b883-264013660943"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A15",
+          "catalogue_item_id": "3a09931a-9b95-44d8-8494-bedf32a4c0e4"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A16",
+      "prototype_key": "zaz-968",
+      "canonical_name": "ЗАЗ-968 Запорожец",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://12af2035-3167-59ec-99eb-83ed34bd3bd0",
+        "sha256": "8ff9bff81c4afd7c19979af7bdfc1607e2499475b0d140cb0e9b3b88604480c7",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "12af2035-3167-59ec-99eb-83ed34bd3bd0"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A16",
+          "catalogue_item_id": "2ac92f8e-c15d-42f3-819a-dd954c1769af"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A17",
+      "prototype_key": "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+      "canonical_name": "ВАЗ-2101 ГАИ",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://948c0232-76c8-5d01-bb62-d2fa725a1584",
+        "sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A17",
+          "catalogue_item_id": "5073811c-2749-4c38-ab59-7e6561868966"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A18",
+      "prototype_key": "raf-2203",
+      "canonical_name": "РАФ-2203",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A18-raf-2203-early-candidate-1-normalized.png",
+        "sha256": "9aa3731f615d55f69444c2ae5e35c394b056ff927d5eb18dc415c438f0336317",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "6547f8e6-5189-5006-88f6-a9472990c55d"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A18",
+          "catalogue_item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A19",
+      "prototype_key": "resolved:moskvich-pikap-saratovskoi-konfiguratsii:72d0624825",
+      "canonical_name": "Москвич-пикап",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-correction/normalized/A19-moskvich-pickup-v2r4-candidate-1-normalized.png",
+        "sha256": "af88f4e91d1197c559411d2467db5236b52cc8f7d490a6ea32eb89470113e84c",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "e39167ae-6017-52ee-a254-aee0f1ebe43d"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A19",
+          "catalogue_item_id": "e11a1fd9-c970-4bd4-8af3-9461d496f158"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A20",
+      "prototype_key": "resolved:saratov-vaz-2121-a20:owner-v1",
+      "canonical_name": "ВАЗ-2121 Нива",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A20-vaz-2121-v2r4-normalization-candidate-1.png",
+        "sha256": "40bcc6e718a391117ae8adf19771655d88ceaa9e85924644fce4143840c23763",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "3c88c347-7337-5cae-9989-2547f7288446"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A20",
+          "catalogue_item_id": "bda9fc22-47f8-46c2-b592-976b3276321a"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A21",
+      "prototype_key": "resolved:raf-2907-soprovozhdenie-olimpiiskogo-ognya:795800f93f",
+      "canonical_name": "РАФ-2907",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A21-raf-2907-olympic-candidate-1-normalized.png",
+        "sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "53aec10b-a342-5878-94f9-8c474cbf4ebf"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A21",
+          "catalogue_item_id": "260d118c-4fbb-443f-8488-a24228521e8e"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A22",
+      "prototype_key": "resolved:russo-balt-s24-40-torpedo:c7dfe4bb8d",
+      "canonical_name": "Руссо-Балт С24/40",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A22-russo-balt-c24-40-torpedo-framing-revision-2.png",
+        "sha256": "7258b3d2c094485df7131d804ddf276dbc459d51e5274b0bcc1f83b9a60015c3",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "a391f46a-e0e3-5d96-8e79-20e3fcd1d04f"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A22",
+          "catalogue_item_id": "ae41602b-2597-4701-a7b4-d299d8d7e6b9"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A23",
+      "prototype_key": "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
+      "canonical_name": "ГАЗ-24-02 «Аэрофлот-Эскорт»",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-2a3/A23-candidate-1.png",
+        "sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "c9222a13-5499-5a37-b753-defe60ecf5dd"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A23",
+          "catalogue_item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A24",
+      "prototype_key": "resolved:gaz-2403-skoraya-pomoshch:9c16a449ab",
+      "canonical_name": "ГАЗ-24-02 / 24-03 Скорая помощь",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A24-gaz-24-03-ambulance-candidate-1-normalized.png",
+        "sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "eb6ff116-f3c7-5e11-b3c0-5d0de1484f11"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A24",
+          "catalogue_item_id": "8e131fde-2401-4a1d-9f90-365809992471"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A25",
+      "prototype_key": "resolved:p1-raf22033-gai:00423b2733",
+      "canonical_name": "РАФ-2203 ГАИ",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A25-raf-2203-gai-candidate-1-normalized.png",
+        "sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "89f59a3d-7db0-51c3-96a8-3aa2590b3a3e"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A25",
+          "catalogue_item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A26",
+      "prototype_key": "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+      "canonical_name": "ГАЗ-24 Волга ГАИ",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-2a3/A26-candidate-1.png",
+        "sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "02525e64-8f70-5697-9195-18fa33ad26db"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A26",
+          "catalogue_item_id": "fd4d4632-062c-4d33-b85f-172013d6d452"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A27",
+      "prototype_key": "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
+      "canonical_name": "РАФ-М-22031 Скорая помощь",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A27-raf-22031-ambulance-candidate-1-normalized.png",
+        "sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "b03eb3ff-233a-5796-842b-c3f8575ffef9"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A27",
+          "catalogue_item_id": "146c70fa-0249-4dbf-b397-39a56e52d218"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A31",
+      "prototype_key": "resolved:saratov-zil-117-a31:owner-v1",
+      "canonical_name": "ЗИЛ-117",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A31-zil-117-v2r4-normalization-candidate-1.png",
+        "sha256": "3205ddd4abc693a406bc97ec2a0a24121912dbf04561356cf82a47afc27e3d45",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "390b2d5c-f9f6-5e1f-9a1b-07e575a88c5b"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A31",
+          "catalogue_item_id": "c547338c-e9aa-46a8-a7e4-4756af4518ab"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A32",
+      "prototype_key": "resolved:russo-balt-s24-40-limuzin:6281a1eee8",
+      "canonical_name": "Руссо-Балт С24/35 Лимузин",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A32-russo-balt-limousine-framing-revision-2.png",
+        "sha256": "ec71c59b60e46dc8ff16e3d96017b2cfffcc46d8db7ed42b56d96334285ae958",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "4464d185-e0d8-5559-852c-ca4ff436dfaf"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A32",
+          "catalogue_item_id": "008b4200-ca9d-43d6-b213-3ba8bf4bb1fc"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A34",
+      "prototype_key": "resolved:saratov-uaz-469-a34:owner-v1",
+      "canonical_name": "УАЗ-469",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/A34-uaz-469-v2r4-normalization-candidate-1.png",
+        "sha256": "9052c2e7cd2944dd4b53aeacc017def1878dda469ac45cdda07efef9a1faa51d",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "1ebe7b5f-f251-5aab-9783-3cd1d474452c"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A34",
+          "catalogue_item_id": "cef586aa-4564-41b8-8b01-53b0b5be0c35"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A35",
+      "prototype_key": "resolved:russo-balt-s24-30-landole:72b06030d8",
+      "canonical_name": "Руссо-Балт С24/30 Ландоле",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A35-russo-balt-c24-30-landaulet-framing-revision-2.png",
+        "sha256": "535d30d89c9db1de6e2fbe6d09877572a44816b02e40cb856fd7f2e9d9cff77b",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "83ce35ce-964a-5867-bac3-82013b635d8b"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A35",
+          "catalogue_item_id": "893ca037-b9cd-47cd-bab9-9ab96851b6fe"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A36",
+      "prototype_key": "resolved:russo-balt-s24-30-dubl-faeton:2da6b6406f",
+      "canonical_name": "Руссо-Балт С24/30 Дубль-фаэтон",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A36-russo-balt-c24-30-double-phaeton-framing-revision-2.png",
+        "sha256": "0b230c663e404c915170d56f285732cfdf2faeed25e5aacbea3be510599fef0c",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "fe9e386a-93ae-5a49-819a-59cfe2ed5625"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A36",
+          "catalogue_item_id": "e231f01b-7312-4ccd-b19f-1d64d4ba7dcd"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A37",
+      "prototype_key": "resolved:russo-balt-s24-40-limuzin-berlin:5eac9ca8ad",
+      "canonical_name": "Руссо-Балт С24/40 Лимузин-Берлин",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A37-russo-balt-c24-40-limousine-berlin-framing-revision-2.png",
+        "sha256": "0021ba5eb5066c6709c95bca6870d403cb8bec915dae70c65e66f8f0571935f6",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "4ab05a76-ceac-57e8-829b-a5744dc79d7b"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A37",
+          "catalogue_item_id": "7bb1393d-421d-4ea0-a57a-1d19f0766d80"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A38",
+      "prototype_key": "gaz-3102",
+      "canonical_name": "ГАЗ-3102 Волга",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://22ed093b-d3ce-50e5-8f0c-e3b1994eee3f",
+        "sha256": "b24fd4d75a5c1c119045e2ebde2bca64a553c585d031fe5e56ff1b21677b612b",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "22ed093b-d3ce-50e5-8f0c-e3b1994eee3f"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A38",
+          "catalogue_item_id": "93ef9c89-1ff8-42a2-8fad-07849a91ccc1"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A39",
+      "prototype_key": "vaz-2105",
+      "canonical_name": "ВАЗ-2105",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://2c8bf890-0189-5c6b-8247-2ab8e0cc1351",
+        "sha256": "5ec8ea128c85de6a512b721ee7a29a692089a4d5e2c92bc6145721fad99cc37f",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "2c8bf890-0189-5c6b-8247-2ab8e0cc1351"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A39",
+          "catalogue_item_id": "8cf75bb9-476f-4d5f-9c5b-99dd58ccb985"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A40",
+      "prototype_key": "vaz-2107",
+      "canonical_name": "ВАЗ-2107",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://3e6e140b-0d00-5e2f-8b8c-eb5079f50d13",
+        "sha256": "3c83bb3745299ef4797f7887ca9647eb50dfe597318d8d1b82f741742dc8d1ed",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "3e6e140b-0d00-5e2f-8b8c-eb5079f50d13"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A40",
+          "catalogue_item_id": "b0297de1-2219-49c3-a95e-ba1206d7bf24"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A41",
+      "prototype_key": "resolved:uaz-452v-rannii-passazhirskii-mikroavtobus:eec0970539",
+      "canonical_name": "УАЗ-452В",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A41-uaz-452v-civilian-bare-roof-candidate-2-normalized.png",
+        "sha256": "707a7ab2ca2c97083f3aa757ffc2ea6bcc233f5f3386ad7ae23e6fb06e49f081",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "84f58899-0f31-5a4e-9eee-9aa5e6dd5a5d"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A41",
+          "catalogue_item_id": "cd88b9a4-8ac6-4f35-a850-faccb92958a7"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_numbered_A42",
+      "prototype_key": "resolved:zil-115-zil-4104-seriinyi-limuzin:ba5ad6c729",
+      "canonical_name": "ЗИЛ-115 (ЗИЛ-4104)",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://563f79be-6513-52cc-8844-4753590a5d75",
+        "sha256": "5f2a1a6b3cc695c4b9279b4073047129746881ae22887517d52f19d7d45c026c",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "563f79be-6513-52cc-8844-4753590a5d75"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:numbered:A42",
+          "catalogue_item_id": "20db1c3f-a635-4aaf-9d60-bf2c1adad322"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_2108",
+      "prototype_key": "resolved:saratov-vaz-2108-unnumbered:owner-v1",
+      "canonical_name": "ВАЗ-2108",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/vaz-2108-early-scoop-grille-candidate-2-normalized.png",
+        "sha256": "c876a106934e331eeec67cfe8ac6fb8d75be3601fa364d25e1595b5f12116b6e",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "42211fca-e3e2-5f91-b581-fedc64b3ab19"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-2108",
+          "catalogue_item_id": "ba387050-31a8-4cfc-8cfa-e0f47f8bb36f"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_2109",
+      "prototype_key": "resolved:saratov-vaz-2109-unnumbered:owner-v1",
+      "canonical_name": "ВАЗ-2109",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_2026-10-15",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-polish/candidates/vaz-2109-light-blue-v2r4-polish-candidate-1.png",
+        "sha256": "a5647136229ad5e5a6c6004ed93331128c0ff14160d853cc7008e27955290b73",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "23f63d4d-90b6-52f5-ad44-7e68a9671327"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-2109",
+          "catalogue_item_id": "42a408dd-d1e5-446e-b5ef-1ba124792742"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_21099",
+      "prototype_key": "vaz-21099",
+      "canonical_name": "ВАЗ-21099",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://d75d3290-2747-5a40-92cc-b98d93190001",
+        "sha256": "6669b76a2d45963c17387661176efe206c19154b6c821f13a0dd39c4e56e666e",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "d75d3290-2747-5a40-92cc-b98d93190001"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-21099",
+          "catalogue_item_id": "0ffdb744-d5c8-4dd6-83e9-6b89f955e9c2"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_2110",
+      "prototype_key": "resolved:vaz-2110-seriinyi-sedan:0236ee59d0",
+      "canonical_name": "ВАЗ-2110",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://214c1210-7bc0-59a7-982b-bd0147ae38af",
+        "sha256": "fbc8a0bec3236201383463c9ea96bb82322509b37b9c6058a97f07ccfbc77465",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "214c1210-7bc0-59a7-982b-bd0147ae38af"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-2110",
+          "catalogue_item_id": "ed4b6aef-7195-4c2c-b08e-70bbfee77205"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_moskvich_2141",
+      "prototype_key": "moskvich-2141",
+      "canonical_name": "Москвич-2141",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://61efdf2b-9cea-5fda-a5a9-f7bccf2b01b4",
+        "sha256": "d396e3fb71230dcebc2a1a7f96803537e6d78499723a8c2bc498a98292bc8282",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "61efdf2b-9cea-5fda-a5a9-f7bccf2b01b4"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:moskvich-2141",
+          "catalogue_item_id": "79c236b7-f960-49a2-9412-0902d0efab02"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_gaz_a",
+      "prototype_key": "resolved:gaz-a-seriinyi-faeton:ac9e16867b",
+      "canonical_name": "ГАЗ-А",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://885224b0-939b-5bea-a460-84f952099b7b",
+        "sha256": "b766dd5fc2887fa40b3810c45881c5ccd0ad88aaff520b55da194da4f3f17e74",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "885224b0-939b-5bea-a460-84f952099b7b"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:gaz-a",
+          "catalogue_item_id": "7d72bd76-cdc3-4f3b-a40e-e4977c35e1ad"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_2112",
+      "prototype_key": "vaz-2112",
+      "canonical_name": "ВАЗ-2112 / Lada 112",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://0aad012e-6184-5c77-a61f-fd8e37ae3744",
+        "sha256": "f695f7d4e2a990d34ff37d627ce9a497d436046fcc278e346f18c0e87524e5a8",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "0aad012e-6184-5c77-a61f-fd8e37ae3744"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-2112",
+          "catalogue_item_id": "2d9578ce-ec5f-441a-8920-baadc2fd9bfb"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_vaz_21213",
+      "prototype_key": "resolved:saratov-vaz-21213-unnumbered:owner-v1",
+      "canonical_name": "ВАЗ-21213 Нива / Тайга",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/candidates/vaz-21213-v2r4-normalization-candidate-1.png",
+        "sha256": "64388c073af396cc316a7dc28a4597348fc9010f39613e8c6d28f8dfbabcb863",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "8be90522-6736-56aa-9f5c-a709236b54e0"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:vaz-21213",
+          "catalogue_item_id": "0ab27105-e9b2-4142-8db1-8954a8aacf5b"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_fvk_2302_bizon",
+      "prototype_key": "resolved:fvk-2302-bizon-pikap:96ce07b4a8",
+      "canonical_name": "ФВК-2302 «Бизон»",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://7c268c94-a246-5d48-85ae-0ca7033292d8",
+        "sha256": "3303c5d365b288877dbca85ac11e9946f8e42f7fc937d261e38ccd61995fed17",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "7c268c94-a246-5d48-85ae-0ca7033292d8"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:fvk-2302-bizon",
+          "catalogue_item_id": "35a52b22-fb6e-4836-bc1f-23981cc677cb"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_gaz_32213",
+      "prototype_key": "resolved:gaz-32213-gazel-rannego-vypuska-passazhirskii-mikroavtobus:d98e7358ef",
+      "canonical_name": "ГАЗ-32213 «ГАЗель»",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://5dfe2fb9-76ec-5b40-be4e-afb7b5742c26",
+        "sha256": "13dcaed59d4ea08f5f2ec2a86748b8ccd6f0bbf83e81bc7f822f6cdb0e415f8f",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "5dfe2fb9-76ec-5b40-be4e-afb7b5742c26"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:gaz-32213",
+          "catalogue_item_id": "bc50596f-17b9-46da-9b8a-6f39e8ccde1d"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_gaz_32214_ambulance",
+      "prototype_key": "resolved:gaz-32214-gazel-rannego-vypuska-skoraya-pomoshch:a6b27f7d3e",
+      "canonical_name": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://d15057a5-6a1d-5729-8f0c-65169bd2f168",
+        "sha256": "d6ac5034ef2058b89161a97ea7efde4727c1ed19d8bb13f2e84ed8dcd1d43d07",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "d15057a5-6a1d-5729-8f0c-65169bd2f168"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:gaz-32214-ambulance",
+          "catalogue_item_id": "cf0a1f7e-f491-4acb-879c-e2e7893be652"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_gaz_2705_van",
+      "prototype_key": "resolved:gaz-2705-gazelle:2a1bcf3788",
+      "canonical_name": "ГАЗ-2705 «ГАЗель» фургон",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://fd8fa2b3-93c7-5ec6-877f-c8e57f5c35d1",
+        "sha256": "4cee8113f8a689819a2a847bd07324942b23a289ae64be947d6cb08b69351737",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "fd8fa2b3-93c7-5ec6-877f-c8e57f5c35d1"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:gaz-2705-van",
+          "catalogue_item_id": "78076223-b06a-4464-bb43-9a223c9a3f93"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_gaz_3302_combi",
+      "prototype_key": "resolved:gaz-3302-gazel-kombi-rannego-vypuska:b6b80959ef",
+      "canonical_name": "ГАЗ-3302 «ГАЗель» Комби",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://7343ac64-a972-56f6-8a9e-4d0527a8bb70",
+        "sha256": "50bd81e6d7f96efa98e8662f9acc8913cebc663a1bcd3d9be075a49588f32d7a",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "7343ac64-a972-56f6-8a9e-4d0527a8bb70"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:gaz-3302-combi",
+          "catalogue_item_id": "b965e337-b547-41b6-a107-556d5491ca0d"
+        }
+      ],
+      "public_eligible": true
+    },
+    {
+      "key": "saratov_unnumbered_disa_2952_01_bastion",
+      "prototype_key": "resolved:disa-2952-01-bastion-bronirovannyi-avtomobil:6f74a11d15",
+      "canonical_name": "ДИСА-2952-01 «Бастион»",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "OWNER_VISUALLY_ACCEPTED_COMPLETE_COHORT",
+      "selected_asset": {
+        "path": "production-media://da16dc8a-da08-5729-82e5-77a173bf7b1c",
+        "sha256": "1fb92f5e03d06d0af9acbd8e911f0082169d4535b6fc18a51d0a69ae58418aa9",
+        "mode": "REUSE_EXISTING_APPROVED",
+        "media_id": "da16dc8a-da08-5729-82e5-77a173bf7b1c"
+      },
+      "releases": [
+        {
+          "source_key": "saratov.project-curated-workbook",
+          "source_record_key": "saratov:unnumbered:disa-2952-01-bastion",
+          "catalogue_item_id": "fea677a9-ba02-4b3e-85f1-e602ba100650"
+        }
+      ],
+      "public_eligible": true
+    }
+  ],
+  "cohort_readiness": {
+    "total_records": 52,
+    "owner_visually_accepted": 52,
+    "checksum_pinned_selected_assets": 52,
+    "public_validated": 52,
+    "placeholder_required": 0,
+    "publication_gate": "AUTHORIZED"
+  },
+  "owner_decisions": [
+    {
+      "source_record_key": "saratov:numbered:A7",
+      "decision": "OWNER_VISUALLY_ACCEPTED",
+      "recorded_at": "2026-10-15",
+      "scope": "visual presentation only"
+    },
+    {
+      "source_record_key": "saratov:numbered:A10",
+      "decision": "OWNER_VISUALLY_ACCEPTED",
+      "recorded_at": "2026-10-15",
+      "scope": "visual presentation only"
+    },
+    {
+      "source_record_key": "saratov:unnumbered:vaz-2109",
+      "decision": "OWNER_VISUALLY_ACCEPTED",
+      "recorded_at": "2026-10-15",
+      "scope": "visual presentation only"
+    }
+  ],
+  "unresolved_legacy_mappings": [
+    "Police #5 remains separate from civilian A9 and needs its own blue police asset.",
+    "Police #7, Taxi #3, ANS #30 and ANS #35 remain separate from civilian A14.",
+    "Sport #8 London-Sydney remains separate from civilian A2.",
+    "Cross-series destination items do not inherit Saratov public eligibility."
+  ],
+  "safety": {
+    "bounded_relationship_count": 52,
+    "unrestricted_planner_allowed": false,
+    "destructive_media_changes": false,
+    "public_media_activated": true,
+    "production_changes_require_release_gates": true,
+    "source_manifest": "reference/catalogue/saratov-complete-visual-audit-v1.json",
+    "source_manifest_sha256": "e5f955c6e14aabac90e5857c8996f1f4dd92ff4153bd88d76db570dd3765553e"
+  }
+}

@@ -597,6 +597,16 @@ CollectionItem photographs and the privileged reviewer workspace remain unchange
 issued signed derivative URLs may remain usable until their natural short expiry and are not
 retroactively revoked by the projection gate.
 
+Catalogue Recovery 2 Saratov checkpoint (2026-10-15) records owner visual acceptance for the
+complete 52-record historical Saratov lineage. The first reviewed-cohort registry is deliberately
+item-specific because those records have no shared `series_id`: it pins every stable
+`CatalogueItem` to the selected media SHA-256 and grants no eligibility to cross-series items that
+reuse the same illustration target. Public delivery additionally requires the current published
+selected attempt, approved media and matching content checksum. Owner visual acceptance is not
+documented as independent release-level historical proof. Production activation remains subject to
+the bounded append-only reconciliation and all normal backup, security, deployment and rollback
+gates; the illustration factory stays closed.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

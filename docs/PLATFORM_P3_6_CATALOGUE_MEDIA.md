@@ -33,9 +33,11 @@ The state vocabulary is `awaiting_upload`, `quarantined`, `processing`, `pending
 `approved`, `rejected`, `withdrawn`, `hidden`, `duplicate`, and `failed`. Approval remains a
 necessary review state, but Catalogue Recovery 1 supersedes the earlier approval-only public rule:
 public gallery/primary projections additionally require explicit complete-series-cohort
-verification. No reviewed-cohort registry exists until Recovery 2, so the public gate currently
-fails closed for every Catalogue item, including items without a series. Upload intent and an
-individual approval do not constitute public publication.
+verification. Catalogue Recovery 2 adds the first registry for the completed 52-record historical
+Saratov cohort. Because those records have no shared `series_id`, the registry is intentionally
+item-specific and checksum-pinned; no other item inherits eligibility through an illustration
+target or prototype match. Upload intent and an individual approval still do not constitute public
+publication.
 The submitter may withdraw an unsettled submission but cannot approve, publish, reorder, or choose
 the primary. The narrow existing Catalogue reviewer capability controls review operations, and a
 reviewer cannot approve their own submission.
@@ -73,9 +75,11 @@ reviewer hide the asset without irreversible deletion.
 Catalogue media reuses the existing replaceable object-storage and image-processing components but
 uses only `catalogue-media/...` keys. Originals remain non-public. Eligible normal views receive
 short-lived signed derivative grants; neither raw originals nor bucket keys are API fields.
-Recovery 1 stops minting new public grants for all existing Catalogue media. A grant issued before
-the quarantine cannot be revoked by this application boundary and may remain usable until its
-signed expiry (the configured default is 60 seconds and the enforced range is 15–300 seconds);
+Recovery 1 stopped minting new public grants for all existing Catalogue media. Recovery 2 resumes
+grants only for a registry member whose selected immutable attempt and approved media both match
+the pinned SHA-256. A grant issued before a later quarantine cannot be revoked by this application
+boundary and may remain usable until its signed expiry (the configured default is 60 seconds and
+the enforced range is 15–300 seconds);
 ordinary client or intermediary caching may also outlive the API response that contained it.
 Generated
 thumbnail/gallery/detail WebP derivatives have normalized orientation and no EXIF, GPS, camera, or
@@ -124,7 +128,7 @@ bounded counts/actions and contain no object keys or private fields.
 
 The Item page may display a cohort-verified Catalogue primary independently of its private photo
 gallery and offers an explicit **Submit Catalogue image** action only for a linked Catalogue record.
-With no verified cohort in Recovery 1, normal Catalogue surfaces display the branded placeholder.
+Outside a verified cohort, normal Catalogue surfaces display the branded placeholder.
 The form
 states that the image is shared, previews the selected local file, exposes conditional rights
 evidence, and leaves the rights confirmation unchecked. Collectors see their own processing/review

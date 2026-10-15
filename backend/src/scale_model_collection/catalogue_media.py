@@ -12,6 +12,9 @@ from uuid import UUID
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scale_model_collection.catalogue_public_media_registry import (
+    PUBLIC_SARATOV_MEDIA_CHECKSUMS,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.media_processing import ImageRejected, process_image
 from scale_model_collection.models import (
@@ -163,17 +166,18 @@ def catalogue_media_keys(
     return quarantine, original, derivatives
 
 
-def public_catalogue_media_is_eligible(*, series_id: UUID | None) -> bool:
+def public_catalogue_media_is_eligible(
+    *, catalogue_item_id: UUID | None = None, series_id: UUID | None = None
+) -> bool:
     """Return whether a Catalogue item belongs to a completely reviewed public cohort.
 
-    Catalogue Recovery 1 deliberately has no reviewed-cohort registry. Approval of an
-    individual asset is therefore insufficient and this boundary fails closed for every
-    item, including items without a series. Recovery 2 may replace this implementation
-    with the reviewed-cohort registry without changing public callers.
+    Eligibility is an exact item membership decision. The historical Saratov lineage has
+    no Catalogue series FK, so series membership cannot safely grant access. Cross-series
+    items remain denied even when they reuse the same internal illustration target.
     """
 
     del series_id
-    return False
+    return catalogue_item_id in PUBLIC_SARATOV_MEDIA_CHECKSUMS
 
 
 async def reviewed_primary_rows(
@@ -247,13 +251,75 @@ async def approved_primary_rows(
 ) -> dict[UUID, tuple[CatalogueMedia, CatalogueMediaDerivative]]:
     """Resolve media permitted by the public complete-cohort policy.
 
-    The Recovery 1 policy has no verified cohorts, so no database lookup or storage grant
-    is performed. Keeping the deny at this shared projection boundary covers Catalogue,
-    matching, public collections, feeds, Community links, and Exchange consumers.
+    Membership alone is insufficient: the currently selected immutable illustration attempt
+    must also be approved and match the registry checksum. Keeping both checks at this shared
+    projection boundary covers Catalogue, matching, public collections, feeds, Community links,
+    and Exchange consumers without trusting a mutable primary flag.
     """
 
-    del session, item_ids, derivative_kind
-    return {}
+    expected = {
+        item_id: PUBLIC_SARATOV_MEDIA_CHECKSUMS[item_id]
+        for item_id in dict.fromkeys(item_ids)
+        if item_id in PUBLIC_SARATOV_MEDIA_CHECKSUMS
+    }
+    if not expected:
+        return {}
+    selected_rows = (
+        await session.execute(
+            select(
+                CatalogueIllustrationItemPlan.catalogue_item_id,
+                CatalogueIllustrationAttempt.candidate_checksum,
+                CatalogueMedia,
+            )
+            .join(
+                CatalogueIllustrationJob,
+                CatalogueIllustrationJob.id == CatalogueIllustrationItemPlan.illustration_job_id,
+            )
+            .join(
+                CatalogueIllustrationAttempt,
+                (CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id)
+                & (
+                    CatalogueIllustrationAttempt.attempt_number
+                    == CatalogueIllustrationJob.selected_attempt_number
+                ),
+            )
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
+            )
+            .where(
+                CatalogueIllustrationItemPlan.catalogue_item_id.in_(expected),
+                CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
+            )
+        )
+    ).all()
+    canonical_by_item = {
+        item_id: media.duplicate_of_id or media.id
+        for item_id, checksum, media in selected_rows
+        if checksum == expected[item_id] and media.content_sha256 == expected[item_id]
+    }
+    if not canonical_by_item:
+        return {}
+    public_rows = (
+        await session.execute(
+            select(CatalogueMedia, CatalogueMediaDerivative)
+            .join(
+                CatalogueMediaDerivative,
+                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
+                & (CatalogueMediaDerivative.kind == derivative_kind),
+            )
+            .where(
+                CatalogueMedia.id.in_(canonical_by_item.values()),
+                CatalogueMedia.processing_status == PUBLISHED_STATUS,
+            )
+        )
+    ).all()
+    media_by_id = {media.id: (media, derivative) for media, derivative in public_rows}
+    return {
+        item_id: media_by_id[media_id]
+        for item_id, media_id in canonical_by_item.items()
+        if media_id in media_by_id and media_by_id[media_id][0].content_sha256 == expected[item_id]
+    }
 
 
 async def _delete_keys(storage: ObjectStorage, keys: list[str]) -> None:

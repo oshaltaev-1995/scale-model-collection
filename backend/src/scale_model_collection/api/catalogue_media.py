@@ -999,39 +999,14 @@ async def catalogue_media_gallery(
         item, merged_from_id = await _canonical_item(session, catalogue_item_id)
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
-    if not public_catalogue_media_is_eligible(series_id=item.series_id):
+    if not public_catalogue_media_is_eligible(catalogue_item_id=item.id, series_id=item.series_id):
         return CatalogueMediaGalleryResponse(
             canonical_catalogue_item_id=item.id,
             merged_from_id=merged_from_id,
             items=[],
         )
-    rows = [
-        (media, derivative)
-        for media, derivative in (
-            await session.execute(
-                select(CatalogueMedia, CatalogueMediaDerivative)
-                .join(
-                    CatalogueMediaDerivative,
-                    (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
-                    & (CatalogueMediaDerivative.kind == "gallery"),
-                )
-                .where(
-                    CatalogueMedia.catalogue_item_id == item.id,
-                    CatalogueMedia.processing_status == CatalogueMediaStatus.APPROVED,
-                )
-                .order_by(
-                    case((CatalogueMedia.is_primary.is_(True), 0), else_=1),
-                    CatalogueMedia.sort_order,
-                    CatalogueMedia.created_at,
-                    CatalogueMedia.id,
-                )
-                .limit(50)
-            )
-        ).all()
-    ]
     reusable = await approved_primary_rows(session, [item.id], derivative_kind="gallery")
-    if item.id in reusable and all(media.id != reusable[item.id][0].id for media, _ in rows):
-        rows.append(reusable[item.id])
+    rows = [reusable[item.id]] if item.id in reusable else []
     try:
         grants = await asyncio.gather(
             *(

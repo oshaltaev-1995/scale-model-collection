@@ -55,6 +55,7 @@ def test_selected_russo_balt_candidates_meet_hard_raster_contract() -> None:
         "A37",
     }
     assert all(record["public_eligible"] is False for record in records)
+    assert all(record["review_status"] == "owner_accepted" for record in records)
     assert all(record["factual_verification"] is False for record in records)
     assert {
         record["article"]
@@ -72,13 +73,18 @@ def test_selected_russo_balt_candidates_meet_hard_raster_contract() -> None:
         assert raster["clipping"] == "pass"
 
 
-def test_a32_identity_conflict_is_explicit_and_blocks_binding() -> None:
+def test_a32_identity_is_corrected_without_rewriting_visual_history() -> None:
     record = next(row for row in load_manifest()["records"] if row["article"] == "A32")
     evidence = " ".join(record["known_evidence_and_uncertainty"])
 
-    assert record["catalogue_name"] == "Руссо-Балт С24/40 Лимузин"
-    assert "C24/35" in evidence
-    assert "Taxonomy must be resolved before any binding" in evidence
+    assert record["catalogue_name"] == "Руссо-Балт С24/35 Лимузин"
+    assert record["source_record_key"] == "saratov:numbered:A32"
+    assert record["article_codes"] == ["С-СО-229Д"]
+    assert record["owner_reference"]["sha256"] == (
+        "979753be4e858d60f8b2403a9ba19622e59024642278118864d1ae3fa0d03189"
+    )
+    assert record["identity_verification"] == "verified_C24_35_limousine"
+    assert "VII-series" in evidence
     assert record["binding_status"] == "not_imported"
 
 
@@ -127,7 +133,7 @@ def test_only_unblocked_russo_balt_candidates_entered_local_review() -> None:
         "new_media_status": "pending_review",
         "new_media_primary": False,
         "predecessor_media_preserved": True,
-        "blocked_article": "A32",
+        "not_imported_article": "A32",
         "source_database_unchanged": True,
         "production_unchanged": True,
     }

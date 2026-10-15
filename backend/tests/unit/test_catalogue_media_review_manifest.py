@@ -73,6 +73,13 @@ OWNER_REVIEW = REPOSITORY / "reference/catalogue/saratov-media-pilot-owner-revie
             "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
             "exact_modification",
         ),
+        (
+            "saratov:numbered:A32",
+            "Руссо-Балт С24/35 Лимузин",
+            "resolved:russo-balt-s24-40-limuzin:6281a1eee8",
+            "Руссо-Балт С24/35 Лимузин",
+            "exact_modification",
+        ),
     ],
 )
 def test_saratov_canary_uses_exact_release_identity_without_replanning(

@@ -2,7 +2,7 @@
   "schema_version": "saratov-complete-visual-audit-v1",
   "baseline_commit": "a37e58160ec1879554725e6d4b552e1d5a2d038c",
   "source_manifest": "reference/catalogue/saratov-curated-v2.json",
-  "source_manifest_sha256": "8d27683a9361e6c863af2411111b2d15897e91bf00c8139326c5664583393acf",
+  "source_manifest_sha256": "cc9de168d4bb577f5d9413258c0f59af778f1cbc41f2c10945fe23decb9174e5",
   "visual_standard_version": "catalogue-illustration-visual-standard-v1",
   "publication_policy_version": "complete-reviewed-series-v1",
   "publication_status": "internal-review-only",
@@ -49,7 +49,8 @@
     "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/saratov-complete-cohort-contact-sheet-v1.jpg",
     "sha256": "d5c64e74e7436fd48be707ba2e7bcc613d22c134ef96cd2084428df79f62dff3",
     "layout": "6 columns x 9 rows",
-    "labels": "article or unnumbered marker plus curated title"
+    "labels": "article or unnumbered marker plus curated title",
+    "label_status": "A32 label predates the owner-confirmed C24/35 correction; record metadata is authoritative"
   },
   "normalization_contact_sheet": {
     "path": "artifacts/catalogue-recovery-v2r4-saratov-cohort/saratov-technical-normalizations-contact-sheet-v1.jpg",
@@ -768,7 +769,7 @@
     {
       "source_record_key": "saratov:numbered:A32",
       "model_number": "A32",
-      "catalogue_name": "Руссо-Балт С24/40 Лимузин",
+      "catalogue_name": "Руссо-Балт С24/35 Лимузин",
       "selection_source": "staged_internal_candidate",
       "selected_path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A32-russo-balt-limousine-framing-revision-2.png",
       "selected_sha256": "ec71c59b60e46dc8ff16e3d96017b2cfffcc46d8db7ed42b56d96334285ae958",
@@ -786,7 +787,7 @@
         "subject_height_ratio": 0.7109,
         "passenger_car_target": "review"
       },
-      "review_status": "internal_cohort_review",
+      "review_status": "owner_accepted",
       "binding_status": "not_imported",
       "public_eligible": false
     },

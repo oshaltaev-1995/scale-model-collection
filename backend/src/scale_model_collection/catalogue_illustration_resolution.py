@@ -94,6 +94,10 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
     ): "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A32",
+    ): "Руссо-Балт С24/35 Лимузин",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A27",
     ): "РАФ-22031 скорая медицинская помощь",
     (
@@ -2356,6 +2360,13 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "saratov.project-curated-workbook",
         "saratov:numbered:A26",
     ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+    # The key is an opaque, already-materialized closed-factory identity.  Its
+    # historical ``s24-40`` slug is retained so the factual C24/35 correction
+    # does not fork the append-only job/media history for A32.
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A32",
+    ): "resolved:russo-balt-s24-40-limuzin:6281a1eee8",
     # Preserve already materialized closed-factory targets where the legacy
     # key is still exact for this source release. Other wave-2 identities use
     # fresh source-release-derived keys so civilian, service and body variants

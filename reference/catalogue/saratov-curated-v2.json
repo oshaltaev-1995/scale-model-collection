@@ -245,6 +245,14 @@
       "quality": "period_source",
       "use": "full_size_bizon_corroboration",
       "note": "1996 industry publication names the FVK-2302 Bizon full-size pickup."
+    },
+    {
+      "id": "russo-balt-c24-35-limousine-1912",
+      "url": "https://von-hoffmann.livejournal.com/1404032.html",
+      "source_type": "specialist_history",
+      "quality": "documented_historical_reconstruction",
+      "use": "A32_identity_corroboration",
+      "note": "Identifies the photographed 1912 VII-series automobile as Russo-Balt C24/35 with a limousine body; the owner separately confirmed this as the intended A32 Catalogue identity."
     }
   ],
   "records": [
@@ -1482,10 +1490,13 @@
       "source_record_key": "saratov:numbered:A32",
       "catalogue_key": "numbered:A32",
       "model_number": "A32",
-      "name": "Руссо-Балт С24/40 Лимузин",
+      "name": "Руссо-Балт С24/35 Лимузин",
       "primary_manufacturer": "Радон",
       "workbook_rows": [
         119
+      ],
+      "external_sources": [
+        "https://von-hoffmann.livejournal.com/1404032.html"
       ],
       "articles": [
         {
@@ -1502,7 +1513,8 @@
       ],
       "evidence_ids": [
         "mossar-numbered-series-3",
-        "ussr143-numbered-index"
+        "ussr143-numbered-index",
+        "russo-balt-c24-35-limousine-1912"
       ]
     },
     {

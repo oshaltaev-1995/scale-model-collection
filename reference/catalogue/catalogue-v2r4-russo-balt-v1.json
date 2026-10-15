@@ -39,6 +39,7 @@
   "contact_sheet": {
     "path": "artifacts/catalogue-recovery-v2r4-russo-balt/russo-balt-review-contact-sheet-v1.jpg",
     "sha256": "998e89fde50d537735e4e8696cdaec7dcc25870cafc3fb55d72cbb60293e81e6",
+    "label_status": "A32 label predates the owner-confirmed C24/35 correction; the record in this manifest is authoritative",
     "columns": [
       "current Catalogue",
       "owner reference",
@@ -114,7 +115,7 @@
           "problems": []
         }
       },
-      "review_status": "pending_owner_review",
+      "review_status": "owner_accepted",
       "factual_verification": false,
       "local_media_id": "7c26518c-0018-57d7-8ff4-3e051fdbb1ca",
       "binding_status": "isolated_local_pending_review",
@@ -123,7 +124,7 @@
     {
       "article": "A32",
       "source_record_key": "saratov:numbered:A32",
-      "catalogue_name": "Руссо-Балт С24/40 Лимузин",
+      "catalogue_name": "Руссо-Балт С24/35 Лимузин",
       "article_codes": [
         "С-СО-229Д"
       ],
@@ -138,13 +139,17 @@
         "role": "owner-supplied visual reference"
       },
       "factual_source": {
+        "url": "https://von-hoffmann.livejournal.com/1404032.html",
+        "role": "specialist factual description confirming a 1912 VII-series C24/35 limousine; no external site image was submitted to generation"
+      },
+      "supporting_factual_source": {
         "url": "http://denisovets.ru/rb/rbpages/rbs2435limo.html",
-        "role": "specialist factual description only; no external image was submitted to generation"
+        "role": "supporting specialist description only; no external image was submitted to generation"
       },
       "known_evidence_and_uncertainty": [
-        "The Catalogue currently names A32 as C24/40 Limousine.",
-        "The owner reference and specialist description point to a C24/35 VII-series custom limousine, while historical model naming also includes C24/30 limousine.",
-        "Taxonomy must be resolved before any binding; visual candidate follows the owner-provided geometry only."
+        "The owner resolved the Catalogue identity as Russo-Balt C24/35 Limousine.",
+        "The factual source identifies the photographed automobile as a 1912 VII-series C24/35 with a limousine body.",
+        "The owner-supplied binary used for generation is checksum-pinned and unchanged; the existing accepted candidate follows that geometry."
       ],
       "initial_candidate": {
         "path": "artifacts/catalogue-recovery-v2r4-russo-balt/candidates/A32-russo-balt-limousine-candidate-1.png",
@@ -185,7 +190,8 @@
           ]
         }
       },
-      "review_status": "pending_owner_review",
+      "review_status": "owner_accepted",
+      "identity_verification": "verified_C24_35_limousine",
       "factual_verification": false,
       "binding_status": "not_imported",
       "public_eligible": false
@@ -252,7 +258,7 @@
           "problems": []
         }
       },
-      "review_status": "pending_owner_review",
+      "review_status": "owner_accepted",
       "factual_verification": false,
       "local_media_id": "ffea2e7f-6316-5a95-8afe-030fd4f4f14d",
       "binding_status": "isolated_local_pending_review",
@@ -322,7 +328,7 @@
           ]
         }
       },
-      "review_status": "pending_owner_review",
+      "review_status": "owner_accepted",
       "factual_verification": false,
       "local_media_id": "b1338abf-40aa-5f3a-abe0-0dcc8dd26b08",
       "binding_status": "isolated_local_pending_review",
@@ -392,7 +398,7 @@
           ]
         }
       },
-      "review_status": "pending_owner_review",
+      "review_status": "owner_accepted",
       "factual_verification": false,
       "local_media_id": "2ef23dd5-af5c-5a96-ac94-1de088fcc372",
       "binding_status": "isolated_local_pending_review",
@@ -410,7 +416,7 @@
     "new_media_status": "pending_review",
     "new_media_primary": false,
     "predecessor_media_preserved": true,
-    "blocked_article": "A32",
+    "not_imported_article": "A32",
     "source_database_unchanged": true,
     "production_unchanged": true
   },

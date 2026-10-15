@@ -154,6 +154,7 @@ def test_a_numbers_variants_and_relative_article_history_are_explicit() -> None:
     a17 = records["saratov:numbered:A17"]
     a19 = records["saratov:numbered:A19"]
     a21 = records["saratov:numbered:A21"]
+    a32 = records["saratov:numbered:A32"]
 
     assert a8.model_number == "A8"
     assert a17.model_number == "A17"
@@ -165,3 +166,8 @@ def test_a_numbers_variants_and_relative_article_history_are_explicit() -> None:
     assert all(article.period is None for article in a19.articles)
     assert a21.articles[0].code == "С-СО-134д-ОЛ"
     assert a21.articles[0].prices[0].raw_price_text == "8р.50к"
+    assert a32.name == "Руссо-Балт С24/35 Лимузин"
+    assert a32.model_number == "A32"
+    assert a32.articles[0].code == "С-СО-229Д"
+    assert a32.external_sources == ["https://von-hoffmann.livejournal.com/1404032.html"]
+    assert "russo-balt-c24-35-limousine-1912" in a32.evidence_ids

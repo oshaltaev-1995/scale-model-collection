@@ -46,7 +46,7 @@ jobs:
         working-directory: .
       - uses: astral-sh/setup-uv@v10.0.1
         with:
-          version: "0.12.5"
+          version: "0.12.24"
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
       - run: uv python install 3.14.7

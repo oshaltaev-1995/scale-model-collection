@@ -65,7 +65,7 @@ Registration and password-reset jobs are sent by the worker through the provider
 
 ## Host development and checks
 
-Pinned baseline tools are Python 3.14.7 with uv 0.12.5, Node.js 24.19.0 LTS with npm 11.17.0, and PostgreSQL 18.6. Dependency lockfiles are committed.
+Pinned baseline tools are Python 3.14.7 with uv 0.12.24, Node.js 24.19.0 LTS with npm 11.17.0, and PostgreSQL 18.6. Dependency lockfiles are committed.
 
 Backend formatting/type checks may run on the host, but destructive integration tests must use the isolated automation stack:
 

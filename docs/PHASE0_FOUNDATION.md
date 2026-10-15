@@ -9,7 +9,7 @@ Implemented on 2026-08-22 as infrastructure and application scaffolding only. Th
 | Area | Selected version |
 |---|---:|
 | Python | 3.14.7 |
-| uv | 0.12.5 |
+| uv | 0.12.24 |
 | FastAPI | 0.141.1 |
 | SQLAlchemy | 2.0.52 |
 | Alembic | 1.19.1 |

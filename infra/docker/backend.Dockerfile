@@ -5,7 +5,7 @@ ARG SMC_BACKEND_INCLUDE_DEV=false
 RUN apk upgrade --no-cache && \
     if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then apk add --no-cache bash; fi
 
-COPY --from=ghcr.io/astral-sh/uv:0.12.5 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.12.24 /uv /uvx /bin/
 
 ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \

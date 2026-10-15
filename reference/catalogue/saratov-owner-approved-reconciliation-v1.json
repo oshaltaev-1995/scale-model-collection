@@ -1,0 +1,207 @@
+{
+  "schema_version": "saratov-owner-approved-reconciliation-v1",
+  "decision_date": "2026-10-15",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-reconciliation-only",
+  "media_semantics": {
+    "PROTOTYPE_REPRESENTATIVE": "A verified real-vehicle prototype illustration; ordinary miniature paint and manufacturer differences are not exact-release claims.",
+    "RELEASE_EXACT": "Independent evidence supports the same visible release execution, including material service equipment and markings.",
+    "non_equivalence_fields": [
+      "body type or generation",
+      "front fascia, grille or headlamp configuration",
+      "vehicle modification",
+      "civilian versus materially different service conversion",
+      "identity-defining roof or emergency equipment"
+    ]
+  },
+  "relationships": [
+    {
+      "key": "A18_to_autolegends_26",
+      "prototype_key": "raf-2203",
+      "canonical_name": "РАФ-2203 ранний дорестайлинговый пассажирский микроавтобус",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {
+        "path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A18-raf-2203-early-candidate-1-normalized.png",
+        "sha256": "9aa3731f615d55f69444c2ae5e35c394b056ff927d5eb18dc415c438f0336317",
+        "mode": "APPEND_ONLY_REPLACEMENT",
+        "supersedes_media_id": "6547f8e6-5189-5006-88f6-a9472990c55d"
+      },
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A18", "catalogue_item_id": "8bda3b30-b1ad-44dd-8489-fb0968468ffa"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:26", "catalogue_item_id": "0ec87f86-7b87-4cf8-82b1-e7602a412751"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A17_to_service_18",
+      "prototype_key": "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+      "canonical_name": "ВАЗ-2101 патрульный автомобиль ГАИ СССР",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "production-media://948c0232-76c8-5d01-bb62-d2fa725a1584", "sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890", "mode": "REUSE_EXISTING_APPROVED", "media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A17", "catalogue_item_id": "5073811c-2749-4c38-ab59-7e6561868966"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:18", "catalogue_item_id": "6ad74f0a-5c76-4ee5-9e68-fac761ff190b"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A23_to_service_21",
+      "prototype_key": "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
+      "canonical_name": "ГАЗ-24-02 Аэрофлот-Эскорт аэродромный",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-2a3/A23-candidate-1.png", "sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "c9222a13-5499-5a37-b753-defe60ecf5dd"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A23", "catalogue_item_id": "ee5b337b-31d9-4624-ba45-e6627e65f5ec"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:21", "catalogue_item_id": "00e15041-75f0-445e-a7b3-aff391838593"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A26_to_police_1",
+      "prototype_key": "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+      "canonical_name": "ГАЗ-24 Волга патрульный автомобиль ГАИ СССР",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-2a3/A26-candidate-1.png", "sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "02525e64-8f70-5697-9195-18fa33ad26db"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A26", "catalogue_item_id": "fd4d4632-062c-4d33-b85f-172013d6d452"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "special:police:1", "catalogue_item_id": "ce8cc400-e91c-4b99-8609-b14bc4080d6c"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A2_to_autolegends_46",
+      "prototype_key": "resolved:moskvich-412-civilian-a2-al46:owner-v1",
+      "canonical_name": "Москвич-412 гражданский с прямоугольными фарами",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-2a4/A2-refined-candidate-4-owner-review.png", "sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "aa382eb1-2402-5067-bffa-e2fafef128a6"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A2", "catalogue_item_id": "3aed2932-abcf-4024-9c92-7ea9457eac96"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:46", "catalogue_item_id": "0218a9a9-9098-4d9b-9003-c3775ab24789"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A9_to_autolegends_25",
+      "prototype_key": "resolved:vaz-2101-civilian-a9-al25:owner-v1",
+      "canonical_name": "ВАЗ-2101 Жигули гражданский седан",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED_RED_CANDIDATE",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-polish/normalized/A9-vaz-2101-red-owner-reference-candidate-1-normalized.png", "sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A9", "catalogue_item_id": "aaedbab6-7533-4d26-827d-7312c9e98d43"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:25", "catalogue_item_id": "c0e330f3-180b-48e5-91d9-30b496e5bf37"}
+      ],
+      "explicit_exclusion": {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:123", "catalogue_item_id": "80a52e44-dee1-40cd-b477-03ed2bbb095b", "identity": "VAZ-21011"},
+      "public_eligible": false
+    },
+    {
+      "key": "A13_to_autolegends_71",
+      "prototype_key": "gaz-24-02",
+      "canonical_name": "ГАЗ-24-02 Волга гражданский универсал",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-correction/candidates/A13-gaz-24-02-normalized-v1.png", "sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A13", "catalogue_item_id": "8fbb247a-0763-4d26-9591-d9e58187fba0"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:71", "catalogue_item_id": "e6a61d67-ef0c-4800-a0c4-da90c22f8c3f"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A14_to_autolegends_9",
+      "prototype_key": "gaz-24",
+      "canonical_name": "ГАЗ-24 Волга серийный гражданский седан",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "production-media://59caa6bc-ffea-5791-a4d2-da57fd144823", "sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378", "mode": "REUSE_EXISTING_APPROVED", "media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A14", "catalogue_item_id": "e0043d18-c72a-4bcb-a22f-f926ba51afbd"},
+        {"source_key": "deagostini.autolegends-ussr", "source_record_key": "main:9", "catalogue_item_id": "84606a5a-2a74-450f-a2c5-5b0a149323a7"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A21_to_service_33",
+      "prototype_key": "resolved:raf-2907-soprovozhdenie-olimpiiskogo-ognya:795800f93f",
+      "canonical_name": "РАФ-2907 сопровождение Олимпийского огня Москва 1980",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A21-raf-2907-olympic-candidate-1-normalized.png", "sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "53aec10b-a342-5878-94f9-8c474cbf4ebf"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A21", "catalogue_item_id": "260d118c-4fbb-443f-8488-a24228521e8e"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:33", "catalogue_item_id": "7a430e10-45ac-43b1-8d62-9f8149c551d6"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A24_to_service_15",
+      "prototype_key": "resolved:gaz-2403-skoraya-pomoshch:9c16a449ab",
+      "canonical_name": "ГАЗ-24-03 Волга скорая медицинская помощь",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A24-gaz-24-03-ambulance-candidate-1-normalized.png", "sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "eb6ff116-f3c7-5e11-b3c0-5d0de1484f11"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A24", "catalogue_item_id": "8e131fde-2401-4a1d-9f90-365809992471"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:15", "catalogue_item_id": "3fe8bc81-b686-4e02-9fed-49c08776f01d"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A27_to_service_61",
+      "prototype_key": "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
+      "canonical_name": "РАФ-22031 скорая медицинская помощь",
+      "classification": "RELEASE_EXACT",
+      "owner_visual_approval": "APPROVED",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A27-raf-22031-ambulance-candidate-1-normalized.png", "sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "b03eb3ff-233a-5796-842b-c3f8575ffef9"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A27", "catalogue_item_id": "146c70fa-0249-4dbf-b397-39a56e52d218"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:61", "catalogue_item_id": "427e7360-b585-4d76-9701-3df43c77b942"}
+      ],
+      "public_eligible": false
+    },
+    {
+      "key": "A25_to_service_25",
+      "prototype_key": "resolved:p1-raf22033-gai:00423b2733",
+      "canonical_name": "РАФ-2203 патрульный микроавтобус ГАИ СССР",
+      "classification": "PROTOTYPE_REPRESENTATIVE",
+      "owner_visual_approval": "APPROVED_SHARED_ASSET",
+      "selected_asset": {"path": "artifacts/catalogue-recovery-v2r4-wave2/normalized/A25-raf-2203-gai-candidate-1-normalized.png", "sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586", "mode": "APPEND_ONLY_REPLACEMENT", "supersedes_media_id": "89f59a3d-7db0-51c3-96a8-3aa2590b3a3e"},
+      "releases": [
+        {"source_key": "saratov.project-curated-workbook", "source_record_key": "saratov:numbered:A25", "catalogue_item_id": "f41ada15-7af8-454f-a6d9-445ae3b0ce2a"},
+        {"source_key": "deagostini.car-in-service", "source_record_key": "main:25", "catalogue_item_id": "8a83bc76-d730-4984-a2ac-2d5c98766c6e"}
+      ],
+      "public_eligible": false
+    }
+  ],
+  "cohort_readiness": {
+    "total_records": 52,
+    "reviewed_internal_visuals": 49,
+    "pending_owner_review": 3,
+    "pending_records": [
+      "saratov:numbered:A7",
+      "saratov:numbered:A10",
+      "saratov:unnumbered:vaz-2109"
+    ],
+    "public_validated": 0,
+    "placeholder_required": 52,
+    "publication_gate": "BLOCKED"
+  },
+  "unresolved_legacy_mappings": [
+    "Police #5 remains separate from civilian A9 and needs its own blue police asset.",
+    "Police #7, Taxi #3, ANS #30 and ANS #35 remain separate from civilian A14.",
+    "Sport #8 London-Sydney remains separate from civilian A2.",
+    "A3/A4 and A5/A6 must not share targets across round- and rectangular-headlamp executions."
+  ],
+  "safety": {
+    "bounded_relationship_count": 12,
+    "unrestricted_planner_allowed": false,
+    "destructive_media_changes": false,
+    "public_media_activated": false,
+    "production_changes": false
+  }
+}

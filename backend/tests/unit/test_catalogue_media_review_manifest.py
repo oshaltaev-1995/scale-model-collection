@@ -29,7 +29,13 @@ OWNER_REVIEW = REPOSITORY / "reference/catalogue/saratov-media-pilot-owner-revie
 @pytest.mark.parametrize(
     ("record_key", "name", "target_key", "canonical_name", "granularity"),
     [
-        ("saratov:numbered:A2", "Москвич-412", "moskvich-412", "Москвич-412", "base_vehicle"),
+        (
+            "saratov:numbered:A2",
+            "Москвич-412",
+            "resolved:moskvich-412-civilian-a2-al46:owner-v1",
+            "Москвич-412",
+            "base_vehicle",
+        ),
         (
             "saratov:numbered:A8",
             "Москвич-412 ГАИ",
@@ -37,7 +43,13 @@ OWNER_REVIEW = REPOSITORY / "reference/catalogue/saratov-media-pilot-owner-revie
             "Москвич-412 патрульный автомобиль ГАИ СССР",
             "exact_modification",
         ),
-        ("saratov:numbered:A9", "ВАЗ-2101", "vaz-2101", "ВАЗ-2101", "exact_modification"),
+        (
+            "saratov:numbered:A9",
+            "ВАЗ-2101",
+            "resolved:vaz-2101-civilian-a9-al25:owner-v1",
+            "ВАЗ-2101",
+            "exact_modification",
+        ),
         (
             "saratov:numbered:A13",
             "ГАЗ-24-02 «Волга»",
@@ -123,11 +135,9 @@ def test_vaz_2101_civilian_gai_and_militsiya_releases_never_collapse() -> None:
         name="ВАЗ-2101 Милиция СССР",
     )
 
-    assert a9.prototype_key == "vaz-2101"
-    assert (
-        len({a9.prototype_key, a17.prototype_key, ans_18.prototype_key, militsiya_5.prototype_key})
-        == 4
-    )
+    assert a9.prototype_key == "resolved:vaz-2101-civilian-a9-al25:owner-v1"
+    assert a17.prototype_key == ans_18.prototype_key
+    assert len({a9.prototype_key, a17.prototype_key, militsiya_5.prototype_key}) == 3
     assert "жёлто-синяя" in (ans_18.canonical_name or "")
     assert "голубая" in (militsiya_5.canonical_name or "")
 

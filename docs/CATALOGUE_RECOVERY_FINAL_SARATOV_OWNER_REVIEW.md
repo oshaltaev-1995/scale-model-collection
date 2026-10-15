@@ -1,97 +1,99 @@
-# Финальная owner-сверка Saratov и DeAgostini
+# Финальное решение владельца и локальная сверка Saratov
 
-Дата: 2026-10-15. Статус: внутренний read-only checkpoint. База, storage,
-production, resolver и публичная выдача не изменены.
+Дата: 2026-10-15. Статус: **локальная reconciliation выполнена; публичная
+публикация заблокирована**.
 
-Машинный источник истины —
-[`saratov-final-cross-series-owner-review-v1.json`](../reference/catalogue/saratov-final-cross-series-owner-review-v1.json),
-визуальный лист —
-[`saratov-cross-series-final-owner-review-v1.jpg`](../artifacts/catalogue-recovery-final-owner-review/saratov-cross-series-final-owner-review-v1.jpg).
-На листе слева показан последний Saratov-визуал, в центре — фактическая текущая картинка
-destination release, справа — предлагаемая картинка для следующего append-only пакета.
+Машинный источник решения —
+[`saratov-owner-approved-reconciliation-v1.json`](../reference/catalogue/saratov-owner-approved-reconciliation-v1.json).
+Предшествующий
+[`saratov-final-cross-series-owner-review-v1.json`](../reference/catalogue/saratov-final-cross-series-owner-review-v1.json)
+сохранён как неизменяемый pre-decision evidence snapshot. Он содержит построчный
+реестр всех 52 Saratov records, их стабильные Catalogue identity, выбранные SHA,
+variant state и прежние blockers.
 
-## Исправление решения по A25
+## Семантика изображения
 
-Предыдущий отчёт заблокировал перенос A25 на «Автомобиль на службе» №25, потому что различия
-в подписи выпуска и видимом оборудовании были интерпретированы как разные исполнения. Решение
-владельца уточняет продуктовую идентичность: это один прототип, и новый Saratov-кандидат должен
-использоваться для обоих выпусков.
+- `PROTOTYPE_REPRESENTATIVE` означает проверенное изображение реального
+  автомобильного прототипа. Обычный цвет модели и производитель миниатюры не
+  создают отдельную автомобильную идентичность.
+- `RELEASE_EXACT` означает независимо подтверждённое видимое исполнение выпуска,
+  включая существенную служебную окраску, оборудование и маркировку.
+- Разные кузов/поколение, решётка, фары, модификация, материально различная
+  служебная версия и определяющее оборудование остаются разными targets.
 
-Поэтому финальный checkpoint классифицирует связь как
-`OWNER_APPROVED_COMPATIBLE_REUSE`, а не как доказанный из независимого источника
-`EXACT_VISUAL_REUSE`. Следующий пакет должен append-only заменить старый общий SHA
-`150db66b…` на новый SHA `614219cf…` у A25 и ANS №25. В этом review перебиндинг не выполнялся.
+Ни одна из этих классификаций сама по себе не делает media публичным.
 
-## Итог по 12 связям
+## Принятые связи
 
-| Saratov → destination | Текущая привязка | Предложение | Решение сейчас |
-| --- | --- | --- | --- |
-| A18 РАФ-2203 → Autolegends №26 | старый РАФ, `c2ee0768…` | ранний РАФ, `9aa3731f…` | `NEEDS_OWNER_REVIEW` |
-| A17 ВАЗ-2101 ГАИ → ANS №18 | ошибочно гражданский A9, `1ed40643…` | A17, `876b4920…` | `NEEDS_OWNER_REVIEW` |
-| A23 «Аэрофлот-Эскорт» → ANS №21 | ошибочно гражданский A13, `13fd91de…` | A23, `6a44d1a3…` | `NEEDS_OWNER_REVIEW` |
-| A26 ГАЗ-24 ГАИ → Police №1 | ошибочно гражданский A14, `fc38ce8b…` | A26, `d928f360…` | `NEEDS_OWNER_REVIEW` |
-| A2 Москвич-412 → Autolegends №46 | старый общий, `7ab3d374…` | refined A2, `d7322e12…` | `NEEDS_OWNER_REVIEW` |
-| A9 ВАЗ-2101 → Autolegends №25 | старый зелёный, `1ed40643…` | новый красный, `61d3b343…` | кандидат не принят |
-| A13 ГАЗ-24-02 → Autolegends №71 | старый общий, `13fd91de…` | latest A13, `0f679886…` | `NEEDS_OWNER_REVIEW` |
-| A14 ГАЗ-24 → Autolegends №9 | общий `fc38ce8b…` | оставить при подтверждении | `NEEDS_OWNER_REVIEW` |
-| A21 РАФ-2907 ↔ ANS №33 | общий старый `b685597f…` | latest A21, `e88e4f58…` обоим | `EXACT_VISUAL_REUSE` |
-| A24 ГАЗ-24-03 ↔ ANS №15 | общий старый `6b2f357a…` | latest A24, `c2e7b74d…` обоим | `EXACT_VISUAL_REUSE` |
-| A27 РАФ-22031 ↔ ANS №61 | общий старый `00bc1e3c…` | latest A27, `81d28e19…` обоим | `EXACT_VISUAL_REUSE` |
-| A25 РАФ-2203 ГАИ → ANS №25 | общий устаревший `150db66b…` | latest A25, `614219cf…` обоим | `OWNER_APPROVED_COMPATIBLE_REUSE` |
+| Saratov и destination | Классификация | Выбранный SHA |
+| --- | --- | --- |
+| A18 РАФ-2203 ↔ Autolegends №26 | `PROTOTYPE_REPRESENTATIVE` | `9aa3731f…` |
+| A17 ВАЗ-2101 ГАИ ↔ ANS №18 | `PROTOTYPE_REPRESENTATIVE` | `876b4920…` |
+| A23 ГАЗ-24-02 «Аэрофлот-Эскорт» ↔ ANS №21 | `PROTOTYPE_REPRESENTATIVE` | `6a44d1a3…` |
+| A26 ГАЗ-24 ГАИ ↔ Police №1 | `PROTOTYPE_REPRESENTATIVE` | `d928f360…` |
+| A2 Москвич-412 ↔ Autolegends №46 | `PROTOTYPE_REPRESENTATIVE` | `d7322e12…` |
+| A9 ВАЗ-2101 ↔ Autolegends №25 | `PROTOTYPE_REPRESENTATIVE` | `61d3b343…` |
+| A13 ГАЗ-24-02 ↔ Autolegends №71 | `PROTOTYPE_REPRESENTATIVE` | `0f679886…` |
+| A14 ГАЗ-24 ↔ Autolegends №9 | `PROTOTYPE_REPRESENTATIVE` | `fc38ce8b…` |
+| A21 РАФ-2907 ↔ ANS №33 | `RELEASE_EXACT` | `e88e4f58…` |
+| A24 ГАЗ-24-03 ↔ ANS №15 | `RELEASE_EXACT` | `c2e7b74d…` |
+| A27 РАФ-22031 ↔ ANS №61 | `RELEASE_EXACT` | `81d28e19…` |
+| A25 РАФ-2203 ГАИ ↔ ANS №25 | `PROTOTYPE_REPRESENTATIVE` | `614219cf…` |
 
-Для служебных машин сравнивались цвет и границы ливреи, надписи и эмблемы, маяки,
-громкоговорители, антенны и другие специальные элементы. Для гражданских — кузов, цвет,
-решётка, фары, колёса/колпаки и отделка. Одинаковое название прототипа само по себе не считалось
-доказательством идентичного модельного исполнения.
+Красный A9 разрешён только для стабильных identities ВАЗ-2101. Autolegends
+№123 ВАЗ-21011 остаётся на отдельном target и отдельном SHA.
 
-## Неправильные или устаревшие legacy-привязки
+## Результат изолированной reconciliation
 
-До публичной публикации следующий reconciliation должен исправить или оставить в карантине:
+Перед изменением создан pg_dump локальной visual-базы и доказано его
+восстановление в отдельную временную БД. Alembic остался на `20261010_0051`.
+Ограниченный инструмент обработал 12 отношений / 24 CatalogueItem:
 
-- ANS №18 с гражданским A9 вместо отдельного ГАИ-исполнения;
-- Police №5 с гражданским A9; синяя милицейская машина требует отдельного ассета;
-- ANS №21 с гражданским A13;
-- Police №1 с гражданским A14;
-- Police №7, Taxi №3, ANS №30 и ANS №35 с гражданским A14;
-- Sport №8 London–Sydney с гражданским A2;
-- общий старый target для A3/A4, несмотря на круглые/прямоугольные фары;
-- общий старый target для A5/A6 по той же причине;
-- старый общий media A25/ANS №25: связь сохраняется, но сам ассет заменяется на `614219cf…`.
+- создано 2 новых bounded illustration jobs;
+- добавлено 9 append-only media records и immutable attempts;
+- 10 внутренних media получили owner review (один кандидат уже был staged);
+- изменено 7 plan bindings; остальные утверждённые связи уже указывали на
+  правильный target;
+- создано 12 audit events;
+- повторный запуск: 12 `already_reconciled`, ноль новых jobs/media/plan changes;
+- сравнение всех plan mappings вне 24 разрешённых CatalogueItem: изменений нет.
 
-## Состояние всех 52 записей
+Старые бинарники, attempts, checksums, provenance и review history не
+перезаписывались и не удалялись. Внешняя production database и storage не
+изменялись.
 
-У всех 52 Saratov records выбран внутренний визуал: 19 текущих approved internal assets и 33
-staged candidates. Из них 47 имеют статус `internal_cohort_review`, одна запись (A32) —
-`owner_accepted`, четыре записи (A7, A9, A10 и неномерной ВАЗ-2109) —
-`pending_owner_review`.
+## Полный cohort 52/52
 
-Это не равно публичной верификации. Registry полного проверенного cohort ещё не введён, поэтому
-при политике `complete-reviewed-series-v1`:
+После принятия красного A9 состояние cohort: 49 записей имеют внутренний
+reviewed/owner-accepted визуал, три всё ещё требуют явного решения владельца:
+
+1. `saratov:numbered:A7` — Москвич-403;
+2. `saratov:numbered:A10` — Иж-Москвич-412;
+3. `saratov:unnumbered:vaz-2109` — ВАЗ-2109.
+
+Следовательно, при `complete-reviewed-series-v1`:
 
 - public-validated: **0 из 52**;
-- публичный branded placeholder: **52 из 52**;
-- публичная eligibility не включена ни для одной записи.
+- branded placeholder: **52 из 52**;
+- publication gate: **BLOCKED**.
 
-Постатусный список всех 52 записей, выбранные checksum и binding state находятся в разделе
-`cohort_readiness.records` машинного manifest.
+Owner approval cross-series связей не заменяет complete-cohort verification.
+Публичный gate не менялся и не ослаблялся.
 
-## Осталось решить владельцу
+## Оставшиеся legacy-различия
 
-1. A18 → Autolegends №26: принять или отклонить latest early RAF-2203 для обоих выпусков.
-2. A17 → ANS №18: подтвердить совпадение жёлто-синей ливреи и оборудования.
-3. A23 → ANS №21: подтвердить Aeroflot-разметку, световой короб, маяк и антенну.
-4. A26 → Police №1: подтвердить ГАИ-ливрею, эмблему, оборудование и колёса.
-5. A2 → Autolegends №46: подтвердить одно и то же исполнение Москвича-412.
-6. A9: принять или отклонить новый красный кандидат; при принятии — подтвердить reuse для
-   Autolegends №25.
-7. A13 → Autolegends №71: подтвердить latest гражданский универсал.
-8. A14 → Autolegends №9: подтвердить точность уже общей гражданской картинки.
+- Police №5 не должен получать гражданский A9: синяя милицейская версия требует
+  отдельного ассета.
+- Police №7, Taxi №3, ANS №30 и ANS №35 не должны получать гражданский A14.
+- Sport №8 London–Sydney не должен получать гражданский A2.
+- A3/A4 и A5/A6 должны оставаться разделены по круглым и прямоугольным фарам.
 
-A21/ANS №33, A24/ANS №15 и A27/ANS №61 уже evidence-supported. A25/ANS №25 решён владельцем.
-Они не входят в оставшийся checklist.
+Они не входят в утверждённые 24 CatalogueItem, reconciliation их не меняет.
 
-## Safety
+## Release gate
 
-Изображения не генерировались, planner не запускался, существующие бинарники не
-перезаписывались. Не было изменений database, media storage, production, resolver или
-`complete-reviewed-series-v1`.
+Условие автономного production deploy требует отсутствия blockers у всех 52
+Saratov records. Три owner-review решения отсутствуют, поэтому push, build,
+production backup, media promotion и deploy в этом проходе запрещены. Следующий
+минимальный шаг — принять или отклонить ровно A7, A10 и неномерную ВАЗ-2109,
+после чего повторить полный cohort gate.

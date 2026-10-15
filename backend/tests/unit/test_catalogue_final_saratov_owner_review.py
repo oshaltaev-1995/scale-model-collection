@@ -1,4 +1,4 @@
-"""Final bounded Saratov cross-series owner-review contract."""
+"""Preserved pre-decision Saratov owner-review snapshot."""
 
 import hashlib
 import json
@@ -31,6 +31,8 @@ def test_final_owner_review_is_bounded_and_fail_closed() -> None:
     assert manifest["schema_version"] == "saratov-final-cross-series-owner-review-v1"
     assert manifest["publication_policy_version"] == PUBLIC_MEDIA_POLICY_VERSION
     assert manifest["publication_status"] == "internal-owner-review-only"
+    assert manifest["status"] == "superseded-owner-review-snapshot"
+    assert manifest["superseded_by"] == "saratov-owner-approved-reconciliation-v1"
     assert len(manifest["relationships"]) == 12
     assert len(manifest["owner_checklist"]) == 8
     assert public_catalogue_media_is_eligible(series_id=None) is False
@@ -62,7 +64,7 @@ def test_only_three_relationships_are_evidence_supported_exact_reuse() -> None:
     }
 
 
-def test_new_red_a9_stays_pending_owner_review() -> None:
+def test_snapshot_preserves_the_pre_approval_red_a9_decision() -> None:
     relationships = load_manifest()["relationships"]
     a9 = next(row for row in relationships if row["key"] == "A9_to_autolegends_25")
 

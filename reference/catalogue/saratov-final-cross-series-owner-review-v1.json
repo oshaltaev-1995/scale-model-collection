@@ -1,5 +1,7 @@
 {
   "schema_version": "saratov-final-cross-series-owner-review-v1",
+  "status": "superseded-owner-review-snapshot",
+  "superseded_by": "saratov-owner-approved-reconciliation-v1",
   "review_date": "2026-10-15",
   "baseline_commits": [
     "61a0676d2356c89be47c9779432898be58445015",

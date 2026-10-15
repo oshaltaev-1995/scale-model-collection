@@ -619,6 +619,21 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
         "deagostini.autolegends-ussr",
         "main:46",
     ): "Москвич-412 АЗЛК гражданский, прямоугольные фары (1969–1976)",
+    # Owner-approved prototype-representative reuse. Ordinary miniature paint
+    # differences do not fork the real-vehicle illustration, while the stable
+    # issue identity keeps VAZ-21011 and service conversions out of this target.
+    (
+        "deagostini.autolegends-ussr",
+        "main:25",
+    ): "ВАЗ-2101 Жигули гражданский седан (1970–1984)",
+    (
+        "deagostini.autolegends-ussr",
+        "main:26",
+    ): "РАФ-2203 Латвия ранний дорестайлинговый пассажирский микроавтобус",
+    (
+        "deagostini.autolegends-ussr",
+        "main:71",
+    ): "ГАЗ-24-02 Волга гражданский универсал (1972–1987)",
     (
         "deagostini.autolegends-ussr",
         "main:136",
@@ -1828,6 +1843,10 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
     ): "ВАЗ-2101 ГАИ СССР жёлто-синяя служебная",
     (
         "deagostini.car-in-service",
+        "main:21",
+    ): "ГАЗ-24-02 Аэрофлот-Эскорт аэродромный",
+    (
+        "deagostini.car-in-service",
         "main:65",
     ): "ГАЗ-22Б Волга скорая медицинская помощь (1962)",
     # One generic olive hard-top must not collapse the UAZ-469 family releases.
@@ -2340,24 +2359,48 @@ _VERIFIED_SOURCE_RELEASE_IDENTITIES: dict[tuple[str, str], str] = {
 # closed factory. Exact release identity now protects them from the legacy
 # title-only resolver without scheduling replacement media work.
 _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
-    ("saratov.project-curated-workbook", "saratov:numbered:A2"): "moskvich-412",
+    # Prototype-representative owner decisions deliberately ignore ordinary
+    # miniature paint and manufacturer differences. The bounded target keys
+    # still prevent rally, later-fascia and service releases from joining.
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A2",
+    ): "resolved:moskvich-412-civilian-a2-al46:owner-v1",
+    (
+        "deagostini.autolegends-ussr",
+        "main:46",
+    ): "resolved:moskvich-412-civilian-a2-al46:owner-v1",
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A8",
     ): "resolved:moskvich-412-patrulnyi-avtomobil-gai-sssr:7815ab456c",
-    ("saratov.project-curated-workbook", "saratov:numbered:A9"): "vaz-2101",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A9",
+    ): "resolved:vaz-2101-civilian-a9-al25:owner-v1",
+    (
+        "deagostini.autolegends-ussr",
+        "main:25",
+    ): "resolved:vaz-2101-civilian-a9-al25:owner-v1",
     ("saratov.project-curated-workbook", "saratov:numbered:A13"): "gaz-24-02",
+    ("deagostini.autolegends-ussr", "main:71"): "gaz-24-02",
     ("saratov.project-curated-workbook", "saratov:numbered:A14"): "gaz-24",
+    ("deagostini.autolegends-ussr", "main:9"): "gaz-24",
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A17",
     ): "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
-    # These three Saratov releases and their DeAgostini Cars in Service
+    (
+        "deagostini.car-in-service",
+        "main:18",
+    ): "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+    ("saratov.project-curated-workbook", "saratov:numbered:A18"): "raf-2203",
+    ("deagostini.autolegends-ussr", "main:26"): "raf-2203",
+    # These Saratov releases and their DeAgostini Cars in Service
     # counterparts already share one exact, release-specific closed-factory
     # target. Pin the materialized identity so a future bounded planner does
     # not fork the append-only history merely because the curated wording is
-    # more detailed. This is intentionally not extended to A18/A25: civilian
-    # RAF-2203 and RAF-22033 GAI laboratory executions are not interchangeable.
+    # more detailed.
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A21",
@@ -2369,6 +2412,10 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A23",
+    ): "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
+    (
+        "deagostini.car-in-service",
+        "main:21",
     ): "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
     (
         "saratov.project-curated-workbook",
@@ -2383,6 +2430,10 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "saratov:numbered:A26",
     ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
     (
+        "deagostini.autolegends-ussr",
+        "special:police:1",
+    ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+    (
         "saratov.project-curated-workbook",
         "saratov:numbered:A27",
     ): "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
@@ -2390,6 +2441,14 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "deagostini.car-in-service",
         "main:61",
     ): "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A25",
+    ): "resolved:p1-raf22033-gai:00423b2733",
+    (
+        "deagostini.car-in-service",
+        "main:25",
+    ): "resolved:p1-raf22033-gai:00423b2733",
     # The key is an opaque, already-materialized closed-factory identity.  Its
     # historical ``s24-40`` slug is retained so the factual C24/35 correction
     # does not fork the append-only job/media history for A32.

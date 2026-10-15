@@ -1,0 +1,343 @@
+{
+  "schema_version": "saratov-cross-series-reconciliation-v1",
+  "review_date": "2026-10-15",
+  "source_manifest": "reference/catalogue/saratov-curated-v2.json",
+  "publication_policy_version": "complete-reviewed-series-v1",
+  "publication_status": "internal-review-only",
+  "snapshot": {
+    "database": "isolated smc_visual_test",
+    "alembic_revision": "20261010_0051",
+    "catalogue_item_count": 1042,
+    "approved_media_count": 798,
+    "read_only": true
+  },
+  "safe_reconciliations": [
+    {
+      "classification": "EXACT_VISUAL_REUSE",
+      "saratov_source_record_key": "saratov:numbered:A21",
+      "saratov_catalogue_item_id": "260d118c-4fbb-443f-8488-a24228521e8e",
+      "counterpart_source_key": "deagostini.car-in-service",
+      "counterpart_source_record_key": "main:33",
+      "counterpart_catalogue_item_id": "7a430e10-45ac-43b1-8d62-9f8149c551d6",
+      "illustration_target": "resolved:raf-2907-soprovozhdenie-olimpiiskogo-ognya:795800f93f",
+      "current_media_id": "53aec10b-a342-5878-94f9-8c474cbf4ebf",
+      "current_media_sha256": "b685597f0df58d78f4d62e9441c4fab54a76aa89ecfcf841ea46832719faf501",
+      "selected_candidate_sha256": "e88e4f58435173cf3063d6a11697e7a32e667d92e09c97531bf1ce75b9c1ac21",
+      "reconciliation": "pin_existing_shared_target_only",
+      "public_eligible": false
+    },
+    {
+      "classification": "EXACT_VISUAL_REUSE",
+      "saratov_source_record_key": "saratov:numbered:A24",
+      "saratov_catalogue_item_id": "8e131fde-2401-4a1d-9f90-365809992471",
+      "counterpart_source_key": "deagostini.car-in-service",
+      "counterpart_source_record_key": "main:15",
+      "counterpart_catalogue_item_id": "3fe8bc81-b686-4e02-9fed-49c08776f01d",
+      "illustration_target": "resolved:gaz-2403-skoraya-pomoshch:9c16a449ab",
+      "current_media_id": "eb6ff116-f3c7-5e11-b3c0-5d0de1484f11",
+      "current_media_sha256": "6b2f357a472d9baed0ae73cd27ce5c0d2a2fe8300bc4aa0a7bc3a26882dbb1d9",
+      "selected_candidate_sha256": "c2e7b74dfd8ec2ac619a7600996506d74e44d6efb9fd3666ea5af10182f567f4",
+      "reconciliation": "pin_existing_shared_target_only",
+      "public_eligible": false
+    },
+    {
+      "classification": "EXACT_VISUAL_REUSE",
+      "saratov_source_record_key": "saratov:numbered:A27",
+      "saratov_catalogue_item_id": "146c70fa-0249-4dbf-b397-39a56e52d218",
+      "counterpart_source_key": "deagostini.car-in-service",
+      "counterpart_source_record_key": "main:61",
+      "counterpart_catalogue_item_id": "427e7360-b585-4d76-9701-3df43c77b942",
+      "illustration_target": "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
+      "current_media_id": "b03eb3ff-233a-5796-842b-c3f8575ffef9",
+      "current_media_sha256": "00bc1e3cff49866aea540e7e0e00064b3baeab46f2403748c54123e4165f4637",
+      "selected_candidate_sha256": "81d28e197724c7eba94873e04b347afb89922bb5de46b927c8c0988df5b91f87",
+      "reconciliation": "pin_existing_shared_target_only",
+      "public_eligible": false
+    }
+  ],
+  "mapping_findings": [
+    {
+      "saratov_source_record_key": "saratov:numbered:A18",
+      "counterpart": "deagostini.autolegends-ussr/main:26",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_mapping": {
+        "illustration_target": "raf-2203",
+        "media_id": "6547f8e6-5189-5006-88f6-a9472990c55d",
+        "media_sha256": "c2ee07689a90ec36b404d8706fcb26add302fca6059745de52438ea42dc49ec8"
+      },
+      "reason": "The curated Saratov candidate is explicitly early/pre-restyle; colour and miniature execution equivalence with issue 26 is unproven.",
+      "action": "no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A25",
+      "counterpart": "deagostini.car-in-service/main:25",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "DIFFERENT_EXECUTION",
+      "current_mapping": {
+        "illustration_target": "resolved:p1-raf22033-gai:00423b2733",
+        "media_id": "89f59a3d-7db0-51c3-96a8-3aa2590b3a3e",
+        "media_sha256": "150db66b4181c73f1755adc01447c1c19c5e62ba31c64a1727be91121c347403"
+      },
+      "saratov_candidate_sha256": "614219cfa8a29be4549d878989f04152a6a3d80b92076227b87b849114b0a586",
+      "reason": "A25 is a patrol minibus; service issue 25 is the RAF-22033 operational laboratory with different body details, livery and roof equipment.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A9",
+      "counterpart": "deagostini.autolegends-ussr/main:25",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_mapping": {
+        "illustration_target": "vaz-2101",
+        "media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763",
+        "media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f"
+      },
+      "saratov_candidate_sha256": "61d3b34315a99d693c5bbc0dc54f36068a890a6cc2ed2a47c475f3aa5dbeaf52",
+      "reason": "Both are civilian VAZ-2101 releases, but exact miniature colour and execution equivalence has not been reviewed.",
+      "action": "no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A17",
+      "counterpart": "deagostini.car-in-service/main:18",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "NEEDS_OWNER_REVIEW",
+      "destination_current_media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763",
+      "destination_current_media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "candidate_media_id": "948c0232-76c8-5d01-bb62-d2fa725a1584",
+      "candidate_media_sha256": "876b4920b8531d92c821c930b6dd630a83164dd0de07229872ba16df9ba6d890",
+      "reason": "ANS 18 currently uses civilian A9 media. A17 is owner-visually-accepted only; exact livery/equipment equivalence remains unverified.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A9",
+      "counterpart": "deagostini.autolegends-ussr/special:police:5",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "NO_APPROPRIATE_ASSET",
+      "destination_current_media_id": "ff0a9886-eb2d-58ff-895c-df8392f8d763",
+      "destination_current_media_sha256": "1ed406431ff0f920f5b6fd1833fc70504f5e92b8013ec633ff386782805b511f",
+      "reason": "Police special 5 is the distinct blue Militsiya execution, not civilian A9 or yellow-blue A17.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A13",
+      "counterpart": "deagostini.autolegends-ussr/main:71",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_mapping": {
+        "illustration_target": "gaz-24-02",
+        "media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+        "media_sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b"
+      },
+      "saratov_candidate_sha256": "0f679886927fc25c8166cf866c85057d285a122705599b426117285714c01c50",
+      "reason": "Civilian family matches; exact finish and scale-model execution do not yet have a destination review.",
+      "action": "no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A23",
+      "counterpart": "deagostini.car-in-service/main:21",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "NEEDS_OWNER_REVIEW",
+      "destination_current_media_id": "b3bf65de-35cc-5a17-86c6-3b0cb7e93cf2",
+      "destination_current_media_sha256": "13fd91de754d89f65855f6c6ada12409dde5e15070f3036dcef6534863a5758b",
+      "saratov_candidate_sha256": "6a44d1a3038f95685b0c3fd4023c38b348a8db450a820ada5329f4f408d4a4cf",
+      "reason": "ANS 21 currently uses the civilian wagon. A23 is the correct service family but exact destination execution is not independently verified.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A14",
+      "counterpart": "deagostini.autolegends-ussr/main:9",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_mapping": {
+        "illustration_target": "gaz-24",
+        "media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+        "media_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378"
+      },
+      "reason": "Both are civilian GAZ-24 releases; exact miniature finish equivalence remains unreviewed.",
+      "action": "no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A26",
+      "counterpart": "deagostini.autolegends-ussr/special:police:1",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "NEEDS_OWNER_REVIEW",
+      "destination_current_media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+      "destination_current_media_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "saratov_candidate_sha256": "d928f360d05739a68ce5840966bfc15052b053370b2d8f7c3a5924a61e987b50",
+      "reason": "Police special 1 currently uses civilian A14 media. A26 reuse needs destination-specific livery and equipment verification.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A14",
+      "counterparts": [
+        "deagostini.autolegends-ussr/special:police:7",
+        "deagostini.autolegends-ussr/special:taxi:3",
+        "deagostini.car-in-service/main:30",
+        "deagostini.car-in-service/main:35"
+      ],
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "DIFFERENT_EXECUTION",
+      "current_media_id": "59caa6bc-ffea-5791-a4d2-da57fd144823",
+      "current_media_sha256": "fc38ce8b42a15d0449193a8164b882a3b384ab84ffd476dbe79ddc28042fb378",
+      "reason": "Olympic police, taxi and military-commandant equipment/liveries are identity-defining and cannot use the civilian sedan image.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A2",
+      "counterpart": "deagostini.autolegends-ussr/main:46",
+      "classification": "NEEDS_OWNER_REVIEW",
+      "current_mapping": {
+        "illustration_target": "moskvich-412",
+        "media_id": "aa382eb1-2402-5067-bffa-e2fafef128a6",
+        "media_sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474"
+      },
+      "saratov_candidate_sha256": "d7322e12b1f8740ab149eae96635c311186c30484c24d2ed7c7c2d2228a858c0",
+      "reason": "Civilian AZLK identity matches, but release finish and exact miniature execution require destination review.",
+      "action": "no_rebind"
+    },
+    {
+      "saratov_source_record_key": "saratov:numbered:A2",
+      "counterpart": "deagostini.autolegends-ussr/special:sport:8",
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "NO_APPROPRIATE_ASSET",
+      "destination_current_media_id": "aa382eb1-2402-5067-bffa-e2fafef128a6",
+      "destination_current_media_sha256": "7ab3d37403105d886854e7bdd797b3ab0ec874c2788f4d6f98e6c7090d779474",
+      "reason": "London-Sydney rally preparation and markings are distinct from civilian A2 and the other rally releases.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_keys": [
+        "saratov:numbered:A3",
+        "saratov:numbered:A4"
+      ],
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "DIFFERENT_EXECUTION",
+      "current_mapping": {
+        "illustration_target": "resolved:moskvich-426-rannii-universal:fcec8d2f78",
+        "media_id": "e78a8be0-5c0c-503a-9b61-5768d17aa274",
+        "media_sha256": "1301fea42bcb84e060a44bac912606dbf9e54bb19f72c561667f7e407de42c32"
+      },
+      "reason": "M-426 uses the round-lamp family; M-427 uses the rectangular-lamp family. Separate staged candidates exist.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_keys": [
+        "saratov:numbered:A5",
+        "saratov:numbered:A6"
+      ],
+      "classification": "WRONG_LEGACY_MAPPING",
+      "intended_relation": "DIFFERENT_EXECUTION",
+      "current_mapping": {
+        "illustration_target": "resolved:moskvich-433-furgon:4d3628e421",
+        "media_id": "50ba6aae-a35f-5a73-9161-25e03095a2b5",
+        "media_sha256": "39c34b3ba2a1c3badacd2d1b38cc88d618542ed2f61ff0f354c7dc37427dfdbb"
+      },
+      "reason": "M-433 uses the round-lamp family; M-434 uses the rectangular-lamp family. Separate staged candidates exist.",
+      "action": "keep_distinct_no_rebind"
+    },
+    {
+      "saratov_source_record_keys": [
+        "saratov:numbered:A1",
+        "saratov:numbered:A7",
+        "saratov:numbered:A10",
+        "saratov:numbered:A12",
+        "saratov:unnumbered:vaz-2108",
+        "saratov:unnumbered:vaz-2109"
+      ],
+      "classification": "NEEDS_OWNER_REVIEW",
+      "counterparts": [
+        "deagostini.autolegends-ussr/main:12",
+        "deagostini.autolegends-ussr/main:32",
+        "deagostini.autolegends-ussr/main:136",
+        "deagostini.autolegends-ussr/main:54",
+        "deagostini.autolegends-ussr/main:21",
+        "deagostini.autolegends-ussr/main:264",
+        "deagostini.autolegends-ussr/main:69"
+      ],
+      "reason": "Recent Saratov candidates may be reusable at vehicle-family level, but colour, fascia, wheel and release execution must be reviewed per destination.",
+      "action": "no_rebind"
+    }
+  ],
+  "gazelle_scope": {
+    "source_url": "http://www.avbar.strana.de/agatgazel.htm",
+    "snapshot_date": "2006-02",
+    "snapshot_date_basis": "owner_supplied",
+    "source_role": "historical_research_only",
+    "position_semantics": "AVBar catalogue positions, not proven Agat article numbers",
+    "baseline_record_count": 52,
+    "baseline_expanded": false,
+    "existing_records": [
+      {
+        "source_record_key": "saratov:unnumbered:gaz-32213",
+        "catalogue_item_id": "bc50596f-17b9-46da-9b8a-6f39e8ccde1d",
+        "name": "ГАЗ-32213 «ГАЗель»",
+        "media_id": "5dfe2fb9-76ec-5b40-be4e-afb7b5742c26",
+        "media_sha256": "13dcaed59d4ea08f5f2ec2a86748b8ccd6f0bbf83e81bc7f822f6cdb0e415f8f"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-32214-ambulance",
+        "catalogue_item_id": "cf0a1f7e-f491-4acb-879c-e2e7893be652",
+        "name": "ГАЗ-32214 «ГАЗель» Скорая медицинская помощь",
+        "media_id": "d15057a5-6a1d-5729-8f0c-65169bd2f168",
+        "media_sha256": "d6ac5034ef2058b89161a97ea7efde4727c1ed19d8bb13f2e84ed8dcd1d43d07"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-2705-van",
+        "catalogue_item_id": "78076223-b06a-4464-bb43-9a223c9a3f93",
+        "name": "ГАЗ-2705 «ГАЗель» фургон",
+        "media_id": "fd8fa2b3-93c7-5ec6-877f-c8e57f5c35d1",
+        "media_sha256": "4cee8113f8a689819a2a847bd07324942b23a289ae64be947d6cb08b69351737"
+      },
+      {
+        "source_record_key": "saratov:unnumbered:gaz-3302-combi",
+        "catalogue_item_id": "b965e337-b547-41b6-a107-556d5491ca0d",
+        "name": "ГАЗ-3302 «ГАЗель» Комби",
+        "media_id": "7343ac64-a972-56f6-8a9e-4d0527a8bb70",
+        "media_sha256": "50bd81e6d7f96efa98e8662f9acc8913cebc663a1bcd3d9be075a49588f32d7a",
+        "designation_review": "Questionable body/model-code combination; do not change without stronger source evidence."
+      },
+      {
+        "source_record_key": "saratov:unnumbered:disa-2952-01-bastion",
+        "catalogue_item_id": "fea677a9-ba02-4b3e-85f1-e602ba100650",
+        "name": "ДИСА-2952-01 «Бастион»",
+        "media_id": "da16dc8a-da08-5729-82e5-77a173bf7b1c",
+        "media_sha256": "1fb92f5e03d06d0af9acbd8e911f0082169d4535b6fc18a51d0a69ae58418aa9"
+      }
+    ],
+    "deferred_inventory": [
+      {"position": 155, "label": "Fire staff bus", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-32213", "note": "Service livery/equipment require visual evidence."},
+      {"position": 156, "label": "Armored car for transportation of money", "classification": "INSUFFICIENT_EVIDENCE", "possible_base": "disa-2952-01-bastion", "note": "Exact armoured body and release identity are not shown by the label."},
+      {"position": 157, "label": "Micro Bus", "classification": "POTENTIAL_EXISTING_MATCH", "possible_base": "gaz-32213", "note": "Exact execution is not identified."},
+      {"position": 158, "label": "Public prosecutor's office of Russia", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-32213", "note": "Likely livery-led; body/equipment evidence still required."},
+      {"position": 159, "label": "Blast of Technology", "classification": "INSUFFICIENT_EVIDENCE", "possible_base": null, "note": "AVBar English label is ambiguous and must be checked against the original Russian presentation."},
+      {"position": 160, "label": "Ambulance", "classification": "POTENTIAL_EXISTING_MATCH", "possible_base": "gaz-32214-ambulance", "note": "Exact ambulance markings and body execution remain unverified."},
+      {"position": 161, "label": "Taxi", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-32213", "note": "Livery-only until evidence proves a distinct release identity."},
+      {"position": 162, "label": "Armored car for transportation of money", "classification": "INSUFFICIENT_EVIDENCE", "possible_base": "disa-2952-01-bastion", "note": "Potential duplicate presentation of position 156."},
+      {"position": 163, "label": "GIBDD technological checking", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-2705-van", "note": "Special equipment may justify a distinct release, but visual/body evidence is missing."},
+      {"position": 164, "label": "Micro Bus", "classification": "INSUFFICIENT_EVIDENCE", "possible_base": "gaz-32213", "note": "Potential duplicate presentation of position 157."},
+      {"position": 165, "label": "Tax police body", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-32213", "note": "Likely livery-led; exact execution unknown."},
+      {"position": 166, "label": "Victory Day", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": null, "note": "Commemorative decoration is not by itself a new CatalogueItem identity."},
+      {"position": 167, "label": "Operative MCHS", "classification": "POTENTIAL_CATALOGUE_VARIANT", "possible_base": "gaz-2705-van", "note": "Service body/equipment must be visually proven."},
+      {"position": 168, "label": "Photo of all GAZELLES", "classification": "NOT_A_RELEASE", "possible_base": null, "note": "Collective photograph only."}
+    ]
+  },
+  "public_readiness": {
+    "cohort_record_count": 52,
+    "placeholder_is_public_safe_fallback": true,
+    "placeholder_counts_as_verified_media": false,
+    "current_policy_can_publish_this_cohort": false,
+    "reason": "There is no reviewed-cohort registry, and the 52-record cohort still contains unresolved factual and mapping decisions.",
+    "future_semantics_requiring_owner_approval": "A complete cohort may explicitly record reviewed-no-media decisions while continuing to show the branded placeholder; destination-series eligibility remains independent."
+  },
+  "contact_sheet": {
+    "path": "artifacts/catalogue-recovery-cross-series/cross-series-reuse-review-v1.jpg",
+    "sha256": "cad1c03bc8c438d45929b38127565c5a22caf8af629222cc08a8602cd645085c",
+    "panel_count": 10
+  },
+  "safety": {
+    "database_mutations": false,
+    "storage_mutations": false,
+    "production_changes": false,
+    "public_media_activated": false,
+    "existing_assets_overwritten": false,
+    "new_images_generated": false,
+    "unrestricted_planner_run": false
+  }
+}

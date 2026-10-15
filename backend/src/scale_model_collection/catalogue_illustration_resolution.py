@@ -2352,14 +2352,44 @@ _VERIFIED_SOURCE_RELEASE_TARGET_KEYS: dict[tuple[str, str], str] = {
         "saratov.project-curated-workbook",
         "saratov:numbered:A17",
     ): "resolved:vaz-2101-patrulnyi-avtomobil-gai-sssr:8217e77b1f",
+    # These three Saratov releases and their DeAgostini Cars in Service
+    # counterparts already share one exact, release-specific closed-factory
+    # target. Pin the materialized identity so a future bounded planner does
+    # not fork the append-only history merely because the curated wording is
+    # more detailed. This is intentionally not extended to A18/A25: civilian
+    # RAF-2203 and RAF-22033 GAI laboratory executions are not interchangeable.
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A21",
+    ): "resolved:raf-2907-soprovozhdenie-olimpiiskogo-ognya:795800f93f",
+    (
+        "deagostini.car-in-service",
+        "main:33",
+    ): "resolved:raf-2907-soprovozhdenie-olimpiiskogo-ognya:795800f93f",
     (
         "saratov.project-curated-workbook",
         "saratov:numbered:A23",
     ): "resolved:gaz-24-02-aeroflot-eskort-aerodromnyi:cd43890109",
     (
         "saratov.project-curated-workbook",
+        "saratov:numbered:A24",
+    ): "resolved:gaz-2403-skoraya-pomoshch:9c16a449ab",
+    (
+        "deagostini.car-in-service",
+        "main:15",
+    ): "resolved:gaz-2403-skoraya-pomoshch:9c16a449ab",
+    (
+        "saratov.project-curated-workbook",
         "saratov:numbered:A26",
     ): "resolved:gaz-24-patrulnyi-avtomobil-gai-sssr:701748b6f7",
+    (
+        "saratov.project-curated-workbook",
+        "saratov:numbered:A27",
+    ): "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
+    (
+        "deagostini.car-in-service",
+        "main:61",
+    ): "resolved:raf-22031-skoraya-pomoshch:bec770ada6",
     # The key is an opaque, already-materialized closed-factory identity.  Its
     # historical ``s24-40`` slug is retained so the factual C24/35 correction
     # does not fork the append-only job/media history for A32.

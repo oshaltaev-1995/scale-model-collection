@@ -104,6 +104,7 @@ def main() -> None:
                 "SMC_S3_PUBLIC_ENDPOINT_URL": "https://s3.example.invalid",
                 "SMC_S3_REGION": "ru-central1",
                 "SMC_S3_BUCKET": "collector-private",
+                "SMC_CLOSED_ALPHA_ENFORCED": "true",
             }
         )
         project = "smc-p7-9-" + secrets.token_hex(4)

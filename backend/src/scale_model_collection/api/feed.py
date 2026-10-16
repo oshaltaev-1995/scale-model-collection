@@ -233,6 +233,7 @@ async def _catalogue_identities(
         storage,
         settings,
         [(row[0], row[1]) for row in rows],
+        derivative_kind="thumbnail",
     )
     return {
         item.id: PublicCatalogueIdentity(

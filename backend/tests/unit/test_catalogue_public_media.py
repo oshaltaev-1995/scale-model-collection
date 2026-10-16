@@ -1,11 +1,15 @@
 """Fail-closed public Catalogue media cohort policy coverage."""
 
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
 from uuid import uuid4
 
+import pytest
+
+from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_media import (
     PUBLIC_MEDIA_POLICY_VERSION,
     approved_primary_rows,
@@ -116,3 +120,59 @@ async def test_public_projection_follows_an_exact_duplicate_to_approved_canonica
     )
 
     assert projected[item_id] == (canonical, derivative)
+
+
+async def test_catalogue_image_projection_requests_and_returns_the_selected_derivative(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    item_id = uuid4()
+    media_id = uuid4()
+    item = SimpleNamespace(id=item_id, name="Москвич-412")
+    maker = SimpleNamespace(name="Тантал")
+    media = SimpleNamespace(
+        id=media_id,
+        media_type="front",
+        content_kind="prototype_illustration",
+        prototype_granularity="exact_modification",
+        attribution_required=False,
+        public_attribution=None,
+    )
+    derivative = SimpleNamespace(
+        storage_key="catalogue-media/derivatives/example/v1/gallery.webp",
+        media_type="image/webp",
+        width=960,
+        height=640,
+    )
+    requested_kinds: list[str] = []
+
+    async def approved_rows(
+        _session: object,
+        _item_ids: list[object],
+        *,
+        derivative_kind: str,
+    ) -> dict[object, tuple[object, object]]:
+        requested_kinds.append(derivative_kind)
+        return {item_id: (media, derivative)}
+
+    class Storage:
+        async def create_read_grant(self, *, key: str, expires_seconds: int) -> object:
+            assert key.endswith("/gallery.webp")
+            assert expires_seconds == 60
+            return SimpleNamespace(
+                url="https://media.example.test/gallery.webp",
+                expires_at=datetime.now(UTC) + timedelta(seconds=60),
+            )
+
+    monkeypatch.setattr(catalogue_api, "approved_primary_rows", approved_rows)
+    projected = await catalogue_api.primary_image_projections(
+        cast(Any, object()),
+        cast(Any, Storage()),
+        cast(Any, SimpleNamespace(s3_read_grant_seconds=60)),
+        [(item, maker)],
+        derivative_kind="gallery",
+    )
+
+    assert requested_kinds == ["gallery"]
+    assert projected[item_id].media_id == media_id
+    assert (projected[item_id].width, projected[item_id].height) == (960, 640)
+    assert projected[item_id].url == "https://media.example.test/gallery.webp"

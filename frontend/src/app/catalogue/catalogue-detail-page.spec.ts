@@ -4,7 +4,11 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
+import {
+  CatalogueItemReference,
+  CataloguePrimaryImage,
+  CatalogueService,
+} from '../core/catalogue.service';
 import { ExchangeService } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
@@ -28,6 +32,21 @@ const record: CatalogueItemReference = {
   merged_into_id: null,
   merged_at: null,
   primary_image: null,
+};
+
+const detailImage: CataloguePrimaryImage = {
+  media_id: 'media-detail',
+  url: '/catalogue-detail.webp',
+  url_expires_at: '2026-10-16T04:00:00Z',
+  media_type: 'image/webp',
+  width: 1536,
+  height: 1024,
+  view_type: 'front',
+  content_kind: 'prototype_illustration',
+  prototype_granularity: 'exact_modification',
+  alt_text: 'Тантал Москвич-426',
+  attribution_required: false,
+  public_attribution: null,
 };
 
 const provenance = {
@@ -136,6 +155,22 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('a[href*="targetCatalogueItemId=catalogue-a"]')).not.toBeNull();
     expect(root.textContent).toContain('No collectors have marked this model for exchange yet.');
     expect(listCatalogueOffers).toHaveBeenCalledWith('catalogue-a', undefined);
+  });
+
+  it('renders the detail derivative at its intrinsic dimensions without eager fallback requests', async () => {
+    await configure({ ...record, primary_image: detailImage });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const image = (fixture.nativeElement as HTMLElement).querySelector(
+      '.detail-image img',
+    ) as HTMLImageElement;
+    expect(image.getAttribute('src')).toBe('/catalogue-detail.webp');
+    expect(image.getAttribute('width')).toBe('1536');
+    expect(image.getAttribute('height')).toBe('1024');
+    expect(image.getAttribute('decoding')).toBe('async');
+    expect(image.getAttribute('fetchpriority')).toBe('high');
   });
 
   it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {

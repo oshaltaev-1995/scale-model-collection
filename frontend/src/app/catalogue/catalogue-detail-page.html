@@ -25,7 +25,14 @@
     <header class="detail-header">
       <div class="detail-image">
         @if (record.primary_image; as image) {
-          <img [src]="image.url" [alt]="image.alt_text" />
+          <img
+            [src]="image.url"
+            [alt]="image.alt_text"
+            [attr.width]="image.width"
+            [attr.height]="image.height"
+            decoding="async"
+            fetchpriority="high"
+          />
           @if (image.content_kind === 'prototype_illustration') {
             <span class="image-kind" i18n="@@catalogueDetailIllustration"
               >Catalogue illustration</span

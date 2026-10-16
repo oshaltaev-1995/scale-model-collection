@@ -53,6 +53,40 @@ const catalogueItem = {
   primary_image: null,
 };
 
+function catalogueImage(width: number, height: number, suffix: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f3ead8"/><path d="M${width * 0.2} ${height * 0.65}h${width * 0.6}" stroke="#173a31" stroke-width="12"/></svg>`;
+  return {
+    media_id: `media-${suffix}`,
+    url: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
+    url_expires_at: '2026-10-16T04:00:00Z',
+    media_type: 'image/webp',
+    width,
+    height,
+    view_type: 'front',
+    content_kind: 'prototype_illustration',
+    prototype_granularity: 'exact_modification',
+    alt_text: 'Тантал Москвич-426',
+    attribution_required: false,
+    public_attribution: null,
+  };
+}
+
+async function mockPublishedCatalogueImages(page: Page): Promise<void> {
+  await page.route('**/api/v1/catalogue/items?**', (route) =>
+    route.fulfill(
+      json({
+        items: [{ ...catalogueItem, primary_image: catalogueImage(960, 640, 'gallery') }],
+        page: 1,
+        page_size: 24,
+        total: 1,
+      }),
+    ),
+  );
+  await page.route(`**/api/v1/catalogue/items/${catalogueId}`, (route) =>
+    route.fulfill(json({ ...catalogueItem, primary_image: catalogueImage(1536, 1024, 'detail') })),
+  );
+}
+
 async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<void> {
   const origin = locale === 'ru' ? russianOrigin : englishOrigin;
   await page.route('**/api/v1/**', (route) => route.fulfill(json([])));
@@ -289,6 +323,46 @@ test('Catalogue browse and detail remain bounded at required viewport widths', a
     await expectNoOverflow(page);
     if (width === 390) await capture(page, 'catalogue-detail-mobile.png');
   }
+});
+
+test('published Catalogue media keeps display-sized resolution in contained 4:3 framing', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockCatalogue(page);
+  await mockPublishedCatalogueImages(page);
+  await page.goto(`${englishOrigin}/catalogue`);
+
+  const browseImage = page.getByAltText('Тантал Москвич-426');
+  await expect(browseImage).toBeVisible();
+  await expect(browseImage).toHaveAttribute('width', '960');
+  await expect(browseImage).toHaveAttribute('height', '640');
+  await expect
+    .poll(() => browseImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBe(960);
+  expect(await browseImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('contain');
+  expect(
+    await browseImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
+  ).toBe('4 / 3');
+
+  await page.getByRole('link', { name: /Москвич-426/ }).click();
+  const detailImage = page.getByAltText('Тантал Москвич-426');
+  await expect(detailImage).toHaveAttribute('width', '1536');
+  await expect(detailImage).toHaveAttribute('height', '1024');
+  await expect
+    .poll(() => detailImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBe(1536);
+  expect(await detailImage.evaluate((image) => getComputedStyle(image).objectFit)).toBe('contain');
+  expect(
+    await detailImage.evaluate((image) => getComputedStyle(image.parentElement!).aspectRatio),
+  ).toBe('4 / 3');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => localStorage.setItem('oma-verstas.theme', 'dark'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(detailImage).toBeVisible();
+  await expectNoOverflow(page);
 });
 
 test('Russian Catalogue route is translated and functional', async ({ page }) => {

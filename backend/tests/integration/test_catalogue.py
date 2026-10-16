@@ -11,6 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 
+from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -230,6 +231,31 @@ async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_
     assert (
         await client.get("/api/v1/catalogue/items", params={"scale_id": str(ids["scale"])})
     ).json()["total"] == 3
+
+
+@pytest.mark.integration
+async def test_catalogue_browse_and_detail_request_display_sized_derivatives(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    await _register_verify_login(client, database, settings, email="catalogue-images@example.com")
+    requested_kinds: list[str] = []
+
+    async def capture_projection(
+        *_args: object,
+        derivative_kind: str,
+        **_kwargs: object,
+    ) -> dict[UUID, object]:
+        requested_kinds.append(derivative_kind)
+        return {}
+
+    monkeypatch.setattr(catalogue_api, "primary_image_projections", capture_projection)
+
+    assert (await client.get("/api/v1/catalogue/items", params={"page_size": 1})).status_code == 200
+    assert (await client.get(f"/api/v1/catalogue/items/{ids['issue']}")).status_code == 200
+    assert requested_kinds == ["gallery", "detail"]
 
 
 @pytest.mark.integration

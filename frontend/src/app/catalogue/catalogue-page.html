@@ -131,7 +131,14 @@
           <a class="catalogue-card" [routerLink]="['/catalogue/items', item.id]">
             <span class="card-image">
               @if (item.primary_image; as image) {
-                <img [src]="image.url" [alt]="image.alt_text" loading="lazy" />
+                <img
+                  [src]="image.url"
+                  [alt]="image.alt_text"
+                  [attr.width]="image.width"
+                  [attr.height]="image.height"
+                  loading="lazy"
+                  decoding="async"
+                />
                 @if (image.content_kind === 'prototype_illustration') {
                   <span class="image-kind" i18n="@@catalogueIllustrationShort"
                     >Catalogue illustration</span

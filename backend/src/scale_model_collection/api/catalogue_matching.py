@@ -99,6 +99,7 @@ async def get_catalogue_suggestions(
         storage,
         cast(Settings, request.app.state.settings),
         [(match.catalogue_item, match.manufacturer) for match in matches],
+        derivative_kind="thumbnail",
     )
     return CatalogueMatchResponse(
         state="unlinked",

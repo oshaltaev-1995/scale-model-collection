@@ -217,7 +217,11 @@ async def _catalogue_projections(
     ).all()
     settings = cast(Settings, request.app.state.settings)
     images = await primary_image_projections(
-        session, storage, settings, [(row[0], row[1]) for row in rows]
+        session,
+        storage,
+        settings,
+        [(row[0], row[1]) for row in rows],
+        derivative_kind="thumbnail",
     )
     return {
         catalogue.id: PublicCatalogueIdentity(

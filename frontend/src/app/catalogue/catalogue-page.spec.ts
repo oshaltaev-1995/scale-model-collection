@@ -3,7 +3,11 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { BehaviorSubject, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CatalogueItemPage, CatalogueService } from '../core/catalogue.service';
+import {
+  CatalogueItemPage,
+  CataloguePrimaryImage,
+  CatalogueService,
+} from '../core/catalogue.service';
 import { CataloguePage } from './catalogue-page';
 
 const item = {
@@ -30,6 +34,21 @@ const item = {
   merged_into_id: null,
   merged_at: null,
   primary_image: null,
+};
+
+const galleryImage: CataloguePrimaryImage = {
+  media_id: 'media-gallery',
+  url: '/catalogue-gallery.webp',
+  url_expires_at: '2026-10-16T04:00:00Z',
+  media_type: 'image/webp',
+  width: 960,
+  height: 640,
+  view_type: 'front',
+  content_kind: 'prototype_illustration',
+  prototype_granularity: 'exact_modification',
+  alt_text: 'Тантал Москвич-426',
+  attribution_required: false,
+  public_attribution: null,
 };
 
 describe('CataloguePage', () => {
@@ -83,6 +102,28 @@ describe('CataloguePage', () => {
     expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
     expect(root.textContent).toContain('Catalogue image under review');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
+  });
+
+  it('renders a gallery-sized card image without distorting its intrinsic ratio', () => {
+    listItems.mockReturnValueOnce(
+      of({
+        items: [{ ...item, primary_image: galleryImage }],
+        page: 1,
+        page_size: 24,
+        total: 1,
+      } as CatalogueItemPage),
+    );
+    queryParams.next(convertToParamMap({ q: 'published' }));
+    fixture.detectChanges();
+
+    const image = (fixture.nativeElement as HTMLElement).querySelector(
+      '.card-image img',
+    ) as HTMLImageElement;
+    expect(image.getAttribute('src')).toBe('/catalogue-gallery.webp');
+    expect(image.getAttribute('width')).toBe('960');
+    expect(image.getAttribute('height')).toBe('640');
+    expect(image.getAttribute('loading')).toBe('lazy');
+    expect(image.getAttribute('decoding')).toBe('async');
   });
 
   it('suppresses a superseded response after a query change', () => {

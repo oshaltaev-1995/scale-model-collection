@@ -250,8 +250,10 @@ metadata-free derivatives, computes SHA-256, and leaves the result pending revie
 The narrow Catalogue reviewer API approves/rejects, hides/restores, and selects the primary using
 row locks, a review fingerprint, audit events, and database constraints.
 
-Normal Catalogue Item and P3.3 suggestion reads batch-load only approved primary thumbnails and
-issue short-lived read grants; the bounded gallery endpoint loads approved gallery derivatives.
+Normal compact downstream projections and P3.3 suggestions batch-load approved primary thumbnails.
+Catalogue Browse instead loads the 960-pixel gallery derivative for high-DPI cards, while Catalogue
+Detail loads the non-upscaled 1600-pixel detail derivative. All issue short-lived read grants; the
+bounded media-gallery endpoint also loads approved gallery derivatives.
 Originals, logical keys, uploader identity, and internal rights evidence never enter these DTOs.
 P3.5's dependency fingerprint and atomic rewire include the new aggregate. No remote fetcher,
 public gallery application, media CDN, search index, or new job platform is introduced.

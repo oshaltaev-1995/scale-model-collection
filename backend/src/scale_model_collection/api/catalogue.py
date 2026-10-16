@@ -2,7 +2,7 @@
 
 import asyncio
 from datetime import date, datetime
-from typing import Annotated, Any, cast
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
@@ -224,8 +224,14 @@ async def primary_image_projections(
     storage: ObjectStorage,
     settings: Settings,
     item_rows: list[tuple[CatalogueItem, CatalogueManufacturer]],
+    *,
+    derivative_kind: Literal["thumbnail", "gallery", "detail"],
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
-    primary_rows = await approved_primary_rows(session, [item.id for item, _maker in item_rows])
+    primary_rows = await approved_primary_rows(
+        session,
+        [item.id for item, _maker in item_rows],
+        derivative_kind=derivative_kind,
+    )
     ordered = [
         (item, maker, *primary_rows[item.id])
         for item, maker in item_rows
@@ -326,7 +332,11 @@ async def list_catalogue_items(
     ).all()
     settings = cast(Settings, request.app.state.settings)
     primary_images = await primary_image_projections(
-        session, storage, settings, [(row[0], row[1]) for row in rows]
+        session,
+        storage,
+        settings,
+        [(row[0], row[1]) for row in rows],
+        derivative_kind="gallery",
     )
     return CatalogueItemPage(
         items=[_item_response(*row, primary_image=primary_images.get(row[0].id)) for row in rows],
@@ -360,7 +370,13 @@ async def get_catalogue_item(
         ).scalars()
     )
     settings = cast(Settings, request.app.state.settings)
-    primary_images = await primary_image_projections(session, storage, settings, [(row[0], row[1])])
+    primary_images = await primary_image_projections(
+        session,
+        storage,
+        settings,
+        [(row[0], row[1])],
+        derivative_kind="detail",
+    )
     return _item_response(*row, aliases=aliases, primary_image=primary_images.get(row[0].id))
 
 

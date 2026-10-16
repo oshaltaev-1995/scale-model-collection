@@ -142,6 +142,7 @@ async def project_public_exchange_offers(
         storage,
         cast(Settings, request.app.state.settings),
         list(catalogue_rows.values()),
+        derivative_kind="thumbnail",
     )
     return [
         PublicExchangeOfferSummary(

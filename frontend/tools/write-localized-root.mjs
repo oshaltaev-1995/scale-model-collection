@@ -20,3 +20,7 @@ for (const locale of ['en', 'ru']) {
 
 await mkdir(dirname(output), { recursive: true });
 await copyFile(resolve(toolsDirectory, 'locale-root.html'), output);
+await copyFile(
+  resolve(toolsDirectory, 'locale-root.js'),
+  resolve(localizedOutput, 'locale-root.js'),
+);

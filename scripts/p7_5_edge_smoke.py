@@ -107,8 +107,36 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "HTTP www redirects directly to apex",
     )
 
+    status, headers, body = request("/", env=env, cert=cert)
+    check(status == 200, "HTTPS serves the locale root")
+    check(b"<title>OMA VERSTAS</title>" in body, "locale root uses the product title")
+    check(
+        b'<script src="/locale-root.js" defer></script>' in body,
+        "locale root loads its bootstrap from same-origin JavaScript",
+    )
+    check(b"<script>" not in body, "locale root contains no inline script")
+    root_csp = headers.get("content-security-policy", "")
+    check("script-src 'self'" in root_csp, "locale root retains the production script CSP")
+    script_csp = next(
+        (
+            directive.strip()
+            for directive in root_csp.split(";")
+            if directive.strip().startswith("script-src ")
+        ),
+        "",
+    )
+    check("'unsafe-inline'" not in script_csp, "locale root CSP does not allow inline scripts")
+    status, headers, body = request("/locale-root.js", env=env, cert=cert)
+    check(status == 200, "same-origin locale bootstrap is served")
+    check(
+        headers.get("content-type", "").startswith(("application/javascript", "text/javascript")),
+        "locale bootstrap has a JavaScript content type",
+    )
+    check(b"/api/v1/auth/me" in body, "locale bootstrap preserves account preference lookup")
+
     status, headers, body = request("/en/", env=env, cert=cert)
     check(status == 200 and b"<html" in body.lower(), "HTTPS serves Angular EN")
+    check(b"<title>OMA VERSTAS</title>" in body, "English shell uses the product title")
     check(
         headers.get("strict-transport-security") == "max-age=86400",
         "HTTPS HSTS is conservative",
@@ -146,6 +174,9 @@ def smoke(env: dict[str, str], cert: Path) -> None:
         "immutable" not in headers.get("cache-control", ""),
         "Angular shell is not immutable",
     )
+    status, _, body = request("/ru/", env=env, cert=cert)
+    check(status == 200 and b"<html" in body.lower(), "HTTPS serves Angular RU")
+    check(b"<title>OMA VERSTAS</title>" in body, "Russian shell uses the product title")
     obsolete_tls = subprocess.run(  # noqa: S603 - fixed curl command
         [  # noqa: S607 - curl is a required local verification prerequisite
             "curl",

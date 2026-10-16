@@ -27,6 +27,22 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
   page,
 }) => {
   const gateway = new URL(englishOrigin).origin;
+  const scriptErrors: string[] = [];
+  let rootCsp = '';
+  page.on('console', (message) => {
+    if (
+      message.type() === 'error' &&
+      /content security policy|refused to execute/iu.test(message.text())
+    ) {
+      scriptErrors.push(message.text());
+    }
+  });
+  page.on('pageerror', (error) => scriptErrors.push(error.message));
+  page.on('response', (response) => {
+    if (response.url() === `${gateway}/`) {
+      rootCsp = response.headers()['content-security-policy'] ?? '';
+    }
+  });
   await page.context().addCookies([{ name: 'smc-locale', value: 'en', url: gateway }]);
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill({
@@ -73,6 +89,9 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/home`);
+  await expect(page).toHaveTitle('OMA VERSTAS');
+  expect(rootCsp).toContain("script-src 'self'");
+  expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");
 
   await page.unroute('**/api/v1/auth/me');
   await page.context().clearCookies();
@@ -87,7 +106,45 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
 
   await page.goto(gateway);
   await expect(page).toHaveURL(`${russianOrigin}/login`);
+  await expect(page).toHaveTitle('OMA VERSTAS');
+  expect(scriptErrors).toEqual([]);
 });
+
+test('English and Russian entrypoints load under the production CSP without browser errors', async ({
+  page,
+}) => {
+  const scriptErrors: string[] = [];
+  page.on('console', (message) => {
+    if (
+      message.type() === 'error' &&
+      /content security policy|refused to execute/iu.test(message.text())
+    ) {
+      scriptErrors.push(message.text());
+    }
+  });
+  page.on('pageerror', (error) => scriptErrors.push(error.message));
+  await page.unroute('**/api/v1/auth/me');
+  await mockAnonymousSession(page, new URL(englishOrigin).origin);
+
+  for (const origin of [englishOrigin, russianOrigin]) {
+    const response = await page.goto(`${origin}/login`);
+    const csp = response?.headers()['content-security-policy'] ?? '';
+    expect(csp).toContain("script-src 'self'");
+    expect(cspDirective(csp, 'script-src')).not.toContain("'unsafe-inline'");
+    await expect(page).toHaveTitle('OMA VERSTAS');
+  }
+
+  expect(scriptErrors).toEqual([]);
+});
+
+function cspDirective(policy: string, name: string): string {
+  return (
+    policy
+      .split(';')
+      .map((directive) => directive.trim())
+      .find((directive) => directive.startsWith(`${name} `)) ?? ''
+  );
+}
 
 async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   const rootDimensions = await page.evaluate(() => ({

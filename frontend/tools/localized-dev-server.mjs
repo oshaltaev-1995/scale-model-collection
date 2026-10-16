@@ -13,6 +13,17 @@ const port = Number(process.env['SMC_LOCALIZED_PORT'] ?? '4200');
 const watch = process.env['SMC_LOCALIZED_WATCH'] !== 'false';
 const backend = new URL(process.env['SMC_BACKEND_PROXY_TARGET'] ?? 'http://localhost:8000');
 const rootDocument = resolve(toolsDirectory, 'locale-root.html');
+const rootScript = resolve(toolsDirectory, 'locale-root.js');
+const securityHeaders = await readFile(
+  resolve(projectDirectory, '..', 'infra', 'proxy', 'security-headers.conf'),
+  'utf8',
+);
+const contentSecurityPolicy = securityHeaders.match(
+  /add_header Content-Security-Policy "([^"]+)" always;/u,
+)?.[1];
+if (!contentSecurityPolicy) {
+  throw new Error('Production Content-Security-Policy header is missing or malformed.');
+}
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -54,6 +65,7 @@ function serveFile(res, path) {
   res.writeHead(200, {
     'cache-control': 'no-store',
     'content-type': mimeTypes[extname(path)] ?? 'application/octet-stream',
+    ...(extname(path) === '.html' ? { 'content-security-policy': contentSecurityPolicy } : {}),
   });
   createReadStream(path).pipe(res);
 }
@@ -67,9 +79,14 @@ const server = createServer(async (req, res) => {
   if (url.pathname === '/') {
     res.writeHead(200, {
       'cache-control': 'no-store',
+      'content-security-policy': contentSecurityPolicy,
       'content-type': 'text/html; charset=utf-8',
     });
     res.end(await readFile(rootDocument));
+    return;
+  }
+  if (url.pathname === '/locale-root.js') {
+    serveFile(res, rootScript);
     return;
   }
   if (url.pathname === '/en' || url.pathname === '/ru') {

@@ -123,6 +123,7 @@ test('English and Russian entrypoints load under the production CSP without brow
     }
   });
   page.on('pageerror', (error) => scriptErrors.push(error.message));
+  await page.setExtraHTTPHeaders({ 'x-smc-production-csp': '1' });
   await page.unroute('**/api/v1/auth/me');
   await mockAnonymousSession(page, new URL(englishOrigin).origin);
 

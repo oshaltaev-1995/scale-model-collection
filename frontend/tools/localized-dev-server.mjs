@@ -61,11 +61,13 @@ async function existingFile(path) {
   }
 }
 
-function serveFile(res, path) {
+function serveFile(res, path, { productionCsp = false } = {}) {
   res.writeHead(200, {
     'cache-control': 'no-store',
     'content-type': mimeTypes[extname(path)] ?? 'application/octet-stream',
-    ...(extname(path) === '.html' ? { 'content-security-policy': contentSecurityPolicy } : {}),
+    ...(productionCsp && extname(path) === '.html'
+      ? { 'content-security-policy': contentSecurityPolicy }
+      : {}),
   });
   createReadStream(path).pipe(res);
 }
@@ -112,7 +114,7 @@ const server = createServer(async (req, res) => {
     res.end('Localized frontend is building');
     return;
   }
-  serveFile(res, candidate);
+  serveFile(res, candidate, { productionCsp: req.headers['x-smc-production-csp'] === '1' });
 });
 
 const angular = watch

@@ -2532,6 +2532,42 @@
           <context context-type="linenumber">22,23</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueHistoricalGroupFilter" datatype="html">
+        <source>Historical group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueAllHistoricalGroups" datatype="html">
+        <source>All Catalogue records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSaratovHistoricalLineageOption" datatype="html">
+        <source> Saratov historical model lineage (52 records) </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueHistoricalGroupEyebrow" datatype="html">
+        <source>Historical group</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSaratovHistoricalLineageTitle" datatype="html">
+        <source> Saratov historical model lineage </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSaratovHistoricalLineageBody" datatype="html">
+        <source> A single historical view of the numbered and unnumbered production periods. Original scale-model makers, articles and provenance remain unchanged. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="catalogueManufacturerFilter" datatype="html">
         <source>Scale-model maker / publisher</source>
         <context-group purpose="location">

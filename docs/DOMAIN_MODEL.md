@@ -333,6 +333,12 @@ source fact. It is not a canonical Item price and is never inferred from article
 The required `CatalogueItem.manufacturer_id` remains a primary/reference display manufacturer, not
 an exhaustive immutable history. Series remains manufacturer-scoped and is not a Saratov umbrella.
 
+A `CataloguePresentationGroup` is a source-controlled read projection, not a persisted domain
+entity. Its exact ordered Item membership may present a reviewed historical lineage across real
+manufacturers and production periods without changing Catalogue identity, Series ownership,
+article evidence, production assignments, or provenance. Membership never propagates by shared
+prototype or media target.
+
 All evidence rows retain SourceRecord/fact provenance. Composite foreign keys ensure referenced
 Variants and ArticleAssignments belong to the same Item. `CollectionItem.catalogue_item_id` remains
 nullable and independent of the entire evidence graph.

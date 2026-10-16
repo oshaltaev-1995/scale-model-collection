@@ -10,6 +10,7 @@ import {
   CatalogueScale,
   CatalogueSeries,
   CatalogueService,
+  SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
@@ -40,13 +41,16 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly paginationFailure = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
+  protected readonly activePresentationGroup = signal('');
   protected readonly pageSize = 24;
+  protected readonly saratovHistoricalLineageGroup = SARATOV_HISTORICAL_LINEAGE_GROUP;
 
   protected search = '';
   protected manufacturerId = '';
   protected brandId = '';
   protected seriesId = '';
   protected scaleId = '';
+  protected presentationGroup = '';
 
   ngOnInit(): void {
     this.loadReferenceData();
@@ -56,6 +60,11 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
+      this.presentationGroup =
+        params.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP
+          ? SARATOV_HISTORICAL_LINEAGE_GROUP
+          : '';
+      this.activePresentationGroup.set(this.presentationGroup);
       this.page.set(this.validPage(params.get('page')));
       this.loadSeries(this.manufacturerId || undefined);
       this.loadItems();
@@ -77,6 +86,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         brand: this.brandId || null,
         series: this.seriesId || null,
         scale: this.scaleId || null,
+        group: this.presentationGroup || null,
         page: null,
       },
     });
@@ -88,6 +98,8 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.brandId = '';
     this.seriesId = '';
     this.scaleId = '';
+    this.presentationGroup = '';
+    this.activePresentationGroup.set('');
     void this.router.navigate(['/catalogue']);
   }
 
@@ -130,7 +142,12 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected hasFilters(): boolean {
     return Boolean(
-      this.search.trim() || this.manufacturerId || this.brandId || this.seriesId || this.scaleId,
+      this.search.trim() ||
+      this.manufacturerId ||
+      this.brandId ||
+      this.seriesId ||
+      this.scaleId ||
+      this.presentationGroup,
     );
   }
 
@@ -174,6 +191,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         brandId: this.brandId,
         seriesId: this.seriesId,
         scaleId: this.scaleId,
+        presentationGroup: this.presentationGroup,
         page: this.page(),
         pageSize: this.pageSize,
       })

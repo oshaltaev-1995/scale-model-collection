@@ -86,9 +86,12 @@ export interface CatalogueItemQuery {
   brandId?: string;
   seriesId?: string;
   scaleId?: string;
+  presentationGroup?: string;
   page?: number;
   pageSize?: number;
 }
+
+export const SARATOV_HISTORICAL_LINEAGE_GROUP = 'saratov-historical-lineage-v1';
 
 export type CatalogueEvidenceStatus =
   'verified' | 'strong' | 'supported' | 'uncertain' | 'conflicting' | 'unsupported';
@@ -152,6 +155,7 @@ export class CatalogueService {
       ['brand_id', query.brandId],
       ['series_id', query.seriesId],
       ['scale_id', query.scaleId],
+      ['presentation_group', query.presentationGroup],
     ] as const) {
       if (value) params = params.set(key, value);
     }

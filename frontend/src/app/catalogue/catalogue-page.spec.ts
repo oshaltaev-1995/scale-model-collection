@@ -224,4 +224,17 @@ describe('CataloguePage', () => {
       }),
     );
   });
+
+  it('offers the exact Saratov historical view without relabelling its makers as one series', () => {
+    queryParams.next(convertToParamMap({ group: 'saratov-historical-lineage-v1' }));
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Saratov historical model lineage');
+    expect(root.textContent).toContain('Original scale-model makers, articles and provenance');
+    expect(root.textContent).toContain('Тантал');
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ presentationGroup: 'saratov-historical-lineage-v1' }),
+    );
+  });
 });

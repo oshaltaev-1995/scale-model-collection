@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -15,6 +15,7 @@ from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
+from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
 from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
@@ -301,10 +302,25 @@ async def list_catalogue_items(
     brand_id: UUID | None = None,
     series_id: UUID | None = None,
     scale_id: UUID | None = None,
+    presentation_group: Annotated[str | None, Query(max_length=80)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
+    historical_order: ColumnElement[int] | None = None
+    if presentation_group:
+        group = CATALOGUE_PRESENTATION_GROUPS.get(presentation_group)
+        if group is None:
+            raise auth_error(
+                "CATALOGUE_PRESENTATION_GROUP_INVALID",
+                status.HTTP_422_UNPROCESSABLE_ENTITY,
+            )
+        predicates.append(CatalogueItem.id.in_(group.item_ids))
+        historical_order = case(
+            group.ordinal_by_item_id,
+            value=CatalogueItem.id,
+            else_=len(group.item_ids) + 1,
+        )
     if manufacturer_id:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
     if brand_id:
@@ -344,10 +360,15 @@ async def list_catalogue_items(
         or 0
     )
     statement, _brand, _series, _scale = _item_statement()
+    order_by = (
+        (historical_order, CatalogueItem.id)
+        if historical_order is not None
+        else (CatalogueItem.normalized_name, CatalogueItem.id)
+    )
     rows = (
         await session.execute(
             statement.where(*predicates)
-            .order_by(CatalogueItem.normalized_name, CatalogueItem.id)
+            .order_by(*order_by)
             .offset((page - 1) * page_size)
             .limit(page_size)
         )

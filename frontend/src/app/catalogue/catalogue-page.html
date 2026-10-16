@@ -24,6 +24,22 @@
       />
     </div>
     <div class="filter-grid">
+      <label class="presentation-group-filter" for="catalogue-presentation-group">
+        <span i18n="@@catalogueHistoricalGroupFilter">Historical group</span>
+        <select
+          id="catalogue-presentation-group"
+          name="cataloguePresentationGroup"
+          [(ngModel)]="presentationGroup"
+        >
+          <option value="" i18n="@@catalogueAllHistoricalGroups">All Catalogue records</option>
+          <option
+            [value]="saratovHistoricalLineageGroup"
+            i18n="@@catalogueSaratovHistoricalLineageOption"
+          >
+            Saratov historical model lineage (52 records)
+          </option>
+        </select>
+      </label>
       <label for="catalogue-manufacturer">
         <span i18n="@@catalogueManufacturerFilter">Scale-model maker / publisher</span>
         <select
@@ -96,6 +112,21 @@
       <p class="inline-error" role="alert">{{ filtersError() }}</p>
     }
   </form>
+
+  @if (activePresentationGroup() === saratovHistoricalLineageGroup) {
+    <aside class="presentation-group-note ui-surface" aria-labelledby="saratov-lineage-title">
+      <div>
+        <p class="ui-eyebrow" i18n="@@catalogueHistoricalGroupEyebrow">Historical group</p>
+        <h2 id="saratov-lineage-title" i18n="@@catalogueSaratovHistoricalLineageTitle">
+          Saratov historical model lineage
+        </h2>
+      </div>
+      <p i18n="@@catalogueSaratovHistoricalLineageBody">
+        A single historical view of the numbered and unnumbered production periods. Original
+        scale-model makers, articles and provenance remain unchanged.
+      </p>
+    </aside>
+  }
 
   <div class="catalogue-results-heading">
     <p aria-live="polite">{{ resultSummary() }}</p>

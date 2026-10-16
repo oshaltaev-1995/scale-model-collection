@@ -31,6 +31,7 @@ describe('CatalogueService', () => {
         brandId: 'brand-a',
         seriesId: '',
         scaleId: 'scale-43',
+        presentationGroup: 'saratov-historical-lineage-v1',
         page: 3,
         pageSize: 24,
       })
@@ -42,6 +43,7 @@ describe('CatalogueService', () => {
     expect(request.request.params.get('brand_id')).toBe('brand-a');
     expect(request.request.params.has('series_id')).toBe(false);
     expect(request.request.params.get('scale_id')).toBe('scale-43');
+    expect(request.request.params.get('presentation_group')).toBe('saratov-historical-lineage-v1');
     expect(request.request.params.get('page')).toBe('3');
     expect(request.request.params.get('page_size')).toBe('24');
     request.flush({ items: [], page: 3, page_size: 24, total: 0 });

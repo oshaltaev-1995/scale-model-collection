@@ -607,6 +607,13 @@ documented as independent release-level historical proof. Production activation 
 the bounded append-only reconciliation and all normal backup, security, deployment and rollback
 gates; the illustration factory stays closed.
 
+Catalogue Recovery 3A (2026-10-16) reconciles Catalogue terminology and reviewed exact search
+aliases without changing taxonomy. Catalogue Recovery 3B then adds an exact, manifest-backed
+read-only presentation group for the same 52 Saratov records in historical order. The group is not
+a manufacturer or Series, preserves each record's original identity and provenance, and grants no
+media eligibility or cross-series membership. See `CATALOGUE_RECOVERY_3A.md` and
+`CATALOGUE_RECOVERY_3B.md`.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

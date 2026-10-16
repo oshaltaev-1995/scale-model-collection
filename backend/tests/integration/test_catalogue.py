@@ -13,6 +13,10 @@ from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.catalogue_presentation_groups import (
+    SARATOV_HISTORICAL_LINEAGE,
+    SARATOV_HISTORICAL_LINEAGE_V1,
+)
 from scale_model_collection.catalogue_search_aliases import (
     CatalogueSearchAliasManifest,
     reconcile_catalogue_search_aliases,
@@ -303,6 +307,75 @@ async def test_reviewed_izh_aliases_are_idempotent_and_search_unicode_whitespace
 
     article = await client.get("/api/v1/catalogue/items", params={"q": "С-СО-51Д"})
     assert [row["id"] for row in article.json()["items"]] == [str(item_id)]
+
+
+@pytest.mark.integration
+async def test_saratov_presentation_group_is_exact_ordered_and_composable(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    first_id, second_id = SARATOV_HISTORICAL_LINEAGE.item_ids[:2]
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        tantal = await service.create_manufacturer("ПО «Тантал»")
+        radon = await service.create_manufacturer("Радон")
+        scale = await service.create_scale(43)
+        session.add_all(
+            [
+                CatalogueItem(
+                    id=second_id,
+                    manufacturer_id=radon.id,
+                    scale_id=scale.id,
+                    name="Альфа A2",
+                    normalized_name="альфа a2",
+                    article_number="A2",
+                ),
+                CatalogueItem(
+                    id=first_id,
+                    manufacturer_id=tantal.id,
+                    scale_id=scale.id,
+                    name="Янтарь A1",
+                    normalized_name="янтарь a1",
+                    article_number="A1",
+                ),
+                CatalogueItem(
+                    manufacturer_id=tantal.id,
+                    scale_id=scale.id,
+                    name="Unrelated release",
+                    normalized_name="unrelated release",
+                ),
+            ]
+        )
+
+    await _register_verify_login(client, database, settings, email="lineage-reader@example.com")
+    grouped = await client.get(
+        "/api/v1/catalogue/items",
+        params={"presentation_group": SARATOV_HISTORICAL_LINEAGE_V1},
+    )
+    assert grouped.status_code == 200
+    assert grouped.json()["total"] == 2
+    assert [row["id"] for row in grouped.json()["items"]] == [str(first_id), str(second_id)]
+    assert [row["manufacturer"]["name"] for row in grouped.json()["items"]] == [
+        "ПО «Тантал»",
+        "Радон",
+    ]
+
+    combined = await client.get(
+        "/api/v1/catalogue/items",
+        params={
+            "presentation_group": SARATOV_HISTORICAL_LINEAGE_V1,
+            "manufacturer_id": str(radon.id),
+        },
+    )
+    assert combined.status_code == 200
+    assert [row["id"] for row in combined.json()["items"]] == [str(second_id)]
+
+    invalid = await client.get(
+        "/api/v1/catalogue/items",
+        params={"presentation_group": "invented-umbrella-series"},
+    )
+    assert invalid.status_code == 422
+    assert invalid.json()["detail"]["code"] == "CATALOGUE_PRESENTATION_GROUP_INVALID"
 
 
 @pytest.mark.integration

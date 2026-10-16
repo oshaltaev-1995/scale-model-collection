@@ -28,6 +28,7 @@ COPY reference/catalogue/illustration-poc-v1.json /reference/catalogue/illustrat
 COPY reference/catalogue/illustration-factory-v1.json /reference/catalogue/illustration-factory-v1.json
 COPY reference/catalogue/illustration-mvp-canary-v1.json /reference/catalogue/illustration-mvp-canary-v1.json
 COPY reference/catalogue/illustration-production-evidence-v1.json /reference/catalogue/illustration-production-evidence-v1.json
+COPY reference/catalogue/catalogue-search-aliases-v1.json /reference/catalogue/catalogue-search-aliases-v1.json
 RUN if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then \
         uv sync --locked; \
     else \

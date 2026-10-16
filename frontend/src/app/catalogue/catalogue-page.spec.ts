@@ -76,6 +76,7 @@ describe('CataloguePage', () => {
           provide: CatalogueService,
           useValue: {
             listItems,
+            listBrands: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listManufacturers: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listSeries: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listScales: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
@@ -101,6 +102,8 @@ describe('CataloguePage', () => {
     );
     expect(root.querySelector('a[href="/catalogue/items/catalogue-a"]')).not.toBeNull();
     expect(root.textContent).toContain('Catalogue image under review');
+    expect(root.textContent).toContain('Scale-model maker / publisher');
+    expect(root.textContent).toContain('Prototype marque');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
   });
 
@@ -204,15 +207,21 @@ describe('CataloguePage', () => {
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
+    const brand = fixture.nativeElement.querySelector('#catalogue-brand') as HTMLSelectElement;
     input.value = '  Volga  ';
     input.dispatchEvent(new Event('input'));
+    brand.innerHTML = '<option value="brand-a">GAZ</option>';
+    brand.value = 'brand-a';
+    brand.dispatchEvent(new Event('change'));
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(
       new Event('submit'),
     );
     expect(navigate).toHaveBeenCalledWith(
       ['/catalogue'],
-      expect.objectContaining({ queryParams: expect.objectContaining({ q: 'Volga' }) }),
+      expect.objectContaining({
+        queryParams: expect.objectContaining({ q: 'Volga', brand: 'brand-a' }),
+      }),
     );
   });
 });

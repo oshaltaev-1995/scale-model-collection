@@ -12,6 +12,7 @@ from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.catalogue_provenance import provenance_projection
@@ -54,6 +55,13 @@ class CatalogueManufacturerResponse(BaseModel):
 class CatalogueBrandResponse(BaseModel):
     id: UUID
     name: str
+
+
+class CatalogueBrandPage(BaseModel):
+    items: list[CatalogueBrandResponse]
+    page: int
+    page_size: int
+    total: int
 
 
 class CatalogueSeriesResponse(BaseModel):
@@ -290,6 +298,7 @@ async def list_catalogue_items(
     storage: Storage,
     q: Annotated[str | None, Query(max_length=200)] = None,
     manufacturer_id: UUID | None = None,
+    brand_id: UUID | None = None,
     series_id: UUID | None = None,
     scale_id: UUID | None = None,
     page: Annotated[int, Query(ge=1)] = 1,
@@ -298,21 +307,34 @@ async def list_catalogue_items(
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     if manufacturer_id:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+    if brand_id:
+        predicates.append(CatalogueItem.brand_id == brand_id)
     if series_id:
         predicates.append(CatalogueItem.series_id == series_id)
     if scale_id:
         predicates.append(CatalogueItem.scale_id == scale_id)
     if q and (term := q.strip()):
-        pattern = _escaped_contains(term)
+        try:
+            display_term, normalized_term = normalize_catalogue_name(term, maximum_length=200)
+        except ValueError as exc:
+            raise auth_error(
+                "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+            ) from exc
+        display_pattern = _escaped_contains(display_term)
+        normalized_pattern = _escaped_contains(normalized_term)
         predicates.append(
             or_(
-                CatalogueItem.name.ilike(pattern, escape="\\"),
-                CatalogueItem.article_number.ilike(pattern, escape="\\"),
-                CatalogueItem.prototype_model.ilike(pattern, escape="\\"),
+                CatalogueItem.name.ilike(display_pattern, escape="\\"),
+                CatalogueItem.normalized_name.ilike(normalized_pattern, escape="\\"),
+                CatalogueItem.article_number.ilike(display_pattern, escape="\\"),
+                CatalogueItem.prototype_model.ilike(display_pattern, escape="\\"),
                 select(CatalogueAlias.id)
                 .where(
                     CatalogueAlias.catalogue_item_id == CatalogueItem.id,
-                    CatalogueAlias.value.ilike(pattern, escape="\\"),
+                    or_(
+                        CatalogueAlias.value.ilike(display_pattern, escape="\\"),
+                        CatalogueAlias.normalized_value.ilike(normalized_pattern, escape="\\"),
+                    ),
                 )
                 .exists(),
             )
@@ -396,6 +418,32 @@ async def get_catalogue_item_provenance(
     projection = await provenance_projection(session, catalogue_item=item)
     projection["requested_catalogue_item_id"] = catalogue_item_id
     return CatalogueItemProvenanceResponse.model_validate(projection)
+
+
+@router.get("/brands", response_model=CatalogueBrandPage)
+async def list_catalogue_brands(
+    _auth: CurrentAuth,
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 100,
+) -> CatalogueBrandPage:
+    total = int((await session.scalar(select(func.count()).select_from(CatalogueBrand))) or 0)
+    rows = list(
+        (
+            await session.execute(
+                select(CatalogueBrand)
+                .order_by(CatalogueBrand.normalized_name, CatalogueBrand.id)
+                .offset((page - 1) * page_size)
+                .limit(page_size)
+            )
+        ).scalars()
+    )
+    return CatalogueBrandPage(
+        items=[CatalogueBrandResponse.model_validate(row, from_attributes=True) for row in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
 
 
 @router.get("/manufacturers", response_model=CatalogueManufacturerPage)

@@ -120,8 +120,8 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected factLabel(key: string): string {
     const labels: Record<string, string> = {
-      manufacturer: $localize`:@@catalogueFactManufacturer:Manufacturer`,
-      brand: $localize`:@@catalogueFactBrand:Brand`,
+      manufacturer: $localize`:@@catalogueFactManufacturer:Scale-model maker / publisher`,
+      brand: $localize`:@@catalogueFactBrand:Prototype marque`,
       series: $localize`:@@catalogueFactSeries:Series`,
       scale: $localize`:@@catalogueFactScale:Scale`,
       name: $localize`:@@catalogueFactName:Name`,

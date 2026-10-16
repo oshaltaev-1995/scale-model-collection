@@ -140,7 +140,7 @@ describe('CatalogueDetailPage', () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it('renders the reference identity, facts, correction CTA, and progressive provenance', async () => {
-    await configure();
+    await configure({ ...record, brand: { id: 'brand-a', name: 'Москвич' } });
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -148,6 +148,8 @@ describe('CatalogueDetailPage', () => {
     expect(root.querySelector('h1')?.textContent).toContain('Москвич-426');
     expect(root.textContent).toContain('not a sale listing');
     expect(root.textContent).toContain('1:43');
+    expect(root.textContent).toContain('Scale-model maker / publisher');
+    expect(root.textContent).toContain('Prototype marque');
     expect(root.textContent).toContain('Catalogue image under review');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
     expect(root.textContent).toContain('Supported');

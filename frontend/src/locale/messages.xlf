@@ -1995,7 +1995,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueFactManufacturer" datatype="html">
-        <source>Manufacturer</source>
+        <source>Scale-model maker / publisher</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">58,59</context>
@@ -2010,7 +2010,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueFactBrand" datatype="html">
-        <source>Brand</source>
+        <source>Prototype marque</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
           <context context-type="linenumber">63,64</context>
@@ -2526,24 +2526,38 @@
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSearchPlaceholder" datatype="html">
-        <source>Model, article or issue number</source>
+        <source>Model, alias, article or issue number</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">22,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueManufacturerFilter" datatype="html">
-        <source>Manufacturer</source>
+        <source>Scale-model maker / publisher</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueAllManufacturers" datatype="html">
-        <source>All manufacturers</source>
+        <source>All scale-model makers / publishers</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
           <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueBrandFilter" datatype="html">
+        <source>Prototype marque</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueAllBrands" datatype="html">
+        <source>All prototype marques</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">53,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="catalogueSeriesFilter" datatype="html">

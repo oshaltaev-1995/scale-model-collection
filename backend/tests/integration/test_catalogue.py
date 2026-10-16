@@ -13,6 +13,10 @@ from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_domain import CatalogueMutationService
+from scale_model_collection.catalogue_search_aliases import (
+    CatalogueSearchAliasManifest,
+    reconcile_catalogue_search_aliases,
+)
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
@@ -223,14 +227,82 @@ async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_
     }
     assert forbidden_keys.isdisjoint(payload)
     assert (await client.get("/api/v1/catalogue/manufacturers")).json()["total"] == 2
+    assert (await client.get("/api/v1/catalogue/brands")).json()["total"] == 1
     assert (await client.get("/api/v1/catalogue/series")).json()["total"] == 2
     assert (await client.get("/api/v1/catalogue/scales")).json()["total"] == 1
     assert (
         await client.get("/api/v1/catalogue/items", params={"series_id": str(ids["series"])})
     ).json()["total"] == 1
     assert (
+        await client.get("/api/v1/catalogue/items", params={"brand_id": str(ids["brand"])})
+    ).json()["total"] == 1
+    assert (
+        await client.get(
+            "/api/v1/catalogue/items",
+            params={
+                "manufacturer_id": str(ids["deagostini"]),
+                "brand_id": str(ids["brand"]),
+                "series_id": str(ids["series"]),
+            },
+        )
+    ).json()["total"] == 1
+    assert (
         await client.get("/api/v1/catalogue/items", params={"scale_id": str(ids["scale"])})
     ).json()["total"] == 3
+
+
+@pytest.mark.integration
+async def test_reviewed_izh_aliases_are_idempotent_and_search_unicode_whitespace(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("ПО «Тантал»")
+        brand = await service.create_brand("ИЖ")
+        item = await service.create_item(
+            manufacturer_id=maker.id,
+            brand_id=brand.id,
+            name="ИЖ-1500 Комби (ИЖ-2125)",
+            article_number="С-СО-51Д",
+        )
+        item_id = item.id
+
+    manifest = CatalogueSearchAliasManifest.model_validate(
+        {
+            "schema_version": "catalogue-search-aliases-v1",
+            "entries": [
+                {
+                    "catalogue_item_id": str(item_id),
+                    "expected_name": "ИЖ-1500 Комби (ИЖ-2125)",
+                    "aliases": ["ИЖ Комби", "ИЖ-2125", "ИЖ 2125", "ИЖ-1500 Комби"],
+                    "evidence": ["reference/catalogue/illustration-poc-v1.json#izh-2125-kombi"],
+                }
+            ],
+        }
+    )
+    async with database.sessions() as session, session.begin():
+        plan = await reconcile_catalogue_search_aliases(session, manifest, apply=False)
+    assert plan.pending_alias_count == 4
+    assert plan.inserted_alias_count == 0
+
+    async with database.sessions() as session, session.begin():
+        applied = await reconcile_catalogue_search_aliases(session, manifest, apply=True)
+    assert applied.inserted_alias_count == 4
+
+    async with database.sessions() as session, session.begin():
+        repeated = await reconcile_catalogue_search_aliases(session, manifest, apply=True)
+    assert repeated.existing_alias_count == 4
+    assert repeated.inserted_alias_count == 0
+
+    await _register_verify_login(client, database, settings, email="izh-search@example.com")
+    for query in ("ИЖ Комби", "ИЖ-2125", "ИЖ 2125", "ИЖ-1500 Комби", "  ИЖ\u00a02125  "):
+        response = await client.get("/api/v1/catalogue/items", params={"q": query})
+        assert response.status_code == 200
+        assert [row["id"] for row in response.json()["items"]] == [str(item_id)]
+
+    article = await client.get("/api/v1/catalogue/items", params={"q": "С-СО-51Д"})
+    assert [row["id"] for row in article.json()["items"]] == [str(item_id)]
 
 
 @pytest.mark.integration

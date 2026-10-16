@@ -11,6 +11,11 @@ export interface CatalogueManufacturer {
   updated_at: string;
 }
 
+export interface CatalogueBrand {
+  id: string;
+  name: string;
+}
+
 export interface CatalogueSeries {
   id: string;
   manufacturer_id: string;
@@ -70,6 +75,7 @@ export interface CataloguePage<T> {
 }
 
 export type CatalogueItemPage = CataloguePage<CatalogueItemReference>;
+export type CatalogueBrandPage = CataloguePage<CatalogueBrand>;
 export type CatalogueManufacturerPage = CataloguePage<CatalogueManufacturer>;
 export type CatalogueSeriesPage = CataloguePage<CatalogueSeries>;
 export type CatalogueScalePage = CataloguePage<CatalogueScale>;
@@ -77,6 +83,7 @@ export type CatalogueScalePage = CataloguePage<CatalogueScale>;
 export interface CatalogueItemQuery {
   q?: string;
   manufacturerId?: string;
+  brandId?: string;
   seriesId?: string;
   scaleId?: string;
   page?: number;
@@ -142,6 +149,7 @@ export class CatalogueService {
     for (const [key, value] of [
       ['q', query.q?.trim()],
       ['manufacturer_id', query.manufacturerId],
+      ['brand_id', query.brandId],
       ['series_id', query.seriesId],
       ['scale_id', query.scaleId],
     ] as const) {
@@ -158,6 +166,12 @@ export class CatalogueService {
     return this.http.get<CatalogueItemProvenance>(
       `${this.apiBase}/catalogue/items/${id}/provenance`,
     );
+  }
+
+  listBrands(): Observable<CatalogueBrandPage> {
+    return this.http.get<CatalogueBrandPage>(`${this.apiBase}/catalogue/brands`, {
+      params: new HttpParams().set('page_size', 100),
+    });
   }
 
   listManufacturers(): Observable<CatalogueManufacturerPage> {

@@ -1,0 +1,105 @@
+name: Release backend image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-backend-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build-scan-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact release source
+        uses: actions/checkout@v7
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and publish linux/amd64 backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infra/docker/backend.Dockerfile
+          platforms: linux/amd64
+          pull: true
+          no-cache: true
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-${{ github.sha }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+
+      - name: Resolve and verify immutable registry digest
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag='ghcr.io/oshaltaev-1995/oma-verstas-backend:release-closure-${{ github.sha }}'
+          digest="sha256:$(docker buildx imagetools inspect --raw "$tag" | sha256sum | awk '{print $1}')"
+          docker buildx imagetools inspect "${tag%:*}@$digest" >/dev/null
+          printf 'reference=%s@%s\n' "${tag%:*}" "$digest" >> "$GITHUB_OUTPUT"
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          printf '### Immutable backend image\n\n`%s@%s`\n' "${tag%:*}" "$digest" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Scan the immutable image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ steps.image.outputs.reference }}
+          format: json
+          output: trivy-backend.json
+          exit-code: "0"
+          ignore-unfixed: false
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
+      - name: Enforce zero Critical and zero High findings
+        shell: python
+        env:
+          BACKEND_DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("trivy-backend.json").read_text(encoding="utf-8"))
+          findings = [
+              vulnerability
+              for result in report.get("Results") or []
+              for vulnerability in result.get("Vulnerabilities") or []
+              if vulnerability.get("Severity") in {"CRITICAL", "HIGH"}
+          ]
+          print(
+              json.dumps(
+                  {
+                      "critical_high": len(findings),
+                      "digest": os.environ["BACKEND_DIGEST"],
+                      "status": "pass" if not findings else "fail",
+                  },
+                  sort_keys=True,
+              )
+          )
+          if findings:
+              raise SystemExit("immutable backend image has Critical/High findings")
+
+      - name: Retain sanitized scan evidence
+        uses: actions/upload-artifact@v6
+        with:
+          name: backend-image-security-${{ github.sha }}
+          path: trivy-backend.json
+          if-no-files-found: error
+          retention-days: 30

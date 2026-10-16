@@ -1,0 +1,19 @@
+{
+  "schema_version": "catalogue-search-aliases-v1",
+  "entries": [
+    {
+      "catalogue_item_id": "57f7aa6e-4f73-4065-b57e-3337055dc447",
+      "expected_name": "ИЖ-1500 Комби (ИЖ-2125)",
+      "aliases": [
+        "ИЖ Комби",
+        "ИЖ-2125",
+        "ИЖ 2125",
+        "ИЖ-1500 Комби"
+      ],
+      "evidence": [
+        "reference/catalogue/saratov-curated-v2.json#saratov:numbered:A12",
+        "reference/catalogue/illustration-poc-v1.json#izh-2125-kombi"
+      ]
+    }
+  ]
+}

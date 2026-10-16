@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, forkJoin, Subscription } from 'rxjs';
 
 import {
+  CatalogueBrand,
   CatalogueItemReference,
   CatalogueManufacturer,
   CatalogueScale,
@@ -28,6 +29,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   private requestGeneration = 0;
 
   protected readonly items = signal<CatalogueItemReference[]>([]);
+  protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
@@ -42,6 +44,7 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected search = '';
   protected manufacturerId = '';
+  protected brandId = '';
   protected seriesId = '';
   protected scaleId = '';
 
@@ -50,6 +53,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       this.search = params.get('q') ?? '';
       this.manufacturerId = params.get('manufacturer') ?? '';
+      this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
       this.page.set(this.validPage(params.get('page')));
@@ -70,6 +74,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       queryParams: {
         q: this.search.trim() || null,
         manufacturer: this.manufacturerId || null,
+        brand: this.brandId || null,
         series: this.seriesId || null,
         scale: this.scaleId || null,
         page: null,
@@ -80,6 +85,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected clearFilters(): void {
     this.search = '';
     this.manufacturerId = '';
+    this.brandId = '';
     this.seriesId = '';
     this.scaleId = '';
     void this.router.navigate(['/catalogue']);
@@ -123,19 +129,23 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected hasFilters(): boolean {
-    return Boolean(this.search.trim() || this.manufacturerId || this.seriesId || this.scaleId);
+    return Boolean(
+      this.search.trim() || this.manufacturerId || this.brandId || this.seriesId || this.scaleId,
+    );
   }
 
   private loadReferenceData(): void {
     this.filtersLoading.set(true);
     this.filtersError.set('');
     forkJoin({
+      brands: this.api.listBrands(),
       manufacturers: this.api.listManufacturers(),
       scales: this.api.listScales(),
     })
       .pipe(finalize(() => this.filtersLoading.set(false)))
       .subscribe({
-        next: ({ manufacturers, scales }) => {
+        next: ({ brands, manufacturers, scales }) => {
+          this.brands.set(brands.items);
           this.manufacturers.set(manufacturers.items);
           this.scales.set(scales.items);
         },
@@ -161,6 +171,7 @@ export class CataloguePage implements OnInit, OnDestroy {
       .listItems({
         q: this.search,
         manufacturerId: this.manufacturerId,
+        brandId: this.brandId,
         seriesId: this.seriesId,
         scaleId: this.scaleId,
         page: this.page(),

@@ -1462,8 +1462,8 @@
       <trans-unit id="catalogueFactSourceCount" datatype="html"><source>supporting source(s)</source><target>подтверждающих источников</target></trans-unit>
       <trans-unit id="catalogueEvidenceOlderValue" datatype="html"><source> (different value)</source><target> (другое значение)</target></trans-unit>
       <trans-unit id="catalogueHistoricalEvidenceAvailable" datatype="html"><source>Specialized historical evidence is available for this Catalogue record.</source><target>Для этой записи каталога доступны специализированные исторические свидетельства.</target></trans-unit>
-      <trans-unit id="catalogueFactManufacturer" datatype="html"><source>Manufacturer</source><target>Производитель</target></trans-unit>
-      <trans-unit id="catalogueFactBrand" datatype="html"><source>Brand</source><target>Марка</target></trans-unit>
+      <trans-unit id="catalogueFactManufacturer" datatype="html"><source>Scale-model maker / publisher</source><target>Изготовитель модели / издатель</target></trans-unit>
+      <trans-unit id="catalogueFactBrand" datatype="html"><source>Prototype marque</source><target>Марка автомобиля</target></trans-unit>
       <trans-unit id="catalogueFactSeries" datatype="html"><source>Series</source><target>Серия</target></trans-unit>
       <trans-unit id="catalogueFactScale" datatype="html"><source>Scale</source><target>Масштаб</target></trans-unit>
       <trans-unit id="catalogueFactName" datatype="html"><source>Name</source><target>Название</target></trans-unit>
@@ -2068,9 +2068,11 @@
       <trans-unit id="catalogueBrowseTitle" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
       <trans-unit id="catalogueBrowseIntro" datatype="html"><source> Explore the shared scale-model reference catalogue. Records describe models and their provenance; this is not a shop or marketplace. </source><target state="final"> Изучайте общий справочный каталог масштабных моделей. Записи описывают модели и происхождение данных; это не магазин и не торговая площадка. </target></trans-unit>
       <trans-unit id="catalogueSearchLabel" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
-      <trans-unit id="catalogueSearchPlaceholder" datatype="html"><source>Model, article or issue number</source><target state="final">Модель, артикул или номер выпуска</target></trans-unit>
-      <trans-unit id="catalogueManufacturerFilter" datatype="html"><source>Manufacturer</source><target state="final">Производитель</target></trans-unit>
-      <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все производители</target></trans-unit>
+      <trans-unit id="catalogueSearchPlaceholder" datatype="html"><source>Model, alias, article or issue number</source><target state="final">Модель, альтернативное название, артикул или номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueManufacturerFilter" datatype="html"><source>Scale-model maker / publisher</source><target state="final">Изготовитель модели / издатель</target></trans-unit>
+      <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All scale-model makers / publishers</source><target state="final">Все изготовители моделей / издатели</target></trans-unit>
+      <trans-unit id="catalogueBrandFilter" datatype="html"><source>Prototype marque</source><target state="final">Марка автомобиля</target></trans-unit>
+      <trans-unit id="catalogueAllBrands" datatype="html"><source>All prototype marques</source><target state="final">Все марки автомобилей</target></trans-unit>
       <trans-unit id="catalogueSeriesFilter" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
       <trans-unit id="catalogueAllSeries" datatype="html"><source>All series</source><target state="final">Все серии</target></trans-unit>
       <trans-unit id="catalogueScaleFilter" datatype="html"><source>Scale</source><target state="final">Масштаб</target></trans-unit>

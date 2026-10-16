@@ -28,6 +28,7 @@ describe('CatalogueService', () => {
       .listItems({
         q: '  Moskvich  ',
         manufacturerId: 'maker-a',
+        brandId: 'brand-a',
         seriesId: '',
         scaleId: 'scale-43',
         page: 3,
@@ -38,6 +39,7 @@ describe('CatalogueService', () => {
     const request = http.expectOne((candidate) => candidate.url === '/api/v1/catalogue/items');
     expect(request.request.params.get('q')).toBe('Moskvich');
     expect(request.request.params.get('manufacturer_id')).toBe('maker-a');
+    expect(request.request.params.get('brand_id')).toBe('brand-a');
     expect(request.request.params.has('series_id')).toBe(false);
     expect(request.request.params.get('scale_id')).toBe('scale-43');
     expect(request.request.params.get('page')).toBe('3');
@@ -58,9 +60,14 @@ describe('CatalogueService', () => {
   });
 
   it('loads bounded filter reference pages and scopes Series by manufacturer', () => {
+    service.listBrands().subscribe();
     service.listManufacturers().subscribe();
     service.listSeries('maker-a').subscribe();
     service.listScales().subscribe();
+
+    const brands = http.expectOne((candidate) => candidate.url === '/api/v1/catalogue/brands');
+    expect(brands.request.params.get('page_size')).toBe('100');
+    brands.flush({ items: [], page: 1, page_size: 100, total: 0 });
 
     const manufacturers = http.expectOne(
       (candidate) => candidate.url === '/api/v1/catalogue/manufacturers',

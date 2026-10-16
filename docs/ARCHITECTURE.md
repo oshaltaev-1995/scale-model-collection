@@ -157,6 +157,15 @@ fetch its single linked reference. Portable `1.2` retains the ID plus only linke
 tabular import and personal search remain Catalogue-independent. P3.1 adds no scraper, source schema,
 matching, suggestion engine, public browser, Prototype graph, shared media, or new infrastructure.
 
+Recovery 3A keeps those entities unchanged while making their UI meanings explicit: Manufacturer
+is the scale-model maker or publisher, Brand is the real prototype marque, and Series is the
+publisher series or maker product line. Catalogue Browse exposes exact UUID filters for all three
+dimensions. Free-text search applies the existing Unicode/whitespace normalization to canonical
+names and `CatalogueAlias.normalized_value`; punctuation alternatives are admitted only through a
+reviewed alias manifest, not fuzzy matching or globally rewritten identity keys. The bounded alias
+reconciler locks and verifies each exact Catalogue identity, appends only missing aliases in one
+transaction, and is idempotent.
+
 ### Catalogue ingestion and staging
 
 Platform P3.2a keeps external parsing behind a typed adapter: source configuration produces a

@@ -18,7 +18,8 @@ from scale_model_collection.api.catalogue import (
     Storage,
     primary_image_projections,
 )
-from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.api.closed_alpha_auth import ParticipantAuth
+from scale_model_collection.auth import DBSession, auth_error
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.config import Settings
 from scale_model_collection.models import PublicProfile, User
@@ -187,7 +188,7 @@ def _cursor_or_error(value: str | None) -> tuple[datetime | None, UUID | None]:
 async def get_catalogue_exchange_offers(
     catalogue_item_id: UUID,
     request: Request,
-    _auth: CurrentAuth,
+    _auth: ParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,

@@ -16,7 +16,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from scale_model_collection.auth import DBSession, OptionalAuth, UnsafeAuth, audit, auth_error
+from scale_model_collection.api.closed_alpha_auth import (
+    OptionalParticipantAuth,
+    ParticipantUnsafeAuth,
+)
+from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.community_abuse import (
     CommunityPostingRestrictedError,
     CommunityRateLimitedError,
@@ -587,7 +591,7 @@ async def _project_posts(
 async def create_post(
     payload: PostCreate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> PostResponse:
@@ -675,7 +679,7 @@ async def create_post(
 async def get_post(
     post_id: UUID,
     request: Request,
-    auth: OptionalAuth,
+    auth: OptionalParticipantAuth,
     session: DBSession,
     storage: Storage,
 ) -> PostResponse:
@@ -691,7 +695,7 @@ async def update_post(
     post_id: UUID,
     payload: PostUpdate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> PostResponse:
@@ -815,7 +819,7 @@ async def update_post(
 async def delete_post(
     post_id: UUID,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> None:
     now = utcnow()
@@ -876,7 +880,7 @@ async def delete_post(
 @author_router.get("/{handle}/posts", response_model=PostPage)
 async def list_author_posts(
     request: Request,
-    auth: OptionalAuth,
+    auth: OptionalParticipantAuth,
     session: DBSession,
     storage: Storage,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
@@ -967,7 +971,7 @@ async def create_post_media_upload_intent(
     post_id: UUID,
     payload: UploadIntentRequest,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> PostMediaUploadIntentResponse:
@@ -1063,7 +1067,7 @@ async def create_post_media_upload_intent(
 async def finalize_post_media(
     media_id: UUID,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> PostMediaResponse:
@@ -1120,7 +1124,7 @@ async def finalize_post_media(
 async def delete_post_media(
     media_id: UUID,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> None:
     now = utcnow()

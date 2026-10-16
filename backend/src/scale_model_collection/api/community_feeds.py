@@ -18,13 +18,17 @@ from sqlalchemy import and_, delete, exists, func, or_, select, true
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.sql import ColumnElement, Select
 
+from scale_model_collection.api.closed_alpha_auth import (
+    OptionalParticipantAuth,
+    ParticipantAuth,
+)
 from scale_model_collection.api.community_posts import (
     PostResponse,
     _decode_cursor,
     _encode_cursor,
     _project_posts,
 )
-from scale_model_collection.auth import CurrentAuth, DBSession, OptionalAuth, audit, auth_error
+from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.community_interests import (
     rebuild_post_interests,
     rebuild_user_interests,
@@ -278,7 +282,7 @@ def _for_you_eligible(viewer_user_id: UUID, as_of: datetime) -> tuple[ColumnElem
 @router.get("/for-you", response_model=CommunityFeedPage)
 async def for_you_posts(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=12_000)] = None,
@@ -567,7 +571,7 @@ async def for_you_posts(
 async def acknowledge_impressions(
     payload: ImpressionBatchRequest,
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
 ) -> ImpressionBatchResponse:
     """Persist only signed, currently eligible recommendations observed by the renderer."""
@@ -642,7 +646,7 @@ async def _feedback_post(session: DBSession, *, viewer_user_id: UUID, post_id: U
 async def set_post_preference(
     payload: PostPreferenceRequest,
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     post_id: Annotated[UUID, Path()],
 ) -> RecommendationPreferenceResponse:
@@ -684,7 +688,7 @@ async def set_post_preference(
 @router.delete("/preferences/posts/{post_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def clear_post_preference(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     post_id: Annotated[UUID, Path()],
 ) -> Response:
@@ -710,7 +714,7 @@ async def clear_post_preference(
 @router.put("/preferences/authors/{handle}", response_model=RecommendationPreferenceResponse)
 async def suppress_recommendation_author(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     handle: Annotated[str, Path(min_length=1, max_length=64)],
 ) -> RecommendationPreferenceResponse:
@@ -758,7 +762,7 @@ async def suppress_recommendation_author(
 @router.delete("/preferences/authors/{handle}", status_code=status.HTTP_204_NO_CONTENT)
 async def clear_recommendation_author(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     handle: Annotated[str, Path(min_length=1, max_length=64)],
 ) -> Response:
@@ -788,7 +792,7 @@ async def clear_recommendation_author(
 @router.get("/latest", response_model=CommunityFeedPage)
 async def latest_posts(
     request: Request,
-    auth: OptionalAuth,
+    auth: OptionalParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,
@@ -840,7 +844,7 @@ async def latest_posts(
 @router.get("/following", response_model=CommunityFeedPage)
 async def following_posts(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,

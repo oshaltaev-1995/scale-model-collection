@@ -120,6 +120,7 @@ async def test_participant_gate_is_independent_from_collections_and_feature_flag
 
     assert (await client.get("/api/v1/follows")).status_code == 200
     assert (await client.get("/api/v1/community/posting-restriction")).status_code == 200
+    assert (await client.get("/api/v1/community/feed/latest")).status_code == 200
     assert (await client.get("/api/v1/direct-conversations")).status_code == 200
     assert (await client.get("/api/v1/collections")).status_code == 200
 
@@ -130,6 +131,7 @@ async def test_participant_gate_is_independent_from_collections_and_feature_flag
 
     assert (await client.get("/api/v1/follows")).status_code == 404
     assert (await client.get("/api/v1/community/posting-restriction")).status_code == 404
+    assert (await client.get("/api/v1/community/feed/latest")).status_code == 404
     assert (await client.get("/api/v1/direct-conversations")).status_code == 404
     assert (await client.get("/api/v1/collections")).status_code == 200
 
@@ -156,6 +158,7 @@ async def test_guest_cannot_use_protected_social_operations(
     assert (await client.get("/api/v1/follows")).status_code == 401
     assert (await client.get("/api/v1/feed")).status_code == 401
     assert (await client.get("/api/v1/notifications")).status_code == 401
+    assert (await client.get("/api/v1/community/feed/latest")).status_code == 200
 
 
 @pytest.mark.integration

@@ -65,8 +65,11 @@ access.
 
 Participant enforcement covers Follow, legacy Feed, public-item discussion mutations and reports,
 Notifications/preferences, Public Profile owner operations, reactions, saved content and
-moderation surfaces. Community and Messaging/Exchange route groups require both their product flag
-and participation. Public read visibility and private collection ownership remain independent;
+moderation surfaces. Community and Messaging/Exchange mutations require both their product flag
+and participation. Existing explicitly public Community/Exchange reads remain guest-readable while
+their product flag is enabled; audience-sensitive optional-auth reads reject a signed-in
+non-participant rather than granting follower/owner visibility. Public read visibility and private
+collection ownership remain independent;
 personal collection, wishlist, privacy, erasure and account-recovery behavior is unchanged.
 
 ## Remaining activation gates

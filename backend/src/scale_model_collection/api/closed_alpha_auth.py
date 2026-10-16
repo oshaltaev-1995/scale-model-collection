@@ -7,6 +7,7 @@ from fastapi import Depends, Request, status
 from scale_model_collection.auth import (
     AuthenticatedContext,
     CurrentAuth,
+    OptionalAuth,
     UnsafeAuth,
     auth_error,
 )
@@ -31,5 +32,18 @@ async def require_alpha_participant_unsafe(
     return enforce_alpha_participant(request, auth)
 
 
+async def optional_alpha_participant(
+    request: Request, auth: OptionalAuth
+) -> AuthenticatedContext | None:
+    """Allow guests, but never give a non-participant authenticated social visibility."""
+
+    if auth is None:
+        return None
+    return enforce_alpha_participant(request, auth)
+
+
 ParticipantAuth = Annotated[AuthenticatedContext, Depends(require_alpha_participant)]
 ParticipantUnsafeAuth = Annotated[AuthenticatedContext, Depends(require_alpha_participant_unsafe)]
+OptionalParticipantAuth = Annotated[
+    AuthenticatedContext | None, Depends(optional_alpha_participant)
+]

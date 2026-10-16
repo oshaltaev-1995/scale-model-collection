@@ -175,16 +175,16 @@ def create_app(
     app.include_router(comments_item_router)
     app.include_router(comment_router)
     alpha_extension = [Depends(require_alpha_participant)]
-    community_extension = [
-        Depends(require_community_network_enabled),
-        Depends(require_alpha_participant),
-    ]
+    community_extension = [Depends(require_community_network_enabled)]
     app.include_router(community_abuse_router, dependencies=community_extension)
     app.include_router(community_posts_router, dependencies=community_extension)
     app.include_router(community_author_router, dependencies=community_extension)
     app.include_router(community_feeds_router, dependencies=community_extension)
     app.include_router(community_interactions_router, dependencies=community_extension)
-    app.include_router(community_moderation_router, dependencies=community_extension)
+    app.include_router(
+        community_moderation_router,
+        dependencies=[*community_extension, Depends(require_alpha_participant)],
+    )
     app.include_router(reports_comment_router, dependencies=alpha_extension)
     app.include_router(reports_state_router, dependencies=alpha_extension)
     interactive_extension = [
@@ -198,8 +198,9 @@ def create_app(
     # Messaging/Exchange switch is off; Closed Alpha participation still applies.
     app.include_router(dm_moderation_router, dependencies=alpha_extension)
     app.include_router(exchange_offers_router, dependencies=interactive_extension)
-    app.include_router(public_exchange_catalogue_router, dependencies=interactive_extension)
-    app.include_router(public_exchange_public_router, dependencies=interactive_extension)
+    messaging_extension = [Depends(require_messaging_exchange_enabled)]
+    app.include_router(public_exchange_catalogue_router, dependencies=messaging_extension)
+    app.include_router(public_exchange_public_router, dependencies=messaging_extension)
     app.include_router(follows_router, dependencies=alpha_extension)
     app.include_router(feed_router, dependencies=alpha_extension)
     app.include_router(history_router)

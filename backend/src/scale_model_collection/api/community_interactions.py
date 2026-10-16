@@ -16,6 +16,11 @@ from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from scale_model_collection.api.closed_alpha_auth import (
+    OptionalParticipantAuth,
+    ParticipantAuth,
+    ParticipantUnsafeAuth,
+)
 from scale_model_collection.api.community_posts import (
     PostAuthorResponse,
     PostResponse,
@@ -28,10 +33,7 @@ from scale_model_collection.api.community_posts import (
     _write_error,
 )
 from scale_model_collection.auth import (
-    CurrentAuth,
     DBSession,
-    OptionalAuth,
-    UnsafeAuth,
     audit,
     auth_error,
 )
@@ -228,7 +230,9 @@ def _interaction_error(exc: Exception) -> Exception:
 
 
 @router.put("/posts/{post_id}/reaction", response_model=ReactionState)
-async def react_to_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> ReactionState:
+async def react_to_post(
+    post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession
+) -> ReactionState:
     try:
         async with session.begin():
             await _readable_post(session, post_id=post_id, viewer_user_id=auth.user.id)
@@ -269,7 +273,9 @@ async def react_to_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> 
 
 
 @router.delete("/posts/{post_id}/reaction", response_model=ReactionState)
-async def unreact_to_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> ReactionState:
+async def unreact_to_post(
+    post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession
+) -> ReactionState:
     try:
         async with session.begin():
             await _readable_post(session, post_id=post_id, viewer_user_id=auth.user.id)
@@ -368,7 +374,7 @@ async def create_comment(
     post_id: UUID,
     payload: CommentCreate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> CommentResponse:
     try:
@@ -481,7 +487,7 @@ async def create_comment(
 @router.get("/posts/{post_id}/comments", response_model=CommentPage)
 async def list_comments(
     post_id: UUID,
-    auth: OptionalAuth,
+    auth: OptionalParticipantAuth,
     session: DBSession,
     cursor: Annotated[str | None, Query(max_length=512)] = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
@@ -547,7 +553,7 @@ async def update_comment(
     comment_id: UUID,
     payload: CommentUpdate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> CommentResponse:
     try:
@@ -620,7 +626,7 @@ async def update_comment(
 
 
 @router.delete("/comments/{comment_id}", status_code=204)
-async def delete_comment(comment_id: UUID, auth: UnsafeAuth, session: DBSession) -> None:
+async def delete_comment(comment_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession) -> None:
     try:
         async with session.begin():
             row = await session.scalar(
@@ -650,7 +656,7 @@ async def delete_comment(comment_id: UUID, auth: UnsafeAuth, session: DBSession)
 
 
 @router.put("/posts/{post_id}/save", response_model=SavedState)
-async def save_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> SavedState:
+async def save_post(post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession) -> SavedState:
     try:
         async with session.begin():
             await _readable_post(session, post_id=post_id, viewer_user_id=auth.user.id)
@@ -684,7 +690,7 @@ async def save_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> Save
 
 
 @router.delete("/posts/{post_id}/save", response_model=SavedState)
-async def unsave_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> SavedState:
+async def unsave_post(post_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession) -> SavedState:
     try:
         async with session.begin():
             existing = await session.scalar(
@@ -707,7 +713,7 @@ async def unsave_post(post_id: UUID, auth: UnsafeAuth, session: DBSession) -> Sa
 @router.get("/saved", response_model=SavedPostPage)
 async def list_saved_posts(
     request: Request,
-    auth: CurrentAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,
@@ -809,7 +815,9 @@ async def list_saved_posts(
 
 
 @router.delete("/saved/{saved_id}", response_model=SavedState)
-async def remove_saved_post(saved_id: UUID, auth: UnsafeAuth, session: DBSession) -> SavedState:
+async def remove_saved_post(
+    saved_id: UUID, auth: ParticipantUnsafeAuth, session: DBSession
+) -> SavedState:
     """Allow a private stale saved row to be removed without exposing its Post identifier."""
 
     try:
@@ -843,7 +851,7 @@ async def report_post(
     post_id: UUID,
     payload: ReportCreate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> ReportCreated:
@@ -886,7 +894,7 @@ async def report_comment(
     comment_id: UUID,
     payload: ReportCreate,
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
     storage: Storage,
 ) -> ReportCreated:

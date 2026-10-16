@@ -39,6 +39,7 @@ def test_environment_is_exact_digest_pinned_and_fail_closed() -> None:
     )
     assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "false"
     assert values["SMC_COMMUNITY_NETWORK_ENABLED"] == "false"
+    assert values["SMC_CLOSED_ALPHA_ENFORCED"] == "true"
     assert values["SMC_TRUSTED_PROXY_IP"] == "172.29.77.2"
     assert values["SMC_DB_HOST"] == "postgres"
     assert values["SMC_EMAIL_PROVIDER"] == "mailganer"

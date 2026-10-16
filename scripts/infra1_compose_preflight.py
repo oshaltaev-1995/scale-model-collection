@@ -84,6 +84,7 @@ def _write_synthetic_environment(directory: Path) -> Path:
         "SMC_PRIVACY_EVIDENCE_DIR": str(directory / "privacy-evidence"),
         "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
         "SMC_COMMUNITY_NETWORK_ENABLED": "false",
+        "SMC_CLOSED_ALPHA_ENFORCED": "true",
         "SMC_POSTGRES_DB": "omaverstas_production",
         "SMC_PUBLIC_APP_URL": "https://omaverstas.example",
         "SMC_S3_BUCKET": "omaverstas-production-placeholder",
@@ -218,6 +219,8 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
             raise PreflightError(f"Messaging/Exchange must remain false: {name}")
         if environment.get("SMC_COMMUNITY_NETWORK_ENABLED") not in (False, "false"):
             raise PreflightError(f"Community Network must remain false: {name}")
+        if environment.get("SMC_CLOSED_ALPHA_ENFORCED") not in (True, "true"):
+            raise PreflightError(f"Closed Alpha enforcement must remain true: {name}")
         if environment.get("SMC_S3_MANAGE_BUCKET") not in (False, "false"):
             raise PreflightError(f"production bucket management must remain false: {name}")
         if environment.get("SMC_EMAIL_PROVIDER") != "mailganer":

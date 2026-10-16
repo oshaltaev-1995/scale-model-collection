@@ -442,7 +442,34 @@ class User(TimestampMixin, Base):
     is_community_moderator: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
+    is_owner_admin: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
+    closed_alpha_participant: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ClosedAlphaInvitation(TimestampMixin, Base):
+    """Pseudonymized, single-use registration allowlist entry."""
+
+    __tablename__ = "closed_alpha_invitations"
+    __table_args__ = (
+        CheckConstraint(
+            "length(email_digest) = 64",
+            name="ck_closed_alpha_invitations_email_digest_length",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    email_digest: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    accepted_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_closed_alpha_invitations_user", ondelete="SET NULL"),
+    )
+    accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class PublicProfile(TimestampMixin, Base):

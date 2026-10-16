@@ -413,6 +413,22 @@ def main() -> None:
             evidence["worker_failure"] = "blocked_commit"
 
             rollback_started = time.monotonic()
+            compose("stop", "backend", "worker", env=candidate_env)
+            compose(
+                "run",
+                "--rm",
+                "--no-deps",
+                "backend",
+                "uv",
+                "run",
+                "alembic",
+                "downgrade",
+                schema_before,
+                env=candidate_env,
+            )
+            rolled_back_schema = schema_revision(base_env)
+            assert rolled_back_schema == schema_before
+            evidence["schema_rollback"] = f"pass_{schema_after}_to_{rolled_back_schema}"
             compose(
                 "up",
                 "--detach",

@@ -2492,7 +2492,11 @@ async def record_campaign_review(
             )
 
     reviewer = await session.get(User, reviewer_user_id)
-    if reviewer is None or reviewer.status != "active" or not reviewer.is_catalogue_reviewer:
+    if (
+        reviewer is None
+        or reviewer.status != "active"
+        or not (reviewer.is_catalogue_reviewer or reviewer.is_owner_admin)
+    ):
         raise FactoryError("assistant campaign reviewer must be an active Catalogue reviewer")
     job = await session.scalar(
         select(CatalogueIllustrationJob)

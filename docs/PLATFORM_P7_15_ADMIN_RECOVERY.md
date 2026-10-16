@@ -6,6 +6,11 @@
 
 **Next package:** P7.16 — Security hardening
 
+ALPHA-1 + ROLE-1 later extends the same exact-target, dry-run, confirmation and append-only audit
+contract with Closed Alpha invitations, participation and Owner/Admin assignment. The current
+procedure is documented in [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md); it
+does not broaden host or infrastructure privileges.
+
 ## 1. Purpose and authoritative requirement
 
 P7.15 provides a purpose-built host CLI for exceptional account, email-job, restriction and role
@@ -78,7 +83,8 @@ the only present application credential consumed by this CLI.
 | `jobs inspect` | exact job UUID | Safe state only; never payload, lease token or error text |
 | `jobs requeue-email` | terminal dead eligible email job | Creates a new bounded job from authoritative DB intent and preserves the dead row |
 | `moderation revoke-restriction` | exact active restriction UUID | Uses the existing P6 revoke semantics and preserves the restriction record |
-| `roles grant/revoke` | exact User | Changes exactly one of reviewer or community-moderator flags |
+| `roles grant/revoke` | exact User | Originally reviewer/moderator; ALPHA-1 adds participant and verified Owner/Admin capability changes |
+| `invitations grant/revoke` | exact protected email input | ALPHA-1 adds/revokes one pseudonymized registration invitation |
 
 There is deliberately no arbitrary email change, password setting/reveal, token reveal, account
 undelete, account disable/delete, content restoration, report-resolution rewrite, arbitrary job
@@ -128,9 +134,14 @@ domain revoke function. Expired/already-revoked targets are refused; the history
 host operator is represented in the recovery `AuditEvent`, while the nullable user-moderator FK is
 left empty because a host OS operator is not impersonated as an application User.
 
-Role repair is limited at parser and type boundaries to `catalogue_reviewer` and
-`community_moderator`. Each flag is independent. Grant requires an active non-deleted account;
-already-requested state is refused. There is no generic admin role and no web self-escalation path.
+At the original P7.15 closure, role repair was limited at parser and type boundaries to
+`catalogue_reviewer` and `community_moderator`. ALPHA-1 retains those independent operations and
+adds explicit participant plus Owner/Admin choices. Owner/Admin grant additionally requires a
+verified account and atomically establishes the required reviewer, moderator and participant
+bundle; it is still a narrow application capability, not a generic field editor or infrastructure
+role. Invitation and role mutations use the same exact-target, dry-run, confirmation and audit
+contract. The narrow Owner/Admin application API cannot grant Owner/Admin and forbids
+self-targeting.
 
 ## 8. Audit, transaction and concurrency contract
 
@@ -203,7 +214,9 @@ corrupt-payload refusal, independent role changes, restriction history, safe ins
 operator injection rejection and CLI exit/error privacy. Synthetic fixtures use only the guarded
 automation database.
 
-No Alembic migration was added; the sole repository head remains `20261004_0041`. The normal
+At the original P7.15 closure no Alembic migration was added and the repository head was
+`20261004_0041`. ALPHA-1 later adds migration `20261016_0052` for the two User capabilities and
+pseudonymized invitations; it does not rewrite the earlier evidence below. The normal
 developer database was queried only for aggregate baseline/integrity evidence and was not upgraded
 or mutated. P7.15 adds no public route, product UI, provider resource, email send, migration, worker
 reliability redesign, monitoring deployment or P7.16 implementation.

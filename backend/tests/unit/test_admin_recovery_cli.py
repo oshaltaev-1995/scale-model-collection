@@ -1,6 +1,7 @@
 """P7.15 command-line status and privacy behavior."""
 
 import logging
+from pathlib import Path
 
 import pytest
 from pydantic import AnyHttpUrl, SecretStr
@@ -59,6 +60,26 @@ def test_cli_success_is_json_and_exit_zero(
     captured = capsys.readouterr()
     assert '"status": "ok"' in captured.out
     assert captured.err == ""
+
+
+def test_invitation_email_is_read_from_one_protected_input_file(tmp_path: Path) -> None:
+    path = tmp_path / "invite-email"
+    path.write_text("Controlled.User@Example.com\n", encoding="utf-8")
+    arguments = admin_recovery._parser().parse_args(
+        [
+            "invitations",
+            "grant",
+            "--email-file",
+            str(path),
+            "--operator",
+            "operator.alpha",
+            "--reason",
+            "bounded test",
+            "--dry-run",
+        ]
+    )
+
+    assert admin_recovery._invitation_email(arguments) == "Controlled.User@Example.com"
 
 
 def test_recovery_has_no_public_admin_route() -> None:

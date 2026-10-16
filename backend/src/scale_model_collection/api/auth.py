@@ -24,8 +24,10 @@ from scale_model_collection.auth import (
     set_csrf_cookie,
     set_session_cookies,
 )
+from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.collection_domain import collection_slug_base
 from scale_model_collection.models import (
+    ClosedAlphaInvitation,
     Collection,
     EmailVerificationToken,
     PasswordResetToken,
@@ -89,6 +91,9 @@ class UserResponse(BaseModel):
     default_collection_id: UUID
     default_collection_name: str
     is_catalogue_reviewer: bool
+    is_community_moderator: bool
+    is_owner_admin: bool
+    closed_alpha_participant: bool
 
 
 class CollectionResponse(BaseModel):
@@ -160,6 +165,22 @@ async def register(
                 await session.execute(select(User.id).where(User.email == email))
             ).scalar_one_or_none()
             if existing is None:
+                invitation = None
+                if settings.closed_alpha_enforced:
+                    invitation = (
+                        await session.execute(
+                            select(ClosedAlphaInvitation)
+                            .where(
+                                ClosedAlphaInvitation.email_digest
+                                == invitation_email_digest(email, settings),
+                                ClosedAlphaInvitation.accepted_at.is_(None),
+                                ClosedAlphaInvitation.revoked_at.is_(None),
+                            )
+                            .with_for_update()
+                        )
+                    ).scalar_one_or_none()
+                    if invitation is None:
+                        return StatusResponse(code="AUTH_REGISTRATION_ACCEPTED")
                 user_id = uuid4()
                 collection_id = uuid4()
                 user = User(
@@ -170,6 +191,7 @@ async def register(
                     preferred_locale=payload.preferred_locale,
                     preferred_currency=payload.preferred_currency.upper(),
                     status=UserStatus.PENDING_VERIFICATION,
+                    closed_alpha_participant=settings.closed_alpha_enforced,
                 )
                 session.add(user)
                 await session.flush()
@@ -183,6 +205,9 @@ async def register(
                     is_default=True,
                 )
                 session.add(collection)
+                if invitation is not None:
+                    invitation.accepted_user_id = user.id
+                    invitation.accepted_at = utcnow()
                 await issue_verification(session, user=user, settings=settings)
                 audit(
                     session,
@@ -321,6 +346,9 @@ async def login(
         default_collection_id=collection.id,
         default_collection_name=collection.name,
         is_catalogue_reviewer=user.is_catalogue_reviewer,
+        is_community_moderator=user.is_community_moderator,
+        is_owner_admin=user.is_owner_admin,
+        closed_alpha_participant=user.closed_alpha_participant,
     )
 
 
@@ -390,6 +418,9 @@ async def current_user(auth: CurrentAuth, session: DBSession) -> UserResponse:
         default_collection_id=collection.id,
         default_collection_name=collection.name,
         is_catalogue_reviewer=auth.user.is_catalogue_reviewer,
+        is_community_moderator=auth.user.is_community_moderator,
+        is_owner_admin=auth.user.is_owner_admin,
+        closed_alpha_participant=auth.user.closed_alpha_participant,
     )
 
 

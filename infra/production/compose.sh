@@ -28,6 +28,11 @@ if [[ "$community_gate_lines" -ne 1 ]]; then
   echo "COMMUNITY-1 requires exactly SMC_COMMUNITY_NETWORK_ENABLED=false" >&2
   exit 2
 fi
+alpha_gate_lines="$(grep -c '^SMC_CLOSED_ALPHA_ENFORCED=true$' "$environment_file" || true)"
+if [[ "$alpha_gate_lines" -ne 1 ]]; then
+  echo "ALPHA-1 requires exactly SMC_CLOSED_ALPHA_ENFORCED=true" >&2
+  exit 2
+fi
 if [[ ! -d "$secret_root" || "$(stat -c '%a' "$secret_root")" != "700" ]]; then
   echo "production secret root must exist with mode 0700" >&2
   exit 2

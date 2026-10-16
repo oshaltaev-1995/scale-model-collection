@@ -15,6 +15,7 @@ from scale_model_collection.admin_recovery import (
     RecoveryRefusedError,
     RecoveryTargetError,
     UserSelector,
+    change_invitation,
     change_role,
     clean_operator_label,
     clean_reason,
@@ -31,6 +32,7 @@ from scale_model_collection.database import Database
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
+    ClosedAlphaInvitation,
     Collection,
     CommunityPostingRestriction,
     EmailVerificationToken,
@@ -43,7 +45,8 @@ from scale_model_collection.models import (
 from scale_model_collection.security import utcnow
 
 TABLES = (
-    "audit_events, background_jobs, password_reset_tokens, email_verification_tokens, sessions, "
+    "closed_alpha_invitations, audit_events, background_jobs, password_reset_tokens, "
+    "email_verification_tokens, sessions, "
     "community_posting_restrictions, collections, users"
 )
 
@@ -522,6 +525,91 @@ async def test_role_repair_is_explicit_independent_and_audited(
         "operator.role.catalogue_reviewer_granted",
         "operator.role.community_moderator_granted",
     }
+
+
+@pytest.mark.integration
+async def test_owner_assignment_is_verified_explicit_atomic_and_audited(
+    recovery_context: tuple[Database, Settings],
+) -> None:
+    database, _ = recovery_context
+    unverified = await _user(database, email="unverified-owner@example.com", verified=False)
+    async with database.sessions.begin() as session:
+        with pytest.raises(RecoveryRefusedError, match="email-verified"):
+            await change_role(
+                session,
+                selector=UserSelector(user_id=unverified.id),
+                role="owner_admin",
+                grant=True,
+                operator_label="operator.owner",
+                reason="Rejected unverified Owner assignment",
+                dry_run=False,
+                confirmation=f"RECOVER:{unverified.id}:grant-owner-admin",
+            )
+
+    owner = await _user(database, email="verified-owner@example.com")
+    async with database.sessions.begin() as session:
+        await change_role(
+            session,
+            selector=UserSelector(user_id=owner.id),
+            role="owner_admin",
+            grant=True,
+            operator_label="operator.owner",
+            reason="Owner identity verified out of band",
+            dry_run=False,
+            confirmation=f"RECOVER:{owner.id}:grant-owner-admin",
+        )
+    async with database.sessions() as session:
+        current = await session.get(User, owner.id)
+        event = await session.scalar(
+            select(AuditEvent).where(AuditEvent.action == "operator.role.owner_admin_granted")
+        )
+    assert current is not None and event is not None
+    assert current.is_owner_admin
+    assert current.closed_alpha_participant
+    assert current.is_catalogue_reviewer
+    assert current.is_community_moderator
+
+
+@pytest.mark.integration
+async def test_invitation_allowlist_is_pseudonymized_explicit_and_audited(
+    recovery_context: tuple[Database, Settings],
+) -> None:
+    database, settings = recovery_context
+    email = "controlled-alpha@example.com"
+    async with database.sessions.begin() as session:
+        eligible = await change_invitation(
+            session,
+            email=email,
+            settings=settings,
+            grant=True,
+            operator_label="operator.alpha",
+            reason="Controlled Closed Alpha account",
+            dry_run=True,
+            confirmation=None,
+        )
+    invitation_id = eligible["target_id"]
+    async with database.sessions.begin() as session:
+        completed = await change_invitation(
+            session,
+            email=email,
+            settings=settings,
+            grant=True,
+            operator_label="operator.alpha",
+            reason="Controlled Closed Alpha account",
+            dry_run=False,
+            confirmation=f"RECOVER:{invitation_id}:grant-closed-alpha-invitation",
+        )
+    async with database.sessions() as session:
+        invitation = await session.scalar(select(ClosedAlphaInvitation))
+        event = await session.scalar(
+            select(AuditEvent).where(
+                AuditEvent.action == "operator.closed_alpha.invitation_granted"
+            )
+        )
+    assert completed["status"] == "completed"
+    assert invitation is not None and event is not None
+    assert invitation.email_digest != email
+    assert email not in str(event.metadata_json)
 
 
 @pytest.mark.integration

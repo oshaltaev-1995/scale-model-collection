@@ -43,7 +43,12 @@ def deployed_settings(
     process_role: str = "api",
     **overrides: object,
 ) -> Settings:
-    values = {**DEPLOYED_SETTINGS, "environment": environment, "process_role": process_role}
+    values = {
+        **DEPLOYED_SETTINGS,
+        "environment": environment,
+        "process_role": process_role,
+        "closed_alpha_enforced": environment is RuntimeEnvironment.PRODUCTION,
+    }
     if process_role == "worker":
         values.update(
             email_api_key=SecretStr(MAILGANER_API_KEY),
@@ -259,6 +264,11 @@ def test_synthetic_production_and_staging_configurations_validate_without_networ
     assert staging.secure_cookies is True
     assert production.log_json is True
     assert staging.log_json is True
+
+
+def test_production_fails_closed_without_closed_alpha_enforcement() -> None:
+    with pytest.raises(ValidationError, match="Closed Alpha access boundary"):
+        deployed_settings(closed_alpha_enforced=False)
 
 
 def test_staging_and_production_resource_markers_cannot_cross() -> None:
@@ -499,6 +509,7 @@ def test_safe_configuration_summary_contains_no_endpoint_or_secret_values() -> N
         "log_json": True,
         "messaging_exchange_enabled": False,
         "community_network_enabled": False,
+        "closed_alpha_enforced": True,
         "process_role": "worker",
         "public_url_scheme": "https",
         "storage": "s3",

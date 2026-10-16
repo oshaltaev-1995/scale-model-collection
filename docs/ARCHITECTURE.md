@@ -1292,6 +1292,19 @@ authoritative. Cross-browser/mobile/theme and final product/security acceptance 
 [`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md). No new service, cache, broker, external AI,
 quarantine aggregate, onboarding flow, or production activation is introduced.
 
+## 18.57 Closed Alpha access and role boundary
+
+ALPHA-1 keeps the existing session, CSRF, tenant isolation and narrow reviewer/moderator
+capabilities. Two additive default-false User capabilities represent application Owner/Admin and
+Closed Alpha participation; they are not host or infrastructure roles. A pseudonymized,
+single-use invitation row gates production registration without exposing the allowlist. Protected
+social routers require an active participant server-side, while Community and Messaging/Exchange
+also retain their independent OFF-by-default runtime gates. Personal collection/account recovery
+and existing public visibility rules remain separate. Initial Owner/Admin assignment is an exact,
+audited host operation; the narrow application API can delegate only participant, Catalogue
+reviewer and Community moderator capabilities to another active account. See
+[`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
+
 ## 19. Current and Open Decisions
 
 The architecture decisions in this document are approved. Only these remain open:

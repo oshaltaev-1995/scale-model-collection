@@ -102,6 +102,10 @@ User
   default_collection_id
   status                 pending_verification | active | disabled
   email_verified_at
+  is_catalogue_reviewer
+  is_community_moderator
+  is_owner_admin
+  closed_alpha_participant
   created_at
   updated_at
   deleted_at
@@ -114,6 +118,19 @@ Rules:
 - onboarding creates one default collection;
 - account disable and session revocation are auditable admin operations;
 - account deletion follows soft delete, 30-day recovery, and asynchronous purge, subject to final legal policy.
+
+`is_owner_admin` and `closed_alpha_participant` are independent default-false application
+capabilities. Owner/Admin implies the existing Catalogue-review and Community-moderation
+authorization checks, but grants no host, database, deployment or infrastructure privilege. An
+active, non-deleted User must also be an explicit participant (or Owner/Admin) to use protected
+Closed Alpha social operations. Existing accounts are never promoted from email, handle or
+registration order.
+
+`ClosedAlphaInvitation` is a single-use enrollment record containing only a domain-separated HMAC
+of a normalized email, optional accepted User reference, acceptance/revocation timestamps and
+ordinary creation/update timestamps. It stores neither the email nor an invitation secret. New
+production registration consumes one active invitation transactionally; uninvited and duplicate
+attempts keep the same generic response.
 
 ## 4.1 PublicProfile (Platform P4.1)
 

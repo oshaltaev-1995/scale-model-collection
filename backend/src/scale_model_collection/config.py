@@ -100,6 +100,7 @@ class Settings(BaseSettings):
     log_json: bool | None = None
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
+    closed_alpha_enforced: bool = False
     privacy_quarantine_marker: str = "/run/omaverstas-privacy-quarantine/active"
 
     # Approved Phase 1 identity and security controls.
@@ -189,6 +190,8 @@ class Settings(BaseSettings):
             return raw
         values = dict(raw)
         deployed = values.get("environment", RuntimeEnvironment.LOCAL) in _DEPLOYED_ENVIRONMENTS
+        if "closed_alpha_enforced" not in values:
+            values["closed_alpha_enforced"] = deployed
         file_fields = {
             "csrf_signing_secret": "csrf_signing_secret_file",
             "email_payload_key": "email_payload_key_file",
@@ -275,7 +278,12 @@ class Settings(BaseSettings):
             raise ValueError("public app locale paths must be empty or absolute URL paths")
         return "/" + parsed.path.strip("/")
 
-    @field_validator("messaging_exchange_enabled", "community_network_enabled", mode="before")
+    @field_validator(
+        "messaging_exchange_enabled",
+        "community_network_enabled",
+        "closed_alpha_enforced",
+        mode="before",
+    )
     @classmethod
     def validate_feature_gate(cls, value: object) -> bool:
         """Accept only explicit true/false values; ambiguous spellings must fail closed."""
@@ -327,6 +335,8 @@ class Settings(BaseSettings):
                 raise ValueError("deployed database pool exceeds its process connection budget")
             if self.debug:
                 raise ValueError("debug mode is forbidden outside local/test environments")
+            if self.environment is RuntimeEnvironment.PRODUCTION and not self.closed_alpha_enforced:
+                raise ValueError("production must enforce the Closed Alpha access boundary")
             if self.public_app_url.scheme != "https":
                 raise ValueError("staging and production public URLs must use HTTPS")
             if self.public_app_url.host in _LOOPBACK_HOSTS or (
@@ -528,6 +538,7 @@ def safe_configuration_summary(settings: Settings) -> dict[str, object]:
         "log_json": bool(settings.log_json),
         "messaging_exchange_enabled": settings.messaging_exchange_enabled,
         "community_network_enabled": settings.community_network_enabled,
+        "closed_alpha_enforced": settings.closed_alpha_enforced,
         "process_role": settings.process_role,
         "public_url_scheme": settings.public_app_url.scheme,
         "storage": "s3" if settings.storage_configured else "unavailable",

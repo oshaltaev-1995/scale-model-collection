@@ -24,6 +24,7 @@ from scale_model_collection.api.catalogue_media import (
     reviewer_router as catalogue_media_reviewer_router,
 )
 from scale_model_collection.api.catalogue_merges import router as catalogue_merges_router
+from scale_model_collection.api.closed_alpha_auth import require_alpha_participant
 from scale_model_collection.api.collections import router as collections_router
 from scale_model_collection.api.comments import comment_router
 from scale_model_collection.api.comments import item_router as comments_item_router
@@ -56,6 +57,7 @@ from scale_model_collection.api.notification_preferences import (
     router as notification_preferences_router,
 )
 from scale_model_collection.api.notifications import router as notifications_router
+from scale_model_collection.api.owner_admin import router as owner_admin_router
 from scale_model_collection.api.privacy import router as privacy_router
 from scale_model_collection.api.public_collection_views import (
     router as public_collection_views_router,
@@ -160,6 +162,7 @@ def create_app(
     app.include_router(health_router)
     app.include_router(runtime_capabilities_router)
     app.include_router(auth_router)
+    app.include_router(owner_admin_router)
     app.include_router(catalogue_router)
     app.include_router(catalogue_contributor_router)
     app.include_router(catalogue_reviewer_router)
@@ -171,36 +174,45 @@ def create_app(
     app.include_router(collections_router)
     app.include_router(comments_item_router)
     app.include_router(comment_router)
-    app.include_router(community_abuse_router)
-    community_extension = [Depends(require_community_network_enabled)]
+    alpha_extension = [Depends(require_alpha_participant)]
+    community_extension = [
+        Depends(require_community_network_enabled),
+        Depends(require_alpha_participant),
+    ]
+    app.include_router(community_abuse_router, dependencies=community_extension)
     app.include_router(community_posts_router, dependencies=community_extension)
     app.include_router(community_author_router, dependencies=community_extension)
     app.include_router(community_feeds_router, dependencies=community_extension)
     app.include_router(community_interactions_router, dependencies=community_extension)
     app.include_router(community_moderation_router, dependencies=community_extension)
-    app.include_router(reports_comment_router)
-    app.include_router(reports_state_router)
-    interactive_extension = [Depends(require_messaging_exchange_enabled)]
+    app.include_router(reports_comment_router, dependencies=alpha_extension)
+    app.include_router(reports_state_router, dependencies=alpha_extension)
+    interactive_extension = [
+        Depends(require_messaging_exchange_enabled),
+        Depends(require_alpha_participant),
+    ]
     app.include_router(direct_conversation_router, dependencies=interactive_extension)
     app.include_router(direct_message_router, dependencies=interactive_extension)
     app.include_router(dm_report_state_router, dependencies=interactive_extension)
-    app.include_router(dm_moderation_router)
+    # Moderators must retain access to pre-existing abuse reports while the user-facing
+    # Messaging/Exchange switch is off; Closed Alpha participation still applies.
+    app.include_router(dm_moderation_router, dependencies=alpha_extension)
     app.include_router(exchange_offers_router, dependencies=interactive_extension)
     app.include_router(public_exchange_catalogue_router, dependencies=interactive_extension)
     app.include_router(public_exchange_public_router, dependencies=interactive_extension)
-    app.include_router(follows_router)
-    app.include_router(feed_router)
+    app.include_router(follows_router, dependencies=alpha_extension)
+    app.include_router(feed_router, dependencies=alpha_extension)
     app.include_router(history_router)
     app.include_router(media_router)
-    app.include_router(moderation_router)
-    app.include_router(notification_preferences_router)
-    app.include_router(notifications_router)
-    app.include_router(public_profile_owner_router)
+    app.include_router(moderation_router, dependencies=alpha_extension)
+    app.include_router(notification_preferences_router, dependencies=alpha_extension)
+    app.include_router(notifications_router, dependencies=alpha_extension)
+    app.include_router(public_profile_owner_router, dependencies=alpha_extension)
     app.include_router(public_profile_public_router)
     app.include_router(public_collection_views_router)
     app.include_router(privacy_router)
-    app.include_router(reactions_router)
-    app.include_router(saved_content_router)
+    app.include_router(reactions_router, dependencies=alpha_extension)
+    app.include_router(saved_content_router, dependencies=alpha_extension)
     app.include_router(share_links_owner_router)
     app.include_router(share_links_public_router)
     app.include_router(tags_router)

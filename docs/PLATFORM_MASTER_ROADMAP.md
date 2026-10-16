@@ -1789,6 +1789,12 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-16 access-control milestone:** ALPHA-1 + ROLE-1 adds the additive Owner/Admin and
+Closed Alpha participant capabilities, pseudonymized single-use registration invitations, audited
+host provisioning and backend participant gates. Existing accounts default to no participation;
+no account is inferred or promoted from its email. Community and Messaging/Exchange remain OFF.
+See [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
+
 **2026-10-13 legal milestone:** the OMA VERSTAS operator notification was submitted to
 Roskomnadzor (RKN) through ESIA/Gosuslugi. Status: **SUBMITTED — registry inclusion pending**.
 Submission is not regulatory approval and does not complete RELEASE-LEGAL or P7.19. Privacy Policy,

@@ -7,7 +7,8 @@ from uuid import UUID
 from fastapi import APIRouter, Path, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 
-from scale_model_collection.auth import DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.api.closed_alpha_auth import ParticipantUnsafeAuth
+from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.comments import (
     COMMENT_BODY_MAX_LENGTH,
     CommentAuthorUnavailableError,
@@ -218,7 +219,7 @@ async def post_public_item_comment(
     request: Request,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
     try:
@@ -290,7 +291,7 @@ async def post_public_item_comment_reply(
     payload: CommentBodyRequest,
     request: Request,
     root_comment_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
     try:
@@ -335,7 +336,7 @@ async def patch_public_item_comment(
     payload: CommentBodyRequest,
     request: Request,
     comment_id: Annotated[str, Path(min_length=1, max_length=64)],
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> PublicItemCommentResponse:
     try:
@@ -369,7 +370,7 @@ async def patch_public_item_comment(
 async def delete_public_item_comment(
     comment_id: Annotated[str, Path(min_length=1, max_length=64)],
     request: Request,
-    auth: UnsafeAuth,
+    auth: ParticipantUnsafeAuth,
     session: DBSession,
 ) -> None:
     try:

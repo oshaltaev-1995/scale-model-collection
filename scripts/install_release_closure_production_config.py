@@ -149,6 +149,7 @@ def _render_environment(
         "SMC_LOG_JSON": "true",
         "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
         "SMC_COMMUNITY_NETWORK_ENABLED": "false",
+        "SMC_CLOSED_ALPHA_ENFORCED": "true",
         "SMC_TRUSTED_PROXY_IP": "172.29.77.2",
         "SMC_DB_HOST": "postgres",
         "SMC_POSTGRES_DB": "omaverstas_production",

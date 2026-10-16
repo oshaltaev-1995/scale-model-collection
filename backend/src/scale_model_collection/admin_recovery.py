@@ -10,6 +10,7 @@ import re
 import sys
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -17,12 +18,14 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.auth import issue_password_reset, issue_verification
+from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.community_abuse import revoke_posting_restriction
 from scale_model_collection.config import Settings
 from scale_model_collection.database import Database
 from scale_model_collection.models import (
     AuditEvent,
     BackgroundJob,
+    ClosedAlphaInvitation,
     CommunityPostingRestriction,
     EmailVerificationToken,
     JobStatus,
@@ -41,7 +44,12 @@ REASON_MAX_LENGTH = 500
 OPERATOR_MAX_LENGTH = 64
 _OPERATOR_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,63}\Z")
 
-RecoveryRole = Literal["catalogue_reviewer", "community_moderator"]
+RecoveryRole = Literal[
+    "catalogue_reviewer",
+    "community_moderator",
+    "closed_alpha_participant",
+    "owner_admin",
+]
 
 
 class RecoveryRefusedError(RuntimeError):
@@ -129,6 +137,8 @@ async def inspect_account(session: AsyncSession, *, selector: UserSelector) -> d
         "roles": {
             "catalogue_reviewer": user.is_catalogue_reviewer,
             "community_moderator": user.is_community_moderator,
+            "closed_alpha_participant": user.closed_alpha_participant,
+            "owner_admin": user.is_owner_admin,
         },
         "status": str(user.status),
     }
@@ -538,9 +548,14 @@ async def change_role(
     user = await _resolve_user(session, selector=selector, lock=not dry_run)
     if grant and (user.deleted_at is not None or user.status != UserStatus.ACTIVE):
         raise RecoveryRefusedError("role can be granted only to an active non-deleted account")
-    attribute = (
-        "is_catalogue_reviewer" if role == "catalogue_reviewer" else "is_community_moderator"
-    )
+    if role == "owner_admin" and grant and user.email_verified_at is None:
+        raise RecoveryRefusedError("Owner/Admin requires an email-verified account")
+    attribute = {
+        "catalogue_reviewer": "is_catalogue_reviewer",
+        "community_moderator": "is_community_moderator",
+        "closed_alpha_participant": "closed_alpha_participant",
+        "owner_admin": "is_owner_admin",
+    }[role]
     before = bool(getattr(user, attribute))
     if before is grant:
         raise RecoveryRefusedError("role already has the requested state")
@@ -548,7 +563,27 @@ async def change_role(
     if dry_run:
         return _mutation_result(action=action, target_id=user.id, dry_run=True, audit_id=None)
     require_confirmation(supplied=confirmation, target_id=user.id, action=action)
+    before_roles: dict[str, object] = {
+        "catalogue_reviewer": user.is_catalogue_reviewer,
+        "community_moderator": user.is_community_moderator,
+        "closed_alpha_participant": user.closed_alpha_participant,
+        "owner_admin": user.is_owner_admin,
+    }
     setattr(user, attribute, grant)
+    if role == "owner_admin" and grant:
+        user.is_catalogue_reviewer = True
+        user.is_community_moderator = True
+        user.closed_alpha_participant = True
+    elif role == "owner_admin":
+        user.is_catalogue_reviewer = False
+        user.is_community_moderator = False
+        user.closed_alpha_participant = False
+    after_roles: dict[str, object] = {
+        "catalogue_reviewer": user.is_catalogue_reviewer,
+        "community_moderator": user.is_community_moderator,
+        "closed_alpha_participant": user.closed_alpha_participant,
+        "owner_admin": user.is_owner_admin,
+    }
     event = await _record_audit(
         session,
         action=f"operator.role.{role}_{'granted' if grant else 'revoked'}",
@@ -557,12 +592,85 @@ async def change_role(
         target_user_id=user.id,
         operator_label=operator_label,
         reason=reason,
-        before={role: before},
-        after={role: grant},
+        before=before_roles,
+        after=after_roles,
     )
     return _mutation_result(
         action=action, target_id=user.id, dry_run=False, audit_id=event.id, role=role
     )
+
+
+async def change_invitation(
+    session: AsyncSession,
+    *,
+    email: str,
+    settings: Settings,
+    grant: bool,
+    operator_label: str,
+    reason: str,
+    dry_run: bool,
+    confirmation: str | None,
+) -> dict[str, object]:
+    """Add or revoke a pseudonymized, one-use Closed Alpha registration entry."""
+
+    try:
+        normalized = normalize_email(email)
+    except ValueError as exc:
+        raise RecoveryTargetError("invitation email is invalid") from exc
+    digest = invitation_email_digest(normalized, settings)
+    invitation_id = UUID(hex=digest[:32])
+    statement = select(ClosedAlphaInvitation).where(ClosedAlphaInvitation.email_digest == digest)
+    if not dry_run:
+        statement = statement.with_for_update()
+    invitation = await session.scalar(statement)
+    if invitation is not None and invitation.accepted_at is not None:
+        raise RecoveryRefusedError("accepted invitations cannot be changed")
+    active = invitation is not None and invitation.revoked_at is None
+    if active is grant:
+        raise RecoveryRefusedError("invitation already has the requested state")
+    action = f"{'grant' if grant else 'revoke'}-closed-alpha-invitation"
+    if dry_run:
+        return _mutation_result(
+            action=action,
+            target_id=invitation.id if invitation is not None else invitation_id,
+            dry_run=True,
+            audit_id=None,
+        )
+    target_id = invitation.id if invitation is not None else invitation_id
+    require_confirmation(supplied=confirmation, target_id=target_id, action=action)
+    now = utcnow()
+    if invitation is None:
+        invitation = ClosedAlphaInvitation(id=invitation_id, email_digest=digest)
+        session.add(invitation)
+        await session.flush()
+    invitation.revoked_at = None if grant else now
+    event = await _record_audit(
+        session,
+        action=f"operator.closed_alpha.invitation_{'granted' if grant else 'revoked'}",
+        target_type="closed_alpha_invitation",
+        target_id=invitation.id,
+        target_user_id=None,
+        operator_label=operator_label,
+        reason=reason,
+        before={"active": active},
+        after={"active": grant},
+    )
+    return _mutation_result(
+        action=action,
+        target_id=invitation.id,
+        dry_run=False,
+        audit_id=event.id,
+    )
+
+
+def _invitation_email(arguments: argparse.Namespace) -> str:
+    try:
+        value = Path(arguments.email_file).read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError) as exc:
+        raise RecoveryTargetError("invitation email file cannot be read") from exc
+    if len(value) > 320 or "\n" in value or "\r" in value:
+        raise RecoveryTargetError("invitation email file must contain one email address")
+    return value
 
 
 def _selector(arguments: argparse.Namespace) -> UserSelector:
@@ -570,7 +678,10 @@ def _selector(arguments: argparse.Namespace) -> UserSelector:
         user_id = UUID(arguments.user_id) if arguments.user_id else None
     except ValueError as exc:
         raise RecoveryTargetError("user id is invalid") from exc
-    return UserSelector(user_id=user_id, email=arguments.email)
+    email = arguments.email
+    if getattr(arguments, "email_file", None) is not None:
+        email = _invitation_email(arguments)
+    return UserSelector(user_id=user_id, email=email)
 
 
 def _uuid(value: str, *, name: str) -> UUID:
@@ -584,6 +695,11 @@ def _add_user_target(parser: argparse.ArgumentParser) -> None:
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--user-id")
     target.add_argument("--email")
+    target.add_argument(
+        "--email-file",
+        type=Path,
+        help="protected file containing exactly one email address",
+    )
 
 
 def _add_mutation(parser: argparse.ArgumentParser) -> None:
@@ -630,9 +746,27 @@ def _parser() -> argparse.ArgumentParser:
         role = role_commands.add_parser(command)
         _add_user_target(role)
         role.add_argument(
-            "--role", choices=("catalogue_reviewer", "community_moderator"), required=True
+            "--role",
+            choices=(
+                "catalogue_reviewer",
+                "community_moderator",
+                "closed_alpha_participant",
+                "owner_admin",
+            ),
+            required=True,
         )
         _add_mutation(role)
+    invitations = groups.add_parser("invitations")
+    invitation_commands = invitations.add_subparsers(dest="command", required=True)
+    for command in ("grant", "revoke"):
+        invitation = invitation_commands.add_parser(command)
+        invitation.add_argument(
+            "--email-file",
+            required=True,
+            type=Path,
+            help="root-protected file containing exactly one email address",
+        )
+        _add_mutation(invitation)
     return parser
 
 
@@ -691,6 +825,17 @@ async def _run(arguments: argparse.Namespace, *, settings: Settings) -> dict[str
                 return await revoke_restriction(
                     session,
                     restriction_id=_uuid(arguments.restriction_id, name="restriction id"),
+                    operator_label=operator,
+                    reason=reason,
+                    dry_run=arguments.dry_run,
+                    confirmation=arguments.confirm,
+                )
+            if arguments.group == "invitations":
+                return await change_invitation(
+                    session,
+                    email=_invitation_email(arguments),
+                    settings=settings,
+                    grant=arguments.command == "grant",
                     operator_label=operator,
                     reason=reason,
                     dry_run=arguments.dry_run,

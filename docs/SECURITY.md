@@ -1237,6 +1237,23 @@ deterministic decision without logging content. Stored text remains escaped plai
 the existing private decoded-image validation pipeline, and no external classifier was added. See
 [`COMMUNITY_ACCEPTANCE.md`](COMMUNITY_ACCEPTANCE.md).
 
+## 17.42 Closed Alpha access-control boundary
+
+Production registration requires a live, unused invitation selected by a domain-separated HMAC of
+the normalized email under an existing file-backed server secret. Invitation rows contain no
+plaintext address; missing, consumed, revoked and duplicate-account attempts retain the same
+generic response. Selection and consumption share the User-creation transaction and row lock.
+
+Owner/Admin and participant flags default false for all existing and new accounts. No identifier,
+email domain or registration order implies privilege. Protected social routes enforce active
+participation at the backend; Community and Messaging/Exchange additionally require their existing
+runtime gates. Owner/Admin delegation excludes Owner/Admin itself, forbids self-targeting, locks
+both actor and target, and records allowlisted before/after state in `AuditEvent`. The only initial
+Owner/Admin path is the existing exact-target, dry-run, deterministic-confirmation host procedure
+and requires an active verified account. These capabilities never grant database, SSH, deployment,
+storage or private cross-tenant access. See
+[`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
+
 ## 18. Release Gates
 
 Before invite-only private beta:

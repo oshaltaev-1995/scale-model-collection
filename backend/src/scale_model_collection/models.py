@@ -472,6 +472,67 @@ class ClosedAlphaInvitation(TimestampMixin, Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class LegalAcceptance(Base):
+    """Append-only evidence of one versioned account contract/notice acknowledgement."""
+
+    __tablename__ = "legal_acceptances"
+    __table_args__ = (
+        CheckConstraint(
+            "document_type IN ('terms', 'privacy_notice')",
+            name="ck_legal_acceptances_document_type",
+        ),
+        UniqueConstraint(
+            "user_id", "document_type", "document_version", name="uq_legal_acceptance_version"
+        ),
+        Index("ix_legal_acceptances_user_created", "user_id", "accepted_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_legal_acceptances_user", ondelete="CASCADE"),
+        nullable=False,
+    )
+    document_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    document_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    accepted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class PublicProfilePublicationConsent(Base):
+    """Append-only grant/revocation evidence for unlimited-audience profile fields."""
+
+    __tablename__ = "public_profile_publication_consents"
+    __table_args__ = (
+        CheckConstraint(
+            "action IN ('grant', 'revoke')",
+            name="ck_public_profile_publication_consents_action",
+        ),
+        Index(
+            "ix_public_profile_publication_consents_user_created",
+            "user_id",
+            "created_at",
+            "id",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id", name="fk_public_profile_publication_consents_user", ondelete="CASCADE"
+        ),
+        nullable=False,
+    )
+    document_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    fields_json: Mapped[list[str]] = mapped_column(JSONB, nullable=False, default=list)
+    action: Mapped[str] = mapped_column(String(16), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
 class PublicProfile(TimestampMixin, Base):
     __tablename__ = "public_profiles"
     __table_args__ = (

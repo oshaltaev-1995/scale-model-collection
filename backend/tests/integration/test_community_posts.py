@@ -88,6 +88,11 @@ async def _create_profile(
             "display_name": handle.replace("-", " ").title(),
             "interests": [],
             "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
         },
     )
     assert response.status_code == 201, response.text

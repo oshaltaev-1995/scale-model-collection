@@ -238,6 +238,11 @@ async def test_missing_or_inactive_public_profile_creates_no_activity_and_share_
             "display_name": "Inactive actor",
             "interests": [],
             "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
         },
     )
     assert profile.status_code == 201

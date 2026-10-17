@@ -62,6 +62,26 @@ def test_provider_credentials_are_required_but_not_written_to_environment() -> N
     assert "docker compose" not in source
 
 
+def test_social_activation_is_explicit_and_requires_a_verified_contact() -> None:
+    functions = _load()
+    backup = {name: f"backup-{name}" for name in functions["BACKUP_KEYS"]}
+    journal = {name: f"journal-{name}" for name in functions["JOURNAL_KEYS"]}
+
+    rendered = functions["_render_environment"](
+        "c" * 40,
+        backup,
+        journal,
+        social_enabled=True,
+        privacy_contact_email="privacy@omaverstas.com",
+    ).decode()
+    values = dict(line.split("=", 1) for line in rendered.splitlines())
+
+    assert values["SMC_COMMUNITY_NETWORK_ENABLED"] == "true"
+    assert values["SMC_MESSAGING_EXCHANGE_ENABLED"] == "true"
+    assert values["SMC_CLOSED_ALPHA_ENFORCED"] == "true"
+    assert values["SMC_PRIVACY_CONTACT_EMAIL"] == "privacy@omaverstas.com"
+
+
 def test_installer_parses_on_ubuntu_python_3_12() -> None:
     ast.parse(
         INSTALLER.read_text(encoding="utf-8"),

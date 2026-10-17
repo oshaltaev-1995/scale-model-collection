@@ -24,6 +24,14 @@ export interface PublicProfile {
 export interface OwnerPublicProfile extends PublicProfile {
   status: 'active' | 'inactive';
   updated_at: string;
+  publication_consent_version: string | null;
+  publication_consent_fields: string[];
+}
+
+export interface PublicationConsentInput {
+  version: '2026-10-17';
+  confirmed: true;
+  fields: ('handle' | 'display_name' | 'bio' | 'location' | 'interests' | 'links')[];
 }
 
 export interface PublicProfileCollectionSummary {
@@ -56,6 +64,7 @@ export interface CreatePublicProfileInput {
   location: string | null;
   interests: string[];
   links: PublicProfileLink[];
+  publication_consent: PublicationConsentInput;
 }
 
 export interface UpdatePublicProfileInput {
@@ -66,6 +75,7 @@ export interface UpdatePublicProfileInput {
   interests?: string[];
   links?: PublicProfileLink[];
   active?: boolean;
+  publication_consent?: PublicationConsentInput;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -83,6 +93,13 @@ export class PublicProfileService {
 
   update(input: UpdatePublicProfileInput): Observable<OwnerPublicProfile> {
     return this.http.patch<OwnerPublicProfile>(`${this.apiBase}/public-profile`, input);
+  }
+
+  revokePublicationConsent(): Observable<OwnerPublicProfile> {
+    return this.http.post<OwnerPublicProfile>(
+      `${this.apiBase}/public-profile/publication-consent/revoke`,
+      {},
+    );
   }
 
   getPublic(handle: string): Observable<PublicProfile> {
@@ -123,6 +140,8 @@ export class PublicProfileService {
       PUBLIC_PROFILE_HANDLE_TAKEN: $localize`:@@publicProfileErrorHandleTaken:This public handle is already in use.`,
       PUBLIC_PROFILE_ALREADY_EXISTS: $localize`:@@publicProfileErrorAlreadyExists:Your account already has a public profile. Reload it to continue.`,
       PUBLIC_PROFILE_STALE: $localize`:@@publicProfileErrorStale:Your public profile changed in another session. Reload it and try again.`,
+      PUBLIC_PROFILE_CONSENT_REQUIRED: $localize`:@@publicProfileErrorConsentRequired:Confirm the public profile fields before making them visible.`,
+      PUBLIC_PROFILE_CONSENT_FIELDS_INVALID: $localize`:@@publicProfileErrorConsentFields:Select every populated field that will be public, and no empty optional field.`,
       PUBLIC_PROFILE_LINK_INVALID: $localize`:@@publicProfileErrorLinkInvalid:Use a safe public HTTP or HTTPS link.`,
       PUBLIC_PROFILE_LINKS_INVALID: $localize`:@@publicProfileErrorLinksInvalid:Check the public link labels and use safe HTTP or HTTPS URLs.`,
       PUBLIC_PROFILE_NOT_FOUND: $localize`:@@publicProfileErrorNotFound:This public profile is unavailable.`,

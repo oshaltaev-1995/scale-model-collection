@@ -115,6 +115,43 @@
           >
         </label>
       </div>
+      <fieldset class="publication-consent">
+        <legend i18n="@@publicProfileConsentLegend">Public dissemination consent</legend>
+        <p i18n="@@publicProfileConsentIntro">
+          This is separate from the Terms. Select exactly the profile fields you want available to
+          an unlimited audience. Optional fields must be empty unless selected. You can revoke this
+          consent at any time; revocation hides the profile.
+        </p>
+        <div class="consent-field-grid">
+          @for (field of availableConsentFields; track field) {
+            <label class="consent-field">
+              <input
+                type="checkbox"
+                [checked]="consentFields.has(field)"
+                (change)="toggleConsentField(field, $any($event.target).checked)"
+              />
+              <span>{{ consentFieldLabel(field) }}</span>
+            </label>
+          }
+        </div>
+        <label class="consent-confirmation">
+          <input type="checkbox" name="consentConfirmed" [(ngModel)]="consentConfirmed" />
+          <span i18n="@@publicProfileConsentConfirm">
+            I voluntarily consent to publication of the selected fields (version 2026-10-17).
+          </span>
+        </label>
+        @if (profile()?.publication_consent_version) {
+          <button
+            type="button"
+            class="secondary-action"
+            [disabled]="saving()"
+            (click)="revokePublicationConsent()"
+            i18n="@@publicProfileConsentRevoke"
+          >
+            Revoke publication consent and hide profile
+          </button>
+        }
+      </fieldset>
       <div class="form-actions">
         <button
           type="button"

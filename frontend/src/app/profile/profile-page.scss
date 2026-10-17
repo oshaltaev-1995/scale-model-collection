@@ -83,6 +83,48 @@ input[readonly] {
   grid-column: 1 / -1;
 }
 
+.publication-consent {
+  border: 1px solid var(--smc-border);
+  border-radius: var(--ov-radius-md);
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+
+.publication-consent legend {
+  font-weight: 800;
+  padding-inline: 0.4rem;
+}
+
+.publication-consent > p {
+  color: var(--smc-muted);
+  line-height: 1.5;
+}
+
+.consent-field-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.consent-field,
+.consent-confirmation {
+  align-items: flex-start;
+  display: flex;
+  font-weight: 500;
+  gap: 0.55rem;
+}
+
+.consent-field input,
+.consent-confirmation input {
+  margin-top: 0.2rem;
+  width: auto;
+}
+
+.consent-confirmation {
+  line-height: 1.45;
+  margin: 1rem 0;
+}
+
 .handle-input {
   display: flex;
   align-items: center;

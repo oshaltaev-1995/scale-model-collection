@@ -37,13 +37,26 @@ export class AuthPage {
     token: new FormControl(this.route.snapshot.queryParamMap.get('token') ?? '', {
       nonNullable: true,
     }),
+    acceptTerms: new FormControl(false, {
+      nonNullable: true,
+      validators: [Validators.requiredTrue],
+    }),
+    acknowledgePrivacy: new FormControl(false, {
+      nonNullable: true,
+      validators: [Validators.requiredTrue],
+    }),
   });
 
   protected canSubmit(): boolean {
     const controls = this.form.controls;
     switch (this.mode) {
       case 'register':
-        return controls.email.valid && controls.password.valid;
+        return (
+          controls.email.valid &&
+          controls.password.valid &&
+          controls.acceptTerms.valid &&
+          controls.acknowledgePrivacy.valid
+        );
       case 'login':
         return controls.email.valid && controls.password.valid;
       case 'verify':
@@ -68,6 +81,10 @@ export class AuthPage {
           email: value.email,
           password: value.password,
           preferred_locale: this.locale.current,
+          terms_version: '2026-10-17',
+          accept_terms: true,
+          privacy_policy_version: '2026-10-17',
+          acknowledge_privacy_policy: true,
         });
         break;
       case 'verify':

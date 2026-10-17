@@ -77,6 +77,11 @@ async def _profile_and_default_collection(
             "display_name": f"Collector {handle}",
             "interests": [],
             "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
         },
     )
     assert created.status_code == 201, created.text

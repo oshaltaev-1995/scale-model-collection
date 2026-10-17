@@ -371,6 +371,11 @@ async def test_feed_includes_safe_catalogue_contribution_from_followed_profile(
             "display_name": "Feed contributor",
             "interests": [],
             "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
         },
     )
     assert profile.status_code == 201, profile.text

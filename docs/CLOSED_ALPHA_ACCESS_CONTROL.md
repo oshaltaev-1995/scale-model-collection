@@ -3,7 +3,8 @@
 **Package:** ALPHA-1 + ROLE-1
 
 **Date:** 2026-10-16
-**Production activation contract:** Community and Messaging/Exchange remain disabled.
+**Production activation contract:** Community and Messaging/Exchange remain disabled until the
+verified inbound privacy-contact gate and the remaining deployment gates pass.
 
 ## Boundary
 
@@ -12,6 +13,11 @@
 require `SMC_COMMUNITY_NETWORK_ENABLED=true`; Messaging/Exchange routes additionally require
 `SMC_MESSAGING_EXCHANGE_ENABLED=true`. These product flags remain false until a later reviewed
 activation.
+
+When enforcement is active, protected social operations also require evidence that the account
+accepted the current Terms and acknowledged the current Privacy Policy. New registrations write
+that evidence transactionally; existing accounts must confirm both current documents in Account
+settings. This is independent from optional public-profile dissemination consent.
 
 Invitations are single-use database records keyed by a domain-separated HMAC of the normalized
 email. The address and any invitation secret are not stored in Git or returned by the API.
@@ -74,18 +80,24 @@ personal collection, wishlist, privacy, erasure and account-recovery behavior is
 
 ## Remaining activation gates
 
-- classify the existing production accounts and grant only the four controlled personas;
+- complete normal registration/email verification for the invited moderator and regular-user
+  accounts, then grant the exact intended roles;
 - complete exact verified Owner/Admin assignment through the audited operator procedure;
-- perform independent black-box authorization testing with all four accounts and a guest;
-- resolve remaining RELEASE-LEGAL/P7.19 blockers;
-- explicitly review and activate the two product flags in a later package.
+- provision and verify `support@omaverstas.com` with `privacy@omaverstas.com` as its inbound alias;
+- perform independent black-box authorization testing with the three-account A/B/C matrix and a
+  guest (`.fi` account D was explicitly removed from scope by the owner);
+- deploy and verify the versioned legal acceptance and public-profile dissemination-consent
+  migration described in [`CLOSED_ALPHA_LEGAL_MINIMUM.md`](CLOSED_ALPHA_LEGAL_MINIMUM.md);
+- resolve the remaining RELEASE-LEGAL/P7.19 blockers and explicitly activate both product flags.
 
-This package does not admit external users and does not complete RELEASE-LEGAL or P7.19.
+This package does not admit external users and does not complete RELEASE-LEGAL or P7.19. Invitation
+creation does not create an account, set a password or send a message; each invitee must complete
+normal browser registration and email verification.
 
 ## Rollback floor
 
-Migration `20261016_0052` is additive and has an explicit tested downgrade to `20261010_0051`, but
-the previous runtime intentionally refuses a newer exact schema revision. Rollback therefore
+Migrations `20261016_0052` and `20261017_0053` are additive; `0053` has an explicit downgrade to
+`0052`. The previous runtime intentionally refuses a newer exact schema revision. Rollback therefore
 stops candidate API/worker processes, treats schema downgrade as a separate operator decision, and
 only then restores the previous image. Because that previous public release predates invite-only
 registration, production rollback must keep the public edge unavailable until the Closed Alpha

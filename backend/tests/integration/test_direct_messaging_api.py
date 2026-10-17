@@ -70,6 +70,11 @@ async def _register_profile(
             "location": "PRIVATE LOCATION",
             "interests": ["PRIVATE INTEREST"],
             "links": [{"label": "PRIVATE LINK", "url": "https://example.test/private"}],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+            },
         },
     )
     assert response.status_code == 201, response.text

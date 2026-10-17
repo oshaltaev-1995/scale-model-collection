@@ -215,12 +215,22 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
 
     for name in ("backend", "worker"):
         environment = services[name].get("environment", {})
-        if environment.get("SMC_MESSAGING_EXCHANGE_ENABLED") not in (False, "false"):
-            raise PreflightError(f"Messaging/Exchange must remain false: {name}")
-        if environment.get("SMC_COMMUNITY_NETWORK_ENABLED") not in (False, "false"):
-            raise PreflightError(f"Community Network must remain false: {name}")
+        messaging_enabled = environment.get("SMC_MESSAGING_EXCHANGE_ENABLED") in (
+            True,
+            "true",
+        )
+        community_enabled = environment.get("SMC_COMMUNITY_NETWORK_ENABLED") in (
+            True,
+            "true",
+        )
+        if messaging_enabled != community_enabled:
+            raise PreflightError(f"social feature gates must change together: {name}")
         if environment.get("SMC_CLOSED_ALPHA_ENFORCED") not in (True, "true"):
             raise PreflightError(f"Closed Alpha enforcement must remain true: {name}")
+        if messaging_enabled and not environment.get("SMC_PRIVACY_CONTACT_EMAIL"):
+            raise PreflightError(
+                f"social activation requires a privacy contact: {name}"
+            )
         if environment.get("SMC_S3_MANAGE_BUCKET") not in (False, "false"):
             raise PreflightError(f"production bucket management must remain false: {name}")
         if environment.get("SMC_EMAIL_PROVIDER") != "mailganer":
@@ -279,8 +289,16 @@ def validate_configuration(configuration: dict[str, Any]) -> dict[str, object]:
     if networks.get("provider-egress", {}).get("internal") is True:
         raise PreflightError("provider egress network must reach production providers")
 
+    feature_enabled = services["backend"].get("environment", {}).get(
+        "SMC_COMMUNITY_NETWORK_ENABLED"
+    ) in (True, "true")
+    if feature_enabled != (
+        services["worker"].get("environment", {}).get("SMC_COMMUNITY_NETWORK_ENABLED")
+        in (True, "true")
+    ):
+        raise PreflightError("backend and worker social feature gates must match")
     return {
-        "feature_enabled": False,
+        "feature_enabled": feature_enabled,
         "profiles": {
             "edge": "public",
             "migration": "maintenance",

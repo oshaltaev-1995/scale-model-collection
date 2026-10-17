@@ -51,6 +51,7 @@ from scale_model_collection.api.feed import router as feed_router
 from scale_model_collection.api.follows import router as follows_router
 from scale_model_collection.api.health import router as health_router
 from scale_model_collection.api.history import router as history_router
+from scale_model_collection.api.legal import router as legal_router
 from scale_model_collection.api.media import router as media_router
 from scale_model_collection.api.moderation import router as moderation_router
 from scale_model_collection.api.notification_preferences import (
@@ -162,6 +163,7 @@ def create_app(
     app.include_router(health_router)
     app.include_router(runtime_capabilities_router)
     app.include_router(auth_router)
+    app.include_router(legal_router)
     app.include_router(owner_admin_router)
     app.include_router(catalogue_router)
     app.include_router(catalogue_contributor_router)

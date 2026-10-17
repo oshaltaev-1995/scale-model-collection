@@ -26,10 +26,12 @@ from scale_model_collection.auth import (
 )
 from scale_model_collection.closed_alpha import invitation_email_digest
 from scale_model_collection.collection_domain import collection_slug_base
+from scale_model_collection.legal import PRIVACY_POLICY_VERSION, TERMS_VERSION
 from scale_model_collection.models import (
     ClosedAlphaInvitation,
     Collection,
     EmailVerificationToken,
+    LegalAcceptance,
     PasswordResetToken,
     Session,
     User,
@@ -56,6 +58,10 @@ class RegisterRequest(BaseModel):
     password: SecretStr
     preferred_locale: Literal["en", "ru"] = "en"
     preferred_currency: str = Field(default="EUR", min_length=3, max_length=3)
+    terms_version: Literal["2026-10-17"]
+    accept_terms: Literal[True]
+    privacy_policy_version: Literal["2026-10-17"]
+    acknowledge_privacy_policy: Literal[True]
 
 
 class EmailRequest(BaseModel):
@@ -205,6 +211,20 @@ async def register(
                     is_default=True,
                 )
                 session.add(collection)
+                session.add_all(
+                    [
+                        LegalAcceptance(
+                            user_id=user.id,
+                            document_type="terms",
+                            document_version=TERMS_VERSION,
+                        ),
+                        LegalAcceptance(
+                            user_id=user.id,
+                            document_type="privacy_notice",
+                            document_version=PRIVACY_POLICY_VERSION,
+                        ),
+                    ]
+                )
                 if invitation is not None:
                     invitation.accepted_user_id = user.id
                     invitation.accepted_at = utcnow()

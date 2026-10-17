@@ -84,6 +84,11 @@ async def _owner(
             "location": "PRIVATE LOCATION SENTINEL",
             "interests": ["PRIVATE INTEREST SENTINEL"],
             "links": [{"label": "Private link", "url": "https://private.invalid"}],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+            },
         },
     )
     assert response.status_code == 201, response.text

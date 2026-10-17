@@ -5,9 +5,12 @@ import { finalize } from 'rxjs';
 
 import {
   OwnerPublicProfile,
+  PublicationConsentInput,
   PublicProfileLink,
   PublicProfileService,
 } from '../core/public-profile.service';
+
+type PublicationField = PublicationConsentInput['fields'][number];
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -30,6 +33,16 @@ export class ProfilePage implements OnInit {
   protected location = '';
   protected interestsText = '';
   protected linksText = '';
+  protected consentConfirmed = false;
+  protected readonly consentFields = new Set<PublicationField>();
+  protected readonly availableConsentFields: PublicationField[] = [
+    'handle',
+    'display_name',
+    'bio',
+    'location',
+    'interests',
+    'links',
+  ];
 
   ngOnInit(): void {
     this.load();
@@ -67,10 +80,22 @@ export class ProfilePage implements OnInit {
       interests: this.lineValues(this.interestsText),
       links,
     };
+    const requiredFields = this.requiredConsentFields(common);
+    if (!this.consentMatches(requiredFields)) {
+      this.error.set(
+        $localize`:@@publicProfileConsentSelectionRequired:Confirm exactly the profile fields that will be visible to anyone.`,
+      );
+      return;
+    }
+    const publication_consent = this.publicationConsent(requiredFields);
     const current = this.profile();
     const request = current
-      ? this.profiles.update({ expected_updated_at: current.updated_at, ...common })
-      : this.profiles.create({ handle: this.handle.trim(), ...common });
+      ? this.profiles.update({
+          expected_updated_at: current.updated_at,
+          ...common,
+          publication_consent,
+        })
+      : this.profiles.create({ handle: this.handle.trim(), ...common, publication_consent });
     this.saving.set(true);
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (profile) => {
@@ -86,9 +111,27 @@ export class ProfilePage implements OnInit {
     if (!current || this.saving()) return;
     this.error.set('');
     this.notice.set('');
+    let publication_consent: PublicationConsentInput | undefined;
+    if (active) {
+      const links = this.parseLinks();
+      if (!links) return;
+      const requiredFields = this.requiredConsentFields({
+        bio: this.bio.trim() || null,
+        location: this.location.trim() || null,
+        interests: this.lineValues(this.interestsText),
+        links,
+      });
+      if (!this.consentMatches(requiredFields)) {
+        this.error.set(
+          $localize`:@@publicProfileConsentReactivate:Confirm exactly the public fields before making the profile visible again.`,
+        );
+        return;
+      }
+      publication_consent = this.publicationConsent(requiredFields);
+    }
     this.saving.set(true);
     this.profiles
-      .update({ expected_updated_at: current.updated_at, active })
+      .update({ expected_updated_at: current.updated_at, active, publication_consent })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: (profile) => {
@@ -97,6 +140,30 @@ export class ProfilePage implements OnInit {
             active
               ? $localize`:@@publicProfileActivated:Your public profile is visible again.`
               : $localize`:@@publicProfileDeactivated:Your public profile is now hidden.`,
+          );
+        },
+        error: (error) => this.error.set(this.profiles.errorMessage(error)),
+      });
+  }
+
+  protected toggleConsentField(field: PublicationField, checked: boolean): void {
+    if (checked) this.consentFields.add(field);
+    else this.consentFields.delete(field);
+  }
+
+  protected revokePublicationConsent(): void {
+    if (!this.profile() || this.saving()) return;
+    this.saving.set(true);
+    this.error.set('');
+    this.notice.set('');
+    this.profiles
+      .revokePublicationConsent()
+      .pipe(finalize(() => this.saving.set(false)))
+      .subscribe({
+        next: (profile) => {
+          this.applyProfile(profile);
+          this.notice.set(
+            $localize`:@@publicProfileConsentRevoked:Publication consent was revoked and the public profile is hidden.`,
           );
         },
         error: (error) => this.error.set(this.profiles.errorMessage(error)),
@@ -117,6 +184,8 @@ export class ProfilePage implements OnInit {
     this.location = '';
     this.interestsText = '';
     this.linksText = '';
+    this.consentConfirmed = false;
+    this.consentFields.clear();
   }
 
   private applyProfile(profile: OwnerPublicProfile): void {
@@ -127,6 +196,28 @@ export class ProfilePage implements OnInit {
     this.location = profile.location ?? '';
     this.interestsText = profile.interests.join('\n');
     this.linksText = profile.links.map((link) => `${link.label} | ${link.url}`).join('\n');
+    this.consentConfirmed = false;
+    this.consentFields.clear();
+    for (const field of profile.publication_consent_fields ?? []) {
+      if (this.isPublicationField(field)) this.consentFields.add(field);
+    }
+  }
+
+  protected consentFieldLabel(field: PublicationField): string {
+    switch (field) {
+      case 'handle':
+        return $localize`:@@publicProfileConsentFieldHandle:Public handle`;
+      case 'display_name':
+        return $localize`:@@publicProfileConsentFieldDisplayName:Display name`;
+      case 'bio':
+        return $localize`:@@publicProfileConsentFieldBio:Biography`;
+      case 'location':
+        return $localize`:@@publicProfileConsentFieldLocation:Location`;
+      case 'interests':
+        return $localize`:@@publicProfileConsentFieldInterests:Interests`;
+      case 'links':
+        return $localize`:@@publicProfileConsentFieldLinks:Links`;
+    }
   }
 
   private lineValues(raw: string): string[] {
@@ -150,5 +241,35 @@ export class ProfilePage implements OnInit {
       links.push({ label: line.slice(0, separator).trim(), url: line.slice(separator + 1).trim() });
     }
     return links;
+  }
+
+  private requiredConsentFields(input: {
+    bio: string | null;
+    location: string | null;
+    interests: string[];
+    links: PublicProfileLink[];
+  }): PublicationField[] {
+    const fields: PublicationField[] = ['handle', 'display_name'];
+    if (input.bio) fields.push('bio');
+    if (input.location) fields.push('location');
+    if (input.interests.length) fields.push('interests');
+    if (input.links.length) fields.push('links');
+    return fields;
+  }
+
+  private consentMatches(requiredFields: PublicationField[]): boolean {
+    return (
+      this.consentConfirmed &&
+      requiredFields.every((field) => this.consentFields.has(field)) &&
+      [...this.consentFields].every((field) => requiredFields.includes(field))
+    );
+  }
+
+  private publicationConsent(fields: PublicationField[]): PublicationConsentInput {
+    return { version: '2026-10-17', confirmed: true, fields };
+  }
+
+  private isPublicationField(value: string): value is PublicationField {
+    return ['handle', 'display_name', 'bio', 'location', 'interests', 'links'].includes(value);
   }
 }

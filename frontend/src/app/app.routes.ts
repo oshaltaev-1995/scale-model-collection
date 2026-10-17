@@ -96,6 +96,26 @@ export const routes: Routes = [
     data: { mode: 'reset' },
   },
   {
+    path: 'terms',
+    loadComponent: () => import('./legal/legal-page').then((module) => module.LegalPage),
+    data: { document: 'terms' },
+  },
+  {
+    path: 'privacy-policy',
+    loadComponent: () => import('./legal/legal-page').then((module) => module.LegalPage),
+    data: { document: 'privacy' },
+  },
+  {
+    path: 'community-guidelines',
+    loadComponent: () => import('./legal/legal-page').then((module) => module.LegalPage),
+    data: { document: 'community' },
+  },
+  {
+    path: 'contacts',
+    loadComponent: () => import('./legal/legal-page').then((module) => module.LegalPage),
+    data: { document: 'contacts' },
+  },
+  {
     path: 'account',
     loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),
   },
@@ -220,13 +240,11 @@ export const routes: Routes = [
   },
   {
     path: 'catalogue',
-    canActivate: [authenticatedGuard],
     loadComponent: () =>
       import('./catalogue/catalogue-page').then((module) => module.CataloguePage),
   },
   {
     path: 'catalogue/items/:catalogueItemId',
-    canActivate: [authenticatedGuard],
     loadComponent: () =>
       import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),
   },

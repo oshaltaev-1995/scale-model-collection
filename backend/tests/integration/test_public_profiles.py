@@ -15,7 +15,13 @@ from tests.integration.test_collections_items import _register_verify_login
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
-from scale_model_collection.models import Media, PublicProfile, User, UserStatus
+from scale_model_collection.models import (
+    Media,
+    PublicProfile,
+    PublicProfilePublicationConsent,
+    User,
+    UserStatus,
+)
 from scale_model_collection.security import utcnow
 
 ORIGIN = "http://testserver"
@@ -55,7 +61,120 @@ def _profile_payload(handle: str = "collector-43") -> dict[str, object]:
         "location": "Helsinki, Finland",
         "interests": ["Soviet models", "Автобусы"],
         "links": [{"label": "Reference", "url": "https://example.test/collector"}],
+        "publication_consent": {
+            "version": "2026-10-17",
+            "confirmed": True,
+            "fields": ["handle", "display_name", "bio", "location", "interests", "links"],
+        },
     }
+
+
+@pytest.mark.integration
+async def test_publication_consent_is_separate_exact_append_only_and_revocable(
+    profile_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = profile_context
+    headers = await _register_verify_login(
+        client, database, settings, email="consent-owner@example.com"
+    )
+    missing = _profile_payload("consent-owner")
+    del missing["publication_consent"]
+    assert (
+        await client.post("/api/v1/public-profile", headers=headers, json=missing)
+    ).status_code == 422
+
+    mismatched = _profile_payload("consent-owner")
+    mismatched["publication_consent"] = {
+        "version": "2026-10-17",
+        "confirmed": True,
+        "fields": ["handle", "display_name"],
+    }
+    assert (
+        await client.post("/api/v1/public-profile", headers=headers, json=mismatched)
+    ).status_code == 422
+
+    minimal = _profile_payload("consent-owner")
+    minimal.update({"bio": None, "location": None, "interests": [], "links": []})
+    minimal["publication_consent"] = {
+        "version": "2026-10-17",
+        "confirmed": True,
+        "fields": ["handle", "display_name"],
+    }
+    created = await client.post("/api/v1/public-profile", headers=headers, json=minimal)
+    assert created.status_code == 201, created.text
+    assert created.json()["publication_consent_fields"] == ["display_name", "handle"]
+
+    expanded_without_consent = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": created.json()["updated_at"],
+            "location": "Moscow",
+        },
+    )
+    assert expanded_without_consent.status_code == 422
+    assert expanded_without_consent.json()["detail"]["code"] == "PUBLIC_PROFILE_CONSENT_REQUIRED"
+
+    expanded = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": created.json()["updated_at"],
+            "location": "Moscow",
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "location"],
+            },
+        },
+    )
+    assert expanded.status_code == 200, expanded.text
+
+    revoked = await client.post(
+        "/api/v1/public-profile/publication-consent/revoke", headers=headers, json={}
+    )
+    assert revoked.status_code == 200
+    assert revoked.json()["status"] == "inactive"
+    assert revoked.json()["publication_consent_fields"] == []
+    assert (await client.get("/api/v1/public-profiles/consent-owner")).status_code == 404
+
+    no_new_grant = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={"expected_updated_at": revoked.json()["updated_at"], "active": True},
+    )
+    assert no_new_grant.status_code == 422
+    reactivated = await client.patch(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "expected_updated_at": revoked.json()["updated_at"],
+            "active": True,
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name", "location"],
+            },
+        },
+    )
+    assert reactivated.status_code == 200, reactivated.text
+    assert reactivated.json()["status"] == "active"
+
+    async with database.sessions() as session:
+        rows = (
+            (
+                await session.execute(
+                    select(PublicProfilePublicationConsent).order_by(
+                        PublicProfilePublicationConsent.created_at,
+                        PublicProfilePublicationConsent.id,
+                    )
+                )
+            )
+            .scalars()
+            .all()
+        )
+    assert [row.action for row in rows] == ["grant", "grant", "revoke", "grant"]
+    assert [row.document_version for row in rows] == ["2026-10-17"] * 4
 
 
 @pytest.mark.integration

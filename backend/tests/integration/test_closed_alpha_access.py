@@ -19,6 +19,7 @@ from scale_model_collection.models import (
     BackgroundJob,
     ClosedAlphaInvitation,
     Collection,
+    LegalAcceptance,
     User,
     UserStatus,
 )
@@ -73,6 +74,10 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "password": "a secure password for phase two",
             "preferred_locale": "en",
             "preferred_currency": "EUR",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
         },
     )
     assert denied.status_code == 202
@@ -92,6 +97,10 @@ async def test_registration_is_generic_invite_only_and_cannot_self_escalate(
             "password": "a secure password for phase two",
             "preferred_locale": "en",
             "preferred_currency": "EUR",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
             "is_owner_admin": True,
             "is_community_moderator": True,
         },
@@ -148,6 +157,62 @@ async def test_participant_gate_is_independent_from_collections_and_feature_flag
     settings.messaging_exchange_enabled = False
     assert (await client.get("/api/v1/community/posting-restriction")).status_code == 404
     assert (await client.get("/api/v1/direct-conversations")).status_code == 404
+
+
+@pytest.mark.integration
+async def test_existing_participant_must_accept_current_legal_documents(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = alpha_context
+    email = "legacy-participant@example.com"
+    await _invite(database, settings, email)
+    headers = await _register_verify_login(client, database, settings, email=email)
+
+    async with database.sessions.begin() as session:
+        user = await session.scalar(select(User).where(User.email == email))
+        assert user is not None
+        await session.execute(
+            text("DELETE FROM legal_acceptances WHERE user_id = :user_id"),
+            {"user_id": user.id},
+        )
+
+    blocked = await client.get("/api/v1/follows")
+    assert blocked.status_code == 403
+    assert blocked.json()["detail"]["code"] == "LEGAL_ACCEPTANCE_REQUIRED"
+    status_response = await client.get("/api/v1/legal/acceptance")
+    assert status_response.status_code == 200
+    assert status_response.json()["terms_accepted"] is False
+    assert status_response.json()["privacy_policy_acknowledged"] is False
+
+    accepted = await client.post(
+        "/api/v1/legal/acceptance",
+        headers=headers,
+        json={
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
+        },
+    )
+    assert accepted.status_code == 200, accepted.text
+    assert accepted.json()["terms_accepted"] is True
+    assert accepted.json()["privacy_policy_acknowledged"] is True
+    assert (await client.get("/api/v1/follows")).status_code == 200
+
+    async with database.sessions() as session:
+        rows = (
+            (
+                await session.execute(
+                    select(LegalAcceptance).where(LegalAcceptance.user_id == user.id)
+                )
+            )
+            .scalars()
+            .all()
+        )
+    assert {(row.document_type, row.document_version) for row in rows} == {
+        ("terms", "2026-10-17"),
+        ("privacy_notice", "2026-10-17"),
+    }
 
 
 @pytest.mark.integration

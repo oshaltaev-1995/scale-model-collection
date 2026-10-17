@@ -57,7 +57,7 @@ function submitButton(fixture: ComponentFixture<AuthPage>): HTMLButtonElement {
 describe('AuthPage mode-specific submission', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('requires a valid email and password for registration', async () => {
+  it('requires credentials and two separate unchecked legal acknowledgements', async () => {
     const fixture = await render('register');
     expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
@@ -70,7 +70,20 @@ describe('AuthPage mode-specific submission', () => {
 
     fill(fixture, '#email', 'collector@example.com');
     fill(fixture, '#password', 'correct horse battery staple');
+    expect(submitButton(fixture).disabled).toBe(true);
+
+    const terms = fixture.nativeElement.querySelector('#accept-terms') as HTMLInputElement;
+    const privacy = fixture.nativeElement.querySelector('#acknowledge-privacy') as HTMLInputElement;
+    expect(terms.checked).toBe(false);
+    expect(privacy.checked).toBe(false);
+    terms.click();
+    fixture.detectChanges();
+    expect(submitButton(fixture).disabled).toBe(true);
+    privacy.click();
+    fixture.detectChanges();
     expect(submitButton(fixture).disabled).toBe(false);
+    expect(fixture.nativeElement.querySelector('a[href="/terms"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('a[href="/privacy-policy"]')).not.toBeNull();
   });
 
   it('requires complete valid credentials for login', async () => {

@@ -10,7 +10,18 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
-from scale_model_collection.models import PublicProfile, PublicProfileStatus, User, UserStatus
+from scale_model_collection.legal import (
+    PUBLIC_PROFILE_ALLOWED_FIELDS,
+    PUBLIC_PROFILE_CONSENT_VERSION,
+    public_profile_fields,
+)
+from scale_model_collection.models import (
+    PublicProfile,
+    PublicProfilePublicationConsent,
+    PublicProfileStatus,
+    User,
+    UserStatus,
+)
 from scale_model_collection.public_profiles import (
     PUBLIC_PROFILE_BIO_MAX_LENGTH,
     PUBLIC_PROFILE_DISPLAY_NAME_MAX_LENGTH,
@@ -38,6 +49,14 @@ class PublicLink(StrictRequest):
     url: str = Field(min_length=1, max_length=2048)
 
 
+class PublicationConsent(StrictRequest):
+    version: Literal["2026-10-17"]
+    confirmed: Literal[True]
+    fields: list[Literal["handle", "display_name", "bio", "location", "interests", "links"]] = (
+        Field(min_length=2, max_length=6)
+    )
+
+
 class PublicProfileCreate(StrictRequest):
     handle: str = Field(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)
     display_name: str = Field(min_length=1, max_length=PUBLIC_PROFILE_DISPLAY_NAME_MAX_LENGTH)
@@ -45,6 +64,7 @@ class PublicProfileCreate(StrictRequest):
     location: str | None = Field(default=None, max_length=PUBLIC_PROFILE_LOCATION_MAX_LENGTH)
     interests: list[str] = Field(default_factory=list, max_length=PUBLIC_PROFILE_INTEREST_MAX_COUNT)
     links: list[PublicLink] = Field(default_factory=list, max_length=PUBLIC_PROFILE_LINK_MAX_COUNT)
+    publication_consent: PublicationConsent
 
 
 class PublicProfileUpdate(StrictRequest):
@@ -57,6 +77,7 @@ class PublicProfileUpdate(StrictRequest):
     interests: list[str] = Field(default_factory=list, max_length=PUBLIC_PROFILE_INTEREST_MAX_COUNT)
     links: list[PublicLink] = Field(default_factory=list, max_length=PUBLIC_PROFILE_LINK_MAX_COUNT)
     active: bool = False
+    publication_consent: PublicationConsent | None = None
 
     @model_validator(mode="after")
     def require_change(self) -> PublicProfileUpdate:
@@ -83,6 +104,8 @@ class PublicProfileResponse(BaseModel):
 class OwnerPublicProfileResponse(PublicProfileResponse):
     status: Literal["active", "inactive"]
     updated_at: datetime
+    publication_consent_version: str | None
+    publication_consent_fields: list[str]
 
 
 def _request_id(request: Request) -> str | None:
@@ -116,9 +139,19 @@ def _public_response(row: PublicProfile) -> PublicProfileResponse:
     )
 
 
-def _owner_response(row: PublicProfile) -> OwnerPublicProfileResponse:
+def _owner_response(
+    row: PublicProfile, consent: PublicProfilePublicationConsent | None = None
+) -> OwnerPublicProfileResponse:
     return OwnerPublicProfileResponse(
-        **_public_response(row).model_dump(), status=row.status, updated_at=row.updated_at
+        **_public_response(row).model_dump(),
+        status=cast(Literal["active", "inactive"], row.status),
+        updated_at=row.updated_at,
+        publication_consent_version=(
+            consent.document_version if consent is not None and consent.action == "grant" else None
+        ),
+        publication_consent_fields=(
+            list(consent.fields_json) if consent is not None and consent.action == "grant" else []
+        ),
     )
 
 
@@ -131,6 +164,55 @@ async def _owned_profile(
     return cast(PublicProfile | None, await session.scalar(statement))
 
 
+async def _latest_consent(
+    session: DBSession, owner_user_id: UUID, *, lock: bool = False
+) -> PublicProfilePublicationConsent | None:
+    statement = (
+        select(PublicProfilePublicationConsent)
+        .where(PublicProfilePublicationConsent.user_id == owner_user_id)
+        .order_by(
+            PublicProfilePublicationConsent.created_at.desc(),
+            PublicProfilePublicationConsent.id.desc(),
+        )
+        .limit(1)
+    )
+    if lock:
+        statement = statement.with_for_update()
+    return cast(PublicProfilePublicationConsent | None, await session.scalar(statement))
+
+
+def _required_fields(
+    *,
+    bio: str | None,
+    location: str | None,
+    interests: list[str],
+    links: list[dict[str, str]],
+) -> set[str]:
+    return public_profile_fields(bio=bio, location=location, interests=interests, links=links)
+
+
+def _validate_consent(consent: PublicationConsent, required_fields: set[str]) -> list[str]:
+    fields = set(consent.fields)
+    if fields != required_fields or not fields <= PUBLIC_PROFILE_ALLOWED_FIELDS:
+        raise auth_error(
+            "PUBLIC_PROFILE_CONSENT_FIELDS_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+        )
+    return sorted(fields)
+
+
+def _grant_consent(
+    session: DBSession, owner_user_id: UUID, consent: PublicationConsent, required_fields: set[str]
+) -> PublicProfilePublicationConsent:
+    row = PublicProfilePublicationConsent(
+        user_id=owner_user_id,
+        document_version=consent.version,
+        fields_json=_validate_consent(consent, required_fields),
+        action="grant",
+    )
+    session.add(row)
+    return row
+
+
 @owner_router.get("", response_model=OwnerPublicProfileResponse)
 async def get_own_public_profile(
     auth: CurrentAuth, session: DBSession
@@ -138,7 +220,7 @@ async def get_own_public_profile(
     row = await _owned_profile(session, auth.user.id)
     if row is None:
         raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
-    return _owner_response(row)
+    return _owner_response(row, await _latest_consent(session, auth.user.id))
 
 
 @owner_router.post(
@@ -190,6 +272,12 @@ async def create_public_profile(
                 status=PublicProfileStatus.ACTIVE,
             )
             session.add(row)
+            consent = _grant_consent(
+                session,
+                auth.user.id,
+                payload.publication_consent,
+                _required_fields(bio=bio, location=location, interests=interests, links=links),
+            )
             await session.flush()
             audit(
                 session,
@@ -202,7 +290,7 @@ async def create_public_profile(
             )
     except IntegrityError as error:
         raise auth_error(_creation_conflict_code(error), status.HTTP_409_CONFLICT) from error
-    return _owner_response(row)
+    return _owner_response(row, consent)
 
 
 @owner_router.patch("", response_model=OwnerPublicProfileResponse)
@@ -244,6 +332,34 @@ async def update_public_profile(
                 row.interests_json = clean_profile_interests(payload.interests)
             if "links" in fields:
                 row.links_json = clean_profile_links(_links_payload(payload.links))
+            required_fields = _required_fields(
+                bio=row.bio,
+                location=row.location,
+                interests=list(row.interests_json),
+                links=list(row.links_json),
+            )
+            current_consent = await _latest_consent(session, auth.user.id, lock=True)
+            consent_fields = (
+                set(current_consent.fields_json)
+                if current_consent is not None and current_consent.action == "grant"
+                else set()
+            )
+            will_be_active = (
+                payload.active if "active" in fields else row.status == PublicProfileStatus.ACTIVE
+            )
+            consent = current_consent
+            if will_be_active and not required_fields <= consent_fields:
+                if payload.publication_consent is None:
+                    raise auth_error(
+                        "PUBLIC_PROFILE_CONSENT_REQUIRED", status.HTTP_422_UNPROCESSABLE_CONTENT
+                    )
+                consent = _grant_consent(
+                    session, auth.user.id, payload.publication_consent, required_fields
+                )
+            elif payload.publication_consent is not None:
+                consent = _grant_consent(
+                    session, auth.user.id, payload.publication_consent, required_fields
+                )
             if "active" in fields:
                 row.status = (
                     PublicProfileStatus.ACTIVE if payload.active else PublicProfileStatus.INACTIVE
@@ -266,7 +382,37 @@ async def update_public_profile(
             )
     except PublicProfileValidationError as error:
         raise _validation_error(error) from error
-    return _owner_response(row)
+    return _owner_response(row, consent)
+
+
+@owner_router.post("/publication-consent/revoke", response_model=OwnerPublicProfileResponse)
+async def revoke_public_profile_consent(
+    request: Request, auth: UnsafeAuth, session: DBSession
+) -> OwnerPublicProfileResponse:
+    async with session.begin():
+        row = await _owned_profile(session, auth.user.id, lock=True)
+        if row is None:
+            raise auth_error("PUBLIC_PROFILE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        await _latest_consent(session, auth.user.id, lock=True)
+        consent = PublicProfilePublicationConsent(
+            user_id=auth.user.id,
+            document_version=PUBLIC_PROFILE_CONSENT_VERSION,
+            fields_json=[],
+            action="revoke",
+        )
+        session.add(consent)
+        row.status = PublicProfileStatus.INACTIVE
+        await session.flush()
+        audit(
+            session,
+            action="public_profile.publication_consent_revoked",
+            target_user_id=auth.user.id,
+            resource_type="public_profile",
+            resource_id=row.id,
+            request_id=_request_id(request),
+            actor_user_id=auth.user.id,
+        )
+    return _owner_response(row, consent)
 
 
 @public_router.get("/{handle}", response_model=PublicProfileResponse)

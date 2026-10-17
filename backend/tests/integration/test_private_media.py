@@ -196,6 +196,10 @@ async def _register_login(
                 "password": "a secure password for phase four",
                 "preferred_locale": "en",
                 "preferred_currency": "EUR",
+                "terms_version": "2026-10-17",
+                "accept_terms": True,
+                "privacy_policy_version": "2026-10-17",
+                "acknowledge_privacy_policy": True,
             },
         )
     ).status_code == 202

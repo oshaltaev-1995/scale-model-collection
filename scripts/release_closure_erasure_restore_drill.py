@@ -443,12 +443,12 @@ def main() -> int:
                 compose_run("uv", "run", "alembic", "current"),
                 environment=environment,
             ).stdout.decode("utf-8", errors="replace")
-            if "20261016_0052" not in revision:
+            if "20261017_0053" not in revision:
                 raise DrillError("restored database is not at the expected Alembic head")
             result = {
                 "status": "verified",
                 "application_commit": arguments.application_commit,
-                "alembic_revision": "20261016_0052",
+                "alembic_revision": "20261017_0053",
                 "operation_id": str(operation_id),
                 "pre_erasure_backup_bytes": len(dump),
                 "journal": provider,

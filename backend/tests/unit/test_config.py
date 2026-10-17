@@ -165,6 +165,30 @@ def test_community_flag_rejects_ambiguous_values(raw: object) -> None:
         )
 
 
+def test_deployed_social_activation_requires_closed_alpha_and_verified_contact() -> None:
+    with pytest.raises(ValidationError, match="verified privacy contact"):
+        deployed_settings(
+            community_network_enabled=True,
+            messaging_exchange_enabled=True,
+        )
+    with pytest.raises(ValidationError, match="verified privacy contact"):
+        deployed_settings(
+            community_network_enabled=True,
+            messaging_exchange_enabled=True,
+            closed_alpha_enforced=False,
+            privacy_contact_email="privacy@omaverstas.com",
+        )
+
+    settings = deployed_settings(
+        community_network_enabled=True,
+        messaging_exchange_enabled=True,
+        privacy_contact_email=" Privacy@OMAverstas.com ",
+    )
+
+    assert settings.closed_alpha_enforced is True
+    assert settings.privacy_contact_email == "privacy@omaverstas.com"
+
+
 def test_intended_apex_origin_passes_production_policy_without_network_access() -> None:
     settings = deployed_settings(public_app_url="https://omaverstas.com")
 

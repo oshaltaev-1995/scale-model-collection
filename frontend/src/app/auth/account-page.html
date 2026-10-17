@@ -80,6 +80,54 @@
           >Manage public profile</a
         >
       </section>
+      <section class="account-card ui-surface legal-acceptance-card" aria-labelledby="legal-title">
+        <h2 id="legal-title" i18n="@@accountLegalHeading">Terms and privacy</h2>
+        @if (legalLoading()) {
+          <p i18n="@@accountLegalLoading">Checking the current document versions…</p>
+        } @else if (
+          legalAcceptance()?.terms_accepted && legalAcceptance()?.privacy_policy_acknowledged
+        ) {
+          <p i18n="@@accountLegalCurrent">
+            You have accepted the current Terms and acknowledged the current Privacy Policy.
+          </p>
+          <p>
+            <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+            <span aria-hidden="true"> · </span>
+            <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+          </p>
+        } @else {
+          <p i18n="@@accountLegalRequired">
+            Review and accept the current documents before using Closed Alpha social features.
+          </p>
+          <label class="legal-choice">
+            <input type="checkbox" name="acceptTerms" [(ngModel)]="acceptTerms" />
+            <span i18n="@@accountAcceptTerms">
+              I accept the <a routerLink="/terms">Terms of Use</a> (version 2026-10-17).
+            </span>
+          </label>
+          <label class="legal-choice">
+            <input type="checkbox" name="acknowledgePrivacy" [(ngModel)]="acknowledgePrivacy" />
+            <span i18n="@@accountAcknowledgePrivacy">
+              I have read the
+              <a routerLink="/privacy-policy">Personal Data Processing Policy</a> (version
+              2026-10-17).
+            </span>
+          </label>
+          <p class="legal-basis-note" i18n="@@accountLegalBasisNote">
+            This acknowledgement is not consent to publish a profile. Public-profile consent is a
+            separate, optional control.
+          </p>
+          <button
+            class="primary-action"
+            type="button"
+            [disabled]="busy() || !acceptTerms || !acknowledgePrivacy"
+            (click)="acceptLegalDocuments()"
+            i18n="@@accountConfirmLegal"
+          >
+            Confirm current documents
+          </button>
+        }
+      </section>
       <section class="account-card ui-surface security-card" aria-labelledby="security-title">
         <h2 id="security-title" i18n="@@accountSecurity">Security</h2>
         <p i18n="@@logoutAllHelp">

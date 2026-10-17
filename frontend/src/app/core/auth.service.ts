@@ -20,6 +20,13 @@ interface StatusResponse {
   code: string;
 }
 
+export interface LegalAcceptanceStatus {
+  terms_version: string;
+  privacy_policy_version: string;
+  terms_accepted: boolean;
+  privacy_policy_acknowledged: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly apiBase = inject(API_BASE_URL);
@@ -72,6 +79,10 @@ export class AuthService {
     email: string;
     password: string;
     preferred_locale: 'en' | 'ru';
+    terms_version: '2026-10-17';
+    accept_terms: true;
+    privacy_policy_version: '2026-10-17';
+    acknowledge_privacy_policy: true;
   }): Observable<StatusResponse> {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/register`, input);
   }
@@ -98,6 +109,19 @@ export class AuthService {
     return this.http.post<StatusResponse>(`${this.apiBase}/auth/reset-password`, {
       token,
       password,
+    });
+  }
+
+  legalAcceptanceStatus(): Observable<LegalAcceptanceStatus> {
+    return this.http.get<LegalAcceptanceStatus>(`${this.apiBase}/legal/acceptance`);
+  }
+
+  acceptCurrentLegalDocuments(): Observable<LegalAcceptanceStatus> {
+    return this.http.post<LegalAcceptanceStatus>(`${this.apiBase}/legal/acceptance`, {
+      terms_version: '2026-10-17',
+      accept_terms: true,
+      privacy_policy_version: '2026-10-17',
+      acknowledge_privacy_policy: true,
     });
   }
 

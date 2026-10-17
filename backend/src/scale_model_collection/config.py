@@ -101,6 +101,7 @@ class Settings(BaseSettings):
     messaging_exchange_enabled: bool = False
     community_network_enabled: bool = False
     closed_alpha_enforced: bool = False
+    privacy_contact_email: str | None = None
     privacy_quarantine_marker: str = "/run/omaverstas-privacy-quarantine/active"
 
     # Approved Phase 1 identity and security controls.
@@ -310,6 +311,21 @@ class Settings(BaseSettings):
             raise ValueError("SMC_EMAIL_SENDING_DOMAIN must be a lowercase DNS name")
         return value
 
+    @field_validator("privacy_contact_email")
+    @classmethod
+    def validate_privacy_contact_email(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip().casefold()
+        if (
+            len(normalized) > 320
+            or normalized.count("@") != 1
+            or not normalized.split("@", 1)[0]
+            or "." not in normalized.rsplit("@", 1)[-1]
+        ):
+            raise ValueError("SMC_PRIVACY_CONTACT_EMAIL must be a valid mailbox address")
+        return normalized
+
     @model_validator(mode="after")
     def validate_runtime_safety(self) -> Settings:
         """Reject production/staging settings that weaken current safety boundaries."""
@@ -319,6 +335,14 @@ class Settings(BaseSettings):
             raise ValueError("SMC_LOG_LEVEL must be a supported logging level")
         if self.worker_stale_seconds < self.worker_heartbeat_seconds * 3:
             raise ValueError("worker stale threshold must be at least three heartbeat intervals")
+        if (
+            self.environment in _DEPLOYED_ENVIRONMENTS
+            and (self.community_network_enabled or self.messaging_exchange_enabled)
+            and not (self.closed_alpha_enforced and self.privacy_contact_email)
+        ):
+            raise ValueError(
+                "social activation requires Closed Alpha enforcement and a verified privacy contact"
+            )
 
         parsed_database = urlparse(self.database_url.get_secret_value())
         if parsed_database.scheme != "postgresql+psycopg":

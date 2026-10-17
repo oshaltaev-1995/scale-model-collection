@@ -59,6 +59,29 @@
   color: var(--smc-muted);
   max-width: 48rem;
 }
+.legal-acceptance-card {
+  display: grid;
+  gap: 0.8rem;
+}
+.legal-acceptance-card p {
+  margin: 0;
+}
+.legal-choice {
+  align-items: start;
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: auto 1fr;
+  line-height: 1.5;
+}
+.legal-choice input {
+  block-size: 1.15rem;
+  inline-size: 1.15rem;
+  margin-top: 0.2rem;
+}
+.legal-basis-note {
+  color: var(--smc-muted);
+  font-size: 0.88rem;
+}
 .danger-action {
   background: var(--smc-danger-surface);
   border: 1px solid var(--smc-danger-border);

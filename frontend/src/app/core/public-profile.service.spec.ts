@@ -53,6 +53,11 @@ describe('PublicProfileService', () => {
         location: null,
         interests: [],
         links: [],
+        publication_consent: {
+          version: '2026-10-17',
+          confirmed: true,
+          fields: ['handle', 'display_name'],
+        },
       })
       .subscribe();
     const create = http.expectOne('/api/v1/public-profile');
@@ -67,6 +72,12 @@ describe('PublicProfileService', () => {
       active: false,
     });
     update.flush({});
+
+    service.revokePublicationConsent().subscribe();
+    const revoke = http.expectOne('/api/v1/public-profile/publication-consent/revoke');
+    expect(revoke.request.method).toBe('POST');
+    expect(revoke.request.body).toEqual({});
+    revoke.flush({});
   });
 
   it('explains reserved, duplicate, and stale profile state', () => {

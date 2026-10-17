@@ -336,6 +336,11 @@ async def test_review_approval_is_typed_idempotent_and_preserves_personal_data(
             "display_name": "Catalogue contributor",
             "interests": [],
             "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
         },
     )
     assert profile.status_code == 201, profile.text

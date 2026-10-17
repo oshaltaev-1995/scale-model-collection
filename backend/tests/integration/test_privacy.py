@@ -46,6 +46,11 @@ def _profile_payload() -> dict[str, object]:
         "display_name": "Privacy owner",
         "interests": [],
         "links": [],
+        "publication_consent": {
+            "version": "2026-10-17",
+            "confirmed": True,
+            "fields": ["handle", "display_name"],
+        },
     }
 
 

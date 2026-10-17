@@ -27,6 +27,7 @@ from scale_model_collection.models import (
     Collection,
     EmailVerificationToken,
     JobStatus,
+    LegalAcceptance,
     Session,
     User,
     UserStatus,
@@ -90,6 +91,10 @@ async def _register(
             "password": "a secure password for tests",
             "preferred_locale": locale,
             "preferred_currency": "EUR",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
         },
     )
     assert response.status_code == 202
@@ -148,7 +153,14 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
             "X-XSRF-TOKEN": client.cookies.get("XSRF-TOKEN"),
             "Content-Type": "application/json",
         },
-        json={"email": "owner@example.com", "password": "another valid test password"},
+        json={
+            "email": "owner@example.com",
+            "password": "another valid test password",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
+        },
     )
     assert duplicate.status_code == 202
     async with database.sessions() as session:
@@ -157,10 +169,53 @@ async def test_registration_is_atomic_and_creates_one_default_collection(
         jobs = await session.scalar(select(func.count()).select_from(BackgroundJob))
         user = (await session.execute(select(User))).scalar_one()
         default = (await session.execute(select(Collection))).scalar_one()
+        acceptances = (
+            (await session.execute(select(LegalAcceptance).order_by(LegalAcceptance.document_type)))
+            .scalars()
+            .all()
+        )
     assert (users, collections, jobs) == (1, 1, 1)
     assert user.email == "owner@example.com"
     assert user.status == UserStatus.PENDING_VERIFICATION
     assert default.name == "My Collection" and default.is_default
+    assert [row.document_type for row in acceptances] == ["privacy_notice", "terms"]
+    assert {row.document_version for row in acceptances} == {"2026-10-17"}
+    assert all(row.user_id == user.id and row.accepted_at is not None for row in acceptances)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("accept_terms", False),
+        ("acknowledge_privacy_policy", False),
+        ("terms_version", "2026-10-16"),
+        ("privacy_policy_version", "2026-10-16"),
+    ],
+)
+async def test_registration_rejects_missing_or_wrong_current_legal_acceptance(
+    identity_context: tuple[AsyncClient, Database, Settings], field: str, value: object
+) -> None:
+    client, database, _ = identity_context
+    headers = await _bootstrap(client)
+    payload: dict[str, object] = {
+        "email": "legal-boundary@example.com",
+        "password": "a secure password for tests",
+        "preferred_locale": "en",
+        "preferred_currency": "EUR",
+        "terms_version": "2026-10-17",
+        "accept_terms": True,
+        "privacy_policy_version": "2026-10-17",
+        "acknowledge_privacy_policy": True,
+    }
+    payload[field] = value
+
+    response = await client.post("/api/v1/auth/register", headers=headers, json=payload)
+
+    assert response.status_code == 422
+    async with database.sessions() as session:
+        assert await session.scalar(select(func.count()).select_from(User)) == 0
+        assert await session.scalar(select(func.count()).select_from(LegalAcceptance)) == 0
 
 
 @pytest.mark.integration
@@ -177,6 +232,10 @@ async def test_russian_registration_persists_localized_default_name(
             "password": "a secure password for tests",
             "preferred_locale": "ru",
             "preferred_currency": "RUB",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
         },
     )
     assert response.status_code == 202
@@ -322,6 +381,10 @@ async def test_verification_login_session_csrf_logout_and_tenant_boundary(
             "email": "after-logout@example.com",
             "password": "correct horse battery staple",
             "preferred_locale": "en",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
         },
     )
     assert register_after_logout.status_code == 202
@@ -637,6 +700,10 @@ async def test_logout_all_revokes_other_sessions_and_idle_expiry_is_recorded(
                 "email": "after-logout-all@example.com",
                 "password": "correct horse battery staple",
                 "preferred_locale": "en",
+                "terms_version": "2026-10-17",
+                "accept_terms": True,
+                "privacy_policy_version": "2026-10-17",
+                "acknowledge_privacy_policy": True,
             },
         )
         assert register_after_logout_all.status_code == 202
@@ -677,7 +744,14 @@ async def test_registration_failure_rolls_back_user_collection_token_and_job(
         await client.post(
             "/api/v1/auth/register",
             headers=headers,
-            json={"email": "rollback@example.com", "password": "a safe transactional password"},
+            json={
+                "email": "rollback@example.com",
+                "password": "a safe transactional password",
+                "terms_version": "2026-10-17",
+                "accept_terms": True,
+                "privacy_policy_version": "2026-10-17",
+                "acknowledge_privacy_policy": True,
+            },
         )
     async with database.sessions() as session:
         counts = [
@@ -700,7 +774,14 @@ async def test_concurrent_same_email_registration_creates_one_account(
             response = await client.post(
                 "/api/v1/auth/register",
                 headers=headers,
-                json={"email": "race@example.com", "password": "a concurrent safe password"},
+                json={
+                    "email": "race@example.com",
+                    "password": "a concurrent safe password",
+                    "terms_version": "2026-10-17",
+                    "accept_terms": True,
+                    "privacy_policy_version": "2026-10-17",
+                    "acknowledge_privacy_policy": True,
+                },
             )
             return response.status_code
 

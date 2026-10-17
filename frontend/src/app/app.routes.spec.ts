@@ -114,7 +114,7 @@ describe('route fallbacks', () => {
 describe('authenticatedGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('protects private community and collector Catalogue routes', async () => {
+  it('protects private community routes while leaving guest Catalogue read-only routes public', async () => {
     const tree = {} as UrlTree;
     const router = { createUrlTree: vi.fn(() => tree) };
     TestBed.configureTestingModule({
@@ -144,15 +144,13 @@ describe('authenticatedGuard', () => {
     expect(
       routes.find((route) => route.path === 'notifications/preferences')?.canActivate,
     ).toContain(authenticatedGuard);
-    expect(routes.find((route) => route.path === 'catalogue')?.canActivate).toContain(
-      authenticatedGuard,
-    );
+    expect(routes.find((route) => route.path === 'catalogue')?.canActivate).toBeUndefined();
     expect(routes.find((route) => route.path === 'getting-started')?.canActivate).toContain(
       authenticatedGuard,
     );
     expect(
       routes.find((route) => route.path === 'catalogue/items/:catalogueItemId')?.canActivate,
-    ).toContain(authenticatedGuard);
+    ).toBeUndefined();
     expect(routes.find((route) => route.path === 'u/:handle')?.canActivate).toBeUndefined();
     expect(
       await firstValueFrom(
@@ -162,6 +160,16 @@ describe('authenticatedGuard', () => {
       ),
     ).toBe(tree);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
+  });
+});
+
+describe('public legal routes', () => {
+  it('keeps every legal document available before authentication', () => {
+    for (const path of ['terms', 'privacy-policy', 'community-guidelines', 'contacts']) {
+      const route = routes.find((candidate) => candidate.path === path);
+      expect(route?.canActivate).toBeUndefined();
+      expect(route?.loadComponent).toBeDefined();
+    }
   });
 });
 

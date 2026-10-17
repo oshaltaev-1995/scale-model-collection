@@ -206,6 +206,24 @@
       ><span class="nav-icon" aria-hidden="true"></span
       ><span i18n="@@navPrivacySharing">Privacy & sharing</span></a
     >
+    <a routerLink="/terms" (click)="mobile && closeMobileMenu(false)" i18n="@@termsLink"
+      >Terms of Use</a
+    >
+    <a
+      routerLink="/privacy-policy"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@privacyPolicyLink"
+      >Privacy Policy</a
+    >
+    <a
+      routerLink="/community-guidelines"
+      (click)="mobile && closeMobileMenu(false)"
+      i18n="@@communityGuidelinesLink"
+      >Community Guidelines</a
+    >
+    <a routerLink="/contacts" (click)="mobile && closeMobileMenu(false)" i18n="@@contactsLink"
+      >Contacts & privacy requests</a
+    >
     @if (moderation.canModerate()) {
       <a
         data-nav-icon="moderation"
@@ -419,6 +437,7 @@
       <span class="sr-only" i18n="@@mobileProductName">OMA VERSTAS</span>
     </a>
     <nav aria-label="Language and appearance" i18n-aria-label="@@publicUtilitiesLabel">
+      <a routerLink="/catalogue" i18n="@@navCatalogueBrowse">Catalogue</a>
       <a routerLink="/login" i18n="@@navLogin">Log in</a>
       <a routerLink="/register" i18n="@@navRegister">Register</a>
       <a
@@ -442,4 +461,14 @@
     </nav>
   </header>
   <main id="main-content" tabindex="-1"><router-outlet /></main>
+  <footer class="site-footer">
+    <nav aria-label="Legal information" i18n-aria-label="@@legalNavigation">
+      <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+      <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+      <a routerLink="/community-guidelines" i18n="@@communityGuidelinesLink"
+        >Community Guidelines</a
+      >
+      <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
+    </nav>
+  </footer>
 }

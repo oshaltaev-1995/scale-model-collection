@@ -1789,6 +1789,17 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-17 legal/activation implementation checkpoint:** public RU/EN Terms, Personal Data
+Processing Policy, Community Guidelines and Contacts routes; versioned registration acceptance;
+separate field-specific revocable public-profile dissemination consent; anonymous read-only
+Catalogue routing; and a fail-closed paired social-feature activation contract are prepared. The
+implementation and exact open decisions are documented in
+[`CLOSED_ALPHA_LEGAL_MINIMUM.md`](CLOSED_ALPHA_LEGAL_MINIMUM.md). This checkpoint is not a legal
+approval and does not close P7.19, P7.20 or RELEASE-LEGAL. Production activation remains blocked
+until the selected inbound `support@omaverstas.com` / `privacy@omaverstas.com` channel is operational
+and verified. The owner removed the `.fi` test account from scope, so the intended controlled test
+matrix is three accounts A/B/C plus an anonymous guest.
+
 **2026-10-16 access-control milestone:** ALPHA-1 + ROLE-1 adds the additive Owner/Admin and
 Closed Alpha participant capabilities, pseudonymized single-use registration invitations, audited
 host provisioning and backend participant gates. Existing accounts default to no participation;

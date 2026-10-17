@@ -135,7 +135,12 @@ def _generate_secret(name: str) -> None:
 
 
 def _render_environment(
-    application_commit: str, backup: dict[str, str], journal: dict[str, str]
+    application_commit: str,
+    backup: dict[str, str],
+    journal: dict[str, str],
+    *,
+    social_enabled: bool = False,
+    privacy_contact_email: str | None = None,
 ) -> bytes:
     values = {
         "SMC_BACKEND_IMAGE": BACKEND_IMAGE,
@@ -147,8 +152,8 @@ def _render_environment(
         "SMC_DEBUG": "false",
         "SMC_LOG_LEVEL": "INFO",
         "SMC_LOG_JSON": "true",
-        "SMC_MESSAGING_EXCHANGE_ENABLED": "false",
-        "SMC_COMMUNITY_NETWORK_ENABLED": "false",
+        "SMC_MESSAGING_EXCHANGE_ENABLED": str(social_enabled).lower(),
+        "SMC_COMMUNITY_NETWORK_ENABLED": str(social_enabled).lower(),
         "SMC_CLOSED_ALPHA_ENFORCED": "true",
         "SMC_TRUSTED_PROXY_IP": "172.29.77.2",
         "SMC_DB_HOST": "postgres",
@@ -177,6 +182,8 @@ def _render_environment(
         "SMC_HOST_S3_SECRET_KEY_FILE": str(SECRET_ROOT / "s3_secret_key"),
         "SMC_PRIVACY_EVIDENCE_DIR": "/var/lib/omaverstas/erasure-journal/evidence",
     }
+    if privacy_contact_email is not None:
+        values["SMC_PRIVACY_CONTACT_EMAIL"] = privacy_contact_email
     values.update({name: backup[name] for name in sorted(BACKUP_KEYS)})
     values.update({name: journal[name] for name in sorted(JOURNAL_KEYS)})
     return "".join(f"{name}={value}\n" for name, value in values.items()).encode()
@@ -248,12 +255,26 @@ def _validate_compose() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--application-commit", required=True)
+    parser.add_argument("--activate-closed-alpha-social", action="store_true")
+    parser.add_argument("--privacy-contact-email")
     arguments = parser.parse_args()
     if os.geteuid() != 0:
         print("run through sudo in a trusted interactive VPS terminal", file=sys.stderr)
         return 2
     if COMMIT_PATTERN.fullmatch(arguments.application_commit) is None:
         print("application commit must be one full lowercase Git SHA", file=sys.stderr)
+        return 2
+    if arguments.activate_closed_alpha_social and not arguments.privacy_contact_email:
+        print(
+            "social activation requires --privacy-contact-email for a verified inbound mailbox",
+            file=sys.stderr,
+        )
+        return 2
+    if arguments.privacy_contact_email and (
+        arguments.privacy_contact_email.count("@") != 1
+        or "." not in arguments.privacy_contact_email.rsplit("@", 1)[-1]
+    ):
+        print("privacy contact email is malformed", file=sys.stderr)
         return 2
     try:
         operator_gid = grp.getgrnam("omaverstas").gr_gid
@@ -265,7 +286,13 @@ def main() -> int:
             _verify_secret(SECRET_ROOT / name)
         for name in GENERATED_SECRETS:
             _generate_secret(name)
-        environment = _render_environment(arguments.application_commit, backup, journal)
+        environment = _render_environment(
+            arguments.application_commit,
+            backup,
+            journal,
+            social_enabled=arguments.activate_closed_alpha_social,
+            privacy_contact_email=arguments.privacy_contact_email,
+        )
         _atomic_install(ENV_PATH, environment, gid=operator_gid)
         try:
             _validate_compose()

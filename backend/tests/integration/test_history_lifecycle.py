@@ -84,6 +84,10 @@ async def _register_verify_login(
             "password": "a secure password for phase three",
             "preferred_locale": "en",
             "preferred_currency": "EUR",
+            "terms_version": "2026-10-17",
+            "accept_terms": True,
+            "privacy_policy_version": "2026-10-17",
+            "acknowledge_privacy_policy": True,
         },
     )
     assert response.status_code == 202

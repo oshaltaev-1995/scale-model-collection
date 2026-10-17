@@ -25,9 +25,7 @@ DEFAULT_APPLICATION_MARKER = Path("/etc/omaverstas/monitoring/application-enable
 DEFAULT_BACKUP_MARKER = Path("/etc/omaverstas/monitoring/backup-enabled")
 DEFAULT_MAILBOX_MARKER = Path("/etc/omaverstas/monitoring/mailbox-enabled")
 DEFAULT_BACKUP_STATUS = Path("/var/lib/omaverstas/backup/state/latest.json")
-DEFAULT_MAILBOX_BACKUP_STATUS = Path(
-    "/var/lib/omaverstas/mailbox-backup/state/latest.json"
-)
+DEFAULT_MAILBOX_BACKUP_STATUS = Path("/var/lib/omaverstas/mailbox-backup/state/latest.json")
 CANONICAL_ORIGIN = "https://omaverstas.com"
 COMMAND_TIMEOUT_SECONDS = 30
 SMALL_SWAP_TOLERANCE_BYTES = 256 * 1024 * 1024

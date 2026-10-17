@@ -22,6 +22,23 @@ RELEASE_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TRIVY_IMAGE = (
     "aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222"
 )
+
+HERMETIC_TEST_ENV = (
+    "SMC_PUBLIC_APP_LOCALE_PATH_EN",
+    "SMC_PUBLIC_APP_LOCALE_PATH_RU",
+    "SMC_SESSION_COOKIE_NAME",
+    "SMC_CSRF_SIGNING_SECRET",
+    "SMC_EMAIL_PROVIDER",
+    "SMC_EMAIL_PAYLOAD_KEY",
+    "SMC_EMAIL_SENDER_ADDRESS",
+    "SMC_EMAIL_SENDER_NAME",
+    "SMC_EMAIL_SMTP_HOST",
+    "SMC_EMAIL_SMTP_PORT",
+    "SMC_EMAIL_SMTP_TIMEOUT_SECONDS",
+    "SMC_S3_MANAGE_BUCKET",
+    "SMC_MESSAGING_EXCHANGE_ENABLED",
+    "SMC_COMMUNITY_NETWORK_ENABLED",
+)
 GHCR_ROOT = "ghcr.io/oshaltaev-1995"
 MIN_AVAILABLE_MEMORY_BYTES = 4 * 1024**3
 MIN_AVAILABLE_DISK_BYTES = 20 * 1024**3
@@ -186,14 +203,18 @@ class Gate:
         except subprocess.CalledProcessError as exc:
             self.steps.append(
                 StepResult(
-                    name=name, duration_seconds=round(time.monotonic() - started, 3), status="fail"
+                    name=name,
+                    duration_seconds=round(time.monotonic() - started, 3),
+                    status="fail",
                 )
             )
             self._write_evidence("failed", failure=name)
             raise GateError(f"gate step failed: {name}") from exc
         self.steps.append(
             StepResult(
-                name=name, duration_seconds=round(time.monotonic() - started, 3), status="pass"
+                name=name,
+                duration_seconds=round(time.monotonic() - started, 3),
+                status="pass",
             )
         )
         return completed.stdout or ""
@@ -232,7 +253,9 @@ class Gate:
         self.evidence_dir.mkdir(parents=True, mode=0o700, exist_ok=True)
         os.chmod(self.evidence_dir, 0o700)
         self._run(
-            "fetch origin/main", ["git", "fetch", "--prune", "origin", "main"], cwd=self.repository
+            "fetch origin/main",
+            ["git", "fetch", "--prune", "origin", "main"],
+            cwd=self.repository,
         )
         resolved = self._run(
             "resolve release",
@@ -253,7 +276,11 @@ class Gate:
                 ["git", "worktree", "remove", "--force", str(self.checkout)],
                 cwd=self.repository,
             )
-        self._run("prune detached worktrees", ["git", "worktree", "prune"], cwd=self.repository)
+        self._run(
+            "prune detached worktrees",
+            ["git", "worktree", "prune"],
+            cwd=self.repository,
+        )
         self.checkout.parent.mkdir(parents=True, exist_ok=True)
         self._run(
             "create detached worktree",
@@ -266,7 +293,9 @@ class Gate:
 
     def _validate_compose(self) -> None:
         raw = self._run(
-            "render gate Compose", self._compose("config", "--format", "json"), capture=True
+            "render gate Compose",
+            self._compose("config", "--format", "json"),
+            capture=True,
         )
         try:
             configuration = json.loads(raw)
@@ -317,6 +346,8 @@ class Gate:
                 "--env",
                 "SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900",
                 "backend",
+                "env",
+                *(argument for name in HERMETIC_TEST_ENV for argument in ("-u", name)),
                 "uv",
                 "run",
                 "pytest",
@@ -342,7 +373,7 @@ class Gate:
         )
         frontend_command = (
             "npm run format:check && npm run i18n:check && npm run lint && "
-            "npm test && npm run build && npm run test:e2e && "
+            "npm test && npm run build && npm run test:e2e -- --workers=1 && "
             "npm audit --omit=dev --audit-level=high"
         )
         self._run(
@@ -352,7 +383,8 @@ class Gate:
 
     def _foundation(self) -> None:
         self._run(
-            "stop main isolated stack", self._compose("down", "--volumes", "--remove-orphans")
+            "stop main isolated stack",
+            self._compose("down", "--volumes", "--remove-orphans"),
         )
         env = self.env.copy()
         env["SMC_P718_PREVIOUS_RELEASE"] = "53b634c153ff11bb5ba4394ff08366305ba75c84"
@@ -389,7 +421,10 @@ class Gate:
                 ],
             )
         else:
-            self._run("select release builder", ["docker", "buildx", "use", "omaverstas-release"])
+            self._run(
+                "select release builder",
+                ["docker", "buildx", "use", "omaverstas-release"],
+            )
         self._run("bootstrap release builder", ["docker", "buildx", "inspect", "--bootstrap"])
         return "omaverstas-release"
 

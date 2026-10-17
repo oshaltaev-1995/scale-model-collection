@@ -122,4 +122,3 @@ def test_secret_reader_rejects_non_private_or_malformed_material(tmp_path: Path)
 def test_host_scripts_parse_on_production_python() -> None:
     for path in (INSTALLER,):
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path), feature_version=(3, 12))
-

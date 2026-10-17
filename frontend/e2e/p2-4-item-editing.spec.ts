@@ -1,5 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const collectionId = 'collection-p2-4';
@@ -53,6 +54,7 @@ async function mockWorkspace(
   failFirstCreate = false,
   linkedCatalogue = false,
 ): Promise<() => number> {
+  await mockSharedAuthenticatedApis(page);
   let createAttempts = 0;
   let currentItem = {
     ...item,

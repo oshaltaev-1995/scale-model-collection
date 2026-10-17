@@ -86,3 +86,12 @@ def test_compose_contract_rejects_writable_or_external_bind(tmp_path: Path) -> N
             gate.validate_compose_contract(
                 {"services": {"candidate": {"volumes": [volume]}}}, release
             )
+
+
+def test_frontend_gate_bundles_production_csp_source() -> None:
+    dockerfile = (ROOT / "infra/docker/frontend-gate.Dockerfile").read_text(encoding="utf-8")
+
+    assert (
+        "COPY infra/proxy/security-headers.conf "
+        "/workspace/infra/proxy/security-headers.conf" in dockerfile
+    )

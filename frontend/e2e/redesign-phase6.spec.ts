@@ -3,6 +3,7 @@ import { expect, Page, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+import { mockSharedAuthenticatedApis } from './api-fixtures';
 import { englishOrigin, russianOrigin } from './environment';
 
 const reviewDirectory = resolve('..', 'artifacts', 'ui-review', 'redesign-phase6-final');
@@ -81,6 +82,7 @@ async function mockAnonymous(page: Page): Promise<void> {
 }
 
 async function mockAuthenticated(page: Page): Promise<void> {
+  await mockSharedAuthenticatedApis(page);
   await page.route('**/api/v1/auth/csrf', (route) => route.fulfill(json({ code: 'ready' })));
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill(

@@ -9,6 +9,7 @@ RUN npm ci && \
     rm -rf /var/lib/apt/lists/*
 
 COPY frontend/ ./
+COPY infra/proxy/security-headers.conf /workspace/infra/proxy/security-headers.conf
 
 ENV CI=1
 

@@ -1072,6 +1072,14 @@ DB/media operation, and provider/credential incidents retain their own non-destr
 offline rehearsal creates no live secret or public infrastructure. See
 `PLATFORM_P7_18_DEPLOYMENT_ROLLBACK_PREPARATION.md`.
 
+When GitHub-hosted capacity is unavailable, the same green-gate contract may be produced by the
+Selectel rootless release builder. It has no sudo, production group, rootful Docker socket,
+production secret, network, volume or database access. Candidate Compose is rejected before
+execution if it requests host networking, public binds, privileged mode, devices, added
+capabilities or writable bind mounts. Only an exact current `origin/main` commit is eligible; image
+publication, SBOM/provenance and zero Critical/High scanning remain mandatory. See
+`SELECTEL_RELEASE_GATE.md`.
+
 ## 17.36 Pre-production messaging and exchange security boundary
 
 I1 treats the public Offer UUID as a locator, never authority. A new context is accepted only when

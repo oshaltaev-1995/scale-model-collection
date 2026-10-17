@@ -178,7 +178,9 @@ and P7.17. A successful offline Mailpit/Garage check cannot substitute.
 
 ## 7. Normal deployment — exact procedure
 
-1. Select SHA and digest-pinned images; require green CI and exact-image security evidence.
+1. Select SHA and digest-pinned images; require a green approved gate and exact-image security
+   evidence. The approved gate may be GitHub-hosted CI or the isolated Selectel rootless gate, but
+   its evidence must name the exact current `origin/main` SHA and every changed immutable digest.
 2. Acquire the lock and run common validation.
 3. Read the current database revision using the migration role; do not use API/worker credentials.
 4. Produce fresh P7.13 backup evidence. Migration deploys require age <=1 hour; code-only deploys

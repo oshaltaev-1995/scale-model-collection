@@ -241,6 +241,15 @@ CI must include:
 - dependency and container scanning;
 - Docker image build with immutable commit/version tags.
 
+GitHub-hosted execution is not itself a security boundary or a mandatory provider dependency. The
+approved [Selectel rootless release gate](SELECTEL_RELEASE_GATE.md) may satisfy the same green-gate
+requirement when it records a passing result for the exact current `origin/main` commit. It runs in
+a dedicated rootless Docker daemon without production secrets, networks, volumes or database
+access, executes the backend/frontend/foundation suites sequentially, and binds SBOM, provenance
+and zero-Critical/High scan evidence to each changed immutable GHCR digest. A local laptop result,
+tests against the live production database, or an ordinary rootful self-hosted runner on the
+production Docker socket cannot substitute.
+
 Deployment sequence:
 
 1. verify backup freshness and release prerequisites;

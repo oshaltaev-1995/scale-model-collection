@@ -1,0 +1,62 @@
+services:
+  postgres:
+    cpus: 1.0
+    mem_limit: 1g
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+
+  garage:
+    cpus: 0.75
+    mem_limit: 768m
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+
+  mailpit:
+    cpus: 0.25
+    mem_limit: 256m
+    pids_limit: 128
+    security_opt: [no-new-privileges:true]
+
+  backend:
+    cpus: 2.0
+    mem_limit: 3g
+    pids_limit: 768
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./backend:/backend:ro
+      - ./reference:/reference:ro
+      - ./artifacts:/artifacts:ro
+      - ./scripts:/scripts:ro
+      - ./infra:/infra:ro
+      - ./.env.production.example:/.env.production.example:ro
+      - ./compose.automation.yaml:/compose.automation.yaml:ro
+      - ./compose.postgres.contract.yaml:/compose.postgres.contract.yaml:ro
+      - ./compose.secrets.contract.yaml:/compose.secrets.contract.yaml:ro
+      - ./compose.production.yaml:/compose.production.yaml:ro
+      - ./compose.backup.contract.yaml:/compose.backup.contract.yaml:ro
+
+  worker:
+    cpus: 1.0
+    mem_limit: 1536m
+    pids_limit: 512
+    security_opt: [no-new-privileges:true]
+
+  frontend-gate:
+    build:
+      context: .
+      dockerfile: infra/docker/frontend-gate.Dockerfile
+    cpus: 2.0
+    mem_limit: 3g
+    pids_limit: 1024
+    shm_size: 1g
+    init: true
+    security_opt: [no-new-privileges:true]
+    environment:
+      CI: "1"
+      SMC_E2E_ORIGIN: http://127.0.0.1:14300/en
+      SMC_E2E_RU_ORIGIN: http://127.0.0.1:14300/ru
+      SMC_E2E_BACKEND_PROXY_TARGET: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [automation]

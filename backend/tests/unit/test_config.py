@@ -189,6 +189,12 @@ def test_deployed_social_activation_requires_closed_alpha_and_verified_contact()
     assert settings.privacy_contact_email == "privacy@omaverstas.com"
 
 
+def test_blank_optional_privacy_contact_is_normalized_to_none() -> None:
+    settings = deployed_settings(privacy_contact_email="   ")
+
+    assert settings.privacy_contact_email is None
+
+
 def test_intended_apex_origin_passes_production_policy_without_network_access() -> None:
     settings = deployed_settings(public_app_url="https://omaverstas.com")
 

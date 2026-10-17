@@ -311,11 +311,13 @@ class Settings(BaseSettings):
             raise ValueError("SMC_EMAIL_SENDING_DOMAIN must be a lowercase DNS name")
         return value
 
-    @field_validator("privacy_contact_email")
+    @field_validator("privacy_contact_email", mode="before")
     @classmethod
-    def validate_privacy_contact_email(cls, value: str | None) -> str | None:
-        if value is None:
+    def validate_privacy_contact_email(cls, value: object) -> str | None:
+        if value is None or (isinstance(value, str) and not value.strip()):
             return None
+        if not isinstance(value, str):
+            raise ValueError("SMC_PRIVACY_CONTACT_EMAIL must be a valid mailbox address")
         normalized = value.strip().casefold()
         if (
             len(normalized) > 320

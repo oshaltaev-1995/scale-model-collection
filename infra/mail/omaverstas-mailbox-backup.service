@@ -15,5 +15,5 @@ IOSchedulingPriority=7
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/var/lib/omaverstas/mailbox-backup /run/lock
+ReadWritePaths=/var/lib/omaverstas-mail /var/lib/omaverstas/mailbox-backup /run/lock
 

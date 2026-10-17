@@ -44,6 +44,7 @@ def test_dovecot_exposes_only_tls_imap_and_has_a_quota() -> None:
 
 def test_mailbox_backup_is_encrypted_off_host_and_separate_from_app_backup() -> None:
     script = (MAIL / "omaverstas-mailbox-backup.sh").read_text(encoding="utf-8")
+    service = (MAIL / "omaverstas-mailbox-backup.service").read_text(encoding="utf-8")
     timer = (MAIL / "omaverstas-mailbox-backup.timer").read_text(encoding="utf-8")
 
     assert "SMC_BACKUP_REPOSITORY" in script
@@ -53,6 +54,7 @@ def test_mailbox_backup_is_encrypted_off_host_and_separate_from_app_backup() -> 
     assert "restic backup" in script
     assert "omaverstas-mailbox-v1" in script
     assert "03:15:00" in timer
+    assert "ReadWritePaths=/var/lib/omaverstas-mail " in service
 
 
 def test_abuse_attachment_and_log_controls_are_bounded() -> None:

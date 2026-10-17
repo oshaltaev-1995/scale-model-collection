@@ -302,6 +302,17 @@ def main() -> int:
                 "omaverstas-mailbox-backup.timer",
             ]
         )
+        _run(
+            [
+                "/usr/bin/systemctl",
+                "restart",
+                "redis-server.service",
+                "rspamd.service",
+                "dovecot.service",
+                "postfix.service",
+                "fail2ban.service",
+            ]
+        )
         _run(["/usr/bin/doveadm", "auth", "test", MAILBOX], input_text=f"{client_password}\n")
         _run(["/usr/bin/systemctl", "is-active", "postfix", "dovecot", "rspamd", "fail2ban"])
     except (InstallError, OSError) as exc:

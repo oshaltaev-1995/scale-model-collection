@@ -64,6 +64,7 @@ def test_abuse_attachment_and_log_controls_are_bounded() -> None:
     logrotate = (MAIL / "omaverstas-mail-logrotate").read_text(encoding="utf-8")
 
     assert "[postfix-sasl]" in jail
+    assert "journalmatch = SYSLOG_IDENTIFIER=postfix/submission/smtpd" in jail
     assert "[dovecot]" in jail
     assert "maxretry = 5" in jail
     assert "exe = 20;" in mime

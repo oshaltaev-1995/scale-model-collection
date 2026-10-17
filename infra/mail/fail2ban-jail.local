@@ -11,6 +11,7 @@ enabled = true
 [postfix-sasl]
 enabled = true
 port = smtp,submission
+journalmatch = SYSLOG_IDENTIFIER=postfix/submission/smtpd
 
 [dovecot]
 enabled = true

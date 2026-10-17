@@ -23,11 +23,16 @@ DEFAULT_HEARTBEAT_SECRET = Path("/etc/omaverstas/secrets/monitoring_heartbeat_ur
 DEFAULT_STATUS_FILE = Path("/var/lib/omaverstas/monitoring/latest.json")
 DEFAULT_APPLICATION_MARKER = Path("/etc/omaverstas/monitoring/application-enabled")
 DEFAULT_BACKUP_MARKER = Path("/etc/omaverstas/monitoring/backup-enabled")
+DEFAULT_MAILBOX_MARKER = Path("/etc/omaverstas/monitoring/mailbox-enabled")
 DEFAULT_BACKUP_STATUS = Path("/var/lib/omaverstas/backup/state/latest.json")
+DEFAULT_MAILBOX_BACKUP_STATUS = Path(
+    "/var/lib/omaverstas/mailbox-backup/state/latest.json"
+)
 CANONICAL_ORIGIN = "https://omaverstas.com"
 COMMAND_TIMEOUT_SECONDS = 30
 SMALL_SWAP_TOLERANCE_BYTES = 256 * 1024 * 1024
 BACKUP_RPO_SECONDS = 24 * 60 * 60
+MAILBOX_BACKUP_RPO_SECONDS = 48 * 60 * 60
 
 
 class MonitorError(RuntimeError):
@@ -221,6 +226,52 @@ def _backup_check(path: Path) -> dict[str, object]:
     }
 
 
+def _mailbox_check(path: Path, certificate: Path) -> dict[str, object]:
+    services = {
+        name: _service_check(name)
+        for name in (
+            "postfix.service",
+            "dovecot.service",
+            "rspamd.service",
+            "redis-server.service",
+            "fail2ban.service",
+            "omaverstas-mailbox-backup.timer",
+        )
+    }
+    certificate_result = _run(
+        ["openssl", "x509", "-in", str(certificate), "-noout", "-ext", "subjectAltName"]
+    )
+    certificate_ok = (
+        certificate_result.returncode == 0
+        and "DNS:mail.omaverstas.com" in certificate_result.stdout
+    )
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        verified = datetime.fromisoformat(str(value["verified_at"]))
+        age_seconds = max(0.0, (datetime.now(UTC) - verified).total_seconds())
+        backup_ok = (
+            value.get("status") == "verified"
+            and value.get("tag") == "omaverstas-mailbox-v1"
+            and age_seconds <= MAILBOX_BACKUP_RPO_SECONDS
+        )
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+        del exc
+        age_seconds = None
+        backup_ok = False
+    healthy = (
+        certificate_ok
+        and backup_ok
+        and all(value["enabled"] and value["active"] for value in services.values())
+    )
+    return {
+        "status": "healthy" if healthy else "unhealthy",
+        "services": services,
+        "certificate_has_mail_san": certificate_ok,
+        "backup_within_rpo": backup_ok,
+        "backup_age_seconds": round(age_seconds, 3) if isinstance(age_seconds, float) else None,
+    }
+
+
 def _resource_is_acceptable(value: dict[str, Any]) -> bool:
     if value.get("status") == "healthy":
         return True
@@ -241,6 +292,8 @@ def collect_status(
     application_marker: Path = DEFAULT_APPLICATION_MARKER,
     backup_marker: Path = DEFAULT_BACKUP_MARKER,
     backup_status: Path = DEFAULT_BACKUP_STATUS,
+    mailbox_marker: Path = DEFAULT_MAILBOX_MARKER,
+    mailbox_backup_status: Path = DEFAULT_MAILBOX_BACKUP_STATUS,
 ) -> dict[str, Any]:
     resources = _resource_check(resource_checker)
     services = {name: _service_check(name) for name in ("docker.service", "containerd.service")}
@@ -254,6 +307,11 @@ def collect_status(
         if backup_marker.is_file()
         else "waiting_for_first_production_backup"
     )
+    mailbox: dict[str, object] | str = (
+        _mailbox_check(mailbox_backup_status, tls_certificate)
+        if mailbox_marker.is_file()
+        else "not_activated"
+    )
     healthy = (
         _resource_is_acceptable(resources)
         and all(value["enabled"] and value["active"] for value in services.values())
@@ -262,6 +320,7 @@ def collect_status(
         and bool(tls["valid_for_at_least_14_days"])
         and (not isinstance(application, dict) or application["status"] == "healthy")
         and (not isinstance(backup, dict) or backup["status"] == "healthy")
+        and (not isinstance(mailbox, dict) or mailbox["status"] == "healthy")
     )
     return {
         "status": "healthy" if healthy else "unhealthy",
@@ -272,6 +331,7 @@ def collect_status(
         "tls": tls,
         "application_checks": application,
         "backup_freshness": backup,
+        "mailbox_checks": mailbox,
     }
 
 

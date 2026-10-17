@@ -64,4 +64,7 @@ def test_tls_activation_uses_dns01_and_keeps_certificate_outside_git() -> None:
     assert "/etc/omaverstas/tls" in deployment
     assert "DNS:omaverstas.com" in deployment
     assert "DNS:www.omaverstas.com" in deployment
+    assert "DNS:mail.omaverstas.com" in deployment
+    assert "postfix.service" in deployment
+    assert "dovecot.service" in deployment
     assert "docker exec" in deployment

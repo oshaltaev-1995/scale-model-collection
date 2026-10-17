@@ -1,0 +1,18 @@
+[DEFAULT]
+backend = systemd
+bantime = 1h
+findtime = 10m
+maxretry = 5
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled = true
+
+[postfix-sasl]
+enabled = true
+port = smtp,submission
+
+[dovecot]
+enabled = true
+port = imaps,submission
+

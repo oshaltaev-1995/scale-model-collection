@@ -67,6 +67,7 @@ def test_monitor_merges_existing_p7_12_resources_and_host_contract(tmp_path: Pat
     assert status["status"] == "healthy"
     assert status["application_checks"] == "waiting_for_release_closure_3"
     assert status["backup_freshness"] == "waiting_for_first_production_backup"
+    assert status["mailbox_checks"] == "not_activated"
     assert set(status["services"]) == {"docker.service", "containerd.service"}
 
 
@@ -92,6 +93,37 @@ def test_monitor_withholds_heartbeat_when_a_required_check_fails(tmp_path: Path)
         backup_marker=tmp_path / "backup-disabled",
     )
 
+    assert status["status"] == "unhealthy"
+
+
+def test_mailbox_marker_makes_mail_services_and_backup_required(tmp_path: Path) -> None:
+    functions = _load(MONITOR, "host_monitor_mailbox_test")
+    globals_ = functions["collect_status"].__globals__
+    globals_["_resource_check"] = lambda _: {
+        "status": "healthy",
+        "reasons": [],
+        "sample": {},
+    }
+    globals_["_service_check"] = lambda _: {"enabled": True, "active": True}
+    globals_["_failed_units"] = lambda: []
+    globals_["_tls_check"] = lambda _: {
+        "certificate_present": True,
+        "valid_for_at_least_14_days": True,
+    }
+    globals_["_mailbox_check"] = lambda _status, _certificate: {"status": "unhealthy"}
+    marker = tmp_path / "mailbox-enabled"
+    marker.touch()
+
+    status = functions["collect_status"](
+        resource_checker=Path("resource-checker"),
+        tls_certificate=Path("certificate"),
+        application_marker=tmp_path / "application-disabled",
+        backup_marker=tmp_path / "backup-disabled",
+        mailbox_marker=marker,
+        mailbox_backup_status=tmp_path / "mailbox-latest.json",
+    )
+
+    assert status["mailbox_checks"] == {"status": "unhealthy"}
     assert status["status"] == "unhealthy"
 
 

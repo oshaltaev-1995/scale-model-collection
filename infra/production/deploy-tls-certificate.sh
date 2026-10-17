@@ -22,6 +22,7 @@ openssl x509 -in "${source_root}/cert.pem" -noout -checkend 86400 >/dev/null
 subject_names="$(openssl x509 -in "${source_root}/cert.pem" -noout -ext subjectAltName)"
 grep -Fq "DNS:omaverstas.com" <<<"${subject_names}"
 grep -Fq "DNS:www.omaverstas.com" <<<"${subject_names}"
+grep -Fq "DNS:mail.omaverstas.com" <<<"${subject_names}"
 openssl verify -CAfile "${source_root}/chain.pem" "${source_root}/cert.pem" >/dev/null
 
 install -d -o root -g "${operator_group}" -m 0750 "${target_root}"
@@ -52,5 +53,11 @@ fi
 if [[ "${#edge_containers[@]}" -eq 1 ]]; then
   docker exec "${edge_containers[0]}" nginx -s reload
 fi
+
+for service in postfix.service dovecot.service; do
+  if systemctl is-active --quiet "${service}"; then
+    systemctl reload "${service}"
+  fi
+done
 
 echo "installed verified omaverstas.com TLS certificate material"

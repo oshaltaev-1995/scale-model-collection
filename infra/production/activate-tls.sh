@@ -50,7 +50,15 @@ install -o root -g root -m 0700 \
 install -d -o root -g root -m 0755 "$(dirname -- "${renewal_hook}")"
 install -o root -g root -m 0700 "${deploy_hook}" "${renewal_hook}"
 
-if [[ ! -f /etc/letsencrypt/renewal/omaverstas.com.conf ]]; then
+certificate="/etc/letsencrypt/live/omaverstas.com/cert.pem"
+needs_issue=true
+if [[ -f "${certificate}" ]] && \
+  openssl x509 -in "${certificate}" -noout -ext subjectAltName | \
+    grep -Fq "DNS:mail.omaverstas.com"; then
+  needs_issue=false
+fi
+
+if [[ "${needs_issue}" == true ]]; then
   certbot certonly \
     --non-interactive \
     --agree-tos \
@@ -59,8 +67,10 @@ if [[ ! -f /etc/letsencrypt/renewal/omaverstas.com.conf ]]; then
     --dns-cloudflare \
     --dns-cloudflare-credentials "${credential}" \
     --dns-cloudflare-propagation-seconds 30 \
+    --expand \
     -d omaverstas.com \
-    -d www.omaverstas.com
+    -d www.omaverstas.com \
+    -d mail.omaverstas.com
 fi
 
 "${deploy_hook}"

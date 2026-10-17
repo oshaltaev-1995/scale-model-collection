@@ -1,0 +1,13 @@
+/var/log/mail.log /var/log/mail.err /var/log/mail.warn {
+  daily
+  rotate 14
+  compress
+  delaycompress
+  missingok
+  notifempty
+  sharedscripts
+  postrotate
+    /usr/bin/systemctl kill -s HUP rsyslog.service >/dev/null 2>&1 || true
+  endscript
+}
+

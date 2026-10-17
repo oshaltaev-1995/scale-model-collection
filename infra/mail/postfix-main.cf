@@ -1,0 +1,67 @@
+# OMA VERSTAS single-mailbox production Postfix contract.
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+compatibility_level = 3.6
+
+myhostname = mail.omaverstas.com
+mydomain = omaverstas.com
+myorigin = $mydomain
+mydestination = $myhostname, localhost.$mydomain, localhost
+inet_interfaces = all
+inet_protocols = ipv4
+mynetworks_style = host
+
+virtual_mailbox_domains = omaverstas.com
+virtual_mailbox_maps = hash:/etc/postfix/omaverstas-vmailbox
+virtual_alias_maps = hash:/etc/postfix/omaverstas-virtual
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+recipient_delimiter = +
+smtpd_reject_unlisted_recipient = yes
+disable_vrfy_command = yes
+strict_rfc821_envelopes = yes
+smtpd_helo_required = yes
+
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, defer_unauth_destination
+smtpd_recipient_restrictions = reject_non_fqdn_recipient, reject_unknown_recipient_domain, reject_unauth_destination
+smtpd_sender_restrictions = reject_non_fqdn_sender, reject_unknown_sender_domain
+smtpd_client_connection_count_limit = 20
+smtpd_client_connection_rate_limit = 30
+smtpd_client_message_rate_limit = 60
+anvil_rate_time_unit = 60s
+message_size_limit = 20971520
+mailbox_size_limit = 0
+
+smtpd_tls_cert_file = /etc/letsencrypt/live/omaverstas.com/fullchain.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/omaverstas.com/privkey.pem
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = yes
+smtpd_tls_protocols = >=TLSv1.2
+smtpd_tls_mandatory_protocols = >=TLSv1.2
+smtpd_tls_loglevel = 1
+smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
+smtp_tls_security_level = encrypt
+smtp_tls_wrappermode = yes
+smtp_tls_loglevel = 1
+
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = no
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+smtpd_sender_login_maps = hash:/etc/postfix/omaverstas-sender-login
+
+relayhost = [api.samotpravil.ru]:1127
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = hash:/etc/postfix/omaverstas-relay-auth
+smtp_sasl_security_options = noanonymous
+smtp_sasl_tls_security_options = noanonymous
+smtp_sasl_mechanism_filter = plain, login
+
+smtpd_milters = inet:127.0.0.1:11332
+milter_default_action = tempfail
+milter_protocol = 6
+

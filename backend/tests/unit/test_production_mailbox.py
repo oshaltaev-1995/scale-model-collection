@@ -51,6 +51,7 @@ def test_mailbox_backup_is_encrypted_off_host_and_separate_from_app_backup() -> 
     assert "SMC_HOST_BACKUP_REPOSITORY_PASSWORD_FILE" in script
     assert "SMC_HOST_BACKUP_DESTINATION_S3_ACCESS_KEY_FILE" in script
     assert "doveadm backup -f" in script
+    assert "staging=/var/lib/omaverstas-mail/backup-staging" in script
     assert "restic backup" in script
     assert "omaverstas-mailbox-v1" in script
     assert "03:15:00" in timer

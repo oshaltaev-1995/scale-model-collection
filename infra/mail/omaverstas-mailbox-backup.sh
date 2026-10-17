@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 config=/etc/omaverstas/backup.env
 state_root=/var/lib/omaverstas/mailbox-backup/state
-staging=/var/lib/omaverstas/mailbox-backup/staging
+staging=/var/lib/omaverstas-mail/backup-staging
 lock=/run/lock/omaverstas-mailbox-backup.lock
 mailbox=support@omaverstas.com
 

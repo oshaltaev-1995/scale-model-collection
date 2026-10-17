@@ -916,6 +916,9 @@ test('Collector Cabinet correction keeps Russian display type balanced across ke
   await page.goto(`${russianOrigin}/register`);
   await page.getByLabel('Электронная почта').fill('visual-review@example.test');
   await page.getByLabel('Пароль').fill('safe-synthetic-password');
+  await expect(page.locator('form button[type="submit"]')).toBeDisabled();
+  await page.locator('#accept-terms').check();
+  await page.locator('#acknowledge-privacy').check();
   await expect(page.locator('form button[type="submit"]')).toBeEnabled();
   await capture(page, 'register-ru-1440.png');
 
@@ -972,6 +975,11 @@ test('Collector Cabinet correction keeps Russian display type balanced across ke
     await page.goto(`${russianOrigin}/${route}`);
     await page.getByLabel('Электронная почта').fill('visual-review@example.test');
     await page.getByLabel('Пароль').fill('safe-synthetic-password');
+    if (route === 'register') {
+      await expect(page.locator('form button[type="submit"]')).toBeDisabled();
+      await page.locator('#accept-terms').check();
+      await page.locator('#acknowledge-privacy').check();
+    }
     await expect(page.locator('form button[type="submit"]')).toBeEnabled();
     await expectNoHorizontalOverflow(page);
     await capture(page, filename);

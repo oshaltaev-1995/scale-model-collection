@@ -35,9 +35,13 @@ test('owner explicitly creates and edits a stable public identity', async ({ pag
     }
     mutations += 1;
     const body = route.request().postDataJSON() as Record<string, unknown>;
+    const publicationConsent = body['publication_consent'] as
+      { fields: string[]; version: string } | undefined;
     stored = {
       ...profile,
       ...body,
+      publication_consent_version: publicationConsent?.version ?? null,
+      publication_consent_fields: publicationConsent?.fields ?? [],
       status: body['active'] === false ? 'inactive' : 'active',
       updated_at: `2026-09-16T10:0${mutations}:00Z`,
     };
@@ -46,16 +50,33 @@ test('owner explicitly creates and edits a stable public identity', async ({ pag
 
   await page.goto(`${englishOrigin}/profile`);
   await expect(page.getByText('Not created — nothing is public.')).toBeVisible();
-  await page.getByLabel('Public handle').fill('collector-43');
-  await page.getByLabel('Display name').fill('Коллекционер 43');
-  await page.getByLabel('Short bio').fill(profile.bio);
-  await page.getByLabel('Location').fill(profile.location);
-  await page.getByLabel('Collecting interests').fill('Soviet models\nАвтобусы');
-  await page.getByLabel('Public links').fill('Reference | https://example.com/collector');
+  await page.getByRole('textbox', { name: 'Public handle' }).fill('collector-43');
+  await page.getByRole('textbox', { name: 'Display name' }).fill('Коллекционер 43');
+  await page.getByRole('textbox', { name: 'Short bio' }).fill(profile.bio);
+  await page.getByRole('textbox', { name: 'Location' }).fill(profile.location);
+  await page.getByRole('textbox', { name: 'Collecting interests' }).fill('Soviet models\nАвтобусы');
+  await page
+    .getByRole('textbox', { name: 'Public links' })
+    .fill('Reference | https://example.com/collector');
+  for (const field of [
+    'Public handle',
+    'Display name',
+    'Biography',
+    'Location',
+    'Interests',
+    'Links',
+  ]) {
+    await page.getByRole('checkbox', { name: field, exact: true }).check();
+  }
+  await page.getByRole('checkbox', { name: /I voluntarily consent to publication/u }).check();
   await page.getByRole('button', { name: 'Create public profile' }).click();
   await expect(page.getByText('Your public profile was saved.')).toBeVisible();
-  await expect(page.getByLabel('Public handle')).toHaveAttribute('readonly', '');
-  await page.getByLabel('Short bio').fill('An edited public biography.');
+  await expect(page.getByRole('textbox', { name: 'Public handle' })).toHaveAttribute(
+    'readonly',
+    '',
+  );
+  await page.getByRole('textbox', { name: 'Short bio' }).fill('An edited public biography.');
+  await page.getByRole('checkbox', { name: /I voluntarily consent to publication/u }).check();
   await page.getByRole('button', { name: 'Save profile' }).click();
   await expect.poll(() => mutations).toBe(2);
   for (const viewport of [

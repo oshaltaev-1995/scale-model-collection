@@ -56,6 +56,19 @@ def compose(
     return command([*COMPOSE, *arguments], env=env, check=check)
 
 
+def evidence_container_user(
+    security_options: list[str] | None = None,
+) -> str:
+    """Return the container user that owns files created through a bind mount."""
+    if security_options is None:
+        result = command(["docker", "info", "--format", "{{json .SecurityOptions}}"])
+        security_options = json.loads(result.stdout)
+    if "name=rootless" in security_options:
+        # Container root maps to the unprivileged rootless-daemon owner on the host.
+        return "0:0"
+    return f"{os.getuid()}:{os.getgid()}"
+
+
 def http_status(url: str) -> int:
     try:
         with urlopen(url, timeout=5) as response:
@@ -510,7 +523,7 @@ def main() -> None:
                 "--rm",
                 "--no-deps",
                 "--user",
-                f"{os.getuid()}:{os.getgid()}",
+                evidence_container_user(),
                 "--volume",
                 f"{temporary}:/evidence",
                 "backend",

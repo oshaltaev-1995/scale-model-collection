@@ -78,6 +78,7 @@ def test_installer_preserves_worker_secret_and_generates_independent_client_secr
     assert "mailganer_mailbox_smtp_login" in source
     assert "mailganer_mailbox_smtp_password" in source
     assert "mailbox_client_password" in source
+    assert '"libsasl2-modules"' in source
     assert 'mailganer_api_key"' not in source
     assert "secrets.token_urlsafe(32)" in source
     assert "TLS certificate does not cover mail.omaverstas.com" in source

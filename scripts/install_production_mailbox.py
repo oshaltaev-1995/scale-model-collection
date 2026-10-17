@@ -31,6 +31,7 @@ PACKAGES = (
     "rspamd",
     "redis-server",
     "fail2ban",
+    "libsasl2-modules",
     "restic",
 )
 

@@ -724,7 +724,9 @@ test('collection and account exports are distinct choices', async ({ page }) => 
   await capture(page, 'export-1440.png');
 });
 
-test('Russian registration only asks for email and password', async ({ page }) => {
+test('Russian registration asks only for credentials and explicit legal choices', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.route('**/api/v1/auth/csrf', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":"ready"}' }),
@@ -737,9 +739,19 @@ test('Russian registration only asks for email and password', async ({ page }) =
     }),
   );
   await page.goto(`${russianOrigin}/register`);
-  await expect(page.locator('form input')).toHaveCount(2);
+  await expect(page.locator('form input[type="email"], form input[type="password"]')).toHaveCount(
+    2,
+  );
+  await expect(page.locator('form input[type="checkbox"]')).toHaveCount(2);
   await expect(page.getByLabel('Электронная почта')).toBeVisible();
   await expect(page.getByLabel('Пароль')).toBeVisible();
+  const registrationForm = page.locator('form');
+  await expect(
+    registrationForm.getByRole('link', { name: 'Пользовательское соглашение' }),
+  ).toBeVisible();
+  await expect(
+    registrationForm.getByRole('link', { name: 'Политикой обработки персональных данных' }),
+  ).toBeVisible();
   await capture(page, 'register-ru-1440.png');
 });
 

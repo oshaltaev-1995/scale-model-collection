@@ -82,6 +82,7 @@ def test_installer_preserves_worker_secret_and_generates_independent_client_secr
     assert '"libsasl2-modules"' in source
     assert 'mailganer_api_key"' not in source
     assert "secrets.token_urlsafe(32)" in source
+    assert '_run(["/usr/bin/newaliases"])' in source
     assert "TLS certificate does not cover mail.omaverstas.com" in source
 
 

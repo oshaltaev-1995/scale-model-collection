@@ -217,6 +217,7 @@ def main() -> int:
             "omaverstas-sender-login",
         ):
             _run(["/usr/sbin/postmap", f"/etc/postfix/{name}"])
+        _run(["/usr/bin/newaliases"])
 
         _install(
             MAIL_ROOT / "dovecot-10-auth.conf",

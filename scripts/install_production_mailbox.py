@@ -319,7 +319,7 @@ def main() -> int:
     except (InstallError, OSError) as exc:
         print(f"mailbox installation failed: {exc}", file=sys.stderr)
         return 1
-    print("mailbox installed behind the existing firewall; DNS MX is not activated")
+    print("mailbox host contract installed; this installer did not modify DNS")
     return 0
 
 

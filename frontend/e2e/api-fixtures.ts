@@ -24,6 +24,16 @@ export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   await page.route('**/api/v1/moderation/capabilities', (route) =>
     route.fulfill(json({ can_moderate_community: false })),
   );
+  await page.route('**/api/v1/legal/acceptance', (route) =>
+    route.fulfill(
+      json({
+        terms_version: '2026-10-17',
+        privacy_policy_version: '2026-10-17',
+        terms_accepted: true,
+        privacy_policy_acknowledged: true,
+      }),
+    ),
+  );
   await page.route('**/api/v1/share-links/**', (route) =>
     route.fulfill(
       json({

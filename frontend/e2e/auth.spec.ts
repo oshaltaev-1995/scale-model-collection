@@ -434,12 +434,18 @@ test('Russian registration is localized and fits a representative phone viewport
   await expect(page.getByLabel('Предпочитаемая валюта')).toHaveCount(0);
   await page.getByLabel('Электронная почта').fill('new-collector@example.test');
   await page.getByLabel('Пароль').fill('a secure password for registration');
+  await page.locator('#accept-terms').check();
+  await page.locator('#acknowledge-privacy').check();
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
   await expect(page.getByRole('status')).toContainText('Проверьте почту');
   expect(registrationPayload).toEqual({
     email: 'new-collector@example.test',
     password: 'a secure password for registration',
     preferred_locale: 'ru',
+    terms_version: '2026-10-17',
+    accept_terms: true,
+    privacy_policy_version: '2026-10-17',
+    acknowledge_privacy_policy: true,
   });
   await expectNoHorizontalOverflow(page);
 });

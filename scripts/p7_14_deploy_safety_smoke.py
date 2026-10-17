@@ -104,6 +104,10 @@ def authenticated_smoke(base: str, *, env: dict[str, str]) -> None:
                 "password": "isolated deploy smoke password",
                 "preferred_locale": "en",
                 "preferred_currency": "EUR",
+                "terms_version": "2026-10-17",
+                "accept_terms": True,
+                "privacy_policy_version": "2026-10-17",
+                "acknowledge_privacy_policy": True,
             }
         ).encode(),
         headers=headers,

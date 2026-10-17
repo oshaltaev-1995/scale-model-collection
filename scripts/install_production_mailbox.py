@@ -27,6 +27,7 @@ PACKAGES = (
     "postfix",
     "dovecot-core",
     "dovecot-imapd",
+    "dovecot-lmtpd",
     "rspamd",
     "redis-server",
     "fail2ban",
@@ -216,6 +217,11 @@ def main() -> int:
         ):
             _run(["/usr/sbin/postmap", f"/etc/postfix/{name}"])
 
+        _install(
+            MAIL_ROOT / "dovecot-10-auth.conf",
+            Path("/etc/dovecot/conf.d/10-auth.conf"),
+            0o644,
+        )
         _install(
             MAIL_ROOT / "dovecot-99-omaverstas.conf",
             Path("/etc/dovecot/conf.d/99-omaverstas.conf"),

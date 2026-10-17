@@ -28,6 +28,7 @@ def test_postfix_is_closed_relay_and_uses_dedicated_tls_relay() -> None:
 
 def test_dovecot_exposes_only_tls_imap_and_has_a_quota() -> None:
     config = (MAIL / "dovecot-99-omaverstas.conf").read_text(encoding="utf-8")
+    auth = (MAIL / "dovecot-10-auth.conf").read_text(encoding="utf-8")
 
     assert "port = 0" in config
     assert "port = 993" in config
@@ -37,6 +38,8 @@ def test_dovecot_exposes_only_tls_imap_and_has_a_quota() -> None:
     assert "last_valid_uid = 999" in config
     assert "quota_rule = *:storage=5G" in config
     assert "/etc/dovecot/omaverstas-users" in config
+    assert "auth-system.conf.ext" not in auth
+    assert '"dovecot-lmtpd"' in INSTALLER.read_text(encoding="utf-8")
 
 
 def test_mailbox_backup_is_encrypted_off_host_and_separate_from_app_backup() -> None:

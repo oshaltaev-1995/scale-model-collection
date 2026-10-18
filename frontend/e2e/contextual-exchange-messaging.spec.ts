@@ -79,12 +79,14 @@ test('blocked relationship keeps an offer visible but removes the Exchange messa
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toBeVisible();
 
   state.blocked = true;
-  const blockedResponse = page.waitForResponse((response) =>
-    response.url().includes('/public-profiles/collector-b/exchange-offers'),
-  );
-  const reload = page.reload();
-  const blockedPayload = await (await blockedResponse).json();
-  await reload;
+  const [blockedPayload] = await Promise.all([
+    page
+      .waitForResponse((response) =>
+        response.url().includes('/public-profiles/collector-b/exchange-offers'),
+      )
+      .then((response) => response.json()),
+    page.reload(),
+  ]);
   expect(blockedPayload.items[0].proposal_state).toBe('messaging_unavailable');
   await expect(page.getByText('Contextual physical model')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Propose exchange' })).toHaveCount(0);

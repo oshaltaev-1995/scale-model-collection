@@ -95,3 +95,14 @@ def test_frontend_gate_bundles_production_csp_source() -> None:
         "COPY infra/proxy/security-headers.conf "
         "/workspace/infra/proxy/security-headers.conf" in dockerfile
     )
+
+
+def test_backend_test_suites_use_separate_hermetic_processes() -> None:
+    integration = gate.hermetic_pytest_command("tests/integration")
+    unit = gate.hermetic_pytest_command("tests/unit")
+
+    assert integration[-4:] == ["uv", "run", "pytest", "tests/integration"]
+    assert unit[-4:] == ["uv", "run", "pytest", "tests/unit"]
+    for name in gate.HERMETIC_TEST_ENV:
+        assert integration.count(name) == 1
+        assert unit.count(name) == 1

@@ -109,6 +109,19 @@ def _read_mem_available() -> int:
     raise GateError("MemAvailable is unavailable")
 
 
+def hermetic_pytest_command(*paths: str) -> list[str]:
+    """Build a pytest argv that cannot inherit mutable application settings."""
+
+    return [
+        "env",
+        *(argument for name in HERMETIC_TEST_ENV for argument in ("-u", name)),
+        "uv",
+        "run",
+        "pytest",
+        *paths,
+    ]
+
+
 def validate_release(value: str) -> str:
     if not RELEASE_PATTERN.fullmatch(value):
         raise GateError("release must be one lowercase 40-character Git SHA")
@@ -334,8 +347,12 @@ class Gate:
             "backend types",
             self._compose("run", "--rm", "backend", "uv", "run", "mypy"),
         )
+        # Keep production-like integration settings out of the unit-settings
+        # process. A single combined pytest process lets integration imports
+        # and caches leak environment-derived Settings into later unit tests.
+        # Both suites remain mandatory; this is isolation, not reduced scope.
         self._run(
-            "backend tests",
+            "backend integration tests",
             self._compose(
                 "run",
                 "--rm",
@@ -346,11 +363,16 @@ class Gate:
                 "--env",
                 "SMC_S3_PUBLIC_ENDPOINT_URL=http://garage:3900",
                 "backend",
-                "env",
-                *(argument for name in HERMETIC_TEST_ENV for argument in ("-u", name)),
-                "uv",
+                *hermetic_pytest_command("tests/integration"),
+            ),
+        )
+        self._run(
+            "backend unit tests",
+            self._compose(
                 "run",
-                "pytest",
+                "--rm",
+                "backend",
+                *hermetic_pytest_command("tests/unit"),
             ),
         )
         scripts = [*SCRIPT_CHECK_PATHS]

@@ -71,6 +71,8 @@ def test_abuse_attachment_and_log_controls_are_bounded() -> None:
     assert "scr = 20;" in mime
     assert "daily" in logrotate
     assert "rotate 14" in logrotate
+    assert logrotate.startswith("/var/log/mail.err /var/log/mail.warn {")
+    assert "/var/log/mail.log" not in logrotate
 
 
 def test_installer_preserves_worker_secret_and_generates_independent_client_secret() -> None:

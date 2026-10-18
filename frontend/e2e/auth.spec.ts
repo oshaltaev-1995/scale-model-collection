@@ -202,6 +202,13 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
       body: '{"items":[],"page":1,"page_size":24,"total":0}',
     });
   });
+  await page.route('**/api/v1/search/items**', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":12,"total":0}',
+    });
+  });
   await page.route('**/api/v1/collections/*/categories', async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
   });

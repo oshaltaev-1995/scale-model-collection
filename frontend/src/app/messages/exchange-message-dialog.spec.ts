@@ -78,6 +78,7 @@ async function render(
 const offer: PublicExchangeOffer = {
   offer_id: 'offer-1',
   offered_at: '2026-10-06T10:00:00Z',
+  proposal_state: 'available',
   collector: { handle: 'collector-one', display_name: 'Collector One' },
   item: {
     public_id: 'item-1',

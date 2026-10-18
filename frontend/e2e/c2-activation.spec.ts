@@ -112,6 +112,7 @@ async function installApi(
             {
               offer_id: 'offer-a',
               offered_at: '2026-10-06T10:00:00Z',
+              proposal_state: 'available',
               collector: { handle: 'collector-b', display_name: 'Collector B' },
               item: {
                 public_id: 'item-a',

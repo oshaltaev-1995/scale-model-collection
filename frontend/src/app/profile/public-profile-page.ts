@@ -200,12 +200,16 @@ export class PublicProfilePage implements OnInit {
     return offer.item.catalogue.primary_image?.content_kind === 'prototype_illustration';
   }
 
-  protected mayProposeExchange(): boolean {
-    return Boolean(this.auth.user()) && this.followState()?.reason !== 'self';
+  protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
+    return (
+      offer.proposal_state === 'available' &&
+      Boolean(this.auth.user()) &&
+      this.followState()?.reason !== 'self'
+    );
   }
 
   protected openExchangeCompose(offer: PublicExchangeOffer): void {
-    if (this.mayProposeExchange()) this.exchangeComposeOffer.set(offer);
+    if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
   }
 
   private resetExchange(): void {

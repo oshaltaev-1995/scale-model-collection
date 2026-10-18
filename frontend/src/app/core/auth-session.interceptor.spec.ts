@@ -1,4 +1,10 @@
-import { HttpClient, HttpContext, provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpContext,
+  HttpXsrfTokenExtractor,
+  provideHttpClient,
+  withInterceptors,
+} from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -70,6 +76,65 @@ describe('authSessionInterceptor', () => {
       .flush({}, { status: 401, statusText: 'Unauthorized' });
 
     expect(expireSession).not.toHaveBeenCalled();
+    controller.verify();
+  });
+
+  it('refreshes and retries once only for an exact unsafe CSRF rejection', () => {
+    const expireSession = vi.fn();
+    const bootstrapCsrf = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([authSessionInterceptor])),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { bootstrapCsrf, expireSession } },
+        { provide: HttpXsrfTokenExtractor, useValue: { getToken: () => 'fresh-csrf' } },
+      ],
+    });
+    const http = TestBed.inject(HttpClient);
+    const controller = TestBed.inject(HttpTestingController);
+
+    bootstrapCsrf.mockReturnValue(http.get('/api/v1/auth/csrf'));
+    let completed = false;
+    http.delete('/api/v1/direct-conversations/conversation-a/block-other', { body: {} }).subscribe({
+      next: () => (completed = true),
+    });
+    controller
+      .expectOne('/api/v1/direct-conversations/conversation-a/block-other')
+      .flush({ detail: { code: 'AUTH_CSRF_INVALID' } }, { status: 403, statusText: 'Forbidden' });
+
+    controller.expectOne('/api/v1/auth/csrf').flush({ code: 'AUTH_CSRF_READY' });
+    const retry = controller.expectOne('/api/v1/direct-conversations/conversation-a/block-other');
+    expect(retry.request.headers.get('X-XSRF-TOKEN')).toBe('fresh-csrf');
+    expect(retry.request.body).toEqual({});
+    retry.flush({ viewer_blocked_other: false, send_available: true });
+
+    expect(completed).toBe(true);
+    expect(bootstrapCsrf).toHaveBeenCalledOnce();
+    expect(expireSession).not.toHaveBeenCalled();
+    controller.verify();
+  });
+
+  it('does not retry a generic forbidden unsafe request', () => {
+    const bootstrapCsrf = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([authSessionInterceptor])),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { bootstrapCsrf, expireSession: vi.fn() } },
+      ],
+    });
+    const http = TestBed.inject(HttpClient);
+    const controller = TestBed.inject(HttpTestingController);
+
+    http.post('/api/v1/direct-conversations', {}).subscribe({ error: () => undefined });
+    controller
+      .expectOne('/api/v1/direct-conversations')
+      .flush(
+        { detail: { code: 'MESSAGING_UNAVAILABLE' } },
+        { status: 403, statusText: 'Forbidden' },
+      );
+
+    expect(bootstrapCsrf).not.toHaveBeenCalled();
     controller.verify();
   });
 });

@@ -480,6 +480,9 @@
         >Community Guidelines</a
       >
       <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
+      @if (supportProjectChannel) {
+        <a routerLink="/support-project" i18n="@@supportProjectLink">Support OMA VERSTAS</a>
+      }
     </nav>
   </footer>
 }

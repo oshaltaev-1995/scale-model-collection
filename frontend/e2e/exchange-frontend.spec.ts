@@ -87,6 +87,7 @@ const ownerItem = {
 const publicOffer = {
   offer_id: offerId,
   offered_at: '2026-10-05T10:00:00Z',
+  proposal_state: 'available',
   collector: { handle, display_name: 'Exchange Collector' },
   item: {
     public_id: p213ItemId,

@@ -1,8 +1,9 @@
 # Closed Alpha legal minimum
 
 **Package date:** 2026-10-17
-**Status:** implementation prepared; production social activation remains blocked by the inbound
-privacy-contact requirement
+**Status:** legal minimum deployed for controlled Closed Alpha; Community and Messaging/Exchange
+are active only for invited participants. Broader external use and project-support payments remain
+legally unresolved.
 **Authoritative language:** Russian
 
 ## Product boundary
@@ -99,7 +100,14 @@ invented.
 4. No `.fi` alpha mailbox is in scope. The controlled alpha matrix is the permanent Owner/Admin,
    one Moderator + Catalogue Reviewer, two ordinary users and an anonymous guest. Exact invitee
    addresses remain an operator input and are never inferred from similar account names.
-5. P7.19, P7.20 and RELEASE-LEGAL remain open after this implementation.
+5. Controlled social activation is operational for the owner-controlled account matrix. P7.19,
+   P7.20 and RELEASE-LEGAL remain open because this functional evidence is not qualified legal
+   approval and the Finland/Russia jurisdiction review remains unresolved.
+6. A RU/EN project-support page is prepared but deliberately not routable or linked while its
+   payment channel is unapproved. Ozon Bank's 2026-07-23 EU listing and Finnish money-collection
+   requirements are documented in
+   [`SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md`](SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md); no QR, payment
+   URL or public appeal is active.
 
 ## Activation and rollback contract
 

@@ -199,11 +199,15 @@
                   @if (mayProposeExchange(offer)) {
                     <button
                       type="button"
-                      (click)="exchangeComposeOffer.set(offer)"
+                      (click)="openExchangeCompose(offer)"
                       i18n="@@exchangeProposeAction"
                     >
                       Propose exchange
                     </button>
+                  } @else if (offer.proposal_state === 'messaging_unavailable') {
+                    <p class="exchange-action-note" i18n="@@exchangeMessagingUnavailable">
+                      Exchange messaging is unavailable between these collectors.
+                    </p>
                   }
                 </div>
               </li>

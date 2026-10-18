@@ -71,6 +71,32 @@ test('Russian contextual compose and message card fit mobile viewports', async (
   }
 });
 
+test('blocked relationship keeps an offer visible but removes the Exchange messaging action', async ({
+  page,
+}) => {
+  const state = await installApi(page);
+  await page.goto(`${englishOrigin}/u/collector-b`);
+  await expect(page.getByRole('button', { name: 'Propose exchange' })).toBeVisible();
+
+  state.blocked = true;
+  const blockedResponse = page.waitForResponse((response) =>
+    response.url().includes('/public-profiles/collector-b/exchange-offers'),
+  );
+  await page.reload();
+  expect((await (await blockedResponse).json()).items[0].proposal_state).toBe(
+    'messaging_unavailable',
+  );
+  await expect(page.getByText('Contextual physical model')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Propose exchange' })).toHaveCount(0);
+  await expect(
+    page.getByText('Exchange messaging is unavailable between these collectors.'),
+  ).toBeVisible();
+
+  state.blocked = false;
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Propose exchange' })).toBeVisible();
+});
+
 interface State {
   startRequests: number;
   lastStartPayload: Record<string, unknown> | null;
@@ -78,6 +104,7 @@ interface State {
   withdrawn: boolean;
   recreated: boolean;
   sent: boolean;
+  blocked: boolean;
 }
 
 async function installApi(page: Page): Promise<State> {
@@ -88,6 +115,7 @@ async function installApi(page: Page): Promise<State> {
     withdrawn: false,
     recreated: false,
     sent: false,
+    blocked: false,
   };
   await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'i1-csrf', url: englishOrigin }]);
   await page.route('**/api/v1/**', async (route) => {
@@ -109,7 +137,14 @@ async function installApi(page: Page): Promise<State> {
     if (path.endsWith('/public-profiles/collector-b/exchange-offers')) {
       return route.fulfill(
         json({
-          items: state.withdrawn ? [] : [offer],
+          items: state.withdrawn
+            ? []
+            : [
+                {
+                  ...offer,
+                  proposal_state: state.blocked ? 'messaging_unavailable' : 'available',
+                },
+              ],
           total: state.withdrawn ? 0 : 1,
           next_cursor: null,
         }),
@@ -239,6 +274,7 @@ function emptyContent() {
 const offer = {
   offer_id: offerId,
   offered_at: '2026-10-06T09:00:00Z',
+  proposal_state: 'available',
   collector: { handle: 'collector-b', display_name: 'Collector B' },
   item: {
     public_id: 'public-item-b',
@@ -259,6 +295,7 @@ const offer = {
 const json = (body: unknown, status = 200) => ({
   status,
   contentType: 'application/json',
+  headers: { 'cache-control': 'no-store' },
   body: JSON.stringify(body),
 });
 

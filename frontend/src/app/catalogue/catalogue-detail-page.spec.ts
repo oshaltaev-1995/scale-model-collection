@@ -9,7 +9,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
-import { ExchangeService } from '../core/exchange.service';
+import { ExchangeService, PublicExchangeOfferPage } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { CatalogueDetailPage } from './catalogue-detail-page';
@@ -88,7 +88,7 @@ describe('CatalogueDetailPage', () => {
 
   async function configure(
     item: CatalogueItemReference = record,
-    exchangeResult = of({ items: [], total: 0, next_cursor: null }),
+    exchangeResult = of<PublicExchangeOfferPage>({ items: [], total: 0, next_cursor: null }),
   ): Promise<void> {
     params = new BehaviorSubject(convertToParamMap({ catalogueItemId: item.id }));
     getItem = vi.fn(() => of(item));
@@ -211,6 +211,28 @@ describe('CatalogueDetailPage', () => {
     expect(root.textContent).toContain('Physical item-b');
   });
 
+  it('keeps a blocked-pair offer visible while disabling its messaging action', async () => {
+    await configure(
+      record,
+      of({
+        items: [
+          { ...offer('offer-blocked', 'item-blocked'), proposal_state: 'messaging_unavailable' },
+        ],
+        total: 1,
+        next_cursor: null,
+      }),
+    );
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Physical item-blocked');
+    expect(root.textContent).not.toContain('Propose exchange');
+    expect(root.textContent).toContain(
+      'Exchange messaging is unavailable between these collectors.',
+    );
+  });
+
   it('adopts the backend-provided canonical identity for a merged record', async () => {
     await configure({ ...record, id: 'retired-a', merged_into_id: 'canonical-b' });
     const router = TestBed.inject(Router);
@@ -240,6 +262,7 @@ function offer(offerId: string, itemId: string) {
   return {
     offer_id: offerId,
     offered_at: '2026-10-05T10:00:00Z',
+    proposal_state: 'available' as const,
     collector: { handle: 'collector-one', display_name: 'Collector One' },
     item: {
       public_id: itemId,

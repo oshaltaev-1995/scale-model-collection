@@ -109,10 +109,15 @@ export class PublicItemPage implements OnInit {
 
   protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
     return (
+      offer.proposal_state === 'available' &&
       this.viewerAuthenticated() &&
       this.ownProfile()?.status === 'active' &&
       this.ownProfile()?.handle !== offer.collector.handle
     );
+  }
+
+  protected openExchangeCompose(offer: PublicExchangeOffer): void {
+    if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
   }
 
   private loadItem(handle: string, publicId: string): void {

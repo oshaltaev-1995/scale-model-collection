@@ -3,16 +3,17 @@
 **Package:** ALPHA-1 + ROLE-1
 
 **Date:** 2026-10-16
-**Production activation contract:** Community and Messaging/Exchange remain disabled until the
-verified inbound privacy-contact gate and the remaining deployment gates pass.
+**Production state (2026-10-18):** the verified inbound privacy-contact and deployment gates passed;
+Community and Messaging/Exchange are active for invited Closed Alpha participants. The paired
+fail-closed activation/rollback contract below remains authoritative.
 
 ## Boundary
 
 `SMC_CLOSED_ALPHA_ENFORCED=true` makes new registration invite-only and requires an active
 `closed_alpha_participant` account for protected social operations. Community routes additionally
 require `SMC_COMMUNITY_NETWORK_ENABLED=true`; Messaging/Exchange routes additionally require
-`SMC_MESSAGING_EXCHANGE_ENABLED=true`. These product flags remain false until a later reviewed
-activation.
+`SMC_MESSAGING_EXCHANGE_ENABLED=true`. Both product flags are now true in the controlled
+production alpha; `SMC_CLOSED_ALPHA_ENFORCED=true` remains mandatory.
 
 When enforcement is active, protected social operations also require evidence that the account
 accepted the current Terms and acknowledged the current Privacy Policy. New registrations write
@@ -78,14 +79,16 @@ non-participant rather than granting follower/owner visibility. Public read visi
 collection ownership remain independent;
 personal collection, wishlist, privacy, erasure and account-recovery behavior is unchanged.
 
-## Remaining activation gates
+## Current controlled-alpha matrix and remaining gates
 
-- complete normal registration/email verification for the invited moderator and two regular-user
-  accounts, then grant the exact intended roles through the application admin panel;
-- perform independent black-box authorization testing with the permanent Owner/Admin, one
-  Moderator + Catalogue Reviewer, two ordinary users and an anonymous guest (`.fi` addresses were
-  explicitly removed from scope by the owner);
-- resolve the remaining RELEASE-LEGAL/P7.19 blockers and explicitly activate both product flags.
+- the permanent Owner/Admin, one Moderator + Catalogue Reviewer and two ordinary users completed
+  normal invitation registration and email verification; an anonymous guest supplies the fifth
+  authorization persona;
+- the owner-controlled cross-account matrix exercised publication, Community, direct messaging,
+  Exchange, block/report and moderation behavior in production; the 2026-10-18 follow-up package
+  closes the remaining unblock/Exchange presentation replay;
+- broader external invitations still require resolution of the remaining RELEASE-LEGAL/P7.19
+  jurisdiction and qualified-review items.
 
 The permanent verified Owner/Admin assignment is complete. The minimal `/admin` surface is
 documented in [`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md). The production domain
@@ -94,7 +97,8 @@ mailbox is operational and monitored; its contract remains in
 migration and the admin release is tracked by the current P7.19 release evidence rather than being
 treated as a social-feature activation.
 
-This package does not admit external users and does not complete RELEASE-LEGAL or P7.19. Invitation
+This package admits only explicitly invited Closed Alpha users and does not complete RELEASE-LEGAL
+or P7.19. Invitation
 creation does not create an account, set a password or send a message; each invitee must complete
 normal browser registration and email verification.
 

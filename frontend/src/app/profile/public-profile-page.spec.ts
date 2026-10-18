@@ -239,6 +239,38 @@ describe('PublicProfilePage', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Propose exchange');
   });
 
+  it('explains unavailable Exchange messaging without opening compose for a blocked pair', async () => {
+    const startConversation = vi.fn();
+    const fixture = await createFixture(
+      vi.fn(() => of(publicProfile)),
+      vi.fn(() => of(profileContent)),
+      false,
+      {
+        user: { id: 'viewer-a' },
+        state: vi.fn(() =>
+          of({ is_following: false, may_follow: true, reason: 'available' as const }),
+        ),
+        follow: vi.fn(),
+        unfollow: vi.fn(),
+      },
+      { startConversation },
+      vi.fn(() =>
+        of({
+          items: [{ ...exchangeOffer, proposal_state: 'messaging_unavailable' as const }],
+          total: 1,
+          next_cursor: null,
+        }),
+      ),
+    );
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).not.toContain('Propose exchange');
+    expect(root.textContent).toContain(
+      'Exchange messaging is unavailable between these collectors.',
+    );
+    expect(root.querySelector('app-exchange-message-dialog')).toBeNull();
+    expect(startConversation).not.toHaveBeenCalled();
+  });
+
   it('appends Exchange cursor pages without repeating profile-owner identity', async () => {
     const secondOffer = {
       ...exchangeOffer,
@@ -488,6 +520,7 @@ const profilePost = {
 const exchangeOffer = {
   offer_id: 'exchange-offer',
   offered_at: '2026-10-05T10:00:00Z',
+  proposal_state: 'available' as const,
   collector: { handle: 'collector-43', display_name: 'Collector One' },
   item: {
     public_id: 'exchange-item',

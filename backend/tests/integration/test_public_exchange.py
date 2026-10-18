@@ -31,6 +31,7 @@ from scale_model_collection.models import (
     PublicProfileStatus,
     ResourceVisibility,
     User,
+    UserBlock,
     UserStatus,
 )
 from scale_model_collection.security import utcnow
@@ -250,7 +251,8 @@ async def test_contextual_endpoints_are_allowlisted_paginated_and_use_only_catal
     assert [row["offer_id"] for row in second.json()["items"]] == [str(older_offer_id)]
 
     offer = payload["items"][0]
-    assert set(offer) == {"offer_id", "offered_at", "collector", "item"}
+    assert set(offer) == {"offer_id", "offered_at", "collector", "item", "proposal_state"}
+    assert offer["proposal_state"] == "self"
     assert set(offer["collector"]) == {"handle", "display_name"}
     assert set(offer["item"]) == {"public_id", "name", "condition", "catalogue"}
     assert set(offer["item"]["catalogue"]) == {
@@ -338,6 +340,73 @@ async def test_contextual_endpoints_are_allowlisted_paginated_and_use_only_catal
     ).json()["detail"]["code"] == "EXCHANGE_CURSOR_INVALID"
     assert (await client.get("/api/v1/exchange/offers")).status_code == 404
     assert older_item_id != newer_item_id
+
+
+@pytest.mark.integration
+async def test_proposal_state_is_viewer_specific_symmetric_and_does_not_hide_offer(
+    public_exchange_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner_client, database, settings, storage = public_exchange_context
+    _owner_headers, owner_id, collection_id = await _owner(
+        owner_client,
+        database,
+        settings,
+        email="proposal-owner@example.com",
+        handle="proposal-owner",
+    )
+    catalogue_id = await _catalogue(database, "Proposal-state catalogue")
+    item_id, _offer_id = await _item(
+        database,
+        owner_id=owner_id,
+        collection_id=collection_id,
+        catalogue_item_id=catalogue_id,
+        name="Proposal-state item",
+    )
+
+    app = create_app(settings=settings, database=database, storage=storage)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as visitor:
+        _visitor_headers, visitor_id, _visitor_collection_id = await _owner(
+            visitor,
+            database,
+            settings,
+            email="proposal-visitor@example.com",
+            handle="proposal-visitor",
+        )
+        available = await visitor.get(
+            f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
+        )
+        assert available.status_code == 200
+        assert available.json()["proposal_state"] == "available"
+
+        async with database.sessions.begin() as session:
+            session.add(UserBlock(blocker_user_id=owner_id, blocked_user_id=visitor_id))
+        blocked = await visitor.get(
+            f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
+        )
+        assert blocked.status_code == 200
+        assert blocked.json()["proposal_state"] == "messaging_unavailable"
+        assert blocked.json()["offer_id"] == available.json()["offer_id"]
+
+        async with database.sessions.begin() as session:
+            edge = await session.scalar(
+                select(UserBlock).where(
+                    UserBlock.blocker_user_id == owner_id,
+                    UserBlock.blocked_user_id == visitor_id,
+                )
+            )
+            assert edge is not None
+            await session.delete(edge)
+        restored = await visitor.get(
+            f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
+        )
+        assert restored.json()["proposal_state"] == "available"
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url=ORIGIN) as guest:
+        anonymous = await guest.get(
+            f"/api/v1/public-profiles/proposal-owner/items/{item_id}/exchange-offer"
+        )
+    assert anonymous.status_code == 200
+    assert anonymous.json()["proposal_state"] == "sign_in"
 
 
 @pytest.mark.integration

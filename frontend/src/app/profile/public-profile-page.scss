@@ -259,6 +259,13 @@
   color: var(--brand-link);
 }
 
+.exchange-action-note {
+  color: var(--smc-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0.45rem 0 0;
+}
+
 .empty-card {
   padding: 1.5rem;
   text-align: center;

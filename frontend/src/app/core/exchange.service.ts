@@ -33,6 +33,7 @@ export interface OwnerExchangeOfferState {
 export interface PublicExchangeOffer {
   offer_id: string;
   offered_at: string;
+  proposal_state: 'available' | 'sign_in' | 'self' | 'messaging_unavailable';
   collector: {
     handle: string;
     display_name: string;

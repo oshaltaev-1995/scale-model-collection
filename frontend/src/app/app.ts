@@ -9,6 +9,7 @@ import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
 import { NotificationService } from './core/notification.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
+import { SUPPORT_PROJECT_CHANNEL } from './core/support-project-channel';
 import { ThemeService } from './core/theme.service';
 import { DialogFocusDirective } from './ui/dialog-focus.directive';
 import { ThemeSelector } from './ui/theme-selector';
@@ -34,6 +35,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly notifications = inject(NotificationService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
+  protected readonly supportProjectChannel = inject(SUPPORT_PROJECT_CHANNEL);
   protected readonly mobileMenuOpen = signal(false);
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;

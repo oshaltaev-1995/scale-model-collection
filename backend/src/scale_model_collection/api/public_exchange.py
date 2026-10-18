@@ -6,23 +6,23 @@ import base64
 import binascii
 import json
 from datetime import datetime
-from typing import Annotated, cast
+from typing import Annotated, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Path, Query, Request, status
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 
 from scale_model_collection.api.catalogue import (
     CataloguePrimaryImageResponse,
     Storage,
     primary_image_projections,
 )
-from scale_model_collection.api.closed_alpha_auth import ParticipantAuth
+from scale_model_collection.api.closed_alpha_auth import OptionalParticipantAuth, ParticipantAuth
 from scale_model_collection.auth import DBSession, auth_error
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.config import Settings
-from scale_model_collection.models import PublicProfile, User
+from scale_model_collection.models import PublicProfile, User, UserBlock
 from scale_model_collection.privacy import public_identity_available
 from scale_model_collection.public_exchange import (
     EligibleExchangeOffer,
@@ -66,6 +66,7 @@ class PublicExchangeOfferSummary(BaseModel):
     offered_at: datetime
     collector: PublicExchangeCollector
     item: PublicExchangeItem
+    proposal_state: Literal["available", "sign_in", "self", "messaging_unavailable"]
 
 
 class PublicExchangeOfferPage(BaseModel):
@@ -136,6 +137,8 @@ async def project_public_exchange_offers(
     session: DBSession,
     storage: Storage,
     rows: list[EligibleExchangeOffer],
+    *,
+    viewer_user_id: UUID | None = None,
 ) -> list[PublicExchangeOfferSummary]:
     catalogue_rows = {row.catalogue_item.id: (row.catalogue_item, row.manufacturer) for row in rows}
     images = await primary_image_projections(
@@ -145,6 +148,41 @@ async def project_public_exchange_offers(
         list(catalogue_rows.values()),
         derivative_kind="thumbnail",
     )
+    blocked_owner_ids: set[UUID] = set()
+    if viewer_user_id is not None:
+        owner_ids = {row.owner.id for row in rows if row.owner.id != viewer_user_id}
+        if owner_ids:
+            block_rows = (
+                await session.execute(
+                    select(UserBlock.blocker_user_id, UserBlock.blocked_user_id).where(
+                        or_(
+                            and_(
+                                UserBlock.blocker_user_id == viewer_user_id,
+                                UserBlock.blocked_user_id.in_(owner_ids),
+                            ),
+                            and_(
+                                UserBlock.blocked_user_id == viewer_user_id,
+                                UserBlock.blocker_user_id.in_(owner_ids),
+                            ),
+                        )
+                    )
+                )
+            ).all()
+            blocked_owner_ids = {
+                blocked if blocker == viewer_user_id else blocker for blocker, blocked in block_rows
+            }
+
+    def proposal_state(
+        row: EligibleExchangeOffer,
+    ) -> Literal["available", "sign_in", "self", "messaging_unavailable"]:
+        if viewer_user_id is None:
+            return "sign_in"
+        if row.owner.id == viewer_user_id:
+            return "self"
+        if row.owner.id in blocked_owner_ids:
+            return "messaging_unavailable"
+        return "available"
+
     return [
         PublicExchangeOfferSummary(
             offer_id=row.offer.id,
@@ -167,6 +205,7 @@ async def project_public_exchange_offers(
                     primary_image=images.get(row.catalogue_item.id),
                 ),
             ),
+            proposal_state=proposal_state(row),
         )
         for row in rows
     ]
@@ -188,7 +227,7 @@ def _cursor_or_error(value: str | None) -> tuple[datetime | None, UUID | None]:
 async def get_catalogue_exchange_offers(
     catalogue_item_id: UUID,
     request: Request,
-    _auth: ParticipantAuth,
+    auth: ParticipantAuth,
     session: DBSession,
     storage: Storage,
     cursor: Annotated[str | None, Query(max_length=512)] = None,
@@ -208,7 +247,9 @@ async def get_catalogue_exchange_offers(
     )
     rows = list(page.offers)
     return PublicExchangeOfferPage(
-        items=await project_public_exchange_offers(request, session, storage, rows),
+        items=await project_public_exchange_offers(
+            request, session, storage, rows, viewer_user_id=auth.user.id
+        ),
         total=page.total,
         next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
     )
@@ -219,6 +260,7 @@ async def get_profile_exchange_offers(
     request: Request,
     session: DBSession,
     storage: Storage,
+    auth: OptionalParticipantAuth,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     cursor: Annotated[str | None, Query(max_length=512)] = None,
     limit: Annotated[int, Query(ge=1, le=48)] = 12,
@@ -234,7 +276,13 @@ async def get_profile_exchange_offers(
     )
     rows = list(page.offers)
     return PublicExchangeOfferPage(
-        items=await project_public_exchange_offers(request, session, storage, rows),
+        items=await project_public_exchange_offers(
+            request,
+            session,
+            storage,
+            rows,
+            viewer_user_id=auth.user.id if auth else None,
+        ),
         total=page.total,
         next_cursor=_encode_cursor(rows[-1]) if page.has_more and rows else None,
     )
@@ -248,6 +296,7 @@ async def get_public_item_exchange_offer(
     request: Request,
     session: DBSession,
     storage: Storage,
+    auth: OptionalParticipantAuth,
     handle: Annotated[str, Path(min_length=1, max_length=PUBLIC_PROFILE_HANDLE_MAX_LENGTH)],
     public_item_id: Annotated[str, Path(min_length=1, max_length=64)],
 ) -> PublicExchangeOfferSummary:
@@ -259,4 +308,12 @@ async def get_public_item_exchange_offer(
     )
     if row is None:
         raise _not_found()
-    return (await project_public_exchange_offers(request, session, storage, [row]))[0]
+    return (
+        await project_public_exchange_offers(
+            request,
+            session,
+            storage,
+            [row],
+            viewer_user_id=auth.user.id if auth else None,
+        )
+    )[0]

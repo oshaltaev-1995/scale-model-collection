@@ -1789,6 +1789,37 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-18 owner-controlled A–G acceptance checkpoint:** the permanent Owner/Admin, one
+Moderator + Catalogue Reviewer, two ordinary users and a guest completed the bounded production
+matrix across invite registration, public-profile/collection publication, Community,
+notifications, direct messaging, Exchange, blocking, reporting and moderation. Community and
+Messaging/Exchange are now ON only inside the enforced invited alpha; the domain mailbox is
+operational. No cross-account private collection or photo exposure was observed. The follow-up
+found two narrow residuals: a stale-CSRF 403 on the first unblock attempt (the same request passed
+after CSRF bootstrap) and Exchange actions that remained visible while messaging was blocked. The
+current package adds one exact `AUTH_CSRF_INVALID` refresh/replay for unsafe same-origin API
+requests, a viewer-specific symmetric Exchange availability projection, and immediate block /
+unblock composer regression coverage. Generic 403 errors are never retried and the server remains
+authoritative. Targeted local coverage passed; final Selectel gate and bounded production replay
+remain the release evidence for this package.
+
+| Original P7.19 readiness item | Status | Evidence and scope | Concrete remainder |
+| --- | --- | --- | --- |
+| Known critical bugs = 0 | PARTIAL | 2026-10-18 A–G run found no data-loss/security-critical defect; the two narrow interaction defects are fixed in the current candidate | Selectel gate plus production replay |
+| Backups verified / restore tested | PASS | P7.13/P7.18 and current deployment records; this package adds no migration or destructive data path | Reuse remains applicable |
+| Monitoring active | PASS | Better Stack host heartbeat plus UptimeRobot live/ready checks; unrelated to this UI/API projection change | None |
+| Email works | PASS | Mailganer transactional delivery plus Selectel inbound `support@` / `privacy@` mailbox evidence | None |
+| Privacy controls tested | PASS (controlled scope) | 2026-10-18 publication and cross-account isolation matrix | Qualified broader legal review remains separate |
+| Moderation available | PASS (controlled scope) | Owner-controlled report review/closure without sanction | Observe real alpha load |
+| Admin recovery available | PASS | P7.15 host recovery and `/admin` capability management | None |
+| Capacity acceptable | PASS (current alpha) | Selectel host monitoring and bounded four-account trial | Re-evaluate with growth |
+| Deployment repeatable | PASS | Selectel 32-step gate and P7.18 digest-pinned deployment/rollback | Run current candidate gate |
+| Security review complete | PASS for current application boundary | P7.16 plus role-negative tests and zero Critical/High image gates | MFA remains required before broader beta |
+| Terms/privacy/legal minimum reviewed | PARTIAL | RU/EN documents and versioned acceptance are live; RKN status is `submitted_registry_pending` | Finland/Russia jurisdiction, operator address and qualified legal review |
+
+P7.19 therefore remains **PARTIAL**, even when the functional replay passes: controlled technical
+readiness is not a declaration of RELEASE-LEGAL completion.
+
 **2026-10-18 controlled-social recovery checkpoint:** the bounded four-account production trial
 identified a common request-contract defect in otherwise authorized unsafe commands. The frontend
 now opts affected commands into an explicit empty JSON body and content type without changing the
@@ -1809,7 +1840,8 @@ administrative audit view. Backend authorization is independent of UI visibility
 self-escalation, unverified activation and removal of the final active Owner/Admin fail closed. See
 [`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md). The permanent owner identity is
 verified in protected production evidence, not inferred from a similar email. Community and
-Messaging/Exchange remain OFF, and their black-box acceptance is still separate.
+Messaging/Exchange were subsequently activated for the enforced invited alpha; the 2026-10-18
+owner-controlled A–G checkpoint above records their bounded black-box acceptance.
 
 **2026-10-18 contact-channel checkpoint:** the existing Selectel-hosted
 `support@omaverstas.com` mailbox and `privacy@omaverstas.com` alias are operational, monitored and
@@ -1838,9 +1870,10 @@ See [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
 Roskomnadzor (RKN) through ESIA/Gosuslugi. Status: **SUBMITTED — registry inclusion pending**.
 Submission is not regulatory approval and does not complete RELEASE-LEGAL or P7.19. Privacy Policy,
 Terms, lawful-basis/consent review and the other legal-readiness work remain open. No private
-notification key, passport detail or residential address is retained here. External Closed Alpha
-remains blocked, and `SMC_COMMUNITY_NETWORK_ENABLED=false` plus
-`SMC_MESSAGING_EXCHANGE_ENABLED=false` remain required.
+notification key, passport detail or residential address is retained here. Registry inclusion
+remains pending and is not approval. Controlled invited testing is active; broader external use
+remains blocked by the unresolved jurisdiction/qualified-review items rather than by the registry
+wait alone.
 
 Before opening access:
 
@@ -1858,6 +1891,13 @@ Before opening access:
 - terms/privacy/legal minimum reviewed.
 
 ## P7.20 — Phase 7 exit criteria
+
+**2026-10-18 reconciliation:** criteria 1–12 are **PASS** on the retained production, provider,
+backup/restore, monitoring, rollback, smoke and security evidence described in P7.1–P7.18. The
+current frontend/API projection package does not invalidate those independent controls. Criterion
+13 is **PARTIAL**: a four-account enforced Closed Alpha is operating and its bounded A–G functional
+matrix passed, but P7.19 and RELEASE-LEGAL still contain the concrete qualified jurisdiction/legal
+review items above. Phase 7 therefore remains **PARTIAL**, not fully complete.
 
 Phase 7 is complete when:
 

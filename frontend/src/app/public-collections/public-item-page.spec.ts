@@ -81,6 +81,7 @@ describe('PublicItemPage', () => {
               of({
                 offer_id: 'offer-a',
                 offered_at: '2026-10-05T10:00:00Z',
+                proposal_state: 'sign_in',
                 collector: item.owner,
                 item: {
                   public_id: item.public_id,

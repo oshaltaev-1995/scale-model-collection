@@ -75,6 +75,12 @@ h1 {
   justify-self: start;
   color: var(--brand-link);
 }
+.exchange-action-note {
+  color: var(--smc-muted);
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+  max-width: 32rem;
+}
 .exchange-loading {
   color: var(--smc-muted);
   font-size: 0.85rem;

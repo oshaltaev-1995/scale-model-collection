@@ -1,0 +1,110 @@
+<article class="support-page">
+  <header class="support-hero">
+    <div>
+      <p class="eyebrow" i18n="@@supportProjectEyebrow">Voluntary project support</p>
+      <h1 i18n="@@supportProjectTitle">Support OMA VERSTAS</h1>
+      <p class="lead" i18n="@@supportProjectLead">
+        OMA VERSTAS is a free collector platform. Voluntary support helps cover servers, media
+        storage, independent backups and careful development.
+      </p>
+    </div>
+    <div class="brand-mark" aria-hidden="true" i18n="@@supportProjectMonogram">OV</div>
+  </header>
+
+  <section class="support-principle" aria-labelledby="support-principle-title">
+    <h2 id="support-principle-title" i18n="@@supportProjectPrincipleTitle">
+      Support does not buy product privileges
+    </h2>
+    <p i18n="@@supportProjectPrincipleBody">
+      A contribution is voluntary and does not unlock paid functions, priority support, marketplace
+      protection, influence over moderation or any other service in return.
+    </p>
+  </section>
+
+  <section
+    class="cost-grid"
+    aria-label="What support helps cover"
+    i18n-aria-label="@@supportProjectCostsLabel"
+  >
+    <article>
+      <span aria-hidden="true">01</span>
+      <h2 i18n="@@supportProjectServersTitle">Reliable servers</h2>
+      <p i18n="@@supportProjectServersBody">
+        Application hosting, monitoring and secure operation.
+      </p>
+    </article>
+    <article>
+      <span aria-hidden="true">02</span>
+      <h2 i18n="@@supportProjectStorageTitle">Storage and backups</h2>
+      <p i18n="@@supportProjectStorageBody">
+        Private media storage and independent recovery copies.
+      </p>
+    </article>
+    <article>
+      <span aria-hidden="true">03</span>
+      <h2 i18n="@@supportProjectDevelopmentTitle">Careful development</h2>
+      <p i18n="@@supportProjectDevelopmentBody">
+        Catalogue quality, accessibility and product maintenance.
+      </p>
+    </article>
+  </section>
+
+  @if (channel; as payment) {
+    <section class="payment-card" aria-labelledby="support-payment-title">
+      <div class="payment-copy">
+        <p class="eyebrow" i18n="@@supportProjectPaymentEyebrow">External bank transfer</p>
+        <h2 id="support-payment-title" i18n="@@supportProjectPaymentTitle">
+          Choose the convenient way to open the transfer
+        </h2>
+        <p i18n="@@supportProjectPaymentBody">
+          Scan the QR code from another device or open the bank link on this device. Check the
+          recipient and amount in the bank before confirming.
+        </p>
+        <a
+          class="payment-link"
+          [href]="payment.paymentUrl"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          <span i18n="@@supportProjectOpenBank">Open bank link</span>
+          <span aria-hidden="true">↗</span>
+          <span class="sr-only" i18n="@@opensInNewWindow">opens in a new window</span>
+        </a>
+        <p class="provider-note">
+          <strong>{{ payment.providerLabel }}</strong
+          ><br />{{ payment.recipientDisclosure }}
+        </p>
+      </div>
+      <figure>
+        <img
+          [src]="payment.qrImageUrl"
+          width="480"
+          height="480"
+          alt="QR code for the external OMA VERSTAS support transfer"
+          i18n-alt="@@supportProjectQrAlt"
+        />
+        <figcaption i18n="@@supportProjectQrCaption">
+          The transfer is completed in the external bank interface.
+        </figcaption>
+      </figure>
+    </section>
+  }
+
+  <section class="privacy-note" aria-labelledby="support-privacy-title">
+    <h2 id="support-privacy-title" i18n="@@supportProjectPrivacyTitle">Payment privacy</h2>
+    <p i18n="@@supportProjectPrivacyBody">
+      OMA VERSTAS does not receive card credentials and does not store payer payment data. The
+      external payment provider handles the transfer under its own terms and privacy rules.
+    </p>
+  </section>
+
+  <nav
+    class="support-links"
+    aria-label="Support information"
+    i18n-aria-label="@@supportProjectLinksLabel"
+  >
+    <a routerLink="/terms" i18n="@@termsLink">Terms of Use</a>
+    <a routerLink="/privacy-policy" i18n="@@privacyPolicyLink">Privacy Policy</a>
+    <a routerLink="/contacts" i18n="@@contactsLink">Contacts & privacy requests</a>
+  </nav>
+</article>

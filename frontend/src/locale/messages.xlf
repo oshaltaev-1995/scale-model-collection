@@ -1725,6 +1725,30 @@
           <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="supportProjectLink" datatype="html"><source>Support OMA VERSTAS</source></trans-unit>
+      <trans-unit id="supportProjectEyebrow" datatype="html"><source>Voluntary project support</source></trans-unit>
+      <trans-unit id="supportProjectMonogram" datatype="html"><source>OV</source></trans-unit>
+      <trans-unit id="supportProjectTitle" datatype="html"><source>Support OMA VERSTAS</source></trans-unit>
+      <trans-unit id="supportProjectLead" datatype="html"><source>OMA VERSTAS is a free collector platform. Voluntary support helps cover servers, media storage, independent backups and careful development.</source></trans-unit>
+      <trans-unit id="supportProjectPrincipleTitle" datatype="html"><source>Support does not buy product privileges</source></trans-unit>
+      <trans-unit id="supportProjectPrincipleBody" datatype="html"><source>A contribution is voluntary and does not unlock paid functions, priority support, marketplace protection, influence over moderation or any other service in return.</source></trans-unit>
+      <trans-unit id="supportProjectCostsLabel" datatype="html"><source>What support helps cover</source></trans-unit>
+      <trans-unit id="supportProjectServersTitle" datatype="html"><source>Reliable servers</source></trans-unit>
+      <trans-unit id="supportProjectServersBody" datatype="html"><source>Application hosting, monitoring and secure operation.</source></trans-unit>
+      <trans-unit id="supportProjectStorageTitle" datatype="html"><source>Storage and backups</source></trans-unit>
+      <trans-unit id="supportProjectStorageBody" datatype="html"><source>Private media storage and independent recovery copies.</source></trans-unit>
+      <trans-unit id="supportProjectDevelopmentTitle" datatype="html"><source>Careful development</source></trans-unit>
+      <trans-unit id="supportProjectDevelopmentBody" datatype="html"><source>Catalogue quality, accessibility and product maintenance.</source></trans-unit>
+      <trans-unit id="supportProjectPaymentEyebrow" datatype="html"><source>External bank transfer</source></trans-unit>
+      <trans-unit id="supportProjectPaymentTitle" datatype="html"><source>Choose the convenient way to open the transfer</source></trans-unit>
+      <trans-unit id="supportProjectPaymentBody" datatype="html"><source>Scan the QR code from another device or open the bank link on this device. Check the recipient and amount in the bank before confirming.</source></trans-unit>
+      <trans-unit id="supportProjectOpenBank" datatype="html"><source>Open bank link</source></trans-unit>
+      <trans-unit id="opensInNewWindow" datatype="html"><source>opens in a new window</source></trans-unit>
+      <trans-unit id="supportProjectQrAlt" datatype="html"><source>QR code for the external OMA VERSTAS support transfer</source></trans-unit>
+      <trans-unit id="supportProjectQrCaption" datatype="html"><source>The transfer is completed in the external bank interface.</source></trans-unit>
+      <trans-unit id="supportProjectPrivacyTitle" datatype="html"><source>Payment privacy</source></trans-unit>
+      <trans-unit id="supportProjectPrivacyBody" datatype="html"><source>OMA VERSTAS does not receive card credentials and does not store payer payment data. The external payment provider handles the transfer under its own terms and privacy rules.</source></trans-unit>
+      <trans-unit id="supportProjectLinksLabel" datatype="html"><source>Support information</source></trans-unit>
       <trans-unit id="navModeration" datatype="html">
         <source>Moderation</source>
         <context-group purpose="location">
@@ -2764,6 +2788,7 @@
           <context context-type="linenumber">75,76</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="exchangeMessagingUnavailable" datatype="html"><source>Exchange messaging is unavailable between these collectors.</source></trans-unit>
       <trans-unit id="exchangeLoadingMore" datatype="html">
         <source>Loading…</source>
         <context-group purpose="location">

@@ -146,6 +146,14 @@
   color: var(--brand-link);
 }
 
+.exchange-action-note {
+  color: var(--smc-muted);
+  font-size: 0.85rem;
+  margin: 0;
+  max-width: 16rem;
+  text-align: end;
+}
+
 .offer-copy {
   min-width: 0;
 }

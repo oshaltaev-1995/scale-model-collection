@@ -115,7 +115,15 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   }
 
   protected mayProposeExchange(offer: PublicExchangeOffer): boolean {
-    return this.ownHandle() !== null && this.ownHandle() !== offer.collector.handle;
+    return (
+      offer.proposal_state === 'available' &&
+      this.ownHandle() !== null &&
+      this.ownHandle() !== offer.collector.handle
+    );
+  }
+
+  protected openExchangeCompose(offer: PublicExchangeOffer): void {
+    if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
   }
 
   protected factLabel(key: string): string {

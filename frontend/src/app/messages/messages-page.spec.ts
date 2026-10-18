@@ -112,6 +112,41 @@ describe('MessagesPage', () => {
     expect(root.textContent).not.toContain('Exchange item unavailable');
     expect(root.querySelector('.message-context')).toBeNull();
   });
+
+  it('adopts block and unblock responses immediately without reloading the conversation', async () => {
+    const confirm = vi.spyOn(globalThis, 'confirm').mockReturnValue(true);
+    const { fixture, service } = await render();
+    const block = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Block',
+    ) as HTMLButtonElement;
+    block.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(service['blockOther']).toHaveBeenCalledWith(conversation.id);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'You blocked this collector for direct messaging.',
+    );
+    expect(
+      (fixture.nativeElement.querySelector('#message-draft') as HTMLTextAreaElement).disabled,
+    ).toBe(true);
+
+    const unblock = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: Element) => button.textContent?.trim() === 'Unblock',
+    ) as HTMLButtonElement;
+    unblock.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(service['unblockOther']).toHaveBeenCalledWith(conversation.id);
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      'You unblocked this collector. You can send messages again.',
+    );
+    expect(
+      (fixture.nativeElement.querySelector('#message-draft') as HTMLTextAreaElement).disabled,
+    ).toBe(false);
+    confirm.mockRestore();
+  });
 });
 
 async function render(overrides: Record<string, unknown> = {}): Promise<{
@@ -204,6 +239,7 @@ const latestMessage = {
 const exchangeOffer = {
   offer_id: 'offer-1',
   offered_at: '2026-10-06T10:00:00Z',
+  proposal_state: 'available' as const,
   collector: { handle: 'collector-43', display_name: 'Collector Forty Three' },
   item: {
     public_id: 'item-1',

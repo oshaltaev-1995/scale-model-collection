@@ -1789,16 +1789,32 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-18 application-administration checkpoint:** the minimal Owner/Admin `/admin` surface
+extends the existing ALPHA-1 + ROLE-1 and P7.15 contracts without introducing general RBAC. It
+provides bounded account search/status controls, pseudonymized invitation management, independent
+participant/reviewer/moderator delegation, links to the existing moderation queues and an
+administrative audit view. Backend authorization is independent of UI visibility; owner mutation,
+self-escalation, unverified activation and removal of the final active Owner/Admin fail closed. See
+[`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md). The permanent owner identity is
+verified in protected production evidence, not inferred from a similar email. Community and
+Messaging/Exchange remain OFF, and their black-box acceptance is still separate.
+
+**2026-10-18 contact-channel checkpoint:** the existing Selectel-hosted
+`support@omaverstas.com` mailbox and `privacy@omaverstas.com` alias are operational, monitored and
+covered by a verified independent backup. This resolves the prior inbound-contact blocker without
+changing the remaining jurisdiction/legal-review status. See
+[`PRODUCTION_DOMAIN_MAILBOX.md`](PRODUCTION_DOMAIN_MAILBOX.md).
+
 **2026-10-17 legal/activation implementation checkpoint:** public RU/EN Terms, Personal Data
 Processing Policy, Community Guidelines and Contacts routes; versioned registration acceptance;
 separate field-specific revocable public-profile dissemination consent; anonymous read-only
 Catalogue routing; and a fail-closed paired social-feature activation contract are prepared. The
 implementation and exact open decisions are documented in
 [`CLOSED_ALPHA_LEGAL_MINIMUM.md`](CLOSED_ALPHA_LEGAL_MINIMUM.md). This checkpoint is not a legal
-approval and does not close P7.19, P7.20 or RELEASE-LEGAL. Production activation remains blocked
-until the selected inbound `support@omaverstas.com` / `privacy@omaverstas.com` channel is operational
-and verified. The owner removed the `.fi` test account from scope, so the intended controlled test
-matrix is three accounts A/B/C plus an anonymous guest.
+approval and does not close P7.19, P7.20 or RELEASE-LEGAL. The owner removed `.fi` addresses from
+scope. The intended controlled matrix is the permanent Owner/Admin, one Moderator + Catalogue
+Reviewer, two ordinary users and an anonymous guest; exact invitee addresses must be supplied by
+the operator and are not inferred from similar account names.
 
 **2026-10-16 access-control milestone:** ALPHA-1 + ROLE-1 adds the additive Owner/Admin and
 Closed Alpha participant capabilities, pseudonymized single-use registration invitations, audited

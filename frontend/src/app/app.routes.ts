@@ -35,6 +35,18 @@ export const catalogueReviewerGuard: CanActivateFn = () => {
     );
 };
 
+export const ownerAdminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth
+    .ensureInitialized()
+    .pipe(
+      map((user) =>
+        user?.is_owner_admin ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
+      ),
+    );
+};
+
 export const communityModeratorGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const moderation = inject(ModerationService);
@@ -186,6 +198,11 @@ export const routes: Routes = [
     canActivate: [communityModeratorGuard],
     loadComponent: () =>
       import('./moderation/moderation-page').then((module) => module.ModerationPage),
+  },
+  {
+    path: 'admin',
+    canActivate: [ownerAdminGuard],
+    loadComponent: () => import('./admin/admin-page').then((module) => module.AdminPage),
   },
   {
     path: 's/:token',

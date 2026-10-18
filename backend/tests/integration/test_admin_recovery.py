@@ -571,6 +571,49 @@ async def test_owner_assignment_is_verified_explicit_atomic_and_audited(
 
 
 @pytest.mark.integration
+async def test_last_active_owner_cannot_be_revoked(
+    recovery_context: tuple[Database, Settings],
+) -> None:
+    database, _ = recovery_context
+    owner = await _user(database, email="only-owner@example.com")
+    async with database.sessions.begin() as session:
+        current = await session.get(User, owner.id)
+        assert current is not None
+        current.is_owner_admin = True
+
+    async with database.sessions.begin() as session:
+        with pytest.raises(RecoveryRefusedError, match="last active Owner/Admin"):
+            await change_role(
+                session,
+                selector=UserSelector(user_id=owner.id),
+                role="owner_admin",
+                grant=False,
+                operator_label="operator.owner",
+                reason="Must retain one active owner",
+                dry_run=False,
+                confirmation=f"RECOVER:{owner.id}:revoke-owner-admin",
+            )
+
+    second = await _user(database, email="second-owner@example.com")
+    async with database.sessions.begin() as session:
+        other = await session.get(User, second.id)
+        assert other is not None
+        other.is_owner_admin = True
+    async with database.sessions.begin() as session:
+        result = await change_role(
+            session,
+            selector=UserSelector(user_id=owner.id),
+            role="owner_admin",
+            grant=False,
+            operator_label="operator.owner",
+            reason="A second verified owner remains active",
+            dry_run=False,
+            confirmation=f"RECOVER:{owner.id}:revoke-owner-admin",
+        )
+    assert result["action"] == "revoke-owner-admin"
+
+
+@pytest.mark.integration
 async def test_invitation_allowlist_is_pseudonymized_explicit_and_audited(
     recovery_context: tuple[Database, Settings],
 ) -> None:

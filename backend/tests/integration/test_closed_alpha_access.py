@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     ClosedAlphaInvitation,
     Collection,
     LegalAcceptance,
+    Session,
     User,
     UserStatus,
 )
@@ -311,3 +312,141 @@ async def test_owner_can_delegate_only_narrow_roles_without_self_escalation(
             json={"closed_alpha_participant": False},
         )
     ).status_code == 403
+
+
+@pytest.mark.integration
+async def test_owner_admin_panel_api_is_audited_and_protects_accounts(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = alpha_context
+    assert (await client.get("/api/v1/admin/users")).status_code == 401
+
+    owner_email = "panel-owner@example.com"
+    await _invite(database, settings, owner_email)
+    headers = await _register_verify_login(client, database, settings, email=owner_email)
+    target_id, collection_id = uuid4(), uuid4()
+    now = utcnow()
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == owner_email))
+        assert owner is not None
+        owner.is_owner_admin = True
+        owner.closed_alpha_participant = True
+        session.add(
+            User(
+                id=target_id,
+                default_collection_id=collection_id,
+                email="alpha-user@example.com",
+                password_hash="test-only-password-hash",
+                email_verified_at=now,
+                preferred_locale="en",
+                preferred_currency="EUR",
+                status=UserStatus.ACTIVE,
+            )
+        )
+        await session.flush()
+        session.add(
+            Collection(
+                id=collection_id,
+                owner_user_id=target_id,
+                name="Alpha account",
+                slug="alpha-account",
+                is_default=True,
+            )
+        )
+        session.add(
+            Session(
+                user_id=target_id,
+                token_hash=b"t" * 32,
+                csrf_hash=b"c" * 32,
+                created_at=now,
+                last_seen_at=now,
+                idle_expires_at=now.replace(year=now.year + 1),
+                absolute_expires_at=now.replace(year=now.year + 1),
+            )
+        )
+
+    users = await client.get("/api/v1/admin/users", params={"q": "alpha-user"})
+    assert users.status_code == 200
+    assert users.json()["total"] == 1
+    assert users.json()["users"][0]["email"] == "alpha-user@example.com"
+    assert "password_hash" not in users.text
+
+    roles = await client.patch(
+        f"/api/v1/admin/users/{target_id}/roles",
+        headers=headers,
+        json={
+            "closed_alpha_participant": True,
+            "is_catalogue_reviewer": True,
+            "is_community_moderator": True,
+        },
+    )
+    assert roles.status_code == 200
+    assert roles.json()["is_catalogue_reviewer"] is True
+
+    disabled = await client.patch(
+        f"/api/v1/admin/users/{target_id}/status",
+        headers=headers,
+        json={"status": "disabled"},
+    )
+    assert disabled.status_code == 200
+    assert disabled.json()["status"] == "disabled"
+    async with database.sessions() as session:
+        target_session = await session.scalar(select(Session).where(Session.user_id == target_id))
+    assert target_session is not None and target_session.revoked_at is not None
+
+    restored = await client.patch(
+        f"/api/v1/admin/users/{target_id}/status",
+        headers=headers,
+        json={"status": "active"},
+    )
+    assert restored.status_code == 200
+
+    invitation = await client.post(
+        "/api/v1/admin/invitations",
+        headers=headers,
+        json={"email": "new-alpha-user@example.com"},
+    )
+    assert invitation.status_code == 201
+    assert "email" not in invitation.json()
+    assert "digest" not in invitation.text
+    invitation_id = invitation.json()["id"]
+    listed = await client.get("/api/v1/admin/invitations")
+    assert listed.status_code == 200
+    assert any(row["id"] == invitation_id for row in listed.json()["invitations"])
+    revoked = await client.delete(f"/api/v1/admin/invitations/{invitation_id}", headers=headers)
+    assert revoked.status_code == 200
+    assert revoked.json()["state"] == "revoked"
+
+    owner_id = (await client.get("/api/v1/auth/me")).json()["id"]
+    assert (
+        await client.patch(
+            f"/api/v1/admin/users/{owner_id}/status",
+            headers=headers,
+            json={"status": "disabled"},
+        )
+    ).status_code == 403
+    assert (
+        await client.patch(
+            f"/api/v1/admin/users/{owner_id}/roles",
+            headers=headers,
+            json={"closed_alpha_participant": False},
+        )
+    ).status_code == 403
+
+    audit_response = await client.get("/api/v1/admin/audit")
+    assert audit_response.status_code == 200
+    actions = {event["action"] for event in audit_response.json()["events"]}
+    assert {
+        "owner_admin.delegated_roles_updated",
+        "owner_admin.user_status_updated",
+        "owner_admin.invitation_granted",
+        "owner_admin.invitation_revoked",
+    } <= actions
+
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(select(User).where(User.email == owner_email))
+        assert owner is not None
+        owner.is_owner_admin = False
+        owner.is_catalogue_reviewer = True
+        owner.is_community_moderator = True
+    assert (await client.get("/api/v1/admin/users")).status_code == 403

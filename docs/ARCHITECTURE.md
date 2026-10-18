@@ -1301,9 +1301,12 @@ single-use invitation row gates production registration without exposing the all
 social routers require an active participant server-side, while Community and Messaging/Exchange
 also retain their independent OFF-by-default runtime gates. Personal collection/account recovery
 and existing public visibility rules remain separate. Initial Owner/Admin assignment is an exact,
-audited host operation; the narrow application API can delegate only participant, Catalogue
-reviewer and Community moderator capabilities to another active account. See
-[`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
+audited host operation. The `/admin` application surface may search accounts, change verified
+non-owner access status, manage pseudonymized invitations and delegate only participant, Catalogue
+reviewer and Community moderator capabilities. Disabling an account revokes live sessions.
+Owner/Admin remains immutable in the application API, and the host path protects the final active
+owner. See [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md) and
+[`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md).
 
 ## 19. Current and Open Decisions
 

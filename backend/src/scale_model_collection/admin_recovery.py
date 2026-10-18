@@ -559,6 +559,20 @@ async def change_role(
     before = bool(getattr(user, attribute))
     if before is grant:
         raise RecoveryRefusedError("role already has the requested state")
+    if role == "owner_admin" and not grant:
+        active_owners = (
+            await session.scalars(
+                select(User)
+                .where(
+                    User.is_owner_admin.is_(True),
+                    User.status == UserStatus.ACTIVE,
+                    User.deleted_at.is_(None),
+                )
+                .with_for_update()
+            )
+        ).all()
+        if len(active_owners) <= 1 and any(owner.id == user.id for owner in active_owners):
+            raise RecoveryRefusedError("the last active Owner/Admin cannot be revoked")
     action = f"{'grant' if grant else 'revoke'}-{role.replace('_', '-')}"
     if dry_run:
         return _mutation_result(action=action, target_id=user.id, dry_run=True, audit_id=None)

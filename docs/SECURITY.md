@@ -1262,6 +1262,14 @@ and requires an active verified account. These capabilities never grant database
 storage or private cross-tenant access. See
 [`CLOSED_ALPHA_ACCESS_CONTROL.md`](CLOSED_ALPHA_ACCESS_CONTROL.md).
 
+The application administration API independently enforces active Owner/Admin authorization on all
+reads and CSRF-protected mutations. It never returns password/token material or invitation email
+digests. Delegated-role changes exclude self and all owner targets. Account disabling excludes self
+and owners, revokes every live target session in the same transaction, and restoration requires a
+verified email. Invitation emails are normalized and HMACed server-side; accepted invitations are
+immutable. All successful changes append safe before/after metadata to `AuditEvent`. The host
+recovery path refuses to revoke the last active non-deleted Owner/Admin.
+
 ## 18. Release Gates
 
 Before invite-only private beta:

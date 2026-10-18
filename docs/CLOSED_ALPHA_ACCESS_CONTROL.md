@@ -80,15 +80,19 @@ personal collection, wishlist, privacy, erasure and account-recovery behavior is
 
 ## Remaining activation gates
 
-- complete normal registration/email verification for the invited moderator and regular-user
-  accounts, then grant the exact intended roles;
-- complete exact verified Owner/Admin assignment through the audited operator procedure;
-- provision and verify `support@omaverstas.com` with `privacy@omaverstas.com` as its inbound alias;
-- perform independent black-box authorization testing with the three-account A/B/C matrix and a
-  guest (`.fi` account D was explicitly removed from scope by the owner);
-- deploy and verify the versioned legal acceptance and public-profile dissemination-consent
-  migration described in [`CLOSED_ALPHA_LEGAL_MINIMUM.md`](CLOSED_ALPHA_LEGAL_MINIMUM.md);
+- complete normal registration/email verification for the invited moderator and two regular-user
+  accounts, then grant the exact intended roles through the application admin panel;
+- perform independent black-box authorization testing with the permanent Owner/Admin, one
+  Moderator + Catalogue Reviewer, two ordinary users and an anonymous guest (`.fi` addresses were
+  explicitly removed from scope by the owner);
 - resolve the remaining RELEASE-LEGAL/P7.19 blockers and explicitly activate both product flags.
+
+The permanent verified Owner/Admin assignment is complete. The minimal `/admin` surface is
+documented in [`CLOSED_ALPHA_ADMIN_PANEL.md`](CLOSED_ALPHA_ADMIN_PANEL.md). The production domain
+mailbox is operational and monitored; its contract remains in
+[`PRODUCTION_DOMAIN_MAILBOX.md`](PRODUCTION_DOMAIN_MAILBOX.md). Deployment of the legal `0053`
+migration and the admin release is tracked by the current P7.19 release evidence rather than being
+treated as a social-feature activation.
 
 This package does not admit external users and does not complete RELEASE-LEGAL or P7.19. Invitation
 creation does not create an account, set a password or send a message; each invitee must complete

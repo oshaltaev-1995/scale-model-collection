@@ -235,6 +235,17 @@
         ><span i18n="@@navModeration">Moderation</span></a
       >
     }
+    @if (auth.user()?.is_owner_admin) {
+      <a
+        data-nav-icon="admin"
+        routerLink="/admin"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="mobile && closeMobileMenu(false)"
+        ><span class="nav-icon" aria-hidden="true"></span
+        ><span i18n="@@navAdministration">Administration</span></a
+      >
+    }
   </div>
 </ng-template>
 

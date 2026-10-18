@@ -14,6 +14,9 @@ export interface AuthUser {
   default_collection_id: string;
   default_collection_name: string;
   is_catalogue_reviewer: boolean;
+  is_community_moderator?: boolean;
+  is_owner_admin?: boolean;
+  closed_alpha_participant?: boolean;
 }
 
 interface StatusResponse {

@@ -190,6 +190,9 @@ app-root {
 [data-nav-icon='moderation'] .nav-icon::before {
   content: '✓';
 }
+[data-nav-icon='admin'] .nav-icon::before {
+  content: '⚙';
+}
 
 .app-sidebar .shell-navigation a:hover {
   background: rgb(255 255 255 / 6%);

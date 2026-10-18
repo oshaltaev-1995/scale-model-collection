@@ -2426,6 +2426,70 @@
       <trans-unit id="publicProfileConsentRevoke" datatype="html"><source> Revoke publication consent and hide profile </source><target state="final">Отозвать согласие на распространение и скрыть профиль</target></trans-unit>
       <trans-unit id="publicProfileErrorConsentRequired" datatype="html"><source>Separate public-profile publication consent is required.</source><target state="final">Требуется отдельное согласие на распространение данных публичного профиля.</target></trans-unit>
       <trans-unit id="publicProfileErrorConsentFields" datatype="html"><source>The selected public fields do not match the profile data.</source><target state="final">Выбранные публичные поля не соответствуют данным профиля.</target></trans-unit>
+      <trans-unit id="adminEyebrow" datatype="html"><source>Closed Alpha operations</source><target state="final">Управление закрытой альфа-версией</target></trans-unit>
+      <trans-unit id="adminTitle" datatype="html"><source>Application administration</source><target state="final">Администрирование приложения</target></trans-unit>
+      <trans-unit id="adminIntroduction" datatype="html"><source> Manage participants, delegated moderation capabilities and invitations. Owner/Admin access remains protected and host-managed. </source><target state="final">Управляйте участниками, делегируемыми правами модерации и приглашениями. Доступ владельца и администратора защищён и управляется только на сервере.</target></trans-unit>
+      <trans-unit id="adminQueueLinks" datatype="html"><source>Moderation queues</source><target state="final">Очереди модерации</target></trans-unit>
+      <trans-unit id="adminCatalogueQueue" datatype="html"><source>Catalogue review</source><target state="final">Проверка каталога</target></trans-unit>
+      <trans-unit id="adminCommunityQueue" datatype="html"><source>Community moderation</source><target state="final">Модерация сообщества</target></trans-unit>
+      <trans-unit id="adminUsersTitle" datatype="html"><source>Users</source><target state="final">Пользователи</target></trans-unit>
+      <trans-unit id="adminUsersSummary" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ userTotal() }}"/> accounts found</source><target state="final">Найдено аккаунтов: <x id="INTERPOLATION" equiv-text="{{ userTotal() }}"/></target></trans-unit>
+      <trans-unit id="adminUserSearchLabel" datatype="html"><source>Email or exact user ID</source><target state="final">Email или точный ID пользователя</target></trans-unit>
+      <trans-unit id="adminSearchButton" datatype="html"><source>Search</source><target state="final">Найти</target></trans-unit>
+      <trans-unit id="adminLoading" datatype="html"><source>Loading administration data…</source><target state="final">Загружаем данные администрирования…</target></trans-unit>
+      <trans-unit id="adminNoUsers" datatype="html"><source>No matching accounts.</source><target state="final">Подходящие аккаунты не найдены.</target></trans-unit>
+      <trans-unit id="adminEmailVerification" datatype="html"><source>Email</source><target state="final">Электронная почта</target></trans-unit>
+      <trans-unit id="adminVerified" datatype="html"><source>Verified</source><target state="final">Подтверждена</target></trans-unit>
+      <trans-unit id="adminUnverified" datatype="html"><source>Unverified</source><target state="final">Не подтверждена</target></trans-unit>
+      <trans-unit id="adminCreated" datatype="html"><source>Created</source><target state="final">Создан</target></trans-unit>
+      <trans-unit id="adminCapabilities" datatype="html"><source>Capabilities</source><target state="final">Права</target></trans-unit>
+      <trans-unit id="adminOwnerProtected" datatype="html"><source> Owner/Admin · protected host-managed capability </source><target state="final">Владелец/Администратор · защищённое право, управляемое на сервере</target></trans-unit>
+      <trans-unit id="adminAlphaParticipant" datatype="html"><source>Closed Alpha participant</source><target state="final">Участник закрытой альфа-версии</target></trans-unit>
+      <trans-unit id="adminCatalogueReviewer" datatype="html"><source>Catalogue reviewer</source><target state="final">Ревьюер каталога</target></trans-unit>
+      <trans-unit id="adminCommunityModerator" datatype="html"><source>Community moderator</source><target state="final">Модератор сообщества</target></trans-unit>
+      <trans-unit id="adminSaveCapabilities" datatype="html"><source> Save capabilities </source><target state="final">Сохранить права</target></trans-unit>
+      <trans-unit id="adminRestoreAccess" datatype="html"><source>Restore access</source><target state="final">Восстановить доступ</target></trans-unit>
+      <trans-unit id="adminDisableAccess" datatype="html"><source>Disable access</source><target state="final">Ограничить доступ</target></trans-unit>
+      <trans-unit id="adminInvitationsTitle" datatype="html"><source>Invitations</source><target state="final">Приглашения</target></trans-unit>
+      <trans-unit id="adminInvitationsSummary" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ invitationTotal() }}"/> invitation records</source><target state="final">Записей о приглашениях: <x id="INTERPOLATION" equiv-text="{{ invitationTotal() }}"/></target></trans-unit>
+      <trans-unit id="adminInvitationEmail" datatype="html"><source>Invite email</source><target state="final">Email для приглашения</target></trans-unit>
+      <trans-unit id="adminInvite" datatype="html"><source> Invite </source><target state="final">Пригласить</target></trans-unit>
+      <trans-unit id="adminInvitationPrivacy" datatype="html"><source> Invitation emails are converted to a one-way HMAC and are not stored. Existing records can therefore be identified only by ID and state. </source><target state="final">Email приглашения преобразуется в односторонний HMAC и не хранится. Поэтому существующие записи можно определить только по ID и состоянию.</target></trans-unit>
+      <trans-unit id="adminInvitationId" datatype="html"><source>Invitation ID</source><target state="final">ID приглашения</target></trans-unit>
+      <trans-unit id="adminInvitationState" datatype="html"><source>State</source><target state="final">Состояние</target></trans-unit>
+      <trans-unit id="adminInvitationCreatedAt" datatype="html"><source>Created</source><target state="final">Создано</target></trans-unit>
+      <trans-unit id="adminInvitationAccount" datatype="html"><source>Accepted account</source><target state="final">Принявший аккаунт</target></trans-unit>
+      <trans-unit id="adminActions" datatype="html"><source>Actions</source><target state="final">Действия</target></trans-unit>
+      <trans-unit id="adminRevokeInvitation" datatype="html"><source> Revoke </source><target state="final">Отозвать</target></trans-unit>
+      <trans-unit id="adminAuditTitle" datatype="html"><source>Administrative audit trail</source><target state="final">Журнал административных действий</target></trans-unit>
+      <trans-unit id="adminAuditSummary" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ auditTotal() }}"/> recorded actions</source><target state="final">Зафиксировано действий: <x id="INTERPOLATION" equiv-text="{{ auditTotal() }}"/></target></trans-unit>
+      <trans-unit id="adminAuditActor" datatype="html"><source>Actor</source><target state="final">Исполнитель</target></trans-unit>
+      <trans-unit id="adminAuditTarget" datatype="html"><source>Target</source><target state="final">Объект</target></trans-unit>
+      <trans-unit id="adminNoAudit" datatype="html"><source>No administrative actions recorded yet.</source><target state="final">Административных действий пока нет.</target></trans-unit>
+      <trans-unit id="adminRolesSaved" datatype="html"><source>Capabilities were saved and audited.</source><target state="final">Права сохранены и записаны в журнал.</target></trans-unit>
+      <trans-unit id="adminDisableConfirmation" datatype="html"><source>Disable this account and revoke all active sessions?</source><target state="final">Ограничить доступ аккаунта и отозвать все активные сессии?</target></trans-unit>
+      <trans-unit id="adminEnableConfirmation" datatype="html"><source>Restore access for this verified account?</source><target state="final">Восстановить доступ для этого подтверждённого аккаунта?</target></trans-unit>
+      <trans-unit id="adminStatusSaved" datatype="html"><source>Account access was updated and audited.</source><target state="final">Доступ аккаунта обновлён и записан в журнал.</target></trans-unit>
+      <trans-unit id="adminInvitationCreated" datatype="html"><source>The invitation is active.</source><target state="final">Приглашение активно.</target></trans-unit>
+      <trans-unit id="adminRevokeInvitationConfirmation" datatype="html"><source>Revoke this unused invitation?</source><target state="final">Отозвать это неиспользованное приглашение?</target></trans-unit>
+      <trans-unit id="adminInvitationRevoked" datatype="html"><source>The invitation was revoked.</source><target state="final">Приглашение отозвано.</target></trans-unit>
+      <trans-unit id="adminStatusActive" datatype="html"><source>Active</source><target state="final">Активен</target></trans-unit>
+      <trans-unit id="adminStatusDisabled" datatype="html"><source>Disabled</source><target state="final">Доступ ограничен</target></trans-unit>
+      <trans-unit id="adminStatusPending" datatype="html"><source>Pending verification</source><target state="final">Ожидает подтверждения</target></trans-unit>
+      <trans-unit id="adminInvitationActive" datatype="html"><source>Active</source><target state="final">Активно</target></trans-unit>
+      <trans-unit id="adminInvitationAccepted" datatype="html"><source>Accepted</source><target state="final">Принято</target></trans-unit>
+      <trans-unit id="adminInvitationRevokedState" datatype="html"><source>Revoked</source><target state="final">Отозвано</target></trans-unit>
+      <trans-unit id="navAdministration" datatype="html"><source>Administration</source><target state="final">Администрирование</target></trans-unit>
+      <trans-unit id="adminErrorForbidden" datatype="html"><source>Owner/Admin access is required.</source><target state="final">Требуется доступ владельца или администратора.</target></trans-unit>
+      <trans-unit id="adminErrorInvitationAccepted" datatype="html"><source>An accepted invitation cannot be changed.</source><target state="final">Принятое приглашение нельзя изменить.</target></trans-unit>
+      <trans-unit id="adminErrorAccountExists" datatype="html"><source>That email already belongs to an account.</source><target state="final">Этот email уже принадлежит аккаунту.</target></trans-unit>
+      <trans-unit id="adminErrorInvitationActive" datatype="html"><source>That invitation is already active.</source><target state="final">Это приглашение уже активно.</target></trans-unit>
+      <trans-unit id="adminErrorInvitationRevoked" datatype="html"><source>That invitation is already revoked.</source><target state="final">Это приглашение уже отозвано.</target></trans-unit>
+      <trans-unit id="adminErrorOwnerProtected" datatype="html"><source>Owner/Admin access is host-managed and protected.</source><target state="final">Доступ владельца и администратора защищён и управляется на сервере.</target></trans-unit>
+      <trans-unit id="adminErrorSelfChange" datatype="html"><source>You cannot change your own access here.</source><target state="final">Здесь нельзя изменить собственные права.</target></trans-unit>
+      <trans-unit id="adminErrorUnverified" datatype="html"><source>An unverified account cannot be activated.</source><target state="final">Неподтверждённый аккаунт нельзя активировать.</target></trans-unit>
+      <trans-unit id="adminErrorInvalidEmail" datatype="html"><source>Enter a valid email address.</source><target state="final">Введите корректный адрес электронной почты.</target></trans-unit>
+      <trans-unit id="adminErrorGeneric" datatype="html"><source>The administrative action could not be completed.</source><target state="final">Не удалось выполнить административное действие.</target></trans-unit>
     </body>
   </file>
 </xliff>

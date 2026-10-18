@@ -90,12 +90,15 @@ invented.
 
 1. The Roskomnadzor notification was submitted through ESIA on 2026-10-13; registry inclusion is
    pending and must not be described as approval.
-2. `support@omaverstas.com` with `privacy@omaverstas.com` as an alias is the selected contact model,
-   but no verified inbound mailbox currently exists. Mailganer is outbound-only. Production social
-   activation therefore remains blocked.
+2. `support@omaverstas.com` is operational, with `privacy@omaverstas.com` delivered into the same
+   monitored mailbox. Inbound SMTP, IMAPS, authenticated submission through the dedicated
+   Mailganer relay and independent mailbox backup have been verified. Mailganer remains the
+   outbound relay and transactional provider, not the inbound mailbox host.
 3. No residential address is published. The address field and the operator's Finland/Russia
    jurisdiction facts still require qualified review before broader external use.
-4. No `.fi` alpha mailbox is in scope. The controlled alpha matrix is A/B/C only.
+4. No `.fi` alpha mailbox is in scope. The controlled alpha matrix is the permanent Owner/Admin,
+   one Moderator + Catalogue Reviewer, two ordinary users and an anonymous guest. Exact invitee
+   addresses remain an operator input and are never inferred from similar account names.
 5. P7.19, P7.20 and RELEASE-LEGAL remain open after this implementation.
 
 ## Activation and rollback contract

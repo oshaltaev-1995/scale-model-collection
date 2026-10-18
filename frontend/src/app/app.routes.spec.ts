@@ -10,6 +10,7 @@ import {
   communityModeratorGuard,
   guestOnlyGuard,
   messagingExchangeGuard,
+  ownerAdminGuard,
   routes,
 } from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
@@ -160,6 +161,57 @@ describe('authenticatedGuard', () => {
       ),
     ).toBe(tree);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
+  });
+});
+
+describe('ownerAdminGuard', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('protects the administration route and permits only Owner/Admin', async () => {
+    const tree = {} as UrlTree;
+    const router = { createUrlTree: vi.fn(() => tree) };
+    const ordinary: AuthUser = {
+      id: 'user-admin-guard',
+      email: 'collector@example.com',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-admin-guard',
+      default_collection_name: 'Collection',
+      is_catalogue_reviewer: false,
+      is_owner_admin: false,
+    };
+    const owner = { ...ordinary, is_owner_admin: true };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: { ensureInitialized: () => of(owner) } },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(routes.find((route) => route.path === 'admin')?.canActivate).toContain(ownerAdminGuard);
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          ownerAdminGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AuthService, useValue: { ensureInitialized: () => of(ordinary) } },
+        { provide: Router, useValue: router },
+      ],
+    });
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          ownerAdminGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(tree);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
   });
 });
 

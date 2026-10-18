@@ -1027,8 +1027,16 @@ export class ItemPage implements OnInit, OnDestroy {
     try {
       response = await fetch(intent.upload.url, { method: 'POST', body, credentials: 'omit' });
     } catch (reason) {
-      await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);
-      throw new MediaFileFailure(reason, file.name, 'upload');
+      // A direct S3 POST can be durably accepted while the browser rejects access to
+      // its response (for example, a missing/intermittent CORS response header). The
+      // authoritative finalize HEAD resolves that ambiguous outcome without a second
+      // upload. Keep the intent for explicit retry/expiry if finalization also fails.
+      try {
+        await firstValueFrom(this.api.finalizeUpload(intent.media.id));
+        return;
+      } catch (finalizeReason) {
+        throw new MediaFileFailure(finalizeReason ?? reason, file.name, 'finalize');
+      }
     }
     if (!response.ok) {
       await firstValueFrom(this.api.deleteMedia(intent.media.id)).catch(() => undefined);

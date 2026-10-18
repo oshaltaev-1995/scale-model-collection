@@ -42,6 +42,11 @@ async def enforce_alpha_participant(
         }
         if not required <= accepted:
             raise auth_error("LEGAL_ACCEPTANCE_REQUIRED", status.HTTP_403_FORBIDDEN)
+        # The participant check is also installed as a router dependency on endpoints
+        # that open their own explicit write transaction. End this dependency's
+        # implicit read transaction so those endpoints can establish one atomic domain
+        # transaction instead of failing with a nested-session transaction error.
+        await session.commit()
     return auth
 
 

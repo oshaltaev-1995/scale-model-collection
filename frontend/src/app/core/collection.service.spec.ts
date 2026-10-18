@@ -360,6 +360,8 @@ describe('CollectionService', () => {
     service.deleteMedia('media-a').subscribe();
     const deletion = http.expectOne('/api/v1/media/media-a');
     expect(deletion.request.method).toBe('DELETE');
+    expect(deletion.request.body).toEqual({});
+    expect(deletion.request.headers.get('Content-Type')).toBe('application/json');
     deletion.flush(null);
   });
 

@@ -1811,6 +1811,28 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     ).toContain('Upload complete');
   });
 
+  it('finalizes an ambiguously accepted direct upload instead of deleting it', async () => {
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'));
+    const { fixture, api } = await render(baseItem, false);
+    click(fixture, 'Add photo');
+    const input = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', {
+      configurable: true,
+      value: [new File(['one'], 'accepted-without-readable-response.jpg', { type: 'image/jpeg' })],
+    });
+
+    await (fixture.componentInstance as unknown as MediaHarness).uploadFiles({
+      target: input,
+    } as unknown as Event);
+    fixture.detectChanges();
+
+    expect(api.finalizeUpload).toHaveBeenCalledTimes(1);
+    expect(api.deleteMedia).not.toHaveBeenCalled();
+    expect(
+      fixture.nativeElement.querySelector('.media-feedback[role="status"]').textContent,
+    ).toContain('Upload complete');
+  });
+
   it('shows a safe terminal finalization error without starting automatic retry', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
     const terminal = new HttpErrorResponse({

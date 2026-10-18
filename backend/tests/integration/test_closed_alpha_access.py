@@ -217,6 +217,37 @@ async def test_existing_participant_must_accept_current_legal_documents(
 
 
 @pytest.mark.integration
+async def test_participant_legal_gate_closes_its_read_transaction_before_profile_creation(
+    alpha_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = alpha_context
+    email = "profile-transaction@example.com"
+    await _invite(database, settings, email)
+    headers = await _register_verify_login(client, database, settings, email=email)
+
+    created = await client.post(
+        "/api/v1/public-profile",
+        headers=headers,
+        json={
+            "handle": "profile-transaction",
+            "display_name": "Profile transaction",
+            "bio": None,
+            "location": None,
+            "interests": [],
+            "links": [],
+            "publication_consent": {
+                "version": "2026-10-17",
+                "confirmed": True,
+                "fields": ["handle", "display_name"],
+            },
+        },
+    )
+
+    assert created.status_code == 201, created.text
+    assert created.json()["handle"] == "profile-transaction"
+
+
+@pytest.mark.integration
 async def test_guest_cannot_use_protected_social_operations(
     alpha_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

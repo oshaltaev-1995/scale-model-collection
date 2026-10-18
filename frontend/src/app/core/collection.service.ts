@@ -902,7 +902,10 @@ export class CollectionService {
   }
 
   deleteMedia(mediaId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/media/${mediaId}`);
+    return this.http.delete<void>(`${this.apiBase}/media/${mediaId}`, {
+      body: {},
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
   listWishlist(input: {

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import type { CataloguePrimaryImage } from './catalogue.service';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 import type { ShareLinkCreated, ShareLinkState, ShareTarget } from './share-link.service';
 import type { OwnerPublicProfile } from './public-profile.service';
 
@@ -534,7 +535,7 @@ export class CollectionService {
   }
 
   deleteCollection(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/collections/${id}`);
+    return this.http.delete<void>(`${this.apiBase}/collections/${id}`, EMPTY_JSON_REQUEST_OPTIONS);
   }
 
   listItems(
@@ -617,7 +618,7 @@ export class CollectionService {
   }
 
   deleteTag(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/tags/${id}`);
+    return this.http.delete<void>(`${this.apiBase}/tags/${id}`, EMPTY_JSON_REQUEST_OPTIONS);
   }
 
   listItemTags(itemId: string): Observable<TagSummary[]> {
@@ -847,7 +848,10 @@ export class CollectionService {
   }
 
   deleteCustomEvent(itemId: string, eventId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/items/${itemId}/custom-events/${eventId}`);
+    return this.http.delete<void>(
+      `${this.apiBase}/items/${itemId}/custom-events/${eventId}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
+    );
   }
 
   getTimeline(itemId: string): Observable<TimelineEntry[]> {
@@ -940,7 +944,7 @@ export class CollectionService {
   }
 
   deleteWishlist(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/wishlist/${id}`);
+    return this.http.delete<void>(`${this.apiBase}/wishlist/${id}`, EMPTY_JSON_REQUEST_OPTIONS);
   }
 
   convertWishlist(id: string, input: Record<string, unknown>): Observable<WishlistConversion> {

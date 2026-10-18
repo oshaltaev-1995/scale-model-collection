@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 import type { PublicCatalogueIdentity } from './public-collection.service';
 
 export type FeedActivityType =
@@ -66,6 +67,7 @@ export class FeedService {
   unlike(activityId: string): Observable<ActivityLikeResponse> {
     return this.http.delete<ActivityLikeResponse>(
       `${this.apiBase}/social/activities/${activityId}/like`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 

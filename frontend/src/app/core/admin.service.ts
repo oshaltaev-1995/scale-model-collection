@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export interface AdminUser {
   id: string;
@@ -104,6 +105,7 @@ export class AdminService {
   revokeInvitation(invitationId: string): Observable<AdminInvitation> {
     return this.http.delete<AdminInvitation>(
       `${this.apiBase}/admin/invitations/${encodeURIComponent(invitationId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 

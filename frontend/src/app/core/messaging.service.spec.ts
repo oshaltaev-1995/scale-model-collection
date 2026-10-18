@@ -87,6 +87,13 @@ describe('MessagingService', () => {
     expect(block.request.method).toBe('PUT');
     block.flush({ viewer_blocked_other: true, send_available: false });
 
+    service.unblockOther('conversation/a').subscribe();
+    const unblock = http.expectOne('/api/v1/direct-conversations/conversation%2Fa/block-other');
+    expect(unblock.request.method).toBe('DELETE');
+    expect(unblock.request.body).toEqual({});
+    expect(unblock.request.headers.get('Content-Type')).toBe('application/json');
+    unblock.flush({ viewer_blocked_other: false, send_available: true });
+
     service.reportMessage('message/a', 'other', 'Context').subscribe();
     const report = http.expectOne('/api/v1/direct-messages/message%2Fa/reports');
     expect(report.request.body).toEqual({ reason: 'other', details: 'Context' });

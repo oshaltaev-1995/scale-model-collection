@@ -40,6 +40,8 @@ describe('SavedContentService', () => {
     service.remove('saved-i').subscribe();
     const remove = http.expectOne('/api/v1/saved/saved-i');
     expect(remove.request.method).toBe('DELETE');
+    expect(remove.request.body).toEqual({});
+    expect(remove.request.headers.get('Content-Type')).toBe('application/json');
     remove.flush(null);
   });
 

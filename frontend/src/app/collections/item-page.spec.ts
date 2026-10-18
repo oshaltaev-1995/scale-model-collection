@@ -1531,6 +1531,10 @@ describe('ItemPage unified view, photos, and contextual actions', () => {
     click(fixture, 'Manage photos');
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelectorAll('.manage-card select')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelectorAll('.manage-card > .manage-preview')).toHaveLength(
+      2,
+    );
+    expect(fixture.nativeElement.querySelectorAll('.manage-preview + select')).toHaveLength(2);
     click(fixture, 'Make primary');
     expect(api.setPrimaryMedia).toHaveBeenCalledWith('media-b');
     vi.spyOn(globalThis, 'confirm').mockReturnValue(true);

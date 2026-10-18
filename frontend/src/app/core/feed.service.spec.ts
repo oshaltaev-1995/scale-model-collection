@@ -49,6 +49,8 @@ describe('FeedService', () => {
     service.unlike('activity-1').subscribe();
     const unlike = http.expectOne('/api/v1/social/activities/activity-1/like');
     expect(unlike.request.method).toBe('DELETE');
+    expect(unlike.request.body).toEqual({});
+    expect(unlike.request.headers.get('Content-Type')).toBe('application/json');
     unlike.flush({ activity_id: 'activity-1', like_count: 0, viewer_liked: false });
   });
 });

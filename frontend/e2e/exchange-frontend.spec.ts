@@ -115,6 +115,12 @@ test('owner intent becomes public only after explicit privacy change, then disap
   const exchangeToggle = page.getByRole('checkbox', { name: 'Available for exchange' });
   await expect(exchangeToggle).not.toBeChecked();
   await exchangeToggle.click();
+  await expect.poll(() => state.exchangeMutations.length).toBe(1);
+  expect(state.exchangeMutations[0]).toEqual({
+    method: 'PUT',
+    contentType: 'application/json',
+    body: '{}',
+  });
   await expect(exchangeToggle).toBeChecked();
   await expect(page.getByText('Marked for exchange, but the item is private.')).toBeVisible();
   expect(state.privacyPuts).toBe(0);
@@ -184,7 +190,14 @@ async function mockExchangeWorkspace(page: Page, locale: 'en' | 'ru' = 'en') {
   await mockP213Workspace(page);
   let offered = locale === 'ru';
   let visibility: 'private' | 'public' = locale === 'ru' ? 'public' : 'private';
-  const state = { privacyPuts: 0 };
+  const state = {
+    privacyPuts: 0,
+    exchangeMutations: [] as Array<{
+      method: string;
+      contentType: string | undefined;
+      body: string | null;
+    }>,
+  };
 
   await page.route('**/x3b-assets/catalogue.svg', (route) =>
     route.fulfill({
@@ -198,6 +211,19 @@ async function mockExchangeWorkspace(page: Page, locale: 'en' | 'ru' = 'en') {
   );
   await page.route(`**/api/v1/items/${p213ItemId}/exchange-offer`, async (route) => {
     const method = route.request().method();
+    if (method === 'PUT' || method === 'DELETE') {
+      state.exchangeMutations.push({
+        method,
+        contentType: route.request().headers()['content-type']?.split(';')[0]?.trim(),
+        body: route.request().postData(),
+      });
+    }
+    if (
+      (method === 'PUT' || method === 'DELETE') &&
+      !hasExplicitEmptyJsonRequest(route.request())
+    ) {
+      return route.fulfill(json({ detail: { code: 'AUTH_JSON_REQUIRED' } }, 415));
+    }
     if (method === 'PUT') offered = true;
     if (method === 'DELETE') offered = false;
     await route.fulfill(
@@ -361,6 +387,16 @@ async function mockExchangeWorkspace(page: Page, locale: 'en' | 'ru' = 'en') {
     route.fulfill(json({ comments: [], page: 1, page_size: 20, total: 0, comment_count: 0 })),
   );
   return state;
+}
+
+function hasExplicitEmptyJsonRequest(request: {
+  headers(): Record<string, string>;
+  postData(): string | null;
+}): boolean {
+  return (
+    request.headers()['content-type']?.split(';')[0]?.trim() === 'application/json' &&
+    request.postData() === '{}'
+  );
 }
 
 async function expectNoSeriousAxeViolations(page: Page): Promise<void> {

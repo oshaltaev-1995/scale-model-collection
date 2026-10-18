@@ -4,6 +4,7 @@ import { catchError, Observable, of, switchMap, throwError } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 import type { CataloguePrimaryImage } from './catalogue.service';
+import { EMPTY_JSON_REQUEST_OPTIONS, JSON_REQUEST_OPTIONS } from './json-request-options';
 import { RuntimeCapabilityService } from './runtime-capability.service';
 
 export type ExchangeOfferReason =
@@ -79,7 +80,8 @@ export class ExchangeService {
       () =>
         this.http.put<OwnerExchangeOfferState>(
           `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
-          null,
+          {},
+          JSON_REQUEST_OPTIONS,
         ),
       this.disabledOwnerState(),
     );
@@ -90,6 +92,7 @@ export class ExchangeService {
       () =>
         this.http.delete<OwnerExchangeOfferState>(
           `${this.apiBase}/items/${encodeURIComponent(itemId)}/exchange-offer`,
+          EMPTY_JSON_REQUEST_OPTIONS,
         ),
       this.disabledOwnerState(),
     );

@@ -93,8 +93,8 @@ describe('CommunityService', () => {
     postPreference.flush({ id: 'preference-a', kind: 'not_interested' });
 
     service.clearPostRecommendationPreference('post-a').subscribe();
-    expect(http.expectOne('/api/v1/community/feed/preferences/posts/post-a').request.method).toBe(
-      'DELETE',
+    expectEmptyJsonDelete(
+      http.expectOne('/api/v1/community/feed/preferences/posts/post-a').request,
     );
 
     service.suppressRecommendationAuthor('collector name').subscribe();
@@ -106,9 +106,9 @@ describe('CommunityService', () => {
     authorPreference.flush({ id: 'preference-b', kind: 'suppress' });
 
     service.clearRecommendationAuthor('collector name').subscribe();
-    expect(
-      http.expectOne('/api/v1/community/feed/preferences/authors/collector%20name').request.method,
-    ).toBe('DELETE');
+    expectEmptyJsonDelete(
+      http.expectOne('/api/v1/community/feed/preferences/authors/collector%20name').request,
+    );
   });
 
   it('keeps Post media behind the mediated upload-intent/finalize workflow', () => {
@@ -131,7 +131,7 @@ describe('CommunityService', () => {
 
     service.unsave('post-a').subscribe();
     const unsave = http.expectOne('/api/v1/community/posts/post-a/save');
-    expect(unsave.request.method).toBe('DELETE');
+    expectEmptyJsonDelete(unsave.request);
     unsave.flush({ viewer_saved: false, saved_id: null });
 
     service.listSaved('save-cursor').subscribe();
@@ -143,6 +143,20 @@ describe('CommunityService', () => {
     );
     expect(saved.request.method).toBe('GET');
     saved.flush({ items: [], next_cursor: null });
+  });
+
+  it('uses explicit empty JSON for destructive and idempotent DELETE contracts', () => {
+    service.remove('post-a').subscribe();
+    expectEmptyJsonDelete(http.expectOne('/api/v1/community/posts/post-a').request);
+
+    service.unreact('post-a').subscribe();
+    expectEmptyJsonDelete(http.expectOne('/api/v1/community/posts/post-a/reaction').request);
+
+    service.removeSaved('saved-a').subscribe();
+    expectEmptyJsonDelete(http.expectOne('/api/v1/community/saved/saved-a').request);
+
+    service.removeComment('comment-a').subscribe();
+    expectEmptyJsonDelete(http.expectOne('/api/v1/community/comments/comment-a').request);
   });
 
   it('sends bounded comments, replies, edits, and typed reports', () => {
@@ -197,3 +211,13 @@ describe('CommunityService', () => {
     expect(message).toBe('This content could not be published. Review it and try again.');
   });
 });
+
+function expectEmptyJsonDelete(request: {
+  method: string;
+  body: unknown;
+  headers: { get(name: string): string | null };
+}): void {
+  expect(request.method).toBe('DELETE');
+  expect(request.body).toEqual({});
+  expect(request.headers.get('Content-Type')).toBe('application/json');
+}

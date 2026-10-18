@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, Page, test } from '@playwright/test';
+import { Browser, expect, Page, test, TestInfo } from '@playwright/test';
 
 const origin = process.env['SMC_E2E_ORIGIN'] ?? 'http://127.0.0.1:14300/en';
+const russianOrigin = process.env['SMC_E2E_RU_ORIGIN'] ?? 'http://127.0.0.1:14300/ru';
 const userId = '10000000-0000-4000-8000-0000000000f1';
 const collectionId = '20000000-0000-4000-8000-0000000000f1';
 
@@ -158,4 +159,70 @@ test.describe('first-run experience', () => {
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
   });
+
+  test('reviewed media onboarding stays polished across locale, theme and viewport', async ({
+    browser,
+  }, testInfo) => {
+    const variants = [
+      { name: 'en-desktop-light', base: origin, width: 1440, height: 960, color: 'light' },
+      { name: 'ru-tablet-light', base: russianOrigin, width: 820, height: 980, color: 'light' },
+      { name: 'ru-mobile-dark', base: russianOrigin, width: 390, height: 844, color: 'dark' },
+    ] as const;
+
+    for (const variant of variants) {
+      await verifyOnboardingVariant(browser, testInfo, variant);
+    }
+  });
 });
+
+async function verifyOnboardingVariant(
+  browser: Browser,
+  testInfo: TestInfo,
+  variant: {
+    name: string;
+    base: string;
+    width: number;
+    height: number;
+    color: 'light' | 'dark';
+  },
+): Promise<void> {
+  const context = await browser.newContext({
+    viewport: { width: variant.width, height: variant.height },
+    colorScheme: variant.color,
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  const consoleErrors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+  await mockFirstRun(page, { community: true, exchange: true });
+  await page.goto(`${variant.base}/getting-started`);
+  await page.addStyleTag({
+    content: '.skip-link:not(:focus-visible) { visibility: hidden !important; }',
+  });
+
+  for (let step = 1; step <= 6; step += 1) {
+    await expect(page.locator('h1').first()).toBeVisible();
+    if (step < 6) {
+      await expect(page.getByRole('button', { name: /Continue|Продолжить/u })).toBeVisible();
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await page.screenshot({
+      path: testInfo.outputPath(`${variant.name}-step-${step}.png`),
+      fullPage: true,
+    });
+    if (step < 6) await page.getByRole('button', { name: /Continue|Продолжить/u }).click();
+  }
+
+  await page.getByRole('button', { name: /Start your collection|Начать свою коллекцию/u }).click();
+  await expect(page.locator('.path-grid')).toBeVisible();
+  await page.screenshot({
+    path: testInfo.outputPath(`${variant.name}-path-choice.png`),
+    fullPage: true,
+  });
+  expect(consoleErrors).toEqual([]);
+  await context.close();
+}

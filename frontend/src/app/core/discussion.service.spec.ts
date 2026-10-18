@@ -79,6 +79,8 @@ describe('DiscussionService', () => {
     service.remove('comment/id').subscribe();
     const remove = http.expectOne('/api/v1/comments/comment%2Fid');
     expect(remove.request.method).toBe('DELETE');
+    expect(remove.request.body).toEqual({});
+    expect(remove.request.headers.get('Content-Type')).toBe('application/json');
     remove.flush(null);
   });
 });

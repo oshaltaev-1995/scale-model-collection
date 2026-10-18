@@ -1789,6 +1789,18 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-18 controlled-social recovery checkpoint:** the bounded four-account production trial
+identified a common request-contract defect in otherwise authorized unsafe commands. The frontend
+now opts affected commands into an explicit empty JSON body and content type without changing the
+global interceptor, upload, `FormData` or object-storage contracts. Exchange offer/withdraw and
+messaging unblock browser regressions reject the former empty/non-JSON requests. The same package
+normalizes private-photo management into contained 4:3 previews with controls in document flow and
+replaces schematic onboarding panels with a small source-controlled set of already reviewed,
+public-eligible Catalogue illustrations. It does not change Catalogue eligibility, private media,
+roles, consent, registration or database schema. Final production evidence and the inter-account
+unblock/message/exchange replay remain release checks; this checkpoint does not by itself close
+P7.19, P7.20 or RELEASE-LEGAL.
+
 **2026-10-18 application-administration checkpoint:** the minimal Owner/Admin `/admin` surface
 extends the existing ALPHA-1 + ROLE-1 and P7.15 contracts without introducing general RBAC. It
 provides bounded account search/status controls, pseudonymized invitation management, independent

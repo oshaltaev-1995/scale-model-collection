@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 import type { PublicCollectionItem, PublicOwnerSummary } from './public-collection.service';
 
 export type SavedTargetKind = 'collection' | 'item';
@@ -81,7 +82,10 @@ export class SavedContentService {
   }
 
   remove(savedId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/saved/${encodeURIComponent(savedId)}`);
+    return this.http.delete<void>(
+      `${this.apiBase}/saved/${encodeURIComponent(savedId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
+    );
   }
 
   list(kind: SavedFilter = 'all', page = 1): Observable<SavedPageResponse> {

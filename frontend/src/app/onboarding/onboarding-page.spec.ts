@@ -87,6 +87,38 @@ describe('OnboardingPage', () => {
     expect(fixture.nativeElement.textContent).toContain('review every result');
   });
 
+  it('renders reviewed Catalogue compositions instead of abstract diagrams', () => {
+    communityEnabled.set(true);
+    exchangeEnabled.set(true);
+
+    page.stepIndex.set(1);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Your whole collection, close at hand.');
+    expect(fixture.nativeElement.querySelectorAll('.demo-model-card img')).toHaveLength(3);
+    expect(fixture.nativeElement.querySelector('.editorial-diagram')).toBeNull();
+
+    page.stepIndex.set(2);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('More behind every model.');
+    expect(fixture.nativeElement.querySelectorAll('.catalogue-composition img')).toHaveLength(2);
+
+    page.stepIndex.set(3);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Share and connect.');
+    expect(fixture.nativeElement.querySelector('.demo-post img')).not.toBeNull();
+
+    page.stepIndex.set(4);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Find models ready to exchange.');
+    expect(fixture.nativeElement.querySelectorAll('.exchange-model img')).toHaveLength(2);
+
+    page.stepIndex.set(5);
+    fixture.detectChanges();
+    const title = fixture.nativeElement.querySelector('.ready-title') as HTMLElement;
+    expect(title.textContent?.replace(/\s+/gu, ' ').trim()).toBe('Add to it your first item.');
+    expect(title.querySelector('.keep-together')?.textContent?.trim()).toBe('your first item.');
+  });
+
   it('marks only an explicit skip and returns home', async () => {
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);

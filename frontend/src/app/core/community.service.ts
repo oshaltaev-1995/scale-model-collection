@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export type PostAudience = 'public' | 'followers';
 export type CommunityLinkKind = 'catalogue_item' | 'collection_item' | 'collection';
@@ -156,7 +157,10 @@ export class CommunityService {
   }
 
   remove(postId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/community/posts/${encodeURIComponent(postId)}`);
+    return this.http.delete<void>(
+      `${this.apiBase}/community/posts/${encodeURIComponent(postId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
+    );
   }
 
   react(postId: string): Observable<{ viewer_reacted: boolean; reaction_count: number }> {
@@ -169,6 +173,7 @@ export class CommunityService {
   unreact(postId: string): Observable<{ viewer_reacted: boolean; reaction_count: number }> {
     return this.http.delete<{ viewer_reacted: boolean; reaction_count: number }>(
       `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/reaction`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 
@@ -182,6 +187,7 @@ export class CommunityService {
   unsave(postId: string): Observable<{ viewer_saved: boolean; saved_id: string | null }> {
     return this.http.delete<{ viewer_saved: boolean; saved_id: string | null }>(
       `${this.apiBase}/community/posts/${encodeURIComponent(postId)}/save`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 
@@ -194,6 +200,7 @@ export class CommunityService {
   removeSaved(savedId: string): Observable<{ viewer_saved: boolean; saved_id: string | null }> {
     return this.http.delete<{ viewer_saved: boolean; saved_id: string | null }>(
       `${this.apiBase}/community/saved/${encodeURIComponent(savedId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 
@@ -227,6 +234,7 @@ export class CommunityService {
   removeComment(commentId: string): Observable<void> {
     return this.http.delete<void>(
       `${this.apiBase}/community/comments/${encodeURIComponent(commentId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 
@@ -289,6 +297,7 @@ export class CommunityService {
   clearPostRecommendationPreference(postId: string): Observable<void> {
     return this.http.delete<void>(
       `${this.apiBase}/community/feed/preferences/posts/${encodeURIComponent(postId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 
@@ -302,6 +311,7 @@ export class CommunityService {
   clearRecommendationAuthor(handle: string): Observable<void> {
     return this.http.delete<void>(
       `${this.apiBase}/community/feed/preferences/authors/${encodeURIComponent(handle)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 

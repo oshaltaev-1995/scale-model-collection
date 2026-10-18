@@ -15159,7 +15159,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="onboardingCollectionTitle" datatype="html">
-        <source> A living record of what is yours. </source>
+        <source> Your whole collection, close at hand. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">67,69</context>
@@ -15180,14 +15180,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="onboardingCatalogueTitle" datatype="html">
-        <source> Your item stays personal. Its reference becomes shared knowledge. </source>
+        <source> More behind every model. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">85,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="onboardingCatalogueBody" datatype="html">
-        <source> Connect an owned item to a Catalogue reference for structured model information and approved illustration, while your private details remain yours. </source>
+        <source> Link your item to its Catalogue record for structured facts and verified media. You still control your personal photos, notes and visibility. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">88,90</context>
@@ -15201,7 +15201,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="onboardingCommunityTitle" datatype="html">
-        <source> Discover collectors and stories close to your interests. </source>
+        <source> Share and connect. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">103,105</context>
@@ -15222,7 +15222,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="onboardingExchangeTitle" datatype="html">
-        <source> Connect around a specific collectible. </source>
+        <source> Find models ready to exchange. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
           <context context-type="linenumber">120,122</context>
@@ -15242,13 +15242,14 @@
           <context context-type="linenumber">134,135</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="onboardingReadyTitle" datatype="html">
-        <source> Make the first object part of it. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/onboarding/onboarding-page.html</context>
-          <context context-type="linenumber">136,137</context>
-        </context-group>
-      </trans-unit>
+      <trans-unit id="onboardingReadyTitleLead" datatype="html"><source>Add to it</source></trans-unit>
+      <trans-unit id="onboardingReadyTitleObject" datatype="html"><source>your first item.</source></trans-unit>
+      <trans-unit id="onboardingDemoPrivate" datatype="html"><source>Private</source></trans-unit>
+      <trans-unit id="onboardingDemoMyItem" datatype="html"><source>My item</source></trans-unit>
+      <trans-unit id="onboardingDemoCatalogue" datatype="html"><source>Catalogue</source></trans-unit>
+      <trans-unit id="onboardingDemoPost" datatype="html"><source>A new story from the collection</source></trans-unit>
+      <trans-unit id="onboardingDemoComments" datatype="html"><source>3 comments</source></trans-unit>
+      <trans-unit id="onboardingDemoExchangeMessage" datatype="html"><source>Hello! Is this model available?</source></trans-unit>
       <trans-unit id="onboardingReadyBody" datatype="html">
         <source> Bring an existing list or begin with one model. Nothing is published unless you choose it later. </source>
         <context-group purpose="location">

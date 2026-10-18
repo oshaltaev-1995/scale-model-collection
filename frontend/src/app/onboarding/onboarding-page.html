@@ -36,7 +36,7 @@
   <div class="onboarding-stage">
     @switch (currentStep()) {
       @case ('welcome') {
-        <div class="moment welcome-moment">
+        <div class="moment welcome-moment" [class.dark-brand-scene]="theme.effective() === 'dark'">
           <div class="moment-copy">
             <p class="eyebrow" i18n="@@onboardingWelcomeEyebrow">A collector's workspace</p>
             <h1 #stepHeading tabindex="-1" i18n="@@onboardingWelcomeTitle">
@@ -64,16 +64,35 @@
           <div class="moment-copy">
             <p class="eyebrow" i18n="@@onboardingCollectionEyebrow">Collection</p>
             <h1 #stepHeading tabindex="-1" i18n="@@onboardingCollectionTitle">
-              A living record of what is yours.
+              Your whole collection, close at hand.
             </h1>
             <p class="lead" i18n="@@onboardingCollectionBody">
               Bring models, photos, condition and collecting history together. Start with only a
               name; add the details when they matter.
             </p>
           </div>
-          <div class="editorial-diagram" aria-hidden="true">
-            <span class="shelf-line"></span><span class="model-block large"></span
-            ><span class="model-block small"></span><span class="model-block medium"></span>
+          <div class="product-visual model-shelf" aria-hidden="true">
+            <article class="demo-model-card featured">
+              <div class="demo-model-image">
+                <img src="onboarding/saratov-a2-moskvich-412.webp" alt="" />
+              </div>
+              <span>A2</span><strong lang="en">Moskvich-412</strong
+              ><small lang="en">1:43 · Radon</small>
+            </article>
+            <article class="demo-model-card">
+              <div class="demo-model-image">
+                <img src="onboarding/saratov-a17-vaz-2101-gai.webp" alt="" />
+              </div>
+              <span>A17</span><strong lang="en">VAZ-2101 GAI</strong
+              ><small lang="en">1:43 · Radon</small>
+            </article>
+            <article class="demo-model-card">
+              <div class="demo-model-image">
+                <img src="onboarding/saratov-a18-raf-2203.webp" alt="" />
+              </div>
+              <span>A18</span><strong lang="en">RAF-2203</strong
+              ><small lang="en">1:43 · Radon</small>
+            </article>
           </div>
         </div>
       }
@@ -82,16 +101,31 @@
           <div class="moment-copy">
             <p class="eyebrow" i18n="@@onboardingCatalogueEyebrow">Catalogue</p>
             <h1 #stepHeading tabindex="-1" i18n="@@onboardingCatalogueTitle">
-              Your item stays personal. Its reference becomes shared knowledge.
+              More behind every model.
             </h1>
             <p class="lead" i18n="@@onboardingCatalogueBody">
-              Connect an owned item to a Catalogue reference for structured model information and
-              approved illustration, while your private details remain yours.
+              Link your item to its Catalogue record for structured facts and verified media. You
+              still control your personal photos, notes and visibility.
             </p>
           </div>
-          <div class="catalogue-link-visual" aria-hidden="true">
-            <span class="personal-card"></span><span class="link-line"></span
-            ><span class="reference-card"></span>
+          <div class="product-visual catalogue-composition" aria-hidden="true">
+            <article class="linked-card personal-record">
+              <span class="demo-badge" i18n="@@onboardingDemoPrivate">Private</span>
+              <div class="demo-model-image">
+                <img src="onboarding/saratov-a2-moskvich-412.webp" alt="" />
+              </div>
+              <small i18n="@@onboardingDemoMyItem">My item</small>
+              <strong lang="en">Moskvich-412</strong>
+            </article>
+            <span class="catalogue-link" aria-hidden="true">→</span>
+            <article class="linked-card catalogue-record">
+              <span class="demo-badge accent" i18n="@@onboardingDemoCatalogue">Catalogue</span>
+              <div class="demo-model-image">
+                <img src="onboarding/saratov-a2-moskvich-412.webp" alt="" />
+              </div>
+              <small lang="en">Radon · A2 · 1:43</small>
+              <strong lang="en">Moskvich-412</strong>
+            </article>
           </div>
         </div>
       }
@@ -99,16 +133,25 @@
         <div class="moment community-moment">
           <div class="moment-copy">
             <p class="eyebrow" i18n="@@onboardingCommunityEyebrow">Community</p>
-            <h1 #stepHeading tabindex="-1" i18n="@@onboardingCommunityTitle">
-              Discover collectors and stories close to your interests.
-            </h1>
+            <h1 #stepHeading tabindex="-1" i18n="@@onboardingCommunityTitle">Share and connect.</h1>
             <p class="lead" i18n="@@onboardingCommunityBody">
               Your Collection helps For You feel relevant from the beginning. Follow collectors and
               share Posts linked to real collectible objects.
             </p>
           </div>
-          <div class="community-visual" aria-hidden="true">
-            <span></span><span></span><span></span><i></i><i></i>
+          <div class="product-visual community-composition" aria-hidden="true">
+            <article class="demo-post">
+              <header>
+                <span class="demo-avatar" lang="en">OV</span><strong lang="en">Collector_43</strong>
+              </header>
+              <div class="post-model">
+                <img src="onboarding/saratov-a17-vaz-2101-gai.webp" alt="" />
+              </div>
+              <p i18n="@@onboardingDemoPost">A new story from the collection</p>
+              <footer>
+                <span>♡ 12</span><span i18n="@@onboardingDemoComments">3 comments</span>
+              </footer>
+            </article>
           </div>
         </div>
       }
@@ -117,14 +160,30 @@
           <div class="moment-copy">
             <p class="eyebrow" i18n="@@onboardingExchangeEyebrow">Exchange</p>
             <h1 #stepHeading tabindex="-1" i18n="@@onboardingExchangeTitle">
-              Connect around a specific collectible.
+              Find models ready to exchange.
             </h1>
             <p class="lead" i18n="@@onboardingExchangeBody">
               Find publicly available items and write directly to their collectors. Your privacy
               choices remain explicit.
             </p>
           </div>
-          <div class="exchange-visual" aria-hidden="true"><span>↔</span></div>
+          <div class="product-visual exchange-composition" aria-hidden="true">
+            <div class="exchange-models">
+              <article class="exchange-model">
+                <img src="onboarding/saratov-a2-moskvich-412.webp" alt="" />
+                <strong lang="en">Moskvich-412</strong>
+              </article>
+              <span class="exchange-mark">↔</span>
+              <article class="exchange-model">
+                <img src="onboarding/saratov-a18-raf-2203.webp" alt="" />
+                <strong lang="en">RAF-2203</strong>
+              </article>
+            </div>
+            <div class="demo-message">
+              <span class="demo-avatar" lang="en">OV</span>
+              <p i18n="@@onboardingDemoExchangeMessage">Hello! Is this model available?</p>
+            </div>
+          </div>
         </div>
       }
       @case ('start') {
@@ -132,8 +191,12 @@
           @if (!choosingPath()) {
             <div class="moment-copy centered">
               <p class="eyebrow" i18n="@@onboardingReadyEyebrow">Your space is ready</p>
-              <h1 #stepHeading tabindex="-1" i18n="@@onboardingReadyTitle">
-                Make the first object part of it.
+              <h1 #stepHeading tabindex="-1" class="ready-title">
+                <span i18n="@@onboardingReadyTitleLead">Add to it</span>
+                {{ ' ' }}
+                <span class="keep-together" i18n="@@onboardingReadyTitleObject"
+                  >your first item.</span
+                >
               </h1>
               <p class="lead" i18n="@@onboardingReadyBody">
                 Bring an existing list or begin with one model. Nothing is published unless you

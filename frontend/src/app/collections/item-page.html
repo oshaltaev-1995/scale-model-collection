@@ -2168,21 +2168,23 @@
                   [attr.data-media-id]="photo.id"
                   [attr.aria-busy]="mediaRowPending(photo.id)"
                 >
-                  @if (derivative(photo, 'thumbnail'); as thumbnail) {
-                    <img
-                      [src]="thumbnail.url"
-                      [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
-                      (error)="recoverMediaImage(photo, 'thumbnail')"
-                    />
-                  } @else {
-                    <div class="manage-placeholder">
-                      @if (photo.processing_status === 'ready') {
-                        <span i18n="@@mediaPhotoUnavailable">Photo unavailable</span>
-                      } @else {
-                        {{ mediaStatusLabel(photo) }}
-                      }
-                    </div>
-                  }
+                  <div class="manage-preview">
+                    @if (derivative(photo, 'thumbnail'); as thumbnail) {
+                      <img
+                        [src]="thumbnail.url"
+                        [alt]="current.name + ' — ' + photoTypeLabel(photo.photo_type)"
+                        (error)="recoverMediaImage(photo, 'thumbnail')"
+                      />
+                    } @else {
+                      <div class="manage-placeholder">
+                        @if (photo.processing_status === 'ready') {
+                          <span i18n="@@mediaPhotoUnavailable">Photo unavailable</span>
+                        } @else {
+                          {{ mediaStatusLabel(photo) }}
+                        }
+                      </div>
+                    }
+                  </div>
                   <select
                     [ngModel]="photo.photo_type"
                     (ngModelChange)="changePhotoType(photo, $event)"

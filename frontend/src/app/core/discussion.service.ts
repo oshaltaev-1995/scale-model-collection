@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export interface CommentAuthor {
   handle: string;
@@ -95,7 +96,10 @@ export class DiscussionService {
   }
 
   remove(commentId: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiBase}/comments/${encodeURIComponent(commentId)}`);
+    return this.http.delete<void>(
+      `${this.apiBase}/comments/${encodeURIComponent(commentId)}`,
+      EMPTY_JSON_REQUEST_OPTIONS,
+    );
   }
 
   errorMessage(error: unknown): string {

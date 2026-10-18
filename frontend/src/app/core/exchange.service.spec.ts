@@ -33,12 +33,13 @@ describe('ExchangeService', () => {
     service.offer('item/a').subscribe();
     const put = http.expectOne('/api/v1/items/item%2Fa/exchange-offer');
     expect(put.request.method).toBe('PUT');
-    expect(put.request.body).toBeNull();
+    expectEmptyJson(put.request);
     put.flush(ownerState(true));
 
     service.withdraw('item/a').subscribe();
     const remove = http.expectOne('/api/v1/items/item%2Fa/exchange-offer');
     expect(remove.request.method).toBe('DELETE');
+    expectEmptyJson(remove.request);
     remove.flush(ownerState(false));
   });
 
@@ -116,4 +117,12 @@ function ownerState(offered: boolean) {
     reason: offered ? 'public_eligible' : 'no_offer',
     offer: null,
   };
+}
+
+function expectEmptyJson(request: {
+  body: unknown;
+  headers: { get(name: string): string | null };
+}) {
+  expect(request.body).toEqual({});
+  expect(request.headers.get('Content-Type')).toBe('application/json');
 }

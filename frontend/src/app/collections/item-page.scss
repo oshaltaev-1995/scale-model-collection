@@ -294,8 +294,7 @@ app-item-page {
     box-shadow: 0 0 0 2px var(--smc-primary);
   }
 
-  .hero-thumbnail img,
-  .manage-card img {
+  .hero-thumbnail img {
     height: 100%;
     object-fit: cover;
     width: 100%;
@@ -994,17 +993,31 @@ app-item-page {
     padding: 0.6rem;
   }
 
-  .manage-card img,
-  .manage-placeholder {
+  .manage-preview {
     aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, var(--smc-surface), var(--smc-control-hover));
     border-radius: 0.5rem;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .manage-preview img {
+    display: block;
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    position: absolute;
+    width: 100%;
   }
 
   .manage-placeholder {
     display: grid;
+    height: 100%;
     place-items: center;
     padding: 0.5rem;
     text-align: center;
+    width: 100%;
   }
 
   .manage-card select,
@@ -1014,6 +1027,16 @@ app-item-page {
 
   .media-actions button {
     min-width: 2.75rem;
+  }
+
+  @media (max-width: 32rem) {
+    .manage-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .media-actions button {
+      flex: 1 1 7rem;
+    }
   }
 
   .media-feedback {

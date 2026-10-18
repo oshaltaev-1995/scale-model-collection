@@ -94,8 +94,26 @@ describe('CollectionService', () => {
     service.deleteCollection('collection-a').subscribe();
     const request = http.expectOne('/api/v1/collections/collection-a');
     expect(request.request.method).toBe('DELETE');
-    expect(request.request.body).toBeNull();
+    expect(request.request.body).toEqual({});
+    expect(request.request.headers.get('Content-Type')).toBe('application/json');
     request.flush(null);
+  });
+
+  it('sends explicit empty JSON for the remaining owner-scoped DELETE commands', () => {
+    service.deleteTag('tag-a').subscribe();
+    const tag = http.expectOne('/api/v1/tags/tag-a');
+    expectEmptyJsonDelete(tag.request);
+    tag.flush(null);
+
+    service.deleteCustomEvent('item-a', 'event-a').subscribe();
+    const event = http.expectOne('/api/v1/items/item-a/custom-events/event-a');
+    expectEmptyJsonDelete(event.request);
+    event.flush(null);
+
+    service.deleteWishlist('wish-a').subscribe();
+    const wishlist = http.expectOne('/api/v1/wishlist/wish-a');
+    expectEmptyJsonDelete(wishlist.request);
+    wishlist.flush(null);
   });
 
   it('uses explicit owner share-link state and stale-safe lifecycle commands', () => {
@@ -437,3 +455,13 @@ describe('CollectionService', () => {
     replace.flush([]);
   });
 });
+
+function expectEmptyJsonDelete(request: {
+  method: string;
+  body: unknown;
+  headers: { get(name: string): string | null };
+}): void {
+  expect(request.method).toBe('DELETE');
+  expect(request.body).toEqual({});
+  expect(request.headers.get('Content-Type')).toBe('application/json');
+}

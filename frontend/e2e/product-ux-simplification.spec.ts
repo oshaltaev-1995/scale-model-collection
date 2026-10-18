@@ -93,6 +93,11 @@ function photoUrl(index: number, localeOrigin = englishOrigin): string {
 }
 
 function media(localeOrigin = englishOrigin) {
+  const dimensions = [
+    { width: 1200, height: 800 },
+    { width: 800, height: 1200 },
+    { width: 900, height: 900 },
+  ];
   return [1, 2, 3].map((index) => ({
     id: `50000000-0000-4000-8000-00000000000${index}`,
     collection_item_id: itemId,
@@ -100,8 +105,8 @@ function media(localeOrigin = englishOrigin) {
     declared_media_type: 'image/png',
     detected_media_type: 'image/png',
     byte_size: 1024,
-    width: 1200,
-    height: 800,
+    width: dimensions[index - 1].width,
+    height: dimensions[index - 1].height,
     processing_status: 'ready',
     error_code: null,
     photo_type: index === 1 ? 'general' : index === 2 ? 'side' : 'packaging',
@@ -112,8 +117,8 @@ function media(localeOrigin = englishOrigin) {
       kind,
       media_type: 'image/svg+xml',
       byte_size: 1024,
-      width: 1200,
-      height: 800,
+      width: dimensions[index - 1].width,
+      height: dimensions[index - 1].height,
       url: photoUrl(index, localeOrigin),
       url_expires_at: '2099-01-01T00:00:00Z',
     })),
@@ -219,10 +224,15 @@ async function mockAuthenticatedWorkspace(page: Page, localeOrigin = englishOrig
   await page.route('**/synthetic-photo-*.svg', async (route) => {
     const index = Number(new URL(route.request().url()).pathname.match(/(\d+)\.svg$/)?.[1] ?? 1);
     const colours = ['#315b4a', '#7f392f', '#b69a63'];
+    const dimensions = [
+      { width: 1200, height: 800 },
+      { width: 800, height: 1200 },
+      { width: 900, height: 900 },
+    ][index - 1];
     await route.fulfill({
       status: 200,
       contentType: 'image/svg+xml',
-      body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#e8e4d9"/><rect x="120" y="520" width="960" height="24" rx="12" fill="#b8ae9d"/><path d="M220 500h760l-75-180-190-90H470L330 350z" fill="${colours[index - 1]}"/><circle cx="390" cy="510" r="74" fill="#222"/><circle cx="810" cy="510" r="74" fill="#222"/><circle cx="390" cy="510" r="34" fill="#c9c2b7"/><circle cx="810" cy="510" r="34" fill="#c9c2b7"/><path d="M465 265h230l150 72H390z" fill="#b6c9c9" opacity=".8"/></svg>`,
+      body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dimensions.width} ${dimensions.height}"><rect width="${dimensions.width}" height="${dimensions.height}" fill="#e8e4d9"/><g transform="translate(${(dimensions.width - 720) / 2} ${(dimensions.height - 480) / 2}) scale(.6)"><rect x="120" y="520" width="960" height="24" rx="12" fill="#b8ae9d"/><path d="M220 500h760l-75-180-190-90H470L330 350z" fill="${colours[index - 1]}"/><circle cx="390" cy="510" r="74" fill="#222"/><circle cx="810" cy="510" r="74" fill="#222"/><circle cx="390" cy="510" r="34" fill="#c9c2b7"/><circle cx="810" cy="510" r="34" fill="#c9c2b7"/><path d="M465 265h230l150 72H390z" fill="#b6c9c9" opacity=".8"/></g></svg>`,
     });
   });
   await page.route('**/api/v1/auth/csrf', (route) =>
@@ -669,6 +679,43 @@ test('unified record exposes collector facts without permanent technical tabs', 
 
   await page.setViewportSize({ width: 900, height: 900 });
   await expectNoHorizontalOverflow(page);
+});
+
+test('photo management contains horizontal, portrait and square media above stable controls', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockAuthenticatedWorkspace(page);
+  await page.goto(`${englishOrigin}/items/${itemId}`);
+  await page.getByRole('button', { name: 'Add or manage photos' }).click();
+
+  const previews = page.locator('.manage-preview');
+  await expect(previews).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await expect(previews.nth(index).locator('img')).toHaveCSS('object-fit', 'contain');
+    const layout = await page
+      .locator('.manage-card')
+      .nth(index)
+      .evaluate((card) => {
+        const previewNode = card.querySelector('.manage-preview') as HTMLElement;
+        const imageNode = card.querySelector('img') as HTMLImageElement;
+        const selectNode = card.querySelector('select') as HTMLSelectElement;
+        return {
+          previewRatio:
+            previewNode.getBoundingClientRect().width / previewNode.getBoundingClientRect().height,
+          imageBottom: imageNode.getBoundingClientRect().bottom,
+          selectTop: selectNode.getBoundingClientRect().top,
+        };
+      });
+    expect(layout.previewRatio).toBeCloseTo(4 / 3, 1);
+    expect(layout.selectTop).toBeGreaterThan(layout.imageBottom);
+  }
+  await capture(page, 'manage-photos-ratios-1440.png', false);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expectNoHorizontalOverflow(page);
+  await expect(page.locator('.manage-card').first()).toHaveCSS('width', /.+/u);
+  await capture(page, 'manage-photos-ratios-mobile.png', false);
 });
 
 test('empty-gallery and sold records remain clear', async ({ page }) => {

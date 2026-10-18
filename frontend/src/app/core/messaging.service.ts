@@ -6,6 +6,7 @@ import { API_BASE_URL } from './api-base-url';
 import { IGNORE_SESSION_EXPIRY } from './auth-session.interceptor';
 import { DiscussionReportReason } from './discussion-report.service';
 import type { PublicExchangeOffer } from './exchange.service';
+import { EMPTY_JSON_REQUEST_OPTIONS } from './json-request-options';
 
 export type MessagingParticipantState = 'available' | 'inactive' | 'deleted';
 export type MessagingParticipantLabel = 'COLLECTOR_UNAVAILABLE' | 'DELETED_COLLECTOR';
@@ -218,6 +219,7 @@ export class MessagingService {
   unblockOther(conversationId: string): Observable<BlockResponse> {
     return this.http.delete<BlockResponse>(
       `${this.apiBase}/direct-conversations/${encodeURIComponent(conversationId)}/block-other`,
+      EMPTY_JSON_REQUEST_OPTIONS,
     );
   }
 

@@ -174,6 +174,9 @@ async function installMessagingApi(page: Page, state: MockState): Promise<void> 
       );
     }
     if (path.endsWith(`/direct-conversations/${conversationId}/block-other`)) {
+      if (!hasExplicitEmptyJsonRequest(route.request())) {
+        return route.fulfill(json({ detail: { code: 'AUTH_JSON_REQUIRED' } }, 415));
+      }
       state.blocked = method === 'PUT';
       return route.fulfill(
         json({ viewer_blocked_other: state.blocked, send_available: !state.blocked }),
@@ -210,6 +213,16 @@ async function installMessagingApi(page: Page, state: MockState): Promise<void> 
     }
     return route.fulfill(json({}));
   });
+}
+
+function hasExplicitEmptyJsonRequest(request: {
+  headers(): Record<string, string>;
+  postData(): string | null;
+}): boolean {
+  return (
+    request.headers()['content-type']?.split(';')[0]?.trim() === 'application/json' &&
+    request.postData() === '{}'
+  );
 }
 
 function authUser(persona: MockState['persona']) {

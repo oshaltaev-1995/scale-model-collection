@@ -11,6 +11,7 @@ import { AuthService } from './auth.service';
 
 const guestAuthEndpoints = [
   '/auth/csrf',
+  '/auth/me',
   '/auth/login',
   '/auth/register',
   '/auth/verify-email',

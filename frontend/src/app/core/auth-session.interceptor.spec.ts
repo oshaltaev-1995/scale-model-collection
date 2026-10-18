@@ -54,6 +54,25 @@ describe('authSessionInterceptor', () => {
     controller.verify();
   });
 
+  it('treats the current-session probe as an expected guest response', () => {
+    const expireSession = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([authSessionInterceptor])),
+        provideHttpClientTesting(),
+        { provide: AuthService, useValue: { expireSession } },
+      ],
+    });
+    const http = TestBed.inject(HttpClient);
+    const controller = TestBed.inject(HttpTestingController);
+
+    http.get('/api/v1/auth/me').subscribe({ error: () => undefined });
+    controller.expectOne('/api/v1/auth/me').flush({}, { status: 401, statusText: 'Unauthorized' });
+
+    expect(expireSession).not.toHaveBeenCalled();
+    controller.verify();
+  });
+
   it('keeps optional shell data failures from tearing down the active view', () => {
     const expireSession = vi.fn();
     TestBed.configureTestingModule({

@@ -23,6 +23,40 @@ async function mockAnonymousSession(page: Page, origin: string): Promise<void> {
   });
 }
 
+test('an anonymous session probe does not redirect public legal routes to login', async ({
+  page,
+}) => {
+  const unauthorizedResponses: string[] = [];
+  page.on('response', (response) => {
+    if (response.status() === 401) unauthorizedResponses.push(response.url());
+  });
+  await mockAnonymousSession(page, englishOrigin);
+  await page.route('**/api/v1/legal/configuration', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        operator_name: 'Test Operator',
+        terms_version: '2026-10-17',
+        privacy_policy_version: '2026-10-17',
+        public_profile_consent_version: '2026-10-17',
+        privacy_contact_email: 'privacy@example.test',
+        rkn_notification_status: 'submitted_registry_pending',
+      }),
+    }),
+  );
+
+  const sessionProbe = page.waitForResponse('**/api/v1/auth/me');
+  await page.goto(`${englishOrigin}/contacts`);
+  await sessionProbe;
+
+  expect(unauthorizedResponses).toEqual([`${new URL(englishOrigin).origin}/api/v1/auth/me`]);
+  await expect(page).toHaveURL(`${englishOrigin}/contacts`);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Contacts & privacy requests' }),
+  ).toBeVisible();
+});
+
 test('root locale chooser prefers an authenticated account and otherwise remembers a guest', async ({
   page,
 }) => {

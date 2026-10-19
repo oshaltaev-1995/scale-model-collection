@@ -110,6 +110,9 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
   await page.route('**/api/v1/catalogue/manufacturers**', (route) =>
     route.fulfill(json({ items: [catalogueItem.manufacturer], page: 1, page_size: 100, total: 1 })),
   );
+  await page.route('**/api/v1/catalogue/manufacturer-groups', (route) =>
+    route.fulfill(json({ items: [{ key: 'saratov-lineage', item_count: 52 }], total: 1 })),
+  );
   await page.route('**/api/v1/catalogue/brands**', (route) =>
     route.fulfill(json({ items: [catalogueItem.brand], page: 1, page_size: 100, total: 1 })),
   );
@@ -252,12 +255,10 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expectPlaceholderBrandAsset(page);
   await capture(page, 'catalogue-browse-desktop.png');
   await page.getByLabel('Search Catalogue').fill('Москвич');
-  await page
-    .getByLabel('Scale-model maker / publisher')
-    .selectOption('93000000-0000-4000-8000-000000000010');
+  await page.getByLabel('Scale-model maker / publisher').selectOption('saratov-lineage');
   await page.getByLabel('Prototype marque').selectOption('93000000-0000-4000-8000-000000000011');
   await page.getByRole('button', { name: 'Show records' }).click();
-  await expect(page).toHaveURL(/\/catalogue\?q=.*manufacturer=.*brand=/);
+  await expect(page).toHaveURL(/\/catalogue\?q=.*maker=saratov-lineage.*brand=/);
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue/items/${catalogueId}`);
   await expect(page.getByText('not a sale listing')).toBeVisible();

@@ -61,7 +61,7 @@ describe('AuthPage mode-specific submission', () => {
     const fixture = await render('register');
     expect(fixture.nativeElement.querySelector('.auth-shell')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.auth-hero img')?.getAttribute('src')).toBe(
-      'brand/oma-verstas-illustration-primary-light.svg',
+      'brand/oma-verstas-illustration-primary-transparent.svg',
     );
     expect(fixture.nativeElement.querySelector('.auth-card')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('#locale')).toBeNull();

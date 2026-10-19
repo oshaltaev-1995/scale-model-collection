@@ -24,6 +24,11 @@ def test_russian_maker_labels_are_localized_without_rewriting_identity() -> None
     assert prototype_display_labels("GAZ-24", []) == {"ru": "ГАЗ-24", "en": "GAZ-24"}
     assert prototype_display_labels("UAZ Profi", []) == {"ru": "УАЗ Profi", "en": "UAZ Profi"}
     assert prototype_display_labels("IZH-21251", []) == {"ru": "ИЖ-21251", "en": "IZH-21251"}
+    assert prototype_display_labels("NAMI-013", []) == {"ru": "НАМИ-013", "en": "NAMI-013"}
+    assert prototype_display_labels("Russo-Balt C24/35", []) == {
+        "ru": "Руссо-Балт C24/35",
+        "en": "Russo-Balt C24/35",
+    }
     assert prototype_display_labels("ЕрАЗ-762Б", ["ErAZ-762B"]) == {
         "ru": "ЕрАЗ-762Б",
         "en": "ErAZ-762B",

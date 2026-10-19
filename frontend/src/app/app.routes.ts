@@ -4,6 +4,7 @@ import { catchError, map, of, switchMap } from 'rxjs';
 
 import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
+import { canManageCatalogue } from './core/catalogue-access';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
 
@@ -23,14 +24,14 @@ export const authenticatedGuard: CanActivateFn = () => {
     .pipe(map((user) => (user ? true : router.createUrlTree(['/login']))));
 };
 
-export const catalogueReviewerGuard: CanActivateFn = () => {
+export const catalogueManagerGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   return auth
     .ensureInitialized()
     .pipe(
       map((user) =>
-        user?.is_catalogue_reviewer ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
+        canManageCatalogue(user) ? true : router.createUrlTree(user ? ['/home'] : ['/login']),
       ),
     );
 };
@@ -277,18 +278,18 @@ export const routes: Routes = [
   },
   {
     path: 'catalogue/media',
-    loadComponent: () =>
-      import('./catalogue/media-page').then((module) => module.CatalogueMediaPage),
+    redirectTo: 'catalogue/contributions',
+    pathMatch: 'full',
   },
   {
     path: 'catalogue/media-review',
-    canActivate: [catalogueReviewerGuard],
+    canActivate: [catalogueManagerGuard],
     loadComponent: () =>
       import('./catalogue/media-review-page').then((module) => module.CatalogueMediaReviewPage),
   },
   {
     path: 'catalogue/duplicates',
-    canActivate: [catalogueReviewerGuard],
+    canActivate: [catalogueManagerGuard],
     loadComponent: () =>
       import('./catalogue/duplicate-review-page').then((module) => module.DuplicateReviewPage),
   },

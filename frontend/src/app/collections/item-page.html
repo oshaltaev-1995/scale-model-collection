@@ -753,12 +753,6 @@
             i18n="@@suggestCatalogueCorrectionAction"
             >Suggest a correction</a
           >
-          <a
-            [routerLink]="['/catalogue/media']"
-            [queryParams]="{ catalogueItemId: reference.id }"
-            i18n="@@submitCatalogueImageAction"
-            >Submit Catalogue image</a
-          >
         }
       } @else if (!catalogueError()) {
         <p class="hint" i18n="@@catalogueNotLinked">Not linked</p>

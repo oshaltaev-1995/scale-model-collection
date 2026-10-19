@@ -72,7 +72,7 @@ class LikelyMatchResponse(BaseModel):
 class CatalogueContributionResponse(BaseModel):
     id: UUID
     contributor_user_id: UUID
-    contribution_type: Literal["missing_item", "correction"]
+    contribution_type: Literal["missing_item", "missing_series", "correction"]
     target_catalogue_item_id: UUID | None
     proposed: dict[str, object]
     target_snapshot: dict[str, object] | None
@@ -84,6 +84,7 @@ class CatalogueContributionResponse(BaseModel):
     reviewed_at: datetime | None
     review_note: str | None
     resulting_catalogue_item_id: UUID | None
+    resulting_catalogue_series_id: UUID | None
     created_at: datetime
     updated_at: datetime
     likely_matches: list[LikelyMatchResponse] = Field(default_factory=list)
@@ -153,6 +154,7 @@ async def _response(
         reviewed_at=row.reviewed_at,
         review_note=row.review_note,
         resulting_catalogue_item_id=row.resulting_catalogue_item_id,
+        resulting_catalogue_series_id=row.resulting_catalogue_series_id,
         created_at=row.created_at,
         updated_at=row.updated_at,
         likely_matches=matches,

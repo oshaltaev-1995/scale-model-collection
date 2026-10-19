@@ -1,0 +1,164 @@
+"""Conservative locale projection for Catalogue release titles.
+
+The source title in :class:`CatalogueItem` remains immutable provenance.  A reviewed Russian
+projection may be persisted separately; until it has been reconciled, only the explicit maker
+and product vocabulary below is projected.  This is intentionally not a transliterator.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, cast
+
+from fastapi import Request
+from sqlalchemy import func
+
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.models import CatalogueItem
+
+_TOKEN_MAP = {
+    "AMO": "АМО",
+    "Aurus": "Аурус",
+    "Avtokam": "Автокам",
+    "AvtoVAZ": "АвтоВАЗ",
+    "BelAZ": "БелАЗ",
+    "ErAZ": "ЕрАЗ",
+    "Eraz": "ЕрАЗ",
+    "GAZ": "ГАЗ",
+    "IAZ": "ИАЗ",
+    "IZH": "ИЖ",
+    "KIM": "КИМ",
+    "KamAZ": "КамАЗ",
+    "KAvZ": "КАвЗ",
+    "KrAZ": "КрАЗ",
+    "LiAZ": "ЛиАЗ",
+    "LuAZ": "ЛуАЗ",
+    "Lada": "Лада",
+    "MAZ": "МАЗ",
+    "Moskvich": "Москвич",
+    "NAMI": "НАМИ",
+    "NATI": "НАТИ",
+    "PAZ": "ПАЗ",
+    "RAF": "РАФ",
+    "Russo-Balt": "Руссо-Балт",
+    "SMZ": "СМЗ",
+    "UAZ": "УАЗ",
+    "VAZ": "ВАЗ",
+    "VIS": "ВИС",
+    "YaAZ": "ЯАЗ",
+    "ZAZ": "ЗАЗ",
+    "ZIL": "ЗИЛ",
+    "ZIS": "ЗИС",
+    "ZIM": "ЗИМ",
+}
+
+# Product names with an established Russian form.  We replace only quoted or word-bounded tokens;
+# unknown foreign/source wording is retained for owner review rather than guessed.
+_PRODUCT_MAP = {
+    "Atamán-Ermak": "Атаман-Ермак",
+    "Autobus Turístico": "туристический автобус",
+    "Ambulancia": "скорая помощь",
+    "Arbat": "Арбат",
+    "Bars": "Барс",
+    "CCCP": "СССР",
+    "Cupé": "Купе",
+    "Dana": "Дана",
+    "Gaviota": "Чайка",
+    "GAZelle-Business": "ГАЗель-Бизнес",
+    "GAZelle": "ГАЗель",
+    "Gazelle": "ГАЗель",
+    "Istra": "Истра",
+    "Juegos olímpícos": "Олимпийская",
+    "Kombi": "Комби",
+    "Latvija": "Латвия",
+    "Latvia": "Латвия",
+    "Meridian": "Меридиан",
+    "Moskvitch": "Москвич",
+    "Nadezhda": "Надежда",
+    "Natasha": "Наташа",
+    "Niva": "Нива",
+    "ODA": "Ода",
+    "Oka": "Ока",
+    "ORUD-GAI": "ОРУД-ГАИ",
+    "Orbita": "Орбита",
+    "Patriot": "Патриот",
+    "Pickup": "Пикап",
+    "Policía de transito CCCP": "ГАИ СССР",
+    "Policía CCCP": "Милиция СССР",
+    "Pobeda": "Победа",
+    "Poni": "Пони",
+    "Pony": "Пони",
+    "Prince Vladimir": "Князь Владимир",
+    "Profi": "Профи",
+    "Río": "Река",
+    "Sable": "Соболь",
+    "Satélite": "Спутник",
+    "Simbir": "Симбир",
+    "Spriditis": "Спридитис",
+    "Sputnik": "Спутник",
+    "Start": "Старт",
+    "Tavria": "Таврия",
+    "Taxi de ruta fija": "маршрутное такси",
+    "Tigre": "Тигр",
+    "Victoria": "Победа",
+    "Victory": "Победа",
+    "Volga": "Волга",
+    "Volyn": "Волынь",
+    "Yauza": "Яуза",
+    "Youth": "Юность",
+    "Zaporozhets": "Запорожец",
+    "Zhigulí": "Жигули",
+}
+
+
+def conservative_russian_catalogue_name(source_name: str) -> str:
+    """Return a deterministic reviewed-vocabulary projection, never general transliteration."""
+
+    projected = source_name.strip()
+    for source in sorted(_TOKEN_MAP, key=len, reverse=True):
+        projected = re.sub(
+            rf"^{re.escape(source)}(?=$|[\s\-–—])",
+            _TOKEN_MAP[source],
+            projected,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    for source in sorted(_PRODUCT_MAP, key=len, reverse=True):
+        projected = re.sub(
+            rf"(?<![\wЀ-ӿ]){re.escape(source)}(?![\wЀ-ӿ])",
+            _PRODUCT_MAP[source],
+            projected,
+            flags=re.IGNORECASE,
+        )
+    return projected
+
+
+def catalogue_item_display_name(item: Any, locale: str) -> str:
+    """Project the public title without changing the canonical/source name."""
+
+    if locale == "ru":
+        persisted = getattr(item, "display_name_ru", None)
+        return persisted or conservative_russian_catalogue_name(item.name)
+    return cast(str, item.name)
+
+
+def catalogue_item_sort_expression(locale: str) -> Any:
+    if locale == "ru":
+        return func.coalesce(
+            CatalogueItem.normalized_display_name_ru,
+            CatalogueItem.normalized_name,
+        )
+    return CatalogueItem.normalized_name
+
+
+def normalized_russian_catalogue_name(source_name: str) -> tuple[str, str]:
+    return normalize_catalogue_name(conservative_russian_catalogue_name(source_name))
+
+
+def requested_locale(request: Request, fallback: str = "en") -> str:
+    """Use the localized bundle's explicit header, with an authenticated preference fallback."""
+
+    supplied = request.headers.get("x-oma-locale", "").strip().lower()
+    if supplied in {"en", "ru"}:
+        return supplied
+    return str(fallback) if fallback in {"en", "ru"} else "en"

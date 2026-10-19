@@ -68,58 +68,41 @@ class _Session:
         return _Rows(self._responses.pop(0))
 
 
-async def test_public_projection_requires_both_selected_attempt_and_media_checksum() -> None:
+async def test_public_projection_delegates_to_dynamic_cohort_publication_gate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     item_id, checksum = next(iter(PUBLIC_SARATOV_MEDIA_CHECKSUMS.items()))
     derivative = SimpleNamespace(kind="thumbnail")
     exact_media = SimpleNamespace(id=uuid4(), duplicate_of_id=None, content_sha256=checksum)
-    wrong_media = SimpleNamespace(id=uuid4(), duplicate_of_id=None, content_sha256=b"x" * 32)
+    calls: list[tuple[list[object], str]] = []
 
-    exact = await approved_primary_rows(
-        cast(
-            Any,
-            _Session(
-                [(item_id, checksum, exact_media)],
-                [(exact_media, derivative)],
-            ),
-        ),
-        [item_id],
+    async def dynamic_gate(_session: object, item_ids: list[object], *, derivative_kind: str):
+        calls.append((item_ids, derivative_kind))
+        return {item_id: (exact_media, derivative)}
+
+    monkeypatch.setattr(
+        "scale_model_collection.catalogue_media_review.public_rows_from_cohort_publications",
+        dynamic_gate,
     )
+    exact = await approved_primary_rows(cast(Any, object()), [item_id])
     assert exact[item_id] == (exact_media, derivative)
+    assert calls == [([item_id], "thumbnail")]
 
-    assert (
-        await approved_primary_rows(
-            cast(Any, _Session([(item_id, checksum, wrong_media)])),
-            [item_id],
-        )
-        == {}
+
+async def test_public_projection_is_fail_closed_without_an_active_dynamic_publication(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    item_id = next(iter(PUBLIC_SARATOV_MEDIA_CHECKSUMS))
+
+    async def dynamic_gate(_session: object, _item_ids: list[object], *, derivative_kind: str):
+        del derivative_kind
+        return {}
+
+    monkeypatch.setattr(
+        "scale_model_collection.catalogue_media_review.public_rows_from_cohort_publications",
+        dynamic_gate,
     )
-    assert (
-        await approved_primary_rows(
-            cast(Any, _Session([(item_id, b"y" * 32, exact_media)])),
-            [item_id],
-        )
-        == {}
-    )
-
-
-async def test_public_projection_follows_an_exact_duplicate_to_approved_canonical_media() -> None:
-    item_id, checksum = next(iter(PUBLIC_SARATOV_MEDIA_CHECKSUMS.items()))
-    canonical = SimpleNamespace(id=uuid4(), content_sha256=checksum)
-    duplicate = SimpleNamespace(id=uuid4(), duplicate_of_id=canonical.id, content_sha256=checksum)
-    derivative = SimpleNamespace(kind="thumbnail")
-
-    projected = await approved_primary_rows(
-        cast(
-            Any,
-            _Session(
-                [(item_id, checksum, duplicate)],
-                [(canonical, derivative)],
-            ),
-        ),
-        [item_id],
-    )
-
-    assert projected[item_id] == (canonical, derivative)
+    assert await approved_primary_rows(cast(Any, object()), [item_id]) == {}
 
 
 async def test_catalogue_image_projection_requests_and_returns_the_selected_derivative(

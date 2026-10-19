@@ -13,6 +13,9 @@ from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_brand_reconciliation import reconcile_catalogue_brands
+from scale_model_collection.catalogue_display_name_reconciliation import (
+    reconcile_catalogue_display_names,
+)
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_presentation_groups import (
     PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
@@ -320,6 +323,52 @@ async def test_reviewed_izh_aliases_are_idempotent_and_search_unicode_whitespace
 
     article = await client.get("/api/v1/catalogue/items", params={"q": "С-СО-51Д"})
     assert [row["id"] for row in article.json()["items"]] == [str(item_id)]
+
+
+@pytest.mark.integration
+async def test_catalogue_projects_reviewed_russian_title_and_preserves_canonical_search(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("DeAgostini")
+        item = await service.create_item(
+            manufacturer_id=maker.id,
+            name='VAZ-2101 "Zhigulí"',
+            issue_number="1",
+        )
+        item_id = item.id
+        result = await reconcile_catalogue_display_names(
+            session,
+            apply=True,
+            operator_ref="integration-test",
+        )
+        # New ingestion persists the projection immediately; reconciliation remains idempotent.
+        assert result.updated_count == 0
+        assert result.already_matching_count == 1
+        await service.update_item_allowlisted(item, {"name": 'VAZ-2101 "Zhigulí"'})
+        assert item.display_name_ru == 'ВАЗ-2101 "Жигули"'
+
+    await _register_verify_login(client, database, settings, email="display-name@example.com")
+    ru_page = await client.get(
+        "/api/v1/catalogue/items",
+        params={"q": "ВАЗ-2101", "sort": "title"},
+        headers={"X-OMA-Locale": "ru"},
+    )
+    assert ru_page.status_code == 200
+    assert ru_page.json()["items"][0]["name"] == 'ВАЗ-2101 "Жигули"'
+    latin_search = await client.get(
+        "/api/v1/catalogue/items",
+        params={"q": "VAZ-2101"},
+        headers={"X-OMA-Locale": "ru"},
+    )
+    assert [row["id"] for row in latin_search.json()["items"]] == [str(item_id)]
+    en_detail = await client.get(
+        f"/api/v1/catalogue/items/{item_id}",
+        headers={"X-OMA-Locale": "en"},
+    )
+    assert en_detail.json()["name"] == 'VAZ-2101 "Zhigulí"'
 
 
 @pytest.mark.integration

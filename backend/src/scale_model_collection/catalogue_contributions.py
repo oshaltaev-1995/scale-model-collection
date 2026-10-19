@@ -88,6 +88,14 @@ class MissingItemProposal(StrictContributionModel):
     )(_clean_optional)
 
 
+class MissingSeriesProposal(StrictContributionModel):
+    manufacturer_name: str = Field(min_length=1, max_length=200)
+    series_name: str = Field(min_length=1, max_length=200)
+
+    _manufacturer = field_validator("manufacturer_name")(_clean_required)
+    _series = field_validator("series_name")(_clean_required)
+
+
 class CorrectionProposal(StrictContributionModel):
     manufacturer_name: str | None = Field(default=None, max_length=200)
     name: str | None = Field(default=None, max_length=240)
@@ -132,6 +140,11 @@ class MissingContributionCreate(ContributionEvidence):
     proposed: MissingItemProposal
 
 
+class MissingSeriesContributionCreate(ContributionEvidence):
+    contribution_type: Literal["missing_series"]
+    proposed: MissingSeriesProposal
+
+
 class CorrectionContributionCreate(ContributionEvidence):
     contribution_type: Literal["correction"]
     target_catalogue_item_id: UUID
@@ -139,7 +152,7 @@ class CorrectionContributionCreate(ContributionEvidence):
 
 
 ContributionCreate = Annotated[
-    MissingContributionCreate | CorrectionContributionCreate,
+    MissingContributionCreate | MissingSeriesContributionCreate | CorrectionContributionCreate,
     Field(discriminator="contribution_type"),
 ]
 
@@ -243,13 +256,25 @@ async def create_contribution(
     session: AsyncSession,
     *,
     contributor_user_id: UUID,
-    payload: MissingContributionCreate | CorrectionContributionCreate,
+    payload: MissingContributionCreate
+    | MissingSeriesContributionCreate
+    | CorrectionContributionCreate,
 ) -> CatalogueContribution:
     evidence_url = str(payload.evidence_url) if payload.evidence_url else None
     if payload.contribution_type == "missing_item":
         contribution = CatalogueContribution(
             contributor_user_id=contributor_user_id,
             contribution_type=CatalogueContributionType.MISSING_ITEM,
+            proposed_payload_json=_json_payload(payload.proposed),
+            explanation=payload.explanation,
+            evidence_url=evidence_url,
+            evidence_reference=payload.evidence_reference,
+            status=CatalogueContributionStatus.PENDING,
+        )
+    elif payload.contribution_type == "missing_series":
+        contribution = CatalogueContribution(
+            contributor_user_id=contributor_user_id,
+            contribution_type=CatalogueContributionType.MISSING_SERIES,
             proposed_payload_json=_json_payload(payload.proposed),
             explanation=payload.explanation,
             evidence_url=evidence_url,
@@ -406,6 +431,8 @@ async def approve_contribution(
         raise ContributionDomainError("CATALOGUE_CONTRIBUTION_NOT_PENDING")
 
     service = CatalogueMutationService(session)
+    item: CatalogueItem | None = None
+    created_series: CatalogueSeries | None = None
     if contribution.contribution_type == CatalogueContributionType.MISSING_ITEM:
         missing_proposal = MissingItemProposal.model_validate(contribution.proposed_payload_json)
         manufacturer_id, brand_id, series_id, scale_id = await _resolve_missing_dependencies(
@@ -434,6 +461,23 @@ async def approve_contribution(
         )
         if missing_proposal.alias:
             await service.resolve_or_create_alias(item.id, missing_proposal.alias)
+    elif contribution.contribution_type == CatalogueContributionType.MISSING_SERIES:
+        proposal = MissingSeriesProposal.model_validate(contribution.proposed_payload_json)
+        manufacturer = await service.resolve_or_create_manufacturer(proposal.manufacturer_name)
+        _, normalized_series_name = normalize_catalogue_name(
+            proposal.series_name, maximum_length=200
+        )
+        existing = await session.scalar(
+            select(CatalogueSeries).where(
+                CatalogueSeries.manufacturer_id == manufacturer.id,
+                CatalogueSeries.normalized_name == normalized_series_name,
+            )
+        )
+        if existing is not None:
+            raise ContributionDomainError("CATALOGUE_CONTRIBUTION_DUPLICATE")
+        created_series = await service.resolve_or_create_series(
+            manufacturer.id, proposal.series_name
+        )
     else:
         if contribution.target_catalogue_item_id is None:
             raise ContributionDomainError("CATALOGUE_CONTRIBUTION_TARGET_UNAVAILABLE")
@@ -490,19 +534,23 @@ async def approve_contribution(
     contribution.reviewer_user_id = reviewer_user_id
     contribution.reviewed_at = utcnow()
     contribution.review_note = _clean_optional(review_note)
-    contribution.resulting_catalogue_item_id = item.id
+    contribution.resulting_catalogue_item_id = item.id if item is not None else None
+    contribution.resulting_catalogue_series_id = (
+        created_series.id if created_series is not None else None
+    )
     await session.flush()
-    await record_contribution_assertions(
-        session,
-        contribution=contribution,
-        catalogue_item=item,
-        original_catalogue_item_id=item.id,
-    )
-    await record_catalogue_contribution_publication(
-        session,
-        contribution=contribution,
-        catalogue_item=item,
-    )
+    if item is not None:
+        await record_contribution_assertions(
+            session,
+            contribution=contribution,
+            catalogue_item=item,
+            original_catalogue_item_id=item.id,
+        )
+        await record_catalogue_contribution_publication(
+            session,
+            contribution=contribution,
+            catalogue_item=item,
+        )
     return contribution
 
 

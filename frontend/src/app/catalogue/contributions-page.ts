@@ -9,8 +9,10 @@ import {
   CatalogueContributionService,
   CorrectionContributionInput,
   MissingItemContributionInput,
+  MissingSeriesContributionInput,
 } from '../core/catalogue-contribution.service';
 import { AuthService } from '../core/auth.service';
+import { canManageCatalogue } from '../core/catalogue-access';
 import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
@@ -35,8 +37,9 @@ export class ContributionsPage implements OnInit {
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly reviewNotes = signal<Record<string, string>>({});
+  protected readonly canManageCatalogue = canManageCatalogue;
 
-  protected mode: 'missing_item' | 'correction' = 'missing_item';
+  protected mode: 'missing_item' | 'missing_series' | 'correction' = 'missing_item';
   protected manufacturerName = '';
   protected name = '';
   protected brandName = '';
@@ -54,7 +57,9 @@ export class ContributionsPage implements OnInit {
   protected evidenceReference = '';
 
   ngOnInit(): void {
-    const targetId = this.route.snapshot.queryParamMap.get('targetCatalogueItemId');
+    const targetId =
+      this.route.snapshot.queryParamMap.get('targetCatalogueItemId') ??
+      this.route.snapshot.queryParamMap.get('catalogueItemId');
     if (targetId) {
       this.mode = 'correction';
       this.scaleDenominator = '';
@@ -76,7 +81,7 @@ export class ContributionsPage implements OnInit {
         next: (result) => this.contributions.set(result.items),
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
-    if (this.auth.user()?.is_catalogue_reviewer) {
+    if (canManageCatalogue(this.auth.user())) {
       this.api.listPending().subscribe({
         next: (result) => this.reviewQueue.set(result.items),
         error: (error) => this.error.set(this.api.errorMessage(error)),
@@ -93,7 +98,12 @@ export class ContributionsPage implements OnInit {
       );
       return;
     }
-    const input = this.mode === 'correction' ? this.correctionInput() : this.missingInput();
+    const input =
+      this.mode === 'correction'
+        ? this.correctionInput()
+        : this.mode === 'missing_series'
+          ? this.missingSeriesInput()
+          : this.missingInput();
     if (!input) return;
     this.submitting.set(true);
     this.api
@@ -166,6 +176,24 @@ export class ContributionsPage implements OnInit {
     };
   }
 
+  private missingSeriesInput(): MissingSeriesContributionInput | null {
+    if (!this.manufacturerName.trim() || !this.seriesName.trim()) {
+      this.error.set(
+        $localize`:@@contributionSeriesIdentityRequired:Manufacturer and series name are required.`,
+      );
+      return null;
+    }
+    return {
+      contribution_type: 'missing_series',
+      proposed: {
+        manufacturer_name: this.manufacturerName.trim(),
+        series_name: this.seriesName.trim(),
+      },
+      explanation: this.explanation.trim(),
+      ...this.evidenceInput(),
+    };
+  }
+
   private addOptionalStrings(target: Record<string, string | number>): void {
     for (const [key, value] of Object.entries({
       brand_name: this.brandName,
@@ -227,7 +255,12 @@ export class ContributionsPage implements OnInit {
   }
 
   protected subject(row: CatalogueContribution): string {
-    return String(row.proposed['name'] ?? row.target_snapshot?.['name'] ?? 'Catalogue proposal');
+    return String(
+      row.proposed['name'] ??
+        row.proposed['series_name'] ??
+        row.target_snapshot?.['name'] ??
+        'Catalogue proposal',
+    );
   }
 
   protected fields(row: CatalogueContribution): [string, unknown][] {
@@ -265,9 +298,12 @@ export class ContributionsPage implements OnInit {
   }
 
   protected typeLabel(type: CatalogueContribution['contribution_type']): string {
-    return type === 'missing_item'
-      ? $localize`:@@contributionTypeMissing:Missing Catalogue entry`
-      : $localize`:@@contributionTypeCorrection:Catalogue correction`;
+    const labels: Record<CatalogueContribution['contribution_type'], string> = {
+      missing_item: $localize`:@@contributionTypeMissing:Missing Catalogue entry`,
+      missing_series: $localize`:@@contributionTypeMissingSeries:Missing Catalogue series`,
+      correction: $localize`:@@contributionTypeCorrection:Catalogue correction`,
+    };
+    return labels[type];
   }
 
   private resetForm(): void {
@@ -275,7 +311,7 @@ export class ContributionsPage implements OnInit {
     this.evidenceUrl = '';
     this.evidenceReference = '';
     this.variantDescription = '';
-    if (this.mode === 'missing_item') {
+    if (this.mode !== 'correction') {
       this.manufacturerName = '';
       this.name = '';
       this.brandName = '';

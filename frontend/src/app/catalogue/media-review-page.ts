@@ -1,231 +1,450 @@
-import { CommonModule } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { finalize, Subscription } from 'rxjs';
 
-import { CatalogueMediaService, CatalogueMediaSubmission } from '../core/catalogue-media.service';
+import { AuthService } from '../core/auth.service';
+import {
+  CatalogueIllustrationCohort,
+  CatalogueIllustrationPublicState,
+  CatalogueIllustrationReviewDetail,
+  CatalogueIllustrationReviewItem,
+  CatalogueIllustrationReviewState,
+  CatalogueMediaService,
+} from '../core/catalogue-media.service';
+import {
+  CatalogueManufacturer,
+  CatalogueSeries,
+  CatalogueService,
+  SARATOV_HISTORICAL_LINEAGE_GROUP,
+} from '../core/catalogue.service';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+
+const SARATOV_MAKER_VALUE = `group:${SARATOV_HISTORICAL_LINEAGE_GROUP}`;
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CatalogueMediaPlaceholder, FormsModule],
   selector: 'app-catalogue-media-review-page',
   styleUrl: './media-review-page.scss',
   templateUrl: './media-review-page.html',
 })
-export class CatalogueMediaReviewPage implements OnInit {
+export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueMediaService);
-  private loadGeneration = 0;
-  protected readonly rows = signal<CatalogueMediaSubmission[]>([]);
+  private readonly auth = inject(AuthService);
+  private readonly catalogueApi = inject(CatalogueService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private routeSubscription?: Subscription;
+  private listSubscription?: Subscription;
+  private detailSubscription?: Subscription;
+  private referenceSubscription?: Subscription;
+  private cohortSubscription?: Subscription;
+  private listGeneration = 0;
+  private detailGeneration = 0;
+
+  protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
+  protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
+  protected readonly series = signal<CatalogueSeries[]>([]);
+  protected readonly detail = signal<CatalogueIllustrationReviewDetail | null>(null);
+  protected readonly cohort = signal<CatalogueIllustrationCohort | null>(null);
   protected readonly loading = signal(true);
-  protected readonly pendingId = signal('');
+  protected readonly detailLoading = signal(false);
+  protected readonly filtersLoading = signal(true);
+  protected readonly pending = signal(false);
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly total = signal(0);
-  protected readonly canGoBack = computed(() => this.page() > 1);
-  protected readonly canGoForward = computed(() => this.page() * this.pageSize < this.total());
   protected readonly page = signal(1);
-  protected readonly pageSize = 50;
-  protected view: 'review' | 'approved' | 'hidden' = 'review';
-  protected granularity: '' | 'exact_modification' | 'base_vehicle' | 'vehicle_family' = '';
-  protected hasQaWarning = false;
-  protected retryUsed = false;
-  protected reason = '';
+  protected readonly readiness = signal({
+    total: 0,
+    suitable: 0,
+    requires_review: 0,
+    replacement_required: 0,
+    no_image: 0,
+    published: 0,
+    public_reason: '' as string,
+  });
+  protected readonly pageSize = 24;
+  protected readonly saratovMakerValue = SARATOV_MAKER_VALUE;
+  protected readonly isOwner = computed(() => Boolean(this.auth.user()?.is_owner_admin));
+  protected readonly pageCount = computed(() =>
+    Math.max(1, Math.ceil(this.total() / this.pageSize)),
+  );
+
+  protected search = '';
+  protected maker = '';
+  protected seriesId = '';
+  protected reviewState: '' | CatalogueIllustrationReviewState = '';
+  protected comment = '';
+  protected selectedItemId = '';
+  protected focusItemId = '';
 
   ngOnInit(): void {
-    this.load();
+    this.loadManufacturers();
+    this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
+      this.search = params.get('q') ?? '';
+      this.maker = params.get('maker') ?? '';
+      this.seriesId = params.get('series') ?? '';
+      this.reviewState = this.validReviewState(params.get('state'));
+      this.page.set(this.validPage(params.get('page')));
+      this.selectedItemId = params.get('item') ?? '';
+      this.focusItemId = params.get('focus') ?? this.selectedItemId;
+      this.comment = '';
+      this.notice.set('');
+      this.loadSeries();
+      this.loadItems();
+      if (this.selectedItemId) this.loadDetail(this.selectedItemId);
+      else {
+        this.detail.set(null);
+        this.cohort.set(null);
+        queueMicrotask(() => this.restoreGridFocus());
+      }
+    });
   }
 
-  protected changeView(): void {
-    this.reason = '';
-    this.page.set(1);
-    this.resetFilters();
-    this.load();
+  ngOnDestroy(): void {
+    this.listGeneration += 1;
+    this.detailGeneration += 1;
+    this.routeSubscription?.unsubscribe();
+    this.listSubscription?.unsubscribe();
+    this.detailSubscription?.unsubscribe();
+    this.referenceSubscription?.unsubscribe();
+    this.cohortSubscription?.unsubscribe();
   }
 
-  protected changeFilters(): void {
-    this.reason = '';
-    this.page.set(1);
-    this.load();
+  protected applyFilters(): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        q: this.search.trim() || null,
+        maker: this.maker || null,
+        series: this.seriesId || null,
+        state: this.reviewState || null,
+        page: null,
+        item: null,
+        focus: null,
+      },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected previousPage(): void {
-    if (!this.canGoBack()) return;
-    this.page.update((value) => value - 1);
-    this.load();
+  protected clearFilters(): void {
+    this.search = '';
+    this.maker = '';
+    this.seriesId = '';
+    this.reviewState = '';
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { q: null, maker: null, series: null, state: null, page: null, item: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected nextPage(): void {
-    if (!this.canGoForward()) return;
-    this.page.update((value) => value + 1);
-    this.load();
+  protected makerChanged(): void {
+    this.seriesId = '';
+    this.loadSeries();
   }
 
-  protected approve(row: CatalogueMediaSubmission): void {
-    if (!this.reason.trim()) return;
-    this.mutate(
-      row,
-      this.api.approve(row, this.reason.trim()),
-      $localize`:@@catalogueMediaApprovedNotice:Catalogue image approved.`,
-    );
+  protected goToPage(nextPage: number): void {
+    if (nextPage < 1 || nextPage > this.pageCount() || nextPage === this.page()) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: nextPage === 1 ? null : nextPage, item: null, focus: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected reject(row: CatalogueMediaSubmission): void {
-    if (!this.reason.trim()) return;
-    this.mutate(
-      row,
-      this.api.reject(row, this.reason.trim()),
-      $localize`:@@catalogueMediaRejectedNotice:Catalogue image rejected.`,
-    );
+  protected openItem(item: CatalogueIllustrationReviewItem): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { item: item.id, focus: item.id },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected hide(row: CatalogueMediaSubmission): void {
-    if (!this.reason.trim()) return;
-    this.mutate(
-      row,
-      this.api.hide(row.id, this.reason.trim()),
-      $localize`:@@catalogueMediaHiddenNotice:Catalogue image hidden from normal display.`,
-    );
+  protected closeItem(): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { item: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected unhide(row: CatalogueMediaSubmission): void {
-    this.mutate(
-      row,
-      this.api.unhide(row.id),
-      $localize`:@@catalogueMediaUnhiddenNotice:Catalogue image restored as approved.`,
-    );
+  protected navigateDetail(itemId: string | null): void {
+    if (!itemId) return;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { item: itemId, focus: itemId },
+      queryParamsHandling: 'merge',
+    });
   }
 
-  protected primary(row: CatalogueMediaSubmission): void {
-    this.mutate(
-      row,
-      this.api.setPrimary(row.id),
-      $localize`:@@catalogueMediaPrimaryNotice:Primary Catalogue image updated.`,
-    );
-  }
-
-  protected illustrationAction(
-    row: CatalogueMediaSubmission,
-    action: 'regenerate' | 'identity_review' | 'reference_review' | 'leave_missing',
-  ): void {
-    if (!this.reason.trim()) return;
-    this.mutate(
-      row,
-      this.api.illustrationAction(row, action, this.reason.trim()),
-      $localize`:@@catalogueIllustrationRoutedNotice:Prototype illustration routed for follow-up.`,
-    );
-  }
-
-  protected granularityLabel(row: CatalogueMediaSubmission): string {
-    const labels = {
-      exact_modification: $localize`:@@catalogueIllustrationExact:Exact modification`,
-      base_vehicle: $localize`:@@catalogueIllustrationBase:Base vehicle fallback`,
-      vehicle_family: $localize`:@@catalogueIllustrationFamily:Vehicle family fallback`,
-    };
-    return row.prototype_granularity ? labels[row.prototype_granularity] : '—';
-  }
-
-  protected derivative(row: CatalogueMediaSubmission): string {
-    return (
-      row.derivatives.find((value) => value.kind === 'detail')?.url ??
-      row.derivatives.find((value) => value.kind === 'gallery')?.url ??
-      ''
-    );
-  }
-
-  protected rightsLabel(row: CatalogueMediaSubmission): string {
-    const labels = {
-      own_work: $localize`:@@catalogueMediaRightsOwnWork:Own work`,
-      licensed: $localize`:@@catalogueMediaRightsLicensed:Licensed`,
-      rights_holder_permission: $localize`:@@catalogueMediaRightsPermission:Rights-holder permission`,
-      public_domain: $localize`:@@catalogueMediaRightsPublicDomain:Public domain`,
-      generated: $localize`:@@catalogueMediaRightsGenerated:Generated illustration`,
-    };
-    return row.rights_basis ? labels[row.rights_basis] : '—';
-  }
-
-  protected technical(row: CatalogueMediaSubmission): string {
-    const dimensions = row.width && row.height ? `${row.width} × ${row.height}` : '—';
-    const bytes = row.byte_size ? `${Math.round(row.byte_size / 1024)} KiB` : '—';
-    return `${row.detected_media_type ?? '—'} · ${dimensions} · ${bytes}`;
-  }
-
-  protected candidateWarnings(row: CatalogueMediaSubmission): string[] {
-    const evidence = row.illustration_evidence;
-    return evidence ? [...new Set([...evidence.qa_warnings, ...evidence.warnings])] : [];
-  }
-
-  protected qaResultLabel(result: 'pass' | 'review' | 'fail'): string {
-    return {
-      pass: $localize`:@@catalogueIllustrationQaPass:Pass`,
-      review: $localize`:@@catalogueIllustrationQaReview:Needs review`,
-      fail: $localize`:@@catalogueIllustrationQaFail:Fail`,
-    }[result];
-  }
-
-  protected correctionReasonLabel(row: CatalogueMediaSubmission): string {
-    const evidence = row.illustration_evidence;
-    const labels: Record<string, string> = {
-      binding_mismatch: $localize`:@@catalogueIllustrationCorrectionBinding:Reference mismatch corrected`,
-      identity_correction: $localize`:@@catalogueIllustrationCorrectionIdentity:Vehicle identity corrected`,
-      front_fascia: $localize`:@@catalogueIllustrationCorrectionFascia:Front fascia corrected`,
-      orientation: $localize`:@@catalogueIllustrationCorrectionOrientation:Orientation standardized`,
-    };
-    const mapped = evidence?.correction_kind ? labels[evidence.correction_kind] : undefined;
-    return mapped ?? evidence?.correction_reason ?? '';
-  }
-
-  private load(): void {
-    const generation = ++this.loadGeneration;
-    this.loading.set(true);
+  protected decide(decision: 'suitable' | 'replacement_required'): void {
+    const item = this.detail();
+    const comment = this.comment.trim();
+    if (!item?.selection || this.pending()) return;
+    if (decision === 'replacement_required' && !comment) {
+      this.error.set(
+        $localize`:@@catalogueIllustrationReplacementCommentRequired:Explain what must be replaced.`,
+      );
+      return;
+    }
+    this.pending.set(true);
     this.error.set('');
     this.api
-      .listReviewQueue(this.view, this.page(), this.pageSize, {
-        ...(this.granularity ? { granularity: this.granularity } : {}),
-        ...(this.hasQaWarning ? { hasQaWarning: true } : {}),
-        ...(this.retryUsed ? { retryUsed: true } : {}),
+      .decideIllustration(item, decision, comment)
+      .pipe(finalize(() => this.pending.set(false)))
+      .subscribe({
+        next: () => {
+          this.comment = '';
+          this.notice.set(
+            decision === 'suitable'
+              ? $localize`:@@catalogueIllustrationSuitableSaved:Illustration marked suitable.`
+              : $localize`:@@catalogueIllustrationReplacementSaved:Replacement requirement saved.`,
+          );
+          this.loadItems();
+          this.loadDetail(item.id);
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
+  protected publishCohort(publish: boolean): void {
+    const cohort = this.cohort();
+    if (!cohort || !this.isOwner() || this.pending()) return;
+    this.pending.set(true);
+    this.error.set('');
+    const request = publish
+      ? this.api.publishIllustrationCohort(cohort.scope_kind, cohort.scope_key)
+      : this.api.unpublishIllustrationCohort(
+          cohort.scope_kind,
+          cohort.scope_key,
+          $localize`:@@catalogueIllustrationOwnerUnpublishReason:Owner returned the cohort to review.`,
+        );
+    request.pipe(finalize(() => this.pending.set(false))).subscribe({
+      next: (updated) => {
+        this.cohort.set(updated);
+        this.notice.set(
+          publish
+            ? $localize`:@@catalogueIllustrationCohortPublished:Cohort published.`
+            : $localize`:@@catalogueIllustrationCohortUnpublished:Cohort returned to review.`,
+        );
+        this.loadItems();
+        if (this.selectedItemId) this.loadDetail(this.selectedItemId);
+      },
+      error: (error) => this.error.set(this.api.errorMessage(error)),
+    });
+  }
+
+  protected selectedMediaUrl(item: CatalogueIllustrationReviewItem): string {
+    return item.selection?.detail_url ?? item.selection?.thumbnail_url ?? '';
+  }
+
+  protected mediaHistoryUrl(entry: Record<string, unknown>): string {
+    return typeof entry['url'] === 'string' ? entry['url'] : '';
+  }
+
+  protected itemMeta(item: CatalogueIllustrationReviewItem): string {
+    return [
+      item.series_name ?? item.manufacturer_name,
+      item.issue_number ? `#${item.issue_number}` : null,
+      item.article_number,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+
+  protected reviewLabel(state: CatalogueIllustrationReviewState): string {
+    return {
+      requires_review: $localize`:@@catalogueIllustrationRequiresReview:Requires review`,
+      suitable: $localize`:@@catalogueIllustrationSuitable:Suitable`,
+      replacement_required: $localize`:@@catalogueIllustrationReplacementRequired:Replacement required`,
+      no_image: $localize`:@@catalogueIllustrationMissingImage:Missing image`,
+    }[state];
+  }
+
+  protected publicLabel(state: CatalogueIllustrationPublicState): string {
+    return {
+      published: $localize`:@@catalogueIllustrationPublished:Published`,
+      withheld: $localize`:@@catalogueIllustrationNotPublic:Not public`,
+    }[state];
+  }
+
+  protected publicReason(reason: string | null): string {
+    if (!reason)
+      return $localize`:@@catalogueIllustrationNoPublicReason:No publication reason supplied.`;
+    const labels: Record<string, string> = {
+      cohort_not_published: $localize`:@@catalogueIllustrationReasonCohortNotPublished:Cohort has not been published.`,
+      missing_series: $localize`:@@catalogueIllustrationReasonMissingSeries:Series assignment is missing.`,
+      missing_media: $localize`:@@catalogueIllustrationReasonMissingMedia:No eligible illustration is selected.`,
+      review_incomplete: $localize`:@@catalogueIllustrationReasonReviewIncomplete:Review is incomplete.`,
+      replacement_required: $localize`:@@catalogueIllustrationReasonReplacementRequired:A replacement is required.`,
+      selected_media_not_approved: $localize`:@@catalogueIllustrationReasonMediaNotApproved:The selected media is not currently approved.`,
+      no_current_selection: $localize`:@@catalogueIllustrationReasonMissingMedia:No eligible illustration is selected.`,
+      no_matching_complete_cohort_publication: $localize`:@@catalogueIllustrationReasonCohortNotPublished:Cohort has not been published.`,
+      complete_cohort_publication_active: $localize`:@@catalogueIllustrationReasonCohortPublished:Complete cohort publication is active.`,
+    };
+    return labels[reason] ?? reason.replaceAll('_', ' ');
+  }
+
+  private loadItems(): void {
+    const generation = ++this.listGeneration;
+    this.listSubscription?.unsubscribe();
+    this.loading.set(true);
+    this.error.set('');
+    this.listSubscription = this.api
+      .listIllustrationReviewItems({
+        q: this.search,
+        manufacturerId: this.maker && this.maker !== SARATOV_MAKER_VALUE ? this.maker : undefined,
+        presentationGroup:
+          this.maker === SARATOV_MAKER_VALUE ? SARATOV_HISTORICAL_LINEAGE_GROUP : undefined,
+        seriesId: this.seriesId || undefined,
+        reviewState: this.reviewState || undefined,
+        page: this.page(),
+        pageSize: this.pageSize,
       })
       .pipe(
         finalize(() => {
-          if (generation === this.loadGeneration) this.loading.set(false);
+          if (generation === this.listGeneration) this.loading.set(false);
         }),
       )
       .subscribe({
-        next: (page) => {
-          if (generation !== this.loadGeneration) return;
-          this.total.set(page.total);
-          if (!page.items.length && page.total > 0 && this.page() > 1) {
-            this.page.update((value) => value - 1);
-            this.load();
-            return;
+        next: (result) => {
+          if (generation !== this.listGeneration) return;
+          this.rows.set(result.items);
+          this.total.set(result.total);
+          this.cohort.set(result.cohort);
+          const cohort = result.cohort;
+          this.readiness.set({
+            total: cohort?.item_count ?? result.total,
+            suitable:
+              cohort?.ready_count ??
+              result.items.filter((item) => item.review_state === 'suitable').length,
+            requires_review:
+              cohort?.requires_review_count ??
+              result.items.filter((item) => item.review_state === 'requires_review').length,
+            replacement_required:
+              cohort?.replacement_required_count ??
+              result.items.filter((item) => item.review_state === 'replacement_required').length,
+            no_image:
+              cohort?.missing_count ??
+              result.items.filter((item) => item.review_state === 'no_image').length,
+            published: cohort?.published
+              ? cohort.item_count
+              : result.items.filter((item) => item.public_state === 'published').length,
+            public_reason: cohort
+              ? cohort.published
+                ? 'complete_cohort_publication_active'
+                : 'no_matching_complete_cohort_publication'
+              : '',
+          });
+          if (!result.items.length && result.total > 0 && this.page() > 1) {
+            this.goToPage(this.page() - 1);
           }
-          this.rows.set(page.items);
         },
-        error: (reason) => {
-          if (generation === this.loadGeneration) this.error.set(this.api.errorMessage(reason));
+        error: (error) => {
+          if (generation === this.listGeneration) this.error.set(this.api.errorMessage(error));
         },
       });
   }
 
-  private resetFilters(): void {
-    this.granularity = '';
-    this.hasQaWarning = false;
-    this.retryUsed = false;
+  private loadDetail(itemId: string): void {
+    const generation = ++this.detailGeneration;
+    this.detailSubscription?.unsubscribe();
+    this.detailLoading.set(true);
+    this.error.set('');
+    this.detailSubscription = this.api
+      .getIllustrationReviewItem(itemId)
+      .pipe(
+        finalize(() => {
+          if (generation === this.detailGeneration) this.detailLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: (detail) => {
+          if (generation !== this.detailGeneration) return;
+          this.detail.set(detail);
+          this.loadCohort(detail);
+        },
+        error: (error) => {
+          if (generation === this.detailGeneration) this.error.set(this.api.errorMessage(error));
+        },
+      });
   }
 
-  private mutate(
-    row: CatalogueMediaSubmission,
-    request: ReturnType<CatalogueMediaService['approve']>,
-    notice: string,
-  ): void {
-    if (this.pendingId()) return;
-    this.pendingId.set(row.id);
-    this.error.set('');
-    request.pipe(finalize(() => this.pendingId.set(''))).subscribe({
-      next: () => {
-        this.notice.set(notice);
-        this.reason = '';
-        this.load();
-      },
-      error: (reason) => this.error.set(this.api.errorMessage(reason)),
+  private loadCohort(item: CatalogueIllustrationReviewItem): void {
+    this.cohortSubscription?.unsubscribe();
+    const scope = this.cohortScope(item);
+    if (!scope) {
+      this.cohort.set(null);
+      return;
+    }
+    this.cohortSubscription = this.api.getIllustrationCohort(scope.kind, scope.key).subscribe({
+      next: (cohort) => this.cohort.set(cohort),
+      error: (error) => this.error.set(this.api.errorMessage(error)),
     });
+  }
+
+  private cohortScope(
+    item: CatalogueIllustrationReviewItem,
+  ): { kind: CatalogueIllustrationCohort['scope_kind']; key: string } | null {
+    if (item.presentation_group) {
+      return { kind: 'presentation_group', key: item.presentation_group };
+    }
+    return item.series_id ? { kind: 'series', key: item.series_id } : null;
+  }
+
+  private loadManufacturers(): void {
+    this.referenceSubscription = this.catalogueApi.listManufacturers().subscribe({
+      next: (page) => this.manufacturers.set(page.items),
+      error: (error) => this.error.set(this.catalogueApi.errorMessage(error)),
+    });
+  }
+
+  private loadSeries(): void {
+    this.filtersLoading.set(true);
+    const manufacturerId =
+      this.maker && this.maker !== SARATOV_MAKER_VALUE ? this.maker : undefined;
+    const group = this.maker === SARATOV_MAKER_VALUE ? 'saratov-lineage' : undefined;
+    this.catalogueApi
+      .listSeries(manufacturerId, group)
+      .pipe(finalize(() => this.filtersLoading.set(false)))
+      .subscribe({
+        next: (page) => this.series.set(page.items),
+        error: (error) => this.error.set(this.catalogueApi.errorMessage(error)),
+      });
+  }
+
+  private restoreGridFocus(): void {
+    if (!this.focusItemId) return;
+    document.getElementById(`review-item-${this.focusItemId}`)?.focus();
+  }
+
+  private validPage(value: string | null): number {
+    const parsed = Number(value);
+    return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+  }
+
+  private validReviewState(value: string | null): '' | CatalogueIllustrationReviewState {
+    return value === 'requires_review' ||
+      value === 'suitable' ||
+      value === 'replacement_required' ||
+      value === 'no_image'
+      ? value
+      : '';
+  }
+
+  protected previousItemId(): string | null {
+    return this.adjacentItemId(-1);
+  }
+
+  protected nextItemId(): string | null {
+    return this.adjacentItemId(1);
+  }
+
+  private adjacentItemId(offset: -1 | 1): string | null {
+    const currentId = this.detail()?.id;
+    const index = this.rows().findIndex((item) => item.id === currentId);
+    return index >= 0 ? (this.rows()[index + offset]?.id ?? null) : null;
   }
 }

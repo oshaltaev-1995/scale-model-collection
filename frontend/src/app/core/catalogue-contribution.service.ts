@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
-export type CatalogueContributionType = 'missing_item' | 'correction';
+export type CatalogueContributionType = 'missing_item' | 'missing_series' | 'correction';
 export type CatalogueContributionStatus = 'pending' | 'approved' | 'rejected' | 'withdrawn';
 
 export interface LikelyCatalogueMatch {
@@ -73,13 +73,25 @@ export interface CorrectionContributionInput {
   evidence_reference?: string;
 }
 
+export interface MissingSeriesContributionInput {
+  contribution_type: 'missing_series';
+  proposed: {
+    manufacturer_name: string;
+    series_name: string;
+  };
+  explanation: string;
+  evidence_url?: string;
+  evidence_reference?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CatalogueContributionService {
   private readonly apiBase = inject(API_BASE_URL);
   private readonly http = inject(HttpClient);
 
   create(
-    input: MissingItemContributionInput | CorrectionContributionInput,
+    input:
+      MissingItemContributionInput | MissingSeriesContributionInput | CorrectionContributionInput,
   ): Observable<CatalogueContribution> {
     return this.http.post<CatalogueContribution>(`${this.apiBase}/catalogue-contributions`, input);
   }

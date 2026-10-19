@@ -15,6 +15,9 @@ CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 # These are identity-preserving maker forms approved for P3.6B-R4.  This is deliberately not a
 # general transliteration engine: foreign Latin-standard identities remain untouched.
 LATIN_TO_RU = {
+    "AMO": "АМО",
+    "Aurus": "Аурус",
+    "Avtokam": "Автокам",
     "AvtoVAZ": "АвтоВАЗ",
     "BelAZ": "БелАЗ",
     "ErAZ": "ЕрАЗ",
@@ -22,21 +25,29 @@ LATIN_TO_RU = {
     "GAZ": "ГАЗ",
     "IAZ": "ИАЗ",
     "IZH": "ИЖ",
+    "KIM": "КИМ",
     "KamAZ": "КамАЗ",
     "KAvZ": "КАвЗ",
     "KrAZ": "КрАЗ",
     "LiAZ": "ЛиАЗ",
     "LuAZ": "ЛуАЗ",
+    "Lada": "Лада",
     "MAZ": "МАЗ",
     "Moskvich": "Москвич",
+    "NAMI": "НАМИ",
+    "NATI": "НАТИ",
     "PAZ": "ПАЗ",
     "RAF": "РАФ",
+    "Russo-Balt": "Руссо-Балт",
+    "SMZ": "СМЗ",
     "UAZ": "УАЗ",
     "VAZ": "ВАЗ",
+    "VIS": "ВИС",
     "YaAZ": "ЯАЗ",
     "ZAZ": "ЗАЗ",
     "ZIL": "ЗИЛ",
     "ZIS": "ЗИС",
+    "ZIM": "ЗИМ",
 }
 RU_TO_LATIN = {value: key for key, value in LATIN_TO_RU.items()}
 RU_TO_LATIN.update({"ЕрАЗ": "ErAZ", "ЯАЗ": "YaAZ"})

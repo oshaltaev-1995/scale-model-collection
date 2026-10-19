@@ -18,6 +18,7 @@ from scale_model_collection.api.catalogue_review_auth import (
     ReviewerUnsafeAuth,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_display_names import catalogue_item_display_name
 from scale_model_collection.catalogue_illustration_factory import sync_illustration_moderation
 from scale_model_collection.catalogue_media import (
     ACTIVE_SUBMISSION_STATUSES,
@@ -29,7 +30,6 @@ from scale_model_collection.catalogue_media import (
     catalogue_media_keys,
     declarations_match,
     promote_primary_fallback,
-    public_catalogue_media_is_eligible,
     review_row,
     set_primary,
     validate_rights,
@@ -331,7 +331,9 @@ def _enqueue_job(
     )
 
 
-async def _target(session: AsyncSession, item_id: UUID) -> CatalogueMediaTargetResponse:
+async def _target(
+    session: AsyncSession, item_id: UUID, *, locale: str = "en"
+) -> CatalogueMediaTargetResponse:
     row = (
         await session.execute(
             select(CatalogueItem, CatalogueManufacturer)
@@ -345,7 +347,7 @@ async def _target(session: AsyncSession, item_id: UUID) -> CatalogueMediaTargetR
     return CatalogueMediaTargetResponse(
         id=item.id,
         manufacturer=manufacturer.name,
-        name=item.name,
+        name=catalogue_item_display_name(item, locale),
     )
 
 
@@ -378,7 +380,7 @@ async def _submission_response(
         )
     except StorageError as exc:
         raise _storage_error() from exc
-    target = await _target(session, row.catalogue_item_id)
+    target = await _target(session, row.catalogue_item_id, locale=locale)
     target.merged_from_id = merged_from_id
     submitter_email = None
     if include_submitter:
@@ -455,7 +457,7 @@ async def _submission_response(
                         {
                             "id": str(item.id),
                             "manufacturer": manufacturer.name,
-                            "name": item.name,
+                            "name": catalogue_item_display_name(item, locale),
                         }
                         for item, manufacturer in catalogue_items
                     ],
@@ -707,6 +709,8 @@ async def create_catalogue_media_upload_intent(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaUploadIntentResponse:
+    if not (auth.user.is_catalogue_reviewer or auth.user.is_owner_admin):
+        raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     if payload.media_type in {"image/heic", "image/heif"} and not settings.media_heif_enabled:
         raise auth_error("MEDIA_HEIF_DISABLED", status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
@@ -831,6 +835,8 @@ async def finalize_catalogue_media(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
+    if not (auth.user.is_catalogue_reviewer or auth.user.is_owner_admin):
+        raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     try:
         declaration = payload.declaration()
@@ -999,12 +1005,6 @@ async def catalogue_media_gallery(
         item, merged_from_id = await _canonical_item(session, catalogue_item_id)
     except CatalogueMediaError as exc:
         raise _media_error(exc) from exc
-    if not public_catalogue_media_is_eligible(catalogue_item_id=item.id, series_id=item.series_id):
-        return CatalogueMediaGalleryResponse(
-            canonical_catalogue_item_id=item.id,
-            merged_from_id=merged_from_id,
-            items=[],
-        )
     reusable = await approved_primary_rows(session, [item.id], derivative_kind="gallery")
     rows = [reusable[item.id]] if item.id in reusable else []
     try:

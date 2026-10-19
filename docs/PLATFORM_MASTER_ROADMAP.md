@@ -623,6 +623,15 @@ before pagination, and a conservative audited reconciliation fills only unambigu
 marques while preserving conflicts and unresolved records. This is presentation and reference-data
 reconciliation, not a new manufacturer, Series, media cohort or publication grant.
 
+The 2026-10-20 Catalogue review workspace replaces the old submission-centric owner view with a
+release-centric, version-bound review flow. Legacy media moderation and factory QA remain historic
+evidence; suitability and complete-cohort publication are now separate additive records. Existing
+Saratov decisions/publication are reconciled against the exact 52 UUID/checksum pairs, while the
+12 accepted cross-series decisions remain non-public until their own complete cohorts are ready.
+Ordinary Catalogue image upload is closed without affecting personal CollectionItem photos or
+text proposals. Russian presentation titles are a separate conservative projection over unchanged
+source identities and aliases. See `CATALOGUE_ILLUSTRATION_REVIEW_WORKSPACE.md`.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by
@@ -1798,8 +1807,19 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
-**2026-10-19 current production note:** application release
-`5c5153d03ae8efe2d20b4921aee95a11ab1bb413` contains the active RU/EN voluntary-support channel;
+**2026-10-19 current production note (superseded after the Catalogue presentation release):**
+application release `25ab2112fa8483fc5e2d9f0d210e06c1954c32e4`, schema
+`20261017_0053`, backend digest `sha256:271dd915cc45e90dd4eeaeabf94aab581137829ebed9b666e1c3faf5a0214ca5`
+and edge digest `sha256:aae1e4801d030bf086d6b2f81c1fd76ec25cd6ba00ab7428e19ec0881edc2aa7`
+are the verified baseline for the next Catalogue package. The release used predeploy dump
+`catalogue-presentation/25ab2112fa8483fc5e2d9f0d210e06c1954c32e4/postgres-predeploy.dump`
+at `2026-10-19T20:08:20Z`. Its `independent-backup.json` references the genuinely verified earlier
+full-bucket snapshot `20261019T021907Z-51b16c77` / restic snapshot
+`7787084096de92ef07d6c79e8426980f59edaf10188d6a0e1e6f9e44d2c7ee94`, verified at
+`2026-10-19T03:09:55Z`; it is not evidence that a second independent snapshot was created during
+the later cutover. The bounded brand reconciliation and PostgreSQL recreate followed the dump;
+the final A32 identity correction followed deployment and is recorded separately. The earlier
+release `5c5153d03ae8efe2d20b4921aee95a11ab1bb413` introduced the active RU/EN voluntary-support channel;
 the bounded social replay evidence below remains attached to release
 `8438335785ad644f62bb283346b40ca1ae581656`. The support publication and later test-harness
 stabilization do not change the replay result, roles, Closed Alpha enforcement or legal remainder.

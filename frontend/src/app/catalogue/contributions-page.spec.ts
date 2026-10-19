@@ -68,7 +68,9 @@ describe('ContributionsPage', () => {
   async function configure(
     options: {
       reviewer?: boolean;
+      owner?: boolean;
       targetId?: string;
+      legacyTargetId?: string;
       mine?: CatalogueContribution[];
       pending?: CatalogueContribution[];
     } = {},
@@ -82,6 +84,7 @@ describe('ContributionsPage', () => {
       default_collection_id: 'collection-a',
       default_collection_name: 'My Collection',
       is_catalogue_reviewer: options.reviewer ?? false,
+      is_owner_admin: options.owner ?? false,
     });
     api = {
       create: vi.fn(() => of(contribution())),
@@ -113,8 +116,11 @@ describe('ContributionsPage', () => {
           useValue: {
             snapshot: {
               queryParamMap: {
-                get: (key: string) =>
-                  key === 'targetCatalogueItemId' ? (options.targetId ?? null) : null,
+                get: (key: string) => {
+                  if (key === 'targetCatalogueItemId') return options.targetId ?? null;
+                  if (key === 'catalogueItemId') return options.legacyTargetId ?? null;
+                  return null;
+                },
               },
             },
           },
@@ -175,6 +181,35 @@ describe('ContributionsPage', () => {
     );
   });
 
+  it('turns a legacy image-submission target into a normal correction proposal', async () => {
+    await configure({ legacyTargetId: target.id });
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Suggest a correction');
+    expect(element.textContent).toContain('Тантал · ВАЗ-2102');
+    expect(element.querySelector('input[type="file"]')).toBeNull();
+  });
+
+  it('submits a missing-series proposal without inventing a Catalogue item', async () => {
+    await configure();
+    const element = fixture.nativeElement as HTMLElement;
+    const proposalType = element.querySelector<HTMLSelectElement>('[name="proposalType"]');
+    if (!proposalType) throw new Error('Missing proposal type');
+    proposalType.value = 'missing_series';
+    proposalType.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+    setInput(element, 'manufacturerName', 'DeAgostini');
+    setInput(element, 'seriesName', 'New series');
+    setInput(element, 'explanation', 'Documented series identity');
+    (element.querySelector('form') as HTMLFormElement).dispatchEvent(
+      new Event('submit', { bubbles: true, cancelable: true }),
+    );
+    expect(api.create).toHaveBeenCalledWith({
+      contribution_type: 'missing_series',
+      proposed: { manufacturer_name: 'DeAgostini', series_name: 'New series' },
+      explanation: 'Documented series identity',
+    });
+  });
+
   it('renders outcomes and reviewer-only current-to-proposed decisions', async () => {
     const correction = contribution({
       contribution_type: 'correction',
@@ -199,6 +234,12 @@ describe('ContributionsPage', () => {
     ) as HTMLButtonElement;
     approve.click();
     expect(api.approve).toHaveBeenCalledWith(correction.id, undefined);
+  });
+
+  it('uses the same Catalogue management capability for Owner/Admin review', async () => {
+    await configure({ owner: true, pending: [contribution()] });
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Review queue');
+    expect(api.listPending).toHaveBeenCalled();
   });
 
   it('requires a visible reason before rejection', async () => {

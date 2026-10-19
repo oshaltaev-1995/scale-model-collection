@@ -223,6 +223,7 @@ class CatalogueProposedAction(StrEnum):
 
 class CatalogueContributionType(StrEnum):
     MISSING_ITEM = "missing_item"
+    MISSING_SERIES = "missing_series"
     CORRECTION = "correction"
 
 
@@ -1839,6 +1840,13 @@ class CatalogueItem(TimestampMixin, Base):
             "char_length(btrim(normalized_name)) > 0", name="ck_catalogue_items_normalized_name"
         ),
         CheckConstraint(
+            "(display_name_ru IS NULL AND normalized_display_name_ru IS NULL) OR "
+            "(display_name_ru IS NOT NULL AND char_length(btrim(display_name_ru)) > 0 AND "
+            "normalized_display_name_ru IS NOT NULL AND "
+            "char_length(btrim(normalized_display_name_ru)) > 0)",
+            name="ck_catalogue_items_ru_display_name_shape",
+        ),
+        CheckConstraint(
             "article_number IS NULL OR char_length(btrim(article_number)) > 0",
             name="ck_catalogue_items_article_number",
         ),
@@ -1860,6 +1868,7 @@ class CatalogueItem(TimestampMixin, Base):
         Index("ix_catalogue_items_series", "series_id"),
         Index("ix_catalogue_items_scale", "scale_id"),
         Index("ix_catalogue_items_merged_into", "merged_into_id"),
+        Index("ix_catalogue_items_ru_display_name", "normalized_display_name_ru"),
         Index(
             "uq_catalogue_items_series_issue",
             "series_id",
@@ -1890,6 +1899,8 @@ class CatalogueItem(TimestampMixin, Base):
     )
     name: Mapped[str] = mapped_column(String(240), nullable=False)
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+    display_name_ru: Mapped[str | None] = mapped_column(String(240))
+    normalized_display_name_ru: Mapped[str | None] = mapped_column(String(500))
     article_number: Mapped[str | None] = mapped_column(String(100))
     issue_number: Mapped[str | None] = mapped_column(String(64))
     prototype_model: Mapped[str | None] = mapped_column(String(200))
@@ -3595,7 +3606,7 @@ class CatalogueContribution(TimestampMixin, Base):
     __tablename__ = "catalogue_contributions"
     __table_args__ = (
         CheckConstraint(
-            "contribution_type IN ('missing_item', 'correction')",
+            "contribution_type IN ('missing_item', 'missing_series', 'correction')",
             name="ck_catalogue_contributions_type",
         ),
         CheckConstraint(
@@ -3604,6 +3615,8 @@ class CatalogueContribution(TimestampMixin, Base):
         ),
         CheckConstraint(
             "(contribution_type = 'missing_item' AND target_catalogue_item_id IS NULL "
+            "AND target_snapshot_json IS NULL) OR "
+            "(contribution_type = 'missing_series' AND target_catalogue_item_id IS NULL "
             "AND target_snapshot_json IS NULL) OR "
             "(contribution_type = 'correction' AND target_catalogue_item_id IS NOT NULL "
             "AND target_snapshot_json IS NOT NULL)",
@@ -3627,14 +3640,19 @@ class CatalogueContribution(TimestampMixin, Base):
         ),
         CheckConstraint(
             "(status = 'pending' AND reviewer_user_id IS NULL AND reviewed_at IS NULL "
-            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
+            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL "
+            "AND resulting_catalogue_series_id IS NULL) OR "
             "(status = 'withdrawn' AND reviewer_user_id IS NULL AND reviewed_at IS NULL "
-            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL) OR "
-            "(status = 'approved' AND reviewed_at IS NOT NULL "
-            "AND resulting_catalogue_item_id IS NOT NULL) OR "
+            "AND review_note IS NULL AND resulting_catalogue_item_id IS NULL "
+            "AND resulting_catalogue_series_id IS NULL) OR "
+            "(status = 'approved' AND reviewed_at IS NOT NULL AND "
+            "((contribution_type IN ('missing_item', 'correction') AND "
+            "resulting_catalogue_item_id IS NOT NULL AND resulting_catalogue_series_id IS NULL) OR "
+            "(contribution_type = 'missing_series' AND resulting_catalogue_item_id IS NULL AND "
+            "resulting_catalogue_series_id IS NOT NULL))) OR "
             "(status = 'rejected' AND reviewed_at IS NOT NULL "
             "AND review_note IS NOT NULL AND char_length(btrim(review_note)) > 0 "
-            "AND resulting_catalogue_item_id IS NULL)",
+            "AND resulting_catalogue_item_id IS NULL AND resulting_catalogue_series_id IS NULL)",
             name="ck_catalogue_contributions_review_shape",
         ),
         Index(
@@ -3679,6 +3697,14 @@ class CatalogueContribution(TimestampMixin, Base):
         ForeignKey(
             "catalogue_items.id",
             name="fk_catalogue_contributions_result",
+            ondelete="RESTRICT",
+        ),
+    )
+    resulting_catalogue_series_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_series.id",
+            name="fk_catalogue_contributions_series_result",
             ondelete="RESTRICT",
         ),
     )
@@ -3914,6 +3940,170 @@ class CatalogueMedia(TimestampMixin, Base):
     withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CatalogueItemMediaDecision(TimestampMixin, Base):
+    """Append-only suitability decision for one Catalogue release and exact media version."""
+
+    __tablename__ = "catalogue_item_media_decisions"
+    __table_args__ = (
+        CheckConstraint(
+            "decision IN ('suitable', 'replacement_required')",
+            name="ck_catalogue_item_media_decisions_decision",
+        ),
+        CheckConstraint(
+            "decision_source IN ('owner', 'catalogue_reviewer', 'historical_manifest')",
+            name="ck_catalogue_item_media_decisions_source",
+        ),
+        CheckConstraint(
+            "octet_length(content_sha256) = 32",
+            name="ck_catalogue_item_media_decisions_checksum",
+        ),
+        CheckConstraint(
+            "octet_length(selection_fingerprint) = 32",
+            name="ck_catalogue_item_media_decisions_fingerprint",
+        ),
+        CheckConstraint(
+            "comment IS NULL OR char_length(btrim(comment)) > 0",
+            name="ck_catalogue_item_media_decisions_comment",
+        ),
+        CheckConstraint(
+            "decision <> 'replacement_required' OR comment IS NOT NULL",
+            name="ck_catalogue_item_media_decisions_replacement_comment",
+        ),
+        Index(
+            "uq_catalogue_item_media_decisions_active_item",
+            "catalogue_item_id",
+            unique=True,
+            postgresql_where=text("superseded_at IS NULL"),
+        ),
+        Index(
+            "ix_catalogue_item_media_decisions_media",
+            "catalogue_media_id",
+            "created_at",
+        ),
+        Index(
+            "ix_catalogue_item_media_decisions_item_history",
+            "catalogue_item_id",
+            "created_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_catalogue_item_media_decisions_item",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    catalogue_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_media.id",
+            name="fk_catalogue_item_media_decisions_media",
+            ondelete="RESTRICT",
+        ),
+        nullable=False,
+    )
+    illustration_attempt_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_illustration_attempts.id",
+            name="fk_catalogue_item_media_decisions_attempt",
+            ondelete="RESTRICT",
+        ),
+    )
+    content_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    selection_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    decision: Mapped[str] = mapped_column(String(32), nullable=False)
+    comment: Mapped[str | None] = mapped_column(String(2000))
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_item_media_decisions_reviewer",
+            ondelete="SET NULL",
+        ),
+    )
+    decision_source: Mapped[str] = mapped_column(String(32), nullable=False)
+    source_ref: Mapped[str | None] = mapped_column(String(200))
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CatalogueMediaCohortPublication(TimestampMixin, Base):
+    """Owner-authorized complete-cohort publication checkpoint."""
+
+    __tablename__ = "catalogue_media_cohort_publications"
+    __table_args__ = (
+        CheckConstraint(
+            "scope_kind IN ('series', 'presentation_group')",
+            name="ck_catalogue_media_cohort_publications_scope_kind",
+        ),
+        CheckConstraint(
+            "char_length(btrim(scope_key)) > 0",
+            name="ck_catalogue_media_cohort_publications_scope_key",
+        ),
+        CheckConstraint(
+            "char_length(btrim(policy_version)) > 0",
+            name="ck_catalogue_media_cohort_publications_policy",
+        ),
+        CheckConstraint(
+            "item_count > 0",
+            name="ck_catalogue_media_cohort_publications_item_count",
+        ),
+        CheckConstraint(
+            "octet_length(readiness_fingerprint) = 32",
+            name="ck_catalogue_media_cohort_publications_fingerprint",
+        ),
+        CheckConstraint(
+            "(revoked_at IS NULL AND revoked_by_user_id IS NULL AND revocation_reason IS NULL) OR "
+            "(revoked_at IS NOT NULL AND revoked_by_user_id IS NOT NULL AND "
+            "revocation_reason IS NOT NULL AND char_length(btrim(revocation_reason)) > 0)",
+            name="ck_catalogue_media_cohort_publications_revocation_shape",
+        ),
+        Index(
+            "uq_catalogue_media_cohort_publications_active_scope",
+            "scope_kind",
+            "scope_key",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+        ),
+        Index(
+            "ix_catalogue_media_cohort_publications_scope_history",
+            "scope_kind",
+            "scope_key",
+            "published_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    scope_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    scope_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    policy_version: Mapped[str] = mapped_column(String(80), nullable=False)
+    item_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    readiness_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    published_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_media_cohort_publications_publisher",
+            ondelete="SET NULL",
+        ),
+    )
+    published_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "users.id",
+            name="fk_catalogue_media_cohort_publications_revoker",
+            ondelete="RESTRICT",
+        ),
+    )
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revocation_reason: Mapped[str | None] = mapped_column(String(1000))
 
 
 class CatalogueMediaDerivative(TimestampMixin, Base):

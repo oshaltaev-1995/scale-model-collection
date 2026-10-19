@@ -3,7 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { API_BASE_URL } from './api-base-url';
-import { CatalogueMediaService, CatalogueMediaSubmission } from './catalogue-media.service';
+import {
+  CatalogueIllustrationReviewItem,
+  CatalogueMediaService,
+  CatalogueMediaSubmission,
+} from './catalogue-media.service';
 
 describe('CatalogueMediaService', () => {
   let service: CatalogueMediaService;
@@ -99,7 +103,85 @@ describe('CatalogueMediaService', () => {
     });
     request.flush(row());
   });
+
+  it('uses item-centric illustration review endpoints and an exact immutable decision payload', () => {
+    service
+      .listIllustrationReviewItems({
+        q: 'GAI',
+        presentationGroup: 'saratov-historical-lineage-v1',
+        reviewState: 'requires_review',
+        page: 2,
+      })
+      .subscribe();
+    const list = http.expectOne(
+      (request) => request.url === '/api/v1/catalogue/review/illustrations/items',
+    );
+    expect(list.request.params.get('q')).toBe('GAI');
+    expect(list.request.params.get('presentation_group')).toBe('saratov-historical-lineage-v1');
+    expect(list.request.params.get('review_state')).toBe('requires_review');
+    expect(list.request.params.get('page')).toBe('2');
+    expect(list.request.params.get('page_size')).toBe('24');
+    list.flush({ items: [], page: 2, page_size: 24, total: 0, cohort: null });
+
+    const illustration = reviewItem();
+    service.decideIllustration(illustration, 'suitable', 'Matches source').subscribe();
+    const decision = http.expectOne('/api/v1/catalogue/review/illustrations/items/item-a/decision');
+    expect(decision.request.method).toBe('PUT');
+    expect(decision.request.body).toEqual({
+      expected_selection_fingerprint: 'a'.repeat(64),
+      decision: 'suitable',
+      comment: 'Matches source',
+    });
+    decision.flush({});
+  });
+
+  it('keeps cohort publication and unpublication on explicit owner endpoints', () => {
+    service.publishIllustrationCohort('series', 'series/a').subscribe();
+    const publish = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/cohorts/series/series%2Fa/publish',
+    );
+    expect(publish.request.method).toBe('POST');
+    publish.flush({});
+
+    service
+      .unpublishIllustrationCohort('presentation_group', 'saratov-v1', 'Owner review')
+      .subscribe();
+    const unpublish = http.expectOne(
+      '/api/v1/catalogue/review/illustrations/cohorts/presentation_group/saratov-v1/unpublish',
+    );
+    expect(unpublish.request.method).toBe('POST');
+    expect(unpublish.request.body).toEqual({ reason: 'Owner review' });
+    unpublish.flush({});
+  });
 });
+
+function reviewItem(): CatalogueIllustrationReviewItem {
+  return {
+    id: 'item-a',
+    name: 'Model',
+    display_name_ru: null,
+    manufacturer_id: 'maker-a',
+    manufacturer_name: 'Maker',
+    series_id: 'series-a',
+    series_name: 'Series',
+    presentation_group: null,
+    issue_number: null,
+    article_number: null,
+    selection: {
+      media_id: 'media-a',
+      attempt_id: null,
+      content_sha256: 'b'.repeat(64),
+      selection_fingerprint: 'a'.repeat(64),
+      processing_status: 'approved',
+      thumbnail_url: null,
+      detail_url: null,
+    },
+    review_state: 'requires_review',
+    decision: null,
+    public_state: 'withheld',
+    public_reason: 'no_matching_complete_cohort_publication',
+  };
+}
 
 function row(): CatalogueMediaSubmission {
   return {

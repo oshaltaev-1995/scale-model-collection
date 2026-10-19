@@ -17,6 +17,10 @@ from scale_model_collection.api.catalogue import (
 )
 from scale_model_collection.api.public_collection_views import PublicCatalogueIdentity
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.feed import list_feed_activities
 from scale_model_collection.models import (
@@ -228,16 +232,18 @@ async def _catalogue_identities(
         )
     ).all()
     settings = cast(Settings, request.app.state.settings)
+    locale = requested_locale(request)
     images: dict[UUID, CataloguePrimaryImageResponse] = await primary_image_projections(
         session,
         storage,
         settings,
         [(row[0], row[1]) for row in rows],
         derivative_kind="thumbnail",
+        locale=locale,
     )
     return {
         item.id: PublicCatalogueIdentity(
-            name=item.name,
+            name=catalogue_item_display_name(item, locale),
             manufacturer=manufacturer.name,
             brand=brand.name if brand else None,
             series=series.name if series else None,

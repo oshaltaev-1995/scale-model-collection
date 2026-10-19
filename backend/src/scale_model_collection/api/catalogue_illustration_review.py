@@ -1,0 +1,647 @@
+"""Item-centric Catalogue illustration review API."""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Annotated, Any, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, HTTPException, Query, Request, status
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy import or_, select
+from sqlalchemy.sql.elements import ColumnElement
+
+from scale_model_collection.api.catalogue_review_auth import ReviewerAuth, ReviewerUnsafeAuth
+from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
+from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    catalogue_item_sort_expression,
+    requested_locale,
+)
+from scale_model_collection.catalogue_media import (
+    PUBLIC_MEDIA_POLICY_VERSION,
+    approved_primary_rows,
+)
+from scale_model_collection.catalogue_media_review import (
+    CatalogueIllustrationReviewError,
+    active_decisions,
+    cohort_readiness,
+    current_selections,
+    publish_cohort,
+    set_item_decision,
+    unpublish_cohort,
+)
+from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
+from scale_model_collection.models import (
+    CatalogueIllustrationAttempt,
+    CatalogueIllustrationItemPlan,
+    CatalogueIllustrationJob,
+    CatalogueItem,
+    CatalogueItemMediaDecision,
+    CatalogueManufacturer,
+    CatalogueMedia,
+    CatalogueMediaCohortPublication,
+    CatalogueMediaDerivative,
+    CatalogueSeries,
+)
+from scale_model_collection.storage import StorageError
+
+router = APIRouter(
+    prefix="/api/v1/catalogue/review/illustrations",
+    tags=["catalogue-illustration-review"],
+)
+
+
+class StrictRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class IllustrationSelectionResponse(BaseModel):
+    media_id: UUID
+    attempt_id: UUID | None
+    content_sha256: str
+    selection_fingerprint: str
+    processing_status: str
+    thumbnail_url: str | None = None
+    detail_url: str | None = None
+
+
+class IllustrationDecisionResponse(BaseModel):
+    id: UUID
+    decision: Literal["suitable", "replacement_required"]
+    comment: str | None
+    decision_source: str
+    reviewer_user_id: UUID | None
+    source_ref: str | None
+    selection_fingerprint: str
+
+
+class IllustrationItemResponse(BaseModel):
+    id: UUID
+    name: str
+    display_name_ru: str | None
+    article_number: str | None
+    issue_number: str | None
+    manufacturer_id: UUID
+    manufacturer_name: str
+    series_id: UUID | None
+    series_name: str | None
+    presentation_group: str | None
+    review_state: Literal["no_image", "requires_review", "suitable", "replacement_required"]
+    selection: IllustrationSelectionResponse | None
+    decision: IllustrationDecisionResponse | None
+    public_state: Literal["published", "withheld"]
+    public_reason: str
+
+
+class IllustrationItemPage(BaseModel):
+    items: list[IllustrationItemResponse]
+    page: int
+    page_size: int
+    total: int
+    cohort: dict[str, object] | None = None
+
+
+class IllustrationItemDetail(IllustrationItemResponse):
+    media_history: list[dict[str, object]]
+    decision_history: list[IllustrationDecisionResponse]
+    related_releases: list[dict[str, object]]
+
+
+class IllustrationDecisionRequest(StrictRequest):
+    expected_selection_fingerprint: str = Field(min_length=64, max_length=64)
+    decision: Literal["suitable", "replacement_required"]
+    comment: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("expected_selection_fingerprint")
+    @classmethod
+    def valid_fingerprint(cls, value: str) -> str:
+        try:
+            decoded = bytes.fromhex(value)
+        except ValueError as exc:
+            raise ValueError("invalid fingerprint") from exc
+        if len(decoded) != 32:
+            raise ValueError("invalid fingerprint")
+        return value.lower()
+
+
+class CohortResponse(BaseModel):
+    scope_kind: Literal["series", "presentation_group"]
+    scope_key: str
+    item_count: int
+    ready_count: int
+    missing_count: int
+    requires_review_count: int
+    replacement_required_count: int
+    readiness_fingerprint: str
+    ready: bool
+    published: bool
+
+
+class CohortUnpublishRequest(StrictRequest):
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
+    statuses = {
+        "CATALOGUE_ILLUSTRATION_SELECTION_MISSING": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_SELECTION_CHANGED": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_COHORT_NOT_READY": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN": status.HTTP_404_NOT_FOUND,
+        "CATALOGUE_ILLUSTRATION_COHORT_NOT_PUBLISHED": status.HTTP_404_NOT_FOUND,
+    }
+    return auth_error(exc.code, statuses.get(exc.code, status.HTTP_422_UNPROCESSABLE_ENTITY))
+
+
+def _decision_response(row: CatalogueItemMediaDecision) -> IllustrationDecisionResponse:
+    return IllustrationDecisionResponse(
+        id=row.id,
+        decision=row.decision,
+        comment=row.comment,
+        decision_source=row.decision_source,
+        reviewer_user_id=row.reviewer_user_id,
+        source_ref=row.source_ref,
+        selection_fingerprint=row.selection_fingerprint.hex(),
+    )
+
+
+async def _item_responses(
+    request: Request,
+    session: DBSession,
+    rows: list[tuple[Any, ...]],
+    *,
+    locale: str,
+) -> list[IllustrationItemResponse]:
+    ids = [row[0].id for row in rows]
+    selections = await current_selections(session, ids)
+    decisions = await active_decisions(session, ids)
+    public_rows = await approved_primary_rows(session, ids, derivative_kind="thumbnail")
+    storage = request.app.state.storage
+    settings = request.app.state.settings
+    group_by_item = {
+        item_id: key
+        for key, group in CATALOGUE_PRESENTATION_GROUPS.items()
+        for item_id in group.item_ids
+    }
+    responses: list[IllustrationItemResponse] = []
+    for item, manufacturer_name, series_name in rows:
+        selection = selections.get(item.id)
+        decision = decisions.get(item.id)
+        if selection is None:
+            review_state = "no_image"
+        elif decision is None or decision.selection_fingerprint != selection.fingerprint:
+            review_state = "requires_review"
+        else:
+            review_state = decision.decision
+        thumbnail_url = detail_url = None
+        if selection is not None:
+            canonical_media_id = selection.media.duplicate_of_id or selection.media.id
+            derivatives = (
+                await session.execute(
+                    select(
+                        CatalogueMediaDerivative.kind, CatalogueMediaDerivative.storage_key
+                    ).where(
+                        CatalogueMediaDerivative.catalogue_media_id == canonical_media_id,
+                        CatalogueMediaDerivative.kind.in_(("thumbnail", "detail")),
+                    )
+                )
+            ).all()
+            try:
+                grants = await asyncio.gather(
+                    *(
+                        storage.create_read_grant(
+                            key=storage_key,
+                            expires_seconds=settings.s3_read_grant_seconds,
+                        )
+                        for _kind, storage_key in derivatives
+                    )
+                )
+            except StorageError as exc:
+                raise auth_error(
+                    "MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE
+                ) from exc
+            urls = {
+                kind: grant.url for (kind, _key), grant in zip(derivatives, grants, strict=True)
+            }
+            thumbnail_url = urls.get("thumbnail")
+            detail_url = urls.get("detail")
+        public = item.id in public_rows
+        if public:
+            public_reason = "complete_cohort_publication_active"
+        elif selection is None:
+            public_reason = "no_current_selection"
+        elif review_state == "replacement_required":
+            public_reason = "replacement_required"
+        elif review_state == "requires_review":
+            public_reason = "review_incomplete"
+        elif selection.media.processing_status != "approved":
+            public_reason = "selected_media_not_approved"
+        else:
+            public_reason = "no_matching_complete_cohort_publication"
+        responses.append(
+            IllustrationItemResponse(
+                id=item.id,
+                name=catalogue_item_display_name(item, locale),
+                display_name_ru=item.display_name_ru,
+                article_number=item.article_number,
+                issue_number=item.issue_number,
+                manufacturer_id=item.manufacturer_id,
+                manufacturer_name=manufacturer_name,
+                series_id=item.series_id,
+                series_name=series_name,
+                presentation_group=group_by_item.get(item.id),
+                review_state=review_state,
+                selection=(
+                    IllustrationSelectionResponse(
+                        media_id=selection.media.id,
+                        attempt_id=selection.attempt_id,
+                        content_sha256=(selection.media.content_sha256 or b"").hex(),
+                        selection_fingerprint=selection.fingerprint.hex(),
+                        processing_status=selection.media.processing_status,
+                        thumbnail_url=thumbnail_url,
+                        detail_url=detail_url,
+                    )
+                    if selection is not None
+                    else None
+                ),
+                decision=_decision_response(decision) if decision is not None else None,
+                public_state="published" if public else "withheld",
+                public_reason=public_reason,
+            )
+        )
+    return responses
+
+
+@router.get("/items", response_model=IllustrationItemPage)
+async def list_items(
+    _auth: ReviewerAuth,
+    request: Request,
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=24)] = 24,
+    manufacturer_id: UUID | None = None,
+    series_id: UUID | None = None,
+    presentation_group: str | None = None,
+    review_state: Literal["no_image", "requires_review", "suitable", "replacement_required"]
+    | None = None,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+) -> IllustrationItemPage:
+    predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
+    if manufacturer_id:
+        predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+    if series_id:
+        predicates.append(CatalogueItem.series_id == series_id)
+    if q and q.strip():
+        pattern = f"%{q.strip()}%"
+        predicates.append(
+            or_(
+                CatalogueItem.name.ilike(pattern),
+                CatalogueItem.display_name_ru.ilike(pattern),
+                CatalogueItem.article_number.ilike(pattern),
+                CatalogueItem.issue_number.ilike(pattern),
+            )
+        )
+    if presentation_group is not None:
+        group = CATALOGUE_PRESENTATION_GROUPS.get(presentation_group)
+        if group is None:
+            raise auth_error("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN", status.HTTP_404_NOT_FOUND)
+        predicates.append(CatalogueItem.id.in_(group.item_ids))
+    locale = requested_locale(request, _auth.user.preferred_locale)
+    rows = (
+        await session.execute(
+            select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+            .where(*predicates)
+            .order_by(
+                CatalogueManufacturer.name,
+                CatalogueSeries.name,
+                CatalogueItem.issue_number,
+                CatalogueItem.article_number,
+                catalogue_item_sort_expression(locale),
+                CatalogueItem.id,
+            )
+        )
+    ).all()
+    row_tuples = [tuple(row) for row in rows]
+    if presentation_group is not None:
+        ordinal = CATALOGUE_PRESENTATION_GROUPS[presentation_group].ordinal_by_item_id
+        row_tuples.sort(key=lambda value: ordinal[value[0].id])
+    if review_state is not None:
+        ids = [row[0].id for row in row_tuples]
+        selections = await current_selections(session, ids)
+        decisions = await active_decisions(session, ids)
+
+        def _matches_state(row: tuple[Any, ...]) -> bool:
+            selection = selections.get(row[0].id)
+            decision = decisions.get(row[0].id)
+            if selection is None:
+                state = "no_image"
+            elif decision is None or decision.selection_fingerprint != selection.fingerprint:
+                state = "requires_review"
+            else:
+                state = decision.decision
+            return state == review_state
+
+        row_tuples = [row for row in row_tuples if _matches_state(row)]
+    total = len(row_tuples)
+    start = (page - 1) * page_size
+    projected = await _item_responses(
+        request,
+        session,
+        row_tuples[start : start + page_size],
+        locale=locale,
+    )
+    cohort = None
+    if presentation_group is not None:
+        cohort = await _cohort_response(session, "presentation_group", presentation_group)
+    elif series_id is not None:
+        cohort = await _cohort_response(session, "series", str(series_id))
+    return IllustrationItemPage(
+        items=projected,
+        page=page,
+        page_size=page_size,
+        total=total,
+        cohort=cohort.model_dump() if cohort is not None else None,
+    )
+
+
+@router.get("/items/{item_id}", response_model=IllustrationItemDetail)
+async def item_detail(
+    item_id: UUID, request: Request, _auth: ReviewerAuth, session: DBSession
+) -> IllustrationItemDetail:
+    row = (
+        await session.execute(
+            select(CatalogueItem, CatalogueManufacturer.name, CatalogueSeries.name)
+            .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+            .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+            .where(CatalogueItem.id == item_id, CatalogueItem.merged_into_id.is_(None))
+        )
+    ).one_or_none()
+    if row is None:
+        raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    locale = requested_locale(request, _auth.user.preferred_locale)
+    base = (await _item_responses(request, session, [tuple(row)], locale=locale))[0]
+    media = (
+        await session.scalars(
+            select(CatalogueMedia)
+            .where(CatalogueMedia.catalogue_item_id == item_id)
+            .order_by(CatalogueMedia.created_at.desc())
+        )
+    ).all()
+    decisions = (
+        await session.scalars(
+            select(CatalogueItemMediaDecision)
+            .where(CatalogueItemMediaDecision.catalogue_item_id == item_id)
+            .order_by(CatalogueItemMediaDecision.created_at.desc())
+        )
+    ).all()
+    attempts = (
+        await session.scalars(
+            select(CatalogueIllustrationAttempt)
+            .join(
+                CatalogueIllustrationJob,
+                CatalogueIllustrationJob.id == CatalogueIllustrationAttempt.illustration_job_id,
+            )
+            .join(
+                CatalogueIllustrationItemPlan,
+                CatalogueIllustrationItemPlan.illustration_job_id == CatalogueIllustrationJob.id,
+            )
+            .where(CatalogueIllustrationItemPlan.catalogue_item_id == item_id)
+            .order_by(
+                CatalogueIllustrationAttempt.illustration_job_id,
+                CatalogueIllustrationAttempt.attempt_number,
+            )
+        )
+    ).all()
+    storage = request.app.state.storage
+    settings = request.app.state.settings
+    media_with_original = [value for value in media if value.original_storage_key]
+    try:
+        media_grants, attempt_grants = await asyncio.gather(
+            asyncio.gather(
+                *(
+                    storage.create_read_grant(
+                        key=value.original_storage_key,
+                        expires_seconds=settings.s3_read_grant_seconds,
+                    )
+                    for value in media_with_original
+                    if value.original_storage_key is not None
+                )
+            ),
+            asyncio.gather(
+                *(
+                    storage.create_read_grant(
+                        key=attempt.candidate_storage_key,
+                        expires_seconds=settings.s3_read_grant_seconds,
+                    )
+                    for attempt in attempts
+                )
+            ),
+        )
+    except StorageError as exc:
+        raise auth_error("MEDIA_STORAGE_UNAVAILABLE", status.HTTP_503_SERVICE_UNAVAILABLE) from exc
+    related = (
+        await session.execute(
+            select(CatalogueItem, CatalogueIllustrationJob.id)
+            .join(
+                CatalogueIllustrationItemPlan,
+                CatalogueIllustrationItemPlan.catalogue_item_id == CatalogueItem.id,
+            )
+            .join(
+                CatalogueIllustrationJob,
+                CatalogueIllustrationJob.id == CatalogueIllustrationItemPlan.illustration_job_id,
+            )
+            .where(
+                CatalogueIllustrationJob.id.in_(
+                    select(CatalogueIllustrationItemPlan.illustration_job_id).where(
+                        CatalogueIllustrationItemPlan.catalogue_item_id == item_id
+                    )
+                ),
+                CatalogueItem.id != item_id,
+            )
+            .order_by(catalogue_item_sort_expression(locale), CatalogueItem.id)
+        )
+    ).all()
+    return IllustrationItemDetail(
+        **base.model_dump(),
+        media_history=[
+            {
+                "source": "catalogue_media",
+                "id": str(value.id),
+                "status": value.processing_status,
+                "content_sha256": value.content_sha256.hex() if value.content_sha256 else None,
+                "is_primary": value.is_primary,
+                "url": next(
+                    (
+                        grant.url
+                        for candidate, grant in zip(media_with_original, media_grants, strict=True)
+                        if candidate.id == value.id
+                    ),
+                    None,
+                ),
+                "created_at": value.created_at.isoformat(),
+            }
+            for value in media
+        ]
+        + [
+            {
+                "source": "illustration_attempt",
+                "id": str(attempt.id),
+                "illustration_job_id": str(attempt.illustration_job_id),
+                "attempt_number": attempt.attempt_number,
+                "content_sha256": attempt.candidate_checksum.hex(),
+                "qa_recommendation": attempt.qa_recommendation,
+                "url": grant.url,
+                "created_at": attempt.created_at.isoformat(),
+            }
+            for attempt, grant in zip(attempts, attempt_grants, strict=True)
+        ],
+        decision_history=[_decision_response(value) for value in decisions],
+        related_releases=[
+            {
+                "catalogue_item_id": str(related_item.id),
+                "name": catalogue_item_display_name(related_item, locale),
+                "illustration_job_id": str(job_id),
+            }
+            for related_item, job_id in related
+        ],
+    )
+
+
+@router.put("/items/{item_id}/decision", response_model=IllustrationDecisionResponse)
+async def decide_item(
+    item_id: UUID,
+    payload: IllustrationDecisionRequest,
+    request: Request,
+    auth: ReviewerUnsafeAuth,
+    session: DBSession,
+) -> IllustrationDecisionResponse:
+    try:
+        async with session.begin():
+            row = await set_item_decision(
+                session,
+                item_id=item_id,
+                expected_fingerprint=bytes.fromhex(payload.expected_selection_fingerprint),
+                decision=payload.decision,
+                comment=payload.comment,
+                reviewer_user_id=auth.user.id,
+                decision_source="owner" if auth.user.is_owner_admin else "catalogue_reviewer",
+            )
+            audit(
+                session,
+                action="catalogue_illustration.decision_recorded",
+                actor_user_id=auth.user.id,
+                target_user_id=None,
+                resource_type="catalogue_item_media_decision",
+                resource_id=row.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={"catalogue_item_id": str(item_id), "decision": row.decision},
+            )
+        return _decision_response(row)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+async def _cohort_response(session: DBSession, scope_kind: str, scope_key: str) -> CohortResponse:
+    readiness = await cohort_readiness(session, scope_kind, scope_key)
+    publication = await session.scalar(
+        select(CatalogueMediaCohortPublication.id).where(
+            CatalogueMediaCohortPublication.scope_kind == scope_kind,
+            CatalogueMediaCohortPublication.scope_key == scope_key,
+            CatalogueMediaCohortPublication.revoked_at.is_(None),
+            CatalogueMediaCohortPublication.policy_version == PUBLIC_MEDIA_POLICY_VERSION,
+            CatalogueMediaCohortPublication.item_count == len(readiness.item_ids),
+            CatalogueMediaCohortPublication.readiness_fingerprint == readiness.fingerprint,
+        )
+    )
+    return CohortResponse(
+        scope_kind=scope_kind,
+        scope_key=scope_key,
+        item_count=len(readiness.item_ids),
+        ready_count=readiness.ready_count,
+        missing_count=readiness.missing_count,
+        requires_review_count=readiness.requires_review_count,
+        replacement_required_count=readiness.replacement_required_count,
+        readiness_fingerprint=readiness.fingerprint.hex(),
+        ready=readiness.ready,
+        published=publication is not None,
+    )
+
+
+@router.get("/cohorts/{scope_kind}/{scope_key}", response_model=CohortResponse)
+async def get_cohort(
+    scope_kind: Literal["series", "presentation_group"],
+    scope_key: str,
+    _auth: ReviewerAuth,
+    session: DBSession,
+) -> CohortResponse:
+    try:
+        return await _cohort_response(session, scope_kind, scope_key)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+@router.post("/cohorts/{scope_kind}/{scope_key}/publish", response_model=CohortResponse)
+async def publish(
+    scope_kind: Literal["series", "presentation_group"],
+    scope_key: str,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> CohortResponse:
+    try:
+        async with session.begin():
+            publication = await publish_cohort(
+                session,
+                scope_kind=scope_kind,
+                scope_key=scope_key,
+                publisher_user_id=auth.user.id,
+            )
+            audit(
+                session,
+                action="catalogue_illustration.cohort_published",
+                actor_user_id=auth.user.id,
+                target_user_id=None,
+                resource_type="catalogue_media_cohort_publication",
+                resource_id=publication.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={"scope_kind": scope_kind, "scope_key": scope_key},
+            )
+        return await _cohort_response(session, scope_kind, scope_key)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc
+
+
+@router.post("/cohorts/{scope_kind}/{scope_key}/unpublish", response_model=CohortResponse)
+async def unpublish(
+    scope_kind: Literal["series", "presentation_group"],
+    scope_key: str,
+    payload: CohortUnpublishRequest,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+) -> CohortResponse:
+    try:
+        async with session.begin():
+            publication = await unpublish_cohort(
+                session,
+                scope_kind=scope_kind,
+                scope_key=scope_key,
+                revoker_user_id=auth.user.id,
+                reason=payload.reason,
+            )
+            audit(
+                session,
+                action="catalogue_illustration.cohort_unpublished",
+                actor_user_id=auth.user.id,
+                target_user_id=None,
+                resource_type="catalogue_media_cohort_publication",
+                resource_id=publication.id,
+                request_id=getattr(request.state, "request_id", None),
+                metadata={"scope_kind": scope_kind, "scope_key": scope_key},
+            )
+        return await _cohort_response(session, scope_kind, scope_key)
+    except CatalogueIllustrationReviewError as exc:
+        raise _error(exc) from exc

@@ -191,6 +191,36 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('a[routerlink="/messages"]')).toBeNull();
   });
 
+  it('hides Catalogue management from collectors and grants it to reviewer or Owner/Admin', () => {
+    user.set({
+      id: 'collector-a',
+      email: 'collector@example.test',
+      preferred_locale: 'en',
+      preferred_currency: 'EUR',
+      status: 'active',
+      default_collection_id: 'collection-a',
+      default_collection_name: 'My Collection',
+      is_catalogue_reviewer: false,
+      is_owner_admin: false,
+    });
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/media"]')).toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('a[routerlink="/catalogue/media-review"]'),
+    ).toBeNull();
+    expect(fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]')).toBeNull();
+
+    user.set({ ...user()!, is_owner_admin: true });
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('a[routerlink="/catalogue/media-review"]'),
+    ).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('a[routerlink="/catalogue/duplicates"]'),
+    ).not.toBeNull();
+  });
+
   it('exposes the current page in authenticated mobile navigation', async () => {
     user.set({
       id: 'owner-a',

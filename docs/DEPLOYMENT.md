@@ -418,7 +418,8 @@ RELEASE-CLOSURE-1 evidence in [`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GAT
 
 ## C2 messaging/exchange activation sequence
 
-The current schema is `20261017_0053`; `SMC_MESSAGING_EXCHANGE_ENABLED` and
+The current repository schema is `20261020_0054` (production remains on `20261017_0053` until the
+Catalogue review release is deployed); `SMC_MESSAGING_EXCHANGE_ENABLED` and
 `SMC_COMMUNITY_NETWORK_ENABLED` both default to `false` and must be explicitly present as `false`
 in the first deployment. `SMC_CLOSED_ALPHA_ENFORCED=true` independently restricts registration and
 protected social operations. Migrations 0047–0052 are the additive Community Post, interaction,

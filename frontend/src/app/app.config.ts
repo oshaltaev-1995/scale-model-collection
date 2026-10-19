@@ -3,6 +3,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 
 import { API_BASE_URL } from './core/api-base-url';
+import { appLocaleInterceptor } from './core/app-locale.interceptor';
 import { authSessionInterceptor } from './core/auth-session.interceptor';
 import {
   OZON_SUPPORT_PROJECT_CHANNEL,
@@ -15,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(
       withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
-      withInterceptors([authSessionInterceptor]),
+      withInterceptors([appLocaleInterceptor, authSessionInterceptor]),
     ),
     provideRouter(routes),
     { provide: API_BASE_URL, useValue: '/api/v1' },

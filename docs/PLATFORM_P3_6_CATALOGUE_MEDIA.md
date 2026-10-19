@@ -127,20 +127,23 @@ bounded counts/actions and contain no object keys or private fields.
 ## Collector and reviewer experience
 
 The Item page may display a cohort-verified Catalogue primary independently of its private photo
-gallery and offers an explicit **Submit Catalogue image** action only for a linked Catalogue record.
+gallery. The 2026-10-20 owner policy closes new shared Catalogue image submissions by ordinary
+collectors: the navigation, linked-item CTA and collector upload/finalize APIs are unavailable.
+Historic submissions and their evidence remain retained. Collectors may still submit text-only
+missing-item, missing-series and correction proposals, while private CollectionItem photo upload
+is unchanged.
 Outside a verified cohort, normal Catalogue surfaces display the branded placeholder.
-The form
-states that the image is shared, previews the selected local file, exposes conditional rights
-evidence, and leaves the rights confirmation unchecked. Collectors see their own processing/review
-history and may withdraw pending work.
+Authorized internal preparation may still use the rights-documented media lifecycle; old collector
+history remains readable and pending historic work may be withdrawn according to its original
+lifecycle.
 
-The capability-gated reviewer workspace remains outside the public projection gate and shows a
-bounded pending/approved/hidden queue, processed
-image, technical properties, submitter, internal evidence, public-attribution preview, duplicate
-state, and explicit decision reason. It supports approve, reject, hide/unpublish, restore, and
-primary selection. Backend authorization is authoritative. EN/RU terminology intentionally says
-that review records evidence rather than “verifies copyright”. Existing no-image states remain
-deliberate and accessible; no public Catalogue browser was added.
+The capability-gated reviewer workspace remains outside the public projection gate. Its primary
+view is now one tile per Catalogue release, including no-image releases, with an exact selected
+media/version suitability decision and separate complete-cohort public state. Legacy approve,
+hide, QA and attempt evidence remain available in the detailed history; replacement-required is
+non-destructive and never reuses old Reject. Backend authorization is authoritative, and only
+Owner/Admin may publish a complete ready cohort. See
+`CATALOGUE_ILLUSTRATION_REVIEW_WORKSPACE.md`.
 
 ## Migration and data boundary
 

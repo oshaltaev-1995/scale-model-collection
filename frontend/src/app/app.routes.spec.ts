@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 
 import {
   authenticatedGuard,
-  catalogueReviewerGuard,
+  catalogueManagerGuard,
   communityNetworkGuard,
   communityModeratorGuard,
   guestOnlyGuard,
@@ -278,10 +278,10 @@ describe('messagingExchangeGuard', () => {
   });
 });
 
-describe('catalogueReviewerGuard', () => {
+describe('catalogueManagerGuard', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('allows only an authenticated Catalogue reviewer', async () => {
+  it('allows an authenticated Catalogue reviewer', async () => {
     TestBed.configureTestingModule({
       providers: [
         {
@@ -306,7 +306,7 @@ describe('catalogueReviewerGuard', () => {
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
-          catalogueReviewerGuard({} as never, {} as never),
+          catalogueManagerGuard({} as never, {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(true);
@@ -339,11 +339,39 @@ describe('catalogueReviewerGuard', () => {
     expect(
       await firstValueFrom(
         TestBed.runInInjectionContext(() =>
-          catalogueReviewerGuard({} as never, {} as never),
+          catalogueManagerGuard({} as never, {} as never),
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
     expect(router.createUrlTree).toHaveBeenCalledWith(['/home']);
+  });
+
+  it('allows Owner/Admin through the shared Catalogue management capability', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: AuthService,
+          useValue: {
+            ensureInitialized: () =>
+              of({ id: 'owner-a', is_catalogue_reviewer: false, is_owner_admin: true }),
+          },
+        },
+        { provide: Router, useValue: { createUrlTree: vi.fn() } },
+      ],
+    });
+    expect(
+      await firstValueFrom(
+        TestBed.runInInjectionContext(() =>
+          catalogueManagerGuard({} as never, {} as never),
+        ) as Observable<boolean | UrlTree>,
+      ),
+    ).toBe(true);
+  });
+
+  it('redirects legacy image submission URLs to Catalogue contributions', () => {
+    const legacy = routes.find((route) => route.path === 'catalogue/media');
+    expect(legacy?.redirectTo).toBe('catalogue/contributions');
+    expect(legacy?.pathMatch).toBe('full');
   });
 });
 

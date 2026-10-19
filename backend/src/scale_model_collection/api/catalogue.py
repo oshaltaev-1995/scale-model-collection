@@ -13,6 +13,11 @@ from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    catalogue_item_sort_expression,
+    requested_locale,
+)
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
@@ -229,9 +234,10 @@ def _catalogue_order(
     series_id: UUID | None,
     historical_order: ColumnElement[int] | None,
     series: Any,
+    locale: str,
 ) -> tuple[Any, ...]:
     if sort_key == "title":
-        return (CatalogueItem.normalized_name, CatalogueItem.id)
+        return (catalogue_item_sort_expression(locale), CatalogueItem.id)
     if sort_key == "article":
         return (
             *_natural_text_order(
@@ -244,20 +250,20 @@ def _catalogue_order(
     if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
         return (
             *_natural_text_order(CatalogueItem.article_number),
-            CatalogueItem.normalized_name,
+            catalogue_item_sort_expression(locale),
             CatalogueItem.id,
         )
     issue_order = _natural_text_order(CatalogueItem.issue_number)
     article_order = _natural_text_order(CatalogueItem.article_number)
     if series_id is not None:
-        return (*issue_order, CatalogueItem.normalized_name, CatalogueItem.id)
+        return (*issue_order, catalogue_item_sort_expression(locale), CatalogueItem.id)
     return (
         CatalogueManufacturer.normalized_name,
         case((series.normalized_name.is_(None), 1), else_=0),
         series.normalized_name,
         *issue_order,
         *article_order,
-        CatalogueItem.normalized_name,
+        catalogue_item_sort_expression(locale),
         CatalogueItem.id,
     )
 
@@ -271,6 +277,7 @@ def _item_response(
     *,
     aliases: list[str] | None = None,
     primary_image: CataloguePrimaryImageResponse | None = None,
+    locale: str = "en",
 ) -> CatalogueItemResponse:
     return CatalogueItemResponse(
         id=item.id,
@@ -286,7 +293,7 @@ def _item_response(
         scale=(
             CatalogueScaleResponse.model_validate(scale, from_attributes=True) if scale else None
         ),
-        name=item.name,
+        name=catalogue_item_display_name(item, locale),
         article_number=item.article_number,
         issue_number=item.issue_number,
         prototype_model=item.prototype_model,
@@ -315,6 +322,7 @@ async def primary_image_projections(
     item_rows: list[tuple[CatalogueItem, CatalogueManufacturer]],
     *,
     derivative_kind: Literal["thumbnail", "gallery", "detail"],
+    locale: str = "en",
 ) -> dict[UUID, CataloguePrimaryImageResponse]:
     primary_rows = await approved_primary_rows(
         session,
@@ -349,7 +357,7 @@ async def primary_image_projections(
             view_type=media.media_type,
             content_kind=media.content_kind,
             prototype_granularity=media.prototype_granularity,
-            alt_text=f"{maker.name} {item.name}",
+            alt_text=f"{maker.name} {catalogue_item_display_name(item, locale)}",
             attribution_required=media.attribution_required,
             public_attribution=media.public_attribution,
         )
@@ -374,7 +382,7 @@ def _item_statement() -> tuple[Any, Any, Any, Any]:
 @router.get("/items", response_model=CatalogueItemPage)
 async def list_catalogue_items(
     request: Request,
-    _auth: CurrentAuth,
+    auth: CurrentAuth,
     session: DBSession,
     storage: Storage,
     q: Annotated[str | None, Query(max_length=200)] = None,
@@ -388,6 +396,7 @@ async def list_catalogue_items(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
+    locale = requested_locale(request, auth.user.preferred_locale)
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     historical_order: ColumnElement[int] | None = None
     if manufacturer_group:
@@ -437,6 +446,8 @@ async def list_catalogue_items(
             or_(
                 CatalogueItem.name.ilike(display_pattern, escape="\\"),
                 CatalogueItem.normalized_name.ilike(normalized_pattern, escape="\\"),
+                CatalogueItem.display_name_ru.ilike(display_pattern, escape="\\"),
+                CatalogueItem.normalized_display_name_ru.ilike(normalized_pattern, escape="\\"),
                 CatalogueItem.article_number.ilike(display_pattern, escape="\\"),
                 CatalogueItem.prototype_model.ilike(display_pattern, escape="\\"),
                 select(CatalogueAlias.id)
@@ -471,6 +482,7 @@ async def list_catalogue_items(
         series_id=series_id,
         historical_order=historical_order,
         series=_series,
+        locale=locale,
     )
     rows = (
         await session.execute(
@@ -487,9 +499,17 @@ async def list_catalogue_items(
         settings,
         [(row[0], row[1]) for row in rows],
         derivative_kind="gallery",
+        locale=locale,
     )
     return CatalogueItemPage(
-        items=[_item_response(*row, primary_image=primary_images.get(row[0].id)) for row in rows],
+        items=[
+            _item_response(
+                *row,
+                primary_image=primary_images.get(row[0].id),
+                locale=locale,
+            )
+            for row in rows
+        ],
         page=page,
         page_size=page_size,
         total=total,
@@ -500,10 +520,11 @@ async def list_catalogue_items(
 async def get_catalogue_item(
     catalogue_item_id: UUID,
     request: Request,
-    _auth: CurrentAuth,
+    auth: CurrentAuth,
     session: DBSession,
     storage: Storage,
 ) -> CatalogueItemResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
     statement, _brand, _series, _scale = _item_statement()
     row = (
         await session.execute(statement.where(CatalogueItem.id == catalogue_item_id))
@@ -526,8 +547,14 @@ async def get_catalogue_item(
         settings,
         [(row[0], row[1])],
         derivative_kind="detail",
+        locale=locale,
     )
-    return _item_response(*row, aliases=aliases, primary_image=primary_images.get(row[0].id))
+    return _item_response(
+        *row,
+        aliases=aliases,
+        primary_image=primary_images.get(row[0].id),
+        locale=locale,
+    )
 
 
 @router.get(

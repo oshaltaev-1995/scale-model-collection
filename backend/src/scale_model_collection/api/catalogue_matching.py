@@ -13,6 +13,10 @@ from scale_model_collection.api.catalogue import (
     primary_image_projections,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.catalogue_matching import (
     MatchReason,
     MatchStrength,
@@ -88,6 +92,7 @@ async def get_catalogue_suggestions(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMatchResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
     item = await _owned_item(session, owner_user_id=auth.user.id, item_id=item_id)
     if item.catalogue_item_id is not None:
         return CatalogueMatchResponse(state="linked")
@@ -100,6 +105,7 @@ async def get_catalogue_suggestions(
         cast(Settings, request.app.state.settings),
         [(match.catalogue_item, match.manufacturer) for match in matches],
         derivative_kind="thumbnail",
+        locale=locale,
     )
     return CatalogueMatchResponse(
         state="unlinked",
@@ -111,7 +117,7 @@ async def get_catalogue_suggestions(
                     brand=match.brand.name if match.brand else None,
                     series=match.series.name if match.series else None,
                     scale=match.scale.display_name if match.scale else None,
-                    name=match.catalogue_item.name,
+                    name=catalogue_item_display_name(match.catalogue_item, locale),
                     article_number=match.catalogue_item.article_number,
                     issue_number=match.catalogue_item.issue_number,
                     prototype_model=match.catalogue_item.prototype_model,

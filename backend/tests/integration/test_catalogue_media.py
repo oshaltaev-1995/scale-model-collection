@@ -120,6 +120,9 @@ async def _authenticate(
             )
         }
         reviewer_user = users["catalogue-media-reviewer@example.com"]
+        # Catalogue ingestion is now an internal reviewer workflow. The collector-named
+        # fixture remains only as a second reviewer identity for historical lifecycle tests.
+        users["catalogue-media-collector@example.com"].is_catalogue_reviewer = True
         reviewer_user.is_catalogue_reviewer = True
         return (
             collector_headers,
@@ -135,6 +138,19 @@ async def _catalogue_item(database: Database, name: str = "Shared model") -> UUI
         manufacturer = await mutation.resolve_or_create_manufacturer("Shared maker")
         item = await mutation.create_item(manufacturer_id=manufacturer.id, name=name)
         return item.id
+
+
+async def _catalogue_item_with_series(database: Database, name: str) -> tuple[UUID, UUID]:
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Review publisher")
+        series = await mutation.resolve_or_create_series(manufacturer.id, "Review series")
+        item = await mutation.create_item(
+            manufacturer_id=manufacturer.id,
+            series_id=series.id,
+            name=name,
+        )
+        return item.id, series.id
 
 
 async def _submit(
@@ -296,6 +312,199 @@ async def _approve_primary(
 
 
 @pytest.mark.integration
+async def test_item_centric_review_records_exact_selection_and_keeps_public_fail_closed(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, reviewer, database, settings, storage = catalogue_media_context
+    collector_headers, reviewer_headers, _collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Review workspace model")
+    media = await _submit(
+        collector,
+        database,
+        settings,
+        storage,
+        collector_headers,
+        item_id,
+        _jpeg("blue"),
+    )
+    await _approve_primary(reviewer, reviewer_headers, media)
+    page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers={**reviewer_headers, "x-oma-locale": "ru"},
+        params={"q": "Review workspace model", "page_size": 24},
+    )
+    assert page.status_code == 200, page.text
+    assert page.json()["total"] == 1
+    row = page.json()["items"][0]
+    assert row["review_state"] == "requires_review"
+    assert row["public_state"] == "withheld"
+    assert row["selection"]["thumbnail_url"]
+    decision = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": row["selection"]["selection_fingerprint"],
+            "decision": "suitable",
+        },
+    )
+    assert decision.status_code == 200, decision.text
+    refreshed = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"q": "Review workspace model"},
+    )
+    assert refreshed.json()["items"][0]["review_state"] == "suitable"
+    assert refreshed.json()["items"][0]["public_state"] == "withheld"
+
+
+@pytest.mark.integration
+async def test_ordinary_user_cannot_start_or_finalize_shared_catalogue_media_upload(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, _reviewer, database, _settings, _storage = catalogue_media_context
+    collector_headers, _reviewer_headers, collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "No user image submission")
+    async with database.sessions.begin() as session:
+        collector_user = await session.get(User, collector_id)
+        assert collector_user is not None
+        collector_user.is_catalogue_reviewer = False
+
+    intent = await collector.post(
+        f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
+        headers=collector_headers,
+        json={"filename": "photo.jpg", "media_type": "image/jpeg"},
+    )
+    assert intent.status_code == 403
+    assert intent.json()["detail"]["code"] == "CATALOGUE_MEDIA_USER_UPLOAD_DISABLED"
+    finalize = await collector.post(
+        f"/api/v1/catalogue/media/{uuid4()}/finalize",
+        headers=collector_headers,
+        json={"rights_basis": "own_work", "rights_confirmed": True},
+    )
+    assert finalize.status_code == 403
+    assert finalize.json()["detail"]["code"] == "CATALOGUE_MEDIA_USER_UPLOAD_DISABLED"
+
+
+@pytest.mark.integration
+async def test_catalogue_review_access_is_owner_or_reviewer_not_community_moderator(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, _reviewer, database, _settings, _storage = catalogue_media_context
+    collector_headers, _reviewer_headers, collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        user = await session.get(User, collector_id)
+        assert user is not None
+        user.is_catalogue_reviewer = False
+        user.is_community_moderator = True
+    denied = await collector.get(
+        "/api/v1/catalogue/review/illustrations/items", headers=collector_headers
+    )
+    assert denied.status_code == 403
+
+    async with database.sessions.begin() as session:
+        user = await session.get(User, collector_id)
+        assert user is not None
+        user.is_owner_admin = True
+    allowed = await collector.get(
+        "/api/v1/catalogue/review/illustrations/items", headers=collector_headers
+    )
+    assert allowed.status_code == 200
+
+
+@pytest.mark.integration
+async def test_complete_series_publication_is_owner_only_and_decision_change_fails_closed(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, reviewer, database, settings, storage = catalogue_media_context
+    collector_headers, reviewer_headers, collector_id, reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id, series_id = await _catalogue_item_with_series(database, "Publication gate model")
+    media = await _submit(
+        collector,
+        database,
+        settings,
+        storage,
+        collector_headers,
+        item_id,
+        _jpeg("green"),
+    )
+    await _approve_primary(reviewer, reviewer_headers, media)
+    page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"series_id": str(series_id)},
+    )
+    selected = page.json()["items"][0]
+    suitable = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "decision": "suitable",
+        },
+    )
+    assert suitable.status_code == 200
+    reviewer_publish = await reviewer.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=reviewer_headers,
+        json={},
+    )
+    assert reviewer_publish.status_code == 403
+
+    async with database.sessions.begin() as session:
+        owner = await session.get(User, reviewer_id)
+        assert owner is not None
+        owner.is_owner_admin = True
+    published = await reviewer.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/series/{series_id}/publish",
+        headers=reviewer_headers,
+        json={},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["published"] is True
+    gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert len(gallery.json()["items"]) == 1
+
+    async with database.sessions.begin() as session:
+        reviewer_user = await session.get(User, reviewer_id)
+        assert reviewer_user is not None
+        reviewer_user.is_owner_admin = False
+        collector_user = await session.get(User, collector_id)
+        assert collector_user is not None
+        collector_user.is_catalogue_reviewer = False
+    replacement = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "decision": "replacement_required",
+            "comment": "The selected execution is not the reviewed release.",
+        },
+    )
+    assert replacement.status_code == 200
+    hidden_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert hidden_gallery.json()["items"] == []
+    restored_decision = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "decision": "suitable",
+        },
+    )
+    assert restored_decision.status_code == 200
+    still_hidden = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert still_hidden.json()["items"] == []
+
+
+@pytest.mark.integration
 async def test_shared_catalogue_media_requires_rights_review_and_stays_private_domain(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
@@ -359,11 +568,7 @@ async def test_shared_catalogue_media_requires_rights_review_and_stays_private_d
         "items"
     ] == []
     normal_review = await collector.get("/api/v1/catalogue/review/media/queue")
-    assert normal_review.status_code == 403
-    async with database.sessions.begin() as session:
-        submitter = await session.get(User, collector_id)
-        assert submitter is not None
-        submitter.is_catalogue_reviewer = True
+    assert normal_review.status_code == 200
     self_review = await collector.post(
         f"/api/v1/catalogue/review/media/{media_id}/approve",
         headers=collector_headers,

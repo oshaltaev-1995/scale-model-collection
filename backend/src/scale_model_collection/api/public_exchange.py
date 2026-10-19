@@ -20,6 +20,10 @@ from scale_model_collection.api.catalogue import (
 )
 from scale_model_collection.api.closed_alpha_auth import OptionalParticipantAuth, ParticipantAuth
 from scale_model_collection.auth import DBSession, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.config import Settings
 from scale_model_collection.models import PublicProfile, User, UserBlock
@@ -140,6 +144,7 @@ async def project_public_exchange_offers(
     *,
     viewer_user_id: UUID | None = None,
 ) -> list[PublicExchangeOfferSummary]:
+    locale = requested_locale(request)
     catalogue_rows = {row.catalogue_item.id: (row.catalogue_item, row.manufacturer) for row in rows}
     images = await primary_image_projections(
         session,
@@ -147,6 +152,7 @@ async def project_public_exchange_offers(
         cast(Settings, request.app.state.settings),
         list(catalogue_rows.values()),
         derivative_kind="thumbnail",
+        locale=locale,
     )
     blocked_owner_ids: set[UUID] = set()
     if viewer_user_id is not None:
@@ -197,7 +203,7 @@ async def project_public_exchange_offers(
                 condition=row.item.condition,
                 catalogue=PublicExchangeCatalogue(
                     id=row.catalogue_item.id,
-                    name=row.catalogue_item.name,
+                    name=catalogue_item_display_name(row.catalogue_item, locale),
                     manufacturer=row.manufacturer.name,
                     brand=row.brand.name if row.brand else None,
                     series=row.series.name if row.series else None,

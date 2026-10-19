@@ -30,6 +30,8 @@ smc-illustration-poc-r1 = "scale_model_collection.catalogue_illustration_revisio
 smc-illustration-factory = "scale_model_collection.catalogue_illustration_factory_cli:main"
 smc-saratov-reconcile = "scale_model_collection.catalogue_saratov_reconciliation_cli:main"
 smc-catalogue-brands = "scale_model_collection.catalogue_brand_reconciliation:main"
+smc-catalogue-display-names = "scale_model_collection.catalogue_display_name_reconciliation:main"
+smc-catalogue-review-reconcile = "scale_model_collection.catalogue_review_reconciliation_cli:main"
 smc-community-recommendation = "scale_model_collection.community_recommendation_cli:main"
 
 [dependency-groups]

@@ -26,6 +26,8 @@
     <h2 id="proposal-title">
       @if (mode === 'correction') {
         <span i18n="@@suggestCorrectionTitle">Suggest a correction</span>
+      } @else if (mode === 'missing_series') {
+        <span i18n="@@suggestMissingSeriesTitle">Suggest a missing series</span>
       } @else {
         <span i18n="@@suggestMissingTitle">Suggest a missing entry</span>
       }
@@ -37,57 +39,74 @@
       </p>
     }
     <form (ngSubmit)="submit()">
+      @if (!target()) {
+        <label>
+          <span i18n="@@contributionProposalType">What would you like to suggest?</span>
+          <select name="proposalType" [(ngModel)]="mode">
+            <option value="missing_item" i18n="@@contributionTypeMissing">
+              Missing Catalogue entry
+            </option>
+            <option value="missing_series" i18n="@@contributionTypeMissingSeries">
+              Missing Catalogue series
+            </option>
+          </select>
+        </label>
+      }
       <div class="field-grid">
         <label>
           <span i18n="@@contributionFieldManufacturer">Manufacturer</span>
           <input name="manufacturerName" [(ngModel)]="manufacturerName" maxlength="200" />
         </label>
-        <label>
-          <span i18n="@@contributionFieldName">Model name</span>
-          <input name="name" [(ngModel)]="name" maxlength="240" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldBrand">Brand</span>
-          <input name="brandName" [(ngModel)]="brandName" maxlength="160" />
-        </label>
+        @if (mode !== 'missing_series') {
+          <label>
+            <span i18n="@@contributionFieldName">Model name</span>
+            <input name="name" [(ngModel)]="name" maxlength="240" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldBrand">Brand</span>
+            <input name="brandName" [(ngModel)]="brandName" maxlength="160" />
+          </label>
+        }
         <label>
           <span i18n="@@contributionFieldSeries">Series</span>
           <input name="seriesName" [(ngModel)]="seriesName" maxlength="200" />
         </label>
-        <label>
-          <span i18n="@@contributionFieldScale">Scale denominator</span>
-          <input
-            name="scaleDenominator"
-            [(ngModel)]="scaleDenominator"
-            type="number"
-            min="1"
-            max="100000"
-          />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldArticle">Article</span>
-          <input name="articleNumber" [(ngModel)]="articleNumber" maxlength="100" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldIssue">Issue / catalogue number</span>
-          <input name="issueNumber" [(ngModel)]="issueNumber" maxlength="64" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldPrototype">Prototype model</span>
-          <input name="prototypeModel" [(ngModel)]="prototypeModel" maxlength="200" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldColour">Colour</span>
-          <input name="colourName" [(ngModel)]="colourName" maxlength="100" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldReleaseDate">Release date</span>
-          <input name="releaseDate" [(ngModel)]="releaseDate" type="date" />
-        </label>
-        <label>
-          <span i18n="@@contributionFieldAlias">Alias</span>
-          <input name="alias" [(ngModel)]="alias" maxlength="240" />
-        </label>
+        @if (mode !== 'missing_series') {
+          <label>
+            <span i18n="@@contributionFieldScale">Scale denominator</span>
+            <input
+              name="scaleDenominator"
+              [(ngModel)]="scaleDenominator"
+              type="number"
+              min="1"
+              max="100000"
+            />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldArticle">Article</span>
+            <input name="articleNumber" [(ngModel)]="articleNumber" maxlength="100" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldIssue">Issue / catalogue number</span>
+            <input name="issueNumber" [(ngModel)]="issueNumber" maxlength="64" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldPrototype">Prototype model</span>
+            <input name="prototypeModel" [(ngModel)]="prototypeModel" maxlength="200" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldColour">Colour</span>
+            <input name="colourName" [(ngModel)]="colourName" maxlength="100" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldReleaseDate">Release date</span>
+            <input name="releaseDate" [(ngModel)]="releaseDate" type="date" />
+          </label>
+          <label>
+            <span i18n="@@contributionFieldAlias">Alias</span>
+            <input name="alias" [(ngModel)]="alias" maxlength="240" />
+          </label>
+        }
       </div>
       @if (mode === 'missing_item') {
         <label>
@@ -169,7 +188,7 @@
     }
   </section>
 
-  @if (auth.user()?.is_catalogue_reviewer) {
+  @if (canManageCatalogue(auth.user())) {
     <section class="panel review-queue" aria-labelledby="review-queue-title">
       <h2 id="review-queue-title" i18n="@@contributionReviewQueueTitle">Review queue</h2>
       @if (!reviewQueue().length) {

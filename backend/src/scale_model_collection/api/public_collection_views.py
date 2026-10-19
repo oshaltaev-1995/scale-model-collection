@@ -14,6 +14,10 @@ from scale_model_collection.api.catalogue import (
     primary_image_projections,
 )
 from scale_model_collection.auth import DBSession, auth_error
+from scale_model_collection.catalogue_display_names import (
+    catalogue_item_display_name,
+    requested_locale,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CatalogueBrand,
@@ -191,6 +195,7 @@ async def _catalogue_projections(
     *,
     derivative_kind: Literal["thumbnail", "gallery", "detail"] = "thumbnail",
 ) -> dict[UUID, PublicCatalogueIdentity]:
+    locale = requested_locale(request)
     catalogue_ids = list(
         dict.fromkeys(
             item.catalogue_item_id for item in items if item.catalogue_item_id is not None
@@ -224,10 +229,11 @@ async def _catalogue_projections(
         settings,
         [(row[0], row[1]) for row in rows],
         derivative_kind=derivative_kind,
+        locale=locale,
     )
     return {
         catalogue.id: PublicCatalogueIdentity(
-            name=catalogue.name,
+            name=catalogue_item_display_name(catalogue, locale),
             manufacturer=manufacturer.name,
             brand=brand.name if brand else None,
             series=series.name if series else None,

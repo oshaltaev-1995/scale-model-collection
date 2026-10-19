@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, Subscription } from 'rxjs';
 
 import { AuthService } from './core/auth.service';
+import { canManageCatalogue } from './core/catalogue-access';
 import { AppLocale, LocaleService } from './core/locale.service';
 import { MessagingService } from './core/messaging.service';
 import { ModerationService } from './core/moderation.service';
@@ -35,6 +36,7 @@ export class App implements OnInit, OnDestroy {
   protected readonly capabilities = inject(RuntimeCapabilityService);
   protected readonly theme = inject(ThemeService);
   protected readonly mobileMenuOpen = signal(false);
+  protected readonly canManageCatalogue = canManageCatalogue;
   private readonly router = inject(Router);
   private routeFocusSubscription?: Subscription;
   private lastRoutePath = '';

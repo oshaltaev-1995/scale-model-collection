@@ -29,6 +29,8 @@ COPY reference/catalogue/illustration-factory-v1.json /reference/catalogue/illus
 COPY reference/catalogue/illustration-mvp-canary-v1.json /reference/catalogue/illustration-mvp-canary-v1.json
 COPY reference/catalogue/illustration-production-evidence-v1.json /reference/catalogue/illustration-production-evidence-v1.json
 COPY reference/catalogue/catalogue-search-aliases-v1.json /reference/catalogue/catalogue-search-aliases-v1.json
+COPY reference/catalogue/saratov-complete-reviewed-cohort-v1.json /reference/catalogue/saratov-complete-reviewed-cohort-v1.json
+COPY reference/catalogue/saratov-owner-approved-reconciliation-v1.json /reference/catalogue/saratov-owner-approved-reconciliation-v1.json
 RUN if [ "$SMC_BACKEND_INCLUDE_DEV" = "true" ]; then \
         uv sync --locked; \
     else \

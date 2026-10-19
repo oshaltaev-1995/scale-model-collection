@@ -20,6 +20,7 @@ from scale_model_collection.models import (
     CatalogueContribution,
     CatalogueFactAssertion,
     CatalogueItem,
+    CatalogueSeries,
     CollectionItem,
     PublicProfile,
     SocialActivity,
@@ -132,6 +133,43 @@ def _missing_payload(*, name: str = "Москвич-2141") -> dict[str, object]:
         "evidence_url": "https://example.test/reference",
         "evidence_reference": "Original packaging in collector archive",
     }
+
+
+@pytest.mark.integration
+async def test_missing_series_approval_creates_only_the_reviewed_series(
+    contribution_context: tuple[AsyncClient, AsyncClient, AsyncClient, Database, Settings, UUID],
+) -> None:
+    contributor, reviewer, _other, database, _settings, _existing_id = contribution_context
+    (
+        contributor_headers,
+        reviewer_headers,
+        _other_headers,
+        _contributor_id,
+        _reviewer_id,
+        _,
+    ) = await _authenticated_users(contribution_context)
+    submitted = await contributor.post(
+        "/api/v1/catalogue-contributions",
+        headers=contributor_headers,
+        json={
+            "contribution_type": "missing_series",
+            "proposed": {"manufacturer_name": "Тантал", "series_name": "Пробная серия"},
+            "explanation": "Series is documented by a publisher catalogue.",
+        },
+    )
+    assert submitted.status_code == 201, submitted.text
+    assert submitted.json()["resulting_catalogue_series_id"] is None
+    approved = await reviewer.post(
+        f"/api/v1/catalogue-contribution-reviews/{submitted.json()['id']}/approve",
+        headers=reviewer_headers,
+        json={"review_note": "Source reviewed."},
+    )
+    assert approved.status_code == 200, approved.text
+    assert approved.json()["resulting_catalogue_item_id"] is None
+    series_id = UUID(approved.json()["resulting_catalogue_series_id"])
+    async with database.sessions() as session:
+        series = await session.get(CatalogueSeries, series_id)
+        assert series is not None and series.name == "Пробная серия"
 
 
 @pytest.mark.integration

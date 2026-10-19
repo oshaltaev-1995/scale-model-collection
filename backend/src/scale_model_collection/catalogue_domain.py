@@ -207,6 +207,13 @@ class CatalogueMutationService:
         release_date: date | None = None,
     ) -> CatalogueItem:
         display, normalized = normalize_catalogue_name(name)
+        # Keep the locale projection deterministic for newly ingested releases so a later
+        # source refresh cannot silently return the RU UI to a mixed-script title.
+        from scale_model_collection.catalogue_display_names import (
+            normalized_russian_catalogue_name,
+        )
+
+        display_ru, normalized_ru = normalized_russian_catalogue_name(display)
         row = CatalogueItem(
             manufacturer_id=manufacturer_id,
             brand_id=brand_id,
@@ -214,6 +221,8 @@ class CatalogueMutationService:
             scale_id=scale_id,
             name=display,
             normalized_name=normalized,
+            display_name_ru=display_ru,
+            normalized_display_name_ru=normalized_ru,
             article_number=clean_optional_catalogue_text(article_number, maximum_length=100),
             issue_number=clean_optional_catalogue_text(issue_number, maximum_length=64),
             prototype_model=clean_optional_catalogue_text(prototype_model, maximum_length=200),
@@ -495,8 +504,15 @@ class CatalogueMutationService:
         for field, value in changes.items():
             if field == "name":
                 display, normalized = normalize_catalogue_name(str(value))
+                from scale_model_collection.catalogue_display_names import (
+                    normalized_russian_catalogue_name,
+                )
+
+                display_ru, normalized_ru = normalized_russian_catalogue_name(display)
                 item.name = display
                 item.normalized_name = normalized
+                item.display_name_ru = display_ru
+                item.normalized_display_name_ru = normalized_ru
             elif field == "article_number":
                 item.article_number = clean_optional_catalogue_text(str(value), maximum_length=100)
             elif field == "issue_number":

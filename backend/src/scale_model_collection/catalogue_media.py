@@ -257,69 +257,14 @@ async def approved_primary_rows(
     and Exchange consumers without trusting a mutable primary flag.
     """
 
-    expected = {
-        item_id: PUBLIC_SARATOV_MEDIA_CHECKSUMS[item_id]
-        for item_id in dict.fromkeys(item_ids)
-        if item_id in PUBLIC_SARATOV_MEDIA_CHECKSUMS
-    }
-    if not expected:
-        return {}
-    selected_rows = (
-        await session.execute(
-            select(
-                CatalogueIllustrationItemPlan.catalogue_item_id,
-                CatalogueIllustrationAttempt.candidate_checksum,
-                CatalogueMedia,
-            )
-            .join(
-                CatalogueIllustrationJob,
-                CatalogueIllustrationJob.id == CatalogueIllustrationItemPlan.illustration_job_id,
-            )
-            .join(
-                CatalogueIllustrationAttempt,
-                (CatalogueIllustrationAttempt.illustration_job_id == CatalogueIllustrationJob.id)
-                & (
-                    CatalogueIllustrationAttempt.attempt_number
-                    == CatalogueIllustrationJob.selected_attempt_number
-                ),
-            )
-            .join(
-                CatalogueMedia,
-                CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id,
-            )
-            .where(
-                CatalogueIllustrationItemPlan.catalogue_item_id.in_(expected),
-                CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
-            )
-        )
-    ).all()
-    canonical_by_item = {
-        item_id: media.duplicate_of_id or media.id
-        for item_id, checksum, media in selected_rows
-        if checksum == expected[item_id] and media.content_sha256 == expected[item_id]
-    }
-    if not canonical_by_item:
-        return {}
-    public_rows = (
-        await session.execute(
-            select(CatalogueMedia, CatalogueMediaDerivative)
-            .join(
-                CatalogueMediaDerivative,
-                (CatalogueMediaDerivative.catalogue_media_id == CatalogueMedia.id)
-                & (CatalogueMediaDerivative.kind == derivative_kind),
-            )
-            .where(
-                CatalogueMedia.id.in_(canonical_by_item.values()),
-                CatalogueMedia.processing_status == PUBLISHED_STATUS,
-            )
-        )
-    ).all()
-    media_by_id = {media.id: (media, derivative) for media, derivative in public_rows}
-    return {
-        item_id: media_by_id[media_id]
-        for item_id, media_id in canonical_by_item.items()
-        if media_id in media_by_id and media_by_id[media_id][0].content_sha256 == expected[item_id]
-    }
+    # Import lazily to keep the media-processing worker independent of the review projection.
+    from scale_model_collection.catalogue_media_review import (
+        public_rows_from_cohort_publications,
+    )
+
+    return await public_rows_from_cohort_publications(
+        session, item_ids, derivative_kind=derivative_kind
+    )
 
 
 async def _delete_keys(storage: ObjectStorage, keys: list[str]) -> None:

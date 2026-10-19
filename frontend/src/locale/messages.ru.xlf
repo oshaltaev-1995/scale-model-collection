@@ -2533,6 +2533,75 @@
       <trans-unit id="catalogueSortDefault" datatype="html"><source>Catalogue order</source><target state="final">Порядок каталога</target></trans-unit>
       <trans-unit id="catalogueSortTitle" datatype="html"><source>Title, A–Z</source><target state="final">По названию, А–Я</target></trans-unit>
       <trans-unit id="catalogueSortArticle" datatype="html"><source>Article / issue number</source><target state="final">По артикулу / номеру выпуска</target></trans-unit>
+      <trans-unit id="contributionSeriesIdentityRequired" datatype="html"><source>Manufacturer and series name are required.</source><target state="final">Укажите производителя и название серии.</target></trans-unit>
+      <trans-unit id="contributionTypeMissingSeries" datatype="html"><source>Missing Catalogue series</source><target state="final">Отсутствующая серия каталога</target></trans-unit>
+      <trans-unit id="suggestMissingSeriesTitle" datatype="html"><source>Suggest a missing series</source><target state="final">Предложить отсутствующую серию</target></trans-unit>
+      <trans-unit id="contributionProposalType" datatype="html"><source>What would you like to suggest?</source><target state="final">Что вы хотите предложить?</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionStale" datatype="html"><source>The selected illustration changed. Reload this item before deciding.</source><target state="final">Выбранное изображение изменилось. Обновите запись перед решением.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortIncomplete" datatype="html"><source>The complete series is not ready for publication yet.</source><target state="final">Полная серия ещё не готова к публикации.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublishForbidden" datatype="html"><source>Only an Owner/Admin can change public Catalogue availability.</source><target state="final">Публичность каталога может менять только владелец или администратор.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReplacementCommentRequired" datatype="html"><source>Explain what must be replaced.</source><target state="final">Укажите, что необходимо заменить.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSuitableSaved" datatype="html"><source>Illustration marked suitable.</source><target state="final">Изображение отмечено как подходящее.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReplacementSaved" datatype="html"><source>Replacement requirement saved.</source><target state="final">Требование замены сохранено.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortPublished" datatype="html"><source>Cohort published.</source><target state="final">Группа опубликована.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortUnpublished" datatype="html"><source>Cohort returned to review.</source><target state="final">Группа возвращена на проверку.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationOwnerUnpublishReason" datatype="html"><source>Owner returned the cohort to review.</source><target state="final">Владелец вернул группу на проверку.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationRequiresReview" datatype="html"><source>Requires review</source><target state="final">Требует проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSuitable" datatype="html"><source>Suitable</source><target state="final">Подходит</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReplacementRequired" datatype="html"><source>Replacement required</source><target state="final">Требует замены</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMissingImage" datatype="html"><source>Missing image</source><target state="final">Нет изображения</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublished" datatype="html"><source>Published</source><target state="final">Опубликовано</target></trans-unit>
+      <trans-unit id="catalogueIllustrationNotPublic" datatype="html"><source>Not public</source><target state="final">Не опубликовано</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonCohortNotPublished" datatype="html"><source>Cohort has not been published.</source><target state="final">Полная группа ещё не опубликована.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonMissingSeries" datatype="html"><source>Series assignment is missing.</source><target state="final">Не указана серия.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonMissingMedia" datatype="html"><source>No eligible illustration is selected.</source><target state="final">Подходящее изображение не выбрано.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonReviewIncomplete" datatype="html"><source>Review is incomplete.</source><target state="final">Проверка не завершена.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonReplacementRequired" datatype="html"><source>A replacement is required.</source><target state="final">Требуется замена.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonMediaNotApproved" datatype="html"><source>The selected media is not currently approved.</source><target state="final">Выбранный файл сейчас не одобрен.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReasonCohortPublished" datatype="html"><source>Complete cohort publication is active.</source><target state="final">Публикация полной группы активна.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationNoPublicReason" datatype="html"><source>No publication reason supplied.</source><target state="final">Причина публикации не указана.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReviewTitle" datatype="html"><source>Illustration review</source><target state="final">Проверка изображений</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReviewIntro" datatype="html"><source>Review one Catalogue release at a time. Review suitability and public publication are separate decisions.</source><target state="final">Проверяйте каждый выпуск отдельно. Решение о качестве и публичная публикация — разные действия.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDetailLoading" datatype="html"><source>Loading illustration details…</source><target state="final">Загрузка данных изображения…</target></trans-unit>
+      <trans-unit id="catalogueIllustrationAdjacent" datatype="html"><source>Adjacent Catalogue releases</source><target state="final">Соседние выпуски каталога</target></trans-unit>
+      <trans-unit id="catalogueIllustrationBackToReview" datatype="html"><source>Back to review grid</source><target state="final">Вернуться к сетке проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReviewStatus" datatype="html"><source>Review status</source><target state="final">Статус проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublicStatus" datatype="html"><source>Public status</source><target state="final">Статус публикации</target></trans-unit>
+      <trans-unit id="catalogueIllustrationAlternatives" datatype="html"><source>Alternatives</source><target state="final">Варианты</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSelectionFingerprint" datatype="html"><source>Selection fingerprint</source><target state="final">Отпечаток выбора</target></trans-unit>
+      <trans-unit id="catalogueIllustrationNoSelectedMedia" datatype="html"><source>No selected illustration</source><target state="final">Изображение не выбрано</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionCommentPlaceholder" datatype="html"><source>Explain replacement requirements when needed</source><target state="final">При необходимости опишите требования к замене</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionComment" datatype="html"><source>Review comment</source><target state="final">Комментарий проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMarkSuitable" datatype="html"><source>Mark suitable</source><target state="final">Отметить подходящим</target></trans-unit>
+      <trans-unit id="catalogueIllustrationRequestReplacement" datatype="html"><source>Require replacement</source><target state="final">Потребовать замену</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMediaId" datatype="html"><source>Media ID</source><target state="final">ID медиа</target></trans-unit>
+      <trans-unit id="catalogueIllustrationChecksum" datatype="html"><source>Checksum</source><target state="final">Контрольная сумма</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublicationGate" datatype="html"><source>Publication gate</source><target state="final">Условия публикации</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortTitle" datatype="html"><source>Complete cohort</source><target state="final">Полная группа</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortSuitable" datatype="html"><source>releases marked suitable</source><target state="final">выпусков признаны подходящими</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortMissingCount" datatype="html"><source>missing images</source><target state="final">без изображений</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortReviewCount" datatype="html"><source>require review</source><target state="final">требуют проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationCohortReplacementCount" datatype="html"><source>require replacement</source><target state="final">требуют замены</target></trans-unit>
+      <trans-unit id="catalogueIllustrationUnpublishCohort" datatype="html"><source>Unpublish cohort</source><target state="final">Снять группу с публикации</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublishCohort" datatype="html"><source>Publish complete cohort</source><target state="final">Опубликовать полную группу</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMissingSeriesTitle" datatype="html"><source>Series assignment required</source><target state="final">Нужно указать серию</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMissingSeriesBody" datatype="html"><source>This release cannot join or publish a complete cohort until its series is known.</source><target state="final">Выпуск нельзя включить и опубликовать в полной группе, пока не определена его серия.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationAlternativeMedia" datatype="html"><source>Alternative media</source><target state="final">Другие медиа</target></trans-unit>
+      <trans-unit id="catalogueIllustrationRelatedReleases" datatype="html"><source>Related releases</source><target state="final">Связанные выпуски</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionHistory" datatype="html"><source>Decision history</source><target state="final">История решений</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSearchPlaceholder" datatype="html"><source>Model, article or issue number</source><target state="final">Модель, артикул или номер выпуска</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReadiness" datatype="html"><source>Illustration review readiness</source><target state="final">Готовность проверки изображений</target></trans-unit>
+      <trans-unit id="catalogueIllustrationMakerFilter" datatype="html"><source>Manufacturer / publisher</source><target state="final">Производитель / издатель</target></trans-unit>
+      <trans-unit id="allManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все производители</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSaratovGroup" datatype="html"><source>Saratov historical line</source><target state="final">Историческая саратовская линия</target></trans-unit>
+      <trans-unit id="allSeries" datatype="html"><source>All series</source><target state="final">Все серии</target></trans-unit>
+      <trans-unit id="catalogueIllustrationAllReviewStates" datatype="html"><source>All review states</source><target state="final">Все статусы проверки</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReadinessTotal" datatype="html"><source>Total</source><target state="final">Всего</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublishedCount" datatype="html"><source>published</source><target state="final">опубликовано</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReviewEmptyTitle" datatype="html"><source>No matching releases</source><target state="final">Подходящих выпусков нет</target></trans-unit>
+      <trans-unit id="catalogueIllustrationReviewEmptyBody" datatype="html"><source>Change the review filters or clear the search to continue.</source><target state="final">Измените фильтры проверки или очистите поиск.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPages" datatype="html"><source>Catalogue illustration pages</source><target state="final">Страницы изображений каталога</target></trans-unit>
+      <trans-unit id="page" datatype="html"><source>Page</source><target state="final">Страница</target></trans-unit>
     </body>
   </file>
 </xliff>

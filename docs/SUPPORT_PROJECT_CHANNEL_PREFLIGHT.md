@@ -1,104 +1,77 @@
-# Support OMA VERSTAS — payment-channel preflight
+# Support OMA VERSTAS — Ozon channel activation
 
-**Checked:** 2026-10-18
-**Status:** page prepared; public appeal and payment channel **NOT ACTIVATED**
+**Checked:** 2026-10-19
+**Release state:** channel configured in the current candidate; production activation pending
 
 ## Product boundary
 
-The prepared RU/EN page describes voluntary support for hosting, media storage, independent
-backups and development. It promises no paid function, priority, moderation influence,
-transaction protection or other consideration. The application does not process a payment, store
-payer payment data or infer success from an external-link click.
+`/support-project` is a public RU/EN page about voluntary support for hosting, media storage,
+independent backups and development. Support does not unlock a paid function, priority,
+moderation influence, transaction protection or any other consideration.
 
-The payment section is fail-closed. `SUPPORT_PROJECT_CHANNEL` defaults to `null`; without a
-reviewed real URL and QR asset, `/support-project` redirects to `/contacts` and no footer link is
-rendered. Test-only fixtures demonstrate the complete desktop/mobile component without inventing
-production details.
+`SUPPORT_PROJECT_CHANNEL` is the single fail-closed switch. `null` keeps the information page and
+footer link online but renders an explicit unavailable state with no bank URL or QR. A complete
+reviewed value renders the external payment block. OMA VERSTAS does not process transfers, receive
+card credentials, store payer payment data or infer success from a click.
 
-## Intended Ozon channel: findings
+## Reviewed Ozon input
 
-The proposed recipient would be the individual operator and the apparent product would be a
-personal Ozon Card/account transfer. The actual QR, link, account tier, named holder, terms shown
-to the sender and recipient display have not been supplied, so those facts cannot be asserted from
-the repository.
+On 2026-10-19 the owner supplied one Ozon Bank URL and its QR image. A local Apple Vision barcode
+decode produced the exact supplied HTTPS URL byte-for-byte. The source image is square (482×482)
+and its release SHA-256 is
+`b98445045a41c1ac6e06fe6ef893d1dbd223a1c5cd5c707b15367e68c159a204`.
 
-Ozon's official current card page describes free card maintenance and SBP transfers, with tiered
-limits (Basic: RUB 60,000 per transfer / RUB 200,000 monthly; Extended: RUB 200,000 per transfer /
-RUB 600,000 monthly; Maximum: RUB 1,000,000 daily and no stated monthly limit). These consumer
-transfer features do not by themselves authorize a public donation appeal or establish its tax,
-sanctions or money-collection treatment. Current product rules and tariff documents must still be
-checked against the exact account and QR:
+Opening the URL read-only showed the Ozon Bank transfer surface, recipient disclosure `Олег Ш.`,
+the phrase `Получит вашу благодарность`, a non-commercial-transfer warning and an allowed amount
+of RUB 10–15,000 per transfer. No amount was entered and no transfer was initiated.
 
-- [Ozon Card product and transfer summary](https://finance.ozon.ru/promo/cards)
-- [Ozon Bank current product documents](https://finance.ozon.ru/products)
+Official Ozon Bank materials reviewed for the channel are:
 
-Council Implementing Regulation (EU) 2026/1843 added LLC Ozon Bank to Annex I of Regulation (EU)
-No 269/2014 on 23 July 2026. Article 2 of Regulation 269/2014 freezes listed entities' funds and
-economic resources and prohibits making funds or economic resources available to or for their
-benefit, directly or indirectly, subject to the regulation's derogations and authorisations.
-At the date of this preflight the operator resides and operates in Finland, but has stated an
-intention to leave. That intended move is a future fact, not the current operating state. Technical
-availability of the Russian QR is therefore not enough to conclude that publishing or using it is
-lawful today:
+- [QR code for online tips](https://finance.ozon.ru/promo/payments/qr-tips), which explicitly
+  describes tips, collections and donations, QR creation in the bank application, immediate
+  crediting and the advertised fee model;
+- [Ozon Card product summary](https://finance.ozon.ru/promo/cards), which describes account tiers
+  and transfer limits;
+- [current product documents](https://finance.ozon.ru/products), which lists the document
+  `Условия использования сервиса «QR для переводов»`.
 
-- [Council Implementing Regulation (EU) 2026/1843](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601843)
-- [Council Regulation (EU) No 269/2014, Article 2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0269)
+The official promo material directly supports donation use. Automated access to the linked terms
+document was blocked by Ozon's anti-bot page, so the promo page is not represented as the complete
+account contract. The exact remaining provider clarification is: **which current version of the
+QR-transfer terms governs this generated link, and what fee applies to receipts from other banks
+for the operator's exact account/subscription tier?** This question is informational rather than a
+technical activation blocker. An optional request, not sent automatically, is:
 
-**Ozon verdict:** do not activate yet. A completed move may change the territorial analysis, but
-does not by itself establish a safe sanctions basis, provider-authorized donation use, exact
-fees/limits for this QR, or the information disclosed to senders. Re-run the jurisdiction check
-against the operator's actual residence and operating location immediately before activation. No
-real transfer was attempted.
+> Подтвердите, пожалуйста: относится ли ссылка QR для пополнений с экраном «Получит вашу
+> благодарность» к действующим условиям сервиса «QR для переводов», можно ли публиковать её для
+> повторяющихся добровольных пожертвований личному некоммерческому проекту и какая комиссия за
+> входящий перевод из другого банка действует для моего текущего тарифа?
 
-## Finnish money-collection boundary
+The owner reports qualified Russian-law advice that this voluntary, no-consideration channel may
+be opened and that the temporary Finland location is not a blocker in the owner's circumstances.
+That report is the operator's activation decision, not an independent legal opinion or a general
+statement about commercial payments. There is no date-based automation.
 
-Finnish Police describes asking the public for money without consideration as a money collection.
-An online appeal usually requires a permit or a small-scale collection notification. A small-scale
-collection is bounded to EUR 10,000, three months and two campaigns per year; its notification
-number must accompany the appeal. The exhaustive organizer list permits an unregistered group
-only when it has at least three permanent residents of Finland, and the collection account must
-meet the published Finnish/EEA deposit-bank requirements. An individual alone is not an eligible
-small-scale organizer under that list:
+## Activation and smoke
 
-- [Money collections](https://poliisi.fi/en/money-collections)
-- [Small-scale money collections](https://poliisi.fi/en/small-scale-money-collections)
-- [Organizer and purpose requirements](https://poliisi.fi/en/requirements-for-organization-of-small-scale-money-collections)
-- [Money Collection Act 863/2019](https://www.finlex.fi/en/legislation/translations/2019/eng/863)
+Activation is a small immutable frontend release, not a database or payment-backend change:
 
-This is a factual preflight, not a legal conclusion about every possible foreign-audience appeal.
-The requested ongoing public support page cannot safely be activated from the current Finnish
-operating state by the current single individual on the evidence available. If the operator's
-residence and operating location actually change, the Finnish collection-law question must be
-re-scoped rather than treated as a permanent blocker; the provider, sanctions, Russian-law and tax
-questions still require an answer for the final facts.
+1. Decode the final QR and compare the string exactly with the configured HTTPS bank URL.
+2. Open the URL without entering an amount; confirm the expected Ozon host, recipient disclosure,
+   voluntary/non-commercial wording and current amount/fee presentation.
+3. Verify the QR binary and SHA above at `frontend/public/support/ozon-bank-support-qr.jpg`.
+4. Provide `SUPPORT_PROJECT_CHANNEL` in `frontend/src/app/app.config.ts` with the reviewed channel.
+5. Run unit, i18n, lint/build and the bounded `/support-project` Playwright checks, then the normal
+   Selectel release gate and immutable edge deployment.
+6. Smoke `/ru/support-project` and `/en/support-project` as a guest on phone and desktop. Verify the
+   URL opens in a new window with `noopener noreferrer nofollow`, the QR decodes to the same URL,
+   and OMA VERSTAS sends no payment data to its own API.
 
-## Exact decisions required before activation
+## Disable / rollback
 
-1. **Helsinki Police / competent local police:** Does a Finland-resident individual publishing an
-   RU/EN online no-consideration appeal primarily to a Russian audience fall within the Finnish
-   Money Collection Act in these exact circumstances? If yes, which eligible organizer and
-   permit/notification route must be used, and may the proposed payment account qualify as the
-   collection account?
-2. **Finnish sanctions competent authority and sanctions counsel:** May a person resident in
-   Finland keep, publish and receive through an Ozon Bank QR after the bank's 23 July 2026 Annex I
-   listing, or is an authorisation/other restriction applicable?
-3. **Ozon Bank in writing:** Does the exact personal-account/QR contract allow recurring public
-   voluntary support for a personal non-commercial project; what recipient identity is disclosed;
-   and what incoming/outgoing fees and limits apply?
-4. **Finnish Tax Administration / qualified tax adviser:** How are receipts classified and
-   reported given the operator's actual residence, organizer form and absence of consideration?
+Replace the `SUPPORT_PROJECT_CHANNEL` provider value with `null`, remove the QR from public assets
+in that same release, rebuild and deploy the edge image. The information route and footer link stay
+online, while the URL/QR disappear and the unavailable state returns. A normal previous-edge
+rollback is also valid if that image contains no public payment asset.
 
-No enquiry was sent automatically. A likely lawful alternative is an eligible Finnish non-profit
-organizer or qualifying three-person small-scale group using an approved Finnish/EEA collection
-account and the required public collection number, but the organizer, purpose and process must be
-chosen and accepted first. A disguised purchase or artificial paid benefit must not be used to
-evade money-collection rules.
-
-## Materials still missing
-
-- a legally approved organizer/channel decision and, where applicable, permit or notification
-  number;
-- the real reviewed HTTPS payment URL;
-- the real QR asset and its provenance;
-- exact provider/product terms, account tier, fees/limits and recipient disclosure;
-- final EN/RU collection disclosure text required by the approved route.
+Activation/deactivation changes neither PostgreSQL nor user data, Community or Messaging/Exchange.

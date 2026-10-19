@@ -12,12 +12,10 @@ import {
   messagingExchangeGuard,
   ownerAdminGuard,
   routes,
-  supportProjectGuard,
 } from './app.routes';
 import { AuthService, AuthUser } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
-import { SUPPORT_PROJECT_CHANNEL } from './core/support-project-channel';
 
 describe('guestOnlyGuard', () => {
   const user: AuthUser = {
@@ -227,47 +225,11 @@ describe('public legal routes', () => {
   });
 });
 
-describe('supportProjectGuard', () => {
-  afterEach(() => TestBed.resetTestingModule());
-
-  it('keeps the support appeal unreachable until a reviewed channel is configured', () => {
-    const tree = {} as UrlTree;
-    const router = { createUrlTree: vi.fn(() => tree) };
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: SUPPORT_PROJECT_CHANNEL, useValue: null },
-        { provide: Router, useValue: router },
-      ],
-    });
-
-    expect(routes.find((route) => route.path === 'support-project')?.canActivate).toContain(
-      supportProjectGuard,
-    );
-    expect(TestBed.runInInjectionContext(() => supportProjectGuard({} as never, {} as never))).toBe(
-      tree,
-    );
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/contacts']);
-  });
-
-  it('permits the page only with an explicitly configured channel', () => {
-    TestBed.configureTestingModule({
-      providers: [
-        {
-          provide: SUPPORT_PROJECT_CHANNEL,
-          useValue: {
-            paymentUrl: 'https://payments.example.test/oma-verstas',
-            providerLabel: 'Test provider',
-            qrImageUrl: '/test-support-qr.png',
-            recipientDisclosure: 'Test disclosure',
-          },
-        },
-        { provide: Router, useValue: { createUrlTree: vi.fn() } },
-      ],
-    });
-
-    expect(TestBed.runInInjectionContext(() => supportProjectGuard({} as never, {} as never))).toBe(
-      true,
-    );
+describe('public project-support route', () => {
+  it('keeps project information public while payment availability stays component-configured', () => {
+    const route = routes.find((candidate) => candidate.path === 'support-project');
+    expect(route?.canActivate).toBeUndefined();
+    expect(route?.loadComponent).toBeDefined();
   });
 });
 

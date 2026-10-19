@@ -2,8 +2,9 @@
 
 **Package date:** 2026-10-17
 **Status:** legal minimum deployed for controlled Closed Alpha; Community and Messaging/Exchange
-are active only for invited participants. Broader external use and project-support payments remain
-legally unresolved.
+are active only for invited participants. Broader external-use jurisdiction and qualified-review
+questions remain unresolved. The separately owner-approved voluntary project-support channel is
+governed by `SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md` and does not change that status.
 **Authoritative language:** Russian
 
 ## Product boundary
@@ -20,15 +21,15 @@ route remains the separate product control surface.
 
 ## Actual processing and provider inventory
 
-| Function | Current production component | Boundary represented publicly |
-| --- | --- | --- |
-| Application and PostgreSQL | Selectel VPS | Primary application/account processing |
-| Production media | Yandex Object Storage | Private object storage with controlled delivery |
-| Independent backup | Cloud.ru | Encrypted recovery copies under the configured lifecycle |
-| Erasure journal | Cloud.ru | Immutable mandate/evidence used for restore reconciliation |
-| Transactional email | Mailganer | Outbound verification, recovery and product notifications |
-| DNS | Cloudflare | Authoritative DNS only; application proxying is not claimed |
-| Source/release artifacts | GitHub and GHCR | Code and immutable images, not the ordinary user-record store |
+| Function                   | Current production component | Boundary represented publicly                                 |
+| -------------------------- | ---------------------------- | ------------------------------------------------------------- |
+| Application and PostgreSQL | Selectel VPS                 | Primary application/account processing                        |
+| Production media           | Yandex Object Storage        | Private object storage with controlled delivery               |
+| Independent backup         | Cloud.ru                     | Encrypted recovery copies under the configured lifecycle      |
+| Erasure journal            | Cloud.ru                     | Immutable mandate/evidence used for restore reconciliation    |
+| Transactional email        | Mailganer                    | Outbound verification, recovery and product notifications     |
+| DNS                        | Cloudflare                   | Authoritative DNS only; application proxying is not claimed   |
+| Source/release artifacts   | GitHub and GHCR              | Code and immutable images, not the ordinary user-record store |
 
 No non-essential advertising or analytics tracker is declared by the current browser
 implementation. Cookies and local storage are limited to essential session/CSRF, locale and theme
@@ -103,11 +104,14 @@ invented.
 5. Controlled social activation is operational for the owner-controlled account matrix. P7.19,
    P7.20 and RELEASE-LEGAL remain open because this functional evidence is not qualified legal
    approval and the Finland/Russia jurisdiction review remains unresolved.
-6. A RU/EN project-support page is prepared but deliberately not routable or linked while its
-   payment channel is unapproved. Ozon Bank's 2026-07-23 EU listing and Finnish money-collection
-   requirements are documented in
-   [`SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md`](SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md); no QR, payment
-   URL or public appeal is active.
+6. A public RU/EN project-support information page and an owner-approved Ozon voluntary-support
+   channel are prepared in the current release candidate. The supplied QR decodes exactly to the
+   supplied URL; Ozon's official material explicitly describes this product for tips, collections
+   and donations. The owner reports qualified Russian-law advice to activate the no-consideration
+   channel. Exact evidence and the fail-closed activation/rollback procedure are documented in
+   [`SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md`](SUPPORT_PROJECT_CHANNEL_PREFLIGHT.md). This does not
+   turn OMA VERSTAS into a marketplace or payment processor and is not a general approval for
+   commercial receipts.
 
 ## Activation and rollback contract
 

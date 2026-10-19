@@ -1789,6 +1789,20 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-19 owner-controlled replay closure:** the current production release
+`8438335785ad644f62bb283346b40ca1ae581656` completed the remaining two-session replay. User 2
+blocked and unblocked User 1 without a manual reload between the two actions; the composer changed
+state immediately, two bounded messages passed in opposite directions and survived reload, and no
+block edge remained. A17 was withdrawn from Exchange, stayed withdrawn after reload and disappeared
+from User 1's Exchange actions, then was relisted, persisted after reload and again exposed the
+Exchange composer. User 2's collection and A17 remain public. Read-only database verification
+recorded six messages / sequence six, one live A17 offer and zero block rows between the two users.
+The root-only evidence is
+`release-8438335785ad644f62bb283346b40ca1ae581656/20261018T215310Z/closed-alpha-production-replay-20261019.json`.
+The original first-attempt unblock 403 is consistent with the observed CSRF bootstrap path, but the
+retained evidence does not prove its exact request-level cause; it did not reproduce on the current
+release. This closes the functional replay remainder without declaring RELEASE-LEGAL complete.
+
 **2026-10-18 owner-controlled A–G acceptance checkpoint:** the permanent Owner/Admin, one
 Moderator + Catalogue Reviewer, two ordinary users and a guest completed the bounded production
 matrix across invite registration, public-profile/collection publication, Community,
@@ -1801,21 +1815,21 @@ current package adds one exact `AUTH_CSRF_INVALID` refresh/replay for unsafe sam
 requests, a viewer-specific symmetric Exchange availability projection, and immediate block /
 unblock composer regression coverage. Generic 403 errors are never retried and the server remains
 authoritative. Targeted local coverage passed; final Selectel gate and bounded production replay
-remain the release evidence for this package.
+passed and are retained with release `8438335785ad644f62bb283346b40ca1ae581656`.
 
-| Original P7.19 readiness item | Status | Evidence and scope | Concrete remainder |
-| --- | --- | --- | --- |
-| Known critical bugs = 0 | PARTIAL | 2026-10-18 A–G run found no data-loss/security-critical defect; the two narrow interaction defects are fixed in the current candidate | Selectel gate plus production replay |
-| Backups verified / restore tested | PASS | P7.13/P7.18 and current deployment records; this package adds no migration or destructive data path | Reuse remains applicable |
-| Monitoring active | PASS | Better Stack host heartbeat plus UptimeRobot live/ready checks; unrelated to this UI/API projection change | None |
-| Email works | PASS | Mailganer transactional delivery plus Selectel inbound `support@` / `privacy@` mailbox evidence | None |
-| Privacy controls tested | PASS (controlled scope) | 2026-10-18 publication and cross-account isolation matrix | Qualified broader legal review remains separate |
-| Moderation available | PASS (controlled scope) | Owner-controlled report review/closure without sanction | Observe real alpha load |
-| Admin recovery available | PASS | P7.15 host recovery and `/admin` capability management | None |
-| Capacity acceptable | PASS (current alpha) | Selectel host monitoring and bounded four-account trial | Re-evaluate with growth |
-| Deployment repeatable | PASS | Selectel 32-step gate and P7.18 digest-pinned deployment/rollback | Run current candidate gate |
-| Security review complete | PASS for current application boundary | P7.16 plus role-negative tests and zero Critical/High image gates | MFA remains required before broader beta |
-| Terms/privacy/legal minimum reviewed | PARTIAL | RU/EN documents and versioned acceptance are live; RKN status is `submitted_registry_pending` | Finland/Russia jurisdiction, operator address and qualified legal review |
+| Original P7.19 readiness item        | Status                                | Evidence and scope                                                                                                                                  | Concrete remainder                                                       |
+| ------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Known critical bugs = 0              | PASS (controlled scope)               | 2026-10-18 A–G run plus the retained 2026-10-19 production replay; no data-loss/security-critical defect and no remaining functional replay failure | Observe real alpha load                                                  |
+| Backups verified / restore tested    | PASS                                  | P7.13/P7.18 and current deployment records; this package adds no migration or destructive data path                                                 | Reuse remains applicable                                                 |
+| Monitoring active                    | PASS                                  | Better Stack host heartbeat plus UptimeRobot live/ready checks; unrelated to this UI/API projection change                                          | None                                                                     |
+| Email works                          | PASS                                  | Mailganer transactional delivery plus Selectel inbound `support@` / `privacy@` mailbox evidence                                                     | None                                                                     |
+| Privacy controls tested              | PASS (controlled scope)               | 2026-10-18 publication and cross-account isolation matrix                                                                                           | Qualified broader legal review remains separate                          |
+| Moderation available                 | PASS (controlled scope)               | Owner-controlled report review/closure without sanction                                                                                             | Observe real alpha load                                                  |
+| Admin recovery available             | PASS                                  | P7.15 host recovery and `/admin` capability management                                                                                              | None                                                                     |
+| Capacity acceptable                  | PASS (current alpha)                  | Selectel host monitoring and bounded four-account trial                                                                                             | Re-evaluate with growth                                                  |
+| Deployment repeatable                | PASS                                  | Selectel gate, P7.18 digest-pinned deployment/rollback and release `8438335785ad644f62bb283346b40ca1ae581656` evidence                              | None for the replay package                                              |
+| Security review complete             | PASS for current application boundary | P7.16 plus role-negative tests and zero Critical/High image gates                                                                                   | MFA remains required before broader beta                                 |
+| Terms/privacy/legal minimum reviewed | PARTIAL                               | RU/EN documents and versioned acceptance are live; RKN status is `submitted_registry_pending`                                                       | Finland/Russia jurisdiction, operator address and qualified legal review |
 
 P7.19 therefore remains **PARTIAL**, even when the functional replay passes: controlled technical
 readiness is not a declaration of RELEASE-LEGAL completion.
@@ -1829,8 +1843,9 @@ normalizes private-photo management into contained 4:3 previews with controls in
 replaces schematic onboarding panels with a small source-controlled set of already reviewed,
 public-eligible Catalogue illustrations. It does not change Catalogue eligibility, private media,
 roles, consent, registration or database schema. Final production evidence and the inter-account
-unblock/message/exchange replay remain release checks; this checkpoint does not by itself close
-P7.19, P7.20 or RELEASE-LEGAL.
+unblock/message/exchange replay are now retained with release
+`8438335785ad644f62bb283346b40ca1ae581656`; this checkpoint does not by itself close P7.19, P7.20
+or RELEASE-LEGAL.
 
 **2026-10-18 application-administration checkpoint:** the minimal Owner/Admin `/admin` surface
 extends the existing ALPHA-1 + ROLE-1 and P7.15 contracts without introducing general RBAC. It
@@ -1892,12 +1907,13 @@ Before opening access:
 
 ## P7.20 — Phase 7 exit criteria
 
-**2026-10-18 reconciliation:** criteria 1–12 are **PASS** on the retained production, provider,
+**2026-10-19 reconciliation:** criteria 1–12 are **PASS** on the retained production, provider,
 backup/restore, monitoring, rollback, smoke and security evidence described in P7.1–P7.18. The
-current frontend/API projection package does not invalidate those independent controls. Criterion
-13 is **PARTIAL**: a four-account enforced Closed Alpha is operating and its bounded A–G functional
-matrix passed, but P7.19 and RELEASE-LEGAL still contain the concrete qualified jurisdiction/legal
-review items above. Phase 7 therefore remains **PARTIAL**, not fully complete.
+frontend/API recovery release and its 2026-10-19 two-session replay do not invalidate those
+independent controls. Criterion 13 is **PARTIAL**: a four-account enforced Closed Alpha is operating
+and its bounded A–G matrix plus unblock/message/Exchange replay passed, but P7.19 and RELEASE-LEGAL
+still contain the concrete qualified jurisdiction/legal-review items above. Phase 7 therefore
+remains **PARTIAL**, not fully complete.
 
 Phase 7 is complete when:
 

@@ -4,6 +4,10 @@ import { provideRouter } from '@angular/router';
 
 import { API_BASE_URL } from './core/api-base-url';
 import { authSessionInterceptor } from './core/auth-session.interceptor';
+import {
+  OZON_SUPPORT_PROJECT_CHANNEL,
+  SUPPORT_PROJECT_CHANNEL,
+} from './core/support-project-channel';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -15,5 +19,6 @@ export const appConfig: ApplicationConfig = {
     ),
     provideRouter(routes),
     { provide: API_BASE_URL, useValue: '/api/v1' },
+    { provide: SUPPORT_PROJECT_CHANNEL, useValue: OZON_SUPPORT_PROJECT_CHANNEL },
   ],
 };

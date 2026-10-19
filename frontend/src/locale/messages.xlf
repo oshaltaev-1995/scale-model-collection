@@ -1746,6 +1746,9 @@
       <trans-unit id="opensInNewWindow" datatype="html"><source>opens in a new window</source></trans-unit>
       <trans-unit id="supportProjectQrAlt" datatype="html"><source>QR code for the external OMA VERSTAS support transfer</source></trans-unit>
       <trans-unit id="supportProjectQrCaption" datatype="html"><source>The transfer is completed in the external bank interface.</source></trans-unit>
+      <trans-unit id="supportProjectUnavailableEyebrow" datatype="html"><source>Payment channel</source></trans-unit>
+      <trans-unit id="supportProjectUnavailableTitle" datatype="html"><source>Transfers are not available yet</source></trans-unit>
+      <trans-unit id="supportProjectUnavailableBody" datatype="html"><source>The project support page is ready, but the transfer channel is currently switched off. No payment link or QR code is published. Please check this page again after an official activation notice.</source></trans-unit>
       <trans-unit id="supportProjectPrivacyTitle" datatype="html"><source>Payment privacy</source></trans-unit>
       <trans-unit id="supportProjectPrivacyBody" datatype="html"><source>OMA VERSTAS does not receive card credentials and does not store payer payment data. The external payment provider handles the transfer under its own terms and privacy rules.</source></trans-unit>
       <trans-unit id="supportProjectLinksLabel" datatype="html"><source>Support information</source></trans-unit>

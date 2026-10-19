@@ -92,6 +92,9 @@ describe('App', () => {
     expect(fixture.nativeElement.querySelector('.skip-link')?.textContent).toContain(
       'Skip to main content',
     );
+    expect(
+      fixture.nativeElement.querySelector('footer a[routerlink="/support-project"]')?.textContent,
+    ).toContain('Support OMA VERSTAS');
   });
 
   it('moves skip-link and meaningful route navigation focus to the main target', async () => {

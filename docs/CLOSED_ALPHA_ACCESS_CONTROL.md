@@ -29,12 +29,12 @@ reissue those bounded entries after such a rotation.
 
 ## Application capabilities
 
-| Persona | Persisted capability |
-| --- | --- |
+| Persona     | Persisted capability                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------- |
 | Owner/Admin | `is_owner_admin=true`; implies participant, Catalogue review and Community moderation authorization |
-| Moderator | explicit participant + `is_catalogue_reviewer=true` + `is_community_moderator=true` |
-| User | explicit `closed_alpha_participant=true` |
-| Guest | no persisted role |
+| Moderator   | explicit participant + `is_catalogue_reviewer=true` + `is_community_moderator=true`                 |
+| User        | explicit `closed_alpha_participant=true`                                                            |
+| Guest       | no persisted role                                                                                   |
 
 Initial Owner/Admin assignment is host-only, requires an active email-verified exact account and
 sets all four capabilities atomically; revocation removes the same four-capability bundle. An Owner/Admin may delegate only participant, Catalogue
@@ -85,8 +85,10 @@ personal collection, wishlist, privacy, erasure and account-recovery behavior is
   normal invitation registration and email verification; an anonymous guest supplies the fifth
   authorization persona;
 - the owner-controlled cross-account matrix exercised publication, Community, direct messaging,
-  Exchange, block/report and moderation behavior in production; the 2026-10-18 follow-up package
-  closes the remaining unblock/Exchange presentation replay;
+  Exchange, block/report and moderation behavior in production; the 2026-10-19 two-session replay
+  verified block→unblock without reload, bidirectional message persistence, A17 withdraw/relist
+  persistence and Exchange availability after unblock. Protected evidence is retained with release
+  `8438335785ad644f62bb283346b40ca1ae581656`;
 - broader external invitations still require resolution of the remaining RELEASE-LEGAL/P7.19
   jurisdiction and qualified-review items.
 

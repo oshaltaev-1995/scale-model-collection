@@ -6,7 +6,6 @@ import { AuthPage } from './auth/auth-page';
 import { AuthService } from './core/auth.service';
 import { ModerationService } from './core/moderation.service';
 import { RuntimeCapabilityService } from './core/runtime-capability.service';
-import { SUPPORT_PROJECT_CHANNEL } from './core/support-project-channel';
 
 export const guestOnlyGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -81,12 +80,6 @@ export const communityNetworkGuard: CanActivateFn = () => {
     .pipe(map((enabled) => (enabled ? true : router.createUrlTree(['/home']))));
 };
 
-export const supportProjectGuard: CanActivateFn = () => {
-  const channel = inject(SUPPORT_PROJECT_CHANNEL);
-  const router = inject(Router);
-  return channel ? true : router.createUrlTree(['/contacts']);
-};
-
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', component: AuthPage, canActivate: [guestOnlyGuard], data: { mode: 'login' } },
@@ -136,7 +129,6 @@ export const routes: Routes = [
   },
   {
     path: 'support-project',
-    canActivate: [supportProjectGuard],
     loadComponent: () =>
       import('./support/support-project-page').then((module) => module.SupportProjectPage),
   },

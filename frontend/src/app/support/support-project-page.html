@@ -72,7 +72,8 @@
         </a>
         <p class="provider-note">
           <strong>{{ payment.providerLabel }}</strong
-          ><br />{{ payment.recipientDisclosure }}
+          ><br />
+          <span>{{ payment.recipientDisclosure[locale.current] }}</span>
         </p>
       </div>
       <figure>
@@ -87,6 +88,22 @@
           The transfer is completed in the external bank interface.
         </figcaption>
       </figure>
+    </section>
+  } @else {
+    <section
+      class="payment-unavailable"
+      aria-labelledby="support-payment-unavailable-title"
+      data-testid="support-payment-unavailable"
+    >
+      <p class="eyebrow" i18n="@@supportProjectUnavailableEyebrow">Payment channel</p>
+      <h2 id="support-payment-unavailable-title" i18n="@@supportProjectUnavailableTitle">
+        Transfers are not available yet
+      </h2>
+      <p i18n="@@supportProjectUnavailableBody">
+        The project support page is ready, but the transfer channel is currently switched off. No
+        payment link or QR code is published. Please check this page again after an official
+        activation notice.
+      </p>
     </section>
   }
 

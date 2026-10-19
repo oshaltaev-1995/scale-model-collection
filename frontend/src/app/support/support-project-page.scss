@@ -11,6 +11,7 @@
 .support-hero,
 .support-principle,
 .payment-card,
+.payment-unavailable,
 .privacy-note {
   background: var(--smc-surface-raised);
   border: 1px solid var(--smc-border);
@@ -77,14 +78,29 @@ p {
 }
 
 .support-principle,
+.payment-unavailable,
 .privacy-note {
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 .support-principle p,
+.payment-unavailable p,
 .privacy-note p {
   margin: 0;
   max-width: 78ch;
+}
+
+.payment-unavailable {
+  border-style: dashed;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.payment-unavailable h2 {
+  margin-top: 0.5rem;
+}
+
+.payment-unavailable p:last-child {
+  color: var(--smc-text-muted);
 }
 
 .cost-grid {

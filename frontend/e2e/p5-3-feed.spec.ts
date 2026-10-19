@@ -58,7 +58,7 @@ test('Feed is localized, responsive, and accessible without recommendations or f
   await page.goto(`${russianOrigin}/feed`);
   await expect(page.getByRole('heading', { name: 'Ваша лента' })).toBeVisible();
   await expect(page.getByText('Новая публичная модель от')).toBeVisible();
-  await expect(page.getByText('Иллюстрация прототипа')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Prototype illustration' })).toBeVisible();
   await expect(page.getByText(/рекоменд/u)).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Нравится 0/u }).first()).toBeVisible();
   await expect(page.getByText(/заклад/u)).toHaveCount(0);

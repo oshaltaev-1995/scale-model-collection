@@ -193,7 +193,7 @@ test('anonymous RU public views stay allowlisted, responsive, accessible, and hi
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/u/collector-43/collections/display-cabinet`);
   await expect(page.getByText('Публичная коллекция')).toBeVisible();
-  await expect(page.getByText('Иллюстрация прототипа')).toBeVisible();
+  await expect(page.getByRole('img', { name: catalogueImage.alt_text })).toBeVisible();
   await expect(page.getByText('PRIVATE NOTE')).toHaveCount(0);
   await expectNoOverflow(page);
   await expectNoSeriousAxeViolations(page);

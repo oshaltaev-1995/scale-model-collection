@@ -105,7 +105,7 @@ invented.
    P7.20 and RELEASE-LEGAL remain open because this functional evidence is not qualified legal
    approval and the Finland/Russia jurisdiction review remains unresolved.
 6. A public RU/EN project-support information page and an owner-approved Ozon voluntary-support
-   channel are prepared in the current release candidate. The supplied QR decodes exactly to the
+   channel are published in production. The supplied QR decodes exactly to the
    supplied URL; Ozon's official material explicitly describes this product for tips, collections
    and donations. The owner reports qualified Russian-law advice to activate the no-consideration
    channel. Exact evidence and the fail-closed activation/rollback procedure are documented in

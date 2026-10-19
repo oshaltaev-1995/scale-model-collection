@@ -238,7 +238,17 @@ a {
 
 a:hover {
   color: var(--smc-brass-hover);
+  text-decoration-line: underline;
   text-decoration-color: currentColor;
+}
+
+.button-link:hover,
+.catalogue-card:hover,
+.item-card:hover,
+.collection-card:hover,
+.path-card:hover,
+.payment-link:hover {
+  text-decoration: none;
 }
 
 /* Collector Cabinet presentation layer: shared across lazy routes while their

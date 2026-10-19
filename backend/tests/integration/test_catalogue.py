@@ -12,8 +12,12 @@ from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.api import catalogue as catalogue_api
+from scale_model_collection.catalogue_brand_reconciliation import reconcile_catalogue_brands
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_presentation_groups import (
+    PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
+    PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
+    PUBLIC_MANUFACTURER_GROUP_SARATOV,
     SARATOV_HISTORICAL_LINEAGE,
     SARATOV_HISTORICAL_LINEAGE_V1,
 )
@@ -25,6 +29,7 @@ from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.factory import create_app
 from scale_model_collection.models import (
+    AuditEvent,
     CatalogueAlias,
     CatalogueBrand,
     CatalogueItem,
@@ -300,7 +305,15 @@ async def test_reviewed_izh_aliases_are_idempotent_and_search_unicode_whitespace
     assert repeated.inserted_alias_count == 0
 
     await _register_verify_login(client, database, settings, email="izh-search@example.com")
-    for query in ("ИЖ Комби", "ИЖ-2125", "ИЖ 2125", "ИЖ-1500 Комби", "  ИЖ\u00a02125  "):
+    for query in (
+        "ИЖ Комби",
+        "иж комби",
+        "ИЖ-2125",
+        "ИЖ 2125",
+        "2125",
+        "ИЖ-1500 Комби",
+        "  ИЖ\u00a02125  ",
+    ):
         response = await client.get("/api/v1/catalogue/items", params={"q": query})
         assert response.status_code == 200
         assert [row["id"] for row in response.json()["items"]] == [str(item_id)]
@@ -376,6 +389,218 @@ async def test_saratov_presentation_group_is_exact_ordered_and_composable(
     )
     assert invalid.status_code == 422
     assert invalid.json()["detail"]["code"] == "CATALOGUE_PRESENTATION_GROUP_INVALID"
+
+
+@pytest.mark.integration
+async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_id_registry(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    first_id, second_id = SARATOV_HISTORICAL_LINEAGE.item_ids[:2]
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        deagostini = await service.create_manufacturer("DeAgostini")
+        nap = await service.create_manufacturer("Наш Автопром")
+        tantal = await service.create_manufacturer("ПО «Тантал»")
+        argon = await service.create_manufacturer("Аргон")
+        moskvich = await service.create_brand("Москвич")
+        saratov_numbered = await service.create_series(tantal.id, "Saratov numbered")
+        scale = await service.create_scale(43)
+        session.add_all(
+            [
+                CatalogueItem(
+                    manufacturer_id=deagostini.id,
+                    scale_id=scale.id,
+                    name="Issue 10",
+                    normalized_name="issue 10",
+                    issue_number="10",
+                ),
+                CatalogueItem(
+                    manufacturer_id=deagostini.id,
+                    scale_id=scale.id,
+                    name="Issue 2",
+                    normalized_name="issue 2",
+                    issue_number="2",
+                ),
+                CatalogueItem(
+                    manufacturer_id=nap.id,
+                    scale_id=scale.id,
+                    name="Article 10",
+                    normalized_name="article 10",
+                    article_number="10",
+                ),
+                CatalogueItem(
+                    manufacturer_id=nap.id,
+                    scale_id=scale.id,
+                    name="Article 2",
+                    normalized_name="article 2",
+                    article_number="2",
+                ),
+                CatalogueItem(
+                    id=second_id,
+                    manufacturer_id=argon.id,
+                    scale_id=scale.id,
+                    name="Saratov second",
+                    normalized_name="saratov second",
+                ),
+                CatalogueItem(
+                    id=first_id,
+                    manufacturer_id=tantal.id,
+                    brand_id=moskvich.id,
+                    series_id=saratov_numbered.id,
+                    scale_id=scale.id,
+                    name="Saratov first",
+                    normalized_name="saratov first",
+                ),
+                CatalogueItem(
+                    manufacturer_id=argon.id,
+                    scale_id=scale.id,
+                    name="Unreviewed Argon",
+                    normalized_name="unreviewed argon",
+                ),
+            ]
+        )
+
+    await _register_verify_login(client, database, settings, email="groups-reader@example.com")
+    groups = await client.get("/api/v1/catalogue/manufacturer-groups")
+    assert groups.status_code == 200
+    assert groups.json() == {
+        "items": [
+            {"key": PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI, "item_count": 2},
+            {"key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM, "item_count": 2},
+            {"key": PUBLIC_MANUFACTURER_GROUP_SARATOV, "item_count": 2},
+        ],
+        "total": 3,
+    }
+    for group, expected_names in (
+        (PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI, ["Issue 2", "Issue 10"]),
+        (PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM, ["Article 2", "Article 10"]),
+        (PUBLIC_MANUFACTURER_GROUP_SARATOV, ["Saratov first", "Saratov second"]),
+    ):
+        response = await client.get(
+            "/api/v1/catalogue/items",
+            params={"manufacturer_group": group},
+        )
+        assert response.status_code == 200
+        assert response.json()["total"] == 2
+        assert [row["name"] for row in response.json()["items"]] == expected_names
+
+    all_items = await client.get("/api/v1/catalogue/items", params={"page_size": 100})
+    assert all_items.json()["total"] == 7
+    combined = await client.get(
+        "/api/v1/catalogue/items",
+        params={
+            "manufacturer_group": PUBLIC_MANUFACTURER_GROUP_SARATOV,
+            "brand_id": str(moskvich.id),
+            "series_id": str(saratov_numbered.id),
+            "scale_id": str(scale.id),
+            "q": "first",
+        },
+    )
+    assert combined.status_code == 200
+    assert [row["id"] for row in combined.json()["items"]] == [str(first_id)]
+    group_series = await client.get(
+        "/api/v1/catalogue/series",
+        params={"manufacturer_group": PUBLIC_MANUFACTURER_GROUP_SARATOV},
+    )
+    assert group_series.status_code == 200
+    assert [row["id"] for row in group_series.json()["items"]] == [str(saratov_numbered.id)]
+    invalid = await client.get(
+        "/api/v1/catalogue/items",
+        params={"manufacturer_group": "argon"},
+    )
+    assert invalid.status_code == 422
+
+
+@pytest.mark.integration
+async def test_catalogue_sorting_is_server_side_numeric_and_stable(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("DeAgostini")
+        series = await service.create_series(maker.id, "Numbered")
+        for issue in ("10", "Special", "2", "1"):
+            await service.create_item(
+                manufacturer_id=maker.id,
+                series_id=series.id,
+                name=f"Release {issue}",
+                issue_number=issue,
+            )
+
+    await _register_verify_login(client, database, settings, email="sort-reader@example.com")
+    first_page = await client.get(
+        "/api/v1/catalogue/items",
+        params={"series_id": str(series.id), "page_size": 2},
+    )
+    second_page = await client.get(
+        "/api/v1/catalogue/items",
+        params={"series_id": str(series.id), "page_size": 2, "page": 2},
+    )
+    assert [row["issue_number"] for row in first_page.json()["items"]] == ["1", "2"]
+    assert [row["issue_number"] for row in second_page.json()["items"]] == ["10", "Special"]
+
+
+@pytest.mark.integration
+async def test_brand_reconciliation_is_audited_idempotent_and_preserves_conflicts(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    _client, database, _settings = catalogue_context
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Fixture maker")
+        wrong_brand = await service.create_brand("Москвич")
+        resolvable = await service.create_item(manufacturer_id=maker.id, name="ВАЗ-2101")
+        ambiguous = await service.create_item(manufacturer_id=maker.id, name="Модель 500A")
+        conflicting = await service.create_item(
+            manufacturer_id=maker.id,
+            brand_id=wrong_brand.id,
+            name="ВАЗ-2102",
+        )
+
+        planned = await reconcile_catalogue_brands(
+            session,
+            apply=False,
+            operator_ref="tests/catalogue-brand-reconciliation",
+        )
+        assert planned.pending_count == 1
+        assert planned.unresolved_item_count == 1
+        assert planned.conflicting_count == 1
+
+        applied = await reconcile_catalogue_brands(
+            session,
+            apply=True,
+            operator_ref="tests/catalogue-brand-reconciliation",
+        )
+        assert applied.updated_count == 1
+
+    async with database.sessions() as session, session.begin():
+        repeated = await reconcile_catalogue_brands(
+            session,
+            apply=True,
+            operator_ref="tests/catalogue-brand-reconciliation-repeat",
+        )
+        assert repeated.updated_count == 0
+        assert repeated.already_matching_count == 1
+        stored_resolvable = await session.get(CatalogueItem, resolvable.id)
+        stored_ambiguous = await session.get(CatalogueItem, ambiguous.id)
+        stored_conflicting = await session.get(CatalogueItem, conflicting.id)
+        assert stored_resolvable is not None and stored_resolvable.brand_id is not None
+        assert stored_ambiguous is not None and stored_ambiguous.brand_id is None
+        assert stored_conflicting is not None and stored_conflicting.brand_id == wrong_brand.id
+        events = list(
+            (
+                await session.scalars(
+                    select(AuditEvent).where(
+                        AuditEvent.action == "catalogue.brand_reconciled",
+                        AuditEvent.resource_id == resolvable.id,
+                    )
+                )
+            ).all()
+        )
+        assert len(events) == 1
+        assert events[0].metadata_json["source"] == "deterministic-catalogue-identity-v1"
 
 
 @pytest.mark.integration

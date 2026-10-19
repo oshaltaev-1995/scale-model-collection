@@ -20021,6 +20021,14 @@
           <context context-type="linenumber">401</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="cataloguePublicMakerNap" datatype="html"><source>Our Autoprom</source></trans-unit>
+      <trans-unit id="cataloguePublicMakerSaratov" datatype="html"><source>Saratov line (Tantal/Radon/Agat/Mossar)</source></trans-unit>
+      <trans-unit id="catalogueIllustrationDisclosureLabel" datatype="html"><source>About Catalogue illustrations</source></trans-unit>
+      <trans-unit id="catalogueIllustrationDisclosure" datatype="html"><source>The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a specific scale model.</source></trans-unit>
+      <trans-unit id="catalogueSortLabel" datatype="html"><source>Order</source></trans-unit>
+      <trans-unit id="catalogueSortDefault" datatype="html"><source>Catalogue order</source></trans-unit>
+      <trans-unit id="catalogueSortTitle" datatype="html"><source>Title, A–Z</source></trans-unit>
+      <trans-unit id="catalogueSortArticle" datatype="html"><source>Article / issue number</source></trans-unit>
     </body>
   </file>
 </xliff>

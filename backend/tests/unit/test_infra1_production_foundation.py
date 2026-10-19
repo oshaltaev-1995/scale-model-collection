@@ -154,3 +154,10 @@ def test_automation_image_includes_checks_without_changing_runtime_default() -> 
 
     assert "ARG SMC_BACKEND_INCLUDE_DEV=false" in dockerfile
     assert 'SMC_BACKEND_INCLUDE_DEV: "true"' in automation
+
+
+def test_postgres_healthcheck_runs_as_database_owner() -> None:
+    compose = (ROOT / "compose.postgres.contract.yaml").read_text(encoding="utf-8")
+
+    assert '"gosu",\n          "postgres",\n          "pg_isready"' in compose
+    assert '"setpriv"' not in compose

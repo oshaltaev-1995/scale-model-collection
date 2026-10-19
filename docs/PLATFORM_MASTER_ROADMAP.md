@@ -614,6 +614,15 @@ a manufacturer or Series, preserves each record's original identity and provenan
 media eligibility or cross-series membership. See `CATALOGUE_RECOVERY_3A.md` and
 `CATALOGUE_RECOVERY_3B.md`.
 
+The 2026-10-19 Catalogue presentation package promotes that exact registry into one public
+«Saratov line» maker-group filter alongside DeAgostini and Nash Avtoprom. All 52 approved records
+remain their existing Tantal, Radon, Agat, Mossar, Argon and other historically accurate Catalogue
+entities; membership is pinned by stable `CatalogueItem` UUID and is never inferred from a future
+maker name. The old presentation-group URL remains compatible. Server-side natural ordering runs
+before pagination, and a conservative audited reconciliation fills only unambiguous prototype
+marques while preserving conflicts and unresolved records. This is presentation and reference-data
+reconciliation, not a new manufacturer, Series, media cohort or publication grant.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by
@@ -1788,6 +1797,12 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 `RELEASE_CLOSURE_3_FIRST_DEPLOY.md`.
 
 ## P7.19 — Closed-alpha readiness review
+
+**2026-10-19 current production note:** application release
+`5c5153d03ae8efe2d20b4921aee95a11ab1bb413` contains the active RU/EN voluntary-support channel;
+the bounded social replay evidence below remains attached to release
+`8438335785ad644f62bb283346b40ca1ae581656`. The support publication and later test-harness
+stabilization do not change the replay result, roles, Closed Alpha enforcement or legal remainder.
 
 **2026-10-19 owner-controlled replay closure:** the current production release
 `8438335785ad644f62bb283346b40ca1ae581656` completed the remaining two-session replay. User 2

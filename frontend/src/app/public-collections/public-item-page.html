@@ -27,15 +27,14 @@
     <article class="item-card ui-surface">
       <div class="image-frame">
         @if (current.catalogue?.primary_image; as image) {
-          <img [src]="image.url" [alt]="image.alt_text" />
-          @if (image.content_kind === 'prototype_illustration') {
-            <div class="image-labels">
-              <span i18n="@@prototypeIllustration">Prototype illustration</span>
-              @if (granularity(current)) {
-                <span>{{ granularity(current) }}</span>
-              }
-            </div>
-          }
+          <img
+            [src]="image.url"
+            [alt]="image.alt_text"
+            [attr.width]="image.width"
+            [attr.height]="image.height"
+            decoding="async"
+            fetchpriority="high"
+          />
         } @else {
           <span
             class="placeholder"
@@ -169,7 +168,20 @@
         </dl>
         @if (current.catalogue) {
           <section class="catalogue" aria-labelledby="public-catalogue-heading">
-            <h2 id="public-catalogue-heading" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+            <div class="catalogue-heading-row">
+              <h2 id="public-catalogue-heading" i18n="@@catalogueReferenceTitle">Catalogue</h2>
+              @if (current.catalogue.primary_image?.content_kind === 'prototype_illustration') {
+                <app-info-disclosure
+                  label="About Catalogue illustrations"
+                  i18n-label="@@catalogueIllustrationDisclosureLabel"
+                >
+                  <p i18n="@@catalogueIllustrationDisclosure">
+                    The Catalogue uses generated illustrations of vehicle prototypes. They may
+                    differ from a specific scale model.
+                  </p>
+                </app-info-disclosure>
+              }
+            </div>
             <p>{{ current.catalogue.manufacturer }} — {{ current.catalogue.name }}</p>
           </section>
         }

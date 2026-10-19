@@ -188,6 +188,8 @@ async def _catalogue_projections(
     session: DBSession,
     storage: ObjectStorage,
     items: list[CollectionItem],
+    *,
+    derivative_kind: Literal["thumbnail", "gallery", "detail"] = "thumbnail",
 ) -> dict[UUID, PublicCatalogueIdentity]:
     catalogue_ids = list(
         dict.fromkeys(
@@ -221,7 +223,7 @@ async def _catalogue_projections(
         storage,
         settings,
         [(row[0], row[1]) for row in rows],
-        derivative_kind="thumbnail",
+        derivative_kind=derivative_kind,
     )
     return {
         catalogue.id: PublicCatalogueIdentity(
@@ -543,7 +545,9 @@ async def get_public_item(
         and collection_visibility(parent, owner=owner, profile=profile).effectively_public
         else None
     )
-    catalogue = await _catalogue_projections(request, session, storage, [item])
+    catalogue = await _catalogue_projections(
+        request, session, storage, [item], derivative_kind="detail"
+    )
     projection = _item_projection(item, _catalogue_for(item, catalogue))
     return PublicCollectionItemResponse(
         **projection.model_dump(),

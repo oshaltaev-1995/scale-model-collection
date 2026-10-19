@@ -1,7 +1,7 @@
 # Support OMA VERSTAS — Ozon channel activation
 
 **Checked:** 2026-10-19
-**Release state:** channel configured in the current candidate; production activation pending
+**Release state:** channel active in production since release `995ac899903a0107ae74e4e2aff42ae89a51e0fd`
 
 ## Product boundary
 
@@ -54,7 +54,8 @@ statement about commercial payments. There is no date-based automation.
 
 ## Activation and smoke
 
-Activation is a small immutable frontend release, not a database or payment-backend change:
+The production activation followed this small immutable frontend procedure and did not add a
+database or payment-backend change:
 
 1. Decode the final QR and compare the string exactly with the configured HTTPS bank URL.
 2. Open the URL without entering an amount; confirm the expected Ozon host, recipient disclosure,
@@ -66,6 +67,10 @@ Activation is a small immutable frontend release, not a database or payment-back
 6. Smoke `/ru/support-project` and `/en/support-project` as a guest on phone and desktop. Verify the
    URL opens in a new window with `noopener noreferrer nofollow`, the QR decodes to the same URL,
    and OMA VERSTAS sends no payment data to its own API.
+
+Both localized routes are public in production. The current frontend package keeps the verified
+channel and adds the same route to the authenticated desktop sidebar and mobile drawer; it does not
+change the payment URL, QR, recipient or transfer semantics.
 
 ## Disable / rollback
 

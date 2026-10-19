@@ -77,7 +77,15 @@ describe('CataloguePage', () => {
           useValue: {
             listItems,
             listBrands: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
-            listManufacturers: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            listManufacturerGroups: () =>
+              of({
+                items: [
+                  { key: 'deagostini', item_count: 485 },
+                  { key: 'nash-avtoprom', item_count: 505 },
+                  { key: 'saratov-lineage', item_count: 52 },
+                ],
+                total: 3,
+              }),
             listSeries: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listScales: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             errorMessage: () => 'Catalogue unavailable',
@@ -225,16 +233,32 @@ describe('CataloguePage', () => {
     );
   });
 
-  it('offers the exact Saratov historical view without relabelling its makers as one series', () => {
+  it('maps the legacy Saratov URL to the exact public maker group without using a UUID field', () => {
     queryParams.next(convertToParamMap({ group: 'saratov-historical-lineage-v1' }));
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Saratov historical model lineage');
-    expect(root.textContent).toContain('Original scale-model makers, articles and provenance');
-    expect(root.textContent).toContain('Тантал');
+    expect(root.textContent).not.toContain('Historical group');
     expect(listItems).toHaveBeenLastCalledWith(
-      expect.objectContaining({ presentationGroup: 'saratov-historical-lineage-v1' }),
+      expect.objectContaining({ manufacturerGroup: 'saratov-lineage', presentationGroup: '' }),
+    );
+  });
+
+  it('renders exactly the three public maker groups and URL-backed sorting', () => {
+    queryParams.next(convertToParamMap({ maker: 'saratov-lineage', sort: 'article' }));
+    fixture.detectChanges();
+
+    const maker = fixture.nativeElement.querySelector(
+      '#catalogue-manufacturer',
+    ) as HTMLSelectElement;
+    expect([...maker.options].map((option) => option.textContent?.trim())).toEqual([
+      'All scale-model makers / publishers',
+      'DeAgostini',
+      'Our Autoprom',
+      'Saratov line (Tantal/Radon/Agat/Mossar)',
+    ]);
+    expect(listItems).toHaveBeenLastCalledWith(
+      expect.objectContaining({ manufacturerGroup: 'saratov-lineage', sort: 'article' }),
     );
   });
 });

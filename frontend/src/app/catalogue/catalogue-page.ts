@@ -6,16 +6,17 @@ import { finalize, forkJoin, Subscription } from 'rxjs';
 import {
   CatalogueBrand,
   CatalogueItemReference,
-  CatalogueManufacturer,
+  CatalogueManufacturerGroup,
   CatalogueScale,
   CatalogueSeries,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
+  imports: [CatalogueMediaPlaceholder, FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-catalogue-page',
   styleUrl: './catalogue-page.scss',
   templateUrl: './catalogue-page.html',
@@ -31,7 +32,7 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly brands = signal<CatalogueBrand[]>([]);
-  protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
+  protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
   protected readonly loading = signal(true);
@@ -47,16 +48,19 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   protected search = '';
   protected manufacturerId = '';
+  protected manufacturerGroup = '';
   protected brandId = '';
   protected seriesId = '';
   protected scaleId = '';
   protected presentationGroup = '';
+  protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
 
   ngOnInit(): void {
     this.loadReferenceData();
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       this.search = params.get('q') ?? '';
       this.manufacturerId = params.get('manufacturer') ?? '';
+      this.manufacturerGroup = params.get('maker') ?? '';
       this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
@@ -64,9 +68,15 @@ export class CataloguePage implements OnInit, OnDestroy {
         params.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP
           ? SARATOV_HISTORICAL_LINEAGE_GROUP
           : '';
+      if (this.presentationGroup && !this.manufacturerGroup) {
+        this.manufacturerGroup = 'saratov-lineage';
+      }
+      const requestedSort = params.get('sort');
+      this.sort =
+        requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
       this.activePresentationGroup.set(this.presentationGroup);
       this.page.set(this.validPage(params.get('page')));
-      this.loadSeries(this.manufacturerId || undefined);
+      this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
       this.loadItems();
     });
   }
@@ -83,10 +93,12 @@ export class CataloguePage implements OnInit, OnDestroy {
       queryParams: {
         q: this.search.trim() || null,
         manufacturer: this.manufacturerId || null,
+        maker: this.manufacturerGroup || null,
         brand: this.brandId || null,
         series: this.seriesId || null,
         scale: this.scaleId || null,
-        group: this.presentationGroup || null,
+        group: null,
+        sort: this.sort === 'catalogue' ? null : this.sort,
         page: null,
       },
     });
@@ -95,17 +107,29 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected clearFilters(): void {
     this.search = '';
     this.manufacturerId = '';
+    this.manufacturerGroup = '';
     this.brandId = '';
     this.seriesId = '';
     this.scaleId = '';
     this.presentationGroup = '';
+    this.sort = 'catalogue';
     this.activePresentationGroup.set('');
     void this.router.navigate(['/catalogue']);
   }
 
   protected manufacturerChanged(): void {
+    this.manufacturerId = '';
     this.seriesId = '';
-    this.loadSeries(this.manufacturerId || undefined);
+    this.loadSeries(undefined, this.manufacturerGroup || undefined);
+  }
+
+  protected groupLabel(group: CatalogueManufacturerGroup): string {
+    const labels: Record<CatalogueManufacturerGroup['key'], string> = {
+      deagostini: 'DeAgostini',
+      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
+      'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line (Tantal/Radon/Agat/Mossar)`,
+    };
+    return labels[group.key];
   }
 
   protected goToPage(page: number): void {
@@ -144,10 +168,12 @@ export class CataloguePage implements OnInit, OnDestroy {
     return Boolean(
       this.search.trim() ||
       this.manufacturerId ||
+      this.manufacturerGroup ||
       this.brandId ||
       this.seriesId ||
       this.scaleId ||
-      this.presentationGroup,
+      this.presentationGroup ||
+      this.sort !== 'catalogue',
     );
   }
 
@@ -156,23 +182,23 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.filtersError.set('');
     forkJoin({
       brands: this.api.listBrands(),
-      manufacturers: this.api.listManufacturers(),
+      manufacturerGroups: this.api.listManufacturerGroups(),
       scales: this.api.listScales(),
     })
       .pipe(finalize(() => this.filtersLoading.set(false)))
       .subscribe({
-        next: ({ brands, manufacturers, scales }) => {
+        next: ({ brands, manufacturerGroups, scales }) => {
           this.brands.set(brands.items);
-          this.manufacturers.set(manufacturers.items);
+          this.manufacturerGroups.set(manufacturerGroups.items);
           this.scales.set(scales.items);
         },
         error: (error) => this.filtersError.set(this.api.errorMessage(error)),
       });
   }
 
-  private loadSeries(manufacturerId?: string): void {
+  private loadSeries(manufacturerId?: string, manufacturerGroup?: string): void {
     this.seriesRequest?.unsubscribe();
-    this.seriesRequest = this.api.listSeries(manufacturerId).subscribe({
+    this.seriesRequest = this.api.listSeries(manufacturerId, manufacturerGroup).subscribe({
       next: (page) => this.series.set(page.items),
       error: () => this.series.set([]),
     });
@@ -188,10 +214,12 @@ export class CataloguePage implements OnInit, OnDestroy {
       .listItems({
         q: this.search,
         manufacturerId: this.manufacturerId,
+        manufacturerGroup: this.manufacturerGroup,
         brandId: this.brandId,
         seriesId: this.seriesId,
         scaleId: this.scaleId,
-        presentationGroup: this.presentationGroup,
+        presentationGroup: '',
+        sort: this.sort,
         page: this.page(),
         pageSize: this.pageSize,
       })

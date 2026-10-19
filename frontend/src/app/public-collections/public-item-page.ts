@@ -18,11 +18,19 @@ import { OwnerPublicProfile, PublicProfileService } from '../core/public-profile
 import { SavedContentService, SavedState } from '../core/saved-content.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { InfoDisclosure } from '../ui/info-disclosure';
 import { ExchangeMessageDialog } from '../messages/exchange-message-dialog';
 import { MentionText } from './mention-text';
 
 @Component({
-  imports: [DatePipe, RouterLink, MentionText, DialogFocusDirective, ExchangeMessageDialog],
+  imports: [
+    DatePipe,
+    RouterLink,
+    MentionText,
+    DialogFocusDirective,
+    ExchangeMessageDialog,
+    InfoDisclosure,
+  ],
   selector: 'app-public-item-page',
   styleUrl: './public-item-page.scss',
   templateUrl: './public-item-page.html',

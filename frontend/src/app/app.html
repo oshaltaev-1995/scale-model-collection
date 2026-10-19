@@ -308,6 +308,10 @@
             Log out
           </button>
         </div>
+        <a class="support-project-link" routerLink="/support-project">
+          <span aria-hidden="true">♥</span>
+          <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+        </a>
       </div>
     </aside>
 
@@ -412,6 +416,14 @@
               Log out
             </button>
           </div>
+          <a
+            class="support-project-link"
+            routerLink="/support-project"
+            (click)="closeMobileMenu(false)"
+          >
+            <span aria-hidden="true">♥</span>
+            <span i18n="@@supportProjectLink">Support OMA VERSTAS</span>
+          </a>
         </div>
       </aside>
     }

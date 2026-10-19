@@ -103,14 +103,14 @@ async function render(response = of(projection), authenticated = false) {
 }
 
 describe('PublicCollectionPage', () => {
-  it('renders only the public read projection with prototype semantics', async () => {
+  it('renders the public read projection without technical image overlays', async () => {
     const { fixture } = await render();
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Soviet models');
     expect(text).toContain('Collector 43');
     expect(text).toContain('ВАЗ-2101');
-    expect(text).toContain('Prototype illustration');
-    expect(text).toContain('Exact prototype');
+    expect(text).not.toContain('Prototype illustration');
+    expect(text).not.toContain('Exact prototype');
     expect(fixture.nativeElement.querySelector('img').src).toContain('catalogue-safe.webp');
     expect(text).not.toContain('seller');
     expect(text).not.toContain('valuation');

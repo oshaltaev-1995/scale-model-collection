@@ -141,6 +141,10 @@ describe('App', () => {
     expect(
       fixture.nativeElement.querySelector('.app-sidebar .account-summary')?.textContent,
     ).toContain('collector@example.test');
+    expect(
+      fixture.nativeElement.querySelector('.app-sidebar a[routerlink="/support-project"]')
+        ?.textContent,
+    ).toContain('Support OMA VERSTAS');
   });
 
   it('places Messages before Notifications and caps its unread badge visibly at 99+', () => {
@@ -212,5 +216,9 @@ describe('App', () => {
       '.mobile-drawer a[aria-current="page"]',
     ) as HTMLAnchorElement;
     expect(current?.textContent).toContain('Collections');
+    expect(
+      fixture.nativeElement.querySelector('.mobile-drawer a[routerlink="/support-project"]')
+        ?.textContent,
+    ).toContain('Support OMA VERSTAS');
   });
 });

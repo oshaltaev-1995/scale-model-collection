@@ -4,9 +4,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { SharedItem, SharedResource, ShareLinkService } from '../core/share-link.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [RouterLink],
+  imports: [InfoDisclosure, RouterLink],
   selector: 'app-shared-resource-page',
   styleUrl: './shared-resource-page.scss',
   templateUrl: './shared-resource-page.html',
@@ -69,12 +70,8 @@ export class SharedResourcePage implements OnInit, OnDestroy {
     return item.catalogue?.primary_image?.content_kind === 'prototype_illustration';
   }
 
-  protected granularity(item: SharedItem): string {
-    const value = item.catalogue?.primary_image?.prototype_granularity;
-    if (value === 'exact_modification') return $localize`:@@exactPrototype:Exact prototype`;
-    if (value === 'base_vehicle') return $localize`:@@baseVehicle:Base vehicle`;
-    if (value === 'vehicle_family') return $localize`:@@vehicleFamily:Vehicle family`;
-    return '';
+  protected hasPrototypeIllustrations(items: SharedItem[]): boolean {
+    return items.some((item) => this.isPrototype(item));
   }
 
   protected subtitle(item: SharedItem): string {

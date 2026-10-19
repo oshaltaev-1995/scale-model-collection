@@ -116,15 +116,10 @@ button,
 }
 
 .welcome-moment {
-  background: #fcfaf1;
-  border-radius: var(--ov-radius-xl);
-  color: #022f1f;
-  overflow: hidden;
   padding: clamp(1.25rem, 4vw, 3.5rem);
 }
 
 .welcome-moment.dark-brand-scene {
-  background: #022f1f;
   color: #f8f2e0;
 }
 
@@ -158,6 +153,20 @@ h1 {
   display: block;
   height: auto;
   max-height: 31rem;
+  object-fit: contain;
+  width: 100%;
+}
+
+.onboarding-scene {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+.onboarding-scene img {
+  display: block;
+  height: 100%;
   object-fit: contain;
   width: 100%;
 }
@@ -371,8 +380,8 @@ h1 {
   margin-inline: auto;
   max-width: 18ch;
 }
-.ready-title span {
-  display: block;
+.ready-title {
+  max-width: none;
 }
 .keep-together {
   white-space: nowrap;
@@ -447,7 +456,8 @@ h1 {
     grid-template-columns: 1fr;
   }
   .brand-art,
-  .product-visual {
+  .product-visual,
+  .onboarding-scene {
     margin-inline: auto;
     max-width: 25rem;
     width: min(100%, 25rem);

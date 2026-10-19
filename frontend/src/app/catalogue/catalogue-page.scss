@@ -22,6 +22,12 @@
   max-width: 46rem;
 }
 
+.catalogue-intro-row {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
 .catalogue-filters {
   background: var(--smc-surface);
   border: 1px solid var(--smc-border);
@@ -84,38 +90,7 @@ button:disabled {
 .filter-grid {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.presentation-group-filter {
-  grid-column: 1 / -1;
-  max-width: 31rem;
-}
-
-.presentation-group-note {
-  align-items: start;
-  background: var(--smc-surface);
-  border: 1px solid var(--smc-border);
-  border-left: 0.3rem solid var(--smc-brass);
-  border-radius: 1rem;
-  display: grid;
-  gap: 0.6rem 1.5rem;
-  grid-template-columns: minmax(12rem, 0.7fr) minmax(16rem, 1.3fr);
-  padding: 1rem;
-}
-
-.presentation-group-note h2,
-.presentation-group-note p {
-  margin: 0;
-}
-
-.presentation-group-note h2 {
-  font-family: var(--smc-font-display);
-  font-size: clamp(1.2rem, 3vw, 1.55rem);
-}
-
-.presentation-group-note > p {
-  color: var(--smc-muted);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
 .filter-actions {
@@ -179,18 +154,6 @@ button:disabled {
   width: 100%;
 }
 
-.image-kind {
-  background: var(--media-label-background);
-  border-radius: 999px;
-  bottom: 0.55rem;
-  color: var(--smc-green-900);
-  font-size: 0.68rem;
-  font-weight: 800;
-  left: 0.55rem;
-  padding: 0.28rem 0.5rem;
-  position: absolute;
-}
-
 .catalogue-state-mark {
   color: var(--smc-brass);
   font-family: var(--smc-font-display);
@@ -250,10 +213,6 @@ button:disabled {
 
   .catalogue-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .presentation-group-note {
-    grid-template-columns: 1fr;
   }
 }
 

@@ -62,11 +62,6 @@
               <div class="image-frame">
                 @if (image(entry); as imageUrl) {
                   <img [src]="imageUrl" [alt]="imageAlt(entry)" />
-                  @if (isPrototype(entry)) {
-                    <span class="media-kind" i18n="@@prototypeIllustration"
-                      >Prototype illustration</span
-                    >
-                  }
                 } @else {
                   <span class="placeholder" i18n="@@noPublicImage">No public image</span>
                 }

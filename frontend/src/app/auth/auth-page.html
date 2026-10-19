@@ -1,16 +1,13 @@
 <section class="auth-shell">
-  <div
-    class="auth-hero"
-    [class.auth-hero-light]="mode === 'register' && theme.effective() === 'light'"
-    aria-hidden="true"
-  >
-    @if (theme.effective() === 'dark') {
-      <img src="brand/oma-verstas-illustration-secondary-dark.svg" alt="" />
-    } @else if (mode === 'register') {
-      <img src="brand/oma-verstas-illustration-primary-light.svg" alt="" />
-    } @else {
-      <img src="brand/oma-verstas-illustration-secondary-dark.svg" alt="" />
-    }
+  <div class="auth-hero" [class.auth-hero-light]="theme.effective() === 'light'" aria-hidden="true">
+    <img
+      [src]="
+        theme.effective() === 'dark'
+          ? 'brand/oma-verstas-illustration-secondary-transparent.svg'
+          : 'brand/oma-verstas-illustration-primary-transparent.svg'
+      "
+      alt=""
+    />
     <div class="auth-hero-caption">
       <strong i18n="@@authBrandLine">Your collection, your space.</strong>
     </div>

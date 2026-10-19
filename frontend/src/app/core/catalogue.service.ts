@@ -11,6 +11,11 @@ export interface CatalogueManufacturer {
   updated_at: string;
 }
 
+export interface CatalogueManufacturerGroup {
+  key: 'deagostini' | 'nash-avtoprom' | 'saratov-lineage';
+  item_count: number;
+}
+
 export interface CatalogueBrand {
   id: string;
   name: string;
@@ -77,16 +82,22 @@ export interface CataloguePage<T> {
 export type CatalogueItemPage = CataloguePage<CatalogueItemReference>;
 export type CatalogueBrandPage = CataloguePage<CatalogueBrand>;
 export type CatalogueManufacturerPage = CataloguePage<CatalogueManufacturer>;
+export interface CatalogueManufacturerGroupPage {
+  items: CatalogueManufacturerGroup[];
+  total: number;
+}
 export type CatalogueSeriesPage = CataloguePage<CatalogueSeries>;
 export type CatalogueScalePage = CataloguePage<CatalogueScale>;
 
 export interface CatalogueItemQuery {
   q?: string;
   manufacturerId?: string;
+  manufacturerGroup?: string;
   brandId?: string;
   seriesId?: string;
   scaleId?: string;
   presentationGroup?: string;
+  sort?: 'catalogue' | 'title' | 'article';
   page?: number;
   pageSize?: number;
 }
@@ -152,10 +163,12 @@ export class CatalogueService {
     for (const [key, value] of [
       ['q', query.q?.trim()],
       ['manufacturer_id', query.manufacturerId],
+      ['manufacturer_group', query.manufacturerGroup],
       ['brand_id', query.brandId],
       ['series_id', query.seriesId],
       ['scale_id', query.scaleId],
       ['presentation_group', query.presentationGroup],
+      ['sort', query.sort],
     ] as const) {
       if (value) params = params.set(key, value);
     }
@@ -184,9 +197,16 @@ export class CatalogueService {
     });
   }
 
-  listSeries(manufacturerId?: string): Observable<CatalogueSeriesPage> {
+  listManufacturerGroups(): Observable<CatalogueManufacturerGroupPage> {
+    return this.http.get<CatalogueManufacturerGroupPage>(
+      `${this.apiBase}/catalogue/manufacturer-groups`,
+    );
+  }
+
+  listSeries(manufacturerId?: string, manufacturerGroup?: string): Observable<CatalogueSeriesPage> {
     let params = new HttpParams().set('page_size', 100);
     if (manufacturerId) params = params.set('manufacturer_id', manufacturerId);
+    if (manufacturerGroup) params = params.set('manufacturer_group', manufacturerGroup);
     return this.http.get<CatalogueSeriesPage>(`${this.apiBase}/catalogue/series`, { params });
   }
 

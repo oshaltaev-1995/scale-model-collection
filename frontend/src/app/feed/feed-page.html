@@ -62,14 +62,6 @@
               <div class="image-frame">
                 @if (item.subject.catalogue?.primary_image; as image) {
                   <img [src]="image.url" [alt]="image.alt_text" />
-                  @if (image.content_kind === 'prototype_illustration') {
-                    <div class="image-labels">
-                      <span i18n="@@prototypeIllustration">Prototype illustration</span>
-                      @if (granularity(item)) {
-                        <span>{{ granularity(item) }}</span>
-                      }
-                    </div>
-                  }
                 } @else {
                   <span
                     class="placeholder"
@@ -84,12 +76,25 @@
               <div class="subject-copy">
                 <h2>{{ item.subject.title }}</h2>
                 @if (item.subject.catalogue; as catalogue) {
-                  <p class="catalogue-identity">
-                    {{ catalogue.manufacturer }} — {{ catalogue.name }}
-                    @if (catalogue.scale) {
-                      <span> · {{ catalogue.scale }}</span>
+                  <div class="catalogue-identity-row">
+                    <p class="catalogue-identity">
+                      {{ catalogue.manufacturer }} — {{ catalogue.name }}
+                      @if (catalogue.scale) {
+                        <span> · {{ catalogue.scale }}</span>
+                      }
+                    </p>
+                    @if (catalogue.primary_image?.content_kind === 'prototype_illustration') {
+                      <app-info-disclosure
+                        label="About Catalogue illustrations"
+                        i18n-label="@@catalogueIllustrationDisclosureLabel"
+                      >
+                        <p i18n="@@catalogueIllustrationDisclosure">
+                          The Catalogue uses generated illustrations of vehicle prototypes. They may
+                          differ from a specific scale model.
+                        </p>
+                      </app-info-disclosure>
                     }
-                  </p>
+                  </div>
                 }
                 @if (item.subject.route) {
                   <a class="primary-link" [routerLink]="item.subject.route">

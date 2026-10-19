@@ -50,13 +50,14 @@
   right: 0;
 }
 
-.image-kind {
-  background: var(--media-label-background);
-  border-radius: 999px;
-  left: 0.7rem;
-  padding: 0.35rem 0.6rem;
-  position: absolute;
-  top: 0.7rem;
+.detail-eyebrow-row {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.detail-eyebrow-row .ui-eyebrow {
+  margin-bottom: 0;
 }
 
 .detail-state > span {

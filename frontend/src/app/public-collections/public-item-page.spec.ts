@@ -65,7 +65,27 @@ describe('PublicItemPage', () => {
       colour_hex: '#0000AA',
       production_date: null,
       condition: 'excellent',
-      catalogue: null,
+      catalogue: {
+        name: 'Москвич-408',
+        manufacturer: 'Тантал',
+        brand: 'Москвич',
+        series: 'Numbered',
+        scale: '1:43',
+        primary_image: {
+          media_id: 'media-detail',
+          url: 'https://media.invalid/catalogue-detail.webp',
+          url_expires_at: '2026-10-20T10:00:00Z',
+          media_type: 'image/webp',
+          width: 1600,
+          height: 1200,
+          view_type: 'general',
+          content_kind: 'prototype_illustration',
+          prototype_granularity: 'exact_modification',
+          alt_text: 'Тантал Москвич-408',
+          attribution_required: false,
+          public_attribution: null,
+        },
+      },
       owner: { handle: 'collector-43', display_name: 'Collector 43' },
       collection: null,
     };
@@ -151,7 +171,13 @@ describe('PublicItemPage', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Москвич-408');
     expect(text).toContain('Collector 43');
-    expect(text).toContain('No public image');
+    const image = fixture.nativeElement.querySelector('.image-frame img') as HTMLImageElement;
+    expect(image.getAttribute('src')).toBe('https://media.invalid/catalogue-detail.webp');
+    expect(image.getAttribute('width')).toBe('1600');
+    expect(image.getAttribute('height')).toBe('1200');
+    expect(fixture.nativeElement.querySelector('app-info-disclosure')).not.toBeNull();
+    expect(text).not.toContain('Prototype illustration');
+    expect(text).not.toContain('No public image');
     expect(text).not.toContain('Private shelf');
     expect(text).not.toContain('purchase');
     expect(text).not.toContain('seller');

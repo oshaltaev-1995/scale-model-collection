@@ -12,6 +12,7 @@ from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 from tests.integration.test_private_media import MemoryStorage
 
+from scale_model_collection.api import public_collection_views as public_views_api
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
@@ -427,6 +428,56 @@ async def test_public_item_uses_only_approved_catalogue_media_and_never_private_
         await client.get(f"/api/v1/public-profiles/media-owner/items/{item['id']}")
     ).status_code == 404
     assert (await client.get("/api/v1/public-profiles/media-owner/content")).status_code == 404
+
+
+@pytest.mark.integration
+async def test_public_lists_request_thumbnail_but_standalone_item_requests_detail_derivative(
+    public_views_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client, database, settings, _storage = public_views_context
+    headers, collection = await _profile_and_default_collection(
+        client,
+        database,
+        settings,
+        email="derivative-owner@example.com",
+        handle="derivative-owner",
+    )
+    item = await _create_item(client, headers, str(collection["id"]), name="Detailed model")
+    await _set_visibility(client, headers, f"/api/v1/privacy/collections/{collection['id']}")
+    await _set_visibility(client, headers, f"/api/v1/privacy/items/{item['id']}")
+    async with database.sessions.begin() as session:
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer("Derivative maker")
+        catalogue_item = await service.create_item(
+            manufacturer_id=maker.id,
+            name="Derivative Catalogue model",
+        )
+        personal_item = await session.get(CollectionItem, UUID(str(item["id"])))
+        assert personal_item is not None
+        personal_item.catalogue_item_id = catalogue_item.id
+
+    requested_kinds: list[str] = []
+
+    async def capture_projection(
+        *_args: object,
+        derivative_kind: str,
+        **_kwargs: object,
+    ) -> dict[UUID, object]:
+        requested_kinds.append(derivative_kind)
+        return {}
+
+    monkeypatch.setattr(public_views_api, "primary_image_projections", capture_projection)
+
+    collection_response = await client.get(
+        f"/api/v1/public-profiles/derivative-owner/collections/{collection['slug']}"
+    )
+    detail_response = await client.get(
+        f"/api/v1/public-profiles/derivative-owner/items/{item['id']}"
+    )
+    assert collection_response.status_code == 200
+    assert detail_response.status_code == 200
+    assert requested_kinds == ["thumbnail", "detail"]
 
 
 @pytest.mark.integration

@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scale_model_collection.catalogue_brand_resolution import infer_catalogue_brand
 from scale_model_collection.catalogue_domain import (
     CatalogueMutationService,
     clean_optional_catalogue_text,
@@ -1721,12 +1722,23 @@ async def decide_catalogue_record(
 
 
 async def _resolve_candidate_entities(
-    mutation: CatalogueMutationService, candidate: CatalogueCandidate
+    mutation: CatalogueMutationService,
+    candidate: CatalogueCandidate,
+    *,
+    source_key: str,
+    source_record_key: str,
 ) -> tuple[
     CatalogueManufacturer, CatalogueBrand | None, CatalogueSeries | None, CatalogueScale | None
 ]:
     manufacturer = await mutation.resolve_or_create_manufacturer(candidate.manufacturer)
-    brand = await mutation.resolve_or_create_brand(candidate.brand) if candidate.brand else None
+    inferred_brand = infer_catalogue_brand(
+        candidate.name,
+        candidate.prototype_model,
+        source_key=source_key,
+        source_record_key=source_record_key,
+    )
+    brand_name = candidate.brand or (inferred_brand.name if inferred_brand else None)
+    brand = await mutation.resolve_or_create_brand(brand_name) if brand_name else None
     series = (
         await mutation.resolve_or_create_series(manufacturer.id, candidate.series)
         if candidate.series
@@ -1874,7 +1886,15 @@ async def _create_from_candidate(
     await session.scalar(
         select(func.pg_advisory_xact_lock(func.hashtextextended(create_identity, 0)))
     )
-    manufacturer, brand, series, scale = await _resolve_candidate_entities(mutation, candidate)
+    source = await session.get(CatalogueSource, row.source_id)
+    if source is None:
+        raise CatalogueIngestionError(CATALOGUE_SOURCE_UNAVAILABLE)
+    manufacturer, brand, series, scale = await _resolve_candidate_entities(
+        mutation,
+        candidate,
+        source_key=source.source_key,
+        source_record_key=row.source_record_key,
+    )
     await session.execute(
         select(CatalogueManufacturer.id)
         .where(CatalogueManufacturer.id == manufacturer.id)

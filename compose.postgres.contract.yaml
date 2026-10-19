@@ -57,7 +57,17 @@ services:
       - runtime_password
       - migration_password
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      test:
+        [
+          "CMD",
+          "gosu",
+          "postgres",
+          "pg_isready",
+          "-U",
+          "postgres",
+          "-d",
+          "postgres",
+        ]
       interval: 3s
       timeout: 3s
       retries: 25

@@ -6,9 +6,10 @@ import { map, Observable } from 'rxjs';
 
 import { FeedItem, FeedService } from '../core/feed.service';
 import { SavedContentService } from '../core/saved-content.service';
+import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, InfoDisclosure, RouterLink],
   selector: 'app-feed-page',
   styleUrl: './feed-page.scss',
   templateUrl: './feed-page.html',
@@ -128,14 +129,6 @@ export class FeedPage implements OnInit {
 
   protected savePending(activityId: string): boolean {
     return this.pendingSaves().has(activityId);
-  }
-
-  protected granularity(item: FeedItem): string {
-    const value = item.subject.catalogue?.primary_image?.prototype_granularity;
-    if (value === 'exact_modification') return $localize`:@@exactPrototype:Exact prototype`;
-    if (value === 'base_vehicle') return $localize`:@@baseVehicle:Base vehicle`;
-    if (value === 'vehicle_family') return $localize`:@@vehicleFamily:Vehicle family`;
-    return '';
   }
 
   private loadInitial(): void {

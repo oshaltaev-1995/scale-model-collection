@@ -15,7 +15,6 @@
 }
 
 .auth-hero {
-  background: var(--ov-forest-950);
   min-height: 36rem;
   overflow: hidden;
   padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 4vw, 4rem) clamp(6rem, 8vw, 7.5rem);
@@ -37,7 +36,7 @@
 }
 
 .auth-hero-light {
-  background: var(--ov-ivory-100);
+  background: transparent;
 }
 
 .auth-hero-light::after {

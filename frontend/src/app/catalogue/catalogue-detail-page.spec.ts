@@ -173,6 +173,12 @@ describe('CatalogueDetailPage', () => {
     expect(image.getAttribute('height')).toBe('1024');
     expect(image.getAttribute('decoding')).toBe('async');
     expect(image.getAttribute('fetchpriority')).toBe('high');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain(
+      'Catalogue illustration',
+    );
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('app-info-disclosure'),
+    ).not.toBeNull();
   });
 
   it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {

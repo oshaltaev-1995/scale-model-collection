@@ -2525,6 +2525,14 @@
       <trans-unit id="adminErrorUnverified" datatype="html"><source>An unverified account cannot be activated.</source><target state="final">Неподтверждённый аккаунт нельзя активировать.</target></trans-unit>
       <trans-unit id="adminErrorInvalidEmail" datatype="html"><source>Enter a valid email address.</source><target state="final">Введите корректный адрес электронной почты.</target></trans-unit>
       <trans-unit id="adminErrorGeneric" datatype="html"><source>The administrative action could not be completed.</source><target state="final">Не удалось выполнить административное действие.</target></trans-unit>
+      <trans-unit id="cataloguePublicMakerNap" datatype="html"><source>Our Autoprom</source><target state="final">Наш автопром</target></trans-unit>
+      <trans-unit id="cataloguePublicMakerSaratov" datatype="html"><source>Saratov line (Tantal/Radon/Agat/Mossar)</source><target state="final">Саратовская линия (Тантал/Радон/Агат/Моссар)</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDisclosureLabel" datatype="html"><source>About Catalogue illustrations</source><target state="final">Об изображениях Каталога</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDisclosure" datatype="html"><source>The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a specific scale model.</source><target state="final">В каталоге используются сгенерированные изображения прототипов автомобилей. Они могут отличаться от конкретной масштабной модели</target></trans-unit>
+      <trans-unit id="catalogueSortLabel" datatype="html"><source>Order</source><target state="final">Сортировка</target></trans-unit>
+      <trans-unit id="catalogueSortDefault" datatype="html"><source>Catalogue order</source><target state="final">Порядок каталога</target></trans-unit>
+      <trans-unit id="catalogueSortTitle" datatype="html"><source>Title, A–Z</source><target state="final">По названию, А–Я</target></trans-unit>
+      <trans-unit id="catalogueSortArticle" datatype="html"><source>Article / issue number</source><target state="final">По артикулу / номеру выпуска</target></trans-unit>
     </body>
   </file>
 </xliff>

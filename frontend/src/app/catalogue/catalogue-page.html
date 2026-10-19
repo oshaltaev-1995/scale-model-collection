@@ -3,10 +3,21 @@
     <div>
       <p class="ui-eyebrow" i18n="@@catalogueBrowseEyebrow">OMA VERSTAS reference library</p>
       <h1 i18n="@@catalogueBrowseTitle">Catalogue</h1>
-      <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
-        Explore the shared scale-model reference catalogue. Records describe models and their
-        provenance; this is not a shop or marketplace.
-      </p>
+      <div class="catalogue-intro-row">
+        <p class="catalogue-intro" i18n="@@catalogueBrowseIntro">
+          Explore the shared scale-model reference catalogue. Records describe models and their
+          provenance; this is not a shop or marketplace.
+        </p>
+        <app-info-disclosure
+          label="About Catalogue illustrations"
+          i18n-label="@@catalogueIllustrationDisclosureLabel"
+        >
+          <p i18n="@@catalogueIllustrationDisclosure">
+            The Catalogue uses generated illustrations of vehicle prototypes. They may differ from a
+            specific scale model.
+          </p>
+        </app-info-disclosure>
+      </div>
     </div>
   </header>
 
@@ -24,36 +35,20 @@
       />
     </div>
     <div class="filter-grid">
-      <label class="presentation-group-filter" for="catalogue-presentation-group">
-        <span i18n="@@catalogueHistoricalGroupFilter">Historical group</span>
-        <select
-          id="catalogue-presentation-group"
-          name="cataloguePresentationGroup"
-          [(ngModel)]="presentationGroup"
-        >
-          <option value="" i18n="@@catalogueAllHistoricalGroups">All Catalogue records</option>
-          <option
-            [value]="saratovHistoricalLineageGroup"
-            i18n="@@catalogueSaratovHistoricalLineageOption"
-          >
-            Saratov historical model lineage (52 records)
-          </option>
-        </select>
-      </label>
       <label for="catalogue-manufacturer">
         <span i18n="@@catalogueManufacturerFilter">Scale-model maker / publisher</span>
         <select
           id="catalogue-manufacturer"
           name="catalogueManufacturer"
-          [(ngModel)]="manufacturerId"
+          [(ngModel)]="manufacturerGroup"
           (ngModelChange)="manufacturerChanged()"
           [disabled]="filtersLoading()"
         >
           <option value="" i18n="@@catalogueAllManufacturers">
             All scale-model makers / publishers
           </option>
-          @for (manufacturer of manufacturers(); track manufacturer.id) {
-            <option [value]="manufacturer.id">{{ manufacturer.name }}</option>
+          @for (group of manufacturerGroups(); track group.key) {
+            <option [value]="group.key">{{ groupLabel(group) }}</option>
           }
         </select>
       </label>
@@ -99,6 +94,14 @@
           }
         </select>
       </label>
+      <label for="catalogue-sort">
+        <span i18n="@@catalogueSortLabel">Order</span>
+        <select id="catalogue-sort" name="catalogueSort" [(ngModel)]="sort">
+          <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+          <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+          <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+        </select>
+      </label>
     </div>
     <div class="filter-actions">
       <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
@@ -112,21 +115,6 @@
       <p class="inline-error" role="alert">{{ filtersError() }}</p>
     }
   </form>
-
-  @if (activePresentationGroup() === saratovHistoricalLineageGroup) {
-    <aside class="presentation-group-note ui-surface" aria-labelledby="saratov-lineage-title">
-      <div>
-        <p class="ui-eyebrow" i18n="@@catalogueHistoricalGroupEyebrow">Historical group</p>
-        <h2 id="saratov-lineage-title" i18n="@@catalogueSaratovHistoricalLineageTitle">
-          Saratov historical model lineage
-        </h2>
-      </div>
-      <p i18n="@@catalogueSaratovHistoricalLineageBody">
-        A single historical view of the numbered and unnumbered production periods. Original
-        scale-model makers, articles and provenance remain unchanged.
-      </p>
-    </aside>
-  }
 
   <div class="catalogue-results-heading">
     <p aria-live="polite">{{ resultSummary() }}</p>
@@ -186,11 +174,6 @@
                   loading="lazy"
                   decoding="async"
                 />
-                @if (image.content_kind === 'prototype_illustration') {
-                  <span class="image-kind" i18n="@@catalogueIllustrationShort"
-                    >Catalogue illustration</span
-                  >
-                }
               } @else {
                 <app-catalogue-media-placeholder />
               }

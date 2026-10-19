@@ -48,7 +48,7 @@ describe('PublicProfilePage', () => {
     expect(root.textContent).toContain('Numbered Saratov');
     expect(root.textContent).toContain('Public items');
     expect(root.textContent).toContain('Москвич-408');
-    expect(root.textContent).toContain('Prototype illustration');
+    expect(root.textContent).not.toContain('Prototype illustration');
     expect(root.textContent).not.toContain('Private shelf');
     expect(root.textContent).not.toContain('Purchase price');
   });

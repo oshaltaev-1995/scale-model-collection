@@ -7,7 +7,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, Field
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import Integer, case, func, or_, select
+from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -15,7 +16,14 @@ from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
-from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
+from scale_model_collection.catalogue_presentation_groups import (
+    CATALOGUE_PRESENTATION_GROUPS,
+    PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
+    PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
+    PUBLIC_MANUFACTURER_GROUP_SARATOV,
+    PUBLIC_MANUFACTURER_GROUPS,
+    SARATOV_HISTORICAL_LINEAGE,
+)
 from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
@@ -163,6 +171,16 @@ class CatalogueManufacturerPage(BaseModel):
     total: int
 
 
+class CatalogueManufacturerGroupResponse(BaseModel):
+    key: str
+    item_count: int
+
+
+class CatalogueManufacturerGroupPage(BaseModel):
+    items: list[CatalogueManufacturerGroupResponse]
+    total: int
+
+
 class CatalogueSeriesPage(BaseModel):
     items: list[CatalogueSeriesResponse]
     page: int
@@ -180,6 +198,68 @@ class CatalogueScalePage(BaseModel):
 def _escaped_contains(value: str) -> str:
     escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return f"%{escaped}%"
+
+
+def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
+    if group_key == PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI:
+        return CatalogueManufacturer.normalized_name == "deagostini"
+    if group_key == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
+        return CatalogueManufacturer.normalized_name == "наш автопром"
+    if group_key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
+        return CatalogueItem.id.in_(SARATOV_HISTORICAL_LINEAGE.item_ids)
+    raise auth_error("CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY)
+
+
+def _natural_text_order(value: Any) -> tuple[Any, ...]:
+    cleaned = func.btrim(value)
+    first_number = func.substring(cleaned, r"([0-9]+)")
+    return (
+        case((value.is_(None), 1), else_=0),
+        case((cleaned.op("~")(r"^[0-9]+$"), 0), else_=1),
+        func.lower(func.regexp_replace(cleaned, r"[0-9].*$", "")),
+        sql_cast(func.nullif(first_number, ""), Integer).nulls_last(),
+        func.lower(cleaned),
+    )
+
+
+def _catalogue_order(
+    *,
+    sort_key: str,
+    manufacturer_group: str | None,
+    series_id: UUID | None,
+    historical_order: ColumnElement[int] | None,
+    series: Any,
+) -> tuple[Any, ...]:
+    if sort_key == "title":
+        return (CatalogueItem.normalized_name, CatalogueItem.id)
+    if sort_key == "article":
+        return (
+            *_natural_text_order(
+                func.coalesce(CatalogueItem.article_number, CatalogueItem.issue_number)
+            ),
+            CatalogueItem.id,
+        )
+    if historical_order is not None:
+        return (historical_order, CatalogueItem.id)
+    if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
+        return (
+            *_natural_text_order(CatalogueItem.article_number),
+            CatalogueItem.normalized_name,
+            CatalogueItem.id,
+        )
+    issue_order = _natural_text_order(CatalogueItem.issue_number)
+    article_order = _natural_text_order(CatalogueItem.article_number)
+    if series_id is not None:
+        return (*issue_order, CatalogueItem.normalized_name, CatalogueItem.id)
+    return (
+        CatalogueManufacturer.normalized_name,
+        case((series.normalized_name.is_(None), 1), else_=0),
+        series.normalized_name,
+        *issue_order,
+        *article_order,
+        CatalogueItem.normalized_name,
+        CatalogueItem.id,
+    )
 
 
 def _item_response(
@@ -303,11 +383,26 @@ async def list_catalogue_items(
     series_id: UUID | None = None,
     scale_id: UUID | None = None,
     presentation_group: Annotated[str | None, Query(max_length=80)] = None,
+    manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
+    sort: Literal["catalogue", "title", "article"] = "catalogue",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     historical_order: ColumnElement[int] | None = None
+    if manufacturer_group:
+        if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+            raise auth_error(
+                "CATALOGUE_MANUFACTURER_GROUP_INVALID",
+                status.HTTP_422_UNPROCESSABLE_ENTITY,
+            )
+        predicates.append(_manufacturer_group_predicate(manufacturer_group))
+        if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_SARATOV:
+            historical_order = case(
+                SARATOV_HISTORICAL_LINEAGE.ordinal_by_item_id,
+                value=CatalogueItem.id,
+                else_=len(SARATOV_HISTORICAL_LINEAGE.item_ids) + 1,
+            )
     if presentation_group:
         group = CATALOGUE_PRESENTATION_GROUPS.get(presentation_group)
         if group is None:
@@ -356,14 +451,26 @@ async def list_catalogue_items(
             )
         )
     total = int(
-        (await session.scalar(select(func.count()).select_from(CatalogueItem).where(*predicates)))
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .join(
+                    CatalogueManufacturer,
+                    CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                )
+                .where(*predicates)
+            )
+        )
         or 0
     )
     statement, _brand, _series, _scale = _item_statement()
-    order_by = (
-        (historical_order, CatalogueItem.id)
-        if historical_order is not None
-        else (CatalogueItem.normalized_name, CatalogueItem.id)
+    order_by = _catalogue_order(
+        sort_key=sort,
+        manufacturer_group=manufacturer_group,
+        series_id=series_id,
+        historical_order=historical_order,
+        series=_series,
     )
     rows = (
         await session.execute(
@@ -497,15 +604,84 @@ async def list_catalogue_manufacturers(
     )
 
 
+@router.get("/manufacturer-groups", response_model=CatalogueManufacturerGroupPage)
+async def list_catalogue_manufacturer_groups(
+    _auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueManufacturerGroupPage:
+    rows: list[CatalogueManufacturerGroupResponse] = []
+    for key in PUBLIC_MANUFACTURER_GROUPS:
+        count = int(
+            (
+                await session.scalar(
+                    select(func.count())
+                    .select_from(CatalogueItem)
+                    .join(
+                        CatalogueManufacturer,
+                        CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                    )
+                    .where(
+                        CatalogueItem.merged_into_id.is_(None),
+                        _manufacturer_group_predicate(key),
+                    )
+                )
+            )
+            or 0
+        )
+        rows.append(CatalogueManufacturerGroupResponse(key=key, item_count=count))
+    return CatalogueManufacturerGroupPage(items=rows, total=len(rows))
+
+
 @router.get("/series", response_model=CatalogueSeriesPage)
 async def list_catalogue_series(
     _auth: CurrentAuth,
     session: DBSession,
     manufacturer_id: UUID | None = None,
+    manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueSeriesPage:
+    if manufacturer_group and manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+        raise auth_error(
+            "CATALOGUE_MANUFACTURER_GROUP_INVALID",
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+        )
     predicates = [CatalogueSeries.manufacturer_id == manufacturer_id] if manufacturer_id else []
+    if manufacturer_group:
+        group_predicate = _manufacturer_group_predicate(manufacturer_group)
+        base = (
+            select(CatalogueSeries)
+            .join(CatalogueItem, CatalogueItem.series_id == CatalogueSeries.id)
+            .join(
+                CatalogueManufacturer,
+                CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+            )
+            .where(
+                CatalogueItem.merged_into_id.is_(None),
+                group_predicate,
+                *predicates,
+            )
+            .distinct()
+        )
+        count_statement = select(func.count()).select_from(base.subquery())
+        total = int((await session.scalar(count_statement)) or 0)
+        rows = list(
+            (
+                await session.execute(
+                    base.order_by(CatalogueSeries.normalized_name, CatalogueSeries.id)
+                    .offset((page - 1) * page_size)
+                    .limit(page_size)
+                )
+            ).scalars()
+        )
+        return CatalogueSeriesPage(
+            items=[
+                CatalogueSeriesResponse.model_validate(row, from_attributes=True) for row in rows
+            ],
+            page=page,
+            page_size=page_size,
+            total=total,
+        )
     total = int(
         (await session.scalar(select(func.count()).select_from(CatalogueSeries).where(*predicates)))
         or 0

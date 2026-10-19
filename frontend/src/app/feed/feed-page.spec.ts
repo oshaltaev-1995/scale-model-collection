@@ -36,7 +36,8 @@ describe('FeedPage', () => {
     expect(text).toContain('New public collection from');
     expect(text).toContain('New public item from');
     expect(text).toContain('Catalogue contribution from');
-    expect(text).toContain('Prototype illustration');
+    expect(text).not.toContain('Prototype illustration');
+    expect(fixture.nativeElement.querySelector('app-info-disclosure')).not.toBeNull();
     expect(text).toContain('Catalogue identity is shown without a separate public Catalogue route');
     expect(text).toContain('Like');
     expect(text).not.toContain('Bookmark');

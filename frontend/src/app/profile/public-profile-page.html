@@ -197,11 +197,6 @@
                   <div class="image-frame collection-image">
                     @if (collection.hero_image; as hero) {
                       <img [src]="hero.url" [alt]="hero.alt_text" />
-                      @if (hero.content_kind === 'prototype_illustration') {
-                        <span class="media-kind" i18n="@@prototypeIllustration"
-                          >Prototype illustration</span
-                        >
-                      }
                     } @else {
                       <span
                         class="placeholder"
@@ -316,20 +311,12 @@
                     }
                   </div>
                   <div class="card-copy">
-                    @if (isPrototype(item)) {
-                      <span class="media-kind" i18n="@@prototypeIllustration"
-                        >Prototype illustration</span
-                      >
-                    }
                     <h3>{{ item.name }}</h3>
                     @if (subtitle(item)) {
                       <p>{{ subtitle(item) }}</p>
                     }
                     @if (item.collection) {
                       <p class="collection-context">{{ item.collection.name }}</p>
-                    }
-                    @if (granularity(item)) {
-                      <span class="granularity">{{ granularity(item) }}</span>
                     }
                     <span class="card-action" i18n="@@viewItem">View item</span>
                   </div>
@@ -418,11 +405,6 @@
                     >
                       @if (offer.item.catalogue.primary_image; as image) {
                         <img [src]="image.url" [alt]="image.alt_text" />
-                        @if (exchangeImageIsPrototype(offer)) {
-                          <span class="media-kind" i18n="@@catalogueDetailIllustration"
-                            >Catalogue illustration</span
-                          >
-                        }
                       } @else {
                         <span
                           class="placeholder"

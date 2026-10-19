@@ -236,7 +236,7 @@ app-root {
 }
 
 .app-sidebar app-theme-selector select {
-  background: rgb(255 255 255 / 7%);
+  background-color: rgb(255 255 255 / 7%);
   border-color: rgb(255 255 255 / 18%);
   color: var(--ov-ivory-100);
 }
@@ -345,6 +345,35 @@ app-root {
   background: rgb(255 255 255 / 7%);
   border-color: transparent;
   color: var(--ov-white);
+}
+
+.support-project-link {
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--ov-rust-500) 55%, transparent);
+  border-radius: var(--ov-radius-sm);
+  color: var(--ov-rust-400);
+  display: flex;
+  font-size: var(--ov-text-sm);
+  font-weight: 760;
+  gap: 0.55rem;
+  justify-content: center;
+  min-height: var(--ov-control-height);
+  padding: 0.6rem 0.75rem;
+  text-decoration: none;
+}
+
+.support-project-link:hover {
+  background: rgb(197 99 64 / 12%);
+  color: var(--ov-rust-300);
+}
+
+.shell-navigation a:hover,
+.site-header a:hover,
+.languages a:hover,
+.brand:hover,
+.account-summary:hover,
+.support-project-link:hover {
+  text-decoration: none;
 }
 
 .site-header {
@@ -618,6 +647,10 @@ app-root:has(.site-header) main {
   .mobile-drawer .languages a[aria-current='true'] {
     background: var(--smc-primary);
     color: var(--smc-text-inverse);
+  }
+
+  .mobile-drawer .support-project-link {
+    color: var(--smc-accent-strong);
   }
 
   .drawer-logout {

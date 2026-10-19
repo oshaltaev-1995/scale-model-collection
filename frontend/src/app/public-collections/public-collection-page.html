@@ -86,17 +86,9 @@
               }
             </div>
             <div class="card-copy">
-              @if (isPrototype(item)) {
-                <span class="media-kind" i18n="@@prototypeIllustration"
-                  >Prototype illustration</span
-                >
-              }
               <h2>{{ item.name }}</h2>
               @if (subtitle(item)) {
                 <p>{{ subtitle(item) }}</p>
-              }
-              @if (granularity(item)) {
-                <span class="granularity">{{ granularity(item) }}</span>
               }
             </div>
           </a>

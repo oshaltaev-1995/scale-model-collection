@@ -33,11 +33,6 @@
             decoding="async"
             fetchpriority="high"
           />
-          @if (image.content_kind === 'prototype_illustration') {
-            <span class="image-kind" i18n="@@catalogueDetailIllustration"
-              >Catalogue illustration</span
-            >
-          }
           @if (image.attribution_required && image.public_attribution) {
             <small>{{ image.public_attribution }}</small>
           }
@@ -46,7 +41,20 @@
         }
       </div>
       <div class="detail-heading">
-        <p class="ui-eyebrow" i18n="@@catalogueReferenceEntity">Catalogue reference record</p>
+        <div class="detail-eyebrow-row">
+          <p class="ui-eyebrow" i18n="@@catalogueReferenceEntity">Catalogue reference record</p>
+          @if (record.primary_image?.content_kind === 'prototype_illustration') {
+            <app-info-disclosure
+              label="About Catalogue illustrations"
+              i18n-label="@@catalogueIllustrationDisclosureLabel"
+            >
+              <p i18n="@@catalogueIllustrationDisclosure">
+                The Catalogue uses generated illustrations of vehicle prototypes. They may differ
+                from a specific scale model.
+              </p>
+            </app-info-disclosure>
+          }
+        </div>
         <h1>{{ record.name }}</h1>
         <p class="record-maker">{{ record.manufacturer.name }}</p>
         <p class="reference-note" i18n="@@catalogueReferenceNote">

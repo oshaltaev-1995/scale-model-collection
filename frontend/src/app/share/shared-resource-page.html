@@ -27,6 +27,17 @@
           @if (collection.description) {
             <p class="description">{{ collection.description }}</p>
           }
+          @if (hasPrototypeIllustrations(collection.items)) {
+            <app-info-disclosure
+              label="About Catalogue illustrations"
+              i18n-label="@@catalogueIllustrationDisclosureLabel"
+            >
+              <p i18n="@@catalogueIllustrationDisclosure">
+                The Catalogue uses generated illustrations of vehicle prototypes. They may differ
+                from a specific scale model.
+              </p>
+            </app-info-disclosure>
+          }
           <p class="capability-note" i18n="@@anyoneWithLinkCanView">
             Anyone with this link can view this content.
           </p>
@@ -67,17 +78,9 @@
                 }
               </div>
               <div class="card-copy">
-                @if (isPrototype(item)) {
-                  <span class="media-kind" i18n="@@prototypeIllustration"
-                    >Prototype illustration</span
-                  >
-                }
                 <h2>{{ item.name }}</h2>
                 @if (subtitle(item)) {
                   <p>{{ subtitle(item) }}</p>
-                }
-                @if (granularity(item)) {
-                  <span class="granularity">{{ granularity(item) }}</span>
                 }
               </div>
             </article>
@@ -127,14 +130,6 @@
         <div class="image-frame item-image">
           @if (image(item); as imageUrl) {
             <img [src]="imageUrl" [alt]="imageAlt(item)" />
-            @if (isPrototype(item)) {
-              <div class="image-labels">
-                <span i18n="@@prototypeIllustration">Prototype illustration</span>
-                @if (granularity(item)) {
-                  <span>{{ granularity(item) }}</span>
-                }
-              </div>
-            }
           } @else {
             <span
               class="placeholder"
@@ -147,7 +142,20 @@
           }
         </div>
         <div class="item-copy">
-          <p class="eyebrow ui-eyebrow" i18n="@@sharedItem">Shared item</p>
+          <div class="shared-item-eyebrow">
+            <p class="eyebrow ui-eyebrow" i18n="@@sharedItem">Shared item</p>
+            @if (isPrototype(item)) {
+              <app-info-disclosure
+                label="About Catalogue illustrations"
+                i18n-label="@@catalogueIllustrationDisclosureLabel"
+              >
+                <p i18n="@@catalogueIllustrationDisclosure">
+                  The Catalogue uses generated illustrations of vehicle prototypes. They may differ
+                  from a specific scale model.
+                </p>
+              </app-info-disclosure>
+            }
+          </div>
           <h1>{{ item.name }}</h1>
           @if (current.owner; as owner) {
             <p class="owner">

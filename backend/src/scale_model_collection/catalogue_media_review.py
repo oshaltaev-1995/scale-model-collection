@@ -427,6 +427,11 @@ async def public_rows_from_cohort_publications(
             )
         )
     ).all()
+    # The common fail-closed state has no active publication. Return after the single bounded
+    # lookup instead of spending extra queries resolving Series/group membership for media that
+    # cannot be public. This keeps downstream feed/Exchange projections within their query budget.
+    if not publications:
+        return {}
     requested_series = {
         str(series_id)
         for series_id in await session.scalars(

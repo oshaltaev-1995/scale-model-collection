@@ -531,7 +531,13 @@ async def test_operational_maintenance_invokes_bounded_message_evidence_purge(
 
 
 async def _wait_for_process_worker(database: Database, prefix: str) -> WorkerInstance:
-    for _ in range(60):
+    # The release builder is deliberately CPU-constrained and may need more than
+    # three seconds to import the worker module while the full suite is active.
+    # Keep this a bounded startup wait; the assertions below still verify the
+    # graceful-stop and hard-kill semantics themselves.
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + 15
+    while loop.time() < deadline:
         async with database.sessions() as session:
             row = (
                 (
@@ -544,7 +550,7 @@ async def _wait_for_process_worker(database: Database, prefix: str) -> WorkerIns
             )
         if row is not None:
             return row
-        await asyncio.sleep(0.05)
+        await asyncio.sleep(0.1)
     raise AssertionError("worker process did not register a heartbeat")
 
 

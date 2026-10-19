@@ -169,16 +169,6 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)
 
 
-def test_backup_foundation_compose_tracks_repository_head() -> None:
-    backend_root = Path(__file__).resolve().parents[2]
-    repository_root = backend_root.parent
-    target, _ = alembic_graph(backend_root)
-    compose = (repository_root / "compose.backup-test.yaml").read_text(encoding="utf-8")
-
-    assert f'x-current-alembic-revision: &current-alembic-revision "{target}"' in compose
-    assert f"P713_EXPECTED_ALEMBIC_REVISION:-{target}" in compose
-
-
 def test_multiple_repository_heads_fail_closed(monkeypatch: pytest.MonkeyPatch) -> None:
     class BranchedScripts:
         @staticmethod

@@ -258,6 +258,13 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   await page.route('**/api/v1/collections/*/characteristics', async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
   });
+  await page.route('**/api/v1/account/onboarding', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"version":1,"outcome":null,"completed_at":null}',
+    });
+  });
 
   const sessionCheck = page.waitForResponse('**/api/v1/auth/me');
   await page.goto(`${origin}/login`);
@@ -269,8 +276,9 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
   await expect(signIn).toBeEnabled();
   await signIn.click();
   await expect.poll(() => csrfHeader).toBe('browser-csrf');
-  await expect(page).toHaveURL(/\/getting-started\?auto=1$/);
-  await expect(page.getByRole('heading', { name: 'Your collection, understood.' })).toBeVisible();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'New to OMA VERSTAS?' })).toBeVisible();
   const mobileMenu = page.getByRole('button', { name: 'Menu' });
   await expect(mobileMenu).toBeVisible();
   await mobileMenu.click();

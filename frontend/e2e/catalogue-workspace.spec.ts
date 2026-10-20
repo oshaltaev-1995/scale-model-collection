@@ -255,8 +255,12 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expectPlaceholderBrandAsset(page);
   await capture(page, 'catalogue-browse-desktop.png');
   await page.getByLabel('Search Catalogue').fill('Москвич');
-  await page.getByLabel('Scale-model maker / publisher').selectOption('saratov-lineage');
-  await page.getByLabel('Prototype marque').selectOption('93000000-0000-4000-8000-000000000011');
+  const makerPicker = page.getByLabel('Scale-model maker / publisher');
+  await makerPicker.fill('Saratov');
+  await page.getByRole('option', { name: /Saratov line/ }).click();
+  const marquePicker = page.getByLabel('Prototype marque');
+  await marquePicker.fill('Москвич');
+  await page.getByRole('option', { name: /Москвич/ }).click();
   await page.getByRole('button', { name: 'Show records' }).click();
   await expect(page).toHaveURL(/\/catalogue\?q=.*maker=saratov-lineage.*brand=/);
   await page.getByRole('link', { name: /Москвич-426/ }).click();
@@ -271,7 +275,10 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
   await expect(page.getByRole('link', { name: 'Factory register' })).toBeVisible();
   await expectAccessible(page);
   await capture(page, 'catalogue-detail-desktop.png');
-  await page.getByRole('link', { name: '← Catalogue' }).click();
+  await page
+    .getByRole('navigation', { name: 'Breadcrumbs' })
+    .getByRole('link', { name: 'Catalogue' })
+    .click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
 });
 
@@ -312,7 +319,10 @@ test('mobile drawer, filters, detail, and back navigation form one bounded flow'
   await page.getByRole('link', { name: /Москвич-426/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Москвич-426' })).toBeVisible();
   await expectNoOverflow(page);
-  await page.getByRole('link', { name: '← Catalogue' }).click();
+  await page
+    .getByRole('navigation', { name: 'Breadcrumbs' })
+    .getByRole('link', { name: 'Catalogue' })
+    .click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
 });
 

@@ -97,8 +97,8 @@ test.describe('first-run experience', () => {
   }) => {
     await mockFirstRun(page);
     await page.goto(`${origin}/home`);
-    await expect(page).toHaveURL(/\/getting-started\?auto=1$/u);
-    await expect(page.getByRole('heading', { name: 'Your collection, understood.' })).toBeVisible();
+    await expect(page).toHaveURL(/\/home$/u);
+    await expect(page.getByRole('heading', { name: 'New to OMA VERSTAS?' })).toBeVisible();
 
     const axe = await new AxeBuilder({ page }).analyze();
     expect(
@@ -107,7 +107,7 @@ test.describe('first-run experience', () => {
       ),
     ).toEqual([]);
 
-    await page.getByRole('button', { name: 'Skip' }).click();
+    await page.getByRole('button', { name: 'Skip for now' }).click();
     await expect(page).toHaveURL(/\/home$/u);
     await page.reload();
     await expect(page).toHaveURL(/\/home$/u);
@@ -126,7 +126,7 @@ test.describe('first-run experience', () => {
 
   test('capability-aware steps and both working start paths stay honest', async ({ page }) => {
     await mockFirstRun(page, { community: true, exchange: false });
-    await page.goto(`${origin}/home`);
+    await page.goto(`${origin}/getting-started`);
     const onboarding = page.locator('.onboarding');
     await expect(onboarding.getByText('Community', { exact: true })).toBeAttached();
     await expect(onboarding.getByText('Exchange', { exact: true })).toHaveCount(0);
@@ -153,7 +153,7 @@ test.describe('first-run experience', () => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await mockFirstRun(page);
-    await page.goto(`${origin}/home`);
+    await page.goto(`${origin}/getting-started`);
     await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

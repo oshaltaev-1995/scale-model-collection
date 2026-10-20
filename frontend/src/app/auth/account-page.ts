@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthService, LegalAcceptanceStatus } from '../core/auth.service';
@@ -22,13 +22,6 @@ export class AccountPage implements OnInit {
   protected readonly legalLoading = signal(true);
   protected acceptTerms = false;
   protected acknowledgePrivacy = false;
-  private readonly router = inject(Router);
-
-  constructor() {
-    if (this.auth.initialized() && !this.auth.user()) {
-      void this.router.navigate(['/login']);
-    }
-  }
 
   ngOnInit(): void {
     if (!this.auth.user()) {

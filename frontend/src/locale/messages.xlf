@@ -13487,15 +13487,12 @@
           <context context-type="linenumber">152,155</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="contactsVerifiedChannel" datatype="html">
-        <source>Verified inbound request channel:</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/legal/legal-page.html</context>
-          <context context-type="linenumber">157,158</context>
-        </context-group>
-      </trans-unit>
+      <trans-unit id="contactsSupportChannel" datatype="html"><source>Product support:</source></trans-unit>
+      <trans-unit id="contactsSupportAddress" datatype="html"><source>support@omaverstas.com</source></trans-unit>
+      <trans-unit id="contactsPrivacyChannel" datatype="html"><source>Privacy requests:</source></trans-unit>
+      <trans-unit id="contactsClosedAlphaStatus" datatype="html"><source> OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to admitted participants with an active account and the required access. </source></trans-unit>
       <trans-unit id="contactsUnavailable" datatype="html">
-        <source> The dedicated inbound privacy channel is not active yet. Closed Alpha social activation remains blocked until a working mailbox is verified. </source>
+        <source> The inbound support channels are temporarily unavailable. Please try this page again later; do not reply to transactional noreply messages. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/legal/legal-page.html</context>
           <context context-type="linenumber">162,165</context>
@@ -13818,7 +13815,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="exchangeContextUnavailable" datatype="html">
-        <source>Exchange item unavailable</source>
+        <source>The exchange offer attached to this message is no longer available. The collection item may still exist or have been relisted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/messages/messages-page.html</context>
           <context context-type="linenumber">251,253</context>
@@ -20098,6 +20095,15 @@
       <trans-unit id="catalogueIllustrationReviewEmptyBody" datatype="html"><source>Change the review filters or clear the search to continue.</source></trans-unit>
       <trans-unit id="catalogueIllustrationPages" datatype="html"><source>Catalogue illustration pages</source></trans-unit>
       <trans-unit id="page" datatype="html"><source>Page</source></trans-unit>
+      <trans-unit id="authSessionCheckUnavailable" datatype="html"><source> We could not check your session. Check your connection and try again. </source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryCatalogue" datatype="html"><source>Entire Catalogue</source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryManufacturer" datatype="html"><source>Selected manufacturer / publisher</source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummarySeries" datatype="html"><source>Selected series</source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryGroup" datatype="html"><source>Selected historical group</source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryBeforeStatus" datatype="html"><source> Summary before the review-status filter; the search query is included. </source></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryNoSearch" datatype="html"><source>No search query applied.</source></trans-unit>
+      <trans-unit id="catalogueIllustrationFilteredResults" datatype="html"><source>results after all filters</source></trans-unit>
+      <trans-unit id="catalogueIllustrationPublishedInSelection" datatype="html"><source>in this selected set</source></trans-unit>
     </body>
   </file>
 </xliff>

@@ -154,13 +154,23 @@
       </p>
       @if (configuration()?.privacy_contact_email; as email) {
         <p>
-          <span i18n="@@contactsVerifiedChannel">Verified inbound request channel:</span>
+          <span i18n="@@contactsSupportChannel">Product support:</span>
+          <a href="mailto:support@omaverstas.com" i18n="@@contactsSupportAddress"
+            >support@omaverstas.com</a
+          >
+        </p>
+        <p>
+          <span i18n="@@contactsPrivacyChannel">Privacy requests:</span>
           <a [href]="'mailto:' + email">{{ email }}</a>
+        </p>
+        <p i18n="@@contactsClosedAlphaStatus">
+          OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to
+          admitted participants with an active account and the required access.
         </p>
       } @else {
         <p class="contact-unavailable" role="status" i18n="@@contactsUnavailable">
-          The dedicated inbound privacy channel is not active yet. Closed Alpha social activation
-          remains blocked until a working mailbox is verified.
+          The inbound support channels are temporarily unavailable. Please try this page again
+          later; do not reply to transactional noreply messages.
         </p>
       }
       <h2 i18n="@@contactsRequestHeading">What to include</h2>

@@ -91,7 +91,9 @@ describe('MessagesPage', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Context model');
-    expect(root.textContent).toContain('Exchange item unavailable');
+    expect(root.textContent).toContain(
+      'The exchange offer attached to this message is no longer available',
+    );
     expect(root.querySelector('a[href="/u/collector-43/items/item-1"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue/items/catalogue-1"]')).not.toBeNull();
   });
@@ -109,7 +111,9 @@ describe('MessagesPage', () => {
     });
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).toContain('Message removed');
-    expect(root.textContent).not.toContain('Exchange item unavailable');
+    expect(root.textContent).not.toContain(
+      'The exchange offer attached to this message is no longer available',
+    );
     expect(root.querySelector('.message-context')).toBeNull();
   });
 

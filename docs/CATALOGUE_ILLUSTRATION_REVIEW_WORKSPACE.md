@@ -28,6 +28,18 @@ Owner/Admin and Catalogue Reviewer accounts; Community Moderator alone does not 
    conflict and cannot approve a replacement file accidentally.
 6. Return to the grid. Filters, page and focused release remain in the URL.
 
+The readiness strip is a server-computed summary for the selected Catalogue, manufacturer,
+series, or Saratov historical group. It includes the search query but deliberately precedes the
+review-status filter; the result count beside it includes every active filter. Counts therefore do
+not change merely because the reviewer opens page 2 or the final partial page. Publication
+readiness remains a separate full-cohort calculation and is never narrowed by search, status, or
+pagination.
+
+Returning from release detail restores actual keyboard focus to the originating card after the
+grid has rendered. If that card no longer belongs to the filtered result, focus moves to the
+readiness summary. An already focused search or filter control is not overridden. The same filter,
+grid, detail, history, action, and return flow is supported in the 390-pixel mobile layout.
+
 The decision is independent for each release even where several releases reuse the same media.
 “Replacement required” never rejects or deletes that shared media.
 
@@ -53,7 +65,9 @@ package.
 Canonical source titles remain unchanged for provenance, import identity and English presentation.
 Russian presentation is stored separately and uses a conservative reviewed domestic-maker/product
 vocabulary; it is not general transliteration. Search covers canonical source spelling, the Russian
-display form, aliases, issue and article. Re-running ingestion does not clear the display field.
+display form, aliases, issue and article. Search-only normalization treats supported Unicode dash
+characters and repeated whitespace consistently; it does not rewrite canonical names, aliases,
+UUIDs, articles, or issue values. Re-running ingestion does not clear the display field.
 Ambiguous titles remain unchanged pending evidence, independently of unresolved prototype-brand
 relationships.
 

@@ -3,6 +3,7 @@
   <file source-language="en" target-language="ru" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="authBrandLine" datatype="html"><source>Your collection, your space.</source><target state="final">Своя коллекция — своё пространство</target></trans-unit>
+      <trans-unit id="authSessionCheckUnavailable" datatype="html"><source> We could not check your session. Check your connection and try again. </source><target state="final">Не удалось проверить защищённый сеанс. Проверьте подключение и повторите попытку.</target></trans-unit>
       <trans-unit id="applicationBrand" datatype="html">
         <source>OMA VERSTAS</source>
         <target state="final">OMA VERSTAS</target>
@@ -2151,7 +2152,7 @@
       <trans-unit id="exchangeMessageTo" datatype="html"><source>Message to</source><target state="final">Сообщение для</target></trans-unit>
       <trans-unit id="exchangeAboutItem" datatype="html"><source>About this item</source><target state="final">Об этом экземпляре</target></trans-unit>
       <trans-unit id="exchangeComposePlaceholder" datatype="html"><source>Write a message to the collector</source><target state="final">Напишите сообщение коллекционеру</target></trans-unit>
-      <trans-unit id="exchangeContextUnavailable" datatype="html"><source>Exchange item unavailable</source><target state="final">Предмет обмена недоступен</target></trans-unit>
+      <trans-unit id="exchangeContextUnavailable" datatype="html"><source>The exchange offer attached to this message is no longer available. The collection item may still exist or have been relisted.</source><target state="final">Предложение обмена, прикреплённое к этому сообщению, больше недоступно. Сам экземпляр коллекции мог сохраниться или быть повторно выставлен на обмен.</target></trans-unit>
       <trans-unit id="exchangeContextUnavailableError" datatype="html"><source>This exchange item is no longer available.</source><target state="final">Этот экземпляр больше недоступен для обмена.</target></trans-unit>
       <trans-unit id="exchangeViewCatalogueReference" datatype="html"><source>Catalogue reference</source><target state="final">Запись Каталога</target></trans-unit>
       <trans-unit id="moderationMessageContextEvidence" datatype="html"><source>Message context evidence</source><target state="final">Контекст сообщения</target></trans-unit>
@@ -2440,8 +2441,11 @@
       <trans-unit id="contactsEyebrow" datatype="html"><source>Support and privacy</source><target state="final">Поддержка и персональные данные</target></trans-unit>
       <trans-unit id="contactsTitle" datatype="html"><source>Contacts &amp; privacy requests</source><target state="final">Контакты и обращения по персональным данным</target></trans-unit>
       <trans-unit id="contactsOperator" datatype="html"><source> Operator: Shaltaev Oleg Alekseevich, an individual. Do not send passwords, verification tokens, passport scans or payment-card data. </source><target state="final">Оператор: физическое лицо Шалтаев Олег Алексеевич. Не отправляйте пароли, токены подтверждения, сканы паспорта или данные платёжных карт.</target></trans-unit>
-      <trans-unit id="contactsVerifiedChannel" datatype="html"><source>Verified inbound request channel:</source><target state="final">Проверенный входящий канал обращений:</target></trans-unit>
-      <trans-unit id="contactsUnavailable" datatype="html"><source> The dedicated inbound privacy channel is not active yet. Closed Alpha social activation remains blocked until a working mailbox is verified. </source><target state="final">Выделенный входящий канал для обращений по персональным данным пока не работает. Активация социальных функций закрытой альфа-версии заблокирована до проверки рабочего почтового ящика.</target></trans-unit>
+      <trans-unit id="contactsSupportChannel" datatype="html"><source>Product support:</source><target state="final">Поддержка продукта:</target></trans-unit>
+      <trans-unit id="contactsSupportAddress" datatype="html"><source>support@omaverstas.com</source><target state="final">support@omaverstas.com</target></trans-unit>
+      <trans-unit id="contactsPrivacyChannel" datatype="html"><source>Privacy requests:</source><target state="final">Обращения по персональным данным:</target></trans-unit>
+      <trans-unit id="contactsClosedAlphaStatus" datatype="html"><source> OMA VERSTAS is in Closed Alpha. Community and Messaging/Exchange are available only to admitted participants with an active account and the required access. </source><target state="final">OMA VERSTAS находится в закрытой альфа-версии. Сообщество и сообщения/обмен доступны только допущенным участникам с активной учётной записью и необходимым доступом.</target></trans-unit>
+      <trans-unit id="contactsUnavailable" datatype="html"><source> The inbound support channels are temporarily unavailable. Please try this page again later; do not reply to transactional noreply messages. </source><target state="final">Входящие каналы поддержки временно недоступны. Повторите попытку позже; не отвечайте на транзакционные письма с адреса noreply.</target></trans-unit>
       <trans-unit id="contactsRequestHeading" datatype="html"><source>What to include</source><target state="final">Что указать в обращении</target></trans-unit>
       <trans-unit id="contactsRequestBody" datatype="html"><source> State whether you request access, correction, deletion, export, restriction, withdrawal of public-profile dissemination consent or report a security/privacy concern. Write from the account email when possible. Additional identity confirmation may be requested without asking for excessive documents. </source><target state="final">Укажите, запрашиваете ли вы доступ, исправление, удаление, экспорт, ограничение обработки, отзыв согласия на распространение данных публичного профиля либо сообщаете о проблеме безопасности или приватности. По возможности пишите с адреса учётной записи. Может потребоваться дополнительное подтверждение личности без запроса избыточных документов.</target></trans-unit>
       <trans-unit id="contactsProductSupportHeading" datatype="html"><source>Product support</source><target state="final">Поддержка продукта</target></trans-unit>
@@ -2591,6 +2595,14 @@
       <trans-unit id="catalogueIllustrationDecisionHistory" datatype="html"><source>Decision history</source><target state="final">История решений</target></trans-unit>
       <trans-unit id="catalogueIllustrationSearchPlaceholder" datatype="html"><source>Model, article or issue number</source><target state="final">Модель, артикул или номер выпуска</target></trans-unit>
       <trans-unit id="catalogueIllustrationReadiness" datatype="html"><source>Illustration review readiness</source><target state="final">Готовность проверки изображений</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryCatalogue" datatype="html"><source>Entire Catalogue</source><target state="final">Весь Каталог</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryManufacturer" datatype="html"><source>Selected manufacturer / publisher</source><target state="final">Выбранный производитель / издатель</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummarySeries" datatype="html"><source>Selected series</source><target state="final">Выбранная серия</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryGroup" datatype="html"><source>Selected historical group</source><target state="final">Выбранная историческая группа</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryBeforeStatus" datatype="html"><source> Summary before the review-status filter; the search query is included. </source><target state="final">Сводка до применения фильтра статуса проверки; поисковый запрос учтён.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationSummaryNoSearch" datatype="html"><source>No search query applied.</source><target state="final">Поисковый запрос не применён.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationFilteredResults" datatype="html"><source>results after all filters</source><target state="final">результатов после всех фильтров</target></trans-unit>
+      <trans-unit id="catalogueIllustrationPublishedInSelection" datatype="html"><source>in this selected set</source><target state="final">в выбранной выборке</target></trans-unit>
       <trans-unit id="catalogueIllustrationMakerFilter" datatype="html"><source>Manufacturer / publisher</source><target state="final">Производитель / издатель</target></trans-unit>
       <trans-unit id="allManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все производители</target></trans-unit>
       <trans-unit id="catalogueIllustrationSaratovGroup" datatype="html"><source>Saratov historical line</source><target state="final">Историческая саратовская линия</target></trans-unit>

@@ -1,5 +1,18 @@
 <label class="theme-selector" [class.compact]="compact()">
-  <span i18n="@@themeAppearance">Appearance</span>
+  <span class="theme-selector-label" i18n="@@themeAppearance">Appearance</span>
+  <span class="theme-current-icon" aria-hidden="true">
+    @switch (theme.preference()) {
+      @case ('light') {
+        ☀
+      }
+      @case ('dark') {
+        ◐
+      }
+      @default {
+        ◑
+      }
+    }
+  </span>
   <select
     [value]="theme.preference()"
     (change)="selectTheme($event)"

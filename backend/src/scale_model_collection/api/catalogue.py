@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Integer, case, func, or_, select
+from sqlalchemy import Integer, case, func, select
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
@@ -18,7 +18,6 @@ from scale_model_collection.catalogue_display_names import (
     catalogue_item_sort_expression,
     requested_locale,
 )
-from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.catalogue_presentation_groups import (
@@ -30,6 +29,10 @@ from scale_model_collection.catalogue_presentation_groups import (
     SARATOV_HISTORICAL_LINEAGE,
 )
 from scale_model_collection.catalogue_provenance import provenance_projection
+from scale_model_collection.catalogue_search import (
+    catalogue_search_predicate,
+    normalize_catalogue_search_text,
+)
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CatalogueAlias,
@@ -198,11 +201,6 @@ class CatalogueScalePage(BaseModel):
     page: int
     page_size: int
     total: int
-
-
-def _escaped_contains(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    return f"%{escaped}%"
 
 
 def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
@@ -435,32 +433,12 @@ async def list_catalogue_items(
         predicates.append(CatalogueItem.scale_id == scale_id)
     if q and (term := q.strip()):
         try:
-            display_term, normalized_term = normalize_catalogue_name(term, maximum_length=200)
+            normalized_term = normalize_catalogue_search_text(term)
         except ValueError as exc:
             raise auth_error(
                 "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
             ) from exc
-        display_pattern = _escaped_contains(display_term)
-        normalized_pattern = _escaped_contains(normalized_term)
-        predicates.append(
-            or_(
-                CatalogueItem.name.ilike(display_pattern, escape="\\"),
-                CatalogueItem.normalized_name.ilike(normalized_pattern, escape="\\"),
-                CatalogueItem.display_name_ru.ilike(display_pattern, escape="\\"),
-                CatalogueItem.normalized_display_name_ru.ilike(normalized_pattern, escape="\\"),
-                CatalogueItem.article_number.ilike(display_pattern, escape="\\"),
-                CatalogueItem.prototype_model.ilike(display_pattern, escape="\\"),
-                select(CatalogueAlias.id)
-                .where(
-                    CatalogueAlias.catalogue_item_id == CatalogueItem.id,
-                    or_(
-                        CatalogueAlias.value.ilike(display_pattern, escape="\\"),
-                        CatalogueAlias.normalized_value.ilike(normalized_pattern, escape="\\"),
-                    ),
-                )
-                .exists(),
-            )
-        )
+        predicates.append(catalogue_search_predicate(normalized_term))
     total = int(
         (
             await session.scalar(

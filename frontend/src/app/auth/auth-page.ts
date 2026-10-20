@@ -25,6 +25,9 @@ export class AuthPage {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly success = signal('');
+  protected readonly sessionUnavailable = signal(
+    this.route.snapshot.queryParamMap.get('session') === 'unavailable',
+  );
   protected readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -102,7 +105,7 @@ export class AuthPage {
           .pipe(finalize(() => this.busy.set(false)))
           .subscribe({
             next: (user) => {
-              const navigate = () => void this.router.navigate(['/home']);
+              const navigate = () => void this.router.navigateByUrl(this.returnUrl());
               if (user.preferred_locale === this.locale.current) navigate();
               else this.locale.updatePreference(this.locale.current).subscribe({ next: navigate });
             },
@@ -128,6 +131,30 @@ export class AuthPage {
           ),
         error: (error: unknown) => this.error.set(this.auth.handleError(error)),
       });
+  }
+
+  protected retrySessionCheck(): void {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.error.set('');
+    this.auth
+      .retryInitialization()
+      .pipe(finalize(() => this.busy.set(false)))
+      .subscribe({
+        next: (user) => {
+          if (user) void this.router.navigateByUrl(this.returnUrl());
+          else if (this.auth.initializationFailed())
+            this.error.set(
+              $localize`:@@authSessionCheckUnavailable:We could not check your session. Check your connection and try again.`,
+            );
+          else this.sessionUnavailable.set(false);
+        },
+      });
+  }
+
+  private returnUrl(): string {
+    const value = this.route.snapshot.queryParamMap.get('returnUrl');
+    return value?.startsWith('/') && !value.startsWith('//') ? value : '/home';
   }
 
   private successMessage(): string {

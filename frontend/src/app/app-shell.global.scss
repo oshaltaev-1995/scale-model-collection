@@ -719,8 +719,13 @@ app-root:has(.site-header) main {
     width: 7rem;
   }
 
-  app-root:has(.site-header) .site-header nav app-theme-selector label > span {
+  app-root:has(.site-header) .site-header nav app-theme-selector .theme-selector-label {
     display: none;
+  }
+
+  app-root:has(.site-header) .site-header nav app-theme-selector .theme-current-icon {
+    display: inline-grid;
+    place-items: center;
   }
 
   app-root:has(.site-header) .site-header nav a {

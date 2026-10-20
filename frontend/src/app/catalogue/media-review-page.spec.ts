@@ -75,6 +75,30 @@ describe('CatalogueMediaReviewPage', () => {
     expect(root.textContent).toContain('Not public');
   });
 
+  it('renders server-wide summary counts instead of recounting the current page', () => {
+    api.listIllustrationReviewItems.mockReturnValue(
+      of(
+        page([item()], {
+          item_count: 485,
+          suitable_count: 320,
+          requires_review_count: 101,
+          replacement_required_count: 40,
+          no_image_count: 24,
+          published_count: 52,
+          scope_kind: 'manufacturer',
+        }),
+      ),
+    );
+    queryParams.next(convertToParamMap({ maker: 'maker-a', page: '2' }));
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.readiness')?.textContent).toContain('485');
+    expect(root.querySelector('.readiness')?.textContent).toContain('101');
+    expect(root.querySelector('.readiness')?.textContent).toContain(
+      'Selected manufacturer / publisher',
+    );
+  });
+
   it('preserves filters in URL navigation and opens an item without losing the list state', () => {
     const root = fixture.nativeElement as HTMLElement;
     root.querySelector<HTMLButtonElement>('.review-card')?.click();
@@ -167,6 +191,34 @@ describe('CatalogueMediaReviewPage', () => {
     publish.click();
     expect(api.publishIllustrationCohort).toHaveBeenCalledWith('series', 'series-a');
   });
+
+  it('restores real keyboard focus to the returning card after detail navigation', () => {
+    const component = fixture.componentInstance as unknown as {
+      focusItemId: string;
+      restoreGridFocus(): void;
+    };
+    component.focusItemId = 'item-a';
+    component.restoreGridFocus();
+    expect(document.activeElement?.id).toBe('review-item-item-a');
+  });
+
+  it('falls back to the review summary without stealing focus from an active filter', () => {
+    const component = fixture.componentInstance as unknown as {
+      focusItemId: string;
+      restoreGridFocus(): void;
+    };
+    component.focusItemId = 'missing-item';
+    component.restoreGridFocus();
+    expect(document.activeElement?.id).toBe('review-grid-return');
+
+    const search = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      'input[type="search"]',
+    );
+    search?.focus();
+    component.focusItemId = 'item-a';
+    component.restoreGridFocus();
+    expect(document.activeElement).toBe(search);
+  });
 });
 
 function user(owner: boolean) {
@@ -249,8 +301,27 @@ function detail(
   };
 }
 
-function page(items: CatalogueIllustrationReviewItem[]) {
-  return { items, page: 1, page_size: 24, total: items.length, cohort: null };
+function page(items: CatalogueIllustrationReviewItem[], summary = {}) {
+  return {
+    items,
+    page: 1,
+    page_size: 24,
+    total: items.length,
+    summary: {
+      scope_kind: 'catalogue' as const,
+      scope_key: null,
+      search_applied: false,
+      item_count: items.length,
+      suitable_count: 0,
+      requires_review_count: items.filter((entry) => entry.review_state === 'requires_review')
+        .length,
+      replacement_required_count: 0,
+      no_image_count: 0,
+      published_count: 0,
+      ...summary,
+    },
+    cohort: null,
+  };
 }
 
 function cohort(overrides: Record<string, unknown> = {}) {

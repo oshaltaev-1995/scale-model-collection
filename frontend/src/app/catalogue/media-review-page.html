@@ -304,9 +304,24 @@
 
     <section
       class="readiness"
+      id="review-grid-return"
+      tabindex="-1"
       aria-label="Illustration review readiness"
       i18n-aria-label="@@catalogueIllustrationReadiness"
     >
+      <p class="readiness-scope">
+        <strong>{{ summaryScopeLabel() }}</strong>
+        <span i18n="@@catalogueIllustrationSummaryBeforeStatus">
+          Summary before the review-status filter; the search query is included.
+        </span>
+        @if (!readiness().search_applied) {
+          <span i18n="@@catalogueIllustrationSummaryNoSearch">No search query applied.</span>
+        }
+        <span>
+          {{ total() }}
+          <span i18n="@@catalogueIllustrationFilteredResults">results after all filters</span>
+        </span>
+      </p>
       <div>
         <strong>{{ readiness().total }}</strong
         ><span i18n="@@catalogueIllustrationReadinessTotal">Total</span>
@@ -332,7 +347,7 @@
           >{{ readiness().published }}
           <span i18n="@@catalogueIllustrationPublishedCount">published</span></strong
         >
-        <span>{{ publicReason(readiness().public_reason) }}</span>
+        <span i18n="@@catalogueIllustrationPublishedInSelection">in this selected set</span>
       </div>
     </section>
 

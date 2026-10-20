@@ -8,6 +8,7 @@ import {
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { vi } from 'vitest';
 
 import { API_BASE_URL } from './api-base-url';
@@ -262,5 +263,50 @@ describe('AuthService session expiry', () => {
 
     expect(auth.user()).toBeNull();
     expect(navigate).not.toHaveBeenCalled();
+  });
+});
+
+describe('AuthService initialization', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  function setup(): { auth: AuthService; controller: HttpTestingController } {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: Router, useValue: { navigate: vi.fn(), url: '/account', config: [] } },
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
+    return {
+      auth: TestBed.inject(AuthService),
+      controller: TestBed.inject(HttpTestingController),
+    };
+  }
+
+  it('treats a normal 401 probe as an initialized guest', async () => {
+    const { auth, controller } = setup();
+    const result = firstValueFrom(auth.ensureInitialized());
+    controller.expectOne('/api/v1/auth/csrf').flush({ code: 'AUTH_CSRF_READY' });
+    controller.expectOne('/api/v1/auth/me').flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(await result).toBeNull();
+    expect(auth.initialized()).toBe(true);
+    expect(auth.initializationFailed()).toBe(false);
+  });
+
+  it('exposes a retryable state for a failed session probe and recovers', async () => {
+    const { auth, controller } = setup();
+    const failed = firstValueFrom(auth.ensureInitialized());
+    controller.expectOne('/api/v1/auth/csrf').flush({ code: 'AUTH_CSRF_READY' });
+    controller.expectOne('/api/v1/auth/me').flush({}, { status: 503, statusText: 'Unavailable' });
+    expect(await failed).toBeNull();
+    expect(auth.initializationFailed()).toBe(true);
+
+    const retried = firstValueFrom(auth.retryInitialization());
+    controller.expectOne('/api/v1/auth/csrf').flush({ code: 'AUTH_CSRF_READY' });
+    controller.expectOne('/api/v1/auth/me').flush(user);
+    expect(await retried).toEqual(user);
+    expect(auth.initializationFailed()).toBe(false);
+    controller.verify();
   });
 });

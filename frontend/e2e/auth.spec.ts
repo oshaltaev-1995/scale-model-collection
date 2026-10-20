@@ -40,7 +40,7 @@ test('an anonymous session probe does not redirect public legal routes to login'
         terms_version: '2026-10-17',
         privacy_policy_version: '2026-10-17',
         public_profile_consent_version: '2026-10-17',
-        privacy_contact_email: 'privacy@example.test',
+        privacy_contact_email: 'privacy@omaverstas.com',
         rkn_notification_status: 'submitted_registry_pending',
       }),
     }),
@@ -55,6 +55,15 @@ test('an anonymous session probe does not redirect public legal routes to login'
   await expect(
     page.getByRole('heading', { level: 1, name: 'Contacts & privacy requests' }),
   ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'support@omaverstas.com' })).toHaveAttribute(
+    'href',
+    'mailto:support@omaverstas.com',
+  );
+  await expect(page.getByRole('link', { name: 'privacy@omaverstas.com' })).toHaveAttribute(
+    'href',
+    'mailto:privacy@omaverstas.com',
+  );
+  await expect(page.getByText(/Community and Messaging\/Exchange are available/)).toBeVisible();
 });
 
 test('root locale chooser prefers an authenticated account and otherwise remembers a guest', async ({

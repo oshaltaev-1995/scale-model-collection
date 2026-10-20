@@ -83,6 +83,20 @@ button.danger {
   gap: 0.65rem;
 }
 
+.readiness:focus-visible {
+  outline: 0.2rem solid var(--smc-focus-ring);
+  outline-offset: 0.2rem;
+}
+
+.readiness-scope {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin: 0 0 0.2rem;
+  color: var(--smc-text-muted);
+}
+
 .readiness > div {
   display: grid;
   align-content: start;

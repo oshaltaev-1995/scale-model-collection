@@ -80,7 +80,9 @@
               <article class="comment" [attr.aria-label]="commentAuthor(comment)">
                 <header>
                   <strong>{{ commentAuthor(comment) }}</strong>
-                  <time [attr.datetime]="comment.created_at">{{ comment.created_at }}</time>
+                  <time [attr.datetime]="comment.created_at">{{
+                    comment.created_at | date: 'medium'
+                  }}</time>
                 </header>
                 @if (comment.state === 'available') {
                   @if (editing()?.id === comment.id) {
@@ -129,6 +131,9 @@
                       <article class="comment reply" [attr.aria-label]="commentAuthor(reply)">
                         <header>
                           <strong>{{ commentAuthor(reply) }}</strong>
+                          <time [attr.datetime]="reply.created_at">{{
+                            reply.created_at | date: 'medium'
+                          }}</time>
                         </header>
                         @if (reply.state === 'available') {
                           @if (editing()?.id === reply.id) {

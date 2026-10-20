@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -13,7 +14,7 @@ import {
 import { CommunityPostCard } from './community-post-card';
 
 @Component({
-  imports: [CommunityPostCard, FormsModule, RouterLink],
+  imports: [CommunityPostCard, DatePipe, FormsModule, RouterLink],
   selector: 'app-community-detail-page',
   styleUrl: './community-detail-page.scss',
   templateUrl: './community-detail-page.html',

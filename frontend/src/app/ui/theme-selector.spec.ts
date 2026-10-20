@@ -19,6 +19,8 @@ describe('ThemeSelector', () => {
     fixture.detectChanges();
 
     const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
+    expect(fixture.nativeElement.querySelector('.theme-current-icon')?.textContent).toContain('◑');
+    expect(select.getAttribute('aria-label')).toBe('Appearance');
     expect([...select.options].map((option) => option.value)).toEqual(['system', 'light', 'dark']);
 
     select.value = 'dark';

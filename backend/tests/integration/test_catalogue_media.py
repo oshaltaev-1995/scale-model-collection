@@ -360,6 +360,134 @@ async def test_item_centric_review_records_exact_selection_and_keeps_public_fail
 
 
 @pytest.mark.integration
+async def test_review_summary_spans_all_pages_and_ignores_only_review_state_filter(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, reviewer, database, settings, storage = catalogue_media_context
+    collector_headers, reviewer_headers, _collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Paged summary publisher")
+        items = [
+            await mutation.create_item(
+                manufacturer_id=manufacturer.id,
+                name=f"Paged summary model {index:02d}",
+            )
+            for index in range(51)
+        ]
+        item_ids = [item.id for item in items]
+
+    for index, colour in ((0, "red"), (25, "green"), (50, "blue")):
+        media = await _submit(
+            collector,
+            database,
+            settings,
+            storage,
+            collector_headers,
+            item_ids[index],
+            _jpeg(colour),
+        )
+        await _approve_primary(reviewer, reviewer_headers, media)
+
+    for index, decision in ((0, "suitable"), (25, "replacement_required")):
+        page = await reviewer.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=reviewer_headers,
+            params={"q": f"Paged summary model {index:02d}"},
+        )
+        selected = page.json()["items"][0]["selection"]
+        response = await reviewer.put(
+            f"/api/v1/catalogue/review/illustrations/items/{item_ids[index]}/decision",
+            headers=reviewer_headers,
+            json={
+                "expected_selection_fingerprint": selected["selection_fingerprint"],
+                "decision": decision,
+                "comment": "Wrong execution" if decision == "replacement_required" else None,
+            },
+        )
+        assert response.status_code == 200, response.text
+
+    expected_summary = {
+        "scope_kind": "catalogue",
+        "scope_key": None,
+        "search_applied": True,
+        "item_count": 51,
+        "suitable_count": 1,
+        "requires_review_count": 1,
+        "replacement_required_count": 1,
+        "no_image_count": 48,
+        "published_count": 0,
+    }
+    for page_number, expected_page_size in ((1, 24), (2, 24), (3, 3)):
+        response = await reviewer.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=reviewer_headers,
+            params={"q": "Paged summary", "page": page_number, "page_size": 24},
+        )
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert len(body["items"]) == expected_page_size
+        assert body["total"] == 51
+        assert body["summary"] == expected_summary
+
+    filtered = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"q": "Paged summary", "review_state": "suitable"},
+    )
+    assert filtered.status_code == 200, filtered.text
+    assert filtered.json()["total"] == 1
+    assert filtered.json()["summary"] == expected_summary
+
+    narrowed = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"q": "Paged summary model 50"},
+    )
+    assert narrowed.json()["summary"]["item_count"] == 1
+    assert narrowed.json()["summary"]["requires_review_count"] == 1
+
+
+@pytest.mark.integration
+async def test_catalogue_and_reviewer_search_share_dash_space_and_alias_normalization(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    collector, reviewer, database, _settings, _storage = catalogue_media_context
+    collector_headers, reviewer_headers, _collector_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Search publisher")
+        first = await mutation.create_item(
+            manufacturer_id=manufacturer.id, name="ИЖ-2125 Комби", issue_number="1"
+        )
+        second = await mutation.create_item(
+            manufacturer_id=manufacturer.id, name="ИЖ 2125 Комби", issue_number="2"
+        )
+        for item in (first, second):
+            await mutation.add_alias(item.id, "ИЖ Комби")
+            await mutation.add_alias(item.id, "1500 Комби")
+        expected = {str(first.id), str(second.id)}
+
+    for query in ("иж 2125", "ИЖ-2125", "ИЖ‑2125", "иж комби", "1500 комби"):
+        public = await collector.get(
+            "/api/v1/catalogue/items", headers=collector_headers, params={"q": query}
+        )
+        review = await reviewer.get(
+            "/api/v1/catalogue/review/illustrations/items",
+            headers=reviewer_headers,
+            params={"q": query},
+        )
+        assert public.status_code == 200, public.text
+        assert review.status_code == 200, review.text
+        assert {row["id"] for row in public.json()["items"]} == expected
+        assert {row["id"] for row in review.json()["items"]} == expected
+
+
+@pytest.mark.integration
 async def test_ordinary_user_cannot_start_or_finalize_shared_catalogue_media_upload(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:

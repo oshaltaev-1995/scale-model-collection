@@ -51,7 +51,20 @@ export interface CatalogueIllustrationReviewPage {
   page: number;
   page_size: number;
   total: number;
+  summary: CatalogueIllustrationReviewSummary;
   cohort: CatalogueIllustrationCohort | null;
+}
+
+export interface CatalogueIllustrationReviewSummary {
+  scope_kind: 'catalogue' | 'manufacturer' | 'series' | 'presentation_group';
+  scope_key: string | null;
+  search_applied: boolean;
+  item_count: number;
+  suitable_count: number;
+  requires_review_count: number;
+  replacement_required_count: number;
+  no_image_count: number;
+  published_count: number;
 }
 
 export interface CatalogueIllustrationReviewDetail extends CatalogueIllustrationReviewItem {

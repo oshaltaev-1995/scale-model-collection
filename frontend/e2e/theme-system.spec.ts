@@ -163,6 +163,9 @@ for (const [locale, origin, appearance] of [
       await page.goto(`${origin}/register`);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       await expect(page.getByLabel(appearance, { exact: true })).toHaveValue('dark');
+      if (width <= 390) {
+        await expect(page.locator('.site-header .theme-current-icon')).toBeVisible();
+      }
       await expect
         .poll(() => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor))
         .toBe('rgb(12, 33, 29)');
@@ -246,6 +249,7 @@ for (const mode of ['light', 'dark'] as const) {
     await page.goto(`${englishOrigin}/account`);
     await page.getByRole('button', { name: 'Menu' }).click();
     await expect(page.locator('.mobile-drawer')).toBeVisible();
+    await expect(page.locator('.mobile-drawer .theme-current-icon')).toBeVisible();
     await page.screenshot({ path: resolve(evidence, `${mode}-mobile-drawer.png`), fullPage: true });
 
     expect(

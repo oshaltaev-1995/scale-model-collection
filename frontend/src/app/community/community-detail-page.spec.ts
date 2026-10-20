@@ -3,7 +3,7 @@ import { ActivatedRoute, convertToParamMap, Router, provideRouter } from '@angul
 import { BehaviorSubject, of } from 'rxjs';
 import { vi } from 'vitest';
 
-import { CommunityPost, CommunityService } from '../core/community.service';
+import { CommunityComment, CommunityPost, CommunityService } from '../core/community.service';
 import { CommunityDetailPage } from './community-detail-page';
 
 const post: CommunityPost = {
@@ -21,6 +21,19 @@ const post: CommunityPost = {
   comment_count: 0,
   viewer_reacted: false,
   viewer_saved: false,
+};
+
+const comment: CommunityComment = {
+  id: 'comment-a',
+  post_id: post.id,
+  parent_comment_id: null,
+  author: { state: 'active', handle: 'reader', display_name: 'Reader' },
+  state: 'available',
+  body: 'Readable timestamp.',
+  created_at: '2026-10-18T14:12:23.331039Z',
+  updated_at: '2026-10-18T14:12:23.331039Z',
+  edited_at: null,
+  is_owner: false,
 };
 
 describe('CommunityDetailPage', () => {
@@ -42,7 +55,7 @@ describe('CommunityDetailPage', () => {
           useValue: {
             get,
             remove,
-            listComments: () => of({ items: [], next_cursor: null }),
+            listComments: () => of({ items: [comment], next_cursor: null }),
             errorMessage: () => 'Community unavailable',
           },
         },
@@ -57,6 +70,11 @@ describe('CommunityDetailPage', () => {
     fixture.detectChanges();
     expect(get).toHaveBeenCalledWith('post-a');
     expect(fixture.nativeElement.textContent).toContain('Community detail body.');
+    const commentTime = (fixture.nativeElement as HTMLElement).querySelector<HTMLTimeElement>(
+      '.comment time',
+    );
+    expect(commentTime?.dateTime).toBe(comment.created_at);
+    expect(commentTime?.textContent).not.toContain('2026-10-18T14:12:23.331039Z');
 
     const deleteButton: HTMLButtonElement = fixture.nativeElement.querySelector('.danger-action');
     deleteButton.click();

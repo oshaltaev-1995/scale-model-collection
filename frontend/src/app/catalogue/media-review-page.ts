@@ -41,6 +41,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   private cohortSubscription?: Subscription;
   private listGeneration = 0;
   private detailGeneration = 0;
+  private focusFrame: number | null = null;
 
   protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
@@ -63,6 +64,8 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     no_image: 0,
     published: 0,
     public_reason: '' as string,
+    scope_kind: 'catalogue' as 'catalogue' | 'manufacturer' | 'series' | 'presentation_group',
+    search_applied: false,
   });
   protected readonly pageSize = 24;
   protected readonly saratovMakerValue = SARATOV_MAKER_VALUE;
@@ -97,7 +100,6 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       else {
         this.detail.set(null);
         this.cohort.set(null);
-        queueMicrotask(() => this.restoreGridFocus());
       }
     });
   }
@@ -110,6 +112,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.detailSubscription?.unsubscribe();
     this.referenceSubscription?.unsubscribe();
     this.cohortSubscription?.unsubscribe();
+    if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
   }
 
   protected applyFilters(): void {
@@ -314,30 +317,18 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
           this.rows.set(result.items);
           this.total.set(result.total);
           this.cohort.set(result.cohort);
-          const cohort = result.cohort;
           this.readiness.set({
-            total: cohort?.item_count ?? result.total,
-            suitable:
-              cohort?.ready_count ??
-              result.items.filter((item) => item.review_state === 'suitable').length,
-            requires_review:
-              cohort?.requires_review_count ??
-              result.items.filter((item) => item.review_state === 'requires_review').length,
-            replacement_required:
-              cohort?.replacement_required_count ??
-              result.items.filter((item) => item.review_state === 'replacement_required').length,
-            no_image:
-              cohort?.missing_count ??
-              result.items.filter((item) => item.review_state === 'no_image').length,
-            published: cohort?.published
-              ? cohort.item_count
-              : result.items.filter((item) => item.public_state === 'published').length,
-            public_reason: cohort
-              ? cohort.published
-                ? 'complete_cohort_publication_active'
-                : 'no_matching_complete_cohort_publication'
-              : '',
+            total: result.summary.item_count,
+            suitable: result.summary.suitable_count,
+            requires_review: result.summary.requires_review_count,
+            replacement_required: result.summary.replacement_required_count,
+            no_image: result.summary.no_image_count,
+            published: result.summary.published_count,
+            public_reason: '',
+            scope_kind: result.summary.scope_kind,
+            search_applied: result.summary.search_applied,
           });
+          if (!this.selectedItemId) this.scheduleGridFocusRestore();
           if (!result.items.length && result.total > 0 && this.page() > 1) {
             this.goToPage(this.page() - 1);
           }
@@ -415,9 +406,39 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
       });
   }
 
+  private scheduleGridFocusRestore(): void {
+    if (!this.focusItemId) return;
+    if (this.focusFrame !== null) window.cancelAnimationFrame(this.focusFrame);
+    this.focusFrame = window.requestAnimationFrame(() => {
+      this.focusFrame = null;
+      this.restoreGridFocus();
+    });
+  }
+
   private restoreGridFocus(): void {
     if (!this.focusItemId) return;
-    document.getElementById(`review-item-${this.focusItemId}`)?.focus();
+    const active = document.activeElement;
+    if (
+      active &&
+      active !== document.body &&
+      active !== document.documentElement &&
+      !active.classList.contains('back-link')
+    )
+      return;
+    const target =
+      document.getElementById(`review-item-${this.focusItemId}`) ??
+      document.getElementById('review-grid-return');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: 'nearest' });
+  }
+
+  protected summaryScopeLabel(): string {
+    return {
+      catalogue: $localize`:@@catalogueIllustrationSummaryCatalogue:Entire Catalogue`,
+      manufacturer: $localize`:@@catalogueIllustrationSummaryManufacturer:Selected manufacturer / publisher`,
+      series: $localize`:@@catalogueIllustrationSummarySeries:Selected series`,
+      presentation_group: $localize`:@@catalogueIllustrationSummaryGroup:Selected historical group`,
+    }[this.readiness().scope_kind];
   }
 
   private validPage(value: string | null): number {

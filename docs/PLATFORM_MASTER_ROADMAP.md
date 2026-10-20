@@ -1807,6 +1807,16 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-20 UI-audit correction candidate:** the bounded OV-UI-01—09 package centralizes
+Catalogue search-only normalization, moves reviewer summary counts to the complete selected set,
+repairs `/account` session bootstrap/return handling, updates Contacts and historical Exchange
+copy, localizes discussion dates, restores real reviewer-grid focus, and makes theme state visible
+on mobile. It preserves Catalogue identities, cohort publications, review decisions and user data.
+The detailed cause/evidence matrix and editorial source-review remainder are in
+`CLOSED_ALPHA_UI_AUDIT_2026-10-20.md`. This technical checkpoint does not independently close P7 or
+RELEASE-LEGAL; production identity and protected gate/deployment evidence are recorded by the
+release procedure for the exact candidate commit.
+
 **2026-10-20 current production note — Catalogue review workspace:** application release
 `a90e9c544aecb001c0fd7e5ccd0789e9ddf627d3`, schema `20261020_0054`, backend digest
 `sha256:bbb79ec140e9d9932fbaec3bdfa6db60d0ce2d66c24f529ef1993ae0820a24e5` and edge digest

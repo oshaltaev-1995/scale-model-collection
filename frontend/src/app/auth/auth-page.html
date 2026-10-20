@@ -13,6 +13,21 @@
     </div>
   </div>
   <section class="auth-card">
+    @if (sessionUnavailable()) {
+      <div class="auth-session-warning" role="alert">
+        <p i18n="@@authSessionCheckUnavailable">
+          We could not check your session. Check your connection and try again.
+        </p>
+        <button
+          type="button"
+          (click)="retrySessionCheck()"
+          [disabled]="busy()"
+          i18n="@@retryAction"
+        >
+          Retry
+        </button>
+      </div>
+    }
     @switch (mode) {
       @case ('register') {
         <p class="eyebrow" i18n="@@registerEyebrow">Collection manager</p>

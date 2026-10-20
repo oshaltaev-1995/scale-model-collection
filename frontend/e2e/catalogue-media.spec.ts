@@ -145,6 +145,17 @@ async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[
         page: 1,
         page_size: 24,
         total: 24,
+        summary: {
+          scope_kind: 'series',
+          scope_key: seriesId,
+          search_applied: false,
+          item_count: 24,
+          suitable_count: 0,
+          requires_review_count: 22,
+          replacement_required_count: 1,
+          no_image_count: 1,
+          published_count: 0,
+        },
         cohort: {
           scope_kind: 'series',
           scope_key: seriesId,
@@ -278,10 +289,21 @@ test('owner reviews a 24-release series grid and exact release detail across vie
   await expectPhase4Accessible(page);
   await capturePhase4(page, 'catalogue-illustration-detail-en-dark-desktop.png');
 
+  await page.getByRole('button', { name: 'Back to review grid' }).click();
+  await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator(`#review-item-${items[1]?.id}`)).toBeFocused();
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${russianOrigin}/catalogue/media-review?maker=${makerId}&series=${seriesId}`);
   await expect(page.getByRole('heading', { name: 'Проверка изображений' })).toBeVisible();
   await expect(page.locator('.review-card')).toHaveCount(24);
+  await expect(page.getByText('Выбранная серия')).toBeVisible();
+  await page.locator('.review-card').first().click();
+  await expect(page.getByText('Другие медиа')).toBeVisible();
+  await expect(page.getByText('История решений')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Вернуться к сетке проверки' }).click();
+  await expect(page.locator(`#review-item-${items[0]?.id}`)).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth + 1),
   );

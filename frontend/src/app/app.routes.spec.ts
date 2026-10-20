@@ -142,6 +142,9 @@ describe('authenticatedGuard', () => {
     expect(routes.find((route) => route.path === 'notifications')?.canActivate).toContain(
       authenticatedGuard,
     );
+    expect(routes.find((route) => route.path === 'account')?.canActivate).toContain(
+      authenticatedGuard,
+    );
     expect(
       routes.find((route) => route.path === 'notifications/preferences')?.canActivate,
     ).toContain(authenticatedGuard);
@@ -160,7 +163,9 @@ describe('authenticatedGuard', () => {
         ) as Observable<boolean | UrlTree>,
       ),
     ).toBe(tree);
-    expect(router.createUrlTree).toHaveBeenCalledWith(['/login']);
+    expect(router.createUrlTree).toHaveBeenCalledWith(['/login'], {
+      queryParams: { returnUrl: '/home', session: undefined },
+    });
   });
 });
 

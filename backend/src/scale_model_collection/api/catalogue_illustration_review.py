@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import asyncio
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.catalogue_review_auth import ReviewerAuth, ReviewerUnsafeAuth
@@ -33,6 +33,10 @@ from scale_model_collection.catalogue_media_review import (
     unpublish_cohort,
 )
 from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
+from scale_model_collection.catalogue_search import (
+    catalogue_search_predicate,
+    normalize_catalogue_search_text,
+)
 from scale_model_collection.models import (
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
@@ -95,11 +99,24 @@ class IllustrationItemResponse(BaseModel):
     public_reason: str
 
 
+class IllustrationReviewSummary(BaseModel):
+    scope_kind: Literal["catalogue", "manufacturer", "series", "presentation_group"]
+    scope_key: str | None
+    search_applied: bool
+    item_count: int
+    suitable_count: int
+    requires_review_count: int
+    replacement_required_count: int
+    no_image_count: int
+    published_count: int
+
+
 class IllustrationItemPage(BaseModel):
     items: list[IllustrationItemResponse]
     page: int
     page_size: int
     total: int
+    summary: IllustrationReviewSummary
     cohort: dict[str, object] | None = None
 
 
@@ -292,16 +309,15 @@ async def list_items(
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
     if series_id:
         predicates.append(CatalogueItem.series_id == series_id)
+    search_applied = bool(q and q.strip())
     if q and q.strip():
-        pattern = f"%{q.strip()}%"
-        predicates.append(
-            or_(
-                CatalogueItem.name.ilike(pattern),
-                CatalogueItem.display_name_ru.ilike(pattern),
-                CatalogueItem.article_number.ilike(pattern),
-                CatalogueItem.issue_number.ilike(pattern),
-            )
-        )
+        try:
+            normalized_query = normalize_catalogue_search_text(q)
+        except ValueError as exc:
+            raise auth_error(
+                "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+            ) from exc
+        predicates.append(catalogue_search_predicate(normalized_query))
     if presentation_group is not None:
         group = CATALOGUE_PRESENTATION_GROUPS.get(presentation_group)
         if group is None:
@@ -328,23 +344,34 @@ async def list_items(
     if presentation_group is not None:
         ordinal = CATALOGUE_PRESENTATION_GROUPS[presentation_group].ordinal_by_item_id
         row_tuples.sort(key=lambda value: ordinal[value[0].id])
+    summary_ids = [row[0].id for row in row_tuples]
+    states = await _review_states(session, summary_ids)
+    public_rows = await approved_primary_rows(session, summary_ids, derivative_kind="thumbnail")
+    scope_kind: Literal["catalogue", "manufacturer", "series", "presentation_group"]
+    scope_key: str | None
+    if presentation_group is not None:
+        scope_kind, scope_key = "presentation_group", presentation_group
+    elif series_id is not None:
+        scope_kind, scope_key = "series", str(series_id)
+    elif manufacturer_id is not None:
+        scope_kind, scope_key = "manufacturer", str(manufacturer_id)
+    else:
+        scope_kind, scope_key = "catalogue", None
+    summary = IllustrationReviewSummary(
+        scope_kind=scope_kind,
+        scope_key=scope_key,
+        search_applied=search_applied,
+        item_count=len(summary_ids),
+        suitable_count=sum(state == "suitable" for state in states.values()),
+        requires_review_count=sum(state == "requires_review" for state in states.values()),
+        replacement_required_count=sum(
+            state == "replacement_required" for state in states.values()
+        ),
+        no_image_count=sum(state == "no_image" for state in states.values()),
+        published_count=len(public_rows),
+    )
     if review_state is not None:
-        ids = [row[0].id for row in row_tuples]
-        selections = await current_selections(session, ids)
-        decisions = await active_decisions(session, ids)
-
-        def _matches_state(row: tuple[Any, ...]) -> bool:
-            selection = selections.get(row[0].id)
-            decision = decisions.get(row[0].id)
-            if selection is None:
-                state = "no_image"
-            elif decision is None or decision.selection_fingerprint != selection.fingerprint:
-                state = "requires_review"
-            else:
-                state = decision.decision
-            return state == review_state
-
-        row_tuples = [row for row in row_tuples if _matches_state(row)]
+        row_tuples = [row for row in row_tuples if states[row[0].id] == review_state]
     total = len(row_tuples)
     start = (page - 1) * page_size
     projected = await _item_responses(
@@ -363,8 +390,29 @@ async def list_items(
         page=page,
         page_size=page_size,
         total=total,
+        summary=summary,
         cohort=cohort.model_dump() if cohort is not None else None,
     )
+
+
+async def _review_states(
+    session: DBSession, item_ids: list[UUID]
+) -> dict[UUID, Literal["no_image", "requires_review", "suitable", "replacement_required"]]:
+    selections = await current_selections(session, item_ids)
+    decisions = await active_decisions(session, item_ids)
+    result: dict[
+        UUID, Literal["no_image", "requires_review", "suitable", "replacement_required"]
+    ] = {}
+    for item_id in item_ids:
+        selection = selections.get(item_id)
+        decision = decisions.get(item_id)
+        if selection is None:
+            result[item_id] = "no_image"
+        elif decision is None or decision.selection_fingerprint != selection.fingerprint:
+            result[item_id] = "requires_review"
+        else:
+            result[item_id] = cast(Literal["suitable", "replacement_required"], decision.decision)
+    return result
 
 
 @router.get("/items/{item_id}", response_model=IllustrationItemDetail)

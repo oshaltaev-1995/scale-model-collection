@@ -16,13 +16,26 @@ export const guestOnlyGuard: CanActivateFn = () => {
     .pipe(map((user) => (user ? router.createUrlTree(['/home']) : true)));
 };
 
-export const authenticatedGuard: CanActivateFn = () => {
+export const authenticatedGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  return auth
-    .ensureInitialized()
-    .pipe(map((user) => (user ? true : router.createUrlTree(['/login']))));
+  return auth.ensureInitialized().pipe(
+    map((user) =>
+      user
+        ? true
+        : router.createUrlTree(['/login'], {
+            queryParams: {
+              returnUrl: safeReturnUrl(state.url),
+              session: auth.initializationFailed?.() ? 'unavailable' : undefined,
+            },
+          }),
+    ),
+  );
 };
+
+function safeReturnUrl(value: string | null | undefined): string {
+  return value?.startsWith('/') && !value.startsWith('//') ? value : '/home';
+}
 
 export const catalogueManagerGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -135,6 +148,7 @@ export const routes: Routes = [
   },
   {
     path: 'account',
+    canActivate: [authenticatedGuard],
     loadComponent: () => import('./auth/account-page').then((module) => module.AccountPage),
   },
   {

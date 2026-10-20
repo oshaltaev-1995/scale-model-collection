@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
+import { catchError, map, Observable, of, shareReplay, switchMap, tap } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
@@ -37,6 +37,7 @@ export class AuthService {
   private readonly router = inject(Router);
   readonly user = signal<AuthUser | null>(null);
   readonly initialized = signal(false);
+  readonly initializationFailed = signal(false);
   private initialization: Observable<AuthUser | null> | null = null;
   private sessionExpiryPending = false;
 
@@ -48,17 +49,35 @@ export class AuthService {
     if (this.initialized()) return of(this.user());
     if (this.initialization) return this.initialization;
     this.initialization = this.bootstrapCsrf().pipe(
-      catchError(() => of({ code: 'AUTH_CSRF_UNAVAILABLE' })),
-      switchMap(() =>
-        this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(catchError(() => of(null))),
+      map(() => true),
+      catchError(() => of(false)),
+      switchMap((csrfAvailable) =>
+        this.http.get<AuthUser>(`${this.apiBase}/auth/me`).pipe(
+          map((user) => ({ user, failed: !csrfAvailable })),
+          catchError((error: unknown) =>
+            of({
+              user: null,
+              failed: !csrfAvailable || !this.isExpectedGuest(error),
+            }),
+          ),
+        ),
       ),
-      tap((user) => {
-        this.user.set(user);
+      tap((result) => {
+        this.user.set(result.user);
+        this.initializationFailed.set(result.failed);
         this.initialized.set(true);
       }),
+      map((result) => result.user),
       shareReplay({ bufferSize: 1, refCount: false }),
     );
     return this.initialization;
+  }
+
+  retryInitialization(): Observable<AuthUser | null> {
+    this.initialized.set(false);
+    this.initializationFailed.set(false);
+    this.initialization = null;
+    return this.ensureInitialized();
   }
 
   bootstrapCsrf(): Observable<StatusResponse> {
@@ -184,6 +203,10 @@ export class AuthService {
         )
       );
     });
+  }
+
+  private isExpectedGuest(error: unknown): boolean {
+    return error instanceof HttpErrorResponse && error.status === 401;
   }
 
   handleError(error: unknown): string {

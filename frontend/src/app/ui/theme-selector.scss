@@ -11,6 +11,15 @@
   font-weight: 700;
 }
 
+.theme-current-icon {
+  display: none;
+  min-width: 1.5rem;
+  color: var(--smc-text);
+  font-size: 1.1rem;
+  line-height: 1;
+  text-align: center;
+}
+
 select {
   min-width: 0;
   width: 100%;
@@ -21,8 +30,13 @@ select {
 }
 
 .compact {
-  grid-template-columns: auto minmax(6.5rem, 1fr);
+  grid-template-columns: auto auto minmax(6.5rem, 1fr);
   align-items: center;
+}
+
+.compact .theme-current-icon {
+  display: inline-grid;
+  place-items: center;
 }
 
 .compact select {

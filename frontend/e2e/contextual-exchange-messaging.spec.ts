@@ -38,7 +38,9 @@ test('Propose exchange creates one contextual message only after Send and follow
 
   state.publicEligible = false;
   await page.reload();
-  await expect(page.getByText('Exchange item unavailable')).toBeVisible();
+  await expect(
+    page.getByText('The exchange offer attached to this message is no longer available.'),
+  ).toBeVisible();
   await expect(page.getByText('Contextual physical model')).toHaveCount(0);
   await expect(page.locator('.message-context a')).toHaveCount(0);
   await expect(page.getByText('Would you consider an exchange?', { exact: true })).toBeVisible();
@@ -50,10 +52,14 @@ test('Propose exchange creates one contextual message only after Send and follow
 
   state.withdrawn = true;
   await page.reload();
-  await expect(page.getByText('Exchange item unavailable')).toBeVisible();
+  await expect(
+    page.getByText('The exchange offer attached to this message is no longer available.'),
+  ).toBeVisible();
   state.recreated = true;
   await page.reload();
-  await expect(page.getByText('Exchange item unavailable')).toBeVisible();
+  await expect(
+    page.getByText('The exchange offer attached to this message is no longer available.'),
+  ).toBeVisible();
   await expect(page.getByText('Contextual physical model')).toHaveCount(0);
 });
 

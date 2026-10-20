@@ -56,3 +56,32 @@ vocabulary; it is not general transliteration. Search covers canonical source sp
 display form, aliases, issue and article. Re-running ingestion does not clear the display field.
 Ambiguous titles remain unchanged pending evidence, independently of unresolved prototype-brand
 relationships.
+
+## Production activation checkpoint — 2026-10-20
+
+Release `a90e9c544aecb001c0fd7e5ccd0789e9ddf627d3` deployed the release-centric review workspace and
+Russian display-title projection on schema `20261020_0054`. Production runs backend digest
+`sha256:bbb79ec140e9d9932fbaec3bdfa6db60d0ce2d66c24f529ef1993ae0820a24e5` and edge digest
+`sha256:76077d8596b66e1783335e1d3ef4efbbeacc336d892ede7e340b1094da54a1ac`.
+
+The reconciliation matched all 64 versioned targets without substitution: 52 Saratov decisions
+and 12 cross-series decisions. Only the complete 52-record Saratov cohort is published. The
+cross-series decisions remain recorded but their destination series remain unpublished. The title
+projection populated all 1,042 active Catalogue records: 297 receive a reviewed Russian display
+form and 745 intentionally retain their source title. A second dry run found all 1,042 rows already
+matching, which records idempotency without rewriting canonical source names or identities.
+
+The fresh independent rollback point is backup `20261020T000437Z-c071c928`, restic snapshot
+`f15fbf6a6acd1c945c70314fedafd34fff7bfdce293921f922733ab73b01bb1a`. Root-only gate, backup,
+preflight, reconciliation, deployment, post-state and smoke evidence is retained under
+`/var/lib/omaverstas/deployments/catalogue-review/a90e9c544aecb001c0fd7e5ccd0789e9ddf627d3/`.
+
+The direct owner-review entry point for the first unpublished journal series is:
+
+`/ru/catalogue/media-review?maker=b9f200e2-d4dd-4b82-801b-09b131384cfc&series=9247bf3c-4983-4377-9e6b-b305c685d627`
+
+For later deployments, run the display-title and review-reconciliation commands from the backend
+runtime service, which owns the application database credential; the migration-only service is
+deliberately least-privileged. Validate a candidate edge image in a disposable container attached
+to the application network before replacement so the active edge's fixed address is not claimed by
+two Compose containers at once.

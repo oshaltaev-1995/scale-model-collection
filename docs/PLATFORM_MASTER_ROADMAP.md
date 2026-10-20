@@ -1807,7 +1807,22 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
-**2026-10-19 current production note (superseded after the Catalogue presentation release):**
+**2026-10-20 current production note — Catalogue review workspace:** application release
+`a90e9c544aecb001c0fd7e5ccd0789e9ddf627d3`, schema `20261020_0054`, backend digest
+`sha256:bbb79ec140e9d9932fbaec3bdfa6db60d0ce2d66c24f529ef1993ae0820a24e5` and edge digest
+`sha256:76077d8596b66e1783335e1d3ef4efbbeacc336d892ede7e340b1094da54a1ac` are live. The release
+preserved all 1,042 Catalogue identities and populated a separate Russian display field for every
+active row: 297 reviewed projections and 745 intentionally unchanged source titles. Exact
+reconciliation matched 52 Saratov plus 12 cross-series decisions with no mismatches. Only the
+complete 52-record Saratov cohort remains publicly enabled; no DeAgostini series was published.
+The independent rollback point is backup `20261020T000437Z-c071c928` / restic snapshot
+`f15fbf6a6acd1c945c70314fedafd34fff7bfdce293921f922733ab73b01bb1a`. The full gate passed with
+zero Critical/High findings and the protected production record is under
+`catalogue-review/a90e9c544aecb001c0fd7e5ccd0789e9ddf627d3/`. Closed Alpha enforcement, Community and
+Messaging/Exchange remain enabled exactly as before this package. This Catalogue tooling release
+does not alter the separate legal remainder below.
+
+**2026-10-19 historical production note (superseded by the Catalogue review release):**
 application release `25ab2112fa8483fc5e2d9f0d210e06c1954c32e4`, schema
 `20261017_0053`, backend digest `sha256:271dd915cc45e90dd4eeaeabf94aab581137829ebed9b666e1c3faf5a0214ca5`
 and edge digest `sha256:aae1e4801d030bf086d6b2f81c1fd76ec25cd6ba00ab7428e19ec0881edc2aa7`

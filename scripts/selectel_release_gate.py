@@ -22,6 +22,7 @@ RELEASE_PATTERN = re.compile(r"^[0-9a-f]{40}$")
 TRIVY_IMAGE = (
     "aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222"
 )
+TRIVY_SCAN_TIMEOUT = "30m"
 
 HERMETIC_TEST_ENV = (
     "SMC_PUBLIC_APP_LOCALE_PATH_EN",
@@ -524,6 +525,8 @@ class Gate:
                     f"{self.evidence_dir}:/evidence",
                     TRIVY_IMAGE,
                     "image",
+                    "--timeout",
+                    TRIVY_SCAN_TIMEOUT,
                     "--scanners",
                     "vuln",
                     "--pkg-types",

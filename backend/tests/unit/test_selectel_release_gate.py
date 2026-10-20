@@ -40,6 +40,15 @@ def test_critical_high_count_is_not_waived() -> None:
     assert gate.count_critical_high({"Results": None}) == 0
 
 
+def test_immutable_image_scan_has_bounded_extended_timeout() -> None:
+    source = (ROOT / "scripts" / "selectel_release_gate.py").read_text(encoding="utf-8")
+
+    assert gate.TRIVY_SCAN_TIMEOUT == "30m"
+    assert '"--timeout",\n                    TRIVY_SCAN_TIMEOUT,' in source
+    assert '"--severity",\n                    "CRITICAL,HIGH",' in source
+    assert '"--pkg-types",\n                    "os,library",' in source
+
+
 def test_compose_contract_accepts_readonly_checkout_mounts(tmp_path: Path) -> None:
     source = tmp_path / "release" / "scripts"
     source.mkdir(parents=True)

@@ -1,11 +1,15 @@
 """P7.6 connection identity and bounded-pool policy checks."""
 
+from pathlib import Path
+from runpy import run_path
+
 import pytest
 from pydantic import ValidationError
 from scripts.p7_6_db_exec import build_database_url
 from sqlalchemy.engine import make_url
 from tests.unit.test_config import deployed_settings
 
+from scale_model_collection.deploy_safety import alembic_graph
 from scale_model_collection.secret_files import deployed_database_url
 
 
@@ -64,3 +68,10 @@ def test_url_builder_rejects_unapproved_role_and_database_name() -> None:
         build_database_url(
             role="smc_runtime", password="synthetic", host="postgres", database="bad-name"
         )
+
+
+def test_foundation_smoke_tracks_the_repository_alembic_head() -> None:
+    backend_root = Path(__file__).resolve().parents[2]
+    target, _scripts = alembic_graph(backend_root)
+    smoke = run_path(str(backend_root.parent / "scripts" / "p7_6_postgres_smoke.py"))
+    assert smoke["CURRENT_REVISION"] == target

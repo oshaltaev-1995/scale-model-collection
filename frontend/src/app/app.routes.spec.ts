@@ -373,10 +373,10 @@ describe('catalogueManagerGuard', () => {
     ).toBe(true);
   });
 
-  it('redirects legacy image submission URLs to Catalogue contributions', () => {
-    const legacy = routes.find((route) => route.path === 'catalogue/media');
-    expect(legacy?.redirectTo).toBe('catalogue/contributions');
-    expect(legacy?.pathMatch).toBe('full');
+  it('protects owner Catalogue image submission with the Owner/Admin guard', () => {
+    const upload = routes.find((route) => route.path === 'catalogue/media');
+    expect(upload?.canActivate).toContain(ownerAdminGuard);
+    expect(upload?.loadComponent).toBeTypeOf('function');
   });
 });
 

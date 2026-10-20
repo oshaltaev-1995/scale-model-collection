@@ -35,7 +35,10 @@ from scale_model_collection.models import (
     CatalogueIllustrationItemPlan,
     CatalogueIllustrationJob,
     CatalogueItem,
+    CatalogueItemMediaDecision,
+    CatalogueItemMediaSelection,
     CatalogueMedia,
+    CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
     Media,
     User,
@@ -120,9 +123,9 @@ async def _authenticate(
             )
         }
         reviewer_user = users["catalogue-media-reviewer@example.com"]
-        # Catalogue ingestion is now an internal reviewer workflow. The collector-named
-        # fixture remains only as a second reviewer identity for historical lifecycle tests.
-        users["catalogue-media-collector@example.com"].is_catalogue_reviewer = True
+        # Shared Catalogue uploads are an Owner/Admin authoring operation. The separate
+        # reviewer identity exercises the independent moderation boundary.
+        users["catalogue-media-collector@example.com"].is_owner_admin = True
         reviewer_user.is_catalogue_reviewer = True
         return (
             collector_headers,
@@ -500,6 +503,7 @@ async def test_ordinary_user_cannot_start_or_finalize_shared_catalogue_media_upl
         collector_user = await session.get(User, collector_id)
         assert collector_user is not None
         collector_user.is_catalogue_reviewer = False
+        collector_user.is_owner_admin = False
 
     intent = await collector.post(
         f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
@@ -518,6 +522,114 @@ async def test_ordinary_user_cannot_start_or_finalize_shared_catalogue_media_upl
 
 
 @pytest.mark.integration
+async def test_reviewer_cannot_upload_and_owner_intent_is_idempotent(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, _settings, _storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Owner upload boundary")
+    request_id = uuid4()
+    payload = {
+        "filename": "prepared.png",
+        "media_type": "image/png",
+        "content_kind": "prototype_illustration",
+        "prototype_granularity": "exact_modification",
+        "client_request_id": str(request_id),
+    }
+
+    denied = await reviewer.post(
+        f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
+        headers=reviewer_headers,
+        json=payload,
+    )
+    assert denied.status_code == 403
+    assert denied.json()["detail"]["code"] == "CATALOGUE_MEDIA_USER_UPLOAD_DISABLED"
+
+    first = await owner.post(
+        f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
+        headers=owner_headers,
+        json=payload,
+    )
+    repeated = await owner.post(
+        f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
+        headers=owner_headers,
+        json=payload,
+    )
+    assert first.status_code == repeated.status_code == 201
+    assert first.json()["submission"]["id"] == repeated.json()["submission"]["id"]
+    async with database.sessions() as session:
+        count = int(
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueMedia)
+                .where(CatalogueMedia.catalogue_item_id == item_id)
+            )
+            or 0
+        )
+    assert count == 1
+
+
+@pytest.mark.integration
+async def test_owner_manual_generated_candidate_can_enter_review_without_factory_job(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Manual prepared illustration")
+    intent = await owner.post(
+        f"/api/v1/catalogue/media/items/{item_id}/upload-intent",
+        headers=owner_headers,
+        json={
+            "filename": "prepared.jpg",
+            "media_type": "image/jpeg",
+            "content_kind": "prototype_illustration",
+            "prototype_granularity": "exact_modification",
+            "client_request_id": str(uuid4()),
+        },
+    )
+    assert intent.status_code == 201, intent.text
+    payload = intent.json()
+    media_id = UUID(payload["submission"]["id"])
+    storage.objects[payload["upload"]["fields"]["key"]] = _jpeg("red")
+    finalized = await owner.post(
+        f"/api/v1/catalogue/media/{media_id}/finalize",
+        headers=owner_headers,
+        json={
+            "rights_basis": "generated",
+            "rights_confirmed": True,
+            "evidence_note": "Prepared by the Owner through the documented OMA workflow.",
+        },
+    )
+    assert finalized.status_code == 200, finalized.text
+    assert (
+        await process_catalogue_media(
+            database.sessions,
+            storage,
+            settings,
+            media_id=media_id,
+            submitter_user_id=owner_id,
+        )
+        == "catalogue-media-pending-review"
+    )
+    current = await owner.get(f"/api/v1/catalogue/review/media/{media_id}", headers=owner_headers)
+    assert current.status_code == 200, current.text
+    approved = await owner.post(
+        f"/api/v1/catalogue/review/media/{media_id}/approve",
+        headers=owner_headers,
+        json={
+            "review_fingerprint": current.json()["review_fingerprint"],
+            "reason": "Owner verified the exact prepared candidate and provenance.",
+        },
+    )
+    assert approved.status_code == 200, approved.text
+    assert approved.json()["status"] == "approved"
+
+
+@pytest.mark.integration
 async def test_catalogue_review_access_is_owner_or_reviewer_not_community_moderator(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
@@ -530,6 +642,7 @@ async def test_catalogue_review_access_is_owner_or_reviewer_not_community_modera
         assert user is not None
         user.is_catalogue_reviewer = False
         user.is_community_moderator = True
+        user.is_owner_admin = False
     denied = await collector.get(
         "/api/v1/catalogue/review/illustrations/items", headers=collector_headers
     )
@@ -597,8 +710,65 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
     )
     assert published.status_code == 200, published.text
     assert published.json()["published"] is True
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(select(func.count()).select_from(CatalogueItemMediaSelection)) == 1
+        )
+        assert (
+            await session.scalar(
+                select(func.count()).select_from(CatalogueMediaCohortPublicationItem)
+            )
+            == 1
+        )
     gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert len(gallery.json()["items"]) == 1
+
+    async with database.sessions() as session:
+        published_item = await session.get(CatalogueItem, item_id)
+        assert published_item is not None
+        manufacturer_id = published_item.manufacturer_id
+    future_draft = await reviewer.post(
+        "/api/v1/catalogue/authoring/items",
+        headers=reviewer_headers,
+        json={
+            "manufacturer_id": str(manufacturer_id),
+            "series_id": str(series_id),
+            "name": "Future unpublished release",
+        },
+    )
+    assert future_draft.status_code == 201, future_draft.text
+    assert future_draft.json()["editorial_state"] == "draft"
+    unchanged_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert len(unchanged_gallery.json()["items"]) == 1
+
+    authored_items = await reviewer.get(
+        "/api/v1/catalogue/authoring/items", headers=reviewer_headers
+    )
+    assert authored_items.status_code == 200, authored_items.text
+    authored_item = next(row for row in authored_items.json() if row["id"] == str(item_id))
+    significant_edit = await reviewer.patch(
+        f"/api/v1/catalogue/authoring/items/{item_id}",
+        headers=reviewer_headers,
+        json={
+            "expected_lock_version": authored_item["lock_version"],
+            "prototype_model": "Publication gate model corrected",
+        },
+    )
+    assert significant_edit.status_code == 200, significant_edit.text
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(CatalogueItemMediaDecision).where(
+                    CatalogueItemMediaDecision.catalogue_item_id == item_id,
+                    CatalogueItemMediaDecision.superseded_at.is_(None),
+                )
+            )
+            is None
+        )
+    # Editing image-significant metadata preserves the immutable publication evidence but fails
+    # closed for public delivery until the exact relationship is reviewed and published again.
+    snapshot_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert snapshot_gallery.json()["items"] == []
 
     async with database.sessions.begin() as session:
         reviewer_user = await session.get(User, reviewer_id)

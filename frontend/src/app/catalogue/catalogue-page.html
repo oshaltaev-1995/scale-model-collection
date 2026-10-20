@@ -21,6 +21,49 @@
     </div>
   </header>
 
+  @if (navigationManufacturers().length || overviewGroups().length) {
+    <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
+      <div class="catalogue-results-heading">
+        <div>
+          <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
+          <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByMaker">
+            Manufacturers and publishers
+          </h2>
+        </div>
+      </div>
+      <ul class="catalogue-overview-grid">
+        @for (maker of navigationManufacturers(); track maker.id) {
+          <li>
+            <a [routerLink]="['/catalogue/manufacturers', maker.id]">
+              @if (maker.logo_url) {
+                <img [src]="maker.logo_url" [alt]="maker.name" loading="lazy" decoding="async" />
+              }
+              <span>
+                <strong>{{ maker.display_name || maker.name }}</strong>
+                @if (maker.description) {
+                  <small>{{ maker.description }}</small>
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      @if (overviewGroups().length) {
+        <nav
+          class="catalogue-group-links"
+          aria-label="Curated Catalogue groups"
+          i18n-aria-label="@@catalogueCuratedGroups"
+        >
+          @for (group of overviewGroups(); track group.key) {
+            <a routerLink="/catalogue" [queryParams]="{ maker: group.key }"
+              >{{ groupLabel(group) }} · {{ group.item_count }}</a
+            >
+          }
+        </nav>
+      }
+    </section>
+  }
+
   <form class="catalogue-filters ui-surface" (ngSubmit)="applyFilters()">
     <div class="search-field">
       <label for="catalogue-query" i18n="@@catalogueSearchLabel">Search Catalogue</label>
@@ -35,51 +78,36 @@
       />
     </div>
     <div class="filter-grid">
-      <label for="catalogue-manufacturer">
-        <span i18n="@@catalogueManufacturerFilter">Scale-model maker / publisher</span>
-        <select
-          id="catalogue-manufacturer"
-          name="catalogueManufacturer"
-          [(ngModel)]="manufacturerGroup"
-          (ngModelChange)="manufacturerChanged()"
-          [disabled]="filtersLoading()"
-        >
-          <option value="" i18n="@@catalogueAllManufacturers">
-            All scale-model makers / publishers
-          </option>
-          @for (group of manufacturerGroups(); track group.key) {
-            <option [value]="group.key">{{ groupLabel(group) }}</option>
-          }
-        </select>
-      </label>
-      <label for="catalogue-brand">
-        <span i18n="@@catalogueBrandFilter">Prototype marque</span>
-        <select
-          id="catalogue-brand"
-          name="catalogueBrand"
-          [(ngModel)]="brandId"
-          [disabled]="filtersLoading()"
-        >
-          <option value="" i18n="@@catalogueAllBrands">All prototype marques</option>
-          @for (brand of brands(); track brand.id) {
-            <option [value]="brand.id">{{ brand.name }}</option>
-          }
-        </select>
-      </label>
-      <label for="catalogue-series">
-        <span i18n="@@catalogueSeriesFilter">Series</span>
-        <select
-          id="catalogue-series"
-          name="catalogueSeries"
-          [(ngModel)]="seriesId"
-          [disabled]="filtersLoading()"
-        >
-          <option value="" i18n="@@catalogueAllSeries">All series</option>
-          @for (row of series(); track row.id) {
-            <option [value]="row.id">{{ row.name }}</option>
-          }
-        </select>
-      </label>
+      <app-searchable-picker
+        label="Scale-model maker / publisher"
+        i18n-label="@@catalogueManufacturerFilter"
+        placeholder="All scale-model makers / publishers"
+        i18n-placeholder="@@catalogueAllManufacturers"
+        [options]="manufacturerOptions()"
+        [value]="manufacturerFilterValue()"
+        [disabled]="filtersLoading()"
+        (valueChange)="manufacturerChanged($event)"
+      />
+      <app-searchable-picker
+        label="Prototype marque"
+        i18n-label="@@catalogueBrandFilter"
+        placeholder="All prototype marques"
+        i18n-placeholder="@@catalogueAllBrands"
+        [options]="brandOptions()"
+        [value]="brandId"
+        [disabled]="filtersLoading()"
+        (valueChange)="brandId = $event"
+      />
+      <app-searchable-picker
+        label="Series"
+        i18n-label="@@catalogueSeriesFilter"
+        placeholder="All series"
+        i18n-placeholder="@@catalogueAllSeries"
+        [options]="seriesOptions()"
+        [value]="seriesId"
+        [disabled]="filtersLoading()"
+        (valueChange)="seriesId = $event"
+      />
       <label for="catalogue-scale">
         <span i18n="@@catalogueScaleFilter">Scale</span>
         <select

@@ -38,9 +38,12 @@ Saratov cohort. Because those records have no shared `series_id`, the registry i
 item-specific and checksum-pinned; no other item inherits eligibility through an illustration
 target or prototype match. Upload intent and an individual approval still do not constitute public
 publication.
-The submitter may withdraw an unsettled submission but cannot approve, publish, reorder, or choose
-the primary. The narrow existing Catalogue reviewer capability controls review operations, and a
-reviewer cannot approve their own submission.
+Ordinary collectors cannot submit shared Catalogue bytes. Owner/Admin may upload a prepared
+candidate for an exact Catalogue item through the same quarantine and processing pipeline. The
+narrow Catalogue Reviewer capability controls review operations but does not grant upload or
+publication rights; a reviewer cannot approve their own submission. Owner self-review is allowed
+only for this explicit owner-authoring path and remains separately audited. Cohort publication is
+still a distinct Owner action.
 
 ## Rights and provenance
 

@@ -1,0 +1,73 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { BehaviorSubject, of } from 'rxjs';
+import { vi } from 'vitest';
+
+import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueSeriesPage } from './series-page';
+
+const manufacturer = { id: 'maker-a', name: 'DeAgostini', created_at: '', updated_at: '' };
+const series = {
+  id: 'series-a',
+  manufacturer_id: 'maker-a',
+  name: 'Автолегенды СССР',
+  created_at: '',
+  updated_at: '',
+};
+
+describe('CatalogueSeriesPage', () => {
+  let fixture: ComponentFixture<CatalogueSeriesPage>;
+  let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
+  let listItems: ReturnType<typeof vi.fn>;
+
+  beforeEach(async () => {
+    query = new BehaviorSubject(convertToParamMap({ page: '2' }));
+    listItems = vi.fn(() => of({ items: [], page: 2, page_size: 24, total: 310 }));
+    await TestBed.configureTestingModule({
+      imports: [CatalogueSeriesPage],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            paramMap: new BehaviorSubject(convertToParamMap({ seriesId: 'series-a' })),
+            queryParamMap: query,
+          },
+        },
+        {
+          provide: CatalogueService,
+          useValue: {
+            getSeries: () => of({ series, manufacturer, item_count: 310 }),
+            listItems,
+            errorMessage: () => 'Unavailable',
+          },
+        },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(CatalogueSeriesPage);
+    fixture.detectChanges();
+  });
+
+  it('loads a deep-linked server page and exposes all-page navigation', () => {
+    expect(listItems).toHaveBeenCalledWith({
+      seriesId: 'series-a',
+      q: '',
+      sort: 'catalogue',
+      page: 2,
+      pageSize: 24,
+    });
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 2 of 13');
+  });
+
+  it('keeps paging in the route query state', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const next = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (button: HTMLButtonElement) => button.textContent?.trim() === 'Next',
+    ) as HTMLButtonElement;
+    next.click();
+    expect(navigate).toHaveBeenCalledWith(
+      [],
+      expect.objectContaining({ queryParams: { page: 3 }, queryParamsHandling: 'merge' }),
+    );
+  });
+});

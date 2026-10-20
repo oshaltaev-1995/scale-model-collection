@@ -1,0 +1,67 @@
+<div class="picker">
+  <label [for]="inputId">{{ label }}</label>
+  <div class="picker-control">
+    <input
+      #queryInput
+      [id]="inputId"
+      type="search"
+      role="combobox"
+      aria-autocomplete="list"
+      autocomplete="off"
+      [disabled]="disabled"
+      [placeholder]="selectedLabel() || placeholder"
+      [(ngModel)]="query"
+      [ngModelOptions]="{ standalone: true }"
+      (focus)="show()"
+      (input)="open.set(true); activeIndex.set(0)"
+      (keydown)="keydown($event)"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="listId"
+      [attr.aria-activedescendant]="open() ? optionId(activeIndex()) : null"
+    />
+    @if (value) {
+      <button
+        type="button"
+        class="picker-clear"
+        (click)="clear()"
+        aria-label="Clear selection"
+        i18n-aria-label="@@searchablePickerClear"
+      >
+        ×
+      </button>
+    }
+  </div>
+  @if (selectedLabel()) {
+    <p class="picker-selection">{{ selectedLabel() }}</p>
+  }
+  @if (open()) {
+    <div class="picker-popover">
+      <p class="sr-only" role="status" aria-live="polite" i18n="@@searchablePickerCount">
+        {{ filteredOptions().length }} options
+      </p>
+      <ul [id]="listId" role="listbox">
+        @for (option of filteredOptions(); track option.value; let index = $index) {
+          <li
+            role="option"
+            tabindex="-1"
+            [id]="optionId(index)"
+            [class.active]="activeIndex() === index"
+            [attr.aria-selected]="option.value === value"
+            (mousedown)="$event.preventDefault()"
+            (click)="select(option)"
+            (keydown.enter)="select(option)"
+            (keydown.space)="$event.preventDefault(); select(option)"
+            (mouseenter)="activeIndex.set(index)"
+          >
+            <strong>{{ option.label }}</strong>
+            @if (option.description) {
+              <small>{{ option.description }}</small>
+            }
+          </li>
+        } @empty {
+          <li class="empty" aria-disabled="true">{{ emptyLabel }}</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

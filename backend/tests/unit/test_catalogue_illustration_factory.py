@@ -79,9 +79,18 @@ def test_reference_rights_allowlist_keeps_cc_by_attribution_and_rejects_shareali
         validate_reference_licence("cc-by-sa", "Example creator")
 
 
-def test_collectors_cannot_declare_an_upload_as_internally_generated() -> None:
+def test_generated_upload_requires_generation_evidence() -> None:
     with pytest.raises(CatalogueMediaError):
         validate_rights(RightsDeclaration(rights_basis="generated", confirmed=True))
+
+    declaration = validate_rights(
+        RightsDeclaration(
+            rights_basis="generated",
+            confirmed=True,
+            evidence_note="Prepared by the Owner through the documented OMA illustration workflow.",
+        )
+    )
+    assert declaration.rights_basis == "generated"
 
 
 def test_commons_creator_template_css_is_not_persisted_as_credit() -> None:

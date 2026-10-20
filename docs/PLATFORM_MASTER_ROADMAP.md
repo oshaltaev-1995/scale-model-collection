@@ -632,6 +632,18 @@ Ordinary Catalogue image upload is closed without affecting personal CollectionI
 text proposals. Russian presentation titles are a separate conservative projection over unchanged
 source identities and aliases. See `CATALOGUE_ILLUSTRATION_REVIEW_WORKSPACE.md`.
 
+The 2026-10-21 Catalogue owner-workspace Wave A candidate adds explicit
+draft/published/archived authoring for manufacturers, optional series and Catalogue records,
+optimistic concurrency, audit, account-backed onboarding state, Owner-only shared-media upload and
+bounded source-material export. Published scope membership and media-publication membership are
+immutable snapshots, so adding future drafts does not alter an existing public cohort. The exact
+52-record Saratov lineage becomes a persisted presentation group without flattening its historical
+manufacturers. Image-significant factual edits fail closed for public media until a fresh exact
+review and Owner publication. Third-party logos remain text fallbacks until an exact binary has a
+recorded compatible reuse basis. Wave B Catalogue-linked Wishlist, progress and Home aggregates
+remain part of the same approved package and are not declared complete by Wave A. See
+`CATALOGUE_OWNER_WORKSPACE.md` and `CATALOGUE_LOGO_SOURCES.md`.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

@@ -5,6 +5,8 @@ import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom, finalize } from 'rxjs';
 
 import {
+  CatalogueMediaContentKind,
+  CatalogueMediaPrototypeGranularity,
   CatalogueMediaRightsBasis,
   CatalogueMediaSubmissionRightsBasis,
   CatalogueMediaService,
@@ -33,6 +35,8 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected readonly previewUrl = signal('');
   protected catalogueItemId = '';
   protected selectedFile: File | null = null;
+  protected contentKind: CatalogueMediaContentKind = 'photograph';
+  protected prototypeGranularity: CatalogueMediaPrototypeGranularity = 'exact_modification';
   protected rightsBasis: CatalogueMediaSubmissionRightsBasis = 'own_work';
   protected sourceUrl = '';
   protected licenceName = '';
@@ -43,6 +47,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
   protected publicAttribution = '';
   protected caption = '';
   protected rightsConfirmed = false;
+  private clientRequestId: string | null = null;
   private pollTimer?: ReturnType<typeof setTimeout>;
 
   ngOnInit(): void {
@@ -68,12 +73,33 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     const file = (event.target as HTMLInputElement).files?.[0] ?? null;
     if (this.previewUrl()) URL.revokeObjectURL(this.previewUrl());
     this.selectedFile = file;
+    this.clientRequestId = file ? crypto.randomUUID() : null;
     this.previewUrl.set(file ? URL.createObjectURL(file) : '');
     this.error.set('');
   }
 
+  protected contentKindChanged(event: Event): void {
+    this.contentKind = (event.target as HTMLSelectElement).value as CatalogueMediaContentKind;
+    if (this.contentKind === 'prototype_illustration') {
+      this.rightsBasis = 'generated';
+    } else if (this.rightsBasis === 'generated') {
+      this.rightsBasis = 'own_work';
+    }
+  }
+
+  protected rightsBasisChanged(event: Event): void {
+    this.rightsBasis = (event.target as HTMLSelectElement)
+      .value as CatalogueMediaSubmissionRightsBasis;
+  }
+
   protected async submit(): Promise<void> {
-    if (!this.selectedFile || !this.catalogueItemId || this.submitting()) return;
+    if (
+      !this.selectedFile ||
+      !this.catalogueItemId ||
+      this.submitting() ||
+      (this.contentKind === 'prototype_illustration' && !this.evidenceNote.trim())
+    )
+      return;
     const file = this.selectedFile;
     if (file.size > 20 * 1024 * 1024) {
       this.error.set($localize`:@@catalogueMediaErrorTooLarge:This image is larger than 20 MiB.`);
@@ -85,7 +111,12 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     try {
       const mediaType = this.uploadMediaType(file);
       const intent = await firstValueFrom(
-        this.api.createUploadIntent(this.catalogueItemId, file.name, mediaType, null),
+        this.api.createUploadIntent(this.catalogueItemId, file.name, mediaType, null, {
+          contentKind: this.contentKind,
+          prototypeGranularity:
+            this.contentKind === 'prototype_illustration' ? this.prototypeGranularity : null,
+          clientRequestId: this.clientRequestId,
+        }),
       );
       const body = new FormData();
       for (const [key, value] of Object.entries(intent.upload.fields)) body.append(key, value);
@@ -195,6 +226,10 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
     if (this.previewUrl()) URL.revokeObjectURL(this.previewUrl());
     this.previewUrl.set('');
     this.selectedFile = null;
+    this.clientRequestId = null;
+    this.contentKind = 'photograph';
+    this.prototypeGranularity = 'exact_modification';
+    this.rightsBasis = 'own_work';
     this.sourceUrl = '';
     this.licenceName = '';
     this.licenceUrl = '';
@@ -208,7 +243,7 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
 
   private uploadMediaType(file: File): string {
     const declared = file.type.toLowerCase();
-    if (['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'].includes(declared)) {
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(declared)) {
       return declared;
     }
     const extension = file.name.toLowerCase().split('.').pop();
@@ -217,8 +252,6 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       jpeg: 'image/jpeg',
       png: 'image/png',
       webp: 'image/webp',
-      heic: 'image/heic',
-      heif: 'image/heif',
     };
     const inferred = extension ? types[extension] : undefined;
     if (!inferred) throw new Error('MEDIA_TYPE_UNSUPPORTED');

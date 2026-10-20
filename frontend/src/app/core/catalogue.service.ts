@@ -7,13 +7,24 @@ import { API_BASE_URL } from './api-base-url';
 export interface CatalogueManufacturer {
   id: string;
   name: string;
+  display_name?: string | null;
+  description?: string | null;
+  logo_url?: string | null;
+  item_count?: number;
+  series_count?: number;
+  public_slug?: string | null;
   created_at: string;
   updated_at: string;
 }
 
 export interface CatalogueManufacturerGroup {
-  key: 'deagostini' | 'nash-avtoprom' | 'saratov-lineage';
+  key: string;
   item_count: number;
+  name?: string;
+  display_name?: string | null;
+  description?: string | null;
+  logo_url?: string | null;
+  public_slug?: string | null;
 }
 
 export interface CatalogueBrand {
@@ -25,6 +36,17 @@ export interface CatalogueSeries {
   id: string;
   manufacturer_id: string;
   name: string;
+  display_name?: string | null;
+  description?: string | null;
+  logo_url?: string | null;
+  item_count?: number;
+  public_slug?: string | null;
+  release_state?: 'ongoing' | 'completed' | 'unknown';
+  catalogue_completeness?: 'complete' | 'incomplete' | 'unknown';
+  expected_item_count?: number | null;
+  release_start?: string | null;
+  release_end?: string | null;
+  release_date_precision?: 'exact_day' | 'year' | 'unknown';
   created_at: string;
   updated_at: string;
 }
@@ -88,6 +110,25 @@ export interface CatalogueManufacturerGroupPage {
 }
 export type CatalogueSeriesPage = CataloguePage<CatalogueSeries>;
 export type CatalogueScalePage = CataloguePage<CatalogueScale>;
+
+export interface CatalogueOverview {
+  manufacturer_count: number;
+  series_count: number;
+  item_count: number;
+  presentation_groups: CatalogueManufacturerGroup[];
+}
+
+export interface CatalogueManufacturerDetail {
+  manufacturer: CatalogueManufacturer;
+  series: CatalogueSeries[];
+  item_count: number;
+}
+
+export interface CatalogueSeriesDetail {
+  series: CatalogueSeries;
+  manufacturer: CatalogueManufacturer;
+  item_count: number;
+}
 
 export interface CatalogueItemQuery {
   q?: string;
@@ -173,6 +214,22 @@ export class CatalogueService {
       if (value) params = params.set(key, value);
     }
     return this.http.get<CatalogueItemPage>(`${this.apiBase}/catalogue/items`, { params });
+  }
+
+  getOverview(): Observable<CatalogueOverview> {
+    return this.http.get<CatalogueOverview>(`${this.apiBase}/catalogue/overview`);
+  }
+
+  getManufacturer(id: string): Observable<CatalogueManufacturerDetail> {
+    return this.http.get<CatalogueManufacturerDetail>(
+      `${this.apiBase}/catalogue/manufacturers/${encodeURIComponent(id)}`,
+    );
+  }
+
+  getSeries(id: string): Observable<CatalogueSeriesDetail> {
+    return this.http.get<CatalogueSeriesDetail>(
+      `${this.apiBase}/catalogue/series/${encodeURIComponent(id)}`,
+    );
   }
 
   getItem(id: string): Observable<CatalogueItemReference> {

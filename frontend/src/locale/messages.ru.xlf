@@ -2614,6 +2614,106 @@
       <trans-unit id="catalogueIllustrationReviewEmptyBody" datatype="html"><source>Change the review filters or clear the search to continue.</source><target state="final">Измените фильтры проверки или очистите поиск.</target></trans-unit>
       <trans-unit id="catalogueIllustrationPages" datatype="html"><source>Catalogue illustration pages</source><target state="final">Страницы изображений каталога</target></trans-unit>
       <trans-unit id="page" datatype="html"><source>Page</source><target state="final">Страница</target></trans-unit>
+      <trans-unit id="navCatalogueManage" datatype="html"><source>Catalogue management</source><target state="final">Управление каталогом</target></trans-unit>
+      <trans-unit id="breadcrumbsLabel" datatype="html"><source>Breadcrumbs</source><target state="final">Навигационная цепочка</target></trans-unit>
+      <trans-unit id="catalogueManageEyebrow" datatype="html"><source>Owner workspace</source><target state="final">Рабочее пространство владельца</target></trans-unit>
+      <trans-unit id="catalogueManageTitle" datatype="html"><source>Catalogue management</source><target state="final">Управление каталогом</target></trans-unit>
+      <trans-unit id="catalogueManageIntro" datatype="html"><source> Create and maintain reference records. Publishing is always a separate deliberate action. </source><target state="final">Создавайте и обновляйте справочные записи. Публикация всегда выполняется отдельным осознанным действием.</target></trans-unit>
+      <trans-unit id="catalogueOpenMediaReview" datatype="html"><source>Open image review</source><target state="final">Открыть проверку изображений</target></trans-unit>
+      <trans-unit id="catalogueRecordTypes" datatype="html"><source>Catalogue record types</source><target state="final">Типы записей каталога</target></trans-unit>
+      <trans-unit id="catalogueManufacturers" datatype="html"><source>Manufacturers</source><target state="final">Производители</target></trans-unit>
+      <trans-unit id="catalogueSeriesTitle" datatype="html"><source>Series</source><target state="final">Серии</target></trans-unit>
+      <trans-unit id="catalogueRecordsTitle" datatype="html"><source>Catalogue records</source><target state="final">Записи каталога</target></trans-unit>
+      <trans-unit id="catalogueManageSearch" datatype="html"><source>Search records</source><target state="final">Поиск записей</target></trans-unit>
+      <trans-unit id="catalogueNewRecord" datatype="html"><source> New record </source><target state="final">Новая запись</target></trans-unit>
+      <trans-unit id="loading" datatype="html"><source>Loading…</source><target state="final">Загрузка…</target></trans-unit>
+      <trans-unit id="catalogueManageNoRecords" datatype="html"><source>No matching records.</source><target state="final">Подходящих записей нет.</target></trans-unit>
+      <trans-unit id="catalogueNewRecordTitle" datatype="html"><source>New Catalogue record</source><target state="final">Новая запись каталога</target></trans-unit>
+      <trans-unit id="catalogueVersionLabel" datatype="html"><source>Version <x id="INTERPOLATION" equiv-text="{{ current.lock_version }}"/></source><target state="final">Версия <x id="INTERPOLATION" equiv-text="{{ current.lock_version }}"/></target></trans-unit>
+      <trans-unit id="catalogueReloadLatest" datatype="html"><source> Reload latest version </source><target state="final">Загрузить последнюю версию</target></trans-unit>
+      <trans-unit id="nameLabel" datatype="html"><source>Name</source><target state="final">Название</target></trans-unit>
+      <trans-unit id="catalogueChooseManufacturer" datatype="html"><source>Choose a manufacturer</source><target state="final">Выберите производителя</target></trans-unit>
+      <trans-unit id="catalogueNoSeries" datatype="html"><source>No series</source><target state="final">Без серии</target></trans-unit>
+      <trans-unit id="catalogueSaveAndNext" datatype="html"><source> Save and add next </source><target state="final">Сохранить и добавить следующую</target></trans-unit>
+      <trans-unit id="cataloguePublishAction" datatype="html"><source> Publish </source><target state="final">Опубликовать</target></trans-unit>
+      <trans-unit id="catalogueImagesTitle" datatype="html"><source>Catalogue images</source><target state="final">Изображения каталога</target></trans-unit>
+      <trans-unit id="catalogueOwnerUploadHook" datatype="html"><source> Upload and candidate decisions remain in the protected image-review workflow. </source><target state="final">Загрузка и решения по кандидатам выполняются в защищённом процессе проверки изображений.</target></trans-unit>
+      <trans-unit id="catalogueOpenItemImages" datatype="html"><source>Review or upload images</source><target state="final">Проверить или загрузить изображения</target></trans-unit>
+      <trans-unit id="catalogueAuthoringSaved" datatype="html"><source>Catalogue record saved.</source><target state="final">Запись каталога сохранена.</target></trans-unit>
+      <trans-unit id="catalogueArchiveConfirm" datatype="html"><source>Archive <x id="RECORD_NAME" equiv-text="current.name"/>?</source><target state="final">Архивировать <x id="RECORD_NAME" equiv-text="current.name"/>?</target></trans-unit>
+      <trans-unit id="cataloguePublishedNotice" datatype="html"><source>Record published.</source><target state="final">Запись опубликована.</target></trans-unit>
+      <trans-unit id="catalogueArchivedNotice" datatype="html"><source>Record archived.</source><target state="final">Запись архивирована.</target></trans-unit>
+      <trans-unit id="catalogueBrowseByMakerEyebrow" datatype="html"><source>Browse the library</source><target state="final">Обзор библиотеки</target></trans-unit>
+      <trans-unit id="catalogueBrowseByMaker" datatype="html"><source> Manufacturers and publishers </source><target state="final">Производители и издательства</target></trans-unit>
+      <trans-unit id="catalogueMakerRecordCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ maker.item_count }}"/> records</source><target state="final"><x id="INTERPOLATION" equiv-text="{{ maker.item_count }}"/> записей</target></trans-unit>
+      <trans-unit id="cataloguePickerItemCount" datatype="html"><source><x id="ITEM_COUNT" equiv-text="group.item_count"/> records</source><target state="final"><x id="ITEM_COUNT" equiv-text="group.item_count"/> записей</target></trans-unit>
+      <trans-unit id="catalogueMakerLoading" datatype="html"><source>Loading manufacturer…</source><target state="final">Загрузка производителя…</target></trans-unit>
+      <trans-unit id="catalogueManufacturerEyebrow" datatype="html"><source> Scale-model maker / publisher </source><target state="final">Производитель масштабной модели / издательство</target></trans-unit>
+      <trans-unit id="catalogueSeriesRecordCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ series.item_count || 0 }}"/> records</source><target state="final"><x id="INTERPOLATION" equiv-text="{{ series.item_count || 0 }}"/> записей</target></trans-unit>
+      <trans-unit id="catalogueNoPublishedRecords" datatype="html"><source>No published records yet.</source><target state="final">Опубликованных записей пока нет.</target></trans-unit>
+      <trans-unit id="catalogueSeriesLoading" datatype="html"><source>Loading series…</source><target state="final">Загрузка серии…</target></trans-unit>
+      <trans-unit id="catalogueSeriesComposition" datatype="html"><source>Series composition</source><target state="final">Состав серии</target></trans-unit>
+      <trans-unit id="catalogueSeriesPublishedCount" datatype="html"><source> <x id="INTERPOLATION" equiv-text="{{ row.item_count || items().length }}"/> published records </source><target state="final"> <x id="INTERPOLATION" equiv-text="{{ row.item_count || items().length }}"/> опубликованных записей </target></trans-unit>
+      <trans-unit id="catalogueAuthoringConflict" datatype="html"><source>This record changed in another session. Reload it before saving again.</source><target state="final">Запись была изменена в другой сессии. Загрузите её заново перед сохранением.</target></trans-unit>
+      <trans-unit id="catalogueAuthoringUnavailable" datatype="html"><source>Could not save the Catalogue record. Try again.</source><target state="final">Не удалось сохранить запись каталога. Повторите попытку.</target></trans-unit>
+      <trans-unit id="homeIntroductionEyebrow" datatype="html"><source>Optional introduction</source><target state="final">Необязательное знакомство</target></trans-unit>
+      <trans-unit id="homeIntroductionTitle" datatype="html"><source>New to OMA VERSTAS?</source><target state="final">Впервые в OMA VERSTAS?</target></trans-unit>
+      <trans-unit id="homeIntroductionBody" datatype="html"><source> Take a short tour, or continue directly to your collection. You can reopen the introduction from Account at any time. </source><target state="final">Пройдите короткое знакомство или сразу продолжайте работу с коллекцией. Его всегда можно снова открыть в Аккаунте.</target></trans-unit>
+      <trans-unit id="openIntroduction" datatype="html"><source>Open introduction</source><target state="final">Открыть знакомство</target></trans-unit>
+      <trans-unit id="skipForNow" datatype="html"><source> Skip for now </source><target state="final">Пока пропустить</target></trans-unit>
+      <trans-unit id="searchablePickerClear" datatype="html"><source>Clear selection</source><target state="final">Очистить выбор</target></trans-unit>
+      <trans-unit id="searchablePickerCount" datatype="html"><source> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> options </source><target state="final"> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> вариантов </target></trans-unit>
+      <trans-unit id="searchablePickerEmpty" datatype="html"><source>No matching options</source><target state="final">Подходящих вариантов нет</target></trans-unit>
+      <trans-unit id="catalogueDownloadMaterials" datatype="html"><source>Download source materials</source><target state="final">Скачать исходные материалы</target></trans-unit>
+      <trans-unit id="catalogueCanonicalNameHint" datatype="html"><source> The canonical identity name is immutable after creation. Use the localized display names below for editorial changes. </source><target state="final">Каноническое имя идентичности нельзя изменить после создания. Для редакционных изменений используйте локализованные названия ниже.</target></trans-unit>
+      <trans-unit id="catalogueDisplayNameEn" datatype="html"><source>Display name (EN)</source><target state="final">Отображаемое название (EN)</target></trans-unit>
+      <trans-unit id="catalogueDisplayNameRu" datatype="html"><source>Display name (RU)</source><target state="final">Отображаемое название (RU)</target></trans-unit>
+      <trans-unit id="catalogueDescriptionEn" datatype="html"><source>Description (EN)</source><target state="final">Описание (EN)</target></trans-unit>
+      <trans-unit id="catalogueDescriptionRu" datatype="html"><source>Description (RU)</source><target state="final">Описание (RU)</target></trans-unit>
+      <trans-unit id="catalogueCuratedGroups" datatype="html"><source>Curated Catalogue groups</source><target state="final">Подборки каталога</target></trans-unit>
+      <trans-unit id="catalogueManufacturerPagesLabel" datatype="html"><source>Manufacturer Catalogue pages</source><target state="final">Страницы каталога производителя</target></trans-unit>
+      <trans-unit id="catalogueMediaContentKind" datatype="html"><source>Image content</source><target state="final">Содержание изображения</target></trans-unit>
+      <trans-unit id="catalogueMediaContentPhotograph" datatype="html"><source>Photograph</source><target state="final">Фотография</target></trans-unit>
+      <trans-unit id="catalogueMediaContentIllustration" datatype="html"><source> Prepared prototype illustration </source><target state="final">Подготовленная иллюстрация прототипа</target></trans-unit>
+      <trans-unit id="catalogueMediaGranularity" datatype="html"><source>Prototype coverage</source><target state="final">Охват прототипа</target></trans-unit>
+      <trans-unit id="catalogueMediaGranularityExact" datatype="html"><source> Exact modification </source><target state="final">Точная модификация</target></trans-unit>
+      <trans-unit id="catalogueMediaGranularityBase" datatype="html"><source> Base vehicle </source><target state="final">Базовый автомобиль</target></trans-unit>
+      <trans-unit id="catalogueMediaGranularityFamily" datatype="html"><source> Vehicle family </source><target state="final">Семейство автомобилей</target></trans-unit>
+      <trans-unit id="catalogueMediaEvidenceRequired" datatype="html"><source>Rights and generation evidence</source><target state="final">Сведения о правах и генерации</target></trans-unit>
+      <trans-unit id="catalogueUploadReplacement" datatype="html"><source>Upload a candidate image</source><target state="final">Загрузить изображение-кандидат</target></trans-unit>
+      <trans-unit id="catalogueSeriesPagesLabel" datatype="html"><source>Series pages</source><target state="final">Страницы серии</target></trans-unit>
+      <trans-unit id="catalogueStatusArchived" datatype="html"><source>Archived</source><target state="final">В архиве</target></trans-unit>
+      <trans-unit id="catalogueStatusDraft" datatype="html"><source>Draft</source><target state="final">Черновик</target></trans-unit>
+      <trans-unit id="catalogueStatusPublished" datatype="html"><source>Published</source><target state="final">Опубликовано</target></trans-unit>
+      <trans-unit id="catalogueReleaseOngoing" datatype="html"><source>Ongoing series</source><target state="final">Серия продолжается</target></trans-unit>
+      <trans-unit id="catalogueReleasePeriod" datatype="html"><source>Release period:</source><target state="final">Период выпуска:</target></trans-unit>
+      <trans-unit id="catalogueReleaseCompleted" datatype="html"><source>Completed series</source><target state="final">Серия завершена</target></trans-unit>
+      <trans-unit id="catalogueReleaseUnknown" datatype="html"><source>Release status unknown</source><target state="final">Статус выпуска неизвестен</target></trans-unit>
+      <trans-unit id="catalogueCompletenessComplete" datatype="html"><source>Complete Catalogue composition</source><target state="final">Полный состав каталога</target></trans-unit>
+      <trans-unit id="catalogueCompletenessIncomplete" datatype="html"><source>Catalogue is being expanded</source><target state="final">Каталог пополняется</target></trans-unit>
+      <trans-unit id="catalogueCompletenessUnknown" datatype="html"><source>Catalogue completeness unknown</source><target state="final">Полнота каталога неизвестна</target></trans-unit>
+      <trans-unit id="catalogueExpectedComposition" datatype="html"><source> Expected composition: <x id="INTERPOLATION" equiv-text="{{ row.series.expected_item_count }}"/> </source><target state="final">Ожидаемый состав: <x id="INTERPOLATION" equiv-text="{{ row.series.expected_item_count }}"/></target></trans-unit>
+      <trans-unit id="catalogueOfficialWebsite" datatype="html"><source>Official website</source><target state="final">Официальный сайт</target></trans-unit>
+      <trans-unit id="catalogueDisplayOrder" datatype="html"><source>Display order</source><target state="final">Порядок отображения</target></trans-unit>
+      <trans-unit id="catalogueReleaseState" datatype="html"><source>Release status</source><target state="final">Статус выпуска</target></trans-unit>
+      <trans-unit id="catalogueCompleteness" datatype="html"><source>Catalogue completeness</source><target state="final">Полнота каталога</target></trans-unit>
+      <trans-unit id="catalogueReleaseStart" datatype="html"><source>Known release start</source><target state="final">Известное начало выпуска</target></trans-unit>
+      <trans-unit id="catalogueReleaseEnd" datatype="html"><source>Known release end</source><target state="final">Известное окончание выпуска</target></trans-unit>
+      <trans-unit id="catalogueDatePrecision" datatype="html"><source>Date precision</source><target state="final">Точность даты</target></trans-unit>
+      <trans-unit id="catalogueDateUnknown" datatype="html"><source>Unknown</source><target state="final">Неизвестно</target></trans-unit>
+      <trans-unit id="catalogueDateYear" datatype="html"><source>Year</source><target state="final">Год</target></trans-unit>
+      <trans-unit id="catalogueDateExact" datatype="html"><source>Exact date</source><target state="final">Точная дата</target></trans-unit>
+      <trans-unit id="catalogueExpectedItemCount" datatype="html"><source>Expected item count</source><target state="final">Ожидаемое число позиций</target></trans-unit>
+      <trans-unit id="catalogueCompositionSource" datatype="html"><source>Composition source</source><target state="final">Источник состава</target></trans-unit>
+      <trans-unit id="catalogueCompositionSourceNote" datatype="html"><source>Composition source note</source><target state="final">Примечание к источнику состава</target></trans-unit>
+      <trans-unit id="catalogueNoBrand" datatype="html"><source>No prototype marque</source><target state="final">Без марки прототипа</target></trans-unit>
+      <trans-unit id="catalogueNoScale" datatype="html"><source>No scale</source><target state="final">Без масштаба</target></trans-unit>
+      <trans-unit id="cataloguePrototypeModel" datatype="html"><source>Prototype model</source><target state="final">Модель прототипа</target></trans-unit>
+      <trans-unit id="catalogueColourName" datatype="html"><source>Colour / execution</source><target state="final">Цвет / исполнение</target></trans-unit>
+      <trans-unit id="catalogueReleaseDate" datatype="html"><source>Release date</source><target state="final">Дата выпуска</target></trans-unit>
+      <trans-unit id="catalogueExistingAliases" datatype="html"><source>Existing aliases:</source><target state="final">Существующие синонимы:</target></trans-unit>
+      <trans-unit id="catalogueAliasesToAdd" datatype="html"><source>Aliases to add</source><target state="final">Добавить синонимы</target></trans-unit>
+      <trans-unit id="catalogueAliasesHint" datatype="html"><source>Separate aliases with commas or new lines.</source><target state="final">Разделяйте синонимы запятыми или переносами строк.</target></trans-unit>
     </body>
   </file>
 </xliff>

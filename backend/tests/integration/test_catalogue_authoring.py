@@ -1,0 +1,208 @@
+"""Focused acceptance coverage for owner Catalogue authoring."""
+
+import pytest
+from httpx import AsyncClient
+from sqlalchemy import select
+from tests.integration.test_catalogue import catalogue_context  # noqa: F401
+from tests.integration.test_collections_items import _register_verify_login
+
+from scale_model_collection.config import Settings
+from scale_model_collection.database import Database
+from scale_model_collection.models import AuditEvent, CatalogueContentRevision, User
+
+
+@pytest.mark.integration
+async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    headers = await _register_verify_login(
+        client, database, settings, email="catalogue-owner@example.com"
+    )
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(
+            select(User).where(User.email == "catalogue-owner@example.com")
+        )
+        assert owner is not None
+        owner_id = owner.id
+        owner.is_owner_admin = True
+
+    created = await client.post(
+        "/api/v1/catalogue/authoring/manufacturers",
+        headers=headers,
+        json={
+            "name": "Wave A Models",
+            "display_name_en": "Wave A Models",
+            "display_name_ru": "Модели Wave A",
+        },
+    )
+    assert created.status_code == 201, created.text
+    manufacturer = created.json()
+    assert manufacturer["editorial_state"] == "draft"
+    assert manufacturer["lock_version"] == 1
+    assert (await client.get("/api/v1/catalogue/manufacturers", headers=headers)).json()[
+        "total"
+    ] == 0
+
+    published = await client.post(
+        f"/api/v1/catalogue/authoring/manufacturers/{manufacturer['id']}/publish",
+        headers=headers,
+        json={"expected_lock_version": 1},
+    )
+    assert published.status_code == 200, published.text
+    assert published.json()["lock_version"] == 2
+    stale = await client.patch(
+        f"/api/v1/catalogue/authoring/manufacturers/{manufacturer['id']}",
+        headers=headers,
+        json={"expected_lock_version": 1, "description_en": "stale"},
+    )
+    assert stale.status_code == 409
+    assert stale.json()["detail"]["code"] == "CATALOGUE_AUTHORING_VERSION_CONFLICT"
+
+    series_response = await client.post(
+        "/api/v1/catalogue/authoring/series",
+        headers=headers,
+        json={
+            "manufacturer_id": manufacturer["id"],
+            "name": "Continuing Series",
+            "release_state": "ongoing",
+            "catalogue_completeness": "incomplete",
+        },
+    )
+    assert series_response.status_code == 201, series_response.text
+    series = series_response.json()
+    assert (
+        await client.post(
+            f"/api/v1/catalogue/authoring/series/{series['id']}/publish",
+            headers=headers,
+            json={"expected_lock_version": 1},
+        )
+    ).status_code == 200
+
+    item_response = await client.post(
+        "/api/v1/catalogue/authoring/items",
+        headers=headers,
+        json={
+            "manufacturer_id": manufacturer["id"],
+            "series_id": series["id"],
+            "name": "Reviewable release",
+            "display_name_ru": "Проверяемый выпуск",
+        },
+    )
+    assert item_response.status_code == 201, item_response.text
+    item = item_response.json()
+    assert (
+        await client.post(
+            f"/api/v1/catalogue/authoring/items/{item['id']}/publish",
+            headers=headers,
+            json={"expected_lock_version": 1},
+        )
+    ).status_code == 200
+    public_series = await client.get(f"/api/v1/catalogue/series/{series['id']}", headers=headers)
+    assert public_series.status_code == 200
+    assert public_series.json()["item_count"] == 1
+    assert (await client.get("/api/v1/catalogue/overview", headers=headers)).json()[
+        "item_count"
+    ] == 1
+
+    async with database.sessions() as session:
+        revision = await session.scalar(
+            select(CatalogueContentRevision).where(
+                CatalogueContentRevision.scope_kind == "series",
+                CatalogueContentRevision.scope_key == series["id"],
+                CatalogueContentRevision.status == "published",
+            )
+        )
+        events = (
+            await session.scalars(
+                select(AuditEvent)
+                .where(AuditEvent.action.like("catalogue.authoring.%"))
+                .where(AuditEvent.actor_user_id == owner_id)
+            )
+        ).all()
+    assert revision is not None and revision.item_count == 1
+    assert len(events) == 6
+
+
+@pytest.mark.integration
+async def test_reviewer_cannot_author_or_publish(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    headers = await _register_verify_login(
+        client, database, settings, email="catalogue-reviewer-only@example.com"
+    )
+    async with database.sessions.begin() as session:
+        reviewer = await session.scalar(
+            select(User).where(User.email == "catalogue-reviewer-only@example.com")
+        )
+        assert reviewer is not None
+        reviewer.is_catalogue_reviewer = True
+        reviewer.is_owner_admin = False
+    denied = await client.post(
+        "/api/v1/catalogue/authoring/manufacturers",
+        headers=headers,
+        json={"name": "Forbidden reviewer draft"},
+    )
+    assert denied.status_code == 403
+    assert denied.json()["detail"]["code"] == "ADMIN_FORBIDDEN"
+
+
+@pytest.mark.integration
+async def test_owner_can_publish_a_direct_manufacturer_item_without_a_series(
+    catalogue_context: tuple[AsyncClient, Database, Settings],  # noqa: F811
+) -> None:
+    client, database, settings = catalogue_context
+    headers = await _register_verify_login(
+        client, database, settings, email="catalogue-direct-owner@example.com"
+    )
+    async with database.sessions.begin() as session:
+        owner = await session.scalar(
+            select(User).where(User.email == "catalogue-direct-owner@example.com")
+        )
+        assert owner is not None
+        owner.is_owner_admin = True
+
+    manufacturer = (
+        await client.post(
+            "/api/v1/catalogue/authoring/manufacturers",
+            headers=headers,
+            json={"name": "Direct Article Models"},
+        )
+    ).json()
+    assert (
+        await client.post(
+            f"/api/v1/catalogue/authoring/manufacturers/{manufacturer['id']}/publish",
+            headers=headers,
+            json={"expected_lock_version": manufacturer["lock_version"]},
+        )
+    ).status_code == 200
+    public_manufacturers = await client.get("/api/v1/catalogue/manufacturers", headers=headers)
+    assert public_manufacturers.status_code == 200
+    assert [row["id"] for row in public_manufacturers.json()["items"]] == [manufacturer["id"]]
+
+    item = (
+        await client.post(
+            "/api/v1/catalogue/authoring/items",
+            headers=headers,
+            json={
+                "manufacturer_id": manufacturer["id"],
+                "name": "Direct article 100",
+                "article_number": "100",
+            },
+        )
+    ).json()
+    assert item["series_id"] is None
+    assert (
+        await client.post(
+            f"/api/v1/catalogue/authoring/items/{item['id']}/publish",
+            headers=headers,
+            json={"expected_lock_version": item["lock_version"]},
+        )
+    ).status_code == 200
+    detail = await client.get(
+        f"/api/v1/catalogue/manufacturers/{manufacturer['id']}", headers=headers
+    )
+    assert detail.status_code == 200
+    assert detail.json()["series"] == []
+    assert detail.json()["item_count"] == 1

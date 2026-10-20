@@ -14,6 +14,26 @@
       <a routerLink="/wishlist" i18n="@@wishlistAdd">Add wanted model</a>
     </div>
   </header>
+  @if (showIntroduction()) {
+    <aside class="introduction-card ui-surface" aria-labelledby="home-introduction-title">
+      <div>
+        <p class="ui-eyebrow" i18n="@@homeIntroductionEyebrow">Optional introduction</p>
+        <h2 id="home-introduction-title" i18n="@@homeIntroductionTitle">New to OMA VERSTAS?</h2>
+        <p i18n="@@homeIntroductionBody">
+          Take a short tour, or continue directly to your collection. You can reopen the
+          introduction from Account at any time.
+        </p>
+      </div>
+      <div class="introduction-actions">
+        <a class="primary" routerLink="/getting-started" i18n="@@openIntroduction"
+          >Open introduction</a
+        >
+        <button type="button" (click)="dismissIntroduction()" i18n="@@skipForNow">
+          Skip for now
+        </button>
+      </div>
+    </aside>
+  }
   @if (error()) {
     <p class="alert" role="alert">{{ error() }}</p>
   }

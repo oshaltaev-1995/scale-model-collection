@@ -286,14 +286,31 @@ export const routes: Routes = [
       import('./catalogue/catalogue-detail-page').then((module) => module.CatalogueDetailPage),
   },
   {
+    path: 'catalogue/manufacturers/:manufacturerId',
+    loadComponent: () =>
+      import('./catalogue/manufacturer-page').then((module) => module.CatalogueManufacturerPage),
+  },
+  {
+    path: 'catalogue/series/:seriesId',
+    loadComponent: () =>
+      import('./catalogue/series-page').then((module) => module.CatalogueSeriesPage),
+  },
+  {
+    path: 'catalogue/manage',
+    canActivate: [ownerAdminGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-manage-page').then((module) => module.CatalogueManagePage),
+  },
+  {
     path: 'catalogue/contributions',
     loadComponent: () =>
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),
   },
   {
     path: 'catalogue/media',
-    redirectTo: 'catalogue/contributions',
-    pathMatch: 'full',
+    canActivate: [ownerAdminGuard],
+    loadComponent: () =>
+      import('./catalogue/media-page').then((module) => module.CatalogueMediaPage),
   },
   {
     path: 'catalogue/media-review',

@@ -1,6 +1,6 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import {
@@ -23,10 +23,9 @@ export class HomePage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly auth = inject(AuthService);
   private readonly onboarding = inject(OnboardingService);
-  private readonly router = inject(Router);
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
-  private automaticOnboardingChecked = false;
+  private onboardingChecked = false;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly collectionsLoading = signal(true);
   protected readonly collectionsError = signal('');
@@ -39,6 +38,7 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly searchLoading = signal(false);
   protected readonly total = signal(0);
   protected readonly page = signal(1);
+  protected readonly showIntroduction = signal(false);
   protected readonly pageSize = 12;
   protected query = '';
   protected appliedQuery = '';
@@ -62,19 +62,17 @@ export class HomePage implements OnInit, OnDestroy {
         next: (rows) => {
           this.collections.set(rows);
           const defaultCollection = actualDefaultCollection(rows);
-          if (!this.automaticOnboardingChecked) {
-            this.automaticOnboardingChecked = true;
+          if (!this.onboardingChecked) {
+            this.onboardingChecked = true;
             const userId = this.auth.user()?.id;
             const itemCount = rows.reduce(
               (total, collection) => total + collection.item_count + collection.duplicate_count,
               0,
             );
-            if (
-              userId &&
-              defaultCollection &&
-              this.onboarding.shouldStartAutomatically(userId, itemCount)
-            ) {
-              void this.router.navigate(['/getting-started'], { queryParams: { auto: 1 } });
+            if (userId && defaultCollection && itemCount === 0) {
+              this.onboarding
+                .loadState(userId)
+                .subscribe((state) => this.showIntroduction.set(state === null));
             }
           }
           if (!defaultCollection) {
@@ -88,6 +86,12 @@ export class HomePage implements OnInit, OnDestroy {
             $localize`:@@dailyCollectionsError:Could not load collections.`,
           ),
       });
+  }
+
+  protected dismissIntroduction(): void {
+    const userId = this.auth.user()?.id;
+    if (userId) this.onboarding.dismiss(userId);
+    this.showIntroduction.set(false);
   }
 
   ngOnDestroy(): void {

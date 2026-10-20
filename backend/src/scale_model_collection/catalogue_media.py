@@ -94,6 +94,9 @@ def validate_rights(declaration: RightsDeclaration) -> RightsDeclaration:
     elif values.rights_basis == "public_domain":
         if not (values.source_url and values.evidence_note):
             raise CatalogueMediaError("CATALOGUE_MEDIA_PUBLIC_DOMAIN_EVIDENCE_REQUIRED")
+    elif values.rights_basis == "generated":
+        if not values.evidence_note:
+            raise CatalogueMediaError("CATALOGUE_MEDIA_GENERATION_EVIDENCE_REQUIRED")
     else:
         raise CatalogueMediaError("CATALOGUE_MEDIA_RIGHTS_BASIS_INVALID")
     if values.attribution_required and not values.public_attribution:

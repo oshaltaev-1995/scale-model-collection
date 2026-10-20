@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal, cast
-from uuid import UUID, uuid4
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, field_validator
@@ -63,7 +63,11 @@ DerivativeKind = Literal["thumbnail", "gallery", "detail"]
 MediaType = Literal[
     "general", "front", "rear", "side", "bottom", "interior", "packaging", "marking", "other"
 ]
-RightsBasis = Literal["own_work", "licensed", "rights_holder_permission", "public_domain"]
+RightsBasis = Literal[
+    "own_work", "licensed", "rights_holder_permission", "public_domain", "generated"
+]
+ContentKind = Literal["photograph", "prototype_illustration"]
+ReviewGranularity = Literal["exact_modification", "base_vehicle", "vehicle_family"]
 ALLOWED_UPLOAD_MEDIA_TYPES = {
     "image/jpeg",
     "image/png",
@@ -82,6 +86,9 @@ class CatalogueMediaUploadIntentRequest(StrictRequest):
     filename: str = Field(min_length=1, max_length=255)
     media_type: str = Field(min_length=1, max_length=100)
     view_type: MediaType | None = None
+    content_kind: ContentKind = "photograph"
+    prototype_granularity: ReviewGranularity | None = None
+    client_request_id: UUID | None = None
 
     @field_validator("filename")
     @classmethod
@@ -99,6 +106,18 @@ class CatalogueMediaUploadIntentRequest(StrictRequest):
         if cleaned not in ALLOWED_UPLOAD_MEDIA_TYPES:
             raise ValueError("unsupported media type")
         return cleaned
+
+    @field_validator("prototype_granularity")
+    @classmethod
+    def validate_granularity(
+        cls, value: ReviewGranularity | None, info: Any
+    ) -> ReviewGranularity | None:
+        content_kind = info.data.get("content_kind", "photograph")
+        if content_kind == "prototype_illustration" and value is None:
+            raise ValueError("illustration granularity is required")
+        if content_kind == "photograph" and value is not None:
+            raise ValueError("photographs cannot declare prototype granularity")
+        return value
 
 
 class CatalogueMediaFinalizeRequest(StrictRequest):
@@ -235,9 +254,6 @@ class CatalogueMediaSubmissionPage(BaseModel):
     total: int
 
 
-ReviewGranularity = Literal["exact_modification", "base_vehicle", "vehicle_family"]
-
-
 class CatalogueMediaPublicResponse(BaseModel):
     id: UUID
     view_type: str | None
@@ -279,7 +295,9 @@ def _media_error(error: CatalogueMediaError) -> Exception:
         "CATALOGUE_MEDIA_LICENCE_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_PERMISSION_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_PUBLIC_DOMAIN_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_GENERATION_EVIDENCE_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_RIGHTS_BASIS_INVALID": status.HTTP_422_UNPROCESSABLE_CONTENT,
+        "CATALOGUE_MEDIA_CONTENT_RIGHTS_MISMATCH": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_ATTRIBUTION_REQUIRED": status.HTTP_422_UNPROCESSABLE_CONTENT,
         "CATALOGUE_MEDIA_REVIEW_STALE": status.HTTP_409_CONFLICT,
         "CATALOGUE_MEDIA_EXACT_DUPLICATE": status.HTTP_409_CONFLICT,
@@ -623,6 +641,14 @@ async def _assert_illustration_candidate_actionable(
         .with_for_update()
     )
     if attempt is None:
+        owner_upload = bool(
+            row.submitter_user_id
+            and await session.scalar(
+                select(User.is_owner_admin).where(User.id == row.submitter_user_id)
+            )
+        )
+        if owner_upload:
+            return
         raise CatalogueMediaError("CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE")
     job = await session.scalar(
         select(CatalogueIllustrationJob)
@@ -709,18 +735,68 @@ async def create_catalogue_media_upload_intent(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaUploadIntentResponse:
-    if not (auth.user.is_catalogue_reviewer or auth.user.is_owner_admin):
+    if not auth.user.is_owner_admin:
         raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     if payload.media_type in {"image/heic", "image/heif"} and not settings.media_heif_enabled:
         raise auth_error("MEDIA_HEIF_DISABLED", status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
     now = utcnow()
     upload_expires_at = now + timedelta(hours=settings.media_upload_expiry_hours)
-    media_id = uuid4()
-    quarantine_key, _original_key, _derivatives = catalogue_media_keys(media_id, auth.user.id)
     try:
         async with session.begin():
             item, merged_from_id = await _canonical_item(session, catalogue_item_id, lock=True)
+            media_id = (
+                uuid5(
+                    NAMESPACE_URL,
+                    "oma-verstas:catalogue-media-upload:"
+                    f"{auth.user.id}:{item.id}:{payload.client_request_id}",
+                )
+                if payload.client_request_id is not None
+                else uuid4()
+            )
+            quarantine_key, _original_key, _derivatives = catalogue_media_keys(
+                media_id, auth.user.id
+            )
+            existing = await session.get(CatalogueMedia, media_id, with_for_update=True)
+            if existing is not None:
+                same_request = (
+                    existing.submitter_user_id == auth.user.id
+                    and existing.catalogue_item_id == item.id
+                    and existing.original_filename == payload.filename
+                    and existing.declared_media_type == payload.media_type
+                    and existing.media_type == payload.view_type
+                    and existing.content_kind == payload.content_kind
+                    and existing.prototype_granularity == payload.prototype_granularity
+                )
+                if not same_request:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_UPLOAD_IDEMPOTENCY_CONFLICT")
+                if existing.processing_status != CatalogueMediaStatus.AWAITING_UPLOAD:
+                    raise CatalogueMediaError("CATALOGUE_MEDIA_UPLOAD_ALREADY_FINALIZED")
+                row = existing
+                try:
+                    grant = await storage.create_upload_grant(
+                        key=row.quarantine_storage_key,
+                        max_bytes=settings.media_max_input_bytes,
+                        expires_seconds=settings.s3_upload_grant_seconds,
+                    )
+                except StorageError as exc:
+                    raise _storage_error() from exc
+                response = await _submission_response(
+                    row,
+                    session,
+                    storage,
+                    settings,
+                    merged_from_id=merged_from_id,
+                )
+                return CatalogueMediaUploadIntentResponse(
+                    submission=response,
+                    upload=UploadGrantResponse(
+                        url=grant.url,
+                        fields=grant.fields,
+                        expires_at=grant.expires_at,
+                        maximum_bytes=settings.media_max_input_bytes,
+                    ),
+                )
             recent_intents = int(
                 (
                     await session.scalar(
@@ -767,6 +843,8 @@ async def create_catalogue_media_upload_intent(
                 declared_media_type=payload.media_type,
                 processing_status=CatalogueMediaStatus.AWAITING_UPLOAD,
                 media_type=payload.view_type,
+                content_kind=payload.content_kind,
+                prototype_granularity=payload.prototype_granularity,
                 sort_order=int(max_sort or -1) + 1,
                 is_primary=False,
                 upload_expires_at=upload_expires_at,
@@ -835,7 +913,7 @@ async def finalize_catalogue_media(
     session: DBSession,
     storage: Storage,
 ) -> CatalogueMediaSubmissionResponse:
-    if not (auth.user.is_catalogue_reviewer or auth.user.is_owner_admin):
+    if not auth.user.is_owner_admin:
         raise auth_error("CATALOGUE_MEDIA_USER_UPLOAD_DISABLED", status.HTTP_403_FORBIDDEN)
     settings = _settings(request)
     try:
@@ -845,6 +923,10 @@ async def finalize_catalogue_media(
             row = await _owned_submission(
                 session, media_id=media_id, submitter_user_id=auth.user.id, lock=True
             )
+            if (row.content_kind == "prototype_illustration") != (
+                declaration.rights_basis == "generated"
+            ):
+                raise CatalogueMediaError("CATALOGUE_MEDIA_CONTENT_RIGHTS_MISMATCH")
             database_time = cast(datetime, await session.scalar(select(func.clock_timestamp())))
             if row.processing_status != CatalogueMediaStatus.AWAITING_UPLOAD:
                 if row.rights_basis is not None and not declarations_match(row, declaration):
@@ -1198,7 +1280,7 @@ async def approve_catalogue_media(
     try:
         async with session.begin():
             row = await _review_submission(session, media_id=media_id, lock=True)
-            if row.submitter_user_id == auth.user.id:
+            if row.submitter_user_id == auth.user.id and not auth.user.is_owner_admin:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
             if row.processing_status == CatalogueMediaStatus.APPROVED:
                 _assert_review_current(row, payload.review_fingerprint)
@@ -1266,7 +1348,7 @@ async def reject_catalogue_media(
     try:
         async with session.begin():
             row = await _review_submission(session, media_id=media_id, lock=True)
-            if row.submitter_user_id == auth.user.id:
+            if row.submitter_user_id == auth.user.id and not auth.user.is_owner_admin:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
             if row.processing_status not in {
                 CatalogueMediaStatus.PENDING_REVIEW,
@@ -1333,7 +1415,7 @@ async def catalogue_illustration_action(
     try:
         async with session.begin():
             row = await _review_submission(session, media_id=media_id, lock=True)
-            if row.submitter_user_id == auth.user.id:
+            if row.submitter_user_id == auth.user.id and not auth.user.is_owner_admin:
                 raise CatalogueMediaError("CATALOGUE_MEDIA_SELF_REVIEW_FORBIDDEN")
             if (
                 row.processing_status != CatalogueMediaStatus.PENDING_REVIEW

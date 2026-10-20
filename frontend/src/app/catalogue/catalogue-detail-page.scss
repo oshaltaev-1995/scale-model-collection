@@ -3,6 +3,20 @@
   width: min(100%, 76rem);
 }
 
+.detail-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.detail-breadcrumbs li + li::before {
+  color: var(--smc-muted);
+  content: '/';
+  margin-right: 0.45rem;
+}
+
 .catalogue-detail {
   display: grid;
   gap: 1.25rem;

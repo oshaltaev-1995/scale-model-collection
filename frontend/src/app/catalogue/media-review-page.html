@@ -46,6 +46,15 @@
         <p class="eyebrow">{{ item.manufacturer_name }}</p>
         <h2>{{ item.name }}</h2>
         <p>{{ itemMeta(item) }}</p>
+        @if (isOwner()) {
+          <a
+            class="button-link"
+            routerLink="/catalogue/media"
+            [queryParams]="{ catalogueItemId: item.id }"
+            i18n="@@catalogueUploadReplacement"
+            >Upload a candidate image</a
+          >
+        }
 
         <div class="status-pair">
           <div>

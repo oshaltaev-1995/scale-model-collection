@@ -20104,6 +20104,426 @@
       <trans-unit id="catalogueIllustrationSummaryNoSearch" datatype="html"><source>No search query applied.</source></trans-unit>
       <trans-unit id="catalogueIllustrationFilteredResults" datatype="html"><source>results after all filters</source></trans-unit>
       <trans-unit id="catalogueIllustrationPublishedInSelection" datatype="html"><source>in this selected set</source></trans-unit>
+      <trans-unit id="navCatalogueManage" datatype="html">
+        <source>Catalogue management</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">98,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="breadcrumbsLabel" datatype="html">
+        <source>Breadcrumbs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-detail-page.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManageEyebrow" datatype="html">
+        <source>Owner workspace</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManageTitle" datatype="html">
+        <source>Catalogue management</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManageIntro" datatype="html">
+        <source> Create and maintain reference records. Publishing is always a separate deliberate action. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOpenMediaReview" datatype="html">
+        <source>Open image review</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">10,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRecordTypes" datatype="html">
+        <source>Catalogue record types</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturers" datatype="html">
+        <source>Manufacturers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesTitle" datatype="html">
+        <source>Series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueRecordsTitle" datatype="html">
+        <source>Catalogue records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">32,35</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManageSearch" datatype="html">
+        <source>Search records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNewRecord" datatype="html">
+        <source> New record </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">52,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loading" datatype="html">
+        <source>Loading…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">55,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManageNoRecords" datatype="html">
+        <source>No matching records.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">70,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNewRecordTitle" datatype="html">
+        <source>New Catalogue record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">82,85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueVersionLabel" datatype="html">
+        <source>Version <x id="INTERPOLATION" equiv-text="{{ current.lock_version }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueReloadLatest" datatype="html">
+        <source> Reload latest version </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">94,96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nameLabel" datatype="html">
+        <source>Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">103,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueChooseManufacturer" datatype="html">
+        <source>Choose a manufacturer</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNoSeries" datatype="html">
+        <source>No series</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">130,131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSaveAndNext" datatype="html">
+        <source> Save and add next </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">160,162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cataloguePublishAction" datatype="html">
+        <source> Publish </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">170,172</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueImagesTitle" datatype="html">
+        <source>Catalogue images</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">190,191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOwnerUploadHook" datatype="html">
+        <source> Upload and candidate decisions remain in the protected image-review workflow. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">192,194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueOpenItemImages" datatype="html">
+        <source>Review or upload images</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.html</context>
+          <context context-type="linenumber">199,202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueAuthoringSaved" datatype="html">
+        <source>Catalogue record saved.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchiveConfirm" datatype="html">
+        <source>Archive <x id="RECORD_NAME" equiv-text="current.name"/>?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cataloguePublishedNotice" datatype="html">
+        <source>Record published.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueArchivedNotice" datatype="html">
+        <source>Record archived.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-manage-page.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueBrowseByMakerEyebrow" datatype="html">
+        <source>Browse the library</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueBrowseByMaker" datatype="html">
+        <source> Manufacturers and publishers </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMakerRecordCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ maker.item_count }}"/> records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.html</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cataloguePickerItemCount" datatype="html">
+        <source><x id="ITEM_COUNT" equiv-text="group.item_count"/> records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/catalogue-page.ts</context>
+          <context context-type="linenumber">137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueMakerLoading" datatype="html">
+        <source>Loading manufacturer…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">8,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueManufacturerEyebrow" datatype="html">
+        <source> Scale-model maker / publisher </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesRecordCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ series.item_count || 0 }}"/> records</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueNoPublishedRecords" datatype="html">
+        <source>No published records yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/manufacturer-page.html</context>
+          <context context-type="linenumber">60,63</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">59,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesLoading" datatype="html">
+        <source>Loading series…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">19,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesComposition" datatype="html">
+        <source>Series composition</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueSeriesPublishedCount" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ row.item_count || items().length }}"/> published records </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/catalogue/series-page.html</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueAuthoringConflict" datatype="html">
+        <source>This record changed in another session. Reload it before saving again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueAuthoringUnavailable" datatype="html">
+        <source>Could not save the Catalogue record. Try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/catalogue-authoring.service.ts</context>
+          <context context-type="linenumber">104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeIntroductionEyebrow" datatype="html">
+        <source>Optional introduction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/daily/home-page.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeIntroductionTitle" datatype="html">
+        <source>New to OMA VERSTAS?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/daily/home-page.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeIntroductionBody" datatype="html">
+        <source> Take a short tour, or continue directly to your collection. You can reopen the introduction from Account at any time. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/daily/home-page.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="openIntroduction" datatype="html">
+        <source>Open introduction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/daily/home-page.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="skipForNow" datatype="html">
+        <source> Skip for now </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/daily/home-page.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchablePickerClear" datatype="html">
+        <source>Clear selection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/searchable-picker.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchablePickerCount" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> options </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/searchable-picker.html</context>
+          <context context-type="linenumber">35,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchablePickerEmpty" datatype="html">
+        <source>No matching options</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/searchable-picker.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="catalogueDownloadMaterials" datatype="html"><source>Download source materials</source></trans-unit>
+      <trans-unit id="catalogueCanonicalNameHint" datatype="html"><source> The canonical identity name is immutable after creation. Use the localized display names below for editorial changes. </source></trans-unit>
+      <trans-unit id="catalogueDisplayNameEn" datatype="html"><source>Display name (EN)</source></trans-unit>
+      <trans-unit id="catalogueDisplayNameRu" datatype="html"><source>Display name (RU)</source></trans-unit>
+      <trans-unit id="catalogueDescriptionEn" datatype="html"><source>Description (EN)</source></trans-unit>
+      <trans-unit id="catalogueDescriptionRu" datatype="html"><source>Description (RU)</source></trans-unit>
+      <trans-unit id="catalogueCuratedGroups" datatype="html"><source>Curated Catalogue groups</source></trans-unit>
+      <trans-unit id="catalogueManufacturerPagesLabel" datatype="html"><source>Manufacturer Catalogue pages</source></trans-unit>
+      <trans-unit id="catalogueMediaContentKind" datatype="html"><source>Image content</source></trans-unit>
+      <trans-unit id="catalogueMediaContentPhotograph" datatype="html"><source>Photograph</source></trans-unit>
+      <trans-unit id="catalogueMediaContentIllustration" datatype="html"><source> Prepared prototype illustration </source></trans-unit>
+      <trans-unit id="catalogueMediaGranularity" datatype="html"><source>Prototype coverage</source></trans-unit>
+      <trans-unit id="catalogueMediaGranularityExact" datatype="html"><source> Exact modification </source></trans-unit>
+      <trans-unit id="catalogueMediaGranularityBase" datatype="html"><source> Base vehicle </source></trans-unit>
+      <trans-unit id="catalogueMediaGranularityFamily" datatype="html"><source> Vehicle family </source></trans-unit>
+      <trans-unit id="catalogueMediaEvidenceRequired" datatype="html"><source>Rights and generation evidence</source></trans-unit>
+      <trans-unit id="catalogueUploadReplacement" datatype="html"><source>Upload a candidate image</source></trans-unit>
+      <trans-unit id="catalogueSeriesPagesLabel" datatype="html"><source>Series pages</source></trans-unit>
+      <trans-unit id="catalogueStatusArchived" datatype="html"><source>Archived</source></trans-unit>
+      <trans-unit id="catalogueStatusDraft" datatype="html"><source>Draft</source></trans-unit>
+      <trans-unit id="catalogueStatusPublished" datatype="html"><source>Published</source></trans-unit>
+      <trans-unit id="catalogueReleaseOngoing" datatype="html"><source>Ongoing series</source></trans-unit>
+      <trans-unit id="catalogueReleasePeriod" datatype="html"><source>Release period:</source></trans-unit>
+      <trans-unit id="catalogueReleaseCompleted" datatype="html"><source>Completed series</source></trans-unit>
+      <trans-unit id="catalogueReleaseUnknown" datatype="html"><source>Release status unknown</source></trans-unit>
+      <trans-unit id="catalogueCompletenessComplete" datatype="html"><source>Complete Catalogue composition</source></trans-unit>
+      <trans-unit id="catalogueCompletenessIncomplete" datatype="html"><source>Catalogue is being expanded</source></trans-unit>
+      <trans-unit id="catalogueCompletenessUnknown" datatype="html"><source>Catalogue completeness unknown</source></trans-unit>
+      <trans-unit id="catalogueExpectedComposition" datatype="html"><source> Expected composition: <x id="INTERPOLATION" equiv-text="{{ row.series.expected_item_count }}"/> </source></trans-unit>
+      <trans-unit id="catalogueOfficialWebsite" datatype="html"><source>Official website</source></trans-unit>
+      <trans-unit id="catalogueDisplayOrder" datatype="html"><source>Display order</source></trans-unit>
+      <trans-unit id="catalogueReleaseState" datatype="html"><source>Release status</source></trans-unit>
+      <trans-unit id="catalogueCompleteness" datatype="html"><source>Catalogue completeness</source></trans-unit>
+      <trans-unit id="catalogueReleaseStart" datatype="html"><source>Known release start</source></trans-unit>
+      <trans-unit id="catalogueReleaseEnd" datatype="html"><source>Known release end</source></trans-unit>
+      <trans-unit id="catalogueDatePrecision" datatype="html"><source>Date precision</source></trans-unit>
+      <trans-unit id="catalogueDateUnknown" datatype="html"><source>Unknown</source></trans-unit>
+      <trans-unit id="catalogueDateYear" datatype="html"><source>Year</source></trans-unit>
+      <trans-unit id="catalogueDateExact" datatype="html"><source>Exact date</source></trans-unit>
+      <trans-unit id="catalogueExpectedItemCount" datatype="html"><source>Expected item count</source></trans-unit>
+      <trans-unit id="catalogueCompositionSource" datatype="html"><source>Composition source</source></trans-unit>
+      <trans-unit id="catalogueCompositionSourceNote" datatype="html"><source>Composition source note</source></trans-unit>
+      <trans-unit id="catalogueNoBrand" datatype="html"><source>No prototype marque</source></trans-unit>
+      <trans-unit id="catalogueNoScale" datatype="html"><source>No scale</source></trans-unit>
+      <trans-unit id="cataloguePrototypeModel" datatype="html"><source>Prototype model</source></trans-unit>
+      <trans-unit id="catalogueColourName" datatype="html"><source>Colour / execution</source></trans-unit>
+      <trans-unit id="catalogueReleaseDate" datatype="html"><source>Release date</source></trans-unit>
+      <trans-unit id="catalogueExistingAliases" datatype="html"><source>Existing aliases:</source></trans-unit>
+      <trans-unit id="catalogueAliasesToAdd" datatype="html"><source>Aliases to add</source></trans-unit>
+      <trans-unit id="catalogueAliasesHint" datatype="html"><source>Separate aliases with commas or new lines.</source></trans-unit>
     </body>
   </file>
 </xliff>

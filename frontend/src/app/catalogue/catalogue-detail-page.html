@@ -1,5 +1,31 @@
 <section class="catalogue-detail">
-  <a class="back-link" routerLink="/catalogue" i18n="@@catalogueBackToBrowse">← Catalogue</a>
+  <nav class="detail-breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+    <ol>
+      <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
+      @if (item(); as breadcrumbRecord) {
+        <li>
+          <a
+            [routerLink]="[
+              '/catalogue/manufacturers',
+              breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id,
+            ]"
+            >{{ breadcrumbRecord.manufacturer.name }}</a
+          >
+        </li>
+        @if (breadcrumbRecord.series) {
+          <li>
+            <a
+              [routerLink]="[
+                '/catalogue/series',
+                breadcrumbRecord.series.public_slug || breadcrumbRecord.series.id,
+              ]"
+              >{{ breadcrumbRecord.series.name }}</a
+            >
+          </li>
+        }
+      }
+    </ol>
+  </nav>
 
   @if (loading()) {
     <div class="detail-state" role="status">

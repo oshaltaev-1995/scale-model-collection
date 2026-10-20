@@ -1,0 +1,424 @@
+<section class="manage-page">
+  <header class="ui-page-header">
+    <div>
+      <p class="ui-eyebrow" i18n="@@catalogueManageEyebrow">Owner workspace</p>
+      <h1 i18n="@@catalogueManageTitle">Catalogue management</h1>
+      <p i18n="@@catalogueManageIntro">
+        Create and maintain reference records. Publishing is always a separate deliberate action.
+      </p>
+    </div>
+    <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview">Open image review</a>
+  </header>
+  <nav
+    class="entity-tabs"
+    aria-label="Catalogue record types"
+    i18n-aria-label="@@catalogueRecordTypes"
+  >
+    @for (tab of ['manufacturers', 'series', 'items']; track tab) {
+      <button
+        type="button"
+        [class.active]="kind() === tab"
+        [attr.aria-current]="kind() === tab ? 'page' : null"
+        (click)="switchKind($any(tab))"
+      >
+        @switch (tab) {
+          @case ('manufacturers') {
+            <span i18n="@@catalogueManufacturers">Manufacturers</span>
+          }
+          @case ('series') {
+            <span i18n="@@catalogueSeriesTitle">Series</span>
+          }
+          @default {
+            <span i18n="@@catalogueRecordsTitle">Catalogue records</span>
+          }
+        }
+      </button>
+    }
+  </nav>
+  <div class="manage-layout">
+    <aside class="record-list ui-surface">
+      <form (ngSubmit)="search()">
+        <label for="manage-search" i18n="@@catalogueManageSearch">Search records</label>
+        <div>
+          <input id="manage-search" name="manageSearch" type="search" [(ngModel)]="query" /><button
+            type="submit"
+            i18n="@@searchAction"
+          >
+            Search
+          </button>
+        </div>
+      </form>
+      <button class="new-record" type="button" (click)="newRecord()" i18n="@@catalogueNewRecord">
+        New record
+      </button>
+      @if (loading()) {
+        <p role="status" i18n="@@loading">Loading…</p>
+      } @else {
+        <ul>
+          @for (record of records(); track record.id) {
+            <li>
+              <button
+                type="button"
+                [class.selected]="selected()?.id === record.id"
+                (click)="edit(record)"
+              >
+                <strong>{{ record.name }}</strong
+                ><span class="status" [attr.data-status]="record.editorial_state">{{
+                  statusLabel(record.editorial_state)
+                }}</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="empty" i18n="@@catalogueManageNoRecords">No matching records.</li>
+          }
+        </ul>
+      }
+    </aside>
+    <form class="record-editor ui-surface" (ngSubmit)="save()">
+      <div class="editor-heading">
+        <div>
+          <p class="ui-eyebrow">
+            {{ statusLabel(selected() ? selected()!.editorial_state : 'draft') }}
+          </p>
+          @if (selected(); as headingRecord) {
+            <h2>{{ headingRecord.name }}</h2>
+          } @else {
+            <h2 i18n="@@catalogueNewRecordTitle">New Catalogue record</h2>
+          }
+        </div>
+        @if (selected(); as current) {
+          @if (kind() === 'manufacturers' || kind() === 'series') {
+            <a [href]="exportUrl(current)" i18n="@@catalogueDownloadMaterials"
+              >Download source materials</a
+            >
+          }
+          <span i18n="@@catalogueVersionLabel">Version {{ current.lock_version }}</span>
+        }
+      </div>
+      @if (error()) {
+        <div class="inline-error" role="alert">
+          <p>{{ error() }}</p>
+          @if (conflict()) {
+            <button type="button" (click)="reloadConflict()" i18n="@@catalogueReloadLatest">
+              Reload latest version
+            </button>
+          }
+        </div>
+      }
+      @if (notice()) {
+        <p class="success" role="status" aria-live="polite">{{ notice() }}</p>
+      }
+      <label for="record-name"
+        ><span i18n="@@nameLabel">Name</span
+        ><input
+          id="record-name"
+          name="recordName"
+          required
+          [readonly]="selected() !== null"
+          [(ngModel)]="name"
+      /></label>
+      @if (selected()) {
+        <p class="field-hint" i18n="@@catalogueCanonicalNameHint">
+          The canonical identity name is immutable after creation. Use the localized display names
+          below for editorial changes.
+        </p>
+      }
+      <div class="field-row">
+        <label for="record-name-en"
+          ><span i18n="@@catalogueDisplayNameEn">Display name (EN)</span
+          ><input id="record-name-en" name="recordNameEn" [(ngModel)]="displayNameEn"
+        /></label>
+        <label for="record-name-ru"
+          ><span i18n="@@catalogueDisplayNameRu">Display name (RU)</span
+          ><input id="record-name-ru" name="recordNameRu" [(ngModel)]="displayNameRu"
+        /></label>
+      </div>
+      <label for="record-description-en"
+        ><span i18n="@@catalogueDescriptionEn">Description (EN)</span
+        ><textarea
+          id="record-description-en"
+          name="recordDescriptionEn"
+          rows="4"
+          [(ngModel)]="descriptionEn"
+        ></textarea>
+      </label>
+      <label for="record-description-ru"
+        ><span i18n="@@catalogueDescriptionRu">Description (RU)</span
+        ><textarea
+          id="record-description-ru"
+          name="recordDescriptionRu"
+          rows="4"
+          [(ngModel)]="descriptionRu"
+        ></textarea>
+      </label>
+      @if (kind() === 'manufacturers') {
+        <div class="field-row">
+          <label for="record-website"
+            ><span i18n="@@catalogueOfficialWebsite">Official website</span
+            ><input
+              id="record-website"
+              name="recordWebsite"
+              type="url"
+              [(ngModel)]="officialWebsiteUrl"
+          /></label>
+          <label for="record-order"
+            ><span i18n="@@catalogueDisplayOrder">Display order</span
+            ><input
+              id="record-order"
+              name="recordOrder"
+              type="number"
+              min="0"
+              [(ngModel)]="displayOrder"
+          /></label>
+        </div>
+      }
+      @if (kind() !== 'manufacturers') {
+        <app-searchable-picker
+          label="Manufacturer / publisher"
+          i18n-label="@@catalogueManufacturerFilter"
+          placeholder="Choose a manufacturer"
+          i18n-placeholder="@@catalogueChooseManufacturer"
+          [options]="manufacturerOptions()"
+          [value]="manufacturerId"
+          [disabled]="selected() !== null && kind() === 'series'"
+          (valueChange)="manufacturerChanged($event)"
+        />
+      }
+      @if (kind() === 'series') {
+        <div class="field-row">
+          <label for="series-release-state"
+            ><span i18n="@@catalogueReleaseState">Release status</span
+            ><select id="series-release-state" name="seriesReleaseState" [(ngModel)]="releaseState">
+              <option value="unknown" i18n="@@catalogueReleaseUnknown">
+                Release status unknown
+              </option>
+              <option value="ongoing" i18n="@@catalogueReleaseOngoing">Ongoing series</option>
+              <option value="completed" i18n="@@catalogueReleaseCompleted">Completed series</option>
+            </select></label
+          ><label for="series-completeness"
+            ><span i18n="@@catalogueCompleteness">Catalogue completeness</span
+            ><select
+              id="series-completeness"
+              name="seriesCompleteness"
+              [(ngModel)]="catalogueCompleteness"
+            >
+              <option value="unknown" i18n="@@catalogueCompletenessUnknown">
+                Catalogue completeness unknown
+              </option>
+              <option value="incomplete" i18n="@@catalogueCompletenessIncomplete">
+                Catalogue is being expanded
+              </option>
+              <option value="complete" i18n="@@catalogueCompletenessComplete">
+                Complete Catalogue composition
+              </option>
+            </select></label
+          >
+        </div>
+        <div class="field-row">
+          <label for="series-release-start"
+            ><span i18n="@@catalogueReleaseStart">Known release start</span
+            ><input
+              id="series-release-start"
+              name="seriesReleaseStart"
+              type="date"
+              [(ngModel)]="releaseStart"
+          /></label>
+          <label for="series-release-end"
+            ><span i18n="@@catalogueReleaseEnd">Known release end</span
+            ><input
+              id="series-release-end"
+              name="seriesReleaseEnd"
+              type="date"
+              [(ngModel)]="releaseEnd"
+          /></label>
+        </div>
+        <div class="field-row">
+          <label for="series-date-precision"
+            ><span i18n="@@catalogueDatePrecision">Date precision</span
+            ><select
+              id="series-date-precision"
+              name="seriesDatePrecision"
+              [(ngModel)]="releaseDatePrecision"
+            >
+              <option value="unknown" i18n="@@catalogueDateUnknown">Unknown</option>
+              <option value="year" i18n="@@catalogueDateYear">Year</option>
+              <option value="exact_day" i18n="@@catalogueDateExact">Exact date</option>
+            </select></label
+          ><label for="series-expected-count"
+            ><span i18n="@@catalogueExpectedItemCount">Expected item count</span
+            ><input
+              id="series-expected-count"
+              name="seriesExpectedCount"
+              type="number"
+              min="0"
+              [(ngModel)]="expectedItemCount"
+          /></label>
+        </div>
+        <label for="series-source-url"
+          ><span i18n="@@catalogueCompositionSource">Composition source</span
+          ><input
+            id="series-source-url"
+            name="seriesSourceUrl"
+            type="url"
+            [(ngModel)]="compositionSourceUrl"
+        /></label>
+        <label for="series-source-note"
+          ><span i18n="@@catalogueCompositionSourceNote">Composition source note</span
+          ><textarea
+            id="series-source-note"
+            name="seriesSourceNote"
+            rows="3"
+            [(ngModel)]="compositionSourceNote"
+          ></textarea>
+        </label>
+        <label for="series-order"
+          ><span i18n="@@catalogueDisplayOrder">Display order</span
+          ><input
+            id="series-order"
+            name="seriesOrder"
+            type="number"
+            min="0"
+            [(ngModel)]="displayOrder"
+        /></label>
+      }
+      @if (kind() === 'items') {
+        <app-searchable-picker
+          label="Series"
+          i18n-label="@@catalogueSeriesFilter"
+          placeholder="No series"
+          i18n-placeholder="@@catalogueNoSeries"
+          [options]="seriesOptions()"
+          [value]="seriesId"
+          (valueChange)="seriesId = $event"
+        />
+        <div class="field-row">
+          <app-searchable-picker
+            label="Prototype marque"
+            i18n-label="@@catalogueBrandFilter"
+            placeholder="No prototype marque"
+            i18n-placeholder="@@catalogueNoBrand"
+            [options]="brandOptions()"
+            [value]="brandId"
+            (valueChange)="brandId = $event"
+          />
+          <app-searchable-picker
+            label="Scale"
+            i18n-label="@@catalogueScaleFilter"
+            placeholder="No scale"
+            i18n-placeholder="@@catalogueNoScale"
+            [options]="scaleOptions()"
+            [value]="scaleId"
+            (valueChange)="scaleId = $event"
+          />
+        </div>
+        <div class="field-row">
+          <label for="record-article"
+            ><span i18n="@@catalogueFactArticle">Article</span
+            ><input id="record-article" name="recordArticle" [(ngModel)]="articleNumber" /></label
+          ><label for="record-issue"
+            ><span i18n="@@catalogueFactIssue">Issue</span
+            ><input id="record-issue" name="recordIssue" [(ngModel)]="issueNumber"
+          /></label>
+        </div>
+        <div class="field-row">
+          <label for="record-prototype"
+            ><span i18n="@@cataloguePrototypeModel">Prototype model</span
+            ><input id="record-prototype" name="recordPrototype" [(ngModel)]="prototypeModel"
+          /></label>
+          <label for="record-colour"
+            ><span i18n="@@catalogueColourName">Colour / execution</span
+            ><input id="record-colour" name="recordColour" [(ngModel)]="colourName"
+          /></label>
+        </div>
+        <div class="field-row">
+          <label for="record-release-date"
+            ><span i18n="@@catalogueReleaseDate">Release date</span
+            ><input
+              id="record-release-date"
+              name="recordReleaseDate"
+              type="date"
+              [(ngModel)]="releaseDate"
+          /></label>
+          <label for="record-display-order"
+            ><span i18n="@@catalogueDisplayOrder">Display order</span
+            ><input
+              id="record-display-order"
+              name="recordDisplayOrder"
+              type="number"
+              min="0"
+              [(ngModel)]="displayOrder"
+          /></label>
+        </div>
+        @if (selected()?.aliases?.length) {
+          <p class="field-hint">
+            <strong i18n="@@catalogueExistingAliases">Existing aliases:</strong>
+            {{ selected()!.aliases!.join(', ') }}
+          </p>
+        }
+        <label for="record-aliases"
+          ><span i18n="@@catalogueAliasesToAdd">Aliases to add</span
+          ><textarea
+            id="record-aliases"
+            name="recordAliases"
+            rows="2"
+            [(ngModel)]="aliasesToAdd"
+          ></textarea>
+          <small i18n="@@catalogueAliasesHint">Separate aliases with commas or new lines.</small>
+        </label>
+      }
+      <div class="editor-actions">
+        <button class="primary" type="submit" [disabled]="!canSave()" i18n="@@saveAction">
+          Save</button
+        ><button
+          type="button"
+          [disabled]="!canSave()"
+          (click)="save(true)"
+          i18n="@@catalogueSaveAndNext"
+        >
+          Save and add next
+        </button>
+        @if (selected(); as current) {
+          @if (current.editorial_state !== 'published') {
+            <button
+              type="button"
+              [disabled]="saving()"
+              (click)="lifecycle('publish')"
+              i18n="@@cataloguePublishAction"
+            >
+              Publish
+            </button>
+          }
+          @if (current.editorial_state !== 'archived') {
+            <button
+              class="danger"
+              type="button"
+              [disabled]="saving()"
+              (click)="lifecycle('archive')"
+              i18n="@@archiveAction"
+            >
+              Archive
+            </button>
+          }
+        }
+      </div>
+      @if (kind() === 'items') {
+        @if (selected(); as current) {
+          <aside class="media-hook">
+            <div>
+              <strong i18n="@@catalogueImagesTitle">Catalogue images</strong>
+              <p i18n="@@catalogueOwnerUploadHook">
+                Upload and candidate decisions remain in the protected image-review workflow.
+              </p>
+            </div>
+            <a
+              [routerLink]="['/catalogue/media']"
+              [queryParams]="{ catalogueItemId: current.id }"
+              i18n="@@catalogueOpenItemImages"
+              >Review or upload images</a
+            >
+          </aside>
+        }
+      }
+    </form>
+  </div>
+</section>

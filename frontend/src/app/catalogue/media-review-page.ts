@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
@@ -23,7 +23,7 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 const SARATOV_MAKER_VALUE = `group:${SARATOV_HISTORICAL_LINEAGE_GROUP}`;
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule],
+  imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
   selector: 'app-catalogue-media-review-page',
   styleUrl: './media-review-page.scss',
   templateUrl: './media-review-page.html',

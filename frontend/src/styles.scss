@@ -71,6 +71,51 @@ body {
   margin: 0;
 }
 
+app-home-page .introduction-card {
+  align-items: center;
+  display: flex;
+  gap: var(--ov-space-5);
+  justify-content: space-between;
+  padding: var(--ov-space-5);
+}
+
+app-home-page .introduction-card h2 {
+  margin-bottom: var(--ov-space-2);
+}
+app-home-page .introduction-card p:last-child {
+  color: var(--smc-text-secondary);
+  margin-bottom: 0;
+  max-width: 46rem;
+}
+app-home-page .introduction-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+}
+app-home-page .introduction-actions a {
+  align-items: center;
+  background: var(--smc-primary);
+  border-radius: var(--ov-radius-sm);
+  color: var(--smc-text-inverse);
+  display: inline-flex;
+  font-weight: var(--ov-weight-semibold);
+  min-height: var(--ov-control-height);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+
+@media (max-width: 46rem) {
+  app-home-page .introduction-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  app-home-page .introduction-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
 /*
  * WebKit can retain a computed custom-property background across repeated
  * viewport changes and same-route navigations. Theme-qualified literals make

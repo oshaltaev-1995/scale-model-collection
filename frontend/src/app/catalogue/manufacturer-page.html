@@ -1,0 +1,109 @@
+<section class="taxonomy-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+    <ol>
+      <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
+    </ol>
+  </nav>
+  @if (loading()) {
+    <p role="status" i18n="@@catalogueMakerLoading">Loading manufacturer…</p>
+  } @else if (error()) {
+    <p class="inline-error" role="alert">{{ error() }}</p>
+  } @else if (manufacturer(); as detail) {
+    <header class="taxonomy-header ui-page-header">
+      @if (detail.manufacturer.logo_url) {
+        <img [src]="detail.manufacturer.logo_url" [alt]="detail.manufacturer.name" />
+      }
+      <div>
+        <p class="ui-eyebrow" i18n="@@catalogueManufacturerEyebrow">
+          Scale-model maker / publisher
+        </p>
+        <h1>{{ detail.manufacturer.display_name || detail.manufacturer.name }}</h1>
+        @if (detail.manufacturer.description) {
+          <p>{{ detail.manufacturer.description }}</p>
+        }
+      </div>
+    </header>
+    @if (detail.series.length) {
+      <section aria-labelledby="maker-series-title">
+        <h2 id="maker-series-title" i18n="@@catalogueSeriesTitle">Series</h2>
+        <ul class="taxonomy-cards">
+          @for (series of detail.series; track series.id) {
+            <li>
+              <a [routerLink]="['/catalogue/series', series.public_slug || series.id]"
+                ><strong>{{ series.name }}</strong
+                ><small i18n="@@catalogueSeriesRecordCount"
+                  >{{ series.item_count || 0 }} records</small
+                ></a
+              >
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    <section aria-labelledby="maker-records-title">
+      <h2 id="maker-records-title" i18n="@@catalogueRecordsTitle">Catalogue records</h2>
+      <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
+        <label for="manufacturer-search"
+          ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
+          ><input
+            id="manufacturer-search"
+            name="manufacturerSearch"
+            type="search"
+            [(ngModel)]="search"
+            autocomplete="off"
+        /></label>
+        <label for="manufacturer-sort"
+          ><span i18n="@@catalogueSortLabel">Order</span
+          ><select id="manufacturer-sort" name="manufacturerSort" [(ngModel)]="sort">
+            <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+            <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+            <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+          </select></label
+        ><button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+      </form>
+      <ul class="item-grid">
+        @for (item of items(); track item.id) {
+          <li>
+            <a [routerLink]="['/catalogue/items', item.id]"
+              ><span class="image">
+                @if (item.primary_image; as image) {
+                  <img [src]="image.url" [alt]="image.alt_text" loading="lazy" />
+                } @else {
+                  <app-catalogue-media-placeholder />
+                }</span
+              ><strong>{{ item.name }}</strong
+              ><small>{{ item.series?.name || item.manufacturer.name }}</small></a
+            >
+          </li>
+        } @empty {
+          <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+        }
+      </ul>
+      @if (pageCount() > 1) {
+        <nav
+          class="taxonomy-pagination"
+          aria-label="Manufacturer Catalogue pages"
+          i18n-aria-label="@@catalogueManufacturerPagesLabel"
+        >
+          <button
+            type="button"
+            [disabled]="page() === 1"
+            (click)="goToPage(page() - 1)"
+            i18n="@@previousPage"
+          >
+            Previous
+          </button>
+          <span i18n="@@cataloguePageStatus">Page {{ page() }} of {{ pageCount() }}</span>
+          <button
+            type="button"
+            [disabled]="page() === pageCount()"
+            (click)="goToPage(page() + 1)"
+            i18n="@@nextPage"
+          >
+            Next
+          </button>
+        </nav>
+      }
+    </section>
+  }
+</section>

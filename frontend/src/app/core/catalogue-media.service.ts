@@ -102,7 +102,10 @@ export interface CatalogueIllustrationCohort {
 
 export type CatalogueMediaRightsBasis =
   'own_work' | 'licensed' | 'rights_holder_permission' | 'public_domain' | 'generated';
-export type CatalogueMediaSubmissionRightsBasis = Exclude<CatalogueMediaRightsBasis, 'generated'>;
+export type CatalogueMediaSubmissionRightsBasis = CatalogueMediaRightsBasis;
+export type CatalogueMediaContentKind = 'photograph' | 'prototype_illustration';
+export type CatalogueMediaPrototypeGranularity =
+  'exact_modification' | 'base_vehicle' | 'vehicle_family';
 export type CatalogueMediaStatus =
   | 'awaiting_upload'
   | 'quarantined'
@@ -324,10 +327,22 @@ export class CatalogueMediaService {
     filename: string,
     mediaType: string,
     viewType: string | null,
+    options: {
+      contentKind?: CatalogueMediaContentKind;
+      prototypeGranularity?: CatalogueMediaPrototypeGranularity | null;
+      clientRequestId?: string | null;
+    } = {},
   ): Observable<CatalogueMediaUploadIntent> {
     return this.http.post<CatalogueMediaUploadIntent>(
       `${this.apiBase}/catalogue/media/items/${catalogueItemId}/upload-intent`,
-      { filename, media_type: mediaType, view_type: viewType },
+      {
+        filename,
+        media_type: mediaType,
+        view_type: viewType,
+        content_kind: options.contentKind ?? 'photograph',
+        prototype_granularity: options.prototypeGranularity ?? null,
+        client_request_id: options.clientRequestId ?? null,
+      },
     );
   }
 

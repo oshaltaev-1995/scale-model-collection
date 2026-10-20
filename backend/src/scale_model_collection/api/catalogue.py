@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Integer, case, func, select
+from sqlalchemy import Integer, case, exists, func, select
 from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
@@ -21,7 +21,6 @@ from scale_model_collection.catalogue_display_names import (
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.catalogue_presentation_groups import (
-    CATALOGUE_PRESENTATION_GROUPS,
     PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
     PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
     PUBLIC_MANUFACTURER_GROUP_SARATOV,
@@ -39,6 +38,8 @@ from scale_model_collection.models import (
     CatalogueBrand,
     CatalogueItem,
     CatalogueManufacturer,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
     CatalogueScale,
     CatalogueSeries,
 )
@@ -67,6 +68,8 @@ class CatalogueManufacturerResponse(BaseModel):
     name: str
     created_at: datetime
     updated_at: datetime
+    description: str | None = None
+    display_name: str | None = None
 
 
 class CatalogueBrandResponse(BaseModel):
@@ -87,6 +90,47 @@ class CatalogueSeriesResponse(BaseModel):
     name: str
     created_at: datetime
     updated_at: datetime
+    description: str | None = None
+    display_name: str | None = None
+    release_state: str = "unknown"
+    catalogue_completeness: str = "unknown"
+    expected_item_count: int | None = None
+    release_start: date | None = None
+    release_end: date | None = None
+    release_date_precision: str = "unknown"
+
+
+class CatalogueManufacturerGroupResponse(BaseModel):
+    key: str
+    item_count: int
+
+
+class CataloguePresentationGroupResponse(BaseModel):
+    key: str
+    item_count: int
+    id: UUID
+    display_name: str | None = None
+    description: str | None = None
+    display_order: int = 0
+
+
+class CatalogueOverviewResponse(BaseModel):
+    manufacturer_count: int
+    series_count: int
+    item_count: int
+    presentation_groups: list[CataloguePresentationGroupResponse]
+
+
+class CatalogueManufacturerDetailResponse(BaseModel):
+    manufacturer: CatalogueManufacturerResponse
+    series: list[CatalogueSeriesResponse]
+    item_count: int
+
+
+class CatalogueSeriesDetailResponse(BaseModel):
+    series: CatalogueSeriesResponse
+    manufacturer: CatalogueManufacturerResponse
+    item_count: int
 
 
 class CatalogueScaleResponse(BaseModel):
@@ -179,11 +223,6 @@ class CatalogueManufacturerPage(BaseModel):
     total: int
 
 
-class CatalogueManufacturerGroupResponse(BaseModel):
-    key: str
-    item_count: int
-
-
 class CatalogueManufacturerGroupPage(BaseModel):
     items: list[CatalogueManufacturerGroupResponse]
     total: int
@@ -203,14 +242,79 @@ class CatalogueScalePage(BaseModel):
     total: int
 
 
+def _manufacturer_response(
+    row: CatalogueManufacturer, locale: str
+) -> CatalogueManufacturerResponse:
+    display = row.display_name_ru if locale == "ru" else row.display_name_en
+    description = row.description_ru if locale == "ru" else row.description_en
+    return CatalogueManufacturerResponse(
+        id=row.id,
+        name=display or row.name,
+        display_name=display,
+        description=description,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+    )
+
+
+def _series_response(row: CatalogueSeries, locale: str) -> CatalogueSeriesResponse:
+    display = row.display_name_ru if locale == "ru" else row.display_name_en
+    description = row.description_ru if locale == "ru" else row.description_en
+    return CatalogueSeriesResponse(
+        id=row.id,
+        manufacturer_id=row.manufacturer_id,
+        name=display or row.name,
+        display_name=display,
+        description=description,
+        release_state=row.release_state,
+        catalogue_completeness=row.catalogue_completeness,
+        expected_item_count=row.expected_item_count,
+        release_start=row.release_start,
+        release_end=row.release_end,
+        release_date_precision=row.release_date_precision,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+    )
+
+
 def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
     if group_key == PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI:
         return CatalogueManufacturer.normalized_name == "deagostini"
     if group_key == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
         return CatalogueManufacturer.normalized_name == "наш автопром"
     if group_key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
-        return CatalogueItem.id.in_(SARATOV_HISTORICAL_LINEAGE.item_ids)
+        return CatalogueItem.id.in_(
+            select(CataloguePresentationGroupItem.catalogue_item_id)
+            .join(
+                CataloguePresentationGroup,
+                CataloguePresentationGroup.id
+                == CataloguePresentationGroupItem.presentation_group_id,
+            )
+            .where(
+                CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+                CataloguePresentationGroup.editorial_state == "published",
+            )
+        )
     raise auth_error("CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY)
+
+
+def _public_manufacturer_predicate() -> ColumnElement[bool]:
+    grouped_item = (
+        select(CataloguePresentationGroupItem.catalogue_item_id)
+        .join(
+            CataloguePresentationGroup,
+            CataloguePresentationGroup.id == CataloguePresentationGroupItem.presentation_group_id,
+        )
+        .join(
+            CatalogueItem,
+            CatalogueItem.id == CataloguePresentationGroupItem.catalogue_item_id,
+        )
+        .where(
+            CataloguePresentationGroup.editorial_state == "published",
+            CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
+        )
+    )
+    return ~exists(grouped_item)
 
 
 def _natural_text_order(value: Any) -> tuple[Any, ...]:
@@ -395,7 +499,11 @@ async def list_catalogue_items(
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
     locale = requested_locale(request, auth.user.preferred_locale)
-    predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
+    predicates: list[ColumnElement[bool]] = [
+        CatalogueItem.merged_into_id.is_(None),
+        CatalogueItem.editorial_state == "published",
+        CatalogueManufacturer.editorial_state == "published",
+    ]
     historical_order: ColumnElement[int] | None = None
     if manufacturer_group:
         if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
@@ -405,23 +513,51 @@ async def list_catalogue_items(
             )
         predicates.append(_manufacturer_group_predicate(manufacturer_group))
         if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_SARATOV:
+            ordinal_rows = (
+                await session.execute(
+                    select(
+                        CataloguePresentationGroupItem.catalogue_item_id,
+                        CataloguePresentationGroupItem.ordinal,
+                    )
+                    .join(CataloguePresentationGroup)
+                    .where(
+                        CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+                        CataloguePresentationGroup.editorial_state == "published",
+                    )
+                )
+            ).all()
+            ordinal_by_item_id: dict[UUID, int] = {
+                item_id: ordinal for item_id, ordinal in ordinal_rows
+            }
             historical_order = case(
-                SARATOV_HISTORICAL_LINEAGE.ordinal_by_item_id,
-                value=CatalogueItem.id,
-                else_=len(SARATOV_HISTORICAL_LINEAGE.item_ids) + 1,
+                ordinal_by_item_id, value=CatalogueItem.id, else_=len(ordinal_rows) + 1
             )
     if presentation_group:
-        group = CATALOGUE_PRESENTATION_GROUPS.get(presentation_group)
+        group = await session.scalar(
+            select(CataloguePresentationGroup).where(
+                CataloguePresentationGroup.key == presentation_group,
+                CataloguePresentationGroup.editorial_state == "published",
+            )
+        )
         if group is None:
             raise auth_error(
                 "CATALOGUE_PRESENTATION_GROUP_INVALID",
                 status.HTTP_422_UNPROCESSABLE_ENTITY,
             )
-        predicates.append(CatalogueItem.id.in_(group.item_ids))
+        ordinal_rows = (
+            await session.execute(
+                select(
+                    CataloguePresentationGroupItem.catalogue_item_id,
+                    CataloguePresentationGroupItem.ordinal,
+                ).where(CataloguePresentationGroupItem.presentation_group_id == group.id)
+            )
+        ).all()
+        ordinal_by_item_id = {item_id: ordinal for item_id, ordinal in ordinal_rows}
+        predicates.append(CatalogueItem.id.in_(ordinal_by_item_id))
         historical_order = case(
-            group.ordinal_by_item_id,
+            ordinal_by_item_id,
             value=CatalogueItem.id,
-            else_=len(group.item_ids) + 1,
+            else_=len(ordinal_by_item_id) + 1,
         )
     if manufacturer_id:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
@@ -505,7 +641,13 @@ async def get_catalogue_item(
     locale = requested_locale(request, auth.user.preferred_locale)
     statement, _brand, _series, _scale = _item_statement()
     row = (
-        await session.execute(statement.where(CatalogueItem.id == catalogue_item_id))
+        await session.execute(
+            statement.where(
+                CatalogueItem.id == catalogue_item_id,
+                CatalogueItem.editorial_state == "published",
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
     ).one_or_none()
     if row is None:
         raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
@@ -581,28 +723,46 @@ async def list_catalogue_brands(
 
 @router.get("/manufacturers", response_model=CatalogueManufacturerPage)
 async def list_catalogue_manufacturers(
-    _auth: CurrentAuth,
+    request: Request,
+    auth: CurrentAuth,
     session: DBSession,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueManufacturerPage:
+    locale = requested_locale(request, auth.user.preferred_locale)
     total = int(
-        (await session.scalar(select(func.count()).select_from(CatalogueManufacturer))) or 0
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueManufacturer)
+                .where(
+                    CatalogueManufacturer.editorial_state == "published",
+                    _public_manufacturer_predicate(),
+                )
+            )
+        )
+        or 0
     )
     rows = list(
         (
             await session.execute(
                 select(CatalogueManufacturer)
-                .order_by(CatalogueManufacturer.normalized_name, CatalogueManufacturer.id)
+                .where(
+                    CatalogueManufacturer.editorial_state == "published",
+                    _public_manufacturer_predicate(),
+                )
+                .order_by(
+                    CatalogueManufacturer.display_order,
+                    CatalogueManufacturer.normalized_name,
+                    CatalogueManufacturer.id,
+                )
                 .offset((page - 1) * page_size)
                 .limit(page_size)
             )
         ).scalars()
     )
     return CatalogueManufacturerPage(
-        items=[
-            CatalogueManufacturerResponse.model_validate(row, from_attributes=True) for row in rows
-        ],
+        items=[_manufacturer_response(row, locale) for row in rows],
         page=page,
         page_size=page_size,
         total=total,
@@ -627,6 +787,8 @@ async def list_catalogue_manufacturer_groups(
                     )
                     .where(
                         CatalogueItem.merged_into_id.is_(None),
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueManufacturer.editorial_state == "published",
                         _manufacturer_group_predicate(key),
                     )
                 )
@@ -639,19 +801,23 @@ async def list_catalogue_manufacturer_groups(
 
 @router.get("/series", response_model=CatalogueSeriesPage)
 async def list_catalogue_series(
-    _auth: CurrentAuth,
+    request: Request,
+    auth: CurrentAuth,
     session: DBSession,
     manufacturer_id: UUID | None = None,
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueSeriesPage:
+    locale = requested_locale(request, auth.user.preferred_locale)
     if manufacturer_group and manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
         raise auth_error(
             "CATALOGUE_MANUFACTURER_GROUP_INVALID",
             status.HTTP_422_UNPROCESSABLE_ENTITY,
         )
-    predicates = [CatalogueSeries.manufacturer_id == manufacturer_id] if manufacturer_id else []
+    predicates: list[ColumnElement[bool]] = [CatalogueSeries.editorial_state == "published"]
+    if manufacturer_id:
+        predicates.append(CatalogueSeries.manufacturer_id == manufacturer_id)
     if manufacturer_group:
         group_predicate = _manufacturer_group_predicate(manufacturer_group)
         base = (
@@ -663,6 +829,7 @@ async def list_catalogue_series(
             )
             .where(
                 CatalogueItem.merged_into_id.is_(None),
+                CatalogueItem.editorial_state == "published",
                 group_predicate,
                 *predicates,
             )
@@ -673,16 +840,18 @@ async def list_catalogue_series(
         rows = list(
             (
                 await session.execute(
-                    base.order_by(CatalogueSeries.normalized_name, CatalogueSeries.id)
+                    base.order_by(
+                        CatalogueSeries.display_order,
+                        CatalogueSeries.normalized_name,
+                        CatalogueSeries.id,
+                    )
                     .offset((page - 1) * page_size)
                     .limit(page_size)
                 )
             ).scalars()
         )
         return CatalogueSeriesPage(
-            items=[
-                CatalogueSeriesResponse.model_validate(row, from_attributes=True) for row in rows
-            ],
+            items=[_series_response(row, locale) for row in rows],
             page=page,
             page_size=page_size,
             total=total,
@@ -696,14 +865,18 @@ async def list_catalogue_series(
             await session.execute(
                 select(CatalogueSeries)
                 .where(*predicates)
-                .order_by(CatalogueSeries.normalized_name, CatalogueSeries.id)
+                .order_by(
+                    CatalogueSeries.display_order,
+                    CatalogueSeries.normalized_name,
+                    CatalogueSeries.id,
+                )
                 .offset((page - 1) * page_size)
                 .limit(page_size)
             )
         ).scalars()
     )
     return CatalogueSeriesPage(
-        items=[CatalogueSeriesResponse.model_validate(row, from_attributes=True) for row in rows],
+        items=[_series_response(row, locale) for row in rows],
         page=page,
         page_size=page_size,
         total=total,
@@ -733,4 +906,189 @@ async def list_catalogue_scales(
         page=page,
         page_size=page_size,
         total=total,
+    )
+
+
+@router.get("/overview", response_model=CatalogueOverviewResponse)
+async def get_catalogue_overview(
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueOverviewResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    manufacturer_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueManufacturer)
+                .where(
+                    CatalogueManufacturer.editorial_state == "published",
+                    _public_manufacturer_predicate(),
+                )
+            )
+        )
+        or 0
+    )
+    series_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueSeries)
+                .where(CatalogueSeries.editorial_state == "published")
+            )
+        )
+        or 0
+    )
+    item_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .where(
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+            )
+        )
+        or 0
+    )
+    groups = (
+        await session.execute(
+            select(
+                CataloguePresentationGroup.id,
+                CataloguePresentationGroup.key,
+                CataloguePresentationGroup.display_name_en,
+                CataloguePresentationGroup.display_name_ru,
+                CataloguePresentationGroup.description_en,
+                CataloguePresentationGroup.description_ru,
+                CataloguePresentationGroup.display_order,
+                func.count(CataloguePresentationGroupItem.catalogue_item_id),
+            )
+            .join(CataloguePresentationGroupItem)
+            .join(
+                CatalogueItem, CatalogueItem.id == CataloguePresentationGroupItem.catalogue_item_id
+            )
+            .where(
+                CataloguePresentationGroup.editorial_state == "published",
+                CatalogueItem.editorial_state == "published",
+                CatalogueItem.merged_into_id.is_(None),
+            )
+            .group_by(CataloguePresentationGroup.id)
+            .order_by(CataloguePresentationGroup.display_order, CataloguePresentationGroup.key)
+        )
+    ).all()
+    return CatalogueOverviewResponse(
+        manufacturer_count=manufacturer_count,
+        series_count=series_count,
+        item_count=item_count,
+        presentation_groups=[
+            CataloguePresentationGroupResponse(
+                id=group_id,
+                key=key,
+                display_name=display_ru if locale == "ru" else display_en,
+                description=description_ru if locale == "ru" else description_en,
+                display_order=display_order,
+                item_count=int(count),
+            )
+            for (
+                group_id,
+                key,
+                display_en,
+                display_ru,
+                description_en,
+                description_ru,
+                display_order,
+                count,
+            ) in groups
+        ],
+    )
+
+
+@router.get("/manufacturers/{manufacturer_id}", response_model=CatalogueManufacturerDetailResponse)
+async def get_catalogue_manufacturer(
+    manufacturer_id: UUID,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueManufacturerDetailResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    manufacturer = await session.scalar(
+        select(CatalogueManufacturer).where(
+            CatalogueManufacturer.id == manufacturer_id,
+            CatalogueManufacturer.editorial_state == "published",
+        )
+    )
+    if manufacturer is None:
+        raise auth_error("CATALOGUE_MANUFACTURER_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    series_rows = (
+        await session.scalars(
+            select(CatalogueSeries)
+            .where(
+                CatalogueSeries.manufacturer_id == manufacturer_id,
+                CatalogueSeries.editorial_state == "published",
+            )
+            .order_by(CatalogueSeries.display_order, CatalogueSeries.normalized_name)
+        )
+    ).all()
+    item_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .where(
+                    CatalogueItem.manufacturer_id == manufacturer_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+            )
+        )
+        or 0
+    )
+    return CatalogueManufacturerDetailResponse(
+        manufacturer=_manufacturer_response(manufacturer, locale),
+        series=[_series_response(row, locale) for row in series_rows],
+        item_count=item_count,
+    )
+
+
+@router.get("/series/{series_id}", response_model=CatalogueSeriesDetailResponse)
+async def get_catalogue_series(
+    series_id: UUID,
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueSeriesDetailResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    row = (
+        await session.execute(
+            select(CatalogueSeries, CatalogueManufacturer)
+            .join(CatalogueManufacturer)
+            .where(
+                CatalogueSeries.id == series_id,
+                CatalogueSeries.editorial_state == "published",
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+    ).one_or_none()
+    if row is None:
+        raise auth_error("CATALOGUE_SERIES_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    series_row, manufacturer = row
+    item_count = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .where(
+                    CatalogueItem.series_id == series_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+            )
+        )
+        or 0
+    )
+    return CatalogueSeriesDetailResponse(
+        series=_series_response(series_row, locale),
+        manufacturer=_manufacturer_response(manufacturer, locale),
+        item_count=item_count,
     )

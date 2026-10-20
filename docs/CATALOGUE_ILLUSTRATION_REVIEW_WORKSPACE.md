@@ -8,7 +8,9 @@ moderation (`approved`, `hidden`, factory QA) as an owner suitability decision, 
 delete originals, derivatives, attempts, provenance, or historic decisions.
 
 Ordinary collectors can submit text proposals for a missing item, a missing series, or a factual
-correction. They cannot create or finalize shared Catalogue image uploads. Personal
+correction. They cannot create or finalize shared Catalogue image uploads. Owner/Admin can upload
+a prepared photograph or prototype-illustration candidate for an exact Catalogue item from
+`/catalogue/media`; Catalogue Reviewer alone cannot upload shared bytes. Personal
 `CollectionItem` photographs remain a separate aggregate and workflow.
 
 ## Reviewer workflow
@@ -50,10 +52,15 @@ requires review, replacement required and missing image counts. A Catalogue Revi
 decisions; only Owner/Admin may explicitly publish or unpublish a cohort.
 
 Publication uses `complete-reviewed-series-v1` and is fail-closed. At read time the server verifies
-the exact cohort membership, current selected media/version, active suitability decision, approved
-media state, required derivative and stored readiness fingerprint. Membership or media changes,
-or a later replacement decision, invalidate the publication instead of silently exposing a
-different file.
+the immutable published cohort membership, exact selected media/version, active matching
+suitability decision, approved media state and required derivative. Adding unrelated drafts does
+not rewrite an already published cohort. A later replacement decision, changed selected version,
+or image-significant factual edit withholds the affected media until a new exact review and Owner
+publication instead of silently exposing different bytes.
+
+Schema `20261021_0055` persists both Catalogue content revisions and exact media-publication
+memberships. It also lets Owner download a bounded ZIP containing verified original/derivative
+bytes and a provenance/checksum manifest. See `CATALOGUE_OWNER_WORKSPACE.md`.
 
 The migration/reconciliation package imports the 52 exact Saratov decisions and its existing
 publication, plus the 12 documented cross-series suitability decisions. The 12 cross-series

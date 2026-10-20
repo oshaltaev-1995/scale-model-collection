@@ -1,13 +1,22 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { OnboardingService } from './onboarding.service';
+import { API_BASE_URL } from './api-base-url';
 
 describe('OnboardingService', () => {
   let service: OnboardingService;
 
   beforeEach(() => {
     localStorage.clear();
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: API_BASE_URL, useValue: '/api/v1' },
+      ],
+    });
     service = TestBed.inject(OnboardingService);
   });
 
@@ -33,5 +42,16 @@ describe('OnboardingService', () => {
   it('fails open when stored state is malformed', () => {
     localStorage.setItem('oma-verstas.onboarding.v1.collector', '{broken');
     expect(service.shouldStartAutomatically('collector', 0)).toBe(true);
+  });
+
+  it('keeps an undecided account eligible for the optional introduction', () => {
+    let state: unknown = 'pending';
+    service.loadState('new-user').subscribe((value) => (state = value));
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/v1/account/onboarding')
+      .flush({ version: 1, outcome: null, completed_at: null });
+
+    expect(state).toBeNull();
+    expect(service.shouldStartAutomatically('new-user', 0)).toBe(true);
   });
 });

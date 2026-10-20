@@ -11,7 +11,6 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_media import PUBLIC_MEDIA_POLICY_VERSION, PUBLISHED_STATUS
-from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
 from scale_model_collection.models import (
     CatalogueIllustrationAttempt,
     CatalogueIllustrationItemPlan,
@@ -19,9 +18,13 @@ from scale_model_collection.models import (
     CatalogueIllustrationStatus,
     CatalogueItem,
     CatalogueItemMediaDecision,
+    CatalogueItemMediaSelection,
     CatalogueMedia,
     CatalogueMediaCohortPublication,
+    CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
 )
 from scale_model_collection.security import utcnow
 
@@ -79,6 +82,28 @@ async def current_selections(
     if not unique_ids:
         return {}
     result: dict[UUID, IllustrationSelection] = {}
+    persisted = (
+        await session.execute(
+            select(CatalogueItemMediaSelection, CatalogueMedia)
+            .join(
+                CatalogueMedia, CatalogueMedia.id == CatalogueItemMediaSelection.catalogue_media_id
+            )
+            .where(
+                CatalogueItemMediaSelection.catalogue_item_id.in_(unique_ids),
+                CatalogueItemMediaSelection.superseded_at.is_(None),
+            )
+        )
+    ).all()
+    for selection, media in persisted:
+        result[selection.catalogue_item_id] = IllustrationSelection(
+            item_id=selection.catalogue_item_id,
+            media=media,
+            attempt_id=selection.illustration_attempt_id,
+            fingerprint=selection.selection_fingerprint,
+        )
+    unresolved = [item_id for item_id in unique_ids if item_id not in result]
+    if not unresolved:
+        return result
     rows = (
         await session.execute(
             select(
@@ -102,7 +127,7 @@ async def current_selections(
                 CatalogueMedia, CatalogueMedia.id == CatalogueIllustrationAttempt.catalogue_media_id
             )
             .where(
-                CatalogueIllustrationItemPlan.catalogue_item_id.in_(unique_ids),
+                CatalogueIllustrationItemPlan.catalogue_item_id.in_(unresolved),
                 CatalogueIllustrationJob.status == CatalogueIllustrationStatus.PUBLISHED,
                 CatalogueMedia.content_sha256.is_not(None),
             )
@@ -235,10 +260,21 @@ async def cohort_item_ids(
     session: AsyncSession, scope_kind: str, scope_key: str
 ) -> tuple[UUID, ...]:
     if scope_kind == "presentation_group":
-        group = CATALOGUE_PRESENTATION_GROUPS.get(scope_key)
+        group = await session.scalar(
+            select(CataloguePresentationGroup).where(
+                CataloguePresentationGroup.key == scope_key,
+                CataloguePresentationGroup.editorial_state == "published",
+            )
+        )
         if group is None:
             raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN")
-        return group.item_ids
+        return tuple(
+            await session.scalars(
+                select(CataloguePresentationGroupItem.catalogue_item_id)
+                .where(CataloguePresentationGroupItem.presentation_group_id == group.id)
+                .order_by(CataloguePresentationGroupItem.ordinal)
+            )
+        )
     if scope_kind == "series":
         try:
             series_id = UUID(scope_key)
@@ -247,7 +283,11 @@ async def cohort_item_ids(
         rows = (
             await session.scalars(
                 select(CatalogueItem.id)
-                .where(CatalogueItem.series_id == series_id, CatalogueItem.merged_into_id.is_(None))
+                .where(
+                    CatalogueItem.series_id == series_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
                 .order_by(CatalogueItem.id)
             )
         ).all()
@@ -379,6 +419,43 @@ async def publish_cohort(
     )
     session.add(row)
     await session.flush()
+    selections = await current_selections(session, list(readiness.item_ids))
+    decisions = await active_decisions(session, list(readiness.item_ids))
+    for ordinal, item_id in enumerate(readiness.item_ids, start=1):
+        selection = selections[item_id]
+        decision = decisions[item_id]
+        persisted_selection = await session.scalar(
+            select(CatalogueItemMediaSelection).where(
+                CatalogueItemMediaSelection.catalogue_item_id == item_id,
+                CatalogueItemMediaSelection.superseded_at.is_(None),
+                CatalogueItemMediaSelection.selection_fingerprint == selection.fingerprint,
+            )
+        )
+        if persisted_selection is None:
+            persisted_selection = CatalogueItemMediaSelection(
+                id=uuid4(),
+                catalogue_item_id=item_id,
+                catalogue_media_id=selection.media.id,
+                illustration_attempt_id=selection.attempt_id,
+                content_sha256=selection.media.content_sha256,
+                selection_fingerprint=selection.fingerprint,
+                source="factory" if selection.attempt_id else "migration",
+                selected_by_user_id=publisher_user_id,
+            )
+            session.add(persisted_selection)
+            await session.flush()
+        session.add(
+            CatalogueMediaCohortPublicationItem(
+                publication_id=row.id,
+                catalogue_item_id=item_id,
+                catalogue_media_id=selection.media.id,
+                decision_id=decision.id,
+                selection_id=persisted_selection.id,
+                ordinal=ordinal,
+                content_sha256=selection.media.content_sha256,
+                selection_fingerprint=selection.fingerprint,
+            )
+        )
     return row
 
 
@@ -432,41 +509,36 @@ async def public_rows_from_cohort_publications(
     # cannot be public. This keeps downstream feed/Exchange projections within their query budget.
     if not publications:
         return {}
-    requested_series = {
-        str(series_id)
-        for series_id in await session.scalars(
-            select(CatalogueItem.series_id).where(
-                CatalogueItem.id.in_(requested), CatalogueItem.series_id.is_not(None)
+    publication_ids = [publication.id for publication in publications]
+    snapshot_rows = (
+        await session.execute(
+            select(
+                CatalogueMediaCohortPublicationItem.catalogue_item_id,
+                CatalogueMediaCohortPublicationItem.decision_id,
+                CatalogueMedia,
+            )
+            .join(
+                CatalogueMedia,
+                CatalogueMedia.id == CatalogueMediaCohortPublicationItem.catalogue_media_id,
+            )
+            .where(
+                CatalogueMediaCohortPublicationItem.publication_id.in_(publication_ids),
+                CatalogueMediaCohortPublicationItem.catalogue_item_id.in_(requested),
+                CatalogueMedia.content_sha256 == CatalogueMediaCohortPublicationItem.content_sha256,
             )
         )
-        if series_id is not None
-    }
-    requested_groups = {
-        key
-        for key, group in CATALOGUE_PRESENTATION_GROUPS.items()
-        if requested.intersection(group.item_ids)
-    }
-    eligible: set[UUID] = set()
-    for publication in publications:
-        if publication.scope_kind == "series" and publication.scope_key not in requested_series:
+    ).all()
+    decisions = await active_decisions(session, list(requested))
+    canonical_ids: dict[UUID, UUID] = {}
+    for item_id, snapshot_decision_id, media in snapshot_rows:
+        active = decisions.get(item_id)
+        # The immutable snapshot preserves exactly what was published, but an image-significant
+        # metadata edit retires the active suitability decision. Fail closed until that exact
+        # item/media relationship is reviewed and explicitly published again; otherwise the old
+        # bytes could be shown beside newly changed prototype or colour facts.
+        if active is None or active.id != snapshot_decision_id or active.decision != "suitable":
             continue
-        if (
-            publication.scope_kind == "presentation_group"
-            and publication.scope_key not in requested_groups
-        ):
-            continue
-        readiness = await cohort_readiness(session, publication.scope_kind, publication.scope_key)
-        if (
-            readiness.ready
-            and readiness.fingerprint == publication.readiness_fingerprint
-            and len(readiness.item_ids) == publication.item_count
-        ):
-            eligible.update(requested.intersection(readiness.item_ids))
-    selections = await current_selections(session, list(eligible))
-    canonical_ids = {
-        item_id: selection.media.duplicate_of_id or selection.media.id
-        for item_id, selection in selections.items()
-    }
+        canonical_ids[item_id] = media.duplicate_of_id or media.id
     if not canonical_ids:
         return {}
     rows = (

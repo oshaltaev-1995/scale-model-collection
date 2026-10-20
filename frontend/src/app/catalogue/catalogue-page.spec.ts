@@ -75,8 +75,37 @@ describe('CataloguePage', () => {
         {
           provide: CatalogueService,
           useValue: {
+            getOverview: () =>
+              of({
+                manufacturer_count: 0,
+                series_count: 0,
+                item_count: 0,
+                presentation_groups: [],
+              }),
+            listManufacturers: () =>
+              of({
+                items: [
+                  {
+                    id: 'new-maker',
+                    name: 'New Maker',
+                    display_name: 'New Maker',
+                    item_count: 3,
+                    created_at: '',
+                    updated_at: '',
+                  },
+                ],
+                page: 1,
+                page_size: 100,
+                total: 1,
+              }),
             listItems,
-            listBrands: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            listBrands: () =>
+              of({
+                items: [{ id: 'brand-a', name: 'GAZ' }],
+                page: 1,
+                page_size: 100,
+                total: 1,
+              }),
             listManufacturerGroups: () =>
               of({
                 items: [
@@ -215,12 +244,12 @@ describe('CataloguePage', () => {
     const router = TestBed.inject(Router);
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     const input = fixture.nativeElement.querySelector('#catalogue-query') as HTMLInputElement;
-    const brand = fixture.nativeElement.querySelector('#catalogue-brand') as HTMLSelectElement;
     input.value = '  Volga  ';
     input.dispatchEvent(new Event('input'));
-    brand.innerHTML = '<option value="brand-a">GAZ</option>';
-    brand.value = 'brand-a';
-    brand.dispatchEvent(new Event('change'));
+    const brandPicker = fixture.nativeElement.querySelectorAll('app-searchable-picker')[1];
+    (brandPicker.querySelector('input') as HTMLInputElement).dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    (brandPicker.querySelector('[role="option"]') as HTMLElement).click();
     fixture.detectChanges();
     (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(
       new Event('submit'),
@@ -240,23 +269,27 @@ describe('CataloguePage', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.textContent).not.toContain('Historical group');
     expect(listItems).toHaveBeenLastCalledWith(
-      expect.objectContaining({ manufacturerGroup: 'saratov-lineage', presentationGroup: '' }),
+      expect.objectContaining({
+        manufacturerGroup: 'saratov-lineage',
+        presentationGroup: 'saratov-historical-lineage-v1',
+      }),
     );
   });
 
-  it('renders exactly the three public maker groups and URL-backed sorting', () => {
+  it('renders server-provided maker groups in the searchable picker and preserves URL sorting', () => {
     queryParams.next(convertToParamMap({ maker: 'saratov-lineage', sort: 'article' }));
     fixture.detectChanges();
 
     const maker = fixture.nativeElement.querySelector(
-      '#catalogue-manufacturer',
-    ) as HTMLSelectElement;
-    expect([...maker.options].map((option) => option.textContent?.trim())).toEqual([
-      'All scale-model makers / publishers',
-      'DeAgostini',
-      'Our Autoprom',
-      'Saratov line (Tantal/Radon/Agat/Mossar)',
-    ]);
+      'app-searchable-picker input',
+    ) as HTMLInputElement;
+    maker.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    const pickerText = maker.closest('app-searchable-picker')?.textContent ?? '';
+    expect(pickerText).toContain('DeAgostini');
+    expect(pickerText).toContain('New Maker');
+    expect(pickerText).toContain('Our Autoprom');
+    expect(pickerText).toContain('Saratov line (Tantal/Radon/Agat/Mossar)');
     expect(listItems).toHaveBeenLastCalledWith(
       expect.objectContaining({ manufacturerGroup: 'saratov-lineage', sort: 'article' }),
     );

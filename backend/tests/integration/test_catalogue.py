@@ -37,6 +37,8 @@ from scale_model_collection.models import (
     CatalogueBrand,
     CatalogueItem,
     CatalogueManufacturer,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
     CatalogueScale,
     CatalogueSeries,
     CollectionItem,
@@ -64,7 +66,7 @@ async def catalogue_context() -> AsyncIterator[tuple[AsyncClient, Database, Sett
     async with database.engine.begin() as connection:
         await connection.execute(
             text(
-                "TRUNCATE users, catalogue_manufacturers, catalogue_brands, "
+                "TRUNCATE users, catalogue_presentation_groups, catalogue_manufacturers, catalogue_brands, "
                 "catalogue_scales RESTART IDENTITY CASCADE"
             )
         )
@@ -408,6 +410,29 @@ async def test_saratov_presentation_group_is_exact_ordered_and_composable(
                 ),
             ]
         )
+        await session.flush()
+        group = CataloguePresentationGroup(
+            id=uuid4(),
+            key=SARATOV_HISTORICAL_LINEAGE_V1,
+            display_name_en="Saratov historical lineage",
+            display_name_ru="Саратовская историческая линия",
+            editorial_state="published",
+        )
+        session.add(group)
+        session.add_all(
+            [
+                CataloguePresentationGroupItem(
+                    presentation_group_id=group.id,
+                    catalogue_item_id=first_id,
+                    ordinal=1,
+                ),
+                CataloguePresentationGroupItem(
+                    presentation_group_id=group.id,
+                    catalogue_item_id=second_id,
+                    ordinal=2,
+                ),
+            ]
+        )
 
     await _register_verify_login(client, database, settings, email="lineage-reader@example.com")
     grouped = await client.get(
@@ -509,8 +534,54 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
                 ),
             ]
         )
+        await session.flush()
+        group = CataloguePresentationGroup(
+            id=uuid4(),
+            key=SARATOV_HISTORICAL_LINEAGE_V1,
+            display_name_en="Saratov historical lineage",
+            display_name_ru="Саратовская историческая линия",
+            editorial_state="published",
+        )
+        session.add(group)
+        session.add_all(
+            [
+                CataloguePresentationGroupItem(
+                    presentation_group_id=group.id,
+                    catalogue_item_id=first_id,
+                    ordinal=1,
+                ),
+                CataloguePresentationGroupItem(
+                    presentation_group_id=group.id,
+                    catalogue_item_id=second_id,
+                    ordinal=2,
+                ),
+            ]
+        )
 
     await _register_verify_login(client, database, settings, email="groups-reader@example.com")
+    public_manufacturers = await client.get("/api/v1/catalogue/manufacturers")
+    assert public_manufacturers.status_code == 200
+    assert [row["name"] for row in public_manufacturers.json()["items"]] == [
+        "DeAgostini",
+        "Наш Автопром",
+    ]
+    overview = await client.get("/api/v1/catalogue/overview", headers={"X-OMA-Locale": "ru"})
+    assert overview.status_code == 200
+    assert overview.json() == {
+        "manufacturer_count": 2,
+        "series_count": 1,
+        "item_count": 7,
+        "presentation_groups": [
+            {
+                "id": str(group.id),
+                "key": SARATOV_HISTORICAL_LINEAGE_V1,
+                "display_name": "Саратовская историческая линия",
+                "description": None,
+                "display_order": 0,
+                "item_count": 2,
+            }
+        ],
+    }
     groups = await client.get("/api/v1/catalogue/manufacturer-groups")
     assert groups.status_code == 200
     assert groups.json() == {

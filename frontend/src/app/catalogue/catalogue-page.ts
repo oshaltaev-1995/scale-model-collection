@@ -1,12 +1,13 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, forkJoin, Subscription } from 'rxjs';
+import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
 
 import {
   CatalogueBrand,
   CatalogueItemReference,
   CatalogueManufacturerGroup,
+  CatalogueManufacturer,
   CatalogueScale,
   CatalogueSeries,
   CatalogueService,
@@ -14,9 +15,10 @@ import {
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
+import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 @Component({
-  imports: [CatalogueMediaPlaceholder, FormsModule, InfoDisclosure, RouterLink],
+  imports: [CatalogueMediaPlaceholder, FormsModule, InfoDisclosure, RouterLink, SearchablePicker],
   selector: 'app-catalogue-page',
   styleUrl: './catalogue-page.scss',
   templateUrl: './catalogue-page.html',
@@ -33,6 +35,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly items = signal<CatalogueItemReference[]>([]);
   protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
+  protected readonly navigationManufacturers = signal<CatalogueManufacturer[]>([]);
+  protected readonly overviewGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
   protected readonly loading = signal(true);
@@ -57,6 +61,15 @@ export class CataloguePage implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadReferenceData();
+    forkJoin({
+      overview: this.api.getOverview(),
+      manufacturers: this.api.listManufacturers(),
+    })
+      .pipe(catchError(() => of(null)))
+      .subscribe((result) => {
+        this.navigationManufacturers.set(result?.manufacturers.items ?? []);
+        this.overviewGroups.set(result?.overview.presentation_groups ?? []);
+      });
     this.routeSubscription = this.route.queryParamMap.subscribe((params) => {
       this.search = params.get('q') ?? '';
       this.manufacturerId = params.get('manufacturer') ?? '';
@@ -117,19 +130,50 @@ export class CataloguePage implements OnInit, OnDestroy {
     void this.router.navigate(['/catalogue']);
   }
 
-  protected manufacturerChanged(): void {
-    this.manufacturerId = '';
+  protected manufacturerChanged(value: string): void {
+    this.manufacturerId = value.startsWith('manufacturer:') ? value.slice(13) : '';
+    this.manufacturerGroup = value.startsWith('group:') ? value.slice(6) : '';
+    this.presentationGroup = '';
+    this.activePresentationGroup.set('');
     this.seriesId = '';
-    this.loadSeries(undefined, this.manufacturerGroup || undefined);
+    this.loadSeries(this.manufacturerId || undefined, this.manufacturerGroup || undefined);
+  }
+
+  protected manufacturerOptions(): SearchablePickerOption[] {
+    const manufacturers = this.navigationManufacturers().map((manufacturer) => ({
+      value: `manufacturer:${manufacturer.id}`,
+      label: manufacturer.display_name || manufacturer.name,
+      description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
+    }));
+    const groups = this.manufacturerGroups().map((group) => ({
+      value: `group:${group.key}`,
+      label: this.groupLabel(group),
+      description: $localize`:@@cataloguePickerItemCount:${group.item_count}:ITEM_COUNT: records`,
+    }));
+    return [...manufacturers, ...groups];
+  }
+
+  protected manufacturerFilterValue(): string {
+    if (this.manufacturerId) return `manufacturer:${this.manufacturerId}`;
+    if (this.manufacturerGroup) return `group:${this.manufacturerGroup}`;
+    return '';
+  }
+
+  protected seriesOptions(): SearchablePickerOption[] {
+    return this.series().map((row) => ({ value: row.id, label: row.name }));
+  }
+
+  protected brandOptions(): SearchablePickerOption[] {
+    return this.brands().map((row) => ({ value: row.id, label: row.name }));
   }
 
   protected groupLabel(group: CatalogueManufacturerGroup): string {
-    const labels: Record<CatalogueManufacturerGroup['key'], string> = {
+    const labels: Record<string, string> = {
       deagostini: 'DeAgostini',
       'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
       'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line (Tantal/Radon/Agat/Mossar)`,
     };
-    return labels[group.key];
+    return group.display_name ?? group.name ?? labels[group.key] ?? group.key;
   }
 
   protected goToPage(page: number): void {
@@ -218,7 +262,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         brandId: this.brandId,
         seriesId: this.seriesId,
         scaleId: this.scaleId,
-        presentationGroup: '',
+        presentationGroup: this.presentationGroup,
         sort: this.sort,
         page: this.page(),
         pageSize: this.pageSize,

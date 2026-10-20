@@ -60,6 +60,6 @@ async def test_community_interactions_upgrade_downgrade_and_reupgrade() -> None:
 
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
         heads = await _alembic(database_url, "heads")
-        assert heads.stdout.strip() == "20261020_0054 (head)"
+        assert heads.stdout.strip() == "20261021_0055 (head)"
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

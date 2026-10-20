@@ -42,7 +42,7 @@
           <span i18n="@@catalogueMediaFile">Image file</span>
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif"
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             (change)="selectFile($event)"
             [disabled]="submitting()"
             required
@@ -57,8 +57,33 @@
           />
         }
         <label>
+          <span i18n="@@catalogueMediaContentKind">Image content</span>
+          <select name="contentKind" [value]="contentKind" (change)="contentKindChanged($event)">
+            <option value="photograph" i18n="@@catalogueMediaContentPhotograph">Photograph</option>
+            <option value="prototype_illustration" i18n="@@catalogueMediaContentIllustration">
+              Prepared prototype illustration
+            </option>
+          </select>
+        </label>
+        @if (contentKind === 'prototype_illustration') {
+          <label
+            ><span i18n="@@catalogueMediaGranularity">Prototype coverage</span
+            ><select name="prototypeGranularity" [(ngModel)]="prototypeGranularity" required>
+              <option value="exact_modification" i18n="@@catalogueMediaGranularityExact">
+                Exact modification
+              </option>
+              <option value="base_vehicle" i18n="@@catalogueMediaGranularityBase">
+                Base vehicle
+              </option>
+              <option value="vehicle_family" i18n="@@catalogueMediaGranularityFamily">
+                Vehicle family
+              </option>
+            </select></label
+          >
+        }
+        <label>
           <span i18n="@@catalogueMediaRightsBasis">Rights basis</span>
-          <select name="rightsBasis" [(ngModel)]="rightsBasis">
+          <select name="rightsBasis" [value]="rightsBasis" (change)="rightsBasisChanged($event)">
             <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
             <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
             <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
@@ -66,6 +91,13 @@
             </option>
             <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
               Public domain
+            </option>
+            <option
+              value="generated"
+              [disabled]="contentKind !== 'prototype_illustration'"
+              i18n="@@catalogueMediaRightsGenerated"
+            >
+              Generated illustration
             </option>
           </select>
         </label>
@@ -104,9 +136,9 @@
             ></textarea>
           </label>
         }
-        @if (rightsBasis === 'public_domain') {
+        @if (rightsBasis === 'public_domain' || rightsBasis === 'generated') {
           <label>
-            <span i18n="@@catalogueMediaPublicDomainBasis">Public-domain basis</span>
+            <span i18n="@@catalogueMediaEvidenceRequired">Rights and generation evidence</span>
             <textarea
               name="evidenceNote"
               [(ngModel)]="evidenceNote"
@@ -150,7 +182,12 @@
         </label>
         <button
           type="submit"
-          [disabled]="submitting() || !selectedFile || !rightsConfirmed"
+          [disabled]="
+            submitting() ||
+            !selectedFile ||
+            !rightsConfirmed ||
+            (contentKind === 'prototype_illustration' && !evidenceNote.trim())
+          "
           [attr.aria-busy]="submitting()"
           i18n="@@catalogueMediaSubmitAction"
         >

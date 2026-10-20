@@ -73,4 +73,18 @@ describe('CatalogueMediaPage', () => {
     expect(root.querySelector('[name="licenceUrl"]')).not.toBeNull();
     expect(root.querySelector('[name="permissionReference"]')).toBeNull();
   });
+
+  it('requires explicit generated-illustration scope and evidence', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const kind = root.querySelector<HTMLSelectElement>('[name="contentKind"]');
+    if (!kind) throw new Error('Missing content kind');
+    kind.value = 'prototype_illustration';
+    kind.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(root.querySelector('[name="prototypeGranularity"]')).not.toBeNull();
+    expect(root.querySelector('option[value="generated"]')).not.toBeNull();
+    expect(root.querySelector<HTMLSelectElement>('[name="rightsBasis"]')?.value).toBe('generated');
+    expect(root.querySelector<HTMLTextAreaElement>('[name="evidenceNote"]')?.required).toBe(true);
+  });
 });

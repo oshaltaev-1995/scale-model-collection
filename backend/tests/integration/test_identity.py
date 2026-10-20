@@ -275,6 +275,51 @@ async def test_authenticated_locale_preference_update_is_csrf_protected_and_pers
 
 
 @pytest.mark.integration
+async def test_account_onboarding_state_is_csrf_protected_and_persisted(
+    identity_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = identity_context
+    await _register(client)
+    await _verify(client, database, settings)
+    await _login(client)
+
+    initial = await client.get("/api/v1/account/onboarding")
+    assert initial.status_code == 200
+    assert initial.json() == {"version": 1, "outcome": None, "completed_at": None}
+
+    rejected = await client.put(
+        "/api/v1/account/onboarding",
+        json={"version": 1, "outcome": "skipped"},
+    )
+    assert rejected.status_code == 403
+
+    csrf = client.cookies.get("XSRF-TOKEN")
+    headers = {
+        "Origin": ORIGIN,
+        "X-XSRF-TOKEN": csrf,
+        "Content-Type": "application/json",
+    }
+    updated = await client.put(
+        "/api/v1/account/onboarding",
+        headers=headers,
+        json={"version": 1, "outcome": "skipped"},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["version"] == 1
+    assert updated.json()["outcome"] == "skipped"
+    assert updated.json()["completed_at"] is not None
+
+    repeated = await client.put(
+        "/api/v1/account/onboarding",
+        headers=headers,
+        json={"version": 1, "outcome": "skipped"},
+    )
+    assert repeated.status_code == 200
+    assert repeated.json() == updated.json()
+    assert (await client.get("/api/v1/account/onboarding")).json() == updated.json()
+
+
+@pytest.mark.integration
 async def test_verification_login_session_csrf_logout_and_tenant_boundary(
     identity_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

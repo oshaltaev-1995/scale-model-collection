@@ -82,6 +82,10 @@ describe('HomePage personal search', () => {
     personalSearch: ReturnType<typeof vi.fn>;
     listTags: ReturnType<typeof vi.fn>;
   };
+  let onboarding: {
+    loadState: ReturnType<typeof vi.fn>;
+    dismiss: ReturnType<typeof vi.fn>;
+  };
 
   beforeEach(async () => {
     api = {
@@ -99,6 +103,7 @@ describe('HomePage personal search', () => {
         ]),
       ),
     };
+    onboarding = { loadState: vi.fn(() => of({ outcome: 'completed' })), dismiss: vi.fn() };
     await TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [
@@ -107,7 +112,7 @@ describe('HomePage personal search', () => {
         { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
         {
           provide: OnboardingService,
-          useValue: { shouldStartAutomatically: vi.fn(() => false) },
+          useValue: onboarding,
         },
       ],
     }).compileComponents();
@@ -240,5 +245,19 @@ describe('HomePage personal search', () => {
     expect(fixture.nativeElement.querySelector('.collection-stats').textContent).toContain(
       'Collection',
     );
+  });
+
+  it('keeps an empty collector on Home and offers an optional account-backed introduction', () => {
+    api.listCollections.mockReturnValueOnce(
+      of([{ ...defaultCollection, item_count: 0, duplicate_count: 0 }]),
+    );
+    onboarding.loadState.mockReturnValueOnce(of(null));
+    fixture.destroy();
+    fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('New to OMA VERSTAS?');
+    expect(fixture.nativeElement.querySelector('a[href="/getting-started"]')).not.toBeNull();
+    expect(onboarding.loadState).toHaveBeenCalledWith('collector-a');
   });
 });

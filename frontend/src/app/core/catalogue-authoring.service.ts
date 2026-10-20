@@ -1,0 +1,243 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { map, Observable } from 'rxjs';
+
+import { API_BASE_URL } from './api-base-url';
+export type CatalogueAuthoringKind = 'manufacturers' | 'series' | 'items';
+export type CatalogueRecordStatus = 'draft' | 'published' | 'archived';
+
+export interface AuthoringRecord {
+  id: string;
+  name: string;
+  display_name_en?: string | null;
+  display_name_ru?: string | null;
+  description_en?: string | null;
+  description_ru?: string | null;
+  official_website_url?: string | null;
+  display_order?: number;
+  manufacturer_id?: string | null;
+  series_id?: string | null;
+  brand_id?: string | null;
+  scale_id?: string | null;
+  article_number?: string | null;
+  issue_number?: string | null;
+  prototype_model?: string | null;
+  colour_name?: string | null;
+  release_date?: string | null;
+  release_state?: 'ongoing' | 'completed' | 'unknown';
+  catalogue_completeness?: 'complete' | 'incomplete' | 'unknown';
+  expected_item_count?: number | null;
+  composition_source_url?: string | null;
+  composition_source_note?: string | null;
+  release_start?: string | null;
+  release_end?: string | null;
+  release_date_precision?: 'exact_day' | 'year' | 'unknown';
+  aliases?: string[];
+  editorial_state: CatalogueRecordStatus;
+  lock_version: number;
+}
+
+export interface AuthoringOverview {
+  manufacturers: Partial<Record<CatalogueRecordStatus, number>>;
+  series: Partial<Record<CatalogueRecordStatus, number>>;
+  items: Partial<Record<CatalogueRecordStatus, number>>;
+}
+
+export interface AuthoringInput {
+  name: string;
+  display_name_en?: string | null;
+  display_name_ru?: string | null;
+  description_en?: string | null;
+  description_ru?: string | null;
+  official_website_url?: string | null;
+  display_order?: number;
+  manufacturer_id?: string | null;
+  series_id?: string | null;
+  brand_id?: string | null;
+  scale_id?: string | null;
+  article_number?: string | null;
+  issue_number?: string | null;
+  prototype_model?: string | null;
+  colour_name?: string | null;
+  release_date?: string | null;
+  release_state?: 'ongoing' | 'completed' | 'unknown';
+  catalogue_completeness?: 'complete' | 'incomplete' | 'unknown';
+  expected_item_count?: number | null;
+  composition_source_url?: string | null;
+  composition_source_note?: string | null;
+  release_start?: string | null;
+  release_end?: string | null;
+  release_date_precision?: 'exact_day' | 'year' | 'unknown';
+  aliases?: string[];
+}
+
+@Injectable({ providedIn: 'root' })
+export class CatalogueAuthoringService {
+  private readonly apiBase = inject(API_BASE_URL);
+  private readonly http = inject(HttpClient);
+  private readonly root = `${this.apiBase}/catalogue/authoring`;
+
+  overview(): Observable<AuthoringOverview> {
+    return this.http.get<AuthoringOverview>(`${this.root}/overview`);
+  }
+
+  list(kind: CatalogueAuthoringKind, query = ''): Observable<AuthoringRecord[]> {
+    const needle = query.trim().toLocaleLowerCase();
+    return this.http
+      .get<AuthoringRecord[]>(`${this.root}/${kind}`)
+      .pipe(
+        map((records) =>
+          needle
+            ? records.filter((record) =>
+                `${record.name} ${record.display_name_en ?? ''} ${record.display_name_ru ?? ''}`
+                  .toLocaleLowerCase()
+                  .includes(needle),
+              )
+            : records,
+        ),
+      );
+  }
+
+  create(kind: CatalogueAuthoringKind, input: AuthoringInput): Observable<AuthoringRecord> {
+    return this.http.post<AuthoringRecord>(`${this.root}/${kind}`, this.createPayload(kind, input));
+  }
+
+  update(
+    kind: CatalogueAuthoringKind,
+    record: AuthoringRecord,
+    input: AuthoringInput,
+  ): Observable<AuthoringRecord> {
+    return this.http.patch<AuthoringRecord>(
+      `${this.root}/${kind}/${encodeURIComponent(record.id)}`,
+      { ...this.updatePayload(kind, input), expected_lock_version: record.lock_version },
+    );
+  }
+
+  action(
+    kind: CatalogueAuthoringKind,
+    record: AuthoringRecord,
+    action: 'publish' | 'archive',
+  ): Observable<AuthoringRecord> {
+    return this.http.post<AuthoringRecord>(
+      `${this.root}/${kind}/${encodeURIComponent(record.id)}/${action}`,
+      { expected_lock_version: record.lock_version },
+    );
+  }
+
+  isConflict(error: unknown): boolean {
+    return error instanceof HttpErrorResponse && (error.status === 409 || error.status === 412);
+  }
+
+  errorMessage(error: unknown): string {
+    if (this.isConflict(error)) {
+      return $localize`:@@catalogueAuthoringConflict:This record changed in another session. Reload it before saving again.`;
+    }
+    return $localize`:@@catalogueAuthoringUnavailable:Could not save the Catalogue record. Try again.`;
+  }
+
+  materialsExportUrl(kind: 'manufacturer' | 'series', key: string): string {
+    const params = new URLSearchParams({
+      scope_kind: kind,
+      scope_key: key,
+      derivative_kind: 'detail',
+    });
+    return `${this.apiBase}/catalogue/exports/materials?${params.toString()}`;
+  }
+
+  private localized(input: AuthoringInput): Record<string, unknown> {
+    return {
+      display_name_en: input.display_name_en ?? null,
+      display_name_ru: input.display_name_ru ?? null,
+      description_en: input.description_en ?? null,
+      description_ru: input.description_ru ?? null,
+    };
+  }
+
+  private createPayload(
+    kind: CatalogueAuthoringKind,
+    input: AuthoringInput,
+  ): Record<string, unknown> {
+    const localized = this.localized(input);
+    if (kind === 'manufacturers') {
+      return {
+        name: input.name,
+        ...localized,
+        official_website_url: input.official_website_url ?? null,
+        display_order: input.display_order ?? 0,
+      };
+    }
+    if (kind === 'series') {
+      return {
+        manufacturer_id: input.manufacturer_id,
+        name: input.name,
+        ...localized,
+        release_state: input.release_state ?? 'unknown',
+        catalogue_completeness: input.catalogue_completeness ?? 'unknown',
+        expected_item_count: input.expected_item_count ?? null,
+        composition_source_url: input.composition_source_url ?? null,
+        composition_source_note: input.composition_source_note ?? null,
+        release_start: input.release_start ?? null,
+        release_end: input.release_end ?? null,
+        release_date_precision: input.release_date_precision ?? 'unknown',
+        display_order: input.display_order ?? 0,
+      };
+    }
+    return {
+      manufacturer_id: input.manufacturer_id,
+      series_id: input.series_id ?? null,
+      brand_id: input.brand_id ?? null,
+      scale_id: input.scale_id ?? null,
+      name: input.name,
+      ...localized,
+      article_number: input.article_number ?? null,
+      issue_number: input.issue_number ?? null,
+      prototype_model: input.prototype_model ?? null,
+      colour_name: input.colour_name ?? null,
+      release_date: input.release_date ?? null,
+      display_order: input.display_order ?? 0,
+      aliases: input.aliases ?? [],
+    };
+  }
+
+  private updatePayload(
+    kind: CatalogueAuthoringKind,
+    input: AuthoringInput,
+  ): Record<string, unknown> {
+    const localized = this.localized(input);
+    if (kind === 'manufacturers') {
+      return {
+        ...localized,
+        official_website_url: input.official_website_url ?? null,
+        display_order: input.display_order ?? 0,
+      };
+    }
+    if (kind === 'series') {
+      return {
+        ...localized,
+        release_state: input.release_state,
+        catalogue_completeness: input.catalogue_completeness,
+        expected_item_count: input.expected_item_count ?? null,
+        composition_source_url: input.composition_source_url ?? null,
+        composition_source_note: input.composition_source_note ?? null,
+        release_start: input.release_start ?? null,
+        release_end: input.release_end ?? null,
+        release_date_precision: input.release_date_precision,
+        display_order: input.display_order ?? 0,
+      };
+    }
+    return {
+      ...localized,
+      ...(input.manufacturer_id !== undefined ? { manufacturer_id: input.manufacturer_id } : {}),
+      ...(input.series_id !== undefined ? { series_id: input.series_id } : {}),
+      ...(input.brand_id !== undefined ? { brand_id: input.brand_id } : {}),
+      ...(input.scale_id !== undefined ? { scale_id: input.scale_id } : {}),
+      article_number: input.article_number ?? null,
+      issue_number: input.issue_number ?? null,
+      prototype_model: input.prototype_model ?? null,
+      colour_name: input.colour_name ?? null,
+      release_date: input.release_date ?? null,
+      display_order: input.display_order ?? 0,
+      aliases_to_add: input.aliases ?? [],
+    };
+  }
+}

@@ -424,6 +424,13 @@ class User(TimestampMixin, Base):
             "wishlist_visibility IN ('private', 'public')",
             name="ck_users_wishlist_visibility",
         ),
+        CheckConstraint(
+            "(onboarding_version IS NULL AND onboarding_outcome IS NULL "
+            "AND onboarding_completed_at IS NULL) OR "
+            "(onboarding_version = 1 AND onboarding_outcome IN ('completed', 'skipped') "
+            "AND onboarding_completed_at IS NOT NULL)",
+            name="ck_users_onboarding_shape",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -449,6 +456,9 @@ class User(TimestampMixin, Base):
     closed_alpha_participant: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default=text("false"), nullable=False
     )
+    onboarding_version: Mapped[int | None] = mapped_column(SmallInteger)
+    onboarding_outcome: Mapped[str | None] = mapped_column(String(16))
+    onboarding_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
@@ -1760,11 +1770,29 @@ class CatalogueManufacturer(TimestampMixin, Base):
             "char_length(btrim(normalized_name)) > 0",
             name="ck_catalogue_manufacturers_normalized_name",
         ),
+        CheckConstraint(
+            "editorial_state IN ('draft', 'published', 'archived')",
+            name="ck_catalogue_manufacturers_editorial_state",
+        ),
+        CheckConstraint("lock_version >= 1", name="ck_catalogue_manufacturers_lock_version"),
+        CheckConstraint("display_order >= 0", name="ck_catalogue_manufacturers_display_order"),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+    display_name_en: Mapped[str | None] = mapped_column(String(200))
+    display_name_ru: Mapped[str | None] = mapped_column(String(200))
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    official_website_url: Mapped[str | None] = mapped_column(String(2048))
+    editorial_state: Mapped[str] = mapped_column(
+        String(16), default="published", server_default=text("'published'"), nullable=False
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
+    display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
 
 
 class CatalogueBrand(TimestampMixin, Base):
@@ -1793,6 +1821,32 @@ class CatalogueSeries(TimestampMixin, Base):
         CheckConstraint(
             "char_length(btrim(normalized_name)) > 0", name="ck_catalogue_series_normalized_name"
         ),
+        CheckConstraint(
+            "editorial_state IN ('draft', 'published', 'archived')",
+            name="ck_catalogue_series_editorial_state",
+        ),
+        CheckConstraint(
+            "release_state IN ('ongoing', 'completed', 'unknown')",
+            name="ck_catalogue_series_release_state",
+        ),
+        CheckConstraint(
+            "catalogue_completeness IN ('complete', 'incomplete', 'unknown')",
+            name="ck_catalogue_series_completeness",
+        ),
+        CheckConstraint(
+            "release_date_precision IN ('exact_day', 'year', 'unknown')",
+            name="ck_catalogue_series_release_date_precision",
+        ),
+        CheckConstraint("lock_version >= 1", name="ck_catalogue_series_lock_version"),
+        CheckConstraint("display_order >= 0", name="ck_catalogue_series_display_order"),
+        CheckConstraint(
+            "expected_item_count IS NULL OR expected_item_count >= 0",
+            name="ck_catalogue_series_expected_item_count",
+        ),
+        CheckConstraint(
+            "release_end IS NULL OR release_start IS NULL OR release_end >= release_start",
+            name="ck_catalogue_series_release_dates",
+        ),
         Index("ix_catalogue_series_manufacturer", "manufacturer_id"),
     )
 
@@ -1808,6 +1862,31 @@ class CatalogueSeries(TimestampMixin, Base):
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
+    display_name_en: Mapped[str | None] = mapped_column(String(200))
+    display_name_ru: Mapped[str | None] = mapped_column(String(200))
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    editorial_state: Mapped[str] = mapped_column(
+        String(16), default="published", server_default=text("'published'"), nullable=False
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
+    display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    release_state: Mapped[str] = mapped_column(
+        String(16), default="unknown", server_default=text("'unknown'"), nullable=False
+    )
+    catalogue_completeness: Mapped[str] = mapped_column(
+        String(16), default="unknown", server_default=text("'unknown'"), nullable=False
+    )
+    expected_item_count: Mapped[int | None] = mapped_column(Integer)
+    composition_source_url: Mapped[str | None] = mapped_column(String(2048))
+    composition_source_note: Mapped[str | None] = mapped_column(Text)
+    release_start: Mapped[date | None] = mapped_column(Date)
+    release_end: Mapped[date | None] = mapped_column(Date)
+    release_date_precision: Mapped[str] = mapped_column(
+        String(16), default="unknown", server_default=text("'unknown'"), nullable=False
+    )
 
 
 class CatalogueScale(TimestampMixin, Base):
@@ -1863,6 +1942,12 @@ class CatalogueItem(TimestampMixin, Base):
             "(merged_into_id IS NOT NULL AND merged_at IS NOT NULL)",
             name="ck_catalogue_items_merge_shape",
         ),
+        CheckConstraint(
+            "editorial_state IN ('draft', 'published', 'archived')",
+            name="ck_catalogue_items_editorial_state",
+        ),
+        CheckConstraint("lock_version >= 1", name="ck_catalogue_items_lock_version"),
+        CheckConstraint("display_order >= 0", name="ck_catalogue_items_display_order"),
         Index("ix_catalogue_items_manufacturer", "manufacturer_id"),
         Index("ix_catalogue_items_brand", "brand_id"),
         Index("ix_catalogue_items_series", "series_id"),
@@ -1901,6 +1986,16 @@ class CatalogueItem(TimestampMixin, Base):
     normalized_name: Mapped[str] = mapped_column(String(500), nullable=False)
     display_name_ru: Mapped[str | None] = mapped_column(String(240))
     normalized_display_name_ru: Mapped[str | None] = mapped_column(String(500))
+    display_name_en: Mapped[str | None] = mapped_column(String(240))
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    editorial_state: Mapped[str] = mapped_column(
+        String(16), default="published", server_default=text("'published'"), nullable=False
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
+    display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
     article_number: Mapped[str | None] = mapped_column(String(100))
     issue_number: Mapped[str | None] = mapped_column(String(64))
     prototype_model: Mapped[str | None] = mapped_column(String(200))
@@ -3942,6 +4037,51 @@ class CatalogueMedia(TimestampMixin, Base):
     objects_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class CatalogueItemMediaSelection(TimestampMixin, Base):
+    """Append-only authoritative media selection, independent of factory plans."""
+
+    __tablename__ = "catalogue_item_media_selections"
+    __table_args__ = (
+        CheckConstraint(
+            "source IN ('factory', 'manual_upload', 'migration')",
+            name="ck_catalogue_item_media_selections_source",
+        ),
+        CheckConstraint(
+            "octet_length(content_sha256) = 32",
+            name="ck_catalogue_item_media_selections_checksum",
+        ),
+        CheckConstraint(
+            "octet_length(selection_fingerprint) = 32",
+            name="ck_catalogue_item_media_selections_fingerprint",
+        ),
+        Index(
+            "uq_catalogue_item_media_selections_active_item",
+            "catalogue_item_id",
+            unique=True,
+            postgresql_where=text("superseded_at IS NULL"),
+        ),
+        Index("ix_catalogue_item_media_selections_media", "catalogue_media_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_items.id", ondelete="RESTRICT"), nullable=False
+    )
+    catalogue_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_media.id", ondelete="RESTRICT"), nullable=False
+    )
+    illustration_attempt_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_illustration_attempts.id", ondelete="RESTRICT")
+    )
+    content_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    selection_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    source: Mapped[str] = mapped_column(String(24), nullable=False)
+    selected_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class CatalogueItemMediaDecision(TimestampMixin, Base):
     """Append-only suitability decision for one Catalogue release and exact media version."""
 
@@ -4104,6 +4244,186 @@ class CatalogueMediaCohortPublication(TimestampMixin, Base):
     )
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revocation_reason: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CataloguePresentationGroup(TimestampMixin, Base):
+    """Persistent editorial grouping without rewriting source taxonomy."""
+
+    __tablename__ = "catalogue_presentation_groups"
+    __table_args__ = (
+        UniqueConstraint("key", name="uq_catalogue_presentation_groups_key"),
+        CheckConstraint("char_length(btrim(key)) > 0", name="ck_catalogue_presentation_groups_key"),
+        CheckConstraint(
+            "editorial_state IN ('draft', 'published', 'archived')",
+            name="ck_catalogue_presentation_groups_editorial_state",
+        ),
+        CheckConstraint("lock_version >= 1", name="ck_catalogue_presentation_groups_lock"),
+        CheckConstraint(
+            "display_order >= 0", name="ck_catalogue_presentation_groups_display_order"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    key: Mapped[str] = mapped_column(String(200), nullable=False)
+    display_name_en: Mapped[str] = mapped_column(String(200), nullable=False)
+    display_name_ru: Mapped[str] = mapped_column(String(200), nullable=False)
+    description_en: Mapped[str | None] = mapped_column(Text)
+    description_ru: Mapped[str | None] = mapped_column(Text)
+    editorial_state: Mapped[str] = mapped_column(
+        String(16), default="draft", server_default=text("'draft'"), nullable=False
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
+    display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+
+
+class CataloguePresentationGroupItem(Base):
+    __tablename__ = "catalogue_presentation_group_items"
+    __table_args__ = (
+        UniqueConstraint(
+            "presentation_group_id", "ordinal", name="uq_catalogue_presentation_group_items_order"
+        ),
+        CheckConstraint("ordinal > 0", name="ck_catalogue_presentation_group_items_ordinal"),
+        Index("ix_catalogue_presentation_group_items_item", "catalogue_item_id"),
+    )
+
+    presentation_group_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_presentation_groups.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class CatalogueContentRevision(Base):
+    """Immutable membership snapshot for one published Catalogue scope."""
+
+    __tablename__ = "catalogue_content_revisions"
+    __table_args__ = (
+        UniqueConstraint(
+            "scope_kind",
+            "scope_key",
+            "revision_number",
+            name="uq_catalogue_content_revision_number",
+        ),
+        CheckConstraint(
+            "scope_kind IN ('manufacturer', 'series', 'presentation_group')",
+            name="ck_catalogue_content_revisions_scope_kind",
+        ),
+        CheckConstraint(
+            "status IN ('preparing', 'published', 'superseded')",
+            name="ck_catalogue_content_revisions_status",
+        ),
+        CheckConstraint("revision_number > 0", name="ck_catalogue_content_revisions_number"),
+        CheckConstraint("item_count >= 0", name="ck_catalogue_content_revisions_item_count"),
+        CheckConstraint(
+            "octet_length(membership_fingerprint) = 32",
+            name="ck_catalogue_content_revisions_fingerprint",
+        ),
+        Index(
+            "uq_catalogue_content_revisions_active_scope",
+            "scope_kind",
+            "scope_key",
+            unique=True,
+            postgresql_where=text("status = 'published'"),
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    scope_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    scope_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    revision_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    item_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    membership_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    created_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    published_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("CURRENT_TIMESTAMP"), nullable=False
+    )
+
+
+class CatalogueContentRevisionItem(Base):
+    __tablename__ = "catalogue_content_revision_items"
+    __table_args__ = (
+        UniqueConstraint(
+            "revision_id", "ordinal", name="uq_catalogue_content_revision_items_order"
+        ),
+        CheckConstraint("ordinal > 0", name="ck_catalogue_content_revision_items_ordinal"),
+        Index("ix_catalogue_content_revision_items_item", "catalogue_item_id"),
+    )
+
+    revision_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_content_revisions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class CatalogueMediaCohortPublicationItem(Base):
+    """Immutable item/media membership of an owner-authorized media publication."""
+
+    __tablename__ = "catalogue_media_cohort_publication_items"
+    __table_args__ = (
+        UniqueConstraint(
+            "publication_id", "ordinal", name="uq_catalogue_media_publication_items_order"
+        ),
+        CheckConstraint("ordinal > 0", name="ck_catalogue_media_publication_items_ordinal"),
+        CheckConstraint(
+            "octet_length(content_sha256) = 32",
+            name="ck_catalogue_media_publication_items_checksum",
+        ),
+        CheckConstraint(
+            "octet_length(selection_fingerprint) = 32",
+            name="ck_catalogue_media_publication_items_fingerprint",
+        ),
+        Index("ix_catalogue_media_publication_items_item", "catalogue_item_id"),
+    )
+
+    publication_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_media_cohort_publications.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    catalogue_item_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_items.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    catalogue_media_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True), ForeignKey("catalogue_media.id", ondelete="RESTRICT"), nullable=False
+    )
+    decision_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_item_media_decisions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    selection_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("catalogue_item_media_selections.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    content_sha256: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
+    selection_fingerprint: Mapped[bytes] = mapped_column(LargeBinary(32), nullable=False)
 
 
 class CatalogueMediaDerivative(TimestampMixin, Base):

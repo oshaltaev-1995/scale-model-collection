@@ -1,0 +1,125 @@
+<section class="taxonomy-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@breadcrumbsLabel">
+    <ol>
+      <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
+      @if (series(); as row) {
+        <li>
+          <a [routerLink]="['/catalogue/manufacturers', row.manufacturer.id]">{{
+            row.manufacturer.name
+          }}</a>
+        </li>
+      }
+    </ol>
+  </nav>
+  @if (loading()) {
+    <p role="status" i18n="@@catalogueSeriesLoading">Loading series…</p>
+  } @else if (error()) {
+    <p class="inline-error" role="alert">{{ error() }}</p>
+  } @else if (series(); as row) {
+    <header class="taxonomy-header ui-page-header">
+      @if (row.series.logo_url) {
+        <img [src]="row.series.logo_url" [alt]="row.series.name" />
+      }
+      <div>
+        <p class="ui-eyebrow">{{ row.manufacturer.name }}</p>
+        <h1>{{ row.series.display_name || row.series.name }}</h1>
+        @if (row.series.description) {
+          <p>{{ row.series.description }}</p>
+        }
+        <ul class="taxonomy-facts">
+          <li>{{ releaseStateLabel(row.series.release_state) }}</li>
+          <li>{{ completenessLabel(row.series.catalogue_completeness) }}</li>
+          @if (
+            releasePeriodLabel(
+              row.series.release_start,
+              row.series.release_end,
+              row.series.release_date_precision
+            );
+            as releasePeriod
+          ) {
+            <li>
+              <span i18n="@@catalogueReleasePeriod">Release period:</span> {{ releasePeriod }}
+            </li>
+          }
+          @if (
+            row.series.expected_item_count !== null && row.series.expected_item_count !== undefined
+          ) {
+            <li i18n="@@catalogueExpectedComposition">
+              Expected composition: {{ row.series.expected_item_count }}
+            </li>
+          }
+        </ul>
+      </div>
+    </header>
+    <section aria-labelledby="series-records-title">
+      <div class="section-heading">
+        <h2 id="series-records-title" i18n="@@catalogueSeriesComposition">Series composition</h2>
+        <p i18n="@@catalogueSeriesPublishedCount">{{ row.item_count }} published records</p>
+      </div>
+      <form class="taxonomy-filters ui-surface" (ngSubmit)="applyFilters()">
+        <label for="series-search"
+          ><span i18n="@@catalogueSearchLabel">Search Catalogue</span
+          ><input
+            id="series-search"
+            name="seriesSearch"
+            type="search"
+            [(ngModel)]="search"
+            autocomplete="off"
+        /></label>
+        <label for="series-sort"
+          ><span i18n="@@catalogueSortLabel">Order</span
+          ><select id="series-sort" name="seriesSort" [(ngModel)]="sort">
+            <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
+            <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
+            <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+          </select></label
+        ><button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
+      </form>
+      <ul class="item-grid">
+        @for (item of items(); track item.id) {
+          <li>
+            <a [routerLink]="['/catalogue/items', item.id]"
+              ><span class="image">
+                @if (item.primary_image; as image) {
+                  <img [src]="image.url" [alt]="image.alt_text" loading="lazy" />
+                } @else {
+                  <app-catalogue-media-placeholder />
+                }</span
+              ><strong>{{ item.name }}</strong
+              ><small>{{
+                item.issue_number ? '#' + item.issue_number : item.article_number
+              }}</small></a
+            >
+          </li>
+        } @empty {
+          <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
+        }
+      </ul>
+      @if (pageCount() > 1) {
+        <nav
+          class="taxonomy-pagination"
+          aria-label="Series pages"
+          i18n-aria-label="@@catalogueSeriesPagesLabel"
+        >
+          <button
+            type="button"
+            [disabled]="page() === 1"
+            (click)="goToPage(page() - 1)"
+            i18n="@@previousPage"
+          >
+            Previous
+          </button>
+          <span i18n="@@cataloguePageStatus">Page {{ page() }} of {{ pageCount() }}</span>
+          <button
+            type="button"
+            [disabled]="page() === pageCount()"
+            (click)="goToPage(page() + 1)"
+            i18n="@@nextPage"
+          >
+            Next
+          </button>
+        </nav>
+      }
+    </section>
+  }
+</section>

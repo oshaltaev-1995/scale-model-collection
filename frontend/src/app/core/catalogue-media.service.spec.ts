@@ -35,6 +35,9 @@ describe('CatalogueMediaService', () => {
       filename: 'photo.jpg',
       media_type: 'image/jpeg',
       view_type: null,
+      content_kind: 'photograph',
+      prototype_granularity: null,
+      client_request_id: null,
     });
     intent.flush({});
 
@@ -63,6 +66,27 @@ describe('CatalogueMediaService', () => {
     expect(queue.request.params.get('has_qa_warning')).toBe('true');
     expect(queue.request.params.get('retry_used')).toBe('true');
     queue.flush({ items: [], page: 1, page_size: 20, total: 0 });
+  });
+
+  it('sends a generated illustration with explicit scope and an idempotency key', () => {
+    service
+      .createUploadIntent('item-a', 'candidate.webp', 'image/webp', null, {
+        contentKind: 'prototype_illustration',
+        prototypeGranularity: 'exact_modification',
+        clientRequestId: '11111111-1111-4111-8111-111111111111',
+      })
+      .subscribe();
+
+    const intent = http.expectOne('/api/v1/catalogue/media/items/item-a/upload-intent');
+    expect(intent.request.body).toEqual({
+      filename: 'candidate.webp',
+      media_type: 'image/webp',
+      view_type: null,
+      content_kind: 'prototype_illustration',
+      prototype_granularity: 'exact_modification',
+      client_request_id: '11111111-1111-4111-8111-111111111111',
+    });
+    intent.flush({});
   });
 
   it('explains exact duplicate and rights-evidence failures', () => {

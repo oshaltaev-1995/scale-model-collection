@@ -229,7 +229,7 @@ async function mockReviewWorkspace(page: Page): Promise<ReturnType<typeof item>[
   return items;
 }
 
-test('ordinary Catalogue media route redirects to text contributions', async ({ page }) => {
+test('ordinary users cannot open the Owner/Admin Catalogue upload route', async ({ page }) => {
   await page.route('**/api/v1/**', (route) => route.fulfill(json({ detail: 'unmocked' }, 501)));
   await page.route('**/api/v1/auth/me', (route) =>
     route.fulfill(
@@ -254,8 +254,8 @@ test('ordinary Catalogue media route redirects to text contributions', async ({ 
   );
 
   await page.goto(`${englishOrigin}/catalogue/media`);
-  await expect(page).toHaveURL(/\/en\/catalogue\/contributions$/);
-  await expect(page.getByRole('heading', { name: 'Catalogue contributions' })).toBeVisible();
+  await expect(page).toHaveURL(/\/en\/home$/);
+  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
   await expect(page.getByText('Image file')).toHaveCount(0);
 });
 

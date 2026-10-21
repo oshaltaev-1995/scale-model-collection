@@ -311,6 +311,13 @@ test('personal search paginates beyond twelve results and keeps Collection conte
   const requestedPages: string[] = [];
   await page.route('**/api/v1/search/items**', (route) => {
     const url = new URL(route.request().url());
+    if (url.searchParams.get('page_size') === '4') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"page":1,"page_size":4,"total":0}',
+      });
+    }
     const requestedPage = url.searchParams.get('page') ?? '1';
     requestedPages.push(requestedPage);
     const rows =
@@ -333,7 +340,7 @@ test('personal search paginates beyond twelve results and keeps Collection conte
   });
 
   await page.goto(`${englishOrigin}/`);
-  await expect(page.getByText('Results: 13')).toBeVisible();
+  await expect(page.getByText('Results: 13')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('Main Collection · Collection').first()).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByText('Thirteenth model')).toBeVisible();

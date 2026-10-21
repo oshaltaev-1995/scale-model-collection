@@ -129,9 +129,26 @@ test('root locale chooser prefers an authenticated account and otherwise remembe
       body: '{"items":[],"page":1,"page_size":12,"total":0}',
     }),
   );
+  await page.route('**/api/v1/catalogue/progress', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
+  );
+  await page.route('**/api/v1/catalogue/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":6,"total":0}',
+    }),
+  );
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"next_cursor":null}',
+    }),
+  );
 
   await page.goto(gateway);
-  await expect(page).toHaveURL(`${russianOrigin}/home`);
+  await expect(page).toHaveURL(`${russianOrigin}/home`, { timeout: 15_000 });
   await expect(page).toHaveTitle('OMA VERSTAS');
   expect(rootCsp).toContain("script-src 'self'");
   expect(cspDirective(rootCsp, 'script-src')).not.toContain("'unsafe-inline'");

@@ -105,6 +105,10 @@ class CatalogueSeriesResponse(BaseModel):
     release_date_precision: str = "unknown"
 
 
+class CatalogueSeriesSummaryResponse(CatalogueSeriesResponse):
+    item_count: int
+
+
 class CatalogueManufacturerGroupResponse(BaseModel):
     key: str
     item_count: int
@@ -128,7 +132,7 @@ class CatalogueOverviewResponse(BaseModel):
 
 class CatalogueManufacturerDetailResponse(BaseModel):
     manufacturer: CatalogueManufacturerResponse
-    series: list[CatalogueSeriesResponse]
+    series: list[CatalogueSeriesSummaryResponse]
     item_count: int
 
 
@@ -1209,6 +1213,20 @@ async def get_catalogue_manufacturer(
             .order_by(CatalogueSeries.display_order, CatalogueSeries.normalized_name)
         )
     ).all()
+    series_item_counts = {
+        series_id: int(count)
+        for series_id, count in (
+            await session.execute(
+                select(CatalogueItem.series_id, func.count(CatalogueItem.id))
+                .where(
+                    CatalogueItem.series_id.in_([row.id for row in series_rows]),
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+                .group_by(CatalogueItem.series_id)
+            )
+        ).all()
+    }
     item_count = int(
         (
             await session.scalar(
@@ -1225,7 +1243,13 @@ async def get_catalogue_manufacturer(
     )
     return CatalogueManufacturerDetailResponse(
         manufacturer=_manufacturer_response(manufacturer, locale),
-        series=[_series_response(row, locale) for row in series_rows],
+        series=[
+            CatalogueSeriesSummaryResponse(
+                **_series_response(row, locale).model_dump(),
+                item_count=series_item_counts.get(row.id, 0),
+            )
+            for row in series_rows
+        ],
         item_count=item_count,
     )
 

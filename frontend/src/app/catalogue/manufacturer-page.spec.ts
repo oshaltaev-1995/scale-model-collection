@@ -7,6 +7,14 @@ import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
 const manufacturer = { id: 'maker-a', name: 'DeAgostini', created_at: '', updated_at: '' };
+const series = {
+  id: 'series-a',
+  manufacturer_id: 'maker-a',
+  name: 'Autolegends USSR',
+  item_count: 310,
+  created_at: '',
+  updated_at: '',
+};
 
 describe('CatalogueManufacturerPage', () => {
   let fixture: ComponentFixture<CatalogueManufacturerPage>;
@@ -28,7 +36,7 @@ describe('CatalogueManufacturerPage', () => {
         {
           provide: CatalogueService,
           useValue: {
-            getManufacturer: () => of({ manufacturer, series: [], item_count: 310 }),
+            getManufacturer: () => of({ manufacturer, series: [series], item_count: 310 }),
             listItems,
             errorMessage: () => 'Unavailable',
           },
@@ -48,5 +56,6 @@ describe('CatalogueManufacturerPage', () => {
       pageSize: 24,
     });
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Page 4 of 13');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('310 records');
   });
 });

@@ -101,6 +101,12 @@ async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
     public_series = await client.get(f"/api/v1/catalogue/series/{series['id']}", headers=headers)
     assert public_series.status_code == 200
     assert public_series.json()["item_count"] == 1
+    public_manufacturer = await client.get(
+        f"/api/v1/catalogue/manufacturers/{manufacturer['id']}", headers=headers
+    )
+    assert public_manufacturer.status_code == 200
+    assert len(public_manufacturer.json()["series"]) == 1
+    assert public_manufacturer.json()["series"][0]["item_count"] == 1
     assert (await client.get("/api/v1/catalogue/overview", headers=headers)).json()[
         "item_count"
     ] == 1

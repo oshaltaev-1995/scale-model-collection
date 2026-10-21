@@ -77,6 +77,13 @@ async function mockSession(page: Page): Promise<void> {
       body: '{"items":[],"page":1,"page_size":24,"total":0}',
     }),
   );
+  await page.route('**/api/v1/catalogue/manufacturer-groups', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"total":0}',
+    }),
+  );
   for (const resource of ['manufacturers', 'series', 'scales']) {
     await page.route(`**/api/v1/catalogue/${resource}?**`, (route) =>
       route.fulfill({

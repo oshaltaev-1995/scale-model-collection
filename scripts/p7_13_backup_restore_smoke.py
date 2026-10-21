@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
+CURRENT_REVISION = "20261021_0059"
 
 
 def _alembic_head() -> str:
@@ -58,7 +59,11 @@ def _validated_current_revision() -> str:
     restore_default = re.search(r"P713_EXPECTED_ALEMBIC_REVISION:-([^}]+)", compose)
     if anchor is None or restore_default is None:
         raise RuntimeError("P7.13 Compose revision contract is missing")
-    if anchor.group(1) != target or restore_default.group(1) != target:
+    if (
+        CURRENT_REVISION != target
+        or anchor.group(1) != target
+        or restore_default.group(1) != target
+    ):
         raise RuntimeError("P7.13 Compose revision contract does not match Alembic head")
     return target
 

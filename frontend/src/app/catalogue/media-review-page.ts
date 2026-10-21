@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { finalize, Subscription } from 'rxjs';
+import { finalize, forkJoin, Subscription } from 'rxjs';
 
 import { AuthService } from '../core/auth.service';
 import {
@@ -14,13 +14,14 @@ import {
 } from '../core/catalogue-media.service';
 import {
   CatalogueManufacturer,
+  CatalogueManufacturerGroup,
   CatalogueSeries,
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 
-const SARATOV_MAKER_VALUE = `group:${SARATOV_HISTORICAL_LINEAGE_GROUP}`;
+const SARATOV_MAKER_VALUE = 'group:saratov-lineage';
 
 @Component({
   imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
@@ -45,6 +46,7 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
 
   protected readonly rows = signal<CatalogueIllustrationReviewItem[]>([]);
   protected readonly manufacturers = signal<CatalogueManufacturer[]>([]);
+  protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly series = signal<CatalogueSeries[]>([]);
   protected readonly detail = signal<CatalogueIllustrationReviewDetail | null>(null);
   protected readonly cohort = signal<CatalogueIllustrationCohort | null>(null);
@@ -328,7 +330,15 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     this.listSubscription = this.api
       .listIllustrationReviewItems({
         q: this.search,
-        manufacturerId: this.maker && this.maker !== SARATOV_MAKER_VALUE ? this.maker : undefined,
+        manufacturerId: this.maker.startsWith('group:')
+          ? undefined
+          : this.maker.startsWith('manufacturer:')
+            ? this.maker.slice(13)
+            : this.maker || undefined,
+        manufacturerGroup:
+          this.maker.startsWith('group:') && this.maker !== SARATOV_MAKER_VALUE
+            ? this.maker.slice(6)
+            : undefined,
         presentationGroup:
           this.maker === SARATOV_MAKER_VALUE ? SARATOV_HISTORICAL_LINEAGE_GROUP : undefined,
         seriesId: this.seriesId || undefined,
@@ -418,17 +428,27 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
   }
 
   private loadManufacturers(): void {
-    this.referenceSubscription = this.catalogueApi.listManufacturers().subscribe({
-      next: (page) => this.manufacturers.set(page.items),
+    this.referenceSubscription?.unsubscribe();
+    this.referenceSubscription = forkJoin({
+      manufacturers: this.catalogueApi.listManufacturers(),
+      manufacturerGroups: this.catalogueApi.listManufacturerGroups(),
+    }).subscribe({
+      next: ({ manufacturers, manufacturerGroups }) => {
+        this.manufacturers.set(manufacturers.items);
+        this.manufacturerGroups.set(manufacturerGroups.items);
+      },
       error: (error) => this.error.set(this.catalogueApi.errorMessage(error)),
     });
   }
 
   private loadSeries(): void {
     this.filtersLoading.set(true);
-    const manufacturerId =
-      this.maker && this.maker !== SARATOV_MAKER_VALUE ? this.maker : undefined;
-    const group = this.maker === SARATOV_MAKER_VALUE ? 'saratov-lineage' : undefined;
+    const manufacturerId = this.maker.startsWith('group:')
+      ? undefined
+      : this.maker.startsWith('manufacturer:')
+        ? this.maker.slice(13)
+        : this.maker || undefined;
+    const group = this.maker.startsWith('group:') ? this.maker.slice(6) : undefined;
     this.catalogueApi
       .listSeries(manufacturerId, group)
       .pipe(finalize(() => this.filtersLoading.set(false)))
@@ -436,6 +456,15 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
         next: (page) => this.series.set(page.items),
         error: (error) => this.error.set(this.catalogueApi.errorMessage(error)),
       });
+  }
+
+  protected groupLabel(group: CatalogueManufacturerGroup): string {
+    const labels: Record<string, string> = {
+      deagostini: 'DeAgostini',
+      'nash-avtoprom': $localize`:@@cataloguePublicMakerNap:Our Autoprom`,
+      'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line (Tantal/Radon/Agat/Mossar)`,
+    };
+    return group.display_name || group.name || labels[group.key] || group.key;
   }
 
   private scheduleGridFocusRestore(): void {

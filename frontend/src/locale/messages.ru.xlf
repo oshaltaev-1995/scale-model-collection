@@ -1914,7 +1914,7 @@
       <trans-unit id="catalogueSearchLabel" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
       <trans-unit id="catalogueSearchPlaceholder" datatype="html"><source>Model, alias, article or issue number</source><target state="final">Модель, альтернативное название, артикул или номер выпуска</target></trans-unit>
       <trans-unit id="catalogueManufacturerFilter" datatype="html"><source>Scale-model maker / publisher</source><target state="final">Изготовитель модели / издатель</target></trans-unit>
-      <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All scale-model makers / publishers</source><target state="final">Все изготовители моделей / издатели</target></trans-unit>
+      <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все изготовители</target></trans-unit>
       <trans-unit id="catalogueBrandFilter" datatype="html"><source>Prototype marque</source><target state="final">Марка автомобиля</target></trans-unit>
       <trans-unit id="catalogueAllBrands" datatype="html"><source>All prototype marques</source><target state="final">Все марки автомобилей</target></trans-unit>
       <trans-unit id="catalogueSeriesFilter" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
@@ -2408,8 +2408,6 @@
       <trans-unit id="catalogueIllustrationCohortReplacementCount" datatype="html"><source>require replacement</source><target state="final">требуют замены</target></trans-unit>
       <trans-unit id="catalogueIllustrationUnpublishCohort" datatype="html"><source>Unpublish cohort</source><target state="final">Снять группу с публикации</target></trans-unit>
       <trans-unit id="catalogueIllustrationPublishCohort" datatype="html"><source>Publish complete cohort</source><target state="final">Опубликовать полную группу</target></trans-unit>
-      <trans-unit id="catalogueIllustrationMissingSeriesTitle" datatype="html"><source>Series assignment required</source><target state="final">Нужно указать серию</target></trans-unit>
-      <trans-unit id="catalogueIllustrationMissingSeriesBody" datatype="html"><source>This release cannot join or publish a complete cohort until its series is known.</source><target state="final">Выпуск нельзя включить и опубликовать в полной группе, пока не определена его серия.</target></trans-unit>
       <trans-unit id="catalogueIllustrationAlternativeMedia" datatype="html"><source>Alternative media</source><target state="final">Другие медиа</target></trans-unit>
       <trans-unit id="catalogueIllustrationRelatedReleases" datatype="html"><source>Related releases</source><target state="final">Связанные выпуски</target></trans-unit>
       <trans-unit id="catalogueIllustrationDecisionHistory" datatype="html"><source>Decision history</source><target state="final">История решений</target></trans-unit>
@@ -2425,7 +2423,6 @@
       <trans-unit id="catalogueIllustrationPublishedInSelection" datatype="html"><source>in this selected set</source><target state="final">в выбранной выборке</target></trans-unit>
       <trans-unit id="catalogueIllustrationMakerFilter" datatype="html"><source>Manufacturer / publisher</source><target state="final">Производитель / издатель</target></trans-unit>
       <trans-unit id="allManufacturers" datatype="html"><source>All manufacturers</source><target state="final">Все производители</target></trans-unit>
-      <trans-unit id="catalogueIllustrationSaratovGroup" datatype="html"><source>Saratov historical line</source><target state="final">Историческая саратовская линия</target></trans-unit>
       <trans-unit id="allSeries" datatype="html"><source>All series</source><target state="final">Все серии</target></trans-unit>
       <trans-unit id="catalogueIllustrationAllReviewStates" datatype="html"><source>All review states</source><target state="final">Все статусы проверки</target></trans-unit>
       <trans-unit id="catalogueIllustrationReadinessTotal" datatype="html"><source>Total</source><target state="final">Всего</target></trans-unit>
@@ -2464,7 +2461,6 @@
       <trans-unit id="cataloguePublishedNotice" datatype="html"><source>Record published.</source><target state="final">Запись опубликована.</target></trans-unit>
       <trans-unit id="catalogueArchivedNotice" datatype="html"><source>Record archived.</source><target state="final">Запись архивирована.</target></trans-unit>
       <trans-unit id="catalogueBrowseByMakerEyebrow" datatype="html"><source>Browse the library</source><target state="final">Обзор библиотеки</target></trans-unit>
-      <trans-unit id="catalogueBrowseByMaker" datatype="html"><source> Manufacturers and publishers </source><target state="final">Производители и издательства</target></trans-unit>
       <trans-unit id="cataloguePickerItemCount" datatype="html"><source><x id="ITEM_COUNT" equiv-text="group.item_count"/> records</source><target state="final"><x id="ITEM_COUNT" equiv-text="group.item_count"/> записей</target></trans-unit>
       <trans-unit id="catalogueMakerLoading" datatype="html"><source>Loading manufacturer…</source><target state="final">Загрузка производителя…</target></trans-unit>
       <trans-unit id="catalogueManufacturerEyebrow" datatype="html"><source> Scale-model maker / publisher </source><target state="final">Производитель масштабной модели / издательство</target></trans-unit>
@@ -2489,7 +2485,6 @@
       <trans-unit id="catalogueDisplayNameRu" datatype="html"><source>Display name (RU)</source><target state="final">Отображаемое название (RU)</target></trans-unit>
       <trans-unit id="catalogueDescriptionEn" datatype="html"><source>Description (EN)</source><target state="final">Описание (EN)</target></trans-unit>
       <trans-unit id="catalogueDescriptionRu" datatype="html"><source>Description (RU)</source><target state="final">Описание (RU)</target></trans-unit>
-      <trans-unit id="catalogueCuratedGroups" datatype="html"><source>Curated Catalogue groups</source><target state="final">Подборки каталога</target></trans-unit>
       <trans-unit id="catalogueManufacturerPagesLabel" datatype="html"><source>Manufacturer Catalogue pages</source><target state="final">Страницы каталога производителя</target></trans-unit>
       <trans-unit id="catalogueMediaContentKind" datatype="html"><source>Image content</source><target state="final">Содержание изображения</target></trans-unit>
       <trans-unit id="catalogueMediaContentPhotograph" datatype="html"><source>Photograph</source><target state="final">Фотография</target></trans-unit>
@@ -2587,7 +2582,7 @@
       <trans-unit id="catalogueBackToWorkspace" datatype="html"><source>Back to Catalogue workspace</source><target state="final">Вернуться в рабочую область каталога</target></trans-unit>
       <trans-unit id="catalogueLogoEyebrow" datatype="html"><source>Catalogue identity assets</source><target state="final">Идентификация разделов каталога</target></trans-unit>
       <trans-unit id="catalogueLogoTitle" datatype="html"><source>Series and manufacturer logos</source><target state="final">Логотипы серий и изготовителей</target></trans-unit>
-      <trans-unit id="catalogueLogoIntro" datatype="html"><source>Logos are separate from vehicle media. Each active file keeps its source, checksum, usage context and legal basis.</source><target state="final">Логотипы отделены от изображений моделей. Для каждого активного файла сохраняются источник, контрольная сумма, контекст использования и правовое основание.</target></trans-unit>
+      <trans-unit id="catalogueLogoIntro" datatype="html"><source> Navigation artwork is separate from vehicle media. Each active file keeps its provenance, checksum, usage context and legal basis. Original OMA artwork is not presented as an official manufacturer logo. </source><target state="final"> Оформление навигации отделено от изображений моделей. Для каждого активного файла сохраняются происхождение, контрольная сумма, контекст использования и правовое основание. Собственное оформление OMA не выдаётся за официальный логотип производителя. </target></trans-unit>
       <trans-unit id="catalogueLogoTargetType" datatype="html"><source>Target type</source><target state="final">Тип назначения</target></trans-unit>
       <trans-unit id="catalogueLogoCatalogueSection" datatype="html"><source>Catalogue section</source><target state="final">Раздел каталога</target></trans-unit>
       <trans-unit id="catalogueLogoTarget" datatype="html"><source>Exact target</source><target state="final">Точное назначение</target></trans-unit>
@@ -2605,6 +2600,14 @@
       <trans-unit id="catalogueBrowseByCatalogues" datatype="html"><source>Catalogues</source><target state="final">Каталоги</target></trans-unit>
       <trans-unit id="catalogueAllModelsLink" datatype="html"><source>All models and search</source><target state="final">Все модели и поиск</target></trans-unit>
       <trans-unit id="catalogueRecordsShort" datatype="html"><source>records</source><target state="final">позиций</target></trans-unit>
+      <trans-unit id="catalogueLogoGeneratedArtwork" datatype="html"><source> Original generated OMA navigation artwork </source><target state="final"> Собственное сгенерированное оформление навигации OMA </target></trans-unit>
+      <trans-unit id="catalogueLogoLocalSourceHint" datatype="html"><source> Optional for original local artwork. Record authorship or generation details below instead of inventing an external URL. </source><target state="final"> Для собственного локального оформления поле необязательно. Укажите ниже авторство или сведения о генерации, не придумывая внешнюю ссылку. </target></trans-unit>
+      <trans-unit id="catalogueLogoLocalOriginal" datatype="html"><source>Local original; no external source URL</source><target state="final">Локальный оригинал; внешней ссылки на источник нет</target></trans-unit>
+      <trans-unit id="catalogueManageSectionFilter" datatype="html"><source>Catalogue section / manufacturer</source><target state="final">Раздел каталога / изготовитель</target></trans-unit>
+      <trans-unit id="paginationLabel" datatype="html"><source>Catalogue pages</source><target state="final">Страницы каталога</target></trans-unit>
+      <trans-unit id="pageOf" datatype="html"><source>Page <x id="INTERPOLATION" equiv-text="{{ page() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></source><target state="final">Страница <x id="INTERPOLATION" equiv-text="{{ page() }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></target></trans-unit>
+      <trans-unit id="catalogueManageResultCount" datatype="html"><source><x id="RECORD_COUNT" equiv-text="this.total()"/> records</source><target state="final">Записей: <x id="RECORD_COUNT" equiv-text="this.total()"/></target></trans-unit>
+      <trans-unit id="wishlistEmptyHint" datatype="html"><source> Use the primary action above to choose an exact Catalogue record or add a model manually. </source><target state="final"> Используйте основную кнопку выше, чтобы выбрать точную запись каталога или добавить модель вручную. </target></trans-unit>
     </body>
   </file>
 </xliff>

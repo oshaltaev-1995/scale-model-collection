@@ -9,6 +9,22 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from uuid import UUID
 
+from sqlalchemy import select
+from sqlalchemy.sql.elements import ColumnElement
+
+from scale_model_collection.models import (
+    CatalogueItem as DBCatalogueItem,
+)
+from scale_model_collection.models import (
+    CatalogueManufacturer as DBCatalogueManufacturer,
+)
+from scale_model_collection.models import (
+    CataloguePresentationGroup as DBCataloguePresentationGroup,
+)
+from scale_model_collection.models import (
+    CataloguePresentationGroupItem as DBCataloguePresentationGroupItem,
+)
+
 SARATOV_HISTORICAL_LINEAGE_V1 = "saratov-historical-lineage-v1"
 PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI = "deagostini"
 PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM = "nash-avtoprom"
@@ -95,3 +111,26 @@ SARATOV_HISTORICAL_LINEAGE = CataloguePresentationGroup(
 CATALOGUE_PRESENTATION_GROUPS = MappingProxyType(
     {SARATOV_HISTORICAL_LINEAGE.key: SARATOV_HISTORICAL_LINEAGE}
 )
+
+
+def public_manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
+    """Return the authoritative item predicate for a public Catalogue section."""
+
+    if group_key == PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI:
+        return DBCatalogueManufacturer.normalized_name == "deagostini"
+    if group_key == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
+        return DBCatalogueManufacturer.normalized_name == "наш автопром"
+    if group_key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
+        return DBCatalogueItem.id.in_(
+            select(DBCataloguePresentationGroupItem.catalogue_item_id)
+            .join(
+                DBCataloguePresentationGroup,
+                DBCataloguePresentationGroup.id
+                == DBCataloguePresentationGroupItem.presentation_group_id,
+            )
+            .where(
+                DBCataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+                DBCataloguePresentationGroup.editorial_state == "published",
+            )
+        )
+    raise KeyError(group_key)

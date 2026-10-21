@@ -110,6 +110,17 @@ async def test_owner_authoring_is_versioned_audited_and_publication_is_explicit(
     assert (await client.get("/api/v1/catalogue/overview", headers=headers)).json()[
         "item_count"
     ] == 1
+    page = await client.get(
+        "/api/v1/catalogue/authoring/items/page",
+        headers=headers,
+        params={"q": "reviewable", "page": 1, "page_size": 24},
+    )
+    assert page.status_code == 200, page.text
+    assert page.json()["total"] == 1
+    assert [row["id"] for row in page.json()["items"]] == [item["id"]]
+    exact = await client.get(f"/api/v1/catalogue/authoring/items/{item['id']}", headers=headers)
+    assert exact.status_code == 200
+    assert exact.json()["lock_version"] == 2
 
     async with database.sessions() as session:
         revision = await session.scalar(
@@ -185,7 +196,7 @@ async def test_owner_can_publish_a_direct_manufacturer_item_without_a_series(
     ).status_code == 200
     public_manufacturers = await client.get("/api/v1/catalogue/manufacturers", headers=headers)
     assert public_manufacturers.status_code == 200
-    assert [row["id"] for row in public_manufacturers.json()["items"]] == [manufacturer["id"]]
+    assert public_manufacturers.json()["items"] == []
 
     item = (
         await client.post(
@@ -206,6 +217,8 @@ async def test_owner_can_publish_a_direct_manufacturer_item_without_a_series(
             json={"expected_lock_version": item["lock_version"]},
         )
     ).status_code == 200
+    public_manufacturers = await client.get("/api/v1/catalogue/manufacturers", headers=headers)
+    assert [row["id"] for row in public_manufacturers.json()["items"]] == [manufacturer["id"]]
     detail = await client.get(
         f"/api/v1/catalogue/manufacturers/{manufacturer['id']}", headers=headers
     )

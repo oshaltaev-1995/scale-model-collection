@@ -155,14 +155,11 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected manufacturerOptions(): SearchablePickerOption[] {
-    const groupedNames = new Set(['deagostini', 'наш автопром']);
-    const manufacturers = this.navigationManufacturers()
-      .filter((manufacturer) => !groupedNames.has(manufacturer.name.trim().toLocaleLowerCase()))
-      .map((manufacturer) => ({
-        value: `manufacturer:${manufacturer.id}`,
-        label: manufacturer.display_name || manufacturer.name,
-        description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
-      }));
+    const manufacturers = this.navigationManufacturers().map((manufacturer) => ({
+      value: `manufacturer:${manufacturer.id}`,
+      label: manufacturer.display_name || manufacturer.name,
+      description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
+    }));
     const groups = this.manufacturerGroups().map((group) => ({
       value: `group:${group.key}`,
       label: this.groupLabel(group),
@@ -178,7 +175,6 @@ export class CataloguePage implements OnInit, OnDestroy {
         group,
       ]),
     );
-    const groupedNames = new Set(['deagostini', 'наш автопром']);
     const groups = this.manufacturerGroups()
       .filter((group) => group.item_count > 0)
       .map((group) => {
@@ -192,11 +188,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         };
       });
     const ownerManagedManufacturers = this.navigationManufacturers()
-      .filter(
-        (manufacturer) =>
-          !groupedNames.has(manufacturer.name.trim().toLocaleLowerCase()) &&
-          (manufacturer.item_count ?? 0) > 0,
-      )
+      .filter((manufacturer) => (manufacturer.item_count ?? 0) > 0)
       .map((manufacturer) => ({
         key: `manufacturer:${manufacturer.id}`,
         item_count: manufacturer.item_count ?? 0,
@@ -215,19 +207,11 @@ export class CataloguePage implements OnInit, OnDestroy {
     if (group.key.startsWith('manufacturer:')) {
       return ['/catalogue/manufacturers', group.public_slug || group.key.slice(13)];
     }
-    if (group.key === 'deagostini') {
-      const publisher = this.navigationManufacturers().find(
-        (row) => row.name.trim().toLocaleLowerCase() === 'deagostini',
-      );
-      if (publisher) return ['/catalogue/manufacturers', publisher.public_slug || publisher.id];
-    }
     return ['/catalogue'];
   }
 
   protected catalogueSectionQuery(group: CatalogueManufacturerGroup): { maker: string } | null {
-    return group.key === 'deagostini' || group.key.startsWith('manufacturer:')
-      ? null
-      : { maker: group.key };
+    return group.key.startsWith('manufacturer:') ? null : { maker: group.key };
   }
 
   protected manufacturerFilterValue(): string {

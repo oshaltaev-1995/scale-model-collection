@@ -6,6 +6,7 @@ import { catchError, finalize, forkJoin, Observable, of, Subscription } from 'rx
 import {
   CatalogueItemReference,
   CatalogueManufacturer,
+  CatalogueManufacturerGroup,
   CatalogueScale,
   CatalogueSeries,
   CatalogueService,
@@ -70,6 +71,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected readonly catalogueSearching = signal(false);
   protected readonly selectedCatalogueItem = signal<CatalogueItemReference | null>(null);
   protected readonly catalogueManufacturers = signal<CatalogueManufacturer[]>([]);
+  protected readonly catalogueManufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   private readonly catalogueAllSeries = signal<CatalogueSeries[]>([]);
   protected readonly catalogueSeries = signal<CatalogueSeries[]>([]);
   protected readonly catalogueScales = signal<CatalogueScale[]>([]);
@@ -548,7 +550,14 @@ export class WishlistPage implements OnInit, OnDestroy {
     this.catalogueApi
       .listItems({
         q: query || undefined,
-        manufacturerId: this.catalogueManufacturerId || undefined,
+        manufacturerId: this.catalogueManufacturerId.startsWith('group:')
+          ? undefined
+          : this.catalogueManufacturerId.startsWith('manufacturer:')
+            ? this.catalogueManufacturerId.slice(13)
+            : this.catalogueManufacturerId || undefined,
+        manufacturerGroup: this.catalogueManufacturerId.startsWith('group:')
+          ? this.catalogueManufacturerId.slice(6)
+          : undefined,
         seriesId: this.catalogueSeriesId || undefined,
         scaleId: this.catalogueScaleId || undefined,
         page: this.catalogueResultPage(),
@@ -583,10 +592,16 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected manufacturerOptions(): SearchablePickerOption[] {
-    return this.catalogueManufacturers().map((row) => ({
-      value: row.id,
-      label: row.display_name || row.name,
-    }));
+    return [
+      ...this.catalogueManufacturerGroups().map((row) => ({
+        value: `group:${row.key}`,
+        label: row.display_name || row.name || row.key,
+      })),
+      ...this.catalogueManufacturers().map((row) => ({
+        value: `manufacturer:${row.id}`,
+        label: row.display_name || row.name,
+      })),
+    ];
   }
 
   protected seriesOptions(): SearchablePickerOption[] {
@@ -606,8 +621,14 @@ export class WishlistPage implements OnInit, OnDestroy {
       return;
     }
     this.catalogueFiltersLoading.set(true);
+    const manufacturerId = value.startsWith('group:')
+      ? undefined
+      : value.startsWith('manufacturer:')
+        ? value.slice(13)
+        : value || undefined;
+    const manufacturerGroup = value.startsWith('group:') ? value.slice(6) : undefined;
     this.catalogueSeriesRequest = this.catalogueApi
-      .listSeries(value || undefined)
+      .listSeries(manufacturerId, manufacturerGroup)
       .pipe(finalize(() => this.catalogueFiltersLoading.set(false)))
       .subscribe({
         next: (result) => this.catalogueSeries.set(result.items),
@@ -623,6 +644,7 @@ export class WishlistPage implements OnInit, OnDestroy {
     this.catalogueFiltersLoading.set(true);
     forkJoin({
       manufacturers: this.catalogueApi.listManufacturers(),
+      manufacturerGroups: this.catalogueApi.listManufacturerGroups(),
       series: this.catalogueApi.listSeries(),
       scales: this.catalogueApi.listScales(),
     })
@@ -638,6 +660,7 @@ export class WishlistPage implements OnInit, OnDestroy {
       .subscribe((result) => {
         if (!result) return;
         this.catalogueManufacturers.set(result.manufacturers.items);
+        this.catalogueManufacturerGroups.set(result.manufacturerGroups.items);
         this.catalogueAllSeries.set(result.series.items);
         this.catalogueSeries.set(result.series.items);
         this.catalogueScales.set(result.scales.items);

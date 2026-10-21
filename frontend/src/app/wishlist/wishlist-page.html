@@ -112,7 +112,9 @@
     <div class="empty-state ui-empty-state">
       <h2 i18n="@@wishlistEmpty">No Wishlist items in this view</h2>
       @if (state() === 'active') {
-        <button type="button" (click)="newItem()" i18n="@@wishlistAdd">Add wanted model</button>
+        <p i18n="@@wishlistEmptyHint">
+          Use the primary action above to choose an exact Catalogue record or add a model manually.
+        </p>
       }
     </div>
   }
@@ -337,7 +339,7 @@
                 <app-searchable-picker
                   label="Scale-model maker / publisher"
                   i18n-label="@@catalogueManufacturerFilter"
-                  placeholder="All scale-model makers / publishers"
+                  placeholder="All manufacturers"
                   i18n-placeholder="@@catalogueAllManufacturers"
                   [options]="manufacturerOptions()"
                   [value]="catalogueManufacturerId"

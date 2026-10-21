@@ -1,17 +1,26 @@
 """Owner-only, audited Catalogue authoring with optimistic concurrency."""
 
 from datetime import date, datetime
-from typing import Any, Literal, cast
+from typing import Annotated, Any, Literal, cast
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Request, status
+from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
+from sqlalchemy.sql.elements import ColumnElement
 
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.catalogue_presentation_groups import (
+    PUBLIC_MANUFACTURER_GROUPS,
+    public_manufacturer_group_predicate,
+)
+from scale_model_collection.catalogue_search import (
+    catalogue_search_predicate,
+    normalize_catalogue_search_text,
+)
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueBrand,
@@ -189,6 +198,13 @@ class ItemResponse(BaseModel):
     aliases: list[str] = Field(default_factory=list)
 
 
+class ItemPage(BaseModel):
+    items: list[ItemResponse]
+    page: int
+    page_size: int
+    total: int
+
+
 class AuthoringOverview(BaseModel):
     manufacturers: dict[str, int]
     series: dict[str, int]
@@ -331,6 +347,16 @@ async def manufacturers(_auth: OwnerAdminAuth, session: DBSession) -> list[Manuf
     return [_response(row, ManufacturerResponse) for row in rows]  # type: ignore[misc]
 
 
+@router.get("/manufacturers/{row_id}", response_model=ManufacturerResponse)
+async def get_manufacturer(
+    row_id: UUID, _auth: OwnerAdminAuth, session: DBSession
+) -> ManufacturerResponse:
+    row = await session.get(CatalogueManufacturer, row_id)
+    if row is None:
+        raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return cast(ManufacturerResponse, _response(row, ManufacturerResponse))
+
+
 @router.post(
     "/manufacturers", response_model=ManufacturerResponse, status_code=status.HTTP_201_CREATED
 )
@@ -395,6 +421,14 @@ async def series(_auth: OwnerAdminAuth, session: DBSession) -> list[SeriesRespon
     return [_response(row, SeriesResponse) for row in rows]  # type: ignore[misc]
 
 
+@router.get("/series/{row_id}", response_model=SeriesResponse)
+async def get_series(row_id: UUID, _auth: OwnerAdminAuth, session: DBSession) -> SeriesResponse:
+    row = await session.get(CatalogueSeries, row_id)
+    if row is None:
+        raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return cast(SeriesResponse, _response(row, SeriesResponse))
+
+
 @router.post("/series", response_model=SeriesResponse, status_code=status.HTTP_201_CREATED)
 async def create_series(
     payload: SeriesCreate, request: Request, auth: OwnerAdminUnsafeAuth, session: DBSession
@@ -453,6 +487,69 @@ async def items(_auth: OwnerAdminAuth, session: DBSession) -> list[ItemResponse]
         )
     ).all()
     return [await _item_response(session, row) for row in rows]
+
+
+@router.get("/items/page", response_model=ItemPage)
+async def item_page(
+    _auth: OwnerAdminAuth,
+    session: DBSession,
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=100)] = 24,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    manufacturer_id: UUID | None = None,
+    manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
+    series_id: UUID | None = None,
+) -> ItemPage:
+    predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
+    if manufacturer_id is not None:
+        predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+    if series_id is not None:
+        predicates.append(CatalogueItem.series_id == series_id)
+    if manufacturer_group is not None:
+        if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+            raise auth_error(
+                "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+            )
+        predicates.append(public_manufacturer_group_predicate(manufacturer_group))
+    if q and q.strip():
+        try:
+            predicates.append(catalogue_search_predicate(normalize_catalogue_search_text(q)))
+        except ValueError as exc:
+            raise auth_error(
+                "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
+            ) from exc
+
+    base = (
+        select(CatalogueItem)
+        .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
+        .where(*predicates)
+    )
+    total = int((await session.scalar(select(func.count()).select_from(base.subquery()))) or 0)
+    rows = list(
+        await session.scalars(
+            base.order_by(
+                CatalogueItem.display_order,
+                CatalogueItem.normalized_name,
+                CatalogueItem.id,
+            )
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
+    )
+    return ItemPage(
+        items=[await _item_response(session, row) for row in rows],
+        page=page,
+        page_size=page_size,
+        total=total,
+    )
+
+
+@router.get("/items/{row_id}", response_model=ItemResponse)
+async def get_item(row_id: UUID, _auth: OwnerAdminAuth, session: DBSession) -> ItemResponse:
+    row = await session.get(CatalogueItem, row_id)
+    if row is None or row.merged_into_id is not None:
+        raise auth_error("CATALOGUE_AUTHORING_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return await _item_response(session, row)
 
 
 @router.post("/items", response_model=ItemResponse, status_code=status.HTTP_201_CREATED)

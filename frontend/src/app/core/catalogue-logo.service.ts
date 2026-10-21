@@ -6,7 +6,12 @@ import { API_BASE_URL } from './api-base-url';
 
 export type CatalogueLogoTargetKind = 'manufacturer' | 'series' | 'manufacturer_group';
 export type CatalogueLogoRightsBasis =
-  'own_work' | 'licensed' | 'rights_holder_permission' | 'public_domain' | 'statutory_exception';
+  | 'own_work'
+  | 'generated'
+  | 'licensed'
+  | 'rights_holder_permission'
+  | 'public_domain'
+  | 'statutory_exception';
 
 export interface CatalogueLogo {
   id: string;
@@ -15,7 +20,7 @@ export interface CatalogueLogo {
   status: string;
   original_filename: string;
   rights_basis: CatalogueLogoRightsBasis;
-  source_url: string;
+  source_url: string | null;
   rights_holder: string | null;
   author: string | null;
   usage_context: string;

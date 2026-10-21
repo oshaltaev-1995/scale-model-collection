@@ -22,11 +22,11 @@ from scale_model_collection.catalogue_display_names import (
 from scale_model_collection.catalogue_media import approved_primary_rows
 from scale_model_collection.catalogue_merges import resolve_catalogue_item
 from scale_model_collection.catalogue_presentation_groups import (
-    PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
     PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
     PUBLIC_MANUFACTURER_GROUP_SARATOV,
     PUBLIC_MANUFACTURER_GROUPS,
     SARATOV_HISTORICAL_LINEAGE,
+    public_manufacturer_group_predicate,
 )
 from scale_model_collection.catalogue_provenance import provenance_projection
 from scale_model_collection.catalogue_search import (
@@ -162,6 +162,11 @@ class CatalogueScaleResponse(BaseModel):
     updated_at: datetime
 
 
+class CatalogueSectionReferenceResponse(BaseModel):
+    key: str
+    display_name: str
+
+
 class CatalogueItemResponse(BaseModel):
     id: UUID
     manufacturer: CatalogueManufacturerResponse
@@ -183,6 +188,7 @@ class CatalogueItemResponse(BaseModel):
     owned: bool = False
     wishlist_state: Literal["active", "fulfilled", "dismissed"] | None = None
     wishlist_item_id: UUID | None = None
+    catalogue_section: CatalogueSectionReferenceResponse | None = None
 
 
 class CatalogueItemPage(BaseModel):
@@ -337,43 +343,42 @@ def _series_response(
 
 
 def _manufacturer_group_predicate(group_key: str) -> ColumnElement[bool]:
-    if group_key == PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI:
-        return CatalogueManufacturer.normalized_name == "deagostini"
-    if group_key == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
-        return CatalogueManufacturer.normalized_name == "наш автопром"
-    if group_key == PUBLIC_MANUFACTURER_GROUP_SARATOV:
-        return CatalogueItem.id.in_(
-            select(CataloguePresentationGroupItem.catalogue_item_id)
-            .join(
-                CataloguePresentationGroup,
-                CataloguePresentationGroup.id
-                == CataloguePresentationGroupItem.presentation_group_id,
-            )
-            .where(
-                CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
-                CataloguePresentationGroup.editorial_state == "published",
-            )
-        )
-    raise auth_error("CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY)
+    try:
+        return public_manufacturer_group_predicate(group_key)
+    except KeyError as exc:
+        raise auth_error(
+            "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+        ) from exc
 
 
 def _public_manufacturer_predicate() -> ColumnElement[bool]:
-    grouped_item = (
-        select(CataloguePresentationGroupItem.catalogue_item_id)
+    public_item = select(CatalogueItem.id).where(
+        CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
+        CatalogueItem.editorial_state == "published",
+        CatalogueItem.merged_into_id.is_(None),
+    )
+    grouped_public_item = (
+        select(CatalogueItem.id)
+        .join(
+            CataloguePresentationGroupItem,
+            CataloguePresentationGroupItem.catalogue_item_id == CatalogueItem.id,
+        )
         .join(
             CataloguePresentationGroup,
             CataloguePresentationGroup.id == CataloguePresentationGroupItem.presentation_group_id,
         )
-        .join(
-            CatalogueItem,
-            CatalogueItem.id == CataloguePresentationGroupItem.catalogue_item_id,
-        )
         .where(
-            CataloguePresentationGroup.editorial_state == "published",
             CatalogueItem.manufacturer_id == CatalogueManufacturer.id,
+            CatalogueItem.editorial_state == "published",
+            CatalogueItem.merged_into_id.is_(None),
+            CataloguePresentationGroup.editorial_state == "published",
         )
     )
-    return ~exists(grouped_item)
+    return (
+        CatalogueManufacturer.normalized_name.notin_(("deagostini", "наш автопром"))
+        & exists(public_item)
+        & ~exists(grouped_public_item)
+    )
 
 
 def _natural_text_order(value: Any) -> tuple[Any, ...]:
@@ -444,6 +449,7 @@ def _item_response(
     wishlist_state: Literal["active", "fulfilled", "dismissed"] | None = None,
     wishlist_item_id: UUID | None = None,
     locale: str = "en",
+    catalogue_section: CatalogueSectionReferenceResponse | None = None,
 ) -> CatalogueItemResponse:
     return CatalogueItemResponse(
         id=item.id,
@@ -474,6 +480,7 @@ def _item_response(
         owned=owned,
         wishlist_state=wishlist_state,
         wishlist_item_id=wishlist_item_id,
+        catalogue_section=catalogue_section,
     )
 
 
@@ -526,6 +533,32 @@ async def _viewer_states(
             wishlist_id,
         )
     return owned, states
+
+
+async def _item_catalogue_section(
+    session: DBSession, item_id: UUID, locale: str
+) -> CatalogueSectionReferenceResponse | None:
+    group = await session.scalar(
+        select(CataloguePresentationGroup)
+        .join(
+            CataloguePresentationGroupItem,
+            CataloguePresentationGroupItem.presentation_group_id == CataloguePresentationGroup.id,
+        )
+        .where(
+            CataloguePresentationGroupItem.catalogue_item_id == item_id,
+            CataloguePresentationGroup.editorial_state == "published",
+            CataloguePresentationGroup.key == SARATOV_HISTORICAL_LINEAGE.key,
+        )
+        .order_by(CataloguePresentationGroup.display_order, CataloguePresentationGroup.id)
+        .limit(1)
+    )
+    if group is None:
+        return None
+    display_name = group.display_name_ru if locale == "ru" else group.display_name_en
+    return CatalogueSectionReferenceResponse(
+        key=PUBLIC_MANUFACTURER_GROUP_SARATOV,
+        display_name=display_name or "Saratov line",
+    )
 
 
 async def _catalogue_progress(
@@ -876,6 +909,7 @@ async def get_catalogue_item(
         locale=locale,
     )
     owned_item_ids, wishlist_states = await _viewer_states(session, auth.user.id, [row[0].id])
+    catalogue_section = await _item_catalogue_section(session, row[0].id, locale)
     return _item_response(
         *row,
         aliases=aliases,
@@ -884,6 +918,7 @@ async def get_catalogue_item(
         wishlist_state=(wishlist_states[row[0].id][0] if row[0].id in wishlist_states else None),
         wishlist_item_id=(wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None),
         locale=locale,
+        catalogue_section=catalogue_section,
     )
 
 

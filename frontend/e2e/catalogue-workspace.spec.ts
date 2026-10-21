@@ -9,6 +9,12 @@ import { englishOrigin, russianOrigin } from './environment';
 const catalogueId = '93000000-0000-4000-8000-000000000001';
 const canonicalId = '93000000-0000-4000-8000-000000000002';
 const reviewDirectory = resolve('..', 'artifacts', 'ui-review', 'x3a-catalogue');
+const completionReviewDirectory = resolve(
+  '..',
+  'artifacts',
+  'ui-review',
+  'catalogue-ui-completion',
+);
 
 const json = (body: unknown) => ({
   status: 200,
@@ -51,6 +57,7 @@ const catalogueItem = {
   merged_into_id: null,
   merged_at: null,
   primary_image: null,
+  catalogue_section: { key: 'saratov-lineage', display_name: 'Saratov line' },
 };
 
 function catalogueImage(width: number, height: number, suffix: string) {
@@ -234,6 +241,104 @@ async function capture(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: resolve(reviewDirectory, name), fullPage: true });
 }
 
+async function captureCompletion(page: Page, name: string): Promise<void> {
+  if (process.env['SMC_CAPTURE_CATALOGUE_UI'] !== '1') return;
+  await mkdir(completionReviewDirectory, { recursive: true });
+  await page.screenshot({ path: resolve(completionReviewDirectory, name), fullPage: true });
+}
+
+async function mockOwnerCatalogueTools(page: Page, locale: 'en' | 'ru' = 'en'): Promise<void> {
+  await mockCatalogue(page, locale);
+  const origin = locale === 'ru' ? russianOrigin : englishOrigin;
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill(
+      json({
+        id: '93000000-0000-4000-8000-000000000030',
+        email: 'owner@example.test',
+        preferred_locale: locale,
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: '93000000-0000-4000-8000-000000000031',
+        default_collection_name: 'My Collection',
+        is_owner_admin: true,
+        is_catalogue_reviewer: true,
+      }),
+    ),
+  );
+  await page.context().addCookies([{ name: 'XSRF-TOKEN', value: 'owner-csrf', url: origin }]);
+  await page.route('**/api/v1/collections', (route) =>
+    route.fulfill(
+      json([
+        {
+          id: '93000000-0000-4000-8000-000000000031',
+          name: 'My Collection',
+          description: null,
+          status: 'active',
+          is_default: true,
+          created_at: '2026-01-01T00:00:00Z',
+          updated_at: '2026-01-01T00:00:00Z',
+        },
+      ]),
+    ),
+  );
+  const manufacturers = [
+    {
+      id: catalogueItem.manufacturer.id,
+      name: 'Radon historical production entity with a deliberately long factual name',
+      display_name_en: 'Radon',
+      display_name_ru: 'Радон',
+      editorial_state: 'published',
+      lock_version: 2,
+    },
+  ];
+  const series = [
+    {
+      id: catalogueItem.series.id,
+      manufacturer_id: catalogueItem.manufacturer.id,
+      name: 'Saratov numbered releases',
+      display_name_en: 'Saratov numbered releases',
+      display_name_ru: 'Нумерованные саратовские выпуски',
+      editorial_state: 'published',
+      lock_version: 2,
+    },
+  ];
+  const records = Array.from({ length: 24 }, (_, index) => ({
+    id: `93000000-0000-4000-8000-${String(index + 100).padStart(12, '0')}`,
+    manufacturer_id: catalogueItem.manufacturer.id,
+    series_id: catalogueItem.series.id,
+    name:
+      index === 0
+        ? 'A very long Catalogue record title proving that the publication status remains fully visible'
+        : `Catalogue record ${index + 1}`,
+    display_name_en: null,
+    display_name_ru: null,
+    article_number: `A${index + 1}`,
+    issue_number: String(index + 1),
+    editorial_state: index % 2 ? 'draft' : 'published',
+    lock_version: 2,
+  }));
+  await page.route('**/api/v1/catalogue/authoring/overview', (route) =>
+    route.fulfill(
+      json({
+        manufacturers: { published: 1 },
+        series: { published: 1 },
+        items: { published: 521, draft: 521 },
+      }),
+    ),
+  );
+  await page.route('**/api/v1/catalogue/authoring/manufacturers', (route) =>
+    route.fulfill(json(manufacturers)),
+  );
+  await page.route('**/api/v1/catalogue/authoring/series', (route) => route.fulfill(json(series)));
+  await page.route('**/api/v1/catalogue/authoring/items/page**', (route) =>
+    route.fulfill(json({ items: records, page: 1, page_size: 24, total: 1042 })),
+  );
+  await page.route('**/api/v1/catalogue/logos', (route) => route.fulfill(json([])));
+  await page.route('**/api/v1/wishlist**', (route) =>
+    route.fulfill(json({ items: [], page: 1, page_size: 24, total: 0 })),
+  );
+}
+
 async function expectPlaceholderBrandAsset(page: Page): Promise<void> {
   const wordmark = page.locator('app-catalogue-media-placeholder img');
   await expect(wordmark).toBeVisible();
@@ -280,6 +385,70 @@ test('collector browses, filters, opens detail, and expands provenance accessibl
     .getByRole('link', { name: 'Catalogue' })
     .click();
   await expect(page).toHaveURL(`${englishOrigin}/catalogue`);
+});
+
+test('Saratov detail breadcrumb returns to the complete public section', async ({ page }) => {
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue/items/${catalogueId}`);
+  const section = page
+    .getByRole('navigation', { name: 'Breadcrumbs' })
+    .getByRole('link', { name: 'Saratov line' });
+  await expect(section).toHaveAttribute('href', '/en/catalogue?maker=saratov-lineage');
+  await section.click();
+  await expect(page).toHaveURL(/\/en\/catalogue\?maker=saratov-lineage/);
+});
+
+test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobile widths', async ({
+  page,
+}) => {
+  await mockOwnerCatalogueTools(page);
+  for (const [width, name] of [
+    [1440, 'desktop'],
+    [390, 'mobile'],
+  ] as const) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+    if (width === 390)
+      await page.addInitScript(() => localStorage.setItem('oma-verstas.theme', 'dark'));
+
+    await page.goto(`${englishOrigin}/catalogue/manage`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Catalogue management' }),
+    ).toBeVisible();
+    await expect(page.locator('.record-list li')).toHaveCount(24);
+    await expect(page.getByText('1042 records')).toBeVisible();
+    await expect(page.getByText('Page 1 of 44')).toBeVisible();
+    await expectNoOverflow(page);
+    await captureCompletion(page, `owner-workspace-${name}.png`);
+
+    await page.goto(`${englishOrigin}/catalogue/logos`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Series and manufacturer logos' }),
+    ).toBeVisible();
+    await page.getByLabel('Rights basis').selectOption('generated');
+    await expect(page.getByLabel('Original source URL')).not.toHaveAttribute('required', '');
+    await expectNoOverflow(page);
+    await captureCompletion(page, `logos-${name}.png`);
+
+    await page.goto(`${englishOrigin}/wishlist`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Wishlist' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add wanted model' })).toHaveCount(1);
+    await expect(
+      page.getByText(/choose an exact Catalogue record or add a model manually/),
+    ).toBeVisible();
+    await expectNoOverflow(page);
+    await captureCompletion(page, `wishlist-${name}.png`);
+  }
+});
+
+test('Russian logo form stays bounded at the intermediate width', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 1000 });
+  await mockOwnerCatalogueTools(page, 'ru');
+  await page.goto(`${russianOrigin}/catalogue/logos`);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Логотипы серий и изготовителей' }),
+  ).toBeVisible();
+  await expectNoOverflow(page);
+  await captureCompletion(page, 'logos-ru-900.png');
 });
 
 test('merged URLs adopt the backend canonical Catalogue identity', async ({ page }) => {

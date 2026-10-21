@@ -101,6 +101,7 @@ export interface CatalogueItemReference {
   owned?: boolean;
   wishlist_state?: 'active' | 'fulfilled' | 'dismissed' | null;
   wishlist_item_id?: string | null;
+  catalogue_section?: { key: string; display_name: string } | null;
 }
 
 export interface CataloguePage<T> {

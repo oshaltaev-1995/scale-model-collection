@@ -15,12 +15,22 @@ const item = {
   editorial_state: 'draft' as const,
   lock_version: 3,
 };
+const pageItems = [
+  item,
+  ...Array.from({ length: 23 }, (_, index) => ({
+    ...item,
+    id: `item-${index + 2}`,
+    name: `Catalogue record ${index + 2}`,
+  })),
+];
 
 describe('CatalogueManagePage', () => {
   let fixture: ComponentFixture<CatalogueManagePage>;
   let api: {
     overview: ReturnType<typeof vi.fn>;
     list: ReturnType<typeof vi.fn>;
+    listItemsPage: ReturnType<typeof vi.fn>;
+    get: ReturnType<typeof vi.fn>;
     update: ReturnType<typeof vi.fn>;
     create: ReturnType<typeof vi.fn>;
     action: ReturnType<typeof vi.fn>;
@@ -62,6 +72,8 @@ describe('CatalogueManagePage', () => {
               : [item],
         ),
       ),
+      listItemsPage: vi.fn(() => of({ items: pageItems, page: 1, page_size: 24, total: 1042 })),
+      get: vi.fn(() => of(item)),
       update: vi.fn((_kind, _record, input) => of({ ...item, ...input, lock_version: 4 })),
       create: vi.fn((_kind, input) => of({ ...item, ...input })),
       action: vi.fn((_kind, record, action) =>
@@ -81,6 +93,7 @@ describe('CatalogueManagePage', () => {
           useValue: {
             listBrands: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listScales: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
+            listManufacturerGroups: () => of({ items: [], total: 0 }),
           },
         },
       ],
@@ -120,5 +133,25 @@ describe('CatalogueManagePage', () => {
       expect.objectContaining({ name: 'VAZ-2101', display_name_en: 'VAZ-2101 revised' }),
     );
     expect(api.action).not.toHaveBeenCalled();
+  });
+
+  it('renders one server page and requests the next page without retaining an editor', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('.record-list li')).toHaveLength(24);
+    expect(root.textContent).toContain('1042 records');
+
+    (root.querySelector('.record-list li button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const next = [...root.querySelectorAll<HTMLButtonElement>('.pagination button')].find(
+      (button) => button.textContent?.trim() === 'Next',
+    );
+    if (!next) throw new Error('Missing next-page action');
+    next.click();
+    fixture.detectChanges();
+
+    expect(api.listItemsPage).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2, pageSize: 24 }),
+    );
+    expect(root.textContent).toContain('New Catalogue record');
   });
 });

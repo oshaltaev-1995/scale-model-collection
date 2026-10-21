@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 
@@ -41,6 +41,22 @@ export interface AuthoringOverview {
   manufacturers: Partial<Record<CatalogueRecordStatus, number>>;
   series: Partial<Record<CatalogueRecordStatus, number>>;
   items: Partial<Record<CatalogueRecordStatus, number>>;
+}
+
+export interface AuthoringItemPage {
+  items: AuthoringRecord[];
+  page: number;
+  page_size: number;
+  total: number;
+}
+
+export interface AuthoringItemQuery {
+  q?: string;
+  manufacturerId?: string;
+  manufacturerGroup?: string;
+  seriesId?: string;
+  page?: number;
+  pageSize?: number;
 }
 
 export interface CatalogueMaterialExportPlan {
@@ -102,6 +118,25 @@ export class CatalogueAuthoringService {
             : records,
         ),
       );
+  }
+
+  listItemsPage(query: AuthoringItemQuery = {}): Observable<AuthoringItemPage> {
+    let params = new HttpParams()
+      .set('page', query.page ?? 1)
+      .set('page_size', query.pageSize ?? 24);
+    for (const [key, value] of [
+      ['q', query.q?.trim()],
+      ['manufacturer_id', query.manufacturerId],
+      ['manufacturer_group', query.manufacturerGroup],
+      ['series_id', query.seriesId],
+    ] as const) {
+      if (value) params = params.set(key, value);
+    }
+    return this.http.get<AuthoringItemPage>(`${this.root}/items/page`, { params });
+  }
+
+  get(kind: CatalogueAuthoringKind, id: string): Observable<AuthoringRecord> {
+    return this.http.get<AuthoringRecord>(`${this.root}/${kind}/${encodeURIComponent(id)}`);
   }
 
   create(kind: CatalogueAuthoringKind, input: AuthoringInput): Observable<AuthoringRecord> {

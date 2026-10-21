@@ -5,12 +5,15 @@
     >
   </nav>
   <header class="ui-page-header">
-    <p class="ui-eyebrow" i18n="@@catalogueLogoEyebrow">Catalogue identity assets</p>
-    <h1 i18n="@@catalogueLogoTitle">Series and manufacturer logos</h1>
-    <p i18n="@@catalogueLogoIntro">
-      Logos are separate from vehicle media. Each active file keeps its source, checksum, usage
-      context and legal basis.
-    </p>
+    <div>
+      <p class="ui-eyebrow" i18n="@@catalogueLogoEyebrow">Catalogue identity assets</p>
+      <h1 i18n="@@catalogueLogoTitle">Series and manufacturer logos</h1>
+      <p i18n="@@catalogueLogoIntro">
+        Navigation artwork is separate from vehicle media. Each active file keeps its provenance,
+        checksum, usage context and legal basis. Original OMA artwork is not presented as an
+        official manufacturer logo.
+      </p>
+    </div>
   </header>
   @if (error()) {
     <p class="inline-error" role="alert">{{ error() }}</p>
@@ -61,12 +64,21 @@
           Public domain
         </option>
         <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
+        <option value="generated" i18n="@@catalogueLogoGeneratedArtwork">
+          Original generated OMA navigation artwork
+        </option>
       </select></label
     >
     <label class="wide"
-      ><span i18n="@@catalogueMediaSourceUrl">Original source URL</span
-      ><input type="url" name="logoSource" [(ngModel)]="sourceUrl" required
-    /></label>
+      ><span i18n="@@catalogueMediaSourceUrl">Original source URL</span>
+      <input type="url" name="logoSource" [(ngModel)]="sourceUrl" [required]="!localArtwork()" />
+      @if (localArtwork()) {
+        <small i18n="@@catalogueLogoLocalSourceHint">
+          Optional for original local artwork. Record authorship or generation details below instead
+          of inventing an external URL.
+        </small>
+      }
+    </label>
     <label
       ><span i18n="@@catalogueLogoRightsHolder">Rights holder (if established)</span
       ><input name="logoRightsHolder" [(ngModel)]="rightsHolder"
@@ -90,9 +102,7 @@
     <button
       class="primary"
       type="submit"
-      [disabled]="
-        busy() || !selectedFile || !targetKey || !sourceUrl || !legalNote || !hasRightsEvidence()
-      "
+      [disabled]="busy() || !selectedFile || !targetKey || !legalNote || !hasRightsEvidence()"
       i18n="@@catalogueLogoActivate"
     >
       Validate and activate logo
@@ -105,12 +115,16 @@
           <img [src]="row.url" [alt]="row.target_key" />
         }
         <div>
-          <strong>{{ row.target_kind }} · {{ row.target_key }}</strong
-          ><span>{{ row.status }} · {{ row.rights_basis }}</span
-          ><code>{{ row.content_sha256 || 'pending' }}</code
-          ><a [href]="row.source_url" target="_blank" rel="noopener noreferrer">{{
-            row.source_url
-          }}</a>
+          <strong>{{ row.target_kind }} · {{ row.target_key }}</strong>
+          <span>{{ row.status }} · {{ row.rights_basis }}</span>
+          <code>{{ row.content_sha256 || 'pending' }}</code>
+          @if (row.source_url) {
+            <a [href]="row.source_url" target="_blank" rel="noopener noreferrer">{{
+              row.source_url
+            }}</a>
+          } @else {
+            <span i18n="@@catalogueLogoLocalOriginal">Local original; no external source URL</span>
+          }
         </div>
         @if (row.status === 'active') {
           <button

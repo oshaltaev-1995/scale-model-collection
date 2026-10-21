@@ -9,6 +9,7 @@ import {
   CatalogueLogoService,
   CatalogueLogoTargetKind,
 } from '../core/catalogue-logo.service';
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueService } from '../core/catalogue.service';
 
 @Component({
@@ -19,6 +20,7 @@ import { CatalogueService } from '../core/catalogue.service';
 })
 export class CatalogueLogoPage implements OnInit {
   private readonly api = inject(CatalogueLogoService);
+  private readonly authoring = inject(CatalogueAuthoringService);
   private readonly catalogue = inject(CatalogueService);
   protected readonly logos = signal<CatalogueLogo[]>([]);
   protected readonly targets = signal<
@@ -42,8 +44,8 @@ export class CatalogueLogoPage implements OnInit {
   ngOnInit(): void {
     this.reload();
     Promise.all([
-      firstValueFrom(this.catalogue.listManufacturers()),
-      firstValueFrom(this.catalogue.listSeries()),
+      firstValueFrom(this.authoring.list('manufacturers')),
+      firstValueFrom(this.authoring.list('series')),
       firstValueFrom(this.catalogue.listManufacturerGroups()),
     ]).then(([manufacturers, series, groups]) =>
       this.targets.set([
@@ -52,16 +54,20 @@ export class CatalogueLogoPage implements OnInit {
           key: row.key,
           label: row.display_name || row.name || row.key,
         })),
-        ...manufacturers.items.map((row) => ({
-          kind: 'manufacturer' as const,
-          key: row.id,
-          label: row.display_name || row.name,
-        })),
-        ...series.items.map((row) => ({
-          kind: 'series' as const,
-          key: row.id,
-          label: row.display_name || row.name,
-        })),
+        ...manufacturers
+          .filter((row) => row.editorial_state !== 'archived')
+          .map((row) => ({
+            kind: 'manufacturer' as const,
+            key: row.id,
+            label: row.display_name_ru || row.display_name_en || row.name,
+          })),
+        ...series
+          .filter((row) => row.editorial_state !== 'archived')
+          .map((row) => ({
+            kind: 'series' as const,
+            key: row.id,
+            label: row.display_name_ru || row.display_name_en || row.name,
+          })),
       ]),
     );
   }
@@ -88,7 +94,7 @@ export class CatalogueLogoPage implements OnInit {
           filename: file.name,
           media_type: file.type,
           rights_basis: rightsBasis,
-          source_url: this.sourceUrl,
+          source_url: this.sourceUrl.trim() || null,
           rights_holder: this.rightsHolder || null,
           author: this.author || null,
           usage_context: this.usageContext,
@@ -137,6 +143,7 @@ export class CatalogueLogoPage implements OnInit {
 
   protected hasRightsEvidence(): boolean {
     if (!this.rightsBasis) return false;
+    if (!this.localArtwork() && !this.sourceUrl.trim()) return false;
     if (this.rightsBasis === 'statutory_exception') {
       return Boolean(this.author.trim() && this.publicAttribution.trim());
     }
@@ -145,6 +152,10 @@ export class CatalogueLogoPage implements OnInit {
     }
     if (this.rightsBasis === 'own_work') return Boolean(this.author.trim());
     return true;
+  }
+
+  protected localArtwork(): boolean {
+    return this.rightsBasis === 'own_work' || this.rightsBasis === 'generated';
   }
 
   private reload(): void {

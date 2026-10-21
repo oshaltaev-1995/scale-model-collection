@@ -50,6 +50,7 @@ describe('CatalogueMediaReviewPage', () => {
           provide: CatalogueService,
           useValue: {
             listManufacturers: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+            listManufacturerGroups: vi.fn(() => of({ items: [], total: 0 })),
             listSeries: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
             errorMessage: vi.fn(() => 'Catalogue failed'),
           },

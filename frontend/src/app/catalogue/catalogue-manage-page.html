@@ -52,6 +52,26 @@
             Search
           </button>
         </div>
+        @if (kind() === 'items') {
+          <app-searchable-picker
+            label="Catalogue section / manufacturer"
+            i18n-label="@@catalogueManageSectionFilter"
+            placeholder="All manufacturers"
+            i18n-placeholder="@@catalogueAllManufacturers"
+            [options]="listManufacturerOptions()"
+            [value]="listManufacturer"
+            (valueChange)="listManufacturerChanged($event)"
+          />
+          <app-searchable-picker
+            label="Series"
+            i18n-label="@@catalogueSeriesFilter"
+            placeholder="All series"
+            i18n-placeholder="@@catalogueAllSeries"
+            [options]="listSeriesOptions()"
+            [value]="listSeries"
+            (valueChange)="listSeries = $event; search()"
+          />
+        }
       </form>
       <button class="new-record" type="button" (click)="newRecord()" i18n="@@catalogueNewRecord">
         New record
@@ -59,6 +79,7 @@
       @if (loading()) {
         <p role="status" i18n="@@loading">Loading…</p>
       } @else {
+        <p class="result-summary" aria-live="polite">{{ resultSummary() }}</p>
         <ul>
           @for (record of records(); track record.id) {
             <li>
@@ -67,8 +88,13 @@
                 [class.selected]="selected()?.id === record.id"
                 (click)="edit(record)"
               >
-                <strong>{{ record.name }}</strong
-                ><span class="status" [attr.data-status]="record.editorial_state">{{
+                <span class="record-copy">
+                  <strong [title]="record.name">{{ record.name }}</strong>
+                  @if (recordMeta(record)) {
+                    <small>{{ recordMeta(record) }}</small>
+                  }
+                </span>
+                <span class="status" [attr.data-status]="record.editorial_state">{{
                   statusLabel(record.editorial_state)
                 }}</span>
               </button>
@@ -77,6 +103,21 @@
             <li class="empty" i18n="@@catalogueManageNoRecords">No matching records.</li>
           }
         </ul>
+        @if (kind() === 'items' && pageCount() > 1) {
+          <nav class="pagination" aria-label="Catalogue pages" i18n-aria-label="@@paginationLabel">
+            <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">
+              <span i18n="@@previous">Previous</span>
+            </button>
+            <span i18n="@@pageOf">Page {{ page() }} of {{ pageCount() }}</span>
+            <button
+              type="button"
+              (click)="goToPage(page() + 1)"
+              [disabled]="page() === pageCount()"
+            >
+              <span i18n="@@next">Next</span>
+            </button>
+          </nav>
+        }
       }
     </aside>
     <form class="record-editor ui-surface" (ngSubmit)="save()">

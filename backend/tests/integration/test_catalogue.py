@@ -245,13 +245,7 @@ async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_
     }
     assert forbidden_keys.isdisjoint(payload)
     manufacturers = (await client.get("/api/v1/catalogue/manufacturers")).json()
-    assert manufacturers["total"] == 2
-    assert {
-        row["name"]: (row["item_count"], row["series_count"]) for row in manufacturers["items"]
-    } == {
-        "DeAgostini": (2, 2),
-        "Наш Автопром": (1, 0),
-    }
+    assert manufacturers == {"items": [], "page": 1, "page_size": 50, "total": 0}
     assert (await client.get("/api/v1/catalogue/brands")).json()["total"] == 1
     assert (await client.get("/api/v1/catalogue/series")).json()["total"] == 2
     assert (await client.get("/api/v1/catalogue/scales")).json()["total"] == 1
@@ -838,14 +832,11 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
     await _register_verify_login(client, database, settings, email="groups-reader@example.com")
     public_manufacturers = await client.get("/api/v1/catalogue/manufacturers")
     assert public_manufacturers.status_code == 200
-    assert [row["name"] for row in public_manufacturers.json()["items"]] == [
-        "DeAgostini",
-        "Наш Автопром",
-    ]
+    assert public_manufacturers.json()["items"] == []
     overview = await client.get("/api/v1/catalogue/overview", headers={"X-OMA-Locale": "ru"})
     assert overview.status_code == 200
     assert overview.json() == {
-        "manufacturer_count": 2,
+        "manufacturer_count": 0,
         "series_count": 1,
         "item_count": 7,
         "presentation_groups": [
@@ -899,6 +890,13 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
         assert response.status_code == 200
         assert response.json()["total"] == 2
         assert [row["name"] for row in response.json()["items"]] == expected_names
+
+    saratov_detail = await client.get(f"/api/v1/catalogue/items/{first_id}")
+    assert saratov_detail.status_code == 200
+    assert saratov_detail.json()["catalogue_section"] == {
+        "key": PUBLIC_MANUFACTURER_GROUP_SARATOV,
+        "display_name": "Saratov historical lineage",
+    }
 
     all_items = await client.get("/api/v1/catalogue/items", params={"page_size": 100})
     assert all_items.json()["total"] == 7

@@ -273,11 +273,11 @@
         <span i18n="@@catalogueIllustrationMakerFilter">Manufacturer / publisher</span>
         <select name="maker" [(ngModel)]="maker" (ngModelChange)="makerChanged()">
           <option value="" i18n="@@allManufacturers">All manufacturers</option>
-          <option [value]="saratovMakerValue" i18n="@@catalogueIllustrationSaratovGroup">
-            Saratov historical line
-          </option>
+          @for (group of manufacturerGroups(); track group.key) {
+            <option [value]="'group:' + group.key">{{ groupLabel(group) }}</option>
+          }
           @for (manufacturer of manufacturers(); track manufacturer.id) {
-            <option [value]="manufacturer.id">{{ manufacturer.name }}</option>
+            <option [value]="'manufacturer:' + manufacturer.id">{{ manufacturer.name }}</option>
           }
         </select>
       </label>

@@ -1,15 +1,23 @@
 :host {
   display: block;
+  max-width: 100%;
+  min-width: 0;
   width: min(100%, 82rem);
 }
 .manage-page {
   display: grid;
   gap: var(--ov-space-5);
+  min-width: 0;
 }
 .ui-page-header {
   align-items: end;
   display: flex;
   justify-content: space-between;
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-3);
 }
 .ui-page-header p {
   color: var(--smc-text-secondary);
@@ -39,6 +47,7 @@
 }
 .record-list,
 .record-editor {
+  min-width: 0;
   padding: var(--ov-space-5);
 }
 .record-list form {
@@ -75,6 +84,22 @@
   text-align: left;
   width: 100%;
 }
+.record-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.record-copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.record-copy small,
+.result-summary {
+  color: var(--smc-muted);
+}
 .record-list li button.selected {
   background: var(--smc-control-hover);
   border-color: var(--ov-border-strong);
@@ -85,10 +110,27 @@
   color: var(--smc-muted);
   font-size: var(--ov-text-xs);
   padding: 0.15rem 0.45rem;
+  flex: 0 0 auto;
+}
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+  justify-content: space-between;
+  margin-top: var(--ov-space-3);
 }
 .record-editor {
   display: grid;
   gap: var(--ov-space-4);
+}
+.record-editor input,
+.record-editor select,
+.record-editor textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
 }
 .record-editor label {
   display: grid;

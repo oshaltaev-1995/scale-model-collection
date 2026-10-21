@@ -81,6 +81,7 @@ export interface CatalogueIllustrationReviewDetail extends CatalogueIllustration
 export interface CatalogueIllustrationReviewQuery {
   q?: string;
   manufacturerId?: string;
+  manufacturerGroup?: string;
   seriesId?: string;
   presentationGroup?: string;
   reviewState?: CatalogueIllustrationReviewState;
@@ -261,6 +262,7 @@ export class CatalogueMediaService {
           page_size: query.pageSize ?? 24,
           ...(query.q?.trim() ? { q: query.q.trim() } : {}),
           ...(query.manufacturerId ? { manufacturer_id: query.manufacturerId } : {}),
+          ...(query.manufacturerGroup ? { manufacturer_group: query.manufacturerGroup } : {}),
           ...(query.seriesId ? { series_id: query.seriesId } : {}),
           ...(query.presentationGroup ? { presentation_group: query.presentationGroup } : {}),
           ...(query.reviewState ? { review_state: query.reviewState } : {}),

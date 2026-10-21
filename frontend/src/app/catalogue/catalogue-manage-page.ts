@@ -9,7 +9,12 @@ import {
   CatalogueAuthoringKind,
   CatalogueAuthoringService,
 } from '../core/catalogue-authoring.service';
-import { CatalogueBrand, CatalogueScale, CatalogueService } from '../core/catalogue.service';
+import {
+  CatalogueBrand,
+  CatalogueManufacturerGroup,
+  CatalogueScale,
+  CatalogueService,
+} from '../core/catalogue.service';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 @Component({
@@ -28,6 +33,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected readonly series = signal<AuthoringRecord[]>([]);
   protected readonly brands = signal<CatalogueBrand[]>([]);
   protected readonly scales = signal<CatalogueScale[]>([]);
+  protected readonly manufacturerGroups = signal<CatalogueManufacturerGroup[]>([]);
   protected readonly selected = signal<AuthoringRecord | null>(null);
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
@@ -35,7 +41,12 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected readonly notice = signal('');
   protected readonly conflict = signal(false);
   protected readonly exportParts = signal<number[]>([]);
+  protected readonly total = signal(0);
+  protected readonly page = signal(1);
+  protected readonly pageSize = 24;
   protected query = '';
+  protected listManufacturer = '';
+  protected listSeries = '';
   protected name = '';
   protected displayNameEn = '';
   protected displayNameRu = '';
@@ -71,12 +82,39 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
 
   protected switchKind(kind: CatalogueAuthoringKind): void {
     this.kind.set(kind);
+    this.page.set(1);
+    this.query = '';
+    this.listManufacturer = '';
+    this.listSeries = '';
     this.newRecord();
     this.loadList();
   }
 
   protected search(): void {
+    this.page.set(1);
+    this.newRecord();
     this.loadList();
+  }
+
+  protected listManufacturerChanged(value: string): void {
+    this.listManufacturer = value;
+    this.listSeries = '';
+    this.search();
+  }
+
+  protected goToPage(nextPage: number): void {
+    if (nextPage < 1 || nextPage > this.pageCount() || nextPage === this.page()) return;
+    this.page.set(nextPage);
+    this.newRecord();
+    this.loadList();
+  }
+
+  protected pageCount(): number {
+    return Math.max(1, Math.ceil(this.total() / this.pageSize));
+  }
+
+  protected resultSummary(): string {
+    return $localize`:@@catalogueManageResultCount:${this.total()}:RECORD_COUNT: records`;
   }
 
   protected canSave(): boolean {
@@ -187,11 +225,8 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected reloadConflict(): void {
     const current = this.selected();
     if (!current) return;
-    this.api.list(this.kind()).subscribe({
-      next: (records) => {
-        const record = records.find((candidate) => candidate.id === current.id);
-        if (record) this.edit(record);
-      },
+    this.api.get(this.kind(), current.id).subscribe({
+      next: (record) => this.edit(record),
       error: (error) => this.error.set(this.api.errorMessage(error)),
     });
   }
@@ -250,6 +285,38 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected manufacturerChanged(value: string): void {
     this.manufacturerId = value;
     if (!this.seriesOptions().some((row) => row.value === this.seriesId)) this.seriesId = '';
+  }
+
+  protected listManufacturerOptions(): SearchablePickerOption[] {
+    const groups = this.manufacturerGroups().map((row) => ({
+      value: `group:${row.key}`,
+      label: row.display_name || row.name || row.key,
+    }));
+    const manufacturers = this.manufacturers()
+      .filter((row) => row.editorial_state !== 'archived')
+      .map((row) => ({ value: `manufacturer:${row.id}`, label: row.name }));
+    return [...groups, ...manufacturers];
+  }
+
+  protected listSeriesOptions(): SearchablePickerOption[] {
+    const manufacturerId = this.listManufacturer.startsWith('manufacturer:')
+      ? this.listManufacturer.slice(13)
+      : '';
+    return this.series()
+      .filter(
+        (row) =>
+          row.editorial_state !== 'archived' &&
+          (!manufacturerId || row.manufacturer_id === manufacturerId),
+      )
+      .map((row) => ({ value: row.id, label: row.name }));
+  }
+
+  protected recordMeta(record: AuthoringRecord): string {
+    if (this.kind() !== 'items') return '';
+    const series = this.series().find((row) => row.id === record.series_id)?.name;
+    const maker = this.manufacturers().find((row) => row.id === record.manufacturer_id)?.name;
+    const reference = record.issue_number ? `№${record.issue_number}` : record.article_number || '';
+    return [series || maker, reference].filter(Boolean).join(' · ');
   }
 
   protected statusLabel(status: AuthoringRecord['editorial_state']): string {
@@ -322,9 +389,9 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
       overview: this.api.overview(),
       manufacturers: this.api.list('manufacturers'),
       series: this.api.list('series'),
-      items: this.api.list('items'),
       brands: this.catalogue.listBrands(),
       scales: this.catalogue.listScales(),
+      manufacturerGroups: this.catalogue.listManufacturerGroups(),
     })
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
@@ -333,19 +400,53 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
           this.series.set(result.series);
           this.brands.set(result.brands.items);
           this.scales.set(result.scales.items);
-          this.records.set(result[this.kind()]);
+          this.manufacturerGroups.set(result.manufacturerGroups.items);
+          this.loadList();
         },
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
   }
 
   private loadList(): void {
+    this.request?.unsubscribe();
     this.loading.set(true);
-    this.api
+    if (this.kind() === 'items') {
+      this.request = this.api
+        .listItemsPage({
+          q: this.query,
+          manufacturerId: this.listManufacturer.startsWith('manufacturer:')
+            ? this.listManufacturer.slice(13)
+            : undefined,
+          manufacturerGroup: this.listManufacturer.startsWith('group:')
+            ? this.listManufacturer.slice(6)
+            : undefined,
+          seriesId: this.listSeries || undefined,
+          page: this.page(),
+          pageSize: this.pageSize,
+        })
+        .pipe(finalize(() => this.loading.set(false)))
+        .subscribe({
+          next: (result) => {
+            this.records.set(result.items);
+            this.total.set(result.total);
+            if (!result.items.length && result.total > 0 && this.page() > 1) {
+              this.page.set(this.page() - 1);
+              this.loadList();
+            }
+          },
+          error: (error) => this.error.set(this.api.errorMessage(error)),
+        });
+      return;
+    }
+    this.request = this.api
       .list(this.kind(), this.query)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (records) => this.records.set(records),
+        next: (records) => {
+          this.records.set(records);
+          this.total.set(records.length);
+          this.page.set(1);
+        },
         error: (error) => this.error.set(this.api.errorMessage(error)),
       });
   }

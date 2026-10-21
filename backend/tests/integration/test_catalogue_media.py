@@ -788,6 +788,52 @@ async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicl
 
 
 @pytest.mark.integration
+async def test_generated_navigation_artwork_needs_no_invented_external_source(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, _reviewer, database, _settings, storage = catalogue_media_context
+    owner_headers, _reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Generated navigation artwork target")
+    async with database.sessions() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        manufacturer_id = item.manufacturer_id
+
+    intent = await owner.post(
+        "/api/v1/catalogue/logos/upload-intent",
+        headers=owner_headers,
+        json={
+            "target_kind": "manufacturer",
+            "target_key": str(manufacturer_id),
+            "filename": "oma-navigation-art.jpg",
+            "media_type": "image/jpeg",
+            "rights_basis": "generated",
+            "source_url": None,
+            "usage_context": "Original OMA navigation cover shown with a separate text label.",
+            "legal_note": "Generated specifically for OMA navigation; not an official logo.",
+        },
+    )
+    assert intent.status_code == 201, intent.text
+    payload = intent.json()
+    storage.objects[payload["upload"]["fields"]["key"]] = _jpeg("ivory")
+    finalized = await owner.post(
+        f"/api/v1/catalogue/logos/{payload['logo']['id']}/finalize", headers=owner_headers
+    )
+    assert finalized.status_code == 200, finalized.text
+    assert finalized.json()["source_url"] is None
+    assert finalized.json()["rights_basis"] == "generated"
+
+    async with database.sessions() as session:
+        row = await session.get(CatalogueLogo, UUID(payload["logo"]["id"]))
+        assert row is not None and row.display_storage_key is not None
+        display = storage.objects[row.display_storage_key]
+    with Image.open(BytesIO(display)) as image:
+        assert image.width / image.height == pytest.approx(3 / 2)
+
+
+@pytest.mark.integration
 async def test_catalogue_review_access_is_owner_or_reviewer_not_community_moderator(
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:

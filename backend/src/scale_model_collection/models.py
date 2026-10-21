@@ -4260,7 +4260,7 @@ class CatalogueLogo(TimestampMixin, Base):
             name="ck_catalogue_logos_status",
         ),
         CheckConstraint(
-            "rights_basis IN ('own_work', 'licensed', 'rights_holder_permission', "
+            "rights_basis IN ('own_work', 'generated', 'licensed', 'rights_holder_permission', "
             "'public_domain', 'statutory_exception')",
             name="ck_catalogue_logos_rights_basis",
         ),
@@ -4294,7 +4294,7 @@ class CatalogueLogo(TimestampMixin, Base):
     height: Mapped[int | None] = mapped_column(Integer)
     content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
     rights_basis: Mapped[str] = mapped_column(String(32), nullable=False)
-    source_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    source_url: Mapped[str | None] = mapped_column(String(2048))
     rights_holder: Mapped[str | None] = mapped_column(String(300))
     author: Mapped[str | None] = mapped_column(String(300))
     usage_context: Mapped[str] = mapped_column(Text, nullable=False)

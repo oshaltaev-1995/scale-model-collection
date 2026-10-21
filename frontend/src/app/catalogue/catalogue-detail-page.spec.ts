@@ -189,6 +189,30 @@ describe('CatalogueDetailPage', () => {
     ).not.toBeNull();
   });
 
+  it('returns grouped Saratov records to the authoritative public section', async () => {
+    await configure({
+      ...record,
+      series: {
+        id: 'radon-series',
+        manufacturer_id: 'maker-a',
+        name: 'Radon',
+        created_at: '',
+        updated_at: '',
+      },
+      catalogue_section: { key: 'saratov-lineage', display_name: 'Saratov line' },
+    });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')?.textContent).toContain(
+      'Saratov line',
+    );
+    expect(root.querySelector('a[href="/catalogue/series/radon-series"]')).toBeNull();
+    expect(root.textContent).toContain('Тантал');
+  });
+
   it('renders safe collector rows and appends cursor pages without marketplace wording', async () => {
     const list = vi
       .fn()

@@ -110,6 +110,7 @@ describe('WishlistPage collection targets', () => {
   let catalogueApi: {
     listItems: ReturnType<typeof vi.fn>;
     listManufacturers: ReturnType<typeof vi.fn>;
+    listManufacturerGroups: ReturnType<typeof vi.fn>;
     listSeries: ReturnType<typeof vi.fn>;
     listScales: ReturnType<typeof vi.fn>;
   };
@@ -126,6 +127,7 @@ describe('WishlistPage collection targets', () => {
     catalogueApi = {
       listItems: vi.fn(() => of({ items: [], page: 1, page_size: 20, total: 0 })),
       listManufacturers: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+      listManufacturerGroups: vi.fn(() => of({ items: [], total: 0 })),
       listSeries: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
       listScales: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
     };
@@ -198,6 +200,18 @@ describe('WishlistPage collection targets', () => {
     expect(fixture.nativeElement.querySelector('#wishlist-conversion-title').textContent).toContain(
       'Convert to owned item: Wanted tram',
     );
+  });
+
+  it('keeps one primary add action in the active empty state', () => {
+    api.listWishlist.mockReturnValueOnce(of({ items: [], page: 1, page_size: 24, total: 0 }));
+    page.load();
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const addActions = [...root.querySelectorAll<HTMLButtonElement>('button')].filter(
+      (button) => button.textContent?.trim() === 'Add wanted model',
+    );
+    expect(addActions).toHaveLength(1);
+    expect(root.textContent).toContain('choose an exact Catalogue record or add a model manually');
   });
 
   it('searches Catalogue with the selected common filters even without free text', () => {

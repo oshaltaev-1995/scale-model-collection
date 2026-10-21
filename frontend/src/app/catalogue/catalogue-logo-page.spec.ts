@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueLogoService } from '../core/catalogue-logo.service';
 import { CatalogueService } from '../core/catalogue.service';
 import { CatalogueLogoPage } from './catalogue-logo-page';
@@ -25,10 +26,12 @@ describe('CatalogueLogoPage', () => {
           },
         },
         {
+          provide: CatalogueAuthoringService,
+          useValue: { list: vi.fn(() => of([])) },
+        },
+        {
           provide: CatalogueService,
           useValue: {
-            listManufacturers: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
-            listSeries: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
             listManufacturerGroups: vi.fn(() => of({ items: [], total: 0 })),
           },
         },
@@ -67,5 +70,18 @@ describe('CatalogueLogoPage', () => {
     fixture.detectChanges();
 
     expect(root.textContent).toContain('File-specific legal note');
+  });
+
+  it('accepts generated local artwork provenance without inventing an external URL', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    const select = root.querySelector<HTMLSelectElement>('[name="logoRights"]');
+    if (!select) throw new Error('Missing rights basis');
+    select.value = 'generated';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    fixture.detectChanges();
+
+    const source = root.querySelector<HTMLInputElement>('[name="logoSource"]');
+    expect(source?.required).toBe(false);
+    expect(root.textContent).toContain('Optional for original local artwork');
   });
 });

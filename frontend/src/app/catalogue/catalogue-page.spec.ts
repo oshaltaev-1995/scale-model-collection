@@ -87,15 +87,6 @@ describe('CataloguePage', () => {
               of({
                 items: [
                   {
-                    id: 'deagostini-maker',
-                    public_slug: 'deagostini',
-                    name: 'DeAgostini',
-                    display_name: 'DeAgostini',
-                    item_count: 485,
-                    created_at: '',
-                    updated_at: '',
-                  },
-                  {
                     id: 'new-maker',
                     name: 'New Maker',
                     display_name: 'New Maker',
@@ -313,9 +304,9 @@ describe('CataloguePage', () => {
     );
   });
 
-  it('opens the DeAgostini publisher before its series and keeps grouped catalogues query-backed', () => {
+  it('keeps public catalogue sections query-backed and owner-managed manufacturers route-backed', () => {
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('a[href="/catalogue/manufacturers/deagostini"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue?maker=deagostini"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue?maker=nash-avtoprom"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue/manufacturers/new-maker"]')).not.toBeNull();

@@ -4,15 +4,21 @@
       <li><a routerLink="/catalogue" i18n="@@catalogueBrowseTitle">Catalogue</a></li>
       @if (item(); as breadcrumbRecord) {
         <li>
-          <a
-            [routerLink]="[
-              '/catalogue/manufacturers',
-              breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id,
-            ]"
-            >{{ breadcrumbRecord.manufacturer.name }}</a
-          >
+          @if (breadcrumbRecord.catalogue_section; as section) {
+            <a routerLink="/catalogue" [queryParams]="{ maker: section.key }">{{
+              section.display_name
+            }}</a>
+          } @else {
+            <a
+              [routerLink]="[
+                '/catalogue/manufacturers',
+                breadcrumbRecord.manufacturer.public_slug || breadcrumbRecord.manufacturer.id,
+              ]"
+              >{{ breadcrumbRecord.manufacturer.name }}</a
+            >
+          }
         </li>
-        @if (breadcrumbRecord.series) {
+        @if (breadcrumbRecord.series && !breadcrumbRecord.catalogue_section) {
           <li>
             <a
               [routerLink]="[

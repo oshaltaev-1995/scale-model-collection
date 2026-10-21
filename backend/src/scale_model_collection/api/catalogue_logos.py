@@ -25,6 +25,7 @@ router = APIRouter(prefix="/api/v1/catalogue/logos", tags=["catalogue-logos"])
 LogoTargetKind = Literal["manufacturer", "series", "manufacturer_group"]
 LogoRightsBasis = Literal[
     "own_work",
+    "generated",
     "licensed",
     "rights_holder_permission",
     "public_domain",
@@ -49,7 +50,7 @@ class LogoUploadIntentRequest(StrictRequest):
     filename: str = Field(min_length=1, max_length=255)
     media_type: Literal["image/jpeg", "image/png", "image/webp"]
     rights_basis: LogoRightsBasis
-    source_url: AnyHttpUrl
+    source_url: AnyHttpUrl | None = None
     rights_holder: str | None = Field(default=None, max_length=300)
     author: str | None = Field(default=None, max_length=300)
     usage_context: str = Field(min_length=10, max_length=2000)
@@ -58,6 +59,8 @@ class LogoUploadIntentRequest(StrictRequest):
 
     @model_validator(mode="after")
     def validate_rights_evidence(self) -> LogoUploadIntentRequest:
+        if self.rights_basis not in {"own_work", "generated"} and self.source_url is None:
+            raise ValueError("external rights bases require an original source URL")
         if self.rights_basis == "statutory_exception":
             if not self.author or not self.public_attribution:
                 raise ValueError(
@@ -85,7 +88,7 @@ class LogoResponse(BaseModel):
     status: str
     original_filename: str
     rights_basis: LogoRightsBasis
-    source_url: str
+    source_url: str | None
     rights_holder: str | None
     author: str | None
     usage_context: str
@@ -216,7 +219,7 @@ async def create_logo_upload_intent(
             declared_media_type=payload.media_type,
             quarantine_storage_key=key,
             rights_basis=payload.rights_basis,
-            source_url=str(payload.source_url),
+            source_url=str(payload.source_url) if payload.source_url is not None else None,
             rights_holder=payload.rights_holder,
             author=payload.author,
             usage_context=payload.usage_context,

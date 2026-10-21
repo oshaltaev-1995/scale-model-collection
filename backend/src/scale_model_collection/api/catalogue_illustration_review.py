@@ -33,7 +33,13 @@ from scale_model_collection.catalogue_media_review import (
     set_item_decision,
     unpublish_cohort,
 )
-from scale_model_collection.catalogue_presentation_groups import CATALOGUE_PRESENTATION_GROUPS
+from scale_model_collection.catalogue_presentation_groups import (
+    CATALOGUE_PRESENTATION_GROUPS,
+    PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
+    PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
+    PUBLIC_MANUFACTURER_GROUPS,
+    public_manufacturer_group_predicate,
+)
 from scale_model_collection.catalogue_search import (
     catalogue_search_predicate,
     normalize_catalogue_search_text,
@@ -304,6 +310,7 @@ async def list_items(
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=24)] = 24,
     manufacturer_id: UUID | None = None,
+    manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     series_id: UUID | None = None,
     presentation_group: str | None = None,
     review_state: Literal["no_image", "requires_review", "suitable", "replacement_required"]
@@ -313,6 +320,23 @@ async def list_items(
     predicates: list[ColumnElement[bool]] = [CatalogueItem.merged_into_id.is_(None)]
     if manufacturer_id:
         predicates.append(CatalogueItem.manufacturer_id == manufacturer_id)
+    resolved_group_manufacturer_id: UUID | None = None
+    if manufacturer_group is not None:
+        if manufacturer_group not in PUBLIC_MANUFACTURER_GROUPS:
+            raise auth_error(
+                "CATALOGUE_MANUFACTURER_GROUP_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+            )
+        predicates.append(public_manufacturer_group_predicate(manufacturer_group))
+        normalized_name = {
+            PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI: "deagostini",
+            PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM: "наш автопром",
+        }.get(manufacturer_group)
+        if normalized_name is not None:
+            resolved_group_manufacturer_id = await session.scalar(
+                select(CatalogueManufacturer.id).where(
+                    CatalogueManufacturer.normalized_name == normalized_name
+                )
+            )
     if series_id:
         predicates.append(CatalogueItem.series_id == series_id)
     search_applied = bool(q and q.strip())
@@ -380,8 +404,10 @@ async def list_items(
         scope_kind, scope_key = "presentation_group", presentation_group
     elif series_id is not None:
         scope_kind, scope_key = "series", str(series_id)
-    elif manufacturer_id is not None:
-        scope_kind, scope_key = "manufacturer", str(manufacturer_id)
+    elif (
+        effective_manufacturer_id := manufacturer_id or resolved_group_manufacturer_id
+    ) is not None:
+        scope_kind, scope_key = "manufacturer", str(effective_manufacturer_id)
     else:
         scope_kind, scope_key = "catalogue", None
     summary = IllustrationReviewSummary(
@@ -412,8 +438,10 @@ async def list_items(
         cohort = await _cohort_response(session, "presentation_group", presentation_group)
     elif series_id is not None:
         cohort = await _cohort_response(session, "series", str(series_id))
-    elif manufacturer_id is not None:
-        cohort = await _cohort_response(session, "manufacturer", str(manufacturer_id))
+    elif (
+        effective_manufacturer_id := manufacturer_id or resolved_group_manufacturer_id
+    ) is not None:
+        cohort = await _cohort_response(session, "manufacturer", str(effective_manufacturer_id))
     return IllustrationItemPage(
         items=projected,
         page=page,

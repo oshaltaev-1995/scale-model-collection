@@ -418,9 +418,9 @@ RELEASE-CLOSURE-1 evidence in [`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GAT
 
 ## C2 messaging/exchange activation sequence
 
-The current two-wave Catalogue candidate schema is `20261021_0056`; its production baseline is
-`20261020_0054`, with Wave A deploying `0055` before Wave B deploys `0056` under separate gates and
-backups. Closed Alpha, Community and Messaging/Exchange are already enabled for the controlled
+The deployed two-wave Catalogue schema is `20261021_0056`; the bounded Catalogue completion
+candidate advances through additive `0057` (manufacturer-scoped reviewed cohorts) and `0058`
+(rights-documented Catalogue logos). Closed Alpha, Community and Messaging/Exchange are already enabled for the controlled
 production cohort and must remain enabled through this package. Their safe defaults remain `false`
 for a new environment, while `SMC_CLOSED_ALPHA_ENFORCED=true` independently restricts registration
 and protected social operations. Migrations 0047–0052 are the additive Community Post,
@@ -453,6 +453,18 @@ The production browser smoke verified non-zero manufacturer-series totals.
 Compose recreated PostgreSQL due to the immutable release-path config hash,
 but retained the named volume; the pre/post schema and bounded data counts were
 identical and the service was healthy before application smoke.
+
+For the `0056 -> 0058` Catalogue completion release, ordinary application
+rollback must not restore an older database or erase review decisions recorded
+during the release window. Both migrations are additive and the previous image
+may be used only after its schema compatibility is proven by preflight; the
+preferred rollback is a digest-pinned application rollback that leaves the
+forward schema and all new Catalogue/user history intact. Capture current
+active decision/publication counts and their latest timestamps immediately
+before cutover and compare them after migration. Historical reconciliation is
+not a cutover step and must not be used to recreate or replace production
+review data. A fresh independent backup remains mandatory as disaster-recovery
+evidence, not as routine frontend/code rollback.
 
 Incident response starts by setting the flag OFF while retaining forward schema/data. Do not use a
 migration downgrade or older database restore as ordinary code rollback. After any permanent

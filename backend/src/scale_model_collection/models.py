@@ -4179,7 +4179,7 @@ class CatalogueMediaCohortPublication(TimestampMixin, Base):
     __tablename__ = "catalogue_media_cohort_publications"
     __table_args__ = (
         CheckConstraint(
-            "scope_kind IN ('series', 'presentation_group')",
+            "scope_kind IN ('manufacturer', 'series', 'presentation_group')",
             name="ck_catalogue_media_cohort_publications_scope_kind",
         ),
         CheckConstraint(
@@ -4244,6 +4244,71 @@ class CatalogueMediaCohortPublication(TimestampMixin, Base):
     )
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revocation_reason: Mapped[str | None] = mapped_column(String(1000))
+
+
+class CatalogueLogo(TimestampMixin, Base):
+    """Append-only, rights-documented logo asset for Catalogue navigation."""
+
+    __tablename__ = "catalogue_logos"
+    __table_args__ = (
+        CheckConstraint(
+            "target_kind IN ('manufacturer', 'series', 'manufacturer_group')",
+            name="ck_catalogue_logos_target_kind",
+        ),
+        CheckConstraint(
+            "status IN ('awaiting_upload', 'active', 'disabled', 'failed')",
+            name="ck_catalogue_logos_status",
+        ),
+        CheckConstraint(
+            "rights_basis IN ('own_work', 'licensed', 'rights_holder_permission', "
+            "'public_domain', 'statutory_exception')",
+            name="ck_catalogue_logos_rights_basis",
+        ),
+        CheckConstraint("char_length(btrim(target_key)) > 0", name="ck_catalogue_logos_target_key"),
+        CheckConstraint(
+            "content_sha256 IS NULL OR octet_length(content_sha256) = 32",
+            name="ck_catalogue_logos_checksum",
+        ),
+        Index(
+            "uq_catalogue_logos_active_target",
+            "target_kind",
+            "target_key",
+            unique=True,
+            postgresql_where=text("status = 'active'"),
+        ),
+        Index("ix_catalogue_logos_target_history", "target_kind", "target_key", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
+    target_kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    target_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False)
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    declared_media_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    detected_media_type: Mapped[str | None] = mapped_column(String(100))
+    quarantine_storage_key: Mapped[str] = mapped_column(String(500), nullable=False, unique=True)
+    original_storage_key: Mapped[str | None] = mapped_column(String(500), unique=True)
+    display_storage_key: Mapped[str | None] = mapped_column(String(500), unique=True)
+    byte_size: Mapped[int | None] = mapped_column(Integer)
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    content_sha256: Mapped[bytes | None] = mapped_column(LargeBinary(32))
+    rights_basis: Mapped[str] = mapped_column(String(32), nullable=False)
+    source_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    rights_holder: Mapped[str | None] = mapped_column(String(300))
+    author: Mapped[str | None] = mapped_column(String(300))
+    usage_context: Mapped[str] = mapped_column(Text, nullable=False)
+    legal_note: Mapped[str] = mapped_column(Text, nullable=False)
+    public_attribution: Mapped[str | None] = mapped_column(String(1000))
+    uploaded_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_logos_uploader", ondelete="SET NULL"),
+    )
+    disabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    disabled_by_user_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("users.id", name="fk_catalogue_logos_disabler", ondelete="SET NULL"),
+    )
 
 
 class CataloguePresentationGroup(TimestampMixin, Base):

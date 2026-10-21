@@ -1,150 +1,125 @@
 # Catalogue logo sources and rights checkpoint
 
-Status: documentation-only inventory, 2026-10-21. No file listed below is a
-published Catalogue asset. The external working folder remains outside the
-repository, and no binary was copied by this checkpoint.
+Status: file-specific review and owner workflow implemented, 2026-10-21. Logo
+binaries remain in the owner's external working folder and in private object
+storage after an approved upload; they are not committed to Git and they are
+not Catalogue vehicle media.
 
-## Scope and decision rule
+## Display context and legal decision rule
 
-This document covers logos and wordmarks proposed for Catalogue manufacturer
-and series navigation. It does **not** cover vehicle photographs, model-car
-photographs, illustration references, image generation, or a new illustration
-pilot. Those inputs must use their existing, separate provenance and review
-workflows.
+OMA VERSTAS may show an enabled logo only as a small factual identity mark next
+to the matching publisher, catalogue or series name, its descriptive data and
+the recorded source. It must not be presented as OMA branding, advertising, or
+an official partnership.
 
-The status vocabulary is deliberately fail-closed:
+The file-specific review applies two independent layers:
 
-- `SAFE`: OMA VERSTAS owns the work, or an explicit compatible licence or
-  written permission has been recorded. None of the current external files
-  qualifies yet.
-- `REFERENCE-ONLY`: the identity and official source are known, but no grant
-  for reuse in OMA VERSTAS has been established.
-- `PERMISSION-NEEDED`: the file came from a third-party/competitor page, is a
-  generated reconstruction, has incomplete provenance, or otherwise lacks a
-  documented reuse basis.
+1. Copyright. Articles 1229 and 1274 of the Civil Code are considered
+   separately. Article 1274 does not make every publicly available PNG free:
+   an informational citation must concern a lawfully disclosed work, identify
+   the author and source, and use only the extent justified by the purpose.
+   Paragraph 98 of Supreme Court Plenum Resolution No. 10 of 23 April 2019
+   confirms that the rule can concern any kind of work but does not remove
+   those conditions. The 2024 Supreme Court Internet-copyright review also
+   requires the author and source to be unambiguously identifiable at the
+   citation.
+2. Trademark. Article 1484 protects use of a mark for individualising goods,
+   work, or services and prohibits confusing use for the covered or similar
+   goods. Paragraph 157 of Resolution No. 10 gives a narrower example for words
+   used in their ordinary meaning; it is not a blanket permission to reproduce
+   a graphical mark.
 
-An official page or official binary verifies identity, not permission to
-republish. Possession of a downloaded file, a transparent background, or a
-reviewer decision is not a rights basis. Until a file becomes `SAFE`, the UI
-must use a text label or an OMA-owned neutral card rather than the third-party
-logo.
+Primary references:
 
-The applicable Catalogue-media rights bases remain `own_work`, `licensed`,
-`rights_holder_permission`, and `public_domain`, as defined in
-[`PLATFORM_P3_6_CATALOGUE_MEDIA.md`](PLATFORM_P3_6_CATALOGUE_MEDIA.md). `Official`,
-`found online`, and `reference-only` are not valid values.
+- [Civil Code, article 1229](https://www.consultant.ru/document/cons_doc_LAW_64629/98ad2641f95945c4b7956150260564c8b44028d9/)
+- [Civil Code, article 1274](https://www.consultant.ru/document/cons_doc_LAW_64629/84bbd636598a59112a4fe972432343dd4f51da1d/)
+- [Civil Code, article 1484](https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/)
+- [Supreme Court Plenum Resolution No. 10](https://www.vsrf.ru/documents/all/27773)
+- [Supreme Court 2024 Internet-copyright review](https://storage.consultant.ru/site20/202405/29/vs_290524_int.pdf)
 
-## External-folder snapshot
+An official page or binary proves identity and lawful source availability, not
+permission. Absence of a permission letter is not an automatic ban either: an
+exact file can use `statutory_exception` only after the conditions above are
+documented. The application consequently requires an identified author and
+visible attribution for that basis. `licensed` and
+`rights_holder_permission` require the identified rights holder. A legal note
+remains mandatory in every case.
 
-Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` at 2026-10-21 contains
-13 files. SHA-256 identifies the exact local bytes; dimensions are pixel
-dimensions. The source column records the best currently known provenance, not
-a reuse licence.
+## Implemented owner workflow
 
-| File | Intended identity | Dimensions / bytes | SHA-256 | Known provenance | Status / action |
-|---|---|---:|---|---|---|
-| `1111-768x575.png` | «Автомобиль на службе» | 768×575 / 435,557 | `a9365d3bdcf0abca1a72b686fe68297240cd8650247f0eda54775bd4c516f777` | Owner-provided copy; matching file observed at [Моя коллекция](https://moyakollektsiya.ru/wp-content/uploads/2026/10/1111-768x575.png). No upstream permission evidence. | `PERMISSION-NEEDED`; request publisher/rightsholder source or written permission. |
-| `2026-03-23-22-10-18-9-768x768.png` | «Автолегенды СССР. УАЗ на службе» | 768×768 / 515,097 | `05d658f5a53a06cf69862a3561883362a65195b22d5b2e0e6d9010a83b4e02e0` | Owner-provided copy; third-party download, exact upstream original and rights statement not recorded. | `PERMISSION-NEEDED`; do not infer a separate current OMA series solely from the badge. |
-| `2026-04-11-14-31-21-2-768x768.png` | «Автолегенды СССР. Спецвыпуск: Милиция» | 768×768 / 608,758 | `e2438495db85aa93a7820bf0ca4b64ca1dc9ad2057e831c1006ca216c67ddfb3` | Owner-provided copy; third-party download, exact upstream original and rights statement not recorded. | `PERMISSION-NEEDED`; use only if a matching Catalogue series/entity exists and rights are cleared. |
-| `4a591308-5cdd-4f16-b80c-44ff7ff86bd3-768x768.png` | «Автолегенды СССР. Спецвыпуски» | 768×768 / 559,503 | `6b9efa48a752d75c5b57d9bc5d9a4039fd5406c46a7e653677852b2d8f283385` | Owner-provided copy; third-party download, exact upstream original and rights statement not recorded. | `PERMISSION-NEEDED`; entity match and permission both required. |
-| `5f4f8bfb-ef1b-4e80-b346-4bac1392189b.png` | DiP Models | 1024×1024 / 1,503,016 | `b150c29976638942a61a4f595ed46098de9aa0966c50d02a2c80634d964005f1` | Owner-provided copy; matching file observed at [Моя коллекция](https://moyakollektsiya.ru/wp-content/uploads/2026/04/5f4f8bfb-ef1b-4e80-b346-4bac1392189b.png). No rightsholder source or licence recorded. | `PERMISSION-NEEDED`; obtain an official brand kit or written permission. |
-| `ChatGPT-Image-29-мар.-2026-г.-16_39_00.png` | «Наш Автопром» reconstruction | 1536×1024 / 2,242,335 | `380b2bff682ff0b75d834f46d989e8314e7c213b9318df0cadc6c9be71f88d78` | Filename and appearance indicate a generated reconstruction; prompt, generation record, source marks, and rightsholder permission are absent. | `PERMISSION-NEEDED`; generated rendering does not remove trademark or source-rights questions. Prefer text until cleared. |
-| `IST-500x500-1.png` | IST Models | 392×376 / 196,199 | `806c3a5415840df5c8049d3b83406cd70974fa6e9c4ec1aa146ca3fbf507a2bb` | Owner-provided copy; third-party download, exact rightsholder source and licence not recorded. | `PERMISSION-NEEDED`; obtain official source/permission. |
-| `Vabr9RPEJVt1B4d6IRbrN2Q2YUY-1920.png` | Start Scale Models (SSM) | 1000×750 / 243,991 | `e4afcd0d3ddc263e715e28014870783b3c4f00407e7bed9f7593b118480ca49f` | Owner-provided copy; third-party download, exact rightsholder source and licence not recorded. | `PERMISSION-NEEDED`; obtain official source/permission. |
-| `a3ea1dcb-aae6-48f1-87cc-fc61fe6ddaa4-768x768.png` | «Автолегенды СССР. Спорт. Спецвыпуск» | 768×768 / 551,848 | `19a463b47b58f9d48732f7e749acec98ed9d39f01ddbae03e4d3d0a02ec6418d` | Owner-provided copy; third-party download, exact upstream original and rights statement not recorded. | `PERMISSION-NEEDED`; entity match and permission both required. |
-| `deagostini-logo1.png` | De Agostini publisher wordmark | 622×219 / 40,080 | `576a61c7f7a4e0f2da51859f686cac18af39fe0c03d6f3838b37f9d3d3bb93a4` | Owner-provided copy from a third-party manufacturer page; official identity is independently visible on [De Agostini Russia](https://www.deagostini.ru/), but this binary is not an official downloadable brand-kit asset. | `PERMISSION-NEEDED`; request official brand asset and permitted-use terms. |
-| `logo-legendy.png` | «Автолегенды СССР» | 209×217 / 54,179 | `3aa243ef39b7fd36b922db278919cfbef83c307d2e7f44e604242e20ed054ddf` | Exact binary is available from the [official De Agostini archive](https://gaz.deagostini.ru/assets/gaz/i/logo-legendy.png); no public reuse licence was found. | `REFERENCE-ONLY`; retain as identity evidence, not a publishable asset. |
-| `АЛГ-Лучшее.png` | «Автолегенды СССР. Лучшее» | 575×600 / 329,339 | `6743fcdc7980d5743acd416854be16fe2bcb83e288dbd1aff59efc4012262ca2` | Owner-provided third-party copy. The series identity is present on the [official De Agostini store](https://www.deagostini.ru/), but no reuse grant is recorded. | `PERMISSION-NEEDED`; the corresponding Catalogue source is staged/incomplete, so do not create a published navigation entry from this file alone. |
-| `АЛГ-и-соцстран.png` | «Автолегенды СССР и соцстран» | 575×600 / 266,770 | `d9ed252948de9c8c8abe6d16b26a05b30caa1cdea5e23a2f37645b5376beb23a` | Owner-provided copy; matching file observed at [Моя коллекция](https://moyakollektsiya.ru/wp-content/uploads/2026/03/%D0%90%D0%9B%D0%93-%D0%B8-%D1%81%D0%BE%D1%86%D1%81%D1%82%D1%80%D0%B0%D0%BD.png). No publisher permission is recorded. | `PERMISSION-NEEDED`; this is not a separately applied current OMA series and must not be auto-mapped. |
+`/ru/catalogue/logos` and `/en/catalogue/logos` are Owner/Admin only. The owner
+chooses an exact manufacturer, series, or persistent catalogue section,
+uploads PNG/JPEG/WebP through a short-lived quarantine grant and records source,
+author/rightsholder, rights basis, display context, legal note and public
+attribution. The backend validates and decodes the untrusted bytes, preserves
+the original, creates a bounded WebP display derivative, calculates SHA-256 and
+activates the new row append-only. A replaced or disabled row and its metadata
+remain in history. Server authorization is independent of route visibility.
 
-There are no `SAFE` third-party candidates in this snapshot. The checksum list
-is an inventory, not an approval list.
+Active logo projection is separate from `CatalogueMedia`, illustration review,
+complete-cohort publication and personal `CollectionItem` photographs. Public
+cards preserve aspect ratio with a stable contain frame and localized text
+fallback. A source/attribution link is shown with an active logo.
 
-## Official identity references (not reuse grants)
+## Exact external-folder review
 
-These links can support entity naming and reviewer comparison. They do not
-change the status of a local file to `SAFE`:
+Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` on 2026-10-21 contains
+13 candidate files. `FALLBACK` means that the corresponding entity remains a
+working text card; it does not prevent the Catalogue from being published.
 
-| Entity | Primary/official reference | Rights conclusion |
+| File | Intended identity | SHA-256 | File-specific result | Reason / source |
+|---|---|---|---|---|
+| `1111-768x575.png` | «Автомобиль на службе» | `a9365d3bdcf0abca1a72b686fe68297240cd8650247f0eda54775bd4c516f777` | `FALLBACK` | The observed copy is hosted by a third-party collection site. The historical official source/binary, graphic author and reuse basis were not established. |
+| `2026-03-23-22-10-18-9-768x768.png` | «Автолегенды СССР. УАЗ на службе» | `05d658f5a53a06cf69862a3561883362a65195b22d5b2e0e6d9010a83b4e02e0` | `FALLBACK / NO TARGET` | Third-party file, author and original source unknown; there is no approved current OMA series to create from this badge. |
+| `2026-04-11-14-31-21-2-768x768.png` | «Автолегенды СССР. Спецвыпуск: Милиция» | `e2438495db85aa93a7820bf0ca4b64ca1dc9ad2057e831c1006ca216c67ddfb3` | `FALLBACK / NO TARGET` | Same provenance gap; a visual badge is not authority to invent a new series. |
+| `4a591308-5cdd-4f16-b80c-44ff7ff86bd3-768x768.png` | «Автолегенды СССР. Спецвыпуски» | `6b9efa48a752d75c5b57d9bc5d9a4039fd5406c46a7e653677852b2d8f283385` | `FALLBACK / NO TARGET` | Third-party file with no exact publisher original, author or rights statement. |
+| `5f4f8bfb-ef1b-4e80-b346-4bac1392189b.png` | DiP Models | `b150c29976638942a61a4f595ed46098de9aa0966c50d02a2c80634d964005f1` | `FALLBACK` | Matching secondary copy found, but no official exact binary, graphic author or documented basis. |
+| `ChatGPT-Image-29-мар.-2026-г.-16_39_00.png` | «Наш Автопром» reconstruction | `380b2bff682ff0b75d834f46d989e8314e7c213b9318df0cadc6c9be71f88d78` | `FALLBACK` | Generated reconstruction with no retained prompt/source-mark provenance and no basis for the source brand elements. It is not treated as `own_work`. |
+| `IST-500x500-1.png` | IST Models | `806c3a5415840df5c8049d3b83406cd70974fa6e9c4ec1aa146ca3fbf507a2bb` | `FALLBACK` | Exact rightsholder source, author and permitted context are not recorded. |
+| `Vabr9RPEJVt1B4d6IRbrN2Q2YUY-1920.png` | Start Scale Models | `e4afcd0d3ddc263e715e28014870783b3c4f00407e7bed9f7593b118480ca49f` | `FALLBACK` | Exact rightsholder source, author and permitted context are not recorded. |
+| `a3ea1dcb-aae6-48f1-87cc-fc61fe6ddaa4-768x768.png` | «Автолегенды СССР. Спорт. Спецвыпуск» | `19a463b47b58f9d48732f7e749acec98ed9d39f01ddbae03e4d3d0a02ec6418d` | `FALLBACK / NO TARGET` | Third-party file and no approved exact current OMA series. |
+| `deagostini-logo1.png` | De Agostini publisher | `576a61c7f7a4e0f2da51859f686cac18af39fe0c03d6f3838b37f9d3d3bb93a4` | `FALLBACK` | Publisher identity is official, but this exact third-party binary is not an official brand-kit file; graphic author and reuse basis are absent. |
+| `logo-legendy.png` | «Автолегенды СССР» | `3aa243ef39b7fd36b922db278919cfbef83c307d2e7f44e604242e20ed054ddf` | `OFFICIAL EXACT SOURCE / FALLBACK` | Byte-identical to [the official De Agostini archive binary](https://gaz.deagostini.ru/assets/gaz/i/logo-legendy.png). The source is established, but the graphic author required for article 1274 was not identified and no licence/permission was found. |
+| `АЛГ-Лучшее.png` | «Автолегенды СССР. Лучшее» | `6743fcdc7980d5743acd416854be16fe2bcb83e288dbd1aff59efc4012262ca2` | `FALLBACK / INCOMPLETE TARGET` | Third-party copy; the source dataset is staged/incomplete and must not gain a public card from its badge alone. |
+| `АЛГ-и-соцстран.png` | «Автолегенды СССР и соцстран» | `d9ed252948de9c8c8abe6d16b26a05b30caa1cdea5e23a2f37645b5376beb23a` | `FALLBACK / NO TARGET` | Third-party copy and not a separately applied current OMA series. |
+
+No local candidate currently satisfies all conditions for activation, so the
+release intentionally activates none of these 13 files. This is a per-file
+decision, not a global ban. The owner mechanism and public projection are
+complete and usable as soon as one exact file has sufficient evidence.
+
+## Official-byte comparison
+
+Read-only retrieval from the known official archives produced:
+
+| Official binary | SHA-256 | Local match |
 |---|---|---|
-| De Agostini | [Russian publisher/store](https://www.deagostini.ru/) | Publisher identity is confirmed. No reusable public brand-kit licence was found. |
-| «Автолегенды СССР» | [Official issue archive](https://cars.deagostini.ru/collection.html), [official legacy logo binary](https://cars.deagostini.ru/assets/cars/i/avtologo.png) | `REFERENCE-ONLY`. The archive is an authoritative identity/content source, not a licence. |
-| «Автолегенды. Новая эпоха» | [Official collection site](https://auto.deagostini.ru/), [official logo binary](https://auto.deagostini.ru/assets/auto/i/logo.png) | `REFERENCE-ONLY` until permission or a compatible licence is recorded. |
-| «Автолегенды СССР. Грузовики» | [Official De Agostini collection page](https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr-gruzoviki/) | Identity only; logo binary and reuse terms still required. |
-| «Автомобиль на службе» | Current local file plus the existing OMA source identity | A publisher/rightsholder original and reuse permission are still missing. |
-| «Наш Автопром» | [Historical official domain](http://nashavtoprom.ru/) and [factual model index](https://www.modelcarsheritage.ru/model/nash-avtoprom.php) | The historical domain is not a stable licensed asset channel, and the model index is secondary. Use text pending permission. |
+| [`cars.deagostini.ru/.../avtologo.png`](https://cars.deagostini.ru/assets/cars/i/avtologo.png) | `20fad195866db301cebc4e8c74d73f825bc6de90a68f39faf1021c20e28cab80` | none |
+| [`gaz.deagostini.ru/.../logo-legendy.png`](https://gaz.deagostini.ru/assets/gaz/i/logo-legendy.png) | `3aa243ef39b7fd36b922db278919cfbef83c307d2e7f44e604242e20ed054ddf` | exact `logo-legendy.png` |
+| [`auto.deagostini.ru/.../logo.png`](https://auto.deagostini.ru/assets/auto/i/logo.png) | `22fd61cbfa53205566eb7535c4f076ae9d2e211800578c53507952a90247f68d` | none |
 
-De Agostini's published [terms of use](https://www.deagostini.com/ro/termeni-de-utilizare)
-describe a limited personal-use licence and prohibit other use of site material
-without authorization. This is further reason to treat official-site binaries
-as reference-only rather than assume catalogue-republication rights.
+The current official [Trucks collection page](https://www.deagostini.ru/kollekcii/modelizm/avtolegendy-sssr-gruzoviki/)
+confirms the series identity but does not expose a reuse licence. The known
+historical `speccars.deagostini.ru` source did not yield an authoritative exact
+binary during this review. Official hosting does not change the legal result
+without the remaining author/basis evidence.
 
-## Entity and navigation safeguards
+## Taxonomy safeguards
 
-- Logos are optional presentation. Missing logo provenance must never block the
-  Catalogue entity itself; use localized text and the existing OMA visual
-  system.
-- «Автолегенды СССР и соцстран» is not a separately applied current Catalogue
-  series. Do not create or merge entities because a badge exists.
-- «Автолегенды СССР. Лучшее» currently represents staged/incomplete source work,
-  not a basis for a published navigation card.
-- Special-edition badges must map to an explicit stable series/source identity;
-  visual similarity to the parent «Автолегенды СССР» mark is insufficient.
-- The 52-record Saratov cohort is a connected historical group, not one
-  manufacturer. Do not use Tantal, Radon, Agat, Mossar, or another factory mark
-  as an umbrella logo. Use an OMA-owned neutral label/card until a dedicated
-  owner-approved group mark exists.
-- De Agostini is a publisher/manufacturer-level identity, while individual
-  journal lines are series identities. Store and display them at the correct
-  level instead of using one logo as a substitute for the other.
-- A competitor site's navigation can be used only as a discovery checklist.
-  Its asset copies, grouping, naming, and generated badges are not authoritative
-  OMA provenance or taxonomy.
+- The 52-record Saratov lineage remains a persistent presentation group, not a
+  manufacturer. Tantal, Radon, Agat, Mossar, Argon and other historical
+  identities are preserved.
+- De Agostini is a publisher/manufacturer-level identity; its journal lines are
+  series identities. One logo cannot silently stand in for the other.
+- A discovered badge never creates a new Catalogue entity.
+- Logo rights analysis does not transfer to photographs, illustrations or
+  personal media.
 
-## Minimum owner provenance workflow
+## Smallest owner follow-up
 
-Before any logo is copied into the repository or enabled in Catalogue UI, add a
-review record containing at least:
-
-1. `entity_type` and stable `entity_id` (`manufacturer`, `publisher`, `series`,
-   or an explicitly modelled historical group).
-2. Exact RU/EN display names and the intended UI placement.
-3. Original rightsholder/source page URL and, when available, the direct
-   original-file URL. A reseller or competitor URL must be marked secondary.
-4. Creator/rightsholder name and contact or official permission channel.
-5. One supported `rights_basis`: `own_work`, `licensed`,
-   `rights_holder_permission`, or `public_domain`.
-6. For `licensed`: licence name, licence URL, attribution requirement, exact
-   attribution text, and whether modification is allowed. For permission:
-   durable `permission_reference` and the granted scope. For public domain:
-   source URL and a concise evidence note.
-7. Acquisition/retrieval timestamp, original filename, MIME type, pixel
-   dimensions, byte length, and full SHA-256.
-8. Any transformations (crop, transparency, colour conversion, derivative
-   sizes) with checksums for the output bytes.
-9. Reviewer, decision (`SAFE`, `REFERENCE-ONLY`, or `PERMISSION-NEEDED`), reason,
-   and decision timestamp.
-10. Trademark presentation constraints, expiry/revocation terms, and a fallback
-    to localized text if the grant is later withdrawn.
-
-The reviewer must fail closed when any required source or rights field is
-missing. `SAFE` should be assigned to the exact checksum, not merely to a
-filename or visual identity.
-
-## Minimal owner follow-up list
-
-The smallest useful next input is rights evidence or an official brand kit for:
-
-1. De Agostini publisher wordmark.
-2. «Автолегенды СССР».
-3. «Автомобиль на службе».
-4. «Автолегенды. Новая эпоха».
-5. «Автолегенды СССР. Грузовики».
-6. «Наш Автопром».
-7. DiP Models, IST Models, and SSM only if those manufacturer pages are in the
-   approved Catalogue-navigation scope.
-
-Special-edition marks (`УАЗ на службе`, `Милиция`, `Спорт`, and generic
-`Спецвыпуски`) can wait until their stable Catalogue entities and navigation
-need are confirmed. External vehicle photos and any new image-generation work
-remain explicitly deferred.
+For any desired fallback, provide one exact official/authoritative binary plus
+either (a) licence or permission naming its display scope, (b) public-domain
+evidence, or (c) for a proposed statutory exception, the identified graphic
+author, original source and a file-specific explanation of why the small
+informational display and attribution meet the exception. The owner can then
+activate that exact checksum without a code release.

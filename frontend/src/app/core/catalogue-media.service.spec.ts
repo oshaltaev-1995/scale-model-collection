@@ -49,6 +49,12 @@ describe('CatalogueMediaService', () => {
     });
     approval.flush({});
 
+    service.selectCandidate('media-a').subscribe();
+    const selection = http.expectOne('/api/v1/catalogue/review/media/media-a/select');
+    expect(selection.request.method).toBe('POST');
+    expect(selection.request.body).toEqual({});
+    selection.flush({});
+
     service
       .listReviewQueue('review', 2, 50, {
         granularity: 'base_vehicle',
@@ -153,6 +159,7 @@ describe('CatalogueMediaService', () => {
     expect(decision.request.method).toBe('PUT');
     expect(decision.request.body).toEqual({
       expected_selection_fingerprint: 'a'.repeat(64),
+      expected_item_lock_version: 7,
       decision: 'suitable',
       comment: 'Matches source',
     });
@@ -182,6 +189,7 @@ describe('CatalogueMediaService', () => {
 function reviewItem(): CatalogueIllustrationReviewItem {
   return {
     id: 'item-a',
+    item_lock_version: 7,
     name: 'Model',
     display_name_ru: null,
     manufacturer_id: 'maker-a',

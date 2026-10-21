@@ -48,6 +48,10 @@
   color: var(--smc-muted);
 }
 
+.catalogue-all-link {
+  justify-self: start;
+}
+
 .catalogue-group-links {
   display: flex;
   flex-wrap: wrap;
@@ -164,10 +168,16 @@ button:disabled {
 .catalogue-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+@media (max-width: 64rem) {
+  .catalogue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .catalogue-grid li {

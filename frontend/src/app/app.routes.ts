@@ -302,6 +302,12 @@ export const routes: Routes = [
       import('./catalogue/catalogue-manage-page').then((module) => module.CatalogueManagePage),
   },
   {
+    path: 'catalogue/logos',
+    canActivate: [ownerAdminGuard],
+    loadComponent: () =>
+      import('./catalogue/catalogue-logo-page').then((module) => module.CatalogueLogoPage),
+  },
+  {
     path: 'catalogue/contributions',
     loadComponent: () =>
       import('./catalogue/contributions-page').then((module) => module.ContributionsPage),

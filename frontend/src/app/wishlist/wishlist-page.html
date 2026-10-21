@@ -401,6 +401,17 @@
                   </li>
                 }
               </ul>
+              @if (catalogueResults().length < catalogueResultTotal()) {
+                <button
+                  type="button"
+                  class="secondary"
+                  (click)="loadMoreCatalogue()"
+                  [disabled]="catalogueSearching()"
+                  i18n="@@loadMoreCatalogueResults"
+                >
+                  Load more Catalogue results
+                </button>
+              }
               @if (selectedCatalogueItem(); as selected) {
                 <p class="selected-catalogue" role="status" i18n="@@wishlistCatalogueSelected">
                   Selected: {{ selected.name }}
@@ -573,6 +584,20 @@
         @if (conversionMode() === 'existing') {
           <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
             <legend class="sr-only" i18n="@@wishlistLinkExistingItem">Link existing item</legend>
+            <label class="wide">
+              <span i18n="@@wishlistSearchExistingItem">Search my collection</span>
+              <span class="inline-search">
+                <input
+                  type="search"
+                  name="existingItemQuery"
+                  [(ngModel)]="existingItemQuery"
+                  autocomplete="off"
+                />
+                <button type="button" (click)="searchExistingItems()" i18n="@@searchAction">
+                  Search
+                </button>
+              </span>
+            </label>
             <label class="wide">
               <span i18n="@@wishlistExistingItem">Existing collection item</span>
               <select name="existingCollectionItem" [(ngModel)]="existingCollectionItemId" required>

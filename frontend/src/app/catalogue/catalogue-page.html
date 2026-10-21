@@ -21,46 +21,49 @@
     </div>
   </header>
 
-  @if (navigationManufacturers().length || overviewGroups().length) {
+  @if (catalogueSections().length) {
     <section class="catalogue-overview" aria-labelledby="catalogue-makers-title">
       <div class="catalogue-results-heading">
         <div>
           <p class="ui-eyebrow" i18n="@@catalogueBrowseByMakerEyebrow">Browse the library</p>
-          <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByMaker">
-            Manufacturers and publishers
-          </h2>
+          <h2 id="catalogue-makers-title" i18n="@@catalogueBrowseByCatalogues">Catalogues</h2>
         </div>
       </div>
       <ul class="catalogue-overview-grid">
-        @for (maker of navigationManufacturers(); track maker.id) {
+        @for (catalogue of catalogueSections(); track catalogue.key) {
           <li>
-            <a [routerLink]="['/catalogue/manufacturers', maker.id]">
-              @if (maker.logo_url) {
-                <img [src]="maker.logo_url" [alt]="maker.name" loading="lazy" decoding="async" />
+            <a
+              [routerLink]="catalogueSectionLink(catalogue)"
+              [queryParams]="catalogueSectionQuery(catalogue)"
+            >
+              @if (catalogue.logo_url) {
+                <img
+                  [src]="catalogue.logo_url"
+                  [alt]="groupLabel(catalogue)"
+                  loading="lazy"
+                  decoding="async"
+                />
               }
               <span>
-                <strong>{{ maker.display_name || maker.name }}</strong>
-                @if (maker.description) {
-                  <small>{{ maker.description }}</small>
+                <strong>{{ groupLabel(catalogue) }}</strong>
+                @if (catalogue.description) {
+                  <small>{{ catalogue.description }}</small>
                 }
+                @if (catalogue.logo_attribution) {
+                  <small class="logo-credit">{{ catalogue.logo_attribution }}</small>
+                }
+                <small
+                  >{{ catalogue.item_count }}
+                  <span i18n="@@catalogueRecordsShort">records</span></small
+                >
               </span>
             </a>
           </li>
         }
       </ul>
-      @if (overviewGroups().length) {
-        <nav
-          class="catalogue-group-links"
-          aria-label="Curated Catalogue groups"
-          i18n-aria-label="@@catalogueCuratedGroups"
-        >
-          @for (group of overviewGroups(); track group.key) {
-            <a routerLink="/catalogue" [queryParams]="{ maker: group.key }"
-              >{{ groupLabel(group) }} · {{ group.item_count }}</a
-            >
-          }
-        </nav>
-      }
+      <a class="catalogue-all-link" routerLink="/catalogue" i18n="@@catalogueAllModelsLink"
+        >All models and search</a
+      >
     </section>
   }
 

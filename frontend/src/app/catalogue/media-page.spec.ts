@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueMediaPage } from './media-page';
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { CatalogueMediaService } from '../core/catalogue-media.service';
 import { CatalogueService } from '../core/catalogue.service';
 
@@ -29,6 +30,12 @@ describe('CatalogueMediaPage', () => {
       imports: [CatalogueMediaPage],
       providers: [
         { provide: CatalogueMediaService, useValue: api },
+        {
+          provide: CatalogueAuthoringService,
+          useValue: {
+            listItems: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+          },
+        },
         {
           provide: CatalogueService,
           useValue: {

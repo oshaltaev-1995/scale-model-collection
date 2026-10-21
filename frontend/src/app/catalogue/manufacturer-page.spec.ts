@@ -4,6 +4,7 @@ import { BehaviorSubject, of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CatalogueService } from '../core/catalogue.service';
+import { CollectionService } from '../core/collection.service';
 import { CatalogueManufacturerPage } from './manufacturer-page';
 
 const manufacturer = { id: 'maker-a', name: 'DeAgostini', created_at: '', updated_at: '' };
@@ -26,6 +27,10 @@ describe('CatalogueManufacturerPage', () => {
       imports: [CatalogueManufacturerPage],
       providers: [
         provideRouter([]),
+        {
+          provide: CollectionService,
+          useValue: { addWishlistCatalogueItem: vi.fn(), removeWishlistCatalogueItem: vi.fn() },
+        },
         {
           provide: ActivatedRoute,
           useValue: {

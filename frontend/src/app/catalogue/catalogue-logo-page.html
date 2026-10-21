@@ -1,0 +1,128 @@
+<section class="logo-page">
+  <nav>
+    <a routerLink="/catalogue/manage" i18n="@@catalogueBackToWorkspace"
+      >Back to Catalogue workspace</a
+    >
+  </nav>
+  <header class="ui-page-header">
+    <p class="ui-eyebrow" i18n="@@catalogueLogoEyebrow">Catalogue identity assets</p>
+    <h1 i18n="@@catalogueLogoTitle">Series and manufacturer logos</h1>
+    <p i18n="@@catalogueLogoIntro">
+      Logos are separate from vehicle media. Each active file keeps its source, checksum, usage
+      context and legal basis.
+    </p>
+  </header>
+  @if (error()) {
+    <p class="inline-error" role="alert">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="success" role="status">{{ notice() }}</p>
+  }
+  <form class="ui-surface logo-form" (ngSubmit)="upload()">
+    <label
+      ><span i18n="@@catalogueLogoTargetType">Target type</span
+      ><select name="logoTargetKind" [(ngModel)]="targetKind" (ngModelChange)="targetKey = ''">
+        <option value="manufacturer_group" i18n="@@catalogueLogoCatalogueSection">
+          Catalogue section
+        </option>
+        <option value="manufacturer" i18n="@@manufacturerLabel">Manufacturer</option>
+        <option value="series" i18n="@@series">Series</option>
+      </select></label
+    >
+    <label
+      ><span i18n="@@catalogueLogoTarget">Exact target</span
+      ><select name="logoTarget" [(ngModel)]="targetKey" required>
+        <option value="" i18n="@@chooseAction">Choose</option>
+        @for (target of availableTargets(); track target.kind + target.key) {
+          <option [value]="target.key">{{ target.label }}</option>
+        }
+      </select></label
+    >
+    <label
+      ><span i18n="@@catalogueLogoFile">Logo file</span
+      ><input
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        (change)="chooseFile($event)"
+        required
+    /></label>
+    <label
+      ><span i18n="@@catalogueMediaRightsBasis">Rights basis</span
+      ><select name="logoRights" [(ngModel)]="rightsBasis">
+        <option value="" i18n="@@catalogueLogoChooseRights">Choose a documented basis</option>
+        <option value="statutory_exception" i18n="@@catalogueLogoStatutoryException">
+          Information use under a documented statutory exception
+        </option>
+        <option value="licensed" i18n="@@catalogueMediaRightsLicensed">Licensed</option>
+        <option value="rights_holder_permission" i18n="@@catalogueMediaRightsPermission">
+          Rights-holder permission
+        </option>
+        <option value="public_domain" i18n="@@catalogueMediaRightsPublicDomain">
+          Public domain
+        </option>
+        <option value="own_work" i18n="@@catalogueMediaRightsOwnWork">Own work</option>
+      </select></label
+    >
+    <label class="wide"
+      ><span i18n="@@catalogueMediaSourceUrl">Original source URL</span
+      ><input type="url" name="logoSource" [(ngModel)]="sourceUrl" required
+    /></label>
+    <label
+      ><span i18n="@@catalogueLogoRightsHolder">Rights holder (if established)</span
+      ><input name="logoRightsHolder" [(ngModel)]="rightsHolder"
+    /></label>
+    <label
+      ><span i18n="@@catalogueLogoAuthor">Author (if established)</span
+      ><input name="logoAuthor" [(ngModel)]="author"
+    /></label>
+    <label class="wide"
+      ><span i18n="@@catalogueLogoUsageContext">Allowed display context</span
+      ><textarea name="logoUsage" [(ngModel)]="usageContext" required></textarea>
+    </label>
+    <label class="wide"
+      ><span i18n="@@catalogueLogoLegalNote">File-specific legal note</span
+      ><textarea name="logoLegal" [(ngModel)]="legalNote" required></textarea>
+    </label>
+    <label class="wide"
+      ><span i18n="@@catalogueMediaPublicAttribution">Public attribution text</span
+      ><textarea name="logoAttribution" [(ngModel)]="publicAttribution"></textarea>
+    </label>
+    <button
+      class="primary"
+      type="submit"
+      [disabled]="
+        busy() || !selectedFile || !targetKey || !sourceUrl || !legalNote || !hasRightsEvidence()
+      "
+      i18n="@@catalogueLogoActivate"
+    >
+      Validate and activate logo
+    </button>
+  </form>
+  <ul class="logo-list">
+    @for (row of logos(); track row.id) {
+      <li class="ui-surface">
+        @if (row.url) {
+          <img [src]="row.url" [alt]="row.target_key" />
+        }
+        <div>
+          <strong>{{ row.target_kind }} · {{ row.target_key }}</strong
+          ><span>{{ row.status }} · {{ row.rights_basis }}</span
+          ><code>{{ row.content_sha256 || 'pending' }}</code
+          ><a [href]="row.source_url" target="_blank" rel="noopener noreferrer">{{
+            row.source_url
+          }}</a>
+        </div>
+        @if (row.status === 'active') {
+          <button
+            type="button"
+            (click)="disable(row)"
+            [disabled]="busy()"
+            i18n="@@catalogueLogoDisable"
+          >
+            Disable
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</section>

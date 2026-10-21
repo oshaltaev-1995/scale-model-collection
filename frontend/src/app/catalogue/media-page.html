@@ -211,11 +211,11 @@
     </h2>
     @if (loading()) {
       <p role="status" i18n="@@catalogueMediaLoading">Loading Catalogue image submissions…</p>
-    } @else if (!submissions().length) {
+    } @else if (!targetSubmissions().length) {
       <p i18n="@@catalogueMediaEmpty">You have not submitted any Catalogue images.</p>
     } @else {
       <ul class="submission-list">
-        @for (row of submissions(); track row.id) {
+        @for (row of targetSubmissions(); track row.id) {
           <li>
             @if (derivative(row)) {
               <img
@@ -243,6 +243,35 @@
                 <button type="button" (click)="withdraw(row)" i18n="@@catalogueMediaWithdraw">
                   Withdraw submission
                 </button>
+              }
+              @if (row.status === 'pending_review') {
+                <button
+                  type="button"
+                  (click)="approve(row)"
+                  [disabled]="submitting()"
+                  i18n="@@catalogueMediaApproveTechnical"
+                >
+                  Approve technical media checks
+                </button>
+              }
+              @if (row.status === 'approved' && !row.is_primary) {
+                <button
+                  type="button"
+                  (click)="selectCandidate(row)"
+                  [disabled]="submitting()"
+                  i18n="@@catalogueMediaSelectCandidate"
+                >
+                  Select this candidate
+                </button>
+              }
+              @if (row.status === 'approved' && row.is_primary) {
+                <a
+                  [routerLink]="['/catalogue/media-review']"
+                  [queryParams]="{ item: row.target.id }"
+                  i18n="@@catalogueMediaOpenSuitabilityReview"
+                >
+                  Open suitability review
+                </a>
               }
             </div>
           </li>

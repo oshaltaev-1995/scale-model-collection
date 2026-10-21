@@ -44,6 +44,7 @@ export interface CatalogueIllustrationReviewItem {
   decision: CatalogueIllustrationDecision | null;
   public_state: CatalogueIllustrationPublicState;
   public_reason: string;
+  item_lock_version: number;
 }
 
 export interface CatalogueIllustrationReviewPage {
@@ -88,7 +89,7 @@ export interface CatalogueIllustrationReviewQuery {
 }
 
 export interface CatalogueIllustrationCohort {
-  scope_kind: 'series' | 'presentation_group';
+  scope_kind: 'manufacturer' | 'series' | 'presentation_group';
   scope_key: string;
   item_count: number;
   ready_count: number;
@@ -286,6 +287,7 @@ export class CatalogueMediaService {
       `${this.apiBase}/catalogue/review/illustrations/items/${encodeURIComponent(item.id)}/decision`,
       {
         expected_selection_fingerprint: item.selection.selection_fingerprint,
+        expected_item_lock_version: item.item_lock_version,
         decision,
         comment,
       },
@@ -420,6 +422,13 @@ export class CatalogueMediaService {
     );
   }
 
+  selectCandidate(id: string): Observable<CatalogueMediaSubmission> {
+    return this.http.post<CatalogueMediaSubmission>(
+      `${this.apiBase}/catalogue/review/media/${id}/select`,
+      {},
+    );
+  }
+
   illustrationAction(
     row: CatalogueMediaSubmission,
     action: 'regenerate' | 'identity_review' | 'reference_review' | 'leave_missing',
@@ -445,6 +454,7 @@ export class CatalogueMediaService {
       CATALOGUE_MEDIA_EXACT_DUPLICATE: $localize`:@@catalogueMediaErrorDuplicate:These exact image bytes are already associated with this Catalogue entry.`,
       CATALOGUE_MEDIA_REVIEW_STALE: $localize`:@@catalogueMediaErrorStale:The image or evidence changed. Reload before reviewing.`,
       CATALOGUE_ILLUSTRATION_REVIEW_STALE: $localize`:@@catalogueIllustrationDecisionStale:The selected illustration changed. Reload this item before deciding.`,
+      CATALOGUE_ILLUSTRATION_ITEM_CHANGED: $localize`:@@catalogueIllustrationDecisionFactsStale:The Catalogue facts changed. Reload and inspect the item again before deciding.`,
       CATALOGUE_ILLUSTRATION_COHORT_INCOMPLETE: $localize`:@@catalogueIllustrationCohortIncomplete:The complete series is not ready for publication yet.`,
       CATALOGUE_ILLUSTRATION_PUBLISH_FORBIDDEN: $localize`:@@catalogueIllustrationPublishForbidden:Only an Owner/Admin can change public Catalogue availability.`,
       CATALOGUE_ILLUSTRATION_CANDIDATE_INACTIVE: $localize`:@@catalogueIllustrationErrorInactive:This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.`,

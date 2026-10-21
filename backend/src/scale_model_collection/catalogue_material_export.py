@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scale_model_collection.catalogue_media_review import active_decisions, current_selections
@@ -61,6 +61,16 @@ class CatalogueMaterialExportArtifact:
     download_filename: str
     item_count: int
     selected_item_count: int
+    scope_item_count: int
+    part: int
+    part_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogueMaterialExportPlan:
+    scope_item_count: int
+    part_count: int
+    part_size: int
 
 
 def _uuid_scope_key(scope_key: str) -> UUID:
@@ -75,7 +85,10 @@ async def _scope_items(
     *,
     scope_kind: ScopeKind,
     scope_key: str,
-) -> list[ScopeItem]:
+    part: int = 1,
+) -> tuple[list[ScopeItem], CatalogueMaterialExportPlan]:
+    if part < 1:
+        raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_PART_INVALID")
     base = (
         select(CatalogueItem, CatalogueManufacturer, CatalogueSeries)
         .join(CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id)
@@ -91,18 +104,25 @@ async def _scope_items(
         )
         if group is None:
             raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_UNKNOWN")
-        ordered_item_ids = list(
+        all_item_ids = list(
             await session.scalars(
                 select(CataloguePresentationGroupItem.catalogue_item_id)
                 .where(CataloguePresentationGroupItem.presentation_group_id == group.id)
                 .order_by(CataloguePresentationGroupItem.ordinal)
-                .limit(CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS + 1)
             )
         )
-        if len(ordered_item_ids) > CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS:
-            raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_ITEM_LIMIT")
-        if not ordered_item_ids:
+        if not all_item_ids:
             raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_EMPTY")
+        plan = CatalogueMaterialExportPlan(
+            scope_item_count=len(all_item_ids),
+            part_count=(len(all_item_ids) + CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS - 1)
+            // CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS,
+            part_size=CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS,
+        )
+        if part > plan.part_count:
+            raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_PART_INVALID")
+        start = (part - 1) * CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS
+        ordered_item_ids = all_item_ids[start : start + CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS]
         rows = (await session.execute(base.where(CatalogueItem.id.in_(ordered_item_ids)))).all()
         by_id = {
             item.id: ScopeItem(item=item, manufacturer=manufacturer, series=series)
@@ -110,7 +130,7 @@ async def _scope_items(
         }
         if set(by_id) != set(ordered_item_ids):
             raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_INCOMPLETE")
-        return [by_id[item_id] for item_id in ordered_item_ids]
+        return [by_id[item_id] for item_id in ordered_item_ids], plan
 
     entity_id = _uuid_scope_key(scope_key)
     if scope_kind == "series":
@@ -121,21 +141,45 @@ async def _scope_items(
         if await session.get(CatalogueManufacturer, entity_id) is None:
             raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_UNKNOWN")
         predicate = CatalogueItem.manufacturer_id == entity_id
+    total = int(
+        (
+            await session.scalar(
+                select(func.count())
+                .select_from(CatalogueItem)
+                .where(predicate, CatalogueItem.merged_into_id.is_(None))
+            )
+        )
+        or 0
+    )
+    if total == 0:
+        raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_EMPTY")
+    plan = CatalogueMaterialExportPlan(
+        scope_item_count=total,
+        part_count=(total + CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS - 1)
+        // CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS,
+        part_size=CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS,
+    )
+    if part > plan.part_count:
+        raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_PART_INVALID")
     rows = (
         await session.execute(
             base.where(predicate)
             .order_by(CatalogueItem.display_order, CatalogueItem.id)
-            .limit(CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS + 1)
+            .offset((part - 1) * CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS)
+            .limit(CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS)
         )
     ).all()
-    if len(rows) > CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS:
-        raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_ITEM_LIMIT")
-    if not rows:
-        raise CatalogueMaterialExportError("CATALOGUE_MATERIAL_EXPORT_SCOPE_EMPTY")
     return [
         ScopeItem(item=item, manufacturer=manufacturer, series=series)
         for item, manufacturer, series in rows
-    ]
+    ], plan
+
+
+async def catalogue_material_export_plan(
+    session: AsyncSession, *, scope_kind: ScopeKind, scope_key: str
+) -> CatalogueMaterialExportPlan:
+    _rows, plan = await _scope_items(session, scope_kind=scope_kind, scope_key=scope_key, part=1)
+    return plan
 
 
 def _hex(value: bytes | None) -> str | None:
@@ -164,9 +208,10 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _safe_filename(scope_kind: ScopeKind, scope_key: str) -> str:
+def _safe_filename(scope_kind: ScopeKind, scope_key: str, *, part: int, part_count: int) -> str:
     suffix = re.sub(r"[^a-zA-Z0-9._-]+", "-", scope_key).strip("-._") or "scope"
-    return f"catalogue-materials-{scope_kind}-{suffix[:100]}.zip"
+    part_suffix = f"-part-{part}-of-{part_count}" if part_count > 1 else ""
+    return f"catalogue-materials-{scope_kind}-{suffix[:100]}{part_suffix}.zip"
 
 
 def _media_metadata(media: CatalogueMedia) -> dict[str, object]:
@@ -281,10 +326,13 @@ async def build_catalogue_material_export(
     scope_kind: ScopeKind,
     scope_key: str,
     derivative_kind: DerivativeKind = "detail",
+    part: int = 1,
 ) -> CatalogueMaterialExportArtifact:
     """Build one bounded archive on disk; callers own cleanup of the returned root."""
 
-    scope_items = await _scope_items(session, scope_kind=scope_kind, scope_key=scope_key)
+    scope_items, plan = await _scope_items(
+        session, scope_kind=scope_kind, scope_key=scope_key, part=part
+    )
     item_ids = [row.item.id for row in scope_items]
     selections = await current_selections(session, item_ids)
     decisions = await active_decisions(session, item_ids)
@@ -484,6 +532,11 @@ async def build_catalogue_material_export(
                 "version": CATALOGUE_MATERIAL_EXPORT_VERSION,
                 "generated_at": utcnow().isoformat(),
                 "scope": {"kind": scope_kind, "key": scope_key},
+                "scope_item_count": plan.scope_item_count,
+                "part": part,
+                "part_count": plan.part_count,
+                "part_item_start": (part - 1) * plan.part_size + 1,
+                "part_item_end": (part - 1) * plan.part_size + len(scope_items),
                 "item_limit": CATALOGUE_MATERIAL_EXPORT_MAX_ITEMS,
                 "item_count": len(scope_items),
                 "selected_item_count": len(selections),
@@ -499,9 +552,14 @@ async def build_catalogue_material_export(
         return CatalogueMaterialExportArtifact(
             archive_path=archive_path,
             temporary_root=temporary_root,
-            download_filename=_safe_filename(scope_kind, scope_key),
+            download_filename=_safe_filename(
+                scope_kind, scope_key, part=part, part_count=plan.part_count
+            ),
             item_count=len(scope_items),
             selected_item_count=len(selections),
+            scope_item_count=plan.scope_item_count,
+            part=part,
+            part_count=plan.part_count,
         )
     except BaseException:
         await asyncio.to_thread(shutil.rmtree, temporary_root, True)

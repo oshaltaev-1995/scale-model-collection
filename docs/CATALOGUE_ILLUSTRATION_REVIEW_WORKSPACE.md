@@ -21,14 +21,18 @@ Owner/Admin and Catalogue Reviewer accounts; Community Moderator alone does not 
 1. Select a manufacturer/publisher and Series. For the historical Saratov lineage, select the
    exact 52-record presentation group rather than inventing a Series.
 2. Filter by review state or search by visible title, issue number, or article.
-3. Review the 24-item server-paginated grid. Every release appears once, including releases with no
-   selected image.
+3. Review the 24-item server-paginated grid. Numeric issue ordering is applied to the complete
+   filtered set before pagination (`1`, `2`, `10`, then deterministic special/unknown values).
+   Every release appears once, including releases with no selected image.
 4. Open a release for the large selected image, archived alternatives, related releases, evidence,
    QA and decision history.
-5. Choose **Suitable for this release** or **Replacement required**. A replacement decision needs a
-   comment. The request includes the exact selection fingerprint; a stale browser card receives a
-   conflict and cannot approve a replacement file accidentally.
-6. Return to the grid. Filters, page and focused release remain in the URL.
+5. A technically approved alternative can be selected only by Owner/Admin. The prior selection and
+   its suitability decision remain in history; technical primary status is not silently reused as
+   owner selection.
+6. Choose **Suitable for this release** or **Replacement required**. A replacement decision needs a
+   comment. The request includes the exact selection fingerprint and Catalogue item lock version;
+   a stale browser card receives a conflict after either bytes or image-significant facts change.
+7. Return to the grid. Filters, page and focused release remain in the URL.
 
 The readiness strip is a server-computed summary for the selected Catalogue, manufacturer,
 series, or Saratov historical group. It includes the search query but deliberately precedes the
@@ -51,7 +55,9 @@ Readiness is computed over the full cohort, not the visible page. It reports tot
 requires review, replacement required and missing image counts. A Catalogue Reviewer may complete
 decisions; only Owner/Admin may explicitly publish or unpublish a cohort.
 
-Publication uses `complete-reviewed-series-v1` and is fail-closed. At read time the server verifies
+Publication uses `complete-reviewed-series-v1` and is fail-closed. Real manufacturer scope supports
+catalogues such as «Наш автопром» whose records do not have `series_id`; no fictitious journal
+series is introduced. At read time the server verifies
 the immutable published cohort membership, exact selected media/version, active matching
 suitability decision, approved media state and required derivative. Adding unrelated drafts does
 not rewrite an already published cohort. A later replacement decision, changed selected version,
@@ -62,10 +68,12 @@ Schema `20261021_0055` persists both Catalogue content revisions and exact media
 memberships. It also lets Owner download a bounded ZIP containing verified original/derivative
 bytes and a provenance/checksum manifest. See `CATALOGUE_OWNER_WORKSPACE.md`.
 
-The migration/reconciliation package imports the 52 exact Saratov decisions and its existing
-publication, plus the 12 documented cross-series suitability decisions. The 12 cross-series
-decisions do not publish their destination series. No other production cohort is activated by this
-package.
+The migration/reconciliation package imported the 52 exact Saratov decisions and its existing
+publication, plus the 12 documented cross-series suitability decisions. Its current implementation
+is safe to re-run only as a conflict-preserving repair: any already active decision, especially a
+later owner/reviewer rejection, is retained and reported; only truly missing historical decisions
+are created. Reconciliation has no publication side effect. The 12 cross-series decisions do not
+publish their destination series. No other production cohort is activated by this package.
 
 ## Russian display titles
 

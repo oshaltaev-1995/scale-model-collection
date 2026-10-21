@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom, finalize } from 'rxjs';
 
 import {
@@ -13,10 +14,11 @@ import {
   CatalogueMediaSubmission,
 } from '../core/catalogue-media.service';
 import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueAuthoringService } from '../core/catalogue-authoring.service';
 import { InfoDisclosure } from '../ui/info-disclosure';
 
 @Component({
-  imports: [CommonModule, FormsModule, InfoDisclosure],
+  imports: [CommonModule, FormsModule, InfoDisclosure, RouterLink],
   selector: 'app-catalogue-media-page',
   styleUrl: './media-page.scss',
   templateUrl: './media-page.html',
@@ -24,6 +26,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 export class CatalogueMediaPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueMediaService);
   private readonly catalogue = inject(CatalogueService);
+  private readonly authoring = inject(CatalogueAuthoringService);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly submissions = signal<CatalogueMediaSubmission[]>([]);
@@ -56,9 +59,20 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       this.catalogue.getItem(this.catalogueItemId).subscribe({
         next: (item) => this.targetLabel.set(`${item.manufacturer.name} · ${item.name}`),
         error: () =>
-          this.error.set(
-            $localize`:@@catalogueMediaTargetError:The Catalogue target is unavailable.`,
-          ),
+          this.authoring.list('items').subscribe({
+            next: (items) => {
+              const item = items.find((candidate) => candidate.id === this.catalogueItemId);
+              if (item) this.targetLabel.set(item.name);
+              else
+                this.error.set(
+                  $localize`:@@catalogueMediaTargetError:The Catalogue target is unavailable.`,
+                );
+            },
+            error: () =>
+              this.error.set(
+                $localize`:@@catalogueMediaTargetError:The Catalogue target is unavailable.`,
+              ),
+          }),
       });
     }
     this.loadSubmissions();
@@ -165,6 +179,46 @@ export class CatalogueMediaPage implements OnInit, OnDestroy {
       },
       error: (reason) => this.error.set(this.api.errorMessage(reason)),
     });
+  }
+
+  protected approve(row: CatalogueMediaSubmission): void {
+    if (!row.review_fingerprint || this.submitting()) return;
+    this.submitting.set(true);
+    this.api
+      .approve(row, $localize`:@@catalogueMediaOwnerApproval:Owner approved the manual candidate.`)
+      .pipe(finalize(() => this.submitting.set(false)))
+      .subscribe({
+        next: () => {
+          this.message.set(
+            $localize`:@@catalogueMediaApprovedNotice:Candidate approved. Select it explicitly before suitability review.`,
+          );
+          this.loadSubmissions();
+        },
+        error: (reason) => this.error.set(this.api.errorMessage(reason)),
+      });
+  }
+
+  protected selectCandidate(row: CatalogueMediaSubmission): void {
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    this.api
+      .selectCandidate(row.id)
+      .pipe(finalize(() => this.submitting.set(false)))
+      .subscribe({
+        next: () => {
+          this.message.set(
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+          );
+          this.loadSubmissions();
+        },
+        error: (reason) => this.error.set(this.api.errorMessage(reason)),
+      });
+  }
+
+  protected targetSubmissions(): CatalogueMediaSubmission[] {
+    return this.catalogueItemId
+      ? this.submissions().filter((row) => row.target.id === this.catalogueItemId)
+      : this.submissions();
   }
 
   protected canWithdraw(row: CatalogueMediaSubmission): boolean {

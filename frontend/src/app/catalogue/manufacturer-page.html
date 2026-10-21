@@ -21,6 +21,17 @@
         @if (detail.manufacturer.description) {
           <p>{{ detail.manufacturer.description }}</p>
         }
+        @if (detail.manufacturer.logo_source_url) {
+          <p class="logo-credit">
+            <a
+              [href]="detail.manufacturer.logo_source_url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ detail.manufacturer.logo_attribution || logoSourceLabel }}
+            </a>
+          </p>
+        }
       </div>
     </header>
     @if (detail.series.length) {
@@ -29,8 +40,13 @@
         <ul class="taxonomy-cards">
           @for (series of detail.series; track series.id) {
             <li>
-              <a [routerLink]="['/catalogue/series', series.public_slug || series.id]"
-                ><strong>{{ series.name }}</strong
+              <a [routerLink]="['/catalogue/series', series.public_slug || series.id]">
+                @if (series.logo_url) {
+                  <span class="series-logo"
+                    ><img [src]="series.logo_url" [alt]="series.name"
+                  /></span>
+                }
+                <strong>{{ series.display_name || series.name }}</strong
                 ><small i18n="@@catalogueSeriesRecordCount"
                   >{{ series.item_count || 0 }} records</small
                 ></a
@@ -74,11 +90,23 @@
               ><strong>{{ item.name }}</strong
               ><small>{{ item.series?.name || item.manufacturer.name }}</small></a
             >
+            <button
+              type="button"
+              class="wishlist-action"
+              [class.active]="item.wishlist_state === 'active'"
+              [disabled]="wishlistBusy().has(item.id)"
+              (click)="toggleWishlist(item)"
+            >
+              {{ wishlistLabel(item) }}
+            </button>
           </li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
         }
       </ul>
+      @if (wishlistError()) {
+        <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+      }
       @if (pageCount() > 1) {
         <nav
           class="taxonomy-pagination"

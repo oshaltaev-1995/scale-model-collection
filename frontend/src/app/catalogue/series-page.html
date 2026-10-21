@@ -26,6 +26,13 @@
         @if (row.series.description) {
           <p>{{ row.series.description }}</p>
         }
+        @if (row.series.logo_source_url) {
+          <p class="logo-credit">
+            <a [href]="row.series.logo_source_url" target="_blank" rel="noopener noreferrer">
+              {{ row.series.logo_attribution || logoSourceLabel }}
+            </a>
+          </p>
+        }
         <ul class="taxonomy-facts">
           <li>{{ releaseStateLabel(row.series.release_state) }}</li>
           <li>{{ completenessLabel(row.series.catalogue_completeness) }}</li>
@@ -121,11 +128,23 @@
                 item.issue_number ? '#' + item.issue_number : item.article_number
               }}</small></a
             >
+            <button
+              type="button"
+              class="wishlist-action"
+              [class.active]="item.wishlist_state === 'active'"
+              [disabled]="wishlistBusy().has(item.id)"
+              (click)="toggleWishlist(item)"
+            >
+              {{ wishlistLabel(item) }}
+            </button>
           </li>
         } @empty {
           <li class="empty" i18n="@@catalogueNoPublishedRecords">No published records yet.</li>
         }
       </ul>
+      @if (wishlistError()) {
+        <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+      }
       @if (pageCount() > 1) {
         <nav
           class="taxonomy-pagination"

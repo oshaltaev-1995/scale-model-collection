@@ -9,6 +9,7 @@ import {
   CatalogueService,
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { CollectionService } from '../core/collection.service';
 
 @Component({
   imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
@@ -18,6 +19,7 @@ import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 })
 export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private request?: Subscription;
@@ -27,9 +29,12 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly page = signal(1);
   protected readonly total = signal(0);
+  protected readonly wishlistBusy = signal(new Set<string>());
+  protected readonly wishlistError = signal('');
   protected readonly pageSize = 24;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
+  protected readonly logoSourceLabel = $localize`:@@catalogueLogoPublicSource:Logo source`;
 
   ngOnInit(): void {
     this.request = combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -97,6 +102,43 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
       relativeTo: this.route,
       queryParams: { page: page === 1 ? null : page },
       queryParamsHandling: 'merge',
+    });
+  }
+
+  protected toggleWishlist(item: CatalogueItemReference): void {
+    if (this.wishlistBusy().has(item.id)) return;
+    this.wishlistBusy.update((value) => new Set(value).add(item.id));
+    const request =
+      item.wishlist_state === 'active' && item.wishlist_item_id
+        ? this.collectionsApi.dismissWishlist(item.wishlist_item_id)
+        : this.collectionsApi.addCatalogueWishlist(item.id);
+    request.pipe(finalize(() => this.finishWishlist(item.id))).subscribe({
+      next: (wishlist) =>
+        this.items.update((rows) =>
+          rows.map((row) =>
+            row.id === item.id
+              ? { ...row, wishlist_state: wishlist.state, wishlist_item_id: wishlist.id }
+              : row,
+          ),
+        ),
+      error: () =>
+        this.wishlistError.set(
+          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
+        ),
+    });
+  }
+
+  protected wishlistLabel(item: CatalogueItemReference): string {
+    return item.wishlist_state === 'active'
+      ? $localize`:@@catalogueInWishlist:In Wishlist`
+      : $localize`:@@catalogueAddWishlist:Add to Wishlist`;
+  }
+
+  private finishWishlist(itemId: string): void {
+    this.wishlistBusy.update((value) => {
+      const next = new Set(value);
+      next.delete(itemId);
+      return next;
     });
   }
 

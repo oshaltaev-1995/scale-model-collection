@@ -10,6 +10,8 @@ export interface CatalogueManufacturer {
   display_name?: string | null;
   description?: string | null;
   logo_url?: string | null;
+  logo_source_url?: string | null;
+  logo_attribution?: string | null;
   item_count?: number;
   series_count?: number;
   public_slug?: string | null;
@@ -24,6 +26,8 @@ export interface CatalogueManufacturerGroup {
   display_name?: string | null;
   description?: string | null;
   logo_url?: string | null;
+  logo_source_url?: string | null;
+  logo_attribution?: string | null;
   public_slug?: string | null;
 }
 
@@ -39,6 +43,8 @@ export interface CatalogueSeries {
   display_name?: string | null;
   description?: string | null;
   logo_url?: string | null;
+  logo_source_url?: string | null;
+  logo_attribution?: string | null;
   item_count?: number;
   public_slug?: string | null;
   release_state?: 'ongoing' | 'completed' | 'unknown';

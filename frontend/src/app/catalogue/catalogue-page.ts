@@ -79,6 +79,9 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.search = params.get('q') ?? '';
       this.manufacturerId = params.get('manufacturer') ?? '';
       this.manufacturerGroup = params.get('maker') ?? '';
+      if (this.manufacturerGroup === SARATOV_HISTORICAL_LINEAGE_GROUP) {
+        this.manufacturerGroup = 'saratov-lineage';
+      }
       this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
@@ -152,17 +155,79 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected manufacturerOptions(): SearchablePickerOption[] {
-    const manufacturers = this.navigationManufacturers().map((manufacturer) => ({
-      value: `manufacturer:${manufacturer.id}`,
-      label: manufacturer.display_name || manufacturer.name,
-      description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
-    }));
+    const groupedNames = new Set(['deagostini', 'наш автопром']);
+    const manufacturers = this.navigationManufacturers()
+      .filter((manufacturer) => !groupedNames.has(manufacturer.name.trim().toLocaleLowerCase()))
+      .map((manufacturer) => ({
+        value: `manufacturer:${manufacturer.id}`,
+        label: manufacturer.display_name || manufacturer.name,
+        description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
+      }));
     const groups = this.manufacturerGroups().map((group) => ({
       value: `group:${group.key}`,
       label: this.groupLabel(group),
       description: $localize`:@@cataloguePickerItemCount:${group.item_count}:ITEM_COUNT: records`,
     }));
     return [...manufacturers, ...groups];
+  }
+
+  protected catalogueSections(): CatalogueManufacturerGroup[] {
+    const editorial = new Map(
+      this.overviewGroups().map((group) => [
+        group.key === SARATOV_HISTORICAL_LINEAGE_GROUP ? 'saratov-lineage' : group.key,
+        group,
+      ]),
+    );
+    const groupedNames = new Set(['deagostini', 'наш автопром']);
+    const groups = this.manufacturerGroups()
+      .filter((group) => group.item_count > 0)
+      .map((group) => {
+        const presentation = editorial.get(group.key);
+        return {
+          ...presentation,
+          ...group,
+          key: group.key,
+          display_name: presentation?.display_name ?? group.display_name,
+          description: presentation?.description ?? group.description,
+        };
+      });
+    const ownerManagedManufacturers = this.navigationManufacturers()
+      .filter(
+        (manufacturer) =>
+          !groupedNames.has(manufacturer.name.trim().toLocaleLowerCase()) &&
+          (manufacturer.item_count ?? 0) > 0,
+      )
+      .map((manufacturer) => ({
+        key: `manufacturer:${manufacturer.id}`,
+        item_count: manufacturer.item_count ?? 0,
+        name: manufacturer.name,
+        display_name: manufacturer.display_name,
+        description: manufacturer.description,
+        logo_url: manufacturer.logo_url,
+        logo_source_url: manufacturer.logo_source_url,
+        logo_attribution: manufacturer.logo_attribution,
+        public_slug: manufacturer.public_slug || manufacturer.id,
+      }));
+    return [...groups, ...ownerManagedManufacturers];
+  }
+
+  protected catalogueSectionLink(group: CatalogueManufacturerGroup): string[] {
+    if (group.key.startsWith('manufacturer:')) {
+      return ['/catalogue/manufacturers', group.public_slug || group.key.slice(13)];
+    }
+    if (group.key === 'deagostini') {
+      const publisher = this.navigationManufacturers().find(
+        (row) => row.name.trim().toLocaleLowerCase() === 'deagostini',
+      );
+      if (publisher) return ['/catalogue/manufacturers', publisher.public_slug || publisher.id];
+    }
+    return ['/catalogue'];
+  }
+
+  protected catalogueSectionQuery(group: CatalogueManufacturerGroup): { maker: string } | null {
+    return group.key === 'deagostini' || group.key.startsWith('manufacturer:')
+      ? null
+      : { maker: group.key };
   }
 
   protected manufacturerFilterValue(): string {

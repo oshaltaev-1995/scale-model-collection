@@ -632,16 +632,16 @@ Ordinary Catalogue image upload is closed without affecting personal CollectionI
 text proposals. Russian presentation titles are a separate conservative projection over unchanged
 source identities and aliases. See `CATALOGUE_ILLUSTRATION_REVIEW_WORKSPACE.md`.
 
-The 2026-10-21 Catalogue owner-workspace Wave A candidate adds explicit
+The 2026-10-21 Catalogue owner-workspace Wave A release added explicit
 draft/published/archived authoring for manufacturers, optional series and Catalogue records,
 optimistic concurrency, audit, account-backed onboarding state, Owner-only shared-media upload and
 bounded source-material export. Published scope membership and media-publication membership are
 immutable snapshots, so adding future drafts does not alter an existing public cohort. The exact
 52-record Saratov lineage becomes a persisted presentation group without flattening its historical
 manufacturers. Image-significant factual edits fail closed for public media until a fresh exact
-review and Owner publication. Third-party logos remain text fallbacks until an exact binary has a
+review and Owner publication. Third-party logos remained text fallbacks until an exact binary had a
 recorded compatible reuse basis. Wave B Catalogue-linked Wishlist, progress and Home aggregates
-remain part of the same approved package and are not declared complete by Wave A. See
+were subsequently delivered under the same approved package. See
 `CATALOGUE_OWNER_WORKSPACE.md` and `CATALOGUE_LOGO_SOURCES.md`.
 
 The 2026-10-21 Wave B release extends the existing private Wishlist with an
@@ -665,6 +665,32 @@ on manufacturer pages without a migration or data mutation. The full protected
 Selectel gate and exact-image security scan passed, production browser smoke
 confirmed DeAgostini totals of 310, 56, 39 and 80, and the schema and bounded
 preservation counts remained unchanged.
+
+The bounded Catalogue completion candidate on 2026-10-21 closes the remaining
+navigation, owner-media, review-safety, Wishlist and logo-management tails. The
+public top level now contains the three populated catalogue sections rather
+than empty manufacturer cards; legacy Saratov links map to the persistent
+52-item group. Numeric issue ordering happens before 24-item pagination.
+Technical media approval, Owner selection, exact item suitability and cohort
+publication are separate append-only actions. Stale review cards bind to both
+selected bytes and image-significant item version; historical reconciliation
+preserves later human decisions and never publishes. Manufacturer-scoped
+cohorts support the 505-record «Наш автопром» catalogue without a fake series,
+and its full material export is split into bounded manifest-backed parts.
+Owner-managed logos use isolated validated storage and per-file rights/source
+metadata; the 13 current external candidates remain individual text fallbacks
+until their documented conditions are met. Migrations `20261021_0057` and
+`20261021_0058` are additive and do not rewrite media, review or publication
+history. Deployment evidence is recorded only after the protected release.
+
+The **only next agreed Catalogue package** is real-owner XLSX/CSV import and
+subsequent analytics verification: test genuine Excel files and varied bounded
+fixtures, column/model mapping, ambiguity, duplicates and failures first, then
+verify that analytics are correct for the accepted import result. Do not start
+that package automatically. Full collection archive/restore with photos,
+local/offline collection and cross-device synchronisation remain later,
+separate roadmap work; Word import and a new illustration factory are not part
+of this sequence.
 
 ## P3.7 — Catalogue provenance
 

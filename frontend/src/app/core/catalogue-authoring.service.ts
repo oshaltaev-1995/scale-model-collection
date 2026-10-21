@@ -43,6 +43,12 @@ export interface AuthoringOverview {
   items: Partial<Record<CatalogueRecordStatus, number>>;
 }
 
+export interface CatalogueMaterialExportPlan {
+  scope_item_count: number;
+  part_count: number;
+  part_size: number;
+}
+
 export interface AuthoringInput {
   name: string;
   display_name_en?: string | null;
@@ -135,11 +141,22 @@ export class CatalogueAuthoringService {
     return $localize`:@@catalogueAuthoringUnavailable:Could not save the Catalogue record. Try again.`;
   }
 
-  materialsExportUrl(kind: 'manufacturer' | 'series', key: string): string {
+  materialsExportPlan(
+    kind: 'manufacturer' | 'series',
+    key: string,
+  ): Observable<CatalogueMaterialExportPlan> {
+    const params = new URLSearchParams({ scope_kind: kind, scope_key: key });
+    return this.http.get<CatalogueMaterialExportPlan>(
+      `${this.apiBase}/catalogue/exports/materials/plan?${params.toString()}`,
+    );
+  }
+
+  materialsExportUrl(kind: 'manufacturer' | 'series', key: string, part = 1): string {
     const params = new URLSearchParams({
       scope_kind: kind,
       scope_key: key,
       derivative_kind: 'detail',
+      part: String(part),
     });
     return `${this.apiBase}/catalogue/exports/materials?${params.toString()}`;
   }

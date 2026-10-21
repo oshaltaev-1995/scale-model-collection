@@ -129,7 +129,7 @@ describe('CatalogueMediaReviewPage', () => {
     });
   });
 
-  it('shows missing-series and missing-image states without offering cohort publication', () => {
+  it('uses the real manufacturer cohort for a missing-series item without inventing a series', () => {
     api.getIllustrationReviewItem.mockReturnValue(
       of(
         detail({
@@ -146,9 +146,9 @@ describe('CatalogueMediaReviewPage', () => {
     queryParams.next(convertToParamMap({ item: 'item-a' }));
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Series assignment required');
+    expect(api.getIllustrationCohort).toHaveBeenCalledWith('manufacturer', 'maker-a');
+    expect(root.textContent).toContain('Series assignment is missing');
     expect(root.querySelector('app-catalogue-media-placeholder')).not.toBeNull();
-    expect(root.textContent).not.toContain('Publish complete cohort');
   });
 
   it('saves a replacement decision against the selected media and selection fingerprint', () => {
@@ -190,6 +190,37 @@ describe('CatalogueMediaReviewPage', () => {
     expect(publish.disabled).toBe(false);
     publish.click();
     expect(api.publishIllustrationCohort).toHaveBeenCalledWith('series', 'series-a');
+  });
+
+  it('offers owner selection only for an approved alternative, not the current media', () => {
+    authUser.set(user(true));
+    api.getIllustrationReviewItem.mockReturnValue(
+      of(
+        detail({
+          media_history: [
+            {
+              id: 'media-a',
+              source: 'catalogue_media',
+              status: 'approved',
+              url: '/media/current.jpg',
+            },
+            {
+              id: 'media-b',
+              source: 'catalogue_media',
+              status: 'approved',
+              url: '/media/alternative.jpg',
+            },
+          ],
+        }),
+      ),
+    );
+    queryParams.next(convertToParamMap({ item: 'item-a' }));
+    fixture.detectChanges();
+
+    const buttons = [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')].filter(
+      (button) => button.textContent?.includes('Select this candidate'),
+    );
+    expect(buttons).toHaveLength(1);
   });
 
   it('restores real keyboard focus to the returning card after detail navigation', () => {
@@ -264,6 +295,7 @@ function item(
 ): CatalogueIllustrationReviewItem {
   return {
     id: 'item-a',
+    item_lock_version: 1,
     name: 'VAZ-2101 GAI',
     display_name_ru: 'ВАЗ-2101 ГАИ',
     manufacturer_id: 'maker-a',

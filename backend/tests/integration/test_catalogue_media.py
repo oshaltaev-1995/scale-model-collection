@@ -37,6 +37,7 @@ from scale_model_collection.models import (
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
+    CatalogueLogo,
     CatalogueMedia,
     CatalogueMediaCohortPublicationItem,
     CatalogueMediaDerivative,
@@ -349,6 +350,7 @@ async def test_item_centric_review_records_exact_selection_and_keeps_public_fail
         headers=reviewer_headers,
         json={
             "expected_selection_fingerprint": row["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": row["item_lock_version"],
             "decision": "suitable",
         },
     )
@@ -400,12 +402,14 @@ async def test_review_summary_spans_all_pages_and_ignores_only_review_state_filt
             headers=reviewer_headers,
             params={"q": f"Paged summary model {index:02d}"},
         )
-        selected = page.json()["items"][0]["selection"]
+        review_item = page.json()["items"][0]
+        selected = review_item["selection"]
         response = await reviewer.put(
             f"/api/v1/catalogue/review/illustrations/items/{item_ids[index]}/decision",
             headers=reviewer_headers,
             json={
                 "expected_selection_fingerprint": selected["selection_fingerprint"],
+                "expected_item_lock_version": review_item["item_lock_version"],
                 "decision": decision,
                 "comment": "Wrong execution" if decision == "replacement_required" else None,
             },
@@ -451,6 +455,52 @@ async def test_review_summary_spans_all_pages_and_ignores_only_review_state_filt
     )
     assert narrowed.json()["summary"]["item_count"] == 1
     assert narrowed.json()["summary"]["requires_review_count"] == 1
+
+
+@pytest.mark.integration
+async def test_reviewer_issue_numbers_are_sorted_naturally_before_pagination(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    _owner, reviewer, database, _settings, _storage = catalogue_media_context
+    _owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    async with database.sessions.begin() as session:
+        mutation = CatalogueMutationService(session)
+        manufacturer = await mutation.resolve_or_create_manufacturer("Natural order publisher")
+        series = await mutation.resolve_or_create_series(manufacturer.id, "Natural order series")
+        for issue in ("10", "2A", "Special", "A2", "2", "1", None):
+            await mutation.create_item(
+                manufacturer_id=manufacturer.id,
+                series_id=series.id,
+                name=f"Natural order {issue or 'unknown'}",
+                issue_number=issue,
+            )
+
+    first_page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"series_id": str(series.id), "page_size": 2},
+    )
+    second_page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"series_id": str(series.id), "page_size": 2, "page": 2},
+    )
+    third_page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"series_id": str(series.id), "page_size": 2, "page": 3},
+    )
+    fourth_page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"series_id": str(series.id), "page_size": 2, "page": 4},
+    )
+    assert [row["issue_number"] for row in first_page.json()["items"]] == ["1", "2"]
+    assert [row["issue_number"] for row in second_page.json()["items"]] == ["10", "2A"]
+    assert [row["issue_number"] for row in third_page.json()["items"]] == ["A2", "Special"]
+    assert [row["issue_number"] for row in fourth_page.json()["items"]] == [None]
 
 
 @pytest.mark.integration
@@ -576,7 +626,7 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
 ) -> None:
     owner, _reviewer, database, settings, storage = catalogue_media_context
-    owner_headers, _reviewer_headers, owner_id, _reviewer_id = await _authenticate(
+    owner_headers, reviewer_headers, owner_id, _reviewer_id = await _authenticate(
         catalogue_media_context
     )
     item_id = await _catalogue_item(database, "Manual prepared illustration")
@@ -627,6 +677,114 @@ async def test_owner_manual_generated_candidate_can_enter_review_without_factory
     )
     assert approved.status_code == 200, approved.text
     assert approved.json()["status"] == "approved"
+    reviewer_select = await _reviewer.post(
+        f"/api/v1/catalogue/review/media/{media_id}/select", headers=reviewer_headers, json={}
+    )
+    assert reviewer_select.status_code == 403
+    selected = await owner.post(
+        f"/api/v1/catalogue/review/media/{media_id}/select", headers=owner_headers, json={}
+    )
+    assert selected.status_code == 200, selected.text
+    review = await owner.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=owner_headers,
+        params={"q": "Manual prepared illustration"},
+    )
+    assert review.status_code == 200, review.text
+    assert review.json()["items"][0]["selection"]["media_id"] == str(media_id)
+    assert review.json()["items"][0]["review_state"] == "requires_review"
+
+
+@pytest.mark.integration
+async def test_catalogue_logo_is_owner_only_append_only_and_separate_from_vehicle_media(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, _settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Logo target model")
+    async with database.sessions() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None
+        manufacturer_id = item.manufacturer_id
+
+    payload = {
+        "target_kind": "manufacturer",
+        "target_key": str(manufacturer_id),
+        "filename": "identity.jpg",
+        "media_type": "image/jpeg",
+        "rights_basis": "statutory_exception",
+        "source_url": "https://example.test/official-identity",
+        "author": "Example identity designer",
+        "usage_context": "Small factual identity mark beside the matching Catalogue entity.",
+        "legal_note": "File-specific exception assessment recorded for the exact display context.",
+        "public_attribution": "Source: example.test official identity page",
+    }
+    incomplete_exception = await owner.post(
+        "/api/v1/catalogue/logos/upload-intent",
+        headers=owner_headers,
+        json={**payload, "author": None},
+    )
+    assert incomplete_exception.status_code == 422
+    forbidden = await reviewer.post(
+        "/api/v1/catalogue/logos/upload-intent", headers=reviewer_headers, json=payload
+    )
+    assert forbidden.status_code == 403
+
+    first_intent = await owner.post(
+        "/api/v1/catalogue/logos/upload-intent", headers=owner_headers, json=payload
+    )
+    assert first_intent.status_code == 201, first_intent.text
+    first = first_intent.json()
+    storage.objects[first["upload"]["fields"]["key"]] = _jpeg("red")
+    first_final = await owner.post(
+        f"/api/v1/catalogue/logos/{first['logo']['id']}/finalize", headers=owner_headers
+    )
+    assert first_final.status_code == 200, first_final.text
+    assert first_final.json()["status"] == "active"
+    assert first_final.json()["url"].startswith("https://storage.test/read/catalogue-logos/")
+
+    second_payload = {**payload, "filename": "identity-replacement.jpg"}
+    second_intent = await owner.post(
+        "/api/v1/catalogue/logos/upload-intent", headers=owner_headers, json=second_payload
+    )
+    assert second_intent.status_code == 201, second_intent.text
+    second = second_intent.json()
+    storage.objects[second["upload"]["fields"]["key"]] = _jpeg("blue")
+    second_final = await owner.post(
+        f"/api/v1/catalogue/logos/{second['logo']['id']}/finalize", headers=owner_headers
+    )
+    assert second_final.status_code == 200, second_final.text
+
+    async with database.sessions() as session:
+        history = list(
+            await session.scalars(
+                select(CatalogueLogo)
+                .where(
+                    CatalogueLogo.target_kind == "manufacturer",
+                    CatalogueLogo.target_key == str(manufacturer_id),
+                )
+                .order_by(CatalogueLogo.created_at)
+            )
+        )
+        catalogue_media_count = int(
+            await session.scalar(select(func.count()).select_from(CatalogueMedia)) or 0
+        )
+    assert [row.status for row in history] == ["disabled", "active"]
+    assert history[0].content_sha256 != history[1].content_sha256
+    assert catalogue_media_count == 0
+
+    # Navigation identity is optional presentation: a grant/storage outage must
+    # retain the public text fallback rather than fail the Catalogue endpoint.
+    assert history[1].display_storage_key is not None
+    storage.objects.pop(history[1].display_storage_key)
+    public_manufacturers = await owner.get("/api/v1/catalogue/manufacturers")
+    assert public_manufacturers.status_code == 200, public_manufacturers.text
+    projected = next(
+        row for row in public_manufacturers.json()["items"] if row["id"] == str(manufacturer_id)
+    )
+    assert projected["logo_url"] is None
 
 
 @pytest.mark.integration
@@ -688,6 +846,7 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         headers=reviewer_headers,
         json={
             "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": selected["item_lock_version"],
             "decision": "suitable",
         },
     )
@@ -782,24 +941,88 @@ async def test_complete_series_publication_is_owner_only_and_decision_change_fai
         headers=reviewer_headers,
         json={
             "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": selected["item_lock_version"],
             "decision": "replacement_required",
             "comment": "The selected execution is not the reviewed release.",
         },
     )
-    assert replacement.status_code == 200
+    assert replacement.status_code == 409
+    assert replacement.json()["detail"]["code"] == "CATALOGUE_ILLUSTRATION_ITEM_CHANGED"
     hidden_gallery = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert hidden_gallery.json()["items"] == []
+    refreshed_review = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"q": "Publication gate model"},
+    )
+    refreshed_item = refreshed_review.json()["items"][0]
     restored_decision = await reviewer.put(
         f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
         headers=reviewer_headers,
         json={
-            "expected_selection_fingerprint": selected["selection"]["selection_fingerprint"],
+            "expected_selection_fingerprint": refreshed_item["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": refreshed_item["item_lock_version"],
             "decision": "suitable",
         },
     )
     assert restored_decision.status_code == 200
     still_hidden = await collector.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
     assert still_hidden.json()["items"] == []
+
+
+@pytest.mark.integration
+async def test_manufacturer_cohort_supports_catalogues_without_a_fake_series(
+    catalogue_media_context: tuple[AsyncClient, AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    owner, reviewer, database, settings, storage = catalogue_media_context
+    owner_headers, reviewer_headers, _owner_id, _reviewer_id = await _authenticate(
+        catalogue_media_context
+    )
+    item_id = await _catalogue_item(database, "Manufacturer-only model")
+    media = await _submit(
+        owner,
+        database,
+        settings,
+        storage,
+        owner_headers,
+        item_id,
+        _jpeg("yellow"),
+    )
+    await _approve_primary(reviewer, reviewer_headers, media)
+    async with database.sessions() as session:
+        item = await session.get(CatalogueItem, item_id)
+        assert item is not None and item.series_id is None
+        manufacturer_id = item.manufacturer_id
+    page = await reviewer.get(
+        "/api/v1/catalogue/review/illustrations/items",
+        headers=reviewer_headers,
+        params={"manufacturer_id": str(manufacturer_id)},
+    )
+    review_item = page.json()["items"][0]
+    decision = await reviewer.put(
+        f"/api/v1/catalogue/review/illustrations/items/{item_id}/decision",
+        headers=reviewer_headers,
+        json={
+            "expected_selection_fingerprint": review_item["selection"]["selection_fingerprint"],
+            "expected_item_lock_version": review_item["item_lock_version"],
+            "decision": "suitable",
+        },
+    )
+    assert decision.status_code == 200, decision.text
+    cohort = await owner.get(
+        f"/api/v1/catalogue/review/illustrations/cohorts/manufacturer/{manufacturer_id}",
+        headers=owner_headers,
+    )
+    assert cohort.status_code == 200, cohort.text
+    assert cohort.json()["item_count"] == 1
+    published = await owner.post(
+        f"/api/v1/catalogue/review/illustrations/cohorts/manufacturer/{manufacturer_id}/publish",
+        headers=owner_headers,
+        json={},
+    )
+    assert published.status_code == 200, published.text
+    gallery = await owner.get(f"/api/v1/catalogue/media/items/{item_id}/gallery")
+    assert len(gallery.json()["items"]) == 1
 
 
 @pytest.mark.integration

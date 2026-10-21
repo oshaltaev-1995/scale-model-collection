@@ -12,6 +12,7 @@ from sqlalchemy import cast as sql_cast
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
+from scale_model_collection.api.catalogue_logos import LogoResponse, active_logo_projection
 from scale_model_collection.auth import CurrentAuth, DBSession, auth_error
 from scale_model_collection.catalogue_display_names import (
     catalogue_item_display_name,
@@ -75,6 +76,11 @@ class CatalogueManufacturerResponse(BaseModel):
     updated_at: datetime
     description: str | None = None
     display_name: str | None = None
+    logo_url: str | None = None
+    logo_source_url: str | None = None
+    logo_attribution: str | None = None
+    item_count: int = 0
+    series_count: int = 0
 
 
 class CatalogueBrandResponse(BaseModel):
@@ -103,6 +109,9 @@ class CatalogueSeriesResponse(BaseModel):
     release_start: date | None = None
     release_end: date | None = None
     release_date_precision: str = "unknown"
+    logo_url: str | None = None
+    logo_source_url: str | None = None
+    logo_attribution: str | None = None
 
 
 class CatalogueSeriesSummaryResponse(CatalogueSeriesResponse):
@@ -112,6 +121,9 @@ class CatalogueSeriesSummaryResponse(CatalogueSeriesResponse):
 class CatalogueManufacturerGroupResponse(BaseModel):
     key: str
     item_count: int
+    logo_url: str | None = None
+    logo_source_url: str | None = None
+    logo_attribution: str | None = None
 
 
 class CataloguePresentationGroupResponse(BaseModel):
@@ -275,7 +287,12 @@ class CatalogueScalePage(BaseModel):
 
 
 def _manufacturer_response(
-    row: CatalogueManufacturer, locale: str
+    row: CatalogueManufacturer,
+    locale: str,
+    logo: LogoResponse | None = None,
+    *,
+    item_count: int = 0,
+    series_count: int = 0,
 ) -> CatalogueManufacturerResponse:
     display = row.display_name_ru if locale == "ru" else row.display_name_en
     description = row.description_ru if locale == "ru" else row.description_en
@@ -286,10 +303,17 @@ def _manufacturer_response(
         description=description,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        logo_url=logo.url if logo else None,
+        logo_source_url=logo.source_url if logo else None,
+        logo_attribution=logo.public_attribution if logo else None,
+        item_count=item_count,
+        series_count=series_count,
     )
 
 
-def _series_response(row: CatalogueSeries, locale: str) -> CatalogueSeriesResponse:
+def _series_response(
+    row: CatalogueSeries, locale: str, logo: LogoResponse | None = None
+) -> CatalogueSeriesResponse:
     display = row.display_name_ru if locale == "ru" else row.display_name_en
     description = row.description_ru if locale == "ru" else row.description_en
     return CatalogueSeriesResponse(
@@ -306,6 +330,9 @@ def _series_response(row: CatalogueSeries, locale: str) -> CatalogueSeriesRespon
         release_date_precision=row.release_date_precision,
         created_at=row.created_at,
         updated_at=row.updated_at,
+        logo_url=logo.url if logo else None,
+        logo_source_url=logo.source_url if logo else None,
+        logo_attribution=logo.public_attribution if logo else None,
     )
 
 
@@ -909,6 +936,7 @@ async def list_catalogue_manufacturers(
     request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> CatalogueManufacturerPage:
@@ -944,8 +972,51 @@ async def list_catalogue_manufacturers(
             )
         ).scalars()
     )
+    logos = await active_logo_projection(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [("manufacturer", str(row.id)) for row in rows],
+    )
+    row_ids = [row.id for row in rows]
+    item_counts = {
+        manufacturer_id: int(count)
+        for manufacturer_id, count in (
+            await session.execute(
+                select(CatalogueItem.manufacturer_id, func.count(CatalogueItem.id))
+                .where(
+                    CatalogueItem.manufacturer_id.in_(row_ids),
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+                .group_by(CatalogueItem.manufacturer_id)
+            )
+        ).all()
+    }
+    series_counts = {
+        manufacturer_id: int(count)
+        for manufacturer_id, count in (
+            await session.execute(
+                select(CatalogueSeries.manufacturer_id, func.count(CatalogueSeries.id))
+                .where(
+                    CatalogueSeries.manufacturer_id.in_(row_ids),
+                    CatalogueSeries.editorial_state == "published",
+                )
+                .group_by(CatalogueSeries.manufacturer_id)
+            )
+        ).all()
+    }
     return CatalogueManufacturerPage(
-        items=[_manufacturer_response(row, locale) for row in rows],
+        items=[
+            _manufacturer_response(
+                row,
+                locale,
+                logos.get(("manufacturer", str(row.id))),
+                item_count=item_counts.get(row.id, 0),
+                series_count=series_counts.get(row.id, 0),
+            )
+            for row in rows
+        ],
         page=page,
         page_size=page_size,
         total=total,
@@ -954,9 +1025,17 @@ async def list_catalogue_manufacturers(
 
 @router.get("/manufacturer-groups", response_model=CatalogueManufacturerGroupPage)
 async def list_catalogue_manufacturer_groups(
+    request: Request,
     _auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
 ) -> CatalogueManufacturerGroupPage:
+    logos = await active_logo_projection(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [("manufacturer_group", key) for key in PUBLIC_MANUFACTURER_GROUPS],
+    )
     rows: list[CatalogueManufacturerGroupResponse] = []
     for key in PUBLIC_MANUFACTURER_GROUPS:
         count = int(
@@ -978,7 +1057,16 @@ async def list_catalogue_manufacturer_groups(
             )
             or 0
         )
-        rows.append(CatalogueManufacturerGroupResponse(key=key, item_count=count))
+        logo = logos.get(("manufacturer_group", key))
+        rows.append(
+            CatalogueManufacturerGroupResponse(
+                key=key,
+                item_count=count,
+                logo_url=logo.url if logo else None,
+                logo_source_url=logo.source_url if logo else None,
+                logo_attribution=logo.public_attribution if logo else None,
+            )
+        )
     return CatalogueManufacturerGroupPage(items=rows, total=len(rows))
 
 
@@ -987,6 +1075,7 @@ async def list_catalogue_series(
     request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
     manufacturer_id: UUID | None = None,
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
@@ -1033,8 +1122,16 @@ async def list_catalogue_series(
                 )
             ).scalars()
         )
+        logos = await active_logo_projection(
+            session,
+            storage,
+            cast(Settings, request.app.state.settings),
+            [("series", str(row.id)) for row in rows],
+        )
         return CatalogueSeriesPage(
-            items=[_series_response(row, locale) for row in rows],
+            items=[
+                _series_response(row, locale, logos.get(("series", str(row.id)))) for row in rows
+            ],
             page=page,
             page_size=page_size,
             total=total,
@@ -1058,8 +1155,14 @@ async def list_catalogue_series(
             )
         ).scalars()
     )
+    logos = await active_logo_projection(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [("series", str(row.id)) for row in rows],
+    )
     return CatalogueSeriesPage(
-        items=[_series_response(row, locale) for row in rows],
+        items=[_series_response(row, locale, logos.get(("series", str(row.id)))) for row in rows],
         page=page,
         page_size=page_size,
         total=total,
@@ -1193,6 +1296,7 @@ async def get_catalogue_manufacturer(
     request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
 ) -> CatalogueManufacturerDetailResponse:
     locale = requested_locale(request, auth.user.preferred_locale)
     manufacturer = await session.scalar(
@@ -1241,11 +1345,22 @@ async def get_catalogue_manufacturer(
         )
         or 0
     )
+    logos = await active_logo_projection(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [
+            ("manufacturer", str(manufacturer.id)),
+            *(("series", str(series_row.id)) for series_row in series_rows),
+        ],
+    )
     return CatalogueManufacturerDetailResponse(
-        manufacturer=_manufacturer_response(manufacturer, locale),
+        manufacturer=_manufacturer_response(
+            manufacturer, locale, logos.get(("manufacturer", str(manufacturer.id)))
+        ),
         series=[
             CatalogueSeriesSummaryResponse(
-                **_series_response(row, locale).model_dump(),
+                **_series_response(row, locale, logos.get(("series", str(row.id)))).model_dump(),
                 item_count=series_item_counts.get(row.id, 0),
             )
             for row in series_rows
@@ -1260,6 +1375,7 @@ async def get_catalogue_series(
     request: Request,
     auth: CurrentAuth,
     session: DBSession,
+    storage: Storage,
 ) -> CatalogueSeriesDetailResponse:
     locale = requested_locale(request, auth.user.preferred_locale)
     row = (
@@ -1290,9 +1406,17 @@ async def get_catalogue_series(
         )
         or 0
     )
+    logos = await active_logo_projection(
+        session,
+        storage,
+        cast(Settings, request.app.state.settings),
+        [("series", str(series_row.id)), ("manufacturer", str(manufacturer.id))],
+    )
     return CatalogueSeriesDetailResponse(
-        series=_series_response(series_row, locale),
-        manufacturer=_manufacturer_response(manufacturer, locale),
+        series=_series_response(series_row, locale, logos.get(("series", str(series_row.id)))),
+        manufacturer=_manufacturer_response(
+            manufacturer, locale, logos.get(("manufacturer", str(manufacturer.id)))
+        ),
         item_count=item_count,
     )
 

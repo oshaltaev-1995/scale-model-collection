@@ -32,6 +32,15 @@ older exact row while a newer active row exists fails explicitly with `409`
 rather than surfacing a database conflict. Wishlist and current ownership are
 deliberately independent.
 
+The Catalogue-linked Add form persists every field it presents: desired
+variant, desired condition, maximum price and paired currency. Manufacturer and
+series grids expose the same action/state as the all-model grid and detail. The
+Wishlist catalogue selector uses paginated search instead of silently stopping
+at 20 results. The acquisition chooser searches up to the bounded existing
+personal-item result set rather than only the first 50 rows, while the backend
+still enforces ownership and exact identity. Desired budget is never copied
+into actual acquisition price.
+
 ## Acquisition and existing physical items
 
 Conversion remains transactional and repeat-safe. A Catalogue-linked wish can

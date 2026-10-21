@@ -12,14 +12,13 @@ from uuid import UUID
 from sqlalchemy import select
 
 from scale_model_collection.catalogue_media_review import (
+    active_decisions,
     current_selections,
-    publish_cohort,
     set_item_decision,
 )
-from scale_model_collection.catalogue_presentation_groups import SARATOV_HISTORICAL_LINEAGE_V1
 from scale_model_collection.config import get_settings
 from scale_model_collection.database import Database
-from scale_model_collection.models import User
+from scale_model_collection.models import CatalogueItem, User
 
 DEFAULT_REPOSITORY = Path(__file__).resolve().parents[3]
 DEFAULT_SARATOV = (
@@ -29,6 +28,19 @@ DEFAULT_CROSS_SERIES = (
     DEFAULT_REPOSITORY / "reference/catalogue/saratov-owner-approved-reconciliation-v1.json"
 )
 CONFIRMATION = "RECONCILE 52 SARATOV AND 12 CROSS SERIES"
+
+
+def _existing_decision_record(
+    *, item_id: UUID, decision: str, decision_source: str
+) -> tuple[dict[str, str], bool]:
+    """Describe an immutable existing decision and whether it conflicts with the manifest."""
+
+    record = {
+        "item_id": str(item_id),
+        "decision": decision,
+        "decision_source": decision_source,
+    }
+    return record, decision != "suitable" or decision_source != "historical_manifest"
 
 
 def _load(path: Path) -> dict[str, object]:
@@ -95,6 +107,17 @@ async def _run(args: argparse.Namespace) -> int:
                 raise RuntimeError("reviewer must be an existing Owner/Admin")
             ids = [UUID(target["item_id"]) for target in targets]
             selections = await current_selections(session, ids)
+            decisions = await active_decisions(session, ids)
+            item_versions: dict[UUID, int] = {
+                item_id: lock_version
+                for item_id, lock_version in (
+                    await session.execute(
+                        select(CatalogueItem.id, CatalogueItem.lock_version).where(
+                            CatalogueItem.id.in_(ids)
+                        )
+                    )
+                ).all()
+            }
             matched: list[dict[str, str]] = []
             mismatched: list[dict[str, str | None]] = []
             for target in targets:
@@ -120,27 +143,44 @@ async def _run(args: argparse.Namespace) -> int:
                 await session.rollback()
                 print(json.dumps(report, sort_keys=True))
                 return 0
+            missing_decisions: list[dict[str, str]] = []
+            preserved_decisions: list[dict[str, str]] = []
+            conflicts: list[dict[str, str]] = []
             for target in matched:
                 item_id = UUID(target["item_id"])
                 selection = selections[item_id]
+                active = decisions.get(item_id)
+                if active is not None:
+                    record, is_conflict = _existing_decision_record(
+                        item_id=item_id,
+                        decision=active.decision,
+                        decision_source=active.decision_source,
+                    )
+                    preserved_decisions.append(record)
+                    if is_conflict:
+                        conflicts.append(record)
+                    continue
                 await set_item_decision(
                     session,
                     item_id=item_id,
                     expected_fingerprint=selection.fingerprint,
+                    expected_item_lock_version=item_versions[item_id],
                     decision="suitable",
                     comment=None,
                     reviewer_user_id=args.reviewer,
                     decision_source="historical_manifest",
                     source_ref=target["source_ref"],
                 )
-            publication = await publish_cohort(
-                session,
-                scope_kind="presentation_group",
-                scope_key=SARATOV_HISTORICAL_LINEAGE_V1,
-                publisher_user_id=args.reviewer,
-            )
+                missing_decisions.append(target)
             await session.commit()
-            report["publication_id"] = str(publication.id)
+            report.update(
+                {
+                    "decisions_added": len(missing_decisions),
+                    "decisions_preserved": preserved_decisions,
+                    "conflicts": conflicts,
+                    "publication": "not_changed; use the explicit owner publication endpoint",
+                }
+            )
             print(json.dumps(report, sort_keys=True))
             return 0
     finally:

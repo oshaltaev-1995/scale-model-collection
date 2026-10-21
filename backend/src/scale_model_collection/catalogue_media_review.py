@@ -19,6 +19,7 @@ from scale_model_collection.models import (
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueItemMediaSelection,
+    CatalogueManufacturer,
     CatalogueMedia,
     CatalogueMediaCohortPublication,
     CatalogueMediaCohortPublicationItem,
@@ -201,15 +202,20 @@ async def set_item_decision(
     *,
     item_id: UUID,
     expected_fingerprint: bytes,
+    expected_item_lock_version: int,
     decision: str,
     comment: str | None,
     reviewer_user_id: UUID,
     decision_source: str,
     source_ref: str | None = None,
 ) -> CatalogueItemMediaDecision:
-    await session.execute(
-        select(CatalogueItem.id).where(CatalogueItem.id == item_id).with_for_update()
+    item = await session.scalar(
+        select(CatalogueItem).where(CatalogueItem.id == item_id).with_for_update()
     )
+    if item is None:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_SELECTION_MISSING")
+    if item.lock_version != expected_item_lock_version:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_ITEM_CHANGED")
     selection = (await current_selections(session, [item_id])).get(item_id)
     if selection is None:
         raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_SELECTION_MISSING")
@@ -256,6 +262,72 @@ async def set_item_decision(
     return row
 
 
+async def select_item_media(
+    session: AsyncSession,
+    *,
+    item_id: UUID,
+    media_id: UUID,
+    selected_by_user_id: UUID,
+) -> CatalogueItemMediaSelection:
+    """Append an explicit owner selection and retire suitability for the old bytes."""
+
+    await session.execute(
+        select(CatalogueItem.id).where(CatalogueItem.id == item_id).with_for_update()
+    )
+    media = await session.scalar(
+        select(CatalogueMedia)
+        .where(
+            CatalogueMedia.id == media_id,
+            CatalogueMedia.catalogue_item_id == item_id,
+        )
+        .with_for_update()
+    )
+    if media is None or media.processing_status != PUBLISHED_STATUS or media.content_sha256 is None:
+        raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_SELECTION_INVALID")
+    fingerprint = selection_fingerprint(
+        item_id=item_id,
+        media_id=media.id,
+        attempt_id=None,
+        content_sha256=media.content_sha256,
+    )
+    active = await session.scalar(
+        select(CatalogueItemMediaSelection)
+        .where(
+            CatalogueItemMediaSelection.catalogue_item_id == item_id,
+            CatalogueItemMediaSelection.superseded_at.is_(None),
+        )
+        .with_for_update()
+    )
+    if active is not None and active.selection_fingerprint == fingerprint:
+        return active
+    now = utcnow()
+    if active is not None:
+        active.superseded_at = now
+    decision = await session.scalar(
+        select(CatalogueItemMediaDecision)
+        .where(
+            CatalogueItemMediaDecision.catalogue_item_id == item_id,
+            CatalogueItemMediaDecision.superseded_at.is_(None),
+        )
+        .with_for_update()
+    )
+    if decision is not None:
+        decision.superseded_at = now
+    row = CatalogueItemMediaSelection(
+        id=uuid4(),
+        catalogue_item_id=item_id,
+        catalogue_media_id=media.id,
+        illustration_attempt_id=None,
+        content_sha256=media.content_sha256,
+        selection_fingerprint=fingerprint,
+        source="manual_upload",
+        selected_by_user_id=selected_by_user_id,
+    )
+    session.add(row)
+    await session.flush()
+    return row
+
+
 async def cohort_item_ids(
     session: AsyncSession, scope_kind: str, scope_key: str
 ) -> tuple[UUID, ...]:
@@ -289,6 +361,31 @@ async def cohort_item_ids(
                     CatalogueItem.merged_into_id.is_(None),
                 )
                 .order_by(CatalogueItem.id)
+            )
+        ).all()
+        return tuple(rows)
+    if scope_kind == "manufacturer":
+        try:
+            manufacturer_id = UUID(scope_key)
+        except ValueError as exc:
+            raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN") from exc
+        manufacturer = await session.scalar(
+            select(CatalogueManufacturer.id).where(
+                CatalogueManufacturer.id == manufacturer_id,
+                CatalogueManufacturer.editorial_state == "published",
+            )
+        )
+        if manufacturer is None:
+            raise CatalogueIllustrationReviewError("CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN")
+        rows = (
+            await session.scalars(
+                select(CatalogueItem.id)
+                .where(
+                    CatalogueItem.manufacturer_id == manufacturer_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+                .order_by(CatalogueItem.display_order, CatalogueItem.id)
             )
         ).all()
         return tuple(rows)

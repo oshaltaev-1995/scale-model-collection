@@ -22,6 +22,7 @@ from scale_model_collection.api.catalogue_exports import router as catalogue_exp
 from scale_model_collection.api.catalogue_illustration_review import (
     router as catalogue_illustration_review_router,
 )
+from scale_model_collection.api.catalogue_logos import router as catalogue_logos_router
 from scale_model_collection.api.catalogue_matching import router as catalogue_matching_router
 from scale_model_collection.api.catalogue_media import (
     collector_router as catalogue_media_collector_router,
@@ -178,6 +179,7 @@ def create_app(
     app.include_router(catalogue_contributor_router)
     app.include_router(catalogue_reviewer_router)
     app.include_router(catalogue_matching_router)
+    app.include_router(catalogue_logos_router)
     app.include_router(catalogue_illustration_review_router)
     app.include_router(catalogue_media_collector_router)
     app.include_router(catalogue_media_reviewer_router)

@@ -244,7 +244,14 @@ async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_
         "acquisition",
     }
     assert forbidden_keys.isdisjoint(payload)
-    assert (await client.get("/api/v1/catalogue/manufacturers")).json()["total"] == 2
+    manufacturers = (await client.get("/api/v1/catalogue/manufacturers")).json()
+    assert manufacturers["total"] == 2
+    assert {
+        row["name"]: (row["item_count"], row["series_count"]) for row in manufacturers["items"]
+    } == {
+        "DeAgostini": (2, 2),
+        "Наш Автопром": (1, 0),
+    }
     assert (await client.get("/api/v1/catalogue/brands")).json()["total"] == 1
     assert (await client.get("/api/v1/catalogue/series")).json()["total"] == 2
     assert (await client.get("/api/v1/catalogue/scales")).json()["total"] == 1
@@ -856,9 +863,27 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
     assert groups.status_code == 200
     assert groups.json() == {
         "items": [
-            {"key": PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI, "item_count": 2},
-            {"key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM, "item_count": 2},
-            {"key": PUBLIC_MANUFACTURER_GROUP_SARATOV, "item_count": 2},
+            {
+                "key": PUBLIC_MANUFACTURER_GROUP_DEAGOSTINI,
+                "item_count": 2,
+                "logo_url": None,
+                "logo_source_url": None,
+                "logo_attribution": None,
+            },
+            {
+                "key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
+                "item_count": 2,
+                "logo_url": None,
+                "logo_source_url": None,
+                "logo_attribution": None,
+            },
+            {
+                "key": PUBLIC_MANUFACTURER_GROUP_SARATOV,
+                "item_count": 2,
+                "logo_url": None,
+                "logo_source_url": None,
+                "logo_attribution": None,
+            },
         ],
         "total": 3,
     }

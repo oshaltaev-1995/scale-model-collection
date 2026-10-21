@@ -4,7 +4,7 @@ import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionService, CollectionSummary, WishlistItem } from '../core/collection.service';
-import { CatalogueService } from '../core/catalogue.service';
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { WishlistPage } from './wishlist-page';
 
 const collections: CollectionSummary[] = [
@@ -58,12 +58,26 @@ const wishlistItem: WishlistItem = {
   updated_at: '2026-08-28T10:00:00Z',
 };
 
+const catalogueItem = {
+  id: 'catalogue-a',
+  name: 'Wanted Catalogue model',
+  manufacturer: { id: 'maker-a', name: 'Maker' },
+  series: null,
+  scale: null,
+  article_number: null,
+  issue_number: null,
+} as CatalogueItemReference;
+
 interface WishlistHarness {
   catalogueManufacturerId: string;
   catalogueQuery: string;
   catalogueScaleId: string;
   catalogueSeriesId: string;
   name: string;
+  desiredVariant: string;
+  desiredCondition: string;
+  maximumPrice: number | null;
+  currency: string;
   targetCollectionId: string;
   dialogError: () => string;
   dialogPending: () => boolean;
@@ -77,6 +91,7 @@ interface WishlistHarness {
   newItem(): void;
   save(): void;
   searchCatalogue(): void;
+  selectCatalogueItem(item: CatalogueItemReference): void;
   startConversion(item: WishlistItem): void;
   chooseCreateMode(mode: 'catalogue' | 'manual'): void;
 }
@@ -89,6 +104,7 @@ describe('WishlistPage collection targets', () => {
     listWishlist: ReturnType<typeof vi.fn>;
     updateWishlist: ReturnType<typeof vi.fn>;
     createWishlist: ReturnType<typeof vi.fn>;
+    addCatalogueWishlist: ReturnType<typeof vi.fn>;
     personalSearch: ReturnType<typeof vi.fn>;
   };
   let catalogueApi: {
@@ -104,6 +120,7 @@ describe('WishlistPage collection targets', () => {
       listWishlist: vi.fn(() => of({ items: [wishlistItem], page: 1, page_size: 24, total: 1 })),
       updateWishlist: vi.fn(() => of({ ...wishlistItem, target_collection_id: null })),
       createWishlist: vi.fn(() => of(wishlistItem)),
+      addCatalogueWishlist: vi.fn(() => of({ ...wishlistItem, catalogue_item_id: 'catalogue-a' })),
       personalSearch: vi.fn(() => of({ items: [], page: 1, page_size: 50, total: 0 })),
     };
     catalogueApi = {
@@ -196,8 +213,31 @@ describe('WishlistPage collection targets', () => {
       manufacturerId: 'maker-a',
       seriesId: 'series-a',
       scaleId: 'scale-a',
-      pageSize: 20,
+      page: 1,
+      pageSize: 24,
     });
+  });
+
+  it('persists every editable Catalogue-linked Wishlist preference', () => {
+    page.newItem();
+    page.chooseCreateMode('catalogue');
+    page.selectCatalogueItem(catalogueItem);
+    page.desiredVariant = 'Red release';
+    page.desiredCondition = 'boxed';
+    page.maximumPrice = 1250;
+    page.currency = 'RUB';
+
+    page.save();
+
+    expect(api.addCatalogueWishlist).toHaveBeenCalledWith(
+      'catalogue-a',
+      expect.objectContaining({
+        desired_variant: 'Red release',
+        desired_condition: 'boxed',
+        maximum_price: 1250,
+        currency: 'RUB',
+      }),
+    );
   });
 
   it('cancels stale Wishlist requests and separates loading, failure, and empty states', () => {

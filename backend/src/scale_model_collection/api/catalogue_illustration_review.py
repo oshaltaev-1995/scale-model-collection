@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Annotated, Any, Literal, cast
 from uuid import UUID
 
@@ -97,6 +98,7 @@ class IllustrationItemResponse(BaseModel):
     decision: IllustrationDecisionResponse | None
     public_state: Literal["published", "withheld"]
     public_reason: str
+    item_lock_version: int
 
 
 class IllustrationReviewSummary(BaseModel):
@@ -130,6 +132,7 @@ class IllustrationDecisionRequest(StrictRequest):
     expected_selection_fingerprint: str = Field(min_length=64, max_length=64)
     decision: Literal["suitable", "replacement_required"]
     comment: str | None = Field(default=None, max_length=2000)
+    expected_item_lock_version: int = Field(ge=1)
 
     @field_validator("expected_selection_fingerprint")
     @classmethod
@@ -144,7 +147,7 @@ class IllustrationDecisionRequest(StrictRequest):
 
 
 class CohortResponse(BaseModel):
-    scope_kind: Literal["series", "presentation_group"]
+    scope_kind: Literal["manufacturer", "series", "presentation_group"]
     scope_key: str
     item_count: int
     ready_count: int
@@ -164,11 +167,13 @@ def _error(exc: CatalogueIllustrationReviewError) -> HTTPException:
     statuses = {
         "CATALOGUE_ILLUSTRATION_SELECTION_MISSING": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_SELECTION_CHANGED": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_ITEM_CHANGED": status.HTTP_409_CONFLICT,
+        "CATALOGUE_ILLUSTRATION_SELECTION_INVALID": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_READY": status.HTTP_409_CONFLICT,
         "CATALOGUE_ILLUSTRATION_COHORT_UNKNOWN": status.HTTP_404_NOT_FOUND,
         "CATALOGUE_ILLUSTRATION_COHORT_NOT_PUBLISHED": status.HTTP_404_NOT_FOUND,
     }
-    return auth_error(exc.code, statuses.get(exc.code, status.HTTP_422_UNPROCESSABLE_ENTITY))
+    return auth_error(exc.code, statuses.get(exc.code, status.HTTP_422_UNPROCESSABLE_CONTENT))
 
 
 def _decision_response(row: CatalogueItemMediaDecision) -> IllustrationDecisionResponse:
@@ -285,6 +290,7 @@ async def _item_responses(
                 decision=_decision_response(decision) if decision is not None else None,
                 public_state="published" if public else "withheld",
                 public_reason=public_reason,
+                item_lock_version=item.lock_version,
             )
         )
     return responses
@@ -315,7 +321,7 @@ async def list_items(
             normalized_query = normalize_catalogue_search_text(q)
         except ValueError as exc:
             raise auth_error(
-                "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_ENTITY
+                "CATALOGUE_QUERY_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
             ) from exc
         predicates.append(catalogue_search_predicate(normalized_query))
     if presentation_group is not None:
@@ -344,6 +350,27 @@ async def list_items(
     if presentation_group is not None:
         ordinal = CATALOGUE_PRESENTATION_GROUPS[presentation_group].ordinal_by_item_id
         row_tuples.sort(key=lambda value: ordinal[value[0].id])
+    else:
+
+        def natural_issue_key(value: tuple[Any, ...]) -> tuple[object, ...]:
+            item, manufacturer_name, series_name = value
+            issue = (item.issue_number or "").strip()
+            parts = tuple(
+                (0, int(part)) if part.isdigit() else (1, part.casefold())
+                for part in re.split(r"(\d+)", issue)
+                if part
+            )
+            return (
+                str(manufacturer_name).casefold(),
+                str(series_name or "").casefold(),
+                0 if issue and issue.isdigit() else 1 if issue else 2,
+                parts,
+                (item.article_number or "").casefold(),
+                catalogue_item_display_name(item, locale).casefold(),
+                str(item.id),
+            )
+
+        row_tuples.sort(key=natural_issue_key)
     summary_ids = [row[0].id for row in row_tuples]
     states = await _review_states(session, summary_ids)
     public_rows = await approved_primary_rows(session, summary_ids, derivative_kind="thumbnail")
@@ -385,6 +412,8 @@ async def list_items(
         cohort = await _cohort_response(session, "presentation_group", presentation_group)
     elif series_id is not None:
         cohort = await _cohort_response(session, "series", str(series_id))
+    elif manufacturer_id is not None:
+        cohort = await _cohort_response(session, "manufacturer", str(manufacturer_id))
     return IllustrationItemPage(
         items=projected,
         page=page,
@@ -572,6 +601,7 @@ async def decide_item(
                 session,
                 item_id=item_id,
                 expected_fingerprint=bytes.fromhex(payload.expected_selection_fingerprint),
+                expected_item_lock_version=payload.expected_item_lock_version,
                 decision=payload.decision,
                 comment=payload.comment,
                 reviewer_user_id=auth.user.id,
@@ -620,7 +650,7 @@ async def _cohort_response(session: DBSession, scope_kind: str, scope_key: str) 
 
 @router.get("/cohorts/{scope_kind}/{scope_key}", response_model=CohortResponse)
 async def get_cohort(
-    scope_kind: Literal["series", "presentation_group"],
+    scope_kind: Literal["manufacturer", "series", "presentation_group"],
     scope_key: str,
     _auth: ReviewerAuth,
     session: DBSession,
@@ -633,7 +663,7 @@ async def get_cohort(
 
 @router.post("/cohorts/{scope_kind}/{scope_key}/publish", response_model=CohortResponse)
 async def publish(
-    scope_kind: Literal["series", "presentation_group"],
+    scope_kind: Literal["manufacturer", "series", "presentation_group"],
     scope_key: str,
     request: Request,
     auth: OwnerAdminUnsafeAuth,
@@ -664,7 +694,7 @@ async def publish(
 
 @router.post("/cohorts/{scope_kind}/{scope_key}/unpublish", response_model=CohortResponse)
 async def unpublish(
-    scope_kind: Literal["series", "presentation_group"],
+    scope_kind: Literal["manufacturer", "series", "presentation_group"],
     scope_key: str,
     payload: CohortUnpublishRequest,
     request: Request,

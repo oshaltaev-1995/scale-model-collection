@@ -173,15 +173,6 @@
           </div>
         }
       </section>
-    } @else if (!item.series_id) {
-      <section class="cohort-panel warning" role="status">
-        <div>
-          <h2 i18n="@@catalogueIllustrationMissingSeriesTitle">Series assignment required</h2>
-          <p i18n="@@catalogueIllustrationMissingSeriesBody">
-            This release cannot join or publish a complete cohort until its series is known.
-          </p>
-        </div>
-      </section>
     }
 
     @if (item.media_history.length) {
@@ -199,6 +190,16 @@
               }
               <p>{{ media['source'] }} · {{ media['status'] ?? media['qa_recommendation'] }}</p>
               <code>{{ media['id'] }}</code>
+              @if (canSelectAlternative(media)) {
+                <button
+                  type="button"
+                  (click)="selectAlternative(media)"
+                  [disabled]="pending()"
+                  i18n="@@catalogueMediaSelectCandidate"
+                >
+                  Select this candidate
+                </button>
+              }
             </article>
           }
         </div>

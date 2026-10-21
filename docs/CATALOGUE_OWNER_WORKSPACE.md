@@ -1,8 +1,8 @@
 # Catalogue owner workspace
 
-Status: Wave A release candidate, 2026-10-21. This document describes schema
-`20261021_0055`; the production checkpoint is appended only after the protected
-release procedure has completed.
+Status: Catalogue completion release candidate, 2026-10-21. This document
+describes schema `20261021_0058`; production remains on the earlier checkpoint
+until the protected release procedure has completed.
 
 ## Scope and entry points
 
@@ -15,6 +15,8 @@ rather than a database/import/deployment operation:
   for one stable Catalogue item;
 - `/ru/catalogue/media-review` — the existing item-centric Owner/Reviewer
   workspace and complete-cohort publication;
+- `/ru/catalogue/logos` and `/en/catalogue/logos` — append-only logo source,
+  rights and activation management;
 - `/api/v1/catalogue/exports/materials` — bounded Owner-only ZIP export for a
   series, manufacturer, or persistent presentation group.
 
@@ -37,12 +39,12 @@ workflow.
 | Draft/published/archived content | `COMPLETE` | Publication is an explicit Owner action and creates a new immutable membership revision. |
 | Continuing-series safety | `COMPLETE` | New drafts are excluded from the active revision and do not invalidate the already published media cohort. |
 | Persistent Saratov historical presentation | `COMPLETE` | The exact 52 UUIDs and their order are migrated into a presentation group without rewriting manufacturers or provenance. |
-| Manual Catalogue image upload | `COMPLETE` | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. |
-| Review and cohort publication | `COMPLETE` | Exact selection fingerprints and immutable publication membership are retained; image-significant factual edits fail closed. |
-| Source/derivative export | `COMPLETE` | Real original and selected derivative bytes plus a manifest and integrity hashes; no object keys or signed URLs. |
-| Manufacturer/series logo publication | `PARTIAL` | UI has intentional text fallback. No candidate in the current external folder has a recorded reusable rights grant, and no unsafe third-party binary is published. A dedicated rights-cleared logo upload contract remains a later bounded package. |
+| Manual Catalogue image upload | `COMPLETE` | Owner-only PNG/JPEG/WebP uses quarantine, validation, derivatives, rights evidence and idempotent request IDs. Draft items are resolved through the owner authoring endpoint rather than the published read surface. |
+| Review and cohort publication | `COMPLETE` | Technical approval, Owner candidate selection, item suitability and cohort publication are separate. Exact selection fingerprints, item lock versions and immutable publication membership fail closed for stale bytes or image-significant facts. Manufacturer scope covers catalogues without `series_id`. |
+| Source/derivative export | `COMPLETE` | Real original and selected derivative bytes plus a manifest and integrity hashes; scopes over 500 records are divided into bounded numbered parts with total/part metadata. |
+| Manufacturer/series logo workflow | `COMPLETE mechanism / per-file fallback` | Owner upload, validation, immutable history, disable, public projection and attribution are implemented. None of the 13 current external candidates has sufficient file-specific evidence for activation; see `CATALOGUE_LOGO_SOURCES.md`. |
 | Account-backed onboarding | `COMPLETE` | Home never forces navigation; completed/skipped state follows the account across browsers with local fallback. |
-| Wishlist, progress and daily Home aggregates | `MISSING` in Wave A | Deliberately owned by Wave B of the same approved package. |
+| Wishlist, progress and daily Home aggregates | `COMPLETE` | Wave B is deployed; this candidate closes cross-surface Add actions, payload fields and formerly bounded selectors. |
 | Better Stack heartbeat delivery from Selectel | `CONFLICT` outside application | App health is normal; Selectel reaches TCP/443 but the external TLS exchange times out. See `BETTER_STACK_HEARTBEAT_SELECTEL_2026-10-21.md`. |
 
 ## Authoring workflow
@@ -82,12 +84,19 @@ until it is reviewed and explicitly republished.
 4. Finalization is CSRF/origin protected and repeat-safe. The durable worker
    decodes the real bytes, enforces the existing size/pixel/format limits,
    strips metadata, preserves a private original and produces WebP derivatives.
-5. The candidate appears in the existing review workspace. Technical media
-   approval and exact release suitability remain separate decisions.
-6. Selecting or uploading a newer candidate does not replace the currently
-   published image. Owner publishes only a fully reviewed cohort. The
+5. The candidate appears in the existing review workspace. A Catalogue
+   Reviewer may grant technical approval, but only Owner/Admin explicitly
+   selects which approved candidate represents the item. Selection appends a
+   new row and retires the prior active selection and suitability decision.
+6. Technical approval or upload alone does not replace the currently published
+   image. The exact selected bytes then receive a separate item-suitability
+   decision. A decision request carries both the selection fingerprint and the
+   item's current lock version, so a stale card cannot approve changed
+   prototype/colour facts.
+7. Owner publishes only a fully reviewed cohort. The
    publication snapshots exact item, media, checksum, selection and decision
-   rows.
+   rows. Journal series, presentation groups and a real manufacturer catalogue
+   with no series use the same fail-closed policy; no fake series is created.
 
 The generated visual standard remains 1536×1024, 3:2, `#F3EAD8`, full vehicle,
 consistent perspective and natural proportions. A 4:3 UI frame uses
@@ -114,8 +123,10 @@ does not require a provider API key.
 ## Material export
 
 The Owner can export a series or manufacturer from the management screen. The
-API also accepts a stable persistent presentation-group key. Each archive is
-bounded to 500 Catalogue items and contains:
+API also accepts a stable persistent presentation-group key. The plan endpoint
+reports the total and number of parts. Each archive is bounded to 500 Catalogue
+items, so the 505-record «Наш автопром» scope downloads as two deterministic
+parts and contains:
 
 - `manifest.json` with Catalogue item UUID, article/issue, publisher/series,
   exact selected media and decision IDs, checksum, versioned rights evidence,
@@ -124,24 +135,30 @@ bounded to 500 Catalogue items and contains:
 - one requested derivative (`thumbnail`, `gallery`, or `detail`);
 - SHA-256 and byte length for every file.
 
-The server downloads each object and verifies stored size/checksum before
-writing it to the ZIP. Temporary files are removed after delivery or on error.
-Storage keys, credentials and expiring signed URLs are excluded.
+Each part records the complete scope count, part number/count, stable slice
+range and the item UUIDs it contains. The union therefore proves that no record
+was omitted. The server downloads each object and verifies stored size/checksum
+before writing it to the ZIP. Temporary files are removed after delivery or on
+error. Storage keys, credentials and expiring signed URLs are excluded.
 
 ## Logo boundary
 
-The inventory in `CATALOGUE_LOGO_SOURCES.md` is a provenance checkpoint, not an
-asset bundle. No current candidate is `SAFE`; official identity pages do not by
-themselves grant republication rights. Catalogue navigation therefore uses the
-localized entity name and the OMA card treatment. A future logo package must
-store a grant/license against the exact checksum and use an isolated validated
-image pipeline. Missing logos never block entity creation or publication.
+Logos have their own model, object prefix and owner route. They never become
+vehicle illustrations or confer media/cohort approval. Activation is
+append-only and stores the exact checksum, source, author/rightsholder, rights
+basis, allowed display context, legal note and public attribution. The server
+requires identified author plus visible attribution for a documented statutory
+exception, and identified rightsholder for licence/permission bases. Current
+external files remain per-entity text fallbacks for the reasons recorded in
+`CATALOGUE_LOGO_SOURCES.md`; missing logos never block publication.
 
 ## Rollback and preservation
 
-Migration `20261021_0055` is additive. It preserves all existing Catalogue UUIDs,
-aliases, source links, media originals/derivatives, factory attempts, 64 active
-suitability decisions and the 52-item Saratov public cohort. Its backfill fails
-instead of accepting a partial Saratov registry or incomplete active media
-publication. Production rollout still requires the normal independent backup,
-schema preflight, immutable image digests and P7.18 rollback evidence.
+Migrations `20261021_0057` and `20261021_0058` are additive. They expand cohort
+scope to real manufacturers and add the isolated logo history; they do not
+rewrite Catalogue UUIDs, aliases, source links, media bytes, factory attempts,
+selection/decision history or active publications. Reconciliation is now
+conflict-preserving: it adds a missing historical decision but never overwrites
+an existing later human decision and never publishes a cohort as a side effect.
+Production rollout still requires the normal independent backup, schema
+preflight, immutable image digests and P7.18 rollback evidence.

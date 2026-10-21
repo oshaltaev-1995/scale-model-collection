@@ -367,6 +367,10 @@ app-root {
   color: var(--ov-rust-300);
 }
 
+.app-sidebar .support-project-link > span:last-child {
+  white-space: nowrap;
+}
+
 .shell-navigation a:hover,
 .site-header a:hover,
 .languages a:hover,

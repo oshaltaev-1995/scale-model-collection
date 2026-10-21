@@ -2569,6 +2569,42 @@
       <trans-unit id="wishlistCatalogueRequired" datatype="html"><source>Choose a Catalogue model.</source><target state="final">Выберите модель из каталога.</target></trans-unit>
       <trans-unit id="wishlistCatalogueSearchError" datatype="html"><source>Could not search the Catalogue.</source><target state="final">Не удалось выполнить поиск по каталогу.</target></trans-unit>
       <trans-unit id="wishlistCatalogueFiltersError" datatype="html"><source>Could not load Catalogue filters.</source><target state="final">Не удалось загрузить фильтры каталога.</target></trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionFactsStale" datatype="html"><source>The Catalogue facts changed. Reload and inspect the item again before deciding.</source><target state="final">Данные каталога изменились. Обновите страницу и снова проверьте запись перед решением.</target></trans-unit>
+      <trans-unit id="catalogueMediaOwnerApproval" datatype="html"><source>Owner approved the manual candidate.</source><target state="final">Владелец подтвердил техническую готовность кандидата.</target></trans-unit>
+      <trans-unit id="catalogueMediaApprovedNotice" datatype="html"><source>Candidate approved. Select it explicitly before suitability review.</source><target state="final">Кандидат одобрен. Явно выберите его перед проверкой пригодности.</target></trans-unit>
+      <trans-unit id="catalogueMediaSelectedNotice" datatype="html"><source>Candidate selected. Suitability review is required for these exact bytes.</source><target state="final">Кандидат выбран. Для этой точной версии файла нужна проверка пригодности.</target></trans-unit>
+      <trans-unit id="catalogueMediaApproveTechnical" datatype="html"><source> Approve technical media checks </source><target state="final">Подтвердить технические проверки</target></trans-unit>
+      <trans-unit id="catalogueMediaSelectCandidate" datatype="html"><source> Select this candidate </source><target state="final">Выбрать этого кандидата</target></trans-unit>
+      <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html"><source> Open suitability review </source><target state="final">Открыть проверку пригодности</target></trans-unit>
+      <trans-unit id="catalogueOpenLogoManager" datatype="html"><source>Manage logos</source><target state="final">Управление логотипами</target></trans-unit>
+      <trans-unit id="catalogueExportPart" datatype="html"><source> · part <x id="INTERPOLATION" equiv-text="{{ part }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ exportParts().length }}"/></source><target state="final"> · часть <x id="INTERPOLATION" equiv-text="{{ part }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ exportParts().length }}"/></target></trans-unit>
+      <trans-unit id="loadMoreCatalogueResults" datatype="html"><source> Load more Catalogue results </source><target state="final">Показать ещё результаты каталога</target></trans-unit>
+      <trans-unit id="wishlistSearchExistingItem" datatype="html"><source>Search my collection</source><target state="final">Поиск по моей коллекции</target></trans-unit>
+      <trans-unit id="catalogueLogoActivated" datatype="html"><source>Logo activated. The previous active version, if any, was preserved and disabled.</source><target state="final">Логотип активирован. Предыдущая активная версия сохранена в истории и отключена.</target></trans-unit>
+      <trans-unit id="catalogueLogoUploadError" datatype="html"><source>Could not validate and activate the logo.</source><target state="final">Не удалось проверить и активировать логотип.</target></trans-unit>
+      <trans-unit id="catalogueLogoDisableError" datatype="html"><source>Could not disable the logo.</source><target state="final">Не удалось отключить логотип.</target></trans-unit>
+      <trans-unit id="catalogueLogoListError" datatype="html"><source>Could not load Catalogue logos.</source><target state="final">Не удалось загрузить логотипы каталога.</target></trans-unit>
+      <trans-unit id="catalogueBackToWorkspace" datatype="html"><source>Back to Catalogue workspace</source><target state="final">Вернуться в рабочую область каталога</target></trans-unit>
+      <trans-unit id="catalogueLogoEyebrow" datatype="html"><source>Catalogue identity assets</source><target state="final">Идентификация разделов каталога</target></trans-unit>
+      <trans-unit id="catalogueLogoTitle" datatype="html"><source>Series and manufacturer logos</source><target state="final">Логотипы серий и изготовителей</target></trans-unit>
+      <trans-unit id="catalogueLogoIntro" datatype="html"><source>Logos are separate from vehicle media. Each active file keeps its source, checksum, usage context and legal basis.</source><target state="final">Логотипы отделены от изображений моделей. Для каждого активного файла сохраняются источник, контрольная сумма, контекст использования и правовое основание.</target></trans-unit>
+      <trans-unit id="catalogueLogoTargetType" datatype="html"><source>Target type</source><target state="final">Тип назначения</target></trans-unit>
+      <trans-unit id="catalogueLogoCatalogueSection" datatype="html"><source>Catalogue section</source><target state="final">Раздел каталога</target></trans-unit>
+      <trans-unit id="catalogueLogoTarget" datatype="html"><source>Exact target</source><target state="final">Точное назначение</target></trans-unit>
+      <trans-unit id="chooseAction" datatype="html"><source>Choose</source><target state="final">Выберите</target></trans-unit>
+      <trans-unit id="catalogueLogoFile" datatype="html"><source>Logo file</source><target state="final">Файл логотипа</target></trans-unit>
+      <trans-unit id="catalogueLogoChooseRights" datatype="html"><source>Choose a documented basis</source><target state="final">Выберите документированное основание</target></trans-unit>
+      <trans-unit id="catalogueLogoStatutoryException" datatype="html"><source>Information use under a documented statutory exception</source><target state="final">Информационное использование по документированному исключению закона</target></trans-unit>
+      <trans-unit id="catalogueLogoRightsHolder" datatype="html"><source>Rights holder (if established)</source><target state="final">Правообладатель (если установлен)</target></trans-unit>
+      <trans-unit id="catalogueLogoAuthor" datatype="html"><source>Author (if established)</source><target state="final">Автор (если установлен)</target></trans-unit>
+      <trans-unit id="catalogueLogoUsageContext" datatype="html"><source>Allowed display context</source><target state="final">Допустимый контекст показа</target></trans-unit>
+      <trans-unit id="catalogueLogoLegalNote" datatype="html"><source>File-specific legal note</source><target state="final">Правовое примечание к файлу</target></trans-unit>
+      <trans-unit id="catalogueLogoActivate" datatype="html"><source>Validate and activate logo</source><target state="final">Проверить и активировать логотип</target></trans-unit>
+      <trans-unit id="catalogueLogoDisable" datatype="html"><source>Disable</source><target state="final">Отключить</target></trans-unit>
+      <trans-unit id="catalogueLogoPublicSource" datatype="html"><source>Logo source</source><target state="final">Источник логотипа</target></trans-unit>
+      <trans-unit id="catalogueBrowseByCatalogues" datatype="html"><source>Catalogues</source><target state="final">Каталоги</target></trans-unit>
+      <trans-unit id="catalogueAllModelsLink" datatype="html"><source>All models and search</source><target state="final">Все модели и поиск</target></trans-unit>
+      <trans-unit id="catalogueRecordsShort" datatype="html"><source>records</source><target state="final">позиций</target></trans-unit>
     </body>
   </file>
 </xliff>

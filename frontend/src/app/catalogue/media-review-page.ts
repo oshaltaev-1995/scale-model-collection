@@ -247,6 +247,36 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     return typeof entry['url'] === 'string' ? entry['url'] : '';
   }
 
+  protected canSelectAlternative(entry: Record<string, unknown>): boolean {
+    return (
+      this.isOwner() &&
+      entry['source'] === 'catalogue_media' &&
+      entry['status'] === 'approved' &&
+      entry['id'] !== this.detail()?.selection?.media_id
+    );
+  }
+
+  protected selectAlternative(entry: Record<string, unknown>): void {
+    const item = this.detail();
+    const mediaId = typeof entry['id'] === 'string' ? entry['id'] : '';
+    if (!item || !mediaId || !this.canSelectAlternative(entry) || this.pending()) return;
+    this.pending.set(true);
+    this.error.set('');
+    this.api
+      .selectCandidate(mediaId)
+      .pipe(finalize(() => this.pending.set(false)))
+      .subscribe({
+        next: () => {
+          this.notice.set(
+            $localize`:@@catalogueMediaSelectedNotice:Candidate selected. Suitability review is required for these exact bytes.`,
+          );
+          this.loadItems();
+          this.loadDetail(item.id);
+        },
+        error: (error) => this.error.set(this.api.errorMessage(error)),
+      });
+  }
+
   protected itemMeta(item: CatalogueIllustrationReviewItem): string {
     return [
       item.series_name ?? item.manufacturer_name,
@@ -382,7 +412,9 @@ export class CatalogueMediaReviewPage implements OnInit, OnDestroy {
     if (item.presentation_group) {
       return { kind: 'presentation_group', key: item.presentation_group };
     }
-    return item.series_id ? { kind: 'series', key: item.series_id } : null;
+    return item.series_id
+      ? { kind: 'series', key: item.series_id }
+      : { kind: 'manufacturer', key: item.manufacturer_id };
   }
 
   private loadManufacturers(): void {

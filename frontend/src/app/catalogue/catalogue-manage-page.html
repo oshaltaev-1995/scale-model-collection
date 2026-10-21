@@ -7,7 +7,12 @@
         Create and maintain reference records. Publishing is always a separate deliberate action.
       </p>
     </div>
-    <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview">Open image review</a>
+    <div class="header-actions">
+      <a routerLink="/catalogue/media-review" i18n="@@catalogueOpenMediaReview"
+        >Open image review</a
+      >
+      <a routerLink="/catalogue/logos" i18n="@@catalogueOpenLogoManager">Manage logos</a>
+    </div>
   </header>
   <nav
     class="entity-tabs"
@@ -88,9 +93,16 @@
         </div>
         @if (selected(); as current) {
           @if (kind() === 'manufacturers' || kind() === 'series') {
-            <a [href]="exportUrl(current)" i18n="@@catalogueDownloadMaterials"
-              >Download source materials</a
-            >
+            @for (part of exportParts(); track part) {
+              <a [href]="exportUrl(current, part)">
+                <span i18n="@@catalogueDownloadMaterials">Download source materials</span>
+                @if (exportParts().length > 1) {
+                  <span i18n="@@catalogueExportPart">
+                    · part {{ part }} of {{ exportParts().length }}</span
+                  >
+                }
+              </a>
+            }
           }
           <span i18n="@@catalogueVersionLabel">Version {{ current.lock_version }}</span>
         }

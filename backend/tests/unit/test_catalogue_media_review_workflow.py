@@ -8,7 +8,10 @@ from pydantic import TypeAdapter
 
 from scale_model_collection.catalogue_contributions import ContributionCreate
 from scale_model_collection.catalogue_media_review import selection_fingerprint
-from scale_model_collection.catalogue_review_reconciliation_cli import _targets
+from scale_model_collection.catalogue_review_reconciliation_cli import (
+    _existing_decision_record,
+    _targets,
+)
 
 REPOSITORY = Path(__file__).parents[3]
 
@@ -59,6 +62,21 @@ def test_reconciliation_is_exactly_52_saratov_and_12_cross_series_destinations()
     assert sum(target["scope"] == "saratov" for target in targets) == 52
     assert sum(target["scope"] == "cross_series" for target in targets) == 12
     assert all(len(target["checksum"]) == 64 for target in targets)
+
+
+def test_reconciliation_preserves_a_later_owner_rejection_as_an_explicit_conflict() -> None:
+    item_id = uuid4()
+    record, conflict = _existing_decision_record(
+        item_id=item_id,
+        decision="replacement_required",
+        decision_source="manual_review",
+    )
+    assert record == {
+        "item_id": str(item_id),
+        "decision": "replacement_required",
+        "decision_source": "manual_review",
+    }
+    assert conflict is True
 
 
 def test_missing_series_is_a_typed_standalone_contribution() -> None:

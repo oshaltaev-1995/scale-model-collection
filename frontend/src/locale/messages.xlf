@@ -21558,6 +21558,42 @@
           <context context-type="linenumber">579</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="catalogueIllustrationDecisionFactsStale" datatype="html"><source>The Catalogue facts changed. Reload and inspect the item again before deciding.</source></trans-unit>
+      <trans-unit id="catalogueMediaOwnerApproval" datatype="html"><source>Owner approved the manual candidate.</source></trans-unit>
+      <trans-unit id="catalogueMediaApprovedNotice" datatype="html"><source>Candidate approved. Select it explicitly before suitability review.</source></trans-unit>
+      <trans-unit id="catalogueMediaSelectedNotice" datatype="html"><source>Candidate selected. Suitability review is required for these exact bytes.</source></trans-unit>
+      <trans-unit id="catalogueMediaApproveTechnical" datatype="html"><source> Approve technical media checks </source></trans-unit>
+      <trans-unit id="catalogueMediaSelectCandidate" datatype="html"><source> Select this candidate </source></trans-unit>
+      <trans-unit id="catalogueMediaOpenSuitabilityReview" datatype="html"><source> Open suitability review </source></trans-unit>
+      <trans-unit id="catalogueOpenLogoManager" datatype="html"><source>Manage logos</source></trans-unit>
+      <trans-unit id="catalogueExportPart" datatype="html"><source> · part <x id="INTERPOLATION" equiv-text="{{ part }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ exportParts().length }}"/></source></trans-unit>
+      <trans-unit id="loadMoreCatalogueResults" datatype="html"><source> Load more Catalogue results </source></trans-unit>
+      <trans-unit id="wishlistSearchExistingItem" datatype="html"><source>Search my collection</source></trans-unit>
+      <trans-unit id="catalogueLogoActivated" datatype="html"><source>Logo activated. The previous active version, if any, was preserved and disabled.</source></trans-unit>
+      <trans-unit id="catalogueLogoUploadError" datatype="html"><source>Could not validate and activate the logo.</source></trans-unit>
+      <trans-unit id="catalogueLogoDisableError" datatype="html"><source>Could not disable the logo.</source></trans-unit>
+      <trans-unit id="catalogueLogoListError" datatype="html"><source>Could not load Catalogue logos.</source></trans-unit>
+      <trans-unit id="catalogueBackToWorkspace" datatype="html"><source>Back to Catalogue workspace</source></trans-unit>
+      <trans-unit id="catalogueLogoEyebrow" datatype="html"><source>Catalogue identity assets</source></trans-unit>
+      <trans-unit id="catalogueLogoTitle" datatype="html"><source>Series and manufacturer logos</source></trans-unit>
+      <trans-unit id="catalogueLogoIntro" datatype="html"><source>Logos are separate from vehicle media. Each active file keeps its source, checksum, usage context and legal basis.</source></trans-unit>
+      <trans-unit id="catalogueLogoTargetType" datatype="html"><source>Target type</source></trans-unit>
+      <trans-unit id="catalogueLogoCatalogueSection" datatype="html"><source>Catalogue section</source></trans-unit>
+      <trans-unit id="catalogueLogoTarget" datatype="html"><source>Exact target</source></trans-unit>
+      <trans-unit id="chooseAction" datatype="html"><source>Choose</source></trans-unit>
+      <trans-unit id="catalogueLogoFile" datatype="html"><source>Logo file</source></trans-unit>
+      <trans-unit id="catalogueLogoChooseRights" datatype="html"><source>Choose a documented basis</source></trans-unit>
+      <trans-unit id="catalogueLogoStatutoryException" datatype="html"><source>Information use under a documented statutory exception</source></trans-unit>
+      <trans-unit id="catalogueLogoRightsHolder" datatype="html"><source>Rights holder (if established)</source></trans-unit>
+      <trans-unit id="catalogueLogoAuthor" datatype="html"><source>Author (if established)</source></trans-unit>
+      <trans-unit id="catalogueLogoUsageContext" datatype="html"><source>Allowed display context</source></trans-unit>
+      <trans-unit id="catalogueLogoLegalNote" datatype="html"><source>File-specific legal note</source></trans-unit>
+      <trans-unit id="catalogueLogoActivate" datatype="html"><source>Validate and activate logo</source></trans-unit>
+      <trans-unit id="catalogueLogoDisable" datatype="html"><source>Disable</source></trans-unit>
+      <trans-unit id="catalogueLogoPublicSource" datatype="html"><source>Logo source</source></trans-unit>
+      <trans-unit id="catalogueBrowseByCatalogues" datatype="html"><source>Catalogues</source></trans-unit>
+      <trans-unit id="catalogueAllModelsLink" datatype="html"><source>All models and search</source></trans-unit>
+      <trans-unit id="catalogueRecordsShort" datatype="html"><source>records</source></trans-unit>
     </body>
   </file>
 </xliff>

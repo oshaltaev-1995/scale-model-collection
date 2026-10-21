@@ -34,6 +34,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly notice = signal('');
   protected readonly conflict = signal(false);
+  protected readonly exportParts = signal<number[]>([]);
   protected query = '';
   protected name = '';
   protected displayNameEn = '';
@@ -116,6 +117,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.error.set('');
     this.notice.set('');
     this.conflict.set(false);
+    this.loadExportPlan(record);
   }
 
   protected newRecord(): void {
@@ -147,6 +149,7 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     this.error.set('');
     this.notice.set('');
     this.conflict.set(false);
+    this.exportParts.set([]);
   }
 
   protected save(addNext = false): void {
@@ -258,11 +261,26 @@ export class CatalogueManagePage implements OnInit, OnDestroy {
     return labels[status];
   }
 
-  protected exportUrl(record: AuthoringRecord): string {
+  protected exportUrl(record: AuthoringRecord, part = 1): string {
     return this.api.materialsExportUrl(
       this.kind() === 'series' ? 'series' : 'manufacturer',
       record.id,
+      part,
     );
+  }
+
+  private loadExportPlan(record: AuthoringRecord): void {
+    if (this.kind() === 'items') {
+      this.exportParts.set([]);
+      return;
+    }
+    this.api
+      .materialsExportPlan(this.kind() === 'series' ? 'series' : 'manufacturer', record.id)
+      .subscribe({
+        next: (plan) =>
+          this.exportParts.set(Array.from({ length: plan.part_count }, (_, index) => index + 1)),
+        error: () => this.exportParts.set([]),
+      });
   }
 
   private input(): AuthoringInput {

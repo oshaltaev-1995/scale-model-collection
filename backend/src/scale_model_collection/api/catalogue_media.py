@@ -17,6 +17,7 @@ from scale_model_collection.api.catalogue_review_auth import (
     ReviewerAuth,
     ReviewerUnsafeAuth,
 )
+from scale_model_collection.api.owner_admin_auth import OwnerAdminUnsafeAuth
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
 from scale_model_collection.catalogue_display_names import catalogue_item_display_name
 from scale_model_collection.catalogue_illustration_factory import sync_illustration_moderation
@@ -33,6 +34,10 @@ from scale_model_collection.catalogue_media import (
     review_row,
     set_primary,
     validate_rights,
+)
+from scale_model_collection.catalogue_media_review import (
+    CatalogueIllustrationReviewError,
+    select_item_media,
 )
 from scale_model_collection.catalogue_merges import CatalogueMergeError, resolve_catalogue_item
 from scale_model_collection.catalogue_prototype_display import prototype_display_labels
@@ -1601,6 +1606,52 @@ async def make_catalogue_media_primary(
                 request_id=_request_id(request),
                 actor_user_id=auth.user.id,
                 metadata={"catalogue_item_id": str(row.catalogue_item_id)},
+            )
+        return await _submission_response(
+            row,
+            session,
+            storage,
+            _settings(request),
+            include_submitter=True,
+            locale=auth.user.preferred_locale,
+        )
+    except CatalogueMediaError as exc:
+        raise _media_error(exc) from exc
+
+
+@reviewer_router.post("/{media_id}/select", response_model=CatalogueMediaSubmissionResponse)
+async def select_catalogue_media_candidate(
+    media_id: UUID,
+    request: Request,
+    auth: OwnerAdminUnsafeAuth,
+    session: DBSession,
+    storage: Storage,
+) -> CatalogueMediaSubmissionResponse:
+    try:
+        async with session.begin():
+            row = await _review_submission(session, media_id=media_id, lock=True)
+            await _canonical_item(session, row.catalogue_item_id, lock=True)
+            try:
+                selection = await select_item_media(
+                    session,
+                    item_id=row.catalogue_item_id,
+                    media_id=row.id,
+                    selected_by_user_id=auth.user.id,
+                )
+            except CatalogueIllustrationReviewError as exc:
+                raise CatalogueMediaError(exc.code) from exc
+            audit(
+                session,
+                action="catalogue_media.candidate_selected",
+                target_user_id=row.submitter_user_id,
+                resource_type="catalogue_media",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+                metadata={
+                    "catalogue_item_id": str(row.catalogue_item_id),
+                    "selection_id": str(selection.id),
+                },
             )
         return await _submission_response(
             row,

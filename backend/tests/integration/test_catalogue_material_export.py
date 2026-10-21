@@ -66,7 +66,8 @@ async def catalogue_export_context() -> AsyncIterator[
         await connection.execute(
             text(
                 "TRUNCATE audit_events, background_jobs, users, "
-                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+                "catalogue_manufacturers, catalogue_presentation_groups "
+                "RESTART IDENTITY CASCADE"
             )
         )
     storage = ExportMemoryStorage()
@@ -83,7 +84,8 @@ async def catalogue_export_context() -> AsyncIterator[
         await connection.execute(
             text(
                 "TRUNCATE audit_events, background_jobs, users, "
-                "catalogue_manufacturers RESTART IDENTITY CASCADE"
+                "catalogue_manufacturers, catalogue_presentation_groups "
+                "RESTART IDENTITY CASCADE"
             )
         )
     await database.dispose()
@@ -157,6 +159,7 @@ async def test_material_export_is_owner_only_and_contains_real_selected_files(
         headers=reviewer_headers,
         json={
             "expected_selection_fingerprint": fingerprint,
+            "expected_item_lock_version": review_page.json()["items"][0]["item_lock_version"],
             "decision": "suitable",
         },
     )
@@ -260,7 +263,7 @@ async def test_material_export_is_owner_only_and_contains_real_selected_files(
 
 
 @pytest.mark.integration
-async def test_material_export_rejects_unknown_and_over_limit_scopes(
+async def test_material_export_rejects_unknown_and_pages_over_limit_scopes(
     catalogue_export_context: tuple[
         AsyncClient, AsyncClient, AsyncClient, Database, Settings, ExportMemoryStorage
     ],
@@ -285,10 +288,56 @@ async def test_material_export_rejects_unknown_and_over_limit_scopes(
                 name=f"Oversized export model {index:03d}",
             )
         manufacturer_id = manufacturer.id
-    oversized = await owner.get(
+    plan = await owner.get(
+        f"{EXPORT_PATH}/plan",
+        headers=owner_headers,
+        params={"scope_kind": "manufacturer", "scope_key": str(manufacturer_id)},
+    )
+    assert plan.status_code == 200, plan.text
+    assert plan.json() == {
+        "scope_item_count": 501,
+        "part_count": 2,
+        "part_size": 500,
+    }
+
+    first = await owner.get(
         EXPORT_PATH,
         headers=owner_headers,
         params={"scope_kind": "manufacturer", "scope_key": str(manufacturer_id)},
     )
-    assert oversized.status_code == 422
-    assert oversized.json()["detail"]["code"] == "CATALOGUE_MATERIAL_EXPORT_ITEM_LIMIT"
+    second = await owner.get(
+        EXPORT_PATH,
+        headers=owner_headers,
+        params={
+            "scope_kind": "manufacturer",
+            "scope_key": str(manufacturer_id),
+            "part": 2,
+        },
+    )
+    assert first.status_code == second.status_code == 200
+    with zipfile.ZipFile(BytesIO(first.content)) as archive:
+        first_manifest = json.loads(archive.read("manifest.json"))
+    with zipfile.ZipFile(BytesIO(second.content)) as archive:
+        second_manifest = json.loads(archive.read("manifest.json"))
+    assert first_manifest["scope_item_count"] == second_manifest["scope_item_count"] == 501
+    assert first_manifest["part"] == 1
+    assert second_manifest["part"] == 2
+    assert first_manifest["part_count"] == second_manifest["part_count"] == 2
+    exported_ids = {
+        row["catalogue_item_id"]
+        for manifest in (first_manifest, second_manifest)
+        for row in manifest["items"]
+    }
+    assert len(exported_ids) == 501
+
+    missing_part = await owner.get(
+        EXPORT_PATH,
+        headers=owner_headers,
+        params={
+            "scope_kind": "manufacturer",
+            "scope_key": str(manufacturer_id),
+            "part": 3,
+        },
+    )
+    assert missing_part.status_code == 404
+    assert missing_part.json()["detail"]["code"] == "CATALOGUE_MATERIAL_EXPORT_PART_INVALID"

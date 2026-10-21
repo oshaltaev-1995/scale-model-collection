@@ -265,10 +265,43 @@ test('English login is mobile-safe and sends the CSRF header', async ({ page }) 
       body: '{"version":1,"outcome":null,"completed_at":null}',
     });
   });
+  await page.route('**/api/v1/catalogue/progress', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
+  );
+  await page.route('**/api/v1/catalogue/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":6,"total":0}',
+    }),
+  );
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"next_cursor":null}',
+    }),
+  );
 
   const sessionCheck = page.waitForResponse('**/api/v1/auth/me');
   await page.goto(`${origin}/login`);
   await sessionCheck;
+  await page.unroute('**/api/v1/auth/me');
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: '51b932bb-0068-45ce-bf85-df2fc8a0a367',
+        email: 'collector@example.com',
+        preferred_locale: 'en',
+        preferred_currency: 'EUR',
+        status: 'active',
+        default_collection_id: 'ba30ef72-aa56-44d9-8573-6eb634ff9743',
+        default_collection_name: 'My Collection',
+      }),
+    }),
+  );
   await expect(page.getByRole('heading', { name: 'Return to your collection' })).toBeVisible();
   await page.getByLabel('Email').fill('collector@example.com');
   await page.getByLabel('Password').fill('a secure password for browser tests');

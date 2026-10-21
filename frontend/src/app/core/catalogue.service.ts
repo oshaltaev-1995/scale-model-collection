@@ -92,6 +92,9 @@ export interface CatalogueItemReference {
   merged_into_id?: string | null;
   merged_at?: string | null;
   primary_image?: CataloguePrimaryImage | null;
+  owned?: boolean;
+  wishlist_state?: 'active' | 'fulfilled' | 'dismissed' | null;
+  wishlist_item_id?: string | null;
 }
 
 export interface CataloguePage<T> {
@@ -138,9 +141,26 @@ export interface CatalogueItemQuery {
   seriesId?: string;
   scaleId?: string;
   presentationGroup?: string;
-  sort?: 'catalogue' | 'title' | 'article';
+  sort?: 'catalogue' | 'title' | 'article' | 'newest';
+  ownership?: 'all' | 'owned' | 'missing';
   page?: number;
   pageSize?: number;
+}
+
+export interface CatalogueProgress {
+  scope_kind: 'series' | 'presentation_group';
+  scope_key: string;
+  label: string;
+  route: string;
+  revision_id: string;
+  revision_number: number;
+  revision_published_at: string;
+  catalogue_completeness: 'complete' | 'incomplete' | 'unknown';
+  release_state: 'ongoing' | 'completed' | 'unknown';
+  total_positions: number;
+  owned_positions: number;
+  missing_positions: number;
+  missing_catalogue_item_ids: string[];
 }
 
 export const SARATOV_HISTORICAL_LINEAGE_GROUP = 'saratov-historical-lineage-v1';
@@ -210,6 +230,7 @@ export class CatalogueService {
       ['scale_id', query.scaleId],
       ['presentation_group', query.presentationGroup],
       ['sort', query.sort],
+      ['ownership', query.ownership],
     ] as const) {
       if (value) params = params.set(key, value);
     }
@@ -230,6 +251,16 @@ export class CatalogueService {
     return this.http.get<CatalogueSeriesDetail>(
       `${this.apiBase}/catalogue/series/${encodeURIComponent(id)}`,
     );
+  }
+
+  getSeriesProgress(id: string): Observable<CatalogueProgress> {
+    return this.http.get<CatalogueProgress>(
+      `${this.apiBase}/catalogue/series/${encodeURIComponent(id)}/progress`,
+    );
+  }
+
+  listProgress(): Observable<{ items: CatalogueProgress[] }> {
+    return this.http.get<{ items: CatalogueProgress[] }>(`${this.apiBase}/catalogue/progress`);
   }
 
   getItem(id: string): Observable<CatalogueItemReference> {

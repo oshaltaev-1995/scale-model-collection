@@ -130,6 +130,14 @@
           <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
         </select>
       </label>
+      <label for="catalogue-ownership">
+        <span i18n="@@catalogueOwnershipFilter">Collection status</span>
+        <select id="catalogue-ownership" name="catalogueOwnership" [(ngModel)]="ownership">
+          <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
+          <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
+          <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
+        </select>
+      </label>
     </div>
     <div class="filter-actions">
       <button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
@@ -147,6 +155,9 @@
   <div class="catalogue-results-heading">
     <p aria-live="polite">{{ resultSummary() }}</p>
   </div>
+  @if (wishlistError()) {
+    <p class="inline-error" role="alert">{{ wishlistError() }}</p>
+  }
 
   @if (loading()) {
     <div class="catalogue-state" role="status">
@@ -212,6 +223,16 @@
               <span class="card-meta">{{ itemMeta(item) }}</span>
             </span>
           </a>
+          <button
+            class="wishlist-action"
+            type="button"
+            [class.active]="item.wishlist_state === 'active'"
+            [disabled]="wishlistBusy().has(item.id)"
+            (click)="toggleWishlist(item)"
+          >
+            <span aria-hidden="true">{{ item.wishlist_state === 'active' ? '♥' : '♡' }}</span>
+            {{ wishlistLabel(item) }}
+          </button>
         </li>
       }
     </ul>

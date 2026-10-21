@@ -865,8 +865,12 @@ def _human_tables(
             )
             wishlist_rows.append(
                 {
+                    "ID позиции Catalogue" if ru else "Catalogue item ID": item.get(
+                        "catalogue_item_id"
+                    ),
                     "Название" if ru else "Name": item.get("name"),
                     "Производитель" if ru else "Manufacturer": item.get("manufacturer"),
+                    "Серия" if ru else "Series": item.get("series"),
                     "Номер модели" if ru else "Model number": item.get("model_number"),
                     "Приоритет" if ru else "Priority": item.get("priority"),
                     "Целевая коллекция" if ru else "Target collection": collections.get(

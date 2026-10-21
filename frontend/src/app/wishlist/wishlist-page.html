@@ -141,6 +141,12 @@
               <dd>{{ item.scale }}</dd>
             </div>
           }
+          @if (item.series) {
+            <div>
+              <dt i18n="@@seriesLabel">Series</dt>
+              <dd>{{ item.series }}</dd>
+            </div>
+          }
           @if (item.model_number) {
             <div>
               <dt i18n="@@modelNumber">Model number</dt>
@@ -278,31 +284,159 @@
         @if (dialogError()) {
           <p class="dialog-error" role="alert">{{ dialogError() }}</p>
         }
+        @if (!editingId()) {
+          <div
+            class="wishlist-mode-tabs"
+            role="group"
+            aria-label="Wishlist source"
+            i18n-aria-label="@@wishlistSourceMode"
+          >
+            <button
+              type="button"
+              [class.active]="createMode() === 'catalogue'"
+              (click)="chooseCreateMode('catalogue')"
+              i18n="@@wishlistFromCatalogue"
+            >
+              From Catalogue
+            </button>
+            <button
+              type="button"
+              [class.active]="createMode() === 'manual'"
+              (click)="chooseCreateMode('manual')"
+              i18n="@@wishlistManual"
+            >
+              Manual entry
+            </button>
+          </div>
+        }
         <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
           <legend class="sr-only">{{ formTitle() }}</legend>
-          <label class="wide"
-            ><span i18n="@@itemName">Item name</span
-            ><input name="wishlistName" [(ngModel)]="name" required maxlength="240"
-          /></label>
-          <label
-            ><span i18n="@@manufacturerLabel">Manufacturer</span
-            ><input name="wishlistManufacturer" [(ngModel)]="manufacturer"
-          /></label>
-          <label
-            ><span i18n="@@scaleLabel">Scale</span><input name="wishlistScale" [(ngModel)]="scale"
-          /></label>
-          <label
-            ><span i18n="@@modelNumber">Model number</span
-            ><input name="wishlistModelNumber" [(ngModel)]="modelNumber"
-          /></label>
-          <label
-            ><span i18n="@@articleNumber">Article number</span
-            ><input name="wishlistArticleNumber" [(ngModel)]="articleNumber"
-          /></label>
-          <label class="wide"
-            ><span i18n="@@desiredVariant">Desired variant</span
-            ><input name="wishlistVariant" [(ngModel)]="desiredVariant"
-          /></label>
+          @if (createMode() === 'catalogue' && !editingId()) {
+            <div class="catalogue-wishlist-search wide">
+              <label for="wishlist-catalogue-query" i18n="@@catalogueSearchLabel"
+                >Search Catalogue</label
+              >
+              <div>
+                <input
+                  id="wishlist-catalogue-query"
+                  name="wishlistCatalogueQuery"
+                  [(ngModel)]="catalogueQuery"
+                  type="search"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  (click)="searchCatalogue()"
+                  [disabled]="!catalogueSearchReady() || catalogueSearching()"
+                  i18n="@@searchAction"
+                >
+                  Search
+                </button>
+              </div>
+              <div class="catalogue-wishlist-filters">
+                <app-searchable-picker
+                  label="Scale-model maker / publisher"
+                  i18n-label="@@catalogueManufacturerFilter"
+                  placeholder="All scale-model makers / publishers"
+                  i18n-placeholder="@@catalogueAllManufacturers"
+                  [options]="manufacturerOptions()"
+                  [value]="catalogueManufacturerId"
+                  [disabled]="catalogueFiltersLoading()"
+                  (valueChange)="catalogueManufacturerChanged($event)"
+                />
+                <app-searchable-picker
+                  label="Series"
+                  i18n-label="@@catalogueSeriesFilter"
+                  placeholder="All series"
+                  i18n-placeholder="@@catalogueAllSeries"
+                  [options]="seriesOptions()"
+                  [value]="catalogueSeriesId"
+                  [disabled]="catalogueFiltersLoading()"
+                  (valueChange)="catalogueSeriesId = $event"
+                />
+                <label for="wishlist-catalogue-scale">
+                  <span i18n="@@catalogueScaleFilter">Scale</span>
+                  <select
+                    id="wishlist-catalogue-scale"
+                    name="wishlistCatalogueScale"
+                    [(ngModel)]="catalogueScaleId"
+                    [disabled]="catalogueFiltersLoading()"
+                  >
+                    <option value="" i18n="@@catalogueAllScales">All scales</option>
+                    @for (scaleOption of catalogueScales(); track scaleOption.id) {
+                      <option [value]="scaleOption.id">{{ scaleOption.display_name }}</option>
+                    }
+                  </select>
+                </label>
+              </div>
+              @if (catalogueSearching()) {
+                <p role="status" i18n="@@catalogueLoading">Loading Catalogue records…</p>
+              }
+              <ul>
+                @for (record of catalogueResults(); track record.id) {
+                  <li>
+                    <button
+                      type="button"
+                      [class.selected]="selectedCatalogueItem()?.id === record.id"
+                      (click)="selectCatalogueItem(record)"
+                    >
+                      <span class="catalogue-result-media">
+                        @if (record.primary_image) {
+                          <img
+                            [src]="record.primary_image.url"
+                            [alt]="record.primary_image.alt_text || record.name"
+                          />
+                        } @else {
+                          <app-catalogue-media-placeholder />
+                        }
+                      </span>
+                      <span class="catalogue-result-copy">
+                        <strong>{{ record.name }}</strong>
+                        <small
+                          >{{ record.manufacturer.name }} ·
+                          {{ record.series?.name || record.article_number || '' }}</small
+                        >
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
+              @if (selectedCatalogueItem(); as selected) {
+                <p class="selected-catalogue" role="status" i18n="@@wishlistCatalogueSelected">
+                  Selected: {{ selected.name }}
+                </p>
+              }
+            </div>
+          } @else if (createMode() === 'manual') {
+            <label class="wide"
+              ><span i18n="@@itemName">Item name</span
+              ><input name="wishlistName" [(ngModel)]="name" required maxlength="240"
+            /></label>
+            <label
+              ><span i18n="@@manufacturerLabel">Manufacturer</span
+              ><input name="wishlistManufacturer" [(ngModel)]="manufacturer"
+            /></label>
+            <label
+              ><span i18n="@@scaleLabel">Scale</span
+              ><input name="wishlistScale" [(ngModel)]="scale"
+            /></label>
+            <label
+              ><span i18n="@@modelNumber">Model number</span
+              ><input name="wishlistModelNumber" [(ngModel)]="modelNumber"
+            /></label>
+            <label
+              ><span i18n="@@articleNumber">Article number</span
+              ><input name="wishlistArticleNumber" [(ngModel)]="articleNumber"
+            /></label>
+            <label
+              ><span i18n="@@seriesLabel">Series</span
+              ><input name="wishlistSeries" [(ngModel)]="series"
+            /></label>
+            <label class="wide"
+              ><span i18n="@@desiredVariant">Desired variant</span
+              ><input name="wishlistVariant" [(ngModel)]="desiredVariant"
+            /></label>
+          }
           <label
             ><span i18n="@@desiredCondition">Desired condition</span
             ><input name="wishlistCondition" [(ngModel)]="desiredCondition"
@@ -358,7 +492,14 @@
             i18n="@@cancelAction"
           >
             Cancel</button
-          ><button class="primary" type="submit" [disabled]="dialogPending() || !name.trim()">
+          ><button
+            class="primary"
+            type="submit"
+            [disabled]="
+              dialogPending() ||
+              (createMode() === 'manual' ? !name.trim() : !editingId() && !selectedCatalogueItem())
+            "
+          >
             @if (dialogPending()) {
               <span i18n="@@savingAction">Saving…</span>
             } @else {
@@ -406,101 +547,148 @@
           Maximum price, desired condition and desired variant are not copied as actual acquisition
           facts.
         </p>
-        <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
-          <legend class="sr-only">{{ wanted.name }}</legend>
-          <label class="wide"
-            ><span i18n="@@targetCollection">Target collection</span
-            ><select name="conversionCollection" [(ngModel)]="conversionCollectionId" required>
-              @for (collection of activeCollections(); track collection.id) {
-                <option [value]="collection.id">
-                  {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
-                </option>
-              }
-            </select></label
-          >
-          <label
-            ><span i18n="@@holdingRole">Holding role</span
-            ><select name="conversionRole" [(ngModel)]="conversionRole">
-              <option value="collection" i18n="@@curatedCollectionRole">Collection</option>
-              <option value="duplicate" i18n="@@duplicateRole">Duplicate / reserve</option>
-            </select></label
-          >
-          <label
-            ><span i18n="@@actualCondition">Actual condition (optional)</span
-            ><select name="actualCondition" [(ngModel)]="actualCondition">
-              <option value="" i18n="@@notRecorded">Not recorded</option>
-              <option value="mint" i18n="@@conditionMint">Mint</option>
-              <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
-              <option value="good" i18n="@@conditionGood">Good</option>
-              <option value="fair" i18n="@@conditionFair">Fair</option>
-              <option value="poor" i18n="@@conditionPoor">Poor</option>
-              <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
-              <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
-              <option value="other" i18n="@@conditionOther">Other</option>
-            </select></label
-          >
-        </fieldset>
-        <label class="check"
-          ><input
-            type="checkbox"
-            name="recordAcquisition"
-            [(ngModel)]="recordAcquisition"
-            [disabled]="dialogPending()"
-          /><span i18n="@@recordActualAcquisition">Record actual acquisition details</span></label
+        <div
+          class="wishlist-mode-tabs"
+          role="group"
+          aria-label="Acquisition result"
+          i18n-aria-label="@@wishlistConversionMode"
         >
-        @if (recordAcquisition) {
-          <fieldset class="form-grid" [disabled]="dialogPending()">
-            <legend i18n="@@actualAcquisition">Actual acquisition</legend>
-            <label
-              ><span i18n="@@acquisitionType">Type</span
-              ><select name="acquisitionType" [(ngModel)]="acquisitionType">
-                <option value="purchase" i18n="@@acquisitionPurchase">Purchase</option>
-                <option value="gift" i18n="@@acquisitionGift">Gift</option>
-                <option value="exchange" i18n="@@acquisitionExchange">Exchange</option>
-                <option value="inheritance" i18n="@@acquisitionInheritance">Inheritance</option>
-                <option value="other" i18n="@@otherValue">Other</option>
-              </select></label
-            >
-            <label
-              ><span i18n="@@conversionAcquisitionDate">Date (optional)</span
-              ><input name="acquisitionDate" type="date" [(ngModel)]="acquisitionDate"
-            /></label>
-            <label
-              ><span i18n="@@datePrecision">Date precision</span
-              ><select name="acquisitionPrecision" [(ngModel)]="acquisitionPrecision">
-                <option value="exact_day" i18n="@@precisionExact">Exact day</option>
-                <option value="approximate" i18n="@@precisionApproximate">Approximate</option>
-              </select></label
-            >
-            <label
-              ><span i18n="@@dateDisplayText">Display text</span
-              ><input name="acquisitionDisplay" [(ngModel)]="acquisitionDisplay"
-            /></label>
-            <label
-              ><span i18n="@@sellerName">Seller / source person</span
-              ><input name="sellerName" [(ngModel)]="sellerName"
-            /></label>
-            <label
-              ><span i18n="@@sourceLabel">Source</span><input name="source" [(ngModel)]="source"
-            /></label>
-            <label
-              ><span i18n="@@actualPrice">Actual price</span
-              ><input
-                name="actualPrice"
-                type="number"
-                min="0"
-                step="0.01"
-                [(ngModel)]="actualPrice"
-            /></label>
-            <label
-              ><span i18n="@@currency">Currency</span
-              ><input name="actualCurrency" maxlength="3" [(ngModel)]="actualCurrency"
-            /></label>
-            <label class="wide"
-              ><span i18n="@@notesLabel">Notes</span
-              ><textarea name="acquisitionNotes" rows="3" [(ngModel)]="acquisitionNotes"></textarea>
+          <button
+            type="button"
+            [class.active]="conversionMode() === 'create'"
+            (click)="conversionMode.set('create')"
+            i18n="@@wishlistCreateOwnedItem"
+          >
+            Create owned item
+          </button>
+          <button
+            type="button"
+            [class.active]="conversionMode() === 'existing'"
+            (click)="conversionMode.set('existing')"
+            i18n="@@wishlistLinkExistingItem"
+          >
+            Link existing item
+          </button>
+        </div>
+        @if (conversionMode() === 'existing') {
+          <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
+            <legend class="sr-only" i18n="@@wishlistLinkExistingItem">Link existing item</legend>
+            <label class="wide">
+              <span i18n="@@wishlistExistingItem">Existing collection item</span>
+              <select name="existingCollectionItem" [(ngModel)]="existingCollectionItemId" required>
+                <option value="" i18n="@@chooseItem">Choose an item</option>
+                @for (item of existingItems(); track item.id) {
+                  <option [value]="item.id">{{ item.name }} · {{ item.collection_name }}</option>
+                }
+              </select>
             </label>
           </fieldset>
+          @if (existingItems().length === 0) {
+            <p class="notice" i18n="@@wishlistNoExistingItems">
+              No current collection item is available to link.
+            </p>
+          }
+        } @else {
+          <fieldset class="form-grid dialog-fields" [disabled]="dialogPending()">
+            <legend class="sr-only">{{ wanted.name }}</legend>
+            <label class="wide"
+              ><span i18n="@@targetCollection">Target collection</span
+              ><select name="conversionCollection" [(ngModel)]="conversionCollectionId" required>
+                @for (collection of activeCollections(); track collection.id) {
+                  <option [value]="collection.id">
+                    {{ collection.name }}{{ collection.is_default ? ' ★' : '' }}
+                  </option>
+                }
+              </select></label
+            >
+            <label
+              ><span i18n="@@holdingRole">Holding role</span
+              ><select name="conversionRole" [(ngModel)]="conversionRole">
+                <option value="collection" i18n="@@curatedCollectionRole">Collection</option>
+                <option value="duplicate" i18n="@@duplicateRole">Duplicate / reserve</option>
+              </select></label
+            >
+            <label
+              ><span i18n="@@actualCondition">Actual condition (optional)</span
+              ><select name="actualCondition" [(ngModel)]="actualCondition">
+                <option value="" i18n="@@notRecorded">Not recorded</option>
+                <option value="mint" i18n="@@conditionMint">Mint</option>
+                <option value="excellent" i18n="@@conditionExcellent">Excellent</option>
+                <option value="good" i18n="@@conditionGood">Good</option>
+                <option value="fair" i18n="@@conditionFair">Fair</option>
+                <option value="poor" i18n="@@conditionPoor">Poor</option>
+                <option value="damaged" i18n="@@conditionDamaged">Damaged</option>
+                <option value="unknown" i18n="@@conditionUnknown">Unknown</option>
+                <option value="other" i18n="@@conditionOther">Other</option>
+              </select></label
+            >
+          </fieldset>
+          <label class="check"
+            ><input
+              type="checkbox"
+              name="recordAcquisition"
+              [(ngModel)]="recordAcquisition"
+              [disabled]="dialogPending()"
+            /><span i18n="@@recordActualAcquisition">Record actual acquisition details</span></label
+          >
+          @if (recordAcquisition) {
+            <fieldset class="form-grid" [disabled]="dialogPending()">
+              <legend i18n="@@actualAcquisition">Actual acquisition</legend>
+              <label
+                ><span i18n="@@acquisitionType">Type</span
+                ><select name="acquisitionType" [(ngModel)]="acquisitionType">
+                  <option value="purchase" i18n="@@acquisitionPurchase">Purchase</option>
+                  <option value="gift" i18n="@@acquisitionGift">Gift</option>
+                  <option value="exchange" i18n="@@acquisitionExchange">Exchange</option>
+                  <option value="inheritance" i18n="@@acquisitionInheritance">Inheritance</option>
+                  <option value="other" i18n="@@otherValue">Other</option>
+                </select></label
+              >
+              <label
+                ><span i18n="@@conversionAcquisitionDate">Date (optional)</span
+                ><input name="acquisitionDate" type="date" [(ngModel)]="acquisitionDate"
+              /></label>
+              <label
+                ><span i18n="@@datePrecision">Date precision</span
+                ><select name="acquisitionPrecision" [(ngModel)]="acquisitionPrecision">
+                  <option value="exact_day" i18n="@@precisionExact">Exact day</option>
+                  <option value="approximate" i18n="@@precisionApproximate">Approximate</option>
+                </select></label
+              >
+              <label
+                ><span i18n="@@dateDisplayText">Display text</span
+                ><input name="acquisitionDisplay" [(ngModel)]="acquisitionDisplay"
+              /></label>
+              <label
+                ><span i18n="@@sellerName">Seller / source person</span
+                ><input name="sellerName" [(ngModel)]="sellerName"
+              /></label>
+              <label
+                ><span i18n="@@sourceLabel">Source</span><input name="source" [(ngModel)]="source"
+              /></label>
+              <label
+                ><span i18n="@@actualPrice">Actual price</span
+                ><input
+                  name="actualPrice"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  [(ngModel)]="actualPrice"
+              /></label>
+              <label
+                ><span i18n="@@currency">Currency</span
+                ><input name="actualCurrency" maxlength="3" [(ngModel)]="actualCurrency"
+              /></label>
+              <label class="wide"
+                ><span i18n="@@notesLabel">Notes</span
+                ><textarea
+                  name="acquisitionNotes"
+                  rows="3"
+                  [(ngModel)]="acquisitionNotes"
+                ></textarea>
+              </label>
+            </fieldset>
+          }
         }
         <footer>
           <button
@@ -513,12 +701,19 @@
           ><button
             class="primary"
             type="submit"
-            [disabled]="dialogPending() || !conversionCollectionId"
+            [disabled]="
+              dialogPending() ||
+              (conversionMode() === 'create' ? !conversionCollectionId : !existingCollectionItemId)
+            "
           >
             @if (dialogPending()) {
               <span i18n="@@creatingOwnedItem">Creating owned item…</span>
             } @else {
-              <span i18n="@@confirmConversion">Create owned item</span>
+              @if (conversionMode() === 'existing') {
+                <span i18n="@@confirmLinkExisting">Link existing item</span>
+              } @else {
+                <span i18n="@@confirmConversion">Create owned item</span>
+              }
             }
           </button>
         </footer>

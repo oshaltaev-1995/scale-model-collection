@@ -86,6 +86,93 @@
       >
     </nav>
   </section>
+  <section
+    class="home-dashboard"
+    aria-label="Collector overview"
+    i18n-aria-label="@@homeCollectorOverview"
+  >
+    <article class="home-block ui-surface">
+      <header>
+        <h2 i18n="@@homeRecentAdded">Recently added</h2>
+        <a routerLink="/collections" i18n="@@viewAllAction">View all</a>
+      </header>
+      <div class="home-card-list">
+        @for (item of recentItems(); track item.id) {
+          <a [routerLink]="['/items', item.id]">
+            @if (item.primary_thumbnail_url) {
+              <img [src]="item.primary_thumbnail_url" [alt]="item.name" />
+            } @else {
+              <span class="mini-placeholder" aria-hidden="true"></span>
+            }
+            <span
+              ><strong>{{ item.name }}</strong
+              ><small>{{ item.collection_name }}</small></span
+            >
+          </a>
+        } @empty {
+          <p i18n="@@homeRecentEmpty">Your newly added models will appear here.</p>
+        }
+      </div>
+    </article>
+    <article class="home-block ui-surface">
+      <header>
+        <h2 i18n="@@catalogueMySeries">My series</h2>
+        <a routerLink="/catalogue" i18n="@@catalogueBrowseAction">Browse Catalogue</a>
+      </header>
+      <div class="progress-list">
+        @for (row of seriesProgress(); track row.revision_id) {
+          <a
+            [routerLink]="row.route.split('?')[0]"
+            [queryParams]="row.route.includes('?') ? { group: row.scope_key } : null"
+          >
+            <span
+              ><strong>{{ row.label }}</strong
+              ><small>{{ row.owned_positions }} / {{ row.total_positions }}</small></span
+            >
+            <progress [value]="row.owned_positions" [max]="row.total_positions || 1"></progress>
+          </a>
+        } @empty {
+          <p i18n="@@homeSeriesEmpty">
+            Link Catalogue models to your collection to see series progress.
+          </p>
+        }
+      </div>
+    </article>
+    <article class="home-block ui-surface">
+      <header>
+        <h2 i18n="@@homeCatalogueNew">New in Catalogue</h2>
+        <a routerLink="/catalogue" i18n="@@viewAllAction">View all</a>
+      </header>
+      <div class="catalogue-news-list">
+        @for (record of catalogueNews(); track record.id) {
+          <a [routerLink]="['/catalogue/items', record.id]">
+            <strong>{{ record.name }}</strong>
+            <small>{{ record.series?.name || record.manufacturer.name }}</small>
+          </a>
+        } @empty {
+          <p i18n="@@homeCatalogueNewEmpty">No recent Catalogue publications.</p>
+        }
+      </div>
+    </article>
+    <article class="home-block ui-surface">
+      <header>
+        <h2 i18n="@@homeCommunity">From the community</h2>
+        <a routerLink="/feed" i18n="@@viewAllAction">View all</a>
+      </header>
+      <div class="community-list">
+        @for (activity of communityItems(); track activity.activity_id) {
+          @if (activity.subject.route) {
+            <a [routerLink]="activity.subject.route">
+              <strong>{{ activity.subject.title }}</strong>
+              <small>{{ activity.actor.display_name }}</small>
+            </a>
+          }
+        } @empty {
+          <p i18n="@@homeCommunityEmpty">Allowed community activity will appear here.</p>
+        }
+      </div>
+    </article>
+  </section>
   <section class="search-workspace" aria-labelledby="personal-search-heading">
     <div class="section-heading">
       <div>

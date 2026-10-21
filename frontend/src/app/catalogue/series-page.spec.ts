@@ -38,6 +38,20 @@ describe('CatalogueSeriesPage', () => {
           provide: CatalogueService,
           useValue: {
             getSeries: () => of({ series, manufacturer, item_count: 310 }),
+            getSeriesProgress: () =>
+              of({
+                scope_kind: 'series',
+                scope_key: 'series-a',
+                label: 'Автолегенды СССР',
+                route: '/catalogue/series/series-a',
+                revision_number: 1,
+                published_at: '2026-10-21T00:00:00Z',
+                complete: false,
+                ongoing: true,
+                total_positions: 310,
+                owned_positions: 0,
+                missing_positions: 310,
+              }),
             listItems,
             errorMessage: () => 'Unavailable',
           },
@@ -53,6 +67,7 @@ describe('CatalogueSeriesPage', () => {
       seriesId: 'series-a',
       q: '',
       sort: 'catalogue',
+      ownership: 'all',
       page: 2,
       pageSize: 24,
     });

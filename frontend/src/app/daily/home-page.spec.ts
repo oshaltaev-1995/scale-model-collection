@@ -11,6 +11,8 @@ import {
 } from '../core/collection.service';
 import { HomePage } from './home-page';
 import { AuthService } from '../core/auth.service';
+import { CatalogueService } from '../core/catalogue.service';
+import { FeedService } from '../core/feed.service';
 import { OnboardingService } from '../core/onboarding.service';
 
 const defaultCollection: CollectionSummary = {
@@ -109,6 +111,17 @@ describe('HomePage personal search', () => {
       providers: [
         provideRouter([]),
         { provide: CollectionService, useValue: api },
+        {
+          provide: CatalogueService,
+          useValue: {
+            listProgress: vi.fn(() => of({ items: [] })),
+            listItems: vi.fn(() => of({ items: [], page: 1, page_size: 6, total: 0 })),
+          },
+        },
+        {
+          provide: FeedService,
+          useValue: { list: vi.fn(() => of({ items: [], next_cursor: null })) },
+        },
         { provide: AuthService, useValue: { user: () => ({ id: 'collector-a' }) } },
         {
           provide: OnboardingService,

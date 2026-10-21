@@ -1,7 +1,15 @@
 import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { finalize, Observable, Subscription } from 'rxjs';
+import { catchError, finalize, forkJoin, Observable, of, Subscription } from 'rxjs';
+
+import {
+  CatalogueItemReference,
+  CatalogueManufacturer,
+  CatalogueScale,
+  CatalogueSeries,
+  CatalogueService,
+} from '../core/catalogue.service';
 
 import {
   CollectionService,
@@ -14,18 +22,28 @@ import {
 } from '../core/collection.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { DialogFocusDirective } from '../ui/dialog-focus.directive';
+import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
+import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
 
 @Component({
-  imports: [DialogFocusDirective, FormsModule, RouterLink],
+  imports: [
+    CatalogueMediaPlaceholder,
+    DialogFocusDirective,
+    FormsModule,
+    RouterLink,
+    SearchablePicker,
+  ],
   selector: 'app-wishlist-page',
   styleUrl: './wishlist-page.scss',
   templateUrl: './wishlist-page.html',
 })
 export class WishlistPage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
+  private readonly catalogueApi = inject(CatalogueService);
   private readonly display = inject(DisplayFormatService);
   private readonly router = inject(Router);
   private wishlistRequest?: Subscription;
+  private catalogueSeriesRequest?: Subscription;
   private wishlistRequestGeneration = 0;
   protected readonly collections = signal<CollectionSummary[]>([]);
   protected readonly items = signal<WishlistItem[]>([]);
@@ -41,14 +59,33 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected readonly editingId = signal<string | null>(null);
   protected readonly unavailableTargetReset = signal(false);
   protected readonly converting = signal<WishlistItem | null>(null);
+  protected readonly conversionMode = signal<'create' | 'existing'>('create');
+  protected readonly existingItems = signal<
+    import('../core/collection.service').PersonalSearchResult[]
+  >([]);
+  protected readonly createMode = signal<'catalogue' | 'manual'>('catalogue');
+  protected readonly catalogueResults = signal<CatalogueItemReference[]>([]);
+  protected readonly catalogueSearching = signal(false);
+  protected readonly selectedCatalogueItem = signal<CatalogueItemReference | null>(null);
+  protected readonly catalogueManufacturers = signal<CatalogueManufacturer[]>([]);
+  private readonly catalogueAllSeries = signal<CatalogueSeries[]>([]);
+  protected readonly catalogueSeries = signal<CatalogueSeries[]>([]);
+  protected readonly catalogueScales = signal<CatalogueScale[]>([]);
+  protected readonly catalogueFiltersLoading = signal(false);
+  private catalogueFiltersLoaded = false;
   protected readonly filtersOpen = signal(!this.mobileViewport());
   protected search = '';
+  protected catalogueQuery = '';
+  protected catalogueManufacturerId = '';
+  protected catalogueSeriesId = '';
+  protected catalogueScaleId = '';
   protected priorityFilter: '' | WishlistPriority = '';
   protected targetFilter = '';
   protected name = '';
   protected manufacturer = '';
   protected modelNumber = '';
   protected articleNumber = '';
+  protected series = '';
   protected scale = '';
   protected desiredVariant = '';
   protected desiredCondition = '';
@@ -58,6 +95,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected notes = '';
   protected targetCollectionId = '';
   protected conversionCollectionId = '';
+  protected existingCollectionItemId = '';
   protected conversionRole: 'collection' | 'duplicate' = 'collection';
   protected actualCondition = '';
   protected recordAcquisition = false;
@@ -90,6 +128,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.wishlistRequestGeneration += 1;
     this.wishlistRequest?.unsubscribe();
+    this.catalogueSeriesRequest?.unsubscribe();
   }
 
   protected chooseState(state: WishlistState): void {
@@ -153,6 +192,7 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected newItem(): void {
     this.resetForm();
     this.dialogError.set('');
+    this.loadCatalogueFilters();
     this.showForm.set(true);
   }
 
@@ -179,10 +219,12 @@ export class WishlistPage implements OnInit, OnDestroy {
   protected edit(item: WishlistItem): void {
     this.dialogError.set('');
     this.editingId.set(item.id);
+    this.createMode.set(item.catalogue_item_id ? 'catalogue' : 'manual');
     this.name = item.name;
     this.manufacturer = item.manufacturer ?? '';
     this.modelNumber = item.model_number ?? '';
     this.articleNumber = item.article_number ?? '';
+    this.series = item.series ?? '';
     this.scale = item.scale ?? '';
     this.desiredVariant = item.desired_variant ?? '';
     this.desiredCondition = item.desired_condition ?? '';
@@ -198,7 +240,33 @@ export class WishlistPage implements OnInit, OnDestroy {
   }
 
   protected save(): void {
-    if (this.dialogPending() || !this.name.trim()) return;
+    if (this.dialogPending()) return;
+    if (!this.editingId() && this.createMode() === 'catalogue') {
+      const selected = this.selectedCatalogueItem();
+      if (!selected) {
+        this.dialogError.set($localize`:@@wishlistCatalogueRequired:Choose a Catalogue model.`);
+        return;
+      }
+      this.dialogPending.set(true);
+      this.api
+        .addCatalogueWishlist(selected.id, {
+          priority: this.priority,
+          notes: this.notes || null,
+          target_collection_id: this.targetCollectionId || null,
+        })
+        .pipe(finalize(() => this.dialogPending.set(false)))
+        .subscribe({
+          next: () => {
+            this.showForm.set(false);
+            this.resetForm();
+            this.load();
+          },
+          error: () =>
+            this.dialogError.set($localize`:@@wishlistSaveError:Could not save Wishlist item.`),
+        });
+      return;
+    }
+    if (!this.name.trim()) return;
     if ((this.maximumPrice === null) !== !this.currency.trim()) {
       this.dialogError.set(
         $localize`:@@wishlistMoneyPairError:Maximum price and currency must be entered together.`,
@@ -206,11 +274,6 @@ export class WishlistPage implements OnInit, OnDestroy {
       return;
     }
     const input: Record<string, unknown> = {
-      name: this.name,
-      manufacturer: this.manufacturer || null,
-      model_number: this.modelNumber || null,
-      article_number: this.articleNumber || null,
-      scale: this.scale || null,
       desired_variant: this.desiredVariant || null,
       desired_condition: this.desiredCondition || null,
       maximum_price: this.maximumPrice,
@@ -219,6 +282,16 @@ export class WishlistPage implements OnInit, OnDestroy {
       notes: this.notes || null,
       target_collection_id: this.targetCollectionId || null,
     };
+    if (this.createMode() === 'manual') {
+      Object.assign(input, {
+        name: this.name,
+        manufacturer: this.manufacturer || null,
+        model_number: this.modelNumber || null,
+        article_number: this.articleNumber || null,
+        series: this.series || null,
+        scale: this.scale || null,
+      });
+    }
     const request = this.editingId()
       ? this.api.updateWishlist(this.editingId()!, input)
       : this.api.createWishlist(input);
@@ -274,6 +347,12 @@ export class WishlistPage implements OnInit, OnDestroy {
       return;
     }
     this.conversionRole = 'collection';
+    this.conversionMode.set('create');
+    this.existingCollectionItemId = '';
+    this.api.personalSearch({ view: 'current', page_size: 50 }).subscribe({
+      next: (result) => this.existingItems.set(result.items),
+      error: () => this.existingItems.set([]),
+    });
     this.actualCondition = '';
     this.recordAcquisition = false;
     this.acquisitionType = 'purchase';
@@ -294,7 +373,28 @@ export class WishlistPage implements OnInit, OnDestroy {
 
   protected convert(): void {
     const item = this.converting();
-    if (this.dialogPending() || !item || !this.conversionCollectionId) return;
+    if (
+      this.dialogPending() ||
+      !item ||
+      (this.conversionMode() === 'create' && !this.conversionCollectionId) ||
+      (this.conversionMode() === 'existing' && !this.existingCollectionItemId)
+    )
+      return;
+    if (this.conversionMode() === 'existing') {
+      this.dialogPending.set(true);
+      this.api
+        .convertWishlist(item.id, { existing_collection_item_id: this.existingCollectionItemId })
+        .pipe(finalize(() => this.dialogPending.set(false)))
+        .subscribe({
+          next: (result) => {
+            this.converting.set(null);
+            void this.router.navigate(['/items', result.collection_item.id]);
+          },
+          error: () =>
+            this.dialogError.set($localize`:@@wishlistConvertError:Could not convert this item.`),
+        });
+      return;
+    }
     if (this.recordAcquisition && (this.actualPrice === null) !== !this.actualCurrency.trim()) {
       this.dialogError.set(
         $localize`:@@actualMoneyPairError:Actual price and currency must be entered together.`,
@@ -401,12 +501,128 @@ export class WishlistPage implements OnInit, OnDestroy {
       : $localize`:@@wishlistCreateTitle:Add to Wishlist`;
   }
 
+  protected chooseCreateMode(mode: 'catalogue' | 'manual'): void {
+    if (this.editingId()) return;
+    this.createMode.set(mode);
+    this.dialogError.set('');
+  }
+
+  protected searchCatalogue(): void {
+    const query = this.catalogueQuery.trim();
+    if (!this.catalogueSearchReady() || this.catalogueSearching()) return;
+    this.catalogueSearching.set(true);
+    this.dialogError.set('');
+    this.catalogueResults.set([]);
+    this.selectedCatalogueItem.set(null);
+    this.catalogueApi
+      .listItems({
+        q: query || undefined,
+        manufacturerId: this.catalogueManufacturerId || undefined,
+        seriesId: this.catalogueSeriesId || undefined,
+        scaleId: this.catalogueScaleId || undefined,
+        pageSize: 20,
+      })
+      .pipe(finalize(() => this.catalogueSearching.set(false)))
+      .subscribe({
+        next: (result) => this.catalogueResults.set(result.items),
+        error: () =>
+          this.dialogError.set(
+            $localize`:@@wishlistCatalogueSearchError:Could not search the Catalogue.`,
+          ),
+      });
+  }
+
+  protected selectCatalogueItem(item: CatalogueItemReference): void {
+    this.selectedCatalogueItem.set(item);
+  }
+
+  protected catalogueSearchReady(): boolean {
+    return Boolean(
+      this.catalogueQuery.trim() ||
+      this.catalogueManufacturerId ||
+      this.catalogueSeriesId ||
+      this.catalogueScaleId,
+    );
+  }
+
+  protected manufacturerOptions(): SearchablePickerOption[] {
+    return this.catalogueManufacturers().map((row) => ({
+      value: row.id,
+      label: row.display_name || row.name,
+    }));
+  }
+
+  protected seriesOptions(): SearchablePickerOption[] {
+    return this.catalogueSeries().map((row) => ({
+      value: row.id,
+      label: row.display_name || row.name,
+    }));
+  }
+
+  protected catalogueManufacturerChanged(value: string): void {
+    this.catalogueManufacturerId = value;
+    this.catalogueSeriesId = '';
+    this.catalogueSeriesRequest?.unsubscribe();
+    if (!value) {
+      this.catalogueSeries.set(this.catalogueAllSeries());
+      this.catalogueFiltersLoading.set(false);
+      return;
+    }
+    this.catalogueFiltersLoading.set(true);
+    this.catalogueSeriesRequest = this.catalogueApi
+      .listSeries(value || undefined)
+      .pipe(finalize(() => this.catalogueFiltersLoading.set(false)))
+      .subscribe({
+        next: (result) => this.catalogueSeries.set(result.items),
+        error: () =>
+          this.dialogError.set(
+            $localize`:@@wishlistCatalogueFiltersError:Could not load Catalogue filters.`,
+          ),
+      });
+  }
+
+  private loadCatalogueFilters(): void {
+    if (this.catalogueFiltersLoaded || this.catalogueFiltersLoading()) return;
+    this.catalogueFiltersLoading.set(true);
+    forkJoin({
+      manufacturers: this.catalogueApi.listManufacturers(),
+      series: this.catalogueApi.listSeries(),
+      scales: this.catalogueApi.listScales(),
+    })
+      .pipe(
+        catchError(() => {
+          this.dialogError.set(
+            $localize`:@@wishlistCatalogueFiltersError:Could not load Catalogue filters.`,
+          );
+          return of(null);
+        }),
+        finalize(() => this.catalogueFiltersLoading.set(false)),
+      )
+      .subscribe((result) => {
+        if (!result) return;
+        this.catalogueManufacturers.set(result.manufacturers.items);
+        this.catalogueAllSeries.set(result.series.items);
+        this.catalogueSeries.set(result.series.items);
+        this.catalogueScales.set(result.scales.items);
+        this.catalogueFiltersLoaded = true;
+      });
+  }
+
   private resetForm(): void {
     this.editingId.set(null);
+    this.createMode.set('catalogue');
+    this.catalogueQuery = '';
+    this.catalogueManufacturerId = '';
+    this.catalogueSeriesId = '';
+    this.catalogueScaleId = '';
+    this.catalogueSeries.set(this.catalogueAllSeries());
+    this.catalogueResults.set([]);
+    this.selectedCatalogueItem.set(null);
     this.name = '';
     this.manufacturer = '';
     this.modelNumber = '';
     this.articleNumber = '';
+    this.series = '';
     this.scale = '';
     this.desiredVariant = '';
     this.desiredCondition = '';

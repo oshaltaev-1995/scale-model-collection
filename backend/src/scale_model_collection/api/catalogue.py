@@ -36,12 +36,17 @@ from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueBrand,
+    CatalogueContentRevision,
+    CatalogueContentRevisionItem,
     CatalogueItem,
     CatalogueManufacturer,
     CataloguePresentationGroup,
     CataloguePresentationGroupItem,
     CatalogueScale,
     CatalogueSeries,
+    CollectionItem,
+    LifecycleStatus,
+    WishlistItem,
 )
 from scale_model_collection.storage import ObjectStorage, StorageError
 
@@ -159,6 +164,9 @@ class CatalogueItemResponse(BaseModel):
     merged_into_id: UUID | None
     merged_at: datetime | None
     primary_image: CataloguePrimaryImageResponse | None = None
+    owned: bool = False
+    wishlist_state: Literal["active", "fulfilled", "dismissed"] | None = None
+    wishlist_item_id: UUID | None = None
 
 
 class CatalogueItemPage(BaseModel):
@@ -166,6 +174,26 @@ class CatalogueItemPage(BaseModel):
     page: int
     page_size: int
     total: int
+
+
+class CatalogueProgressResponse(BaseModel):
+    scope_kind: Literal["series", "presentation_group"]
+    scope_key: str
+    label: str
+    route: str
+    revision_id: UUID
+    revision_number: int
+    revision_published_at: datetime
+    catalogue_completeness: str
+    release_state: str
+    total_positions: int
+    owned_positions: int
+    missing_positions: int
+    missing_catalogue_item_ids: list[UUID]
+
+
+class CatalogueProgressPage(BaseModel):
+    items: list[CatalogueProgressResponse]
 
 
 class CatalogueProvenanceEvidenceResponse(BaseModel):
@@ -347,6 +375,8 @@ def _catalogue_order(
             ),
             CatalogueItem.id,
         )
+    if sort_key == "newest":
+        return (CatalogueItem.published_at.desc().nulls_last(), CatalogueItem.id)
     if historical_order is not None:
         return (historical_order, CatalogueItem.id)
     if manufacturer_group == PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM:
@@ -379,6 +409,9 @@ def _item_response(
     *,
     aliases: list[str] | None = None,
     primary_image: CataloguePrimaryImageResponse | None = None,
+    owned: bool = False,
+    wishlist_state: Literal["active", "fulfilled", "dismissed"] | None = None,
+    wishlist_item_id: UUID | None = None,
     locale: str = "en",
 ) -> CatalogueItemResponse:
     return CatalogueItemResponse(
@@ -407,6 +440,121 @@ def _item_response(
         merged_into_id=item.merged_into_id,
         merged_at=item.merged_at,
         primary_image=primary_image,
+        owned=owned,
+        wishlist_state=wishlist_state,
+        wishlist_item_id=wishlist_item_id,
+    )
+
+
+async def _viewer_states(
+    session: DBSession, user_id: UUID, item_ids: list[UUID]
+) -> tuple[
+    set[UUID],
+    dict[UUID, tuple[Literal["active", "fulfilled", "dismissed"], UUID]],
+]:
+    if not item_ids:
+        return set(), {}
+    owned = {
+        item_id
+        for item_id in (
+            await session.execute(
+                select(CollectionItem.catalogue_item_id)
+                .where(
+                    CollectionItem.owner_user_id == user_id,
+                    CollectionItem.catalogue_item_id.in_(item_ids),
+                    CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                    CollectionItem.deleted_at.is_(None),
+                )
+                .distinct()
+            )
+        ).scalars()
+        if item_id is not None
+    }
+    rows = (
+        await session.execute(
+            select(
+                WishlistItem.id,
+                WishlistItem.catalogue_item_id,
+                WishlistItem.fulfilled_at,
+                WishlistItem.dismissed_at,
+            )
+            .where(
+                WishlistItem.user_id == user_id,
+                WishlistItem.catalogue_item_id.in_(item_ids),
+                WishlistItem.deleted_at.is_(None),
+            )
+            .order_by(WishlistItem.updated_at.desc(), WishlistItem.id)
+        )
+    ).all()
+    states: dict[UUID, tuple[Literal["active", "fulfilled", "dismissed"], UUID]] = {}
+    for wishlist_id, item_id, fulfilled_at, dismissed_at in rows:
+        if item_id is None or item_id in states:
+            continue
+        states[item_id] = (
+            "fulfilled" if fulfilled_at is not None else "dismissed" if dismissed_at else "active",
+            wishlist_id,
+        )
+    return owned, states
+
+
+async def _catalogue_progress(
+    session: DBSession,
+    *,
+    user_id: UUID,
+    scope_kind: Literal["series", "presentation_group"],
+    scope_key: str,
+    catalogue_completeness: str,
+    release_state: str,
+    label: str,
+    route: str,
+) -> CatalogueProgressResponse:
+    revision = await session.scalar(
+        select(CatalogueContentRevision).where(
+            CatalogueContentRevision.scope_kind == scope_kind,
+            CatalogueContentRevision.scope_key == scope_key,
+            CatalogueContentRevision.status == "published",
+        )
+    )
+    if revision is None or revision.published_at is None:
+        raise auth_error("CATALOGUE_CONTENT_NOT_PUBLISHED", status.HTTP_404_NOT_FOUND)
+    members = list(
+        (
+            await session.execute(
+                select(CatalogueContentRevisionItem.catalogue_item_id)
+                .where(CatalogueContentRevisionItem.revision_id == revision.id)
+                .order_by(CatalogueContentRevisionItem.ordinal)
+            )
+        ).scalars()
+    )
+    owned = set(
+        (
+            await session.execute(
+                select(CollectionItem.catalogue_item_id)
+                .where(
+                    CollectionItem.owner_user_id == user_id,
+                    CollectionItem.catalogue_item_id.in_(members),
+                    CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                    CollectionItem.deleted_at.is_(None),
+                )
+                .distinct()
+            )
+        ).scalars()
+    )
+    missing = [item_id for item_id in members if item_id not in owned]
+    return CatalogueProgressResponse(
+        scope_kind=scope_kind,
+        scope_key=scope_key,
+        label=label,
+        route=route,
+        revision_id=revision.id,
+        revision_number=revision.revision_number,
+        revision_published_at=revision.published_at,
+        catalogue_completeness=catalogue_completeness,
+        release_state=release_state,
+        total_positions=len(members),
+        owned_positions=len(members) - len(missing),
+        missing_positions=len(missing),
+        missing_catalogue_item_ids=missing,
     )
 
 
@@ -494,7 +642,8 @@ async def list_catalogue_items(
     scale_id: UUID | None = None,
     presentation_group: Annotated[str | None, Query(max_length=80)] = None,
     manufacturer_group: Annotated[str | None, Query(max_length=80)] = None,
-    sort: Literal["catalogue", "title", "article"] = "catalogue",
+    sort: Literal["catalogue", "title", "article", "newest"] = "catalogue",
+    ownership: Literal["all", "owned", "missing"] = "all",
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 24,
 ) -> CatalogueItemPage:
@@ -567,6 +716,22 @@ async def list_catalogue_items(
         predicates.append(CatalogueItem.series_id == series_id)
     if scale_id:
         predicates.append(CatalogueItem.scale_id == scale_id)
+    if sort == "newest":
+        # Historical imports deliberately have no OMA publication timestamp. They must not
+        # appear as fresh news merely because this endpoint needs a fallback ordering.
+        predicates.append(CatalogueItem.published_at.is_not(None))
+    owned_exists = exists(
+        select(CollectionItem.id).where(
+            CollectionItem.owner_user_id == auth.user.id,
+            CollectionItem.catalogue_item_id == CatalogueItem.id,
+            CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+            CollectionItem.deleted_at.is_(None),
+        )
+    )
+    if ownership == "owned":
+        predicates.append(owned_exists)
+    elif ownership == "missing":
+        predicates.append(~owned_exists)
     if q and (term := q.strip()):
         try:
             normalized_term = normalize_catalogue_search_text(term)
@@ -615,11 +780,21 @@ async def list_catalogue_items(
         derivative_kind="gallery",
         locale=locale,
     )
+    owned_item_ids, wishlist_states = await _viewer_states(
+        session, auth.user.id, [row[0].id for row in rows]
+    )
     return CatalogueItemPage(
         items=[
             _item_response(
                 *row,
                 primary_image=primary_images.get(row[0].id),
+                owned=row[0].id in owned_item_ids,
+                wishlist_state=(
+                    wishlist_states[row[0].id][0] if row[0].id in wishlist_states else None
+                ),
+                wishlist_item_id=(
+                    wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None
+                ),
                 locale=locale,
             )
             for row in rows
@@ -669,10 +844,14 @@ async def get_catalogue_item(
         derivative_kind="detail",
         locale=locale,
     )
+    owned_item_ids, wishlist_states = await _viewer_states(session, auth.user.id, [row[0].id])
     return _item_response(
         *row,
         aliases=aliases,
         primary_image=primary_images.get(row[0].id),
+        owned=row[0].id in owned_item_ids,
+        wishlist_state=(wishlist_states[row[0].id][0] if row[0].id in wishlist_states else None),
+        wishlist_item_id=(wishlist_states[row[0].id][1] if row[0].id in wishlist_states else None),
         locale=locale,
     )
 
@@ -1091,4 +1270,144 @@ async def get_catalogue_series(
         series=_series_response(series_row, locale),
         manufacturer=_manufacturer_response(manufacturer, locale),
         item_count=item_count,
+    )
+
+
+@router.get("/series/{series_id}/progress", response_model=CatalogueProgressResponse)
+async def get_catalogue_series_progress(
+    series_id: UUID, request: Request, auth: CurrentAuth, session: DBSession
+) -> CatalogueProgressResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    series = await session.scalar(
+        select(CatalogueSeries).where(
+            CatalogueSeries.id == series_id,
+            CatalogueSeries.editorial_state == "published",
+        )
+    )
+    if series is None:
+        raise auth_error("CATALOGUE_SERIES_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+    return await _catalogue_progress(
+        session,
+        user_id=auth.user.id,
+        scope_kind="series",
+        scope_key=str(series.id),
+        catalogue_completeness=series.catalogue_completeness,
+        release_state=series.release_state,
+        label=(
+            (series.display_name_ru if locale == "ru" else series.display_name_en) or series.name
+        ),
+        route=f"/catalogue/series/{series.id}",
+    )
+
+
+@router.get("/progress", response_model=CatalogueProgressPage)
+async def list_catalogue_progress(
+    request: Request, auth: CurrentAuth, session: DBSession
+) -> CatalogueProgressPage:
+    """Return bounded progress summaries for published scopes the viewer owns in."""
+
+    locale = requested_locale(request, auth.user.preferred_locale)
+    currently_owned_member = exists(
+        select(CatalogueContentRevisionItem.catalogue_item_id)
+        .join(
+            CollectionItem,
+            CollectionItem.catalogue_item_id == CatalogueContentRevisionItem.catalogue_item_id,
+        )
+        .where(
+            CatalogueContentRevisionItem.revision_id == CatalogueContentRevision.id,
+            CollectionItem.owner_user_id == auth.user.id,
+            CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+            CollectionItem.deleted_at.is_(None),
+        )
+    )
+    revisions = list(
+        await session.scalars(
+            select(CatalogueContentRevision)
+            .where(
+                CatalogueContentRevision.status == "published",
+                CatalogueContentRevision.scope_kind.in_(["series", "presentation_group"]),
+                currently_owned_member,
+            )
+            .order_by(CatalogueContentRevision.published_at.desc())
+            .limit(12)
+        )
+    )
+    result: list[CatalogueProgressResponse] = []
+    for revision in revisions:
+        if revision.scope_kind == "series":
+            try:
+                series_id = UUID(revision.scope_key)
+            except ValueError:
+                continue
+            series = await session.scalar(
+                select(CatalogueSeries).where(
+                    CatalogueSeries.id == series_id,
+                    CatalogueSeries.editorial_state == "published",
+                )
+            )
+            if series is None:
+                continue
+            progress = await _catalogue_progress(
+                session,
+                user_id=auth.user.id,
+                scope_kind="series",
+                scope_key=revision.scope_key,
+                catalogue_completeness=series.catalogue_completeness,
+                release_state=series.release_state,
+                label=(
+                    (series.display_name_ru if locale == "ru" else series.display_name_en)
+                    or series.name
+                ),
+                route=f"/catalogue/series/{series.id}",
+            )
+        elif revision.scope_kind == "presentation_group":
+            group = await session.scalar(
+                select(CataloguePresentationGroup).where(
+                    CataloguePresentationGroup.key == revision.scope_key,
+                    CataloguePresentationGroup.editorial_state == "published",
+                )
+            )
+            if group is None:
+                continue
+            progress = await _catalogue_progress(
+                session,
+                user_id=auth.user.id,
+                scope_kind="presentation_group",
+                scope_key=revision.scope_key,
+                catalogue_completeness="incomplete",
+                release_state="unknown",
+                label=(group.display_name_ru if locale == "ru" else group.display_name_en),
+                route=f"/catalogue?group={group.key}",
+            )
+        else:
+            continue
+        result.append(progress)
+    return CatalogueProgressPage(items=result)
+
+
+@router.get("/presentation-groups/{group_key}/progress", response_model=CatalogueProgressResponse)
+async def get_catalogue_presentation_group_progress(
+    group_key: Annotated[str, Field(min_length=1, max_length=200)],
+    request: Request,
+    auth: CurrentAuth,
+    session: DBSession,
+) -> CatalogueProgressResponse:
+    locale = requested_locale(request, auth.user.preferred_locale)
+    group = await session.scalar(
+        select(CataloguePresentationGroup).where(
+            CataloguePresentationGroup.key == group_key,
+            CataloguePresentationGroup.editorial_state == "published",
+        )
+    )
+    if group is None:
+        raise auth_error("CATALOGUE_PRESENTATION_GROUP_INVALID", status.HTTP_404_NOT_FOUND)
+    return await _catalogue_progress(
+        session,
+        user_id=auth.user.id,
+        scope_kind="presentation_group",
+        scope_key=group.key,
+        catalogue_completeness="incomplete",
+        release_state="unknown",
+        label=(group.display_name_ru if locale == "ru" else group.display_name_en),
+        route=f"/catalogue?group={group.key}",
     )

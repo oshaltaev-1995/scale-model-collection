@@ -28,6 +28,7 @@ import {
   activeCollectionChoices,
   actualDefaultCollection,
 } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { DisplayFormatService } from '../core/display-format.service';
 import { AuthService } from '../core/auth.service';
 import { OnboardingService } from '../core/onboarding.service';
@@ -53,6 +54,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
     'deleted',
   ] as const;
   private readonly api = inject(CollectionService);
+  private readonly catalogueApi = inject(CatalogueService);
   private readonly auth = inject(AuthService);
   private readonly onboarding = inject(OnboardingService);
   private readonly display = inject(DisplayFormatService);
@@ -97,6 +99,7 @@ export class CollectionsPage implements OnInit, OnDestroy {
   );
   protected readonly quickAddPending = signal(false);
   protected readonly quickAddError = signal('');
+  protected readonly quickAddCatalogueId = signal<string | null>(null);
   protected readonly showCollectionForm = signal(false);
   protected readonly showSettings = signal(false);
   protected newItemName = '';
@@ -141,6 +144,19 @@ export class CollectionsPage implements OnInit, OnDestroy {
       );
     }
     this.showQuickAdd.set(this.route.snapshot.queryParamMap.get('quickAdd') === '1');
+    const catalogueItemId = this.route.snapshot.queryParamMap.get('catalogueItem');
+    if (catalogueItemId) {
+      this.quickAddCatalogueId.set(catalogueItemId);
+      this.catalogueApi.getItem(catalogueItemId).subscribe({
+        next: (item) => (this.newItemName = item.name),
+        error: () => {
+          this.quickAddCatalogueId.set(null);
+          this.quickAddError.set(
+            $localize`:@@catalogueErrorUnavailable:We could not load the Catalogue. Try again.`,
+          );
+        },
+      });
+    }
     this.loadTags();
     this.loadCollections(this.route.snapshot.queryParamMap.get('collectionId') ?? undefined);
   }
@@ -546,11 +562,12 @@ export class CollectionsPage implements OnInit, OnDestroy {
     this.quickAddError.set('');
     this.quickAddPending.set(true);
     this.api
-      .createItem(target.id, name)
+      .createItem(target.id, name, this.quickAddCatalogueId() ?? undefined)
       .pipe(finalize(() => this.quickAddPending.set(false)))
       .subscribe({
         next: (item) => {
           this.newItemName = '';
+          this.quickAddCatalogueId.set(null);
           this.quickAddError.set('');
           this.showQuickAdd.set(false);
           this.loadCollections(target.id);

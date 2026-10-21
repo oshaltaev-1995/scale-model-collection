@@ -1,7 +1,13 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { finalize, Subscription } from 'rxjs';
+import { catchError, finalize, forkJoin, of, Subscription } from 'rxjs';
+
+import {
+  CatalogueItemReference,
+  CatalogueProgress,
+  CatalogueService,
+} from '../core/catalogue.service';
 
 import {
   CollectionService,
@@ -11,6 +17,7 @@ import {
   actualDefaultCollection,
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
+import { FeedItem, FeedService } from '../core/feed.service';
 import { OnboardingService } from '../core/onboarding.service';
 
 @Component({
@@ -22,6 +29,8 @@ import { OnboardingService } from '../core/onboarding.service';
 export class HomePage implements OnInit, OnDestroy {
   private readonly api = inject(CollectionService);
   private readonly auth = inject(AuthService);
+  private readonly catalogue = inject(CatalogueService);
+  private readonly feed = inject(FeedService);
   private readonly onboarding = inject(OnboardingService);
   private searchRequest?: Subscription;
   private searchRequestGeneration = 0;
@@ -39,6 +48,11 @@ export class HomePage implements OnInit, OnDestroy {
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly showIntroduction = signal(false);
+  protected readonly recentItems = signal<PersonalSearchResult[]>([]);
+  protected readonly seriesProgress = signal<CatalogueProgress[]>([]);
+  protected readonly catalogueNews = signal<CatalogueItemReference[]>([]);
+  protected readonly communityItems = signal<FeedItem[]>([]);
+  protected readonly dashboardLoading = signal(true);
   protected readonly pageSize = 12;
   protected query = '';
   protected appliedQuery = '';
@@ -49,6 +63,7 @@ export class HomePage implements OnInit, OnDestroy {
     this.loadCollections();
     this.loadTags();
     this.loadSearch();
+    this.loadDashboard();
   }
 
   protected loadCollections(): void {
@@ -92,6 +107,31 @@ export class HomePage implements OnInit, OnDestroy {
     const userId = this.auth.user()?.id;
     if (userId) this.onboarding.dismiss(userId);
     this.showIntroduction.set(false);
+  }
+
+  protected loadDashboard(): void {
+    this.dashboardLoading.set(true);
+    forkJoin({
+      recent: this.api
+        .personalSearch({ page: 1, page_size: 4, sort: 'created' })
+        .pipe(catchError(() => of({ items: [], page: 1, page_size: 4, total: 0 }))),
+      progress: this.catalogue
+        .listProgress()
+        .pipe(catchError(() => of({ items: [] as CatalogueProgress[] }))),
+      catalogue: this.catalogue
+        .listItems({ sort: 'newest', pageSize: 6 })
+        .pipe(catchError(() => of({ items: [], page: 1, page_size: 6, total: 0 }))),
+      community: this.feed
+        .list(null, 4)
+        .pipe(catchError(() => of({ items: [], next_cursor: null }))),
+    })
+      .pipe(finalize(() => this.dashboardLoading.set(false)))
+      .subscribe(({ recent, progress, catalogue, community }) => {
+        this.recentItems.set(recent.items);
+        this.seriesProgress.set(progress.items);
+        this.catalogueNews.set(catalogue.items);
+        this.communityItems.set(community.items);
+      });
   }
 
   ngOnDestroy(): void {

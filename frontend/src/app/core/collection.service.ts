@@ -384,6 +384,7 @@ export interface WishlistItem {
   manufacturer: string | null;
   model_number: string | null;
   article_number: string | null;
+  series: string | null;
   scale: string | null;
   desired_variant: string | null;
   desired_condition: string | null;
@@ -392,6 +393,7 @@ export interface WishlistItem {
   priority: WishlistPriority;
   notes: string | null;
   target_collection_id: string | null;
+  catalogue_item_id: string | null;
   state: WishlistState;
   fulfilled_at: string | null;
   fulfilled_collection_item_id: string | null;
@@ -576,9 +578,14 @@ export class CollectionService {
     });
   }
 
-  createItem(collectionId: string, name: string): Observable<CollectionItem> {
+  createItem(
+    collectionId: string,
+    name: string,
+    catalogueItemId?: string,
+  ): Observable<CollectionItem> {
     return this.http.post<CollectionItem>(`${this.apiBase}/collections/${collectionId}/items`, {
       name,
+      ...(catalogueItemId ? { catalogue_item_id: catalogueItemId } : {}),
     });
   }
 
@@ -931,6 +938,16 @@ export class CollectionService {
     return this.http.post<WishlistItem>(`${this.apiBase}/wishlist`, input);
   }
 
+  addCatalogueWishlist(
+    catalogueItemId: string,
+    input: Record<string, unknown> = {},
+  ): Observable<WishlistItem> {
+    return this.http.put<WishlistItem>(
+      `${this.apiBase}/wishlist/catalogue/${encodeURIComponent(catalogueItemId)}`,
+      input,
+    );
+  }
+
   updateWishlist(id: string, input: Record<string, unknown>): Observable<WishlistItem> {
     return this.http.patch<WishlistItem>(`${this.apiBase}/wishlist/${id}`, input);
   }
@@ -958,6 +975,7 @@ export class CollectionService {
     tag_ids?: string[];
     page?: number;
     page_size?: number;
+    sort?: 'updated' | 'created';
   }): Observable<PersonalSearchPage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(input)) {

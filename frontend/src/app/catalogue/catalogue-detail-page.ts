@@ -9,6 +9,7 @@ import {
   CatalogueItemReference,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CollectionService } from '../core/collection.service';
 import {
   ExchangeService,
   PublicExchangeOffer,
@@ -28,6 +29,7 @@ import { InfoDisclosure } from '../ui/info-disclosure';
 })
 export class CatalogueDetailPage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  private readonly collectionsApi = inject(CollectionService);
   private readonly exchange = inject(ExchangeService);
   private readonly profiles = inject(PublicProfileService);
   protected readonly capabilities = inject(RuntimeCapabilityService);
@@ -56,6 +58,8 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
   protected readonly offersPageError = signal('');
   protected readonly ownHandle = signal<string | null>(null);
   protected readonly exchangeComposeOffer = signal<PublicExchangeOffer | null>(null);
+  protected readonly wishlistBusy = signal(false);
+  protected readonly wishlistError = signal('');
 
   ngOnInit(): void {
     this.ownProfileRequest = this.profiles
@@ -125,6 +129,33 @@ export class CatalogueDetailPage implements OnInit, OnDestroy {
 
   protected openExchangeCompose(offer: PublicExchangeOffer): void {
     if (this.mayProposeExchange(offer)) this.exchangeComposeOffer.set(offer);
+  }
+
+  protected toggleWishlist(): void {
+    const current = this.item();
+    if (!current || this.wishlistBusy()) return;
+    this.wishlistBusy.set(true);
+    this.wishlistError.set('');
+    const request =
+      current.wishlist_state === 'active' && current.wishlist_item_id
+        ? this.collectionsApi.dismissWishlist(current.wishlist_item_id)
+        : this.collectionsApi.addCatalogueWishlist(current.id);
+    request.pipe(finalize(() => this.wishlistBusy.set(false))).subscribe({
+      next: (wishlist) =>
+        this.item.update((record) =>
+          record
+            ? {
+                ...record,
+                wishlist_state: wishlist.state,
+                wishlist_item_id: wishlist.id,
+              }
+            : record,
+        ),
+      error: () =>
+        this.wishlistError.set(
+          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
+        ),
+    });
   }
 
   protected factLabel(key: string): string {

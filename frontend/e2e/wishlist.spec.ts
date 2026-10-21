@@ -63,7 +63,148 @@ async function mockSession(page: Page): Promise<void> {
       ]),
     }),
   );
+  await page.route('**/api/v1/catalogue/progress**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[]}',
+    }),
+  );
+  await page.route('**/api/v1/catalogue/items?**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":24,"total":0}',
+    }),
+  );
+  for (const resource of ['manufacturers', 'series', 'scales']) {
+    await page.route(`**/api/v1/catalogue/${resource}?**`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"items":[],"page":1,"page_size":100,"total":0}',
+      }),
+    );
+  }
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"next_cursor":null}',
+    }),
+  );
 }
+
+test('Catalogue Wishlist selection keeps one exact canonical relationship across retries', async ({
+  page,
+}) => {
+  await mockSession(page);
+  const catalogueItemId = '66666666-6666-4666-8666-666666666666';
+  const catalogueItem = {
+    id: catalogueItemId,
+    manufacturer: {
+      id: '77777777-7777-4777-8777-777777777777',
+      name: 'Saratov',
+      created_at: '2026-08-23T10:00:00Z',
+      updated_at: '2026-08-23T10:00:00Z',
+    },
+    brand: { id: '88888888-8888-4888-8888-888888888888', name: 'VAZ' },
+    series: {
+      id: '99999999-9999-4999-8999-999999999999',
+      manufacturer_id: '77777777-7777-4777-8777-777777777777',
+      name: 'Saratov historical lineage',
+      created_at: '2026-08-23T10:00:00Z',
+      updated_at: '2026-08-23T10:00:00Z',
+    },
+    scale: null,
+    name: 'VAZ-2101',
+    article_number: 'A9',
+    issue_number: null,
+    prototype_model: 'VAZ-2101',
+    colour_name: 'red',
+    release_date: null,
+    created_at: '2026-08-23T10:00:00Z',
+    updated_at: '2026-08-23T10:00:00Z',
+    aliases: [],
+    primary_image: null,
+  };
+  let cataloguePutCount = 0;
+  let activeItems: Record<string, unknown>[] = [];
+  await page.route('**/api/v1/catalogue/items?**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ items: [catalogueItem], page: 1, page_size: 24, total: 1 }),
+    }),
+  );
+  await page.route('**/api/v1/wishlist**', async (route) => {
+    if (
+      route.request().method() === 'PUT' &&
+      new URL(route.request().url()).pathname.endsWith(`/wishlist/catalogue/${catalogueItemId}`)
+    ) {
+      cataloguePutCount += 1;
+      const row = {
+        id: wishlistId,
+        name: catalogueItem.name,
+        manufacturer: catalogueItem.manufacturer.name,
+        model_number: null,
+        article_number: catalogueItem.article_number,
+        series: catalogueItem.series.name,
+        scale: null,
+        desired_variant: null,
+        desired_condition: null,
+        maximum_price: null,
+        currency: null,
+        priority: 'normal',
+        notes: null,
+        target_collection_id: null,
+        catalogue_item_id: catalogueItemId,
+        state: 'active',
+        fulfilled_at: null,
+        fulfilled_collection_item_id: null,
+        dismissed_at: null,
+        created_at: '2026-08-23T10:00:00Z',
+        updated_at: '2026-08-23T10:00:00Z',
+      };
+      activeItems = [row];
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(row),
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: activeItems,
+        page: 1,
+        page_size: 24,
+        total: activeItems.length,
+      }),
+    });
+  });
+
+  await page.goto(`${origin}/wishlist`);
+  await page.getByRole('button', { name: 'Add wanted model' }).first().click();
+  let dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Search Catalogue').fill('VAZ-2101');
+  await dialog.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(dialog.locator('app-catalogue-media-placeholder')).toBeVisible();
+  await dialog.getByRole('button', { name: /VAZ-2101/ }).click();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('heading', { name: 'VAZ-2101' })).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Add wanted model' }).first().click();
+  dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Search Catalogue').fill('VAZ-2101');
+  await dialog.getByRole('button', { name: 'Search', exact: true }).click();
+  await dialog.getByRole('button', { name: /VAZ-2101/ }).click();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('heading', { name: 'VAZ-2101' })).toHaveCount(1);
+  expect(cataloguePutCount).toBe(2);
+});
 
 test('phone Wishlist add, priority, target, and transactional acquired conversion', async ({
   page,
@@ -71,6 +212,35 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await mockSession(page);
   let activeItems: Record<string, unknown>[] = [];
   let conversionPayload: Record<string, unknown> | null = null;
+  const convertedItem = {
+    id: itemId,
+    collection_id: secondCollectionId,
+    catalogue_item_id: null,
+    name: 'Wanted electric bus',
+    lifecycle_status: 'owned',
+    holding_role: 'duplicate',
+    vehicle_type: null,
+    prototype_brand: null,
+    prototype_model: null,
+    model_manufacturer: 'Model Maker',
+    model_number: null,
+    article_number: null,
+    series: null,
+    scale: '1:43',
+    colour: null,
+    colour_hex: null,
+    production_date: null,
+    condition: 'good',
+    category_id: null,
+    description: null,
+    private_notes: null,
+    archived_at: null,
+    deleted_at: null,
+    purge_after: null,
+    primary_media_id: null,
+    primary_thumbnail_url: null,
+    primary_thumbnail_expires_at: null,
+  };
   await page.route('**/api/v1/wishlist**', async (route) => {
     const request = route.request();
     const url = new URL(request.url());
@@ -81,34 +251,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
         contentType: 'application/json',
         body: JSON.stringify({
           wishlist: { ...activeItems[0], state: 'fulfilled', fulfilled_collection_item_id: itemId },
-          collection_item: {
-            id: itemId,
-            collection_id: secondCollectionId,
-            name: 'Wanted electric bus',
-            lifecycle_status: 'owned',
-            holding_role: 'duplicate',
-            vehicle_type: null,
-            prototype_brand: null,
-            prototype_model: null,
-            model_manufacturer: 'Model Maker',
-            model_number: null,
-            article_number: null,
-            series: null,
-            scale: '1:43',
-            colour: null,
-            colour_hex: null,
-            production_date: null,
-            condition: 'good',
-            category_id: null,
-            description: null,
-            private_notes: null,
-            archived_at: null,
-            deleted_at: null,
-            purge_after: null,
-            primary_media_id: null,
-            primary_thumbnail_url: null,
-            primary_thumbnail_expires_at: null,
-          },
+          collection_item: convertedItem,
           already_fulfilled: false,
         }),
       });
@@ -146,10 +289,42 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
       }),
     });
   });
+  await page.route(`**/api/v1/items/${itemId}**`, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === `/api/v1/items/${itemId}`) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(convertedItem),
+      });
+    }
+    if (path.endsWith('/acquisition') || path.endsWith('/packaging/current')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
+    }
+    if (path.endsWith('/catalogue-suggestions')) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ state: 'unlinked', suggestions: [] }),
+      });
+    }
+    if (path.endsWith('/exchange-offer')) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ offered: false, effectively_public: false, reason: 'no_offer' }),
+      });
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+  });
+  await page.route(`**/api/v1/collections/${secondCollectionId}/*`, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
 
   await page.goto(`${origin}/wishlist`);
   await expect(page.getByRole('heading', { name: 'Wishlist', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Add wanted model' }).first().click();
+  await page.getByRole('button', { name: 'Manual entry' }).click();
   await page.getByLabel('Item name').fill('Wanted electric bus');
   await page.getByLabel('Manufacturer').fill('Model Maker');
   await page.getByLabel('Scale').fill('1:43');
@@ -174,7 +349,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await page.getByLabel('Type').selectOption('gift');
   await page.getByLabel('Actual price').fill('75');
   await page.getByLabel('Currency').last().fill('USD');
-  await page.getByRole('button', { name: 'Create owned item' }).click();
+  await page.locator('footer').getByRole('button', { name: 'Create owned item' }).click();
   await expect(page).toHaveURL(new RegExp(`/items/${itemId}$`));
   expect(conversionPayload).toMatchObject({
     target_collection_id: secondCollectionId,
@@ -186,6 +361,77 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
 
 test('phone daily home personal search keeps collection context', async ({ page }) => {
   await mockSession(page);
+  await page.route('**/api/v1/catalogue/progress**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            scope_kind: 'series',
+            scope_key: '99999999-9999-4999-8999-999999999999',
+            label: 'Saratov historical lineage',
+            route: '/catalogue/series/99999999-9999-4999-8999-999999999999',
+            revision_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+            revision_number: 2,
+            revision_published_at: '2026-10-21T10:00:00Z',
+            catalogue_completeness: 'incomplete',
+            release_state: 'completed',
+            total_positions: 52,
+            owned_positions: 1,
+            missing_positions: 51,
+            missing_catalogue_item_ids: [],
+          },
+        ],
+      }),
+    }),
+  );
+  await page.route('**/api/v1/catalogue/items?**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+            name: 'New Catalogue publication',
+            manufacturer: { name: 'Saratov' },
+            series: null,
+          },
+        ],
+        page: 1,
+        page_size: 6,
+        total: 1,
+      }),
+    }),
+  );
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [
+          {
+            activity_id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+            activity_type: 'item_published',
+            created_at: '2026-10-21T11:00:00Z',
+            like_count: 0,
+            viewer_liked: false,
+            save_target: null,
+            actor: { handle: 'collector', display_name: 'Collector One' },
+            subject: {
+              kind: 'item',
+              title: 'Community model',
+              route: '/u/collector/items/community-model',
+              context: null,
+              catalogue: null,
+            },
+          },
+        ],
+        next_cursor: null,
+      }),
+    }),
+  );
   await page.route('**/api/v1/search/items**', (route) =>
     route.fulfill({
       status: 200,
@@ -216,11 +462,14 @@ test('phone daily home personal search keeps collection context', async ({ page 
   );
   await page.goto(`${origin}/home`);
   await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
+  await expect(page.getByText('Saratov historical lineage')).toBeVisible();
+  await expect(page.getByText('New Catalogue publication')).toBeVisible();
+  await expect(page.getByText('Community model')).toBeVisible();
   await page
     .getByRole('textbox', { name: 'Search all your collections', exact: true })
     .fill('locomotive');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  const result = page.getByRole('link', { name: /Searchable locomotive/ });
+  const result = page.locator('a.result', { hasText: 'Searchable locomotive' });
   await expect(result).toContainText('Railway models');
   await expect(result).toHaveAttribute('href', new RegExp(`/en/items/${itemId}$`));
 });

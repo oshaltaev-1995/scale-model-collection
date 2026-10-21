@@ -24,6 +24,30 @@
   display: flex;
   gap: var(--ov-space-5);
 }
+
+.series-progress {
+  align-items: center;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 22rem);
+  padding: 1rem;
+}
+
+.series-progress h2,
+.series-progress p {
+  margin: 0.25rem 0;
+}
+
+.series-progress progress {
+  accent-color: var(--smc-terracotta);
+  width: 100%;
+}
+
+@media (max-width: 42rem) {
+  .series-progress {
+    grid-template-columns: 1fr;
+  }
+}
 .taxonomy-header img {
   height: 6rem;
   object-fit: contain;

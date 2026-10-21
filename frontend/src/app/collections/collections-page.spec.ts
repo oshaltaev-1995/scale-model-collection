@@ -5,6 +5,7 @@ import { Subject, of, throwError } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionItem, CollectionService, CollectionSummary } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { AuthService } from '../core/auth.service';
 import { OnboardingService } from '../core/onboarding.service';
 import { CollectionsPage } from './collections-page';
@@ -259,6 +260,7 @@ describe('CollectionsPage collection management', () => {
       providers: [
         provideRouter([]),
         { provide: CollectionService, useValue: api },
+        { provide: CatalogueService, useValue: { getItem: vi.fn(() => of(null)) } },
         {
           provide: ActivatedRoute,
           useValue: routeStub,
@@ -515,7 +517,7 @@ describe('CollectionsPage collection management', () => {
     page.createItem();
 
     expect(api.createItem).toHaveBeenCalledTimes(1);
-    expect(api.createItem).toHaveBeenCalledWith('default', 'New model');
+    expect(api.createItem).toHaveBeenCalledWith('default', 'New model', undefined);
     expect(page.quickAddPending()).toBe(true);
     expect(page.showQuickAdd()).toBe(true);
 

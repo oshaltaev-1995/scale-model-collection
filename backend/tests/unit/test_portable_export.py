@@ -152,6 +152,30 @@ def test_json_scalars_preserve_exact_portable_types() -> None:
     assert _json_value(7) == 7
 
 
+def test_readable_wishlist_preserves_catalogue_identity() -> None:
+    tables = _tables()
+    catalogue_item_id = "11111111-1111-4111-8111-111111111111"
+    tables["Wishlist"] = [
+        {
+            "id": "wish-1",
+            "catalogue_item_id": catalogue_item_id,
+            "name": "Exact catalogue release",
+            "manufacturer": "Publisher",
+            "series": "Series A",
+            "priority": "normal",
+            "fulfilled_at": None,
+            "dismissed_at": None,
+            "target_collection_id": None,
+        }
+    ]
+
+    en = _human_tables(tables, "en")["Wishlist"][0]
+    ru = _human_tables(tables, "ru")["Желаемые модели"][0]
+    assert en["Catalogue item ID"] == catalogue_item_id
+    assert en["Series"] == "Series A"
+    assert ru["ID позиции Catalogue"] == catalogue_item_id
+
+
 def test_portable_and_readable_workbooks_mark_oversized_text(tmp_path: Path) -> None:
     exact = "x" * XLSX_MAX_CELL_CHARACTERS
     oversized = "Я" * (XLSX_MAX_CELL_CHARACTERS + 100)

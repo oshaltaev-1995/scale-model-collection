@@ -4,6 +4,12 @@
 
 Phase 5 was implemented on 2026-08-23. It adds a separate user-scoped Wishlist aggregate, transactional conversion to ownership, bounded personal search across collections, and a restrained daily home/navigation layer. It does not add import/export execution, analytics charts or aggregates, catalogue persistence/search, AI, billing, public sharing, marketplace, or community features.
 
+The historical Phase 5 statement above describes the original MVP boundary.
+The approved 2026-10-21 Catalogue Wave B extension adds an optional exact
+Catalogue identity, series snapshot, exact Catalogue picker and published-scope
+progress without changing manual Wishlist semantics. See
+[`CATALOGUE_WISHLIST_PROGRESS_HOME.md`](CATALOGUE_WISHLIST_PROGRESS_HOME.md).
+
 Cross-collection movement of an existing `CollectionItem` remains deferred. Collection-scoped categories and custom-characteristic definitions need explicit transfer semantics before such a move can preserve data safely.
 
 ## Migration and Wishlist Persistence
@@ -16,7 +22,7 @@ Alembic revision `20260823_0005_phase5_wishlist.py` follows Phase 4 without modi
 - private notes and nullable preferred `target_collection_id`;
 - mutually coherent fulfilment, dismissal, soft-removal, timestamps, and one fulfilment link.
 
-`WishlistItem` is a desired object, never a `CollectionItem` lifecycle value or placeholder owned item. It has no media aggregate and no catalogue foreign key in MVP. `name` is the only required user input.
+`WishlistItem` is a desired object, never a `CollectionItem` lifecycle value or placeholder owned item. It has no media aggregate. In the original MVP it had no Catalogue foreign key; the later optional exact Catalogue link preserves all manual rows and keeps `name` as the only required manual input.
 
 The optional target is a preference, not ownership. Every create/update/convert path validates that an explicit target belongs to the current user. The database clears the preference if its collection is later deleted. Conversion uses an explicit valid target, then a still-valid preferred target, then the user's current default collection. The confirmation UI always shows the target.
 
@@ -70,6 +76,7 @@ Only fields with identical meaning copy automatically:
 | `manufacturer` | `model_manufacturer` | copied |
 | `model_number` | `model_number` | copied |
 | `article_number` | `article_number` | copied |
+| `series` | `series` | copied |
 | `scale` | `scale` | copied |
 | `desired_variant` | none | not copied automatically |
 | `desired_condition` | none | not copied automatically |
@@ -86,7 +93,7 @@ Owner-scoped endpoints provide:
 - locked idempotent conversion;
 - bounded `/search/items` across the user's collections, returning explicit collection, lifecycle, holding-role, archive, and ready primary-thumbnail context.
 
-Wishlist search covers name, manufacturer, model number, article number, and private notes. Platform
+Wishlist search covers name, manufacturer, model number, article number, series, and private notes. Platform
 P2.8 aligned personal item search with the Collection browser's broader private predicate: name,
 prototype brand/model, model manufacturer/number, article number, series, scale, vehicle type,
 description, and private notes. Literal `%`, `_`, and backslash input remains escaped. The query always
@@ -110,4 +117,4 @@ Backend acceptance covers CRUD/state, money pairing, filters, dismissal/reactiva
 
 ## Deferred Work
 
-Phase 6 owns secure XLSX import and portable ZIP export. Later phases own analytics, production hardening, and any future optional catalogue assistance. Wishlist media, external catalogue/search, price scraping, scoring, cross-collection item movement, complex fulfilment undo, public Wishlist, and provider selection remain outside Phase 5.
+Phase 6 owns secure XLSX import and portable ZIP export. Later phases own analytics and production hardening. Wishlist media, price scraping, scoring, cross-collection item movement, complex fulfilment undo, public Wishlist, and provider selection remain outside Phase 5. Exact Catalogue assistance and personal published-scope progress were subsequently implemented by the separately approved Wave B package.

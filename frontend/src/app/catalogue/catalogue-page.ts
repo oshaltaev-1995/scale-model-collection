@@ -13,6 +13,7 @@ import {
   CatalogueService,
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
+import { CollectionService } from '../core/collection.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
@@ -25,6 +26,7 @@ import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picke
 })
 export class CataloguePage implements OnInit, OnDestroy {
   private readonly api = inject(CatalogueService);
+  private readonly collectionsApi = inject(CollectionService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private routeSubscription?: Subscription;
@@ -44,6 +46,8 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected readonly error = signal('');
   protected readonly filtersError = signal('');
   protected readonly paginationFailure = signal(false);
+  protected readonly wishlistBusy = signal(new Set<string>());
+  protected readonly wishlistError = signal('');
   protected readonly total = signal(0);
   protected readonly page = signal(1);
   protected readonly activePresentationGroup = signal('');
@@ -58,6 +62,7 @@ export class CataloguePage implements OnInit, OnDestroy {
   protected scaleId = '';
   protected presentationGroup = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
+  protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
     this.loadReferenceData();
@@ -77,6 +82,11 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.brandId = params.get('brand') ?? '';
       this.seriesId = params.get('series') ?? '';
       this.scaleId = params.get('scale') ?? '';
+      const requestedOwnership = params.get('ownership');
+      this.ownership =
+        requestedOwnership === 'owned' || requestedOwnership === 'missing'
+          ? requestedOwnership
+          : 'all';
       this.presentationGroup =
         params.get('group') === SARATOV_HISTORICAL_LINEAGE_GROUP
           ? SARATOV_HISTORICAL_LINEAGE_GROUP
@@ -112,6 +122,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         scale: this.scaleId || null,
         group: null,
         sort: this.sort === 'catalogue' ? null : this.sort,
+        ownership: this.ownership === 'all' ? null : this.ownership,
         page: null,
       },
     });
@@ -126,6 +137,7 @@ export class CataloguePage implements OnInit, OnDestroy {
     this.scaleId = '';
     this.presentationGroup = '';
     this.sort = 'catalogue';
+    this.ownership = 'all';
     this.activePresentationGroup.set('');
     void this.router.navigate(['/catalogue']);
   }
@@ -217,8 +229,52 @@ export class CataloguePage implements OnInit, OnDestroy {
       this.seriesId ||
       this.scaleId ||
       this.presentationGroup ||
-      this.sort !== 'catalogue',
+      this.sort !== 'catalogue' ||
+      this.ownership !== 'all',
     );
+  }
+
+  protected toggleWishlist(item: CatalogueItemReference): void {
+    if (this.wishlistBusy().has(item.id)) return;
+    this.wishlistError.set('');
+    this.wishlistBusy.update((value) => new Set(value).add(item.id));
+    const request =
+      item.wishlist_state === 'active' && item.wishlist_item_id
+        ? this.collectionsApi.dismissWishlist(item.wishlist_item_id)
+        : this.collectionsApi.addCatalogueWishlist(item.id);
+    request.pipe(finalize(() => this.finishWishlist(item.id))).subscribe({
+      next: (wishlist) => {
+        this.items.update((rows) =>
+          rows.map((row) =>
+            row.id === item.id
+              ? {
+                  ...row,
+                  wishlist_state: wishlist.state,
+                  wishlist_item_id: wishlist.id,
+                }
+              : row,
+          ),
+        );
+      },
+      error: () =>
+        this.wishlistError.set(
+          $localize`:@@catalogueWishlistError:Could not update this Wishlist item.`,
+        ),
+    });
+  }
+
+  protected wishlistLabel(item: CatalogueItemReference): string {
+    return item.wishlist_state === 'active'
+      ? $localize`:@@catalogueInWishlist:In Wishlist`
+      : $localize`:@@catalogueAddWishlist:Add to Wishlist`;
+  }
+
+  private finishWishlist(itemId: string): void {
+    this.wishlistBusy.update((value) => {
+      const next = new Set(value);
+      next.delete(itemId);
+      return next;
+    });
   }
 
   private loadReferenceData(): void {
@@ -264,6 +320,7 @@ export class CataloguePage implements OnInit, OnDestroy {
         scaleId: this.scaleId,
         presentationGroup: this.presentationGroup,
         sort: this.sort,
+        ownership: this.ownership,
         page: this.page(),
         pageSize: this.pageSize,
       })

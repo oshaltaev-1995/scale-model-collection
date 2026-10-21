@@ -4782,6 +4782,17 @@ class WishlistItem(TimestampMixin, Base):
         ),
         Index("ix_wishlist_owner_state", "user_id", "fulfilled_at", "dismissed_at", "deleted_at"),
         Index("ix_wishlist_owner_priority", "user_id", "priority", "created_at"),
+        Index("ix_wishlist_items_catalogue_item", "catalogue_item_id"),
+        Index(
+            "uq_wishlist_items_active_catalogue_item",
+            "user_id",
+            "catalogue_item_id",
+            unique=True,
+            postgresql_where=text(
+                "catalogue_item_id IS NOT NULL AND fulfilled_at IS NULL "
+                "AND dismissed_at IS NULL AND deleted_at IS NULL"
+            ),
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True, default=uuid4)
@@ -4792,6 +4803,7 @@ class WishlistItem(TimestampMixin, Base):
     manufacturer: Mapped[str | None] = mapped_column(String(160))
     model_number: Mapped[str | None] = mapped_column(String(100))
     article_number: Mapped[str | None] = mapped_column(String(100))
+    series: Mapped[str | None] = mapped_column(String(160))
     scale: Mapped[str | None] = mapped_column(String(32))
     desired_variant: Mapped[str | None] = mapped_column(String(500))
     desired_condition: Mapped[str | None] = mapped_column(String(100))
@@ -4803,6 +4815,14 @@ class WishlistItem(TimestampMixin, Base):
     notes: Mapped[str | None] = mapped_column(Text)
     target_collection_id: Mapped[UUID | None] = mapped_column(
         PGUUID(as_uuid=True), ForeignKey("collections.id", ondelete="SET NULL")
+    )
+    catalogue_item_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey(
+            "catalogue_items.id",
+            name="fk_wishlist_items_catalogue_item",
+            ondelete="RESTRICT",
+        ),
     )
     fulfilled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     fulfilled_collection_item_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True))

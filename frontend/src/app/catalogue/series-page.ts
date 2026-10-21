@@ -1,10 +1,21 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { combineLatest, finalize, map, Subscription, switchMap, tap } from 'rxjs';
+import {
+  catchError,
+  combineLatest,
+  finalize,
+  forkJoin,
+  map,
+  of,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 
 import {
   CatalogueItemReference,
+  CatalogueProgress,
   CatalogueSeriesDetail,
   CatalogueService,
 } from '../core/catalogue.service';
@@ -23,6 +34,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   private request?: Subscription;
   protected readonly series = signal<CatalogueSeriesDetail | null>(null);
   protected readonly items = signal<CatalogueItemReference[]>([]);
+  protected readonly progress = signal<CatalogueProgress | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly page = signal(1);
@@ -30,6 +42,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
   protected readonly pageSize = 24;
   protected search = '';
   protected sort: 'catalogue' | 'title' | 'article' = 'catalogue';
+  protected ownership: 'all' | 'owned' | 'missing' = 'all';
 
   ngOnInit(): void {
     this.request = combineLatest([this.route.paramMap, this.route.queryParamMap])
@@ -44,25 +57,35 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
           const requestedSort = query.get('sort');
           this.sort =
             requestedSort === 'title' || requestedSort === 'article' ? requestedSort : 'catalogue';
+          const requestedOwnership = query.get('ownership');
+          this.ownership =
+            requestedOwnership === 'owned' || requestedOwnership === 'missing'
+              ? requestedOwnership
+              : 'all';
           return this.api.getSeries(params.get('seriesId') ?? '').pipe(
             switchMap((series) =>
-              this.api
-                .listItems({
+              forkJoin({
+                items: this.api.listItems({
                   seriesId: series.series.id,
                   q: this.search,
                   sort: this.sort,
+                  ownership: this.ownership,
                   page: requestedPage,
                   pageSize: this.pageSize,
-                })
-                .pipe(map((items) => ({ items, series }))),
+                }),
+                progress: this.api
+                  .getSeriesProgress(series.series.id)
+                  .pipe(catchError(() => of(null))),
+              }).pipe(map(({ items, progress }) => ({ items, progress, series }))),
             ),
           );
         }),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ items, series }) => {
+        next: ({ items, progress, series }) => {
           this.series.set(series);
+          this.progress.set(progress);
           this.items.set(items.items);
           this.page.set(items.page);
           this.total.set(items.total);
@@ -85,6 +108,7 @@ export class CatalogueSeriesPage implements OnInit, OnDestroy {
       queryParams: {
         q: this.search.trim() || null,
         sort: this.sort === 'catalogue' ? null : this.sort,
+        ownership: this.ownership === 'all' ? null : this.ownership,
         page: null,
       },
       queryParamsHandling: 'merge',

@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 
+from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.catalogue_merges import (
     CatalogueMergeError,
@@ -27,6 +28,7 @@ from scale_model_collection.models import (
     AuditEvent,
     CatalogueAlias,
     CatalogueArticleAssignment,
+    CatalogueContentRevision,
     CatalogueContribution,
     CatalogueFactAssertion,
     CatalogueIngestionBatch,
@@ -41,6 +43,7 @@ from scale_model_collection.models import (
     CatalogueVariant,
     CollectionItem,
     User,
+    WishlistItem,
 )
 from scale_model_collection.security import utcnow
 
@@ -444,6 +447,24 @@ async def test_merge_rewires_active_graph_preserves_private_and_historical_data(
     )
     unlinked_id = UUID(unlinked.json()["id"])
     async with database.sessions.begin() as session:
+        survivor_wish = WishlistItem(
+            user_id=normal_id,
+            catalogue_item_id=ids["survivor"],
+            name="Survivor wishlist history",
+        )
+        duplicate_wish = WishlistItem(
+            user_id=normal_id,
+            catalogue_item_id=ids["duplicate"],
+            name="Duplicate wishlist history",
+        )
+        session.add_all([survivor_wish, duplicate_wish])
+        await session.flush()
+        survivor_wish_id = survivor_wish.id
+        duplicate_wish_id = duplicate_wish.id
+        initial_revision = await publish_scope_revision(
+            session, "manufacturer", str(ids["manufacturer"]), reviewer_id
+        )
+        assert initial_revision is not None and initial_revision.item_count == 3
         session.add(
             CatalogueMatchDismissal(
                 owner_user_id=normal_id,
@@ -487,6 +508,8 @@ async def test_merge_rewires_active_graph_preserves_private_and_historical_data(
     )
     body = preview.json()
     assert body["affected"]["collection_items"] == 1
+    assert body["affected"]["wishlist_items"] == 1
+    assert body["actions"]["rewire_wishlist_items"] == 1
     assert body["affected"]["pending_contributions"] == 1
     executed = await reviewer.post(
         "/api/v1/catalogue-merge-reviews/execute",
@@ -529,6 +552,28 @@ async def test_merge_rewires_active_graph_preserves_private_and_historical_data(
         assert personal.condition == "excellent"
         assert personal.colour == "Personal blue"
         assert personal.production_start == date(1985, 1, 1)
+        wishes = {
+            row.id: row
+            for row in await session.scalars(
+                select(WishlistItem).where(
+                    WishlistItem.id.in_([survivor_wish_id, duplicate_wish_id])
+                )
+            )
+        }
+        assert wishes[survivor_wish_id].catalogue_item_id == ids["survivor"]
+        assert wishes[survivor_wish_id].dismissed_at is None
+        assert wishes[duplicate_wish_id].catalogue_item_id == ids["survivor"]
+        assert wishes[duplicate_wish_id].dismissed_at is not None
+        current_revision = await session.scalar(
+            select(CatalogueContentRevision).where(
+                CatalogueContentRevision.scope_kind == "manufacturer",
+                CatalogueContentRevision.scope_key == str(ids["manufacturer"]),
+                CatalogueContentRevision.status == "published",
+            )
+        )
+        assert current_revision is not None
+        assert current_revision.revision_number == 2
+        assert current_revision.item_count == 2
         assert await session.scalar(select(func.count(CatalogueMerge.id))) == 1
         assert (
             await session.scalar(
@@ -606,7 +651,8 @@ async def test_merge_rewires_active_graph_preserves_private_and_historical_data(
         assert (
             await session.scalar(
                 select(func.count(AuditEvent.id)).where(
-                    AuditEvent.action == "catalogue.items_merged"
+                    AuditEvent.action == "catalogue.items_merged",
+                    AuditEvent.resource_id == UUID(result["merge_id"]),
                 )
             )
             == 1

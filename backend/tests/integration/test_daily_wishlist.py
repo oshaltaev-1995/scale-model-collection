@@ -145,6 +145,7 @@ async def test_wishlist_crud_states_money_filters_search_and_tenant_isolation(
             "manufacturer": "Maker",
             "model_number": "M-5",
             "article_number": "A-5",
+            "series": "Collector line",
             "scale": "1:43",
             "desired_variant": "Blue release",
             "desired_condition": "unopened",
@@ -159,6 +160,7 @@ async def test_wishlist_crud_states_money_filters_search_and_tenant_isolation(
     rich_id = rich.json()["id"]
     assert rich.json()["currency"] == "EUR"
     assert rich.json()["maximum_price"] == "125.50"
+    assert rich.json()["series"] == "Collector line"
 
     disposable_collection = await owner.post(
         "/api/v1/collections", headers=headers, json={"name": "Temporary Wishlist target"}
@@ -317,6 +319,7 @@ async def test_conversion_mapping_targets_roles_acquisition_idempotency_and_conc
             "manufacturer": "Wishlist maker",
             "model_number": "W-10",
             "article_number": "ART-10",
+            "series": "Wishlist series",
             "scale": "1:43",
             "desired_variant": "wanted variant only",
             "desired_condition": "mint wanted",
@@ -360,6 +363,7 @@ async def test_conversion_mapping_targets_roles_acquisition_idempotency_and_conc
     assert created["holding_role"] == "duplicate"
     assert created["condition"] == "good"
     assert created["model_manufacturer"] == "Wishlist maker"
+    assert created["series"] == "Wishlist series"
     assert created["description"] is None and created["private_notes"] is None
 
     async with database.sessions() as session:

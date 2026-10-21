@@ -12,6 +12,7 @@ from sqlalchemy import delete, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.catalogue_media import review_fingerprint
 from scale_model_collection.models import (
@@ -30,6 +31,8 @@ from scale_model_collection.models import (
     CatalogueMediaDerivative,
     CatalogueMediaStatus,
     CatalogueMerge,
+    CataloguePresentationGroup,
+    CataloguePresentationGroupItem,
     CataloguePriceEvidence,
     CatalogueProductionAssignment,
     CatalogueScale,
@@ -37,6 +40,7 @@ from scale_model_collection.models import (
     CatalogueSourceRecord,
     CatalogueVariant,
     CollectionItem,
+    WishlistItem,
 )
 from scale_model_collection.security import utcnow
 
@@ -341,6 +345,38 @@ async def _relation_rows(
                     select(CollectionItem.id, CollectionItem.catalogue_item_id)
                     .where(CollectionItem.catalogue_item_id.in_(pair))
                     .order_by(CollectionItem.id)
+                )
+            ).all()
+        ),
+        "wishlist_items": list(
+            (
+                await session.execute(
+                    select(
+                        WishlistItem.id,
+                        WishlistItem.user_id,
+                        WishlistItem.catalogue_item_id,
+                        WishlistItem.fulfilled_at,
+                        WishlistItem.dismissed_at,
+                        WishlistItem.deleted_at,
+                    )
+                    .where(WishlistItem.catalogue_item_id.in_(pair))
+                    .order_by(WishlistItem.id)
+                )
+            ).all()
+        ),
+        "presentation_group_items": list(
+            (
+                await session.execute(
+                    select(
+                        CataloguePresentationGroupItem.presentation_group_id,
+                        CataloguePresentationGroupItem.catalogue_item_id,
+                        CataloguePresentationGroupItem.ordinal,
+                    )
+                    .where(CataloguePresentationGroupItem.catalogue_item_id.in_(pair))
+                    .order_by(
+                        CataloguePresentationGroupItem.presentation_group_id,
+                        CataloguePresentationGroupItem.ordinal,
+                    )
                 )
             ).all()
         ),
@@ -663,6 +699,12 @@ async def build_merge_preview(
         "collection_items": sum(
             row[1] == duplicate_item_id for row in relation_rows["collection_items"]
         ),
+        "wishlist_items": sum(
+            row[2] == duplicate_item_id for row in relation_rows["wishlist_items"]
+        ),
+        "presentation_group_items": sum(
+            row[1] == duplicate_item_id for row in relation_rows["presentation_group_items"]
+        ),
         "source_links": sum(row[1] == duplicate_item_id for row in relation_rows["source_links"]),
         "aliases": len(duplicate_aliases),
         "variants": sum(row[1] == duplicate_item_id for row in relation_rows["variants"]),
@@ -722,6 +764,8 @@ async def build_merge_preview(
     }
     actions = {
         "rewire_collection_items": affected["collection_items"],
+        "rewire_wishlist_items": affected["wishlist_items"],
+        "reconcile_presentation_group_items": affected["presentation_group_items"],
         "rewire_source_links": affected["source_links"],
         "move_aliases": affected["aliases"] - alias_deduplicated,
         "deduplicate_aliases": alias_deduplicated,
@@ -951,6 +995,28 @@ async def execute_catalogue_merge(
     if not plan.executable:
         raise CatalogueMergeError("CATALOGUE_MERGE_CONFLICT")
 
+    affected_scopes: set[tuple[str, str]] = set()
+    for item in (survivor_item, duplicate_item):
+        affected_scopes.add(
+            (
+                "series" if item.series_id else "manufacturer",
+                str(item.series_id or item.manufacturer_id),
+            )
+        )
+    group_keys = list(
+        await session.scalars(
+            select(CataloguePresentationGroup.key)
+            .join(CataloguePresentationGroupItem)
+            .where(
+                CataloguePresentationGroupItem.catalogue_item_id.in_(
+                    [survivor_item_id, duplicate_item_id]
+                )
+            )
+            .order_by(CataloguePresentationGroup.key)
+        )
+    )
+    affected_scopes.update(("presentation_group", key) for key in group_keys)
+
     await session.execute(
         text(
             "SET CONSTRAINTS "
@@ -968,6 +1034,53 @@ async def execute_catalogue_merge(
         else:
             alias.catalogue_item_id = survivor_item_id
             survivor_aliases.add(alias.normalized_value)
+
+    # Preserve Wishlist history while resolving the one possible active-row collision first.
+    duplicate_wishes = list(
+        await session.scalars(
+            select(WishlistItem)
+            .where(WishlistItem.catalogue_item_id == duplicate_item_id)
+            .with_for_update()
+        )
+    )
+    for wish in duplicate_wishes:
+        if (
+            wish.fulfilled_at is None
+            and wish.dismissed_at is None
+            and wish.deleted_at is None
+            and await session.scalar(
+                select(WishlistItem.id).where(
+                    WishlistItem.user_id == wish.user_id,
+                    WishlistItem.catalogue_item_id == survivor_item_id,
+                    WishlistItem.fulfilled_at.is_(None),
+                    WishlistItem.dismissed_at.is_(None),
+                    WishlistItem.deleted_at.is_(None),
+                )
+            )
+            is not None
+        ):
+            wish.dismissed_at = utcnow()
+        wish.catalogue_item_id = survivor_item_id
+
+    duplicate_memberships = list(
+        await session.scalars(
+            select(CataloguePresentationGroupItem)
+            .where(CataloguePresentationGroupItem.catalogue_item_id == duplicate_item_id)
+            .with_for_update()
+        )
+    )
+    for membership in duplicate_memberships:
+        survivor_membership = await session.scalar(
+            select(CataloguePresentationGroupItem).where(
+                CataloguePresentationGroupItem.presentation_group_id
+                == membership.presentation_group_id,
+                CataloguePresentationGroupItem.catalogue_item_id == survivor_item_id,
+            )
+        )
+        if survivor_membership is None:
+            membership.catalogue_item_id = survivor_item_id
+        else:
+            await session.delete(membership)
 
     for model in (
         CatalogueArticleAssignment,
@@ -1006,6 +1119,14 @@ async def execute_catalogue_merge(
     now = utcnow()
     duplicate_item.merged_into_id = survivor_item_id
     duplicate_item.merged_at = now
+    for scope_kind, scope_key in sorted(affected_scopes):
+        await publish_scope_revision(
+            session,
+            scope_kind,
+            scope_key,
+            reviewer_user_id,
+            require_existing=True,
+        )
     merge = CatalogueMerge(
         survivor_item_id=survivor_item_id,
         duplicate_item_id=duplicate_item_id,

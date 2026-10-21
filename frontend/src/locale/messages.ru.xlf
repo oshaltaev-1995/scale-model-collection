@@ -1200,7 +1200,6 @@
       <trans-unit id="catalogueMergeSecondItemId" datatype="html"><source>Second Catalogue item ID</source><target state="final">ID второй записи каталога</target></trans-unit>
       <trans-unit id="catalogueMergeSecondItemHint" datatype="html"><source> Use a known record ID to inspect a pair that was not suggested automatically. </source><target state="final"> Укажите известный ID записи, чтобы проверить пару, которую система не предложила автоматически. </target></trans-unit>
       <trans-unit id="catalogueMergeItemB" datatype="html"><source>Item B</source><target state="final">Запись B</target></trans-unit>
-      <trans-unit id="navCatalogueMedia" datatype="html"><source>Catalogue images</source><target state="final">Изображения каталога</target></trans-unit>
       <trans-unit id="navCatalogueMediaReview" datatype="html"><source>Image review</source><target state="final">Проверка изображений</target></trans-unit>
       <trans-unit id="catalogueMergeSummaryMedia" datatype="html"><source>Catalogue images</source><target state="final">Изображения каталога</target></trans-unit>
       <trans-unit id="catalogueMergeSummaryMediaApproved" datatype="html"><source>Approved Catalogue images</source><target state="final">Одобренные изображения каталога</target></trans-unit>
@@ -1230,7 +1229,6 @@
       <trans-unit id="catalogueMediaLicenceName" datatype="html"><source>Licence name</source><target state="final">Название лицензии</target></trans-unit>
       <trans-unit id="catalogueMediaLicenceUrl" datatype="html"><source>Licence URL</source><target state="final">URL лицензии</target></trans-unit>
       <trans-unit id="catalogueMediaPermissionReference" datatype="html"><source>Permission reference</source><target state="final">Сведения о разрешении</target></trans-unit>
-      <trans-unit id="catalogueMediaPublicDomainBasis" datatype="html"><source>Public-domain basis</source><target state="final">Основание статуса общественного достояния</target></trans-unit>
       <trans-unit id="catalogueMediaEvidenceNote" datatype="html"><source>Additional evidence note (optional)</source><target state="final">Дополнительные сведения (необязательно)</target></trans-unit>
       <trans-unit id="catalogueMediaCaption" datatype="html"><source>Public caption (optional)</source><target state="final">Публичная подпись (необязательно)</target></trans-unit>
       <trans-unit id="catalogueMediaAttributionRequired" datatype="html"><source>The licence requires public attribution.</source><target state="final">Лицензия требует публичного указания авторства.</target></trans-unit>
@@ -1260,36 +1258,7 @@
       <trans-unit id="catalogueMediaStatusDuplicate" datatype="html"><source>Exact duplicate</source><target state="final">Точный дубликат</target></trans-unit>
       <trans-unit id="catalogueMediaStatusFailed" datatype="html"><source>Processing failed</source><target state="final">Ошибка обработки</target></trans-unit>
       <trans-unit id="catalogueMediaReviewerEyebrow" datatype="html"><source>Catalogue reviewer</source><target state="final">Проверяющий каталога</target></trans-unit>
-      <trans-unit id="catalogueMediaReviewerTitle" datatype="html"><source>Catalogue image review</source><target state="final">Проверка изображений каталога</target></trans-unit>
-      <trans-unit id="catalogueMediaReviewerIntro" datatype="html"><source> Review processed images and the submitted rights evidence. Approval records evidence and a moderation decision; it does not prove copyright ownership. </source><target state="final"> Проверьте обработанные изображения и предоставленные сведения о правах. Одобрение фиксирует эти сведения и решение модерации, но не доказывает наличие авторских прав. </target></trans-unit>
-      <trans-unit id="catalogueMediaReviewViews" datatype="html"><source>Catalogue image review views</source><target state="final">Режимы проверки изображений каталога</target></trans-unit>
-      <trans-unit id="catalogueMediaReviewView" datatype="html"><source>View</source><target state="final">Режим</target></trans-unit>
-      <trans-unit id="catalogueMediaPendingReview" datatype="html"><source>Pending review</source><target state="final">На проверке</target></trans-unit>
-      <trans-unit id="catalogueMediaApprovedImages" datatype="html"><source>Approved images</source><target state="final">Одобренные изображения</target></trans-unit>
-      <trans-unit id="catalogueMediaHiddenImages" datatype="html"><source>Hidden images</source><target state="final">Скрытые изображения</target></trans-unit>
       <trans-unit id="catalogueMediaReviewLoading" datatype="html"><source>Loading Catalogue image review…</source><target state="final">Загружаем проверку изображений каталога…</target></trans-unit>
-      <trans-unit id="catalogueMediaReviewEmpty" datatype="html"><source>No images are in this review view.</source><target state="final">В этом режиме нет изображений.</target></trans-unit>
-      <trans-unit id="catalogueMediaNoProcessedImage" datatype="html"><source>No processed image</source><target state="final">Обработанное изображение отсутствует</target></trans-unit>
-      <trans-unit id="catalogueMediaMergedTarget" datatype="html"><source> Submitted through a merged Catalogue record; review now targets the canonical entry. </source><target state="final"> Отправлено через объединённую запись каталога; теперь проверка относится к основной записи. </target></trans-unit>
-      <trans-unit id="catalogueMediaSubmitter" datatype="html"><source>Submitter</source><target state="final">Отправитель</target></trans-unit>
-      <trans-unit id="catalogueMediaSourceEvidence" datatype="html"><source>Source / evidence</source><target state="final">Источник / подтверждение</target></trans-unit>
-      <trans-unit id="catalogueMediaLicencePermission" datatype="html"><source>Licence / permission</source><target state="final">Лицензия / разрешение</target></trans-unit>
-      <trans-unit id="catalogueMediaAttributionPreview" datatype="html"><source>Public attribution</source><target state="final">Публичная атрибуция</target></trans-unit>
-      <trans-unit id="catalogueMediaSubmittedAt" datatype="html"><source>Submitted</source><target state="final">Отправлено</target></trans-unit>
-      <trans-unit id="catalogueMediaExactDuplicateReview" datatype="html"><source> Exact checksum duplicate detected. This record and its rights evidence remain retained, but it cannot be published as a second image. </source><target state="final"> Обнаружен точный дубликат по контрольной сумме. Запись и сведения о правах сохраняются, но изображение нельзя опубликовать повторно. </target></trans-unit>
-      <trans-unit id="catalogueMediaReviewReason" datatype="html"><source>Decision reason</source><target state="final">Причина решения</target></trans-unit>
-      <trans-unit id="catalogueMediaApprove" datatype="html"><source> Approve </source><target state="final"> Одобрить </target></trans-unit>
-      <trans-unit id="catalogueMediaReject" datatype="html"><source> Reject </source><target state="final"> Отклонить </target></trans-unit>
-      <trans-unit id="catalogueMediaHideReason" datatype="html"><source>Reason to hide / unpublish</source><target state="final">Причина скрытия / снятия с публикации</target></trans-unit>
-      <trans-unit id="catalogueMediaSetPrimary" datatype="html"><source> Set primary </source><target state="final"> Сделать основным </target></trans-unit>
-      <trans-unit id="catalogueMediaHide" datatype="html"><source> Hide / unpublish </source><target state="final"> Скрыть / снять с публикации </target></trans-unit>
-      <trans-unit id="catalogueMediaUnhide" datatype="html"><source> Restore as approved </source><target state="final"> Восстановить как одобренное </target></trans-unit>
-      <trans-unit id="catalogueMediaApprovedNotice" datatype="html"><source>Catalogue image approved.</source><target state="final">Изображение каталога одобрено.</target></trans-unit>
-      <trans-unit id="catalogueMediaRejectedNotice" datatype="html"><source>Catalogue image rejected.</source><target state="final">Изображение каталога отклонено.</target></trans-unit>
-      <trans-unit id="catalogueMediaHiddenNotice" datatype="html"><source>Catalogue image hidden from normal display.</source><target state="final">Изображение каталога скрыто из обычного просмотра.</target></trans-unit>
-      <trans-unit id="catalogueMediaUnhiddenNotice" datatype="html"><source>Catalogue image restored as approved.</source><target state="final">Изображение каталога восстановлено как одобренное.</target></trans-unit>
-      <trans-unit id="catalogueMediaPrimaryNotice" datatype="html"><source>Primary Catalogue image updated.</source><target state="final">Основное изображение каталога обновлено.</target></trans-unit>
-      <trans-unit id="submitCatalogueImageAction" datatype="html"><source>Submit Catalogue image</source><target state="final">Отправить изображение каталога</target></trans-unit>
       <trans-unit id="catalogueMediaErrorConfirmation" datatype="html"><source>Confirm that you have the right to submit this shared image.</source><target state="final">Подтвердите право отправить это общее изображение.</target></trans-unit>
       <trans-unit id="catalogueMediaErrorLicence" datatype="html"><source>Provide the original source, licence name, and licence URL.</source><target state="final">Укажите первоисточник, название и URL лицензии.</target></trans-unit>
       <trans-unit id="catalogueMediaErrorPermission" datatype="html"><source>Provide a rights-holder permission reference.</source><target state="final">Укажите сведения о разрешении правообладателя.</target></trans-unit>
@@ -1313,145 +1282,13 @@
         <source>This is an illustration of the real vehicle prototype, not a photo of the physical scale model.</source>
         <target>Это иллюстрация реального автомобиля-прототипа, а не фотография физической масштабной модели.</target>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationEvidence" datatype="html">
-        <source>Generation and reference evidence</source>
-        <target>Данные о создании и референсах</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCoveredReleases" datatype="html">
-        <source>Catalogue releases</source>
-        <target>выпусков Каталога</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationAttempts" datatype="html">
-        <source>Generation attempts</source>
-        <target>Попытки генерации</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationRegenerate" datatype="html">
-        <source>Regenerate</source>
-        <target>Сгенерировать заново</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationIdentityReview" datatype="html">
-        <source>Require identity review</source>
-        <target>Проверить идентичность</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationReferenceReview" datatype="html">
-        <source>Require reference review</source>
-        <target>Проверить референсы</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationLeaveMissing" datatype="html">
-        <source>Leave missing</source>
-        <target>Оставить без иллюстрации</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationRoutedNotice" datatype="html">
-        <source>Prototype illustration routed for follow-up.</source>
-        <target>Иллюстрация прототипа направлена на дополнительную проверку.</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationExact" datatype="html">
-        <source>Exact modification</source>
-        <target>Точная модификация</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationBase" datatype="html">
-        <source>Base vehicle fallback</source>
-        <target>Иллюстрация базового автомобиля</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationFamily" datatype="html">
-        <source>Vehicle family fallback</source>
-        <target>Иллюстрация семейства автомобилей</target>
-      </trans-unit>
       <trans-unit id="catalogueIllustrationShort" datatype="html">
         <source>Catalogue illustration</source>
         <target>Каталожная иллюстрация</target>
       </trans-unit>
-      <trans-unit id="catalogueIllustrationReviewFilters" datatype="html">
-        <source>Prototype review filters</source>
-        <target>Фильтры проверки прототипов</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationGranularityFilter" datatype="html">
-        <source>Prototype scope</source>
-        <target>Уровень прототипа</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationAllActionable" datatype="html">
-        <source>All actionable pending</source>
-        <target>Все актуальные на проверке</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationHasQaWarning" datatype="html">
-        <source>Has QA warning</source>
-        <target>Есть предупреждение QA</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationRetryUsed" datatype="html">
-        <source>Retry used</source>
-        <target>Была повторная попытка</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationActionableCandidates" datatype="html">
-        <source>actionable candidates</source>
-        <target>актуальных кандидатов</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationFinalQa" datatype="html">
-        <source>Final QA</source>
-        <target>Итоговый QA</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCorrectionReason" datatype="html">
-        <source>Reason for re-review</source>
-        <target>Причина повторной проверки</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCorrectionBinding" datatype="html">
-        <source>Reference mismatch corrected</source>
-        <target>Несоответствие источника исправлено</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCorrectionIdentity" datatype="html">
-        <source>Vehicle identity corrected</source>
-        <target>Идентичность автомобиля исправлена</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCorrectionFascia" datatype="html">
-        <source>Front fascia corrected</source>
-        <target>Передняя часть кузова исправлена</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCorrectionOrientation" datatype="html">
-        <source>Orientation standardized</source>
-        <target>Ориентация стандартизирована</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationRetries" datatype="html">
-        <source>correction retries</source>
-        <target>повторных коррекций</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationQaWarnings" datatype="html">
-        <source>QA warnings</source>
-        <target>Предупреждения QA</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationTemplate" datatype="html">
-        <source>Template</source>
-        <target>Шаблон</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationCoveredItems" datatype="html">
-        <source>Covered Catalogue releases</source>
-        <target>Охватываемые выпуски каталога</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationLawfulReferences" datatype="html">
-        <source>Selected lawful references</source>
-        <target>Выбранные правомерные референсы</target>
-      </trans-unit>
-      <trans-unit id="catalogueMediaReviewPages" datatype="html">
-        <source>Review queue pages</source>
-        <target>Страницы очереди проверки</target>
-      </trans-unit>
-      <trans-unit id="pageLabel" datatype="html">
-        <source>Page</source>
-        <target>Страница</target>
-      </trans-unit>
       <trans-unit id="catalogueIllustrationErrorInactive" datatype="html">
         <source>This prototype candidate is no longer attached to an active Catalogue plan. Reload the review queue.</source>
         <target>Этот кандидат прототипа больше не связан с активным планом каталога. Обновите очередь проверки.</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationQaPass" datatype="html">
-        <source>Pass</source>
-        <target>Пройден</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationQaReview" datatype="html">
-        <source>Needs review</source>
-        <target>Требует проверки</target>
-      </trans-unit>
-      <trans-unit id="catalogueIllustrationQaFail" datatype="html">
-        <source>Fail</source>
-        <target>Не пройден</target>
       </trans-unit>
       <trans-unit id="catalogueSourcesConflicting" datatype="html"><source>Sources conflict</source><target>Источники расходятся</target></trans-unit>
       <trans-unit id="catalogueSourcesIncomplete" datatype="html"><source>Some facts are not confirmed</source><target>Некоторые сведения не подтверждены</target></trans-unit>
@@ -1549,7 +1386,6 @@
       <trans-unit id="itemSeries" datatype="html"><source>Series</source><target state="final">Серия</target></trans-unit>
       <trans-unit id="itemVisibilityHelp" datatype="html"><source> Public pages use approved Catalogue imagery only. Your private photos, prices, seller data, and notes stay private. </source><target state="final"> На публичных страницах используются только одобренные изображения Каталога. Ваши личные фотографии, цены, данные продавца и заметки остаются приватными. </target></trans-unit>
       <trans-unit id="noPublicImage" datatype="html"><source>No public image</source><target state="final">Нет публичного изображения</target></trans-unit>
-      <trans-unit id="prototypeIllustration" datatype="html"><source>Prototype illustration</source><target state="final">Иллюстрация прототипа</target></trans-unit>
       <trans-unit id="publicCollectionEmpty" datatype="html"><source>No public items yet</source><target state="final">Публичных моделей пока нет</target></trans-unit>
       <trans-unit id="publicCollectionEmptyBody" datatype="html"><source>This collection is public, but it has no public items.</source><target state="final">Эта коллекция публична, но в ней пока нет публичных моделей.</target></trans-unit>
       <trans-unit id="publicCollectionItems" datatype="html"><source>Public collection items</source><target state="final">Публичные модели коллекции</target></trans-unit>
@@ -2045,7 +1881,6 @@
       <trans-unit id="messagesCloseStartDialog" datatype="html"><source>Close message dialog</source><target state="final">Закрыть форму сообщения</target></trans-unit>
       <trans-unit id="messagesFirstMessageLabel" datatype="html"><source>First message</source><target state="final">Первое сообщение</target></trans-unit>
       <trans-unit id="navCatalogueBrowse" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
-      <trans-unit id="catalogueBackToBrowse" datatype="html"><source>← Catalogue</source><target state="final">← Каталог</target></trans-unit>
       <trans-unit id="catalogueRecordLoading" datatype="html"><source>Loading Catalogue record…</source><target state="final">Загрузка записи Каталога…</target></trans-unit>
       <trans-unit id="catalogueRecordNotFoundTitle" datatype="html"><source>Catalogue record not found</source><target state="final">Запись Каталога не найдена</target></trans-unit>
       <trans-unit id="catalogueRecordNotFoundBody" datatype="html"><source>It may have been removed or is not available.</source><target state="final">Возможно, она удалена или недоступна.</target></trans-unit>
@@ -2078,12 +1913,6 @@
       <trans-unit id="catalogueBrowseIntro" datatype="html"><source> Explore the shared scale-model reference catalogue. Records describe models and their provenance; this is not a shop or marketplace. </source><target state="final"> Изучайте общий справочный каталог масштабных моделей. Записи описывают модели и происхождение данных; это не магазин и не торговая площадка. </target></trans-unit>
       <trans-unit id="catalogueSearchLabel" datatype="html"><source>Search Catalogue</source><target state="final">Поиск по Каталогу</target></trans-unit>
       <trans-unit id="catalogueSearchPlaceholder" datatype="html"><source>Model, alias, article or issue number</source><target state="final">Модель, альтернативное название, артикул или номер выпуска</target></trans-unit>
-      <trans-unit id="catalogueHistoricalGroupFilter" datatype="html"><source>Historical group</source><target state="final">Историческая группа</target></trans-unit>
-      <trans-unit id="catalogueAllHistoricalGroups" datatype="html"><source>All Catalogue records</source><target state="final">Все записи Каталога</target></trans-unit>
-      <trans-unit id="catalogueSaratovHistoricalLineageOption" datatype="html"><source> Saratov historical model lineage (52 records) </source><target state="final"> Саратовская историческая линия моделей (52 записи) </target></trans-unit>
-      <trans-unit id="catalogueHistoricalGroupEyebrow" datatype="html"><source>Historical group</source><target state="final">Историческая группа</target></trans-unit>
-      <trans-unit id="catalogueSaratovHistoricalLineageTitle" datatype="html"><source> Saratov historical model lineage </source><target state="final"> Саратовская историческая линия моделей </target></trans-unit>
-      <trans-unit id="catalogueSaratovHistoricalLineageBody" datatype="html"><source> A single historical view of the numbered and unnumbered production periods. Original scale-model makers, articles and provenance remain unchanged. </source><target state="final"> Единое историческое представление номерного и неномерного периодов производства. Исходные изготовители моделей, артикулы и происхождение данных остаются без изменений. </target></trans-unit>
       <trans-unit id="catalogueManufacturerFilter" datatype="html"><source>Scale-model maker / publisher</source><target state="final">Изготовитель модели / издатель</target></trans-unit>
       <trans-unit id="catalogueAllManufacturers" datatype="html"><source>All scale-model makers / publishers</source><target state="final">Все изготовители моделей / издатели</target></trans-unit>
       <trans-unit id="catalogueBrandFilter" datatype="html"><source>Prototype marque</source><target state="final">Марка автомобиля</target></trans-unit>
@@ -2101,7 +1930,6 @@
       <trans-unit id="catalogueEmptyBody" datatype="html"><source>Reference records will appear here when available.</source><target state="final">Справочные записи появятся здесь, когда будут доступны.</target></trans-unit>
       <trans-unit id="catalogueGridLabel" datatype="html"><source>Catalogue records</source><target state="final">Записи Каталога</target></trans-unit>
       <trans-unit id="catalogueIllustrationShort" datatype="html"><source>Catalogue illustration</source><target state="final">Каталожная иллюстрация</target></trans-unit>
-      <trans-unit id="catalogueDetailIllustration" datatype="html"><source>Catalogue illustration</source><target state="final">Каталожная иллюстрация</target></trans-unit>
       <trans-unit id="cataloguePagesLabel" datatype="html"><source>Catalogue pages</source><target state="final">Страницы Каталога</target></trans-unit>
       <trans-unit id="cataloguePageStatus" datatype="html"><source>Page <x id="INTERPOLATION" equiv-text="{{ page() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></source><target state="final">Страница <x id="INTERPOLATION" equiv-text="{{ page() }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></target></trans-unit>
       <trans-unit id="catalogueResultCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="count"/> Catalogue records</source><target state="final">Записей в Каталоге: <x id="INTERPOLATION" equiv-text="count"/></target></trans-unit>
@@ -2336,12 +2164,6 @@
       <trans-unit id="onboardingReadyEyebrow" datatype="html"><source>Your space is ready</source><target state="final">Ваше пространство готово</target></trans-unit>
       <trans-unit id="onboardingReadyTitleLead" datatype="html"><source>Add to it</source><target state="final">Добавьте в него</target></trans-unit>
       <trans-unit id="onboardingReadyTitleObject" datatype="html"><source>your first item.</source><target state="final">первый экземпляр.</target></trans-unit>
-      <trans-unit id="onboardingDemoPrivate" datatype="html"><source>Private</source><target state="final">Личное</target></trans-unit>
-      <trans-unit id="onboardingDemoMyItem" datatype="html"><source>My item</source><target state="final">Мой экземпляр</target></trans-unit>
-      <trans-unit id="onboardingDemoCatalogue" datatype="html"><source>Catalogue</source><target state="final">Каталог</target></trans-unit>
-      <trans-unit id="onboardingDemoPost" datatype="html"><source>A new story from the collection</source><target state="final">Новая история из коллекции</target></trans-unit>
-      <trans-unit id="onboardingDemoComments" datatype="html"><source>3 comments</source><target state="final">3 комментария</target></trans-unit>
-      <trans-unit id="onboardingDemoExchangeMessage" datatype="html"><source>Hello! Is this model available?</source><target state="final">Здравствуйте! Эта модель доступна?</target></trans-unit>
       <trans-unit id="onboardingReadyBody" datatype="html"><source> Bring an existing list or begin with one model. Nothing is published unless you choose it later. </source><target state="final">Загрузите готовый список или начните с одной модели. Ничего не станет общедоступным без вашего решения.</target></trans-unit>
       <trans-unit id="startYourCollection" datatype="html"><source> Start your collection </source><target state="final">Начать свою коллекцию</target></trans-unit>
       <trans-unit id="onboardingChoosePathEyebrow" datatype="html"><source>Choose how to begin</source><target state="final">Выберите, с чего начать</target></trans-unit>
@@ -2370,7 +2192,6 @@
       <trans-unit id="contactsLink" datatype="html"><source>Contacts &amp; privacy requests</source><target state="final">Контакты и обращения по персональным данным</target></trans-unit>
       <trans-unit id="supportProjectLink" datatype="html"><source>Support OMA VERSTAS</source><target state="final">Поддержать OMA VERSTAS</target></trans-unit>
       <trans-unit id="supportProjectEyebrow" datatype="html"><source>Voluntary project support</source><target state="final">Добровольная поддержка проекта</target></trans-unit>
-      <trans-unit id="supportProjectMonogram" datatype="html"><source>OV</source><target state="final">OV</target></trans-unit>
       <trans-unit id="supportProjectTitle" datatype="html"><source>Support OMA VERSTAS</source><target state="final">Поддержать OMA VERSTAS</target></trans-unit>
       <trans-unit id="supportProjectLead" datatype="html"><source> OMA VERSTAS is a free collector platform. Voluntary support helps cover servers, media storage, independent backups and careful development. </source><target state="final">OMA VERSTAS — бесплатная платформа для коллекционеров. Добровольная поддержка помогает оплачивать серверы, хранение медиафайлов, независимые резервные копии и аккуратное развитие проекта.</target></trans-unit>
       <trans-unit id="supportProjectPrincipleTitle" datatype="html"><source> Support does not buy product privileges </source><target state="final">Поддержка не даёт привилегий в продукте</target></trans-unit>
@@ -2394,7 +2215,6 @@
       <trans-unit id="supportProjectUnavailableBody" datatype="html"><source> The project support page is ready, but the transfer channel is currently switched off. No payment link or QR code is published. Please check this page again after an official activation notice. </source><target state="final">Страница поддержки проекта готова, но канал переводов сейчас выключен. Платёжная ссылка и QR-код не опубликованы. Проверьте эту страницу после официального сообщения об активации.</target></trans-unit>
       <trans-unit id="supportProjectPrivacyTitle" datatype="html"><source>Payment privacy</source><target state="final">Приватность платежа</target></trans-unit>
       <trans-unit id="supportProjectPrivacyBody" datatype="html"><source> OMA VERSTAS does not receive card credentials and does not store payer payment data. The external payment provider handles the transfer under its own terms and privacy rules. </source><target state="final">OMA VERSTAS не получает реквизиты карты и не хранит платёжные данные отправителя. Перевод обрабатывает внешний платёжный провайдер по собственным условиям и правилам конфиденциальности.</target></trans-unit>
-      <trans-unit id="supportProjectLinksLabel" datatype="html"><source>Support information</source><target state="final">Информация о поддержке</target></trans-unit>
       <trans-unit id="legalNavigation" datatype="html"><source>Legal information</source><target state="final">Правовая информация</target></trans-unit>
       <trans-unit id="registrationTermsAcceptance" datatype="html"><source> I accept the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Terms of Use<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). </source><target state="final">Я принимаю <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/terms&quot;&gt;"/>Пользовательское соглашение<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 17.10.2026).</target></trans-unit>
       <trans-unit id="registrationPrivacyAcknowledgement" datatype="html"><source> I have read the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (version 2026-10-17). This acknowledgement is not consent to publish my profile. </source><target state="final">Я ознакомился(-ась) с <x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/privacy-policy&quot;&gt;"/>Политикой обработки персональных данных<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> (версия от 17.10.2026). Это подтверждение не является согласием на публикацию моего профиля.</target></trans-unit>
@@ -2645,7 +2465,6 @@
       <trans-unit id="catalogueArchivedNotice" datatype="html"><source>Record archived.</source><target state="final">Запись архивирована.</target></trans-unit>
       <trans-unit id="catalogueBrowseByMakerEyebrow" datatype="html"><source>Browse the library</source><target state="final">Обзор библиотеки</target></trans-unit>
       <trans-unit id="catalogueBrowseByMaker" datatype="html"><source> Manufacturers and publishers </source><target state="final">Производители и издательства</target></trans-unit>
-      <trans-unit id="catalogueMakerRecordCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ maker.item_count }}"/> records</source><target state="final"><x id="INTERPOLATION" equiv-text="{{ maker.item_count }}"/> записей</target></trans-unit>
       <trans-unit id="cataloguePickerItemCount" datatype="html"><source><x id="ITEM_COUNT" equiv-text="group.item_count"/> records</source><target state="final"><x id="ITEM_COUNT" equiv-text="group.item_count"/> записей</target></trans-unit>
       <trans-unit id="catalogueMakerLoading" datatype="html"><source>Loading manufacturer…</source><target state="final">Загрузка производителя…</target></trans-unit>
       <trans-unit id="catalogueManufacturerEyebrow" datatype="html"><source> Scale-model maker / publisher </source><target state="final">Производитель масштабной модели / издательство</target></trans-unit>
@@ -2714,6 +2533,42 @@
       <trans-unit id="catalogueExistingAliases" datatype="html"><source>Existing aliases:</source><target state="final">Существующие синонимы:</target></trans-unit>
       <trans-unit id="catalogueAliasesToAdd" datatype="html"><source>Aliases to add</source><target state="final">Добавить синонимы</target></trans-unit>
       <trans-unit id="catalogueAliasesHint" datatype="html"><source>Separate aliases with commas or new lines.</source><target state="final">Разделяйте синонимы запятыми или переносами строк.</target></trans-unit>
+      <trans-unit id="catalogueAddCollection" datatype="html"><source>Add to collection</source><target state="final">Добавить в коллекцию</target></trans-unit>
+      <trans-unit id="catalogueInWishlist" datatype="html"><source>In Wishlist</source><target state="final">В вишлисте</target></trans-unit>
+      <trans-unit id="catalogueAddWishlist" datatype="html"><source>Add to Wishlist</source><target state="final">В вишлист</target></trans-unit>
+      <trans-unit id="catalogueWishlistError" datatype="html"><source>Could not update this Wishlist item.</source><target state="final">Не удалось обновить эту запись вишлиста.</target></trans-unit>
+      <trans-unit id="catalogueOwnershipFilter" datatype="html"><source>Collection status</source><target state="final">Статус в коллекции</target></trans-unit>
+      <trans-unit id="catalogueOwnershipAll" datatype="html"><source>All models</source><target state="final">Все модели</target></trans-unit>
+      <trans-unit id="catalogueOwnershipOwned" datatype="html"><source>In my collection</source><target state="final">В моей коллекции</target></trans-unit>
+      <trans-unit id="catalogueOwnershipMissing" datatype="html"><source>Missing</source><target state="final">Не хватает</target></trans-unit>
+      <trans-unit id="catalogueMySeries" datatype="html"><source>My series</source><target state="final">Мои серии</target></trans-unit>
+      <trans-unit id="catalogueSeriesProgress" datatype="html"><source> <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> positions </source><target state="final"><x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> позиций</target></trans-unit>
+      <trans-unit id="catalogueSeriesMissing" datatype="html"><source>Missing <x id="INTERPOLATION" equiv-text="{{ seriesProgress.missing_positions }}"/></source><target state="final">Не хватает <x id="INTERPOLATION" equiv-text="{{ seriesProgress.missing_positions }}"/></target></trans-unit>
+      <trans-unit id="catalogueSeriesGrowing" datatype="html"><source> <x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> recorded positions. Catalogue is being expanded. </source><target state="final"><x id="INTERPOLATION" equiv-text="{{ seriesProgress.owned_positions }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ seriesProgress.total_positions }}"/> внесённых позиций. Каталог пополняется.</target></trans-unit>
+      <trans-unit id="quickAddCatalogueLinked" datatype="html"><source> This item will stay linked to the selected Catalogue record. </source><target state="final">Этот экземпляр останется связан с выбранной записью каталога.</target></trans-unit>
+      <trans-unit id="homeCollectorOverview" datatype="html"><source>Collector overview</source><target state="final">Обзор коллекционера</target></trans-unit>
+      <trans-unit id="homeRecentAdded" datatype="html"><source>Recently added</source><target state="final">Недавно добавлено</target></trans-unit>
+      <trans-unit id="viewAllAction" datatype="html"><source>View all</source><target state="final">Смотреть всё</target></trans-unit>
+      <trans-unit id="homeRecentEmpty" datatype="html"><source>Your newly added models will appear here.</source><target state="final">Здесь появятся недавно добавленные модели.</target></trans-unit>
+      <trans-unit id="homeSeriesEmpty" datatype="html"><source>Link Catalogue models to your collection to see series progress.</source><target state="final">Свяжите модели каталога со своей коллекцией, чтобы видеть прогресс серий.</target></trans-unit>
+      <trans-unit id="homeCatalogueNew" datatype="html"><source>New in Catalogue</source><target state="final">Новое в каталоге</target></trans-unit>
+      <trans-unit id="homeCatalogueNewEmpty" datatype="html"><source>No recent Catalogue publications.</source><target state="final">Недавних публикаций в каталоге нет.</target></trans-unit>
+      <trans-unit id="homeCommunity" datatype="html"><source>From the community</source><target state="final">Из сообщества</target></trans-unit>
+      <trans-unit id="homeCommunityEmpty" datatype="html"><source>Allowed community activity will appear here.</source><target state="final">Здесь появится доступная вам активность сообщества.</target></trans-unit>
+      <trans-unit id="wishlistSourceMode" datatype="html"><source>Wishlist source</source><target state="final">Источник желаемой модели</target></trans-unit>
+      <trans-unit id="wishlistFromCatalogue" datatype="html"><source>From Catalogue</source><target state="final">Из каталога</target></trans-unit>
+      <trans-unit id="wishlistManual" datatype="html"><source>Manual entry</source><target state="final">Вручную</target></trans-unit>
+      <trans-unit id="wishlistCatalogueSelected" datatype="html"><source>Selected: <x id="INTERPOLATION" equiv-text="{{ selected.name }}"/></source><target state="final">Выбрано: <x id="INTERPOLATION" equiv-text="{{ selected.name }}"/></target></trans-unit>
+      <trans-unit id="wishlistConversionMode" datatype="html"><source>Acquisition result</source><target state="final">Результат приобретения</target></trans-unit>
+      <trans-unit id="wishlistCreateOwnedItem" datatype="html"><source> Create owned item </source><target state="final">Создать экземпляр</target></trans-unit>
+      <trans-unit id="wishlistLinkExistingItem" datatype="html"><source> Link existing item </source><target state="final">Связать существующий экземпляр</target></trans-unit>
+      <trans-unit id="wishlistExistingItem" datatype="html"><source>Existing collection item</source><target state="final">Существующий экземпляр коллекции</target></trans-unit>
+      <trans-unit id="chooseItem" datatype="html"><source>Choose an item</source><target state="final">Выберите экземпляр</target></trans-unit>
+      <trans-unit id="wishlistNoExistingItems" datatype="html"><source> No current collection item is available to link. </source><target state="final">Нет текущих экземпляров, которые можно связать.</target></trans-unit>
+      <trans-unit id="confirmLinkExisting" datatype="html"><source>Link existing item</source><target state="final">Связать экземпляр</target></trans-unit>
+      <trans-unit id="wishlistCatalogueRequired" datatype="html"><source>Choose a Catalogue model.</source><target state="final">Выберите модель из каталога.</target></trans-unit>
+      <trans-unit id="wishlistCatalogueSearchError" datatype="html"><source>Could not search the Catalogue.</source><target state="final">Не удалось выполнить поиск по каталогу.</target></trans-unit>
+      <trans-unit id="wishlistCatalogueFiltersError" datatype="html"><source>Could not load Catalogue filters.</source><target state="final">Не удалось загрузить фильтры каталога.</target></trans-unit>
     </body>
   </file>
 </xliff>

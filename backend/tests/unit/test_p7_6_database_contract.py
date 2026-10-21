@@ -70,8 +70,14 @@ def test_url_builder_rejects_unapproved_role_and_database_name() -> None:
         )
 
 
-def test_foundation_smoke_tracks_the_repository_alembic_head() -> None:
+@pytest.mark.parametrize(
+    "operator_script",
+    ["p7_6_postgres_smoke.py", "infra2b_cloud_restore_drill.py"],
+)
+def test_restore_and_foundation_smokes_track_the_repository_alembic_head(
+    operator_script: str,
+) -> None:
     backend_root = Path(__file__).resolve().parents[2]
     target, _scripts = alembic_graph(backend_root)
-    smoke = run_path(str(backend_root.parent / "scripts" / "p7_6_postgres_smoke.py"))
+    smoke = run_path(str(backend_root.parent / "scripts" / operator_script))
     assert smoke["CURRENT_REVISION"] == target

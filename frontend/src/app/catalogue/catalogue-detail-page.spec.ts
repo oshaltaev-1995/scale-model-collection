@@ -9,6 +9,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CollectionService } from '../core/collection.service';
 import { ExchangeService, PublicExchangeOfferPage } from '../core/exchange.service';
 import { PublicProfileService } from '../core/public-profile.service';
 import { RuntimeCapabilityService } from '../core/runtime-capability.service';
@@ -112,6 +113,13 @@ describe('CatalogueDetailPage', () => {
             getProvenance: () => of(provenance),
             isNotFound,
             errorMessage: () => 'Catalogue unavailable',
+          },
+        },
+        {
+          provide: CollectionService,
+          useValue: {
+            addCatalogueWishlist: vi.fn(() => of({ state: 'active', id: 'wish-a' })),
+            dismissWishlist: vi.fn(() => of({ state: 'dismissed', id: 'wish-a' })),
           },
         },
         {

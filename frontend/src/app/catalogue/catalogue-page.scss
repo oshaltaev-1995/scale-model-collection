@@ -171,7 +171,23 @@ button:disabled {
 }
 
 .catalogue-grid li {
+  display: grid;
+  gap: 0.45rem;
   min-width: 0;
+}
+
+.wishlist-action {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 2.6rem;
+  width: 100%;
+}
+
+.wishlist-action.active {
+  border-color: var(--smc-terracotta);
+  color: var(--smc-terracotta);
 }
 
 .catalogue-card {

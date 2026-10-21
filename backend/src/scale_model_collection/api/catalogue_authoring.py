@@ -1,6 +1,5 @@
 """Owner-only, audited Catalogue authoring with optimistic concurrency."""
 
-import hashlib
 from datetime import date, datetime
 from typing import Any, Literal, cast
 from uuid import UUID, uuid4
@@ -11,12 +10,11 @@ from sqlalchemy import func, select
 
 from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdminUnsafeAuth
 from scale_model_collection.auth import DBSession, audit, auth_error
+from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_domain import normalize_catalogue_name
 from scale_model_collection.models import (
     CatalogueAlias,
     CatalogueBrand,
-    CatalogueContentRevision,
-    CatalogueContentRevisionItem,
     CatalogueItem,
     CatalogueItemMediaDecision,
     CatalogueManufacturer,
@@ -247,94 +245,8 @@ def _audit(
     )
 
 
-async def _publish_scope_revision(
-    session: DBSession, scope_kind: str, scope_key: str, actor_id: UUID
-) -> None:
-    now = utcnow()
-    active = await session.scalar(
-        select(CatalogueContentRevision)
-        .where(
-            CatalogueContentRevision.scope_kind == scope_kind,
-            CatalogueContentRevision.scope_key == scope_key,
-            CatalogueContentRevision.status == "published",
-        )
-        .with_for_update()
-    )
-    next_number = 1
-    if active is not None:
-        next_number = active.revision_number + 1
-        active.status = "superseded"
-        active.superseded_at = now
-    if scope_kind == "presentation_group":
-        ids = list(
-            (
-                await session.scalars(
-                    select(CatalogueItem.id)
-                    .join(
-                        CataloguePresentationGroupItem,
-                        CataloguePresentationGroupItem.catalogue_item_id == CatalogueItem.id,
-                    )
-                    .join(
-                        CataloguePresentationGroup,
-                        CataloguePresentationGroup.id
-                        == CataloguePresentationGroupItem.presentation_group_id,
-                    )
-                    .where(
-                        CataloguePresentationGroup.key == scope_key,
-                        CataloguePresentationGroup.editorial_state == "published",
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                    )
-                    .order_by(CataloguePresentationGroupItem.ordinal, CatalogueItem.id)
-                )
-            ).all()
-        )
-    else:
-        predicate = (
-            CatalogueItem.series_id == UUID(scope_key)
-            if scope_kind == "series"
-            else (
-                (CatalogueItem.manufacturer_id == UUID(scope_key))
-                & CatalogueItem.series_id.is_(None)
-            )
-        )
-        ids = list(
-            (
-                await session.scalars(
-                    select(CatalogueItem.id)
-                    .where(
-                        predicate,
-                        CatalogueItem.editorial_state == "published",
-                        CatalogueItem.merged_into_id.is_(None),
-                    )
-                    .order_by(CatalogueItem.display_order, CatalogueItem.id)
-                )
-            ).all()
-        )
-    fingerprint = hashlib.sha256("\n".join(str(value) for value in ids).encode()).digest()
-    revision = CatalogueContentRevision(
-        id=uuid4(),
-        scope_kind=scope_kind,
-        scope_key=scope_key,
-        revision_number=next_number,
-        status="published",
-        item_count=len(ids),
-        membership_fingerprint=fingerprint,
-        created_by_user_id=actor_id,
-        published_by_user_id=actor_id,
-        published_at=now,
-    )
-    session.add(revision)
-    for ordinal, item_id in enumerate(ids, 1):
-        session.add(
-            CatalogueContentRevisionItem(
-                revision_id=revision.id, catalogue_item_id=item_id, ordinal=ordinal
-            )
-        )
-
-
 async def _publish_revision(session: DBSession, item: CatalogueItem, actor_id: UUID) -> None:
-    await _publish_scope_revision(
+    await publish_scope_revision(
         session,
         "series" if item.series_id else "manufacturer",
         str(item.series_id or item.manufacturer_id),
@@ -352,7 +264,7 @@ async def _publish_revision(session: DBSession, item: CatalogueItem, actor_id: U
         )
     )
     for key in group_keys:
-        await _publish_scope_revision(session, "presentation_group", key, actor_id)
+        await publish_scope_revision(session, "presentation_group", key, actor_id)
 
 
 async def _append_aliases(session: DBSession, item_id: UUID, aliases: list[str]) -> list[str]:
@@ -660,8 +572,8 @@ async def update_item(
             str(row.series_id or row.manufacturer_id),
         )
         if row.editorial_state == "published" and old_scope != new_scope:
-            await _publish_scope_revision(session, *old_scope, auth.user.id)
-            await _publish_scope_revision(session, *new_scope, auth.user.id)
+            await publish_scope_revision(session, *old_scope, auth.user.id)
+            await publish_scope_revision(session, *new_scope, auth.user.id)
         _audit(
             request,
             session,

@@ -8,6 +8,7 @@ import {
   CataloguePrimaryImage,
   CatalogueService,
 } from '../core/catalogue.service';
+import { CollectionService } from '../core/collection.service';
 import { CataloguePage } from './catalogue-page';
 
 const item = {
@@ -118,6 +119,13 @@ describe('CataloguePage', () => {
             listSeries: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             listScales: () => of({ items: [], page: 1, page_size: 100, total: 0 }),
             errorMessage: () => 'Catalogue unavailable',
+          },
+        },
+        {
+          provide: CollectionService,
+          useValue: {
+            addCatalogueWishlist: vi.fn(() => of({ state: 'active', id: 'wish-a' })),
+            dismissWishlist: vi.fn(() => of({ state: 'dismissed', id: 'wish-a' })),
           },
         },
       ],

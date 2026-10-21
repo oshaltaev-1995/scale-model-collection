@@ -4,6 +4,7 @@ import { of, Subject } from 'rxjs';
 import { vi } from 'vitest';
 
 import { CollectionService, CollectionSummary, WishlistItem } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { WishlistPage } from './wishlist-page';
 
 const collections: CollectionSummary[] = [
@@ -39,6 +40,7 @@ const wishlistItem: WishlistItem = {
   manufacturer: null,
   model_number: null,
   article_number: null,
+  series: null,
   scale: '1:43',
   desired_variant: null,
   desired_condition: null,
@@ -47,6 +49,7 @@ const wishlistItem: WishlistItem = {
   priority: 'normal',
   notes: null,
   target_collection_id: 'archived',
+  catalogue_item_id: null,
   state: 'active',
   fulfilled_at: null,
   fulfilled_collection_item_id: null,
@@ -56,6 +59,10 @@ const wishlistItem: WishlistItem = {
 };
 
 interface WishlistHarness {
+  catalogueManufacturerId: string;
+  catalogueQuery: string;
+  catalogueScaleId: string;
+  catalogueSeriesId: string;
   name: string;
   targetCollectionId: string;
   dialogError: () => string;
@@ -69,7 +76,9 @@ interface WishlistHarness {
   load(): void;
   newItem(): void;
   save(): void;
+  searchCatalogue(): void;
   startConversion(item: WishlistItem): void;
+  chooseCreateMode(mode: 'catalogue' | 'manual'): void;
 }
 
 describe('WishlistPage collection targets', () => {
@@ -80,6 +89,13 @@ describe('WishlistPage collection targets', () => {
     listWishlist: ReturnType<typeof vi.fn>;
     updateWishlist: ReturnType<typeof vi.fn>;
     createWishlist: ReturnType<typeof vi.fn>;
+    personalSearch: ReturnType<typeof vi.fn>;
+  };
+  let catalogueApi: {
+    listItems: ReturnType<typeof vi.fn>;
+    listManufacturers: ReturnType<typeof vi.fn>;
+    listSeries: ReturnType<typeof vi.fn>;
+    listScales: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -88,10 +104,21 @@ describe('WishlistPage collection targets', () => {
       listWishlist: vi.fn(() => of({ items: [wishlistItem], page: 1, page_size: 24, total: 1 })),
       updateWishlist: vi.fn(() => of({ ...wishlistItem, target_collection_id: null })),
       createWishlist: vi.fn(() => of(wishlistItem)),
+      personalSearch: vi.fn(() => of({ items: [], page: 1, page_size: 50, total: 0 })),
+    };
+    catalogueApi = {
+      listItems: vi.fn(() => of({ items: [], page: 1, page_size: 20, total: 0 })),
+      listManufacturers: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+      listSeries: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
+      listScales: vi.fn(() => of({ items: [], page: 1, page_size: 100, total: 0 })),
     };
     await TestBed.configureTestingModule({
       imports: [WishlistPage],
-      providers: [provideRouter([]), { provide: CollectionService, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: CollectionService, useValue: api },
+        { provide: CatalogueService, useValue: catalogueApi },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(WishlistPage);
     page = fixture.componentInstance as unknown as WishlistHarness;
@@ -121,6 +148,7 @@ describe('WishlistPage collection targets', () => {
     const save = new Subject<WishlistItem>();
     api.createWishlist.mockReturnValue(save);
     page.newItem();
+    page.chooseCreateMode('manual');
     page.name = 'Draft trolleybus';
     fixture.detectChanges();
 
@@ -153,6 +181,23 @@ describe('WishlistPage collection targets', () => {
     expect(fixture.nativeElement.querySelector('#wishlist-conversion-title').textContent).toContain(
       'Convert to owned item: Wanted tram',
     );
+  });
+
+  it('searches Catalogue with the selected common filters even without free text', () => {
+    page.catalogueQuery = '';
+    page.catalogueManufacturerId = 'maker-a';
+    page.catalogueSeriesId = 'series-a';
+    page.catalogueScaleId = 'scale-a';
+
+    page.searchCatalogue();
+
+    expect(catalogueApi.listItems).toHaveBeenCalledWith({
+      q: undefined,
+      manufacturerId: 'maker-a',
+      seriesId: 'series-a',
+      scaleId: 'scale-a',
+      pageSize: 20,
+    });
   });
 
   it('cancels stale Wishlist requests and separates loading, failure, and empty states', () => {

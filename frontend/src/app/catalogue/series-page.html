@@ -51,6 +51,30 @@
         </ul>
       </div>
     </header>
+    @if (progress(); as seriesProgress) {
+      <section class="series-progress ui-surface" aria-labelledby="series-progress-title">
+        <div>
+          <p class="ui-eyebrow" i18n="@@catalogueMySeries">My series</p>
+          <h2 id="series-progress-title" i18n="@@catalogueSeriesProgress">
+            {{ seriesProgress.owned_positions }} of {{ seriesProgress.total_positions }} positions
+          </h2>
+          @if (seriesProgress.catalogue_completeness === 'complete') {
+            <p i18n="@@catalogueSeriesMissing">Missing {{ seriesProgress.missing_positions }}</p>
+          } @else {
+            <p i18n="@@catalogueSeriesGrowing">
+              {{ seriesProgress.owned_positions }} of {{ seriesProgress.total_positions }} recorded
+              positions. Catalogue is being expanded.
+            </p>
+          }
+        </div>
+        <progress
+          [value]="seriesProgress.owned_positions"
+          [max]="seriesProgress.total_positions || 1"
+        >
+          {{ seriesProgress.owned_positions }} / {{ seriesProgress.total_positions }}
+        </progress>
+      </section>
+    }
     <section aria-labelledby="series-records-title">
       <div class="section-heading">
         <h2 id="series-records-title" i18n="@@catalogueSeriesComposition">Series composition</h2>
@@ -72,6 +96,13 @@
             <option value="catalogue" i18n="@@catalogueSortDefault">Catalogue order</option>
             <option value="title" i18n="@@catalogueSortTitle">Title, A–Z</option>
             <option value="article" i18n="@@catalogueSortArticle">Article / issue number</option>
+          </select></label
+        ><label for="series-ownership"
+          ><span i18n="@@catalogueOwnershipFilter">Collection status</span
+          ><select id="series-ownership" name="seriesOwnership" [(ngModel)]="ownership">
+            <option value="all" i18n="@@catalogueOwnershipAll">All models</option>
+            <option value="owned" i18n="@@catalogueOwnershipOwned">In my collection</option>
+            <option value="missing" i18n="@@catalogueOwnershipMissing">Missing</option>
           </select></label
         ><button class="primary" type="submit" i18n="@@catalogueApplyFilters">Show records</button>
       </form>

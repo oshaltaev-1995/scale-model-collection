@@ -418,19 +418,20 @@ RELEASE-CLOSURE-1 evidence in [`RELEASE_SECURITY_GATES.md`](RELEASE_SECURITY_GAT
 
 ## C2 messaging/exchange activation sequence
 
-The current repository schema is `20261020_0054` (production remains on `20261017_0053` until the
-Catalogue review release is deployed); `SMC_MESSAGING_EXCHANGE_ENABLED` and
-`SMC_COMMUNITY_NETWORK_ENABLED` both default to `false` and must be explicitly present as `false`
-in the first deployment. `SMC_CLOSED_ALPHA_ENFORCED=true` independently restricts registration and
-protected social operations. Migrations 0047–0052 are the additive Community Post, interaction,
-Interest Graph, recommendation-feedback, and trust-safety foundation and do not activate Community. The future
-Messaging/Exchange sequence is: verify a
+The current two-wave Catalogue candidate schema is `20261021_0056`; its production baseline is
+`20261020_0054`, with Wave A deploying `0055` before Wave B deploys `0056` under separate gates and
+backups. Closed Alpha, Community and Messaging/Exchange are already enabled for the controlled
+production cohort and must remain enabled through this package. Their safe defaults remain `false`
+for a new environment, while `SMC_CLOSED_ALPHA_ENFORCED=true` independently restricts registration
+and protected social operations. Migrations 0047–0052 are the additive Community Post,
+interaction, Interest Graph, recommendation-feedback, and trust-safety foundation and did not by
+themselves activate Community. The historical Messaging/Exchange activation sequence was: verify a
 fresh fixed/scanned backend and edge digest; create a verified DB/media backup; run one migrator
 through 0042–0046; start backend/worker/edge with the feature OFF; verify health, core product,
 runtime capability false and neutral Messaging/Exchange routes; activate the independent backup,
 monitoring and provider gates; rehearse rollback and run P7.17; then obtain explicit approval,
 change the Messaging/Exchange setting to `true`, restart, and run the bounded ON smoke. Community
-activation is a separate future gate; neither toggle runs a migration.
+activation was a separate gate; neither toggle runs a migration.
 
 Incident response starts by setting the flag OFF while retaining forward schema/data. Do not use a
 migration downgrade or older database restore as ordinary code rollback. After any permanent

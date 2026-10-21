@@ -644,6 +644,17 @@ recorded compatible reuse basis. Wave B Catalogue-linked Wishlist, progress and 
 remain part of the same approved package and are not declared complete by Wave A. See
 `CATALOGUE_OWNER_WORKSPACE.md` and `CATALOGUE_LOGO_SOURCES.md`.
 
+The 2026-10-21 Wave B candidate extends the existing private Wishlist with an
+optional exact Catalogue UUID and series snapshot while preserving every
+manual row. Idempotent Catalogue add, create-or-link acquisition, merge-safe
+history, readable export identity, immutable published-revision denominators,
+DISTINCT current-ownership progress, server-side owned/missing filters and the
+bounded collector Home are implemented locally. Historical imports without a
+real OMA publication timestamp are excluded from Catalogue news. This paragraph
+records candidate scope only; gate, backup, migration, production smoke and
+final deployment evidence must be appended before Wave B is marked deployed.
+See `CATALOGUE_WISHLIST_PROGRESS_HOME.md`.
+
 ## P3.7 — Catalogue provenance
 
 Status: **CLOSED**. Ordinary canonical Catalogue facts now have value-bound assertions backed by

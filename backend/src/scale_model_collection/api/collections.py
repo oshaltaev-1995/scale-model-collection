@@ -31,6 +31,7 @@ from scale_model_collection.collection_domain import next_collection_slug
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
+    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -324,6 +325,7 @@ class ItemWriteFields(StrictRequest):
 
 class ItemCreate(ItemWriteFields):
     name: str = Field(min_length=1, max_length=240)
+    catalogue_item_id: UUID | None = None
 
     @field_validator("name")
     @classmethod
@@ -1065,12 +1067,23 @@ async def create_item(
         await _owned_collection(
             session, auth.user.id, collection_id, lock=True, active_required=True
         )
+        if payload.catalogue_item_id is not None:
+            catalogue_item = await session.scalar(
+                select(CatalogueItem).where(
+                    CatalogueItem.id == payload.catalogue_item_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                )
+            )
+            if catalogue_item is None:
+                raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
         item = CollectionItem(
             owner_user_id=auth.user.id,
             collection_id=collection_id,
             name=payload.name,
             lifecycle_status=LifecycleStatus.OWNED,
             holding_role=HoldingRole.COLLECTION,
+            catalogue_item_id=payload.catalogue_item_id,
         )
         session.add(item)
         await _apply_item_fields(session, item, payload, auth.user.id)

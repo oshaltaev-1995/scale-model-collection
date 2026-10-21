@@ -8,6 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Query, Request, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy import and_, case, func, or_, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -20,9 +21,14 @@ from scale_model_collection.api.collections import (
     _personal_item_text_predicate,
 )
 from scale_model_collection.auth import CurrentAuth, DBSession, UnsafeAuth, audit, auth_error
+from scale_model_collection.catalogue_display_names import catalogue_item_display_name
 from scale_model_collection.config import Settings
 from scale_model_collection.models import (
     Acquisition,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
     Collection,
     CollectionItem,
     LifecycleStatus,
@@ -64,6 +70,7 @@ class WishlistWriteFields(StrictRequest):
     manufacturer: str | None = Field(default=None, max_length=160)
     model_number: str | None = Field(default=None, max_length=100)
     article_number: str | None = Field(default=None, max_length=100)
+    series: str | None = Field(default=None, max_length=160)
     scale: str | None = Field(default=None, max_length=32)
     desired_variant: str | None = Field(default=None, max_length=500)
     desired_condition: str | None = Field(default=None, max_length=100)
@@ -78,6 +85,7 @@ class WishlistWriteFields(StrictRequest):
         "manufacturer",
         "model_number",
         "article_number",
+        "series",
         "scale",
         "desired_variant",
         "desired_condition",
@@ -128,6 +136,7 @@ class WishlistResponse(BaseModel):
     manufacturer: str | None
     model_number: str | None
     article_number: str | None
+    series: str | None
     scale: str | None
     desired_variant: str | None
     desired_condition: str | None
@@ -136,6 +145,7 @@ class WishlistResponse(BaseModel):
     priority: str
     notes: str | None
     target_collection_id: UUID | None
+    catalogue_item_id: UUID | None
     state: WishlistState
     fulfilled_at: datetime | None
     fulfilled_collection_item_id: UUID | None
@@ -156,12 +166,37 @@ class ConversionAcquisition(AcquisitionWrite):
 
 
 class WishlistConvert(StrictRequest):
+    existing_collection_item_id: UUID | None = None
     target_collection_id: UUID | None = None
-    holding_role: HoldingRoleValue = "collection"
+    holding_role: HoldingRoleValue | None = None
     condition: (
         Literal["mint", "excellent", "good", "fair", "poor", "damaged", "unknown", "other"] | None
     ) = None
     acquisition: ConversionAcquisition | None = None
+
+    @model_validator(mode="after")
+    def validate_conversion_mode(self) -> WishlistConvert:
+        if self.existing_collection_item_id is not None:
+            incompatible = {
+                "target_collection_id",
+                "holding_role",
+                "condition",
+                "acquisition",
+            } & self.model_fields_set
+            if incompatible:
+                raise ValueError("existing item linking cannot include item-creation fields")
+        return self
+
+
+class CatalogueWishlistCreate(StrictRequest):
+    priority: Priority = "normal"
+    notes: str | None = Field(default=None, max_length=100_000)
+    target_collection_id: UUID | None = None
+
+    @field_validator("notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
 
 
 class WishlistConversionResponse(BaseModel):
@@ -208,6 +243,7 @@ def _wishlist_response(row: WishlistItem) -> WishlistResponse:
         manufacturer=row.manufacturer,
         model_number=row.model_number,
         article_number=row.article_number,
+        series=row.series,
         scale=row.scale,
         desired_variant=row.desired_variant,
         desired_condition=row.desired_condition,
@@ -216,6 +252,7 @@ def _wishlist_response(row: WishlistItem) -> WishlistResponse:
         priority=row.priority,
         notes=row.notes,
         target_collection_id=row.target_collection_id,
+        catalogue_item_id=row.catalogue_item_id,
         state=_wishlist_state(row),
         fulfilled_at=row.fulfilled_at,
         fulfilled_collection_item_id=row.fulfilled_collection_item_id,
@@ -296,6 +333,7 @@ async def list_wishlist(
                 WishlistItem.manufacturer.ilike(pattern, escape="\\"),
                 WishlistItem.model_number.ilike(pattern, escape="\\"),
                 WishlistItem.article_number.ilike(pattern, escape="\\"),
+                WishlistItem.series.ilike(pattern, escape="\\"),
                 WishlistItem.notes.ilike(pattern, escape="\\"),
             )
         )
@@ -342,6 +380,96 @@ async def create_wishlist_item(
     return _wishlist_response(row)
 
 
+@router.put("/wishlist/catalogue/{catalogue_item_id}", response_model=WishlistResponse)
+async def add_catalogue_wishlist_item(
+    catalogue_item_id: UUID,
+    payload: CatalogueWishlistCreate,
+    request: Request,
+    auth: UnsafeAuth,
+    session: DBSession,
+) -> WishlistResponse:
+    """Idempotently add one exact published Catalogue identity to the active Wishlist."""
+
+    async with session.begin():
+        await _validate_target(session, auth.user.id, payload.target_collection_id)
+        catalogue_row = (
+            await session.execute(
+                select(CatalogueItem, CatalogueManufacturer, CatalogueSeries, CatalogueScale)
+                .join(
+                    CatalogueManufacturer,
+                    CatalogueManufacturer.id == CatalogueItem.manufacturer_id,
+                )
+                .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+                .outerjoin(CatalogueScale, CatalogueScale.id == CatalogueItem.scale_id)
+                .where(
+                    CatalogueItem.id == catalogue_item_id,
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                    CatalogueManufacturer.editorial_state == "published",
+                )
+            )
+        ).one_or_none()
+        if catalogue_row is None:
+            raise auth_error("CATALOGUE_ITEM_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        item, manufacturer, _series, scale = catalogue_row
+        locale = auth.user.preferred_locale or "en"
+        active_predicate = and_(
+            WishlistItem.catalogue_item_id.is_not(None),
+            WishlistItem.fulfilled_at.is_(None),
+            WishlistItem.dismissed_at.is_(None),
+            WishlistItem.deleted_at.is_(None),
+        )
+        statement = (
+            pg_insert(WishlistItem)
+            .values(
+                user_id=auth.user.id,
+                catalogue_item_id=item.id,
+                name=catalogue_item_display_name(item, locale),
+                manufacturer=manufacturer.name,
+                model_number=item.issue_number,
+                article_number=item.article_number,
+                series=_series.name if _series else None,
+                scale=scale.display_name if scale else None,
+                desired_variant=item.colour_name,
+                priority=payload.priority,
+                notes=payload.notes,
+                target_collection_id=payload.target_collection_id,
+            )
+            .on_conflict_do_nothing(
+                index_elements=[WishlistItem.user_id, WishlistItem.catalogue_item_id],
+                index_where=active_predicate,
+            )
+            .returning(WishlistItem.id)
+        )
+        created_id = await session.scalar(statement)
+        row = await session.scalar(
+            select(WishlistItem).where(
+                WishlistItem.id == created_id
+                if created_id is not None
+                else and_(
+                    WishlistItem.user_id == auth.user.id,
+                    WishlistItem.catalogue_item_id == item.id,
+                    WishlistItem.fulfilled_at.is_(None),
+                    WishlistItem.dismissed_at.is_(None),
+                    WishlistItem.deleted_at.is_(None),
+                )
+            )
+        )
+        if row is None:
+            raise auth_error("WISHLIST_CONCURRENT_UPDATE", status.HTTP_409_CONFLICT)
+        if created_id is not None:
+            audit(
+                session,
+                action="wishlist.catalogue_added",
+                target_user_id=auth.user.id,
+                resource_type="wishlist_item",
+                resource_id=row.id,
+                request_id=_request_id(request),
+                actor_user_id=auth.user.id,
+            )
+    return _wishlist_response(row)
+
+
 @router.get("/wishlist/{wishlist_id}", response_model=WishlistResponse)
 async def get_wishlist_item(
     wishlist_id: UUID, auth: CurrentAuth, session: DBSession
@@ -362,6 +490,20 @@ async def update_wishlist_item(
         if row.fulfilled_at is not None:
             raise auth_error("WISHLIST_ALREADY_FULFILLED", status.HTTP_409_CONFLICT)
         values = payload.model_dump(exclude_unset=True)
+        if row.catalogue_item_id is not None:
+            immutable_snapshot_fields = {
+                "name",
+                "manufacturer",
+                "model_number",
+                "article_number",
+                "series",
+                "scale",
+            }
+            if immutable_snapshot_fields & values.keys():
+                raise auth_error(
+                    "WISHLIST_CATALOGUE_IDENTITY_IMMUTABLE",
+                    status.HTTP_409_CONFLICT,
+                )
         if "target_collection_id" in values:
             await _validate_target(session, auth.user.id, values["target_collection_id"])
         for key, value in values.items():
@@ -395,6 +537,17 @@ async def reactivate_wishlist_item(
             raise auth_error(
                 "WISHLIST_CORRECTION_REQUIRES_ITEM_RESOLUTION", status.HTTP_409_CONFLICT
             )
+        if row.catalogue_item_id is not None and await session.scalar(
+            select(WishlistItem.id).where(
+                WishlistItem.user_id == auth.user.id,
+                WishlistItem.catalogue_item_id == row.catalogue_item_id,
+                WishlistItem.id != row.id,
+                WishlistItem.fulfilled_at.is_(None),
+                WishlistItem.dismissed_at.is_(None),
+                WishlistItem.deleted_at.is_(None),
+            )
+        ):
+            raise auth_error("WISHLIST_CATALOGUE_ALREADY_ACTIVE", status.HTTP_409_CONFLICT)
         row.dismissed_at = None
     return _wishlist_response(row)
 
@@ -438,6 +591,44 @@ async def convert_wishlist_item(
         else:
             if row.dismissed_at is not None:
                 raise auth_error("WISHLIST_DISMISSED", status.HTTP_409_CONFLICT)
+            if payload.existing_collection_item_id is not None:
+                existing_item = (
+                    await session.execute(
+                        select(CollectionItem)
+                        .where(
+                            CollectionItem.id == payload.existing_collection_item_id,
+                            CollectionItem.owner_user_id == auth.user.id,
+                            CollectionItem.lifecycle_status == LifecycleStatus.OWNED,
+                            CollectionItem.deleted_at.is_(None),
+                        )
+                        .with_for_update()
+                    )
+                ).scalar_one_or_none()
+                if existing_item is None:
+                    raise auth_error("RESOURCE_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+                if row.catalogue_item_id is not None:
+                    if existing_item.catalogue_item_id not in (None, row.catalogue_item_id):
+                        raise auth_error(
+                            "WISHLIST_CATALOGUE_ITEM_MISMATCH", status.HTTP_409_CONFLICT
+                        )
+                    existing_item.catalogue_item_id = row.catalogue_item_id
+                row.fulfilled_at = utcnow()
+                row.fulfilled_collection_item_id = existing_item.id
+                audit(
+                    session,
+                    action="wishlist.fulfilled_existing",
+                    target_user_id=auth.user.id,
+                    resource_type="wishlist_item",
+                    resource_id=row.id,
+                    request_id=_request_id(request),
+                    actor_user_id=auth.user.id,
+                )
+                await session.flush()
+                return WishlistConversionResponse(
+                    wishlist=_wishlist_response(row),
+                    collection_item=_item_response(existing_item),
+                    already_fulfilled=False,
+                )
             target: Collection
             if payload.target_collection_id is not None:
                 target = await _owned_collection(
@@ -480,12 +671,14 @@ async def convert_wishlist_item(
             item = CollectionItem(
                 owner_user_id=auth.user.id,
                 collection_id=target.id,
+                catalogue_item_id=row.catalogue_item_id,
                 name=row.name,
                 lifecycle_status=LifecycleStatus.OWNED,
-                holding_role=payload.holding_role,
+                holding_role=payload.holding_role or "collection",
                 model_manufacturer=row.manufacturer,
                 model_number=row.model_number,
                 article_number=row.article_number,
+                series=row.series,
                 scale=row.scale,
                 condition=payload.condition,
             )
@@ -527,6 +720,7 @@ async def search_personal_items(
     tag_ids: Annotated[list[UUID] | None, Query(max_length=TAG_FILTER_MAX_COUNT)] = None,
     page: Annotated[int, Query(ge=1)] = 1,
     page_size: Annotated[int, Query(ge=1, le=50)] = 24,
+    sort: Literal["updated", "created"] = "updated",
 ) -> PersonalSearchPage:
     predicates: list[ColumnElement[bool]] = [
         CollectionItem.owner_user_id == auth.user.id,
@@ -557,6 +751,11 @@ async def search_personal_items(
         (await session.scalar(select(func.count()).select_from(CollectionItem).where(*predicates)))
         or 0
     )
+    order_by = (
+        (CollectionItem.created_at.desc(), CollectionItem.id)
+        if sort == "created"
+        else (CollectionItem.updated_at.desc(), CollectionItem.id)
+    )
     rows = (
         await session.execute(
             select(CollectionItem, Collection.name, MediaDerivative.storage_key)
@@ -582,7 +781,7 @@ async def search_personal_items(
                 and_(MediaDerivative.media_id == Media.id, MediaDerivative.kind == "thumbnail"),
             )
             .where(*predicates)
-            .order_by(CollectionItem.updated_at.desc(), CollectionItem.id)
+            .order_by(*order_by)
             .offset((page - 1) * page_size)
             .limit(page_size)
         )

@@ -6,13 +6,14 @@ from uuid import UUID, uuid4
 import pytest
 from httpx import ASGITransport, AsyncClient
 from pydantic import AnyHttpUrl, SecretStr
-from sqlalchemy import inspect, select, text
+from sqlalchemy import func, inspect, select, text
 from sqlalchemy.exc import IntegrityError
 from tests.destructive_safety import isolated_database_url
 from tests.integration.test_collections_items import _register_verify_login
 
 from scale_model_collection.api import catalogue as catalogue_api
 from scale_model_collection.catalogue_brand_reconciliation import reconcile_catalogue_brands
+from scale_model_collection.catalogue_content_revisions import publish_scope_revision
 from scale_model_collection.catalogue_display_name_reconciliation import (
     reconcile_catalogue_display_names,
 )
@@ -35,6 +36,7 @@ from scale_model_collection.models import (
     AuditEvent,
     CatalogueAlias,
     CatalogueBrand,
+    CatalogueContentRevision,
     CatalogueItem,
     CatalogueManufacturer,
     CataloguePresentationGroup,
@@ -43,7 +45,9 @@ from scale_model_collection.models import (
     CatalogueSeries,
     CollectionItem,
     ExportJob,
+    LifecycleStatus,
     User,
+    WishlistItem,
 )
 from scale_model_collection.portable_export import _snapshot
 
@@ -263,6 +267,270 @@ async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_
     assert (
         await client.get("/api/v1/catalogue/items", params={"scale_id": str(ids["scale"])})
     ).json()["total"] == 3
+    assert (await client.get("/api/v1/catalogue/items", params={"sort": "newest"})).json()[
+        "total"
+    ] == 0
+
+
+@pytest.mark.integration
+async def test_catalogue_wishlist_is_exact_idempotent_and_supports_both_conversion_modes(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    headers = await _register_verify_login(
+        client, database, settings, email="catalogue-wishlist@example.com"
+    )
+    default_collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+
+    first = await client.put(
+        f"/api/v1/wishlist/catalogue/{ids['issue']}",
+        headers=headers,
+        json={"priority": "high", "notes": "exact catalogue release"},
+    )
+    repeated = await client.put(
+        f"/api/v1/wishlist/catalogue/{ids['issue']}",
+        headers=headers,
+        json={"priority": "normal"},
+    )
+    assert first.status_code == repeated.status_code == 200
+    assert first.json()["id"] == repeated.json()["id"]
+    assert first.json()["catalogue_item_id"] == str(ids["issue"])
+    assert first.json()["series"] == "Автолегенды СССР"
+    assert first.json()["notes"] == repeated.json()["notes"] == "exact catalogue release"
+
+    detail = await client.get(f"/api/v1/catalogue/items/{ids['issue']}")
+    assert detail.json()["wishlist_state"] == "active"
+    assert detail.json()["wishlist_item_id"] == first.json()["id"]
+    assert (
+        await client.patch(
+            f"/api/v1/wishlist/{first.json()['id']}",
+            headers=headers,
+            json={"name": "identity drift"},
+        )
+    ).status_code == 409
+    updated = await client.patch(
+        f"/api/v1/wishlist/{first.json()['id']}",
+        headers=headers,
+        json={"notes": "private note remains editable"},
+    )
+    assert updated.status_code == 200
+
+    converted = await client.post(
+        f"/api/v1/wishlist/{first.json()['id']}/convert", headers=headers, json={}
+    )
+    assert converted.status_code == 200
+    assert converted.json()["collection_item"]["catalogue_item_id"] == str(ids["issue"])
+
+    second_wish = await client.put(
+        f"/api/v1/wishlist/catalogue/{ids['article']}", headers=headers, json={}
+    )
+    existing = await client.post(
+        f"/api/v1/collections/{default_collection_id}/items",
+        headers=headers,
+        json={"name": "Already owned physical model"},
+    )
+    former = await client.post(
+        f"/api/v1/collections/{default_collection_id}/items",
+        headers=headers,
+        json={"name": "Former physical model"},
+    )
+    async with database.sessions() as session, session.begin():
+        former_row = await session.get(CollectionItem, UUID(former.json()["id"]))
+        assert former_row is not None
+        former_row.lifecycle_status = LifecycleStatus.SOLD
+    assert (
+        await client.post(
+            f"/api/v1/wishlist/{second_wish.json()['id']}/convert",
+            headers=headers,
+            json={"existing_collection_item_id": former.json()["id"]},
+        )
+    ).status_code == 404
+    linked = await client.post(
+        f"/api/v1/wishlist/{second_wish.json()['id']}/convert",
+        headers=headers,
+        json={"existing_collection_item_id": existing.json()["id"]},
+    )
+    assert linked.status_code == 200
+    assert linked.json()["collection_item"]["id"] == existing.json()["id"]
+    assert linked.json()["collection_item"]["catalogue_item_id"] == str(ids["article"])
+    assert (
+        await client.post(
+            f"/api/v1/wishlist/{second_wish.json()['id']}/convert",
+            headers=headers,
+            json={"existing_collection_item_id": existing.json()["id"]},
+        )
+    ).json()["already_fulfilled"] is True
+
+    historical_wish = await client.put(
+        f"/api/v1/wishlist/catalogue/{ids['truck']}", headers=headers, json={}
+    )
+    assert (
+        await client.post(
+            f"/api/v1/wishlist/{historical_wish.json()['id']}/dismiss", headers=headers
+        )
+    ).status_code == 200
+    current_wish = await client.put(
+        f"/api/v1/wishlist/catalogue/{ids['truck']}", headers=headers, json={}
+    )
+    assert current_wish.json()["id"] != historical_wish.json()["id"]
+    reactivate_conflict = await client.post(
+        f"/api/v1/wishlist/{historical_wish.json()['id']}/reactivate", headers=headers
+    )
+    assert reactivate_conflict.status_code == 409
+    assert reactivate_conflict.json()["detail"]["code"] == "WISHLIST_CATALOGUE_ALREADY_ACTIVE"
+
+    async with database.sessions() as session:
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(WishlistItem)
+                .where(
+                    WishlistItem.catalogue_item_id == ids["issue"],
+                    WishlistItem.fulfilled_at.is_(None),
+                    WishlistItem.dismissed_at.is_(None),
+                    WishlistItem.deleted_at.is_(None),
+                )
+            )
+        ) == 0
+        assert (
+            await session.scalar(
+                select(func.count())
+                .select_from(CollectionItem)
+                .where(CollectionItem.id == existing.json()["id"])
+            )
+        ) == 1
+
+
+@pytest.mark.integration
+async def test_catalogue_progress_uses_published_revision_distinct_current_ownership_and_locale(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="catalogue-progress-foreign@example.com",
+    )
+    foreign_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    await _register_verify_login(
+        client,
+        database,
+        settings,
+        email="catalogue-progress@example.com",
+        locale="ru",
+    )
+    default_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    async with database.sessions() as session, session.begin():
+        user = await session.scalar(
+            select(User).where(User.email == "catalogue-progress@example.com")
+        )
+        foreign_user = await session.scalar(
+            select(User).where(User.email == "catalogue-progress-foreign@example.com")
+        )
+        assert user is not None and foreign_user is not None
+        service = CatalogueMutationService(session)
+        second = await service.create_item(
+            manufacturer_id=ids["deagostini"],
+            series_id=ids["series"],
+            scale_id=ids["scale"],
+            name="ВАЗ-2101",
+            issue_number="2",
+        )
+        draft = await service.create_item(
+            manufacturer_id=ids["deagostini"],
+            series_id=ids["series"],
+            scale_id=ids["scale"],
+            name="Future draft",
+            issue_number="3",
+        )
+        draft.editorial_state = "draft"
+        session.add_all(
+            [
+                CollectionItem(
+                    owner_user_id=user.id,
+                    collection_id=default_collection_id,
+                    catalogue_item_id=ids["issue"],
+                    name="Owned first copy",
+                ),
+                CollectionItem(
+                    owner_user_id=user.id,
+                    collection_id=default_collection_id,
+                    catalogue_item_id=ids["issue"],
+                    name="Owned duplicate",
+                    holding_role="duplicate",
+                ),
+                CollectionItem(
+                    owner_user_id=foreign_user.id,
+                    collection_id=foreign_collection_id,
+                    catalogue_item_id=second.id,
+                    name="Foreign private copy",
+                ),
+            ]
+        )
+        revision = await publish_scope_revision(session, "series", str(ids["series"]), user.id)
+        assert revision is not None
+        second_id = second.id
+
+    progress = await client.get(
+        f"/api/v1/catalogue/series/{ids['series']}/progress",
+        headers={"X-OMA-Locale": "ru"},
+    )
+    assert progress.status_code == 200
+    assert progress.json()["label"] == "Автолегенды СССР"
+    assert progress.json()["total_positions"] == 2
+    assert progress.json()["owned_positions"] == 1
+    assert progress.json()["missing_catalogue_item_ids"] == [str(second_id)]
+    overview_progress = await client.get(
+        "/api/v1/catalogue/progress", headers={"X-OMA-Locale": "ru"}
+    )
+    assert overview_progress.status_code == 200
+    assert overview_progress.json()["items"][0]["label"] == "Автолегенды СССР"
+    assert overview_progress.json()["items"][0]["route"] == (f"/catalogue/series/{ids['series']}")
+
+    owned = await client.get("/api/v1/catalogue/items", params={"ownership": "owned"})
+    missing = await client.get(
+        "/api/v1/catalogue/items",
+        params={"series_id": str(ids["series"]), "ownership": "missing"},
+    )
+    assert [row["id"] for row in owned.json()["items"]] == [str(ids["issue"])]
+    assert [row["id"] for row in missing.json()["items"]] == [str(second_id)]
+
+    async with database.sessions() as session, session.begin():
+        copies = list(
+            await session.scalars(
+                select(CollectionItem).where(CollectionItem.catalogue_item_id == ids["issue"])
+            )
+        )
+        copies[0].lifecycle_status = "sold"
+    assert (await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")).json()[
+        "owned_positions"
+    ] == 1
+
+    async with database.sessions() as session, session.begin():
+        remaining = await session.scalar(
+            select(CollectionItem).where(
+                CollectionItem.catalogue_item_id == ids["issue"],
+                CollectionItem.lifecycle_status == "owned",
+            )
+        )
+        assert remaining is not None
+        remaining.lifecycle_status = "sold"
+    final_progress = await client.get(f"/api/v1/catalogue/series/{ids['series']}/progress")
+    assert final_progress.json()["owned_positions"] == 0
+    assert final_progress.json()["missing_positions"] == 2
+
+    async with database.sessions() as session:
+        active_revision = await session.scalar(
+            select(CatalogueContentRevision).where(
+                CatalogueContentRevision.scope_kind == "series",
+                CatalogueContentRevision.scope_key == str(ids["series"]),
+                CatalogueContentRevision.status == "published",
+            )
+        )
+        assert active_revision is not None and active_revision.item_count == 2
 
 
 @pytest.mark.integration

@@ -1101,6 +1101,11 @@
     <p class="eyebrow" i18n="@@quickEyebrow">Fast mobile capture</p>
     <h2 id="quick-title" i18n="@@quickTitle">Add an item</h2>
     <p i18n="@@quickHelp">Only the collection and item name are required.</p>
+    @if (quickAddCatalogueId()) {
+      <p class="notice" role="status" i18n="@@quickAddCatalogueLinked">
+        This item will stay linked to the selected Catalogue record.
+      </p>
+    }
     @if (quickAddError()) {
       <p class="alert" role="alert">{{ quickAddError() }}</p>
     }

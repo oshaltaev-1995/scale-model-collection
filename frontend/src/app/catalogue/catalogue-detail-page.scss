@@ -100,6 +100,18 @@
   max-width: 35rem;
 }
 
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.detail-actions button.active {
+  border-color: var(--smc-terracotta);
+  color: var(--smc-terracotta);
+}
+
 .detail-columns {
   align-items: start;
   display: grid;

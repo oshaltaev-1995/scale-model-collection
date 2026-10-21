@@ -811,3 +811,79 @@ app-wishlist-page .filter-actions button {
     padding-top: 0.6rem;
   }
 }
+// Daily Home dashboard blocks are global to keep the existing component style budget stable.
+.home-dashboard {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-block {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.home-block > header {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.home-block h2 {
+  margin: 0 0 0.8rem;
+}
+
+.home-card-list,
+.progress-list,
+.catalogue-news-list,
+.community-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.home-card-list > a,
+.progress-list > a,
+.catalogue-news-list > a,
+.community-list > a {
+  align-items: center;
+  border-radius: 0.6rem;
+  color: inherit;
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.45rem;
+  text-decoration: none;
+}
+
+.home-card-list > a {
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+}
+
+.home-card-list img,
+.mini-placeholder {
+  aspect-ratio: 4 / 3;
+  background: var(--smc-canvas);
+  border-radius: 0.45rem;
+  object-fit: contain;
+  width: 3.5rem;
+}
+
+.home-block strong,
+.home-block small {
+  display: block;
+}
+
+.home-block small {
+  color: var(--smc-muted);
+}
+
+.progress-list progress {
+  accent-color: var(--smc-terracotta);
+  width: 100%;
+}
+
+@media (max-width: 48rem) {
+  .home-dashboard {
+    grid-template-columns: 1fr;
+  }
+}

@@ -43,15 +43,49 @@ def upgrade() -> None:
         sa.Column("uploaded_by_user_id", postgresql.UUID(as_uuid=True), nullable=True),
         sa.Column("disabled_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("disabled_by_user_id", postgresql.UUID(as_uuid=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("CURRENT_TIMESTAMP"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("CURRENT_TIMESTAMP"), nullable=False),
-        sa.CheckConstraint("target_kind IN ('manufacturer', 'series', 'manufacturer_group')", name="ck_catalogue_logos_target_kind"),
-        sa.CheckConstraint("status IN ('awaiting_upload', 'active', 'disabled', 'failed')", name="ck_catalogue_logos_status"),
-        sa.CheckConstraint("rights_basis IN ('own_work', 'licensed', 'rights_holder_permission', 'public_domain', 'statutory_exception')", name="ck_catalogue_logos_rights_basis"),
-        sa.CheckConstraint("char_length(btrim(target_key)) > 0", name="ck_catalogue_logos_target_key"),
-        sa.CheckConstraint("content_sha256 IS NULL OR octet_length(content_sha256) = 32", name="ck_catalogue_logos_checksum"),
-        sa.ForeignKeyConstraint(["uploaded_by_user_id"], ["users.id"], name="fk_catalogue_logos_uploader", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["disabled_by_user_id"], ["users.id"], name="fk_catalogue_logos_disabler", ondelete="SET NULL"),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
+        sa.CheckConstraint(
+            "target_kind IN ('manufacturer', 'series', 'manufacturer_group')",
+            name="ck_catalogue_logos_target_kind",
+        ),
+        sa.CheckConstraint(
+            "status IN ('awaiting_upload', 'active', 'disabled', 'failed')",
+            name="ck_catalogue_logos_status",
+        ),
+        sa.CheckConstraint(
+            "rights_basis IN ('own_work', 'licensed', 'rights_holder_permission', 'public_domain', 'statutory_exception')",
+            name="ck_catalogue_logos_rights_basis",
+        ),
+        sa.CheckConstraint(
+            "char_length(btrim(target_key)) > 0", name="ck_catalogue_logos_target_key"
+        ),
+        sa.CheckConstraint(
+            "content_sha256 IS NULL OR octet_length(content_sha256) = 32",
+            name="ck_catalogue_logos_checksum",
+        ),
+        sa.ForeignKeyConstraint(
+            ["uploaded_by_user_id"],
+            ["users.id"],
+            name="fk_catalogue_logos_uploader",
+            ondelete="SET NULL",
+        ),
+        sa.ForeignKeyConstraint(
+            ["disabled_by_user_id"],
+            ["users.id"],
+            name="fk_catalogue_logos_disabler",
+            ondelete="SET NULL",
+        ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("quarantine_storage_key"),
         sa.UniqueConstraint("original_storage_key"),

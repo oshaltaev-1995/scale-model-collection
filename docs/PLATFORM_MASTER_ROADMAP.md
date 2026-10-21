@@ -1867,6 +1867,26 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
+**2026-10-21 current production note — Catalogue completion:** application
+release `49a768351c862372c0e69c24b9ba96b135f207d6`, schema
+`20261021_0058`, backend digest
+`sha256:e37f30631c411d52c70302fd04d2f6afc153095c945aae960e4bae85f05d5afa`
+and edge digest
+`sha256:9dc61169db417849f58b5f17e5210293cf23c0be82eb02ebc540a4d8ec45e74a`
+are live. The exact Selectel gate passed with zero Critical/High findings. The
+independent rollback point is backup `20261021T164355Z-ba5cafed` / restic
+snapshot `e5128ce05a801d9d3cca7f637f1777d4c9013fa6d6ed1fa3f76dd77313c6956f`;
+the protected production record is under
+`/var/lib/omaverstas/deployments/release-49a768351c862372c0e69c24b9ba96b135f207d6/20261021T164235Z/`.
+The cutover preserved all 1,042 Catalogue identities, 1,304 media rows, 64
+review decisions and the active Saratov publication. Public navigation now
+exposes the three populated catalogue sections (485 DeAgostini, 505 NAP and 52
+Saratov); owner manual-media, bounded export and logo-management mechanisms are
+live. No external logo candidate was activated without file-specific rights
+evidence. Closed Alpha enforcement, Community and Messaging/Exchange retained
+their existing enabled state. See `CATALOGUE_COMPLETION_CHECKPOINT.md`; this
+package does not close the separate legal remainder.
+
 **2026-10-20 UI-audit correction candidate:** the bounded OV-UI-01—09 package centralizes
 Catalogue search-only normalization, moves reviewer summary counts to the complete selected set,
 repairs `/account` session bootstrap/return handling, updates Contacts and historical Exchange

@@ -454,6 +454,20 @@ Compose recreated PostgreSQL due to the immutable release-path config hash,
 but retained the named volume; the pre/post schema and bounded data counts were
 identical and the service was healthy before application smoke.
 
+The current Catalogue completion release is
+`49a768351c862372c0e69c24b9ba96b135f207d6`, backend
+`sha256:e37f30631c411d52c70302fd04d2f6afc153095c945aae960e4bae85f05d5afa`,
+edge `sha256:9dc61169db417849f58b5f17e5210293cf23c0be82eb02ebc540a4d8ec45e74a`
+and schema `20261021_0058`. Its fresh independent recovery boundary is backup
+`20261021T164355Z-ba5cafed` / restic snapshot
+`e5128ce05a801d9d3cca7f637f1777d4c9013fa6d6ed1fa3f76dd77313c6956f`.
+The protected deployment record is under
+`/var/lib/omaverstas/deployments/release-49a768351c862372c0e69c24b9ba96b135f207d6/20261021T164235Z/`.
+Pre/post cutover evidence retains all Catalogue identities, media rows, review
+decisions and the active publication with matching checksums. Ordinary rollback
+keeps forward schema/data and uses the preceding digest-pinned application only
+after compatibility verification; it does not restore the older database.
+
 For the `0056 -> 0058` Catalogue completion release, ordinary application
 rollback must not restore an older database or erase review decisions recorded
 during the release window. Both migrations are additive and the previous image

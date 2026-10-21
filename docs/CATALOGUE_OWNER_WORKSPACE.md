@@ -1,8 +1,9 @@
 # Catalogue owner workspace
 
-Status: Catalogue completion release candidate, 2026-10-21. This document
-describes schema `20261021_0058`; production remains on the earlier checkpoint
-until the protected release procedure has completed.
+Status: **DEPLOYED**, 2026-10-21. Application release
+`49a768351c862372c0e69c24b9ba96b135f207d6` and schema `20261021_0058`
+are live. Protected release evidence is recorded in
+`CATALOGUE_COMPLETION_CHECKPOINT.md`.
 
 ## Scope and entry points
 

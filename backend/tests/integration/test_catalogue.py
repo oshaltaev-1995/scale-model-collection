@@ -408,13 +408,15 @@ async def test_catalogue_progress_uses_published_revision_distinct_current_owner
 ) -> None:
     client, database, settings = catalogue_context
     ids = await _seed_catalogue(database)
-    await _register_verify_login(
+    foreign_headers = await _register_verify_login(
         client,
         database,
         settings,
         email="catalogue-progress-foreign@example.com",
     )
     foreign_collection_id = UUID((await client.get("/api/v1/collections")).json()[0]["id"])
+    logout = await client.post("/api/v1/auth/logout", headers=foreign_headers, json={})
+    assert logout.status_code == 200
     await _register_verify_login(
         client,
         database,

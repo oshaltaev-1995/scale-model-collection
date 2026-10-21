@@ -51,6 +51,6 @@ async def test_interest_graph_upgrade_downgrade_and_reupgrade() -> None:
 
         assert (await _alembic(database_url, "upgrade", "head")).returncode == 0
         heads = await _alembic(database_url, "heads")
-        assert heads.stdout.strip() == "20261021_0058 (head)"
+        assert heads.stdout.strip() == "20261021_0059 (head)"
         check = await _alembic(database_url, "check")
         assert check.returncode == 0, check.stderr

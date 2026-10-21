@@ -36,9 +36,10 @@ The applicable Catalogue-media rights bases remain `own_work`, `licensed`,
 
 ## External-folder snapshot
 
-Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` at 2026-10-21. SHA-256
-identifies the exact local bytes; dimensions are pixel dimensions. The source
-column records the best currently known provenance, not a reuse licence.
+Snapshot of `/Users/olegshaltaev/Desktop/каталог/logo` at 2026-10-21 contains
+13 files. SHA-256 identifies the exact local bytes; dimensions are pixel
+dimensions. The source column records the best currently known provenance, not
+a reuse licence.
 
 | File | Intended identity | Dimensions / bytes | SHA-256 | Known provenance | Status / action |
 |---|---|---:|---|---|---|

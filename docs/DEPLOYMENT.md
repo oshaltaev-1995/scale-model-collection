@@ -433,6 +433,27 @@ monitoring and provider gates; rehearse rollback and run P7.17; then obtain expl
 change the Messaging/Exchange setting to `true`, restart, and run the bounded ON smoke. Community
 activation was a separate gate; neither toggle runs a migration.
 
+The completed Wave B production record is release
+`40878b661efbb6144de5443150c5c847f650a2d7`, schema `20261021_0056`, backend
+`sha256:5e34e8ce030f8e19f887e10f2b2236d7006e96b08ee42b3429f9431a70955e6a`, edge
+`sha256:a3afa5db9a33b64ad664d9eec9f26aa2a169a53b0c5aa937dedf3e76b3d2bcd8`, and independent rollback
+boundary `20261021T054117Z-f2a53e2d/2c58b83e35c61cdcf03e10b751a4ef27618886902799a54e2229e5a5229ce515`.
+The protected deployment record lives under
+`/var/lib/omaverstas/deployments/release-40878b661efbb6144de5443150c5c847f650a2d7/20261021T060152Z`.
+
+The follow-up count-only hotfix is release
+`a7e9f59426f569698146c7688078d0d33a047a0c`, backend
+`sha256:0cc984962401527f792778c6e23a28df827a06c41b28fccafa9aad07cc6c90d8`.
+It retained edge digest
+`sha256:a3afa5db9a33b64ad664d9eec9f26aa2a169a53b0c5aa937dedf3e76b3d2bcd8`,
+schema `20261021_0056` and the Wave B backup boundary above. Its protected
+deployment record is
+`/var/lib/omaverstas/deployments/release-a7e9f59426f569698146c7688078d0d33a047a0c/20261021T080744Z`.
+The production browser smoke verified non-zero manufacturer-series totals.
+Compose recreated PostgreSQL due to the immutable release-path config hash,
+but retained the named volume; the pre/post schema and bounded data counts were
+identical and the service was healthy before application smoke.
+
 Incident response starts by setting the flag OFF while retaining forward schema/data. Do not use a
 migration downgrade or older database restore as ordinary code rollback. After any permanent
 erasure, a disaster-restored environment remains quarantined until the independent append-only

@@ -1,7 +1,8 @@
 # Catalogue-linked Wishlist, series progress, and Home
 
-Status: Wave B release candidate, 2026-10-21. Production evidence is recorded
-only after the protected Selectel gate, backup, migration and smoke complete.
+Status: deployed in Wave B, 2026-10-21. Production runs schema
+`20261021_0056`; protected evidence and the rollback boundary are recorded
+below.
 
 ## Exact Wishlist identity
 
@@ -99,9 +100,58 @@ Focused coverage includes idempotent exact Wishlist creation, linked identity
 immutability, both conversion modes, portable identity retention, published
 revision denominators, draft exclusion, duplicate/last-copy lifecycle changes,
 locale-aware labels, ownership filters, migration round-trip and existing
-frontend regressions. The full candidate must still pass the protected release
-gate before deployment.
+frontend regressions. The exact `40878b661efbb6144de5443150c5c847f650a2d7`
+candidate passed the protected Selectel gate: 1,700 backend tests passed with
+4 skipped, 403 frontend unit tests passed, and Playwright passed 158 tests with
+1 explicit skip and no retries. Both production images had zero Critical/High
+findings.
 
 Community, Messaging/Exchange and Closed Alpha flags are not changed by this
 package. The Wave A media-publication gate and Catalogue asset history remain
 unchanged.
+
+## Production checkpoint
+
+Wave B migrated `20261021_0055` to `20261021_0056` and deployed immutable
+backend digest
+`sha256:5e34e8ce030f8e19f887e10f2b2236d7006e96b08ee42b3429f9431a70955e6a`
+and edge digest
+`sha256:a3afa5db9a33b64ad664d9eec9f26aa2a169a53b0c5aa937dedf3e76b3d2bcd8`.
+The independent backup/rollback boundary is
+`20261021T054117Z-f2a53e2d/2c58b83e35c61cdcf03e10b751a4ef27618886902799a54e2229e5a5229ce515`.
+
+The bounded Catalogue, collection, readiness and worker smoke passed. Before
+and after migration the database retained 6 users, 7 collections, 11 physical
+collection items, 1,042 Catalogue records, 1,304 Catalogue media rows, 3,492
+Catalogue derivatives, 10 personal-media rows, 30 personal derivatives, 64
+active item-media decisions and one active cohort publication. Only the
+Alembic revision changed. The host resource sample remained operational but is
+recorded honestly as `warning` because `/` was at 74.23% and swap was in use;
+this is an operations follow-up, not a fabricated healthy result.
+
+## Production count hotfix
+
+The manufacturer page initially rendered every per-series total as zero even
+though the series and Catalogue records were present. Release
+`a7e9f59426f569698146c7688078d0d33a047a0c` fixes the read model by returning
+the actual series count from the backend; it makes no schema or data change.
+The exact backend digest is
+`sha256:0cc984962401527f792778c6e23a28df827a06c41b28fccafa9aad07cc6c90d8`;
+the edge digest remains
+`sha256:a3afa5db9a33b64ad664d9eec9f26aa2a169a53b0c5aa937dedf3e76b3d2bcd8`.
+
+The full protected Selectel gate passed again with zero Critical/High findings.
+Production remained on schema `20261021_0056` and reused the verified
+independent backup boundary
+`20261021T054117Z-f2a53e2d/2c58b83e35c61cdcf03e10b751a4ef27618886902799a54e2229e5a5229ce515`.
+The bounded Catalogue, collection, readiness and worker smoke passed, and all
+pre/post account, collection and media counts listed above remained identical.
+The deployment record is
+`/var/lib/omaverstas/deployments/release-a7e9f59426f569698146c7688078d0d33a047a0c/20261021T080744Z`.
+
+Authenticated production browser verification confirmed the corrected
+DeAgostini totals: 310 «Автолегенды СССР», 56 «Автолегенды СССР. Грузовики»,
+39 «Автолегенды. Новая эпоха» and 80 «Автомобиль на службе» records. Compose
+recreated PostgreSQL because the immutable release path changed its config
+hash; the named production volume was retained, schema and bounded data counts
+were unchanged, and the service returned healthy before application smoke.

@@ -644,16 +644,27 @@ recorded compatible reuse basis. Wave B Catalogue-linked Wishlist, progress and 
 remain part of the same approved package and are not declared complete by Wave A. See
 `CATALOGUE_OWNER_WORKSPACE.md` and `CATALOGUE_LOGO_SOURCES.md`.
 
-The 2026-10-21 Wave B candidate extends the existing private Wishlist with an
+The 2026-10-21 Wave B release extends the existing private Wishlist with an
 optional exact Catalogue UUID and series snapshot while preserving every
 manual row. Idempotent Catalogue add, create-or-link acquisition, merge-safe
 history, readable export identity, immutable published-revision denominators,
 DISTINCT current-ownership progress, server-side owned/missing filters and the
 bounded collector Home are implemented locally. Historical imports without a
-real OMA publication timestamp are excluded from Catalogue news. This paragraph
-records candidate scope only; gate, backup, migration, production smoke and
-final deployment evidence must be appended before Wave B is marked deployed.
-See `CATALOGUE_WISHLIST_PROGRESS_HOME.md`.
+real OMA publication timestamp are excluded from Catalogue news. Exact release
+`40878b661efbb6144de5443150c5c847f650a2d7` passed the protected Selectel gate,
+advanced production to schema `20261021_0056`, retained all bounded account,
+collection and media counts, and passed readiness, worker, Catalogue and
+collection smoke against digest-pinned backend/edge images. Closed Alpha,
+Community and Messaging/Exchange remained enabled for the controlled cohort.
+See `CATALOGUE_WISHLIST_PROGRESS_HOME.md` for the backup, image and preservation
+evidence.
+
+A narrow production follow-up at
+`a7e9f59426f569698146c7688078d0d33a047a0c` corrected zero-valued series totals
+on manufacturer pages without a migration or data mutation. The full protected
+Selectel gate and exact-image security scan passed, production browser smoke
+confirmed DeAgostini totals of 310, 56, 39 and 80, and the schema and bounded
+preservation counts remained unchanged.
 
 ## P3.7 — Catalogue provenance
 

@@ -9,6 +9,7 @@ OFF-HOST SIMULATION destination, and empty restore target. Never touches manual 
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
@@ -22,6 +23,44 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = "compose.backup-test.yaml"
+
+
+def _alembic_head() -> str:
+    revisions: dict[str, str | None] = {}
+    for path in sorted((ROOT / "backend" / "alembic" / "versions").glob("*.py")):
+        revision: str | None = None
+        down_revision: str | None = None
+        for node in ast.parse(path.read_text(encoding="utf-8"), filename=str(path)).body:
+            name: str | None = None
+            value: ast.expr | None = None
+            if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                name, value = node.target.id, node.value
+            elif isinstance(node, ast.Assign) and len(node.targets) == 1:
+                target = node.targets[0]
+                if isinstance(target, ast.Name):
+                    name, value = target.id, node.value
+            if name == "revision" and isinstance(value, ast.Constant):
+                revision = value.value if isinstance(value.value, str) else None
+            elif name == "down_revision" and isinstance(value, ast.Constant):
+                down_revision = value.value if isinstance(value.value, str) else None
+        if revision is not None:
+            revisions[revision] = down_revision
+    heads = set(revisions) - {parent for parent in revisions.values() if parent is not None}
+    if len(heads) != 1:
+        raise RuntimeError("P7.13 requires exactly one repository Alembic head")
+    return heads.pop()
+
+
+def _validated_current_revision() -> str:
+    target = _alembic_head()
+    compose = (ROOT / COMPOSE_FILE).read_text(encoding="utf-8")
+    anchor = re.search(r'x-current-alembic-revision: &current-alembic-revision "([^"]+)"', compose)
+    restore_default = re.search(r"P713_EXPECTED_ALEMBIC_REVISION:-([^}]+)", compose)
+    if anchor is None or restore_default is None:
+        raise RuntimeError("P7.13 Compose revision contract is missing")
+    if anchor.group(1) != target or restore_default.group(1) != target:
+        raise RuntimeError("P7.13 Compose revision contract does not match Alembic head")
+    return target
 
 
 def _run(
@@ -63,6 +102,7 @@ def _write_secret(root: Path, name: str, value: str) -> Path:
 
 def main() -> None:
     started = time.monotonic()
+    expected_revision = _validated_current_revision()
     with tempfile.TemporaryDirectory(prefix="smc-p713-") as temporary:
         root = Path(temporary)
         root.chmod(0o700)
@@ -89,6 +129,7 @@ def main() -> None:
             "P713_RESTORE_SECRET_KEY_FILE": ("restore-key", "3" * 64),
         }
         environment = os.environ.copy()
+        environment["P713_EXPECTED_ALEMBIC_REVISION"] = expected_revision
         for variable, (filename, value) in values.items():
             environment[variable] = str(_write_secret(root, filename, value))
         environment["SMC_APPLICATION_COMMIT"] = _run(

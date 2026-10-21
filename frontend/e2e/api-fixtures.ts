@@ -21,6 +21,13 @@ export async function mockSharedAuthenticatedApis(page: Page): Promise<void> {
   await page.route('**/api/v1/notifications/unread-count', (route) =>
     route.fulfill(json({ unread_count: 0 })),
   );
+  await page.route('**/api/v1/catalogue/progress', (route) => route.fulfill(json({ items: [] })));
+  await page.route('**/api/v1/catalogue/items**', (route) =>
+    route.fulfill(json({ items: [], page: 1, page_size: 6, total: 0 })),
+  );
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill(json({ items: [], next_cursor: null })),
+  );
   await page.route('**/api/v1/moderation/capabilities', (route) =>
     route.fulfill(json({ can_moderate_community: false })),
   );

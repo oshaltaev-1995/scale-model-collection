@@ -124,6 +124,23 @@ async function mockIdentityAndCollections(page: Page, origin: string): Promise<v
       ]),
     }),
   );
+  await page.route('**/api/v1/catalogue/progress', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[]}' }),
+  );
+  await page.route('**/api/v1/catalogue/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":6,"total":0}',
+    }),
+  );
+  await page.route('**/api/v1/feed**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"next_cursor":null}',
+    }),
+  );
 }
 
 function fulfillCollectionItems(
@@ -339,7 +356,7 @@ test('personal search paginates beyond twelve results and keeps Collection conte
     });
   });
 
-  await page.goto(`${englishOrigin}/`);
+  await page.goto(`${englishOrigin}/home`);
   await expect(page.getByText('Results: 13')).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText('Main Collection · Collection').first()).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();

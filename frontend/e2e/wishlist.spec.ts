@@ -93,6 +93,13 @@ async function mockSession(page: Page): Promise<void> {
       body: '{"items":[],"next_cursor":null}',
     }),
   );
+  await page.route('**/api/v1/search/items**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"items":[],"page":1,"page_size":50,"total":0}',
+    }),
+  );
 }
 
 test('Catalogue Wishlist selection keeps one exact canonical relationship across retries', async ({
@@ -341,7 +348,7 @@ test('phone Wishlist add, priority, target, and transactional acquired conversio
   await secondaryActions.click();
   await page.getByRole('button', { name: /Convert Wishlist item .* to an owned item/ }).click();
   await expect(
-    page.getByText('Maximum price, desired condition and desired variant'),
+    page.getByRole('dialog', { name: 'Convert to owned item: Wanted electric bus' }),
   ).toBeVisible();
   await page.getByLabel('Holding role').selectOption('duplicate');
   await page.getByLabel('Actual condition (optional)').selectOption('good');

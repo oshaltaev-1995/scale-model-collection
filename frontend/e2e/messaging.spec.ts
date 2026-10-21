@@ -26,7 +26,9 @@ test('collector A starts a conversation, collector B reads, replies, blocks, rep
   await page.getByLabel('First message').fill('Hello from collector A');
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page).toHaveURL(new RegExp(`/messages/${conversationId}$`, 'u'));
-  await expect(page.getByText('Hello from collector A', { exact: true })).toBeVisible();
+  await expect(
+    page.getByLabel('Message history').getByText('Hello from collector A', { exact: true }),
+  ).toBeVisible();
   await expectNoSeriousAxeViolations(page);
   await captureVisual(page, 'desktop-conversation-a');
 
@@ -37,7 +39,9 @@ test('collector A starts a conversation, collector B reads, replies, blocks, rep
   await expectNoSeriousAxeViolations(page);
   await captureVisual(page, 'desktop-inbox-b');
   await page.getByRole('button', { name: /Collector A/u }).click();
-  await expect(page.getByText('Hello from collector A', { exact: true })).toBeVisible();
+  await expect(
+    page.getByLabel('Message history').getByText('Hello from collector A', { exact: true }),
+  ).toBeVisible();
   await expectNoSeriousAxeViolations(page);
 
   await page.getByLabel('Message', { exact: true }).fill('Reply from collector B');

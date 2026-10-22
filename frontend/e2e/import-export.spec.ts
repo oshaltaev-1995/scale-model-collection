@@ -12,6 +12,7 @@ const exportId = '44444444-4444-4444-8444-444444444444';
 const previewHash = 'a'.repeat(64);
 
 function importJob(status: string, summary: Record<string, unknown> = {}) {
+  const hasPersistedMapping = !['awaiting_upload', 'parsing', 'mapping_required'].includes(status);
   return {
     id: importId,
     target_collection_id: collectionId,
@@ -48,8 +49,30 @@ function importJob(status: string, summary: Record<string, unknown> = {}) {
     ],
     selected_sheet: status === 'mapping_required' ? null : 'Models',
     header_row: status === 'mapping_required' ? null : 2,
-    mapping: {},
-    mapping_revision: status === 'mapping_required' ? 0 : 1,
+    mapping: hasPersistedMapping
+      ? {
+          columns: [
+            { column: 1, target: 'item.name' },
+            { column: 2, target: 'item.scale' },
+            { column: 3, target: 'custom-new:column-3' },
+          ],
+          category_values: {},
+          new_characteristics: [
+            {
+              key: 'column-3',
+              name: 'Collector note code',
+              value_type: 'text',
+              options: null,
+            },
+          ],
+          default_currency: null,
+          default_acquisition_type: 'purchase',
+          default_packaging_status: null,
+          skip_invalid_rows: false,
+          catalogue_decisions: [],
+        }
+      : null,
+    mapping_revision: hasPersistedMapping ? 1 : 0,
     approved_at: null,
     applied_at: status === 'completed' ? '2026-08-23T12:05:00Z' : null,
     summary,
@@ -65,8 +88,9 @@ function csvImportJob(
   summary: Record<string, unknown> = {},
   errorCode: string | null = null,
 ) {
+  const job = importJob(status, summary);
   return {
-    ...importJob(status, summary),
+    ...job,
     filename: 'collection.csv',
     source_format: 'csv',
     encoding: 'utf-8-bom',
@@ -96,6 +120,17 @@ function csvImportJob(
     ],
     selected_sheet: status === 'mapping_required' ? null : 'CSV',
     header_row: status === 'mapping_required' ? null : 1,
+    mapping:
+      job.mapping === null
+        ? null
+        : {
+            ...job.mapping,
+            columns: [
+              { column: 1, target: 'item.name' },
+              { column: 2, target: 'unresolved' },
+            ],
+            new_characteristics: [],
+          },
   };
 }
 
@@ -151,6 +186,17 @@ function tagImportJob(sourceFormat: 'xlsx' | 'csv', status: string) {
     ],
     selected_sheet: sourceFormat === 'csv' ? 'CSV' : 'Tags',
     header_row: 1,
+    mapping: {
+      ...(job.mapping ?? {}),
+      columns: [
+        { column: 1, target: 'item.name' },
+        { column: 2, target: 'tags' },
+      ],
+      category_values: {},
+      new_characteristics: [],
+      catalogue_decisions: [],
+    },
+    mapping_revision: 1,
   };
 }
 
@@ -483,7 +529,7 @@ test('CSV selection freezes delimiter metadata and renders a localized terminal 
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByLabel('XLSX or CSV source').setInputFiles({
+  await page.getByLabel('XLSX, CSV, or DOCX source').setInputFiles({
     name: 'collection.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from('Name;Scale\nМодель;1:43\n'),
@@ -504,7 +550,7 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
   page,
 }) => {
   await mockSession(page);
-  const ready = csvImportJob('ready_to_apply', {
+  let ready = csvImportJob('ready_to_apply', {
     source_rows: 120,
     ready: 118,
     warning: 2,
@@ -514,7 +560,8 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
     preview_hash: previewHash,
   });
   await page.route('**/api/v1/imports**', async (route) => {
-    const url = new URL(route.request().url());
+    const request = route.request();
+    const url = new URL(request.url());
     if (url.pathname.endsWith('/preview')) {
       const requestedPage = Number(url.searchParams.get('page') ?? '1');
       await route.fulfill({
@@ -537,6 +584,25 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
           page_size: 50,
           total: 120,
         }),
+      });
+      return;
+    }
+    if (request.method() === 'PUT' && url.pathname.endsWith('/mapping')) {
+      ready = {
+        ...ready,
+        mapping: {
+          ...ready.mapping,
+          columns: [
+            { column: 1, target: 'item.name' },
+            { column: 2, target: 'ignore' },
+          ],
+        },
+        mapping_revision: 2,
+      };
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(ready),
       });
       return;
     }
@@ -572,6 +638,8 @@ test('CSV history exposes explicit unresolved decisions and preview pagination',
   ).toBeVisible();
   await unresolved.selectOption('ignore');
   await expect(unresolved).toHaveValue('ignore');
+  await expect(page.getByText('Page 1 of 3 · 120 rows')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Build a new preview' }).click();
   await expect(page.getByText('Exact normalized duplicate rows are marked below.')).toBeVisible();
   await expect(page.getByText('Page 1 of 3 · 120 rows')).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();

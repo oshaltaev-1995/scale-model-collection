@@ -75,8 +75,12 @@ release `34a2dddc7bb6ddf692c66939d9dfb1f1aab15208` on schema
   backend run passed `1717` tests and skipped `4`, with one assertion mismatch:
   the canonical mapping response explicitly includes `category_id: null` for a
   requested new Category. The assertion now checks that normalized API contract
-  instead of comparing it to the shorter request payload. The final candidate
-  gate is pending.
+  instead of comparing it to the shorter request payload. The following full
+  Playwright run passed `159`, skipped `1` and exposed four deterministic stale
+  test fixtures: they claimed `mapping_revision=1` while returning an empty
+  persisted mapping, and one still used the pre-DOCX upload label. The fixtures
+  now mirror the real API mapping contract; the complete focused transfer file
+  passes `11/11`. The final candidate gate is pending.
 - Backup/deploy: not started.
 
 ## Deferred by scope

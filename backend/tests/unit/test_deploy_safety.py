@@ -148,7 +148,7 @@ def test_deployment_lock_rejects_concurrent_process(tmp_path: Path) -> None:
 def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
     backend_root = Path(__file__).resolve().parents[2]
     target, scripts = alembic_graph(backend_root)
-    assert target == "20261021_0059"
+    assert target == "20261022_0060"
     paths = migration_path(scripts, current_revision="20261004_0041", target_revision=target)
     assert [path.name for path in paths] == [
         "20261005_0042_direct_messaging_persistence.py",
@@ -169,6 +169,7 @@ def test_actual_previous_head_path_and_unknown_revision_fail_closed() -> None:
         "20261021_0057_catalogue_media_manufacturer_scope.py",
         "20261021_0058_catalogue_logos.py",
         "20261021_0059_catalogue_logo_own_artwork.py",
+        "20261022_0060_catalogue_placeholders.py",
     ]
     with pytest.raises(DeploySafetyError, match="unknown"):
         migration_path(scripts, current_revision="unknown_revision", target_revision=target)

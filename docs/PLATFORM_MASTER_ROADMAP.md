@@ -666,11 +666,14 @@ Selectel gate and exact-image security scan passed, production browser smoke
 confirmed DeAgostini totals of 310, 56, 39 and 80, and the schema and bounded
 preservation counts remained unchanged.
 
-The bounded Catalogue completion candidate on 2026-10-21 closes the remaining
+The bounded Catalogue completion release on 2026-10-22 closes the remaining
 navigation, owner-media, review-safety, Wishlist and logo-management tails. The
 public top level now contains the three populated catalogue sections rather
 than empty manufacturer cards; legacy Saratov links map to the persistent
-52-item group. Numeric issue ordering happens before 24-item pagination.
+52-item group, and detail breadcrumbs use that authoritative group without
+rewriting factual manufacturers. Numeric issue ordering happens before 24-item
+pagination. Owner authoring also uses server-side search/filtering and 24-item
+pagination rather than loading all 1,042 rows.
 Technical media approval, Owner selection, exact item suitability and cohort
 publication are separate append-only actions. Stale review cards bind to both
 selected bytes and image-significant item version; historical reconciliation
@@ -678,10 +681,14 @@ preserves later human decisions and never publishes. Manufacturer-scoped
 cohorts support the 505-record «Наш автопром» catalogue without a fake series,
 and its full material export is split into bounded manifest-backed parts.
 Owner-managed logos use isolated validated storage and per-file rights/source
-metadata; the 13 current external candidates remain individual text fallbacks
-until their documented conditions are met. Migrations `20261021_0057` and
-`20261021_0058` are additive and do not rewrite media, review or publication
-history. Deployment evidence is recorded only after the protected release.
+metadata; original OMA navigation artwork may record `own_work` or `generated`
+provenance without a fabricated external URL and is rendered through a separate
+3:2 contain pipeline. The 13 current external candidates remain individual text
+fallbacks until their documented conditions are met. Migrations
+`20261021_0057` through `20261021_0059` do not rewrite media, review or
+publication history. Release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`
+is deployed with the protected gate, backup and release record described in
+`CATALOGUE_COMPLETION_CHECKPOINT.md`.
 
 The **only next agreed Catalogue package** is real-owner XLSX/CSV import and
 subsequent analytics verification: test genuine Excel files and varied bounded
@@ -1867,25 +1874,27 @@ rehearsal is now retained as root-only evidence alongside the protected deployme
 
 ## P7.19 — Closed-alpha readiness review
 
-**2026-10-21 current production note — Catalogue completion:** application
-release `49a768351c862372c0e69c24b9ba96b135f207d6`, schema
-`20261021_0058`, backend digest
-`sha256:e37f30631c411d52c70302fd04d2f6afc153095c945aae960e4bae85f05d5afa`
+**2026-10-22 current production note — Catalogue completion:** application
+release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`, schema
+`20261021_0059`, backend digest
+`sha256:e0ae833cb47d2d0049bf4e10693a8a5b97622e877b605cb50a8d731852ff5760`
 and edge digest
-`sha256:9dc61169db417849f58b5f17e5210293cf23c0be82eb02ebc540a4d8ec45e74a`
+`sha256:5a492e5d2de17aab4c0ce5c2dbd0ee5c859dfaea18a8c9e1d069ad444effe34d`
 are live. The exact Selectel gate passed with zero Critical/High findings. The
-independent rollback point is backup `20261021T164355Z-ba5cafed` / restic
-snapshot `e5128ce05a801d9d3cca7f637f1777d4c9013fa6d6ed1fa3f76dd77313c6956f`;
+independent rollback point is backup `20261022T000135Z-ffeda8fe` / restic
+snapshot `53e075dfdefeb92b6e2eb862b31b03f718d2639b9fd2214f22cdc8e82dc51ce5`;
 the protected production record is under
-`/var/lib/omaverstas/deployments/release-49a768351c862372c0e69c24b9ba96b135f207d6/20261021T164235Z/`.
+`/var/lib/omaverstas/deployments/release-abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe/20261022T000133Z/`.
 The cutover preserved all 1,042 Catalogue identities, 1,304 media rows, 64
-review decisions and the active Saratov publication. Public navigation now
-exposes the three populated catalogue sections (485 DeAgostini, 505 NAP and 52
-Saratov); owner manual-media, bounded export and logo-management mechanisms are
-live. No external logo candidate was activated without file-specific rights
-evidence. Closed Alpha enforcement, Community and Messaging/Exchange retained
-their existing enabled state. See `CATALOGUE_COMPLETION_CHECKPOINT.md`; this
-package does not close the separate legal remainder.
+active review decisions, 1,042 active selections and the active Saratov
+publication by exact fingerprints. Public filters and breadcrumbs now use the
+three populated catalogue sections consistently; owner authoring is bounded,
+the logo form is responsive, Wishlist has one empty-state CTA and four bounded
+Russian display-title fixes are audited. No external logo candidate was
+activated without file-specific rights evidence. Closed Alpha enforcement,
+Community and Messaging/Exchange retained their existing enabled state. See
+`CATALOGUE_COMPLETION_CHECKPOINT.md`; this package does not close the separate
+legal remainder.
 
 **2026-10-20 UI-audit correction candidate:** the bounded OV-UI-01—09 package centralizes
 Catalogue search-only normalization, moves reviewer summary counts to the complete selected set,

@@ -279,6 +279,18 @@ app-transfers-page {
     gap: var(--ov-space-2);
   }
 
+  .catalogue-search {
+    align-items: end;
+    display: grid;
+    gap: var(--ov-space-2);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .catalogue-search .error-text {
+    grid-column: 1 / -1;
+    padding: var(--ov-space-2);
+  }
+
   .preview-row.blocked {
     border-color: var(--smc-danger-border);
   }

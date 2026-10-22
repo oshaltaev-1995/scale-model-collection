@@ -15,6 +15,7 @@ import {
 } from '../core/collection.service';
 import { AuthService } from '../core/auth.service';
 import { DisplayFormatService } from '../core/display-format.service';
+import { CatalogueItemReference, CatalogueService } from '../core/catalogue.service';
 import { OnboardingService } from '../core/onboarding.service';
 import {
   CsvDelimiterMode,
@@ -45,6 +46,7 @@ interface ColumnMapping {
 export class TransfersPage implements OnInit, OnDestroy {
   private readonly transfers = inject(TransferService);
   private readonly collectionsApi = inject(CollectionService);
+  private readonly catalogueApi = inject(CatalogueService);
   private readonly auth = inject(AuthService);
   private readonly onboarding = inject(OnboardingService);
   private readonly route = inject(ActivatedRoute);
@@ -82,12 +84,12 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly tab = signal<'import' | 'export'>('import');
   protected readonly currentSheet = computed<ImportSheet | null>(() => {
     const job = this.activeImport();
-    return job?.sheets.find((sheet) => sheet.name === this.sheetName) ?? null;
+    return job?.sheets.find((sheet) => sheet.name === this.sheetName()) ?? null;
   });
   protected targetCollectionId = '';
   protected readonly sourceFile = signal<File | null>(null);
   protected delimiterMode: CsvDelimiterMode = 'auto';
-  protected sheetName = '';
+  protected readonly sheetName = signal('');
   protected headerRow = 1;
   protected defaultCurrency = '';
   protected defaultAcquisitionType: ImportMappingRequest['default_acquisition_type'] = 'purchase';
@@ -100,6 +102,12 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly categoryChoices: Record<string, string> = {};
   protected readonly categoryNewNames: Record<string, string> = {};
   protected readonly catalogueChoices: Record<number, string> = {};
+  protected readonly catalogueSearchQueries: Record<number, string> = {};
+  protected readonly catalogueSearchResults = signal<Record<number, ImportCatalogueCandidate[]>>(
+    {},
+  );
+  protected readonly catalogueSearchBusy = signal(new Set<number>());
+  protected readonly catalogueSearchErrors = signal<Record<number, string>>({});
   protected exportScope: 'all' | 'collection' = 'all';
   protected exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data' = 'readable_xlsx';
   protected exportCollectionId = '';
@@ -307,7 +315,13 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected selectSheet(): void {
+    this.invalidatePreviewReview();
     this.headerRow = this.currentSheet()?.suggested_header_row ?? 1;
+    this.prepareColumns();
+  }
+
+  protected headerRowChanged(): void {
+    this.invalidatePreviewReview();
     this.prepareColumns();
   }
 
@@ -333,14 +347,14 @@ export class TransfersPage implements OnInit, OnDestroy {
       this.customNames[mapping.target] ||= mapping.header || $localize`:@@customField:Custom field`;
       this.customTypes[mapping.target] ||= 'text';
     }
-    this.reviewed = false;
+    this.invalidatePreviewReview();
   }
 
   protected submitMapping(): void {
     const job = this.activeImport();
     if (
       !job ||
-      !this.sheetName ||
+      !this.sheetName() ||
       !this.columnMappings().some((row) => row.target === 'item.name')
     ) {
       this.error.set($localize`:@@nameMappingRequired:Map one column to Item name.`);
@@ -398,7 +412,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.previewRows.set([]);
     this.reviewed = false;
     const request: ImportMappingRequest = {
-      sheet_name: this.sheetName,
+      sheet_name: this.sheetName(),
       header_row: this.headerRow,
       columns: this.columnMappings().map(({ column, target }) => ({ column, target })),
       category_values: categoryValues,
@@ -732,6 +746,9 @@ export class TransfersPage implements OnInit, OnDestroy {
     if (match?.selected && !candidates.some((row) => row.id === match.selected?.id)) {
       candidates.unshift(match.selected);
     }
+    for (const candidate of this.catalogueSearchResults()[row.source_row_number] ?? []) {
+      if (!candidates.some((row) => row.id === candidate.id)) candidates.push(candidate);
+    }
     return candidates;
   }
 
@@ -748,22 +765,138 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected catalogueChoiceChanged(): void {
-    this.reviewed = false;
+    this.invalidatePreviewReview();
+  }
+
+  protected searchCatalogue(row: ImportPreviewRow): void {
+    const sourceRow = row.source_row_number;
+    const query = (this.catalogueSearchQueries[sourceRow] ?? '').trim();
+    if (!query) return;
+    this.catalogueSearchBusy.update((value) => new Set(value).add(sourceRow));
+    this.catalogueSearchErrors.update((value) => ({ ...value, [sourceRow]: '' }));
+    this.catalogueApi
+      .listItems({ q: query, pageSize: 20 })
+      .pipe(
+        finalize(() => {
+          this.catalogueSearchBusy.update((value) => {
+            const next = new Set(value);
+            next.delete(sourceRow);
+            return next;
+          });
+        }),
+      )
+      .subscribe({
+        next: (page) => {
+          this.catalogueSearchResults.update((value) => ({
+            ...value,
+            [sourceRow]: page.items.map((item) => this.catalogueItemCandidate(item)),
+          }));
+        },
+        error: () => {
+          this.catalogueSearchErrors.update((value) => ({
+            ...value,
+            [sourceRow]: $localize`:@@importCatalogueSearchError:Catalogue search is unavailable. Try again.`,
+          }));
+        },
+      });
   }
 
   private clearCatalogueChoices(): void {
     for (const key of Object.keys(this.catalogueChoices)) {
       delete this.catalogueChoices[Number(key)];
     }
+    this.catalogueSearchResults.set({});
+    this.catalogueSearchErrors.set({});
   }
 
   private prepareMapping(job: ImportJob): void {
-    this.sheetName = job.selected_sheet ?? job.sheets[0]?.name ?? '';
-    const sheet = job.sheets.find((candidate) => candidate.name === this.sheetName);
+    this.sheetName.set(job.selected_sheet ?? job.sheets[0]?.name ?? '');
+    const sheet = job.sheets.find((candidate) => candidate.name === this.sheetName());
     this.headerRow = job.header_row ?? sheet?.suggested_header_row ?? 1;
-    this.prepareColumns();
+    if (job.mapping_revision > 0 && job.mapping) {
+      this.restorePersistedMapping(job, sheet);
+    } else {
+      this.prepareColumns();
+    }
     this.loadCollectionMetadata(job.target_collection_id);
     this.prepareDecisionSummary(job);
+  }
+
+  private restorePersistedMapping(job: ImportJob, sheet: ImportSheet | undefined): void {
+    const persisted = job.mapping;
+    if (!persisted || !sheet) {
+      this.prepareColumns();
+      return;
+    }
+    const row = sheet.context[this.headerRow - 1] ?? [];
+    const targets = new Map((persisted.columns ?? []).map((entry) => [entry.column, entry.target]));
+    this.columnMappings.set(
+      Array.from({ length: sheet.columns }, (_, index) => ({
+        column: index + 1,
+        header: String(row[index]?.value ?? '').trim(),
+        target: targets.get(index + 1) ?? 'unresolved',
+      })),
+    );
+    this.defaultCurrency = persisted.default_currency ?? '';
+    this.defaultAcquisitionType = persisted.default_acquisition_type ?? 'purchase';
+    this.defaultPackagingStatus = persisted.default_packaging_status ?? '';
+    this.skipInvalidRows = persisted.skip_invalid_rows ?? false;
+    for (const key of Object.keys(this.categoryChoices)) delete this.categoryChoices[key];
+    for (const key of Object.keys(this.categoryNewNames)) delete this.categoryNewNames[key];
+    for (const [source, choice] of Object.entries(persisted.category_values ?? {})) {
+      if (choice.category_id) this.categoryChoices[source] = `existing:${choice.category_id}`;
+      if (choice.new_name) {
+        this.categoryChoices[source] = 'new';
+        this.categoryNewNames[source] = choice.new_name;
+      }
+    }
+    for (const key of Object.keys(this.customNames)) delete this.customNames[key];
+    for (const key of Object.keys(this.customTypes)) delete this.customTypes[key];
+    for (const key of Object.keys(this.customOptions)) delete this.customOptions[key];
+    for (const definition of persisted.new_characteristics ?? []) {
+      const target = `custom-new:${definition.key}`;
+      this.customNames[target] = definition.name;
+      this.customTypes[target] = definition.value_type;
+      this.customOptions[target] = definition.options?.join('; ') ?? '';
+    }
+    this.clearCatalogueChoices();
+    for (const decision of persisted.catalogue_decisions ?? []) {
+      this.catalogueChoices[decision.source_row_number] =
+        decision.action === 'link' && decision.catalogue_item_id
+          ? `link:${decision.catalogue_item_id}`
+          : decision.action;
+    }
+  }
+
+  private invalidatePreviewReview(): void {
+    this.previewGeneration += 1;
+    this.previewLoad?.unsubscribe();
+    this.previewRows.set([]);
+    this.previewPage.set(1);
+    this.previewTotal.set(0);
+    this.reviewed = false;
+    this.activeImport.update((job) => {
+      if (!job || !job.summary['preview_hash']) return job;
+      const summary = { ...job.summary };
+      delete summary['preview_hash'];
+      return { ...job, summary };
+    });
+    this.notice.set(
+      $localize`:@@importPreviewStale:Settings changed. Save the mapping to build and review a new preview.`,
+    );
+  }
+
+  private catalogueItemCandidate(item: CatalogueItemReference): ImportCatalogueCandidate {
+    return {
+      id: item.id,
+      name: item.name,
+      manufacturer: item.manufacturer.display_name ?? item.manufacturer.name,
+      series: item.series?.display_name ?? item.series?.name ?? null,
+      article_number: item.article_number,
+      issue_number: item.issue_number,
+      score: 0,
+      reasons: ['manual_search'],
+    };
   }
 
   private prepareDecisionSummary(job: ImportJob): void {

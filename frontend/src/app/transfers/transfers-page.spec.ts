@@ -5,8 +5,9 @@ import { vi } from 'vitest';
 
 import { AuthService } from '../core/auth.service';
 import { CollectionService } from '../core/collection.service';
+import { CatalogueService } from '../core/catalogue.service';
 import { OnboardingService } from '../core/onboarding.service';
-import { ExportJob, ImportJob, TransferService } from '../core/transfer.service';
+import { ExportJob, ImportJob, ImportPreviewRow, TransferService } from '../core/transfer.service';
 import { TransfersPage } from './transfers-page';
 
 function importJob(id: string, status: string): ImportJob {
@@ -38,6 +39,7 @@ function importJob(id: string, status: string): ImportJob {
     ],
     selected_sheet: status === 'mapping_required' ? null : 'CSV',
     header_row: status === 'mapping_required' ? null : 1,
+    mapping: {},
     mapping_revision: 0,
     approved_at: null,
     applied_at: null,
@@ -81,6 +83,14 @@ interface TransfersHarness {
     set(value: { column: number; header: string; target: string }[]): void;
   };
   categoryValues: () => string[];
+  previewRows: { (): unknown[]; set(value: unknown[]): void };
+  currentSheet: () => { name: string } | null;
+  sheetName: { (): string; set(value: string): void };
+  headerRow: number;
+  reviewed: boolean;
+  catalogueChoices: Record<number, string>;
+  catalogueSearchQueries: Record<number, string>;
+  catalogueSearchResults: () => Record<number, { id: string }[]>;
   exports: () => ExportJob[];
   exportsLoading: () => boolean;
   exportsLoadError: () => boolean;
@@ -90,6 +100,12 @@ interface TransfersHarness {
   exportCollectionId: string;
   createExport(): void;
   openImport(job: ImportJob): void;
+  selectSheet(): void;
+  mappingChanged(mapping: { column: number; header: string; target: string }): void;
+  catalogueChoiceChanged(): void;
+  searchCatalogue(row: ImportPreviewRow): void;
+  catalogueCandidates(row: ImportPreviewRow): { id: string }[];
+  submitMapping(): void;
   closeImport(): void;
   reloadExports(): void;
   reloadImports(): void;
@@ -120,6 +136,7 @@ describe('TransfersPage import state', () => {
     previewImport: ReturnType<typeof vi.fn>;
     getExport: ReturnType<typeof vi.fn>;
     createExport: ReturnType<typeof vi.fn>;
+    mapImport: ReturnType<typeof vi.fn>;
   };
 
   beforeEach(async () => {
@@ -141,11 +158,34 @@ describe('TransfersPage import state', () => {
       previewImport: vi.fn(() => of({ rows: [], page: 1, page_size: 50, total: 0 })),
       getExport: vi.fn(() => of(exportJob('export-default', 'ready'))),
       createExport: vi.fn(() => of(exportJob('account-export', 'queued'))),
+      mapImport: vi.fn((id: string) => of(importJob(id, 'previewing'))),
     };
     await TestBed.configureTestingModule({
       imports: [TransfersPage],
       providers: [
         { provide: TransferService, useValue: transfers },
+        {
+          provide: CatalogueService,
+          useValue: {
+            listItems: vi.fn(() =>
+              of({
+                items: [
+                  {
+                    id: 'b5cab3c2-412e-460e-accf-e8378aa629f2',
+                    name: 'Москвич-408',
+                    manufacturer: { id: 'radon', name: 'Радон' },
+                    series: { id: 'saratov', manufacturer_id: 'radon', name: 'Саратов' },
+                    article_number: 'С-СО-51Д',
+                    issue_number: null,
+                  },
+                ],
+                page: 1,
+                page_size: 20,
+                total: 1,
+              }),
+            ),
+          },
+        },
         {
           provide: CollectionService,
           useValue: {
@@ -331,6 +371,119 @@ describe('TransfersPage import state', () => {
 
     expect(page.columnMappings()[1].target).toBe('category');
     expect(page.categoryValues()).toEqual(['Late category']);
+  });
+
+  it('switches workbook sheet context and mapping reactively in both directions', () => {
+    const job = importJob('workbook', 'mapping_required');
+    job.source_format = 'xlsx';
+    job.sheets = [
+      {
+        ...job.sheets[0],
+        source_format: 'xlsx',
+        name: 'Коллекция',
+        context: [[{ value: 'Модель', formula: false }]],
+      },
+      {
+        ...job.sheets[0],
+        source_format: 'xlsx',
+        name: 'Бывшие',
+        context: [[{ value: 'Бывшая модель', formula: false }]],
+      },
+    ];
+    page.openImport(job);
+
+    page.sheetName.set('Бывшие');
+    page.selectSheet();
+    expect(page.currentSheet()?.name).toBe('Бывшие');
+    expect(page.columnMappings()[0].header).toBe('Бывшая модель');
+
+    page.sheetName.set('Коллекция');
+    page.selectSheet();
+    expect(page.currentSheet()?.name).toBe('Коллекция');
+    expect(page.columnMappings()[0].header).toBe('Модель');
+  });
+
+  it('restores persisted mappings, explicit ignores, defaults and catalogue decisions exactly', () => {
+    const job = importJob('persisted', 'ready_to_apply');
+    job.mapping_revision = 3;
+    job.mapping = {
+      columns: [
+        { column: 1, target: 'item.name' },
+        { column: 2, target: 'ignore' },
+      ],
+      category_values: { Historic: { new_name: 'Historical' } },
+      new_characteristics: [],
+      default_currency: 'RUB',
+      default_acquisition_type: 'gift',
+      default_packaging_status: 'present',
+      skip_invalid_rows: true,
+      catalogue_decisions: [
+        {
+          source_row_number: 2,
+          action: 'link',
+          catalogue_item_id: 'b5cab3c2-412e-460e-accf-e8378aa629f2',
+        },
+      ],
+    };
+    job.sheets[0].columns = 2;
+    job.sheets[0].context[0].push({ value: 'Do not import', formula: false });
+
+    page.openImport(job);
+
+    expect(page.columnMappings().map((row) => row.target)).toEqual(['item.name', 'ignore']);
+    expect(page.catalogueChoices[2]).toBe('link:b5cab3c2-412e-460e-accf-e8378aa629f2');
+  });
+
+  it('invalidates the old preview when a mapping or catalogue decision changes', () => {
+    const job = importJob('stale', 'ready_to_apply');
+    job.summary = { preview_hash: 'ab'.repeat(32), source_rows: 1 };
+    page.openImport(job);
+    page.previewRows.set([{}]);
+    page.reviewed = true;
+
+    page.mappingChanged(page.columnMappings()[0]);
+
+    expect(page.previewRows()).toEqual([]);
+    expect(page.activeImport()?.summary['preview_hash']).toBeUndefined();
+    expect(page.reviewed).toBe(false);
+  });
+
+  it('finds and submits an exact manual Catalogue choice outside the shortlist', () => {
+    const job = importJob('manual-search', 'ready_to_apply');
+    job.summary = { preview_hash: 'ab'.repeat(32), source_rows: 1 };
+    page.openImport(job);
+    const row = {
+      source_row_number: 2,
+      status: 'warning' as const,
+      source: { cells: [] },
+      normalized: {
+        catalogue_match: { state: 'review_required', candidates: [], selection: 'automatic_none' },
+      },
+      issues: [],
+    };
+    page.catalogueSearchQueries[2] = 'Москвич-408 A1 С-СО-51Д';
+
+    page.searchCatalogue(row);
+    const result = page.catalogueSearchResults()[2][0];
+    expect(result.id).toBe('b5cab3c2-412e-460e-accf-e8378aa629f2');
+    expect(page.catalogueCandidates(row).map((candidate) => candidate.id)).toContain(result.id);
+
+    page.catalogueChoices[2] = `link:${result.id}`;
+    page.catalogueChoiceChanged();
+    page.submitMapping();
+
+    expect(transfers.mapImport).toHaveBeenCalledWith(
+      'manual-search',
+      expect.objectContaining({
+        catalogue_decisions: [
+          {
+            source_row_number: 2,
+            action: 'link',
+            catalogue_item_id: result.id,
+          },
+        ],
+      }),
+    );
   });
 
   it('distinguishes an export-list failure from an empty history and supports retry', () => {

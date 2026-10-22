@@ -181,6 +181,7 @@ class ImportResponse(BaseModel):
     sheets: list[dict[str, object]]
     selected_sheet: str | None
     header_row: int | None
+    mapping: dict[str, object]
     mapping_revision: int
     approved_at: datetime | None
     applied_at: datetime | None
@@ -304,6 +305,7 @@ def _import_response(row: ImportJob) -> ImportResponse:
         sheets=row.sheet_metadata_json,
         selected_sheet=row.selected_sheet,
         header_row=row.header_row,
+        mapping=row.mapping_json,
         mapping_revision=row.mapping_revision,
         approved_at=row.approved_at,
         applied_at=row.applied_at,

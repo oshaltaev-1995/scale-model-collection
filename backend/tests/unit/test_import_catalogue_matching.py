@@ -1,7 +1,10 @@
 from types import SimpleNamespace
 from uuid import UUID
 
-from scale_model_collection.import_catalogue_matching import ImportCatalogueIndex
+from scale_model_collection.import_catalogue_matching import (
+    ImportCatalogueIndex,
+    _historical_code_keys,
+)
 
 
 def _row(
@@ -83,4 +86,26 @@ def test_name_only_match_is_visible_but_not_auto_selected() -> None:
     candidates = index.matches({"item": {"name": "Moskvich-412"}})
     assert len(candidates) == 1
     assert candidates[0].score == 45
+    assert index.auto_select(candidates) is None
+
+
+def test_historical_number_alias_and_production_maker_are_discoverable_but_not_strong() -> None:
+    index = ImportCatalogueIndex()
+    item_id = UUID("b5cab3c2-412e-460e-accf-e8378aa629f2")
+    index.rows[item_id] = _row(
+        str(item_id), name="Moskvich-408", maker="Radon", series="Saratov", article="С-СО-51Д"
+    )
+    index.aliases[item_id].add("a1")
+    index.alias_codes[item_id].update(_historical_code_keys("A1"))
+    for code in _historical_code_keys("A1"):
+        index.by_alias[code].add(item_id)
+    index.production_manufacturers[item_id].add("по «тантал»")
+
+    candidates = index.matches(
+        {"item": {"model_number": "А1", "model_manufacturer": "ПО «Тантал»"}}
+    )
+
+    assert [row.id for row in candidates] == [item_id]
+    assert candidates[0].score == 20
+    assert candidates[0].reasons == ("historical_manufacturer", "issue_alias")
     assert index.auto_select(candidates) is None

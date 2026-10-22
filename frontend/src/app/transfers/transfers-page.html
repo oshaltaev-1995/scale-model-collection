@@ -30,7 +30,7 @@
       (click)="tab.set('import')"
       i18n="@@importTab"
     >
-      Import XLSX / CSV
+      Import XLSX / CSV / DOCX
     </button>
     <button
       type="button"
@@ -64,7 +64,7 @@
           </select>
         </label>
         <label>
-          <span i18n="@@tabularSourceFile">XLSX or CSV source</span>
+          <span i18n="@@tabularSourceFile">XLSX, CSV, or DOCX source</span>
           <input
             name="sourceFile"
             type="file"
@@ -123,7 +123,7 @@
                   <strong>{{ job.filename }}</strong>
                   <small>{{ formatLabel(job) }}</small>
                   <small>{{ collectionName(job.target_collection_id) }}</small>
-                  <time [attr.datetime]="job.created_at">{{ job.created_at }}</time>
+                  <time [attr.datetime]="job.created_at">{{ formatDateTime(job.created_at) }}</time>
                 </span>
                 <span class="status" [class.failed]="job.status === 'failed'">{{
                   statusLabel(job.status)
@@ -226,7 +226,11 @@
               <div class="form-grid">
                 <label>
                   <span i18n="@@worksheet">Worksheet</span>
-                  <select name="sheetName" [(ngModel)]="sheetName" (change)="selectSheet()">
+                  <select
+                    name="sheetName"
+                    [ngModel]="sheetName()"
+                    (ngModelChange)="sheetName.set($event); selectSheet()"
+                  >
                     @for (sheet of job.sheets; track sheet.name) {
                       <option [value]="sheet.name">
                         {{ sheet.name }} · {{ sheet.rows }} × {{ sheet.columns }}
@@ -242,7 +246,7 @@
                     min="1"
                     [max]="currentSheet()?.context?.length || 1"
                     [(ngModel)]="headerRow"
-                    (change)="prepareColumns()"
+                    (change)="headerRowChanged()"
                   />
                 </label>
               </div>
@@ -763,6 +767,32 @@
                             Strong unambiguous match: {{ catalogueCandidateLabel(match.selected) }}
                           </small>
                         }
+                        <div class="catalogue-search">
+                          <label>
+                            <span i18n="@@importCatalogueSearchLabel"
+                              >Search the complete Catalogue</span
+                            >
+                            <input
+                              type="search"
+                              [name]="'catalogue-search-' + row.source_row_number"
+                              [(ngModel)]="catalogueSearchQueries[row.source_row_number]"
+                              placeholder="Name, alias, article, or issue number"
+                              i18n-placeholder="@@importCatalogueSearchPlaceholder"
+                              (keydown.enter)="$event.preventDefault(); searchCatalogue(row)"
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            (click)="searchCatalogue(row)"
+                            [disabled]="catalogueSearchBusy().has(row.source_row_number)"
+                            i18n="@@searchAction"
+                          >
+                            Search
+                          </button>
+                          @if (catalogueSearchErrors()[row.source_row_number]; as searchError) {
+                            <small class="error-text" role="alert">{{ searchError }}</small>
+                          }
+                        </div>
                       </div>
                     }
                     @if (row.issues.length) {

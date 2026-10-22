@@ -36,17 +36,14 @@
               [routerLink]="catalogueSectionLink(catalogue)"
               [queryParams]="catalogueSectionQuery(catalogue)"
             >
-              @if (catalogue.logo_url) {
-                <img
-                  [src]="catalogue.logo_url"
-                  [alt]="groupLabel(catalogue)"
-                  loading="lazy"
-                  decoding="async"
-                />
-              }
-              <span>
+              <span class="catalogue-logo" aria-hidden="true">
+                @if (catalogue.logo_url) {
+                  <img [src]="catalogue.logo_url" alt="" loading="lazy" decoding="async" />
+                }
+              </span>
+              <span class="catalogue-overview-copy">
                 <strong>{{ groupLabel(catalogue) }}</strong>
-                @if (catalogue.description) {
+                @if (catalogue.description && !catalogue.is_catalogue_placeholder) {
                   <small>{{ catalogue.description }}</small>
                 }
                 @if (catalogue.logo_attribution) {

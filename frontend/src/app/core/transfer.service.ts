@@ -42,6 +42,16 @@ export interface ImportMappingRequest {
   }[];
 }
 
+export type ImportPersistedMapping = Partial<
+  Omit<ImportMappingRequest, 'sheet_name' | 'header_row'>
+> & {
+  source_format?: ImportSourceFormat;
+  csv_encoding?: string | null;
+  csv_delimiter_mode?: CsvDelimiterMode | null;
+  csv_delimiter?: CsvDelimiter | null;
+  custom_types?: Record<string, { value_type: string; options: string[] | null }>;
+};
+
 export interface ImportSheet {
   source_format: ImportSourceFormat;
   encoding?: string;
@@ -95,6 +105,7 @@ export interface ImportJob {
   sheets: ImportSheet[];
   selected_sheet: string | null;
   header_row: number | null;
+  mapping?: ImportPersistedMapping;
   mapping_revision: number;
   approved_at: string | null;
   applied_at: string | null;

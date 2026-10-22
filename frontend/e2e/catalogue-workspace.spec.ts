@@ -489,6 +489,7 @@ test('Catalogue overview opens DeAgostini series and keeps empty placeholders ou
   const istCard = page.getByRole('link', { name: /IST Models/ });
   await expect(istCard).toContainText('Coming soon');
   await expect(istCard).toContainText('0 records');
+  await expect(istCard).not.toContainText('prepared for future verified records');
 
   const makerPicker = page.getByLabel('Scale-model maker / publisher');
   await makerPicker.click();

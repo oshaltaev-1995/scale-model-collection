@@ -48,6 +48,7 @@ function importJob(status: string, summary: Record<string, unknown> = {}) {
     ],
     selected_sheet: status === 'mapping_required' ? null : 'Models',
     header_row: status === 'mapping_required' ? null : 2,
+    mapping: {},
     mapping_revision: status === 'mapping_required' ? 0 : 1,
     approved_at: null,
     applied_at: status === 'completed' ? '2026-08-23T12:05:00Z' : null,
@@ -384,7 +385,7 @@ test('phone import maps a non-first header, previews normalized rows, and applie
   );
 
   await page.goto(`${origin}/transfers`);
-  await page.getByLabel('XLSX or CSV source').setInputFiles({
+  await page.getByLabel('XLSX, CSV, or DOCX source').setInputFiles({
     name: 'collection.xlsx',
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     buffer: Buffer.from('mocked xlsx upload'),
@@ -983,7 +984,7 @@ test('Russian phone transfer workspace localizes import and export states', asyn
 
   await page.goto(`${ruOrigin}/transfers`);
   await expect(page.getByRole('heading', { name: 'Импорт и экспорт' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Импорт XLSX / CSV / DOCX' })).toBeVisible();
   await expect(page.getByText('Нужно сопоставление')).toBeVisible();
   await page.getByRole('button', { name: /collection\.xlsx/ }).click();
   await expect(page.locator('option[value="tags"]').first()).toHaveText('Теги');
@@ -994,4 +995,91 @@ test('Russian phone transfer workspace localizes import and export states', asyn
     page.getByText('Полная / переносимая резервная копия ZIP', { exact: true }),
   ).toBeVisible();
   await expect(page.getByText('ZIP-архив данных аккаунта', { exact: true })).toBeVisible();
+});
+
+test('reopened workbook restores exact mapping and switches source sheets reactively', async ({
+  page,
+}) => {
+  await mockSession(page);
+  const consoleErrors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+  const reopened = {
+    ...importJob('ready_to_apply'),
+    filename: '143.xlsx',
+    selected_sheet: 'Коллекция',
+    header_row: 1,
+    mapping_revision: 4,
+    mapping: {
+      columns: [
+        { column: 1, target: 'item.name' },
+        { column: 2, target: 'ignore' },
+      ],
+      category_values: {},
+      new_characteristics: [],
+      default_currency: 'RUB',
+      default_acquisition_type: 'purchase',
+      default_packaging_status: null,
+      skip_invalid_rows: false,
+      catalogue_decisions: [],
+    },
+    sheets: [
+      {
+        ...importJob('ready_to_apply').sheets[0],
+        name: 'Коллекция',
+        rows: 171,
+        columns: 2,
+        suggested_header_row: 1,
+        context: [
+          [
+            { value: 'Модель', formula: false },
+            { value: 'Не импортировать', formula: false },
+          ],
+        ],
+      },
+      {
+        ...importJob('ready_to_apply').sheets[0],
+        name: 'Бывшие',
+        rows: 7,
+        columns: 2,
+        suggested_header_row: 1,
+        context: [
+          [
+            { value: 'Бывшая модель', formula: false },
+            { value: 'Архивная заметка', formula: false },
+          ],
+        ],
+      },
+    ],
+    summary: {},
+  };
+  await page.route('**/api/v1/imports', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([reopened]),
+    }),
+  );
+  await page.route('**/api/v1/exports**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+
+  await page.goto(`${origin}/transfers`);
+  const jobCard = page.getByRole('button', { name: /143\.xlsx/ });
+  await expect(jobCard).not.toContainText('2026-08-23T12:00:00Z');
+  await jobCard.click();
+  await expect(page.getByLabel('Target field').nth(0)).toHaveValue('item.name');
+  await expect(page.getByLabel('Target field').nth(1)).toHaveValue('ignore');
+
+  await page.getByLabel('Worksheet').selectOption('Бывшие');
+  await expect(page.getByText('Бывшая модель', { exact: true }).first()).toBeVisible();
+  await page.getByLabel('Worksheet').selectOption('Коллекция');
+  await expect(page.getByText('Модель', { exact: true }).first()).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true);
+  expect(consoleErrors).toEqual([]);
 });

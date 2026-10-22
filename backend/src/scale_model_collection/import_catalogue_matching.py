@@ -18,6 +18,7 @@ from scale_model_collection.models import (
     CatalogueBrand,
     CatalogueItem,
     CatalogueManufacturer,
+    CatalogueProductionAssignment,
     CatalogueScale,
     CatalogueSeries,
 )
@@ -30,6 +31,20 @@ def _normal(value: object | None, maximum_length: int = 500) -> str | None:
         return normalize_catalogue_name(str(value), maximum_length=maximum_length)[1]
     except ValueError:
         return None
+
+
+_CODE_HOMOGLYPHS = str.maketrans({"а": "a", "в": "b", "е": "e", "к": "k", "м": "m"})
+
+
+def _historical_code_keys(value: object | None) -> set[str]:
+    """Normalize short letter-number catalogue codes without changing names."""
+    normalized = _normal(value, 64)
+    if normalized is None:
+        return set()
+    keys = {normalized}
+    if len(normalized) <= 12 and any(character.isdigit() for character in normalized):
+        keys.add(normalized.translate(_CODE_HOMOGLYPHS))
+    return keys
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,10 +84,13 @@ class ImportCatalogueIndex:
             ],
         ] = {}
         self.aliases: dict[UUID, set[str]] = defaultdict(set)
+        self.alias_codes: dict[UUID, set[str]] = defaultdict(set)
         self.articles: dict[UUID, set[str]] = defaultdict(set)
         self.by_name: dict[str, set[UUID]] = defaultdict(set)
+        self.by_alias: dict[str, set[UUID]] = defaultdict(set)
         self.by_article: dict[str, set[UUID]] = defaultdict(set)
         self.by_issue: dict[str, set[UUID]] = defaultdict(set)
+        self.production_manufacturers: dict[UUID, set[str]] = defaultdict(set)
 
     @classmethod
     async def load(cls, session: AsyncSession) -> ImportCatalogueIndex:
@@ -122,6 +140,9 @@ class ImportCatalogueIndex:
             ).all():
                 value.aliases[item_id].add(normalized)
                 value.by_name[normalized].add(item_id)
+                for code in _historical_code_keys(normalized):
+                    value.alias_codes[item_id].add(code)
+                    value.by_alias[code].add(item_id)
             for item_id, normalized in (
                 await session.execute(
                     select(
@@ -137,6 +158,21 @@ class ImportCatalogueIndex:
             ).all():
                 value.articles[item_id].add(normalized)
                 value.by_article[normalized].add(item_id)
+            for item_id, normalized_name in (
+                await session.execute(
+                    select(
+                        CatalogueProductionAssignment.catalogue_item_id,
+                        CatalogueManufacturer.normalized_name,
+                    )
+                    .join(
+                        CatalogueManufacturer,
+                        CatalogueManufacturer.id
+                        == CatalogueProductionAssignment.manufacturer_id,
+                    )
+                    .where(CatalogueProductionAssignment.catalogue_item_id.in_(ids))
+                )
+            ).all():
+                value.production_manufacturers[item_id].add(normalized_name)
         return value
 
     def candidate(
@@ -173,6 +209,7 @@ class ImportCatalogueIndex:
         series_name = _normal(item_data.get("series"), 160)
         article = _normal(item_data.get("article_number"), 100)
         issue = _normal(item_data.get("model_number"), 100)
+        issue_keys = _historical_code_keys(item_data.get("model_number"))
         scale = str(item_data.get("scale") or "").replace(" ", "") or None
         candidate_ids: set[UUID] = set()
         for identity in (name, prototype):
@@ -182,6 +219,11 @@ class ImportCatalogueIndex:
             candidate_ids.update(self.by_article.get(article, set()))
         if issue:
             candidate_ids.update(self.by_issue.get(issue, set()))
+            # Historical catalogue numbers such as Saratov A1 are aliases, not
+            # globally unique issue numbers. They make a record discoverable but
+            # deliberately carry too little weight for automatic linking alone.
+            for issue_key in issue_keys:
+                candidate_ids.update(self.by_alias.get(issue_key, set()))
         candidates: list[ImportCatalogueCandidate] = []
         for item_id in candidate_ids:
             item, maker, series, _brand, catalogue_scale = self.rows[item_id]
@@ -201,6 +243,9 @@ class ImportCatalogueIndex:
             if maker_match:
                 reasons.append("manufacturer")
                 score += 30
+            elif manufacturer and manufacturer in self.production_manufacturers[item_id]:
+                reasons.append("historical_manufacturer")
+                score += 10
             series_match = (
                 series_name == series.normalized_name if series and series_name else False
             )
@@ -215,6 +260,9 @@ class ImportCatalogueIndex:
             if issue_match:
                 reasons.append("issue")
                 score += 30
+            elif issue_keys & self.alias_codes[item_id]:
+                reasons.append("issue_alias")
+                score += 10
             if scale and catalogue_scale and scale == catalogue_scale.display_name.replace(" ", ""):
                 reasons.append("scale")
                 score += 10

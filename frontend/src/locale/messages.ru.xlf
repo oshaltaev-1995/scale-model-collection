@@ -412,11 +412,11 @@
       <trans-unit id="transferTitle" datatype="html"><source>Import &amp; export</source><target state="final">Импорт и экспорт</target></trans-unit>
       <trans-unit id="transferPrivacy" datatype="html"><source> Import sources and generated archives stay private. Similar rows are never deduplicated. </source><target state="final"> Источники импорта и созданные архивы остаются приватными. Похожие строки никогда не объединяются автоматически. </target></trans-unit>
       <trans-unit id="transferTabs" datatype="html"><source>Import and export</source><target state="final">Импорт и экспорт</target></trans-unit>
-      <trans-unit id="importTab" datatype="html"><source> Import XLSX / CSV </source><target state="final"> Импорт XLSX / CSV </target></trans-unit>
+      <trans-unit id="importTab" datatype="html"><source> Import XLSX / CSV / DOCX </source><target state="final"> Импорт XLSX / CSV / DOCX </target></trans-unit>
       <trans-unit id="exportTab" datatype="html"><source> Export data </source><target state="final"> Экспорт данных </target></trans-unit>
       <trans-unit id="uploadTabularSource" datatype="html"><source>Upload tabular source</source><target state="final">Загрузить табличный источник</target></trans-unit>
       <trans-unit id="uploadTabularSourceHelp" datatype="html"><source> Excel .xlsx, UTF-8 .csv, or a simple table in .docx, up to 20 MiB. The private source is inspected by a background worker. </source><target state="final"> Excel .xlsx, CSV в UTF-8 или простая таблица в .docx размером до 20 МиБ. Приватный источник проверяется фоновым обработчиком. </target></trans-unit>
-      <trans-unit id="tabularSourceFile" datatype="html"><source>XLSX or CSV source</source><target state="final">Источник XLSX или CSV</target></trans-unit>
+      <trans-unit id="tabularSourceFile" datatype="html"><source>XLSX, CSV, or DOCX source</source><target state="final">Источник XLSX, CSV или DOCX</target></trans-unit>
       <trans-unit id="uploadParse" datatype="html"><source> Upload and parse safely </source><target state="final"> Загрузить и безопасно разобрать </target></trans-unit>
       <trans-unit id="importJobsEyebrow" datatype="html"><source>Background jobs</source><target state="final">Фоновые задания</target></trans-unit>
       <trans-unit id="recentImports" datatype="html"><source>Recent imports</source><target state="final">Недавние импорты</target></trans-unit>
@@ -536,6 +536,7 @@
       <trans-unit id="customDefinitionRequired" datatype="html"><source>Name and configure every new custom characteristic.</source><target state="final">Укажите название и настройте каждую новую пользовательскую характеристику.</target></trans-unit>
       <trans-unit id="nameMappingRequired" datatype="html"><source>Map one column to Item name.</source><target state="final">Сопоставьте один столбец с названием предмета.</target></trans-unit>
       <trans-unit id="previewQueued" datatype="html"><source>Preview queued. No items have been created yet.</source><target state="final">Предпросмотр поставлен в очередь. Предметы ещё не созданы.</target></trans-unit>
+      <trans-unit id="importPreviewStale" datatype="html"><source>Settings changed. Save the mapping to build and review a new preview.</source><target state="final">Настройки изменены. Сохраните сопоставление, чтобы построить и проверить новый предпросмотр.</target></trans-unit>
       <trans-unit id="mappingSaveError" datatype="html"><source>Could not save this mapping.</source><target state="final">Не удалось сохранить сопоставление.</target></trans-unit>
       <trans-unit id="importApplying" datatype="html"><source>Approved snapshot is applying atomically.</source><target state="final">Подтверждённый снимок применяется атомарно.</target></trans-unit>
       <trans-unit id="applyImportError" datatype="html"><source>This preview could not be approved or applied.</source><target state="final">Не удалось подтвердить или применить этот предпросмотр.</target></trans-unit>
@@ -2612,6 +2613,9 @@
       <trans-unit id="importCatalogueUnlinked" datatype="html"><source> Import without a Catalogue link </source><target state="final"> Импортировать без связи с Catalogue </target></trans-unit>
       <trans-unit id="importExcludeRow" datatype="html"><source> Exclude this source row </source><target state="final"> Исключить эту строку источника </target></trans-unit>
       <trans-unit id="importCatalogueAutoSelected" datatype="html"><source> Strong unambiguous match: <x id="INTERPOLATION" equiv-text="{{ catalogueCandidateLabel(match.selected) }}"/> </source><target state="final"> Однозначное точное совпадение: <x id="INTERPOLATION" equiv-text="{{ catalogueCandidateLabel(match.selected) }}"/> </target></trans-unit>
+      <trans-unit id="importCatalogueSearchLabel" datatype="html"><source>Search the complete Catalogue</source><target state="final">Поиск по всему Catalogue</target></trans-unit>
+      <trans-unit id="importCatalogueSearchPlaceholder" datatype="html"><source>Name, alias, article, or issue number</source><target state="final">Название, псевдоним, артикул или номер выпуска</target></trans-unit>
+      <trans-unit id="importCatalogueSearchError" datatype="html"><source>Catalogue search is unavailable. Try again.</source><target state="final">Поиск по Catalogue недоступен. Повторите попытку.</target></trans-unit>
       <trans-unit id="issueCatalogueIdInvalid" datatype="html"><source>The Catalogue ID is not a valid UUID.</source><target state="final">ID Catalogue не является корректным UUID.</target></trans-unit>
       <trans-unit id="issueCatalogueIdUnavailable" datatype="html"><source>The selected Catalogue record is unavailable or unpublished.</source><target state="final">Выбранная запись Catalogue недоступна или не опубликована.</target></trans-unit>
       <trans-unit id="issueCatalogueReviewRequired" datatype="html"><source>Choose an unambiguous Catalogue record, explicitly leave this item unlinked, or exclude the row.</source><target state="final">Выберите однозначную запись Catalogue, явно оставьте предмет без связи или исключите строку.</target></trans-unit>

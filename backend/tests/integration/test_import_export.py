@@ -364,6 +364,10 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     }
     mapped = await client.put(f"/api/v1/imports/{import_id}/mapping", headers=headers, json=mapping)
     assert mapped.status_code == 200, mapped.text
+    assert mapped.json()["selected_sheet"] == "CSV"
+    assert mapped.json()["header_row"] == 1
+    assert mapped.json()["mapping"]["columns"] == mapping["columns"]
+    assert mapped.json()["mapping"]["category_values"] == mapping["category_values"]
     assert (
         await _run_until(
             database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
@@ -371,6 +375,7 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
         == "ready_to_apply"
     )
     ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert ready["mapping"]["columns"] == mapping["columns"]
     assert ready["summary"]["category_values"] == ["Common", "Late category"]
     assert ready["summary"]["duplicate_groups"] == 1
     assert ready["summary"]["duplicate_rows"] == 2

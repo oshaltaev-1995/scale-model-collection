@@ -137,7 +137,9 @@ test.describe('first-run experience', () => {
     await page.getByRole('link', { name: /Upload an existing collection/u }).click();
     await expect(page).toHaveURL(/\/transfers\?gettingStarted=1$/u);
     await expect(page.getByRole('heading', { name: 'Upload tabular source' })).toBeVisible();
-    await expect(page.getByText(/Excel \.xlsx or UTF-8 \.csv, up to 20 MiB/u)).toBeVisible();
+    await expect(
+      page.getByText(/Excel \.xlsx, UTF-8 \.csv, or a simple table in \.docx, up to 20 MiB/u),
+    ).toBeVisible();
 
     await page.goto(`${origin}/getting-started`);
     await advanceToStart(page);

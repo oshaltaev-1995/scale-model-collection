@@ -65,6 +65,7 @@ describe('TransferService', () => {
       default_currency: 'EUR',
       default_acquisition_type: 'purchase',
       default_packaging_status: null,
+      catalogue_decisions: [],
       skip_invalid_rows: false,
     };
     service.mapImport('import-a', mapping).subscribe();

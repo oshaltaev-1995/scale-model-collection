@@ -897,6 +897,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
                 "logo_url": None,
                 "logo_source_url": None,
                 "logo_attribution": None,
+                "landing_manufacturer_id": str(deagostini.id),
             },
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_NASH_AVTOPROM,
@@ -904,6 +905,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
                 "logo_url": None,
                 "logo_source_url": None,
                 "logo_attribution": None,
+                "landing_manufacturer_id": None,
             },
             {
                 "key": PUBLIC_MANUFACTURER_GROUP_SARATOV,
@@ -911,6 +913,7 @@ async def test_public_manufacturer_groups_are_exact_complete_and_saratov_is_52_i
                 "logo_url": None,
                 "logo_source_url": None,
                 "logo_attribution": None,
+                "landing_manufacturer_id": None,
             },
         ],
         "total": 3,

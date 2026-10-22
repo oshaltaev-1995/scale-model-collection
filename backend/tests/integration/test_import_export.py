@@ -18,6 +18,7 @@ from pydantic import AnyHttpUrl, SecretStr
 from sqlalchemy import func, select, text, update
 from tests.destructive_safety import isolated_database_url
 
+from scale_model_collection.catalogue_domain import CatalogueMutationService
 from scale_model_collection.config import RuntimeEnvironment, Settings
 from scale_model_collection.database import Database
 from scale_model_collection.email import EmailCommand
@@ -239,6 +240,30 @@ def _csv(rows: int = 2) -> bytes:
     return ("\ufeff" + "\n".join(body) + "\n").encode()
 
 
+def _simple_docx(rows: list[list[str]]) -> bytes:
+    def cell(value: str) -> str:
+        return f"<w:tc><w:p><w:r><w:t>{value}</w:t></w:r></w:p></w:tc>"
+
+    table = "".join(f"<w:tr>{''.join(cell(value) for value in row)}</w:tr>" for row in rows)
+    body = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        "<w:body><w:p><w:r><w:t>Ignored narrative</w:t></w:r></w:p>"
+        f"<w:tbl>{table}</w:tbl></w:body></w:document>"
+    )
+    output = BytesIO()
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(
+            "[Content_Types].xml",
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Override PartName="/word/document.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+            "</Types>",
+        )
+        archive.writestr("word/document.xml", body)
+    return output.getvalue()
+
+
 def _tag_source(source_format: str) -> bytes:
     if source_format == "csv":
         return b'Name,Tags\nTagged one,"Existing\nNew Tag\nnew tag"\nTagged two,"New Tag\nSecond"\n'
@@ -409,6 +434,123 @@ async def test_csv_uses_frozen_preview_paging_decisions_duplicates_and_atomic_ap
     assert (await client.get(f"/api/v1/imports/{duplicate_id}")).json()["summary"][
         "same_source_duplicate"
     ] is True
+
+
+@pytest.mark.integration
+async def test_docx_simple_table_links_only_strong_catalogue_matches_atomically(
+    phase6_context: tuple[AsyncClient, Database, Settings, MemoryStorage],
+) -> None:
+    client, database, settings, storage = phase6_context
+    headers = await _register_login(client, database, settings, "docx-owner@example.com")
+    collection_id = (await client.get("/api/v1/collections")).json()[0]["id"]
+    suffix = uuid4().hex[:8]
+    maker_name = f"DOCX Maker {suffix}"
+    series_name = f"DOCX Series {suffix}"
+    async with database.sessions() as session, session.begin():
+        service = CatalogueMutationService(session)
+        maker = await service.create_manufacturer(maker_name)
+        series = await service.create_series(maker.id, series_name)
+        first = await service.create_item(
+            manufacturer_id=maker.id,
+            series_id=series.id,
+            name=f"DOCX First {suffix}",
+            article_number=f"{suffix}-001",
+        )
+        second = await service.create_item(
+            manufacturer_id=maker.id,
+            series_id=series.id,
+            name=f"DOCX Second {suffix}",
+            article_number=f"{suffix}-002",
+        )
+        first_id, second_id = first.id, second.id
+    source = _simple_docx(
+        [
+            ["Name", "Maker", "Series", "Article"],
+            [f"DOCX First {suffix}", maker_name, series_name, f"{suffix}-001"],
+            [f"DOCX Second {suffix}", maker_name, series_name, f"{suffix}-002"],
+        ]
+    )
+    intent = await client.post(
+        "/api/v1/imports",
+        headers=headers,
+        json={"target_collection_id": collection_id, "filename": "inventory.docx"},
+    )
+    assert intent.status_code == 201, intent.text
+    import_id = intent.json()["job"]["id"]
+    storage.objects[intent.json()["upload"]["fields"]["key"]] = source
+    assert (
+        await client.post(f"/api/v1/imports/{import_id}/finalize", headers=headers)
+    ).status_code == 200
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"mapping_required", "failed"}
+        )
+        == "mapping_required"
+    )
+    parsed = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert parsed["source_format"] == "docx"
+    assert parsed["sheets"][0]["name"] == "Table 1"
+
+    mapped = await client.put(
+        f"/api/v1/imports/{import_id}/mapping",
+        headers=headers,
+        json={
+            "sheet_name": "Table 1",
+            "header_row": 1,
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "item.model_manufacturer"},
+                {"column": 3, "target": "item.series"},
+                {"column": 4, "target": "item.article_number"},
+            ],
+        },
+    )
+    assert mapped.status_code == 200, mapped.text
+    assert (
+        await _run_until(
+            database, settings, storage, ImportJob, import_id, {"ready_to_apply", "failed"}
+        )
+        == "ready_to_apply"
+    )
+    ready = (await client.get(f"/api/v1/imports/{import_id}")).json()
+    assert ready["summary"]["catalogue_linked"] == 2
+    assert ready["summary"]["catalogue_review_required"] == 0
+    preview = (await client.get(f"/api/v1/imports/{import_id}/preview")).json()
+    assert {row["normalized"]["catalogue_match"]["selected"]["id"] for row in preview["rows"]} == {
+        str(first_id),
+        str(second_id),
+    }
+    preview_hash = ready["summary"]["preview_hash"]
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/approve",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await client.post(
+            f"/api/v1/imports/{import_id}/apply",
+            headers=headers,
+            json={"preview_hash": preview_hash},
+        )
+    ).status_code == 200
+    assert (
+        await _run_until(database, settings, storage, ImportJob, import_id, {"completed", "failed"})
+        == "completed"
+    )
+    async with database.sessions() as session:
+        imported = list(
+            await session.scalars(
+                select(CollectionItem)
+                .where(CollectionItem.collection_id == UUID(collection_id))
+                .order_by(CollectionItem.name)
+            )
+        )
+    assert [(row.name, row.catalogue_item_id) for row in imported] == [
+        (f"DOCX First {suffix}", first_id),
+        (f"DOCX Second {suffix}", second_id),
+    ]
 
 
 @pytest.mark.integration

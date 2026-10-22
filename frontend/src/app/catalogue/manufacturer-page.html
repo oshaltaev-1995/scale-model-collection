@@ -21,6 +21,9 @@
         @if (detail.manufacturer.description) {
           <p>{{ detail.manufacturer.description }}</p>
         }
+        @if (detail.manufacturer.is_catalogue_placeholder) {
+          <p class="coming-soon" i18n="@@catalogueComingSoon">Coming soon</p>
+        }
         @if (detail.manufacturer.logo_source_url) {
           <p class="logo-credit">
             <a
@@ -47,8 +50,9 @@
                   /></span>
                 }
                 <strong>{{ series.display_name || series.name }}</strong
-                ><small i18n="@@catalogueSeriesRecordCount"
-                  >{{ series.item_count || 0 }} records</small
+                ><small
+                  >{{ series.item_count || 0 }}
+                  {{ recordCountLabel(series.item_count || 0) }}</small
                 ></a
               >
             </li>

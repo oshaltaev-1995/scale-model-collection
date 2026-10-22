@@ -35,9 +35,9 @@
   box-shadow: var(--ov-shadow-subtle);
 }
 .catalogue-overview-grid img {
-  height: 3rem;
+  height: 3.5rem;
   object-fit: contain;
-  width: 4.5rem;
+  width: 5.5rem;
 }
 .catalogue-overview-grid span {
   display: grid;
@@ -46,6 +46,11 @@
 }
 .catalogue-overview-grid small {
   color: var(--smc-muted);
+}
+.catalogue-overview-grid .coming-soon,
+.coming-soon {
+  color: var(--smc-terracotta);
+  font-weight: 750;
 }
 
 .catalogue-all-link {
@@ -148,9 +153,14 @@ button:disabled {
 }
 
 .filter-grid {
+  align-items: end;
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.filter-grid > :where(label, app-searchable-picker) {
+  min-width: 0;
 }
 
 .filter-actions {

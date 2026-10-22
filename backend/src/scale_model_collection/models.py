@@ -1793,6 +1793,9 @@ class CatalogueManufacturer(TimestampMixin, Base):
     archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     lock_version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"))
     display_order: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))
+    is_catalogue_placeholder: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
 
 
 class CatalogueBrand(TimestampMixin, Base):

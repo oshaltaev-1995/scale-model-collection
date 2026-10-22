@@ -7,7 +7,11 @@ from PIL import Image
 from pydantic import SecretStr
 
 from scale_model_collection.config import RuntimeEnvironment, Settings
-from scale_model_collection.media_processing import ImageRejected, process_image
+from scale_model_collection.media_processing import (
+    ImageRejected,
+    normalize_logo_derivative,
+    process_image,
+)
 
 
 def _settings(**overrides: object) -> Settings:
@@ -80,6 +84,36 @@ def test_static_png_and_webp_are_accepted(format_name: str, media_type: str) -> 
     )
     assert (result.width, result.height) == (24, 16)
     assert len(result.derivatives) == 3
+
+
+def test_logo_derivative_trims_only_transparent_margin_and_preserves_alpha() -> None:
+    image = Image.new("RGBA", (600, 400), (0, 0, 0, 0))
+    for x in range(200, 400):
+        for y in range(150, 250):
+            image.putpixel((x, y), (200, 20, 30, 255))
+    processed = process_image(_encoded(image, "PNG"), "image/png", _settings())
+    gallery = next(row for row in processed.derivatives if row.kind == "gallery")
+
+    normalized = normalize_logo_derivative(gallery)
+
+    assert normalized.width < gallery.width
+    assert normalized.height < gallery.height
+    assert normalized.width >= 200
+    assert normalized.height >= 100
+    with Image.open(BytesIO(normalized.body)) as rendered:
+        assert rendered.mode == "RGBA"
+        assert rendered.getchannel("A").getextrema() == (0, 255)
+
+
+def test_logo_derivative_rejects_fully_transparent_artwork() -> None:
+    processed = process_image(
+        _encoded(Image.new("RGBA", (40, 40), (0, 0, 0, 0)), "PNG"),
+        "image/png",
+        _settings(),
+    )
+    gallery = next(row for row in processed.derivatives if row.kind == "gallery")
+    with pytest.raises(ImageRejected, match="MEDIA_EMPTY_TRANSPARENCY"):
+        normalize_logo_derivative(gallery)
 
 
 def test_mime_mismatch_corruption_and_unapproved_format_fail_closed() -> None:

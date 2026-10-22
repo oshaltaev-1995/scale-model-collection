@@ -16,7 +16,11 @@ from scale_model_collection.api.owner_admin_auth import OwnerAdminAuth, OwnerAdm
 from scale_model_collection.auth import DBSession, audit, auth_error
 from scale_model_collection.catalogue_presentation_groups import PUBLIC_MANUFACTURER_GROUPS
 from scale_model_collection.config import Settings
-from scale_model_collection.media_processing import ImageRejected, process_image
+from scale_model_collection.media_processing import (
+    ImageRejected,
+    normalize_logo_derivative,
+    process_image,
+)
 from scale_model_collection.models import CatalogueLogo, CatalogueManufacturer, CatalogueSeries
 from scale_model_collection.security import utcnow
 from scale_model_collection.storage import ObjectStorage, StorageError
@@ -270,6 +274,10 @@ async def finalize_logo(
     try:
         body = await storage.get(key=row.quarantine_storage_key)
         processed = await asyncio.to_thread(process_image, body, row.declared_media_type, settings)
+        display = await asyncio.to_thread(
+            normalize_logo_derivative,
+            next(value for value in processed.derivatives if value.kind == "gallery"),
+        )
     except ImageRejected as exc:
         raise auth_error(exc.code, status.HTTP_422_UNPROCESSABLE_CONTENT) from exc
     except StorageError as exc:
@@ -280,7 +288,6 @@ async def finalize_logo(
     ]
     original_key = f"catalogue-logos/{logo_id}/original.{suffix}"
     display_key = f"catalogue-logos/{logo_id}/display.webp"
-    display = next(value for value in processed.derivatives if value.kind == "gallery")
     await storage.put(key=original_key, body=body, content_type=processed.detected_media_type)
     await storage.put(key=display_key, body=display.body, content_type=display.media_type)
     async with session.begin():

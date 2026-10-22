@@ -139,3 +139,41 @@ def process_image(data: bytes, declared_media_type: str, settings: Settings) -> 
         height=image.height,
         derivatives=tuple(derivatives),
     )
+
+
+def normalize_logo_derivative(derivative: GeneratedDerivative) -> GeneratedDerivative:
+    """Trim transparent outer canvas with a safe optical margin for navigation logos."""
+
+    try:
+        with Image.open(BytesIO(derivative.body), formats=["WEBP"]) as opened:
+            image = opened.convert("RGBA")
+            alpha = image.getchannel("A")
+            bounds = alpha.getbbox()
+            if bounds is None:
+                raise ImageRejected("MEDIA_EMPTY_TRANSPARENCY")
+            left, top, right, bottom = bounds
+            content_width = right - left
+            content_height = bottom - top
+            padding = max(8, round(max(content_width, content_height) * 0.04))
+            cropped = image.crop(
+                (
+                    max(0, left - padding),
+                    max(0, top - padding),
+                    min(image.width, right + padding),
+                    min(image.height, bottom + padding),
+                )
+            )
+            cropped.thumbnail((960, 640), Image.Resampling.LANCZOS)
+            output = BytesIO()
+            cropped.save(output, format="WEBP", quality=90, method=6, exact=True)
+    except ImageRejected:
+        raise
+    except (UnidentifiedImageError, OSError, ValueError) as exc:
+        raise ImageRejected("MEDIA_CORRUPT") from exc
+    return GeneratedDerivative(
+        kind=derivative.kind,
+        body=output.getvalue(),
+        media_type=DERIVATIVE_MEDIA_TYPE,
+        width=cropped.width,
+        height=cropped.height,
+    )

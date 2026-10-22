@@ -16,6 +16,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
+from uuid import UUID
 
 from defusedxml import ElementTree  # type: ignore[import-untyped]
 from python_calamine import CalamineError, CalamineWorkbook
@@ -141,6 +142,7 @@ _APPROXIMATE_YEAR = re.compile(
 _CURRENCY = re.compile(r"^[A-Z]{3}$")
 _CSV_DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t"}
 _CSV_SHEET_NAME = "CSV"
+_DOCX_TABLE_PREFIX = "Table "
 IMPORT_TAG_DISTINCT_MAX_COUNT = 10_000
 _ALLOWED_CONDITIONS = {
     "mint",
@@ -472,6 +474,133 @@ def inspect_workbook(path: Path, settings: Settings) -> InspectedWorkbook:
     )
 
 
+def _docx_tables(path: Path, settings: Settings) -> tuple[list[list[list[str]]], int]:
+    """Read only simple Word tables; text outside tables is intentionally ignored."""
+
+    if not zipfile.is_zipfile(path):
+        raise WorkbookRejected("IMPORT_NOT_DOCX")
+    try:
+        with zipfile.ZipFile(path) as archive:
+            infos = archive.infolist()
+            if len(infos) > settings.import_max_archive_members:
+                raise WorkbookRejected("IMPORT_ARCHIVE_MEMBER_LIMIT")
+            names = {info.filename for info in infos}
+            if "[Content_Types].xml" not in names or "word/document.xml" not in names:
+                raise WorkbookRejected("IMPORT_NOT_DOCX")
+            if any(
+                name.lower().endswith("vbaproject.bin")
+                or name.lower().startswith("word/embeddings/")
+                for name in names
+            ):
+                raise WorkbookRejected("IMPORT_ACTIVE_OR_EXTERNAL_CONTENT")
+            total_uncompressed = 0
+            for info in infos:
+                if not _safe_archive_name(info.filename) or info.flag_bits & 0x1:
+                    raise WorkbookRejected("IMPORT_UNSAFE_ARCHIVE")
+                if info.compress_type not in {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}:
+                    raise WorkbookRejected("IMPORT_UNSUPPORTED_COMPRESSION")
+                total_uncompressed += info.file_size
+                if total_uncompressed > settings.import_max_uncompressed_bytes:
+                    raise WorkbookRejected("IMPORT_UNCOMPRESSED_LIMIT")
+                if info.file_size and info.compress_size == 0:
+                    raise WorkbookRejected("IMPORT_UNSAFE_COMPRESSION_RATIO")
+                if info.compress_size and info.file_size / info.compress_size > 100:
+                    raise WorkbookRejected("IMPORT_UNSAFE_COMPRESSION_RATIO")
+                if info.filename.endswith((".xml", ".rels")):
+                    payload = archive.read(info)
+                    if _DANGEROUS_XML.search(payload) or _EXTERNAL_RELATIONSHIP.search(payload):
+                        raise WorkbookRejected("IMPORT_ACTIVE_OR_EXTERNAL_CONTENT")
+            payload = archive.read("word/document.xml")
+    except WorkbookRejected:
+        raise
+    except (OSError, zipfile.BadZipFile, KeyError, RuntimeError) as exc:
+        raise WorkbookRejected("IMPORT_MALFORMED_DOCX") from exc
+
+    try:
+        root = ElementTree.fromstring(payload)
+    except ElementTree.ParseError as exc:
+        raise WorkbookRejected("IMPORT_MALFORMED_DOCX") from exc
+    tables: list[list[list[str]]] = []
+    total_cells = 0
+    total_text = 0
+    for table in (node for node in root.iter() if _local_name(node.tag) == "tbl"):
+        if any(_local_name(node.tag) == "tbl" for child in table for node in child.iter()):
+            raise WorkbookRejected("IMPORT_DOCX_COMPLEX_TABLE")
+        if any(_local_name(node.tag) in {"gridSpan", "vMerge"} for node in table.iter()):
+            raise WorkbookRejected("IMPORT_DOCX_COMPLEX_TABLE")
+        rows: list[list[str]] = []
+        for row in (node for node in table if _local_name(node.tag) == "tr"):
+            cells: list[str] = []
+            for cell in (node for node in row if _local_name(node.tag) == "tc"):
+                paragraphs: list[str] = []
+                for paragraph in (node for node in cell if _local_name(node.tag) == "p"):
+                    value = "".join(
+                        node.text or ""
+                        for node in paragraph.iter()
+                        if _local_name(node.tag) in {"t", "tab", "br"}
+                    )
+                    paragraphs.append(value)
+                value = "\n".join(part for part in paragraphs if part)
+                if len(value) > settings.import_max_cell_text_chars:
+                    raise WorkbookRejected("IMPORT_CELL_TEXT_LIMIT")
+                total_text += len(value)
+                total_cells += 1
+                cells.append(value)
+            rows.append(cells)
+        if rows:
+            width = max((len(row) for row in rows), default=0)
+            if len(rows) > settings.import_max_rows_per_sheet:
+                raise WorkbookRejected("IMPORT_ROW_LIMIT")
+            if width > settings.import_max_columns:
+                raise WorkbookRejected("IMPORT_COLUMN_LIMIT")
+            tables.append([row + [""] * (width - len(row)) for row in rows])
+    if not tables:
+        raise WorkbookRejected("IMPORT_DOCX_NO_TABLES")
+    if len(tables) > settings.import_max_sheets:
+        raise WorkbookRejected("IMPORT_SHEET_LIMIT")
+    if total_cells > settings.import_max_cells:
+        raise WorkbookRejected("IMPORT_CELL_LIMIT")
+    if total_text > settings.import_max_expanded_text_chars:
+        raise WorkbookRejected("IMPORT_EXPANDED_TEXT_LIMIT")
+    return tables, total_text
+
+
+def inspect_docx(path: Path, settings: Settings) -> InspectedWorkbook:
+    byte_size = path.stat().st_size
+    if byte_size <= 0 or byte_size > settings.import_max_input_bytes:
+        raise WorkbookRejected("IMPORT_FILE_SIZE")
+    payload = path.read_bytes()
+    tables, _total_text = _docx_tables(path, settings)
+    sheets = []
+    for index, rows in enumerate(tables, start=1):
+        width = max((len(row) for row in rows), default=0)
+        context = [
+            [{"value": _serialise_cell(value, max_chars=200), "formula": False} for value in row]
+            for row in rows[: settings.import_context_rows]
+        ]
+        sheets.append(
+            {
+                "source_format": "docx",
+                "name": f"{_DOCX_TABLE_PREFIX}{index}",
+                "visibility": "visible",
+                "type": "docx_table",
+                "rows": len(rows),
+                "columns": width,
+                "formula_cells": 0,
+                "suggested_header_row": _suggest_header_row(rows, settings.import_context_rows),
+                "context": context,
+            }
+        )
+    return InspectedWorkbook(
+        source_sha256=hashlib.sha256(payload).digest(),
+        byte_size=byte_size,
+        source_format="docx",
+        sheets=sheets,
+        formula_cells={},
+        embedded_media_count=0,
+    )
+
+
 def _decode_csv(path: Path, settings: Settings) -> tuple[str, int, bytes, str]:
     byte_size = path.stat().st_size
     if byte_size <= 0 or byte_size > settings.import_max_input_bytes:
@@ -602,6 +731,8 @@ def inspect_tabular_source(
         return inspect_workbook(path, settings)
     if source_format == "csv":
         return inspect_csv(path, settings, delimiter_mode=delimiter_mode)
+    if source_format == "docx":
+        return inspect_docx(path, settings)
     raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
 
 
@@ -934,6 +1065,7 @@ def _validate_mapping(mapping: dict[str, object], max_columns: int) -> list[dict
             or target in _ACQUISITION_TARGETS
             or target in _PACKAGING_TARGETS
             or target in {"category", "tags"}
+            or target == "catalogue.id"
             or target.startswith("custom:")
             or target.startswith("custom-new:")
         )
@@ -1043,6 +1175,13 @@ def _normalise_row(
             tag_result = _normalise_tags(value, tag_catalog, issues)
             if tag_result:
                 normalized["tags"] = tag_result
+        elif target == "catalogue.id":
+            cleaned_id = _text(value, 36, target, issues)
+            if cleaned_id is not None:
+                try:
+                    normalized["catalogue_requested_id"] = str(UUID(cleaned_id))
+                except ValueError:
+                    issues.append(_issue("CATALOGUE_ID_INVALID", field=target, blocking=True))
         elif target.startswith(("custom:", "custom-new:")):
             custom_result = _normalise_custom(value, target, mapping, issues)
             if custom_result is not None:
@@ -1275,6 +1414,17 @@ def build_preview(
             list(row)
             for row in _read_csv_rows(text, _CSV_DELIMITERS[str(delimiter_name)], settings)
         ]
+    elif inspected.source_format == "docx":
+        if not sheet_name.startswith(_DOCX_TABLE_PREFIX):
+            raise WorkbookRejected("IMPORT_SHEET_SELECTION_INVALID")
+        try:
+            table_index = int(sheet_name.removeprefix(_DOCX_TABLE_PREFIX)) - 1
+        except ValueError as exc:
+            raise WorkbookRejected("IMPORT_SHEET_SELECTION_INVALID") from exc
+        tables, _total_text = _docx_tables(path, settings)
+        if not 0 <= table_index < len(tables):
+            raise WorkbookRejected("IMPORT_SHEET_SELECTION_INVALID")
+        values = cast(list[list[object]], tables[table_index])
     else:
         raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
     if header_row > len(values):

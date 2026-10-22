@@ -5,6 +5,25 @@ binaries remain in the owner's external working folder and in private object
 storage after an approved upload; they are not committed to Git and they are
 not Catalogue vehicle media.
 
+## Owner-approved OMA navigation artwork — 2026-10-22
+
+The owner supplied eight new generated files from the separate local
+`original logo` folder and explicitly approved them for OMA Catalogue
+navigation. They are not the 13 third-party/external candidates reviewed below.
+Their file names, exact SHA-256 values, target IDs and approved context are
+versioned in
+`reference/catalogue/catalogue-navigation-logos-v1.json`. `rights_basis` is
+`generated`; there is no invented source URL, outside author, publisher licence
+or partnership claim.
+
+The eight targets are the four existing DeAgostini series, the persistent
+`saratov-lineage` and `nash-avtoprom` presentation groups, and the explicit
+empty IST Models and DiP Models manufacturer placeholders. There is no general
+DeAgostini logo in this set. Originals remain byte-for-byte in private object
+storage. A display-only WebP derivative trims transparent outer canvas with a
+safe margin and preserves alpha; it does not crop visible artwork. The files
+remain separate from `CatalogueMedia` and personal photographs.
+
 ## Display context and legal decision rule
 
 OMA VERSTAS may show an enabled logo only as a small factual identity mark next

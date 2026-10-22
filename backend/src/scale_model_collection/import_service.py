@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
+from dataclasses import replace
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -14,9 +17,11 @@ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from scale_model_collection.config import Settings
+from scale_model_collection.import_catalogue_matching import ImportCatalogueIndex
 from scale_model_collection.models import (
     Acquisition,
     AuditEvent,
+    CatalogueItem,
     CharacteristicDefinition,
     Collection,
     CollectionCategory,
@@ -35,10 +40,194 @@ from scale_model_collection.storage import ObjectStorage
 from scale_model_collection.tag_domain import TAG_ASSIGNMENT_MAX_COUNT, normalize_tag_name
 from scale_model_collection.xlsx_import import (
     PreviewResult,
+    PreviewRow,
     WorkbookRejected,
     build_preview,
     inspect_tabular_source,
 )
+
+
+def _catalogue_decisions(mapping: dict[str, object]) -> dict[int, dict[str, object]]:
+    source = mapping.get("catalogue_decisions", [])
+    if not isinstance(source, list):
+        raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+    decisions: dict[int, dict[str, object]] = {}
+    for decision in source:
+        if not isinstance(decision, dict) or not isinstance(decision.get("source_row_number"), int):
+            raise WorkbookRejected("IMPORT_MAPPING_INVALID")
+        decisions[int(decision["source_row_number"])] = decision
+    return decisions
+
+
+async def _catalogue_preview(
+    session: AsyncSession,
+    preview: PreviewResult,
+    *,
+    mapping: dict[str, object],
+    source_sha256: bytes,
+    sheet_name: str,
+    header_row: int,
+) -> PreviewResult:
+    index = await ImportCatalogueIndex.load(session)
+    decisions = _catalogue_decisions(mapping)
+    rows: list[PreviewRow] = []
+    for source_row in preview.rows:
+        if source_row.status == "skipped":
+            rows.append(source_row)
+            continue
+        decision = decisions.get(source_row.source_row_number, {"action": "auto"})
+        action = decision.get("action", "auto")
+        if action == "exclude":
+            rows.append(
+                replace(
+                    source_row,
+                    status="skipped",
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {"state": "excluded", "selection": "explicit"},
+                    },
+                    issues=[
+                        *source_row.issues,
+                        {"code": "USER_EXCLUDED_ROW", "blocking": False},
+                    ],
+                )
+            )
+            continue
+        if source_row.status == "error":
+            rows.append(source_row)
+            continue
+        requested_id = source_row.normalized.get("catalogue_requested_id")
+        if action == "link":
+            requested_id = decision.get("catalogue_item_id")
+        if requested_id is not None:
+            try:
+                selected = index.candidate(UUID(str(requested_id)))
+            except ValueError:
+                selected = None
+            if selected is None:
+                rows.append(
+                    replace(
+                        source_row,
+                        status="error",
+                        normalized={
+                            **source_row.normalized,
+                            "catalogue_match": {"state": "invalid"},
+                        },
+                        issues=[
+                            *source_row.issues,
+                            {"code": "CATALOGUE_ID_UNAVAILABLE", "blocking": True},
+                        ],
+                    )
+                )
+                continue
+            rows.append(
+                replace(
+                    source_row,
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {
+                            "state": "linked",
+                            "selected": selected.projection(),
+                            "selection": "explicit",
+                        },
+                    },
+                )
+            )
+            continue
+        if action == "unlinked":
+            rows.append(
+                replace(
+                    source_row,
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {"state": "unlinked", "selection": "explicit"},
+                    },
+                )
+            )
+            continue
+        candidates = index.matches(source_row.normalized)
+        selected = index.auto_select(candidates)
+        if selected is not None:
+            rows.append(
+                replace(
+                    source_row,
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {
+                            "state": "linked",
+                            "selected": selected.projection(),
+                            "selection": "automatic_strong",
+                            "candidates": [candidate.projection() for candidate in candidates],
+                        },
+                    },
+                )
+            )
+            continue
+        if not candidates:
+            rows.append(
+                replace(
+                    source_row,
+                    normalized={
+                        **source_row.normalized,
+                        "catalogue_match": {"state": "unlinked", "selection": "automatic_none"},
+                    },
+                )
+            )
+            continue
+        rows.append(
+            replace(
+                source_row,
+                status="error",
+                normalized={
+                    **source_row.normalized,
+                    "catalogue_match": {
+                        "state": "review_required",
+                        "candidates": [candidate.projection() for candidate in candidates],
+                    },
+                },
+                issues=[
+                    *source_row.issues,
+                    {"code": "CATALOGUE_MATCH_REVIEW_REQUIRED", "blocking": True},
+                ],
+            )
+        )
+    counts = {
+        state: sum(row.status == state for row in rows)
+        for state in ("ready", "warning", "error", "skipped")
+    }
+    catalogue_states: list[object] = []
+    for preview_row in rows:
+        match = preview_row.normalized.get("catalogue_match")
+        if isinstance(match, dict):
+            catalogue_states.append(match.get("state"))
+    summary: dict[str, object] = {
+        **preview.summary,
+        **counts,
+        "catalogue_linked": catalogue_states.count("linked"),
+        "catalogue_unlinked": catalogue_states.count("unlinked"),
+        "catalogue_review_required": catalogue_states.count("review_required"),
+        "excluded": catalogue_states.count("excluded"),
+    }
+    canonical = {
+        "source_sha256": source_sha256.hex(),
+        "sheet": sheet_name,
+        "header_row": header_row,
+        "mapping": mapping,
+        "rows": [
+            {
+                "row": row.source_row_number,
+                "status": row.status,
+                "normalized": row.normalized,
+                "issues": row.issues,
+            }
+            for row in rows
+        ],
+    }
+    snapshot_hash = hashlib.sha256(
+        json.dumps(canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    ).digest()
+    summary["preview_hash"] = snapshot_hash.hex()
+    return PreviewResult(rows=rows, summary=summary, snapshot_hash=snapshot_hash)
 
 
 async def _database_now(session: AsyncSession) -> datetime:
@@ -109,6 +298,8 @@ def _source_format(storage_key: str) -> str:
         return "xlsx"
     if storage_key.endswith(".csv"):
         return "csv"
+    if storage_key.endswith(".docx"):
+        return "docx"
     raise WorkbookRejected("IMPORT_SOURCE_FORMAT_INVALID")
 
 
@@ -340,6 +531,14 @@ async def preview_import(
         ).scalar_one_or_none()
         if row is None or row.mapping_revision != mapping_revision:
             return "stale-preview"
+        preview = await _catalogue_preview(
+            session,
+            preview,
+            mapping=mapping,
+            source_sha256=inspected.source_sha256,
+            sheet_name=sheet_name,
+            header_row=header_row,
+        )
         await session.execute(
             delete(ImportRow).where(
                 ImportRow.import_job_id == import_id,
@@ -696,10 +895,45 @@ async def apply_import_snapshot(
     )
     if any(import_row.status == "error" for import_row in import_rows):
         raise WorkbookRejected("IMPORT_BLOCKING_ROWS")
+    catalogue_ids: set[UUID] = set()
+    catalogue_contract = "catalogue_decisions" in (row.mapping_json or {})
+    for import_row in import_rows:
+        if import_row.status == "skipped":
+            continue
+        match = import_row.normalized_json.get("catalogue_match")
+        if not isinstance(match, dict):
+            if catalogue_contract:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            continue
+        if match.get("state") not in {"linked", "unlinked"}:
+            raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+        if match.get("state") == "linked":
+            selected = match.get("selected")
+            if not isinstance(selected, dict) or not isinstance(selected.get("id"), str):
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID")
+            try:
+                catalogue_ids.add(UUID(selected["id"]))
+            except ValueError as exc:
+                raise WorkbookRejected("IMPORT_SNAPSHOT_INVALID") from exc
+    if catalogue_ids:
+        available_ids = set(
+            (
+                await session.execute(
+                    select(CatalogueItem.id).where(
+                        CatalogueItem.id.in_(catalogue_ids),
+                        CatalogueItem.editorial_state == "published",
+                        CatalogueItem.merged_into_id.is_(None),
+                    )
+                )
+            ).scalars()
+        )
+        if available_ids != catalogue_ids:
+            raise WorkbookRejected("IMPORT_CATALOGUE_PREVIEW_STALE")
     category_ids, categories_created = await _resolve_categories(session, row, import_rows)
     definitions, characteristics_created = await _resolve_characteristics(session, row, import_rows)
     tag_ids, tags_created, tags_reused = await _resolve_tags(session, row, import_rows)
     applied = 0
+    created_item_ids: list[str] = []
     tag_assignments_created = 0
     for import_row in import_rows:
         if import_row.status == "skipped":
@@ -719,6 +953,11 @@ async def apply_import_snapshot(
             **values,
             **_date_values(production, "production"),
         )
+        catalogue_match = normalized.get("catalogue_match")
+        if isinstance(catalogue_match, dict) and catalogue_match.get("state") == "linked":
+            selected = catalogue_match.get("selected")
+            if isinstance(selected, dict) and isinstance(selected.get("id"), str):
+                item.catalogue_item_id = UUID(selected["id"])
         category = normalized.get("category")
         if isinstance(category, dict):
             item.category_id = category_ids[json_key(category)]
@@ -788,6 +1027,7 @@ async def apply_import_snapshot(
                 )
                 tag_assignments_created += 1
         applied += 1
+        created_item_ids.append(str(item.id))
         if fail_after_rows is not None and applied >= fail_after_rows:
             raise RuntimeError("forced import apply failure")
     row.applied_at = await _database_now(session)
@@ -810,6 +1050,14 @@ async def apply_import_snapshot(
         "tags_reused": tags_reused,
         "tag_assignments_created": tag_assignments_created,
         "ignored_columns": ignored_columns,
+        "created_item_ids": created_item_ids,
+        "excluded": sum(
+            import_row.status == "skipped"
+            and isinstance(match := import_row.normalized_json.get("catalogue_match"), dict)
+            and match.get("state") == "excluded"
+            for import_row in import_rows
+        ),
+        "skipped": sum(import_row.status == "skipped" for import_row in import_rows),
     }
     session.add(
         AuditEvent(

@@ -14,6 +14,7 @@ export interface CatalogueManufacturer {
   logo_attribution?: string | null;
   item_count?: number;
   series_count?: number;
+  is_catalogue_placeholder?: boolean;
   public_slug?: string | null;
   created_at: string;
   updated_at: string;
@@ -29,6 +30,8 @@ export interface CatalogueManufacturerGroup {
   logo_source_url?: string | null;
   logo_attribution?: string | null;
   public_slug?: string | null;
+  landing_manufacturer_id?: string | null;
+  is_catalogue_placeholder?: boolean;
 }
 
 export interface CatalogueBrand {

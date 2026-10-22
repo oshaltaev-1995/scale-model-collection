@@ -8,6 +8,8 @@ import { englishOrigin, russianOrigin } from './environment';
 
 const catalogueId = '93000000-0000-4000-8000-000000000001';
 const canonicalId = '93000000-0000-4000-8000-000000000002';
+const deagostiniId = '93000000-0000-4000-8000-000000000020';
+const istModelsId = '93000000-0000-4000-8000-000000000021';
 const reviewDirectory = resolve('..', 'artifacts', 'ui-review', 'x3a-catalogue');
 const completionReviewDirectory = resolve(
   '..',
@@ -115,10 +117,89 @@ async function mockCatalogue(page: Page, locale: 'en' | 'ru' = 'en'): Promise<vo
     ),
   );
   await page.route('**/api/v1/catalogue/manufacturers**', (route) =>
-    route.fulfill(json({ items: [catalogueItem.manufacturer], page: 1, page_size: 100, total: 1 })),
+    route.fulfill(
+      json({
+        items: [
+          { ...catalogueItem.manufacturer, item_count: 1 },
+          {
+            id: istModelsId,
+            name: 'IST Models',
+            display_name: 'IST Models',
+            description: 'Catalogue section prepared for future verified records.',
+            item_count: 0,
+            series_count: 0,
+            is_catalogue_placeholder: true,
+            created_at: '2026-01-01T00:00:00Z',
+            updated_at: '2026-01-01T00:00:00Z',
+          },
+        ],
+        page: 1,
+        page_size: 100,
+        total: 2,
+      }),
+    ),
   );
   await page.route('**/api/v1/catalogue/manufacturer-groups', (route) =>
-    route.fulfill(json({ items: [{ key: 'saratov-lineage', item_count: 52 }], total: 1 })),
+    route.fulfill(
+      json({
+        items: [
+          { key: 'deagostini', item_count: 485, landing_manufacturer_id: deagostiniId },
+          { key: 'nash-avtoprom', item_count: 505 },
+          { key: 'saratov-lineage', item_count: 52 },
+        ],
+        total: 3,
+      }),
+    ),
+  );
+  await page.route(`**/api/v1/catalogue/manufacturers/${deagostiniId}`, (route) =>
+    route.fulfill(
+      json({
+        manufacturer: {
+          id: deagostiniId,
+          name: 'DeAgostini',
+          display_name: 'DeAgostini',
+          item_count: 485,
+          series_count: 4,
+          created_at: '2026-01-01T00:00:00Z',
+          updated_at: '2026-01-01T00:00:00Z',
+        },
+        series: [
+          ['Автолегенды СССР', 310],
+          ['Автолегенды СССР. Грузовики', 56],
+          ['Автолегенды. Новая эпоха', 39],
+          ['Автомобиль на службе', 80],
+        ].map(([name, itemCount], index) => ({
+          id: `93000000-0000-4000-8000-${String(index + 30).padStart(12, '0')}`,
+          manufacturer_id: deagostiniId,
+          name,
+          display_name: name,
+          item_count: itemCount,
+          logo_url: catalogueImage(960, 640, `series-${index}`).url,
+          created_at: '2026-01-01T00:00:00Z',
+          updated_at: '2026-01-01T00:00:00Z',
+        })),
+        item_count: 485,
+      }),
+    ),
+  );
+  await page.route(`**/api/v1/catalogue/manufacturers/${istModelsId}`, (route) =>
+    route.fulfill(
+      json({
+        manufacturer: {
+          id: istModelsId,
+          name: 'IST Models',
+          display_name: 'IST Models',
+          description: 'Catalogue section prepared for future verified records.',
+          item_count: 0,
+          series_count: 0,
+          is_catalogue_placeholder: true,
+          created_at: '2026-01-01T00:00:00Z',
+          updated_at: '2026-01-01T00:00:00Z',
+        },
+        series: [],
+        item_count: 0,
+      }),
+    ),
   );
   await page.route('**/api/v1/catalogue/brands**', (route) =>
     route.fulfill(json({ items: [catalogueItem.brand], page: 1, page_size: 100, total: 1 })),
@@ -396,6 +477,40 @@ test('Saratov detail breadcrumb returns to the complete public section', async (
   await expect(section).toHaveAttribute('href', '/en/catalogue?maker=saratov-lineage');
   await section.click();
   await expect(page).toHaveURL(/\/en\/catalogue\?maker=saratov-lineage/);
+});
+
+test('Catalogue overview opens DeAgostini series and keeps empty placeholders out of filters', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockCatalogue(page);
+  await page.goto(`${englishOrigin}/catalogue`);
+
+  const istCard = page.getByRole('link', { name: /IST Models/ });
+  await expect(istCard).toContainText('Coming soon');
+  await expect(istCard).toContainText('0 records');
+
+  const makerPicker = page.getByLabel('Scale-model maker / publisher');
+  await makerPicker.click();
+  await expect(page.getByRole('option', { name: /IST Models/ })).toHaveCount(0);
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('link', { name: /DeAgostini/ }).click();
+  await expect(page).toHaveURL(`${englishOrigin}/catalogue/manufacturers/${deagostiniId}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'DeAgostini' })).toBeVisible();
+  for (const [name, count, index] of [
+    ['Автолегенды СССР', 310, 0],
+    ['Автолегенды СССР. Грузовики', 56, 1],
+    ['Автолегенды. Новая эпоха', 39, 2],
+    ['Автомобиль на службе', 80, 3],
+  ] as const) {
+    const seriesId = `93000000-0000-4000-8000-${String(index + 30).padStart(12, '0')}`;
+    const card = page.locator(`a[href="/en/catalogue/series/${seriesId}"]`);
+    await expect(card).toContainText(name);
+    await expect(card).toContainText(String(count));
+    await expect(card.getByRole('img')).toBeVisible();
+  }
+  await expectNoOverflow(page);
 });
 
 test('owner Catalogue tools and empty Wishlist stay bounded at desktop and mobile widths', async ({

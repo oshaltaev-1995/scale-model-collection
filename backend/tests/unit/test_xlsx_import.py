@@ -13,8 +13,69 @@ from scale_model_collection.xlsx_import import (
     _historical_date,
     build_preview,
     inspect_csv,
+    inspect_docx,
     inspect_workbook,
 )
+
+
+def _docx(path: Path, *, merged: bool = False) -> None:
+    merge = '<w:gridSpan w:val="2"/>' if merged else ""
+    body = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+      <w:body>
+        <w:p><w:r><w:t>Ignore this narrative text</w:t></w:r></w:p>
+        <w:tbl>
+          <w:tr><w:tc><w:tcPr>{merge}</w:tcPr><w:p><w:r><w:t>Name</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Article</w:t></w:r></w:p></w:tc></w:tr>
+          <w:tr><w:tc><w:p><w:r><w:t>New era one</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>0012</w:t></w:r></w:p></w:tc></w:tr>
+          <w:tr><w:tc><w:p><w:r><w:t>New era two</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>0013</w:t></w:r></w:p></w:tc></w:tr>
+        </w:tbl>
+      </w:body>
+    </w:document>""".encode()
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(
+            "[Content_Types].xml",
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+        )
+        archive.writestr("word/document.xml", body)
+
+
+def test_docx_imports_only_selected_simple_table(tmp_path: Path, settings: Settings) -> None:
+    path = tmp_path / "inventory.docx"
+    _docx(path)
+    inspected = inspect_docx(path, settings)
+    assert inspected.source_format == "docx"
+    assert [(sheet["name"], sheet["rows"], sheet["columns"]) for sheet in inspected.sheets] == [
+        ("Table 1", 3, 2)
+    ]
+    preview = build_preview(
+        path,
+        sheet_name="Table 1",
+        header_row=1,
+        mapping={
+            "source_format": "docx",
+            "columns": [
+                {"column": 1, "target": "item.name"},
+                {"column": 2, "target": "item.article_number"},
+            ],
+        },
+        inspected=inspected,
+        settings=settings,
+    )
+    assert [row.normalized["item"]["name"] for row in preview.rows] == [
+        "New era one",
+        "New era two",
+    ]
+    assert [row.normalized["item"]["article_number"] for row in preview.rows] == [
+        "0012",
+        "0013",
+    ]
+
+
+def test_docx_rejects_merged_table_cells(tmp_path: Path, settings: Settings) -> None:
+    path = tmp_path / "merged.docx"
+    _docx(path, merged=True)
+    with pytest.raises(WorkbookRejected, match="IMPORT_DOCX_COMPLEX_TABLE"):
+        inspect_docx(path, settings)
 
 
 def _workbook(path: Path) -> None:

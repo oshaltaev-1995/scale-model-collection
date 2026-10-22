@@ -52,6 +52,7 @@ class ManufacturerCreate(BaseModel):
     description_ru: str | None = None
     official_website_url: str | None = Field(default=None, max_length=2048)
     display_order: int = Field(default=0, ge=0)
+    is_catalogue_placeholder: bool = False
 
 
 class ManufacturerUpdate(VersionedMutation):
@@ -61,6 +62,7 @@ class ManufacturerUpdate(VersionedMutation):
     description_ru: str | None = None
     official_website_url: str | None = Field(default=None, max_length=2048)
     display_order: int | None = Field(default=None, ge=0)
+    is_catalogue_placeholder: bool | None = None
 
 
 class ManufacturerResponse(BaseModel):
@@ -72,6 +74,7 @@ class ManufacturerResponse(BaseModel):
     description_ru: str | None
     official_website_url: str | None
     display_order: int
+    is_catalogue_placeholder: bool
     editorial_state: EditorialState
     published_at: datetime | None
     archived_at: datetime | None
@@ -382,6 +385,7 @@ async def create_manufacturer(
             description_ru=_clean(payload.description_ru),
             official_website_url=_clean(payload.official_website_url),
             display_order=payload.display_order,
+            is_catalogue_placeholder=payload.is_catalogue_placeholder,
             lock_version=1,
         )
         session.add(row)

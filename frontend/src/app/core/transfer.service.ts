@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { API_BASE_URL } from './api-base-url';
 
-export type ImportSourceFormat = 'xlsx' | 'csv';
+export type ImportSourceFormat = 'xlsx' | 'csv' | 'docx';
 export type CsvDelimiterMode = 'auto' | 'comma' | 'semicolon' | 'tab';
 export type CsvDelimiter = Exclude<CsvDelimiterMode, 'auto'>;
 
@@ -35,6 +35,11 @@ export interface ImportMappingRequest {
   default_acquisition_type: 'purchase' | 'gift' | 'exchange' | 'inheritance' | 'other';
   default_packaging_status: 'present' | 'none' | 'unknown' | null;
   skip_invalid_rows: boolean;
+  catalogue_decisions: {
+    source_row_number: number;
+    action: 'auto' | 'link' | 'unlinked' | 'exclude';
+    catalogue_item_id?: string;
+  }[];
 }
 
 export interface ImportSheet {
@@ -116,6 +121,24 @@ export interface ImportPreviewRow {
   source: { cells?: ImportSourceCell[] };
   normalized: Record<string, unknown>;
   issues: ImportRowIssue[];
+}
+
+export interface ImportCatalogueCandidate {
+  id: string;
+  name: string;
+  manufacturer: string;
+  series: string | null;
+  article_number: string | null;
+  issue_number: string | null;
+  score: number;
+  reasons: string[];
+}
+
+export interface ImportCatalogueMatch {
+  state: 'linked' | 'unlinked' | 'review_required' | 'excluded' | 'invalid';
+  selected?: ImportCatalogueCandidate;
+  candidates?: ImportCatalogueCandidate[];
+  selection?: 'explicit' | 'automatic_strong' | 'automatic_none';
 }
 
 export interface ImportRowIssue {

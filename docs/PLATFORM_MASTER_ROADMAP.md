@@ -690,14 +690,21 @@ publication history. Release `abc9f4321d8a7dd23bc6ec1e51f3903c90d24cbe`
 is deployed with the protected gate, backup and release record described in
 `CATALOGUE_COMPLETION_CHECKPOINT.md`.
 
-The **only next agreed Catalogue package** is real-owner XLSX/CSV import and
-subsequent analytics verification: test genuine Excel files and varied bounded
-fixtures, column/model mapping, ambiguity, duplicates and failures first, then
-verify that analytics are correct for the accepted import result. Do not start
-that package automatically. Full collection archive/restore with photos,
-local/offline collection and cross-device synchronisation remain later,
-separate roadmap work; Word import and a new illustration factory are not part
-of this sequence.
+The 2026-10-22 Catalogue navigation/import reconciliation installs the eight
+owner-approved generated navigation artworks, adds explicit empty IST Models
+and DiP Models placeholders without fake CatalogueItems, exposes the existing
+DeAgostini series cards, and extends the private tabular pipeline with bounded
+DOCX tables plus fail-closed Catalogue-link decisions. The source-controlled
+ten-scenario control matrix independently freezes import/export/analytics
+expectations. The complete-cohort vehicle-media gate is unchanged.
+
+This package includes the previously agreed real-owner XLSX/CSV dry-run and
+subsequent analytics verification: genuine Excel plus varied bounded fixtures,
+column/model mapping, ambiguity, duplicates and failures are checked before
+accepted results. Full collection archive/restore with photos, local/offline
+collection and cross-device synchronisation remain later, separate roadmap
+work. DOCX support is intentionally limited to simple tables; arbitrary Word
+text and a new illustration factory are not part of this sequence.
 
 ## P3.7 — Catalogue provenance
 

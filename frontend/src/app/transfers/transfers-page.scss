@@ -266,6 +266,19 @@ app-transfers-page {
     padding: 0.8rem;
   }
 
+  .catalogue-decision {
+    background: var(--smc-surface-subtle);
+    border-radius: var(--ov-radius-sm);
+    display: grid;
+    gap: var(--ov-space-2);
+    padding: var(--ov-space-3);
+  }
+
+  .catalogue-decision label {
+    display: grid;
+    gap: var(--ov-space-2);
+  }
+
   .preview-row.blocked {
     border-color: var(--smc-danger-border);
   }

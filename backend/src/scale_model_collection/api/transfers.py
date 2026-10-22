@@ -45,16 +45,16 @@ class ImportIntentRequest(StrictRequest):
     def clean_filename(cls, value: str) -> str:
         cleaned = value.replace("\\", "/").split("/")[-1].strip()
         lowered = cleaned.lower()
-        suffix = (
-            ".xlsx" if lowered.endswith(".xlsx") else ".csv" if lowered.endswith(".csv") else ""
+        suffix = next(
+            (value for value in (".xlsx", ".csv", ".docx") if lowered.endswith(value)), ""
         )
         if not suffix or not cleaned[: -len(suffix)].strip():
-            raise ValueError("only .xlsx and .csv files are accepted")
+            raise ValueError("only .xlsx, .csv and .docx files are accepted")
         return cleaned
 
     @model_validator(mode="after")
     def delimiter_matches_format(self) -> ImportIntentRequest:
-        if self.filename.lower().endswith(".xlsx") and self.delimiter_mode != "auto":
+        if not self.filename.lower().endswith(".csv") and self.delimiter_mode != "auto":
             raise ValueError("delimiter selection is only available for CSV")
         return self
 
@@ -103,6 +103,18 @@ class CategoryChoice(StrictRequest):
         return self
 
 
+class CatalogueRowDecision(StrictRequest):
+    source_row_number: int = Field(ge=1)
+    action: Literal["auto", "link", "unlinked", "exclude"] = "auto"
+    catalogue_item_id: UUID | None = None
+
+    @model_validator(mode="after")
+    def item_matches_action(self) -> CatalogueRowDecision:
+        if (self.action == "link") != (self.catalogue_item_id is not None):
+            raise ValueError("catalogue_item_id is required only for link decisions")
+        return self
+
+
 class ImportMappingRequest(StrictRequest):
     sheet_name: str = Field(min_length=1, max_length=255)
     header_row: int = Field(ge=1)
@@ -115,11 +127,19 @@ class ImportMappingRequest(StrictRequest):
     )
     default_packaging_status: Literal["present", "none", "unknown"] | None = None
     skip_invalid_rows: bool = False
+    catalogue_decisions: list[CatalogueRowDecision] = Field(default_factory=list, max_length=20_000)
 
     @field_validator("default_currency")
     @classmethod
     def currency(cls, value: str | None) -> str | None:
         return value.upper() if value is not None else None
+
+    @field_validator("catalogue_decisions")
+    @classmethod
+    def unique_catalogue_rows(cls, value: list[CatalogueRowDecision]) -> list[CatalogueRowDecision]:
+        if len({row.source_row_number for row in value}) != len(value):
+            raise ValueError("catalogue decisions must identify unique source rows")
+        return value
 
 
 class PreviewApprovalRequest(StrictRequest):
@@ -154,7 +174,7 @@ class ImportResponse(BaseModel):
     filename: str
     status: str
     source_byte_size: int | None
-    source_format: Literal["xlsx", "csv"]
+    source_format: Literal["xlsx", "csv", "docx"]
     encoding: str | None
     delimiter_mode: Literal["auto", "comma", "semicolon", "tab"] | None
     delimiter: Literal["comma", "semicolon", "tab"] | None
@@ -255,8 +275,12 @@ def _enqueue_job(
 
 
 def _import_response(row: ImportJob) -> ImportResponse:
-    source_format: Literal["xlsx", "csv"] = (
-        "csv" if row.source_storage_key.endswith(".csv") else "xlsx"
+    source_format: Literal["xlsx", "csv", "docx"] = (
+        "csv"
+        if row.source_storage_key.endswith(".csv")
+        else "docx"
+        if row.source_storage_key.endswith(".docx")
+        else "xlsx"
     )
     metadata = (
         row.sheet_metadata_json[0]
@@ -351,7 +375,13 @@ async def create_import(
     now = utcnow()
     import_id = uuid4()
     expiry = now + timedelta(days=settings.import_retention_days)
-    source_format = "csv" if payload.filename.lower().endswith(".csv") else "xlsx"
+    source_format = (
+        "csv"
+        if payload.filename.lower().endswith(".csv")
+        else "docx"
+        if payload.filename.lower().endswith(".docx")
+        else "xlsx"
+    )
     storage_key = f"imports/{auth.user.id}/{import_id}/source.{source_format}"
     try:
         grant = await storage.create_upload_grant(
@@ -505,6 +535,12 @@ async def map_import(
             raise auth_error(
                 "IMPORT_SHEET_SELECTION_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT
             )
+        if any(
+            decision.source_row_number <= payload.header_row
+            or decision.source_row_number > int(str(sheet["rows"]))
+            for decision in payload.catalogue_decisions
+        ):
+            raise auth_error("IMPORT_MAPPING_INVALID", status.HTTP_422_UNPROCESSABLE_CONTENT)
         targets = [column.target for column in payload.columns if column.target != "ignore"]
         mapped_columns = [column.column for column in payload.columns]
         expected_columns = set(range(1, int(str(sheet["columns"])) + 1))

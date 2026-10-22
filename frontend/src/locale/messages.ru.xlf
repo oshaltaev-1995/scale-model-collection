@@ -415,7 +415,7 @@
       <trans-unit id="importTab" datatype="html"><source> Import XLSX / CSV </source><target state="final"> Импорт XLSX / CSV </target></trans-unit>
       <trans-unit id="exportTab" datatype="html"><source> Export data </source><target state="final"> Экспорт данных </target></trans-unit>
       <trans-unit id="uploadTabularSource" datatype="html"><source>Upload tabular source</source><target state="final">Загрузить табличный источник</target></trans-unit>
-      <trans-unit id="uploadTabularSourceHelp" datatype="html"><source> Excel .xlsx or UTF-8 .csv, up to 20 MiB. The private source is inspected by a background worker. </source><target state="final"> Excel .xlsx или CSV в UTF-8 размером до 20 МиБ. Приватный источник проверяется фоновым обработчиком. </target></trans-unit>
+      <trans-unit id="uploadTabularSourceHelp" datatype="html"><source> Excel .xlsx, UTF-8 .csv, or a simple table in .docx, up to 20 MiB. The private source is inspected by a background worker. </source><target state="final"> Excel .xlsx, CSV в UTF-8 или простая таблица в .docx размером до 20 МиБ. Приватный источник проверяется фоновым обработчиком. </target></trans-unit>
       <trans-unit id="tabularSourceFile" datatype="html"><source>XLSX or CSV source</source><target state="final">Источник XLSX или CSV</target></trans-unit>
       <trans-unit id="uploadParse" datatype="html"><source> Upload and parse safely </source><target state="final"> Загрузить и безопасно разобрать </target></trans-unit>
       <trans-unit id="importJobsEyebrow" datatype="html"><source>Background jobs</source><target state="final">Фоновые задания</target></trans-unit>
@@ -528,7 +528,7 @@
       <trans-unit id="downloadZip" datatype="html"><source> Download backup ZIP </source><target state="final"> Скачать резервную копию ZIP </target></trans-unit>
       <trans-unit id="statusRunning" datatype="html"><source>Preparing</source><target state="final">Подготовка</target></trans-unit>
       <trans-unit id="transferCollectionsError" datatype="html"><source>Could not load collections.</source><target state="final">Не удалось загрузить коллекции.</target></trans-unit>
-      <trans-unit id="tabularFileOnlyError" datatype="html"><source>Choose an .xlsx or UTF-8 .csv file.</source><target state="final">Выберите файл .xlsx или CSV в UTF-8.</target></trans-unit>
+      <trans-unit id="tabularFileOnlyError" datatype="html"><source>Choose an .xlsx, UTF-8 .csv, or simple-table .docx file.</source><target state="final">Выберите файл .xlsx, CSV в UTF-8 или .docx с простой таблицей.</target></trans-unit>
       <trans-unit id="importUploading" datatype="html"><source>Uploading source to private quarantine…</source><target state="final">Источник загружается в приватный карантин…</target></trans-unit>
       <trans-unit id="importQueued" datatype="html"><source>Source queued for safe background parsing.</source><target state="final">Источник поставлен в очередь безопасного фонового разбора.</target></trans-unit>
       <trans-unit id="importUploadError" datatype="html"><source>Source upload could not be completed.</source><target state="final">Не удалось завершить загрузку источника.</target></trans-unit>
@@ -2464,7 +2464,6 @@
       <trans-unit id="cataloguePickerItemCount" datatype="html"><source><x id="ITEM_COUNT" equiv-text="group.item_count"/> records</source><target state="final"><x id="ITEM_COUNT" equiv-text="group.item_count"/> записей</target></trans-unit>
       <trans-unit id="catalogueMakerLoading" datatype="html"><source>Loading manufacturer…</source><target state="final">Загрузка производителя…</target></trans-unit>
       <trans-unit id="catalogueManufacturerEyebrow" datatype="html"><source> Scale-model maker / publisher </source><target state="final">Производитель масштабной модели / издательство</target></trans-unit>
-      <trans-unit id="catalogueSeriesRecordCount" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ series.item_count || 0 }}"/> records</source><target state="final"><x id="INTERPOLATION" equiv-text="{{ series.item_count || 0 }}"/> записей</target></trans-unit>
       <trans-unit id="catalogueNoPublishedRecords" datatype="html"><source>No published records yet.</source><target state="final">Опубликованных записей пока нет.</target></trans-unit>
       <trans-unit id="catalogueSeriesLoading" datatype="html"><source>Loading series…</source><target state="final">Загрузка серии…</target></trans-unit>
       <trans-unit id="catalogueSeriesComposition" datatype="html"><source>Series composition</source><target state="final">Состав серии</target></trans-unit>
@@ -2599,7 +2598,6 @@
       <trans-unit id="catalogueLogoPublicSource" datatype="html"><source>Logo source</source><target state="final">Источник логотипа</target></trans-unit>
       <trans-unit id="catalogueBrowseByCatalogues" datatype="html"><source>Catalogues</source><target state="final">Каталоги</target></trans-unit>
       <trans-unit id="catalogueAllModelsLink" datatype="html"><source>All models and search</source><target state="final">Все модели и поиск</target></trans-unit>
-      <trans-unit id="catalogueRecordsShort" datatype="html"><source>records</source><target state="final">позиций</target></trans-unit>
       <trans-unit id="catalogueLogoGeneratedArtwork" datatype="html"><source> Original generated OMA navigation artwork </source><target state="final"> Собственное сгенерированное оформление навигации OMA </target></trans-unit>
       <trans-unit id="catalogueLogoLocalSourceHint" datatype="html"><source> Optional for original local artwork. Record authorship or generation details below instead of inventing an external URL. </source><target state="final"> Для собственного локального оформления поле необязательно. Укажите ниже авторство или сведения о генерации, не придумывая внешнюю ссылку. </target></trans-unit>
       <trans-unit id="catalogueLogoLocalOriginal" datatype="html"><source>Local original; no external source URL</source><target state="final">Локальный оригинал; внешней ссылки на источник нет</target></trans-unit>
@@ -2608,6 +2606,23 @@
       <trans-unit id="pageOf" datatype="html"><source>Page <x id="INTERPOLATION" equiv-text="{{ page() }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></source><target state="final">Страница <x id="INTERPOLATION" equiv-text="{{ page() }}"/> из <x id="INTERPOLATION_1" equiv-text="{{ pageCount() }}"/></target></trans-unit>
       <trans-unit id="catalogueManageResultCount" datatype="html"><source><x id="RECORD_COUNT" equiv-text="this.total()"/> records</source><target state="final">Записей: <x id="RECORD_COUNT" equiv-text="this.total()"/></target></trans-unit>
       <trans-unit id="wishlistEmptyHint" datatype="html"><source> Use the primary action above to choose an exact Catalogue record or add a model manually. </source><target state="final"> Используйте основную кнопку выше, чтобы выбрать точную запись каталога или добавить модель вручную. </target></trans-unit>
+      <trans-unit id="catalogueComingSoon" datatype="html"><source>Coming soon</source><target state="final">Готовится</target></trans-unit>
+      <trans-unit id="importCatalogueId" datatype="html"><source> Exact Catalogue ID </source><target state="final"> Точный ID Catalogue </target></trans-unit>
+      <trans-unit id="importCatalogueDecision" datatype="html"><source>Catalogue relationship</source><target state="final">Связь с Catalogue</target></trans-unit>
+      <trans-unit id="importCatalogueAutomatic" datatype="html"><source> Use only an unambiguous strong match </source><target state="final"> Использовать только однозначное точное совпадение </target></trans-unit>
+      <trans-unit id="importCatalogueUnlinked" datatype="html"><source> Import without a Catalogue link </source><target state="final"> Импортировать без связи с Catalogue </target></trans-unit>
+      <trans-unit id="importExcludeRow" datatype="html"><source> Exclude this source row </source><target state="final"> Исключить эту строку источника </target></trans-unit>
+      <trans-unit id="importCatalogueAutoSelected" datatype="html"><source> Strong unambiguous match: <x id="INTERPOLATION" equiv-text="{{ catalogueCandidateLabel(match.selected) }}"/> </source><target state="final"> Однозначное точное совпадение: <x id="INTERPOLATION" equiv-text="{{ catalogueCandidateLabel(match.selected) }}"/> </target></trans-unit>
+      <trans-unit id="issueCatalogueIdInvalid" datatype="html"><source>The Catalogue ID is not a valid UUID.</source><target state="final">ID Catalogue не является корректным UUID.</target></trans-unit>
+      <trans-unit id="issueCatalogueIdUnavailable" datatype="html"><source>The selected Catalogue record is unavailable or unpublished.</source><target state="final">Выбранная запись Catalogue недоступна или не опубликована.</target></trans-unit>
+      <trans-unit id="issueCatalogueReviewRequired" datatype="html"><source>Choose an unambiguous Catalogue record, explicitly leave this item unlinked, or exclude the row.</source><target state="final">Выберите однозначную запись Catalogue, явно оставьте предмет без связи или исключите строку.</target></trans-unit>
+      <trans-unit id="issueUserExcludedRow" datatype="html"><source>You explicitly excluded this source row.</source><target state="final">Вы явно исключили эту строку источника.</target></trans-unit>
+      <trans-unit id="errorNotDocx" datatype="html"><source>The file is not a valid .docx document.</source><target state="final">Файл не является корректным документом .docx.</target></trans-unit>
+      <trans-unit id="errorMalformedDocx" datatype="html"><source>The Word document is malformed or unsupported.</source><target state="final">Документ Word повреждён или не поддерживается.</target></trans-unit>
+      <trans-unit id="errorDocxNoTables" datatype="html"><source>The Word document contains no importable tables. Text outside tables is not imported.</source><target state="final">В документе Word нет таблиц, пригодных для импорта. Текст вне таблиц не импортируется.</target></trans-unit>
+      <trans-unit id="errorDocxComplexTable" datatype="html"><source>The selected Word document uses merged or nested table cells. Use a simple rectangular table.</source><target state="final">В выбранном документе Word есть объединённые или вложенные ячейки. Используйте простую прямоугольную таблицу.</target></trans-unit>
+      <trans-unit id="errorImportCatalogueStale" datatype="html"><source>A reviewed Catalogue record changed or became unavailable. Build and review a new preview.</source><target state="final">Проверенная запись Catalogue изменилась или стала недоступна. Создайте и проверьте новый предпросмотр.</target></trans-unit>
+      <trans-unit id="issueFieldCatalogueId" datatype="html"><source>Catalogue ID</source><target state="final">ID Catalogue</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -49,8 +49,8 @@
         <div>
           <h2 i18n="@@uploadTabularSource">Upload tabular source</h2>
           <p i18n="@@uploadTabularSourceHelp">
-            Excel .xlsx or UTF-8 .csv, up to 20 MiB. The private source is inspected by a background
-            worker.
+            Excel .xlsx, UTF-8 .csv, or a simple table in .docx, up to 20 MiB. The private source is
+            inspected by a background worker.
           </p>
         </div>
         <label>
@@ -68,7 +68,7 @@
           <input
             name="sourceFile"
             type="file"
-            accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+            accept=".xlsx,.csv,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/csv"
             (input)="chooseFile($event)"
             (change)="chooseFile($event)"
             required
@@ -320,6 +320,9 @@
                           </option>
                           <option value="item.article_number" i18n="@@importArticleNumber">
                             Article number
+                          </option>
+                          <option value="catalogue.id" i18n="@@importCatalogueId">
+                            Exact Catalogue ID
                           </option>
                           <option value="item.series" i18n="@@seriesLabel">Series</option>
                           <option value="item.scale" i18n="@@scaleLabel">Scale</option>
@@ -730,6 +733,38 @@
                         }
                       </div>
                     </div>
+                    @if (catalogueMatch(row); as match) {
+                      <div class="catalogue-decision">
+                        <label>
+                          <span i18n="@@importCatalogueDecision">Catalogue relationship</span>
+                          <select
+                            [name]="'catalogue-decision-' + row.source_row_number"
+                            [(ngModel)]="catalogueChoices[row.source_row_number]"
+                            (change)="catalogueChoiceChanged()"
+                          >
+                            <option value="auto" i18n="@@importCatalogueAutomatic">
+                              Use only an unambiguous strong match
+                            </option>
+                            @for (candidate of catalogueCandidates(row); track candidate.id) {
+                              <option [value]="'link:' + candidate.id">
+                                {{ catalogueCandidateLabel(candidate) }}
+                              </option>
+                            }
+                            <option value="unlinked" i18n="@@importCatalogueUnlinked">
+                              Import without a Catalogue link
+                            </option>
+                            <option value="exclude" i18n="@@importExcludeRow">
+                              Exclude this source row
+                            </option>
+                          </select>
+                        </label>
+                        @if (match.selection === 'automatic_strong' && match.selected) {
+                          <small i18n="@@importCatalogueAutoSelected">
+                            Strong unambiguous match: {{ catalogueCandidateLabel(match.selected) }}
+                          </small>
+                        }
+                      </div>
+                    }
                     @if (row.issues.length) {
                       <ul class="issues">
                         @for (issue of row.issues; track $index) {

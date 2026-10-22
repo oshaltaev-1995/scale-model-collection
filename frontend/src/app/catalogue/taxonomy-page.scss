@@ -61,6 +61,10 @@
   font-size: var(--ov-text-sm);
   margin-block: var(--ov-space-2) 0;
 }
+.taxonomy-header .coming-soon {
+  color: var(--smc-terracotta);
+  font-weight: 750;
+}
 .taxonomy-facts {
   display: flex;
   flex-wrap: wrap;

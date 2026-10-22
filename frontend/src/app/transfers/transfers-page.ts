@@ -20,6 +20,8 @@ import {
   CsvDelimiterMode,
   ExportJob,
   ImportJob,
+  ImportCatalogueCandidate,
+  ImportCatalogueMatch,
   ImportMappingRequest,
   ImportPreviewRow,
   ImportRowTagDecision,
@@ -97,6 +99,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   protected readonly customOptions: Record<string, string> = {};
   protected readonly categoryChoices: Record<string, string> = {};
   protected readonly categoryNewNames: Record<string, string> = {};
+  protected readonly catalogueChoices: Record<number, string> = {};
   protected exportScope: 'all' | 'collection' = 'all';
   protected exportKind: 'portable_backup' | 'readable_xlsx' | 'account_data' = 'readable_xlsx';
   protected exportCollectionId = '';
@@ -236,8 +239,10 @@ export class TransfersPage implements OnInit, OnDestroy {
     const file = this.sourceFile();
     if (!file || !this.targetCollectionId) return;
     const lowered = file.name.toLocaleLowerCase();
-    if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv')) {
-      this.error.set($localize`:@@tabularFileOnlyError:Choose an .xlsx or UTF-8 .csv file.`);
+    if (!lowered.endsWith('.xlsx') && !lowered.endsWith('.csv') && !lowered.endsWith('.docx')) {
+      this.error.set(
+        $localize`:@@tabularFileOnlyError:Choose an .xlsx, UTF-8 .csv, or simple-table .docx file.`,
+      );
       return;
     }
     const generation = this.beginImportWork();
@@ -284,6 +289,7 @@ export class TransfersPage implements OnInit, OnDestroy {
     this.recognizeImportSuccess(job);
     this.reviewed = false;
     this.previewRows.set([]);
+    this.clearCatalogueChoices();
     this.prepareMapping(job);
     if (job.summary['source_rows']) this.loadPreview(job.id, 1, generation);
     if (this.processingImport(job.status)) this.watchImport(job.id, generation);
@@ -306,6 +312,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected prepareColumns(): void {
+    this.clearCatalogueChoices();
     const sheet = this.currentSheet();
     if (!sheet || this.headerRow < 1 || this.headerRow > sheet.context.length) {
       this.columnMappings.set([]);
@@ -321,6 +328,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected mappingChanged(mapping: ColumnMapping): void {
+    this.clearCatalogueChoices();
     if (mapping.target === `custom-new:column-${mapping.column}`) {
       this.customNames[mapping.target] ||= mapping.header || $localize`:@@customField:Custom field`;
       this.customTypes[mapping.target] ||= 'text';
@@ -399,6 +407,13 @@ export class TransfersPage implements OnInit, OnDestroy {
       default_acquisition_type: this.defaultAcquisitionType,
       default_packaging_status: this.defaultPackagingStatus || null,
       skip_invalid_rows: this.skipInvalidRows,
+      catalogue_decisions: Object.entries(this.catalogueChoices).map(([sourceRow, choice]) => ({
+        source_row_number: Number(sourceRow),
+        action: choice.startsWith('link:')
+          ? ('link' as const)
+          : (choice as 'auto' | 'unlinked' | 'exclude'),
+        ...(choice.startsWith('link:') ? { catalogue_item_id: choice.slice(5) } : {}),
+      })),
     };
     this.transfers
       .mapImport(job.id, request)
@@ -546,6 +561,10 @@ export class TransfersPage implements OnInit, OnDestroy {
       TAG_INVALID: $localize`:@@issueTagInvalid:This Tag name is invalid. Use the same naming rules as personal Tags.`,
       TAG_LIMIT_EXCEEDED: $localize`:@@issueTagLimit:An Item may have at most 50 unique Tags.`,
       TAG_NORMALIZED_DUPLICATE: $localize`:@@issueTagNormalizedDuplicate:An equivalent Tag in this row was collapsed after Unicode and case normalization.`,
+      CATALOGUE_ID_INVALID: $localize`:@@issueCatalogueIdInvalid:The Catalogue ID is not a valid UUID.`,
+      CATALOGUE_ID_UNAVAILABLE: $localize`:@@issueCatalogueIdUnavailable:The selected Catalogue record is unavailable or unpublished.`,
+      CATALOGUE_MATCH_REVIEW_REQUIRED: $localize`:@@issueCatalogueReviewRequired:Choose an unambiguous Catalogue record, explicitly leave this item unlinked, or exclude the row.`,
+      USER_EXCLUDED_ROW: $localize`:@@issueUserExcludedRow:You explicitly excluded this source row.`,
     };
     return labels[code] ?? $localize`:@@unknownImportIssue:Unrecognised import issue`;
   }
@@ -563,6 +582,10 @@ export class TransfersPage implements OnInit, OnDestroy {
     if (!code) return '';
     const labels: Record<string, string> = {
       IMPORT_NOT_XLSX: $localize`:@@errorNotXlsx:The file is not a valid .xlsx workbook.`,
+      IMPORT_NOT_DOCX: $localize`:@@errorNotDocx:The file is not a valid .docx document.`,
+      IMPORT_MALFORMED_DOCX: $localize`:@@errorMalformedDocx:The Word document is malformed or unsupported.`,
+      IMPORT_DOCX_NO_TABLES: $localize`:@@errorDocxNoTables:The Word document contains no importable tables. Text outside tables is not imported.`,
+      IMPORT_DOCX_COMPLEX_TABLE: $localize`:@@errorDocxComplexTable:The selected Word document uses merged or nested table cells. Use a simple rectangular table.`,
       IMPORT_CSV_ENCODING: $localize`:@@errorCsvEncoding:CSV must use UTF-8 or UTF-8 with BOM. Export it as UTF-8 and upload again.`,
       IMPORT_CSV_DELIMITER_AMBIGUOUS: $localize`:@@errorCsvDelimiterAmbiguous:CSV delimiter could not be selected safely. Choose Comma, Semicolon, or Tab and upload again.`,
       IMPORT_CSV_DELIMITER_INVALID: $localize`:@@errorCsvDelimiterInvalid:The selected CSV delimiter is not supported.`,
@@ -604,6 +627,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       IMPORT_APPLY_WORKER_FAILED: $localize`:@@errorImportApplyWorker:Atomic apply could not finish after safe retries. No partial import was committed; build and approve a new preview.`,
       IMPORT_TAG_PREVIEW_STALE: $localize`:@@errorImportTagPreviewStale:A reviewed existing Tag changed or was deleted. No partial import was committed; build and review a new preview.`,
       IMPORT_TAG_CONFLICT: $localize`:@@errorImportTagConflict:Tag definitions changed during apply and could not be resolved safely. No partial import was committed; build a new preview.`,
+      IMPORT_CATALOGUE_PREVIEW_STALE: $localize`:@@errorImportCatalogueStale:A reviewed Catalogue record changed or became unavailable. Build and review a new preview.`,
       IMPORT_TAG_DISTINCT_LIMIT: $localize`:@@errorImportTagDistinctLimit:This import contains more than 10,000 distinct Tags. Reduce the Tag set and upload again.`,
       EXPORT_ORIGINAL_MISSING: $localize`:@@errorOriginalMissing:An expected original photo is missing; no incomplete export was published.`,
       EXPORT_ORIGINAL_INTEGRITY: $localize`:@@errorOriginalIntegrity:An original photo changed while the backup was being prepared. No incomplete export was published; try again.`,
@@ -630,7 +654,7 @@ export class TransfersPage implements OnInit, OnDestroy {
   }
 
   protected formatLabel(job: ImportJob): string {
-    return job.source_format === 'csv' ? 'CSV' : 'XLSX';
+    return job.source_format.toUpperCase();
   }
 
   protected delimiterLabel(value: ImportJob['delimiter'] | CsvDelimiterMode): string {
@@ -662,6 +686,7 @@ export class TransfersPage implements OnInit, OnDestroy {
       'packaging.date': $localize`:@@issueFieldPackagingDate:Packaging date`,
       category: $localize`:@@issueFieldCategory:Category`,
       tags: $localize`:@@issueFieldTags:Tags`,
+      'catalogue.id': $localize`:@@issueFieldCatalogueId:Catalogue ID`,
     };
     if (labels[field]) return labels[field];
     if (field.startsWith('custom')) {
@@ -694,6 +719,42 @@ export class TransfersPage implements OnInit, OnDestroy {
     return state === 'existing'
       ? $localize`:@@tagDecisionExisting:Existing Tag — will reuse`
       : $localize`:@@tagDecisionPlanned:New Tag — will create`;
+  }
+
+  protected catalogueMatch(row: ImportPreviewRow): ImportCatalogueMatch | null {
+    const value = row.normalized['catalogue_match'];
+    return typeof value === 'object' && value !== null ? (value as ImportCatalogueMatch) : null;
+  }
+
+  protected catalogueCandidates(row: ImportPreviewRow): ImportCatalogueCandidate[] {
+    const match = this.catalogueMatch(row);
+    const candidates = [...(match?.candidates ?? [])];
+    if (match?.selected && !candidates.some((row) => row.id === match.selected?.id)) {
+      candidates.unshift(match.selected);
+    }
+    return candidates;
+  }
+
+  protected catalogueCandidateLabel(candidate: ImportCatalogueCandidate): string {
+    const context = [
+      candidate.manufacturer,
+      candidate.series,
+      candidate.issue_number,
+      candidate.article_number,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return `${candidate.name}${context ? ` — ${context}` : ''}`;
+  }
+
+  protected catalogueChoiceChanged(): void {
+    this.reviewed = false;
+  }
+
+  private clearCatalogueChoices(): void {
+    for (const key of Object.keys(this.catalogueChoices)) {
+      delete this.catalogueChoices[Number(key)];
+    }
   }
 
   private prepareMapping(job: ImportJob): void {
@@ -781,6 +842,18 @@ export class TransfersPage implements OnInit, OnDestroy {
           return;
         }
         this.previewRows.set(result.rows);
+        for (const row of result.rows) {
+          if (this.catalogueChoices[row.source_row_number]) continue;
+          const match = this.catalogueMatch(row);
+          this.catalogueChoices[row.source_row_number] =
+            match?.selection === 'explicit' && match.selected
+              ? `link:${match.selected.id}`
+              : match?.selection === 'explicit' && match.state === 'unlinked'
+                ? 'unlinked'
+                : match?.selection === 'explicit' && match.state === 'excluded'
+                  ? 'exclude'
+                  : 'auto';
+        }
         this.previewPage.set(result.page);
         this.previewTotal.set(result.total);
       },

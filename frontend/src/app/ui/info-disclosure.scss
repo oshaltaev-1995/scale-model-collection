@@ -66,7 +66,7 @@
   box-shadow: var(--ov-shadow-raised);
   color: var(--smc-graphite);
   font-size: var(--ov-text-sm);
-  left: var(--info-left, 1rem);
+  left: 1rem;
   line-height: 1.5;
   margin: 0;
   max-height: calc(100dvh - 2rem);
@@ -74,7 +74,7 @@
   padding: 0.85rem 1rem;
   position: fixed;
   text-align: start;
-  top: var(--info-top, 1rem);
+  top: 1rem;
   width: min(22rem, calc(100vw - 2rem));
   z-index: 30;
 }

@@ -1,0 +1,235 @@
+"""Bounded deterministic Catalogue matching for import preview rows."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from scale_model_collection.catalogue_domain import normalize_catalogue_name
+from scale_model_collection.models import (
+    CatalogueAlias,
+    CatalogueArticleAssignment,
+    CatalogueArticleCode,
+    CatalogueBrand,
+    CatalogueItem,
+    CatalogueManufacturer,
+    CatalogueScale,
+    CatalogueSeries,
+)
+
+
+def _normal(value: object | None, maximum_length: int = 500) -> str | None:
+    if value is None or not str(value).strip():
+        return None
+    try:
+        return normalize_catalogue_name(str(value), maximum_length=maximum_length)[1]
+    except ValueError:
+        return None
+
+
+@dataclass(frozen=True, slots=True)
+class ImportCatalogueCandidate:
+    id: UUID
+    name: str
+    manufacturer: str
+    series: str | None
+    article_number: str | None
+    issue_number: str | None
+    score: int
+    reasons: tuple[str, ...]
+
+    def projection(self) -> dict[str, object]:
+        return {
+            "id": str(self.id),
+            "name": self.name,
+            "manufacturer": self.manufacturer,
+            "series": self.series,
+            "article_number": self.article_number,
+            "issue_number": self.issue_number,
+            "score": self.score,
+            "reasons": list(self.reasons),
+        }
+
+
+class ImportCatalogueIndex:
+    def __init__(self) -> None:
+        self.rows: dict[
+            UUID,
+            tuple[
+                CatalogueItem,
+                CatalogueManufacturer,
+                CatalogueSeries | None,
+                CatalogueBrand | None,
+                CatalogueScale | None,
+            ],
+        ] = {}
+        self.aliases: dict[UUID, set[str]] = defaultdict(set)
+        self.articles: dict[UUID, set[str]] = defaultdict(set)
+        self.by_name: dict[str, set[UUID]] = defaultdict(set)
+        self.by_article: dict[str, set[UUID]] = defaultdict(set)
+        self.by_issue: dict[str, set[UUID]] = defaultdict(set)
+
+    @classmethod
+    async def load(cls, session: AsyncSession) -> ImportCatalogueIndex:
+        value = cls()
+        rows = (
+            await session.execute(
+                select(
+                    CatalogueItem,
+                    CatalogueManufacturer,
+                    CatalogueSeries,
+                    CatalogueBrand,
+                    CatalogueScale,
+                )
+                .join(
+                    CatalogueManufacturer, CatalogueManufacturer.id == CatalogueItem.manufacturer_id
+                )
+                .outerjoin(CatalogueSeries, CatalogueSeries.id == CatalogueItem.series_id)
+                .outerjoin(CatalogueBrand, CatalogueBrand.id == CatalogueItem.brand_id)
+                .outerjoin(CatalogueScale, CatalogueScale.id == CatalogueItem.scale_id)
+                .where(
+                    CatalogueItem.editorial_state == "published",
+                    CatalogueItem.merged_into_id.is_(None),
+                    CatalogueManufacturer.editorial_state == "published",
+                )
+            )
+        ).all()
+        ids = [row[0].id for row in rows]
+        for item, manufacturer, series, brand, scale in rows:
+            value.rows[item.id] = (item, manufacturer, series, brand, scale)
+            value.by_name[item.normalized_name].add(item.id)
+            if item.normalized_display_name_ru:
+                value.by_name[item.normalized_display_name_ru].add(item.id)
+            article = _normal(item.article_number, 100)
+            issue = _normal(item.issue_number, 64)
+            if article:
+                value.articles[item.id].add(article)
+                value.by_article[article].add(item.id)
+            if issue:
+                value.by_issue[issue].add(item.id)
+        if ids:
+            for item_id, normalized in (
+                await session.execute(
+                    select(CatalogueAlias.catalogue_item_id, CatalogueAlias.normalized_value).where(
+                        CatalogueAlias.catalogue_item_id.in_(ids)
+                    )
+                )
+            ).all():
+                value.aliases[item_id].add(normalized)
+                value.by_name[normalized].add(item_id)
+            for item_id, normalized in (
+                await session.execute(
+                    select(
+                        CatalogueArticleAssignment.catalogue_item_id,
+                        CatalogueArticleCode.normalized_code,
+                    )
+                    .join(
+                        CatalogueArticleCode,
+                        CatalogueArticleCode.id == CatalogueArticleAssignment.article_code_id,
+                    )
+                    .where(CatalogueArticleAssignment.catalogue_item_id.in_(ids))
+                )
+            ).all():
+                value.articles[item_id].add(normalized)
+                value.by_article[normalized].add(item_id)
+        return value
+
+    def candidate(
+        self, item_id: UUID, *, score: int = 0, reasons: tuple[str, ...] = ()
+    ) -> ImportCatalogueCandidate | None:
+        row = self.rows.get(item_id)
+        if row is None:
+            return None
+        item, manufacturer, series, _brand, _scale = row
+        return ImportCatalogueCandidate(
+            id=item.id,
+            name=item.display_name_ru or item.display_name_en or item.name,
+            manufacturer=manufacturer.display_name_ru
+            or manufacturer.display_name_en
+            or manufacturer.name,
+            series=(series.display_name_ru or series.display_name_en or series.name)
+            if series
+            else None,
+            article_number=item.article_number,
+            issue_number=item.issue_number,
+            score=score,
+            reasons=reasons,
+        )
+
+    def matches(
+        self, normalized: dict[str, Any], *, limit: int = 5
+    ) -> list[ImportCatalogueCandidate]:
+        item_data = normalized.get("item")
+        if not isinstance(item_data, dict):
+            return []
+        name = _normal(item_data.get("name"), 240)
+        prototype = _normal(item_data.get("prototype_model"), 200)
+        manufacturer = _normal(item_data.get("model_manufacturer"), 160)
+        series_name = _normal(item_data.get("series"), 160)
+        article = _normal(item_data.get("article_number"), 100)
+        issue = _normal(item_data.get("model_number"), 100)
+        scale = str(item_data.get("scale") or "").replace(" ", "") or None
+        candidate_ids: set[UUID] = set()
+        for identity in (name, prototype):
+            if identity:
+                candidate_ids.update(self.by_name.get(identity, set()))
+        if article:
+            candidate_ids.update(self.by_article.get(article, set()))
+        if issue:
+            candidate_ids.update(self.by_issue.get(issue, set()))
+        candidates: list[ImportCatalogueCandidate] = []
+        for item_id in candidate_ids:
+            item, maker, series, _brand, catalogue_scale = self.rows[item_id]
+            reasons: list[str] = []
+            score = 0
+            identity_values = {value for value in (name, prototype) if value}
+            if (
+                item.normalized_name in identity_values
+                or item.normalized_display_name_ru in identity_values
+            ):
+                reasons.append("exact_name")
+                score += 45
+            elif identity_values & self.aliases[item_id]:
+                reasons.append("alias")
+                score += 40
+            maker_match = manufacturer == maker.normalized_name if manufacturer else False
+            if maker_match:
+                reasons.append("manufacturer")
+                score += 30
+            series_match = (
+                series_name == series.normalized_name if series and series_name else False
+            )
+            if series_match:
+                reasons.append("series")
+                score += 30
+            article_match = article in self.articles[item_id] if article else False
+            if article_match:
+                reasons.append("article")
+                score += 35
+            issue_match = issue == _normal(item.issue_number, 64) if issue else False
+            if issue_match:
+                reasons.append("issue")
+                score += 30
+            if scale and catalogue_scale and scale == catalogue_scale.display_name.replace(" ", ""):
+                reasons.append("scale")
+                score += 10
+            # Article-only/name-only matches remain visible but never silently become strong.
+            if score:
+                candidate = self.candidate(item_id, score=score, reasons=tuple(reasons))
+                if candidate:
+                    candidates.append(candidate)
+        candidates.sort(key=lambda row: (-row.score, row.name.casefold(), str(row.id)))
+        return candidates[:limit]
+
+    @staticmethod
+    def auto_select(candidates: list[ImportCatalogueCandidate]) -> ImportCatalogueCandidate | None:
+        if not candidates or candidates[0].score < 70:
+            return None
+        if len(candidates) > 1 and candidates[1].score == candidates[0].score:
+            return None
+        return candidates[0]

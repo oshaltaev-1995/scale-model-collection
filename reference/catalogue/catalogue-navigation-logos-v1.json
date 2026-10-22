@@ -1,0 +1,66 @@
+{
+  "version": "catalogue-navigation-logos-v1",
+  "approved_by_owner": true,
+  "approved_on": "2026-10-22",
+  "rights_basis": "generated",
+  "usage_context": "OMA VERSTAS Catalogue navigation artwork only; not an official manufacturer or publisher mark and not evidence of partnership.",
+  "legal_note": "Owner-provided local generated artwork. Original files are retained unchanged; only transparent display derivatives may be optically trimmed.",
+  "logos": [
+    {
+      "filename": "Авторский логотип Автолегенды СССР.png",
+      "sha256": "4df1c682573655579f588732f0f7bc2de9d804e6b78e22aa09514d5077bd6700",
+      "target_kind": "series",
+      "target_key": "9247bf3c-4983-4377-9e6b-b305c685d627",
+      "label": "Автолегенды СССР"
+    },
+    {
+      "filename": "Автолегенды СССР — грузовики-1.png",
+      "sha256": "08436a573684d5acd899d909a38c67e4d07146a959504b43b969ef7e096c8ff6",
+      "target_kind": "series",
+      "target_key": "cbc4c49c-28d8-4b74-8c13-aa57633ce4bb",
+      "label": "Автолегенды СССР. Грузовики"
+    },
+    {
+      "filename": "Автолегенды_ новая эпоха-2.png",
+      "sha256": "4611b598c934ad508b9929c82013eee290b0bdb749332fe92d7c580f04586a70",
+      "target_kind": "series",
+      "target_key": "e852564d-fb53-4e64-a41c-43e808315426",
+      "label": "Автолегенды. Новая эпоха"
+    },
+    {
+      "filename": "Исправленная буква Л в логотипе-4.png",
+      "sha256": "a2d42baf7a84b37a6eeb937e8bd6a4e3181885b4a3df5de89948418ad572a96a",
+      "target_kind": "series",
+      "target_key": "21c5ddb8-a0ad-47ee-8e8d-e9c9769a29e4",
+      "label": "Автомобиль на службе"
+    },
+    {
+      "filename": "Исправленный логотип Саратовская линия.png",
+      "sha256": "1eff438e110cd59f386e1a6e7bd3c50338d5768be3eccaee78ab209ee94223b5",
+      "target_kind": "manufacturer_group",
+      "target_key": "saratov-lineage",
+      "label": "Саратовская линия"
+    },
+    {
+      "filename": "Типографический знак Наш автопром-6.png",
+      "sha256": "165771eef08575a35efebff47d212c90895f3e37d3a087dae699c93f50c4d28e",
+      "target_kind": "manufacturer_group",
+      "target_key": "nash-avtoprom",
+      "label": "Наш автопром"
+    },
+    {
+      "filename": "Каталожный логотип IST Models-9.png",
+      "sha256": "bb6653ea6b0672ec65e2aea728008634e763dc869a0bada272abe9f8f40b8cb2",
+      "target_kind": "manufacturer",
+      "target_key": "36be965d-6008-5df4-9d2c-872123272b57",
+      "label": "IST Models"
+    },
+    {
+      "filename": "Редакционный логотип DIP MODELS-7.png",
+      "sha256": "b9c0a0f4f9276c659faa5470bf306412890662d9b6bab0595e64c9c83c0b9c14",
+      "target_kind": "manufacturer",
+      "target_key": "082e239a-3f2d-5c4a-944a-3aa6a6cc16a0",
+      "label": "DiP Models"
+    }
+  ]
+}

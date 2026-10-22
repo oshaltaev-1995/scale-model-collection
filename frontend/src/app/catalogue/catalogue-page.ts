@@ -14,6 +14,7 @@ import {
   SARATOV_HISTORICAL_LINEAGE_GROUP,
 } from '../core/catalogue.service';
 import { CollectionService } from '../core/collection.service';
+import { localizedCountNoun } from '../core/localized-count';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { InfoDisclosure } from '../ui/info-disclosure';
 import { SearchablePicker, SearchablePickerOption } from '../ui/searchable-picker';
@@ -155,11 +156,13 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected manufacturerOptions(): SearchablePickerOption[] {
-    const manufacturers = this.navigationManufacturers().map((manufacturer) => ({
-      value: `manufacturer:${manufacturer.id}`,
-      label: manufacturer.display_name || manufacturer.name,
-      description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
-    }));
+    const manufacturers = this.navigationManufacturers()
+      .filter((manufacturer) => (manufacturer.item_count ?? 0) > 0)
+      .map((manufacturer) => ({
+        value: `manufacturer:${manufacturer.id}`,
+        label: manufacturer.display_name || manufacturer.name,
+        description: $localize`:@@cataloguePickerItemCount:${manufacturer.item_count ?? 0}:ITEM_COUNT: records`,
+      }));
     const groups = this.manufacturerGroups().map((group) => ({
       value: `group:${group.key}`,
       label: this.groupLabel(group),
@@ -188,7 +191,10 @@ export class CataloguePage implements OnInit, OnDestroy {
         };
       });
     const ownerManagedManufacturers = this.navigationManufacturers()
-      .filter((manufacturer) => (manufacturer.item_count ?? 0) > 0)
+      .filter(
+        (manufacturer) =>
+          (manufacturer.item_count ?? 0) > 0 || manufacturer.is_catalogue_placeholder,
+      )
       .map((manufacturer) => ({
         key: `manufacturer:${manufacturer.id}`,
         item_count: manufacturer.item_count ?? 0,
@@ -199,11 +205,15 @@ export class CataloguePage implements OnInit, OnDestroy {
         logo_source_url: manufacturer.logo_source_url,
         logo_attribution: manufacturer.logo_attribution,
         public_slug: manufacturer.public_slug || manufacturer.id,
+        is_catalogue_placeholder: manufacturer.is_catalogue_placeholder,
       }));
     return [...groups, ...ownerManagedManufacturers];
   }
 
   protected catalogueSectionLink(group: CatalogueManufacturerGroup): string[] {
+    if (group.landing_manufacturer_id) {
+      return ['/catalogue/manufacturers', group.landing_manufacturer_id];
+    }
     if (group.key.startsWith('manufacturer:')) {
       return ['/catalogue/manufacturers', group.public_slug || group.key.slice(13)];
     }
@@ -211,7 +221,9 @@ export class CataloguePage implements OnInit, OnDestroy {
   }
 
   protected catalogueSectionQuery(group: CatalogueManufacturerGroup): { maker: string } | null {
-    return group.key.startsWith('manufacturer:') ? null : { maker: group.key };
+    return group.key.startsWith('manufacturer:') || group.landing_manufacturer_id
+      ? null
+      : { maker: group.key };
   }
 
   protected manufacturerFilterValue(): string {
@@ -235,6 +247,10 @@ export class CataloguePage implements OnInit, OnDestroy {
       'saratov-lineage': $localize`:@@cataloguePublicMakerSaratov:Saratov line (Tantal/Radon/Agat/Mossar)`,
     };
     return group.display_name ?? group.name ?? labels[group.key] ?? group.key;
+  }
+
+  protected recordCountLabel(count: number): string {
+    return localizedCountNoun(count, 'record');
   }
 
   protected goToPage(page: number): void {

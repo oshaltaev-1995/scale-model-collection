@@ -55,7 +55,9 @@ export class InfoDisclosure {
       return;
     }
     this.open.set(true);
-    queueMicrotask(() => this.positionPanel());
+    // Angular materializes the conditional panel after the click change-detection pass.
+    // Positioning in the next frame avoids measuring an absent/zero-sized panel at (0, 0).
+    requestAnimationFrame(() => this.positionPanel());
   }
 
   @HostListener('document:click', ['$event'])
@@ -73,7 +75,7 @@ export class InfoDisclosure {
   @HostListener('window:resize')
   @HostListener('window:scroll')
   protected repositionForViewportChange(): void {
-    if (this.open()) queueMicrotask(() => this.positionPanel());
+    if (this.open()) requestAnimationFrame(() => this.positionPanel());
   }
 
   private close(returnFocus: boolean): void {
@@ -90,17 +92,17 @@ export class InfoDisclosure {
     const gap = 8;
     const triggerBox = trigger.getBoundingClientRect();
     const panelBox = panel.getBoundingClientRect();
-    const left = Math.min(
-      Math.max(gutter, triggerBox.left),
-      window.innerWidth - panelBox.width - gutter,
-    );
+    const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const idealLeft = triggerBox.left + triggerBox.width / 2 - panelBox.width / 2;
+    const left = Math.min(Math.max(gutter, idealLeft), viewportWidth - panelBox.width - gutter);
     const below = triggerBox.bottom + gap;
     const top =
-      below + panelBox.height <= window.innerHeight - gutter
+      below + panelBox.height <= viewportHeight - gutter
         ? below
         : Math.max(gutter, triggerBox.top - panelBox.height - gap);
 
-    panel.style.setProperty('--info-left', `${left}px`);
-    panel.style.setProperty('--info-top', `${top}px`);
+    panel.style.left = `${Math.max(gutter, left)}px`;
+    panel.style.top = `${top}px`;
   }
 }

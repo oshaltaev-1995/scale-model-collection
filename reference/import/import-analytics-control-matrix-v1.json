@@ -1,0 +1,96 @@
+{
+  "version": "import-analytics-control-matrix-v1",
+  "prepared_on": "2026-10-22",
+  "catalogue_snapshot": {
+    "item_count": 1042,
+    "schema": "20261021_0059",
+    "evidence": "read-only production query before release"
+  },
+  "identities": {
+    "dea_al_1": "4755cf0f-9953-4884-930d-6effb040da1d",
+    "dea_al_10": "c645c092-e88c-4b85-b02b-2e1f4a5238a2",
+    "dea_trucks_1": "0a1cbaf1-c181-48e5-b931-25abc3a30b92",
+    "dea_trucks_10": "322128f9-e195-4dc0-9536-206f892c70b8",
+    "dea_new_1": "4524ad34-cd37-48d0-8aba-48968a08c324",
+    "dea_new_10": "de04c939-f3a8-4151-9fff-b99e912a8290",
+    "dea_service_1": "375dda08-b2d8-47c4-9ba2-f613097966cd",
+    "dea_service_10": "bdfa2772-a6fb-4bbe-9de3-3363dc7c06ec",
+    "nap_500a_01": "1531fd3e-632b-4695-aa1f-97ee99bc8ec9",
+    "nap_500a_02": "afc6b67e-d966-40f5-bdf2-37bf32b272b6",
+    "saratov_a2": "3aed2932-abcf-4024-9c92-7ea9457eac96",
+    "saratov_a17": "5073811c-2749-4c38-ab59-7e6561868966"
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "format": "xlsx",
+      "rows": ["dea_al_1", "dea_al_1", "dea_al_10"],
+      "expected": {"physical_items": 3, "unique_catalogue_ids": 2, "series_coverage": 2}
+    },
+    {
+      "id": 2,
+      "format": "csv",
+      "rows": ["dea_trucks_1", "dea_trucks_10"],
+      "csv_contract": {"delimiter": "semicolon", "decimal_comma": true, "article_text": "0012"},
+      "expected": {"physical_items": 2, "unique_catalogue_ids": 2, "leading_zero_preserved": true}
+    },
+    {
+      "id": 3,
+      "format": "docx",
+      "rows": ["dea_new_1", "dea_new_10"],
+      "outside_table_text": "must be ignored",
+      "expected": {"physical_items": 2, "unique_catalogue_ids": 2, "outside_text_items": 0}
+    },
+    {
+      "id": 4,
+      "format": "xlsx",
+      "rows": ["dea_service_1", "dea_service_10", "ambiguous"],
+      "expected": {"before_approval_items": 0, "excluded": 1, "physical_items": 2}
+    },
+    {
+      "id": 5,
+      "format": "csv",
+      "rows": ["nap_500a_01", "nap_500a_01", "nap_500a_01"],
+      "expected": {"first_apply_items": 3, "retry_items": 3, "new_job_items": 6, "automatic_duplicate_statuses": 0}
+    },
+    {
+      "id": 6,
+      "format": "xlsx",
+      "rows": ["saratov_a2", "saratov_a2", "saratov_a17"],
+      "prices": ["100 RUB", null, null],
+      "expected": {"physical_items": 3, "unique_catalogue_ids": 2, "purchase_totals": {"RUB": "100.0000"}, "missing_purchase_prices": 2}
+    },
+    {
+      "id": 7,
+      "format": "xlsx",
+      "rows": ["dea_al_1", "nap_500a_01", "article_collision_without_context"],
+      "expected": {"contextual_exact_links": 2, "manual_decisions_required": 1}
+    },
+    {
+      "id": 8,
+      "format": "docx",
+      "rows": ["dea_service_1", "saratov_a17", "invalid"],
+      "expected": {"before_fix_items": 0, "after_fix_items": 3, "forced_commit_failure_items": 0}
+    },
+    {
+      "id": 9,
+      "format": "csv",
+      "rows": ["nap_500a_01", "nap_500a_01", "nap_500a_02", "saratov_a2"],
+      "expected": {"physical_items": 4, "unique_catalogue_ids": 3, "nap_physical": 3, "nap_unique": 2, "saratov_physical": 1, "saratov_unique": 1}
+    },
+    {
+      "id": 10,
+      "format": "xlsx",
+      "users": {
+        "A": {
+          "collections": {
+            "C1": ["dea_al_1@100 RUB", "dea_al_1@100 RUB", "nap_500a_01@5 EUR"],
+            "C2": ["dea_al_1@120 RUB", "saratov_a2@missing"]
+          }
+        },
+        "B": {"collections": {"C1": ["dea_al_10@999 RUB"]}}
+      },
+      "expected_user_a": {"physical_items": 5, "unique_catalogue_ids": 3, "purchase_totals": {"RUB": "320.0000", "EUR": "5.0000"}, "missing_purchase_prices": 1, "foreign_items_visible": 0}
+    }
+  ]
+}

@@ -70,6 +70,18 @@ Tag analytics and historical Packaging analytics are intentionally deferred. The
 not a future public-profile DTO, and alpha/product metrics remain operational concerns outside this
 collector-facing surface.
 
+## 2026-10-22 independent control matrix
+
+`reference/import/import-analytics-control-matrix-v1.json` freezes ten input
+scenarios and their expected counts before execution. The matrix distinguishes
+physical copies from unique Catalogue IDs, personal Collection membership from
+Catalogue series, known purchase price from missing/zero price, holding role
+from lifecycle, Wishlist from ownership and each currency from every other
+currency. Scenario 10 independently expects five physical items, three unique
+Catalogue identities, 320 RUB plus 5 EUR recorded purchases, one missing price
+and zero foreign-user records. These expectations are not derived from the
+analytics implementation.
+
 ## Verification
 
 Focused Analytics backend tests passed 4/4 and focused Analytics Angular tests passed 9/9. The full

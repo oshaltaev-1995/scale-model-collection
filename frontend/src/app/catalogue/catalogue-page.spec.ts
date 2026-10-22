@@ -95,6 +95,16 @@ describe('CataloguePage', () => {
                     created_at: '',
                     updated_at: '',
                   },
+                  {
+                    id: 'ist-models',
+                    name: 'IST Models',
+                    display_name: 'IST Models',
+                    item_count: 0,
+                    series_count: 0,
+                    is_catalogue_placeholder: true,
+                    created_at: '',
+                    updated_at: '',
+                  },
                 ],
                 page: 1,
                 page_size: 100,
@@ -111,7 +121,7 @@ describe('CataloguePage', () => {
             listManufacturerGroups: () =>
               of({
                 items: [
-                  { key: 'deagostini', item_count: 485 },
+                  { key: 'deagostini', item_count: 485, landing_manufacturer_id: 'deagostini-id' },
                   { key: 'nash-avtoprom', item_count: 505 },
                   { key: 'saratov-lineage', item_count: 52 },
                 ],
@@ -297,6 +307,7 @@ describe('CataloguePage', () => {
     const pickerText = maker.closest('app-searchable-picker')?.textContent ?? '';
     expect(pickerText).toContain('DeAgostini');
     expect(pickerText).toContain('New Maker');
+    expect(pickerText).not.toContain('IST Models');
     expect(pickerText).toContain('Our Autoprom');
     expect(pickerText).toContain('Saratov line (Tantal/Radon/Agat/Mossar)');
     expect(listItems).toHaveBeenLastCalledWith(
@@ -306,9 +317,15 @@ describe('CataloguePage', () => {
 
   it('keeps public catalogue sections query-backed and owner-managed manufacturers route-backed', () => {
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('a[href="/catalogue?maker=deagostini"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalogue/manufacturers/deagostini-id"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue?maker=nash-avtoprom"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue?maker=saratov-lineage"]')).not.toBeNull();
     expect(root.querySelector('a[href="/catalogue/manufacturers/new-maker"]')).not.toBeNull();
+    const placeholder = root.querySelector(
+      'a[href="/catalogue/manufacturers/ist-models"]',
+    ) as HTMLAnchorElement;
+    expect(placeholder).not.toBeNull();
+    expect(placeholder.textContent).toContain('Coming soon');
+    expect(placeholder.textContent).toContain('0 records');
   });
 });

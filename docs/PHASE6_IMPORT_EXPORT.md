@@ -2,13 +2,13 @@
 
 ## Status and Scope
 
-Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. Platform P2.10b adds explicit private Tag planning and assignment to that same pipeline. Platform P2.11 completes the portable contract at version `1.2`, fixes the collector-facing readable XLSX projection, and settles exhausted export workers without adding restore, CSV export, analytics, public media, catalogue persistence, AI, billing, marketplace, community features, a distributed broker, or a new service.
+Phase 6 was implemented on 2026-08-23. Platform P2.10a extended its private quarantined XLSX ingestion into one XLSX/CSV tabular pipeline without changing frozen approval or atomic application. Platform P2.10b adds explicit private Tag planning and assignment to that same pipeline. The 2026-10-22 reconciliation adds limited simple-table DOCX and reviewed Catalogue links to this same pipeline. Platform P2.11 completes the portable contract, now version `1.3`, fixes the collector-facing readable XLSX projection, and settles exhausted export workers without adding restore, CSV export, analytics, public media, AI, billing, a distributed broker, or a new service.
 
 The implementation reuses the modular monolith, PostgreSQL durable queue, and provider-neutral private S3 adapter. Alembic revision `20260823_0006_phase6_import_export.py` follows Phase 5 and creates only owner-scoped import jobs, frozen preview rows, and export jobs.
 
 ## Parser and Writer Decision
 
-XLSX import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust Calamine reader with current Python wheels. CSV uses Python's strict standards-compliant `csv` parser after bounded UTF-8 decoding. Export uses XlsxWriter 3.2.9 in constant-memory mode. This selection was checked against the current [python-calamine package](https://pypi.org/project/python-calamine/), [python-calamine source](https://github.com/dimastbk/python-calamine), and [XlsxWriter package](https://pypi.org/project/xlsxwriter/) documentation on 2026-08-23.
+XLSX import uses `python-calamine` 0.8.2, a maintained Python binding over the Rust Calamine reader with current Python wheels. CSV uses Python's strict standards-compliant `csv` parser after bounded UTF-8 decoding. DOCX uses only ZIP plus defused XML parsing of bounded OOXML table data. Export uses XlsxWriter 3.2.9 in constant-memory mode. This selection was checked against the current [python-calamine package](https://pypi.org/project/python-calamine/), [python-calamine source](https://github.com/dimastbk/python-calamine), and [XlsxWriter package](https://pypi.org/project/xlsxwriter/) documentation on 2026-08-23.
 
 `openpyxl` was not selected as the untrusted import boundary: its package guidance warns that it does not guard against XML quadratic/billion-laughs attacks without `defusedxml`, and its release cadence/runtime support was less suitable for this pinned Python baseline. Calamine is still not treated as a security sandbox. An application-owned ZIP/OOXML preflight runs before it, following the resource-exhaustion concerns in the [Python `zipfile` security notes](https://docs.python.org/3/library/zipfile.html) and the private-storage, validation, renaming, size-limit, and CSRF controls in the [OWASP File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
 
@@ -133,7 +133,7 @@ Portable `1.3` makes `data.json` the canonical lossless structured representatio
 
 The post-Phase-2 nullable `CollectionItem.colour_hex` field is included automatically in the
 canonical CollectionItems table and its convenience workbook sheet. This additive nullable column
-does not change portable version `1.2`. Tabular XLSX/CSV import continues to accept only the existing
+does not change portable version `1.3`. Tabular XLSX/CSV/DOCX import continues to accept only the existing
 textual Colour target; visual shades are not inferred and no new import mapping target is added.
 
 Manifest `1.3` identifies `data.json` as canonical and `collection.xlsx` as the convenience workbook, records snapshot/scope and table/sheet counts, and records exact archived byte size plus SHA-256 for both files and every original photo. Formats `1.0`–`1.2` remain historical and interpretable; they are not rewritten. An all-data export includes every owner Tag, including unused definitions, plus assignments for exported Items. A selected-Collection export includes only assignments for its Items and the Tag definitions those assignments reference. Packaging remains row-oriented with every historical row plus presence/kind/condition/void state and the legacy `status` alias equal to `presence`. Disposition rows accept `disposed` and `other`. Empty sheets remain explicit. Internal object-storage keys are excluded.
@@ -169,7 +169,7 @@ The export job can alternatively produce `collection-readable.xlsx`. It uses the
 
 The portable ZIP remains the complete backup/data-portability output and continues to include original accepted photos. The readable workbook is presentation-oriented, explicitly marks any long-text truncation, is not described as a backup, and does not replace it. Both outputs retain formula/URL auto-conversion protection, private object storage, signed download grants, expiry, durable background execution and audit events.
 
-These contracts remain deliberately distinct. Tabular XLSX/CSV import creates one new physical Item
+These contracts remain deliberately distinct. Tabular XLSX/CSV/DOCX import creates one new physical Item
 per accepted source row and is not a merge engine. The human-readable XLSX is presentation-oriented
 and is not promised as a lossless import template. The versioned portable ZIP is the relational
 reconstruction package, but direct portable-restore execution remains outside P2.10a.
@@ -202,4 +202,4 @@ The ignored private reference workbook was read structurally only. Its worksheet
 
 ## Deferred Work
 
-Phase 7 owns analytics and experience hardening. Portable restore, CSV export, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Portable `1.2` is deliberately structured for a future restore implementation, but P2.11 adds no ZIP upload, ID remapping, conflict resolver, or restore API. Redis, RabbitMQ, microservices, Kubernetes, catalogue persistence, AI, billing, marketplace, and community features remain outside this phase and MVP boundaries.
+Phase 7 owns analytics and experience hardening. Portable restore, CSV export, larger resumable imports, import templates for named collection styles, generic multi-component packaging, cross-collection item movement, public sharing, provider selection, and production capacity tuning require separate review. Portable `1.3` is deliberately structured for a future restore implementation, but P2.11 adds no ZIP upload, ID remapping, conflict resolver, or restore API. Redis, RabbitMQ, microservices, Kubernetes, AI and billing remain outside this bounded import/export contract.

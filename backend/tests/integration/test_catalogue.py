@@ -202,6 +202,43 @@ async def test_catalogue_domain_constraints_support_publication_and_manufacturer
 
 
 @pytest.mark.integration
+async def test_empty_explicit_placeholders_are_public_navigation_only(
+    catalogue_context: tuple[AsyncClient, Database, Settings],
+) -> None:
+    client, database, settings = catalogue_context
+    ids = await _seed_catalogue(database)
+    async with database.sessions() as session, session.begin():
+        placeholder = await CatalogueMutationService(session).create_manufacturer("IST Models")
+        placeholder.is_catalogue_placeholder = True
+        placeholder_id = placeholder.id
+
+    await _register_verify_login(client, database, settings, email="placeholder-reader@example.com")
+    manufacturers = await client.get("/api/v1/catalogue/manufacturers")
+    assert manufacturers.status_code == 200, manufacturers.text
+    projected = next(
+        row for row in manufacturers.json()["items"] if row["id"] == str(placeholder_id)
+    )
+    assert projected["item_count"] == 0
+    assert projected["is_catalogue_placeholder"] is True
+
+    detail = await client.get(f"/api/v1/catalogue/manufacturers/{placeholder_id}")
+    assert detail.status_code == 200, detail.text
+    assert detail.json()["manufacturer"]["is_catalogue_placeholder"] is True
+    assert detail.json()["item_count"] == 0
+
+    groups = await client.get("/api/v1/catalogue/manufacturer-groups")
+    assert groups.status_code == 200, groups.text
+    deagostini = next(row for row in groups.json()["items"] if row["key"] == "deagostini")
+    assert deagostini["landing_manufacturer_id"] == str(ids["deagostini"])
+
+    items = await client.get(
+        "/api/v1/catalogue/items", params={"manufacturer_id": str(placeholder_id)}
+    )
+    assert items.status_code == 200
+    assert items.json()["total"] == 0
+
+
+@pytest.mark.integration
 async def test_authenticated_catalogue_read_is_bounded_searchable_and_reference_only(
     catalogue_context: tuple[AsyncClient, Database, Settings],
 ) -> None:

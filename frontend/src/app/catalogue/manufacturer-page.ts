@@ -10,6 +10,7 @@ import {
 } from '../core/catalogue.service';
 import { CatalogueMediaPlaceholder } from '../ui/catalogue-media-placeholder';
 import { CollectionService } from '../core/collection.service';
+import { localizedCountNoun } from '../core/localized-count';
 
 @Component({
   imports: [CatalogueMediaPlaceholder, FormsModule, RouterLink],
@@ -132,6 +133,10 @@ export class CatalogueManufacturerPage implements OnInit, OnDestroy {
     return item.wishlist_state === 'active'
       ? $localize`:@@catalogueInWishlist:In Wishlist`
       : $localize`:@@catalogueAddWishlist:Add to Wishlist`;
+  }
+
+  protected recordCountLabel(count: number): string {
+    return localizedCountNoun(count, 'record');
   }
 
   private finishWishlist(itemId: string): void {

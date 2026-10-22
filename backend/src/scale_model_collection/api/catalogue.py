@@ -81,6 +81,7 @@ class CatalogueManufacturerResponse(BaseModel):
     logo_attribution: str | None = None
     item_count: int = 0
     series_count: int = 0
+    is_catalogue_placeholder: bool = False
 
 
 class CatalogueBrandResponse(BaseModel):
@@ -124,6 +125,7 @@ class CatalogueManufacturerGroupResponse(BaseModel):
     logo_url: str | None = None
     logo_source_url: str | None = None
     logo_attribution: str | None = None
+    landing_manufacturer_id: UUID | None = None
 
 
 class CataloguePresentationGroupResponse(BaseModel):
@@ -314,6 +316,7 @@ def _manufacturer_response(
         logo_attribution=logo.public_attribution if logo else None,
         item_count=item_count,
         series_count=series_count,
+        is_catalogue_placeholder=row.is_catalogue_placeholder,
     )
 
 
@@ -374,11 +377,12 @@ def _public_manufacturer_predicate() -> ColumnElement[bool]:
             CataloguePresentationGroup.editorial_state == "published",
         )
     )
-    return (
+    populated = (
         CatalogueManufacturer.normalized_name.notin_(("deagostini", "наш автопром"))
         & exists(public_item)
         & ~exists(grouped_public_item)
     )
+    return populated | CatalogueManufacturer.is_catalogue_placeholder.is_(True)
 
 
 def _natural_text_order(value: Any) -> tuple[Any, ...]:
@@ -1073,6 +1077,14 @@ async def list_catalogue_manufacturer_groups(
     )
     rows: list[CatalogueManufacturerGroupResponse] = []
     for key in PUBLIC_MANUFACTURER_GROUPS:
+        landing_manufacturer_id = None
+        if key == "deagostini":
+            landing_manufacturer_id = await session.scalar(
+                select(CatalogueManufacturer.id).where(
+                    CatalogueManufacturer.normalized_name == "deagostini",
+                    CatalogueManufacturer.editorial_state == "published",
+                )
+            )
         count = int(
             (
                 await session.scalar(
@@ -1100,6 +1112,7 @@ async def list_catalogue_manufacturer_groups(
                 logo_url=logo.url if logo else None,
                 logo_source_url=logo.source_url if logo else None,
                 logo_attribution=logo.public_attribution if logo else None,
+                landing_manufacturer_id=landing_manufacturer_id,
             )
         )
     return CatalogueManufacturerGroupPage(items=rows, total=len(rows))

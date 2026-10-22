@@ -21343,13 +21343,6 @@
           <context context-type="linenumber">27,28</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="searchablePickerCount" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> options </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/ui/searchable-picker.html</context>
-          <context context-type="linenumber">40,42</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="searchablePickerEmpty" datatype="html">
         <source>No matching options</source>
         <context-group purpose="location">

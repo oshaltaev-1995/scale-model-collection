@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { localizedCountNoun } from '../core/localized-count';
+
 export interface SearchablePickerOption {
   value: string;
   label: string;
@@ -51,6 +53,11 @@ export class SearchablePicker {
     return this.options.filter((option) =>
       `${option.label} ${option.description ?? ''}`.toLocaleLowerCase().includes(query),
     );
+  }
+
+  protected optionCountLabel(): string {
+    const count = this.filteredOptions().length;
+    return `${count} ${localizedCountNoun(count, 'variant')}`;
   }
 
   protected show(): void {

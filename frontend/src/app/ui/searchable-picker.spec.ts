@@ -41,4 +41,21 @@ describe('SearchablePicker', () => {
     fixture.detectChanges();
     expect(selected).toEqual(['ans']);
   });
+
+  it('uses complete Russian plural rules in the option count announcement', () => {
+    document.documentElement.lang = 'ru';
+    fixture.componentRef.setInput('options', [
+      { value: 'deagostini', label: 'DeAgostini' },
+      { value: 'nap', label: 'Наш автопром' },
+      { value: 'saratov', label: 'Саратовская линия' },
+    ]);
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain(
+      '3 варианта',
+    );
+    document.documentElement.lang = 'en';
+  });
 });

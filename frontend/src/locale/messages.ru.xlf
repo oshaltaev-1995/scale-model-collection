@@ -2476,7 +2476,6 @@
       <trans-unit id="openIntroduction" datatype="html"><source>Open introduction</source><target state="final">Открыть знакомство</target></trans-unit>
       <trans-unit id="skipForNow" datatype="html"><source> Skip for now </source><target state="final">Пока пропустить</target></trans-unit>
       <trans-unit id="searchablePickerClear" datatype="html"><source>Clear selection</source><target state="final">Очистить выбор</target></trans-unit>
-      <trans-unit id="searchablePickerCount" datatype="html"><source> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> options </source><target state="final"> <x id="INTERPOLATION" equiv-text="{{ filteredOptions().length }}"/> вариантов </target></trans-unit>
       <trans-unit id="searchablePickerEmpty" datatype="html"><source>No matching options</source><target state="final">Подходящих вариантов нет</target></trans-unit>
       <trans-unit id="catalogueDownloadMaterials" datatype="html"><source>Download source materials</source><target state="final">Скачать исходные материалы</target></trans-unit>
       <trans-unit id="catalogueCanonicalNameHint" datatype="html"><source> The canonical identity name is immutable after creation. Use the localized display names below for editorial changes. </source><target state="final">Каноническое имя идентичности нельзя изменить после создания. Для редакционных изменений используйте локализованные названия ниже.</target></trans-unit>

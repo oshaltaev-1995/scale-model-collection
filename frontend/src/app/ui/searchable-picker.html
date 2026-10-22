@@ -36,9 +36,7 @@
   }
   @if (open()) {
     <div class="picker-popover">
-      <p class="sr-only" role="status" aria-live="polite" i18n="@@searchablePickerCount">
-        {{ filteredOptions().length }} options
-      </p>
+      <p class="sr-only" role="status" aria-live="polite">{{ optionCountLabel() }}</p>
       <ul [id]="listId" role="listbox">
         @for (option of filteredOptions(); track option.value; let index = $index) {
           <li
